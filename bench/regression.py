@@ -146,19 +146,21 @@ def previous_journal(folder, archived_program, path):
     return dict(revision=replay["revision"], history_id=replay["revision_id"], decoded=drift)
 
 
+def cli(*args, requests=()):
+    reply = subprocess.run([sys.executable, str(ROOT/"paint.py"), *map(str,args)],
+                           input="".join(json.dumps(r)+"\n" for r in requests), text=True,
+                           check=True, capture_output=True)
+    rows = [json.loads(line) for line in reply.stdout.splitlines()]
+    if any(row.get("ok") is False for row in rows): raise AssertionError(rows)
+    return rows
+
+
 def squeeze_journal(folder,study_name="live-squeeze/enabled.json"):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
     edits = doc["actions"]
     fork_at = next(i for i, action in enumerate(edits) if action.get("brush")=="receiver")
-    def cli(*args, requests=()):
-        reply = subprocess.run([sys.executable, str(ROOT/"paint.py"), *map(str,args)],
-                               input="".join(json.dumps(r)+"\n" for r in requests), text=True,
-                               check=True, capture_output=True)
-        rows = [json.loads(line) for line in reply.stdout.splitlines()]
-        if any(row.get("ok") is False for row in rows): raise AssertionError(rows)
-        return rows
     study = folder/"squeeze.json"
     study.write_text(json.dumps(doc))
     parent, branch = folder/"squeeze.sqlite", folder/"print.sqlite"
@@ -179,6 +181,69 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json"):
     assert direct["image_sha256"]==digest(Path(observed["image"]).read_bytes())
     return dict(fork_at=fork_at,end_revision=observed["revision"],revision_id=observed["revision_id"],
                 image_sha256=direct["image_sha256"],balance_error=weight["balance_error"])
+
+
+def taper_control(folder):
+    from pose_clock import taper_stroke
+
+    config = {"canvas": {"width": 100, "height": 100}, "brushes": {"flat": 10}}
+    points = [[0,0,1,0,170,0], [5,5,1,1,175,0], [10,10,1,0,180,0],
+              [20,20,1,0,170,0], [25,25,1,1,170,0], [45,45,1,1,-170,.4],
+              [50,50,1,0,-165,.5], [55,70,1,0,-160,.5]]
+    act = dict(op="stroke", points=points)
+    prepared, receipt = taper_stroke(act, config, 1)
+    revised = prepared["points"]
+    assert revised[:5] == points[:5] and revised[-2:] == points[-2:]
+    assert all(math.isclose(a,b,abs_tol=1e-12) for a,b in zip(revised[5], [40,40,1,1,-175,.3]))
+    assert revised[6][3] == .5 and receipt["lift_off_ms"] == 50
+    assert taper_stroke(prepared,config,1)[0] == prepared
+    for scale in (2,4):
+        scaled = dict(op="stroke",points=[[t,x*scale,y*scale,p,r,l] for t,x,y,p,r,l in points])
+        scaled_config = {"canvas": {"width": 100*scale, "height": 100*scale}, "brushes": {"flat": 10*scale}}
+        out,_ = taper_stroke(scaled,scaled_config,1)
+        assert out["points"] == [[t,x*scale,y*scale,p,r,l] for t,x,y,p,r,l in revised]
+    for invalid, widths in ((act,0), (dict(op="stroke", points=points[:1]),1),
+                            (dict(op="stroke",points=[[0,1,1,1,0],[1,1,1,0,0]]),1)):
+        try:
+            taper_stroke(invalid,config,widths)
+        except ValueError:
+            continue
+        raise AssertionError("expected invalid taper input to be rejected")
+
+    source = ROOT/"outputs/paint-physics/evidence/pressure-rim/pressure/enabled.json"
+    doc = json.loads(source.read_bytes())
+    edit_at = 10
+    revised_path = folder/"lift.json"
+    cli("taper",source,revised_path,"--at",edit_at,"--widths",.35,"--from-pressure",.85)
+    edited = json.loads(revised_path.read_bytes())
+    expected,_ = taper_stroke(doc["actions"][edit_at-1],doc,.35,.85)
+    assert expected != doc["actions"][edit_at-1]
+    assert edited == dict(doc, actions=[*doc["actions"][:edit_at-1],expected,*doc["actions"][edit_at:]])
+    journal, branch = folder/"lift-parent.sqlite", folder/"lift-edited.sqlite"
+    prepare = dict(op="taper",stroke=doc["actions"][edit_at-1],widths=.35,from_pressure=.85)
+    original, suggestion, observed, _ = cli("serve",journal,"--study",source,
+        requests=[prepare,dict(op="observe"),dict(op="quit")])
+    assert suggestion["stroke"] == expected and observed["revision_id"] == original["revision_id"]
+    cli("fork",journal,edit_at-1,branch)
+    requests = [dict(a,id=f"taper-{i}",if_revision=i) for i,a in enumerate(edited["actions"][edit_at-1:],edit_at-1)]
+    replay = cli("serve",branch,requests=[*requests,requests[-1],dict(op="weigh"),dict(op="quit")])
+    assert replay[-3]["repeated"]
+    weight = replay[-2]
+    assert max(map(abs,weight["balance_error"].values())) < .0003
+    restarted = cli("serve",branch,requests=[dict(op="quit")])[0]
+    direct = cli("render",revised_path,folder/"lift-replay.png")[0]
+    assert digest(Path(restarted["image"]).read_bytes()) == direct["image_sha256"]
+    landings = {}
+    for label, trial in (("original",doc),("tapered",edited)):
+        with Engine(trial) as brush:
+            for action in trial["actions"]:
+                brush.apply(action)
+            factor = brush.volume_unit_mm3 * brush.charge["donor_density_mg_per_mm3"]
+            landings[label] = [sum(brush.surface("tracer",[left,0,150,150]))*factor for left in (200,400)]
+    assert min(landings["tapered"]) > 0 and landings["original"] != landings["tapered"]
+    return dict(fork_revision=edit_at-1, edited_revision=edit_at, final_revision=restarted["revision"],
+                image_sha256=direct["image_sha256"], balance_mg=weight["balance_error"],
+                two_clean_prints_donor_mg=landings, geometry_scales=[1,2,4])
 
 
 def run(strict_reference=False,performance=False):
@@ -215,6 +280,7 @@ def run(strict_reference=False,performance=False):
                 current_decoded_sha256=digest(current[2]))
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
+        receipt["taper"] = taper_control(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
     receipt["two_clean_prints_donor_mg"]=public_reworking()

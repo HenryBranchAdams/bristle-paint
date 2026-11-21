@@ -6,6 +6,8 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 The real flat leaves a dark streak and a broken edge at lift. The engine carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. The two lower rows show the original scan pixels beside the registered render. [Oil comparisons, three isolated thick-oil lifts and replay](outputs/paint-physics/Pressure-rim.md)
 
+An agent can edit the lift on one stroke and replay both versions. Across three thick-oil endings, releasing pressure two brush widths earlier raised the pale fraction from 20% to 48%. The scans averaged 73% and retained darker broken tracks. [Matched endings and replay command](outputs/paint-physics/Lift-inputs.md)
+
 ## Render a saved stroke
 
 Run `python3 paint.py` from the repository root. The active renderer lives in `engine/` and compiles its bundled C++17 kernel on first use. The example paints a blue stripe with a freshly dipped flat, then picks up that blue with a second, red brush.

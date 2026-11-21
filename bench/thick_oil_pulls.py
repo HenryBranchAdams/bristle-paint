@@ -32,7 +32,7 @@ def fit(z,p,sheet):
                 paper=np.rint(np.median(grounds,axis=0)).astype(int).tolist())
 
 
-def read_mark(z,p,parameters,mark,sheet,plate,row_index):
+def prepare_mark(z,p,parameters,mark,sheet):
     width=parameters["width_px"]
     points=ribs(z,p["group"],mark)[:,1]*[sheet.shape[1],sheet.shape[0]]
     center,length,_=geometry(points,width)
@@ -43,13 +43,6 @@ def read_mark(z,p,parameters,mark,sheet,plate,row_index):
     samples=xy[:,None,:]+normals[:,None,:]*np.linspace(-.4*width,.4*width,49)[None,:,None]
     paper=np.array(parameters["paper"])
     pigment=np.array(parameters["pigment"])
-    denominator=np.max(abs(pigment-paper))
-    def score(rgb):
-        contrast=np.max(abs(rgb-paper),axis=-1)/denominator
-        assert np.isfinite(contrast).all()
-        return {name:dict(mean=float(contrast[mask].mean()),pale=float((contrast[mask]<.12).mean()))
-                for name,mask in (("body",(q>=.25)&(q<=.75)),("ending",q>=.91))}
-    scores={"scan":score(rgb_samples(sheet,samples))}
     unit=p["native_units_per_source_pixel"]
     scale=p["scale"]
     low=np.floor(center.min(axis=0)-1.5*width)
@@ -63,6 +56,24 @@ def read_mark(z,p,parameters,mark,sheet,plate,row_index):
                  dict(op="load",brush="flat",amount=1.,color=hexcolor(pigment),tip_fraction=1.,coat_fraction=.15,tracer=1),
                  smudges.stroke("flat",shape,0)])
     doc=smudges.scale_doc(doc,scale,True)
+    return doc,center,length,q,samples,low
+
+
+def score(rgb,q,paper,denominator):
+    contrast=np.max(abs(rgb-paper),axis=-1)/denominator
+    assert np.isfinite(contrast).all()
+    return {name:dict(mean=float(contrast[mask].mean()),pale=float((contrast[mask]<.12).mean()))
+            for name,mask in (("body",(q>=.25)&(q<=.75)),("ending",q>=.91))}
+
+
+def read_mark(z,p,parameters,mark,sheet,plate,row_index):
+    doc,center,length,q,samples,low=prepare_mark(z,p,parameters,mark,sheet)
+    width=parameters["width_px"]
+    unit=p["native_units_per_source_pixel"]
+    scale=p["scale"]
+    paper=np.array(parameters["paper"])
+    denominator=np.max(abs(np.array(parameters["pigment"])-paper))
+    scores={"scan":score(rgb_samples(sheet,samples),q,paper,denominator)}
     # Keep the physical patch at original sampling. Both digital patches
     # occupy the same source-coordinate box, with the measured stroke axis intact.
     cx,cy=np.rint(center[-1]).astype(int)
@@ -92,7 +103,7 @@ def read_mark(z,p,parameters,mark,sheet,plate,row_index):
                 tile=Image.frombytes("RGB",(w,h),raw).transform((side,side),Image.Transform.AFFINE,
                     (px,0,(box[0]-low[0])*px,0,px,(box[1]-low[1])*px),Image.Resampling.BILINEAR)
                 plate.paste(tile,(483 if mode=="no displacement" else 642,y+15))
-            scores[mode]=score(rgb_samples(frame,(samples-low)*unit*scale))
+            scores[mode]=score(rgb_samples(frame,(samples-low)*unit*scale),q,paper,denominator)
     return dict(mark=mark,length_source_px=float(length[-1]),scores=scores)
 
 

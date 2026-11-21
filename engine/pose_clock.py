@@ -169,3 +169,53 @@ def prepare_study(doc,hz):
             checks.append(dict(revision=i,**check))
         output.append(action)
     return dict(doc,actions=output),dict(hz=hz,strokes=checks)
+
+
+def taper_stroke(stroke, config, widths, from_pressure=1.):
+    """Limit pressure on the last contact run by path distance to lift-off."""
+    if not isinstance(stroke,dict) or stroke.get("op")!="stroke":
+        raise ValueError("provide a stroke to taper")
+    fields(stroke,("op","brush","points"),"stroke")
+    widths=number(widths,"lift distance in brush widths",1e-8,1e6)
+    from_pressure=number(from_pressure,"pressure at start of lift",1e-8,1.)
+    brushes=config["brushes"]
+    name=stroke.get("brush","flat" if "flat" in brushes else next(iter(brushes)))
+    if not isinstance(name,str) or name not in brushes: raise ValueError("unknown brush")
+    original=stroke.get("points")
+    _,path,extended=read_path(original,config["canvas"])
+    last=next((i for i in range(len(path)-1,-1,-1) if path[i][3]>0),None)
+    if last is None: raise ValueError("the stroke needs a contact run")
+    start=last
+    while start and path[start-1][3]>0: start-=1
+    stop=min(last+1,len(path)-1)
+    start=max(0,start-1)
+    remaining=[0.]*(stop+1)
+    for i in range(stop-1,start-1,-1):
+        remaining[i]=remaining[i+1]+math.dist(path[i][1:3],path[i+1][1:3])
+    if remaining[start]==0: raise ValueError("a distance-based lift needs travel during the final contact run")
+    span=brushes[name]*widths
+    cap=lambda i:from_pressure*remaining[i]/span
+    output=list(original[:start])
+    first=list(original[start]);first[3]=min(first[3],cap(start))
+    output.append(first)
+    for i in range(start+1,stop+1):
+        a,b=path[i-1],path[i]
+        cap_a,cap_b=cap(i-1),cap(i)
+        d_a,d_b=a[3]-cap_a,b[3]-cap_b
+        # The original command and the linear pressure ceiling can cross
+        # between poses. Keep that intersection on the timed polyline.
+        if (d_a < -1e-12 and d_b > 1e-12) or (d_a > 1e-12 and d_b < -1e-12):
+            fraction=d_a/(d_a-d_b)
+            ms=a[0]+fraction*(b[0]-a[0])
+            if a[0]<ms<b[0]:
+                knot=list(interpolate(a,b,ms))
+                knot[4]=math.remainder(knot[4],360.)
+                output.append(knot if extended else knot[:5])
+        row=list(original[i])
+        if d_b>0: row[3]=cap_b
+        output.append(row)
+    output.extend(original[stop+1:])
+    if len(output)>MAX_POSES: raise ValueError("the tapered path exceeds the stroke pose limit")
+    return dict(stroke,points=output),dict(brush=name,requested_widths=widths,
+        available_widths=remaining[start]/brushes[name],from_pressure=from_pressure,lift_off_ms=path[stop][0],
+        input_poses=len(original),output_poses=len(output))

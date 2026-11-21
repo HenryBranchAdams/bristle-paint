@@ -1,0 +1,10 @@
+{
+  "development": [0, 1, 2, 3],
+  "previously_examined": [9, 12, 15],
+  "reserved": [5, 10, 16],
+  "loads": [1, 0.5, 0.25],
+  "minimum_lift_widths": [0, 1, 2],
+  "fixed": "Use the prior thick-oil-pulls protocol, including its original development width and RGB, the pressure-routing study and each recorded spine. Keep the same stroke duration, height map, seed, initial brush pose and peak pressure. A zero minimum preserves the original final 9% pressure ramp. The taper operation starts at a normalized pressure ceiling of 0.85 at the requested distance in nominal brush widths and limits final contact pressure linearly by remaining path distance, inserting intersections between timed poses. A longer lift starts earlier along the same path. Vary only initial brush dose and lift distance.",
+  "select": "On the four development strokes choose the minimum equally weighted mean absolute error of body and ending brightness contrast and pale-area fraction (four components). Resolve ties in listed order. Predict the reserved whole strokes with that choice frozen. Never select on the previously inspected endings.",
+  "contact": "Observe the saved native bristles once per accepted sample near 75, 91, 95, 98 and 100 percent of gesture duration. Audit transfer events, actual coated sites and remaining tip inventory. The recorded paths lack timed handle pose or force."
+}

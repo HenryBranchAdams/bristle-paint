@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+Starting the lift two brush widths from the endpoint increased the pale fraction on three reserved thick-oil endings from 20.0% to 47.6%. The physical marks averaged 72.5%. All 29 simulated hairs were still pressing at 95% of the original pull. The edited gestures had 6, 15 and 9 pressed hairs at that stage. Middle-of-stroke gaps and dark surviving tracks are the next contact and coverage targets. [Native oil details, lift command and replay](Lift-inputs.md)
+
 Across three render scales the moving flat now puts 0.916, 1.005 and 0.926 nL in the band ahead of its bristles under experimental pressure routing. The earlier model produced 0.715, 0.344 and 0.166 nL. On three additional thick-oil strokes the physical endings were 60% pale, compared with 20% in the new replay. Contact and release during lift are the next visual target. [Pressure transport, real oil endings and measured limits](Pressure-rim.md)
 
 Compare the whole physical stroke and the native detail of its wet crossing and lift. The current trial records the paint displaced on the canvas separately from pigment returning on the brush. The new flat carries blue on both clean landings. Its entry width, fine tracks and the bead ahead of the tuft still miss their references. [Oil scan, matched replay and measured discrepancies](Live-squeeze.md) · [Physical source selection](Sources.md#physical-references-for-whole-strokes-and-detail)

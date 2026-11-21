@@ -15,7 +15,7 @@ from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, c
 from measurement import trace_csv, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
-from pose_clock import prepare_study
+from pose_clock import prepare_study, taper_stroke
 import finite_film
 import backings
 from film_view import FilmView
@@ -292,6 +292,10 @@ class Session:
         if not isinstance(message, dict):
             raise ValueError("send one JSON object per line")
         op = message.get("op")
+        if op == "taper":
+            fields(message,("op","stroke","widths","from_pressure"),op)
+            prepared,receipt=taper_stroke(message.get("stroke"),self.engine.config,message.get("widths"),message.get("from_pressure",1.))
+            return dict(stroke=prepared,**receipt)
         if op == "resample":
             fields(message, ("op", "stroke", "hz"), op)
             stroke = message.get("stroke")
@@ -486,6 +490,12 @@ def main():
     t.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
     t.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
     t.add_argument("--sample-ms", type=float, default=20, help="bristle-state sampling interval")
+    taper=sub.add_parser("taper",help="ease the final contact pressure over a distance in brush widths")
+    taper.add_argument("study",type=Path)
+    taper.add_argument("output",type=Path)
+    taper.add_argument("--widths",type=float,required=True)
+    taper.add_argument("--from-pressure",type=float,default=1.,help="normalized pressure ceiling at the start of the lift")
+    taper.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
     q = sub.add_parser("resample", help="prepare timed stroke gestures on a common clock for replay")
     q.add_argument("study", type=Path)
     q.add_argument("output", type=Path)
@@ -508,6 +518,15 @@ def main():
         print(encode(result))
         if not result["passed"]:
             sys.exit(1)
+    elif a.op=="taper":
+        if a.study.resolve()==a.output.resolve():
+            raise ValueError("use a separate destination for the revised study")
+        doc=read(a.study)
+        actions=doc.get("actions",[])
+        at=select_stroke(actions,a.at)
+        actions[at-1],receipt=taper_stroke(actions[at-1],config_of(doc),a.widths,a.from_pressure)
+        atomic_write(a.output,(encode(doc)+"\n").encode())
+        print(encode(dict(study=str(a.output.resolve()),revision=at,**receipt)))
     elif a.op=="resample":
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the prepared study")
