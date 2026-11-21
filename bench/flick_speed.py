@@ -19,7 +19,7 @@ def main(video):
     _,_,_,_,after,paper,paint,ref=filmed(video)
     axis=paint-paper
     refbody=np.array([ref[y-2:y+3,116:137].mean() for y in STRIPS])
-    doc0=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    doc0=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     sheet=Image.new("RGB",(4*204,2*181),"#f8f6f0")
     draw=ImageDraw.Draw(sheet)
     rows=[]

@@ -159,7 +159,7 @@ def run(lib, doc, before, observed, axis, peak, lean, early, edge, fine=1, expon
 
 def main(video):
     _,_,_,_,real,paper,paint,observed=filmed(video)
-    source=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    source=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     rows=[]
     peak=score(observed)["peak95"]
     plate=Image.new("RGB",(5*207,2*248),"#f6f3ec")

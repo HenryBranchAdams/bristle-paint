@@ -1,6 +1,6 @@
 # Thin oil on gray ground and measured oil tints
 
-The pale center of the simulated flick has an optical cause as well as a deposit problem. Changing the optical law on the same material moved its loaded center from near-neutral RGB (181, 182, 174) to warm (203, 187, 176), against (218, 188, 175) in the footage. More of the thin margin became visible. Combining a pigment-specific response with the narrower moving fan improved central color and reduced excess margin coverage. The long, broken tracks at lift still differ from the real mark. The general artist preset keeps its existing response. [Recommended flat](../../studies/artist-flat.json) · [Earlier transfer and surface controls](Flick-body.md)
+The pale center of the simulated flick has an optical cause as well as a deposit problem. Changing the optical law on the same material moved its loaded center from near-neutral RGB (181, 182, 174) to warm (203, 187, 176), against (218, 188, 175) in the footage. More of the thin margin became visible. Combining a pigment-specific response with the narrower moving fan improved central color and reduced excess margin coverage. The long, broken tracks at lift still differ from the real mark. The general artist preset keeps its existing response. [Recommended flat](../../studies/contact-clock-flat.json) · [Earlier transfer and surface controls](Flick-body.md)
 
 ![Filmed oil with native details beside four matched experiments in changing fan width and the pale pigment's response. Top row is light load, lower row heavy.](evidence/flick-optics/Fan-and-pigment.png)
 

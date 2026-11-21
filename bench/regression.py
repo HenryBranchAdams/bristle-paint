@@ -248,6 +248,35 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
                 image_sha256=direct["image_sha256"],balance_error=weight["balance_error"])
 
 
+def oil_journal(folder):
+    # A blank oil journal freezes the same support and model as the artist
+    # example. Opening it again must preserve the strokes already authored.
+    from engine import config_of, reduce_view
+    study=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    parent,branch=folder/"blank-oil.sqlite",folder/"oil-fork.sqlite"
+    empty=cli("serve",parent,"--oil",requests=[dict(op="quit")])[0]
+    assert empty["revision"]==0 and empty["supplied"]==0
+    load=dict(study["actions"][0],id="blue",if_revision=0)
+    stroke=dict(study["actions"][1],id="pull",if_revision=1)
+    cli("serve",parent,requests=[load,dict(op="quit")])
+    cli("fork",parent,1,branch)
+    last=cli("serve",parent,"--oil",requests=[stroke,dict(op="quit")])[1]
+    replay=cli("serve",branch,requests=[stroke,dict(op="observe",view_divisor=4),dict(op="quit")])
+    assert replay[1]["revision_id"]==last["revision_id"] and last["revision"]==2
+    path=folder/"oil-export.json"
+    cli("export",branch,path)
+    exported=json.loads(path.read_text())
+    assert config_of(exported)==config_of(study) and exported["actions"]==study["actions"][:2]
+    with Engine(exported) as brush:
+        for action in exported["actions"]: brush.apply(action)
+        pixels=brush.pixels()
+        assert png(pixels)==Path(last["image"]).read_bytes()
+        assert png(reduce_view(pixels,4))==Path(replay[2]["image"]).read_bytes()
+    return dict(empty_revision=empty["revision"],replayed_revision_id=last["revision_id"],
+                support=exported["canvas"]["ground_map"]["sample_id"],
+                tuft_surface=exported["canvas"]["ground_map"]["tuft_surface"])
+
+
 def contact_clock_control(folder):
     doc=json.loads((ROOT/"studies/artist-flat.json").read_text())
     assert doc["pose_sampling"]=="contact_clock"
@@ -704,6 +733,7 @@ def run(strict_reference=False,performance=False):
         assert receipt["optical_depth_journal"]["balance_error"]==receipt["pressure_journal"]["balance_error"]
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)
+        receipt["oil_journal"] = oil_journal(folder)
         receipt["contact_clock"] = contact_clock_control(folder)
         receipt["shape_lift"] = shaped_release_control(folder)
         receipt["orientation"] = orientation_control(folder)

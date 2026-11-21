@@ -70,7 +70,7 @@ def registration(starter, stroke):
 
 
 def main(video):
-    starter=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    starter=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     doc=geometry(starter,"prepared",True)
     doc["brushes"]["flat"]=WIDTH
     stroke,_=shape_lift(gesture(.75,False,SHIFT),doc,99,2)

@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The oil starter now reads the built-up firm surface for tuft drag and lift adhesion. A blank artist journal starts with `python3 paint.py serve my-oil.sqlite --oil`. On a resolved level undercoat, changing the hidden ground changed blue pickup by less than one millionth of a native unit. Coarsening paint cells from 50 to 100 µm merged a level fill and a conforming coat into the same material record. Keep the fine grid and reduce the preview separately. [Buried ground, artist sequence and replay](Firm-touchdown.md)
+
 Moving the handle half a brush width during a corner lift put visible paint on 46 of 69 photographed tip sites, up from zero with the same pressure and lean. Median tracks widened from 8 to 15 pixels against 5 in the oil. On prepared ground the light tail skipped 34% of its patch, while the loaded tail covered it and still transmitted 86% of backing contrast. [Corner lift, matched supports and two receiver prints](Corner-lift.md)
 
 The loaded flick’s gray cast changes substantially at fixed paint thickness. A film response fitted on one flick reduced red error in two neighboring flicks. Combining it with a narrower moving fan improved central color and reduced excess margin coverage, but the broken tail remained 18 pixels long against 44 filmed. In measured oils, adding the one-third tint as a calibration sample reduced color error on eight near-half mixtures across both backings from 15.5 to 3.2 ΔE₀₀. [Thin-film comparison, measured tints and a replayable two-paint study](Flick-optics.md)

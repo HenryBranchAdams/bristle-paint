@@ -1,0 +1,78 @@
+{
+  "kernel": "ca34e45412654acb",
+  "strokes_timed": 20,
+  "rows": [
+    {
+      "scale": 1,
+      "firm": false,
+      "seconds": 0.8378642909228802,
+      "material_sha256": "153b3656647119dca2d5563dea13d53fe554ee39ee3a9a433d312804b78591b5"
+    },
+    {
+      "scale": 1,
+      "firm": true,
+      "seconds": 0.8773766249651089,
+      "material_sha256": "e4252e7f0f362c9862278e243c700d863aba47c22224eb32894eb67bd3b48889"
+    },
+    {
+      "scale": 1,
+      "firm": true,
+      "seconds": 0.8735623330576345,
+      "material_sha256": "e4252e7f0f362c9862278e243c700d863aba47c22224eb32894eb67bd3b48889"
+    },
+    {
+      "scale": 1,
+      "firm": false,
+      "seconds": 0.8230459169717506,
+      "material_sha256": "153b3656647119dca2d5563dea13d53fe554ee39ee3a9a433d312804b78591b5"
+    },
+    {
+      "scale": 1,
+      "firm": false,
+      "seconds": 0.8366761250654235,
+      "material_sha256": "153b3656647119dca2d5563dea13d53fe554ee39ee3a9a433d312804b78591b5"
+    },
+    {
+      "scale": 1,
+      "firm": true,
+      "seconds": 0.8741936249425635,
+      "material_sha256": "e4252e7f0f362c9862278e243c700d863aba47c22224eb32894eb67bd3b48889"
+    },
+    {
+      "scale": 2,
+      "firm": false,
+      "seconds": 4.675530415959656,
+      "material_sha256": "719a8742352fc7fe854acdc971492f447004b7b9eaf9768a02dbfc0b84145e1b"
+    },
+    {
+      "scale": 2,
+      "firm": true,
+      "seconds": 4.547398082911968,
+      "material_sha256": "ab013cb57ff644b0fe88fcfb676cc8a0be68e1341a82b5a090e91d8fa8176f7c"
+    },
+    {
+      "scale": 2,
+      "firm": true,
+      "seconds": 4.532918042037636,
+      "material_sha256": "ab013cb57ff644b0fe88fcfb676cc8a0be68e1341a82b5a090e91d8fa8176f7c"
+    },
+    {
+      "scale": 2,
+      "firm": false,
+      "seconds": 4.362303250003606,
+      "material_sha256": "719a8742352fc7fe854acdc971492f447004b7b9eaf9768a02dbfc0b84145e1b"
+    },
+    {
+      "scale": 2,
+      "firm": false,
+      "seconds": 4.340175083023496,
+      "material_sha256": "719a8742352fc7fe854acdc971492f447004b7b9eaf9768a02dbfc0b84145e1b"
+    },
+    {
+      "scale": 2,
+      "firm": true,
+      "seconds": 4.523673874908127,
+      "material_sha256": "ab013cb57ff644b0fe88fcfb676cc8a0be68e1341a82b5a090e91d8fa8176f7c"
+    }
+  ]
+}

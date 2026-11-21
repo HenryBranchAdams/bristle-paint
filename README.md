@@ -4,13 +4,19 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 ## Start with the oil flat
 
-Use the [recommended oil study](studies/artist-flat.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm effective primed-cotton surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
+Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at the start of each stroke. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.
+
+```sh
+python3 paint.py serve my-oil.sqlite --oil
+```
+
+To see the same flat load, wipe, cross wet blue and continue from the red charge, render the [example sequence](studies/artist-flat.json).
 
 ```sh
 python3 paint.py render studies/artist-flat.json oil-flat.png
 ```
 
-![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/loaded-body/Artist-oil.png)
+![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/firm-touchdown/Artist-flat.png)
 
 Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero over the last three brush widths while moving for the example lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The journal and its forks save the effective primer relief, physical pitch, contact settings and optical response. The cotton geometry comes from a published reconstruction. Primer fill and fine tooth are assumptions for this support. The starter doubles film attenuation to give a loaded band more body. Change the load when the next stroke needs a different amount of paint. [Matched marks, prepared-surface controls and limits](outputs/paint-physics/Loaded-body.md) [Prepared support, operating checks and physical limits](outputs/paint-physics/Prepared-canvas.md)
 
@@ -32,21 +38,13 @@ After a wet pickup, use a light first landing to save color for the following st
 
 The starter saves a drying clock with the painting. Waiting reduces pickup from an undercoat. Once the simulated film is set, leveling it across neighboring cells leaves it set. The example uses a 60-second open time and a twelve-open-time cutoff. Actual working times depend on the paint and ground. [Timed crossings and two clean prints](outputs/paint-physics/Leveling-age.md)
 
-For overpainting a prepared support, an experimental `canvas.ground_map.tuft_surface` value of `"firm_at_touchdown"` lets set paint shape tuft drag and adhesion on the next stroke. [Buried-ground comparison and two clean prints](outputs/paint-physics/Support-handoff.md) · [Same brush on bare, wet and set panels](outputs/paint-physics/Coat-release.md#the-receiving-surface)
+The oil starter saves `canvas.ground_map.tuft_surface` as `"firm_at_touchdown"`. A set layer contributes to tuft drag on the next landing. Individual bristles also sample the wet and firm interfaces as they move. Keep the material pitch at 50 µm for this ground. Use `view_divisor` on observations when you need a smaller preview. [Operating and resolution checks](outputs/paint-physics/Firm-touchdown.md) [Buried-ground comparison and two clean prints](outputs/paint-physics/Support-handoff.md) · [Same brush on bare, wet and set panels](outputs/paint-physics/Coat-release.md#the-receiving-surface)
 
 Two experimental options improve numerical sampling of a moving bristle and wet pickup. The strongest visible discrepancy on the reference crossing is still the continuous red entry where the oil breaks into fine tracks. [Matched oil details, lift on two supports and replay settings](outputs/paint-physics/Swept-transfer.md)
 
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)
 
 Sliding contact can also be tested on the same gesture. The depth-resolved experiment moves the upper and lower colors at the expected speeds in a shear test. A narrow streak still blurs on reversal. A related squeeze experiment moves the expected fraction of lower pigment under a test plate and slightly worsens downstream color in scanned crossings. [Pressure and clean prints](outputs/paint-physics/Pressure-layers.md) [Whole oil marks, streak profiles and two receiver prints](outputs/paint-physics/Layered-slide.md)
-
-To start with these settings on a blank canvas, create the example journal once and fork its initial revision. The new journal accepts one JSON action per line.
-
-```sh
-printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/artist-flat.json
-python3 paint.py fork oil-example.sqlite 0 my-oil.sqlite
-python3 paint.py serve my-oil.sqlite
-```
 
 ## Comparison with physical oil
 

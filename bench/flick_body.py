@@ -165,7 +165,7 @@ def body_kernel():
 def main(video):
     _, _, _, _, physical, paper, paint, observed = filmed(video)
     peak = score(observed)["peak95"]
-    starter = json.loads((ROOT/"studies/artist-flat.json").read_text())
+    starter = json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     rows = []
     plate = Image.new("RGB", (6*208, 2*253+23), "#f6f3ec")
     pen = ImageDraw.Draw(plate)

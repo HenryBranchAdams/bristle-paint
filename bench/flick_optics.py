@@ -146,7 +146,7 @@ def run(video):
     _,_,_,before,physical,paper,paint,observed=filmed(video)
     peak=score(observed)["peak95"]
     masks=regions(observed,peak)
-    palette=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    palette=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     panels=[]
     trials=[]
     matched=[]

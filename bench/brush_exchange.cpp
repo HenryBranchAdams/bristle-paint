@@ -137,3 +137,13 @@ extern "C" int trial_level_undercoat(Engine *e, double top_um, double fill) {
     e->supplied += added;
     return 1;
 }
+
+// Read the contact solver's interpolated interfaces at specified physical
+// positions without changing the painted cell or the state of any bristle.
+extern "C" void trial_interfaces(Engine *e, const double *xy, size_t n, double *out) {
+    for (size_t i = 0; i < n; ++i) {
+        auto heights = e->interfaces_at(xy[2*i], xy[2*i+1], float(e->time));
+        out[2*i] = heights.first;
+        out[2*i+1] = heights.second;
+    }
+}

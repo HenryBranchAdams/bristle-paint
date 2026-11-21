@@ -468,17 +468,22 @@ class Session:
         return result
 
 
-def serve(path, initial):
+def serve(path, initial, oil=False):
+    if oil:
+        document = read(ROOT.parent/"studies"/"artist-flat.json")
+        document["actions"] = []
+    else:
+        document = read(initial) if initial is not None else None
     if not path.exists():
-        if not initial:
-            raise ValueError("to start a session, pass --study with the path to a stroke study JSON")
+        if document is None:
+            raise ValueError("to start a session, use --oil for a blank oil painting or --study with a study JSON")
         try:
-            new_session(path, read(initial))
+            new_session(path, document)
         except FileExistsError:
             pass
     session = Session(path)
     try:
-        if initial and config_of(read(initial)) != session.config:
+        if document is not None and config_of(document) != session.config:
             raise ValueError("requested canvas and brushes differ from the existing session")
         print(encode(dict(ok=True,session=str(path.resolve()),kernel=NATIVE_ID,**session.handle({"op":"observe"}))),flush=True)
         for line in sys.stdin:
@@ -574,7 +579,11 @@ def main():
     q.add_argument("study", type=Path)
     q.add_argument("output", type=Path)
     q.add_argument("--hz", type=float, default=120, help="sampling clock for timed handle poses")
-    s=sub.add_parser("serve",help="receive artist actions on stdin as JSON lines");s.add_argument("session",type=Path);s.add_argument("--study",type=Path)
+    s=sub.add_parser("serve",help="receive artist actions on stdin as JSON lines")
+    s.add_argument("session",type=Path)
+    start=s.add_mutually_exclusive_group()
+    start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
+    start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
     f=sub.add_parser("fork",help="branch a saved painting at a revision");f.add_argument("session",type=Path);f.add_argument("revision",type=int);f.add_argument("destination",type=Path)
     x=sub.add_parser("export",help="export a replayable document");x.add_argument("session",type=Path);x.add_argument("study",type=Path);x.add_argument("--at",type=int)
     sub.add_parser("build",help="compile the bundled C++ kernel for this computer")
@@ -644,7 +653,7 @@ def main():
             raise ValueError("use a separate destination for the transfer trace")
         print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
-        serve(a.session,a.study)
+        serve(a.session,a.study,a.oil)
     elif a.op=="fork":
         print(encode(fork(a.session,a.revision,a.destination)))
     elif a.op=="export":

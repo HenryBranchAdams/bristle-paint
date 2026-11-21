@@ -12,7 +12,7 @@ OUT = ROOT / "outputs/paint-physics/evidence/flick-body"
 
 
 def main():
-    starter = json.loads((ROOT/"studies/artist-flat.json").read_text())
+    starter = json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     rows = []
     max_initial_height_delta_um = {}
     plate = Image.new("RGB", (4*207, 2*224), "#f6f3ec")

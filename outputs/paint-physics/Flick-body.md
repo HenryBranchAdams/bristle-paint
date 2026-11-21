@@ -1,6 +1,6 @@
 # What feeds the center and the margins of a moving flat
 
-On the prepared proxy, drawing the withdrawing tips closer together removed 31% of the visible paint sites outside the photographed loaded band while keeping its center about as strong. Preventing the outer hairs from shedding their moving film also cleared the margin, but weakened the center substantially. The narrower fan still left a grayish, translucent body where the real brush left a warm, dense passage. Its time course is an imposed experiment. The recommended artist flat still uses its existing fan. [Recommended setup](../../studies/artist-flat.json)
+On the prepared proxy, drawing the withdrawing tips closer together removed 31% of the visible paint sites outside the photographed loaded band while keeping its center about as strong. Preventing the outer hairs from shedding their moving film also cleared the margin, but weakened the center substantially. The narrower fan still left a grayish, translucent body where the real brush left a warm, dense passage. Its time course is an imposed experiment. The recommended artist flat still uses its existing fan. [Recommended setup](../../studies/contact-clock-flat.json)
 
 ![Real oil flick beside the recommended simulation, withheld outer film, narrower and wider fan and a turning gesture. Light load above heavy load, with the same detail below each mark.](evidence/flick-body/Flick-body.png)
 

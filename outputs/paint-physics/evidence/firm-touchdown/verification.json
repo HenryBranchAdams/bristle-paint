@@ -1,0 +1,140 @@
+{
+  "kernel": "ca34e45412654acb",
+  "engine": "2a443b3898c66ec06e3ffa9eb14df8649973469c7c8c23ac20c09e1c30569605",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "passed": true,
+  "oil_journal": {
+    "empty_revision": 0,
+    "replayed_revision_id": "8c7aa40a6ae265e90458183f9a2cebec367ead3f488b319a272bafb3a8aaae35",
+    "support": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+    "tuft_surface": "firm_at_touchdown"
+  },
+  "ordered_wait": {
+    "cells": 1536,
+    "entries": 2402,
+    "decoded": {
+      "width": 48,
+      "height": 32,
+      "different_pixels": 0,
+      "different_channels": 0,
+      "max_channel_delta": 0,
+      "mean_absolute_channel_delta": 0.0,
+      "examples": []
+    },
+    "maximum_errors": {
+      "layer_amount": 8.881784197001252e-16,
+      "layer_donor": 5.551115123125783e-16,
+      "amount": 0.0,
+      "tracer": 0.0,
+      "mobile": 0.0,
+      "bound": 0.0,
+      "bound_tracer": 0.0,
+      "mobile_tracer": 0.0
+    }
+  },
+  "images": {
+    "loaded-pull": {
+      "current_vs_archived_on_this_host": {
+        "width": 1700,
+        "height": 550,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "archived_on_this_host_vs_stored": {
+        "width": 1700,
+        "height": 550,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_vs_current": {
+        "width": 1700,
+        "height": 550,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_png_sha256": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+      "archived_png_sha256": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+      "current_png_sha256": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+      "current_decoded_sha256": "03f1e18bef299e9188957ed15033d8cc0841d10e0025f783f195f8e2397ce6f1"
+    },
+    "dry-tail": {
+      "current_vs_archived_on_this_host": {
+        "width": 1480,
+        "height": 328,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "archived_on_this_host_vs_stored": {
+        "width": 1480,
+        "height": 328,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_vs_current": {
+        "width": 1480,
+        "height": 328,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_png_sha256": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+      "archived_png_sha256": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+      "current_png_sha256": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+      "current_decoded_sha256": "f50e3c4b573694114960960ed9b0d04b47f05fbf66ed3725d0035f5bed72a2eb"
+    },
+    "wet-crossing": {
+      "current_vs_archived_on_this_host": {
+        "width": 1028,
+        "height": 422,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "archived_on_this_host_vs_stored": {
+        "width": 1028,
+        "height": 422,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_vs_current": {
+        "width": 1028,
+        "height": 422,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_png_sha256": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676",
+      "archived_png_sha256": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676",
+      "current_png_sha256": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676",
+      "current_decoded_sha256": "1ecb2fa1ef018b511dfd7a39322c93ecaa9dfe730eba2deb4edde9156dbc310d"
+    }
+  },
+  "config_sha256": "9e566477e7ae3abff86d1432f90ce53854f82d8a97f5bad07b10f537e84bb6a3",
+  "archived_study_sha256": "36a5c6136a152a7622edaedbe010dc9bcbd6374713a76bc4d892bafced991895",
+  "artist_png_sha256": "7aceb0809a46f32f897b5b12071e1e9fdd92fe3f572ad4a7d3cbabd9101dd5f2"
+}

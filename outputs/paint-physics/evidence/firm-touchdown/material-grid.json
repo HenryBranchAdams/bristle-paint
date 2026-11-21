@@ -1,0 +1,206 @@
+{
+  "kernel": "ca34e45412654acb",
+  "rows": [
+    {
+      "pitch_um": 200.0,
+      "ground": "smooth",
+      "fill": 1,
+      "coarse_bound_sha256": "9e63c4c11dd8bfb457769813a8771ac887c6f811769b2450b3f51cd3de280c66",
+      "firm_min_um": 40.0,
+      "firm_max_um": 40.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 14.911682203877717,
+      "prints": [
+        0.97427747333265,
+        0.08156954418340612
+      ],
+      "max_ledger_error": 2e-06
+    },
+    {
+      "pitch_um": 200.0,
+      "ground": "ribbed",
+      "fill": 0,
+      "coarse_bound_sha256": "9e63c4c11dd8bfb457769813a8771ac887c6f811769b2450b3f51cd3de280c66",
+      "firm_min_um": 16.0,
+      "firm_max_um": 64.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 10.205696069904974,
+      "prints": [
+        0.4056928825141991,
+        0.02547256081408944
+      ],
+      "max_ledger_error": 1.0641565655333807e-06
+    },
+    {
+      "pitch_um": 200.0,
+      "ground": "ribbed",
+      "fill": 1,
+      "coarse_bound_sha256": "9e63c4c11dd8bfb457769813a8771ac887c6f811769b2450b3f51cd3de280c66",
+      "firm_min_um": 16.0,
+      "firm_max_um": 64.0,
+      "max_firm_error_um": 24.0,
+      "tag_on_lift": 10.205696069904974,
+      "prints": [
+        0.4056928825141991,
+        0.02547256081408944
+      ],
+      "max_ledger_error": 1.0641565655333807e-06
+    },
+    {
+      "pitch_um": 100.0,
+      "ground": "smooth",
+      "fill": 1,
+      "coarse_bound_sha256": "7b9351e66f6ad4b8a58195709e5b0c6e73fd53ae09f4f909b1f5c5ee0fd7b4a3",
+      "firm_min_um": 40.0,
+      "firm_max_um": 40.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 14.839803650975227,
+      "prints": [
+        0.9706564723970847,
+        0.08160670146346449
+      ],
+      "max_ledger_error": 2e-06
+    },
+    {
+      "pitch_um": 100.0,
+      "ground": "ribbed",
+      "fill": 0,
+      "coarse_bound_sha256": "7b9351e66f6ad4b8a58195709e5b0c6e73fd53ae09f4f909b1f5c5ee0fd7b4a3",
+      "firm_min_um": 16.0,
+      "firm_max_um": 64.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 10.195072736776638,
+      "prints": [
+        0.40700165283018064,
+        0.02553447910244222
+      ],
+      "max_ledger_error": 1.0797040488341736e-06
+    },
+    {
+      "pitch_um": 100.0,
+      "ground": "ribbed",
+      "fill": 1,
+      "coarse_bound_sha256": "7b9351e66f6ad4b8a58195709e5b0c6e73fd53ae09f4f909b1f5c5ee0fd7b4a3",
+      "firm_min_um": 16.0,
+      "firm_max_um": 64.0,
+      "max_firm_error_um": 24.0,
+      "tag_on_lift": 10.195072736776638,
+      "prints": [
+        0.40700165283018064,
+        0.02553447910244222
+      ],
+      "max_ledger_error": 1.0797040488341736e-06
+    },
+    {
+      "pitch_um": 50.0,
+      "ground": "smooth",
+      "fill": 1,
+      "coarse_bound_sha256": "b1767844de19f39c251a3432d6a3acd52780af9281ffe7300716459ea11418d1",
+      "firm_min_um": 40.0,
+      "firm_max_um": 40.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 14.806868412066251,
+      "prints": [
+        0.9707432159431036,
+        0.08136908201474868
+      ],
+      "max_ledger_error": 1.118750617479236e-06
+    },
+    {
+      "pitch_um": 50.0,
+      "ground": "ribbed",
+      "fill": 0,
+      "coarse_bound_sha256": "b1767844de19f39c251a3432d6a3acd52780af9281ffe7300716459ea11418d1",
+      "firm_min_um": 16.0,
+      "firm_max_um": 64.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 10.164796128540615,
+      "prints": [
+        0.4046510766494885,
+        0.02525796525536539
+      ],
+      "max_ledger_error": 2.2096722371856004e-06
+    },
+    {
+      "pitch_um": 50.0,
+      "ground": "ribbed",
+      "fill": 1,
+      "coarse_bound_sha256": "6770ede06fa57ce90d4d6ae722d6f770e119a348144fb890225b998f979fd32b",
+      "firm_min_um": 40.00000023841858,
+      "firm_max_um": 40.000000953674316,
+      "max_firm_error_um": 9.5367431640625e-07,
+      "tag_on_lift": 14.806868094950914,
+      "prints": [
+        0.9707425670846219,
+        0.0813690821306039
+      ],
+      "max_ledger_error": 1.4546004543092295e-06
+    }
+  ],
+  "resolved_buried_control": [
+    {
+      "tuft": "bare",
+      "pitch_um": 50.0,
+      "ground": "smooth",
+      "fill": 1,
+      "coarse_bound_sha256": "b1767844de19f39c251a3432d6a3acd52780af9281ffe7300716459ea11418d1",
+      "firm_min_um": 40.0,
+      "firm_max_um": 40.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 14.806868412066251,
+      "prints": [
+        0.9707432159431036,
+        0.08136908201474868
+      ],
+      "max_ledger_error": 1.118750617479236e-06
+    },
+    {
+      "tuft": "bare",
+      "pitch_um": 50.0,
+      "ground": "rolling",
+      "fill": 1,
+      "coarse_bound_sha256": "92da82f2e8e1108073c264b4654a314025ab8f826fe24fa58a4cc9b98366e407",
+      "firm_min_um": 39.99999761581421,
+      "firm_max_um": 40.00000214576721,
+      "max_firm_error_um": 2.384185791015625e-06,
+      "tag_on_lift": 14.808744834270328,
+      "prints": [
+        0.9710751901805297,
+        0.08142448516968037
+      ],
+      "max_ledger_error": 1e-06
+    },
+    {
+      "tuft": "firm",
+      "pitch_um": 50.0,
+      "ground": "smooth",
+      "fill": 1,
+      "coarse_bound_sha256": "b1767844de19f39c251a3432d6a3acd52780af9281ffe7300716459ea11418d1",
+      "firm_min_um": 40.0,
+      "firm_max_um": 40.0,
+      "max_firm_error_um": 0.0,
+      "tag_on_lift": 14.806868412066251,
+      "prints": [
+        0.9707432159431036,
+        0.08136908201474868
+      ],
+      "max_ledger_error": 1.118750617479236e-06
+    },
+    {
+      "tuft": "firm",
+      "pitch_um": 50.0,
+      "ground": "rolling",
+      "fill": 1,
+      "coarse_bound_sha256": "92da82f2e8e1108073c264b4654a314025ab8f826fe24fa58a4cc9b98366e407",
+      "firm_min_um": 39.99999761581421,
+      "firm_max_um": 40.00000214576721,
+      "max_firm_error_um": 2.384185791015625e-06,
+      "tag_on_lift": 14.806867853738368,
+      "prints": [
+        0.9707425669129218,
+        0.08136908196272297
+      ],
+      "max_ledger_error": 1.336706812793409e-06
+    }
+  ]
+}

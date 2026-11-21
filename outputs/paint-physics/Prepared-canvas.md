@@ -4,7 +4,7 @@ The prepared-ground study uses a rigid, warm, prepared-cotton proxy. Here the lo
 
 ![Matched flat strokes on smooth, raw cotton and prepared surfaces, with native marks and enlarged body details](evidence/prepared-ground/Surface-comparison.png)
 
-The [recommended artist flat](../../studies/artist-flat.json) saves this embedded support and uses the contact clock. The [preceding artist study](../../studies/artist-oil.json) retains the earlier sampling for replay. On the new smooth and prepared controls, reaching opacity still leaves measurable relief. Film response, mass on the brush and actual gaps are reported separately. [Eight matched coupons with whole marks and bristle details](Loaded-body.md#does-the-ground-show-through-because-paint-is-missing)
+The [recommended artist flat](../../studies/artist-flat.json) saves this ground and reads its firm relief under the tuft at touchdown. Start a blank journal with `python3 paint.py serve my-oil.sqlite --oil`. For smaller views, reduce the rendered preview while keeping the 50 µm material grid. On a numerical coupon this preserved the difference between a level fill and a conforming coat that disappeared at coarser paint pitches. The earlier contact-clock study remains replayable. [Resolved relief and current operating checks](Firm-touchdown.md) · [Preceding setup](../../studies/contact-clock-flat.json)
 
 ## Provenance and scale
 

@@ -1,6 +1,6 @@
 # A loaded press, a slow drift and a moving flick
 
-The recommended flat now treats a drifting hold continuously as the handle approaches a standstill. An earlier replay lost 30% of its held deposit when the handle moved 0.00001 pixel. With the contact clock, the two deposits agree to 0.00001 native volume units. The improvement is in numerical behavior and agent control. Matching the body and broken tracks of a real oil flick remains open. [Recommended artist study](../../studies/artist-flat.json) · [Hold measurements on both supports](evidence/press-impression/hold-clock.json)
+The recommended flat now treats a drifting hold continuously as the handle approaches a standstill. An earlier replay lost 30% of its held deposit when the handle moved 0.00001 pixel. With the contact clock, the two deposits agree to 0.00001 native volume units. The improvement is in numerical behavior and agent control. Matching the body and broken tracks of a real oil flick remains open. [Recommended artist study](../../studies/contact-clock-flat.json) · [Hold measurements on both supports](evidence/press-impression/hold-clock.json)
 
 ## What the brush leaves while pressed
 
@@ -56,7 +56,7 @@ The three loaded prepared presses left 5.44, 4.56 and 6.46 units respectively at
 From the repository root, the production command uses the self-contained artist setup. The remaining commands run the research comparisons in the benchmark Python environment.
 
 ```sh
-python3 paint.py render studies/artist-flat.json oil-flat.png
+python3 paint.py render studies/contact-clock-flat.json oil-flat.png
 python3 paint.py regress --strict-reference
 python bench/press_impression.py
 python bench/advancing_contact.py

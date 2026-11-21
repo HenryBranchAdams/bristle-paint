@@ -59,7 +59,7 @@ def main(video):
     starter=json.loads((ROOT/"studies/artist-oil.json").read_text())
     # The legacy sampling arm is always explicit in this comparison.
     starter.pop("pose_sampling",None)
-    recommended=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    recommended=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     assert recommended==dict(starter,pose_sampling="contact_clock")
     clocks=integrator_checks(starter)
     oil=[]

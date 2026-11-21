@@ -21,7 +21,7 @@ def main(video):
     _,_,_,_,real,paper,paint,observed=filmed(video)
     peak=score(observed)["peak95"]
     body,_,margin=regions(observed,peak)
-    starter=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    starter=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     palette=OUT/"flick-pink.json"
     plate=Image.new("RGB",(5*206,2*256),"#f6f3ec")
     pen=ImageDraw.Draw(plate)

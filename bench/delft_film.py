@@ -151,7 +151,7 @@ def main(export):
     swatches(neighbors)
     paints[PINK]=invert(data[RED,.33],1)[0]
     palette=recipe(paints,.2)
-    doc=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    doc=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     for a in doc["actions"]:
         if a["op"]=="load":
             a["color"]=palette["paints"][BLUE if a["tracer"] else PINK]["load_color"]

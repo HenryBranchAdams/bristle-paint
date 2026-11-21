@@ -92,7 +92,7 @@ def main(sheet,video):
             physical.append(dict(row=j,col=i,crop=box,**{str(t):profile(sample,t) for t in (.15,.25)}))
     _,_,_,_,real,paper,paint,_=filmed(video)
     physical_flick={str(t):profile(real,t) for t in (.15,.25)}
-    starter=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    starter=json.loads((ROOT/"studies/contact-clock-flat.json").read_text())
     doc=geometry(starter,"prepared",True)
     doc["brushes"]["flat"]=50
     doc["canvas"]["paper"]=color_text(paper)

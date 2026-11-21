@@ -1,0 +1,279 @@
+{
+  "kernel": "ca34e45412654acb",
+  "minimum_body_depth_um": 2,
+  "bare_threshold_um": 1e-06,
+  "rows": [
+    {
+      "case": "light",
+      "pitch_um": 100,
+      "groups": {
+        "thin": {
+          "tiles": 2282,
+          "true_bare_fraction": 0.04656003505696757,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.2098076390836684,
+              "bare_fraction": 0.00043821209465381246
+            },
+            "valleys first": {
+              "height_rms_um": 0.7689149806686871,
+              "bare_fraction": 0.6455959684487291
+            }
+          }
+        },
+        "body": {
+          "tiles": 3317,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 2.0261373825869105,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 4.323489588977242,
+              "bare_fraction": 0.07393729273439856
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "light",
+      "pitch_um": 200,
+      "groups": {
+        "thin": {
+          "tiles": 613,
+          "true_bare_fraction": 0.13672512234910278,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.2621523311301805,
+              "bare_fraction": 0.0032626427406199023
+            },
+            "valleys first": {
+              "height_rms_um": 1.007142439158102,
+              "bare_fraction": 0.8353384991843393
+            }
+          }
+        },
+        "body": {
+          "tiles": 844,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 2.681996458992345,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 6.355232236518936,
+              "bare_fraction": 0.17061611374407584
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "loaded",
+      "pitch_um": 100,
+      "groups": {
+        "thin": {
+          "tiles": 2254,
+          "true_bare_fraction": 0.05445874001774623,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.19320361483526569,
+              "bare_fraction": 0.0008873114463176575
+            },
+            "valleys first": {
+              "height_rms_um": 0.7352103912321593,
+              "bare_fraction": 0.6451863354037267
+            }
+          }
+        },
+        "body": {
+          "tiles": 3837,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 2.5860909600745114,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 4.724094887879739,
+              "bare_fraction": 0.04795413083137868
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "loaded",
+      "pitch_um": 200,
+      "groups": {
+        "thin": {
+          "tiles": 607,
+          "true_bare_fraction": 0.13334019769357497,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.30155571612353055,
+              "bare_fraction": 0.0032948929159802307
+            },
+            "valleys first": {
+              "height_rms_um": 1.0221162611960357,
+              "bare_fraction": 0.8268121911037891
+            }
+          }
+        },
+        "body": {
+          "tiles": 966,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 4.128256326855943,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 7.655930086075342,
+              "bare_fraction": 0.10319616977225674
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "fresh overpainting",
+      "pitch_um": 100,
+      "groups": {
+        "thin": {
+          "tiles": 3072,
+          "true_bare_fraction": 0.056233723958333336,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.17918890149775013,
+              "bare_fraction": 0.0016276041666666667
+            },
+            "valleys first": {
+              "height_rms_um": 0.7593612408413046,
+              "bare_fraction": 0.644775390625
+            }
+          }
+        },
+        "body": {
+          "tiles": 6420,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 2.9869953728332885,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 4.612047228243757,
+              "bare_fraction": 0.037383177570093455
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "fresh overpainting",
+      "pitch_um": 200,
+      "groups": {
+        "thin": {
+          "tiles": 823,
+          "true_bare_fraction": 0.13631530984204132,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.3028319716540564,
+              "bare_fraction": 0.004860267314702308
+            },
+            "valleys first": {
+              "height_rms_um": 1.0674205885464416,
+              "bare_fraction": 0.8330801944106926
+            }
+          }
+        },
+        "body": {
+          "tiles": 1619,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 4.684304557815266,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 7.783355232566587,
+              "bare_fraction": 0.08604848672019766
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "set overpainting",
+      "pitch_um": 100,
+      "groups": {
+        "thin": {
+          "tiles": 2983,
+          "true_bare_fraction": 0.05807911498491451,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.1953527736159523,
+              "bare_fraction": 0.0013409319477036541
+            },
+            "valleys first": {
+              "height_rms_um": 0.7467445834414623,
+              "bare_fraction": 0.6476701307408649
+            }
+          }
+        },
+        "body": {
+          "tiles": 6209,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 3.3725892196876064,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 4.060275325590155,
+              "bare_fraction": 0.038532775004026416
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "set overpainting",
+      "pitch_um": 200,
+      "groups": {
+        "thin": {
+          "tiles": 804,
+          "true_bare_fraction": 0.1359608208955224,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 0.33140252145348803,
+              "bare_fraction": 0.004975124378109453
+            },
+            "valleys first": {
+              "height_rms_um": 1.0599493893870158,
+              "bare_fraction": 0.8250155472636815
+            }
+          }
+        },
+        "body": {
+          "tiles": 1560,
+          "true_bare_fraction": 0.0,
+          "rows": {
+            "conforming": {
+              "height_rms_um": 5.01697828239685,
+              "bare_fraction": 0.0
+            },
+            "valleys first": {
+              "height_rms_um": 7.0863822284593745,
+              "bare_fraction": 0.08381410256410256
+            }
+          }
+        }
+      }
+    }
+  ]
+}
