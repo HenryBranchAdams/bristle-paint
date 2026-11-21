@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+Pressure moved 17% of a very light wiped stroke’s central paint volume onto sites the bristles skipped. Finer movement steps raised that share while leaving nearly the same paint for the next two prints. A separate ochre opacity card exposed a 43-code red error on a dark backing. [Wiped stroke, two prints and measured optical controls](Scumble-reference.md)
+
 Slowing tip-to-belly flow strengthened the first light pull. Quick outward flow sustained the heavily loaded fourth pull. At equal remaining volume, a wiped flat deposited about half as much as a fresh light load. A fixed-film test located the lavender cast of buff over set brown in the optics. [Handling, native details and physical scattering evidence](Feed-retention.md)
 
 A lightly loaded flat moved 239.72 native units from tips into the belly on the first pull. Concentrating the next deposit among fewer hairs opened gaps but left little strong color. Selectively closing pre-existing traces in a returning wet pass barely changed its two clean prints. The recommended setup completed a 13-stroke journal with a reproducible fork. [Per-hair supply, return through trace films and journal costs](Second-pull.md) · [Current decision and next comparison](Roadmap.md#current-status)
