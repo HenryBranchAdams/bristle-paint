@@ -1,0 +1,94 @@
+{
+  "prediction_sha256": "64a5d2309faa96132e73386f55d15b8ad561af37c14996351f3d77b60770cdd1",
+  "design_sha256": "6b65640e408f855c0fd5aed2c97ed73c137fc6f0aa512f54ca4cdc3f823a35b3",
+  "material": {
+    "brush_id": "synthetic-flat",
+    "paint_lot": "numerical-paint-1",
+    "support_id": "analytic-ground",
+    "formulation": "manufactured-density-control",
+    "donor_paint_lot": "numerical-blue-1",
+    "donor_formulation": "manufactured-donor"
+  },
+  "calibrated_um_per_depth": 40.0,
+  "meaning": "Two optical renderings of the original deposited material. Quantiles are 10%, median and 90% over occupied native cells.",
+  "readings": [
+    {
+      "stage": "straight",
+      "sample_id": "synthetic-straight",
+      "original_revision_id": "8b2226785044476257db7c7e246278f116789f4298d5031a67b36ec0d149dcb0",
+      "native_state_sha256": "27b7bdfe091389291cbc0a86ad11d96b558ef7a6411bedee7631965e6f59ba32",
+      "crop_xywh": [
+        0,
+        0,
+        75,
+        75
+      ],
+      "read_revision": 2,
+      "occupied_area_mm2": 99.60000000000002,
+      "mean_depth_on_painted_area_um": 8.28936821967456,
+      "painted_area_ratio_quantiles": [
+        0.07278967648744583,
+        0.20569223165512085,
+        0.5035117864608765
+      ],
+      "painted_area_backing_difference_quantiles": [
+        0.08411753922700882,
+        0.2972487062215805,
+        0.9609960913658142
+      ],
+      "donor_mg": 0.305479797631447
+    },
+    {
+      "stage": "first",
+      "sample_id": "synthetic-first",
+      "original_revision_id": "7d061addb1dd228d4680f5b92c28ba43d02bb725b03b4864ac4da2e674b24836",
+      "native_state_sha256": "c707caa3821b7845105ebfbb357f6ccc19c8a5d68d5c3166478029932dc5c1b2",
+      "crop_xywh": [
+        75,
+        0,
+        75,
+        75
+      ],
+      "read_revision": 8,
+      "occupied_area_mm2": 163.24000000000004,
+      "mean_depth_on_painted_area_um": 8.981626464380133,
+      "painted_area_ratio_quantiles": [
+        0.07890133559703827,
+        0.25091516971588135,
+        0.4954676330089569
+      ],
+      "painted_area_backing_difference_quantiles": [
+        0.07488387823104858,
+        0.2174580991268158,
+        0.8716834783554077
+      ],
+      "donor_mg": 1.1348082494025804
+    },
+    {
+      "stage": "second",
+      "sample_id": "synthetic-second",
+      "original_revision_id": "7dff33d455b0d4a958e05212ac14ae2f23f38765950a1e5516886a5e2b4e4df8",
+      "native_state_sha256": "c3e597ac3f8b8b214afd146e67a894719ecb4b5fc5fa24164b497c5de94bea20",
+      "crop_xywh": [
+        150,
+        0,
+        75,
+        75
+      ],
+      "read_revision": 7,
+      "occupied_area_mm2": 170.24000000000004,
+      "mean_depth_on_painted_area_um": 4.24438452645332,
+      "painted_area_ratio_quantiles": [
+        0.07363587617874146,
+        0.1492774710059166,
+        0.20245134085416794
+      ],
+      "painted_area_backing_difference_quantiles": [
+        0.28499750792980194,
+        0.4079335778951645,
+        0.9478486776351929
+      ],
+      "donor_mg": 0.492097180869915
+    }
+  ]
+}

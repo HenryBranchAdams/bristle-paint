@@ -17,6 +17,8 @@ from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
 from pose_clock import prepare_study
 import finite_film
+import backings
+from film_view import FilmView
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
@@ -30,28 +32,30 @@ def read(path):
         return json.load(stream)
 
 
-def render(document, destination, frames=None, through=None, motion=None, fps=24):
+def render(document, destination, frames=None, through=None, motion=None, fps=24, film_palette=None):
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
     stop = len(actions) if through is None else number(through, "revision", 0, len(actions), True)
     with Engine(document) as engine:
+        view = FilmView(engine, film_palette, actions[:stop]) if film_palette is not None else None
+        pixels = view.pixels if view is not None else engine.pixels
         timeline = []
         clock_ms = 0.0
         if motion:
             number(fps, "capture fps", 1, 240)
             motion.mkdir(parents=True, exist_ok=True)
-            atomic_write(motion/"00000.png",png(engine.pixels()))
+            atomic_write(motion/"00000.png",png(pixels()))
             timeline.append({"file":"00000.png","revision":0,"time_ms":0.0})
         if frames:
             frames.mkdir(parents=True, exist_ok=True)
-            atomic_write(frames/"00000.png", png(engine.pixels()))
+            atomic_write(frames/"00000.png", png(pixels()))
         strokes = 0
         for i, action in enumerate(actions[:stop], 1):
             if motion and (action.get("op")=="stroke" or action.get("op")=="wait" and "leveling" in engine.config):
                 def capture(ms):
                     name=f"{len(timeline):05d}.png"
-                    atomic_write(motion/name,png(engine.pixels()))
+                    atomic_write(motion/name,png(pixels()))
                     timeline.append({"file":name,"revision":i,"time_ms":round(clock_ms+ms,3)})
                 engine.apply(action,observer=capture,interval_ms=1000.0/fps)
             else:
@@ -60,15 +64,18 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
                 strokes += 1
                 clock_ms += action["points"][-1][0]
                 if frames:
-                    atomic_write(frames/f"{i:05d}.png", png(engine.pixels()))
+                    atomic_write(frames/f"{i:05d}.png", png(pixels()))
             elif action["op"]=="wait":
                 clock_ms += action["seconds"]*1000
-        data = png(engine.pixels())
+        data = png(pixels())
         atomic_write(destination, data)
         if motion:
             atomic_write(motion/"timeline.json",(json.dumps(timeline,indent=2)+"\n").encode())
-        return dict(image=str(Path(destination).resolve()), revision=stop, strokes=strokes,
-                    image_sha256=hashlib.sha256(data).hexdigest(), **engine.stats())
+        result = dict(image=str(Path(destination).resolve()), revision=stop, strokes=strokes,
+                      image_sha256=hashlib.sha256(data).hexdigest(), **engine.stats())
+        if view is not None:
+            result["film_palette_sha256"] = view.palette_sha256
+        return result
 
 
 @contextmanager
@@ -130,6 +137,14 @@ def trace_study(document, path, at=None, crop=None, sample_ms=20, history_engine
             digest = revision_id(digest, encode(action))
         stroke = actions[stop-1]
         return write_trace(path, engine, stroke, stop, revision_id(digest, encode(stroke)), crop, sample_ms)
+
+
+def backing_study(document, path, at=None, crop=None, dark=0.053, light=0.75, history_engine=ENGINE_ID):
+    pair = backings.observe(document, at, crop, dark, light)
+    digest = revision_id(history_engine, encode(pair["config"]))
+    for action in document.get("actions", [])[:pair["revision"]]:
+        digest = revision_id(digest, encode(action))
+    return backings.write(path, pair, digest, dark, light)
 
 
 def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=None, layers=False, history_engine=ENGINE_ID):
@@ -276,8 +291,9 @@ class Session:
             prepared, receipt = prepare_study(dict(self.engine.config, actions=[stroke]), message.get("hz", 120))
             return dict(stroke=prepared["actions"][0], hz=receipt["hz"],
                         geometry={k:v for k,v in receipt["strokes"][0].items() if k != "revision"})
-        if op == "trace":
-            fields(message, ("op", "at", "crop", "sample_ms"), op)
+        if op in ("trace", "backings"):
+            allowed = ("op", "at", "crop", "sample_ms") if op == "trace" else ("op", "at", "crop", "dark", "light")
+            fields(message, allowed, op)
             self.db.execute("BEGIN")
             try:
                 self.sync()
@@ -286,10 +302,18 @@ class Session:
             except BaseException:
                 self.db.rollback()
                 raise
-            stop = select_stroke(doc["actions"], message.get("at"))
             rect = self.engine.rectangle(message.get("crop"))
-            sample_ms = float(number(message.get("sample_ms", 20), "bristle sample interval in ms", .1, 3600000))
             suffix = "-".join(map(str, rect))
+            if op == "backings":
+                stop = number(message.get("at", len(doc["actions"])), "revision", 0, len(doc["actions"]), True)
+                dark, light = (message.get("dark", 0.053), message.get("light", 0.75))
+                # Include the requested reflectances as well as the rounded display codes in the record.
+                backings.neutral(dark)
+                backings.neutral(light)
+                dest = self.previews / f"{stop:06d}-{suffix}-{float(dark):.17g}-{float(light):.17g}.backings.zip"
+                return backing_study(doc, dest, stop, rect, dark, light, self.history_engine)
+            stop = select_stroke(doc["actions"], message.get("at"))
+            sample_ms = float(number(message.get("sample_ms", 20), "bristle sample interval in ms", .1, 3600000))
             dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh"):
@@ -414,6 +438,7 @@ def main():
     r=sub.add_parser("render",help="paint a study from its first stroke");r.add_argument("study",type=Path);r.add_argument("png",type=Path)
     r.add_argument("--frames",type=Path,help="save the initial canvas and each completed stroke");r.add_argument("--at",type=int)
     r.add_argument("--motion",type=Path,help="record the actual mark within each stroke");r.add_argument("--fps",type=int,default=24)
+    r.add_argument("--film-palette", type=Path, help="render each deposited layer using a fitted two-paint linear RGB calibration")
     m = sub.add_parser("measure", help="export paint amount, mobility, occupancy, support and appearance")
     m.add_argument("study", type=Path)
     m.add_argument("bundle", type=Path)
@@ -423,6 +448,13 @@ def main():
     m.add_argument("--layers", action="store_true", help="preserve each cell's ordered tagged and untagged paint deposits")
     m.add_argument("--opaque-pair", nargs=2, metavar=("TAGGED","UNTAGGED"),
                    help="add an opaque mixture map using two Winton oils (BU, CR, CY, CB, TW)")
+    cards = sub.add_parser("backings", help="measure the same paint on two neutral backings")
+    cards.add_argument("study", type=Path)
+    cards.add_argument("bundle", type=Path)
+    cards.add_argument("--at", type=int, help="stop after this revision")
+    cards.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
+    cards.add_argument("--dark", type=float, default=0.053, help="dark backing diffuse reflectance, 0–1")
+    cards.add_argument("--light", type=float, default=0.75, help="light backing diffuse reflectance, 0–1")
     proof = sub.add_parser("film", help="project ordered deposited paint under D65 light")
     proof.add_argument("bundle",type=Path)
     proof.add_argument("palette",type=Path)
@@ -455,15 +487,19 @@ def main():
     elif a.op=="weigh":
         print(encode(weigh_study(read(a.study),a.at)))
     elif a.op=="render":
-        if a.study.resolve()==a.png.resolve():
+        if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")
-        print(encode(render(read(a.study),a.png,a.frames,a.at,a.motion,a.fps)))
+        print(encode(render(read(a.study),a.png,a.frames,a.at,a.motion,a.fps,a.film_palette)))
     elif a.op == "measure":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the measurement")
         print(encode(measure(read(a.study), a.bundle, a.at, a.crop, a.trace_ms, a.opaque_pair,a.layers)))
     elif a.op == "film":
         print(encode(finite_film.project(a.bundle,a.palette,a.png,a.pair,a.passes_per_depth,a.order,a.ground)))
+    elif a.op == "backings":
+        if a.study.resolve() == a.bundle.resolve():
+            raise ValueError("use a separate destination for the optical measurement")
+        print(encode(backing_study(read(a.study), a.bundle, a.at, a.crop, a.dark, a.light)))
     elif a.op == "trace":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the transfer trace")

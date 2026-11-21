@@ -2,6 +2,8 @@
 
 The revised brush keeps Henry’s preferred pigment rendering and changes the paint a loaded hair collects and prints. The full stroke and both close-ups show the same registered part of the scan and the two replays. The real stroke enters at the upper right and exits at the lower left. [Matched comparison](Wet-blue-crossing.png) · [Replayable stroke](evidence/wet-crossing-14.json)
 
+The new backing test follows the same paint deposit on dark and light ground. Across thirteen scanned oil crossings, 11.6% of the lift samples are pale. The current renderer gives 45.3%, and an independently fitted optical trial gives 47.1%. The long-pull close-up shows where the brush runs thin before it leaves the surface. [Matched lifts and full experiment](Optical-lift.md) · [Comparison sheet](Lift-and-backing.png)
+
 ## What changed in the mark
 
 At the 2× simulation grid, the first brush-width after the stripe now carries 0.389 visible blue, against 0.249 previously and 0.400 in the oil scans. A score of zero corresponds to unblended red or ground and one to the blue donor. Between one and two brush-widths the signal increases from 0.155 to 0.226, with 0.333 measured. Each of the thirteen strokes contributes equally. The old and new replays use identical starting RGB, load, pressure history, path, seed, ground and camera sampling. The archival scans supply the path and endpoint geometry. The photographs do not supply real forces, brush charges, wet densities or film thicknesses. [All 2× comparisons](evidence/score-2x.json) · [Source images and method from Lu et al.](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/index.php)

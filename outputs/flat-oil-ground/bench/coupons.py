@@ -86,14 +86,17 @@ def compare_pull(out, scale, name, z, reference, indent=500., pressure=.16):
         return result
 
 
-def contact_actions(out, z, scale):
+def contact_studies(z, scale):
     gestures={
         "pressure_and_lift": [[0,6,35,0,90],[220,28,35,.78,90],[420,47,35,.45,75],[630,68,35,0,55]],
         "turn_and_reversal": [[0,9,39,.35,90],[180,27,39,.35,90],[330,41,39,.35,12],
                               [530,49,26,.35,0],[760,26,31,.35,83],[910,19,35,0,90]]}
+    return {name:document(z, "plain", scale, [load(.55),stroke(points)]) for name, points in gestures.items()}
+
+
+def contact_actions(out, z, scale):
     result={}
-    for name, points in gestures.items():
-        doc=document(z, "plain", scale, [load(.55),stroke(points)])
+    for name, doc in contact_studies(z, scale).items():
         with Engine(doc) as engine:
             engine.apply(doc["actions"][0])
             trace=[]
@@ -105,7 +108,7 @@ def contact_actions(out, z, scale):
     return result
 
 
-def two_landings(z, scale, case):
+def landing_study(z, scale, case):
     wipe=dict(op="wipe",brush="flat")
     actions=[load(0 if case=="absent" else .8),stroke([[0,35,11,.64,90],[530,35,64,.64,90]])]
     if case=="set":
@@ -116,7 +119,11 @@ def two_landings(z, scale, case):
     if case=="wipe":
         actions.append(wipe)
     actions.extend([pull(84,137,pressure=.36),pull(159,212,pressure=.36)])
-    doc=document(atlas(z,3),"three adjoining cotton coupons",scale,actions,width=225)
+    return document(atlas(z,3),"three adjoining cotton coupons",scale,actions,width=225)
+
+
+def two_landings(z, scale, case):
+    doc=landing_study(z, scale, case)
     records=[]
     with Engine(doc) as e:
         for act in doc["actions"]:
@@ -162,10 +169,14 @@ def rest(z, scale):
     return history
 
 
-def run_dry(z, scale):
+def depletion_study(z, scale):
     tiled=atlas(z,10)
-    doc=document(tiled,"ten reflected copies of the measured square",scale,
-                 [load(.25),pull(3,747,pressure=.32)],width=750)
+    return document(tiled,"ten reflected copies of the measured square",scale,
+                    [load(.25),pull(3,747,pressure=.32)],width=750)
+
+
+def run_dry(z, scale):
+    doc=depletion_study(z, scale)
     with Engine(doc) as e:
         for a in doc["actions"]:
             e.apply(a)

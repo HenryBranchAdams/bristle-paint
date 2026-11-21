@@ -13,6 +13,7 @@ PAINT=outputs/flat-oil-contact-film/agent/paint.py
 STUDY=outputs/flat-oil-contact-film/evidence/wet-crossing-14.json
 python3 "$PAINT" render "$STUDY" crossing.png
 python3 "$PAINT" measure "$STUDY" crossing-fields.zip --layers
+python3 "$PAINT" backings "$STUDY" crossing-backings.zip --at 4
 ```
 
 ## Edit a stroke
@@ -43,6 +44,7 @@ python3 "$PAINT" weigh outputs/flat-oil-charge/evidence/flat-E-eight-traversals.
 
 ## Physics and evidence
 
+- [Matched oil lifts, two-backing measurements and an experimental finite-film rendering](outputs/flat-oil-contact-film/Optical-lift.md)
 - [Current wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)
 - [Weighed loads, transfer and brush discharge experiments](outputs/flat-oil-charge/README.md)
 - [Research roadmap](outputs/paint-physics/Roadmap.md) and [engineering progress](outputs/paint-physics/Progress.md)

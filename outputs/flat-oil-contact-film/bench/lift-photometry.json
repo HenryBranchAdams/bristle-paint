@@ -1,0 +1,10 @@
+{
+  "paint_measurements": "H. D. Bruce, NBS Technologic Paper 306 (1926), Table 2, printed page 182. Dry paint on a spun contrast plate. Treat the five formulations separately.",
+  "physical_split": "Within each formulation, group equal measured thicknesses. Fit the odd zero-based positions in the sorted unique depths, excluding the two extremes. All other depths, including both extremes, are reserved. Average repeated readings at the same depth for fitting. Score every held reading.",
+  "backing_reflectance": [0.053, 0.75],
+  "optical_controls": "Two-flux diffuse slab, the existing neutral native color law, and Bruce's published single-parameter formula. Fit each only to the training readings. The measured contrast ratio supplies one photometric channel.",
+  "gesture_fit": "Fit a single optical depth scale to exposed blue on the eight earlier development marks at 2x. Use no receiving-stroke pixels or reserved scans in fitting. Keep the stored coordinates, pressure, inventories, support and opaque pigment endpoints.",
+  "gesture_evaluation": "Replay the 13 paired red-over-blue oils at 2x and the three predesignated cases 14, 23, 27 at 1x and 4x. Test how much of a dark versus light neutral backing shows through the same physical deposit. Evaluate the final 9% in the central 60% of brush width beyond the original stripe. Sample both arms in linear light at the common camera grid before taking their ratio or normalized difference.",
+  "gap_cutoff": 0.12,
+  "disclosure": "The archival paths give no same-specimen wet thickness, donor assay, handle force or exposure calibration. The optical study on dried coatings supplies an independent component test."
+}

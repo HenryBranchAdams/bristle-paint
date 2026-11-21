@@ -1,0 +1,66 @@
+{
+  "format": "bristle-finite-paint/1",
+  "basis": "linear-sRGB",
+  "coefficient_unit": "per native paint depth unit",
+  "native_pair": [
+    "donor",
+    "receiver"
+  ],
+  "spectrum_to_linear_srgb": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "backings": {
+    "white": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "black": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "paints": {
+    "donor": {
+      "absorption": [
+        5.870049840809173,
+        5.024524368925244,
+        0.11222888301482042
+      ],
+      "scattering": [
+        0.12381797558539,
+        1.0113717990131363,
+        10.346196491003496
+      ],
+      "load_color": "#1a52ef"
+    },
+    "receiver": {
+      "absorption": [
+        0.0,
+        5.221223419070279,
+        5.657343584785246
+      ],
+      "scattering": [
+        11.986456615013443,
+        0.7986089229881314,
+        0.34072748925639806
+      ],
+      "load_color": "#ff492f"
+    }
+  }
+}

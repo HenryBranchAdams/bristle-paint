@@ -1,0 +1,362 @@
+{
+  "kernel": "7faaea2e4e0e3778",
+  "scale": 4,
+  "marks": [
+    14,
+    23,
+    27
+  ],
+  "calibration_sha256": "8b974220a32f44a24b8e9336a234a5b0b3f999d70bb38978663fa42402969d72",
+  "training_ids": [
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    12
+  ],
+  "projection": "Native bare ground and relief light in both arms. Same native amounts, ordered layers and RGB endpoints. The two-flux mixture mixes K and S by local deposited donor volume.",
+  "reference_colors": "Existing native reference chips for both simulated readings. Independent photographic reference chips for the scan.",
+  "equal_mark_means": {
+    "scan": {
+      "end_faint": 0.24951750758202373,
+      "end_mean_rgb": [
+        242.52794882493285,
+        140.11253365096573,
+        122.02187936259132
+      ],
+      "near_blue": 0.30650110474409226,
+      "near_blue_pixel_error": 0.0,
+      "far_blue": 0.2242275156990773,
+      "far_blue_pixel_error": 0.0
+    },
+    "native": {
+      "end_faint": 0.4073132670921063,
+      "end_mean_rgb": [
+        249.47535579240616,
+        195.2880238168864,
+        177.60876967929252
+      ],
+      "end_rgb_mae_codes": 62.31877733547841,
+      "end_gap_disagreement": 0.39747327393731896,
+      "near_blue": 0.38843446775473156,
+      "near_blue_pixel_error": 0.18834148405655884,
+      "far_blue": 0.20794135513870468,
+      "far_blue_pixel_error": 0.13184144533539033,
+      "isolated_donor_red_channel_error": 41.71998385594192
+    },
+    "film": {
+      "end_faint": 0.4271364212475251,
+      "end_mean_rgb": [
+        245.17728837590366,
+        186.24932237754217,
+        188.6102098162153
+      ],
+      "end_rgb_mae_codes": 62.35476380156039,
+      "end_gap_disagreement": 0.4038912200267955,
+      "near_blue": 0.316918283106117,
+      "near_blue_pixel_error": 0.14818015792253983,
+      "far_blue": 0.21903304645239438,
+      "far_blue_pixel_error": 0.11969276402967755,
+      "isolated_donor_red_channel_error": 41.56882588779055
+    }
+  },
+  "rows": [
+    {
+      "mark": 14,
+      "end_samples": 1209,
+      "along_path": [
+        {
+          "path_fraction": [
+            0.0,
+            0.25
+          ],
+          "samples": 3271,
+          "scan": 0.026903087740752063,
+          "native": 0.022317334148578418,
+          "film": 0.022928767960868235
+        },
+        {
+          "path_fraction": [
+            0.25,
+            0.5
+          ],
+          "samples": 1478,
+          "scan": 0.0,
+          "native": 0.0,
+          "film": 0.0
+        },
+        {
+          "path_fraction": [
+            0.5,
+            0.75
+          ],
+          "samples": 3354,
+          "scan": 0.0,
+          "native": 0.005963029218843173,
+          "film": 0.007453786523553965
+        },
+        {
+          "path_fraction": [
+            0.75,
+            0.91
+          ],
+          "samples": 2184,
+          "scan": 0.0,
+          "native": 0.038003663003663,
+          "film": 0.04395604395604396
+        },
+        {
+          "path_fraction": [
+            0.91,
+            1.0
+          ],
+          "samples": 1209,
+          "scan": 0.31265508684863524,
+          "native": 0.2572373862696443,
+          "film": 0.26220016542597185
+        }
+      ],
+      "scan": {
+        "end_faint": 0.31265508684863524,
+        "end_mean_rgb": [
+          232.94122662230794,
+          170.12995222196244,
+          163.12165224744527
+        ],
+        "near_blue": 0.3997474847762862,
+        "near_blue_pixel_error": 0.0,
+        "far_blue": 0.2936167053422651,
+        "far_blue_pixel_error": 0.0
+      },
+      "native": {
+        "end_faint": 0.2572373862696443,
+        "end_mean_rgb": [
+          247.15704931744833,
+          180.9809159096318,
+          160.7179641354098
+        ],
+        "end_rgb_mae_codes": 27.111707040834492,
+        "end_gap_disagreement": 0.15963606286186932,
+        "near_blue": 0.35937955058934956,
+        "near_blue_pixel_error": 0.1910718321542814,
+        "far_blue": 0.20127146661070897,
+        "far_blue_pixel_error": 0.18480443032591123,
+        "isolated_donor_red_channel_error": 38.40247997150609
+      },
+      "film": {
+        "end_faint": 0.26220016542597185,
+        "end_mean_rgb": [
+          240.65252427383487,
+          169.00132351318206,
+          174.48508913739659
+        ],
+        "end_rgb_mae_codes": 26.829122047680414,
+        "end_gap_disagreement": 0.15798180314309346,
+        "near_blue": 0.3012328642752,
+        "near_blue_pixel_error": 0.16169427009370266,
+        "far_blue": 0.21367098170100401,
+        "far_blue_pixel_error": 0.16643793047372035,
+        "isolated_donor_red_channel_error": 38.40123618255536
+      }
+    },
+    {
+      "mark": 23,
+      "end_samples": 1131,
+      "along_path": [
+        {
+          "path_fraction": [
+            0.0,
+            0.25
+          ],
+          "samples": 2141,
+          "scan": 0.04950957496496964,
+          "native": 0.027557216254086876,
+          "film": 0.031293787949556284
+        },
+        {
+          "path_fraction": [
+            0.25,
+            0.5
+          ],
+          "samples": 2496,
+          "scan": 0.0,
+          "native": 0.007612179487179487,
+          "film": 0.00921474358974359
+        },
+        {
+          "path_fraction": [
+            0.5,
+            0.75
+          ],
+          "samples": 3120,
+          "scan": 0.0,
+          "native": 0.0022435897435897434,
+          "film": 0.0028846153846153848
+        },
+        {
+          "path_fraction": [
+            0.75,
+            0.91
+          ],
+          "samples": 1989,
+          "scan": 0.005027652086475616,
+          "native": 0.0196078431372549,
+          "film": 0.024132730015082957
+        },
+        {
+          "path_fraction": [
+            0.91,
+            1.0
+          ],
+          "samples": 1131,
+          "scan": 0.4358974358974359,
+          "native": 0.1839080459770115,
+          "film": 0.20070733863837312
+        }
+      ],
+      "scan": {
+        "end_faint": 0.4358974358974359,
+        "end_mean_rgb": [
+          245.77344600697765,
+          183.225376590291,
+          170.40972756292066
+        ],
+        "near_blue": 0.30934584834887785,
+        "near_blue_pixel_error": 0.0,
+        "far_blue": 0.19345891607662372,
+        "far_blue_pixel_error": 0.0
+      },
+      "native": {
+        "end_faint": 0.1839080459770115,
+        "end_mean_rgb": [
+          250.34564352813265,
+          164.15357508058344,
+          134.88197876034505
+        ],
+        "end_rgb_mae_codes": 31.777881945982706,
+        "end_gap_disagreement": 0.2519893899204244,
+        "near_blue": 0.36585518388146604,
+        "near_blue_pixel_error": 0.1341780015673301,
+        "far_blue": 0.19578949371225554,
+        "far_blue_pixel_error": 0.09394934952054769,
+        "isolated_donor_red_channel_error": 32.09415198346045
+      },
+      "film": {
+        "end_faint": 0.20070733863837312,
+        "end_mean_rgb": [
+          244.22236236224737,
+          151.6122846180322,
+          151.64642261353583
+        ],
+        "end_rgb_mae_codes": 32.222151887300726,
+        "end_gap_disagreement": 0.23519009725906279,
+        "near_blue": 0.29489284002182553,
+        "near_blue_pixel_error": 0.1246666500980203,
+        "far_blue": 0.21467876593644336,
+        "far_blue_pixel_error": 0.08055665310583279,
+        "isolated_donor_red_channel_error": 31.872285401120685
+      }
+    },
+    {
+      "mark": 27,
+      "end_samples": 1989,
+      "along_path": [
+        {
+          "path_fraction": [
+            0.0,
+            0.25
+          ],
+          "samples": 3077,
+          "scan": 0.00032499187520311994,
+          "native": 0.04224894377640559,
+          "film": 0.04387390315242119
+        },
+        {
+          "path_fraction": [
+            0.25,
+            0.5
+          ],
+          "samples": 5535,
+          "scan": 0.0,
+          "native": 0.006323396567299007,
+          "film": 0.007588075880758808
+        },
+        {
+          "path_fraction": [
+            0.5,
+            0.75
+          ],
+          "samples": 5538,
+          "scan": 0.0,
+          "native": 0.1821957385337667,
+          "film": 0.19628024557602022
+        },
+        {
+          "path_fraction": [
+            0.75,
+            0.91
+          ],
+          "samples": 3549,
+          "scan": 0.0,
+          "native": 0.5156382079459002,
+          "film": 0.5474781628627783
+        },
+        {
+          "path_fraction": [
+            0.91,
+            1.0
+          ],
+          "samples": 1989,
+          "scan": 0.0,
+          "native": 0.7807943690296631,
+          "film": 0.8185017596782302
+        }
+      ],
+      "scan": {
+        "end_faint": 0.0,
+        "end_mean_rgb": [
+          248.8691738455129,
+          66.98227214064372,
+          32.53425827740803
+        ],
+        "near_blue": 0.21040998110711276,
+        "near_blue_pixel_error": 0.0,
+        "far_blue": 0.18560692567834317,
+        "far_blue_pixel_error": 0.0
+      },
+      "native": {
+        "end_faint": 0.7807943690296631,
+        "end_mean_rgb": [
+          250.92337453163748,
+          240.72958046044405,
+          237.22636614212266
+        ],
+        "end_rgb_mae_codes": 128.066743019618,
+        "end_gap_disagreement": 0.7807943690296631,
+        "near_blue": 0.440068668793379,
+        "near_blue_pixel_error": 0.23977461844806502,
+        "far_blue": 0.22676310509314956,
+        "far_blue_pixel_error": 0.11677055615971203,
+        "isolated_donor_red_channel_error": 54.66331961285921
+      },
+      "film": {
+        "end_faint": 0.8185017596782302,
+        "end_mean_rgb": [
+          250.65697849162868,
+          238.13435900141226,
+          239.69911769771352
+        ],
+        "end_rgb_mae_codes": 128.01301746970003,
+        "end_gap_disagreement": 0.8185017596782302,
+        "near_blue": 0.35462914502132553,
+        "near_blue_pixel_error": 0.15817955357589655,
+        "far_blue": 0.2287493917197357,
+        "far_blue_pixel_error": 0.11208370850947946,
+        "isolated_donor_red_channel_error": 54.432956079695614
+      }
+    }
+  ]
+}

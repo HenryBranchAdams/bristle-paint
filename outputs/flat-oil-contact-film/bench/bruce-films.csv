@@ -1,0 +1,49 @@
+formulation,dry_depth_um,brightness_black_over_white
+5B,14,0.494
+5B,22,0.559
+5B,36,0.782
+5B,42,0.822
+5B,49,0.868
+5B,53,0.886
+5B,60,0.908
+5B,72,0.942
+5B,82,0.947
+5B,90,0.967
+5B,91,0.967
+5B,104,0.965
+5B,113,0.971
+5B,132,0.985
+5B,134,0.985
+5B,153,0.986
+5B,153,0.986
+5B,202,0.992
+2D,34,0.850
+2D,35,0.858
+2D,40,0.874
+2D,62,0.952
+2D,70,0.959
+2D,77,0.966
+2D,98,0.979
+2D,122,0.986
+3D gray,39,0.959
+3D gray,41,0.960
+3D gray,45,0.969
+3D gray,45,0.972
+3D gray,47,0.975
+3D gray,53,0.977
+3D gray,55,0.982
+3D gray,65,0.987
+Red enamel,29,0.621
+Red enamel,30,0.631
+Red enamel,31,0.658
+Red enamel,56,0.849
+Red enamel,71,0.904
+Red enamel,92,0.942
+Red enamel,128,0.966
+Yellow enamel,21,0.922
+Yellow enamel,23,0.925
+Yellow enamel,23,0.936
+Yellow enamel,34,0.962
+Yellow enamel,32,0.966
+Yellow enamel,40,0.980
+Yellow enamel,42,0.982
