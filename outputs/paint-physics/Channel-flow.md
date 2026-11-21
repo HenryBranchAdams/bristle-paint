@@ -1,0 +1,40 @@
+# How the gap under a brush steers wet paint
+
+The depth-dependent flow experiment sends 88.49% of a short squeeze through the deeper of two flooded channels. The existing layered-flow solver sends 50%. At an actual simulated crossing, the new rule weakens blue carryover and nearly erases the measured forward pile. Changing pressure flow **outside** the tuft accounts for most of that loss of pile. The recommended prepared-canvas flat retains its current pressure solver.
+
+![Matched smooth and prepared-canvas crossings, with equal and depth-dependent conductance and native details](evidence/channel-flow/Surfaces.png)
+
+The blue stroke and brush charge are fixed within each row. With the more mobile deep channels, the red brush leaves less blue in both later prints. On prepared ground their donor content falls from 9.63 and 3.72 native volume units to 8.59 and 3.12. On smooth ground it falls from 8.60 and 3.10 to 7.08 and 2.32. The repeated parallel bands survive the change. [Stroke inventories and replay hashes](evidence/channel-flow/surfaces.json)
+
+## Flooded channel, closing channel and moving contact
+
+The benchmark assigns a mobility proportional to the cube of the local working gap. Two covered half-cells contribute resistance in series. The squeeze uses the mid-closure height. Outside the brush the experiment uses a shear-free surface with four times the covered mobility at equal depth. Its approximate release condition keeps the existing screening distance. The common viscosity cancels from the imposed-volume split. All of these choices assume a homogeneous Newtonian film. In independent experiments Godwin and colleagues measured increasing resistance as fabricated channels became shallower, using three depths and three lengths. Their finite-width, partly trapezoidal channels supply a physical check on the direction of the effect. The numerical 88.48% prediction comes from the ideal flooded test geometry. [Measured dimensions and flow resistance](https://pmc.ncbi.nlm.nih.gov/articles/PMC3549673/) · [Shallow-channel flow law and limits](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/flow-ratepressure-drop-relation-for-deformable-shallow-microfluidic-channels/798E21E2643E415BFA721DDD6298D4A6)
+
+Equal channels split evenly. Swapping the two heights mirrors the 88.49% share, and the measured split is within 0.08 percentage points of the reference across the twelve fixtures. At a completely closed and initially dry arm, the 0.20-unit minimum hydraulic depth leaks 0.129% of the dose. A 0.05-unit minimum lowers leakage to 0.0020%. The adjustable minimum depth therefore limits what the model can establish at dry pinch-off.
+
+Two overlapping rounded tips also crossed a 40 µm ridge over a 20 µm wet stripe. At 40, 80 and 160 poses per mm the new rule moved the pigment centroid 0.416, 0.397 and 0.384 mm. The previous solver moved it 0.042, 0.039 and 0.037 mm. Reversing the fixture changed the centroid travel by less than 0.001 mm in the tested cases. Path spacing still affects forward travel. In a separate depleted fourth pull, inserting identical intermediate poses in the recorded gesture gave the same material digest. Both hydraulic depths preserved the same 248 of 423 skipped sites as the prior solver. [Mirrored channels, overlap, depletion and movement sampling](evidence/channel-flow/results.json)
+
+## Where the wet pile went
+
+At 50 µm pitch, the same incoming stripe and red charge were replayed with two factors changed independently. The pile is the positive displacement in a registered 1 mm band immediately ahead of the working tips, observed midway through the crossing after subtracting deposition and pickup. Each subsequent print starts on a clean receiver. Quantities below use the simulation's mass and volume conversion.
+
+| Depth-dependent conductance | Forward pile, nL | Blue on brush after crossing, mg | Blue on first / second print, µg |
+| --- | ---: | ---: | ---: |
+| Neither region | 0.0622 | 0.4503 | 6.79 / 5.13 |
+| Under the tuft | 0.0813 | 0.4276 | 5.97 / 4.62 |
+| In the exposed wet film | 0.000012 | 0.4390 | 6.37 / 4.90 |
+| Both regions | 0.000011 | 0.3990 | 5.28 / 4.08 |
+
+With the covered rule fixed, changing only lateral conductance at faces bordering the exposed film dropped the forward pile to 0.00000067 nL. Changing only how readily an exposed cell accepts paint left 0.0657 nL in front. This isolates the disappearing forward pile to lateral flow in the thin exterior film.
+
+The two minimum-depth variants conserve donor and total paint. Wiping the brush and allowing the donor to set each give zero on the two receivers. At 200, 100 and 50 µm pitch, the fully weighted case with a 0.20-unit minimum gave forward piles of 0.283, 0.00734 and 0.000011 nL. The older solver also shows pitch dependence. A first relaxation-only implementation skipped three of 59 required projections on the finest crossing. Solving the compressed region jointly after local relaxation completed all 59. The drop in forward pile persisted. [Factor controls and balance by pitch](evidence/channel-flow/results.json) · [Earlier layer solver](Pressure-layers.md)
+
+Across five previously inspected RealBrush oil crossings, the mean absolute error in visible blue downstream rose from 0.199 to 0.209 near the crossing and from 0.204 to 0.213 farther away. Initial width error changed from 0.0713 to 0.0703 brush widths. These are development comparisons with unknown load and normal force. The photographed color cannot establish which forward pile volume is correct. [Scanned oil measurements](evidence/channel-flow/scanned-oils.json) · [RealBrush acquisition and source data](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/index.php)
+
+![Oil scan 14 next to both simulations, with registered crossing and lift details](evidence/channel-flow/Real-oil-crossing.png)
+
+**The loaded red already looks pale before pickup.** On mark 14, the registered red interior ahead of the blue stripe contained 13,861 original scan pixels. Median sRGB was (255, 92, 71) in the photograph, (255, 131, 79) with equal conductance and (255, 132, 80) with gap-dependent conductance. The equal-conductance replay deposited paint on 99.76% of the corresponding material cells. The mean film was 8.57 simulated µm and its average remaining backing contrast was 37.8%. This localizes one visible discrepancy upstream of the crossing. The scan leaves the real thickness, illumination and formulation unknown. The next artist-facing test should vary delivered load at fixed optics, then vary film optics on the frozen deposit. Compare against known-thickness drawdowns and check the depleted tail and two receiver prints before selecting a setting. [Entry mask, material and backing measurement](evidence/channel-flow/loaded-entry.json) · [Existing physical pigment and backing tests](Pigment-and-surface.md)
+
+**Next comparison for displacement.** A confined filled channel has a roof and a pressure outlet. At the edge of a bristle the film instead has a moving free surface. Compare a closing plate with a measured initial oil stripe extending past its edge. Measure the front position, height profile and lateral pile immediately after displacement and again after rest. Numerically compare the under-tuft-only rule and an explicit moving exterior edge on the same initial material at several pitches. Reject flow through a stationary dry closed contact separately. The prepared-ground crossing and the two clean receivers connect this control back to the artist's stroke.
+
+Reproduce the numerical study with `python3 bench/channel_flow.py` and the prepared and smooth sheet with `python3 bench/channel_surfaces.py` in the project's NumPy/Pillow environment. The scanned comparison uses `python3 bench/squeeze_oils.py /path/to/RealBrush.zip --channels`. Use the same archive with `python3 bench/channel_surfaces.py --oil-archive /path/to/RealBrush.zip` for the native physical comparison. These commands compile the experimental solver in a temporary directory.

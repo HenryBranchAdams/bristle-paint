@@ -12,13 +12,15 @@ from live_squeeze import OUT
 from matched_receiver import Engine, NATIVE_ID, OUT as PRIOR, Pair, experiment, pair_docs, save, smudges, wider
 
 
-def rendered(pair, fit, width, squeeze, pressure=False):
+def rendered(pair, fit, width, squeeze, pressure=False, configure=None):
     _, original=pair_docs(pair,fit,4)
     doc=wider(original,width)
     if squeeze:
         doc["wet_rework"]=dict(doc["wet_rework"],squeeze_depth={"by_brush":{"receiver":.25}})
     if pressure:
         doc["wet_rework"]["squeeze_routing"]="pressure"
+    if configure is not None:
+        doc=configure(doc)
     with Engine(doc) as brush:
         for action in doc["actions"]:
             brush.apply(action)
@@ -39,7 +41,7 @@ def contrast(im,mask,lag):
     return dict(pairs=len(values),mean=float(values.mean()),p90=float(np.quantile(values,.9)))
 
 
-def plate(scan,engine,*,previous=None,destination=OUT):
+def plate(scan,engine,*,previous=None,destination=OUT,labels=None):
     # Lower two rows paste exact pixels from the native archive and from the
     # registered rendering. Only the whole-stroke overview is reduced.
     width=360
@@ -49,6 +51,9 @@ def plate(scan,engine,*,previous=None,destination=OUT):
     if previous is not None:
         panels.append((previous,"Earlier displacement"))
     panels.append((engine,"Pressure-driven displacement" if previous is not None else "Bristle Paint · experimental squeeze"))
+    if labels is not None:
+        assert len(labels)==len(panels)
+        panels=[(im,label) for (im,_),label in zip(panels,labels)]
     n=len(panels)
     out=Image.new("RGB",(n*width+2*margin+(n-1)*gap,975),"#f8f7f3")
     draw=ImageDraw.Draw(out)

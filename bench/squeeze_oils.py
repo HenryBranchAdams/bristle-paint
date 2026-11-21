@@ -11,7 +11,8 @@ from matched_receiver import (COLOR, NATIVE_ID, OUT as PRIOR, Pair, experiment, 
                               optical_blue, pair_docs, read, render, save, smudges, wider)
 
 
-def compare(raw,pressure=False,gap=False,sliding=False,layered=False,pressure_layers=False):
+def compare(raw,pressure=False,gap=False,sliding=False,layered=False,pressure_layers=False,channel_kernel=None):
+    pressure_layers=pressure_layers or channel_kernel is not None
     layered=layered or pressure_layers
     sliding=sliding or layered
     gap=gap or sliding
@@ -30,6 +31,10 @@ def compare(raw,pressure=False,gap=False,sliding=False,layered=False,pressure_la
         modes=(("gap" if sliding else "pressure",.25),("sliding-gap" if sliding else "gap",.25))
         if layered:
             modes=(("layered-slide" if pressure_layers else "sliding-gap",.25),("layered-flow" if pressure_layers else "layered-slide",.25))
+    if channel_kernel is not None:
+        destination=OUT.parent/"channel-flow"
+        destination.mkdir(exist_ok=True,parents=True)
+        modes=(("layered-flow",.25),("channel-flow",.25))
     smudges.ARCHIVE = raw
     protocol = json.loads((PRIOR / "matched-receiver.json").read_text())
     registrations = json.loads((PRIOR / "scan-flanks.json").read_text())["rows"]
@@ -59,6 +64,9 @@ def compare(raw,pressure=False,gap=False,sliding=False,layered=False,pressure_la
                     doc["wet_rework"] = dict(doc["wet_rework"], squeeze_depth={"by_brush":{"receiver":depth}})
                 if name in ("pressure","gap","sliding-gap","layered-slide","layered-flow"):
                     doc["wet_rework"]["squeeze_routing"]=name
+                if channel_kernel is not None:
+                    doc["wet_rework"]["squeeze_routing"]="layered-flow"
+                    channel_kernel.trial_cutoff(.2 if name=="channel-flow" else -1.)
                 base, frame, load = render(doc, pair)
                 if name == modes[0][0]:
                     source_base, source_load = base, load
@@ -85,7 +93,10 @@ def compare(raw,pressure=False,gap=False,sliding=False,layered=False,pressure_la
         scores[name] = {key:float(np.mean([r[key][name]["mae"] for r in comparison])) for key in ("near","far")}
         for key in ("entry","crossing"):
             scores[name][key] = float(np.mean([abs(r[key][name]["0.1"]["width"]-r[key]["scan"]["0.1"]["width"]) for r in comparison]))
-    save(destination / "scanned-oils.json",dict(kernel=NATIVE_ID,comparison_marks=protocol["test_marks"],scores=scores,rows=rows))
+    receipt=dict(kernel=NATIVE_ID,comparison_marks=protocol["test_marks"],scores=scores,rows=rows)
+    if channel_kernel is not None:
+        receipt.update(experimental_solver="bench/channel_gap.hpp",minimum_hydraulic_depth=.2)
+    save(destination/"scanned-oils.json",receipt)
 
 
 if __name__ == "__main__":
@@ -96,5 +107,14 @@ if __name__ == "__main__":
     p.add_argument("--sliding",action="store_true")
     p.add_argument("--layered",action="store_true")
     p.add_argument("--pressure-layers",action="store_true")
+    p.add_argument("--channels",action="store_true",help="compare the experimental hydraulic bench with uniform conductance")
     args=p.parse_args()
-    compare(args.archive,args.pressure,args.gap,args.sliding,args.layered,args.pressure_layers)
+    if args.channels:
+        import ctypes
+        from channel_flow import test_kernel
+        with test_kernel() as lib:
+            lib.trial_cutoff.argtypes=[ctypes.c_double]
+            lib.trial_cutoff.restype=None
+            compare(args.archive,channel_kernel=lib)
+    else:
+        compare(args.archive,args.pressure,args.gap,args.sliding,args.layered,args.pressure_layers)

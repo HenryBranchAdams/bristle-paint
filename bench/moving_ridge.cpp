@@ -8,7 +8,7 @@ extern "C" void trial_moving_ridge(int scale,int steps_per_unit,int mode,int mir
     e.stroke_number=1; e.full_indent_um=500; e.paint_unit_um=40;
     e.pressure_rim=true;
     if (mode) bp_gap_pitch(&e,200./scale);
-    bp_sliding_contact(&e,mode==2);
+    bp_sliding_contact(&e,mode==4 ? 3 : int(mode==2));
     double center0=0;
     for (int y=0;y<h;++y) for (int col=0;col<w;++col) {
         double x=((mirror ? w-1-col : col)+.5)/scale;

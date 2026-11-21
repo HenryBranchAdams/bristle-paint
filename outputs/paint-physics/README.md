@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+A flooded gap twice as deep as its neighbor now receives the predicted 88.5% of a short squeeze. At the fine brush crossing, most of the forward pile disappears when the same rule extends into the exposed film. Both clean prints carry less donor. The artist flat retains its current pressure routing. [Matched prepared and smooth strokes, physical limits and real oil comparisons](Channel-flow.md)
+
 The artist flat now starts on an effective prepared-cotton ground. Twelve matched strokes separate physical gaps, backing visibility and relief over wet or set paint. In the prepared light stroke the full body contained paint while 56% of the backing contrast remained. [Smooth, raw and prepared coupons](Prepared-canvas.md)
 
 An experimental closing-contact calculation now expels 35.2% lower pigment, as predicted for its ideal film. Both receiver prints carry more donor, and photographed downstream color gets slightly worse. Unequal channels expose the next pressure-routing error. [Tagged squeeze and receiver prints](Pressure-layers.md)
