@@ -1,7 +1,7 @@
 // Replay a recorded unloaded contact at the same pose and hair, or remove one
 // exchange route. Used only during the first receiver stroke in the bench build.
 struct PrintProbe {
-    enum { record = 1, path = 2, axes = 4, no_pocket = 8, no_lateral = 16, gap_limit = 32, fixed_flank = 64, exact = 128 };
+    enum { record = 1, path = 2, axes = 4, no_pocket = 8, no_lateral = 16, gap_limit = 32, fixed_flank = 64, exact = 128, local_exchange = 256 };
     struct Contact {
         int hair;
         double ms;
@@ -17,6 +17,7 @@ struct PrintProbe {
     // Gross label flow into and out of the protected store, by previous tip spacing.
     double flow[5][2]{};
     double tip_out=0, skin_out=0;
+    int reached_samples=0;
     static int spacing(const std::vector<Hair> &hairs, size_t j, size_t start, size_t end) {
         if (start==end) return 4;
         const Hair &a=hairs[j];
@@ -33,8 +34,11 @@ struct PrintProbe {
         if (shortest<=std::sqrt(2.)) return 1;
         return unknown ? 3 : 2;
     }
+    bool reached(const Hair &a) const {
+        return !(mode & local_exchange) || (a.down && (a.mechanical_contact || a.immersed_only));
+    }
     void exchange(std::vector<Hair> &hairs, size_t j, size_t start, size_t end, float advance) {
-        if (mode & no_pocket) return;
+        if ((mode & no_pocket) || !reached(hairs[j])) return;
         Hair &a=hairs[j];
         int group=spacing(hairs,j,start,end);
         double before=a.pocket.amount;
@@ -52,6 +56,7 @@ struct PrintProbe {
     void start(int value) {
         mode = value;
         tip_out=skin_out=0;
+        reached_samples=0;
         for (auto &pair : flow) pair[0]=pair[1]=0.;
         ic = it = 0;
         aligned = true;
@@ -62,6 +67,7 @@ struct PrintProbe {
     }
     void pose(Hair &h, double ms, float &x, float &y, float &force, float &transfer,
               float &gap, float &reach) {
+        if (h.mechanical_contact || h.immersed_only) ++reached_samples;
         if (mode & record) {
             contacts.push_back({h.ordinal,ms,x,y,force,transfer,gap,reach,
                                 h.center_clearance_um,h.tip_overlap,h.mechanical_contact,h.immersed_only});

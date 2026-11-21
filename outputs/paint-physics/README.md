@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The first receiver can now be pressed more lightly while keeping the gesture and second landing fixed. A near-zero pressure on a smooth receiver deposited zero paint and still reduced the following print by 41%. The matched loaded windows also show how strongly relief can differ at similar film thickness and hiding. [Sweep, exchange controls and smooth–prepared comparison](Print-pressure.md)
+
 Replaying the same bristle paths and direct tip widths had little effect on the first clean print. Across three internal loads, recovered paint switched from printing predominantly at the bristle flanks to printing at the tips. The headless `carry --routes` observation measures each contribution. [Matched geometry, paint between hairs and two prints](Print-contact.md)
 
 The same brush now has a replayable account of which paint came from the first stroke when it returns to a wet mark. A wiped flat carried away more underpaint and released less of it on its next two landings. The paired smooth and prepared panels compare a light pass, a loaded pass and overpainting at whole-stroke scale and native detail. [Paint origin, support relief and two clean prints](Wet-return-carry.md)

@@ -172,6 +172,26 @@ def prepare_study(doc,hz):
     return dict(doc,actions=output),dict(hz=hz,strokes=checks)
 
 
+def set_pressure(stroke, config, peak):
+    """Set peak pressure, preserving relative pressure throughout all contact runs."""
+    if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
+        raise ValueError("provide a stroke to adjust")
+    fields(stroke, ("op", "brush", "points"), "stroke")
+    if "brush" in stroke and (not isinstance(stroke["brush"], str) or stroke["brush"] not in config["brushes"]):
+        raise ValueError("unknown brush")
+    peak = number(peak, "peak pressure", 0, 1)
+    original = stroke.get("points")
+    read_path(original, config["canvas"])
+    old_peak = max(point[3] for point in original)
+    if not old_peak and peak:
+        raise ValueError("an airborne path has no pressure profile to scale")
+    points = [list(point) for point in original]
+    if old_peak != peak:
+        for point in points:
+            point[3] = point[3] / old_peak * peak
+    return dict(stroke, points=points), dict(previous_peak=old_peak, peak=peak)
+
+
 def move_stroke(stroke, config, by_widths):
     """Translate the commanded path in canvas axes, using this flat's width as the unit."""
     if not isinstance(stroke, dict) or stroke.get("op") != "stroke":

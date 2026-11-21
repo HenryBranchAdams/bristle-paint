@@ -17,7 +17,7 @@ from measurement import brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
 from orientation import orient_stroke, turn_lift_stroke
-from pose_clock import move_stroke, prepare_study, retime_stroke, shape_lift, taper_stroke
+from pose_clock import move_stroke, prepare_study, retime_stroke, set_pressure, shape_lift, taper_stroke
 import finite_film
 import backings
 from film_view import FilmView
@@ -352,6 +352,10 @@ class Session:
             fields(message, ("op", "stroke", "by_widths"), op)
             stroke, receipt = move_stroke(message.get("stroke"), self.engine.config, message.get("by_widths"))
             return dict(stroke=stroke, **receipt)
+        if op == "set-pressure":
+            fields(message, ("op", "stroke", "peak"), op)
+            stroke, receipt = set_pressure(message.get("stroke"), self.config, message.get("peak"))
+            return dict(stroke=stroke, **receipt)
         if op == "retime":
             fields(message, ("op","stroke","start_ms","end_ms","speed"), op)
             stroke, receipt = retime_stroke(message.get("stroke"), self.config, message.get("start_ms"),
@@ -616,6 +620,11 @@ def main():
     move.add_argument("--by-widths", type=float, nargs=2, metavar=("RIGHT","DOWN"), required=True,
                       help="horizontal and vertical offsets in nominal brush widths")
     move.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
+    pressure = sub.add_parser("set-pressure", help="set one stroke's peak and scale its pressure profile")
+    pressure.add_argument("study", type=Path)
+    pressure.add_argument("output", type=Path)
+    pressure.add_argument("--peak", type=float, required=True, help="normalized peak pressure from 0 to 1")
+    pressure.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
     speed = sub.add_parser("retime", help="change speed within a timed stroke interval")
     speed.add_argument("study", type=Path)
     speed.add_argument("output", type=Path)
@@ -662,7 +671,7 @@ def main():
         print(encode(result))
         if not result["passed"]:
             sys.exit(1)
-    elif a.op in ("taper","orient","turn-lift","shape-lift","retime","move-stroke"):
+    elif a.op in ("taper","orient","turn-lift","shape-lift","retime","move-stroke","set-pressure"):
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
         doc=read(a.study)
@@ -670,6 +679,8 @@ def main():
         at=select_stroke(actions,a.at)
         if a.op=="move-stroke":
             actions[at-1],receipt=move_stroke(actions[at-1],config_of(doc),a.by_widths)
+        elif a.op=="set-pressure":
+            actions[at-1],receipt=set_pressure(actions[at-1],config_of(doc),a.peak)
         elif a.op=="retime":
             actions[at-1],receipt=retime_stroke(actions[at-1],config_of(doc),a.start_ms,a.end_ms,a.speed)
         elif a.op=="shape-lift":

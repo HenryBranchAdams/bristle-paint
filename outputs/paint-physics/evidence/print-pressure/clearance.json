@@ -1,0 +1,694 @@
+{
+  "kernel": "fbef1d4263d182ee",
+  "first_receiver_um": -1000.0,
+  "local_second_mg_range": 0.0007371976601874414,
+  "full_travel_state_swaps": [
+    {
+      "intervention": "record airborne geometry",
+      "after_first_mg": {
+        "tip": 0.00013973402665360483,
+        "belly": 0.0025719190856255602,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.0,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.038532412513278005,
+      "wipe_mg": 0.3639547353463807,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "intervention": "ordinary local control",
+      "after_first_mg": {
+        "tip": 0.00013973403091062213,
+        "belly": 0.0025719190503843132,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.039261986797437816,
+      "wipe_mg": 0.36322520262589686,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "intervention": "restore bundle deflection and compression",
+      "after_first_mg": {
+        "tip": 0.00013973403091062213,
+        "belly": 0.0025719190503843132,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03924270738679793,
+      "wipe_mg": 0.36324443669954326,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "intervention": "restore neighboring bridges",
+      "after_first_mg": {
+        "tip": 0.00013973403091062213,
+        "belly": 0.0025719190503843132,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.0385504335183158,
+      "wipe_mg": 0.363936719865203,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "intervention": "restore both",
+      "after_first_mg": {
+        "tip": 0.00013973403091062213,
+        "belly": 0.0025719190503843132,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.038532412083902165,
+      "wipe_mg": 0.36395473567901193,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    }
+  ],
+  "rows": [
+    {
+      "travel_fraction": 0.0,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.0001397340319605428,
+        "belly": 0.0025719189955666667,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.0,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03853660049208685,
+      "wipe_mg": 0.36395058246593937,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.0,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.0001397340319605428,
+        "belly": 0.0025719189955666667,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.0,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03853660049208685,
+      "wipe_mg": 0.36395058246593937,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.0,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.00013973403515832618,
+        "belly": 0.002571919179260731,
+        "skin": 0.3579613825893403,
+        "pocket": 0.041814146431684504
+      },
+      "peak": 0.155,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.036025407857709316,
+      "wipe_mg": 0.3664617891727552,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.0,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.00013973403515832618,
+        "belly": 0.002571919179260731,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.155,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03853956229293299,
+      "wipe_mg": 0.3639476058865339,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.0,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.00013973403515832618,
+        "belly": 0.002571919179260731,
+        "skin": 0.28363438243865974,
+        "pocket": 0.11614114619731906
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.030528604404602862,
+      "wipe_mg": 0.3719585946219078,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.0,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.00013973403515832618,
+        "belly": 0.002571919179260731,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03856008058633824,
+      "wipe_mg": 0.36392708370544025,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.5,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.000139734034195717,
+        "belly": 0.0025719191372022042,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.0,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03853267282406905,
+      "wipe_mg": 0.36395446938829507,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.5,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.000139734034195717,
+        "belly": 0.0025719191372022042,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.0,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03853267282406905,
+      "wipe_mg": 0.36395446938829507,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.5,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.0001397340349068691,
+        "belly": 0.00257191930891946,
+        "skin": 0.20191588870525365,
+        "pocket": 0.19785963317871097
+      },
+      "peak": 0.155,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.02453359913556881,
+      "wipe_mg": 0.37795360160566643,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.5,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.0001397340349068691,
+        "belly": 0.00257191930891946,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.155,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03853835762578109,
+      "wipe_mg": 0.36394879411350944,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.5,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.0001397340292524314,
+        "belly": 0.002571919304914773,
+        "skin": 0.2757832289028168,
+        "pocket": 0.12399228207588199
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.026688844602354482,
+      "wipe_mg": 0.37579832320285267,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 0.5,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.0001397340292524314,
+        "belly": 0.002571919304914773,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.03926961017346545,
+      "wipe_mg": 0.3632175750351326,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 1.0,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.00013973402665360483,
+        "belly": 0.0025719190856255602,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.0,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.038532412513278005,
+      "wipe_mg": 0.3639547353463807,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 1.0,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.00013973402665360483,
+        "belly": 0.0025719190856255602,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.0,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.038532412513278005,
+      "wipe_mg": 0.3639547353463807,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 1.0,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.0001397340271965368,
+        "belly": 0.0025719191164709637,
+        "skin": 0.19482001133441929,
+        "pocket": 0.20495550809606916
+      },
+      "peak": 0.155,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.022820939737544,
+      "wipe_mg": 0.37966621626610475,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 1.0,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.0001397340271965368,
+        "belly": 0.0025719191164709637,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.155,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.038536696051921907,
+      "wipe_mg": 0.36395048601778235,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 1.0,
+      "mode": "ordinary",
+      "after_first_mg": {
+        "tip": 0.00013973403091062213,
+        "belly": 0.0025719190503843132,
+        "skin": 0.3083291970920563,
+        "pocket": 0.09144632530637087
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.026068066156238863,
+      "wipe_mg": 0.37641914118697434,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    },
+    {
+      "travel_fraction": 1.0,
+      "mode": "local contact",
+      "after_first_mg": {
+        "tip": 0.00013973403091062213,
+        "belly": 0.0025719190503843132,
+        "skin": 0.39640806931495676,
+        "pocket": 0.003367452139034868
+      },
+      "peak": 0.62,
+      "tip_load_mg": 0.1,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "incoming_mg": 0.40248717465502104,
+      "first_mg": 0.0,
+      "second_mg": 0.039261986797437816,
+      "wipe_mg": 0.36322520262589686,
+      "first_routes_mg": {
+        "pickup": 0.0,
+        "tip": 0.0,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "time_p10_p50_p90_ms": {},
+      "contact_hair_samples": 0
+    }
+  ]
+}

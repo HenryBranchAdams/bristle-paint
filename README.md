@@ -46,7 +46,9 @@ To move a stroke on the canvas, run `python3 paint.py move-stroke studies/artist
 
 To slow down one part of a stroke, run `python3 paint.py retime studies/artist-flat.json slower.json --at 5 --start-ms 250 --end-ms 485 --speed 0.5`. The flat takes twice as long through that interval. The edit preserves the path and the pressure, roll and lean at each original position in the timed gesture. A journal can preview the same edit before forking. [Timed wet crossing and two clean prints](outputs/paint-physics/Pickup-on-lift.md#edit-the-speed-of-one-part-of-the-stroke)
 
-After a wet pickup, use a light first landing to save color for the following stroke. On the same loaded-blue pickup, changing the first peak pressure from 0.31 to 0.93 moved most of the visible blue into that first print. Both paths and the second pressure curve stayed fixed. [Matched pressure edits and two clean prints](outputs/paint-physics/Support-handoff.md#directing-the-next-print)
+To change just the pressure, run `python3 paint.py set-pressure studies/artist-flat.json lighter.json --at 5 --peak 0.31`. This scales one stroke’s pressure profile, including its lift. The path, roll, lean and timing stay fixed. A journal can preview the edit before a fork. [Brush inventory and matched receiver prints](outputs/paint-physics/Print-pressure.md)
+
+After a wet pickup, a light first landing can save color for the following stroke. On the same loaded-blue pickup, changing the first peak pressure from 0.31 to 0.93 moved most of the visible blue into that first print. Both paths and the second pressure curve stayed fixed. [Matched pressure edits and two clean prints](outputs/paint-physics/Support-handoff.md#directing-the-next-print)
 
 The starter saves a drying clock with the painting. Waiting reduces pickup from an undercoat. Once the simulated film is set, leveling it across neighboring cells leaves it set. The example uses a 60-second open time and a twelve-open-time cutoff. Actual working times depend on the paint and ground. [Timed crossings and two clean prints](outputs/paint-physics/Leveling-age.md)
 

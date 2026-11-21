@@ -37,7 +37,7 @@ def instrument():
                 if (trace && qt + qs > 0)'''),
              ('float threshold = .94f', '''print_probe.tip(a,t,x,y,tip_along,tip_across);
         float threshold = .94f'''),
-             ('if (a.bridged_left && p.pressure', 'if (!(print_probe.mode & PrintProbe::no_lateral) && a.bridged_left && p.pressure'),
+             ('if (a.bridged_left && p.pressure', 'if (!(print_probe.mode & PrintProbe::no_lateral) && (print_probe.reached(a) || print_probe.reached(left)) && a.bridged_left && p.pressure'),
              ('a.exchange_pocket(end > start, advance);', 'print_probe.exchange(hairs,j,start,end,advance);'),
              ('float flank_length = a.radius', 'print_probe.flank(flank);\n        float flank_length = a.radius'),
              ('ceil(sweep / .72)', 'ceil(sweep / (.72/print_probe.refinement))'),

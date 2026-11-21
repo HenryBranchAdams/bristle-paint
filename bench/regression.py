@@ -507,6 +507,45 @@ def move_stroke_control(folder):
                 final_revision=reopened["revision"], image_sha256=final["image_sha256"])
 
 
+def pressure_edit_control(folder):
+    from pose_clock import set_pressure
+
+    source=ROOT/"studies/artist-flat.json"
+    doc=json.loads(source.read_bytes())
+    original=doc["actions"][4]
+    mixed=dict(op="stroke",points=[[0,3,3,0,175],[50,3,3,.8,-175,.5],
+                                    [80,8,9,0,5],[120,12,13,.4,32,.6],[160,20,30,0,32]])
+    before=json.dumps(mixed)
+    edited,_=set_pressure(mixed,doc,.6)
+    expected=[[*point[:3],pressure,*point[4:]] for point,pressure in
+              zip(mixed["points"],(0.,.6,0.,.3,0.))]
+    assert edited["points"]==expected and json.dumps(mixed)==before
+    assert set_pressure(edited,doc,.6)[0]==edited
+    air,_=set_pressure(mixed,doc,0)
+    assert all(p[3]==0 for p in air["points"]) and set_pressure(air,doc,0)[0]==air
+    for action,peak in ((air,.1),(mixed,-.1),(mixed,1.01),(mixed,True),(mixed,float("nan")),
+                        (dict(mixed,brush="missing"),.5)):
+        try: set_pressure(action,doc,peak)
+        except ValueError: continue
+        raise AssertionError("invalid pressure edit accepted")
+
+    revised,receipt=set_pressure(original,doc,.31)
+    dest=folder/"pressure.json"
+    cli("set-pressure",source,dest,"--at",5,"--peak",.31)
+    actions=[*doc["actions"][:4],revised,*doc["actions"][5:]]
+    assert json.loads(dest.read_bytes())==dict(doc,actions=actions)
+    parent,branch=folder/"pressure-parent.sqlite",folder/"pressure-branch.sqlite"
+    ready,preview,observation,_=cli("serve",parent,"--study",source,
+        requests=[dict(op="set-pressure",stroke=original,peak=.31),dict(op="observe"),dict(op="quit")])
+    assert preview["stroke"]==revised and ready["revision_id"]==observation["revision_id"]
+    cli("fork",parent,4,branch)
+    steps=[dict(a,id=f"pressure-{i}",if_revision=i) for i,a in enumerate(actions[4:],4)]
+    rows=cli("serve",branch,requests=[*steps,dict(op="observe"),dict(op="quit")])
+    final=cli("render",dest,folder/"pressure.png")[0]
+    assert final["image_sha256"]==digest(Path(rows[-2]["image"]).read_bytes())
+    return dict(**receipt, image_sha256=final["image_sha256"])
+
+
 def retime_control(folder):
     from pose_clock import read_path, retime_stroke, sample
 
@@ -1159,6 +1198,7 @@ def run(strict_reference=False,performance=False):
         receipt["contact_clock"] = contact_clock_control(folder)
         receipt["lift_off"] = lift_off_control()
         receipt["shape_lift"] = shaped_release_control(folder)
+        receipt["set_pressure"] = pressure_edit_control(folder)
         receipt["retime"] = retime_control(folder)
         receipt["move_stroke"] = move_stroke_control(folder)
         receipt["orientation"] = orientation_control(folder)
