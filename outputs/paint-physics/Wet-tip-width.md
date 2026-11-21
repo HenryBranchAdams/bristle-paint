@@ -29,6 +29,14 @@ The artist shows the completed marks more closely at 20.5 seconds. We registered
 
 One texture defect grew even as the grooves got shallower. After aligning the first and third sections by the median bristle travel, fine-contrast correlation over 30 image rows rose from .81 to .89. The close-up gave .46 on those 21 matched sites. Across just the first 15 rows the close-up gave .82, compared with .09 in the moving shot. The real oil can maintain a streak locally. Both alignment and sampling affect its apparent persistence. Test how long each hair continues to deliver a distinct film through the turn and release. Widening a deposit alone can leave the same bands running too far. [Registered profiles and ±2-pixel sensitivity](evidence/flick-sections/closeup.json)
 
+### Which tips keep supplying the bands?
+
+The replay records each deposit and its contributing hair. Six three-pixel-wide cross-sections follow the loaded passage into the lift. Within each section we sum direct tip volume per hair and normalize to one. The common share between two sections is the sum of the smaller share from each corresponding hair. This compares which hairs supplied the paint and includes the full painted width. The camera comparison above measures visible brightness in a smaller registered window.
+
+On the prepared support the common share between rows 75 and 105 was 95.4% with the earlier loaded flat and 95.8% with the revised flat. The revised light flat gave 79.2% on prepared ground and 92.3% on smooth ground. The revised wet and set overpainting runs began with the same stripe height within 0.001 µm on each support. Their common shares on the prepared surface were 96.8% and 95.4%. On the wet stripe the direct tip deposit at row 120 was only 0.10 native volume units, against 0.44 on set paint. This accounting excludes the flank, the film between hairs and displacement. It describes one gesture. [Per-hair volumes on both supports](evidence/flick-sections/tip-duration.json)
+
+The loaded brush kept drawing on nearly the same hairs through the body under both tip rules. All 23 depositing tip centers could be tracked across both body sections. On prepared ground they traveled 26.05 camera pixels to the left on average, with only 0.82 pixels RMS deviation from their common travel, weighting by the smaller of the two deposit shares. The earlier rule also gave 0.82 pixels. The adjusted width softened the bands while the centers followed almost the same paths. At the end of the lift the effective number of contributing tips (inverse sum of squared volume shares) fell from 21.7 at row 105 to 7.4 at row 150 with the revised flat on prepared ground. The next question is whether neighboring loaded hairs move sideways relative to one another enough during the turn. Capture their wet footprint and newly exposed paint together. The source film shows the finished streaks but does not resolve individual hair identities.
+
 ## What changed in the artist brush
 
 The brush already tracks exterior coating and paint between neighboring hairs, along with paint in the tips and bellies. The new `wet_tip_shape: "exterior_fraction"` uses the ratio of exterior to total group paint when forming each wet tip footprint. A brush supplied mostly from inside can leave a broader passage. An exterior-dominated group can still print a narrow streak. The existing dry-tip narrowing remains active during depletion. Earlier studies that omit the setting select the earlier tip law. An eight-action journal created on the preceding build reopened and forked with its original revision identity. Rendering its saved study on each build gave identical pixels and tracer accounting. [Implementation](../../engine/src/bristle.cpp) · [Prior-journal verification](evidence/flick-sections/prior-journal.json)
@@ -68,6 +76,7 @@ python3 bench/flick_sections.py /path/to/thurman.mp4
 python3 bench/flick_closeup.py /path/to/thurman.mp4
 python3 bench/flick_section_smudges.py /path/to/RealBrush.zip
 python3 bench/flick_section_crossings.py /path/to/RealBrush.zip
+python3 bench/flick_track_duration.py
 python3 bench/weighed_tip_sections.py
 python3 bench/weighed_tip_sections.py --export /tmp/early-band.json
 python3 paint.py render /tmp/early-band.json /tmp/early-band.png

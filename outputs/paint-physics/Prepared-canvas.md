@@ -2,6 +2,8 @@
 
 Using the current artist tip, a loaded tail spanning smooth and prepared coupons retained 39.8% and 41.9% of backing contrast. Their simulated painted relief spanned 3.27 and 54.64 µm. Both regions were fully covered. The prepared body transmitted 3.9% at heavy load and 39.1% at light load. [Current oil flat and the eight matched receiving surfaces](Wet-tip-width.md)
 
+At light load, which tips supplied the stroke changed more over the prepared weave than over the smooth control. Across two body sections the common share supplied by matching tips was 79% and 92%, respectively. At heavy load it was about 96% on both supports. Wet and set underlayers at matching heights also produced different direct deposits later in the lift. [Per-hair transfer across the surface](Wet-tip-width.md#which-tips-keep-supplying-the-bands)
+
 With the earlier tip on the delayed fourth lift, the loaded tail on smooth and prepared ground held paint throughout. The simulated free-surface span was 3.3 and 54.7 µm, respectively. Both registered sections still transmitted about 40% of backing contrast. [Loaded, light and overpainted panels with brush inventories](Pressed-flank.md#what-the-delayed-lift-encounters-on-the-canvas)
 
 With the frame-tracked flick, the loaded tail patch on prepared ground was 0.7% bare and transmitted 99.6% of backing contrast. Its loaded body patch transmitted 15.8% with 49.2 µm of simulated relief. Fresh blue traveled to both receiver prints. Set blue stayed on the coupon. [Matched smooth and prepared flicks, brush inventories and height fields](Filmed-paths.md#the-same-registered-gesture-on-two-grounds)
