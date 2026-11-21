@@ -1,0 +1,1026 @@
+{
+  "kernel": "4f4437bc319decae",
+  "support": "prepared canvas proxy",
+  "fixed_charge_native": 972.7355279922485,
+  "path": [
+    [
+      0.0,
+      28.0,
+      50.0,
+      0.14,
+      90.0,
+      0.0
+    ],
+    [
+      28.782287822878228,
+      39.512915129151295,
+      50.0,
+      0.58,
+      90.0,
+      0.0
+    ],
+    [
+      55.76568265682656,
+      52.96309963099631,
+      50.0,
+      0.58,
+      121.81980515339464,
+      0.0
+    ],
+    [
+      82.74907749077492,
+      66.41328413284134,
+      50.0,
+      0.58,
+      135.0,
+      0.0
+    ],
+    [
+      109.73247232472326,
+      79.86346863468636,
+      50.0,
+      0.58,
+      121.81980515339464,
+      0.0
+    ],
+    [
+      136.71586715867159,
+      93.31365313653137,
+      50.0,
+      0.58,
+      90.0,
+      0.0
+    ],
+    [
+      163.69926199261994,
+      106.76383763837639,
+      50.0,
+      0.58,
+      58.18019484660536,
+      0.0
+    ],
+    [
+      190.6826568265683,
+      120.21402214022142,
+      50.0,
+      0.58,
+      45.0,
+      0.0
+    ],
+    [
+      217.66605166051662,
+      133.66420664206643,
+      50.0,
+      0.58,
+      58.18019484660535,
+      0.0
+    ],
+    [
+      244.649446494465,
+      147.11439114391146,
+      50.0,
+      0.58,
+      89.99999999999999,
+      0.0
+    ],
+    [
+      271.6328413284133,
+      160.56457564575646,
+      50.0,
+      0.58,
+      121.81980515339463,
+      0.0
+    ],
+    [
+      298.61623616236164,
+      174.01476014760146,
+      50.0,
+      0.58,
+      135.0,
+      0.0
+    ],
+    [
+      325.59963099631005,
+      187.46494464944652,
+      50.0,
+      0.58,
+      121.81980515339468,
+      0.0
+    ],
+    [
+      352.58302583025835,
+      200.91512915129152,
+      50.0,
+      0.58,
+      90.00000000000001,
+      0.0
+    ],
+    [
+      379.56642066420665,
+      214.36531365313652,
+      50.0,
+      0.58,
+      58.180194846605346,
+      0.0
+    ],
+    [
+      406.54981549815506,
+      227.81549815498158,
+      50.0,
+      0.58,
+      45.0,
+      0.0
+    ],
+    [
+      433.53321033210335,
+      241.26568265682658,
+      50.0,
+      0.58,
+      58.18019484660532,
+      0.0
+    ],
+    [
+      460.51660516605165,
+      254.71586715867159,
+      50.0,
+      0.58,
+      89.99999999999997,
+      0.0
+    ],
+    [
+      487.0848708487085,
+      268.0,
+      50.0,
+      0.0,
+      90.0,
+      0.0
+    ]
+  ],
+  "method": "Four-width 3 mm flat and unchanged timed angle/pressure. Both pitches reuse the 50 \u00b5m input height map and physical path coordinates. The conforming set coat is 80 \u00b5m thick and offsets the head by the same amount on the first stroke. It covers the equivalent first 5 mm at each pitch. Only fresh untagged paint contributes to the aligned body and late height and track runs. Receiver prints use bare lanes, without an offset. The 25 \u00b5m grid adds paint resolution, with no finer measured ground detail.",
+  "rows": [
+    {
+      "pitch_um": 50.0,
+      "case": "bare",
+      "rule": "stock",
+      "context": {
+        "path_span_px": [
+          28,
+          268
+        ],
+        "center_brush_width_px": 60,
+        "crop": [
+          0,
+          0,
+          294,
+          100
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 0.0,
+        "covered": 0.0,
+        "relative_head_shift_um": 0.0,
+        "surface_p10_p90_um": [
+          -19.00223789215088,
+          21.021014976501466
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 163.21186,
+        "old_paint_supply": 0.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 48.11995538722736,
+        "pressure_moved_old": 0.0,
+        "moving": 0.43472661478159913,
+        "pinned": 0.2075999226303793,
+        "balance": {
+          "total": 2.2e-05,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 12.688061714172363,
+          "peak_um": 41.277042388916016,
+          "substantial_fraction": 0.7478571428571429,
+          "runs": {
+            "runs": 34,
+            "median": 1.4,
+            "above_half": 0.946,
+            "above_one": 0.743,
+            "edge_censored": 0.919
+          }
+        },
+        "late": {
+          "mean_um": 9.50890064239502,
+          "peak_um": 32.41107177734375,
+          "substantial_fraction": 0.681025641025641,
+          "runs": {
+            "runs": 31,
+            "median": 0.975,
+            "above_half": 0.872,
+            "above_one": 0.0,
+            "edge_censored": 0.946
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 93.70718,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 26.854816164624353,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4590668388096258,
+          "pinned": 0.23770422680900083,
+          "balance": {
+            "total": 5.2e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 69.56812,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 25.206924764561002,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4502249260974702,
+          "pinned": 0.2560357540969562,
+          "balance": {
+            "total": 3.1e-05,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "61a3180e44fdb38fe973b416ed569bd2bf33d2ab40d66347475edfeb74febbd8",
+      "rgb_sha256": "b87ebff9a34ef981efdad9762a08b0c7e6138d4fb48df153448a78a959619415"
+    },
+    {
+      "pitch_um": 50.0,
+      "case": "bare",
+      "rule": "relative 180",
+      "context": {
+        "path_span_px": [
+          28,
+          268
+        ],
+        "center_brush_width_px": 60,
+        "crop": [
+          0,
+          0,
+          294,
+          100
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 0.0,
+        "covered": 0.0,
+        "relative_head_shift_um": 0.0,
+        "surface_p10_p90_um": [
+          -19.00223789215088,
+          21.021014976501466
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 161.66827,
+        "old_paint_supply": 0.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 47.82615470571303,
+        "pressure_moved_old": 0.0,
+        "moving": 0.4312795000684832,
+        "pinned": 0.20865634522260734,
+        "balance": {
+          "total": 7.7e-05,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 12.576216697692871,
+          "peak_um": 41.279624938964844,
+          "substantial_fraction": 0.7442857142857143,
+          "runs": {
+            "runs": 35,
+            "median": 1.4,
+            "above_half": 0.947,
+            "above_one": 0.743,
+            "edge_censored": 0.92
+          }
+        },
+        "late": {
+          "mean_um": 9.419312477111816,
+          "peak_um": 32.41853713989258,
+          "substantial_fraction": 0.6728205128205128,
+          "runs": {
+            "runs": 30,
+            "median": 0.975,
+            "above_half": 0.872,
+            "above_one": 0.0,
+            "edge_censored": 0.939
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 92.65483,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 26.646343771982046,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4584852026344761,
+          "pinned": 0.2422483282362009,
+          "balance": {
+            "total": 4.9e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 68.77705,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 24.967134904315728,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4490209392275812,
+          "pinned": 0.2580031803681777,
+          "balance": {
+            "total": 4.2e-05,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "61a3180e44fdb38fe973b416ed569bd2bf33d2ab40d66347475edfeb74febbd8",
+      "rgb_sha256": "628b714cb325c3c7887aa17176f2b79b4cdc9b0cfa673f3b5c21053b84d1a8ee"
+    },
+    {
+      "pitch_um": 50.0,
+      "case": "built conforming",
+      "rule": "stock",
+      "context": {
+        "path_span_px": [
+          28,
+          268
+        ],
+        "center_brush_width_px": 60,
+        "crop": [
+          0,
+          0,
+          294,
+          100
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 80.0,
+        "covered": 1.0,
+        "relative_head_shift_um": 80.0,
+        "surface_p10_p90_um": [
+          60.99776191711426,
+          101.02101364135743
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 168.60856,
+        "old_paint_supply": 7500.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 46.52459633588653,
+        "pressure_moved_old": 0.0,
+        "moving": 0.46011541439607445,
+        "pinned": 0.22402377688194974,
+        "balance": {
+          "total": 3e-06,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 12.890260696411133,
+          "peak_um": 39.11650848388672,
+          "substantial_fraction": 0.7621428571428571,
+          "runs": {
+            "runs": 32,
+            "median": 1.4,
+            "above_half": 0.944,
+            "above_one": 0.775,
+            "edge_censored": 0.902
+          }
+        },
+        "late": {
+          "mean_um": 9.693854331970215,
+          "peak_um": 30.20547866821289,
+          "substantial_fraction": 0.7025641025641025,
+          "runs": {
+            "runs": 30,
+            "median": 0.975,
+            "above_half": 0.909,
+            "above_one": 0.0,
+            "edge_censored": 0.948
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 91.89716,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 26.497320387921036,
+          "pressure_moved_old": 0.0,
+          "moving": 0.45712720778588933,
+          "pinned": 0.2377125000475644,
+          "balance": {
+            "total": -2.7e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 68.64957,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 24.99796347441309,
+          "pressure_moved_old": 0.0,
+          "moving": 0.44849469857714147,
+          "pinned": 0.255580165394349,
+          "balance": {
+            "total": 2e-06,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "a3c7d43c9b58258d209812e97fb63c3b0ca0ee00e094ab164d23a43814cdc492",
+      "rgb_sha256": "3316043a0aa1106b309eb8561f8678e7e1b011c04f8af1d65dbbee4f3bdf375e"
+    },
+    {
+      "pitch_um": 50.0,
+      "case": "built conforming",
+      "rule": "relative 180",
+      "context": {
+        "path_span_px": [
+          28,
+          268
+        ],
+        "center_brush_width_px": 60,
+        "crop": [
+          0,
+          0,
+          294,
+          100
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 80.0,
+        "covered": 1.0,
+        "relative_head_shift_um": 80.0,
+        "surface_p10_p90_um": [
+          60.99776191711426,
+          101.02101364135743
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 161.56247,
+        "old_paint_supply": 7500.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 45.365450937438524,
+        "pressure_moved_old": 0.0,
+        "moving": 0.4319789223952774,
+        "pinned": 0.21627656303598997,
+        "balance": {
+          "total": -4.5e-05,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 12.577607154846191,
+          "peak_um": 38.799354553222656,
+          "substantial_fraction": 0.74,
+          "runs": {
+            "runs": 33,
+            "median": 1.4,
+            "above_half": 0.908,
+            "above_one": 0.733,
+            "edge_censored": 0.937
+          }
+        },
+        "late": {
+          "mean_um": 9.437884330749512,
+          "peak_um": 30.43773651123047,
+          "substantial_fraction": 0.68,
+          "runs": {
+            "runs": 34,
+            "median": 0.975,
+            "above_half": 0.806,
+            "above_one": 0.0,
+            "edge_censored": 0.971
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 92.66902,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 26.648041202518186,
+          "pressure_moved_old": 0.0,
+          "moving": 0.45850025315611304,
+          "pinned": 0.24224550065537187,
+          "balance": {
+            "total": -7.5e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 68.78927,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 24.9680726272953,
+          "pressure_moved_old": 0.0,
+          "moving": 0.44903258393814216,
+          "pinned": 0.2580043200941873,
+          "balance": {
+            "total": -0.000201,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "a3c7d43c9b58258d209812e97fb63c3b0ca0ee00e094ab164d23a43814cdc492",
+      "rgb_sha256": "343371b0a1a878b0dcccc0b488f1107ecdae9d58e9f04e42695064ae6aea2b33"
+    },
+    {
+      "pitch_um": 25.0,
+      "case": "bare",
+      "rule": "stock",
+      "context": {
+        "path_span_px": [
+          56,
+          536
+        ],
+        "center_brush_width_px": 120.0,
+        "crop": [
+          0,
+          0,
+          588,
+          200
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 0.0,
+        "covered": 0.0,
+        "relative_head_shift_um": 0.0,
+        "surface_p10_p90_um": [
+          -19.002237892150877,
+          21.02101497650147
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 163.06083,
+        "old_paint_supply": 0.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 39.898019709320806,
+        "pressure_moved_old": 0.0,
+        "moving": 0.4323106616038108,
+        "pinned": 0.2099129327746141,
+        "balance": {
+          "total": 5e-05,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 12.895076751708984,
+          "peak_um": 49.331241607666016,
+          "substantial_fraction": 0.7648809523809523,
+          "runs": {
+            "runs": 32,
+            "median": 1.4,
+            "above_half": 0.928,
+            "above_one": 0.703,
+            "edge_censored": 0.893
+          }
+        },
+        "late": {
+          "mean_um": 9.70353889465332,
+          "peak_um": 44.549354553222656,
+          "substantial_fraction": 0.6853070175438597,
+          "runs": {
+            "runs": 27,
+            "median": 0.95,
+            "above_half": 0.92,
+            "above_one": 0.0,
+            "edge_censored": 0.979
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 93.77005,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 21.499726040614995,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4585655783494372,
+          "pinned": 0.24031091602046217,
+          "balance": {
+            "total": 5.8e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 69.61794,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 20.098277643507924,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4477901195566695,
+          "pinned": 0.25407806991825055,
+          "balance": {
+            "total": 4e-06,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "f45bcfc90085f16bc69b498f0cd913504fd87083a21d8aa5f8ecff3cb84dfb94",
+      "rgb_sha256": "ca7cffa4664d316288044c961a8a6112c09e507d9e991bb9274f115383d539c1"
+    },
+    {
+      "pitch_um": 25.0,
+      "case": "bare",
+      "rule": "relative 180",
+      "context": {
+        "path_span_px": [
+          56,
+          536
+        ],
+        "center_brush_width_px": 120.0,
+        "crop": [
+          0,
+          0,
+          588,
+          200
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 0.0,
+        "covered": 0.0,
+        "relative_head_shift_um": 0.0,
+        "surface_p10_p90_um": [
+          -19.002237892150877,
+          21.02101497650147
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 161.48433,
+        "old_paint_supply": 0.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 39.58851816871562,
+        "pressure_moved_old": 0.0,
+        "moving": 0.4286498006988884,
+        "pinned": 0.21190460540685763,
+        "balance": {
+          "total": -1e-06,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 12.77702522277832,
+          "peak_um": 49.4169807434082,
+          "substantial_fraction": 0.7566964285714286,
+          "runs": {
+            "runs": 35,
+            "median": 1.4,
+            "above_half": 0.934,
+            "above_one": 0.712,
+            "edge_censored": 0.902
+          }
+        },
+        "late": {
+          "mean_um": 9.606597900390625,
+          "peak_um": 44.553436279296875,
+          "substantial_fraction": 0.680921052631579,
+          "runs": {
+            "runs": 24,
+            "median": 0.95,
+            "above_half": 0.928,
+            "above_one": 0.0,
+            "edge_censored": 0.986
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 92.67133,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 21.304784558204034,
+          "pressure_moved_old": 0.0,
+          "moving": 0.45854117027721175,
+          "pinned": 0.24586820128206455,
+          "balance": {
+            "total": 1.4e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 68.72901,
+          "old_paint_supply": 0.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 19.88426477762672,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4471094989990949,
+          "pinned": 0.2536112274519837,
+          "balance": {
+            "total": 2.7e-05,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "f45bcfc90085f16bc69b498f0cd913504fd87083a21d8aa5f8ecff3cb84dfb94",
+      "rgb_sha256": "86b7d817cd5c98c51fabb2ece2c2af8f517fa6e1e43638fa8e650a0056951875"
+    },
+    {
+      "pitch_um": 25.0,
+      "case": "built conforming",
+      "rule": "stock",
+      "context": {
+        "path_span_px": [
+          56,
+          536
+        ],
+        "center_brush_width_px": 120.0,
+        "crop": [
+          0,
+          0,
+          588,
+          200
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 80.0,
+        "covered": 1.0,
+        "relative_head_shift_um": 80.0,
+        "surface_p10_p90_um": [
+          60.99776191711426,
+          101.02101364135743
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 168.43285,
+        "old_paint_supply": 7500.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 38.45740415412671,
+        "pressure_moved_old": 0.0,
+        "moving": 0.46103533010410114,
+        "pinned": 0.23066075553595056,
+        "balance": {
+          "total": 2e-05,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 13.092743873596191,
+          "peak_um": 47.8700065612793,
+          "substantial_fraction": 0.7827380952380952,
+          "runs": {
+            "runs": 28,
+            "median": 1.4,
+            "above_half": 0.95,
+            "above_one": 0.886,
+            "edge_censored": 0.969
+          }
+        },
+        "late": {
+          "mean_um": 9.886636734008789,
+          "peak_um": 37.48450469970703,
+          "substantial_fraction": 0.7203947368421053,
+          "runs": {
+            "runs": 27,
+            "median": 0.95,
+            "above_half": 0.946,
+            "above_one": 0.0,
+            "edge_censored": 0.968
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 91.97139,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 21.212058789764363,
+          "pressure_moved_old": 0.0,
+          "moving": 0.45656690348818935,
+          "pinned": 0.24049255368117883,
+          "balance": {
+            "total": -9.1e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 68.70208,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 19.927386792352422,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4460776285024758,
+          "pinned": 0.2537405652074085,
+          "balance": {
+            "total": -7.5e-05,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "afb72320060cc670c44d5f4193f11904658e1cf5162b0107874dc21ded297718",
+      "rgb_sha256": "bb69be28211a89da86af1db6d98e99bb46a963cdd1a6d96c4d52dd7dd193e5fe"
+    },
+    {
+      "pitch_um": 25.0,
+      "case": "built conforming",
+      "rule": "relative 180",
+      "context": {
+        "path_span_px": [
+          56,
+          536
+        ],
+        "center_brush_width_px": 120.0,
+        "crop": [
+          0,
+          0,
+          588,
+          200
+        ]
+      },
+      "surface": {
+        "mean_coat_um": 80.0,
+        "covered": 1.0,
+        "relative_head_shift_um": 80.0,
+        "surface_p10_p90_um": [
+          60.99776191711426,
+          101.02101364135743
+        ]
+      },
+      "old_height_abs_change": 0.0,
+      "first": {
+        "gross": 161.36479,
+        "old_paint_supply": 7500.0,
+        "old_picked_up": 0.0,
+        "old_released": 0.0,
+        "old_held": 0.0,
+        "pressure_moved": 37.25389113988336,
+        "pressure_moved_old": 0.0,
+        "moving": 0.4328436873755476,
+        "pinned": 0.22095933581408644,
+        "balance": {
+          "total": -8e-05,
+          "donor": 0.0
+        }
+      },
+      "early_and_late": {
+        "body": {
+          "mean_um": 12.770173072814941,
+          "peak_um": 47.795188903808594,
+          "substantial_fraction": 0.7529761904761905,
+          "runs": {
+            "runs": 32,
+            "median": 1.4,
+            "above_half": 0.944,
+            "above_one": 0.767,
+            "edge_censored": 0.939
+          }
+        },
+        "late": {
+          "mean_um": 9.623723030090332,
+          "peak_um": 44.8460693359375,
+          "substantial_fraction": 0.6907894736842105,
+          "runs": {
+            "runs": 24,
+            "median": 0.95,
+            "above_half": 0.918,
+            "above_one": 0.0,
+            "edge_censored": 0.994
+          }
+        }
+      },
+      "contact": {
+        "mean": 28.0,
+        "minimum": 28,
+        "maximum": 28
+      },
+      "next_prints": [
+        {
+          "gross": 92.68987,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 21.30650515475605,
+          "pressure_moved_old": 0.0,
+          "moving": 0.45855676816913415,
+          "pinned": 0.24585326521446405,
+          "balance": {
+            "total": -7.2e-05,
+            "donor": 0.0
+          }
+        },
+        {
+          "gross": 68.7446,
+          "old_paint_supply": 7500.0,
+          "old_picked_up": 0.0,
+          "old_released": 0.0,
+          "old_held": 0.0,
+          "pressure_moved": 19.885661441726704,
+          "pressure_moved_old": 0.0,
+          "moving": 0.4471240150621997,
+          "pinned": 0.25360849715980294,
+          "balance": {
+            "total": -7e-06,
+            "donor": 0.0
+          }
+        }
+      ],
+      "initial_coat_sha256": "afb72320060cc670c44d5f4193f11904658e1cf5162b0107874dc21ded297718",
+      "rgb_sha256": "910c9ac4abc82604b2113dd0744c93d18e3c811c4cd74a64bfe7e42e01e3f667"
+    }
+  ]
+}
