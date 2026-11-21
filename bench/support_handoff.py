@@ -263,6 +263,8 @@ def print_sheet(tiles):
 
 def artist_sequences():
     starter = json.loads((ROOT/"studies/artist-oil.json").read_text())
+    # Preserve the original 13-open-time residual in this historical study.
+    starter["wet_rework"].pop("drying_clock", None)
     sequences = {}
     for state in ("wet", "aged_13", "set_26"):
         doc = dict(starter, actions=list(starter["actions"]))

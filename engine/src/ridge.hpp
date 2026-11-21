@@ -11,9 +11,11 @@ struct RidgeFlow {
     // fractions keep their inventory when differently aged coats meet.
     struct Mixture {
         double amount = 0, wet = 0, film = 0, red = 0, green = 0, blue = 0, tag = 0;
+        float workable_until = 0;
         void add(const Paint &p, float film_depth, double q, double mobile_part) {
             if (q <= 0 || p.amount <= 0)
                 return;
+            if (mobile_part>0) workable_until=std::max(workable_until,p.workable_until);
             amount += q;
             wet += mobile_part;
             film += q * std::clamp(double(film_depth) / p.amount, 0., 1.);
@@ -23,6 +25,7 @@ struct RidgeFlow {
             tag += q * p.color.tracer;
         }
         void add_fraction(const Mixture &p,double share) {
+            if (share>0 && p.wet>0) workable_until=std::max(workable_until,p.workable_until);
             amount+=share*p.amount;
             wet+=share*p.wet;
             film+=share*p.film;
@@ -39,6 +42,7 @@ struct RidgeFlow {
                 at = 0;
                 return;
             }
+            p.workable_until=workable_until;
             p.amount = float(amount);
             roundoff = amount - p.amount;
             p.color = {float(red / amount), float(green / amount), float(blue / amount),
@@ -84,6 +88,10 @@ struct RidgeFlow {
             return 0;
         double age = std::max(0., (now - at) / lifetime);
         return age >= 12. ? 0. : q * std::exp(-age);
+    }
+    static double available(const Paint &paint, double q, double at, double now, double lifetime) {
+        if (paint.workable_until>0 && float(now)>=paint.workable_until) return 0;
+        return mobile(q,at,now,lifetime);
     }
     static float timestamp(double q, double available, double now, double lifetime) {
         if (available <= 0)
@@ -171,9 +179,9 @@ struct RidgeFlow {
                 Node &n = nodes[i];
                 if (depth_to_length == 0) n.pressure = small_slope_pressure(canvas, x, y);
                 if (face_mobility_step) n.outflow_scale = 0;
-                n.lower = mobile(lower(c), c.exposed_at, time, lifetime);
-                n.upper = mobile(upper(c), c.pass_at, time, lifetime);
-                n.buried = mobile(undercoat(c), c.buried_at, time, lifetime);
+                n.lower = available(c.exposed, lower(c), c.exposed_at, time, lifetime);
+                n.upper = available(c.pass, upper(c), c.pass_at, time, lifetime);
+                n.buried = available(c.buried, undercoat(c), c.buried_at, time, lifetime);
                 peak = std::max(peak, n.wet());
             }
         }

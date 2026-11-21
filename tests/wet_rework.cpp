@@ -561,7 +561,93 @@ static void surface_light_control(int scale) {
     check(0,0,w,h,0,0,40,20,.15);
 }
 
+// Prescribe two upwind face transfers so a tagged old coat reaches a third
+// cell. A younger coat occupies a separate stratum throughout the trip.
+static void traveling_age(bool deep, int wait_steps) {
+    Engine e(3,1,7,0xffffff,60,false,1);
+    bp_rework_depth(&e,1);
+    bp_deposition_clock(&e);
+    e.ridge.configure(3,1,1,.001,0);
+    Color blue=pigment(rgb(0x22499b)), red=pigment(rgb(0xc04435));
+    blue.tracer=1;
+    for (int x=0;x<3;++x) {
+        Cell &c=e.canvas[x];
+        c.contact=1;
+        (deep ? c.buried : c.exposed).add(x==0 ? 4 : .5f,blue);
+        e.ridge.mark(x,0);
+    }
+    e.finish_wait(300);
+    for (Cell &c:e.canvas) {
+        c.pass.add(1,red);
+        e.date_deposit(c,1,300);
+    }
+    for (int donor=0;donor<2;++donor) {
+        e.ridge.time=300+120*donor;
+        e.ridge.prepare(e.canvas,60);
+        for (auto &n:e.ridge.nodes) n.east=n.south=0;
+        e.ridge.nodes[donor].east=.35*e.ridge.nodes[donor].wet();
+        e.ridge.transport(e.canvas,1,60);
+    }
+    assert(e.ridge.moved>0);
+    for (int x=0;x<3;++x) {
+        const Cell &c=e.canvas[x];
+        assert((deep ? c.buried : c.exposed).workable_until==720);
+        assert(c.pass.workable_until==1020);
+    }
+    // The shared flow workspace and the read-only export agree at expiry,
+    // even before a subsequent settle has changed the local inventories.
+    e.ridge.time=720;
+    e.ridge.prepare(e.canvas,60);
+    float tracer[3];
+    e.last_sample_time=720;
+    bp_surface(&e,tracer,12,0,0,3,1);
+    for (int x=0;x<3;++x) {
+        assert(tracer[x]==0 && e.ridge.nodes[x].buried+e.ridge.nodes[x].lower==0);
+        assert(e.ridge.nodes[x].upper>0);
+    }
+    for (int j=1;j<=wait_steps;++j) e.finish_wait(420.+300.*j/wait_steps);
+    double red_wet=0, bound_blue=0;
+    for (Cell &c:e.canvas) {
+        assert((deep ? c.buried : c.exposed).amount==0);
+        red_wet+=e.mobile_depth(c,720);
+        bound_blue+=c.bound_tracer;
+    }
+    close_to(red_wet,3*std::exp(-7.),1e-6);
+    close_to(bound_blue,5.,1e-6);
+    e.finish_wait(1020);
+    for (Cell &c:e.canvas) assert(e.mobile_depth(c,1020)==0);
+    close_to(bp_canvas_amount(&e),8.,2e-6);
+    close_to(bp_canvas_donor(&e),5.,2e-6);
+}
+
+static void displaced_age() {
+    Engine e(3,1,7,0xffffff,60,false,1);
+    bp_rework_depth(&e,1);
+    bp_deposition_clock(&e);
+    Color blue=pigment(rgb(0x22499b)), red=pigment(rgb(0xc04435));
+    blue.tracer=1;
+    e.canvas[0].exposed.add(2,blue);
+    e.finish_wait(300);
+    // Place a younger red stratum at one destination and leave the other bare.
+    Cell &mixed=e.canvas[2];
+    mixed.exposed.add(1,red);
+    mixed.exposed_at=300;
+    RidgeFlow::Mixture older,fresh;
+    e.take_displacement(0,0,1,360,older,fresh);
+    assert(older.workable_until==720 && older.tag>0 && fresh.amount==0);
+    for (int x : {1,2}) e.receive_displacement(x,0,older,.5,false,360,0,1);
+    assert(e.canvas[1].exposed.workable_until==720 && mixed.exposed.workable_until==1020);
+    e.finish_wait(720);
+    assert(e.canvas[1].exposed.amount==0 && mixed.exposed.amount>0);
+    e.finish_wait(1020);
+    assert(mixed.exposed.amount==0);
+    close_to(bp_canvas_amount(&e),3.,2e-6);
+    close_to(bp_canvas_donor(&e),2.,2e-6);
+}
+
 int main() {
+    displaced_age();
+    for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);
     sliding_footprint_control();

@@ -6,6 +6,8 @@ from support_handoff import OUT, ROOT, Engine, NATIVE_ID, save, surface
 
 def main():
     starter = json.loads((ROOT/"studies/artist-oil.json").read_text())
+    # This archived comparison uses the original effective-timestamp cutoff.
+    starter["wet_rework"].pop("drying_clock", None)
     rows = []
     for enabled, intervals, lifetimes in ((False,1,13), (True,1,13), (True,13,13), (True,1,26)):
         doc = starter.copy()

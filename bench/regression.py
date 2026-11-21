@@ -193,10 +193,13 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
+    if drying_clock is not None:
+        doc["format"] = "bristle-paint/2"
+        doc["wet_rework"]["drying_clock"] = drying_clock
     if routing:
         doc["wet_rework"]["squeeze_routing"] = routing
     if light is not None:
@@ -588,6 +591,8 @@ def run(strict_reference=False,performance=False):
         receipt["layered_flow_journal"] = squeeze_journal(folder/"layer-flow","pressure-rim/pressure/enabled.json",routing="layered-flow")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
         receipt["firm_tuft_journal"] = squeeze_journal(folder/"firm-tuft", "pressure-rim/pressure/enabled.json", tuft_surface="firm_at_touchdown")
+        receipt["deposition_clock_journal"] = squeeze_journal(folder/"deposition-clock", "pressure-rim/pressure/enabled.json",
+            drying_clock="deposition")
         receipt["surface_light_journal"] = squeeze_journal(folder/"surface-light", "pressure-rim/pressure/enabled.json",
             light=dict(azimuth_deg=135,elevation_deg=25,ambient=.4))
         assert receipt["surface_light_journal"]["image_sha256"] != receipt["pressure_journal"]["image_sha256"]

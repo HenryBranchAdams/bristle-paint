@@ -202,6 +202,8 @@ def artist_setup():
     assert min(combined["strokes"][-1]["donor_in_prints"])>0
     assert wiped["strokes"][-1]["donor_in_prints"]==[0,0]
     save(OUT/"artist-setup.json",dict(before=before,optics=optics,taper=taper,combined=combined,wiped=wiped))
+    # The archived optical/lift study above predates the transport clock.
+    doc["wet_rework"]["drying_clock"] = "deposition"
     save(ROOT/"studies/artist-oil.json",doc)
 
 

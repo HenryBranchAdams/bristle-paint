@@ -98,6 +98,7 @@ def binding():
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
         "bp_set_optical_depth": (integer, [ptr, number]),
+        "bp_deposition_clock": (None, [ptr]),
         "bp_legacy_aging": (None, [ptr]),
         "bp_set_retained_bend": (None, [ptr, integer, number, number]),
         "bp_set_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double), integer]),
@@ -329,8 +330,12 @@ def config_of(document):
         config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_rework" in document:
         option=document["wet_rework"]
-        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","pickup_layers"),"wet_rework")
+        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","pickup_layers","drying_clock"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
+        if "drying_clock" in option:
+            if option["drying_clock"] != "deposition" or document["format"] != FORMAT:
+                raise ValueError("wet_rework.drying_clock requires deposition and bristle-paint/2")
+            config["wet_rework"]["drying_clock"] = "deposition"
         if "pickup_layers" in option:
             if option["pickup_layers"] != "workable":
                 raise ValueError("wet_rework.pickup_layers must be workable")
@@ -416,6 +421,8 @@ class Engine:
             self.lib.bp_legacy_aging(self.handle)
         if "wet_rework" in c:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
+            if "drying_clock" in c["wet_rework"]:
+                self.lib.bp_deposition_clock(self.handle)
             if "pickup_layers" in c["wet_rework"]:
                 self.lib.bp_pickup_undercoat(self.handle, 1)
             if c["wet_rework"].get("squeeze_routing") in GAP_ROUTING:

@@ -111,6 +111,9 @@ const Tables optics;
 struct Paint {
     float amount = 0;
     Color color{};
+    // Absolute cutoff of the youngest constituent on the canvas. Zero uses
+    // the original effective timestamp rule. Brush stores have no drying law.
+    float workable_until = 0;
     void add(float q, Color c) {
         if (q <= 0)
             return;
@@ -134,8 +137,8 @@ struct Cell {
     float rubbed = 0; // Part of the surface inventory lying on crowns from light rubbing.
     float exposed_film = 0, pass_film = 0; // Thin fraction of the two coats, already in their inventories.
     float bound_tracer = 0;
-    double exposed_roundoff = 0, pass_roundoff = 0; // Sub-float material retained between conservative steps.
     uint32_t contact = 0;
+    double exposed_roundoff = 0, pass_roundoff = 0; // Sub-float material retained between conservative steps.
     Paint buried;  // Workable underpaint beneath the most recent completed pass.
     float buried_at = 0, buried_film = 0;
     double buried_roundoff = 0;
@@ -690,7 +693,9 @@ struct Engine {
             for (Paint *p : {&a.tip, &a.belly, &a.skin, &a.pocket})
                 discard(*p, fraction);
     }
+    bool deposition_clock = false;
     void date_deposit(Cell &c, float added, float t) const {
+        if (deposition_clock && added > 0) c.pass.workable_until = t + 12.f*open_seconds;
         if (ridge.enabled() && c.pass.amount > added && c.pass_at < t) {
             double previous = RidgeFlow::mobile(c.pass.amount - added, c.pass_at, t, open_seconds);
             c.pass_at = RidgeFlow::timestamp(c.pass.amount, previous + added, t, open_seconds);
@@ -707,7 +712,10 @@ struct Engine {
             layers.bind(i,w,slice.amount,slice.donor);
     }
     void age_coat(Cell &c, int slot, Paint &paint, double &remainder, float &film, float &at, float t) {
-        if (paint.amount<=0 || t<=at) return;
+        if (paint.amount<=0) return;
+        if (deposition_clock && paint.workable_until==0)
+            paint.workable_until=at+12.f*open_seconds;
+        if (t<=at) return;
         size_t i=size_t(&c-canvas.data());
         auto entry=curing.try_emplace(i);
         auto &cell=entry.first->second;
@@ -717,7 +725,9 @@ struct Engine {
         }
         auto &coat=cell.strata[slot];
         double initial=double(paint.amount)+remainder;
-        if (initial!=coat.last_wet || at!=coat.last_at)
+        if (deposition_clock)
+            coat.expires=paint.workable_until;
+        else if (initial!=coat.last_wet || at!=coat.last_at)
             coat.expires=at+12.f*open_seconds;
         double wet=t>=coat.expires ? 0 : RidgeFlow::mobile(initial,at,t,open_seconds);
         double fixed=initial-wet, thin=film*(fixed/initial);
@@ -1669,9 +1679,9 @@ struct Engine {
     }
     float mobile_depth(const Cell &c, float t) const {
         if (full_rework_depth>0)
-            return float(RidgeFlow::mobile(RidgeFlow::undercoat(c),c.buried_at,t,open_seconds)+
-                         RidgeFlow::mobile(RidgeFlow::lower(c),c.exposed_at,t,open_seconds)+
-                         RidgeFlow::mobile(RidgeFlow::upper(c),c.pass_at,t,open_seconds));
+            return float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,open_seconds)+
+                         RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,open_seconds)+
+                         RidgeFlow::available(c.pass,RidgeFlow::upper(c),c.pass_at,t,open_seconds));
         if (ridge.enabled())
             return float(RidgeFlow::mobile(RidgeFlow::upper(c), c.pass_at, t, open_seconds) +
                          RidgeFlow::mobile(RidgeFlow::lower(c), c.exposed_at, t, open_seconds));
@@ -2406,6 +2416,7 @@ int bp_set_optical_depth(Engine *e,float value) {
     e->optical_depth_scale=value;
     return 1;
 }
+void bp_deposition_clock(Engine *e) { e->deposition_clock=true; }
 void bp_legacy_aging(Engine *e) { e->ordered_aging=false; }
 void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
@@ -2652,9 +2663,9 @@ void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int
             else if (plane==11)
                 *out++ = float(RidgeFlow::undercoat(c)*c.buried.color.tracer);
             else if (plane==12)
-                *out++ = float(RidgeFlow::mobile(RidgeFlow::undercoat(c),c.buried_at,t,e->open_seconds)*c.buried.color.tracer+
-                               RidgeFlow::mobile(RidgeFlow::lower(c),c.exposed_at,t,e->open_seconds)*c.exposed.color.tracer+
-                               RidgeFlow::mobile(RidgeFlow::upper(c),c.pass_at,t,e->open_seconds)*c.pass.color.tracer);
+                *out++ = float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,e->open_seconds)*c.buried.color.tracer+
+                               RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,e->open_seconds)*c.exposed.color.tracer+
+                               RidgeFlow::available(c.pass,RidgeFlow::upper(c),c.pass_at,t,e->open_seconds)*c.pass.color.tracer);
             else
                 *out++ = float(e->ridge.pressure_at(e->canvas, col, row));
         }

@@ -23,6 +23,7 @@ def run(label,original):
         doc["actions"].insert(5,{"op":"wipe","brush":"flat"})
     if label=="historical aging":
         doc["format"]="bristle-paint/1"
+        doc.get("wet_rework", {}).pop("drying_clock", None)
     records=[]
     with Engine(doc) as b:
         w,h,blank=b.pixels()

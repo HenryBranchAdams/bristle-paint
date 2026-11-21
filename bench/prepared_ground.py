@@ -67,11 +67,12 @@ def geometry(doc,mode,large=False):
     return d
 
 
-def run(source,ground,case):
+def run(source,ground,case,resting_flow=False):
     doc=geometry(source,ground)
-    # Isolate the change in workability at identical pre-coat relief. The artist
-    # starter retains normal resting flow. Every comparison arm uses this same switch.
-    doc.pop("leveling")
+    # Disable resting flow for the original equal-relief control. With flow
+    # enabled the timed rest changes both relief and workability.
+    if not resting_flow:
+        doc.pop("leveling")
     red=dict(source["actions"][3],amount=.20 if case=="light" else .86)
     pre=[]
     if case in ("wet","set"):

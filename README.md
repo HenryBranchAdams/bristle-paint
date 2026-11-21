@@ -22,6 +22,8 @@ For a lighter streak within a loaded passage, use a partial-width charge. The ex
 
 After a wet pickup, use a light first landing to save color for the following stroke. On the same loaded-blue pickup, changing the first peak pressure from 0.31 to 0.93 moved most of the visible blue into that first print. Both paths and the second pressure curve stayed fixed. [Matched pressure edits and two clean prints](outputs/paint-physics/Support-handoff.md#directing-the-next-print)
 
+The starter saves a drying clock with the painting. Waiting reduces pickup from an undercoat. Once the simulated film is set, leveling it across neighboring cells leaves it set. The example uses a 60-second open time and a twelve-open-time cutoff. Actual working times depend on the paint and ground. [Timed crossings and two clean prints](outputs/paint-physics/Leveling-age.md)
+
 For overpainting a prepared support, an experimental `canvas.ground_map.tuft_surface` value of `"firm_at_touchdown"` lets set paint shape tuft drag and adhesion on the next stroke. [Buried-ground comparison and two clean prints](outputs/paint-physics/Support-handoff.md) · [Same brush on bare, wet and set panels](outputs/paint-physics/Coat-release.md#the-receiving-surface)
 
 Two experimental options improve numerical sampling of a moving bristle and wet pickup. The strongest visible discrepancy on the reference crossing is still the continuous red entry where the oil breaks into fine tracks. [Matched oil details, lift on two supports and replay settings](outputs/paint-physics/Swept-transfer.md)
