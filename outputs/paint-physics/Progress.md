@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Pressure routing now applies its finished parcels in canvas order. A broad Counterweight crossing took 18% less time in paired runs with exact pixels and material fields. Short exterior release patches interrupted light marks, with weaker later dry pulls. The stock medium edge-wipe turn gives more body and a replayable three-pull sequence. [Pressure receipts](evidence/counterweight/README.md#cost-of-pushing-wet-paint-with-the-brush) · [Patch and medium-charge results](Light-contact.md#release-the-exterior-in-short-patches)
+
 Much of the light wiped flat's exterior charge sat on hairs outside contact. Moving the same paint toward contacting hairs strengthened three successive pulls, and turning interrupted the tracks at firmer pressure. The late band remained pale. A broad Counterweight excerpt spent 87% of its time routing wet paint and solving the pressure field. [Contact and pressure study](Light-contact.md) · [Pressure profile](evidence/counterweight/README.md#cost-of-pushing-wet-paint-with-the-brush)
 
 After a common wet crossing, the compressed brush printed extra blue from its exterior during the next stroke's body. The lower tip transfer limit mostly reduced red, and the firmer controlled wipe became more uniform. [Source separation and native details](Dwell-and-feed.md#separate-compression-from-the-tip-limit)

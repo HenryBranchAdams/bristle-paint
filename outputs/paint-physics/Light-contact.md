@@ -52,6 +52,24 @@ On prepared ground, going from 0.20 to 0.30 pressure raised first-pull volume fr
 
 ![Pressure and turn comparisons from one wiped charge on prepared ground](evidence/exterior-contact/Pressure-and-turn.png)
 
+## Release the exterior in short patches
+
+The experiment lets each supported hair accumulate a release request based on its existing contact. On reaching the threshold, it releases exterior paint over 0.11 brush widths of travel. Paint stays in the ordinary exterior store until it lands. The arm changes neither the handle gesture nor the starting charge. Each first pull uses one fitted gain, then keeps it for the two landings without a reload.
+
+At a matched 21.42-unit first dose, the late even wipe’s typical strongest-color run shortened from 0.475 to 0.275 brush widths on prepared ground. The two photographed oil marks scored 0.175 and 0.100. The measure uses the top quarter of color contrast within each late band, weights track length by painted pixels and bridges holes one common-grid sample long. It measures interruption independently of how dark the paint is. In the virtual body, 0.72% of sites reached 5 µm, up from effectively zero. The late gain at 5 µm was only 0.04 percentage points. Halving the movement steps retained the shorter runs. So did reducing the material pitch to 25 µm on both supports, with the original gains. On the firmer edge wipe the patch reduced the already modest strong-color fraction. [Matched deposits and runs](evidence/coat-pulses/comparison.json) · [Finer movement](evidence/coat-pulses/fine.json) · [Finer material grid](evidence/coat-pulses/grid-wiped.json) · [Photographed and simulated runs](evidence/contact-delivery/track-runs.json)
+
+![Standard and patch release at matched first-stroke dose on prepared ground](evidence/coat-pulses/prepared.png)
+
+The light brush delivered 3.13 and 2.73 units on the two following prepared landings, down from 4.39 and 3.80. Allowing steady release until the first patch opened brought them back to 4.05 and 3.43 at the same first dose. This ties much of the short-pull penalty to waiting for the first release. On the wet crossing the trial picked up the same 73.55 units of blue to two decimal places and printed 20.67 and 7.46 on the following marks, close to the original 20.70 and 7.43. Pressure displacement on the crossing stayed at 97.07 units. Patch release remains experimental. [Early release control](evidence/coat-pulses/entry-release.json) · [Wet crossing balance](evidence/coat-pulses/comparison.json)
+
+## Put enough paint in the late band
+
+At the stock viewing and pigment settings, strong blue on the virtual wiped stroke appeared at about 6 µm. Concentrating all of the paint from the late cross-section into the center band at exactly that thickness could cover at most **6.6%** of the light wipe and **27.0%** of the firmer edge wipe. Both are ideal limits with empty gaps. The photographed oil marks show 32–44% strong color in the equivalent optical readout. Their film height, force and incoming charge are unknown. The bound depends on the stock simulated dose and color response. It explains why reshaping that light dose alone yielded weak dark tracks. [Paired optical and material readout](evidence/contact-delivery/late-dose.json)
+
+Using the current brush, a medium edge wipe retained the same amount of paint as a direct 0.36 load. The prepared stroke at 0.58 pressure delivered 329 units, compared with 134 units after the lighter edge wipe. At that higher dose, the matched patch trial made little change to strong color. Turning the ferrule gave a more varied outline and more strong color with the standard brush. After aligning the band by its center, strong late color rose from roughly 30% to 34% and typical high-color runs shortened from 1.25 to 1.03 brush widths. The following two marks used 52.59 and 41.33 units, close to 53.78 and 41.97 for the straight gesture. The tracks still run much farther than in the photos. [Medium-charge patch control](evidence/coat-pulses/medium-charge.json) · [Stock turns and center-aligned measurements](evidence/coat-pulses/medium-turn.json) · [One charge and three replayable strokes](../../studies/medium-wiped-flat.json)
+
+![Straight, turning and leaning pulls from a medium edge wipe with the two later landings](evidence/coat-pulses/Medium-turn.png)
+
 ```sh
 python3 bench/exterior_funnel.py
 python3 bench/skim_footprint.py
@@ -59,4 +77,13 @@ python3 bench/skim_footprint.py --fine
 python3 bench/local_exterior_contact.py
 python3 bench/coat_placement.py
 python3 bench/wiped_pressure.py
+python3 bench/late_dose.py
+python3 bench/medium_wipe_turn.py
+python3 bench/coat_pulses.py
+python3 bench/coat_pulses.py --fine
+python3 bench/coat_pulses.py --grid --wipe Even
+python3 bench/coat_pulses.py --entry-release --wipe Even --output /path/to/early-release
+python3 bench/coat_pulses.py --entry-release --wipe 'Wipe left' --support prepared --charge .36 \
+  --output /path/to/medium-charge
+python3 paint.py render studies/medium-wiped-flat.json /path/to/three-pulls.png
 ```

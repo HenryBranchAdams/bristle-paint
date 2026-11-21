@@ -1,0 +1,13 @@
+{
+  "native": "19888287d75b8d3f",
+  "study": "studies/medium-wiped-flat.json",
+  "study_sha256": "336b7ad7fa1337c3e56869bb58a9302f19d748f99d87c484cb2433627d02f059",
+  "revision": 6,
+  "paint_deposits": [
+    332.19193,
+    52.59229,
+    41.32617
+  ],
+  "direct_and_journal_png_sha256": "66c7c8917940acf64efd484239cbea640200373e7efffa3cfabcfb86fb1e6b7b",
+  "public_stats_match": true
+}
