@@ -1,0 +1,112 @@
+{
+  "scope": "Three original 576-pixel flat strokes and their setup loads at native material pitch with resting leveling off.",
+  "limitations": "The figures describe this opening replay. Each geometry was profiled once in a separate process.",
+  "native_id": "19888287d75b8d3f",
+  "through_action": 9,
+  "comparison_crop": [
+    0,
+    0,
+    2400,
+    720
+  ],
+  "material_pitch_um": 50.0,
+  "same_common_area": true,
+  "same_aggregate_material": true,
+  "exact_pressure_operation_counts": true,
+  "pressure_operation_counts": {
+    "whole": {
+      "samples": 1844,
+      "touches": 486816,
+      "setup_calls": 1844,
+      "pressure_window_visits": 129124446,
+      "solve_calls": 1738,
+      "active_solver_cell_visits": 99019499,
+      "cg_iterations": 216170,
+      "cg_iterations_x_cells": 12420561249,
+      "routed_cells": 128036539,
+      "zero_pressure_cells": 29408481,
+      "negative_pressure_cells": 859628
+    },
+    "top": {
+      "samples": 1844,
+      "touches": 486816,
+      "setup_calls": 1844,
+      "pressure_window_visits": 129124446,
+      "solve_calls": 1738,
+      "active_solver_cell_visits": 99019499,
+      "cg_iterations": 216170,
+      "cg_iterations_x_cells": 12420561249,
+      "routed_cells": 128036539,
+      "zero_pressure_cells": 29408481,
+      "negative_pressure_cells": 859628
+    }
+  },
+  "readouts": {
+    "whole": {
+      "canvas": [
+        2400,
+        2400
+      ],
+      "init_s": 1.508403625106439,
+      "init_peak_rss_mib": 1036.015625,
+      "painting_s": 77.40262641594745,
+      "painting_peak_rss_mib": 1195.21875,
+      "final_peak_rss_mib": 1195.21875,
+      "stroke_wall_s": {
+        "3": 20.78397925000172,
+        "6": 15.944336000015028,
+        "9": 40.673742582905106
+      },
+      "solve_s": 33.55220870755147,
+      "route_s": 32.5449227016652,
+      "native_storage_last_stroke": {
+        "cell_bytes": 168,
+        "canvas_bytes": 967680000,
+        "curing_value_bytes": 336,
+        "curing_cells": 1105812,
+        "curing_buckets": 1646237,
+        "ground_sample_bytes": 0,
+        "ground_limit_bytes": 0,
+        "film_pixel_bytes": 16384,
+        "displaced_parcel_bytes": 23511040,
+        "receiving_fraction_bytes": 994816,
+        "pressure_solver_bytes": 15833280,
+        "rest_grid_bytes": 0,
+        "layer_history_bytes": 0
+      }
+    },
+    "top": {
+      "canvas": [
+        2400,
+        720
+      ],
+      "init_s": 0.2219215000513941,
+      "init_peak_rss_mib": 359.6875,
+      "painting_s": 73.61007354198955,
+      "painting_peak_rss_mib": 793.015625,
+      "final_peak_rss_mib": 793.765625,
+      "stroke_wall_s": {
+        "3": 20.02735600003507,
+        "6": 14.474442124948837,
+        "9": 39.1081164580537
+      },
+      "solve_s": 32.192558086360805,
+      "route_s": 31.40709524648264,
+      "native_storage_last_stroke": {
+        "cell_bytes": 168,
+        "canvas_bytes": 290304000,
+        "curing_value_bytes": 336,
+        "curing_cells": 1105812,
+        "curing_buckets": 1646237,
+        "ground_sample_bytes": 0,
+        "ground_limit_bytes": 0,
+        "film_pixel_bytes": 16384,
+        "displaced_parcel_bytes": 23511040,
+        "receiving_fraction_bytes": 994816,
+        "pressure_solver_bytes": 15833280,
+        "rest_grid_bytes": 0,
+        "layer_history_bytes": 0
+      }
+    }
+  }
+}

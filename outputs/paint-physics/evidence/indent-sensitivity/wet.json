@@ -1,0 +1,598 @@
+{
+  "kernel": "19888287d75b8d3f",
+  "stock_reset_exact": true,
+  "method": "The same-donor comparison switches indentation after the donor stroke and the receiver's load. The temporary setter preserves accumulated optical backing. It must reproduce all stock material and image digests on a no-op reset and leave all pre-switch digests unchanged.",
+  "rows": [
+    {
+      "initial_indent": 500,
+      "switch_to": null,
+      "initial": {
+        "hairs": "9320770c950711ca9395840fa6001649ff45a38ac0857d0f2974f0c2ef05ea40",
+        "amount": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d",
+        "mobile": "eb4d24f9175b894db9601cbda325e66320d7657a86ffae29b1550ad44029b292",
+        "tracer": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d",
+        "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+        "firm_surface_um": "452dc036f1f2f9bd4577dccb48e9c5bf2c4f492d6b9b46f03ac73d8721310ccb",
+        "free_surface_um": "87cd3a1c74744c2d0bfb73a270132701714c765e3bb24b1ea4e08d4128998ff4"
+      },
+      "donor": {
+        "volume": 426.8359714246579,
+        "sha256": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d",
+        "amount_sha256": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d"
+      },
+      "strokes": [
+        {
+          "gross": 399.00145,
+          "pickup": 73.549,
+          "donor_deposited": 39.870099510531304,
+          "donor_picked_up": 73.54900489366585,
+          "donor_held": 33.67890878090414,
+          "inventory": [
+            231.43444299697876,
+            1566.4441452026367,
+            80.03213930130005,
+            120.39390574581921
+          ],
+          "balance": 3.7657998049667185e-05,
+          "pressure_moved": 97.07428111218572,
+          "pressure_moved_donor": 18.19467634389227,
+          "release": {
+            "peeling_sheet": {
+              "volume": 149.22985490322725,
+              "mean_ms": 294.7354592236323,
+              "last_ms": 530.625,
+              "mean_center_clearance_um": -149.15866230140898,
+              "volume_above_surface": 2.774647907272065
+            },
+            "pinned_foot": {
+              "volume": 9.917331771276622,
+              "mean_ms": 386.6129509027181,
+              "last_ms": 517.5,
+              "mean_center_clearance_um": -45.337222138865336,
+              "volume_above_surface": 1.418899650379899,
+              "volume_at_break": 0.016424652887508273
+            }
+          },
+          "paint_routes": {
+            "pickup": 73.54900489366585,
+            "tip": 177.90125611223286,
+            "flank": 52.60739493926665,
+            "peeling_sheet": 149.22985490322492,
+            "between_hairs": 9.345630040141328,
+            "foot": 9.917331909091676
+          },
+          "donor_routes": {
+            "pickup": 73.54900489366585,
+            "tip": 15.93154230990961,
+            "flank": 3.0272427634076524,
+            "peeling_sheet": 20.717745197724227,
+            "between_hairs": 0.10950356918099914,
+            "foot": 0.08406567066540845
+          },
+          "material_sha256": {
+            "hairs": "355c00a7e082c138085709d5f9180202d28abe345203158a57fd243d72b31e39",
+            "amount": "47b41a2a8336e668f825b7b0e275250f5785b7c6a8e834e33f8683760bc428fe",
+            "mobile": "48d61e78131276a0f8e649f90db87c3fe443d9d9ea91abc9cbbcd9a470f11032",
+            "tracer": "8fe186d664129e2672f1ec33bd258b2160fe78da17414edde1dfcc1f56aea0d4",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "30f50d049373cdb7650879251ef3a5f677fc02998386760b87f1d7bd7625553e",
+            "free_surface_um": "4f5cb4a1191e38e62f611945139accfef5477855a476a40c57c93e94f67f1844"
+          },
+          "rgb_sha256": "2240a8fec53ce54b39708c2f380fdb821de3d3735fb6948e7db23ceef3481bef"
+        },
+        {
+          "gross": 128.08176,
+          "pickup": 0.0,
+          "donor_deposited": 20.69524594459229,
+          "donor_picked_up": 0.0,
+          "donor_held": 12.983666682899454,
+          "inventory": [
+            216.54381680488586,
+            1519.0453510284424,
+            41.700273275375366,
+            92.9335008263588
+          ],
+          "balance": 6.6e-05,
+          "pressure_moved": 25.296793823605775,
+          "pressure_moved_donor": 5.739695691280379,
+          "release": {
+            "peeling_sheet": {
+              "volume": 12.548946899173973,
+              "mean_ms": 211.8129877909813,
+              "last_ms": 260.88235294117646,
+              "mean_center_clearance_um": -109.69487666045744,
+              "volume_above_surface": 0.2197904417215362
+            },
+            "pinned_foot": {
+              "volume": 2.797960896452423,
+              "mean_ms": 238.8281615325125,
+              "last_ms": 265.0,
+              "mean_center_clearance_um": -17.402882930106486,
+              "volume_above_surface": 0.9734011240070686,
+              "volume_at_break": 0.4469535587122664
+            }
+          },
+          "paint_routes": {
+            "pickup": 0.0,
+            "tip": 111.4406196917994,
+            "flank": 0.28628688674539143,
+            "peeling_sheet": 12.548946899173936,
+            "between_hairs": 1.0079509975789458,
+            "foot": 2.7979609023766376
+          },
+          "donor_routes": {
+            "pickup": 0.0,
+            "tip": 19.904762146040394,
+            "flank": 0.10660245878031202,
+            "peeling_sheet": 0.6631296710821012,
+            "between_hairs": 0.006648061449995868,
+            "foot": 0.01410360993001474
+          },
+          "material_sha256": {
+            "hairs": "042d6716da1ca209d8aad293d29b06d7f3c2c650bea3ba4c504db43dd956a6ae",
+            "amount": "15131088c2213ad33b90d70561398d223b8b18e31d6c6d7ca592587de4c01d25",
+            "mobile": "3ff3093430f8eb07b3d10b11ec429437143b61680f270cc386cf59a09826b671",
+            "tracer": "578705b479083edd261f5e1a333d3199e288cdaa129c4973d567f9eca72260bb",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "6db10fc48a23ea5846a8287f9ce0090f2dcac3d006453be957df5539c2a0c2de",
+            "free_surface_um": "3ca0382f8f2cf15b52a8088042ee3bef0204dc1d8b0e8099b92756cc828d4925"
+          },
+          "rgb_sha256": "788f15fec373d7109e77334c92fad253c5c84b39ca9dc33605c3ac69f5faeef7"
+        },
+        {
+          "gross": 113.56891,
+          "pickup": 0.0,
+          "donor_deposited": 7.433001213716181,
+          "donor_picked_up": 0.0,
+          "donor_held": 5.550664875763967,
+          "inventory": [
+            203.06178855895996,
+            1465.0949001312256,
+            24.710848033428192,
+            63.7865389585495
+          ],
+          "balance": 0.000106,
+          "pressure_moved": 24.89070278442984,
+          "pressure_moved_donor": 2.2901817830415716,
+          "release": {
+            "peeling_sheet": {
+              "volume": 12.580739015100274,
+              "mean_ms": 211.79162582854119,
+              "last_ms": 260.88235294117646,
+              "mean_center_clearance_um": -109.97878390566908,
+              "volume_above_surface": 0.23875215076537945
+            },
+            "pinned_foot": {
+              "volume": 2.6173885241499875,
+              "mean_ms": 238.07447038795365,
+              "last_ms": 265.0,
+              "mean_center_clearance_um": -17.464401672322968,
+              "volume_above_surface": 1.0259178322958178,
+              "volume_at_break": 0.42483517006621696
+            }
+          },
+          "paint_routes": {
+            "pickup": 0.0,
+            "tip": 97.19197698311972,
+            "flank": 0.0,
+            "peeling_sheet": 12.58073901510031,
+            "between_hairs": 1.178802681388806,
+            "foot": 2.617388554673601
+          },
+          "donor_routes": {
+            "pickup": 0.0,
+            "tip": 7.16835765526327,
+            "flank": 0.0,
+            "peeling_sheet": 0.25036038428177015,
+            "between_hairs": 0.00521212542768102,
+            "foot": 0.009071049215583462
+          },
+          "material_sha256": {
+            "hairs": "ef6f25dd9afef0bfdabd830e0c236dd7a0eb5a6f43628471e23b05f52938d778",
+            "amount": "6331e00d4807eb42fadeb9cd7540970af9a274fba03b16a8c4105ea419690bc8",
+            "mobile": "92fcd44b8bb3c925ce79c97e2d8faa02cac7e506f8a32e5594bc0464ac9c63aa",
+            "tracer": "ed1501508e62ef49c4de178b07928012be22a820eb48c1614f1672924a5c403a",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "d3d3acbf113c0b2614262701adcc28c9c7bdbee4caf3dad527be0a321767606c",
+            "free_surface_um": "be8895eb1bbae609da702d3b99f91afc87b9ca91062c40ba24066e29f94e6f05"
+          },
+          "rgb_sha256": "1cfd1b2e5913cecc77084f3e6d6a3e6c4d41969abcbb40c85db15a0ed3f51814"
+        }
+      ]
+    },
+    {
+      "initial_indent": 180,
+      "switch_to": null,
+      "initial": {
+        "hairs": "c1e3e5aaf8f7b87591aef48dac94e237bd5debffb177a7359e7c3634f190c418",
+        "amount": "e05706210739f679390a7f77fa0051f6bd5dd614aa1b3808a1196546acc55e55",
+        "mobile": "b09adec7b96ce690108491b7ddff38c8626941afe8fadd0a732d890485f9e96f",
+        "tracer": "e05706210739f679390a7f77fa0051f6bd5dd614aa1b3808a1196546acc55e55",
+        "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+        "firm_surface_um": "2536e4e3aba83833f1dce955ed2c176df31327510b7fa9feda6a914696123907",
+        "free_surface_um": "e812e66a1ad9b258511f3f496d3f9bab06503367f12a01c840ceb820aa879179"
+      },
+      "donor": {
+        "volume": 428.383986876253,
+        "sha256": "e05706210739f679390a7f77fa0051f6bd5dd614aa1b3808a1196546acc55e55",
+        "amount_sha256": "e05706210739f679390a7f77fa0051f6bd5dd614aa1b3808a1196546acc55e55"
+      },
+      "strokes": [
+        {
+          "gross": 408.8658,
+          "pickup": 75.21719,
+          "donor_deposited": 41.01384397103182,
+          "donor_picked_up": 75.2171923621899,
+          "donor_held": 34.203356524057,
+          "inventory": [
+            228.35062718391418,
+            1562.3742427825928,
+            80.74613738059998,
+            118.63741719629616
+          ],
+          "balance": 6.170157163865042e-05,
+          "pressure_moved": 111.86461342524221,
+          "pressure_moved_donor": 20.84206606849896,
+          "release": {
+            "peeling_sheet": {
+              "volume": 150.54060798534516,
+              "mean_ms": 291.9601108534941,
+              "last_ms": 530.625,
+              "mean_center_clearance_um": -65.88754749988877,
+              "volume_above_surface": 2.8920608070288423
+            },
+            "pinned_foot": {
+              "volume": 12.27101798797321,
+              "mean_ms": 406.0176076730954,
+              "last_ms": 535.0,
+              "mean_center_clearance_um": -19.857488889694103,
+              "volume_above_surface": 2.400035977989319,
+              "volume_at_break": 0.6028071073524188
+            }
+          },
+          "paint_routes": {
+            "pickup": 75.2171923621899,
+            "tip": 175.76560724049693,
+            "flank": 60.30460501504577,
+            "peeling_sheet": 150.54060798534374,
+            "between_hairs": 9.983968124352897,
+            "foot": 12.271017950586183
+          },
+          "donor_routes": {
+            "pickup": 75.2171923621899,
+            "tip": 15.995172577315056,
+            "flank": 3.874131685725053,
+            "peeling_sheet": 20.91936743271724,
+            "between_hairs": 0.11917411384798642,
+            "foot": 0.10599815444355155
+          },
+          "material_sha256": {
+            "hairs": "2bfbf88816721bcc8798429b0079388bc52694b9d8d60359921c677d4a7082a3",
+            "amount": "8c31fd2fa9bddce33e5af4d0c3f5edbc97de64902d4b692c3d48c4f1eaf7a4b1",
+            "mobile": "eba04ce9f1a059ffc81b75a641c88e15fef840d57c949bfc228c7fa3ed54244a",
+            "tracer": "979c5b8b27d8277e1546f522b5bf48ecc28338ba911e0deccfcb9fb66d0651b6",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "78ad0c22b1303f27f86c41d4729323a6bbb77f44238889c895d0111242e6d42a",
+            "free_surface_um": "cdc0e88bf1d3630d2e952fe0fbef3671d86ab2a4917ae709809db89493718070"
+          },
+          "rgb_sha256": "3eca7808998044a9b768cbeae9c6095db3c44ca25a197881252aef030d786bb9"
+        },
+        {
+          "gross": 125.47468,
+          "pickup": 0.0,
+          "donor_deposited": 20.866127522569087,
+          "donor_picked_up": 0.0,
+          "donor_held": 13.33723057670315,
+          "inventory": [
+            215.55282831192017,
+            1514.1179218292236,
+            42.978320240974426,
+            91.98472052812576
+          ],
+          "balance": 8.1e-05,
+          "pressure_moved": 28.036188074325544,
+          "pressure_moved_donor": 6.3224427686717215,
+          "release": {
+            "peeling_sheet": {
+              "volume": 12.536845536723783,
+              "mean_ms": 211.81824481810816,
+              "last_ms": 260.88235294117646,
+              "mean_center_clearance_um": -45.215613856528115,
+              "volume_above_surface": 0.24464834479387132
+            },
+            "pinned_foot": {
+              "volume": 2.9047143339107606,
+              "mean_ms": 240.2197840578873,
+              "last_ms": 265.0,
+              "mean_center_clearance_um": -11.48618660359012,
+              "volume_above_surface": 0.9192304695025086,
+              "volume_at_break": 0.45935377036221325
+            }
+          },
+          "paint_routes": {
+            "pickup": 0.0,
+            "tip": 107.89702456288238,
+            "flank": 1.0851025172238433,
+            "peeling_sheet": 12.536845536723721,
+            "between_hairs": 1.050991555264125,
+            "foot": 2.904714378000676
+          },
+          "donor_routes": {
+            "pickup": 0.0,
+            "tip": 19.758722958546464,
+            "flank": 0.40592781138295636,
+            "peeling_sheet": 0.6794680456854242,
+            "between_hairs": 0.007022083914404926,
+            "foot": 0.014986629434291633
+          },
+          "material_sha256": {
+            "hairs": "f65e0047ac633c252b9654855f8d0ab537faa2acbf82cf323da0e286fa034ea1",
+            "amount": "616e71b129295d03a129a24b64927efe828566b511dd1649d937323268dde6a2",
+            "mobile": "96da8603dfaa8212fd7248a6570fe5d1dc5b74d18248dfa867274515af280787",
+            "tracer": "3fb893c76d11bfb0e8b7b04818e2abe83c9e82cdff003459dbfbee3f583bf2a4",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "b07ec59e986ff0304ed4859c8595f9b8df26307795c4b6e2e20d8d3b5213feb7",
+            "free_surface_um": "9040f8056ed96177e76cf5f44bc3bdf8c4edb15759ef040c213ce4f6d7bd0dfd"
+          },
+          "rgb_sha256": "ee844b87bc4f72cbc601d341cf57025e828d75ae3ea5452f60a316d77287acaa"
+        },
+        {
+          "gross": 111.69672,
+          "pickup": 0.0,
+          "donor_deposited": 7.565303226969879,
+          "donor_picked_up": 0.0,
+          "donor_held": 5.771926982614115,
+          "inventory": [
+            202.60438013076782,
+            1460.6733322143555,
+            25.646915584802628,
+            64.01251500844955
+          ],
+          "balance": 0.000154,
+          "pressure_moved": 27.316914211271907,
+          "pressure_moved_donor": 2.505800232334516,
+          "release": {
+            "peeling_sheet": {
+              "volume": 12.689912218164666,
+              "mean_ms": 211.75177952830714,
+              "last_ms": 260.88235294117646,
+              "mean_center_clearance_um": -44.43119145304691,
+              "volume_above_surface": 0.2576103297432809
+            },
+            "pinned_foot": {
+              "volume": 2.714893021331193,
+              "mean_ms": 239.11906671605325,
+              "last_ms": 265.0,
+              "mean_center_clearance_um": -9.45217878272697,
+              "volume_above_surface": 1.006982849270571,
+              "volume_at_break": 0.4637478682270739
+            }
+          },
+          "paint_routes": {
+            "pickup": 0.0,
+            "tip": 95.01315514303828,
+            "flank": 0.026485744573325015,
+            "peeling_sheet": 12.689912218164679,
+            "between_hairs": 1.2522757786815717,
+            "foot": 2.714893018375514
+          },
+          "donor_routes": {
+            "pickup": 0.0,
+            "tip": 7.280638719009337,
+            "flank": 0.004229809879448912,
+            "peeling_sheet": 0.26512536855285546,
+            "between_hairs": 0.005631432142537661,
+            "foot": 0.009677899257571012
+          },
+          "material_sha256": {
+            "hairs": "5219062336b4fd4cab607e77e81e3b30781ef30b08a683a44bf41be6af8ecf95",
+            "amount": "921afb17afae7027b5e6d4f1d4ad923f5f6823d36c7ebf36707579801bef23fb",
+            "mobile": "675b55fb665b8e27230ffb07457d025e5d94007d3971a83fbd62267bcf4a0d5e",
+            "tracer": "a1a1418b7f209e635f23a97d233deb6e365261a1d649565a0fca952bf17732ae",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "94095438b9bf22ef6da9e6b30b5983855863e888d12a35b324490cb9788e9ec7",
+            "free_surface_um": "aec1242c2a28e71eb6aab7b6d1a49ca571d8ce9c37a925f9b59dafedc85b9017"
+          },
+          "rgb_sha256": "063548666300e4c11b4f15221b38c8656fb143cecdc2ba29c76776afd82bb66c"
+        }
+      ]
+    },
+    {
+      "initial_indent": 500,
+      "switch_to": 180,
+      "initial": {
+        "hairs": "9320770c950711ca9395840fa6001649ff45a38ac0857d0f2974f0c2ef05ea40",
+        "amount": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d",
+        "mobile": "eb4d24f9175b894db9601cbda325e66320d7657a86ffae29b1550ad44029b292",
+        "tracer": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d",
+        "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+        "firm_surface_um": "452dc036f1f2f9bd4577dccb48e9c5bf2c4f492d6b9b46f03ac73d8721310ccb",
+        "free_surface_um": "87cd3a1c74744c2d0bfb73a270132701714c765e3bb24b1ea4e08d4128998ff4"
+      },
+      "donor": {
+        "volume": 426.8359714246579,
+        "sha256": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d",
+        "amount_sha256": "94d4e956bd6f291761301760c7a1d7284689ce1f47e8943be9e4a24b1db26e5d"
+      },
+      "strokes": [
+        {
+          "gross": 409.01781,
+          "pickup": 75.5077,
+          "donor_deposited": 41.0856325200849,
+          "donor_picked_up": 75.50770398842539,
+          "donor_held": 34.422076577401675,
+          "inventory": [
+            228.29494524002075,
+            1562.3005294799805,
+            80.95033288002014,
+            118.70103680342436
+          ],
+          "balance": 0.000139,
+          "pressure_moved": 111.68670924687187,
+          "pressure_moved_donor": 20.936003526224017,
+          "release": {
+            "peeling_sheet": {
+              "volume": 150.64497920649427,
+              "mean_ms": 291.982007129875,
+              "last_ms": 530.625,
+              "mean_center_clearance_um": -65.80512297521143,
+              "volume_above_surface": 2.898008661196625
+            },
+            "pinned_foot": {
+              "volume": 12.303589999355609,
+              "mean_ms": 406.11045803163944,
+              "last_ms": 535.0,
+              "mean_center_clearance_um": -19.856547904002525,
+              "volume_above_surface": 2.422686312231235,
+              "volume_at_break": 0.6129335407167673
+            }
+          },
+          "paint_routes": {
+            "pickup": 75.50770398842539,
+            "tip": 175.74470009160547,
+            "flank": 60.31919938177475,
+            "peeling_sheet": 150.6449792064978,
+            "between_hairs": 10.005356944419676,
+            "foot": 12.30359006778383
+          },
+          "donor_routes": {
+            "pickup": 75.50770398842539,
+            "tip": 15.994428073074298,
+            "flank": 3.8762245425847754,
+            "peeling_sheet": 20.98835161107417,
+            "between_hairs": 0.11986853452457563,
+            "foot": 0.10675976046981273
+          },
+          "material_sha256": {
+            "hairs": "91bb5e8513f4eecfe1a49bd845704ecbbf3065829b7cbda595153bbf0143990f",
+            "amount": "37afaf1e3a3e9447b2f172923a8e4d46a59c6bd511f632d95f7170568c62354c",
+            "mobile": "3327e9ffb6911169a6c8559bb308b903db06936ddbd5e47cbf794645d4c11b10",
+            "tracer": "4f1e38bf4dfc75a9c80d3fcd3ade2b7c6f41962eeff2135a831eb0295900b339",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "e81644a00e72a7ba58d175cf69a0431d5895cc89d650d2412822541a4f2ece7c",
+            "free_surface_um": "4c80bc7bd77355adcd074eaf644bf61c26d31b0446d7897f2049f676e57d7755"
+          },
+          "rgb_sha256": "3525d1580d4db6ac23352a8470d8f00b71aa74f2b2af11456279dd869f275b2e"
+        },
+        {
+          "gross": 125.53138,
+          "pickup": 0.0,
+          "donor_deposited": 20.950228126404316,
+          "donor_picked_up": 0.0,
+          "donor_held": 13.47184596043523,
+          "inventory": [
+            215.5392439365387,
+            1514.0283126831055,
+            43.0779983997345,
+            92.0700059235096
+          ],
+          "balance": 4.2e-05,
+          "pressure_moved": 28.050833888015852,
+          "pressure_moved_donor": 6.364786884032079,
+          "release": {
+            "peeling_sheet": {
+              "volume": 12.53713900540475,
+              "mean_ms": 211.8175549713155,
+              "last_ms": 260.88235294117646,
+              "mean_center_clearance_um": -45.21712285453317,
+              "volume_above_surface": 0.24467406904501793
+            },
+            "pinned_foot": {
+              "volume": 2.9045167706767643,
+              "mean_ms": 240.22071275989245,
+              "last_ms": 265.0,
+              "mean_center_clearance_um": -11.48742629929714,
+              "volume_above_surface": 0.9190374942263588,
+              "volume_at_break": 0.4592148019000888
+            }
+          },
+          "paint_routes": {
+            "pickup": 0.0,
+            "tip": 107.90410035434066,
+            "flank": 1.1351240873143678,
+            "peeling_sheet": 12.537139005404715,
+            "between_hairs": 1.0505013252414466,
+            "foot": 2.9045168119929574
+          },
+          "donor_routes": {
+            "pickup": 0.0,
+            "tip": 19.81047319104358,
+            "flank": 0.43544809674767265,
+            "peeling_sheet": 0.6822481643894143,
+            "between_hairs": 0.007045455160904099,
+            "foot": 0.015013225601980998
+          },
+          "material_sha256": {
+            "hairs": "bde3225bc3c403fc147c9d43dfd832c904f51be64366da57a891668d776a411a",
+            "amount": "342ab20f12e7f455e6fed550a22f661ef0ee46479bf053806dd36e904e8d00a7",
+            "mobile": "878ee11688c0b1bf7e8005944aabfe421a35026981ab20240ce530ea7bbfc2de",
+            "tracer": "c8eca38eae098acec5535c0533c52ab2bce3f79cec8b566ca4ba00fb72834d77",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "488b66462d6198f37e641a7ab283dca7ae061f0c9bb0bc73b9c3b0b3d97fef2e",
+            "free_surface_um": "a9dc969cc89093fbee2e045700e014ee07620fb602c93a104f8b42dc24e86287"
+          },
+          "rgb_sha256": "0b1319bfccc9552414fa7892c5fc0b5c7b0bd496c8bdf5c1269143a20c3ecf9f"
+        },
+        {
+          "gross": 111.73485,
+          "pickup": 0.0,
+          "donor_deposited": 7.6233277061788565,
+          "donor_picked_up": 0.0,
+          "donor_held": 5.84851944031301,
+          "inventory": [
+            202.59975290298462,
+            1460.5969467163086,
+            25.702873200178146,
+            64.08114033937454
+          ],
+          "balance": 3.8e-05,
+          "pressure_moved": 27.32167797501288,
+          "pressure_moved_donor": 2.530925837197579,
+          "release": {
+            "peeling_sheet": {
+              "volume": 12.690067030086453,
+              "mean_ms": 211.75173434682068,
+              "last_ms": 260.88235294117646,
+              "mean_center_clearance_um": -44.4326023445827,
+              "volume_above_surface": 0.25762289754630724
+            },
+            "pinned_foot": {
+              "volume": 2.7146389036367395,
+              "mean_ms": 239.11952122799622,
+              "last_ms": 265.0,
+              "mean_center_clearance_um": -9.451522427337373,
+              "volume_above_surface": 1.0069302281481214,
+              "volume_at_break": 0.4636915301089175
+            }
+          },
+          "paint_routes": {
+            "pickup": 0.0,
+            "tip": 95.05077270238895,
+            "flank": 0.027777663879605032,
+            "peeling_sheet": 12.690067030086455,
+            "between_hairs": 1.25159672703578,
+            "foot": 2.7146389022661825
+          },
+          "donor_routes": {
+            "pickup": 0.0,
+            "tip": 7.335893623694061,
+            "flank": 0.00451274679351955,
+            "peeling_sheet": 0.26753062479763773,
+            "between_hairs": 0.005657897908315773,
+            "foot": 0.009732813784783842
+          },
+          "material_sha256": {
+            "hairs": "741f5b6dc8bcdde5e74524e95785c539003e44e20ff878cfbe6ddb27f45e4fca",
+            "amount": "5cbdca28feb7c2967b01660f01fe186323e4384f41374cac1e1300d6b88fa559",
+            "mobile": "c5555a99138c9b8395098b3a05917f02eff3b2db4ad1a359714b35269e8aa568",
+            "tracer": "a5eedc86dafd66b96738405de82a82b1325a78c03b11fd1cae947b0b57dc7e02",
+            "ground_um": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+            "firm_surface_um": "ffdf01e34984dabeb0615a536403b1d7c710ac7279bb653ff51ed51ab6d6c13c",
+            "free_surface_um": "04661b1ace300c813fd8827e871d7f23460c04a3dd2b88c9db26e15f87bc8de0"
+          },
+          "rgb_sha256": "3b28fc4694e1c667248d58da5bd19b78f22d45c8d0dba7102795187c2f1c038e"
+        }
+      ]
+    }
+  ]
+}

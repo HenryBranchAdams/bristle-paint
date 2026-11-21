@@ -1,0 +1,690 @@
+{
+  "kernel": "19888287d75b8d3f",
+  "full_indent_um": 500,
+  "dry": [
+    {
+      "wipe": "Even",
+      "tooth_scale_um": 500,
+      "strokes": [
+        {
+          "deposited": 21.41466,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.00495,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 9.38062623131634,
+          "displaced_donor": 9.38062623131634
+        },
+        {
+          "deposited": 4.3851,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 2.292744681763046,
+          "displaced_donor": 2.292744681763046
+        },
+        {
+          "deposited": 3.7968,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 2.083644561045838,
+          "displaced_donor": 2.083644561045838
+        }
+      ]
+    },
+    {
+      "wipe": "Even",
+      "tooth_scale_um": 180,
+      "strokes": [
+        {
+          "deposited": 24.17467,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.03155,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 10.092827207711055,
+          "displaced_donor": 10.092827207711055
+        },
+        {
+          "deposited": 4.89205,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 2.45274211313797,
+          "displaced_donor": 2.45274211313797
+        },
+        {
+          "deposited": 4.22722,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 2.227576475809373,
+          "displaced_donor": 2.227576475809373
+        }
+      ]
+    },
+    {
+      "wipe": "Loaded",
+      "tooth_scale_um": 500,
+      "strokes": [
+        {
+          "deposited": 787.41152,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 39.21356,
+          "lift_film_deposited": 0.96323,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.7696743561359602,
+              "mean_ms": 1436.2031774858692,
+              "last_ms": 1447.0958042913762,
+              "mean_center_clearance_um": -62.97731624711739,
+              "volume_above_surface": 0.018917544002670587
+            },
+            "pinned_foot": {
+              "volume": 0.48677825565209787,
+              "mean_ms": 1442.6693514753385,
+              "last_ms": 1450.0478338116714,
+              "mean_center_clearance_um": -10.927701883638532,
+              "volume_above_surface": 0.19809730822453275,
+              "volume_at_break": 0.12122419517254457
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.02849369936641339,
+            "tip": 0.7411806567695469,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.19355,
+          "release_bead_deposited": 0.48678,
+          "displaced_volume": 162.95204705716907,
+          "displaced_donor": 162.95204705716907
+        },
+        {
+          "deposited": 141.08773,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 1.03004,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.8044558677287699,
+              "mean_ms": 473.38333930810006,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -67.6748906174124,
+              "volume_above_surface": 0.029691757954075138
+            },
+            "pinned_foot": {
+              "volume": 0.5144476566329104,
+              "mean_ms": 479.32151956481533,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -15.215277781709148,
+              "volume_above_surface": 0.21848406509252527,
+              "volume_at_break": 0.132829977495021
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.010226823261297601,
+            "tip": 0.7942290444674718,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.22558,
+          "release_bead_deposited": 0.51445,
+          "displaced_volume": 48.78831150008094,
+          "displaced_donor": 48.78831150008094
+        },
+        {
+          "deposited": 115.70007,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 1.0576,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.7995208460046394,
+              "mean_ms": 473.3699613475871,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -67.58283359699294,
+              "volume_above_surface": 0.027814679404548983
+            },
+            "pinned_foot": {
+              "volume": 0.5334737453540583,
+              "mean_ms": 479.2325164019074,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -15.853496311412663,
+              "volume_above_surface": 0.2212845370913783,
+              "volume_at_break": 0.1344031762373561
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0042630834531044515,
+            "tip": 0.7952577625515344,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.25808,
+          "release_bead_deposited": 0.53347,
+          "displaced_volume": 46.71166846285884,
+          "displaced_donor": 46.71166846285884
+        }
+      ]
+    },
+    {
+      "wipe": "Loaded",
+      "tooth_scale_um": 180,
+      "strokes": [
+        {
+          "deposited": 780.19088,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 42.959,
+          "lift_film_deposited": 0.97666,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.7711026629507591,
+              "mean_ms": 1436.2170282570933,
+              "last_ms": 1447.0958042913762,
+              "mean_center_clearance_um": -63.02010459989543,
+              "volume_above_surface": 0.018766656648298782
+            },
+            "pinned_foot": {
+              "volume": 0.49647533725692483,
+              "mean_ms": 1442.6353086896315,
+              "last_ms": 1450.0478338116714,
+              "mean_center_clearance_um": -10.64353828360658,
+              "volume_above_surface": 0.2030408174614422,
+              "volume_at_break": 0.12636558938538656
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.029104912082602873,
+            "tip": 0.741997750868157,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.20556,
+          "release_bead_deposited": 0.49648,
+          "displaced_volume": 161.6446993703159,
+          "displaced_donor": 161.6446993703159
+        },
+        {
+          "deposited": 132.27342,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 1.04417,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.8130758393452119,
+              "mean_ms": 473.40776503321484,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -67.93050246081727,
+              "volume_above_surface": 0.029294562370551003
+            },
+            "pinned_foot": {
+              "volume": 0.5177527520809235,
+              "mean_ms": 479.3256993838791,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -15.417158827215763,
+              "volume_above_surface": 0.2195428171835374,
+              "volume_at_break": 0.13384374728775583
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.01148854489094115,
+            "tip": 0.8015872944542703,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.2311,
+          "release_bead_deposited": 0.51775,
+          "displaced_volume": 46.93676230631829,
+          "displaced_donor": 46.93676230631829
+        },
+        {
+          "deposited": 107.85917,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 1.06661,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.8081679760916879,
+              "mean_ms": 473.39571687501274,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -67.86614661540365,
+              "volume_above_surface": 0.02773025745751239
+            },
+            "pinned_foot": {
+              "volume": 0.5338185120390335,
+              "mean_ms": 479.24702679338617,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -15.831950423528577,
+              "volume_above_surface": 0.22232515355881333,
+              "volume_at_break": 0.13534438100487023
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.005095888528703976,
+            "tip": 0.8030720875629838,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.25844,
+          "release_bead_deposited": 0.53382,
+          "displaced_volume": 44.4230905240426,
+          "displaced_donor": 44.4230905240426
+        }
+      ]
+    }
+  ],
+  "wet": [
+    {
+      "tooth_scale_um": 500,
+      "strokes": [
+        {
+          "stroke": {
+            "deposited": 399.00145,
+            "picked_up": 73.549,
+            "pickup_film_deposited": 52.60739,
+            "lift_film_deposited": 158.57548,
+            "release_timing": {
+              "peeling_sheet": {
+                "volume": 149.22985490322725,
+                "mean_ms": 294.7354592236323,
+                "last_ms": 530.625,
+                "mean_center_clearance_um": -149.15866230140898,
+                "volume_above_surface": 2.774647907272065
+              },
+              "pinned_foot": {
+                "volume": 9.917331771276622,
+                "mean_ms": 386.6129509027181,
+                "last_ms": 517.5,
+                "mean_center_clearance_um": -45.337222138865336,
+                "volume_above_surface": 1.418899650379899,
+                "volume_at_break": 0.016424652887508273
+              }
+            },
+            "peeling_sheet_sources": {
+              "exterior": 45.95634906839841,
+              "tip": 103.27350583482995,
+              "belly": 0.0
+            },
+            "interhair_film_deposited": 9.34563,
+            "release_bead_deposited": 9.91733,
+            "displaced_volume": 97.07428111218572,
+            "displaced_donor": 18.19467634389227
+          },
+          "tracer": {
+            "supplied": 2566.940858364105,
+            "wiped": 2140.1048461198807,
+            "on_brushes": {
+              "flat": 33.67890878090414
+            },
+            "last_deposited": 39.870099510531304,
+            "last_picked_up": 73.54900489366585
+          },
+          "error": 7e-06
+        },
+        {
+          "stroke": {
+            "deposited": 128.08176,
+            "picked_up": 0.0,
+            "pickup_film_deposited": 0.28629,
+            "lift_film_deposited": 13.5569,
+            "release_timing": {
+              "peeling_sheet": {
+                "volume": 12.548946899173973,
+                "mean_ms": 211.8129877909813,
+                "last_ms": 260.88235294117646,
+                "mean_center_clearance_um": -109.69487666045744,
+                "volume_above_surface": 0.2197904417215362
+              },
+              "pinned_foot": {
+                "volume": 2.797960896452423,
+                "mean_ms": 238.8281615325125,
+                "last_ms": 265.0,
+                "mean_center_clearance_um": -17.402882930106486,
+                "volume_above_surface": 0.9734011240070686,
+                "volume_at_break": 0.4469535587122664
+              }
+            },
+            "peeling_sheet_sources": {
+              "exterior": 2.76822419515632,
+              "tip": 9.780722704017672,
+              "belly": 0.0
+            },
+            "interhair_film_deposited": 1.00795,
+            "release_bead_deposited": 2.79796,
+            "displaced_volume": 25.296793823605775,
+            "displaced_donor": 5.739695691280379
+          },
+          "tracer": {
+            "supplied": 2566.940858364105,
+            "wiped": 2140.1048461198807,
+            "on_brushes": {
+              "flat": 12.983666682899454
+            },
+            "last_deposited": 20.69524594459229,
+            "last_picked_up": 0.0
+          },
+          "error": -6.6e-05
+        },
+        {
+          "stroke": {
+            "deposited": 113.56891,
+            "picked_up": 0.0,
+            "pickup_film_deposited": 0.0,
+            "lift_film_deposited": 13.75954,
+            "release_timing": {
+              "peeling_sheet": {
+                "volume": 12.580739015100274,
+                "mean_ms": 211.79162582854119,
+                "last_ms": 260.88235294117646,
+                "mean_center_clearance_um": -109.97878390566908,
+                "volume_above_surface": 0.23875215076537945
+              },
+              "pinned_foot": {
+                "volume": 2.6173885241499875,
+                "mean_ms": 238.07447038795365,
+                "last_ms": 265.0,
+                "mean_center_clearance_um": -17.464401672322968,
+                "volume_above_surface": 1.0259178322958178,
+                "volume_at_break": 0.42483517006621696
+              }
+            },
+            "peeling_sheet_sources": {
+              "exterior": 2.006407055579163,
+              "tip": 10.574331959521102,
+              "belly": 0.0
+            },
+            "interhair_film_deposited": 1.1788,
+            "release_bead_deposited": 2.61739,
+            "displaced_volume": 24.89070278442984,
+            "displaced_donor": 2.2901817830415716
+          },
+          "tracer": {
+            "supplied": 2566.940858364105,
+            "wiped": 2140.1048461198807,
+            "on_brushes": {
+              "flat": 5.550664875763967
+            },
+            "last_deposited": 7.433001213716181,
+            "last_picked_up": 0.0
+          },
+          "error": -0.000106
+        }
+      ]
+    },
+    {
+      "tooth_scale_um": 180,
+      "strokes": [
+        {
+          "stroke": {
+            "deposited": 404.57774,
+            "picked_up": 74.29612,
+            "pickup_film_deposited": 56.24705,
+            "lift_film_deposited": 159.25763,
+            "release_timing": {
+              "peeling_sheet": {
+                "volume": 150.39165875107972,
+                "mean_ms": 293.944651107583,
+                "last_ms": 530.625,
+                "mean_center_clearance_um": -150.13113625542638,
+                "volume_above_surface": 2.7630594674021167
+              },
+              "pinned_foot": {
+                "volume": 9.804918860006183,
+                "mean_ms": 386.33048801719195,
+                "last_ms": 517.5,
+                "mean_center_clearance_um": -45.45991075005645,
+                "volume_above_surface": 1.3777834432812597,
+                "volume_at_break": 0.020522586125480302
+              }
+            },
+            "peeling_sheet_sources": {
+              "exterior": 46.04201838862292,
+              "tip": 104.3496403624561,
+              "belly": 0.0
+            },
+            "interhair_film_deposited": 8.86597,
+            "release_bead_deposited": 9.80492,
+            "displaced_volume": 97.07586089147762,
+            "displaced_donor": 18.253907496298485
+          },
+          "tracer": {
+            "supplied": 2566.940858364105,
+            "wiped": 2140.1048461198807,
+            "on_brushes": {
+              "flat": 33.30686420674965
+            },
+            "last_deposited": 40.9892540775626,
+            "last_picked_up": 74.29611565497333
+          },
+          "error": -2.4e-05
+        },
+        {
+          "stroke": {
+            "deposited": 127.96055,
+            "picked_up": 0.0,
+            "pickup_film_deposited": 0.72371,
+            "lift_film_deposited": 13.67871,
+            "release_timing": {
+              "peeling_sheet": {
+                "volume": 12.653197544039854,
+                "mean_ms": 211.82346185953313,
+                "last_ms": 260.88235294117646,
+                "mean_center_clearance_um": -109.83458933705053,
+                "volume_above_surface": 0.21952135398655348
+              },
+              "pinned_foot": {
+                "volume": 2.8338934481748765,
+                "mean_ms": 238.71542923704675,
+                "last_ms": 265.0,
+                "mean_center_clearance_um": -17.661613318284367,
+                "volume_above_surface": 0.9756110821472248,
+                "volume_at_break": 0.4471702027221909
+              }
+            },
+            "peeling_sheet_sources": {
+              "exterior": 2.7496517342699285,
+              "tip": 9.90354580976992,
+              "belly": 0.0
+            },
+            "interhair_film_deposited": 1.02551,
+            "release_bead_deposited": 2.83389,
+            "displaced_volume": 25.268656373230133,
+            "displaced_donor": 5.71383599526005
+          },
+          "tracer": {
+            "supplied": 2566.940858364105,
+            "wiped": 2140.1048461198807,
+            "on_brushes": {
+              "flat": 12.637830181196193
+            },
+            "last_deposited": 20.66903646808568,
+            "last_picked_up": 0.0
+          },
+          "error": -4.5e-05
+        },
+        {
+          "stroke": {
+            "deposited": 112.70605,
+            "picked_up": 0.0,
+            "pickup_film_deposited": 0.01408,
+            "lift_film_deposited": 13.90527,
+            "release_timing": {
+              "peeling_sheet": {
+                "volume": 12.695652632469859,
+                "mean_ms": 211.79072178280381,
+                "last_ms": 260.88235294117646,
+                "mean_center_clearance_um": -110.01285066690755,
+                "volume_above_surface": 0.23974150331714345
+              },
+              "pinned_foot": {
+                "volume": 2.6494182342286194,
+                "mean_ms": 238.00357003201844,
+                "last_ms": 265.0,
+                "mean_center_clearance_um": -17.69203185314173,
+                "volume_above_surface": 1.0318098142415693,
+                "volume_at_break": 0.4271519267349504
+              }
+            },
+            "peeling_sheet_sources": {
+              "exterior": 1.9943916523968808,
+              "tip": 10.701260980073027,
+              "belly": 0.0
+            },
+            "interhair_film_deposited": 1.20961,
+            "release_bead_deposited": 2.64942,
+            "displaced_volume": 24.83286929414481,
+            "displaced_donor": 2.2269373896506894
+          },
+          "tracer": {
+            "supplied": 2566.940858364105,
+            "wiped": 2140.1048461198807,
+            "on_brushes": {
+              "flat": 5.397996440087123
+            },
+            "last_deposited": 7.239834812286661,
+            "last_picked_up": 0.0
+          },
+          "error": -5.1e-05
+        }
+      ]
+    }
+  ]
+}

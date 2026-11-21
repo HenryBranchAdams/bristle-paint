@@ -1,0 +1,4781 @@
+{
+  "kernel": "19888287d75b8d3f",
+  "rows": [
+    {
+      "support": "prepared",
+      "recipe": "medium turn",
+      "pressure": 0.58,
+      "first": {
+        "indent": 500,
+        "initial_sha256": "98c8f6e6c62ade921b45a8ee049602ab383917c55e6d5df059ebdcc10e4298e7",
+        "retained": 0.36,
+        "charge_native": 972.7355279922485,
+        "deposit": 332.19193,
+        "rgb_sha256": "b3cf8c319da5cb69029ea6083388ccd0d2af2fab520d53c1e56246f9a9f4ee65",
+        "gross": 332.19193,
+        "pickup": 0.0,
+        "donor_deposited": 332.1919265038842,
+        "donor_picked_up": 0.0,
+        "donor_held": 640.543532050222,
+        "inventory": [
+          78.91342294216156,
+          554.0399646759033,
+          2.5698901265859604,
+          5.020254305571143
+        ],
+        "balance": 6.374446820700541e-05,
+        "pressure_moved": 110.71313188302861,
+        "pressure_moved_donor": 110.71313188302861,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.4282586144779024,
+            "mean_ms": 1436.101970454532,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -61.876255999150885,
+            "volume_above_surface": 0.014719284557409307
+          },
+          "pinned_foot": {
+            "volume": 0.3482977443654818,
+            "mean_ms": 1443.0038833382146,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -10.48897594615115,
+            "volume_above_surface": 0.15011433663312346,
+            "volume_at_break": 0.10676915489602834
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 6.489162921905518,
+          "aligned_mean": 8.307462692260742,
+          "whole_mean": 3.1121842861175537,
+          "aligned_native_at_least_um": {
+            "2": 0.7894680394680395,
+            "5": 0.6408193908193908,
+            "6": 0.5983483483483484
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.6454761904761904,
+            "runs": {
+              "runs": 69,
+              "median": 3.725,
+              "above_half": 0.947,
+              "above_one": 0.875,
+              "edge_censored": 0.864
+            }
+          },
+          "aligned_strong_color": 0.588,
+          "aligned_rank_color_runs": {
+            "runs": 87,
+            "median": 1.45,
+            "above_half": 0.74,
+            "above_one": 0.563,
+            "edge_censored": 0.55
+          },
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.406670090862601,
+            "peak_um": 28.27837352422648,
+            "substantial_fraction": 0.6476190476190476,
+            "runs": {
+              "runs": 57,
+              "median": 3.8,
+              "above_half": 0.958,
+              "above_one": 0.87,
+              "edge_censored": 0.888
+            }
+          },
+          "transport_residual": 0.16410326118899077,
+          "material_area": 1.0,
+          "whole_material_area": 0.8403174603174604
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 4.106014251708984,
+          "aligned_mean": 5.055542945861816,
+          "whole_mean": 1.8992999792099,
+          "aligned_native_at_least_um": {
+            "2": 0.6805186689579753,
+            "5": 0.44321199812529294,
+            "6": 0.36244336822371503
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.44869565217391305,
+            "runs": {
+              "runs": 85,
+              "median": 2.075,
+              "above_half": 0.784,
+              "above_one": 0.693,
+              "edge_censored": 0.729
+            }
+          },
+          "aligned_strong_color": 0.342,
+          "aligned_rank_color_runs": {
+            "runs": 74,
+            "median": 1.025,
+            "above_half": 0.712,
+            "above_one": 0.527,
+            "edge_censored": 0.591
+          },
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.134315851593892,
+            "peak_um": 21.020945874915924,
+            "substantial_fraction": 0.4890434782608696,
+            "runs": {
+              "runs": 55,
+              "median": 2.85,
+              "above_half": 0.849,
+              "above_one": 0.756,
+              "edge_censored": 0.8
+            }
+          },
+          "transport_residual": 0.20494914689979593,
+          "material_area": 1.0,
+          "whole_material_area": 0.8264161849710983
+        }
+      },
+      "following": [
+        {
+          "gross": 52.59229,
+          "pickup": 0.0,
+          "donor_deposited": 52.592287720721565,
+          "donor_picked_up": 0.0,
+          "donor_held": 587.9512574772708,
+          "inventory": [
+            73.07538545131683,
+            511.289701461792,
+            1.1900185707199853,
+            2.3961519934420346
+          ],
+          "balance": 5.031717898873467e-05,
+          "pressure_moved": 23.005402371456793,
+          "pressure_moved_donor": 23.005402371456793,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4434272046010715,
+              "mean_ms": 473.1104758303022,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -71.28636459617381,
+              "volume_above_surface": 0.01984355741491302
+            },
+            "pinned_foot": {
+              "volume": 0.26169146523898235,
+              "mean_ms": 478.8477565396177,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -22.73682551433971,
+              "volume_above_surface": 0.10245465465413872,
+              "volume_at_break": 0.06994335913623217
+            }
+          },
+          "center_body": {
+            "mean": 2.8058035373687744,
+            "at_least_um": {
+              "2": 0.4537264537264537,
+              "5": 0.2278869778869779,
+              "6": 0.18018018018018017
+            }
+          },
+          "rgb_sha256": "a708fad6c69aaee9049a4029c2a3051f75fcbaadeacb7da461086d514ed39415",
+          "deposit": 52.59229,
+          "donor": 52.592287720721565
+        },
+        {
+          "gross": 41.32617,
+          "pickup": 0.0,
+          "donor_deposited": 41.32617001677386,
+          "donor_picked_up": 0.0,
+          "donor_held": 546.6250512130734,
+          "inventory": [
+            69.21447682380676,
+            475.2128429412842,
+            0.8226852879104172,
+            1.3750461600721142
+          ],
+          "balance": 8.672658282193879e-05,
+          "pressure_moved": 20.931940564990768,
+          "pressure_moved_donor": 20.931940564990768,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.42407671513200046,
+              "mean_ms": 473.0614276864742,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -71.35327732860715,
+              "volume_above_surface": 0.0172277613994964
+            },
+            "pinned_foot": {
+              "volume": 0.25175496047813795,
+              "mean_ms": 478.78553845778924,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -23.53804078095126,
+              "volume_above_surface": 0.09629022824810818,
+              "volume_at_break": 0.06657701340736821
+            }
+          },
+          "center_body": {
+            "mean": 2.2527544498443604,
+            "at_least_um": {
+              "2": 0.40315315315315314,
+              "5": 0.16400491400491402,
+              "6": 0.11466011466011466
+            }
+          },
+          "rgb_sha256": "d5b859254ba4ed5c4c1bd4a445f1b3dfb78af66cc1c05517248419d735f35f8e",
+          "deposit": 41.32617,
+          "donor": 41.32617001677386
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "recipe": "medium turn",
+      "pressure": 0.58,
+      "first": {
+        "indent": 180,
+        "initial_sha256": "98c8f6e6c62ade921b45a8ee049602ab383917c55e6d5df059ebdcc10e4298e7",
+        "retained": 0.36,
+        "charge_native": 972.7355279922485,
+        "deposit": 322.1299,
+        "rgb_sha256": "25c503cd9bfee74d652e255f7cbb774fbb2b8a48fe21d6c8b686101418d24f68",
+        "gross": 322.1299,
+        "pickup": 0.0,
+        "donor_deposited": 322.1299023151714,
+        "donor_picked_up": 0.0,
+        "donor_held": 650.6055938825011,
+        "inventory": [
+          81.46503114700317,
+          561.1263570785522,
+          2.7201067432761192,
+          5.294098913669586
+        ],
+        "balance": 2.6e-05,
+        "pressure_moved": 120.27582267980394,
+        "pressure_moved_donor": 120.27582267980394,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.40909522165021756,
+            "mean_ms": 1436.4437378440198,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -27.952001019625964,
+            "volume_above_surface": 0.007887435848209457
+          },
+          "pinned_foot": {
+            "volume": 0.3475849930409822,
+            "mean_ms": 1443.456205177417,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -11.794291804387253,
+            "volume_above_surface": 0.11385005072224885,
+            "volume_at_break": 0.10446479544043541
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 6.259254455566406,
+          "aligned_mean": 7.993846416473389,
+          "whole_mean": 3.003235340118408,
+          "aligned_native_at_least_um": {
+            "2": 0.7975117975117975,
+            "5": 0.6298798798798799,
+            "6": 0.5817245817245817
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.6333333333333333,
+            "runs": {
+              "runs": 106,
+              "median": 1.875,
+              "above_half": 0.889,
+              "above_one": 0.786,
+              "edge_censored": 0.752
+            }
+          },
+          "aligned_strong_color": 0.564,
+          "aligned_rank_color_runs": {
+            "runs": 105,
+            "median": 0.825,
+            "above_half": 0.633,
+            "above_one": 0.437,
+            "edge_censored": 0.388
+          },
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.115920938030907,
+            "peak_um": 29.204928934341297,
+            "substantial_fraction": 0.6390476190476191,
+            "runs": {
+              "runs": 76,
+              "median": 2.2,
+              "above_half": 0.904,
+              "above_one": 0.81,
+              "edge_censored": 0.772
+            }
+          },
+          "transport_residual": 0.1998690286676589,
+          "material_area": 1.0,
+          "whole_material_area": 0.8427380952380953
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 3.9958600997924805,
+          "aligned_mean": 4.767772674560547,
+          "whole_mean": 1.7979722023010254,
+          "aligned_native_at_least_um": {
+            "2": 0.6366192782377753,
+            "5": 0.401655991251367,
+            "6": 0.33135447586314637
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.4041739130434783,
+            "runs": {
+              "runs": 104,
+              "median": 0.875,
+              "above_half": 0.639,
+              "above_one": 0.488,
+              "edge_censored": 0.563
+            }
+          },
+          "aligned_strong_color": 0.307,
+          "aligned_rank_color_runs": {
+            "runs": 94,
+            "median": 0.475,
+            "above_half": 0.485,
+            "above_one": 0.24,
+            "edge_censored": 0.248
+          },
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 4.865695283278336,
+            "peak_um": 22.410912145569455,
+            "substantial_fraction": 0.45008695652173913,
+            "runs": {
+              "runs": 79,
+              "median": 1.2,
+              "above_half": 0.718,
+              "above_one": 0.583,
+              "edge_censored": 0.608
+            }
+          },
+          "transport_residual": 0.24334553784591476,
+          "material_area": 1.0,
+          "whole_material_area": 0.8279768786127167
+        }
+      },
+      "following": [
+        {
+          "gross": 48.85859,
+          "pickup": 0.0,
+          "donor_deposited": 48.85858560194927,
+          "donor_picked_up": 0.0,
+          "donor_held": 601.7469822424314,
+          "inventory": [
+            76.24708366394043,
+            521.8278102874756,
+            1.2139790190849453,
+            2.4581092719304243
+          ],
+          "balance": 5.2e-05,
+          "pressure_moved": 23.133688666115837,
+          "pressure_moved_donor": 23.133688666115837,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.46036253851311837,
+              "mean_ms": 473.51037631983763,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.92241193280287,
+              "volume_above_surface": 0.00811134741743318
+            },
+            "pinned_foot": {
+              "volume": 0.2910113849738991,
+              "mean_ms": 479.70835453308086,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.597455512823217,
+              "volume_above_surface": 0.09713537625975732,
+              "volume_at_break": 0.07531012750587252
+            }
+          },
+          "center_body": {
+            "mean": 2.6912853717803955,
+            "at_least_um": {
+              "2": 0.4283374283374283,
+              "5": 0.21294021294021295,
+              "6": 0.16400491400491402
+            }
+          },
+          "rgb_sha256": "9228f882044da6b92e76ca972320e55cc626ed231a47b4de6a3dbefb9c3f8768",
+          "deposit": 48.85859,
+          "donor": 48.85858560194927
+        },
+        {
+          "gross": 39.44858,
+          "pickup": 0.0,
+          "donor_deposited": 39.4485811869436,
+          "donor_picked_up": 0.0,
+          "donor_held": 562.2984248994044,
+          "inventory": [
+            72.16807961463928,
+            488.00672817230225,
+            0.760864401062463,
+            1.3627527114004039
+          ],
+          "balance": 2.8e-05,
+          "pressure_moved": 21.098974567423113,
+          "pressure_moved_donor": 21.098974567423113,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.44592139436956857,
+              "mean_ms": 473.475263272371,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.62287041435008,
+              "volume_above_surface": 0.01358087484269059
+            },
+            "pinned_foot": {
+              "volume": 0.28804075765356174,
+              "mean_ms": 479.67234849957237,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.282247843605646,
+              "volume_above_surface": 0.10132902878240202,
+              "volume_at_break": 0.07477923648684737
+            }
+          },
+          "center_body": {
+            "mean": 2.1979565620422363,
+            "at_least_um": {
+              "2": 0.36855036855036855,
+              "5": 0.15765765765765766,
+              "6": 0.11404586404586405
+            }
+          },
+          "rgb_sha256": "8c15661a9f8064f6d03e5b8f95da4aff3192466adebf80df8dc3cb87c23ff596",
+          "deposit": 39.44858,
+          "donor": 39.4485811869436
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "recipe": "medium turn",
+      "pressure": 0.58,
+      "first": {
+        "indent": 80,
+        "initial_sha256": "98c8f6e6c62ade921b45a8ee049602ab383917c55e6d5df059ebdcc10e4298e7",
+        "retained": 0.36,
+        "charge_native": 972.7355279922485,
+        "deposit": 296.42485,
+        "rgb_sha256": "ca02b553a1b85e2e1641954fcdf0d5bc433f407f9c2d6a6f8960688c6afaa75f",
+        "gross": 296.42485,
+        "pickup": 0.0,
+        "donor_deposited": 296.42485311771816,
+        "donor_picked_up": 0.0,
+        "donor_held": 676.3106565140188,
+        "inventory": [
+          86.57321965694427,
+          578.798900604248,
+          3.7773080617189407,
+          7.1612281911075115
+        ],
+        "balance": 1.3e-05,
+        "pressure_moved": 136.08437016742897,
+        "pressure_moved_donor": 136.08437016742897,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.38541210459266906,
+            "mean_ms": 1437.3449755023448,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -19.869516138262412,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.3917227150186591,
+            "mean_ms": 1444.27144040909,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -12.129225068898739,
+            "volume_above_surface": 0.05823434485319012,
+            "volume_at_break": 0.11252074936601275
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 5.580756187438965,
+          "aligned_mean": 7.117809295654297,
+          "whole_mean": 2.691601037979126,
+          "aligned_native_at_least_um": {
+            "2": 0.7838910338910339,
+            "5": 0.5595238095238095,
+            "6": 0.503003003003003
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.5623809523809524,
+            "runs": {
+              "runs": 169,
+              "median": 1.225,
+              "above_half": 0.738,
+              "above_one": 0.594,
+              "edge_censored": 0.442
+            }
+          },
+          "aligned_strong_color": 0.476,
+          "aligned_rank_color_runs": {
+            "runs": 153,
+            "median": 0.35,
+            "above_half": 0.466,
+            "above_one": 0.235,
+            "edge_censored": 0.249
+          },
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              68,
+              3201,
+              7
+            ],
+            "kind_values": [
+              0.0,
+              1.0,
+              3.0
+            ],
+            "per_hair_rate": [
+              0.7777777777777778,
+              0.8974358974358975,
+              0.9914529914529915,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9572649572649573,
+              1.0,
+              1.0,
+              0.9914529914529915,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9743589743589743,
+              0.9829059829059829,
+              0.9829059829059829,
+              0.9743589743589743,
+              0.9401709401709402,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9487179487179487
+            ],
+            "hair_frame_supported": 0.9792429792429792,
+            "hair_frame_mechanical": 0.9771062271062271,
+            "minimum_supported": 25,
+            "mean_supported": 27.418803418803417,
+            "interrupted_hairs": 11,
+            "never_supported": 0,
+            "transitions": 75
+          },
+          "transfer_net": {
+            "mean_um": 7.275813788844542,
+            "peak_um": 30.206071158172563,
+            "substantial_fraction": 0.565,
+            "runs": {
+              "runs": 133,
+              "median": 1.175,
+              "above_half": 0.754,
+              "above_one": 0.551,
+              "edge_censored": 0.415
+            }
+          },
+          "transport_residual": 0.290023056680325,
+          "material_area": 1.0,
+          "whole_material_area": 0.842936507936508
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 3.817229747772217,
+          "aligned_mean": 4.481786251068115,
+          "whole_mean": 1.7023087739944458,
+          "aligned_native_at_least_um": {
+            "2": 0.6039681299796906,
+            "5": 0.3443211998125293,
+            "6": 0.2862052804249336
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.35304347826086957,
+            "runs": {
+              "runs": 117,
+              "median": 0.425,
+              "above_half": 0.431,
+              "above_one": 0.22,
+              "edge_censored": 0.253
+            }
+          },
+          "aligned_strong_color": 0.258,
+          "aligned_rank_color_runs": {
+            "runs": 127,
+            "median": 0.3,
+            "above_half": 0.229,
+            "above_one": 0.062,
+            "edge_censored": 0.174
+          },
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              18,
+              2163,
+              3
+            ],
+            "kind_values": [
+              0.0,
+              1.0,
+              3.0
+            ],
+            "per_hair_rate": [
+              0.8846153846153846,
+              0.9743589743589743,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9871794871794872,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9871794871794872,
+              0.9871794871794872,
+              1.0,
+              0.9871794871794872,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.9615384615384616
+            ],
+            "hair_frame_supported": 0.9917582417582418,
+            "hair_frame_mechanical": 0.9903846153846154,
+            "minimum_supported": 26,
+            "mean_supported": 27.76923076923077,
+            "interrupted_hairs": 7,
+            "never_supported": 0,
+            "transitions": 23
+          },
+          "transfer_net": {
+            "mean_um": 4.614661343050558,
+            "peak_um": 25.92682766728103,
+            "substantial_fraction": 0.3968695652173913,
+            "runs": {
+              "runs": 106,
+              "median": 0.55,
+              "above_half": 0.547,
+              "above_one": 0.305,
+              "edge_censored": 0.389
+            }
+          },
+          "transport_residual": 0.3366034739618037,
+          "material_area": 1.0,
+          "whole_material_area": 0.8301734104046242
+        }
+      },
+      "following": [
+        {
+          "gross": 46.05941,
+          "pickup": 0.0,
+          "donor_deposited": 46.05941216144741,
+          "donor_picked_up": 0.0,
+          "donor_held": 630.2512622719928,
+          "inventory": [
+            81.54023158550262,
+            543.5340337753296,
+            1.6135418801568449,
+            3.5634550310037705
+          ],
+          "balance": 5.555383722821716e-06,
+          "pressure_moved": 24.256245020019634,
+          "pressure_moved_donor": 24.256245020019634,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.44728618960644245,
+              "mean_ms": 474.3691091471655,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -27.448391864974713,
+              "volume_above_surface": 0.009790349763151684
+            },
+            "pinned_foot": {
+              "volume": 0.3666389177660676,
+              "mean_ms": 480.41586071696577,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -17.43896572362377,
+              "volume_above_surface": 0.08810994468240096,
+              "volume_at_break": 0.07823549271870434
+            }
+          },
+          "center_body": {
+            "mean": 2.5485568046569824,
+            "at_least_um": {
+              "2": 0.37448812448812446,
+              "5": 0.19062244062244063,
+              "6": 0.14721539721539723
+            }
+          },
+          "rgb_sha256": "723af5b270f5672739684cbd8a98ab0f06498b871e59d68555bdd7feeb210f23",
+          "deposit": 46.05941,
+          "donor": 46.05941216144741
+        },
+        {
+          "gross": 37.98629,
+          "pickup": 0.0,
+          "donor_deposited": 37.98629388084248,
+          "donor_picked_up": 0.0,
+          "donor_held": 592.265033200536,
+          "inventory": [
+            77.21165180206299,
+            512.0365390777588,
+            0.9674649836160825,
+            2.049377337098134
+          ],
+          "balance": 7.016730751274736e-05,
+          "pressure_moved": 22.011202720690203,
+          "pressure_moved_donor": 22.011202720690203,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4346649565084053,
+              "mean_ms": 474.3411551286488,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -27.3172478339079,
+              "volume_above_surface": 0.00833061642352025
+            },
+            "pinned_foot": {
+              "volume": 0.3579224976892874,
+              "mean_ms": 480.32593748888434,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -17.274872948168927,
+              "volume_above_surface": 0.08303303472530388,
+              "volume_at_break": 0.07536912980322086
+            }
+          },
+          "center_body": {
+            "mean": 2.1191179752349854,
+            "at_least_um": {
+              "2": 0.32534807534807536,
+              "5": 0.14414414414414414,
+              "6": 0.11322686322686323
+            }
+          },
+          "rgb_sha256": "5bc019b6657054214083944645336b3cf52b87faa535eca478d9e023bf6ea792",
+          "deposit": 37.98629,
+          "donor": 37.98629388084248
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "recipe": "medium turn",
+      "pressure": 0.58,
+      "first": {
+        "indent": 180,
+        "initial_sha256": "b9810469d2c9e6a48e25b57932f9d96f5e713392664420d31e59f3edcc0cb48a",
+        "retained": 0.374,
+        "charge_native": 1010.5641279220581,
+        "deposit": 337.39093,
+        "rgb_sha256": "91fe3bdf062f5d393c77a22ba8eeca9f807cfc9f63405964ff9135c1b990aa16",
+        "gross": 337.39093,
+        "pickup": 0.0,
+        "donor_deposited": 337.3909337032913,
+        "donor_picked_up": 0.0,
+        "donor_held": 673.1732160486281,
+        "inventory": [
+          83.90388011932373,
+          581.423261642456,
+          2.5626082122325897,
+          5.283466074615717
+        ],
+        "balance": 1.714739255476161e-05,
+        "pressure_moved": 121.48963531712913,
+        "pressure_moved_donor": 121.48963531712913,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.4114723346231638,
+            "mean_ms": 1436.450839468753,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -28.00064255322232,
+            "volume_above_surface": 0.008302326483521555
+          },
+          "pinned_foot": {
+            "volume": 0.3447418056002789,
+            "mean_ms": 1443.4920308159797,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -11.750390373598828,
+            "volume_above_surface": 0.11376329069025815,
+            "volume_at_break": 0.10414915025467053
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 6.560112476348877,
+          "aligned_mean": 8.379903793334961,
+          "whole_mean": 3.146969795227051,
+          "aligned_native_at_least_um": {
+            "2": 0.8046975546975547,
+            "5": 0.6461818961818961,
+            "6": 0.6017803517803518
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.6466666666666666,
+            "runs": {
+              "runs": 97,
+              "median": 2.7,
+              "above_half": 0.894,
+              "above_one": 0.829,
+              "edge_censored": 0.846
+            }
+          },
+          "aligned_strong_color": 0.585,
+          "aligned_rank_color_runs": {
+            "runs": 105,
+            "median": 0.825,
+            "above_half": 0.663,
+            "above_one": 0.498,
+            "edge_censored": 0.403
+          },
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.503813458588063,
+            "peak_um": 30.174387018196285,
+            "substantial_fraction": 0.655952380952381,
+            "runs": {
+              "runs": 67,
+              "median": 2.475,
+              "above_half": 0.924,
+              "above_one": 0.869,
+              "edge_censored": 0.853
+            }
+          },
+          "transport_residual": 0.19336297072737094,
+          "material_area": 1.0,
+          "whole_material_area": 0.8427777777777777
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 4.2120585441589355,
+          "aligned_mean": 5.043912887573242,
+          "whole_mean": 1.9007431268692017,
+          "aligned_native_at_least_um": {
+            "2": 0.6623965005467896,
+            "5": 0.42649586002187156,
+            "6": 0.3565067958131542
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.4337391304347826,
+            "runs": {
+              "runs": 98,
+              "median": 0.875,
+              "above_half": 0.628,
+              "above_one": 0.493,
+              "edge_censored": 0.559
+            }
+          },
+          "aligned_strong_color": 0.338,
+          "aligned_rank_color_runs": {
+            "runs": 93,
+            "median": 0.5,
+            "above_half": 0.511,
+            "above_one": 0.313,
+            "edge_censored": 0.318
+          },
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.143310400267798,
+            "peak_um": 22.561798384374498,
+            "substantial_fraction": 0.4723478260869565,
+            "runs": {
+              "runs": 80,
+              "median": 1.375,
+              "above_half": 0.719,
+              "above_one": 0.602,
+              "edge_censored": 0.569
+            }
+          },
+          "transport_residual": 0.23456896491937573,
+          "material_area": 1.0,
+          "whole_material_area": 0.8279190751445087
+        }
+      },
+      "following": [
+        {
+          "gross": 51.9109,
+          "pickup": 0.0,
+          "donor_deposited": 51.910902682871836,
+          "donor_picked_up": 0.0,
+          "donor_held": 621.2623125279629,
+          "inventory": [
+            78.28927981853485,
+            539.4845867156982,
+            1.1222884490853176,
+            2.3661575446444383
+          ],
+          "balance": 1.6316362234647386e-05,
+          "pressure_moved": 23.688527310155624,
+          "pressure_moved_donor": 23.688527310155624,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4625296515666757,
+              "mean_ms": 473.5180101984783,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.98677504843063,
+              "volume_above_surface": 0.008235469777619568
+            },
+            "pinned_foot": {
+              "volume": 0.2903149882808975,
+              "mean_ms": 479.73392827211086,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.59823634513599,
+              "volume_above_surface": 0.09743770298291565,
+              "volume_at_break": 0.07528079227404305
+            }
+          },
+          "center_body": {
+            "mean": 2.8562827110290527,
+            "at_least_um": {
+              "2": 0.44676494676494677,
+              "5": 0.23136773136773137,
+              "6": 0.17649467649467648
+            }
+          },
+          "rgb_sha256": "569a3a1f9f7a362e8f816089b6a4da0e3357e7d67152e1bef8b8a5ee78a079de",
+          "deposit": 51.9109,
+          "donor": 51.910902682871836
+        },
+        {
+          "gross": 42.03929,
+          "pickup": 0.0,
+          "donor_deposited": 42.039290157517854,
+          "donor_picked_up": 0.0,
+          "donor_held": 579.222913623873,
+          "inventory": [
+            73.90404880046844,
+            503.3458471298218,
+            0.6995325080042676,
+            1.2734851855784814
+          ],
+          "balance": 9.4e-05,
+          "pressure_moved": 21.70839656542565,
+          "pressure_moved_donor": 21.70839656542565,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4529425493675019,
+              "mean_ms": 473.4883121463084,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.69254826959894,
+              "volume_above_surface": 0.014102801224524708
+            },
+            "pinned_foot": {
+              "volume": 0.2900730527289852,
+              "mean_ms": 479.66806839968916,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.387410155492866,
+              "volume_above_surface": 0.10162185451463301,
+              "volume_at_break": 0.07498843768826191
+            }
+          },
+          "center_body": {
+            "mean": 2.345958709716797,
+            "at_least_um": {
+              "2": 0.3894348894348894,
+              "5": 0.16973791973791974,
+              "6": 0.12796887796887796
+            }
+          },
+          "rgb_sha256": "c91e99599bb809d0ba90cc73b15260c6a87e19f2dc6aaeabf14335ca4547a554",
+          "deposit": 42.03929,
+          "donor": 42.039290157517854
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "recipe": "light pull",
+      "pressure": 0.2,
+      "first": {
+        "indent": 500,
+        "initial_sha256": "f190bbcc15e96c39e06363a89eded946176474baf55a89f4734ce5b3a968f659",
+        "retained": 0.2,
+        "charge_native": 540.4086076021194,
+        "deposit": 21.41466,
+        "rgb_sha256": "8ac211a3cbb0ab9ddecaceb26976e9771a21e3893b907baba06ae903def5f93b",
+        "gross": 21.41466,
+        "pickup": 0.0,
+        "donor_deposited": 21.414662810152823,
+        "donor_picked_up": 0.0,
+        "donor_held": 518.9939517378807,
+        "inventory": [
+          65.65482366085052,
+          389.8653836250305,
+          40.63579276204109,
+          22.837951689958572
+        ],
+        "balance": 1.6132324276441068e-05,
+        "pressure_moved": 9.38062623131634,
+        "pressure_moved_donor": 9.38062623131634,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 0.4883327782154083,
+          "aligned_mean": 0.5037822127342224,
+          "whole_mean": 0.197223961353302,
+          "aligned_native_at_least_um": {
+            "2": 0.02885027885027885,
+            "5": 0.0,
+            "6": 0.0
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.0,
+            "runs": null
+          },
+          "aligned_strong_color": 0.0,
+          "aligned_rank_color_runs": {
+            "runs": 141,
+            "median": 0.5,
+            "above_half": 0.51,
+            "above_one": 0.255,
+            "edge_censored": 0.274
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              1447,
+              987,
+              2
+            ],
+            "kind_values": [
+              0.0,
+              1.0,
+              3.0
+            ],
+            "per_hair_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.3448275862068966,
+              1.0,
+              0.06896551724137931,
+              0.45977011494252873,
+              0.011494252873563218,
+              0.9770114942528736,
+              0.0,
+              0.9885057471264368,
+              1.0,
+              0.05747126436781609,
+              1.0,
+              0.9540229885057471,
+              1.0,
+              1.0,
+              0.9310344827586207,
+              0.0,
+              0.0,
+              0.011494252873563218,
+              0.0,
+              0.0,
+              0.12643678160919541,
+              0.011494252873563218,
+              0.5632183908045977,
+              0.8275862068965517,
+              0.034482758620689655
+            ],
+            "hair_frame_supported": 0.4059934318555008,
+            "hair_frame_mechanical": 0.4051724137931034,
+            "minimum_supported": 9,
+            "mean_supported": 11.367816091954023,
+            "interrupted_hairs": 15,
+            "never_supported": 8,
+            "transitions": 185
+          },
+          "transfer_net": {
+            "mean_um": 0.5079381922564159,
+            "peak_um": 5.041055746914935,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "transport_residual": 0.3551890687470392,
+          "material_area": 1.0,
+          "whole_material_area": 0.6144444444444445
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 0.36687910556793213,
+          "aligned_mean": 0.3749420940876007,
+          "whole_mean": 0.14524507522583008,
+          "aligned_native_at_least_um": {
+            "2": 0.019840649898453366,
+            "5": 0.0001562255897516013,
+            "6": 0.0
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.00034782608695652176,
+            "runs": {
+              "runs": 1,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "aligned_strong_color": 0.0,
+          "aligned_rank_color_runs": {
+            "runs": 142,
+            "median": 0.225,
+            "above_half": 0.107,
+            "above_one": 0.0,
+            "edge_censored": 0.126
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              1014,
+              666
+            ],
+            "kind_values": [
+              0.0,
+              1.0
+            ],
+            "per_hair_rate": [
+              0.0,
+              0.016666666666666666,
+              0.05,
+              0.4166666666666667,
+              1.0,
+              0.15,
+              0.11666666666666667,
+              0.0,
+              0.95,
+              0.05,
+              1.0,
+              1.0,
+              0.2,
+              1.0,
+              0.9166666666666666,
+              0.9833333333333333,
+              1.0,
+              0.75,
+              0.0,
+              0.016666666666666666,
+              0.016666666666666666,
+              0.6333333333333333,
+              0.0,
+              0.2,
+              0.03333333333333333,
+              0.13333333333333333,
+              0.4666666666666667,
+              0.0
+            ],
+            "hair_frame_supported": 0.3964285714285714,
+            "hair_frame_mechanical": 0.3964285714285714,
+            "minimum_supported": 8,
+            "mean_supported": 11.1,
+            "interrupted_hairs": 18,
+            "never_supported": 5,
+            "transitions": 149
+          },
+          "transfer_net": {
+            "mean_um": 0.38214487016411147,
+            "peak_um": 7.607902301897411,
+            "substantial_fraction": 0.00034782608695652176,
+            "runs": {
+              "runs": 1,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "transport_residual": 0.3943292192200958,
+          "material_area": 1.0,
+          "whole_material_area": 0.5951445086705203
+        }
+      },
+      "following": [
+        {
+          "gross": 4.3851,
+          "pickup": 0.0,
+          "donor_deposited": 4.385096594828296,
+          "donor_picked_up": 0.0,
+          "donor_held": 514.6087959706783,
+          "inventory": [
+            65.51134920120239,
+            388.98054790496826,
+            38.425140738487244,
+            21.69175812602043
+          ],
+          "balance": 4.3052853925473755e-05,
+          "pressure_moved": 2.292744681763046,
+          "pressure_moved_donor": 2.292744681763046,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.32499662041664124,
+            "at_least_um": {
+              "2": 0.0018427518427518428,
+              "5": 0.0,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "5d84e1cc13226704a760a9561965c9e160f4637a86da28269988da8717cfbf28",
+          "deposit": 4.3851,
+          "donor": 4.385096594828296
+        },
+        {
+          "gross": 3.7968,
+          "pickup": 0.0,
+          "donor_deposited": 3.7967975110540126,
+          "donor_picked_up": 0.0,
+          "donor_held": 510.8119552731514,
+          "inventory": [
+            65.37796807289124,
+            388.1336679458618,
+            36.68640521168709,
+            20.613914042711258
+          ],
+          "balance": 8.623511916994175e-05,
+          "pressure_moved": 2.083644561045838,
+          "pressure_moved_donor": 2.083644561045838,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.2798953950405121,
+            "at_least_um": {
+              "2": 0.0010237510237510238,
+              "5": 0.0,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "cb8fecc24daee51df3381031b7e304dde45060d9570c2bfd1f8be885aed8c592",
+          "deposit": 3.7968,
+          "donor": 3.7967975110540126
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "recipe": "light pull",
+      "pressure": 0.2,
+      "first": {
+        "indent": 180,
+        "initial_sha256": "f190bbcc15e96c39e06363a89eded946176474baf55a89f4734ce5b3a968f659",
+        "retained": 0.2,
+        "charge_native": 540.4086076021194,
+        "deposit": 26.78097,
+        "rgb_sha256": "bfd382fcdaa62152f9518551aace75f6b048a1ea35bc121bcd1f44340ec54d49",
+        "gross": 26.78097,
+        "pickup": 0.0,
+        "donor_deposited": 26.780973005789978,
+        "donor_picked_up": 0.0,
+        "donor_held": 513.6276479959488,
+        "inventory": [
+          65.0191341638565,
+          388.03323793411255,
+          33.684770345687866,
+          26.89050555229187
+        ],
+        "balance": 2.3e-05,
+        "pressure_moved": 12.429379761789628,
+        "pressure_moved_donor": 12.429379761789628,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 0.5767297744750977,
+          "aligned_mean": 0.5714218616485596,
+          "whole_mean": 0.2540181577205658,
+          "aligned_native_at_least_um": {
+            "2": 0.0622050622050622,
+            "5": 0.007293007293007293,
+            "6": 0.004075504075504076
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.0054761904761904765,
+            "runs": {
+              "runs": 15,
+              "median": 0.05,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.043
+            }
+          },
+          "aligned_strong_color": 0.002,
+          "aligned_rank_color_runs": {
+            "runs": 308,
+            "median": 0.125,
+            "above_half": 0.087,
+            "above_one": 0.0,
+            "edge_censored": 0.055
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              1270,
+              1161,
+              5
+            ],
+            "kind_values": [
+              0.0,
+              1.0,
+              3.0
+            ],
+            "per_hair_rate": [
+              0.1724137931034483,
+              0.11494252873563218,
+              0.2413793103448276,
+              0.7011494252873564,
+              1.0,
+              0.632183908045977,
+              0.5747126436781609,
+              0.21839080459770116,
+              0.367816091954023,
+              0.0,
+              0.25287356321839083,
+              0.8735632183908046,
+              0.21839080459770116,
+              1.0,
+              0.9540229885057471,
+              0.9770114942528736,
+              1.0,
+              0.735632183908046,
+              0.04597701149425287,
+              0.011494252873563218,
+              0.034482758620689655,
+              0.011494252873563218,
+              0.12643678160919541,
+              0.6206896551724138,
+              0.5862068965517241,
+              0.7586206896551724,
+              0.8390804597701149,
+              0.3333333333333333
+            ],
+            "hair_frame_supported": 0.47865353037766833,
+            "hair_frame_mechanical": 0.4766009852216749,
+            "minimum_supported": 8,
+            "mean_supported": 13.402298850574713,
+            "interrupted_hairs": 24,
+            "never_supported": 1,
+            "transitions": 430
+          },
+          "transfer_net": {
+            "mean_um": 0.5930918613959123,
+            "peak_um": 9.912386042997241,
+            "substantial_fraction": 0.011904761904761904,
+            "runs": {
+              "runs": 29,
+              "median": 0.05,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.02
+            }
+          },
+          "transport_residual": 0.4951379319945525,
+          "material_area": 1.0,
+          "whole_material_area": 0.6667460317460318
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 0.4018279016017914,
+          "aligned_mean": 0.4010292887687683,
+          "whole_mean": 0.17115262150764465,
+          "aligned_native_at_least_um": {
+            "2": 0.029214185283549444,
+            "5": 0.0010935791282612093,
+            "6": 0.0007811279487580066
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.0006956521739130435,
+            "runs": {
+              "runs": 2,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "aligned_strong_color": 0.001,
+          "aligned_rank_color_runs": {
+            "runs": 242,
+            "median": 0.1,
+            "above_half": 0.0,
+            "above_one": 0.0,
+            "edge_censored": 0.079
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              864,
+              813,
+              3
+            ],
+            "kind_values": [
+              0.0,
+              1.0,
+              3.0
+            ],
+            "per_hair_rate": [
+              0.08333333333333333,
+              0.31666666666666665,
+              0.36666666666666664,
+              0.7666666666666667,
+              1.0,
+              0.5,
+              0.16666666666666666,
+              0.03333333333333333,
+              0.26666666666666666,
+              0.15,
+              0.9333333333333333,
+              0.9833333333333333,
+              0.7333333333333333,
+              1.0,
+              0.9166666666666666,
+              0.9166666666666666,
+              0.9833333333333333,
+              0.1,
+              0.0,
+              0.03333333333333333,
+              0.08333333333333333,
+              0.6833333333333333,
+              0.5166666666666667,
+              0.6833333333333333,
+              0.48333333333333334,
+              0.43333333333333335,
+              0.4666666666666667,
+              0.0
+            ],
+            "hair_frame_supported": 0.4857142857142857,
+            "hair_frame_mechanical": 0.48392857142857143,
+            "minimum_supported": 6,
+            "mean_supported": 13.6,
+            "interrupted_hairs": 24,
+            "never_supported": 2,
+            "transitions": 302
+          },
+          "transfer_net": {
+            "mean_um": 0.4225378350653519,
+            "peak_um": 8.725820826830883,
+            "substantial_fraction": 0.003130434782608696,
+            "runs": {
+              "runs": 7,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.111
+            }
+          },
+          "transport_residual": 0.5352125577945536,
+          "material_area": 1.0,
+          "whole_material_area": 0.6641618497109827
+        }
+      },
+      "following": [
+        {
+          "gross": 5.81568,
+          "pickup": 0.0,
+          "donor_deposited": 5.815678828489492,
+          "donor_picked_up": 0.0,
+          "donor_held": 507.81195092201233,
+          "inventory": [
+            64.7062497138977,
+            386.5244040489197,
+            31.04000547528267,
+            25.541291683912277
+          ],
+          "balance": 4.3179553017580474e-06,
+          "pressure_moved": 3.045709048728225,
+          "pressure_moved_donor": 3.045709048728225,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.39935848116874695,
+            "at_least_um": {
+              "2": 0.030507780507780507,
+              "5": 0.0004095004095004095,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "af282899c0e650ba1e4ff4de2ec40c6a64ea84df1cebc8d71a01261c75c326e7",
+          "deposit": 5.81568,
+          "donor": 5.815678828489492
+        },
+        {
+          "gross": 5.16313,
+          "pickup": 0.0,
+          "donor_deposited": 5.16312788687748,
+          "donor_picked_up": 0.0,
+          "donor_held": 502.64879478514194,
+          "inventory": [
+            64.43642961978912,
+            385.02475690841675,
+            28.943082943558693,
+            24.24452531337738
+          ],
+          "balance": 2.4e-05,
+          "pressure_moved": 2.783591129425467,
+          "pressure_moved_donor": 2.783591129425467,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.3524952232837677,
+            "at_least_um": {
+              "2": 0.02702702702702703,
+              "5": 0.0,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "a03f02bb5444ddd17131fa9ae5e4c9548689b99f53e553e911532ab6e3ff239f",
+          "deposit": 5.16313,
+          "donor": 5.16312788687748
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "recipe": "loaded pull",
+      "pressure": 0.58,
+      "first": {
+        "indent": 500,
+        "initial_sha256": "17bf27a51f1bbd5c435998a1c6b1510d4c7d586a54ba9d06cb4353b8d20a1f7a",
+        "retained": 0.86,
+        "charge_native": 2323.757041454315,
+        "deposit": 787.41152,
+        "rgb_sha256": "f458d8f93f48f51f9b367caa406d4e6a8e9f7b2544d401fbce5a9a2c34e70099",
+        "gross": 787.41152,
+        "pickup": 0.0,
+        "donor_deposited": 787.4115236306898,
+        "donor_picked_up": 0.0,
+        "donor_held": 1536.3456632904708,
+        "inventory": [
+          172.2610023021698,
+          1348.5948314666748,
+          3.507950071245432,
+          11.981879450380802
+        ],
+        "balance": 0.00014552454240401858,
+        "pressure_moved": 162.95204705716907,
+        "pressure_moved_donor": 162.95204705716907,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.7696743561359602,
+            "mean_ms": 1436.2031774858692,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -62.97731624711739,
+            "volume_above_surface": 0.018917544002670587
+          },
+          "pinned_foot": {
+            "volume": 0.48677825565209787,
+            "mean_ms": 1442.6693514753385,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -10.927701883638532,
+            "volume_above_surface": 0.19809730822453275,
+            "volume_at_break": 0.12122419517254457
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 13.031722068786621,
+          "aligned_mean": 13.078583717346191,
+          "whole_mean": 7.1601362228393555,
+          "aligned_native_at_least_um": {
+            "2": 0.9997854997854998,
+            "5": 0.9561347061347061,
+            "6": 0.9246031746031746
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.9788095238095238,
+            "runs": {
+              "runs": 28,
+              "median": 4.2,
+              "above_half": 0.988,
+              "above_one": 0.988,
+              "edge_censored": 0.988
+            }
+          },
+          "aligned_strong_color": 0.942,
+          "aligned_rank_color_runs": {
+            "runs": 80,
+            "median": 1.85,
+            "above_half": 0.805,
+            "above_one": 0.727,
+            "edge_censored": 0.626
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              2436
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 13.226401785488292,
+            "peak_um": 30.03254626877606,
+            "substantial_fraction": 0.9807142857142858,
+            "runs": {
+              "runs": 27,
+              "median": 4.2,
+              "above_half": 0.996,
+              "above_one": 0.99,
+              "edge_censored": 0.996
+            }
+          },
+          "transport_residual": 0.10860374209635767,
+          "material_area": 1.0,
+          "whole_material_area": 0.807063492063492
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 8.700045585632324,
+          "aligned_mean": 8.799989700317383,
+          "whole_mean": 4.854999542236328,
+          "aligned_native_at_least_um": {
+            "2": 0.9843774410248398,
+            "5": 0.7522262146539603,
+            "6": 0.6981721605999063
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.7888695652173913,
+            "runs": {
+              "runs": 64,
+              "median": 2.875,
+              "above_half": 0.899,
+              "above_one": 0.841,
+              "edge_censored": 0.896
+            }
+          },
+          "aligned_strong_color": 0.681,
+          "aligned_rank_color_runs": {
+            "runs": 39,
+            "median": 1.6,
+            "above_half": 0.816,
+            "above_one": 0.627,
+            "edge_censored": 0.602
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              1680
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.943584990615951,
+            "peak_um": 21.900778219569474,
+            "substantial_fraction": 0.7662608695652174,
+            "runs": {
+              "runs": 39,
+              "median": 2.875,
+              "above_half": 0.939,
+              "above_one": 0.909,
+              "edge_censored": 0.961
+            }
+          },
+          "transport_residual": 0.1365544912881082,
+          "material_area": 1.0,
+          "whole_material_area": 0.8134682080924855
+        }
+      },
+      "following": [
+        {
+          "gross": 141.08773,
+          "pickup": 0.0,
+          "donor_deposited": 141.08773209163752,
+          "donor_picked_up": 0.0,
+          "donor_held": 1395.258015608133,
+          "inventory": [
+            156.4565839767456,
+            1233.739538192749,
+            1.0552855001296848,
+            4.006607938508715
+          ],
+          "balance": 0.0002302691571003379,
+          "pressure_moved": 48.78831150008094,
+          "pressure_moved_donor": 48.78831150008094,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.8044558677287699,
+              "mean_ms": 473.38333930810006,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -67.6748906174124,
+              "volume_above_surface": 0.029691757954075138
+            },
+            "pinned_foot": {
+              "volume": 0.5144476566329104,
+              "mean_ms": 479.32151956481533,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -15.215277781709148,
+              "volume_above_surface": 0.21848406509252527,
+              "volume_at_break": 0.132829977495021
+            }
+          },
+          "center_body": {
+            "mean": 7.347245216369629,
+            "at_least_um": {
+              "2": 0.9684684684684685,
+              "5": 0.7076167076167076,
+              "6": 0.6171171171171171
+            }
+          },
+          "rgb_sha256": "e702c2415a33d3d2871f19da2e13dcd856439f55fa97ca212592f346e836d754",
+          "deposit": 141.08773,
+          "donor": 141.08773209163752
+        },
+        {
+          "gross": 115.70007,
+          "pickup": 0.0,
+          "donor_deposited": 115.7000735763144,
+          "donor_picked_up": 0.0,
+          "donor_held": 1279.5578535483128,
+          "inventory": [
+            144.4479250907898,
+            1133.1020107269287,
+            0.4593550306653924,
+            1.548562699928957
+          ],
+          "balance": 0.00014155667645354697,
+          "pressure_moved": 46.71166846285884,
+          "pressure_moved_donor": 46.71166846285884,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.7995208460046394,
+              "mean_ms": 473.3699613475871,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -67.58283359699294,
+              "volume_above_surface": 0.027814679404548983
+            },
+            "pinned_foot": {
+              "volume": 0.5334737453540583,
+              "mean_ms": 479.2325164019074,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -15.853496311412663,
+              "volume_above_surface": 0.2212845370913783,
+              "volume_at_break": 0.1344031762373561
+            }
+          },
+          "center_body": {
+            "mean": 6.079060077667236,
+            "at_least_um": {
+              "2": 0.9275184275184275,
+              "5": 0.575962325962326,
+              "6": 0.480958230958231
+            }
+          },
+          "rgb_sha256": "c2dc58991b81652aada1d367c00dad8edd1b9192a5ef65b20e21e8191bd641c9",
+          "deposit": 115.70007,
+          "donor": 115.7000735763144
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "recipe": "loaded pull",
+      "pressure": 0.58,
+      "first": {
+        "indent": 180,
+        "initial_sha256": "17bf27a51f1bbd5c435998a1c6b1510d4c7d586a54ba9d06cb4353b8d20a1f7a",
+        "retained": 0.86,
+        "charge_native": 2323.757041454315,
+        "deposit": 766.87337,
+        "rgb_sha256": "2027bdb86ef5a8b97a308a4df0916eb898e11f8e8d0f4548e2bbe5bcdb16b748",
+        "gross": 766.87337,
+        "pickup": 0.0,
+        "donor_deposited": 766.8733754724245,
+        "donor_picked_up": 0.0,
+        "donor_held": 1556.8836538754404,
+        "inventory": [
+          177.75803065299988,
+          1362.3228282928467,
+          4.037828627973795,
+          12.764966301620007
+        ],
+        "balance": 1.5e-05,
+        "pressure_moved": 176.38505610274606,
+        "pressure_moved_donor": 176.38505610274606,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.7470329548299544,
+            "mean_ms": 1436.626991048462,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -28.68194843403769,
+            "volume_above_surface": 0.03604716280304819
+          },
+          "pinned_foot": {
+            "volume": 0.5475840489398252,
+            "mean_ms": 1443.5270916926606,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -10.927765882424543,
+            "volume_above_surface": 0.2079683883512189,
+            "volume_at_break": 0.16054031120620493
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 12.597768783569336,
+          "aligned_mean": 12.660533905029297,
+          "whole_mean": 6.898366928100586,
+          "aligned_native_at_least_um": {
+            "2": 0.9998927498927499,
+            "5": 0.9490561990561991,
+            "6": 0.9074431574431574
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.9752380952380952,
+            "runs": {
+              "runs": 32,
+              "median": 4.2,
+              "above_half": 0.989,
+              "above_one": 0.989,
+              "edge_censored": 0.993
+            }
+          },
+          "aligned_strong_color": 0.927,
+          "aligned_rank_color_runs": {
+            "runs": 93,
+            "median": 1.225,
+            "above_half": 0.68,
+            "above_one": 0.557,
+            "edge_censored": 0.59
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              2436
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 12.821166923813468,
+            "peak_um": 31.21603637417138,
+            "substantial_fraction": 0.9633333333333334,
+            "runs": {
+              "runs": 43,
+              "median": 4.2,
+              "above_half": 0.981,
+              "above_one": 0.951,
+              "edge_censored": 0.949
+            }
+          },
+          "transport_residual": 0.12619764231386607,
+          "material_area": 1.0,
+          "whole_material_area": 0.8112698412698413
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 8.338675498962402,
+          "aligned_mean": 8.470903396606445,
+          "whole_mean": 4.57472038269043,
+          "aligned_native_at_least_um": {
+            "2": 0.9635994375878769,
+            "5": 0.7239493829089205,
+            "6": 0.6605217934697704
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.7610434782608696,
+            "runs": {
+              "runs": 85,
+              "median": 2.125,
+              "above_half": 0.824,
+              "above_one": 0.686,
+              "edge_censored": 0.779
+            }
+          },
+          "aligned_strong_color": 0.645,
+          "aligned_rank_color_runs": {
+            "runs": 73,
+            "median": 0.475,
+            "above_half": 0.467,
+            "above_one": 0.264,
+            "edge_censored": 0.426
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              1680
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.631503265023026,
+            "peak_um": 23.09591938450467,
+            "substantial_fraction": 0.7356521739130435,
+            "runs": {
+              "runs": 64,
+              "median": 2.55,
+              "above_half": 0.838,
+              "above_one": 0.708,
+              "edge_censored": 0.804
+            }
+          },
+          "transport_residual": 0.15718005788831751,
+          "material_area": 1.0,
+          "whole_material_area": 0.8153179190751445
+        }
+      },
+      "following": [
+        {
+          "gross": 130.83597,
+          "pickup": 0.0,
+          "donor_deposited": 130.8359671634208,
+          "donor_picked_up": 0.0,
+          "donor_held": 1426.047719590496,
+          "inventory": [
+            164.25344395637512,
+            1255.8060102462769,
+            1.3503598272800446,
+            4.637905560564011
+          ],
+          "balance": 2.048386113528977e-05,
+          "pressure_moved": 50.01554497225028,
+          "pressure_moved_donor": 50.01554497225028,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.8635029604522374,
+              "mean_ms": 473.86085161197406,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -32.379573128546596,
+              "volume_above_surface": 0.022191580262912736
+            },
+            "pinned_foot": {
+              "volume": 0.6219104164119926,
+              "mean_ms": 480.1240333858788,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -10.699223752138638,
+              "volume_above_surface": 0.1863167337651248,
+              "volume_at_break": 0.13597656554156856
+            }
+          },
+          "center_body": {
+            "mean": 6.770676612854004,
+            "at_least_um": {
+              "2": 0.9432841932841933,
+              "5": 0.6298116298116299,
+              "6": 0.5389025389025389
+            }
+          },
+          "rgb_sha256": "9c88689cb955afc375e4bb333ef68d66476a3aa1f2e61e3cc487b94152ebd6cf",
+          "deposit": 130.83597,
+          "donor": 130.8359671634208
+        },
+        {
+          "gross": 107.17604,
+          "pickup": 0.0,
+          "donor_deposited": 107.1760442084756,
+          "donor_picked_up": 0.0,
+          "donor_held": 1318.8716128739143,
+          "inventory": [
+            152.92985939979553,
+            1163.354084968567,
+            0.6125137135932164,
+            1.9751547919586712
+          ],
+          "balance": 4.5e-05,
+          "pressure_moved": 47.13244088602958,
+          "pressure_moved_donor": 47.13244088602958,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.8560304520385867,
+              "mean_ms": 473.8438376312612,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -32.21957923642676,
+              "volume_above_surface": 0.02142366394260266
+            },
+            "pinned_foot": {
+              "volume": 0.6419181532792209,
+              "mean_ms": 480.04781756829624,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -10.580656893750094,
+              "volume_above_surface": 0.19009913544414303,
+              "volume_at_break": 0.13650269491517975
+            }
+          },
+          "center_body": {
+            "mean": 5.551398277282715,
+            "at_least_um": {
+              "2": 0.8660933660933661,
+              "5": 0.4961097461097461,
+              "6": 0.407043407043407
+            }
+          },
+          "rgb_sha256": "8107ee85c3279d910f0314b44cae2cd2b4a36136afac262963f9e3a18cd7a8f8",
+          "deposit": 107.17604,
+          "donor": 107.1760442084756
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "recipe": "medium turn",
+      "pressure": 0.58,
+      "first": {
+        "indent": 500,
+        "initial_sha256": "98c8f6e6c62ade921b45a8ee049602ab383917c55e6d5df059ebdcc10e4298e7",
+        "retained": 0.36,
+        "charge_native": 972.7355279922485,
+        "deposit": 335.44948,
+        "rgb_sha256": "de62d6a223c3c7c01ef7ab86b18072f237596ddac07b161a6b48ba38e95b27f8",
+        "gross": 335.44948,
+        "pickup": 0.0,
+        "donor_deposited": 335.4494816836534,
+        "donor_picked_up": 0.0,
+        "donor_held": 637.2861484643072,
+        "inventory": [
+          77.91903018951416,
+          551.4415245056152,
+          2.592005332931876,
+          5.333588436245918
+        ],
+        "balance": 0.00010855899301986938,
+        "pressure_moved": 109.28120582411529,
+        "pressure_moved_donor": 109.28120582411529,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.4611515839954791,
+            "mean_ms": 1436.138302160683,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -56.887515522920225,
+            "volume_above_surface": 0.025043408107975514
+          },
+          "pinned_foot": {
+            "volume": 0.27820825127400894,
+            "mean_ms": 1442.3778075130251,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -5.713883287141033,
+            "volume_above_surface": 0.13174806523602456,
+            "volume_at_break": 0.09792286192532629
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 6.474264621734619,
+          "aligned_mean": 8.300775527954102,
+          "whole_mean": 3.1095950603485107,
+          "aligned_native_at_least_um": {
+            "2": 0.7811025311025311,
+            "5": 0.6372801372801373,
+            "6": 0.6003861003861004
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.6428571428571429,
+            "runs": {
+              "runs": 60,
+              "median": 4.2,
+              "above_half": 0.961,
+              "above_one": 0.873,
+              "edge_censored": 0.899
+            }
+          },
+          "aligned_strong_color": 0.586,
+          "aligned_rank_color_runs": {
+            "runs": 70,
+            "median": 1.825,
+            "above_half": 0.782,
+            "above_one": 0.647,
+            "edge_censored": 0.593
+          },
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.397779788525936,
+            "peak_um": 26.151508361363085,
+            "substantial_fraction": 0.6392857142857142,
+            "runs": {
+              "runs": 47,
+              "median": 3.875,
+              "above_half": 0.967,
+              "above_one": 0.878,
+              "edge_censored": 0.919
+            }
+          },
+          "transport_residual": 0.14062432637661007,
+          "material_area": 1.0,
+          "whole_material_area": 0.8397222222222223
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 4.127923965454102,
+          "aligned_mean": 5.182313919067383,
+          "whole_mean": 1.944680094718933,
+          "aligned_native_at_least_um": {
+            "2": 0.6852054366505234,
+            "5": 0.45899078269020466,
+            "6": 0.384783627558194
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.47130434782608693,
+            "runs": {
+              "runs": 60,
+              "median": 2.4,
+              "above_half": 0.841,
+              "above_one": 0.796,
+              "edge_censored": 0.771
+            }
+          },
+          "aligned_strong_color": 0.352,
+          "aligned_rank_color_runs": {
+            "runs": 67,
+            "median": 1.25,
+            "above_half": 0.663,
+            "above_one": 0.622,
+            "edge_censored": 0.535
+          },
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.254829225125308,
+            "peak_um": 21.65169536278853,
+            "substantial_fraction": 0.48730434782608695,
+            "runs": {
+              "runs": 41,
+              "median": 2.675,
+              "above_half": 0.902,
+              "above_one": 0.834,
+              "edge_censored": 0.798
+            }
+          },
+          "transport_residual": 0.19337917791249226,
+          "material_area": 1.0,
+          "whole_material_area": 0.8261849710982659
+        }
+      },
+      "following": [
+        {
+          "gross": 54.96596,
+          "pickup": 0.0,
+          "donor_deposited": 54.965961102236385,
+          "donor_picked_up": 0.0,
+          "donor_held": 582.3201833435193,
+          "inventory": [
+            71.46694886684418,
+            506.88864612579346,
+            1.279586514177936,
+            2.685001836703705
+          ],
+          "balance": 0.00010450077604673425,
+          "pressure_moved": 23.482851957453477,
+          "pressure_moved_donor": 23.482851957453477,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4641757553706397,
+              "mean_ms": 473.11126107083214,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -56.4027077672682,
+              "volume_above_surface": 0.03080693150429851
+            },
+            "pinned_foot": {
+              "volume": 0.3076701509571649,
+              "mean_ms": 479.5625549253778,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -3.742119896079899,
+              "volume_above_surface": 0.1738761811866425,
+              "volume_at_break": 0.11418951296946034
+            }
+          },
+          "center_body": {
+            "mean": 2.823340654373169,
+            "at_least_um": {
+              "2": 0.4537264537264537,
+              "5": 0.23095823095823095,
+              "6": 0.17342342342342343
+            }
+          },
+          "rgb_sha256": "b7b421363c14ff7c2b45fc29887787bddc406be43121c47f372fb076aba344a9",
+          "deposit": 54.96596,
+          "donor": 54.965961102236385
+        },
+        {
+          "gross": 42.74378,
+          "pickup": 0.0,
+          "donor_deposited": 42.743783684825836,
+          "donor_picked_up": 0.0,
+          "donor_held": 539.576369068857,
+          "inventory": [
+            67.61519050598145,
+            469.3703317642212,
+            1.0371420134713674,
+            1.553704785183097
+          ],
+          "balance": 7.367823752701952e-05,
+          "pressure_moved": 21.38264967392072,
+          "pressure_moved_donor": 21.38264967392072,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4421726929287615,
+              "mean_ms": 473.0670847487203,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -56.474414633482255,
+              "volume_above_surface": 0.02819239199941139
+            },
+            "pinned_foot": {
+              "volume": 0.3003291820332379,
+              "mean_ms": 479.38197105832995,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -5.561169801890287,
+              "volume_above_surface": 0.15448563927202486,
+              "volume_at_break": 0.10863704825169407
+            }
+          },
+          "center_body": {
+            "mean": 2.2547547817230225,
+            "at_least_um": {
+              "2": 0.3978296478296478,
+              "5": 0.1678951678951679,
+              "6": 0.12325962325962327
+            }
+          },
+          "rgb_sha256": "7c08f4446674343b09d936bbd596bc8c20d1de79a2777a05e8241e17e0573742",
+          "deposit": 42.74378,
+          "donor": 42.743783684825836
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "recipe": "medium turn",
+      "pressure": 0.58,
+      "first": {
+        "indent": 180,
+        "initial_sha256": "98c8f6e6c62ade921b45a8ee049602ab383917c55e6d5df059ebdcc10e4298e7",
+        "retained": 0.36,
+        "charge_native": 972.7355279922485,
+        "deposit": 339.01735,
+        "rgb_sha256": "001b532e8cf69df95aeab5d287fb41d932e8c2cfa344125e5c6a4dea44a8c4ef",
+        "gross": 339.01735,
+        "pickup": 0.0,
+        "donor_deposited": 339.01735263831875,
+        "donor_picked_up": 0.0,
+        "donor_held": 633.7180915668937,
+        "inventory": [
+          77.09011554718018,
+          548.9066696166992,
+          2.546721775084734,
+          5.174584627929505
+        ],
+        "balance": 7.774925074954808e-05,
+        "pressure_moved": 115.66672202886465,
+        "pressure_moved_donor": 115.66672202886465,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.4822634870412233,
+            "mean_ms": 1436.265308933826,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -21.100335530999683,
+            "volume_above_surface": 0.009566553369318154
+          },
+          "pinned_foot": {
+            "volume": 0.2778982728405026,
+            "mean_ms": 1442.4752685900876,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -3.064525303756654,
+            "volume_above_surface": 0.11576618801336735,
+            "volume_at_break": 0.0932148804422468
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 6.498096942901611,
+          "aligned_mean": 8.333159446716309,
+          "whole_mean": 3.122636318206787,
+          "aligned_native_at_least_um": {
+            "2": 0.784963534963535,
+            "5": 0.638996138996139,
+            "6": 0.6015658515658515
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.645,
+            "runs": {
+              "runs": 60,
+              "median": 4.2,
+              "above_half": 0.961,
+              "above_one": 0.886,
+              "edge_censored": 0.896
+            }
+          },
+          "aligned_strong_color": 0.587,
+          "aligned_rank_color_runs": {
+            "runs": 64,
+            "median": 1.325,
+            "above_half": 0.768,
+            "above_one": 0.636,
+            "edge_censored": 0.584
+          },
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.433289257296746,
+            "peak_um": 26.606942657163017,
+            "substantial_fraction": 0.6419047619047619,
+            "runs": {
+              "runs": 48,
+              "median": 3.875,
+              "above_half": 0.964,
+              "above_one": 0.875,
+              "edge_censored": 0.877
+            }
+          },
+          "transport_residual": 0.14848557796668882,
+          "material_area": 1.0,
+          "whole_material_area": 0.8397222222222223
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 4.168503761291504,
+          "aligned_mean": 5.236078262329102,
+          "whole_mean": 1.9650404453277588,
+          "aligned_native_at_least_um": {
+            "2": 0.6847367598812686,
+            "5": 0.46258397125449147,
+            "6": 0.3893141696609905
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.4747826086956522,
+            "runs": {
+              "runs": 67,
+              "median": 2.325,
+              "above_half": 0.835,
+              "above_one": 0.771,
+              "edge_censored": 0.782
+            }
+          },
+          "aligned_strong_color": 0.356,
+          "aligned_rank_color_runs": {
+            "runs": 76,
+            "median": 1.25,
+            "above_half": 0.684,
+            "above_one": 0.595,
+            "edge_censored": 0.536
+          },
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.309901840750263,
+            "peak_um": 22.0020358551119,
+            "substantial_fraction": 0.49426086956521736,
+            "runs": {
+              "runs": 46,
+              "median": 2.675,
+              "above_half": 0.891,
+              "above_one": 0.804,
+              "edge_censored": 0.805
+            }
+          },
+          "transport_residual": 0.19726806703022023,
+          "material_area": 1.0,
+          "whole_material_area": 0.8261849710982659
+        }
+      },
+      "following": [
+        {
+          "gross": 55.53054,
+          "pickup": 0.0,
+          "donor_deposited": 55.53053662404635,
+          "donor_picked_up": 0.0,
+          "donor_held": 578.1875674953066,
+          "inventory": [
+            70.56104707717896,
+            503.79730129241943,
+            1.230594844022562,
+            2.5986242816856038
+          ],
+          "balance": 6.528502831315564e-05,
+          "pressure_moved": 24.082515658882436,
+          "pressure_moved_donor": 24.082515658882436,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.48084018064418466,
+              "mean_ms": 473.2198901705595,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -20.680826811921758,
+              "volume_above_surface": 0.01586115636483935
+            },
+            "pinned_foot": {
+              "volume": 0.31475406872959866,
+              "mean_ms": 479.62986176101845,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -1.6201111150872725,
+              "volume_above_surface": 0.16589463566197082,
+              "volume_at_break": 0.11923875025240704
+            }
+          },
+          "center_body": {
+            "mean": 2.837712526321411,
+            "at_least_um": {
+              "2": 0.45167895167895167,
+              "5": 0.23382473382473382,
+              "6": 0.1773136773136773
+            }
+          },
+          "rgb_sha256": "ad0ed843aceb37bf6648a86db3c9799bf64434efed228d50d1ecb61932bffd69",
+          "deposit": 55.53054,
+          "donor": 55.53053662404635
+        },
+        {
+          "gross": 43.46207,
+          "pickup": 0.0,
+          "donor_deposited": 43.46207293110391,
+          "donor_picked_up": 0.0,
+          "donor_held": 534.7255077027896,
+          "inventory": [
+            66.58785164356232,
+            465.642370223999,
+            0.9992526826628989,
+            1.4960331525653796
+          ],
+          "balance": 5.2165103738843754e-05,
+          "pressure_moved": 21.735902123378217,
+          "pressure_moved_donor": 21.735902123378217,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4535199302337979,
+              "mean_ms": 473.1655868632098,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -20.533172703183613,
+              "volume_above_surface": 0.013751783811688099
+            },
+            "pinned_foot": {
+              "volume": 0.30442620035410073,
+              "mean_ms": 479.56528548555957,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -1.3498534935104174,
+              "volume_above_surface": 0.16223463270580396,
+              "volume_at_break": 0.12127731525106356
+            }
+          },
+          "center_body": {
+            "mean": 2.2952144145965576,
+            "at_least_um": {
+              "2": 0.3920966420966421,
+              "5": 0.16932841932841933,
+              "6": 0.12878787878787878
+            }
+          },
+          "rgb_sha256": "533a2113644471efccd2b07150e0c527927df178fb1042a44431548c8ca8259f",
+          "deposit": 43.46207,
+          "donor": 43.46207293110391
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "recipe": "medium turn",
+      "pressure": 0.58,
+      "first": {
+        "indent": 80,
+        "initial_sha256": "98c8f6e6c62ade921b45a8ee049602ab383917c55e6d5df059ebdcc10e4298e7",
+        "retained": 0.36,
+        "charge_native": 972.7355279922485,
+        "deposit": 345.26102,
+        "rgb_sha256": "0497e18e6c620483d162cf32828cc460d6681c735c9eb502f289dd23a2147c7c",
+        "gross": 345.26102,
+        "pickup": 0.0,
+        "donor_deposited": 345.26102215389585,
+        "donor_picked_up": 0.0,
+        "donor_held": 627.4744493362638,
+        "inventory": [
+          75.72254657745361,
+          544.4229230880737,
+          2.410457557067275,
+          4.918522113669155
+        ],
+        "balance": 5.1e-05,
+        "pressure_moved": 129.00496167780545,
+        "pressure_moved_donor": 129.00496167780545,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.532860165713171,
+            "mean_ms": 1436.4981461470686,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -9.920692242812898,
+            "volume_above_surface": 0.019425949022226486
+          },
+          "pinned_foot": {
+            "volume": 0.32096914692192513,
+            "mean_ms": 1442.3906287820273,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -1.4325797293161289,
+            "volume_above_surface": 0.14505124156130478,
+            "volume_at_break": 0.09892690752167255
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 6.534722328186035,
+          "aligned_mean": 8.386309623718262,
+          "whole_mean": 3.1446447372436523,
+          "aligned_native_at_least_um": {
+            "2": 0.796010296010296,
+            "5": 0.6438223938223938,
+            "6": 0.6041398541398542
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.6497619047619048,
+            "runs": {
+              "runs": 70,
+              "median": 4.2,
+              "above_half": 0.951,
+              "above_one": 0.915,
+              "edge_censored": 0.857
+            }
+          },
+          "aligned_strong_color": 0.59,
+          "aligned_rank_color_runs": {
+            "runs": 78,
+            "median": 1.375,
+            "above_half": 0.785,
+            "above_one": 0.562,
+            "edge_censored": 0.581
+          },
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.494186602493382,
+            "peak_um": 27.28980855899863,
+            "substantial_fraction": 0.6414285714285715,
+            "runs": {
+              "runs": 50,
+              "median": 3.9,
+              "above_half": 0.967,
+              "above_one": 0.879,
+              "edge_censored": 0.851
+            }
+          },
+          "transport_residual": 0.16618298396247266,
+          "material_area": 1.0,
+          "whole_material_area": 0.8397222222222223
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 4.20466947555542,
+          "aligned_mean": 5.2922682762146,
+          "whole_mean": 1.9862524271011353,
+          "aligned_native_at_least_um": {
+            "2": 0.6889548508045618,
+            "5": 0.471801281049836,
+            "6": 0.38947039525074206
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.48486956521739133,
+            "runs": {
+              "runs": 87,
+              "median": 2.2,
+              "above_half": 0.792,
+              "above_one": 0.714,
+              "edge_censored": 0.775
+            }
+          },
+          "aligned_strong_color": 0.358,
+          "aligned_rank_color_runs": {
+            "runs": 89,
+            "median": 1.1,
+            "above_half": 0.63,
+            "above_one": 0.557,
+            "edge_censored": 0.517
+          },
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.367651886358054,
+            "peak_um": 22.581931076565525,
+            "substantial_fraction": 0.5092173913043478,
+            "runs": {
+              "runs": 48,
+              "median": 2.475,
+              "above_half": 0.872,
+              "above_one": 0.782,
+              "edge_censored": 0.776
+            }
+          },
+          "transport_residual": 0.21021460830676691,
+          "material_area": 1.0,
+          "whole_material_area": 0.8261849710982659
+        }
+      },
+      "following": [
+        {
+          "gross": 56.00848,
+          "pickup": 0.0,
+          "donor_deposited": 56.00848395926331,
+          "donor_picked_up": 0.0,
+          "donor_held": 571.4659980757656,
+          "inventory": [
+            69.22015988826752,
+            498.67640495300293,
+            1.2512136380464653,
+            2.318219596448581
+          ],
+          "balance": 1.826090112899692e-05,
+          "pressure_moved": 25.360898735693972,
+          "pressure_moved_donor": 25.360898735693972,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.5070253915226057,
+              "mean_ms": 473.3508954366817,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -9.758842770774677,
+              "volume_above_surface": 0.014054542495991373
+            },
+            "pinned_foot": {
+              "volume": 0.3146902378421146,
+              "mean_ms": 479.8030661382032,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -1.1243205615995224,
+              "volume_above_surface": 0.14856658142525703,
+              "volume_at_break": 0.10562810843111947
+            }
+          },
+          "center_body": {
+            "mean": 2.8351504802703857,
+            "at_least_um": {
+              "2": 0.44819819819819817,
+              "5": 0.2328009828009828,
+              "6": 0.18325143325143325
+            }
+          },
+          "rgb_sha256": "9e5e180f9933b3542e635835ba1d7f38dcc77832f9d7df7cffd155fe4cad40a9",
+          "deposit": 56.00848,
+          "donor": 56.00848395926331
+        },
+        {
+          "gross": 44.30638,
+          "pickup": 0.0,
+          "donor_deposited": 44.30638442997352,
+          "donor_picked_up": 0.0,
+          "donor_held": 527.1596405606497,
+          "inventory": [
+            65.06095170974731,
+            459.797269821167,
+            0.9221491578746281,
+            1.3792698718607603
+          ],
+          "balance": 8.742391059968213e-06,
+          "pressure_moved": 22.600871851786508,
+          "pressure_moved_donor": 22.600871851786508,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4641238285441749,
+              "mean_ms": 473.25603415023977,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -9.635025217295052,
+              "volume_above_surface": 0.004957530398381919
+            },
+            "pinned_foot": {
+              "volume": 0.30966323411576013,
+              "mean_ms": 479.61938015619234,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -0.8898466063569862,
+              "volume_above_surface": 0.15066430222941563,
+              "volume_at_break": 0.12292758858529851
+            }
+          },
+          "center_body": {
+            "mean": 2.325906276702881,
+            "at_least_um": {
+              "2": 0.3884111384111384,
+              "5": 0.1726044226044226,
+              "6": 0.13472563472563473
+            }
+          },
+          "rgb_sha256": "c0df2b40c29cb4b77c98dc340a7eb68b9cdcede4e48a55919d9bbd7ad3e21e29",
+          "deposit": 44.30638,
+          "donor": 44.30638442997352
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "recipe": "light pull",
+      "pressure": 0.2,
+      "first": {
+        "indent": 500,
+        "initial_sha256": "f190bbcc15e96c39e06363a89eded946176474baf55a89f4734ce5b3a968f659",
+        "retained": 0.2,
+        "charge_native": 540.4086076021194,
+        "deposit": 23.67665,
+        "rgb_sha256": "bc3ca260d1fcf4d783ce871194762163d50b807a6bbc0f9b9375e099826bb680",
+        "gross": 23.67665,
+        "pickup": 0.0,
+        "donor_deposited": 23.676652299102518,
+        "donor_picked_up": 0.0,
+        "donor_held": 516.7319822907448,
+        "inventory": [
+          65.6138254404068,
+          389.61384534835815,
+          52.35086926817894,
+          9.153442233800888
+        ],
+        "balance": 3.616482149482181e-05,
+        "pressure_moved": 10.275449607149946,
+        "pressure_moved_donor": 10.275449607149946,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 0.5658364295959473,
+          "aligned_mean": 0.5856093764305115,
+          "whole_mean": 0.21680830419063568,
+          "aligned_native_at_least_um": {
+            "2": 0.04032604032604033,
+            "5": 0.0,
+            "6": 0.0
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.0,
+            "runs": null
+          },
+          "aligned_strong_color": 0.0,
+          "aligned_rank_color_runs": {
+            "runs": 33,
+            "median": 3.725,
+            "above_half": 0.874,
+            "above_one": 0.874,
+            "edge_censored": 0.903
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              1653,
+              783
+            ],
+            "kind_values": [
+              0.0,
+              1.0
+            ],
+            "per_hair_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "hair_frame_supported": 0.32142857142857145,
+            "hair_frame_mechanical": 0.32142857142857145,
+            "minimum_supported": 9,
+            "mean_supported": 9.0,
+            "interrupted_hairs": 0,
+            "never_supported": 19,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 0.5860194845166946,
+            "peak_um": 5.064006092306954,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "transport_residual": 0.31409363948844804,
+          "material_area": 1.0,
+          "whole_material_area": 0.47
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 0.4278757870197296,
+          "aligned_mean": 0.4452178478240967,
+          "whole_mean": 0.16496127843856812,
+          "aligned_native_at_least_um": {
+            "2": 0.02624589907826902,
+            "5": 0.0,
+            "6": 0.0
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.0,
+            "runs": null
+          },
+          "aligned_strong_color": 0.0,
+          "aligned_rank_color_runs": {
+            "runs": 38,
+            "median": 2.175,
+            "above_half": 0.839,
+            "above_one": 0.815,
+            "edge_censored": 0.759
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              1140,
+              540
+            ],
+            "kind_values": [
+              0.0,
+              1.0
+            ],
+            "per_hair_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "hair_frame_supported": 0.32142857142857145,
+            "hair_frame_mechanical": 0.32142857142857145,
+            "minimum_supported": 9,
+            "mean_supported": 9.0,
+            "interrupted_hairs": 0,
+            "never_supported": 19,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 0.4460065553738975,
+            "peak_um": 3.3139189332723618,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "transport_residual": 0.36936281018452155,
+          "material_area": 1.0,
+          "whole_material_area": 0.47971098265895956
+        }
+      },
+      "following": [
+        {
+          "gross": 4.71871,
+          "pickup": 0.0,
+          "donor_deposited": 4.718707788394908,
+          "donor_picked_up": 0.0,
+          "donor_held": 512.0131116807461,
+          "inventory": [
+            65.4732072353363,
+            388.6362495422363,
+            50.30872866511345,
+            7.594926238059998
+          ],
+          "balance": 0.000127,
+          "pressure_moved": 2.549215325643854,
+          "pressure_moved_donor": 2.549215325643854,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.35715925693511963,
+            "at_least_um": {
+              "2": 0.0045045045045045045,
+              "5": 0.0,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "d588a1f8e470d721fcd2514f23fb970ef7a8010e9098b0ca0db6ce3a7ac4b032",
+          "deposit": 4.71871,
+          "donor": 4.718707788394908
+        },
+        {
+          "gross": 3.94654,
+          "pickup": 0.0,
+          "donor_deposited": 3.946544208293037,
+          "donor_picked_up": 0.0,
+          "donor_held": 508.06649842858315,
+          "inventory": [
+            65.33948361873627,
+            387.70719814300537,
+            48.70675241947174,
+            6.313064247369766
+          ],
+          "balance": 0.000196,
+          "pressure_moved": 2.2927980960895202,
+          "pressure_moved_donor": 2.2927980960895202,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.2980341613292694,
+            "at_least_um": {
+              "2": 0.0,
+              "5": 0.0,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "f09a7f1cf40c084e376eb3a86582d5de6152ba0ea6731147d2664bc591878765",
+          "deposit": 3.94654,
+          "donor": 3.946544208293037
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "recipe": "light pull",
+      "pressure": 0.2,
+      "first": {
+        "indent": 180,
+        "initial_sha256": "f190bbcc15e96c39e06363a89eded946176474baf55a89f4734ce5b3a968f659",
+        "retained": 0.2,
+        "charge_native": 540.4086076021194,
+        "deposit": 23.34782,
+        "rgb_sha256": "1cc34c59b7e0203de16c900f94fde328d8651945a0d0f207fcf9cb437b8b47c7",
+        "gross": 23.34782,
+        "pickup": 0.0,
+        "donor_deposited": 23.347817612406647,
+        "donor_picked_up": 0.0,
+        "donor_held": 517.060820966959,
+        "inventory": [
+          65.61350524425507,
+          389.6148114204407,
+          52.509340196847916,
+          9.323164105415344
+        ],
+        "balance": 4.014823787201749e-05,
+        "pressure_moved": 10.221168406924754,
+        "pressure_moved_donor": 10.221168406924754,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 0.5579279661178589,
+          "aligned_mean": 0.5776745080947876,
+          "whole_mean": 0.21387165784835815,
+          "aligned_native_at_least_um": {
+            "2": 0.03818103818103818,
+            "5": 0.0,
+            "6": 0.0
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.0,
+            "runs": null
+          },
+          "aligned_strong_color": 0.0,
+          "aligned_rank_color_runs": {
+            "runs": 32,
+            "median": 3.725,
+            "above_half": 0.874,
+            "above_one": 0.874,
+            "edge_censored": 0.904
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              1653,
+              783
+            ],
+            "kind_values": [
+              0.0,
+              1.0
+            ],
+            "per_hair_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "hair_frame_supported": 0.32142857142857145,
+            "hair_frame_mechanical": 0.32142857142857145,
+            "minimum_supported": 9,
+            "mean_supported": 9.0,
+            "interrupted_hairs": 0,
+            "never_supported": 19,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 0.5780672564548491,
+            "peak_um": 4.968745576552465,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "transport_residual": 0.31382845189839204,
+          "material_area": 1.0,
+          "whole_material_area": 0.47
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 0.42305320501327515,
+          "aligned_mean": 0.44039666652679443,
+          "whole_mean": 0.16317619383335114,
+          "aligned_native_at_least_um": {
+            "2": 0.02624589907826902,
+            "5": 0.0,
+            "6": 0.0
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.0,
+            "runs": null
+          },
+          "aligned_strong_color": 0.0,
+          "aligned_rank_color_runs": {
+            "runs": 38,
+            "median": 2.175,
+            "above_half": 0.834,
+            "above_one": 0.802,
+            "edge_censored": 0.765
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              1140,
+              540
+            ],
+            "kind_values": [
+              0.0,
+              1.0
+            ],
+            "per_hair_rate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              0.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "hair_frame_supported": 0.32142857142857145,
+            "hair_frame_mechanical": 0.32142857142857145,
+            "minimum_supported": 9,
+            "mean_supported": 9.0,
+            "interrupted_hairs": 0,
+            "never_supported": 19,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 0.44113477734339746,
+            "peak_um": 3.3170066215097904,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "transport_residual": 0.36795887329619176,
+          "material_area": 1.0,
+          "whole_material_area": 0.47971098265895956
+        }
+      },
+      "following": [
+        {
+          "gross": 4.69738,
+          "pickup": 0.0,
+          "donor_deposited": 4.697380696869333,
+          "donor_picked_up": 0.0,
+          "donor_held": 512.3632820546627,
+          "inventory": [
+            65.47255337238312,
+            388.6381974220276,
+            50.47346702218056,
+            7.779064238071442
+          ],
+          "balance": 0.00011806602810793265,
+          "pressure_moved": 2.5376840477801994,
+          "pressure_moved_donor": 2.5376840477801994,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.35482990741729736,
+            "at_least_um": {
+              "2": 0.0045045045045045045,
+              "5": 0.0,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "1b27543c0633c366ed2ad558001053cd912dfbcb651161f65e84491de36d9600",
+          "deposit": 4.69738,
+          "donor": 4.697380696869333
+        },
+        {
+          "gross": 3.94754,
+          "pickup": 0.0,
+          "donor_deposited": 3.9475442433390113,
+          "donor_picked_up": 0.0,
+          "donor_held": 508.4156767129898,
+          "inventory": [
+            65.33822870254517,
+            387.70915365219116,
+            48.868774861097336,
+            6.499519497156143
+          ],
+          "balance": 0.00017917099216901988,
+          "pressure_moved": 2.2888772326042055,
+          "pressure_moved_donor": 2.2888772326042055,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "center_body": {
+            "mean": 0.2975359857082367,
+            "at_least_um": {
+              "2": 0.00020475020475020476,
+              "5": 0.0,
+              "6": 0.0
+            }
+          },
+          "rgb_sha256": "0538a1818b5bc964ac338d7e9ecc2f5f67d07f77b6f057ba3b48de32c91fe83e",
+          "deposit": 3.94754,
+          "donor": 3.9475442433390113
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "recipe": "loaded pull",
+      "pressure": 0.58,
+      "first": {
+        "indent": 500,
+        "initial_sha256": "17bf27a51f1bbd5c435998a1c6b1510d4c7d586a54ba9d06cb4353b8d20a1f7a",
+        "retained": 0.86,
+        "charge_native": 2323.757041454315,
+        "deposit": 796.04091,
+        "rgb_sha256": "196492d87598f32a6b82bcf14a39ba3f61bdd484829625e038af129171c36e27",
+        "gross": 796.04091,
+        "pickup": 0.0,
+        "donor_deposited": 796.0409081671754,
+        "donor_picked_up": 0.0,
+        "donor_held": 1527.716259110719,
+        "inventory": [
+          170.11889052391052,
+          1342.5107727050781,
+          3.4087486378848553,
+          11.677847243845463
+        ],
+        "balance": 0.000125760147057008,
+        "pressure_moved": 161.6595369403455,
+        "pressure_moved_donor": 161.6595369403455,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.8172149499946261,
+            "mean_ms": 1436.2282931262155,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -58.684778663137045,
+            "volume_above_surface": 0.04595294732460011
+          },
+          "pinned_foot": {
+            "volume": 0.44699039930037543,
+            "mean_ms": 1442.5045656227264,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -8.998131995599891,
+            "volume_above_surface": 0.19856988614992588,
+            "volume_at_break": 0.11565480334684253
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 13.156023025512695,
+          "aligned_mean": 13.191207885742188,
+          "whole_mean": 7.247649192810059,
+          "aligned_native_at_least_um": {
+            "2": 1.0,
+            "5": 0.95999570999571,
+            "6": 0.9296439296439296
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.9773809523809524,
+            "runs": {
+              "runs": 29,
+              "median": 4.2,
+              "above_half": 0.99,
+              "above_one": 0.99,
+              "edge_censored": 0.99
+            }
+          },
+          "aligned_strong_color": 0.944,
+          "aligned_rank_color_runs": {
+            "runs": 35,
+            "median": 2.125,
+            "above_half": 0.906,
+            "above_one": 0.873,
+            "edge_censored": 0.752
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              2436
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 13.338349819273484,
+            "peak_um": 30.771869756281376,
+            "substantial_fraction": 0.9783333333333334,
+            "runs": {
+              "runs": 27,
+              "median": 4.2,
+              "above_half": 0.997,
+              "above_one": 0.992,
+              "edge_censored": 0.992
+            }
+          },
+          "transport_residual": 0.08470728530724093,
+          "material_area": 1.0,
+          "whole_material_area": 0.8057936507936508
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 8.77828311920166,
+          "aligned_mean": 8.846980094909668,
+          "whole_mean": 4.9250640869140625,
+          "aligned_native_at_least_um": {
+            "2": 0.9825027339478206,
+            "5": 0.7539446961412279,
+            "6": 0.7014528979846899
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.7902608695652173,
+            "runs": {
+              "runs": 58,
+              "median": 2.875,
+              "above_half": 0.912,
+              "above_one": 0.834,
+              "edge_censored": 0.919
+            }
+          },
+          "aligned_strong_color": 0.683,
+          "aligned_rank_color_runs": {
+            "runs": 35,
+            "median": 1.75,
+            "above_half": 0.806,
+            "above_one": 0.634,
+            "edge_censored": 0.644
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              1680
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.985732467694552,
+            "peak_um": 21.871966482140124,
+            "substantial_fraction": 0.7648695652173914,
+            "runs": {
+              "runs": 33,
+              "median": 2.875,
+              "above_half": 0.963,
+              "above_one": 0.897,
+              "edge_censored": 0.985
+            }
+          },
+          "transport_residual": 0.12747367144614488,
+          "material_area": 1.0,
+          "whole_material_area": 0.8116184971098266
+        }
+      },
+      "following": [
+        {
+          "gross": 144.62444,
+          "pickup": 0.0,
+          "donor_deposited": 144.6244401199083,
+          "donor_picked_up": 0.0,
+          "donor_held": 1383.0917937616991,
+          "inventory": [
+            153.49597263336182,
+            1224.7881145477295,
+            1.0226843503769487,
+            3.7850222302309433
+          ],
+          "balance": 0.00010025757774201338,
+          "pressure_moved": 48.92986825424138,
+          "pressure_moved_donor": 48.92986825424138,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.8107708891289261,
+              "mean_ms": 473.2496515279311,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -58.67177540681759,
+              "volume_above_surface": 0.05136042805856447
+            },
+            "pinned_foot": {
+              "volume": 0.45991134979658455,
+              "mean_ms": 479.90622766322906,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -1.4623272297539793,
+              "volume_above_surface": 0.2547768362419447,
+              "volume_at_break": 0.17197422591561917
+            }
+          },
+          "center_body": {
+            "mean": 7.464024066925049,
+            "at_least_um": {
+              "2": 0.9664209664209664,
+              "5": 0.7143734643734644,
+              "6": 0.6320638820638821
+            }
+          },
+          "rgb_sha256": "eb74737af244e621b6cf2480280ae133b9a5c7b5f540246df0a98dea5e97bb57",
+          "deposit": 144.62444,
+          "donor": 144.6244401199083
+        },
+        {
+          "gross": 119.72511,
+          "pickup": 0.0,
+          "donor_deposited": 119.72511307813308,
+          "donor_picked_up": 0.0,
+          "donor_held": 1263.3667848979142,
+          "inventory": [
+            140.88346362113953,
+            1120.8734617233276,
+            0.36035529084870177,
+            1.2495042625984507
+          ],
+          "balance": 0.00020462218708416913,
+          "pressure_moved": 46.93286217237232,
+          "pressure_moved_donor": 46.93286217237232,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.8062910827505119,
+              "mean_ms": 473.2363143150743,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -58.482868004187,
+              "volume_above_surface": 0.04888060156324073
+            },
+            "pinned_foot": {
+              "volume": 0.4912261124977704,
+              "mean_ms": 479.77418309899,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -2.5145126079867675,
+              "volume_above_surface": 0.26910910359583795,
+              "volume_at_break": 0.17344533163122833
+            }
+          },
+          "center_body": {
+            "mean": 6.27858829498291,
+            "at_least_um": {
+              "2": 0.9273136773136773,
+              "5": 0.5986895986895987,
+              "6": 0.5002047502047502
+            }
+          },
+          "rgb_sha256": "d9d499aff686d88401b289198af76aafca968504e7a6de0390602e98df1d8a72",
+          "deposit": 119.72511,
+          "donor": 119.72511307813308
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "recipe": "loaded pull",
+      "pressure": 0.58,
+      "first": {
+        "indent": 180,
+        "initial_sha256": "17bf27a51f1bbd5c435998a1c6b1510d4c7d586a54ba9d06cb4353b8d20a1f7a",
+        "retained": 0.86,
+        "charge_native": 2323.757041454315,
+        "deposit": 801.20553,
+        "rgb_sha256": "0bb4265ab9c4b14a4ba7c1f655900e3c3180d8e9cf9f0145732be7e4027d5b33",
+        "gross": 801.20553,
+        "pickup": 0.0,
+        "donor_deposited": 801.2055294608131,
+        "donor_picked_up": 0.0,
+        "donor_held": 1522.5516570433974,
+        "inventory": [
+          169.0601670742035,
+          1338.5146465301514,
+          3.478096716105938,
+          11.49874672293663
+        ],
+        "balance": 0.00014452083178184694,
+        "pressure_moved": 171.6377353345677,
+        "pressure_moved_donor": 171.6377353345677,
+        "release": {
+          "peeling_sheet": {
+            "volume": 0.8646670400846591,
+            "mean_ms": 1436.3662607198928,
+            "last_ms": 1447.0958042913762,
+            "mean_center_clearance_um": -22.003192024166108,
+            "volume_above_surface": 0.04548789359520886
+          },
+          "pinned_foot": {
+            "volume": 0.46090375171843334,
+            "mean_ms": 1442.5416840715693,
+            "last_ms": 1450.0478338116714,
+            "mean_center_clearance_um": -4.079996957125247,
+            "volume_above_surface": 0.1932496640656609,
+            "volume_at_break": 0.11830981416278519
+          }
+        },
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "fixed_mean": 13.11539077758789,
+          "aligned_mean": 13.147469520568848,
+          "whole_mean": 7.239268779754639,
+          "aligned_native_at_least_um": {
+            "2": 0.9997854997854998,
+            "5": 0.9584942084942085,
+            "6": 0.9254611754611755
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.9766666666666667,
+            "runs": {
+              "runs": 30,
+              "median": 4.2,
+              "above_half": 0.99,
+              "above_one": 0.99,
+              "edge_censored": 0.99
+            }
+          },
+          "aligned_strong_color": 0.937,
+          "aligned_rank_color_runs": {
+            "runs": 35,
+            "median": 2.025,
+            "above_half": 0.888,
+            "above_one": 0.825,
+            "edge_censored": 0.741
+          },
+          "contacts": {
+            "samples": 87,
+            "counts": [
+              2436
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 13.304242246296305,
+            "peak_um": 30.75190844014287,
+            "substantial_fraction": 0.9771428571428571,
+            "runs": {
+              "runs": 28,
+              "median": 4.2,
+              "above_half": 0.992,
+              "above_one": 0.992,
+              "edge_censored": 0.992
+            }
+          },
+          "transport_residual": 0.09027330874666448,
+          "material_area": 1.0,
+          "whole_material_area": 0.8057936507936508
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "fixed_mean": 8.76405143737793,
+          "aligned_mean": 8.831198692321777,
+          "whole_mean": 4.921564102172852,
+          "aligned_native_at_least_um": {
+            "2": 0.9837525386658335,
+            "5": 0.7526948914232151,
+            "6": 0.6983283861896579
+          },
+          "aligned_common_at_least_5_um": {
+            "coverage": 0.7909565217391304,
+            "runs": {
+              "runs": 51,
+              "median": 2.875,
+              "above_half": 0.921,
+              "above_one": 0.83,
+              "edge_censored": 0.923
+            }
+          },
+          "aligned_strong_color": 0.68,
+          "aligned_rank_color_runs": {
+            "runs": 35,
+            "median": 1.75,
+            "above_half": 0.812,
+            "above_one": 0.636,
+            "edge_censored": 0.642
+          },
+          "contacts": {
+            "samples": 60,
+            "counts": [
+              1680
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.974778561949211,
+            "peak_um": 21.803058467339724,
+            "substantial_fraction": 0.7624347826086957,
+            "runs": {
+              "runs": 30,
+              "median": 2.875,
+              "above_half": 0.967,
+              "above_one": 0.901,
+              "edge_censored": 0.988
+            }
+          },
+          "transport_residual": 0.13373345456733204,
+          "material_area": 1.0,
+          "whole_material_area": 0.8116184971098266
+        }
+      },
+      "following": [
+        {
+          "gross": 145.22866,
+          "pickup": 0.0,
+          "donor_deposited": 145.22865621218853,
+          "donor_picked_up": 0.0,
+          "donor_held": 1377.32297597651,
+          "inventory": [
+            152.20471572875977,
+            1220.3402109146118,
+            1.0159891068469733,
+            3.762060226291638
+          ],
+          "balance": 0.00011933714813494589,
+          "pressure_moved": 50.60885182762262,
+          "pressure_moved_donor": 50.60885182762262,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.8485324145328039,
+              "mean_ms": 473.3679166745289,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -21.95862521393559,
+              "volume_above_surface": 0.03679453277928958
+            },
+            "pinned_foot": {
+              "volume": 0.4522198250747351,
+              "mean_ms": 479.93339431425096,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -1.2755108529059236,
+              "volume_above_surface": 0.24200593003479298,
+              "volume_at_break": 0.16445299703627825
+            }
+          },
+          "center_body": {
+            "mean": 7.4701690673828125,
+            "at_least_um": {
+              "2": 0.9641687141687142,
+              "5": 0.7115069615069615,
+              "6": 0.628992628992629
+            }
+          },
+          "rgb_sha256": "902e11702353abb09eda88d40de1a82456539dbc97d0d0c93efabdfa8f18bec5",
+          "deposit": 145.22866,
+          "donor": 145.22865621218853
+        },
+        {
+          "gross": 120.97166,
+          "pickup": 0.0,
+          "donor_deposited": 120.97166459450938,
+          "donor_picked_up": 0.0,
+          "donor_held": 1256.3513319108847,
+          "inventory": [
+            139.18278551101685,
+            1115.5837650299072,
+            0.35386127446895443,
+            1.2309200954917525
+          ],
+          "balance": 0.00013967543713988562,
+          "pressure_moved": 48.241542371257175,
+          "pressure_moved_donor": 48.241542371257175,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.8386000816524958,
+              "mean_ms": 473.3465708698235,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -21.69105874584993,
+              "volume_above_surface": 0.032862606352266815
+            },
+            "pinned_foot": {
+              "volume": 0.4995759271073439,
+              "mean_ms": 479.835493222329,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -1.3231590949577987,
+              "volume_above_surface": 0.2609438567160396,
+              "volume_at_break": 0.18197120392869692
+            }
+          },
+          "center_body": {
+            "mean": 6.329948902130127,
+            "at_least_um": {
+              "2": 0.9258804258804259,
+              "5": 0.5976658476658476,
+              "6": 0.5006142506142506
+            }
+          },
+          "rgb_sha256": "7b824c610f2f603f6069137496511c09c2b2498e670c6e4553fb43d964bf8c47",
+          "deposit": 120.97166,
+          "donor": 120.97166459450938
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The measured ground input stays identical. Indentation is an assumed mapping from normalized pressure to relief.",
+    "The 0.374 medium pull is the sole dose match. It holds whole-late paint amount close to 0.36 at 500 \u00b5m.",
+    "The common run measure uses a 60% strip centered on the smoothed deposit centroid.",
+    "Support states are observed each millisecond. The trace cannot resolve changes between samples."
+  ]
+}

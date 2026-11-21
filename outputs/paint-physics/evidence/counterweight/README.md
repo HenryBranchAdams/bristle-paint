@@ -8,7 +8,20 @@ On Apple silicon, replaying strokes 1–151 took 139.0 s of direct stroke execut
 
 ![Original Counterweight painting and the replay's same native crop before and after the final seven strokes](painting-context.png)
 
-An independent engine build without the benchmark hook produced the same cropped RGB hashes before and after the fast passage. The whole-canvas comparison remains pending, so the results are specific to this replay region.
+An independent engine build without the benchmark hook produced the same cropped RGB hashes before and after the fast passage. The full-canvas opening is measured separately below.
+
+## Native opening and canvas memory
+
+Replay the first nine original journal actions at 50 µm material pitch, including three broad 576-pixel-flat strokes. Both arms use the same horizontal boundary, poses, load and regional ground. Resting flow is off. The 2400 × 720 top window retains the entire interaction region in this opening.
+
+| Canvas | Initialization | Time in the three strokes | Peak RSS through painting |
+| --- | ---: | ---: | ---: |
+| 2400 × 2400 | 1.51 s | 77.40 s | 1,195 MiB |
+| 2400 × 720 | 0.22 s | 73.61 s | 793 MiB |
+
+The shared region matched in decoded RGB and six material fields. Complete paint statistics and all eleven pressure operation counts also matched. The full canvas requested 923 MiB for its dense cell array, compared with 277 MiB for the shorter window. Both created about 1.11 million ordered-curing entries. Pressure solving and parcel routing took 66.1 s on the full canvas. They performed the same amount of solver work in the shorter window. This separates the memory cost of the full support from the cost of moving the large brush through a local wet field. The opening probe ends at revision nine. The late-passage integration remains the matched crop above. [Canvas comparison](native-scaling/comparison.json) · [Full-resolution phase receipt](native-scaling/whole.json)
+
+Two solver controls keep the current pressure iteration. Cells disconnected from every pressure source accounted for 0.24% of iteration work in the broad pressure fixture and zero in the dense turn. Finding them cost 14 ms in the broad case. Separating the pressure solve's pointwise updates from its ordered reductions preserved pixels, fields, ordered layers and statistics. In the broad fixture, the median solve rose from 0.554 s to 0.728 s when splitting the matrix product and to 0.680 s when splitting the solution update. [Source connectivity and paired loop timings](native-scaling/solver-controls.json)
 
 ## Cost while painting
 
@@ -81,4 +94,6 @@ python3 bench/counterweight_pressure.py "/path/to/Counterweight - Stroke Record.
   --output /path/to/pressure-profile
 python3 bench/pressure_receivers.py "/path/to/Counterweight - Stroke Record.zip" \
   --output /path/to/pressure-comparison
+python3 bench/counterweight_native_scaling.py "/path/to/Counterweight - Stroke Record.zip" \
+  --output /path/to/native-scaling
 ```

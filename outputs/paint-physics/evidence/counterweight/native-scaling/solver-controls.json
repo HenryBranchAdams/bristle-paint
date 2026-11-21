@@ -1,0 +1,161 @@
+{
+  "native": "19888287d75b8d3f",
+  "source_receipt_sha256": [
+    "79dde74c75f3bd9190283ea0cf4c90468b766045ccbe1bc7c0152b7cb920ba71",
+    "0a67a214afdd54f813419c6903f66ad7232eb143f78ad36b782520ef146c2279"
+  ],
+  "connectivity": [
+    {
+      "case": "dense-turn",
+      "counts": {
+        "total_solved_rows": 462173.0,
+        "source_rows": 35146.0,
+        "connected_rows": 462173.0,
+        "orphan_rows": 0.0,
+        "checked_nonzero_orphans": 0.0,
+        "weighted_connected_rows": 53161740.0,
+        "weighted_orphan_rows": 0.0,
+        "connectivity_s": 0.002934456570073962
+      },
+      "pressure_solve_with_probe_s": 0.14099079242441803,
+      "fraction_of_iterated_rows_without_sources": 0.0,
+      "decoded_rgb_sha256": "d4261e8a2afbbd0bedda557604e097af5cc536031550738fe38dca1ac9937e22"
+    },
+    {
+      "case": "counterweight-wide",
+      "counts": {
+        "total_solved_rows": 1632136.0,
+        "source_rows": 162392.0,
+        "connected_rows": 1628131.0,
+        "orphan_rows": 4005.0,
+        "checked_nonzero_orphans": 0.0,
+        "weighted_connected_rows": 207244002.0,
+        "weighted_orphan_rows": 504630.0,
+        "connectivity_s": 0.014284169184975326
+      },
+      "pressure_solve_with_probe_s": 0.5754909600364044,
+      "fraction_of_iterated_rows_without_sources": 0.002429041265600247,
+      "decoded_rgb_sha256": "9f17a3d998dcabcadabdb4a91989d23b689a056e028e20432be0ead9c2a0ebc8"
+    }
+  ],
+  "fused_loop_comparison": [
+    {
+      "case": "dense-turn",
+      "exact": true,
+      "medians": {
+        "stock": {
+          "wall_s": 0.33301750000100583,
+          "solve_s": 0.13870358699932694,
+          "route_s": 0.09037636464927346
+        },
+        "dot": {
+          "wall_s": 0.3743626660434529,
+          "solve_s": 0.18502149858977646,
+          "route_s": 0.08627712028101087
+        },
+        "norm": {
+          "wall_s": 0.35760620899964124,
+          "solve_s": 0.1607948406599462,
+          "route_s": 0.0917347939684987
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "stock",
+            "dot",
+            "norm"
+          ],
+          "s": {
+            "stock": 0.1382130478741601,
+            "dot": 0.1834317521424964,
+            "norm": 0.1607948406599462
+          }
+        },
+        {
+          "order": [
+            "dot",
+            "norm",
+            "stock"
+          ],
+          "s": {
+            "dot": 0.19213357812259346,
+            "norm": 0.16171350236982107,
+            "stock": 0.14083466050215065
+          }
+        },
+        {
+          "order": [
+            "norm",
+            "stock",
+            "dot"
+          ],
+          "s": {
+            "norm": 0.15997337666340172,
+            "stock": 0.13870358699932694,
+            "dot": 0.18502149858977646
+          }
+        }
+      ]
+    },
+    {
+      "case": "counterweight-wide",
+      "exact": true,
+      "medians": {
+        "stock": {
+          "wall_s": 1.3796741670230404,
+          "solve_s": 0.5539000891149044,
+          "route_s": 0.6231091689551249
+        },
+        "dot": {
+          "wall_s": 1.5508705830434337,
+          "solve_s": 0.7279759988887236,
+          "route_s": 0.6232805039035156
+        },
+        "norm": {
+          "wall_s": 1.5385615420527756,
+          "solve_s": 0.6804522075690329,
+          "route_s": 0.6405259992461652
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "stock",
+            "dot",
+            "norm"
+          ],
+          "s": {
+            "stock": 0.5473372071282938,
+            "dot": 0.7223266270011663,
+            "norm": 0.6549054966308177
+          }
+        },
+        {
+          "order": [
+            "dot",
+            "norm",
+            "stock"
+          ],
+          "s": {
+            "dot": 0.7429179978789762,
+            "norm": 0.6804522075690329,
+            "stock": 0.6028985439334065
+          }
+        },
+        {
+          "order": [
+            "norm",
+            "stock",
+            "dot"
+          ],
+          "s": {
+            "norm": 0.6832947913790122,
+            "stock": 0.5539000891149044,
+            "dot": 0.7279759988887236
+          }
+        }
+      ]
+    }
+  ]
+}

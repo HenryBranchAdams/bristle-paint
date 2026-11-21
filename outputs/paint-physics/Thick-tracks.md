@@ -1,0 +1,53 @@
+# What keeps the thick tracks connected
+
+On the medium edge wipe, a long track is already present when paint leaves the brush. The pressure solver breaks up some of those tracks. All 28 hairs were supported at every sampled pose in the late band, including during the turn. The prepared surface changes which parts of each footprint receive paint even when the whole brush stays down.
+
+## Trace transfer and surface movement separately
+
+The same .36 retained charge, 3 mm flat and 0.58 pressure repeat the earlier straight and turning pulls. The engine records where each hair deposits paint. The sum of the transfer tape gives the as-laid field, including the accounting for pickup, which was zero in these pulls. A common centerline from the final height field aligns both views of a stroke. The reported run length is the painted-pixel-weighted median of sites at least 5 µm thick. Samples use 40 sites per brush width, with one-sample holes bridged. The two oil photographs supply a visible track-length comparison at similar relative resolution. Their wet thickness and handle motion are unknown. [Reference images and run statistics](evidence/contact-delivery/track-runs.json)
+
+| Late band | As laid | Final | Final with pressure displacement off |
+| --- | ---: | ---: | ---: |
+| Prepared, straight | 2.88 widths | 2.73 widths | 2.88 widths |
+| Prepared, turn | 2.85 widths | 2.08 widths | 2.85 widths |
+| Smooth, straight | 2.88 widths | 2.88 widths | 2.88 widths |
+| Smooth, turn | 2.68 widths | 2.40 widths | 2.68 widths |
+
+The three strongest contributing hairs supplied about a third of the late direct paint on prepared ground. Each printed in every sampled native column in that interval. Turning reduced the largest direct contributor's average share at thick sites from 61% to 55%, while the brush still laid long lines. In the prepared turn, 5.3 percentage points of the late aligned strip fell below 5 µm after redistribution and 1.2 points crossed upward. The run lengths survived disabling resting leveling. Disabling both processes made the final heights agree with the transfer tape. The pressure-off replay also changes what the brush encounters after its first deposits, so it is a control on the entire interaction. [Per-hair source maps summarized by phase and transport controls](evidence/thick-track-sources/comparison.json)
+
+![The same medium wipe and turn with the shipping setup and with transfer alone](evidence/thick-track-sources/Prepared.png)
+
+## Interrupt the contact in the middle of a moving stroke
+
+Three short pressure releases use the same handle path, timing and ferrule turn. The pressure outside the dips is adjusted to bring the total paint in the late cross section within 0.4% of the standard turn. A second arm rolls the brush toward a different edge during each release. Both arms make two more landings from the same charge.
+
+| Prepared ground | Median run at 5 µm | Strong color in the aligned late band | Next two deposits, native units |
+| --- | ---: | ---: | ---: |
+| Standard turn | 2.08 widths | 34.2% | 52.59 / 41.33 |
+| Brief partial releases | 0.50 width | 31.0% | 51.64 / 41.30 |
+| Releases with alternating lean | 0.75 width | 32.6% | 51.91 / 41.39 |
+
+The releases create visible interruptions where the broad face pulls away and returns. At their deepest sampled points, 5 hairs stayed down for the partial release and 11 for the rolling release. The rolling release left 4.13 units through the peeling sheet in the late cross section. The standard turn left zero by that route there. Alternating the lean gives a less pronounced gap across the whole band and retains more strong color. Halving movement steps still shortened the thick tracks. The rolling run changed from 0.75 to 1.10 widths under this refinement, against a 2.23-width refined standard turn. With resting flow off, the median was 0.85 width and the next deposits were 51.91 and 41.39 units. [Matched volume, pose commands and source readings](evidence/rolling-withdrawal/comparison.json) · [Finer movement](evidence/rolling-withdrawal/fine.json) · [Fast mode](evidence/rolling-withdrawal/fast.json)
+
+![The standard turn and two matched-volume partial releases on prepared ground](evidence/rolling-withdrawal/prepared.png)
+
+## Let relief change transfer while the hairs stay down
+
+The prepared ground uses an assumed full-pressure indentation of 500 µm. Lowering that value to 180 µm makes the same modeled relief a larger part of the effective contact and transfer calculation. At the same unadjusted .36 charge, late paint volume fell by 5.3%. Raising the charge to .374 matched the original late mean thickness across the full strip to within 0.1%. All 28 hairs remained mechanically supported at every sampled pose. The median thick run shortened from 2.08 to 0.88 widths. Strong aligned color was 34.2% and 33.8%, and the next deposits were 52.59 / 41.33 and 51.91 / 42.04 units. The smooth control stayed near the original run length at fixed charge. At 80 µm the prepared stroke showed a repeating ground texture and weaker following prints. The contact setting is a sensitivity test without a measured force equivalent. [Indentation sweep and un-reloaded pulls](evidence/indent-sensitivity/dry.json)
+
+The transfer rule also uses the indentation value to scale its local tooth response to the height of the ground and existing paint. Four runs isolated these effects by keeping the same path and matching late paint volume through the charge. Changing the tooth scale alone from 500 to 180 µm while retaining the original contact setting shortened thick runs to 1.15 widths. Changing the contact setting alone gave 1.75 widths. Both shortened the as-laid runs as well. Tooth acceptance explains much of the response in this fixture. [Matched four-way comparison](evidence/indent-sensitivity/tooth-split.json)
+
+At fixed charge, the 180 µm setup improved the light deposit on prepared ground, still with almost no strong color. The loaded first pull and its two later pulls delivered about 3% and 7% less paint. With an identical wet donor, the receiver picked up 75.51 units instead of 73.55 and carried slightly more tagged blue onto both clean landings. Pressure displaced 111.69 units instead of 97.07. Changing just the tooth scale preserved most wet carry, with 20.67 and 7.24 units on the two prints against 20.70 and 7.43, and reduced both loaded follow-on doses by about 6–7%. These are changes in both mark and handling, so the 180 µm settings remain experimental. [Matched wet donor and receiver prints](evidence/indent-sensitivity/wet.json) · [Tooth-only loaded and wet checks](evidence/indent-sensitivity/tooth-controls.json)
+
+Six gestures from *A Break in the Squall*, with their original two loads, produced similar silhouettes and a similar thick-to-thin transition at 500 and 180 µm. The 180 µm replay had slightly more irregular edges. Pickup rose 11% and pressure displacement rose 22% across those passes, while retained canvas paint fell 2%. The archive image locates the gestures within the painting. The paired tests accumulate their own paint on fresh prepared ground. [Actual gesture comparison](evidence/indent-sensitivity/Painting-passage.png) · [Per-stroke measurements](evidence/indent-sensitivity/painting-passage.json)
+
+```sh
+python3 bench/thick_track_sources.py
+python3 bench/rolling_withdrawal.py
+python3 bench/rolling_withdrawal.py --fine
+python3 bench/rolling_withdrawal.py --fast
+python3 bench/rolling_withdrawal.py --fast --export /path/to/rolling-pulls.json
+python3 bench/indent_sensitivity.py
+python3 bench/indent_tooth_split.py
+python3 bench/indent_tooth_split.py --controls
+```

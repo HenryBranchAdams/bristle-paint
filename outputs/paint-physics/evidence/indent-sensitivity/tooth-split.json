@@ -1,0 +1,3934 @@
+{
+  "kernel": "19888287d75b8d3f",
+  "late_target_um": 1.8993000984191895,
+  "rows": [
+    {
+      "tooth_scale_um": 500,
+      "fit": [
+        [
+          0.36,
+          1.8993000984191895
+        ]
+      ],
+      "indent": 500,
+      "initial_sha256": "98c8f6e6c62ade921b45a8ee049602ab383917c55e6d5df059ebdcc10e4298e7",
+      "retained": 0.36,
+      "charge_native": 972.7355279922485,
+      "deposit": 332.19193,
+      "rgb_sha256": "b3cf8c319da5cb69029ea6083388ccd0d2af2fab520d53c1e56246f9a9f4ee65",
+      "regions": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "center": {
+            "mean": 6.489162921905518,
+            "p95": 19.78852653503418,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.5723938223938224,
+              "5": 0.4793007293007293,
+              "6": 0.45377520377520375
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.5714285714285714,
+                "runs": {
+                  "runs": 79,
+                  "median": 4.2,
+                  "above_half": 0.94,
+                  "above_one": 0.926,
+                  "edge_censored": 0.894
+                }
+              },
+              "5": {
+                "coverage": 0.485,
+                "runs": {
+                  "runs": 48,
+                  "median": 4.2,
+                  "above_half": 0.976,
+                  "above_one": 0.881,
+                  "edge_censored": 0.844
+                }
+              },
+              "6": {
+                "coverage": 0.4595238095238095,
+                "runs": {
+                  "runs": 47,
+                  "median": 4.2,
+                  "above_half": 0.95,
+                  "above_one": 0.857,
+                  "edge_censored": 0.805
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 68,
+              "median": 1.225,
+              "above_half": 0.855,
+              "above_one": 0.594,
+              "edge_censored": 0.352
+            }
+          },
+          "whole": {
+            "mean": 3.1121842861175537,
+            "p95": 15.805562019348145,
+            "bare": 0.15968253968253968,
+            "high_native": {
+              "2": 0.2943253968253968,
+              "5": 0.2371825396825397,
+              "6": 0.22138888888888889
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.2961975835110163,
+                "runs": {
+                  "runs": 112,
+                  "median": 4.2,
+                  "above_half": 0.926,
+                  "above_one": 0.907,
+                  "edge_censored": 0.851
+                }
+              },
+              "5": {
+                "coverage": 0.23942786069651742,
+                "runs": {
+                  "runs": 66,
+                  "median": 2.875,
+                  "above_half": 0.924,
+                  "above_one": 0.848,
+                  "edge_censored": 0.793
+                }
+              },
+              "6": {
+                "coverage": 0.22263681592039802,
+                "runs": {
+                  "runs": 73,
+                  "median": 3.075,
+                  "above_half": 0.91,
+                  "above_one": 0.844,
+                  "edge_censored": 0.793
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 67,
+              "median": 3.2,
+              "above_half": 0.956,
+              "above_one": 0.894,
+              "edge_censored": 0.826
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.547,
+              "along": {
+                "runs": 48,
+                "median": 4.2,
+                "above_half": 0.977,
+                "above_one": 0.958,
+                "edge_censored": 0.933
+              },
+              "along_raw": {
+                "runs": 61,
+                "median": 4.2,
+                "above_half": 0.963,
+                "above_one": 0.943,
+                "edge_censored": 0.903
+              },
+              "across": {
+                "runs": 230,
+                "median": 0.35,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.952
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.448,
+              "along": {
+                "runs": 50,
+                "median": 3.175,
+                "above_half": 0.926,
+                "above_one": 0.818,
+                "edge_censored": 0.814
+              },
+              "along_raw": {
+                "runs": 77,
+                "median": 2.075,
+                "above_half": 0.896,
+                "above_one": 0.811,
+                "edge_censored": 0.769
+              },
+              "across": {
+                "runs": 297,
+                "median": 0.25,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.702
+              }
+            },
+            "rank_25": {
+              "level": 0.875,
+              "coverage": 0.25,
+              "along": {
+                "runs": 66,
+                "median": 1.15,
+                "above_half": 0.844,
+                "above_one": 0.545,
+                "edge_censored": 0.352
+              },
+              "along_raw": {
+                "runs": 108,
+                "median": 0.925,
+                "above_half": 0.731,
+                "above_one": 0.493,
+                "edge_censored": 0.316
+              },
+              "across": {
+                "runs": 348,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.245
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 8.307462692260742,
+            "p95": 20.044986724853516,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.7894680394680395,
+              "5": 0.6408193908193908,
+              "6": 0.5983483483483484
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.7926190476190477,
+                "runs": {
+                  "runs": 98,
+                  "median": 4.2,
+                  "above_half": 0.936,
+                  "above_one": 0.905,
+                  "edge_censored": 0.877
+                }
+              },
+              "5": {
+                "coverage": 0.6454761904761904,
+                "runs": {
+                  "runs": 69,
+                  "median": 3.725,
+                  "above_half": 0.947,
+                  "above_one": 0.875,
+                  "edge_censored": 0.864
+                }
+              },
+              "6": {
+                "coverage": 0.6066666666666667,
+                "runs": {
+                  "runs": 86,
+                  "median": 4.2,
+                  "above_half": 0.932,
+                  "above_one": 0.831,
+                  "edge_censored": 0.762
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 79,
+              "median": 1.5,
+              "above_half": 0.747,
+              "above_one": 0.596,
+              "edge_censored": 0.578
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.746,
+              "along": {
+                "runs": 100,
+                "median": 4.2,
+                "above_half": 0.927,
+                "above_one": 0.9,
+                "edge_censored": 0.882
+              },
+              "along_raw": {
+                "runs": 154,
+                "median": 4.2,
+                "above_half": 0.907,
+                "above_one": 0.892,
+                "edge_censored": 0.881
+              },
+              "across": {
+                "runs": 253,
+                "median": 0.45,
+                "above_half": 0.266,
+                "above_one": 0.0,
+                "edge_censored": 0.002
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.588,
+              "along": {
+                "runs": 86,
+                "median": 2.85,
+                "above_half": 0.923,
+                "above_one": 0.831,
+                "edge_censored": 0.773
+              },
+              "along_raw": {
+                "runs": 144,
+                "median": 1.65,
+                "above_half": 0.851,
+                "above_one": 0.709,
+                "edge_censored": 0.715
+              },
+              "across": {
+                "runs": 383,
+                "median": 0.325,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.891,
+              "coverage": 0.252,
+              "along": {
+                "runs": 87,
+                "median": 1.45,
+                "above_half": 0.74,
+                "above_one": 0.563,
+                "edge_censored": 0.55
+              },
+              "along_raw": {
+                "runs": 126,
+                "median": 0.925,
+                "above_half": 0.639,
+                "above_one": 0.475,
+                "edge_censored": 0.491
+              },
+              "across": {
+                "runs": 420,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            59.185467487401816,
+            62.457070540903736,
+            63.84787109616506
+          ]
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "center": {
+            "mean": 4.106014251708984,
+            "p95": 13.182819366455078,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.4989845336666146,
+              "5": 0.3708795500703015,
+              "6": 0.31635681924699266
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.5140869565217391,
+                "runs": {
+                  "runs": 42,
+                  "median": 2.875,
+                  "above_half": 0.949,
+                  "above_one": 0.885,
+                  "edge_censored": 0.89
+                }
+              },
+              "5": {
+                "coverage": 0.3864347826086956,
+                "runs": {
+                  "runs": 41,
+                  "median": 2.875,
+                  "above_half": 0.884,
+                  "above_one": 0.813,
+                  "edge_censored": 0.745
+                }
+              },
+              "6": {
+                "coverage": 0.3259130434782609,
+                "runs": {
+                  "runs": 52,
+                  "median": 1.25,
+                  "above_half": 0.87,
+                  "above_one": 0.667,
+                  "edge_censored": 0.387
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 70,
+              "median": 0.9,
+              "above_half": 0.698,
+              "above_one": 0.476,
+              "edge_censored": 0.359
+            }
+          },
+          "whole": {
+            "mean": 1.8992999792099,
+            "p95": 10.275015830993652,
+            "bare": 0.17358381502890174,
+            "high_native": {
+              "2": 0.25248554913294796,
+              "5": 0.16398843930635837,
+              "6": 0.13410404624277455
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.25515898767034395,
+                "runs": {
+                  "runs": 88,
+                  "median": 2.55,
+                  "above_half": 0.878,
+                  "above_one": 0.84,
+                  "edge_censored": 0.864
+                }
+              },
+              "5": {
+                "coverage": 0.16690460739779364,
+                "runs": {
+                  "runs": 76,
+                  "median": 1.538,
+                  "above_half": 0.815,
+                  "above_one": 0.681,
+                  "edge_censored": 0.625
+                }
+              },
+              "6": {
+                "coverage": 0.136275146009085,
+                "runs": {
+                  "runs": 70,
+                  "median": 1.05,
+                  "above_half": 0.742,
+                  "above_one": 0.505,
+                  "edge_censored": 0.435
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 88,
+              "median": 2.55,
+              "above_half": 0.875,
+              "above_one": 0.846,
+              "edge_censored": 0.853
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.478,
+              "along": {
+                "runs": 40,
+                "median": 2.875,
+                "above_half": 0.917,
+                "above_one": 0.873,
+                "edge_censored": 0.874
+              },
+              "along_raw": {
+                "runs": 53,
+                "median": 2.875,
+                "above_half": 0.9,
+                "above_one": 0.833,
+                "edge_censored": 0.881
+              },
+              "across": {
+                "runs": 187,
+                "median": 0.275,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.734
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.308,
+              "along": {
+                "runs": 51,
+                "median": 1.075,
+                "above_half": 0.822,
+                "above_one": 0.554,
+                "edge_censored": 0.401
+              },
+              "along_raw": {
+                "runs": 97,
+                "median": 0.775,
+                "above_half": 0.652,
+                "above_one": 0.419,
+                "edge_censored": 0.332
+              },
+              "across": {
+                "runs": 299,
+                "median": 0.125,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.254
+              }
+            },
+            "rank_25": {
+              "level": 0.779,
+              "coverage": 0.25,
+              "along": {
+                "runs": 61,
+                "median": 0.875,
+                "above_half": 0.688,
+                "above_one": 0.482,
+                "edge_censored": 0.37
+              },
+              "along_raw": {
+                "runs": 112,
+                "median": 0.875,
+                "above_half": 0.645,
+                "above_one": 0.494,
+                "edge_censored": 0.352
+              },
+              "across": {
+                "runs": 316,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.12
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 5.055542945861816,
+            "p95": 13.193351745605469,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.6805186689579753,
+              "5": 0.44321199812529294,
+              "6": 0.36244336822371503
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.6810434782608695,
+                "runs": {
+                  "runs": 80,
+                  "median": 2.875,
+                  "above_half": 0.892,
+                  "above_one": 0.838,
+                  "edge_censored": 0.835
+                }
+              },
+              "5": {
+                "coverage": 0.44869565217391305,
+                "runs": {
+                  "runs": 85,
+                  "median": 2.075,
+                  "above_half": 0.784,
+                  "above_one": 0.693,
+                  "edge_censored": 0.729
+                }
+              },
+              "6": {
+                "coverage": 0.36834782608695654,
+                "runs": {
+                  "runs": 84,
+                  "median": 1.25,
+                  "above_half": 0.729,
+                  "above_one": 0.631,
+                  "edge_censored": 0.636
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 81,
+              "median": 0.925,
+              "above_half": 0.688,
+              "above_one": 0.491,
+              "edge_censored": 0.58
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.625,
+              "along": {
+                "runs": 77,
+                "median": 2.875,
+                "above_half": 0.897,
+                "above_one": 0.846,
+                "edge_censored": 0.832
+              },
+              "along_raw": {
+                "runs": 110,
+                "median": 2.575,
+                "above_half": 0.846,
+                "above_one": 0.763,
+                "edge_censored": 0.78
+              },
+              "across": {
+                "runs": 265,
+                "median": 0.325,
+                "above_half": 0.011,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.342,
+              "along": {
+                "runs": 75,
+                "median": 1.475,
+                "above_half": 0.738,
+                "above_one": 0.634,
+                "edge_censored": 0.668
+              },
+              "along_raw": {
+                "runs": 130,
+                "median": 0.925,
+                "above_half": 0.632,
+                "above_one": 0.486,
+                "edge_censored": 0.515
+              },
+              "across": {
+                "runs": 334,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.792,
+              "coverage": 0.25,
+              "along": {
+                "runs": 74,
+                "median": 1.025,
+                "above_half": 0.712,
+                "above_one": 0.527,
+                "edge_censored": 0.591
+              },
+              "along_raw": {
+                "runs": 127,
+                "median": 1.025,
+                "above_half": 0.605,
+                "above_one": 0.501,
+                "edge_censored": 0.524
+              },
+              "across": {
+                "runs": 330,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            59.63223251056016,
+            61.27813055818917,
+            64.03783930268578
+          ]
+        }
+      },
+      "regions_meta": {
+        "body": {
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.406670090862601,
+            "peak_um": 28.27837352422648,
+            "substantial_fraction": 0.6476190476190476,
+            "runs": {
+              "runs": 57,
+              "median": 3.8,
+              "above_half": 0.958,
+              "above_one": 0.87,
+              "edge_censored": 0.888
+            }
+          },
+          "transport_residual": 0.16410326118899077,
+          "material_area": 1.0,
+          "whole_material_area": 0.8403174603174604
+        },
+        "late": {
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.134315851593892,
+            "peak_um": 21.020945874915924,
+            "substantial_fraction": 0.4890434782608696,
+            "runs": {
+              "runs": 55,
+              "median": 2.85,
+              "above_half": 0.849,
+              "above_one": 0.756,
+              "edge_censored": 0.8
+            }
+          },
+          "transport_residual": 0.20494914689979593,
+          "material_area": 1.0,
+          "whole_material_area": 0.8264161849710983
+        }
+      },
+      "landings": [
+        {
+          "gross": 52.59229,
+          "pickup": 0.0,
+          "donor_deposited": 52.592287720721565,
+          "donor_picked_up": 0.0,
+          "donor_held": 587.9512574772708,
+          "inventory": [
+            73.07538545131683,
+            511.289701461792,
+            1.1900185707199853,
+            2.3961519934420346
+          ],
+          "balance": 5.031717898873467e-05,
+          "pressure_moved": 23.005402371456793,
+          "pressure_moved_donor": 23.005402371456793,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4434272046010715,
+              "mean_ms": 473.1104758303022,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -71.28636459617381,
+              "volume_above_surface": 0.01984355741491302
+            },
+            "pinned_foot": {
+              "volume": 0.26169146523898235,
+              "mean_ms": 478.8477565396177,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -22.73682551433971,
+              "volume_above_surface": 0.10245465465413872,
+              "volume_at_break": 0.06994335913623217
+            }
+          },
+          "center_body": {
+            "mean": 2.8058035373687744,
+            "p95": 9.766107559204102,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.4537264537264537,
+              "5": 0.2278869778869779,
+              "6": 0.18018018018018017
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.4627272727272727,
+                "runs": {
+                  "runs": 25,
+                  "median": 2.2,
+                  "above_half": 0.919,
+                  "above_one": 0.899,
+                  "edge_censored": 0.819
+                }
+              },
+              "5": {
+                "coverage": 0.23,
+                "runs": {
+                  "runs": 36,
+                  "median": 1.275,
+                  "above_half": 0.772,
+                  "above_one": 0.574,
+                  "edge_censored": 0.746
+                }
+              },
+              "6": {
+                "coverage": 0.17454545454545456,
+                "runs": {
+                  "runs": 27,
+                  "median": 1.925,
+                  "above_half": 0.76,
+                  "above_one": 0.607,
+                  "edge_censored": 0.796
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 38,
+              "median": 1.275,
+              "above_half": 0.775,
+              "above_one": 0.535,
+              "edge_censored": 0.7
+            }
+          },
+          "rgb_sha256": "a708fad6c69aaee9049a4029c2a3051f75fcbaadeacb7da461086d514ed39415",
+          "deposit": 52.59229,
+          "donor": 52.592287720721565
+        },
+        {
+          "gross": 41.32617,
+          "pickup": 0.0,
+          "donor_deposited": 41.32617001677386,
+          "donor_picked_up": 0.0,
+          "donor_held": 546.6250512130734,
+          "inventory": [
+            69.21447682380676,
+            475.2128429412842,
+            0.8226852879104172,
+            1.3750461600721142
+          ],
+          "balance": 8.672658282193879e-05,
+          "pressure_moved": 20.931940564990768,
+          "pressure_moved_donor": 20.931940564990768,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.42407671513200046,
+              "mean_ms": 473.0614276864742,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -71.35327732860715,
+              "volume_above_surface": 0.0172277613994964
+            },
+            "pinned_foot": {
+              "volume": 0.25175496047813795,
+              "mean_ms": 478.78553845778924,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -23.53804078095126,
+              "volume_above_surface": 0.09629022824810818,
+              "volume_at_break": 0.06657701340736821
+            }
+          },
+          "center_body": {
+            "mean": 2.2527544498443604,
+            "p95": 8.02779483795166,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.40315315315315314,
+              "5": 0.16400491400491402,
+              "6": 0.11466011466011466
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.41363636363636364,
+                "runs": {
+                  "runs": 31,
+                  "median": 2.2,
+                  "above_half": 0.897,
+                  "above_one": 0.875,
+                  "edge_censored": 0.785
+                }
+              },
+              "5": {
+                "coverage": 0.16363636363636364,
+                "runs": {
+                  "runs": 36,
+                  "median": 1.3,
+                  "above_half": 0.644,
+                  "above_one": 0.567,
+                  "edge_censored": 0.744
+                }
+              },
+              "6": {
+                "coverage": 0.11181818181818182,
+                "runs": {
+                  "runs": 34,
+                  "median": 0.75,
+                  "above_half": 0.556,
+                  "above_one": 0.331,
+                  "edge_censored": 0.511
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 41,
+              "median": 0.85,
+              "above_half": 0.712,
+              "above_one": 0.476,
+              "edge_censored": 0.688
+            }
+          },
+          "rgb_sha256": "d5b859254ba4ed5c4c1bd4a445f1b3dfb78af66cc1c05517248419d735f35f8e",
+          "deposit": 41.32617,
+          "donor": 41.32617001677386
+        }
+      ],
+      "gross": 332.19193,
+      "pickup": 0.0,
+      "donor_deposited": 332.1919265038842,
+      "donor_picked_up": 0.0,
+      "donor_held": 640.543532050222,
+      "inventory": [
+        78.91342294216156,
+        554.0399646759033,
+        2.5698901265859604,
+        5.020254305571143
+      ],
+      "balance": 6.374446820700541e-05,
+      "pressure_moved": 110.71313188302861,
+      "pressure_moved_donor": 110.71313188302861,
+      "release": {
+        "peeling_sheet": {
+          "volume": 0.4282586144779024,
+          "mean_ms": 1436.101970454532,
+          "last_ms": 1447.0958042913762,
+          "mean_center_clearance_um": -61.876255999150885,
+          "volume_above_surface": 0.014719284557409307
+        },
+        "pinned_foot": {
+          "volume": 0.3482977443654818,
+          "mean_ms": 1443.0038833382146,
+          "last_ms": 1450.0478338116714,
+          "mean_center_clearance_um": -10.48897594615115,
+          "volume_above_surface": 0.15011433663312346,
+          "volume_at_break": 0.10676915489602834
+        }
+      }
+    },
+    {
+      "tooth_scale_um": 180,
+      "fit": [
+        [
+          0.36,
+          1.8102127313613892
+        ],
+        [
+          0.285,
+          1.2871848344802856
+        ],
+        [
+          0.4,
+          2.114555597305298
+        ],
+        [
+          0.3425,
+          1.6785237789154053
+        ],
+        [
+          0.37125,
+          1.8958253860473633
+        ]
+      ],
+      "indent": 500,
+      "initial_sha256": "da87941e29a11cb61c67b1107dab611ac2d8586bff04229b7757130fb320b8ad",
+      "retained": 0.37125,
+      "charge_native": 1003.1334745883942,
+      "deposit": 339.23918,
+      "rgb_sha256": "20fc73a44c3a288642003c2f8c76babc722a6d60c9b079abfaadc34787f4bef6",
+      "regions": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "center": {
+            "mean": 6.647007465362549,
+            "p95": 20.01915168762207,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.5752895752895753,
+              "5": 0.4877734877734878,
+              "6": 0.46342771342771344
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.5769047619047619,
+                "runs": {
+                  "runs": 80,
+                  "median": 4.2,
+                  "above_half": 0.932,
+                  "above_one": 0.922,
+                  "edge_censored": 0.884
+                }
+              },
+              "5": {
+                "coverage": 0.4907142857142857,
+                "runs": {
+                  "runs": 49,
+                  "median": 3.25,
+                  "above_half": 0.94,
+                  "above_one": 0.892,
+                  "edge_censored": 0.831
+                }
+              },
+              "6": {
+                "coverage": 0.46714285714285714,
+                "runs": {
+                  "runs": 51,
+                  "median": 2.875,
+                  "above_half": 0.937,
+                  "above_one": 0.821,
+                  "edge_censored": 0.822
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 70,
+              "median": 0.875,
+              "above_half": 0.77,
+              "above_one": 0.485,
+              "edge_censored": 0.306
+            }
+          },
+          "whole": {
+            "mean": 3.1760413646698,
+            "p95": 15.989921569824219,
+            "bare": 0.1598015873015873,
+            "high_native": {
+              "2": 0.2953571428571429,
+              "5": 0.24027777777777778,
+              "6": 0.22507936507936507
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.29735252309879173,
+                "runs": {
+                  "runs": 115,
+                  "median": 4.2,
+                  "above_half": 0.919,
+                  "above_one": 0.9,
+                  "edge_censored": 0.857
+                }
+              },
+              "5": {
+                "coverage": 0.2443141435678749,
+                "runs": {
+                  "runs": 71,
+                  "median": 2.9,
+                  "above_half": 0.934,
+                  "above_one": 0.845,
+                  "edge_censored": 0.812
+                }
+              },
+              "6": {
+                "coverage": 0.22787846481876334,
+                "runs": {
+                  "runs": 76,
+                  "median": 2.05,
+                  "above_half": 0.905,
+                  "above_one": 0.835,
+                  "edge_censored": 0.776
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 72,
+              "median": 3.2,
+              "above_half": 0.94,
+              "above_one": 0.88,
+              "edge_censored": 0.801
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.551,
+              "along": {
+                "runs": 53,
+                "median": 4.2,
+                "above_half": 0.959,
+                "above_one": 0.949,
+                "edge_censored": 0.918
+              },
+              "along_raw": {
+                "runs": 70,
+                "median": 4.2,
+                "above_half": 0.933,
+                "above_one": 0.918,
+                "edge_censored": 0.909
+              },
+              "across": {
+                "runs": 230,
+                "median": 0.35,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.956
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.455,
+              "along": {
+                "runs": 55,
+                "median": 2.35,
+                "above_half": 0.927,
+                "above_one": 0.788,
+                "edge_censored": 0.791
+              },
+              "along_raw": {
+                "runs": 76,
+                "median": 1.775,
+                "above_half": 0.896,
+                "above_one": 0.755,
+                "edge_censored": 0.749
+              },
+              "across": {
+                "runs": 308,
+                "median": 0.25,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.695
+              }
+            },
+            "rank_25": {
+              "level": 0.882,
+              "coverage": 0.25,
+              "along": {
+                "runs": 76,
+                "median": 0.875,
+                "above_half": 0.769,
+                "above_one": 0.464,
+                "edge_censored": 0.318
+              },
+              "along_raw": {
+                "runs": 121,
+                "median": 0.775,
+                "above_half": 0.617,
+                "above_one": 0.381,
+                "edge_censored": 0.277
+              },
+              "across": {
+                "runs": 378,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.235
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 8.482093811035156,
+            "p95": 20.201868057250977,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.7925782925782926,
+              "5": 0.6491848991848992,
+              "6": 0.6083226083226083
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.7952380952380952,
+                "runs": {
+                  "runs": 107,
+                  "median": 4.2,
+                  "above_half": 0.923,
+                  "above_one": 0.891,
+                  "edge_censored": 0.872
+                }
+              },
+              "5": {
+                "coverage": 0.6514285714285715,
+                "runs": {
+                  "runs": 74,
+                  "median": 3.275,
+                  "above_half": 0.939,
+                  "above_one": 0.873,
+                  "edge_censored": 0.858
+                }
+              },
+              "6": {
+                "coverage": 0.6176190476190476,
+                "runs": {
+                  "runs": 84,
+                  "median": 2.425,
+                  "above_half": 0.916,
+                  "above_one": 0.838,
+                  "edge_censored": 0.794
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 97,
+              "median": 0.975,
+              "above_half": 0.707,
+              "above_one": 0.49,
+              "edge_censored": 0.421
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.745,
+              "along": {
+                "runs": 96,
+                "median": 4.2,
+                "above_half": 0.928,
+                "above_one": 0.921,
+                "edge_censored": 0.909
+              },
+              "along_raw": {
+                "runs": 151,
+                "median": 3.9,
+                "above_half": 0.896,
+                "above_one": 0.873,
+                "edge_censored": 0.879
+              },
+              "across": {
+                "runs": 235,
+                "median": 0.45,
+                "above_half": 0.312,
+                "above_one": 0.0,
+                "edge_censored": 0.016
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.6,
+              "along": {
+                "runs": 84,
+                "median": 1.975,
+                "above_half": 0.918,
+                "above_one": 0.763,
+                "edge_censored": 0.784
+              },
+              "along_raw": {
+                "runs": 147,
+                "median": 1.6,
+                "above_half": 0.829,
+                "above_one": 0.647,
+                "edge_censored": 0.705
+              },
+              "across": {
+                "runs": 389,
+                "median": 0.325,
+                "above_half": 0.008,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.895,
+              "coverage": 0.25,
+              "along": {
+                "runs": 93,
+                "median": 1.025,
+                "above_half": 0.709,
+                "above_one": 0.56,
+                "edge_censored": 0.42
+              },
+              "along_raw": {
+                "runs": 129,
+                "median": 0.675,
+                "above_half": 0.599,
+                "above_one": 0.386,
+                "edge_censored": 0.362
+              },
+              "across": {
+                "runs": 440,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            58.99974338573794,
+            62.3849873258155,
+            63.69342505952242
+          ]
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "center": {
+            "mean": 4.198609828948975,
+            "p95": 13.32275390625,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.5057022340259334,
+              "5": 0.37603499453210437,
+              "6": 0.3247930010935791
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.5168695652173914,
+                "runs": {
+                  "runs": 61,
+                  "median": 1.725,
+                  "above_half": 0.9,
+                  "above_one": 0.807,
+                  "edge_censored": 0.81
+                }
+              },
+              "5": {
+                "coverage": 0.3843478260869565,
+                "runs": {
+                  "runs": 54,
+                  "median": 1.875,
+                  "above_half": 0.784,
+                  "above_one": 0.726,
+                  "edge_censored": 0.683
+                }
+              },
+              "6": {
+                "coverage": 0.33808695652173915,
+                "runs": {
+                  "runs": 62,
+                  "median": 1.05,
+                  "above_half": 0.78,
+                  "above_one": 0.566,
+                  "edge_censored": 0.481
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 70,
+              "median": 0.525,
+              "above_half": 0.577,
+              "above_one": 0.332,
+              "edge_censored": 0.315
+            }
+          },
+          "whole": {
+            "mean": 1.8958255052566528,
+            "p95": 10.341744422912598,
+            "bare": 0.17369942196531793,
+            "high_native": {
+              "2": 0.24427745664739883,
+              "5": 0.16277456647398844,
+              "6": 0.1369364161849711
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.2446463335496431,
+                "runs": {
+                  "runs": 116,
+                  "median": 1.725,
+                  "above_half": 0.772,
+                  "above_one": 0.672,
+                  "edge_censored": 0.716
+                }
+              },
+              "5": {
+                "coverage": 0.16859182349123947,
+                "runs": {
+                  "runs": 87,
+                  "median": 1.55,
+                  "above_half": 0.752,
+                  "above_one": 0.628,
+                  "edge_censored": 0.616
+                }
+              },
+              "6": {
+                "coverage": 0.13951979234263465,
+                "runs": {
+                  "runs": 97,
+                  "median": 1.05,
+                  "above_half": 0.642,
+                  "above_one": 0.515,
+                  "edge_censored": 0.402
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 118,
+              "median": 1.675,
+              "above_half": 0.764,
+              "above_one": 0.664,
+              "edge_censored": 0.707
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.481,
+              "along": {
+                "runs": 56,
+                "median": 1.725,
+                "above_half": 0.852,
+                "above_one": 0.791,
+                "edge_censored": 0.786
+              },
+              "along_raw": {
+                "runs": 74,
+                "median": 1.725,
+                "above_half": 0.764,
+                "above_one": 0.712,
+                "edge_censored": 0.729
+              },
+              "across": {
+                "runs": 197,
+                "median": 0.275,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.707
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.319,
+              "along": {
+                "runs": 60,
+                "median": 1.0,
+                "above_half": 0.747,
+                "above_one": 0.511,
+                "edge_censored": 0.384
+              },
+              "along_raw": {
+                "runs": 91,
+                "median": 0.625,
+                "above_half": 0.631,
+                "above_one": 0.346,
+                "edge_censored": 0.35
+              },
+              "across": {
+                "runs": 296,
+                "median": 0.125,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.339
+              }
+            },
+            "rank_25": {
+              "level": 0.784,
+              "coverage": 0.25,
+              "along": {
+                "runs": 63,
+                "median": 0.55,
+                "above_half": 0.625,
+                "above_one": 0.333,
+                "edge_censored": 0.327
+              },
+              "along_raw": {
+                "runs": 121,
+                "median": 0.425,
+                "above_half": 0.497,
+                "above_one": 0.357,
+                "edge_censored": 0.303
+              },
+              "across": {
+                "runs": 304,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.166
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 5.043476581573486,
+            "p95": 13.38371467590332,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.658334635213248,
+              "5": 0.4399312607405093,
+              "6": 0.37009842212154354
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.656,
+                "runs": {
+                  "runs": 121,
+                  "median": 1.7,
+                  "above_half": 0.804,
+                  "above_one": 0.67,
+                  "edge_censored": 0.64
+                }
+              },
+              "5": {
+                "coverage": 0.45008695652173913,
+                "runs": {
+                  "runs": 88,
+                  "median": 1.15,
+                  "above_half": 0.721,
+                  "above_one": 0.65,
+                  "edge_censored": 0.651
+                }
+              },
+              "6": {
+                "coverage": 0.37773913043478263,
+                "runs": {
+                  "runs": 96,
+                  "median": 1.05,
+                  "above_half": 0.659,
+                  "above_one": 0.591,
+                  "edge_censored": 0.506
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 82,
+              "median": 0.525,
+              "above_half": 0.571,
+              "above_one": 0.401,
+              "edge_censored": 0.429
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.598,
+              "along": {
+                "runs": 117,
+                "median": 1.625,
+                "above_half": 0.761,
+                "above_one": 0.646,
+                "edge_censored": 0.596
+              },
+              "along_raw": {
+                "runs": 152,
+                "median": 1.2,
+                "above_half": 0.693,
+                "above_one": 0.556,
+                "edge_censored": 0.572
+              },
+              "across": {
+                "runs": 281,
+                "median": 0.3,
+                "above_half": 0.023,
+                "above_one": 0.0,
+                "edge_censored": 0.001
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.35,
+              "along": {
+                "runs": 84,
+                "median": 1.05,
+                "above_half": 0.661,
+                "above_one": 0.598,
+                "edge_censored": 0.501
+              },
+              "along_raw": {
+                "runs": 145,
+                "median": 0.475,
+                "above_half": 0.484,
+                "above_one": 0.334,
+                "edge_censored": 0.353
+              },
+              "across": {
+                "runs": 340,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.795,
+              "coverage": 0.25,
+              "along": {
+                "runs": 90,
+                "median": 0.5,
+                "above_half": 0.524,
+                "above_one": 0.409,
+                "edge_censored": 0.434
+              },
+              "along_raw": {
+                "runs": 134,
+                "median": 0.4,
+                "above_half": 0.495,
+                "above_one": 0.359,
+                "edge_censored": 0.427
+              },
+              "across": {
+                "runs": 320,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            59.45661022619923,
+            60.912695017523546,
+            63.49213472916617
+          ]
+        }
+      },
+      "regions_meta": {
+        "body": {
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.58121681450261,
+            "peak_um": 27.900488382678645,
+            "substantial_fraction": 0.6488095238095238,
+            "runs": {
+              "runs": 60,
+              "median": 3.3,
+              "above_half": 0.936,
+              "above_one": 0.866,
+              "edge_censored": 0.865
+            }
+          },
+          "transport_residual": 0.16252697390798318,
+          "material_area": 1.0,
+          "whole_material_area": 0.8401984126984127
+        },
+        "late": {
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.125784699201114,
+            "peak_um": 21.524089549930068,
+            "substantial_fraction": 0.48278260869565215,
+            "runs": {
+              "runs": 74,
+              "median": 1.625,
+              "above_half": 0.734,
+              "above_one": 0.662,
+              "edge_censored": 0.664
+            }
+          },
+          "transport_residual": 0.20316256820322182,
+          "material_area": 1.0,
+          "whole_material_area": 0.826300578034682
+        }
+      },
+      "landings": [
+        {
+          "gross": 51.73496,
+          "pickup": 0.0,
+          "donor_deposited": 51.734959772818414,
+          "donor_picked_up": 0.0,
+          "donor_held": 612.159501166881,
+          "inventory": [
+            77.04850029945374,
+            531.8218727111816,
+            1.0391954804945271,
+            2.2499326757511042
+          ],
+          "balance": 0.0001611019472420594,
+          "pressure_moved": 22.27344505055189,
+          "pressure_moved_donor": 22.27344505055189,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4451076784163863,
+              "mean_ms": 473.12653091581285,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -71.59976465206522,
+              "volume_above_surface": 0.019612353807604455
+            },
+            "pinned_foot": {
+              "volume": 0.2557968185428763,
+              "mean_ms": 478.9001502654122,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -21.875488676108123,
+              "volume_above_surface": 0.10147128402604721,
+              "volume_at_break": 0.07066336061689071
+            }
+          },
+          "center_body": {
+            "mean": 2.8502185344696045,
+            "p95": 10.192489624023438,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.44717444717444715,
+              "5": 0.2325962325962326,
+              "6": 0.17997542997542998
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.45954545454545453,
+                "runs": {
+                  "runs": 41,
+                  "median": 1.55,
+                  "above_half": 0.835,
+                  "above_one": 0.784,
+                  "edge_censored": 0.843
+                }
+              },
+              "5": {
+                "coverage": 0.24363636363636362,
+                "runs": {
+                  "runs": 41,
+                  "median": 0.775,
+                  "above_half": 0.621,
+                  "above_one": 0.412,
+                  "edge_censored": 0.598
+                }
+              },
+              "6": {
+                "coverage": 0.18545454545454546,
+                "runs": {
+                  "runs": 37,
+                  "median": 0.65,
+                  "above_half": 0.647,
+                  "above_one": 0.355,
+                  "edge_censored": 0.499
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 41,
+              "median": 0.775,
+              "above_half": 0.606,
+              "above_one": 0.402,
+              "edge_censored": 0.584
+            }
+          },
+          "rgb_sha256": "393025882bb1b451aa6b4368c357f6724bf5997b664b26ded7c03b463667bd3a",
+          "deposit": 51.73496,
+          "donor": 51.734959772818414
+        },
+        {
+          "gross": 41.51591,
+          "pickup": 0.0,
+          "donor_deposited": 41.51590881233116,
+          "donor_picked_up": 0.0,
+          "donor_held": 570.6436340956691,
+          "inventory": [
+            72.85281610488892,
+            495.91817569732666,
+            0.6539961005303212,
+            1.218646192923222
+          ],
+          "balance": 0.00020296779212003457,
+          "pressure_moved": 20.33310018104366,
+          "pressure_moved_donor": 20.33310018104366,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4348270049956879,
+              "mean_ms": 473.0920454804538,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -71.47296257392729,
+              "volume_above_surface": 0.018014145603194576
+            },
+            "pinned_foot": {
+              "volume": 0.251051036505487,
+              "mean_ms": 478.82202847157635,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -22.553616762214528,
+              "volume_above_surface": 0.09802830609260127,
+              "volume_at_break": 0.06841561017790809
+            }
+          },
+          "center_body": {
+            "mean": 2.322885036468506,
+            "p95": 8.652669906616211,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.3951678951678952,
+              "5": 0.17424242424242425,
+              "6": 0.13144963144963145
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.3972727272727273,
+                "runs": {
+                  "runs": 53,
+                  "median": 0.925,
+                  "above_half": 0.758,
+                  "above_one": 0.482,
+                  "edge_censored": 0.625
+                }
+              },
+              "5": {
+                "coverage": 0.17909090909090908,
+                "runs": {
+                  "runs": 42,
+                  "median": 0.475,
+                  "above_half": 0.376,
+                  "above_one": 0.122,
+                  "edge_censored": 0.329
+                }
+              },
+              "6": {
+                "coverage": 0.13136363636363638,
+                "runs": {
+                  "runs": 38,
+                  "median": 0.45,
+                  "above_half": 0.395,
+                  "above_one": 0.163,
+                  "edge_censored": 0.273
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 55,
+              "median": 0.55,
+              "above_half": 0.505,
+              "above_one": 0.279,
+              "edge_censored": 0.507
+            }
+          },
+          "rgb_sha256": "ca2a83768eeea532218a36eeec9444ff1bae08ac67b1ec1d59d145cfb6a61036",
+          "deposit": 41.51591,
+          "donor": 41.51590881233116
+        }
+      ],
+      "gross": 339.23918,
+      "pickup": 0.0,
+      "donor_deposited": 339.2391762900865,
+      "donor_picked_up": 0.0,
+      "donor_held": 663.8944059405476,
+      "inventory": [
+        82.48183131217957,
+        573.9997177124023,
+        2.4119341671466827,
+        5.000922748818994
+      ],
+      "balance": 0.00010617563805226382,
+      "pressure_moved": 110.37500020446714,
+      "pressure_moved_donor": 110.37500020446714,
+      "release": {
+        "peeling_sheet": {
+          "volume": 0.42652666953333046,
+          "mean_ms": 1436.1148637952376,
+          "last_ms": 1447.0958042913762,
+          "mean_center_clearance_um": -61.84810799811614,
+          "volume_above_surface": 0.014503920318912992
+        },
+        "pinned_foot": {
+          "volume": 0.3428099756820302,
+          "mean_ms": 1442.9820138995835,
+          "last_ms": 1450.0478338116714,
+          "mean_center_clearance_um": -10.587564475469845,
+          "volume_above_surface": 0.14828869129996747,
+          "volume_at_break": 0.10567917069420218
+        }
+      }
+    },
+    {
+      "tooth_scale_um": 500,
+      "fit": [
+        [
+          0.36,
+          1.8714866638183594
+        ],
+        [
+          0.285,
+          1.307891607284546
+        ],
+        [
+          0.4,
+          2.1608242988586426
+        ],
+        [
+          0.3425,
+          1.7381190061569214
+        ],
+        [
+          0.37125,
+          1.9552189111709595
+        ],
+        [
+          0.35687500000000005,
+          1.848337173461914
+        ],
+        [
+          0.36406250000000007,
+          1.9020365476608276
+        ]
+      ],
+      "indent": 180,
+      "initial_sha256": "8bd33df723edc53984726fa264d9dca573b5a902e4d3e6f761592ddfeaabb657",
+      "retained": 0.36406250000000007,
+      "charge_native": 983.7125082015991,
+      "deposit": 331.51568,
+      "rgb_sha256": "b989e16fc64322ce4e98acf37d04f9aa822339c3d67f845b8b9a97876ef3ff31",
+      "regions": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "center": {
+            "mean": 6.448130130767822,
+            "p95": 19.43630027770996,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.5834405834405835,
+              "5": 0.4839124839124839,
+              "6": 0.45592020592020593
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.5888095238095238,
+                "runs": {
+                  "runs": 72,
+                  "median": 4.2,
+                  "above_half": 0.921,
+                  "above_one": 0.898,
+                  "edge_censored": 0.865
+                }
+              },
+              "5": {
+                "coverage": 0.48428571428571426,
+                "runs": {
+                  "runs": 59,
+                  "median": 3.2,
+                  "above_half": 0.95,
+                  "above_one": 0.83,
+                  "edge_censored": 0.822
+                }
+              },
+              "6": {
+                "coverage": 0.4592857142857143,
+                "runs": {
+                  "runs": 61,
+                  "median": 3.15,
+                  "above_half": 0.948,
+                  "above_one": 0.819,
+                  "edge_censored": 0.774
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 75,
+              "median": 1.1,
+              "above_half": 0.823,
+              "above_one": 0.581,
+              "edge_censored": 0.378
+            }
+          },
+          "whole": {
+            "mean": 3.102839708328247,
+            "p95": 15.553886413574219,
+            "bare": 0.15726190476190477,
+            "high_native": {
+              "2": 0.3013888888888889,
+              "5": 0.23805555555555555,
+              "6": 0.22154761904761905
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.3044598436389481,
+                "runs": {
+                  "runs": 102,
+                  "median": 4.2,
+                  "above_half": 0.935,
+                  "above_one": 0.89,
+                  "edge_censored": 0.818
+                }
+              },
+              "5": {
+                "coverage": 0.24147121535181237,
+                "runs": {
+                  "runs": 91,
+                  "median": 2.3,
+                  "above_half": 0.902,
+                  "above_one": 0.79,
+                  "edge_censored": 0.73
+                }
+              },
+              "6": {
+                "coverage": 0.22476901208244493,
+                "runs": {
+                  "runs": 93,
+                  "median": 2.1,
+                  "above_half": 0.884,
+                  "above_one": 0.782,
+                  "edge_censored": 0.737
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 89,
+              "median": 2.425,
+              "above_half": 0.926,
+              "above_one": 0.825,
+              "edge_censored": 0.75
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.554,
+              "along": {
+                "runs": 65,
+                "median": 4.2,
+                "above_half": 0.948,
+                "above_one": 0.948,
+                "edge_censored": 0.916
+              },
+              "along_raw": {
+                "runs": 82,
+                "median": 4.2,
+                "above_half": 0.945,
+                "above_one": 0.928,
+                "edge_censored": 0.915
+              },
+              "across": {
+                "runs": 230,
+                "median": 0.35,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.962
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.447,
+              "along": {
+                "runs": 63,
+                "median": 3.15,
+                "above_half": 0.929,
+                "above_one": 0.841,
+                "edge_censored": 0.808
+              },
+              "along_raw": {
+                "runs": 99,
+                "median": 1.925,
+                "above_half": 0.874,
+                "above_one": 0.734,
+                "edge_censored": 0.709
+              },
+              "across": {
+                "runs": 286,
+                "median": 0.25,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.706
+              }
+            },
+            "rank_25": {
+              "level": 0.871,
+              "coverage": 0.252,
+              "along": {
+                "runs": 85,
+                "median": 1.1,
+                "above_half": 0.778,
+                "above_one": 0.538,
+                "edge_censored": 0.351
+              },
+              "along_raw": {
+                "runs": 132,
+                "median": 0.8,
+                "above_half": 0.69,
+                "above_one": 0.344,
+                "edge_censored": 0.317
+              },
+              "across": {
+                "runs": 353,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.256
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 8.261736869812012,
+            "p95": 19.561784744262695,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.8067353067353067,
+              "5": 0.6430716430716431,
+              "6": 0.5985628485628486
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.8107142857142857,
+                "runs": {
+                  "runs": 90,
+                  "median": 4.2,
+                  "above_half": 0.93,
+                  "above_one": 0.892,
+                  "edge_censored": 0.836
+                }
+              },
+              "5": {
+                "coverage": 0.6411904761904762,
+                "runs": {
+                  "runs": 90,
+                  "median": 2.85,
+                  "above_half": 0.925,
+                  "above_one": 0.847,
+                  "edge_censored": 0.799
+                }
+              },
+              "6": {
+                "coverage": 0.6033333333333334,
+                "runs": {
+                  "runs": 93,
+                  "median": 2.5,
+                  "above_half": 0.917,
+                  "above_one": 0.817,
+                  "edge_censored": 0.738
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 85,
+              "median": 1.5,
+              "above_half": 0.715,
+              "above_one": 0.576,
+              "edge_censored": 0.554
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.764,
+              "along": {
+                "runs": 105,
+                "median": 4.2,
+                "above_half": 0.918,
+                "above_one": 0.879,
+                "edge_censored": 0.86
+              },
+              "along_raw": {
+                "runs": 172,
+                "median": 3.75,
+                "above_half": 0.893,
+                "above_one": 0.858,
+                "edge_censored": 0.837
+              },
+              "across": {
+                "runs": 279,
+                "median": 0.45,
+                "above_half": 0.305,
+                "above_one": 0.0,
+                "edge_censored": 0.02
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.584,
+              "along": {
+                "runs": 103,
+                "median": 2.275,
+                "above_half": 0.909,
+                "above_one": 0.792,
+                "edge_censored": 0.74
+              },
+              "along_raw": {
+                "runs": 161,
+                "median": 1.6,
+                "above_half": 0.798,
+                "above_one": 0.641,
+                "edge_censored": 0.587
+              },
+              "across": {
+                "runs": 395,
+                "median": 0.3,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.889,
+              "coverage": 0.25,
+              "along": {
+                "runs": 86,
+                "median": 1.5,
+                "above_half": 0.722,
+                "above_one": 0.569,
+                "edge_censored": 0.535
+              },
+              "along_raw": {
+                "runs": 123,
+                "median": 1.25,
+                "above_half": 0.632,
+                "above_one": 0.548,
+                "edge_censored": 0.439
+              },
+              "across": {
+                "runs": 421,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            59.08373753757687,
+            62.5697643546742,
+            63.76834897014619
+          ]
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "center": {
+            "mean": 4.124724388122559,
+            "p95": 13.107101440429688,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.5046086548976723,
+              "5": 0.36556788001874707,
+              "6": 0.31120137478518983
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.5154782608695652,
+                "runs": {
+                  "runs": 54,
+                  "median": 2.875,
+                  "above_half": 0.924,
+                  "above_one": 0.879,
+                  "edge_censored": 0.892
+                }
+              },
+              "5": {
+                "coverage": 0.3808695652173913,
+                "runs": {
+                  "runs": 51,
+                  "median": 1.65,
+                  "above_half": 0.86,
+                  "above_one": 0.778,
+                  "edge_censored": 0.534
+                }
+              },
+              "6": {
+                "coverage": 0.32660869565217393,
+                "runs": {
+                  "runs": 61,
+                  "median": 1.25,
+                  "above_half": 0.807,
+                  "above_one": 0.613,
+                  "edge_censored": 0.366
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 69,
+              "median": 0.9,
+              "above_half": 0.716,
+              "above_one": 0.419,
+              "edge_censored": 0.354
+            }
+          },
+          "whole": {
+            "mean": 1.9020366668701172,
+            "p95": 10.288351058959961,
+            "bare": 0.17202312138728323,
+            "high_native": {
+              "2": 0.25341040462427744,
+              "5": 0.1614450867052023,
+              "6": 0.1315606936416185
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.25671641791044775,
+                "runs": {
+                  "runs": 99,
+                  "median": 2.6,
+                  "above_half": 0.87,
+                  "above_one": 0.846,
+                  "edge_censored": 0.836
+                }
+              },
+              "5": {
+                "coverage": 0.16353017521090202,
+                "runs": {
+                  "runs": 73,
+                  "median": 1.075,
+                  "above_half": 0.748,
+                  "above_one": 0.539,
+                  "edge_censored": 0.487
+                }
+              },
+              "6": {
+                "coverage": 0.13316028552887735,
+                "runs": {
+                  "runs": 71,
+                  "median": 1.05,
+                  "above_half": 0.692,
+                  "above_one": 0.583,
+                  "edge_censored": 0.459
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 93,
+              "median": 2.075,
+              "above_half": 0.864,
+              "above_one": 0.803,
+              "edge_censored": 0.845
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.48,
+              "along": {
+                "runs": 43,
+                "median": 2.875,
+                "above_half": 0.911,
+                "above_one": 0.886,
+                "edge_censored": 0.905
+              },
+              "along_raw": {
+                "runs": 60,
+                "median": 2.225,
+                "above_half": 0.896,
+                "above_one": 0.845,
+                "edge_censored": 0.894
+              },
+              "across": {
+                "runs": 185,
+                "median": 0.3,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.743
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.302,
+              "along": {
+                "runs": 59,
+                "median": 1.025,
+                "above_half": 0.807,
+                "above_one": 0.521,
+                "edge_censored": 0.371
+              },
+              "along_raw": {
+                "runs": 103,
+                "median": 0.775,
+                "above_half": 0.596,
+                "above_one": 0.402,
+                "edge_censored": 0.315
+              },
+              "across": {
+                "runs": 290,
+                "median": 0.125,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.237
+              }
+            },
+            "rank_25": {
+              "level": 0.781,
+              "coverage": 0.25,
+              "along": {
+                "runs": 63,
+                "median": 0.9,
+                "above_half": 0.705,
+                "above_one": 0.467,
+                "edge_censored": 0.36
+              },
+              "along_raw": {
+                "runs": 119,
+                "median": 0.9,
+                "above_half": 0.605,
+                "above_one": 0.424,
+                "edge_censored": 0.32
+              },
+              "across": {
+                "runs": 295,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.124
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 5.0533447265625,
+            "p95": 13.160652160644531,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.6817684736759881,
+              "5": 0.43633807217622245,
+              "6": 0.3555694422746446
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.6852173913043478,
+                "runs": {
+                  "runs": 90,
+                  "median": 2.875,
+                  "above_half": 0.883,
+                  "above_one": 0.808,
+                  "edge_censored": 0.843
+                }
+              },
+              "5": {
+                "coverage": 0.44,
+                "runs": {
+                  "runs": 81,
+                  "median": 1.75,
+                  "above_half": 0.767,
+                  "above_one": 0.616,
+                  "edge_censored": 0.693
+                }
+              },
+              "6": {
+                "coverage": 0.35930434782608694,
+                "runs": {
+                  "runs": 77,
+                  "median": 1.05,
+                  "above_half": 0.71,
+                  "above_one": 0.635,
+                  "edge_censored": 0.574
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 75,
+              "median": 1.025,
+              "above_half": 0.605,
+              "above_one": 0.532,
+              "edge_censored": 0.534
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.629,
+              "along": {
+                "runs": 91,
+                "median": 2.875,
+                "above_half": 0.875,
+                "above_one": 0.767,
+                "edge_censored": 0.778
+              },
+              "along_raw": {
+                "runs": 139,
+                "median": 1.525,
+                "above_half": 0.832,
+                "above_one": 0.711,
+                "edge_censored": 0.647
+              },
+              "across": {
+                "runs": 262,
+                "median": 0.325,
+                "above_half": 0.011,
+                "above_one": 0.0,
+                "edge_censored": 0.001
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.335,
+              "along": {
+                "runs": 73,
+                "median": 1.075,
+                "above_half": 0.714,
+                "above_one": 0.63,
+                "edge_censored": 0.574
+              },
+              "along_raw": {
+                "runs": 126,
+                "median": 0.85,
+                "above_half": 0.597,
+                "above_one": 0.448,
+                "edge_censored": 0.489
+              },
+              "across": {
+                "runs": 317,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.793,
+              "coverage": 0.25,
+              "along": {
+                "runs": 67,
+                "median": 1.025,
+                "above_half": 0.646,
+                "above_one": 0.537,
+                "edge_censored": 0.558
+              },
+              "along_raw": {
+                "runs": 128,
+                "median": 0.85,
+                "above_half": 0.592,
+                "above_one": 0.416,
+                "edge_censored": 0.455
+              },
+              "across": {
+                "runs": 310,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            59.71052207313278,
+            61.195068684257954,
+            63.917122322521344
+          ]
+        }
+      },
+      "regions_meta": {
+        "body": {
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.381826543105593,
+            "peak_um": 30.542278341017663,
+            "substantial_fraction": 0.655952380952381,
+            "runs": {
+              "runs": 62,
+              "median": 3.8,
+              "above_half": 0.942,
+              "above_one": 0.884,
+              "edge_censored": 0.84
+            }
+          },
+          "transport_residual": 0.19322395023535957,
+          "material_area": 1.0,
+          "whole_material_area": 0.8427380952380953
+        },
+        "late": {
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.1457045225054205,
+            "peak_um": 22.06374374072766,
+            "substantial_fraction": 0.4796521739130435,
+            "runs": {
+              "runs": 56,
+              "median": 1.725,
+              "above_half": 0.834,
+              "above_one": 0.767,
+              "edge_censored": 0.749
+            }
+          },
+          "transport_residual": 0.2309402478773805,
+          "material_area": 1.0,
+          "whole_material_area": 0.8279768786127167
+        }
+      },
+      "landings": [
+        {
+          "gross": 52.72399,
+          "pickup": 0.0,
+          "donor_deposited": 52.72399001465633,
+          "donor_picked_up": 0.0,
+          "donor_held": 599.4729062414144,
+          "inventory": [
+            74.71539413928986,
+            521.086784362793,
+            1.2569159159465926,
+            2.4138118233850436
+          ],
+          "balance": 6.8e-05,
+          "pressure_moved": 24.23433521279835,
+          "pressure_moved_donor": 24.23433521279835,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.45918186718322773,
+              "mean_ms": 473.4901295283374,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.647425403555644,
+              "volume_above_surface": 0.014663962698815472
+            },
+            "pinned_foot": {
+              "volume": 0.29214846997547284,
+              "mean_ms": 479.68967322438556,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.808455097066282,
+              "volume_above_surface": 0.101695626817218,
+              "volume_at_break": 0.07433307585915827
+            }
+          },
+          "center_body": {
+            "mean": 2.829049825668335,
+            "p95": 10.007015228271484,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.4567977067977068,
+              "5": 0.23095823095823095,
+              "6": 0.1732186732186732
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.4718181818181818,
+                "runs": {
+                  "runs": 31,
+                  "median": 2.2,
+                  "above_half": 0.922,
+                  "above_one": 0.861,
+                  "edge_censored": 0.929
+                }
+              },
+              "5": {
+                "coverage": 0.22772727272727272,
+                "runs": {
+                  "runs": 40,
+                  "median": 0.975,
+                  "above_half": 0.668,
+                  "above_one": 0.486,
+                  "edge_censored": 0.712
+                }
+              },
+              "6": {
+                "coverage": 0.17363636363636364,
+                "runs": {
+                  "runs": 36,
+                  "median": 0.875,
+                  "above_half": 0.746,
+                  "above_one": 0.477,
+                  "edge_censored": 0.729
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 45,
+              "median": 1.25,
+              "above_half": 0.739,
+              "above_one": 0.532,
+              "edge_censored": 0.681
+            }
+          },
+          "rgb_sha256": "3644c8f46ef9d19b4673c63636262e990af04ad9937c4f826155a4595e934b62",
+          "deposit": 52.72399,
+          "donor": 52.72399001465633
+        },
+        {
+          "gross": 41.9624,
+          "pickup": 0.0,
+          "donor_deposited": 41.96239669412815,
+          "donor_picked_up": 0.0,
+          "donor_held": 557.5105213503866,
+          "inventory": [
+            70.6005539894104,
+            484.7076177597046,
+            0.8518466967670975,
+            1.350502904504549
+          ],
+          "balance": 8e-05,
+          "pressure_moved": 22.114468501626497,
+          "pressure_moved_donor": 22.114468501626497,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4444846963324119,
+              "mean_ms": 473.4602351374561,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.37864448727785,
+              "volume_above_surface": 0.013461178794646806
+            },
+            "pinned_foot": {
+              "volume": 0.2911742450255588,
+              "mean_ms": 479.6785598811805,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.49575092831006,
+              "volume_above_surface": 0.10194550406413327,
+              "volume_at_break": 0.07408761347869586
+            }
+          },
+          "center_body": {
+            "mean": 2.2976856231689453,
+            "p95": 8.367586135864258,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.4047911547911548,
+              "5": 0.1642096642096642,
+              "6": 0.11793611793611794
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.42318181818181816,
+                "runs": {
+                  "runs": 41,
+                  "median": 2.2,
+                  "above_half": 0.808,
+                  "above_one": 0.808,
+                  "edge_censored": 0.807
+                }
+              },
+              "5": {
+                "coverage": 0.16772727272727272,
+                "runs": {
+                  "runs": 45,
+                  "median": 0.75,
+                  "above_half": 0.645,
+                  "above_one": 0.456,
+                  "edge_censored": 0.537
+                }
+              },
+              "6": {
+                "coverage": 0.115,
+                "runs": {
+                  "runs": 38,
+                  "median": 0.75,
+                  "above_half": 0.547,
+                  "above_one": 0.194,
+                  "edge_censored": 0.583
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 52,
+              "median": 0.775,
+              "above_half": 0.671,
+              "above_one": 0.387,
+              "edge_censored": 0.654
+            }
+          },
+          "rgb_sha256": "fb67429109328c426c007bf8baed34124359227b0fa4c73919a64074c004f77e",
+          "deposit": 41.9624,
+          "donor": 41.96239669412815
+        }
+      ],
+      "gross": 331.51568,
+      "pickup": 0.0,
+      "donor_deposited": 331.515679959571,
+      "donor_picked_up": 0.0,
+      "donor_held": 652.1968750515953,
+      "inventory": [
+        80.69802725315094,
+        563.6027250289917,
+        2.6759996972978115,
+        5.22012307215482
+      ],
+      "balance": 4.7e-05,
+      "pressure_moved": 121.08105842313131,
+      "pressure_moved_donor": 121.08105842313131,
+      "release": {
+        "peeling_sheet": {
+          "volume": 0.41089815638419225,
+          "mean_ms": 1436.4206745222386,
+          "last_ms": 1447.0958042913762,
+          "mean_center_clearance_um": -27.870760320341184,
+          "volume_above_surface": 0.007754748537902761
+        },
+        "pinned_foot": {
+          "volume": 0.3600860997712516,
+          "mean_ms": 1443.4213094084698,
+          "last_ms": 1450.0478338116714,
+          "mean_center_clearance_um": -12.504329076364737,
+          "volume_above_surface": 0.11121236882172525,
+          "volume_at_break": 0.0989160307799466
+        }
+      }
+    },
+    {
+      "tooth_scale_um": 180,
+      "fit": [
+        [
+          0.374,
+          1.9007432460784912
+        ]
+      ],
+      "indent": 180,
+      "initial_sha256": "b9810469d2c9e6a48e25b57932f9d96f5e713392664420d31e59f3edcc0cb48a",
+      "retained": 0.374,
+      "charge_native": 1010.5641279220581,
+      "deposit": 337.39093,
+      "rgb_sha256": "91fe3bdf062f5d393c77a22ba8eeca9f807cfc9f63405964ff9135c1b990aa16",
+      "regions": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "center": {
+            "mean": 6.560112476348877,
+            "p95": 19.494346618652344,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.5824753324753325,
+              "5": 0.48895323895323894,
+              "6": 0.4597812097812098
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.5897619047619047,
+                "runs": {
+                  "runs": 75,
+                  "median": 4.2,
+                  "above_half": 0.921,
+                  "above_one": 0.897,
+                  "edge_censored": 0.862
+                }
+              },
+              "5": {
+                "coverage": 0.49,
+                "runs": {
+                  "runs": 60,
+                  "median": 2.975,
+                  "above_half": 0.948,
+                  "above_one": 0.844,
+                  "edge_censored": 0.828
+                }
+              },
+              "6": {
+                "coverage": 0.4626190476190476,
+                "runs": {
+                  "runs": 64,
+                  "median": 1.85,
+                  "above_half": 0.919,
+                  "above_one": 0.795,
+                  "edge_censored": 0.761
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 79,
+              "median": 0.925,
+              "above_half": 0.673,
+              "above_one": 0.452,
+              "edge_censored": 0.328
+            }
+          },
+          "whole": {
+            "mean": 3.146969795227051,
+            "p95": 15.772201538085938,
+            "bare": 0.15722222222222224,
+            "high_native": {
+              "2": 0.30063492063492064,
+              "5": 0.2392063492063492,
+              "6": 0.22277777777777777
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.3058813077469794,
+                "runs": {
+                  "runs": 103,
+                  "median": 4.2,
+                  "above_half": 0.912,
+                  "above_one": 0.889,
+                  "edge_censored": 0.814
+                }
+              },
+              "5": {
+                "coverage": 0.24289267945984364,
+                "runs": {
+                  "runs": 94,
+                  "median": 1.85,
+                  "above_half": 0.908,
+                  "above_one": 0.793,
+                  "edge_censored": 0.744
+                }
+              },
+              "6": {
+                "coverage": 0.22681236673773988,
+                "runs": {
+                  "runs": 99,
+                  "median": 1.825,
+                  "above_half": 0.861,
+                  "above_one": 0.706,
+                  "edge_censored": 0.67
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 98,
+              "median": 2.2,
+              "above_half": 0.909,
+              "above_one": 0.793,
+              "edge_censored": 0.745
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.555,
+              "along": {
+                "runs": 66,
+                "median": 4.2,
+                "above_half": 0.934,
+                "above_one": 0.919,
+                "edge_censored": 0.904
+              },
+              "along_raw": {
+                "runs": 84,
+                "median": 4.2,
+                "above_half": 0.929,
+                "above_one": 0.914,
+                "edge_censored": 0.903
+              },
+              "across": {
+                "runs": 228,
+                "median": 0.35,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.961
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.451,
+              "along": {
+                "runs": 63,
+                "median": 1.85,
+                "above_half": 0.924,
+                "above_one": 0.809,
+                "edge_censored": 0.777
+              },
+              "along_raw": {
+                "runs": 92,
+                "median": 1.675,
+                "above_half": 0.892,
+                "above_one": 0.716,
+                "edge_censored": 0.655
+              },
+              "across": {
+                "runs": 302,
+                "median": 0.25,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.709
+              }
+            },
+            "rank_25": {
+              "level": 0.877,
+              "coverage": 0.25,
+              "along": {
+                "runs": 92,
+                "median": 0.9,
+                "above_half": 0.708,
+                "above_one": 0.445,
+                "edge_censored": 0.334
+              },
+              "along_raw": {
+                "runs": 142,
+                "median": 0.675,
+                "above_half": 0.554,
+                "above_one": 0.302,
+                "edge_censored": 0.318
+              },
+              "across": {
+                "runs": 371,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.252
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 8.379903793334961,
+            "p95": 19.66576385498047,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.8046975546975547,
+              "5": 0.6461818961818961,
+              "6": 0.6017803517803518
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.8104761904761905,
+                "runs": {
+                  "runs": 93,
+                  "median": 4.2,
+                  "above_half": 0.935,
+                  "above_one": 0.848,
+                  "edge_censored": 0.834
+                }
+              },
+              "5": {
+                "coverage": 0.6466666666666666,
+                "runs": {
+                  "runs": 97,
+                  "median": 2.7,
+                  "above_half": 0.894,
+                  "above_one": 0.829,
+                  "edge_censored": 0.846
+                }
+              },
+              "6": {
+                "coverage": 0.6052380952380952,
+                "runs": {
+                  "runs": 101,
+                  "median": 1.825,
+                  "above_half": 0.886,
+                  "above_one": 0.803,
+                  "edge_censored": 0.786
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 98,
+              "median": 0.925,
+              "above_half": 0.672,
+              "above_one": 0.477,
+              "edge_censored": 0.413
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.764,
+              "along": {
+                "runs": 106,
+                "median": 4.2,
+                "above_half": 0.902,
+                "above_one": 0.885,
+                "edge_censored": 0.865
+              },
+              "along_raw": {
+                "runs": 170,
+                "median": 3.9,
+                "above_half": 0.902,
+                "above_one": 0.87,
+                "edge_censored": 0.847
+              },
+              "across": {
+                "runs": 257,
+                "median": 0.475,
+                "above_half": 0.345,
+                "above_one": 0.0,
+                "edge_censored": 0.039
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.585,
+              "along": {
+                "runs": 103,
+                "median": 1.75,
+                "above_half": 0.887,
+                "above_one": 0.753,
+                "edge_censored": 0.742
+              },
+              "along_raw": {
+                "runs": 157,
+                "median": 1.325,
+                "above_half": 0.782,
+                "above_one": 0.628,
+                "edge_censored": 0.574
+              },
+              "across": {
+                "runs": 392,
+                "median": 0.3,
+                "above_half": 0.008,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.891,
+              "coverage": 0.25,
+              "along": {
+                "runs": 105,
+                "median": 0.825,
+                "above_half": 0.663,
+                "above_one": 0.498,
+                "edge_censored": 0.403
+              },
+              "along_raw": {
+                "runs": 146,
+                "median": 0.525,
+                "above_half": 0.539,
+                "above_one": 0.417,
+                "edge_censored": 0.328
+              },
+              "across": {
+                "runs": 429,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            58.89949482397828,
+            62.50464095281511,
+            63.660151365052705
+          ]
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "center": {
+            "mean": 4.2120585441589355,
+            "p95": 13.57388973236084,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.5128886111545071,
+              "5": 0.3663490079675051,
+              "6": 0.31713794719575067
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.52,
+                "runs": {
+                  "runs": 69,
+                  "median": 1.75,
+                  "above_half": 0.866,
+                  "above_one": 0.804,
+                  "edge_censored": 0.82
+                }
+              },
+              "5": {
+                "coverage": 0.3808695652173913,
+                "runs": {
+                  "runs": 63,
+                  "median": 1.625,
+                  "above_half": 0.769,
+                  "above_one": 0.673,
+                  "edge_censored": 0.585
+                }
+              },
+              "6": {
+                "coverage": 0.3328695652173913,
+                "runs": {
+                  "runs": 70,
+                  "median": 1.175,
+                  "above_half": 0.699,
+                  "above_one": 0.502,
+                  "edge_censored": 0.409
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 75,
+              "median": 0.55,
+              "above_half": 0.562,
+              "above_one": 0.332,
+              "edge_censored": 0.302
+            }
+          },
+          "whole": {
+            "mean": 1.9007431268692017,
+            "p95": 10.3912935256958,
+            "bare": 0.17208092485549134,
+            "high_native": {
+              "2": 0.24635838150289016,
+              "5": 0.1578034682080925,
+              "6": 0.13190751445086704
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.2511356262167424,
+                "runs": {
+                  "runs": 124,
+                  "median": 1.65,
+                  "above_half": 0.773,
+                  "above_one": 0.705,
+                  "edge_censored": 0.704
+                }
+              },
+              "5": {
+                "coverage": 0.16314081765087604,
+                "runs": {
+                  "runs": 88,
+                  "median": 0.85,
+                  "above_half": 0.672,
+                  "above_one": 0.467,
+                  "edge_censored": 0.505
+                }
+              },
+              "6": {
+                "coverage": 0.13316028552887735,
+                "runs": {
+                  "runs": 85,
+                  "median": 0.875,
+                  "above_half": 0.639,
+                  "above_one": 0.49,
+                  "edge_censored": 0.376
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 123,
+              "median": 1.65,
+              "above_half": 0.768,
+              "above_one": 0.699,
+              "edge_censored": 0.697
+            }
+          },
+          "chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.48,
+              "along": {
+                "runs": 59,
+                "median": 1.7,
+                "above_half": 0.871,
+                "above_one": 0.82,
+                "edge_censored": 0.837
+              },
+              "along_raw": {
+                "runs": 80,
+                "median": 1.7,
+                "above_half": 0.785,
+                "above_one": 0.72,
+                "edge_censored": 0.734
+              },
+              "across": {
+                "runs": 198,
+                "median": 0.275,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.714
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.314,
+              "along": {
+                "runs": 67,
+                "median": 1.175,
+                "above_half": 0.715,
+                "above_one": 0.502,
+                "edge_censored": 0.337
+              },
+              "along_raw": {
+                "runs": 103,
+                "median": 0.5,
+                "above_half": 0.531,
+                "above_one": 0.252,
+                "edge_censored": 0.242
+              },
+              "across": {
+                "runs": 292,
+                "median": 0.15,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.318
+              }
+            },
+            "rank_25": {
+              "level": 0.785,
+              "coverage": 0.251,
+              "along": {
+                "runs": 68,
+                "median": 0.55,
+                "above_half": 0.552,
+                "above_one": 0.386,
+                "edge_censored": 0.35
+              },
+              "along_raw": {
+                "runs": 122,
+                "median": 0.425,
+                "above_half": 0.463,
+                "above_one": 0.245,
+                "edge_censored": 0.254
+              },
+              "across": {
+                "runs": 294,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.168
+              }
+            }
+          },
+          "translated_center": {
+            "mean": 5.043912887573242,
+            "p95": 13.605743408203125,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.6623965005467896,
+              "5": 0.42649586002187156,
+              "6": 0.3565067958131542
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.6751304347826087,
+                "runs": {
+                  "runs": 128,
+                  "median": 1.625,
+                  "above_half": 0.767,
+                  "above_one": 0.636,
+                  "edge_censored": 0.606
+                }
+              },
+              "5": {
+                "coverage": 0.4337391304347826,
+                "runs": {
+                  "runs": 98,
+                  "median": 0.875,
+                  "above_half": 0.628,
+                  "above_one": 0.493,
+                  "edge_censored": 0.559
+                }
+              },
+              "6": {
+                "coverage": 0.3634782608695652,
+                "runs": {
+                  "runs": 91,
+                  "median": 0.85,
+                  "above_half": 0.655,
+                  "above_one": 0.497,
+                  "edge_censored": 0.438
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 92,
+              "median": 0.525,
+              "above_half": 0.532,
+              "above_one": 0.342,
+              "edge_censored": 0.348
+            }
+          },
+          "translated_chroma": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.604,
+              "along": {
+                "runs": 121,
+                "median": 1.4,
+                "above_half": 0.751,
+                "above_one": 0.653,
+                "edge_censored": 0.566
+              },
+              "along_raw": {
+                "runs": 166,
+                "median": 1.4,
+                "above_half": 0.691,
+                "above_one": 0.55,
+                "edge_censored": 0.543
+              },
+              "across": {
+                "runs": 285,
+                "median": 0.275,
+                "above_half": 0.012,
+                "above_one": 0.0,
+                "edge_censored": 0.004
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.338,
+              "along": {
+                "runs": 82,
+                "median": 1.0,
+                "above_half": 0.653,
+                "above_one": 0.532,
+                "edge_censored": 0.448
+              },
+              "along_raw": {
+                "runs": 141,
+                "median": 0.45,
+                "above_half": 0.496,
+                "above_one": 0.203,
+                "edge_censored": 0.245
+              },
+              "across": {
+                "runs": 320,
+                "median": 0.125,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.795,
+              "coverage": 0.25,
+              "along": {
+                "runs": 93,
+                "median": 0.5,
+                "above_half": 0.511,
+                "above_one": 0.313,
+                "edge_censored": 0.318
+              },
+              "along_raw": {
+                "runs": 152,
+                "median": 0.4,
+                "above_half": 0.36,
+                "above_one": 0.249,
+                "edge_censored": 0.254
+              },
+              "across": {
+                "runs": 301,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          },
+          "center_range": [
+            59.49663774744231,
+            60.80710618931938,
+            63.42918968919396
+          ]
+        }
+      },
+      "regions_meta": {
+        "body": {
+          "contacts": {
+            "samples": 117,
+            "counts": [
+              3276
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 8.503813458588063,
+            "peak_um": 30.174387018196285,
+            "substantial_fraction": 0.655952380952381,
+            "runs": {
+              "runs": 67,
+              "median": 2.475,
+              "above_half": 0.924,
+              "above_one": 0.869,
+              "edge_censored": 0.853
+            }
+          },
+          "transport_residual": 0.19336297072737094,
+          "material_area": 1.0,
+          "whole_material_area": 0.8427777777777777
+        },
+        "late": {
+          "contacts": {
+            "samples": 78,
+            "counts": [
+              2184
+            ],
+            "kind_values": [
+              1.0
+            ],
+            "per_hair_rate": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "hair_frame_supported": 1.0,
+            "hair_frame_mechanical": 1.0,
+            "minimum_supported": 28,
+            "mean_supported": 28.0,
+            "interrupted_hairs": 0,
+            "never_supported": 0,
+            "transitions": 0
+          },
+          "transfer_net": {
+            "mean_um": 5.143310400267798,
+            "peak_um": 22.561798384374498,
+            "substantial_fraction": 0.4723478260869565,
+            "runs": {
+              "runs": 80,
+              "median": 1.375,
+              "above_half": 0.719,
+              "above_one": 0.602,
+              "edge_censored": 0.569
+            }
+          },
+          "transport_residual": 0.23456896491937573,
+          "material_area": 1.0,
+          "whole_material_area": 0.8279190751445087
+        }
+      },
+      "landings": [
+        {
+          "gross": 51.9109,
+          "pickup": 0.0,
+          "donor_deposited": 51.910902682871836,
+          "donor_picked_up": 0.0,
+          "donor_held": 621.2623125279629,
+          "inventory": [
+            78.28927981853485,
+            539.4845867156982,
+            1.1222884490853176,
+            2.3661575446444383
+          ],
+          "balance": 1.6316362234647386e-05,
+          "pressure_moved": 23.688527310155624,
+          "pressure_moved_donor": 23.688527310155624,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4625296515666757,
+              "mean_ms": 473.5180101984783,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.98677504843063,
+              "volume_above_surface": 0.008235469777619568
+            },
+            "pinned_foot": {
+              "volume": 0.2903149882808975,
+              "mean_ms": 479.73392827211086,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.59823634513599,
+              "volume_above_surface": 0.09743770298291565,
+              "volume_at_break": 0.07528079227404305
+            }
+          },
+          "center_body": {
+            "mean": 2.8562827110290527,
+            "p95": 10.295655250549316,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.44676494676494677,
+              "5": 0.23136773136773137,
+              "6": 0.17649467649467648
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.4586363636363636,
+                "runs": {
+                  "runs": 51,
+                  "median": 1.35,
+                  "above_half": 0.792,
+                  "above_one": 0.625,
+                  "edge_censored": 0.815
+                }
+              },
+              "5": {
+                "coverage": 0.23545454545454544,
+                "runs": {
+                  "runs": 49,
+                  "median": 0.7,
+                  "above_half": 0.594,
+                  "above_one": 0.327,
+                  "edge_censored": 0.477
+                }
+              },
+              "6": {
+                "coverage": 0.18045454545454545,
+                "runs": {
+                  "runs": 44,
+                  "median": 0.625,
+                  "above_half": 0.671,
+                  "above_one": 0.244,
+                  "edge_censored": 0.547
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 53,
+              "median": 0.7,
+              "above_half": 0.593,
+              "above_one": 0.308,
+              "edge_censored": 0.45
+            }
+          },
+          "rgb_sha256": "569a3a1f9f7a362e8f816089b6a4da0e3357e7d67152e1bef8b8a5ee78a079de",
+          "deposit": 51.9109,
+          "donor": 51.910902682871836
+        },
+        {
+          "gross": 42.03929,
+          "pickup": 0.0,
+          "donor_deposited": 42.039290157517854,
+          "donor_picked_up": 0.0,
+          "donor_held": 579.222913623873,
+          "inventory": [
+            73.90404880046844,
+            503.3458471298218,
+            0.6995325080042676,
+            1.2734851855784814
+          ],
+          "balance": 9.4e-05,
+          "pressure_moved": 21.70839656542565,
+          "pressure_moved_donor": 21.70839656542565,
+          "release": {
+            "peeling_sheet": {
+              "volume": 0.4529425493675019,
+              "mean_ms": 473.4883121463084,
+              "last_ms": 484.1328413284133,
+              "mean_center_clearance_um": -36.69254826959894,
+              "volume_above_surface": 0.014102801224524708
+            },
+            "pinned_foot": {
+              "volume": 0.2900730527289852,
+              "mean_ms": 479.66806839968916,
+              "last_ms": 487.0848708487085,
+              "mean_center_clearance_um": -16.387410155492866,
+              "volume_above_surface": 0.10162185451463301,
+              "volume_at_break": 0.07498843768826191
+            }
+          },
+          "center_body": {
+            "mean": 2.345958709716797,
+            "p95": 8.831693649291992,
+            "bare": 0.0,
+            "high_native": {
+              "2": 0.3894348894348894,
+              "5": 0.16973791973791974,
+              "6": 0.12796887796887796
+            },
+            "common_thresholds": {
+              "2": {
+                "coverage": 0.4118181818181818,
+                "runs": {
+                  "runs": 62,
+                  "median": 0.925,
+                  "above_half": 0.71,
+                  "above_one": 0.483,
+                  "edge_censored": 0.637
+                }
+              },
+              "5": {
+                "coverage": 0.17681818181818182,
+                "runs": {
+                  "runs": 47,
+                  "median": 0.475,
+                  "above_half": 0.427,
+                  "above_one": 0.125,
+                  "edge_censored": 0.308
+                }
+              },
+              "6": {
+                "coverage": 0.12772727272727272,
+                "runs": {
+                  "runs": 43,
+                  "median": 0.35,
+                  "above_half": 0.368,
+                  "above_one": 0.172,
+                  "edge_censored": 0.354
+                }
+              }
+            },
+            "common_rank_runs": {
+              "runs": 57,
+              "median": 0.55,
+              "above_half": 0.563,
+              "above_one": 0.309,
+              "edge_censored": 0.527
+            }
+          },
+          "rgb_sha256": "c91e99599bb809d0ba90cc73b15260c6a87e19f2dc6aaeabf14335ca4547a554",
+          "deposit": 42.03929,
+          "donor": 42.039290157517854
+        }
+      ],
+      "gross": 337.39093,
+      "pickup": 0.0,
+      "donor_deposited": 337.3909337032913,
+      "donor_picked_up": 0.0,
+      "donor_held": 673.1732160486281,
+      "inventory": [
+        83.90388011932373,
+        581.423261642456,
+        2.5626082122325897,
+        5.283466074615717
+      ],
+      "balance": 1.714739255476161e-05,
+      "pressure_moved": 121.48963531712913,
+      "pressure_moved_donor": 121.48963531712913,
+      "release": {
+        "peeling_sheet": {
+          "volume": 0.4114723346231638,
+          "mean_ms": 1436.450839468753,
+          "last_ms": 1447.0958042913762,
+          "mean_center_clearance_um": -28.00064255322232,
+          "volume_above_surface": 0.008302326483521555
+        },
+        "pinned_foot": {
+          "volume": 0.3447418056002789,
+          "mean_ms": 1443.4920308159797,
+          "last_ms": 1450.0478338116714,
+          "mean_center_clearance_um": -11.750390373598828,
+          "volume_above_surface": 0.11376329069025815,
+          "volume_at_break": 0.10414915025467053
+        }
+      }
+    }
+  ]
+}
