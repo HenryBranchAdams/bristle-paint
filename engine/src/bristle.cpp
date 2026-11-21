@@ -281,6 +281,7 @@ struct FilmPixel {
 #include "transfer.hpp"
 #include "footprint.hpp"
 #include "squeeze.hpp"
+#include "pressure_rim.hpp"
 #include "ground_contact.hpp"
 struct Engine {
     int w, h;
@@ -293,6 +294,7 @@ struct Engine {
     bool coated_contact = false;
     float full_rework_depth = 0;
     float squeeze_depth = -1;
+    bool pressure_rim = false;
     SqueezePatch previous_patch, current_patch;
     double squeezed_volume=0, squeezed_donor=0;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
@@ -668,21 +670,73 @@ struct Engine {
         RidgeFlow::Mixture result;
         double prior=double(store.amount)+correction;
         result.add(store,film,prior,prior);
-        result.amount+=share*parcel.amount;
-        result.wet+=share*parcel.wet;
-        result.film+=share*parcel.film;
-        result.tag+=share*parcel.tag;
-        result.red+=share*parcel.red;
-        result.green+=share*parcel.green;
-        result.blue+=share*parcel.blue;
+        result.add_fraction(parcel,share);
         result.store(store,correction,film,at,t,open_seconds);
         ridge.mark(x,y);
     }
+    void take_displacement(int x,int y,double budget,float t,RidgeFlow::Mixture &older,RidgeFlow::Mixture &fresh) {
+        Cell &c=canvas[size_t(y)*w+x];
+        settle_workable(c,t);
+        double height=RidgeFlow::height(c);
+        lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,c.contact==stroke_number ? fresh : older);
+        lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,older);
+        lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,older);
+        double moved=fresh.amount+older.amount;
+        if (moved==0) return;
+        c.rubbed*=float(std::max(0.,1.-moved/height));
+        squeezed_volume+=moved*cell_area;
+        squeezed_donor+=(fresh.tag+older.tag)*cell_area;
+        ridge.mark(x,y);
+    }
+    void squeeze_by_pressure(double length,float t,float distance,float width) {
+        int margin=int(std::ceil(5*length));
+        int x0=std::max(0,current_patch.left-margin), y0=std::max(0,current_patch.top-margin);
+        int nx=std::min(w,current_patch.right+margin)-x0, ny=std::min(h,current_patch.bottom+margin)-y0;
+        if (nx<=0 || ny<=0) return;
+        RimPressure field(nx,ny);
+        bool outlet=false,loaded=false;
+        for (int j=0;j<ny;++j) for (int i=0;i<nx;++i) {
+            int k=j*nx+i,x=i+x0,y=j+y0;
+            field.release[k]=current_patch.open_fraction(x,y)/(length*length);
+            outlet|=field.release[k]>0;
+            double wet=mobile_depth(canvas[size_t(y)*w+x],t);
+            // Outside the tuft a dry cell can accept a new bead, but pressure
+            // cannot conduct through a region containing no mobile paint.
+            field.dry_edge[k]=wet<=0 && current_patch.at(x,y)==0;
+            double closing=double(current_patch.at(x,y))-previous_patch.at(x,y);
+            if (closing>0 && wet>0) {
+                field.source[k]=closing;
+                loaded=true;
+            }
+        }
+        if (!outlet || !loaded) return;
+        struct Parcel { RidgeFlow::Mixture older,fresh; };
+        std::vector<Parcel> batches(nx*ny);
+        for (int i=0;i<nx*ny;++i) if (field.source[i]>0) {
+            auto &p=batches[i];
+            take_displacement(x0+i%nx,y0+i/nx,field.source[i],t,p.older,p.fresh);
+            field.source[i]=p.older.amount+p.fresh.amount;
+        }
+        field.solve();
+        field.route([&](int i,int j,double share) {
+            batches[j].older.add_fraction(batches[i].older,share);
+            batches[j].fresh.add_fraction(batches[i].fresh,share);
+        },[&](int i,double share) {
+            int x=x0+i%nx, y=y0+i/nx;
+            receive_displacement(x,y,batches[i].older,share,false,t,distance,width);
+            receive_displacement(x,y,batches[i].fresh,share,true,t,distance,width);
+        });
+    }
     void squeeze(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
-        current_patch.raster(tips,w,h);
+        current_patch.raster(tips,w,h,pressure_rim);
         double radius=0;
         for (const auto &tip : tips) radius+=tip.r;
         if (!tips.empty()) radius/=tips.size();
+        if (pressure_rim) {
+            if (radius>0) squeeze_by_pressure(radius,t,distance,width);
+            std::swap(previous_patch,current_patch);
+            return;
+        }
         for (int y=current_patch.top;y<current_patch.bottom;++y) {
             for (int x=current_patch.left;x<current_patch.right;++x) {
                 double budget=double(current_patch.at(x,y))-previous_patch.at(x,y);
@@ -693,18 +747,9 @@ struct Engine {
                 int count=0;
                 double weight=current_patch.outlets(x,y,w,h,rays,count);
                 if (count==0) continue;
-                settle_workable(c,t);
-                double height=RidgeFlow::height(c);
                 RidgeFlow::Mixture older,fresh;
-                lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,c.contact==stroke_number ? fresh : older);
-                lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,older);
-                lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,older);
-                double displaced=fresh.amount+older.amount;
-                if (displaced<=0) continue;
-                c.rubbed*=float(std::max(0.,1.-displaced/height));
-                squeezed_volume+=displaced*cell_area;
-                squeezed_donor+=(fresh.tag+older.tag)*cell_area;
-                ridge.mark(x,y);
+                take_displacement(x,y,budget,t,older,fresh);
+                if (older.amount+fresh.amount==0) continue;
                 for (int i=0;i<count;++i) {
                     const auto &r=rays[i];
                     double ray_length=std::hypot(r.dx,r.dy);
@@ -1821,6 +1866,7 @@ void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
     e->ridge.settle_before_mix = [e](Cell &c,float t){ e->settle_workable(c,t); };
 }
+void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
 void bp_squeeze_stats(const Engine *e,double *out) {
     out[0]=e->squeezed_volume;

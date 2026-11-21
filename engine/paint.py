@@ -29,6 +29,7 @@ CONTACT_REFERENCE_ENGINE = "c7766b97e636a0ff52c819fb6be9dead3a4d00362c084ad38708
 FEED_REFERENCE_ENGINE = "43c9cfbf1dfe64cd2458729905e241ebbeddb9d61730ccfb7e2a63b94fadbeb9"
 TIP_REFERENCE_ENGINE = "d1d8e232ea6c89663e91e109769de397239f677e17d0368d211609e60d4cdc7e"
 DIP_REFERENCE_ENGINE = "50106ccacf9cf44341e1c976d797bc230a423aba7ce3c5e83fd908e84fce97c4"
+SQUEEZE_REFERENCE_ENGINE = "45a924c47c7b1f8040745742ebd5623b06ff5ebdac39e1163f6dfa5e9e69a5a6"
 REWORK_REFERENCE_ENGINE = "4d148523de1227b19ad12348389ea8f1fa08069834b97ab2e736dde68e267586"
 
 
@@ -185,7 +186,7 @@ def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
     if row["engine"] not in (ENGINE_ID,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
-                             REWORK_REFERENCE_ENGINE):
+                             REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE):
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
     return json.loads(row["config"]), row["engine"]
 

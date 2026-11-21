@@ -146,9 +146,10 @@ def previous_journal(folder, archived_program, path):
     return dict(revision=replay["revision"], history_id=replay["revision_id"], decoded=drift)
 
 
-def squeeze_journal(folder):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json"):
+    folder.mkdir(exist_ok=True)
     from engine import config_of
-    doc = json.loads((ROOT/"outputs/paint-physics/evidence/live-squeeze/enabled.json").read_text())
+    doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
     edits = doc["actions"]
     fork_at = next(i for i, action in enumerate(edits) if action.get("brush")=="receiver")
     def cli(*args, requests=()):
@@ -213,6 +214,7 @@ def run(strict_reference=False,performance=False):
                 archived_png_sha256=digest(legacy.read_bytes()),current_png_sha256=digest(png(current)),
                 current_decoded_sha256=digest(current[2]))
         receipt["squeeze_journal"] = squeeze_journal(folder)
+        receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
     receipt["two_clean_prints_donor_mg"]=public_reworking()

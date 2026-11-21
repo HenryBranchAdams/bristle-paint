@@ -11,7 +11,11 @@ from matched_receiver import (COLOR, NATIVE_ID, OUT as PRIOR, Pair, experiment, 
                               optical_blue, pair_docs, read, render, save, smudges, wider)
 
 
-def compare(raw):
+def compare(raw,pressure=False):
+    destination=OUT.parent/"pressure-rim" if pressure else OUT
+    modes=(("previous",None),("zero",0),("squeeze",.25))
+    if pressure:
+        modes+=(("pressure",.25),)
     smudges.ARCHIVE = raw
     protocol = json.loads((PRIOR / "matched-receiver.json").read_text())
     registrations = json.loads((PRIOR / "scan-flanks.json").read_text())["rows"]
@@ -34,9 +38,11 @@ def compare(raw):
             scan_base = read(source, pair.name + "_before.png", "RGB", pair.size)
             views = {"scan": (scan_base, pair.photo, photo_chips)}
             bands = {}
-            for name, depth in (("previous",None), ("zero",0), ("squeeze",.25)):
+            for name,depth in modes:
                 if depth is not None:
                     doc["wet_rework"] = dict(doc["wet_rework"], squeeze_depth={"by_brush":{"receiver":depth}})
+                if name=="pressure":
+                    doc["wet_rework"]["squeeze_routing"]="pressure"
                 base, frame, load = render(doc, pair)
                 if name == "previous":
                     source_base, source_load = base, load
@@ -53,20 +59,22 @@ def compare(raw):
                     assert np.isfinite(predicted).all()
                     bands.setdefault(band, {"observed":float(truth.mean())})[name] = {
                         "blue":float(predicted.mean()), "mae":float(abs(predicted-truth).mean())}
-                if mark == 14 and name == "squeeze":
-                    Image.fromarray(frame.astype("uint8")).save(OUT / "crossing-14.png")
+                if mark==14 and name==modes[-1][0]:
+                    Image.fromarray(frame.astype("uint8")).save(destination / "crossing-14.png")
             widths = measure(pair, views, shifts[mark])
             rows.append(dict(mark=mark, load=load, **bands, **widths))
     comparison = [r for r in rows if r["mark"] in protocol["test_marks"]]
     scores = {}
-    for name in ("previous","zero","squeeze"):
+    for name,_ in modes:
         scores[name] = {key:float(np.mean([r[key][name]["mae"] for r in comparison])) for key in ("near","far")}
         for key in ("entry","crossing"):
             scores[name][key] = float(np.mean([abs(r[key][name]["0.1"]["width"]-r[key]["scan"]["0.1"]["width"]) for r in comparison]))
-    save(OUT / "scanned-oils.json",dict(kernel=NATIVE_ID,comparison_marks=protocol["test_marks"],scores=scores,rows=rows))
+    save(destination / "scanned-oils.json",dict(kernel=NATIVE_ID,comparison_marks=protocol["test_marks"],scores=scores,rows=rows))
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
-    compare(p.parse_args().archive)
+    p.add_argument("--pressure",action="store_true")
+    args=p.parse_args()
+    compare(args.archive,args.pressure)

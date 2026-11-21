@@ -22,6 +22,15 @@ struct RidgeFlow {
             blue += q * p.color.b;
             tag += q * p.color.tracer;
         }
+        void add_fraction(const Mixture &p,double share) {
+            amount+=share*p.amount;
+            wet+=share*p.wet;
+            film+=share*p.film;
+            red+=share*p.red;
+            green+=share*p.green;
+            blue+=share*p.blue;
+            tag+=share*p.tag;
+        }
         void store(Paint &p, double &roundoff, float &thin, float &at, double time, double lifetime) const {
             if (amount <= 0) {
                 p = {};

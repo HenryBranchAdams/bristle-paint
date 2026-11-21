@@ -3,6 +3,14 @@
 struct SqueezePatch {
     int left=0, top=0, right=0, bottom=0;
     std::vector<float> depth;
+    std::vector<uint16_t> occupied;
+    double open_fraction(int x,int y) const {
+        if (!contains(x,y)) return 1.;
+        uint16_t mask=occupied[index(x,y)];
+        int count=0;
+        while (mask) { mask&=mask-1; ++count; }
+        return 1.-count/16.;
+    }
     bool contains(int x, int y) const {
         return x>=left && x<right && y>=top && y<bottom;
     }
@@ -10,7 +18,7 @@ struct SqueezePatch {
     float at(int x,int y) const { return contains(x,y) ? depth[index(x,y)] : 0.f; }
     struct Tip { double x,y,r,depth; };
 
-    void raster(const std::vector<Tip> &tips,int w,int h) {
+    void raster(const std::vector<Tip> &tips,int w,int h,bool sample_area=false) {
         left=w; top=h; right=0; bottom=0;
         for (const auto &a : tips) {
             left=std::min(left,std::clamp(int(std::floor(a.x-a.r)),0,w));
@@ -20,12 +28,20 @@ struct SqueezePatch {
         }
         if (left>=right || top>=bottom) { depth.clear(); return; }
         depth.assign(size_t(right-left)*(bottom-top),0.f);
+        if (sample_area) occupied.assign(depth.size(),0);
         for (const auto &a : tips) {
             auto disk=EllipticFootprint::oriented(a.r,a.r,1.,0.);
             int x0=std::max(left,int(std::floor(a.x-a.r))), y0=std::max(top,int(std::floor(a.y-a.r)));
             int x1=std::min(right,int(std::ceil(a.x+a.r))), y1=std::min(bottom,int(std::ceil(a.y+a.r)));
             for (int y=y0;y<y1;++y) for (int x=x0;x<x1;++x) {
-                auto &value=depth[index(x,y)];
+                auto cell=index(x,y);
+                if (sample_area) {
+                    for (int j=0;j<4;++j) for (int i=0;i<4;++i) {
+                        double dx=x+(i+.5)/4.-a.x, dy=y+(j+.5)/4.-a.y;
+                        if (dx*dx+dy*dy<a.r*a.r) occupied[cell]|=1u<<(4*j+i);
+                    }
+                }
+                auto &value=depth[cell];
                 value=std::max(value,float(a.depth*disk.mean<false>(x+.5-a.x,y+.5-a.y,1.)));
             }
         }

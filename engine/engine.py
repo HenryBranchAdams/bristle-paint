@@ -23,7 +23,7 @@ SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
                                                 SOURCE.parent / "layers.hpp", SOURCE.parent / "feed.hpp",
-                                                SOURCE.parent / "squeeze.hpp"))
+                                                SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp"))
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
 _BINDING = None
@@ -97,6 +97,7 @@ def binding():
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
         "bp_rework_depth": (None, [ptr, number]),
+        "bp_pressure_rim": (None, [ptr, integer]),
         "bp_squeeze_depth": (None, [ptr, number]),
         "bp_squeeze_stats": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_set_brush_feed": (None, [ptr, integer, ct.c_double, ct.c_double]),
@@ -269,8 +270,12 @@ def config_of(document):
         config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_rework" in document:
         option=document["wet_rework"]
-        fields(option,("full_contact_depth","squeeze_depth"),"wet_rework")
+        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
+        if "squeeze_routing" in option:
+            if option["squeeze_routing"]!="pressure" or "squeeze_depth" not in option:
+                raise ValueError("pressure routing requires a squeeze_depth")
+            config["wet_rework"]["squeeze_routing"]="pressure"
         if "squeeze_depth" in option:
             depth=option["squeeze_depth"]
             if isinstance(depth,dict):
@@ -341,6 +346,8 @@ class Engine:
             self.lib.bp_integrate_footprint(self.handle, 1)
         if "wet_rework" in c:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
+            if c["wet_rework"].get("squeeze_routing")=="pressure":
+                self.lib.bp_pressure_rim(self.handle,1)
         if "wet_exchange" in c:
             self.lib.bp_split_wet_film(self.handle, 1)
             if c["wet_exchange"] == "coated_contact":

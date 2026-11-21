@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+Across three render scales the moving flat now puts 0.916, 1.005 and 0.926 nL in the band ahead of its bristles under experimental pressure routing. The earlier model produced 0.715, 0.344 and 0.166 nL. On three additional thick-oil strokes the physical endings were 60% pale, compared with 20% in the new replay. Contact and release during lift are the next visual target. [Pressure transport, real oil endings and measured limits](Pressure-rim.md)
+
 Compare the whole physical stroke and the native detail of its wet crossing and lift. The current trial records the paint displaced on the canvas separately from pigment returning on the brush. The new flat carries blue on both clean landings. Its entry width, fine tracks and the bead ahead of the tuft still miss their references. [Oil scan, matched replay and measured discrepancies](Live-squeeze.md) · [Physical source selection](Sources.md#physical-references-for-whole-strokes-and-detail)
 
 The headless brush can now start from a balance reading and carry that paint through a pull, a wet crossing and both landings. Tests against six real flat brushes separate the paint initially picked up from the fraction they actually released. A second study measures water loss on successive artist-brush strokes. [Weighed-load engine, calibrated-input replays and limits](../flat-oil-charge/README.md)

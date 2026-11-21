@@ -2,9 +2,9 @@
 
 Bristle Paint is a headless oil-brush engine for an artist or agent to paint one stroke at a time. A stroke records handle position, elapsed time, pressure and brush rotation. Individual bristles carry paint, pick up wet color and leave it on the surface or on the next stroke. A journal can replay the mark and fork from the instant before it was made.
 
-![Whole real oil stroke alongside its replay, with native details of the crossing and lift](outputs/paint-physics/evidence/live-squeeze/Real-oil-crossing.png)
+![Whole real oil stroke alongside its replay, with native details of the crossing and lift](outputs/paint-physics/evidence/pressure-rim/Real-oil-crossing.png)
 
-The real flat leaves a dark streak and a broken edge at lift. The engine carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. The two lower rows show the original scan pixels beside the registered render. [Oil reference, measurements and replay](outputs/paint-physics/Live-squeeze.md)
+The real flat leaves a dark streak and a broken edge at lift. The engine carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. The two lower rows show the original scan pixels beside the registered render. [Oil comparisons, three isolated thick-oil lifts and replay](outputs/paint-physics/Pressure-rim.md)
 
 ## Render a saved stroke
 
@@ -12,7 +12,7 @@ Run `python3 paint.py` from the repository root. The active renderer lives in `e
 
 ```sh
 PAINT=paint.py
-STUDY=outputs/paint-physics/evidence/live-squeeze/native-crossing-14.json
+STUDY=outputs/paint-physics/evidence/pressure-rim/native-crossing-14.json
 python3 "$PAINT" render "$STUDY" crossing.png
 python3 "$PAINT" measure "$STUDY" crossing-fields.zip --layers
 python3 "$PAINT" backings "$STUDY" crossing-backings.zip --at 4
@@ -67,7 +67,8 @@ The regression command reports the kernel, compiler and platform, checks the wet
 python3 paint.py regress --strict-reference --output regression.json
 ```
 
-- [Current physical reference, native oil detail and displacement under live bristles](outputs/paint-physics/Live-squeeze.md)
+- [Pressure-driven displacement, grid refinement and thick-oil endings](outputs/paint-physics/Pressure-rim.md)
+- [Earlier native oil detail and displacement under live bristles](outputs/paint-physics/Live-squeeze.md)
 - [Wet-layer reworking, loading delay, displacement and replay cost](outputs/paint-physics/Wet-reworking.md)
 - [Wider flat at fixed paint load, photographed oil edges, sliding and squeeze-flow checks](outputs/paint-physics/Brush-displacement.md)
 - [Earlier comparison of wet-bristle contact, thirteen oil crossings, single-fibre coating data and three-scale replay](outputs/flat-oil-dip/README.md)

@@ -11,7 +11,7 @@ from optical_gestures import controls, roadmap
 
 
 def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None, tip_fraction=None, coat_fraction=None,
-        wet_exchange="film_split", wet_rework=None):
+        wet_exchange="film_split", wet_rework=None, prepare_landings=None):
     folder = destination / f"gestures/{scale}x"
     folder.mkdir(parents=True, exist_ok=True)
     inputs = selected() if brush_feed is None else brush_feed
@@ -41,11 +41,22 @@ def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None
                     if coat_fraction is not None:
                         action["coat_fraction"] = coat_fraction
             row = dict(gesture=label, before=reference["paint_on_canvas"])
+            starts=(75*scale,150*scale)
+            first_print=None
+            if prepare_landings and label.startswith("E-"):
+                starts=prepare_landings(doc,scale)
+                first_print=[a for a in doc["actions"] if a["op"]=="stroke"][-2]
+                row["coupon_starts_px"]=starts
             with implementation.Engine(doc) as brush:
                 history = []
                 heights = {}
                 first_mass = None
                 for a in doc["actions"]:
+                    if a is first_print:
+                        donor=coupons.plane(brush,"tracer")
+                        prior=[float(donor[:,x:x+75*scale].sum()/scale**2) for x in starts]
+                        assert max(prior)<1e-7,prior
+                        row["donor_before_prints"]=prior
                     brush.apply(a)
                     if a["op"] == "load" and first_mass is None:
                         first_mass = brush.stats()["supplied"]
@@ -63,7 +74,7 @@ def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None
                 row["starting_load"] = first_mass
                 if label.startswith("E-"):
                     donor = coupons.plane(brush, "tracer")
-                    landings = [float(donor[:,i*75*scale:(i+1)*75*scale].sum()/scale**2) for i in (1,2)]
+                    landings = [float(donor[:,x:x+75*scale].sum()/scale**2) for x in starts]
                     row["donor_two_landings"] = landings
                     row["before_two_landings"] = [reference["first_landing"],reference["second_landing"]]
                     if label in ("E-wet","E-skim"):

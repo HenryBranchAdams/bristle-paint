@@ -28,15 +28,37 @@ def add_side_margins(doc, scale):
             point[2]+=margin*scale
 
 
-def run(scale, case, depth, leveling=False, margins=False):
+def add_print_gaps(doc, scale, gap):
+    # Retain each 15 mm coupon's original cells. Insert bare-margin columns
+    # between them so material pushed off the source cannot count as a print.
+    canvas=doc["canvas"]
+    g=canvas["ground_map"]
+    h=np.frombuffer(base64.b64decode(g["height_um_f32le"]),dtype="<f4").reshape(g["height"],g["width"])
+    extra,remainder=divmod(gap*g["width"]*scale,canvas["width"])
+    if remainder: raise ValueError("coupon gap must span a whole number of ground samples")
+    cells=np.split(h,3,axis=1)
+    wide=np.concatenate([np.pad(a,((0,0),(0,extra)),mode="edge") for a in cells[:2]]+[cells[2]],axis=1)
+    g.update(width=wide.shape[1],height_um_f32le=base64.b64encode(wide.tobytes()).decode())
+    canvas["width"]+=2*gap*scale
+    for offset,action in enumerate([a for a in doc["actions"] if a["op"]=="stroke"][-2:],1):
+        for point in action["points"]:
+            point[1]+=offset*gap*scale
+    return ((75+gap)*scale,2*(75+gap)*scale)
+
+
+def run(scale, case, depth, leveling=False, margins=False, routing=None, destination=OUT, print_gap=0):
     doc,labels=study(scale,case if case in ("set","absent","shallow","wiped") else "deep",True)
     if margins:
         add_side_margins(doc,scale)
+    if print_gap:
+        add_print_gaps(doc,scale,print_gap)
     start=labels.index("rework underpaint")
     doc["brushes"]["receiver"]=doc["brushes"]["flat"]
     doc["charge_calibration"]["capacity_mm3"]["receiver"]=40
     if depth is not None:
         doc["wet_rework"]={**doc["wet_rework"],"squeeze_depth":{"by_brush":{"receiver":depth}}}
+    if routing is not None:
+        doc["wet_rework"]["squeeze_routing"]=routing
     if leveling:
         doc["leveling"]=json.loads((DIP/f"evidence/joined/{scale}x/crossing.json").read_text())["leveling"]
     for action in doc["actions"][start:]:
@@ -87,6 +109,11 @@ def run(scale, case, depth, leveling=False, margins=False):
         units=b.volume_unit_mm3/scale**2
         volumes=dict(net_mm3=float(difference[0].sum()*units),signed_gain_mm3=float(np.maximum(difference[0],0).sum()*units),
                      tagged_net_mm3=float(difference[1].sum()*units))
+        # Integrate signed transfers before measuring positive gains. A single
+        # 0.2 mm observation grid makes the nonlinear statistic comparable.
+        common=difference.reshape(2,h//scale,scale,w//scale,scale).mean(axis=(2,4))
+        volumes["common_pitch_mm"]=.2
+        volumes["common_positive_mm3"]=float(np.maximum(common[0],0).sum()*b.volume_unit_mm3)
         if mid:
             # Restrict the field to a physical 1 mm immediately outside the current tips.
             partial=residual(mid["material"],events[events["ms"]<=mid["ms"]+1e-7])
@@ -99,17 +126,36 @@ def run(scale, case, depth, leveling=False, margins=False):
                 regions={name:dict(cells=int(m.sum()),volume_mm3=float(partial[0,m].sum()*units),
                     blue_ug=float(partial[1,m].sum()*units*b.charge["donor_density_mg_per_mm3"]*1000))
                     for name,m in masks.items()})
+            # Integrate fractional cell areas where a physical band cuts a pixel.
+            # This lets the same bristle envelope be measured at any render scale.
+            bands={"front":(mid["right"],mid["low"],mid["right"]+1/pitch,mid["high"]),
+                   "side_low":(mid["left"],mid["low"]-1/pitch,mid["right"],mid["low"]),
+                   "side_high":(mid["left"],mid["high"],mid["right"],mid["high"]+1/pitch)}
+            area_regions={}
+            for name,(x0,y0,x1,y1) in bands.items():
+                dx=np.clip(np.minimum(x+.5,x1)-np.maximum(x-.5,x0),0,1)
+                dy=np.clip(np.minimum(y+.5,y1)-np.maximum(y-.5,y0),0,1)
+                fraction=dx*dy
+                area_regions[name]=dict(area_mm2=float(fraction.sum()*pitch**2),
+                    volume_mm3=float(np.sum(partial[0]*fraction)*units))
+            volumes["at_crossing"]["area_regions"]=area_regions
+            volumes["at_crossing"]["envelope_mm"]=[float(mid[k]*pitch) for k in ("left","low","right","high")]
         for action in doc["actions"][start+1:]:
             b.apply(action)
         factor=units*b.charge["donor_density_mg_per_mm3"]*1000
         blue=plane("tracer")
-        prints=[float(blue[:,i*75*scale:(i+1)*75*scale].sum()*factor) for i in (1,2)]
+        def coupons(field):
+            return [float(field[:,x:x+75*scale].sum()*factor) for x in ((75+print_gap)*scale,2*(75+print_gap)*scale)]
+        prints=coupons(blue)
+        initial_prints=coupons(after[1])
+        if print_gap:
+            assert max(initial_prints)<1e-8, initial_prints
         ending=b.weigh()
         assert max(abs(x) for state in (ledger,ending) for x in state["balance_error"].values())<.00003
         assert abs(volumes["net_mm3"])<3e-5 and abs(volumes["tagged_net_mm3"])<3e-5
         if mid: assert abs(volumes["at_crossing"]["residual_mm3"])<3e-5
         if case in ("absent","set","wiped","wait","air"):
-            assert max(prints)<1e-5
+            assert max(prints)<1e-5,(case,initial_prints,prints)
         if not leveling and depth in (None,0):
             assert volumes["signed_gain_mm3"]<3e-5
         if not leveling and depth and case=="deep":
@@ -118,13 +164,13 @@ def run(scale, case, depth, leveling=False, margins=False):
             assert gross.get("displaced_volume",0)==0, (case,gross)
         if depth and case=="absent":
             assert gross["displaced_volume"]>0 and gross["displaced_donor"]==0
-        record=dict(case=case,depth=depth,leveling=leveling,side_margins=margins,source_sha256=signature,gross=gross,residual=volumes,
+        record=dict(case=case,depth=depth,leveling=leveling,side_margins=margins,print_gap_mm=print_gap*.2,before_prints_blue_ug=initial_prints,source_sha256=signature,gross=gross,residual=volumes,
                     brush_after=ledger["brushes"]["receiver"],prints_blue_ug=prints,final_ledger=ending,
                     final_image=hashlib.sha256(png(b.pixels())).hexdigest())
         if scale==2 and case=="deep" and depth in (0,.25) and not leveling and not margins:
             stem="enabled" if depth else "zero"
-            save(OUT/(stem+".json"),doc)
-            np.savez_compressed(OUT/(stem+"-fields.npz"),before=before,after=after,residual=difference,
+            save(destination/(stem+".json"),doc)
+            np.savez_compressed(destination/(stem+"-fields.npz"),before=before,after=after,residual=difference,
                                 mid_residual=partial,mid_height=mid["material"][0])
         return record
 

@@ -12,11 +12,13 @@ from live_squeeze import OUT
 from matched_receiver import Engine, NATIVE_ID, OUT as PRIOR, Pair, experiment, pair_docs, save, smudges, wider
 
 
-def rendered(pair, fit, width, squeeze):
+def rendered(pair, fit, width, squeeze, pressure=False):
     _, original=pair_docs(pair,fit,4)
     doc=wider(original,width)
     if squeeze:
         doc["wet_rework"]=dict(doc["wet_rework"],squeeze_depth={"by_brush":{"receiver":.25}})
+    if pressure:
+        doc["wet_rework"]["squeeze_routing"]="pressure"
     with Engine(doc) as brush:
         for action in doc["actions"]:
             brush.apply(action)
@@ -37,20 +39,25 @@ def contrast(im,mask,lag):
     return dict(pairs=len(values),mean=float(values.mean()),p90=float(np.quantile(values,.9)))
 
 
-def plate(scan,engine):
+def plate(scan,engine,*,previous=None,destination=OUT):
     # Lower two rows paste exact pixels from the native archive and from the
     # registered rendering. Only the whole-stroke overview is reduced.
     width=360
     margin=22
     gap=18
-    out=Image.new("RGB",(2*width+2*margin+gap,975),"#f8f7f3")
+    panels=[(scan,"Real oil · Princeton RealBrush")]
+    if previous is not None:
+        panels.append((previous,"Earlier displacement"))
+    panels.append((engine,"Pressure-driven displacement" if previous is not None else "Bristle Paint · experimental squeeze"))
+    n=len(panels)
+    out=Image.new("RGB",(n*width+2*margin+(n-1)*gap,975),"#f8f7f3")
     draw=ImageDraw.Draw(out)
     font=lambda n:ImageFont.truetype(font_manager.findfont("DejaVu Sans"),n)
     bold=lambda n:ImageFont.truetype(font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans",weight="bold")),n)
     draw.text((margin,10),"One wet crossing, from end to end",font=bold(26),fill="#18282b")
     boxes=[(245,295,605,445),(76,751,436,901)]
     marks=["#006a65","#9a4b11"]
-    for i,(im,label) in enumerate(((scan,"Real oil · Princeton RealBrush"),(engine,"Bristle Paint · experimental squeeze"))):
+    for i,(im,label) in enumerate(panels):
         x=margin+i*(width+gap)
         draw.text((x,55),label,font=bold(16),fill="#243a41")
         full=im.resize((width,round(width*im.height/im.width)),Image.Resampling.LANCZOS)
@@ -64,11 +71,13 @@ def plate(scan,engine):
         # Confirm PNG plate contains the exact original samples in both crops.
         for y,box in zip((612,799),boxes):
             assert out.crop((x,y,x+width,y+150)).tobytes()==im.crop(box).tobytes()
-    out.save(OUT/"Real-oil-crossing.png")
+    out.save(destination/"Real-oil-crossing.png")
     return boxes
 
 
-def run(raw):
+def run(raw,pressure=False):
+    destination=OUT.parent/"pressure-rim" if pressure else OUT
+    modes=("squeeze","pressure") if pressure else ("off","squeeze")
     smudges.ARCHIVE=raw
     protocol=json.loads((PRIOR/"matched-receiver.json").read_text())
     fit=experiment.fitted()
@@ -84,21 +93,23 @@ def run(raw):
             regions={"red_only":interior(front & ~back),"bare":interior(~(front | back))}
             views={"scan":scan}
             row=dict(mark=mark,source_member=pair.name+".png",size=scan.size,working_size=pair.size)
-            for mode in ("off","squeeze"):
-                doc,high=rendered(pair,fit,protocol["width_multiplier"],mode=="squeeze")
+            for mode in modes:
+                doc,high=rendered(pair,fit,protocol["width_multiplier"],mode!="off",mode=="pressure")
                 row["engine_native_size"]=high.size
                 views[mode]=high.resize(scan.size,Image.Resampling.BOX)
-                if mark==14 and mode=="squeeze":
-                    row["plate_native_boxes"]=plate(scan,views[mode])
+                if mark==14 and mode==modes[-1]:
+                    row["plate_native_boxes"]=plate(scan,views[mode],previous=views["squeeze"] if pressure else None,destination=destination)
                     row["native_scan_rgb_sha256"]=hashlib.sha256(scan.tobytes()).hexdigest()
-                    save(OUT/"native-crossing-14.json",doc)
+                    save(destination/"native-crossing-14.json",doc)
             row["contrast_rgb_codes"]={name:{region:{str(lag):contrast(im,mask,lag) for lag in (1,4)}
                                         for region,mask in regions.items()} for name,im in views.items()}
             rows.append(row)
-    save(OUT/"native-oil-detail.json",dict(kernel=NATIVE_ID,source_sha256=experiment.sha(raw),rows=rows))
+    save(destination/"native-oil-detail.json",dict(kernel=NATIVE_ID,source_sha256=experiment.sha(raw),rows=rows))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
-    run(p.parse_args().archive)
+    p.add_argument("--pressure",action="store_true")
+    args=p.parse_args()
+    run(args.archive,args.pressure)
