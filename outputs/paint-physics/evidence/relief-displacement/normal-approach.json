@@ -1,0 +1,338 @@
+[
+  {
+    "scale": 1,
+    "mode": 0,
+    "substeps": 1,
+    "beyond": 1.5702103174603776,
+    "withdrawn": 2.7378194462507963
+  },
+  {
+    "scale": 1,
+    "mode": 0,
+    "substeps": 4,
+    "beyond": 1.4166963726870854,
+    "withdrawn": 2.7574347256750658
+  },
+  {
+    "scale": 1,
+    "mode": 0,
+    "substeps": 16,
+    "beyond": 1.1786904193192143,
+    "withdrawn": 2.7667767409380386
+  },
+  {
+    "scale": 1,
+    "mode": 0,
+    "substeps": 64,
+    "beyond": 1.0667351191256518,
+    "withdrawn": 2.770379504478053
+  },
+  {
+    "scale": 1,
+    "mode": 3,
+    "substeps": 1,
+    "beyond": 0.0,
+    "withdrawn": 2.7378194462507963
+  },
+  {
+    "scale": 1,
+    "mode": 3,
+    "substeps": 4,
+    "beyond": 0.0,
+    "withdrawn": 3.325319407507777
+  },
+  {
+    "scale": 1,
+    "mode": 3,
+    "substeps": 16,
+    "beyond": 0.0,
+    "withdrawn": 3.325319407507777
+  },
+  {
+    "scale": 1,
+    "mode": 3,
+    "substeps": 64,
+    "beyond": 0.0,
+    "withdrawn": 3.325319407507777
+  },
+  {
+    "scale": 1,
+    "mode": 4,
+    "substeps": 1,
+    "beyond": 0.9927729134406452,
+    "withdrawn": 2.7378194462507963
+  },
+  {
+    "scale": 1,
+    "mode": 4,
+    "substeps": 4,
+    "beyond": 1.3655805598658997,
+    "withdrawn": 2.7550582901470193
+  },
+  {
+    "scale": 1,
+    "mode": 4,
+    "substeps": 16,
+    "beyond": 1.3932762360854758,
+    "withdrawn": 2.7588410025445134
+  },
+  {
+    "scale": 1,
+    "mode": 4,
+    "substeps": 64,
+    "beyond": 1.394466494195248,
+    "withdrawn": 2.759750995444152
+  },
+  {
+    "scale": 1,
+    "mode": 5,
+    "substeps": 1,
+    "beyond": 0.0,
+    "withdrawn": 2.7378194462507963
+  },
+  {
+    "scale": 1,
+    "mode": 5,
+    "substeps": 4,
+    "beyond": 0.0,
+    "withdrawn": 3.325319407507777
+  },
+  {
+    "scale": 1,
+    "mode": 5,
+    "substeps": 16,
+    "beyond": 0.0,
+    "withdrawn": 3.325319407507777
+  },
+  {
+    "scale": 1,
+    "mode": 5,
+    "substeps": 64,
+    "beyond": 0.0,
+    "withdrawn": 3.325319407507777
+  },
+  {
+    "scale": 2,
+    "mode": 0,
+    "substeps": 1,
+    "beyond": 1.6353393177921944,
+    "withdrawn": 2.721152940473985
+  },
+  {
+    "scale": 2,
+    "mode": 0,
+    "substeps": 4,
+    "beyond": 1.5362134540525945,
+    "withdrawn": 2.726963753983997
+  },
+  {
+    "scale": 2,
+    "mode": 0,
+    "substeps": 16,
+    "beyond": 1.3026840777448088,
+    "withdrawn": 2.732469591319348
+  },
+  {
+    "scale": 2,
+    "mode": 0,
+    "substeps": 64,
+    "beyond": 1.1109676548080556,
+    "withdrawn": 2.7364971000261864
+  },
+  {
+    "scale": 2,
+    "mode": 3,
+    "substeps": 1,
+    "beyond": 0.02061543310745043,
+    "withdrawn": 2.721152940473985
+  },
+  {
+    "scale": 2,
+    "mode": 3,
+    "substeps": 4,
+    "beyond": 0.0,
+    "withdrawn": 3.0031841748277657
+  },
+  {
+    "scale": 2,
+    "mode": 3,
+    "substeps": 16,
+    "beyond": 0.0,
+    "withdrawn": 3.0031841748277657
+  },
+  {
+    "scale": 2,
+    "mode": 3,
+    "substeps": 64,
+    "beyond": 0.0,
+    "withdrawn": 3.0031841748277657
+  },
+  {
+    "scale": 2,
+    "mode": 4,
+    "substeps": 1,
+    "beyond": 1.035314653621601,
+    "withdrawn": 2.721152940473985
+  },
+  {
+    "scale": 2,
+    "mode": 4,
+    "substeps": 4,
+    "beyond": 1.4015571135325045,
+    "withdrawn": 2.726500191386268
+  },
+  {
+    "scale": 2,
+    "mode": 4,
+    "substeps": 16,
+    "beyond": 1.4113144289678892,
+    "withdrawn": 2.7286492019559434
+  },
+  {
+    "scale": 2,
+    "mode": 4,
+    "substeps": 64,
+    "beyond": 1.4107813079123142,
+    "withdrawn": 2.729103646953101
+  },
+  {
+    "scale": 2,
+    "mode": 5,
+    "substeps": 1,
+    "beyond": 0.0,
+    "withdrawn": 2.721152940473985
+  },
+  {
+    "scale": 2,
+    "mode": 5,
+    "substeps": 4,
+    "beyond": 0.0,
+    "withdrawn": 3.0031841748277657
+  },
+  {
+    "scale": 2,
+    "mode": 5,
+    "substeps": 16,
+    "beyond": 0.0,
+    "withdrawn": 3.0031841748277657
+  },
+  {
+    "scale": 2,
+    "mode": 5,
+    "substeps": 64,
+    "beyond": 0.0,
+    "withdrawn": 3.0031841748277657
+  },
+  {
+    "scale": 4,
+    "mode": 0,
+    "substeps": 1,
+    "beyond": 1.6738764744569046,
+    "withdrawn": 2.717621043926556
+  },
+  {
+    "scale": 4,
+    "mode": 0,
+    "substeps": 4,
+    "beyond": 1.6181644991564184,
+    "withdrawn": 2.7190525328809767
+  },
+  {
+    "scale": 4,
+    "mode": 0,
+    "substeps": 16,
+    "beyond": 1.4436223967317128,
+    "withdrawn": 2.720600447400904
+  },
+  {
+    "scale": 4,
+    "mode": 0,
+    "substeps": 64,
+    "beyond": 1.1947835124831536,
+    "withdrawn": 2.7223057112840676
+  },
+  {
+    "scale": 4,
+    "mode": 3,
+    "substeps": 1,
+    "beyond": 0.5353804815570653,
+    "withdrawn": 2.717621043926556
+  },
+  {
+    "scale": 4,
+    "mode": 3,
+    "substeps": 4,
+    "beyond": 0.10074469956274056,
+    "withdrawn": 2.854382937993205
+  },
+  {
+    "scale": 4,
+    "mode": 3,
+    "substeps": 16,
+    "beyond": 0.01857650724962509,
+    "withdrawn": 2.8543074725750577
+  },
+  {
+    "scale": 4,
+    "mode": 3,
+    "substeps": 64,
+    "beyond": 0.007773406812520814,
+    "withdrawn": 2.8543122443555227
+  },
+  {
+    "scale": 4,
+    "mode": 4,
+    "substeps": 1,
+    "beyond": 1.0680494173808608,
+    "withdrawn": 2.717621043926556
+  },
+  {
+    "scale": 4,
+    "mode": 4,
+    "substeps": 4,
+    "beyond": 1.4530470793578572,
+    "withdrawn": 2.7189982405287627
+  },
+  {
+    "scale": 4,
+    "mode": 4,
+    "substeps": 16,
+    "beyond": 1.4354945523939082,
+    "withdrawn": 2.7200500936116154
+  },
+  {
+    "scale": 4,
+    "mode": 4,
+    "substeps": 64,
+    "beyond": 1.4214655850486697,
+    "withdrawn": 2.7203752789466327
+  },
+  {
+    "scale": 4,
+    "mode": 5,
+    "substeps": 1,
+    "beyond": 0.27118074669621794,
+    "withdrawn": 2.717621043926556
+  },
+  {
+    "scale": 4,
+    "mode": 5,
+    "substeps": 4,
+    "beyond": 0.0828481344280012,
+    "withdrawn": 2.854347192456201
+  },
+  {
+    "scale": 4,
+    "mode": 5,
+    "substeps": 16,
+    "beyond": 0.02385230533136115,
+    "withdrawn": 2.85425707060697
+  },
+  {
+    "scale": 4,
+    "mode": 5,
+    "substeps": 64,
+    "beyond": 0.02028886165189792,
+    "withdrawn": 2.85425414351033
+  }
+]
