@@ -794,6 +794,62 @@ def transverse_inventory(folder):
                 total_mg=[b["total"]["total_mg"] for b in halves], donor_mg=[b["total"]["donor_mg"] for b in halves])
 
 
+def two_paint_load(folder):
+    from film_view import FilmView
+    palette = ROOT/"outputs/paint-physics/evidence/flick-optics/lapis-and-lake.json"
+    doc = dict(format="bristle-paint/1", canvas=dict(width=48,height=32), brushes={"flat":8},
+               charge_calibration=dict(mm_per_unit=.1,paint_unit_um=40,base_density_mg_per_mm3=1.,
+                                       donor_density_mg_per_mm3=2.), seed=7)
+    base, donor = "#dea6ab", "#212647"
+    stroke = dict(op="stroke",brush="flat",points=[[0,5,10,.8,90],[140,42,18,.5,72]])
+    load = dict(op="load",brush="flat",mode="topup",amount=.4,color=base)
+    def render(loads):
+        with Engine(doc) as brush:
+            film = FilmView(brush,palette,loads)
+            for action in [*loads,stroke]:
+                brush.apply(action)
+            return brush.pixels()[2],film.pixels()[2]
+    for fraction,paint in ((0,base),(1,donor)):
+        assert render([dict(load,tracer=fraction,color=paint)]) == render([
+            dict(load,tracer=fraction,donor_color=donor)])
+    mix = dict(load,donor_color=donor,tracer=.5)
+    premixed = render([mix])
+    sequential = render([dict(load,amount=.2,tracer=0),dict(load,amount=.2,tracer=1,color=donor)])
+    for a,b in zip(premixed,sequential):
+        assert max(abs(x-y) for x,y in zip(a,b)) <= 1
+    with Engine(doc) as brush:
+        for invalid in (dict(load,donor_color=donor),dict(mix,tracer=-.1),dict(mix,donor_color="bad")):
+            try:
+                brush.apply(invalid)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("invalid two-paint charge accepted")
+        assert brush.weigh()["supplied"]["total_mg"] == 0
+        for invalid in (dict(load,tracer=.5),dict(mix,color=donor,donor_color=base)):
+            try:
+                FilmView(brush,palette,[invalid])
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("ambiguous optical pair accepted")
+        weighed=dict(mix,mass_mg=.01)
+        del weighed["amount"]
+        brush.apply(weighed)
+        held=brush.weigh()["brushes"]["flat"]
+        assert abs(held["total_mg"]-.01)<1e-7 and abs(held["donor_mg"]-.01*2/3)<1e-7
+    source, parent, fork = folder/"two-paint.json",folder/"two-paint.sqlite",folder/"two-paint-fork.sqlite"
+    source.write_text(json.dumps(dict(doc,actions=[mix,stroke])))
+    cli("serve",parent,"--study",source,requests=[dict(op="quit")])
+    cli("fork",parent,1,fork)
+    restored=cli("serve",fork,requests=[dict(stroke,id="pull"),dict(op="observe"),dict(op="quit")])[-2]
+    assert decode_engine_png(Path(restored["image"]).read_bytes())[2]==premixed[0]
+    image=folder/"two-paint-film.png"
+    cli("render",source,image,"--film-palette",palette)
+    assert decode_engine_png(image.read_bytes())[2]==premixed[1]
+    return dict(weighed_mix=held, native_rgb_sha256=digest(premixed[0]), film_rgb_sha256=digest(premixed[1]))
+
+
 def material_views(folder):
     from engine import config_of, reduce_view
     from material_grid import regrid
@@ -923,6 +979,7 @@ def run(strict_reference=False,performance=False):
         receipt["tip_profile"] = tip_profile_control(folder)
         receipt["bend_memory"] = bend_replay(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
+        receipt["two_paint_load"] = two_paint_load(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["ordered_layer_export"] = exported_layers(folder,ordered_aging=True)
         receipt["ordered_wait"] = ordered_wait_control()

@@ -121,6 +121,8 @@ def binding():
         "bp_charge_capacity": (integer, [ptr, integer, ct.c_double]),
         "bp_load_coated": (integer, [ptr, integer, u32, ct.c_double, number, number, integer, number, number,
                                      ct.c_double, ct.c_double, integer, ct.POINTER(ct.c_double)]),
+        "bp_load_mixture": (integer, [ptr, integer, u32, u32, ct.c_double, number, number, integer, number, number,
+                                     ct.c_double, ct.c_double, integer, ct.POINTER(ct.c_double)]),
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
         "bp_wait": (None, [ptr, ct.c_double]),
@@ -544,9 +546,12 @@ class Engine:
             raise ValueError("unknown brush")
         tool = self.brushes[name]
         if op == "load":
-            fields(action, ("op", "brush", "color", "amount", "mass_mg", "range", "mode", "feather", "tracer",
+            fields(action, ("op", "brush", "color", "donor_color", "amount", "mass_mg", "range", "mode", "feather", "tracer",
                             "tip_fraction", "coat_fraction"), "load")
             tint = color(action["color"])
+            donor_tint = color(action["donor_color"]) if "donor_color" in action else tint
+            if "donor_color" in action and "tracer" not in action:
+                raise ValueError("a two-color load needs tracer, the donor volume fraction")
             interval = action.get("range", [0, 1])
             if not isinstance(interval, (list, tuple)) or len(interval) != 2:
                 raise ValueError("range must have two ends")
@@ -571,7 +576,7 @@ class Engine:
             else:
                 dose = number(action.get("amount", 1), "amount", 0, 1)
             available = ct.c_double()
-            if not self.lib.bp_load_coated(self.handle,tool,tint,dose,lo,hi,mode=="replace",feather,tracer,
+            if not self.lib.bp_load_mixture(self.handle,tool,tint,donor_tint,dose,lo,hi,mode=="replace",feather,tracer,
                                            tip_fraction,coat_fraction,weighed,ct.byref(available)):
                 raise ValueError(f"cannot add {mass:g} mg within the available capacity and dosing precision "
                                  f"({available.value*mg_per_unit:.9g} mg available)")

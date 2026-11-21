@@ -1,0 +1,886 @@
+{
+  "kernel": "74a808a5add20635",
+  "engine": "f752a30345603654c770d976c4ce64a389759133e619c646fb049484808920b0",
+  "window_xywh": [
+    98,
+    85,
+    22,
+    12
+  ],
+  "detail_box_xyxy": [
+    83,
+    73,
+    140,
+    105
+  ],
+  "diffuse_light": {
+    "azimuth_deg": 0,
+    "elevation_deg": 90,
+    "ambient": 1.0
+  },
+  "raking_light": {
+    "azimuth_deg": 135,
+    "elevation_deg": 25,
+    "ambient": 0.3
+  },
+  "rows": [
+    {
+      "support": "smooth",
+      "case": "Loaded",
+      "initial": {
+        "volume_mm3": 2.6596851325988773,
+        "total_mg": 3.3246064157485966,
+        "donor_mg": 1.6623032078742983,
+        "base_mg": 1.6623032078742983,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "943696a366338cdf1765680dd633ef600abb4a015c7c6bd3d41cd7d585bc98c8",
+      "stages": [
+        {
+          "net_paint_mg": 0.2989911800000001,
+          "pigment_net_mg": 0.14949559663122433,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.420492076301575,
+            "total_mg": 3.0256150953769687,
+            "donor_mg": 1.5128075476884844,
+            "base_mg": 1.5128075476884844,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.23919295307710203,
+            "total_mg": 0.2989911913463775,
+            "donor_mg": 0.14949559567318876,
+            "base_mg": 0.14949559567318876
+          },
+          "paint_hash": "0098b17192f10b909634b0c9c987e647943df61fb29756a6efdc7e43bcb90751",
+          "ledger_error_mg": 1.290252504837497e-07
+        },
+        {
+          "net_paint_mg": 0.18744568000000006,
+          "pigment_net_mg": 0.09372284119866515,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.2705355804443363,
+            "total_mg": 2.8381694755554205,
+            "donor_mg": 1.4190847377777103,
+            "base_mg": 1.4190847377777103,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.3891494983615041,
+            "total_mg": 0.4864368729518801,
+            "donor_mg": 0.24321843647594005,
+            "base_mg": 0.24321843647594005
+          },
+          "paint_hash": "9682b338f537734391c6e6007c027a3f97b5461671fe1f665433e9ed0bf08e19",
+          "ledger_error_mg": 6.724129608670637e-08
+        },
+        {
+          "net_paint_mg": 0.17335962000000005,
+          "pigment_net_mg": 0.0866798102383584,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.131848015165329,
+            "total_mg": 2.6648100189566613,
+            "donor_mg": 1.3324050094783306,
+            "base_mg": 1.3324050094783306,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.5278371943285647,
+            "total_mg": 0.6597964929107059,
+            "donor_mg": 0.32989824645535293,
+            "base_mg": 0.32989824645535293
+          },
+          "paint_hash": "e8de0d08d09e79cfa7c775fb6f97bbdeb64a65c26f6eb6027bc37d8d0ebbb0aa",
+          "ledger_error_mg": 9.611877072046582e-08
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 1.0,
+        "mean_thickness_um": 20.854393005371094,
+        "floor_span_um": 0.0,
+        "before_span_um": 0.0,
+        "final_span_um": 24.525728988647465,
+        "backing_contrast": 0.6545333631482727
+      }
+    },
+    {
+      "support": "smooth",
+      "case": "Light",
+      "initial": {
+        "volume_mm3": 0.618531427192688,
+        "total_mg": 0.7731642839908601,
+        "donor_mg": 0.38658214199543006,
+        "base_mg": 0.38658214199543006,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "943696a366338cdf1765680dd633ef600abb4a015c7c6bd3d41cd7d585bc98c8",
+      "stages": [
+        {
+          "net_paint_mg": 0.09036918000000002,
+          "pigment_net_mg": 0.045184591263957,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 0.5462360784749792,
+            "total_mg": 0.6827950980937241,
+            "donor_mg": 0.34139754904686204,
+            "base_mg": 0.34139754904686204,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.07229534597361457,
+            "total_mg": 0.09036918246701822,
+            "donor_mg": 0.04518459123350911,
+            "base_mg": 0.04518459123350911
+          },
+          "paint_hash": "50f0d173ffc22e4556c76a58a8509e502e38f47a59973ee7321634a7873aa5fc",
+          "ledger_error_mg": 3.4301178564177803e-09
+        },
+        {
+          "net_paint_mg": 0.03790916000000001,
+          "pigment_net_mg": 0.018954577376041393,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 0.5159087761719319,
+            "total_mg": 0.6448859702149148,
+            "donor_mg": 0.3224429851074574,
+            "base_mg": 0.3224429851074574,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.10262266971637318,
+            "total_mg": 0.1282783371454665,
+            "donor_mg": 0.06413916857273325,
+            "base_mg": 0.06413916857273325
+          },
+          "paint_hash": "feee0a5bb59bbca03f5828f1a7765db76c0f0b7b3ba39b2288de1bacc7dbb022",
+          "ledger_error_mg": 2.3369521207072808e-08
+        },
+        {
+          "net_paint_mg": 0.030482320000000007,
+          "pigment_net_mg": 0.015241156889404419,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 0.4915229267183323,
+            "total_mg": 0.6144036583979153,
+            "donor_mg": 0.30720182919895767,
+            "base_mg": 0.30720182919895767,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.12700852062630444,
+            "total_mg": 0.15876065078288054,
+            "donor_mg": 0.07938032539144027,
+            "base_mg": 0.07938032539144027
+          },
+          "paint_hash": "255cfbd70bf844137e507985fbd3c1496727a2064fbfb6af2c9ee9885642686d",
+          "ledger_error_mg": 2.5189935692893073e-08
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 0.9659090909090909,
+        "mean_thickness_um": 4.225935459136963,
+        "floor_span_um": 0.0,
+        "before_span_um": 0.0,
+        "final_span_um": 9.1726743131876,
+        "backing_contrast": 0.9181191931334705
+      }
+    },
+    {
+      "support": "smooth",
+      "case": "Wet stripe",
+      "initial": {
+        "volume_mm3": 2.6596851325988773,
+        "total_mg": 3.3246064157485966,
+        "donor_mg": 1.6623032078742983,
+        "base_mg": 1.6623032078742983,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "3e99721aa6b5b156571bae1eb60de1b41d4d6a0e9f4720230954ded978f26f46",
+      "stages": [
+        {
+          "net_paint_mg": 0.16535724000000004,
+          "pigment_net_mg": 0.035977960282684456,
+          "pigment_picked_up_mg": 0.131177920218036,
+          "held": {
+            "volume_mm3": 2.5273992244720462,
+            "total_mg": 3.159249030590058,
+            "donor_mg": 1.6263249787770697,
+            "base_mg": 1.5329240518129883,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5818004164695743,
+            "total_mg": 3.227250520586968,
+            "donor_mg": 3.227250520586968,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.48850957165642594,
+            "total_mg": 0.6106369645705325,
+            "donor_mg": 0.4812576909296267,
+            "base_mg": 0.12937927364090573
+          },
+          "paint_hash": "10f222d94054c72cdf4d8cfe7ba9333c9d62bd2d9b9d89ac2161a35ff68c9e58",
+          "ledger_error_mg": 2.185388872089078e-07,
+          "undercoat_held_mg": 0.09340133140749504,
+          "undercoat_picked_up_mg": 0.131177920218036,
+          "undercoat_net_to_canvas_mg": -0.09340131280415022,
+          "original_charge_blue_net_to_canvas_mg": 0.12937927308683467
+        },
+        {
+          "net_paint_mg": 0.20084500000000005,
+          "pigment_net_mg": 0.12594800954771188,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.366723290252686,
+            "total_mg": 2.958404112815858,
+            "donor_mg": 1.5003769766647077,
+            "base_mg": 1.4580271361511499,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5818004164695743,
+            "total_mg": 3.227250520586968,
+            "donor_mg": 3.227250520586968,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.6491855740362179,
+            "total_mg": 0.8114819675452724,
+            "donor_mg": 0.6072057000453135,
+            "base_mg": 0.2042762674999589
+          },
+          "paint_hash": "90eb63aba47ed3f4d0a635f66590253ad1c62f752a4f7d8fa2d51235e68d5dba",
+          "ledger_error_mg": 2.1153556239994487e-07,
+          "undercoat_held_mg": 0.04235031970816035,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.05105101808753314,
+          "original_charge_blue_net_to_canvas_mg": 0.07489699146017874
+        },
+        {
+          "net_paint_mg": 0.18292916000000004,
+          "pigment_net_mg": 0.10280576351577167,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.220379875469208,
+            "total_mg": 2.77547484433651,
+            "donor_mg": 1.3975711327627658,
+            "base_mg": 1.3779037115737445,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5818004164695743,
+            "total_mg": 3.227250520586968,
+            "donor_mg": 3.227250520586968,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.7955289027828142,
+            "total_mg": 0.9944111284785176,
+            "donor_mg": 0.710011463933702,
+            "base_mg": 0.2843996645448157
+          },
+          "paint_hash": "55829dc324e937374d83d8ad486fc43150fbaae12fd1497340ef00d7389ea92b",
+          "ledger_error_mg": 2.91549115960521e-07,
+          "undercoat_held_mg": 0.01966794278485116,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.022682378853934183,
+          "original_charge_blue_net_to_canvas_mg": 0.0801233846618375
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 1.0,
+        "mean_thickness_um": 22.019344329833984,
+        "floor_span_um": 0.0,
+        "before_span_um": 25.62967851161957,
+        "final_span_um": 18.857079935073852,
+        "backing_contrast": 0.6270908061792165
+      }
+    },
+    {
+      "support": "smooth",
+      "case": "Set stripe",
+      "initial": {
+        "volume_mm3": 2.6596851325988773,
+        "total_mg": 3.3246064157485966,
+        "donor_mg": 1.6623032078742983,
+        "base_mg": 1.6623032078742983,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "a7aa6962e661c8dc276ea2c4ab9dedd08b9ee72c50bec633ac8e6d7878525507",
+      "stages": [
+        {
+          "net_paint_mg": 0.3036651600000001,
+          "pigment_net_mg": 0.15183257919748921,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.416752936935425,
+            "total_mg": 3.020941171169281,
+            "donor_mg": 1.5104705855846405,
+            "base_mg": 1.5104705855846405,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5818004164695743,
+            "total_mg": 3.227250520586968,
+            "donor_mg": 3.227250520586968,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.5991559113537389,
+            "total_mg": 0.7489448891921736,
+            "donor_mg": 0.5971123111373622,
+            "base_mg": 0.15183257805481143
+          },
+          "paint_hash": "9c46206f27d21fb5a6b81fe2ad4635f570c32cfd15d9ce969284ad5e60f24519",
+          "ledger_error_mg": 4.4234846452440024e-08,
+          "undercoat_held_mg": 0.0,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.0,
+          "original_charge_blue_net_to_canvas_mg": 0.15183257919748921
+        },
+        {
+          "net_paint_mg": 0.18707508000000006,
+          "pigment_net_mg": 0.09353754010379924,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.2670929199218754,
+            "total_mg": 2.8338661499023443,
+            "donor_mg": 1.4169330749511722,
+            "base_mg": 1.4169330749511722,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5818004164695743,
+            "total_mg": 3.227250520586968,
+            "donor_mg": 3.227250520586968,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.7488159751263272,
+            "total_mg": 0.9360199689079092,
+            "donor_mg": 0.6906498509952284,
+            "base_mg": 0.24537011791268076
+          },
+          "paint_hash": "8efc5e291cb82e365a41c795ee5240e4fdb81f6eb066e2c6d4ca4dbaa2ad7633",
+          "ledger_error_mg": 3.770081691278904e-08,
+          "undercoat_held_mg": 0.0,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.0,
+          "original_charge_blue_net_to_canvas_mg": 0.09353754010379924
+        },
+        {
+          "net_paint_mg": 0.17308534000000003,
+          "pigment_net_mg": 0.08654266952634648,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.128624603059888,
+            "total_mg": 2.6607807538248602,
+            "donor_mg": 1.3303903769124301,
+            "base_mg": 1.3303903769124301,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5818004164695743,
+            "total_mg": 3.227250520586968,
+            "donor_mg": 3.227250520586968,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.8872842459923733,
+            "total_mg": 1.1091053074904667,
+            "donor_mg": 0.7771925202865053,
+            "base_mg": 0.33191278720396133
+          },
+          "paint_hash": "f8f9a7479ed2f99bbc34d1d994178967792cf5d2182e36c42e4a46ab0eade16c",
+          "ledger_error_mg": 4.375790685351433e-08,
+          "undercoat_held_mg": 0.0,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.0,
+          "original_charge_blue_net_to_canvas_mg": 0.08654266952634648
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 1.0,
+        "mean_thickness_um": 39.3547248840332,
+        "floor_span_um": 0.0,
+        "before_span_um": 25.62967851161957,
+        "final_span_um": 32.17084684371948,
+        "backing_contrast": 0.42867288972440226
+      },
+      "max_initial_height_difference_from_wet_um": 1.1920928955078125e-06
+    },
+    {
+      "support": "prepared",
+      "case": "Loaded",
+      "initial": {
+        "volume_mm3": 2.6596851325988773,
+        "total_mg": 3.3246064157485966,
+        "donor_mg": 1.6623032078742983,
+        "base_mg": 1.6623032078742983,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "943696a366338cdf1765680dd633ef600abb4a015c7c6bd3d41cd7d585bc98c8",
+      "stages": [
+        {
+          "net_paint_mg": 0.2968966600000001,
+          "pigment_net_mg": 0.14844833055545414,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.4221678442001346,
+            "total_mg": 3.0277098052501685,
+            "donor_mg": 1.5138549026250843,
+            "base_mg": 1.5138549026250843,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.23751732717140725,
+            "total_mg": 0.29689665896425904,
+            "donor_mg": 0.14844832948212952,
+            "base_mg": 0.14844832948212952
+          },
+          "paint_hash": "a3e8a188e8558382d445661cea99f8fda3b5b50e4c023299c5a8c2a169befcc5",
+          "ledger_error_mg": 4.846583090412082e-08
+        },
+        {
+          "net_paint_mg": 0.18285834000000004,
+          "pigment_net_mg": 0.09142916651973869,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.2758812780380255,
+            "total_mg": 2.8448515975475317,
+            "donor_mg": 1.4224257987737658,
+            "base_mg": 1.4224257987737658,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.38380399329721304,
+            "total_mg": 0.4797549916215163,
+            "donor_mg": 0.23987749581075815,
+            "base_mg": 0.23987749581075815
+          },
+          "paint_hash": "05e9c3de125b181ccf6f37d194d1c7f0e14a70319e4e800b2e98be7b6804c581",
+          "ledger_error_mg": 1.7342045133261763e-07
+        },
+        {
+          "net_paint_mg": 0.17079116000000003,
+          "pigment_net_mg": 0.08539558481513645,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.139248332178593,
+            "total_mg": 2.674060415223241,
+            "donor_mg": 1.3370302076116205,
+            "base_mg": 1.3370302076116205,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.5204369287453806,
+            "total_mg": 0.6505461609317258,
+            "donor_mg": 0.3252730804658629,
+            "base_mg": 0.3252730804658629
+          },
+          "paint_hash": "b8a05f1292921affae217e7fbe80258b0547030f6eca8ddd029d11950bf30262",
+          "ledger_error_mg": 1.604063704085945e-07
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 1.0,
+        "mean_thickness_um": 20.518360137939453,
+        "floor_span_um": 46.56935844421383,
+        "before_span_um": 46.56935844421383,
+        "final_span_um": 50.28115038871765,
+        "backing_contrast": 0.6595617540940403
+      }
+    },
+    {
+      "support": "prepared",
+      "case": "Light",
+      "initial": {
+        "volume_mm3": 0.618531427192688,
+        "total_mg": 0.7731642839908601,
+        "donor_mg": 0.38658214199543006,
+        "base_mg": 0.38658214199543006,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "943696a366338cdf1765680dd633ef600abb4a015c7c6bd3d41cd7d585bc98c8",
+      "stages": [
+        {
+          "net_paint_mg": 0.09043028000000002,
+          "pigment_net_mg": 0.045215142839685245,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 0.5461871755210626,
+            "total_mg": 0.6827339694013281,
+            "donor_mg": 0.34136698470066407,
+            "base_mg": 0.34136698470066407,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.07234422822652804,
+            "total_mg": 0.09043028528316005,
+            "donor_mg": 0.045215142641580025,
+            "base_mg": 0.045215142641580025
+          },
+          "paint_hash": "65eb3eb9b906a500200dc77b7a622eb2d5153d4ac949418944e9fc55971a01ac",
+          "ledger_error_mg": 2.930637199582975e-08
+        },
+        {
+          "net_paint_mg": 0.037793600000000004,
+          "pigment_net_mg": 0.01889680091779357,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 0.5159523134444582,
+            "total_mg": 0.6449403918055728,
+            "donor_mg": 0.3224701959027864,
+            "base_mg": 0.3224701959027864,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.10257910937737613,
+            "total_mg": 0.12822388672172016,
+            "donor_mg": 0.06411194336086008,
+            "base_mg": 0.06411194336086008
+          },
+          "paint_hash": "f0e2e1735b5ec354747059731b12189060a1d23885be4ec45201c28ea2021fd9",
+          "ledger_error_mg": 5.4635671542513364e-09
+        },
+        {
+          "net_paint_mg": 0.030092480000000005,
+          "pigment_net_mg": 0.015046236902006169,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 0.49187830945281974,
+            "total_mg": 0.6148478868160246,
+            "donor_mg": 0.3074239434080123,
+            "base_mg": 0.3074239434080123,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.12665308823012716,
+            "total_mg": 0.15831636028765894,
+            "donor_mg": 0.07915818014382947,
+            "base_mg": 0.07915818014382947
+          },
+          "paint_hash": "fe4090db703a7f53ad341733bd18877f9a692dfa2007aff9107ca1c72581f6fa",
+          "ledger_error_mg": 3.688717653549389e-08
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 0.9659090909090909,
+        "mean_thickness_um": 3.8319852352142334,
+        "floor_span_um": 46.56935844421383,
+        "before_span_um": 46.56935844421383,
+        "final_span_um": 49.57871513366698,
+        "backing_contrast": 0.9254894072068176
+      }
+    },
+    {
+      "support": "prepared",
+      "case": "Wet stripe",
+      "initial": {
+        "volume_mm3": 2.6596851325988773,
+        "total_mg": 3.3246064157485966,
+        "donor_mg": 1.6623032078742983,
+        "base_mg": 1.6623032078742983,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "d73a0d43d80e27223233719b79291043e42ca92c3a8b88df40b9df8a51bbfaf1",
+      "stages": [
+        {
+          "net_paint_mg": 0.16559922000000005,
+          "pigment_net_mg": 0.0368309722932767,
+          "pigment_picked_up_mg": 0.12916923868698746,
+          "held": {
+            "volume_mm3": 2.52720565032959,
+            "total_mg": 3.1590070629119875,
+            "donor_mg": 1.625471980216964,
+            "base_mg": 1.5335350826950238,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5850435520172126,
+            "total_mg": 3.231304440021516,
+            "donor_mg": 3.231304440021516,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.4854600156366801,
+            "total_mg": 0.6068250195458502,
+            "donor_mg": 0.47805676221415905,
+            "base_mg": 0.12876825733169112
+          },
+          "paint_hash": "d9a3bf117705e65c141be0aaa9deb078bf4b66db70074175928dc3f68dadea30",
+          "ledger_error_mg": 2.2637991281548864e-07,
+          "undercoat_held_mg": 0.0919372789817814,
+          "undercoat_picked_up_mg": 0.12916923868698746,
+          "undercoat_net_to_canvas_mg": -0.0919372827279482,
+          "original_charge_blue_net_to_canvas_mg": 0.1287682550212249
+        },
+        {
+          "net_paint_mg": 0.19711296000000003,
+          "pigment_net_mg": 0.12342783912187774,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.369515420341492,
+            "total_mg": 2.961894275426865,
+            "donor_mg": 1.5020441673891543,
+            "base_mg": 1.4598501080377106,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5850435520172126,
+            "total_mg": 3.231304440021516,
+            "donor_mg": 3.231304440021516,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.6431503824756982,
+            "total_mg": 0.8039379780946228,
+            "donor_mg": 0.601484601188816,
+            "base_mg": 0.20245337690580678
+          },
+          "paint_hash": "a23ca1c852f94d1376969ab5063ea3b667755cbe2a0078335c82473e3008920e",
+          "ledger_error_mg": 2.7706921912340476e-07,
+          "undercoat_held_mg": 0.042194555388925116,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.0497427159579362,
+          "original_charge_blue_net_to_canvas_mg": 0.07368512316394155
+        },
+        {
+          "net_paint_mg": 0.17979026000000004,
+          "pigment_net_mg": 0.10108967928765072,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.225683346271515,
+            "total_mg": 2.782104182839394,
+            "donor_mg": 1.4009545987831549,
+            "base_mg": 1.3811495840562393,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5850435520172126,
+            "total_mg": 3.231304440021516,
+            "donor_mg": 3.231304440021516,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.7869825902946787,
+            "total_mg": 0.9837282378683483,
+            "donor_mg": 0.7025742810445452,
+            "base_mg": 0.28115395682380306
+          },
+          "paint_hash": "6d487fd1d5bed10e03b25fea83863e7dfbbb349a339d3a7a07a67772007edade",
+          "ledger_error_mg": 3.3300574409089734e-07,
+          "undercoat_held_mg": 0.019805461067326544,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.022389096146921805,
+          "original_charge_blue_net_to_canvas_mg": 0.07870058314072892
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 1.0,
+        "mean_thickness_um": 21.925914764404297,
+        "floor_span_um": 46.56935844421383,
+        "before_span_um": 44.21745166778564,
+        "final_span_um": 49.671029281616214,
+        "backing_contrast": 0.6283157743268515
+      }
+    },
+    {
+      "support": "prepared",
+      "case": "Set stripe",
+      "initial": {
+        "volume_mm3": 2.6596851325988773,
+        "total_mg": 3.3246064157485966,
+        "donor_mg": 1.6623032078742983,
+        "base_mg": 1.6623032078742983,
+        "internal_capacity_mm3": 3.092657077026368
+      },
+      "initial_bed_hash": "d73a0d43d80e27223233719b79291043e42ca92c3a8b88df40b9df8a51bbfaf1",
+      "stages": [
+        {
+          "net_paint_mg": 0.30179898000000005,
+          "pigment_net_mg": 0.15089948830640174,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.4182460121154787,
+            "total_mg": 3.0228075151443483,
+            "donor_mg": 1.5114037575721742,
+            "base_mg": 1.5114037575721742,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5850435520172126,
+            "total_mg": 3.231304440021516,
+            "donor_mg": 3.231304440021516,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.5944198139502799,
+            "total_mg": 0.7430247674378498,
+            "donor_mg": 0.5921252796537654,
+            "base_mg": 0.15089948778408452
+          },
+          "paint_hash": "014c9cce7f45d84c7970ad75f5e6eba2bba83d1d6919e8859013e43d9a6255c5",
+          "ledger_error_mg": 1.0589686372242113e-07,
+          "undercoat_held_mg": 0.0,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.0,
+          "original_charge_blue_net_to_canvas_mg": 0.15089948830640174
+        },
+        {
+          "net_paint_mg": 0.18249058000000004,
+          "pigment_net_mg": 0.09124529151133412,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.2722536506652835,
+            "total_mg": 2.8403170633316046,
+            "donor_mg": 1.4201585316658023,
+            "base_mg": 1.4201585316658023,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5850435520172126,
+            "total_mg": 3.231304440021516,
+            "donor_mg": 3.231304440021516,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.7404122800096019,
+            "total_mg": 0.9255153500120022,
+            "donor_mg": 0.6833705709408444,
+            "base_mg": 0.24214477907115786
+          },
+          "paint_hash": "63971de44a30b4a79cec7e7cb9d3e9b247586850ad93586f567086c1e8e2e5e4",
+          "ledger_error_mg": 2.3665827253438465e-07,
+          "undercoat_held_mg": 0.0,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.0,
+          "original_charge_blue_net_to_canvas_mg": 0.09124529151133412
+        },
+        {
+          "net_paint_mg": 0.17051216000000002,
+          "pigment_net_mg": 0.08525608405723678,
+          "pigment_picked_up_mg": 0.0,
+          "held": {
+            "volume_mm3": 2.1358439027607443,
+            "total_mg": 2.6698048784509303,
+            "donor_mg": 1.3349024392254651,
+            "base_mg": 1.3349024392254651,
+            "internal_capacity_mm3": 3.092657077026368
+          },
+          "wipe": {
+            "volume_mm3": 2.5850435520172126,
+            "total_mg": 3.231304440021516,
+            "donor_mg": 3.231304440021516,
+            "base_mg": 0.0
+          },
+          "on_canvas": {
+            "volume_mm3": 0.8768220141232544,
+            "total_mg": 1.096027517654068,
+            "donor_mg": 0.7686266547618797,
+            "base_mg": 0.3274008628921883
+          },
+          "paint_hash": "e88c28bfd046890bca20636d86e6c4599c45e29a93704b51a807d9791409999f",
+          "ledger_error_mg": 2.1941966377170274e-07,
+          "undercoat_held_mg": 0.0,
+          "undercoat_picked_up_mg": 0.0,
+          "undercoat_net_to_canvas_mg": 0.0,
+          "original_charge_blue_net_to_canvas_mg": 0.08525608405723678
+        }
+      ],
+      "window": {
+        "bare_fraction": 0.0,
+        "direct_deposit_fraction": 1.0,
+        "mean_thickness_um": 38.71509552001953,
+        "floor_span_um": 46.56935844421383,
+        "before_span_um": 44.21745166778564,
+        "final_span_um": 51.73403952121735,
+        "backing_contrast": 0.4347332270091865
+      },
+      "max_initial_height_difference_from_wet_um": 0.0
+    }
+  ]
+}

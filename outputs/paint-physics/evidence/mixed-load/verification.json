@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "engine": "f752a30345603654c770d976c4ce64a389759133e619c646fb049484808920b0",
+  "kernel": "74a808a5add20635",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "two_paint_load": {
+    "film_rgb_sha256": "e9f52743fe00d1207f0b2159e895e247cf8a3ef9ceeac13410d3bc9c7224ec56",
+    "native_rgb_sha256": "7faf7958020b9e39901e91ba078850f6abae65ddc7c9e11c247663c41c5eb8c7",
+    "weighed_mix": {
+      "base_mg": 0.0033333338305354125,
+      "donor_mg": 0.006666667661070825,
+      "internal_capacity_mm3": 0.35820199069976816,
+      "total_mg": 0.010000001491606238,
+      "volume_mm3": 0.006666667661070825
+    }
+  },
+  "ordered_wait": {
+    "cells": 1536,
+    "decoded": {
+      "different_channels": 0,
+      "different_pixels": 0,
+      "examples": [],
+      "height": 32,
+      "max_channel_delta": 0,
+      "mean_absolute_channel_delta": 0.0,
+      "width": 48
+    },
+    "entries": 2402,
+    "maximum_errors": {
+      "amount": 0.0,
+      "bound": 0.0,
+      "bound_tracer": 0.0,
+      "layer_amount": 8.881784197001252e-16,
+      "layer_donor": 5.551115123125783e-16,
+      "mobile": 0.0,
+      "mobile_tracer": 0.0,
+      "tracer": 0.0
+    }
+  },
+  "command": "python3 paint.py regress --strict-reference",
+  "archived_different_pixels": {
+    "dry-tail": 0,
+    "loaded-pull": 0,
+    "wet-crossing": 0
+  },
+  "isolated_aging": [
+    "Stationary blue under red at 300 s, 1 updates: RGB 230 0 0, layers 4, remaining wet 0.0336897",
+    "Stationary blue under red at 300 s, 60 updates: RGB 230 0 0, layers 4, remaining wet 0.0336897"
+  ]
+}

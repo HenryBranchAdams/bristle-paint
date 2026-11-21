@@ -2589,15 +2589,23 @@ void bp_load(Engine *e, int tool, uint32_t color, float amount, float lo, float 
 int bp_charge_capacity(Engine *e, int tool, double volume) {
     return e->set_charge_capacity(tool, volume);
 }
-int bp_load_coated(Engine *e, int tool, uint32_t color, double dose, float lo, float hi,
+int bp_load_mixture(Engine *e, int tool, uint32_t base, uint32_t donor, double dose, float lo, float hi,
                    int replace, float feather, float tracer, double tip_fraction, double coat_fraction,
                    int weighed, double *available) {
-    Color mixture = pigment(rgb(color));
+    Color mixture = pigment(rgb(tracer == 1.f ? donor : base));
+    if (base != donor && tracer > 0.f && tracer < 1.f)
+        mixture = mix(mixture, pigment(rgb(donor)), tracer);
     mixture.tracer = tracer;
     if (weighed)
         return e->load_volume(tool, mixture, dose, lo, hi, replace != 0, feather, *available, tip_fraction, coat_fraction);
     e->load(tool, mixture, float(dose), lo, hi, replace != 0, feather, false, tip_fraction, coat_fraction);
     return 1;
+}
+int bp_load_coated(Engine *e, int tool, uint32_t color, double dose, float lo, float hi,
+                   int replace, float feather, float tracer, double tip_fraction, double coat_fraction,
+                   int weighed, double *available) {
+    return bp_load_mixture(e, tool, color, color, dose, lo, hi, replace, feather, tracer,
+                           tip_fraction, coat_fraction, weighed, available);
 }
 int bp_load_positioned(Engine *e, int tool, uint32_t color, double dose, float lo, float hi,
                        int replace, float feather, float tracer, double tip_fraction, int weighed,

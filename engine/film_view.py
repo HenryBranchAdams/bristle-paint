@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from backings import linear
-from engine import color
+from engine import color, number
 from finite_film import Material
 
 
@@ -31,8 +31,13 @@ class FilmView:
             if not isinstance(action, dict):
                 raise ValueError("an action must be an object")
             if action.get("op") == "load":
-                tag = action.get("tracer", 0)
-                if tag not in (0, 1) or color(action.get("color")) != colors[int(tag)]:
+                tag = number(action.get("tracer", 0), "tracer", 0, 1)
+                if "donor_color" in action:
+                    matches = ("tracer" in action and color(action.get("color")) == colors[0]
+                               and color(action["donor_color"]) == colors[1])
+                else:
+                    matches = tag in (0, 1) and color(action.get("color")) == colors[int(tag)]
+                if not matches:
                     raise ValueError("the optical palette and donor tags must match the two loaded colors")
         self.engine = engine
         self.surface_light = "light" in engine.config["canvas"]
