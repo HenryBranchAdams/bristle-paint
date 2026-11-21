@@ -66,6 +66,7 @@ python3 paint.py regress --strict-reference --output regression.json
 ```
 
 - [Wet-layer reworking, loading delay, displacement and replay cost](outputs/paint-physics/Wet-reworking.md)
+- [Wider flat at fixed paint load, photographed oil edges, sliding and squeeze-flow checks](outputs/paint-physics/Brush-displacement.md)
 - [Current wet-bristle contact, thirteen oil crossings, single-fibre coating data and three-scale replay](outputs/flat-oil-dip/README.md)
 - [Matched oil lifts, two-backing measurements and an experimental finite-film rendering](outputs/flat-oil-contact-film/Optical-lift.md)
 - [Current wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)
