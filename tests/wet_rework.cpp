@@ -465,7 +465,39 @@ static void independent_optical_depths() {
     }
 }
 
+// A diagonal sliding tip on a rectangular source patch. Compare the swept
+// geometry to a dense time integral of independently placed stationary tips.
+static void sliding_footprint_control() {
+    auto tip = EllipticFootprint::oriented(.68,.39,.8,.6);
+    auto swept = EllipticFootprint::oriented(.68,.39,.8,.6,.18,.24);
+    for (double x : {-.35,.05,.24}) {
+        for (double y : {-.19,.07,.31}) {
+            double expected=0, thick_expected=0;
+            for (int i=0; i<1024; ++i) {
+                double time=(i+.5)/512.-1.;
+                expected+=tip.rectangle<false>(x+time*.18,y+time*.24,.17,.35)/1024;
+                thick_expected+=tip.rectangle<true>(x+time*.18,y+time*.24,.17,.35)/1024;
+            }
+            close_to(swept.rectangle<false>(x,y,.17,.35),expected,.003);
+            close_to(swept.rectangle<true>(x,y,.17,.35),thick_expected,.003);
+        }
+    }
+    // Grip and film can switch dominance as a thick donor crosses unit depth.
+    for (double depth : {.1,1.,1.1,3.}) {
+        for (double grip : {0.,.6,2.}) {
+            for (double film : {0.,.7,2.5}) {
+                double single=depth-integrated_pickup(depth,grip,film);
+                double remaining=depth;
+                for (int i=0;i<16;++i)
+                    remaining-=integrated_pickup(remaining,grip/16,film/16);
+                close_to(single,remaining,1e-12);
+            }
+        }
+    }
+}
+
 int main() {
+    sliding_footprint_control();
     independent_optical_depths();
     pressure_pigment_control();
     gap_tip_controls(true);

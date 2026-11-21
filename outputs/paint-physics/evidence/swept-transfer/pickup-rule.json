@@ -1,0 +1,696 @@
+{
+  "cases": 150,
+  "subdivision_max_absolute_error": 1.1546319456101628e-14,
+  "wet": [
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.78,
+      "hairs": 1,
+      "pickup": 0.5934338194435043,
+      "downstream": 0.5258518304137183,
+      "held": 0.04308037459850311,
+      "tag_error": 1.217513823092986e-08,
+      "mass_error": 8.73571746495827e-07
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.78,
+      "hairs": 2,
+      "pickup": 0.8706028512048398,
+      "downstream": 0.7595839512083108,
+      "held": 0.06616279343143106,
+      "tag_error": 1.461281762260569e-08,
+      "mass_error": 1.1427579558187517e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.39,
+      "hairs": 1,
+      "pickup": 0.5577796177158518,
+      "downstream": 0.48802055211068485,
+      "held": 0.04266750253736973,
+      "tag_error": -6.292094711923824e-08,
+      "mass_error": 1.6298490272959043e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.39,
+      "hairs": 2,
+      "pickup": 0.8692492041674137,
+      "downstream": 0.7479472324856262,
+      "held": 0.0717512583360076,
+      "tag_error": 6.940295627089199e-08,
+      "mass_error": 2.389206272823685e-07
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.195,
+      "hairs": 1,
+      "pickup": 0.5409911773994764,
+      "downstream": 0.46962733924192923,
+      "held": 0.04239526949822903,
+      "tag_error": 2.1831587204701464e-08,
+      "mass_error": 1.7579356228480947e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.195,
+      "hairs": 2,
+      "pickup": 0.8630641655254838,
+      "downstream": 0.7365430254624133,
+      "held": 0.07356945984065533,
+      "tag_error": 1.4609332055215418e-07,
+      "mass_error": 6.911349338167838e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.0975,
+      "hairs": 1,
+      "pickup": 0.5333602077773846,
+      "downstream": 0.46109590313157955,
+      "held": 0.04229148104786873,
+      "tag_error": -6.59037810990526e-08,
+      "mass_error": 2.008147209409117e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.0975,
+      "hairs": 2,
+      "pickup": 0.8582150518334274,
+      "downstream": 0.729462508030185,
+      "held": 0.07418670132756233,
+      "tag_error": 3.788452040964785e-08,
+      "mass_error": 3.16573173719803e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.04875,
+      "hairs": 1,
+      "pickup": 0.5297006936660835,
+      "downstream": 0.45701100825282465,
+      "held": 0.0422502476722002,
+      "tag_error": -9.626969665887941e-08,
+      "mass_error": -1.403296074897753e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.04875,
+      "hairs": 2,
+      "pickup": 0.8549901070439817,
+      "downstream": 0.7252547445471884,
+      "held": 0.07437923271209002,
+      "tag_error": 1.6831023152974467e-07,
+      "mass_error": 7.394291245077511e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.024375,
+      "hairs": 1,
+      "pickup": 0.5279042806002738,
+      "downstream": 0.455001303378981,
+      "held": 0.042230941355228424,
+      "tag_error": -5.869662977886492e-09,
+      "mass_error": -3.392720065775734e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 1,
+      "step": 0.024375,
+      "hairs": 2,
+      "pickup": 0.8528831910461412,
+      "downstream": 0.7227446180108407,
+      "held": 0.07441427651792765,
+      "tag_error": 2.6281887777201973e-08,
+      "mass_error": 4.656412343706506e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.78,
+      "hairs": 1,
+      "pickup": 0.5827007885588944,
+      "downstream": 0.5154757516023577,
+      "held": 0.04435237683355808,
+      "tag_error": 1.736094823456824e-09,
+      "mass_error": -9.150764057608285e-07
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.78,
+      "hairs": 2,
+      "pickup": 0.8739455969104206,
+      "downstream": 0.7603042121536816,
+      "held": 0.07078356202691793,
+      "tag_error": -5.539628622486248e-08,
+      "mass_error": -1.3896752619757535e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.39,
+      "hairs": 1,
+      "pickup": 0.5575713144269727,
+      "downstream": 0.48671182782436173,
+      "held": 0.04355122521519661,
+      "tag_error": 1.994428622253963e-08,
+      "mass_error": -3.2702913443927173e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.39,
+      "hairs": 2,
+      "pickup": 0.8687481358706215,
+      "downstream": 0.745547415930507,
+      "held": 0.07333417516201735,
+      "tag_error": 8.869083156781699e-08,
+      "mass_error": -2.0688495112608507e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.195,
+      "hairs": 1,
+      "pickup": 0.5420022121316027,
+      "downstream": 0.46990082189143867,
+      "held": 0.04291174374520779,
+      "tag_error": 1.7399981011578802e-08,
+      "mass_error": -1.1732974538603003e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.195,
+      "hairs": 2,
+      "pickup": 0.8634346627432841,
+      "downstream": 0.7359860750726559,
+      "held": 0.07440354488790035,
+      "tag_error": -1.5906692674150236e-07,
+      "mass_error": -7.31205377491051e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.0975,
+      "hairs": 1,
+      "pickup": 0.5339925146688917,
+      "downstream": 0.46139877274179913,
+      "held": 0.042564189061522484,
+      "tag_error": -1.7718515898934584e-07,
+      "mass_error": 4.0217425478772384e-07
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.0975,
+      "hairs": 2,
+      "pickup": 0.8584721373766488,
+      "downstream": 0.7292478788681636,
+      "held": 0.07460307143628597,
+      "tag_error": -1.6698367977241446e-07,
+      "mass_error": -7.990826418335928e-07
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.04875,
+      "hairs": 1,
+      "pickup": 0.5300261427621804,
+      "downstream": 0.45717289083870466,
+      "held": 0.04238722287118435,
+      "tag_error": -1.7218900838500417e-07,
+      "mass_error": 2.8999394547923885e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.04875,
+      "hairs": 2,
+      "pickup": 0.8551388121577694,
+      "downstream": 0.7251741189135577,
+      "held": 0.07458919193595648,
+      "tag_error": -2.526384825785044e-07,
+      "mass_error": -1.526260064821372e-05
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.024375,
+      "hairs": 1,
+      "pickup": 0.5280686894039319,
+      "downstream": 0.4550858251549653,
+      "held": 0.042299747467041016,
+      "tag_error": -3.7778648209751964e-08,
+      "mass_error": -3.0259126972964623e-06
+    },
+    {
+      "rate": 0,
+      "footprint": 2,
+      "step": 0.024375,
+      "hairs": 2,
+      "pickup": 0.8529692854643158,
+      "downstream": 0.7227165790704561,
+      "held": 0.0745205208659172,
+      "tag_error": 6.25340179638556e-08,
+      "mass_error": -3.0009656626361902e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.78,
+      "hairs": 1,
+      "pickup": 0.5156091171736037,
+      "downstream": 0.4578070020203897,
+      "held": 0.03657317999750376,
+      "tag_error": -3.27373630426564e-08,
+      "mass_error": -1.0570018318389884e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.78,
+      "hairs": 2,
+      "pickup": 0.8337420183932029,
+      "downstream": 0.7283566156758716,
+      "held": 0.06358683295547962,
+      "tag_error": 5.333949815167216e-08,
+      "mass_error": 4.987994515204264e-07
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.39,
+      "hairs": 1,
+      "pickup": 0.5224373854221653,
+      "downstream": 0.4575697275104092,
+      "held": 0.03954317420721054,
+      "tag_error": 3.135211734672794e-08,
+      "mass_error": 8.136523756974157e-07
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.39,
+      "hairs": 2,
+      "pickup": 0.8472399773625505,
+      "downstream": 0.7296084639865924,
+      "held": 0.06971915066242218,
+      "tag_error": 5.0770005088907055e-08,
+      "mass_error": 3.908620353598735e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.195,
+      "hairs": 1,
+      "pickup": 0.5243186525635499,
+      "downstream": 0.45531824929923315,
+      "held": 0.04087782837450504,
+      "tag_error": -6.066558277950662e-08,
+      "mass_error": 3.7329624777981962e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.195,
+      "hairs": 2,
+      "pickup": 0.849512200454315,
+      "downstream": 0.7253207366138293,
+      "held": 0.07216508034616709,
+      "tag_error": 2.945608912341413e-08,
+      "mass_error": 2.0200384049928743e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.0975,
+      "hairs": 1,
+      "pickup": 0.5252674068005667,
+      "downstream": 0.45420592572009616,
+      "held": 0.04154910519719124,
+      "tag_error": -2.878384641746834e-08,
+      "mass_error": 3.8136040156899753e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.0975,
+      "hairs": 2,
+      "pickup": 0.8500171786869042,
+      "downstream": 0.7226745376054389,
+      "held": 0.07329611014574766,
+      "tag_error": 6.394263429854163e-08,
+      "mass_error": 2.563941734479158e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.04875,
+      "hairs": 1,
+      "pickup": 0.5257095336522242,
+      "downstream": 0.45362083887201654,
+      "held": 0.04188208281993866,
+      "tag_error": -2.625728847682751e-07,
+      "mass_error": -5.2484991588386265e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.04875,
+      "hairs": 2,
+      "pickup": 0.8502216268721128,
+      "downstream": 0.7213077689731584,
+      "held": 0.07385189365595579,
+      "tag_error": -1.329514889292227e-07,
+      "mass_error": 1.0040019748913664e-05
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.024375,
+      "hairs": 1,
+      "pickup": 0.5259212814216491,
+      "downstream": 0.4533194346369304,
+      "held": 0.04204753041267395,
+      "tag_error": -2.8568894361313824e-08,
+      "mass_error": -3.2350303715844575e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 1,
+      "step": 0.024375,
+      "hairs": 2,
+      "pickup": 0.8503150474245129,
+      "downstream": 0.7206206427200301,
+      "held": 0.07412828877568245,
+      "tag_error": -2.5340074838453575e-07,
+      "mass_error": -1.0123565846953397e-05
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.78,
+      "hairs": 1,
+      "pickup": 0.5215461669713615,
+      "downstream": 0.4613017012543697,
+      "held": 0.03888870216906071,
+      "tag_error": -2.7532663260387835e-08,
+      "mass_error": -1.5536538260363386e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.78,
+      "hairs": 2,
+      "pickup": 0.8464451390057404,
+      "downstream": 0.7363186440423647,
+      "held": 0.06864910945296288,
+      "tag_error": 5.310743134145923e-08,
+      "mass_error": 8.326340434905433e-07
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.39,
+      "hairs": 1,
+      "pickup": 0.5246274089237937,
+      "downstream": 0.45810979567205584,
+      "held": 0.04054507799446583,
+      "tag_error": 3.8867737472969566e-08,
+      "mass_error": -8.959225219484779e-07
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.39,
+      "hairs": 2,
+      "pickup": 0.8497805706644601,
+      "downstream": 0.7298380138312139,
+      "held": 0.07156648766249418,
+      "tag_error": 1.7694694420811174e-07,
+      "mass_error": 8.801282298520618e-07
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.195,
+      "hairs": 1,
+      "pickup": 0.5256109170487235,
+      "downstream": 0.4558906350211859,
+      "held": 0.041408464312553406,
+      "tag_error": 3.0387569793788316e-08,
+      "mass_error": 1.0566257948596558e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.195,
+      "hairs": 2,
+      "pickup": 0.8502812749773357,
+      "downstream": 0.7250873670530839,
+      "held": 0.07300669327378273,
+      "tag_error": -3.757210453869675e-08,
+      "mass_error": 3.5360183687771496e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.0975,
+      "hairs": 1,
+      "pickup": 0.5259226844676206,
+      "downstream": 0.4545270245829308,
+      "held": 0.04181947559118271,
+      "tag_error": 1.6561731897013487e-07,
+      "mass_error": 3.492116421810465e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.0975,
+      "hairs": 2,
+      "pickup": 0.8503760541715557,
+      "downstream": 0.7225501806744655,
+      "held": 0.07371524348855019,
+      "tag_error": -4.4406567312194056e-10,
+      "mass_error": 2.310981038533555e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.04875,
+      "hairs": 1,
+      "pickup": 0.5260373023634505,
+      "downstream": 0.45378637463401283,
+      "held": 0.042018357664346695,
+      "tag_error": 1.655382142473627e-08,
+      "mass_error": -6.101137044467464e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.04875,
+      "hairs": 2,
+      "pickup": 0.8503972998579141,
+      "downstream": 0.7212528017611463,
+      "held": 0.07406312972307205,
+      "tag_error": 7.69753105700488e-08,
+      "mass_error": 3.823991175266883e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.024375,
+      "hairs": 1,
+      "pickup": 0.5260853746409899,
+      "downstream": 0.45340396548982353,
+      "held": 0.04211611486971378,
+      "tag_error": 2.8614452141084712e-08,
+      "mass_error": -3.81112896086222e-06
+    },
+    {
+      "rate": 1,
+      "footprint": 2,
+      "step": 0.024375,
+      "hairs": 2,
+      "pickup": 0.8504017327647553,
+      "downstream": 0.720593377714866,
+      "held": 0.07423422764986753,
+      "tag_error": -3.537287334154371e-07,
+      "mass_error": 3.467037046789301e-06
+    }
+  ],
+  "artist": {
+    "0": {
+      "strokes": [
+        {
+          "stroke": 1,
+          "paint_on_canvas": 426.57155,
+          "brush_paint": 2140.36927,
+          "deposit": 426.57155,
+          "pickup": 0.0,
+          "contrast_fraction_in_entry": 0.002178649237472767,
+          "mean_entry_depth": 0.000352165981894359,
+          "donor_in_prints": [
+            0.0,
+            0.0
+          ],
+          "supplied": 2566.94086,
+          "balance_error": 3.8e-05
+        },
+        {
+          "stroke": 2,
+          "paint_on_canvas": 757.07436,
+          "brush_paint": 1993.2541,
+          "deposit": 400.53228,
+          "pickup": 70.02947,
+          "contrast_fraction_in_entry": 1.0,
+          "mean_entry_depth": 0.637683629989624,
+          "donor_in_prints": [
+            0.0,
+            0.0
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 0.000172
+        },
+        {
+          "stroke": 3,
+          "paint_on_canvas": 885.87826,
+          "brush_paint": 1864.45025,
+          "deposit": 128.80389,
+          "pickup": 0.0,
+          "contrast_fraction_in_entry": 0.9978213507625272,
+          "mean_entry_depth": 0.636902391910553,
+          "donor_in_prints": [
+            14.330455780029297,
+            0.0
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 0.000122
+        },
+        {
+          "stroke": 4,
+          "paint_on_canvas": 999.80402,
+          "brush_paint": 1750.52454,
+          "deposit": 113.92576,
+          "pickup": 0.0,
+          "contrast_fraction_in_entry": 0.9978213507625272,
+          "mean_entry_depth": 0.6365000009536743,
+          "donor_in_prints": [
+            14.329527854919434,
+            5.044089317321777
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 7.4e-05
+        },
+        {
+          "stroke": 5,
+          "paint_on_canvas": 1241.84036,
+          "brush_paint": 1508.48807,
+          "deposit": 242.03638,
+          "pickup": 3e-05,
+          "contrast_fraction_in_entry": 0.9967320261437909,
+          "mean_entry_depth": 0.6362236738204956,
+          "donor_in_prints": [
+            14.328754425048828,
+            5.044678211212158
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 0.000195
+        }
+      ],
+      "decoded_sha256": "bb06602f5f39a5d8be261c0f7174a5f4d6e5b77250ac3b89e003ec5424bf79a9"
+    },
+    "1": {
+      "strokes": [
+        {
+          "stroke": 1,
+          "paint_on_canvas": 426.57155,
+          "brush_paint": 2140.36927,
+          "deposit": 426.57155,
+          "pickup": 0.0,
+          "contrast_fraction_in_entry": 0.002178649237472767,
+          "mean_entry_depth": 0.000352165981894359,
+          "donor_in_prints": [
+            0.0,
+            0.0
+          ],
+          "supplied": 2566.94086,
+          "balance_error": 3.8e-05
+        },
+        {
+          "stroke": 2,
+          "paint_on_canvas": 757.69308,
+          "brush_paint": 1992.63544,
+          "deposit": 400.30886,
+          "pickup": 69.18733,
+          "contrast_fraction_in_entry": 1.0,
+          "mean_entry_depth": 0.6376950740814209,
+          "donor_in_prints": [
+            0.0,
+            0.0
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 0.000106
+        },
+        {
+          "stroke": 3,
+          "paint_on_canvas": 886.48347,
+          "brush_paint": 1863.84508,
+          "deposit": 128.79039,
+          "pickup": 0.0,
+          "contrast_fraction_in_entry": 0.9978213507625272,
+          "mean_entry_depth": 0.6369138360023499,
+          "donor_in_prints": [
+            14.15557861328125,
+            0.0
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 8.3e-05
+        },
+        {
+          "stroke": 4,
+          "paint_on_canvas": 1000.36109,
+          "brush_paint": 1749.96749,
+          "deposit": 113.87762,
+          "pickup": 0.0,
+          "contrast_fraction_in_entry": 0.9978213507625272,
+          "mean_entry_depth": 0.6365115642547607,
+          "donor_in_prints": [
+            14.154667854309082,
+            4.912970542907715
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 5.1e-05
+        },
+        {
+          "stroke": 5,
+          "paint_on_canvas": 1242.18655,
+          "brush_paint": 1508.14197,
+          "deposit": 241.82549,
+          "pickup": 3e-05,
+          "contrast_fraction_in_entry": 0.9967320261437909,
+          "mean_entry_depth": 0.636235237121582,
+          "donor_in_prints": [
+            14.153817176818848,
+            4.913511753082275
+          ],
+          "supplied": 4890.6979,
+          "balance_error": 0.000111
+        }
+      ],
+      "decoded_sha256": "9ee2bf10ab1c74798573492f7b48092c596ea4d1a8066b50d20ab9b0bfe4277e"
+    }
+  }
+}

@@ -3,13 +3,18 @@
 struct EllipticFootprint {
     double a = 1, b = 0, c = 1, determinant = 1, extent_x = 1;
 
-    static EllipticFootprint oriented(double along, double across, double ux, double uy) {
+    double half_dx = 0, half_dy = 0;
+
+    static EllipticFootprint oriented(double along, double across, double ux, double uy,
+                                      double half_dx = 0, double half_dy = 0) {
         double al = 1 / (along * along), ac = 1 / (across * across);
         EllipticFootprint e;
         e.a = ux * ux * al + uy * uy * ac;
         e.b = ux * uy * (al - ac);
         e.c = uy * uy * al + ux * ux * ac;
         e.determinant = e.a * e.c - e.b * e.b;
+        e.half_dx = half_dx;
+        e.half_dy = half_dy;
         e.extent_x = std::sqrt(e.c / e.determinant);
         return e;
     }
@@ -32,7 +37,7 @@ struct EllipticFootprint {
     }
 
     template<bool squared>
-    float mean(double x, double y, double pitch) const {
+    float stationary_mean(double x, double y, double pitch) const {
         double gx = a*x+b*y, gy = b*x+c*y;
         double q = gx*x+gy*y;
         double variation = pitch*(std::abs(gx)+std::abs(gy));
@@ -80,6 +85,20 @@ struct EllipticFootprint {
         }
         return float(std::clamp(integral/p2, 0., 1.));
     }
+    // Integrate geometry before the cell spends paint or debits the donor.
+    // x and y are relative to the midpoint of one actual sliding segment.
+    template<bool squared>
+    float mean(double x, double y, double pitch) const {
+        if (half_dx == 0 && half_dy == 0)
+            return stationary_mean<squared>(x, y, pitch);
+        auto pair = [&](double node) {
+            return stationary_mean<squared>(x+node*half_dx, y+node*half_dy, pitch)
+                 + stationary_mean<squared>(x-node*half_dx, y-node*half_dy, pitch);
+        };
+        return float(.1739274225687269 * pair(.8611363115940526)
+                   + .3260725774312731 * pair(.3399810435848563));
+    }
+
     // Map an anisotropic source patch to a square. The Jacobian cancels in the mean.
     template<bool squared>
     float rectangle(double x, double y, double width, double height) const {
@@ -89,6 +108,7 @@ struct EllipticFootprint {
         EllipticFootprint scaled = *this;
         scaled.b *= ratio;
         scaled.c *= ratio*ratio;
+        scaled.half_dy /= ratio;
         scaled.determinant *= ratio*ratio;
         return scaled.mean<squared>(x,y/ratio,width);
     }

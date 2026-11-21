@@ -1,0 +1,417 @@
+{
+  "kernel": "0ac53293032338b7",
+  "modes": {
+    "original": {
+      "sequence": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.29497,
+            "brush_paint": 2140.64596,
+            "deposit": 426.29497,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.007625272331154684,
+            "mean_entry_depth": 0.00043225177796557546,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": -7e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 750.04843,
+            "brush_paint": 2000.00363,
+            "deposit": 397.0582,
+            "pickup": 73.30474,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.6440101265907288,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.00011
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 878.67889,
+            "brush_paint": 1871.37311,
+            "deposit": 128.63046,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.643190324306488,
+            "donor_in_prints": [
+              15.095757484436035,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -5.3e-05
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 992.74409,
+            "brush_paint": 1757.30786,
+            "deposit": 114.06521,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6427537798881531,
+            "donor_in_prints": [
+              15.095305442810059,
+              5.482416152954102
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -1.1e-05
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 1236.65052,
+            "brush_paint": 1513.40157,
+            "deposit": 243.90656,
+            "pickup": 0.00014,
+            "contrast_fraction_in_entry": 0.9967320261437909,
+            "mean_entry_depth": 0.642389714717865,
+            "donor_in_prints": [
+              15.096235275268555,
+              5.483344078063965
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000146
+          }
+        ],
+        "decoded_sha256": "b423ad86ebca77afab6c19babfd349a8ae3a56d2dbaadefc0626bf7eb41d972e"
+      },
+      "render_and_measure_seconds": 8.385409999988042
+    },
+    "swept": {
+      "sequence": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.57155,
+            "brush_paint": 2140.36927,
+            "deposit": 426.57155,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.002178649237472767,
+            "mean_entry_depth": 0.000352165981894359,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": 3.8e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 757.07436,
+            "brush_paint": 1993.2541,
+            "deposit": 400.53228,
+            "pickup": 70.02947,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.637683629989624,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 0.000172
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 885.87826,
+            "brush_paint": 1864.45025,
+            "deposit": 128.80389,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.636902391910553,
+            "donor_in_prints": [
+              14.330455780029297,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 0.000122
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 999.80402,
+            "brush_paint": 1750.52454,
+            "deposit": 113.92576,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6365000009536743,
+            "donor_in_prints": [
+              14.329527854919434,
+              5.044089317321777
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 7.4e-05
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 1241.84036,
+            "brush_paint": 1508.48807,
+            "deposit": 242.03638,
+            "pickup": 3e-05,
+            "contrast_fraction_in_entry": 0.9967320261437909,
+            "mean_entry_depth": 0.6362236738204956,
+            "donor_in_prints": [
+              14.328754425048828,
+              5.044678211212158
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 0.000195
+          }
+        ],
+        "decoded_sha256": "bb06602f5f39a5d8be261c0f7174a5f4d6e5b77250ac3b89e003ec5424bf79a9"
+      },
+      "render_and_measure_seconds": 6.045854624942876
+    },
+    "integrated pickup": {
+      "sequence": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.29497,
+            "brush_paint": 2140.64596,
+            "deposit": 426.29497,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.007625272331154684,
+            "mean_entry_depth": 0.00043225177796557546,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": -7e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 750.75873,
+            "brush_paint": 1999.29338,
+            "deposit": 396.78246,
+            "pickup": 72.31869,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.6440239548683167,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000172
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 879.59496,
+            "brush_paint": 1870.45719,
+            "deposit": 128.83623,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6432042717933655,
+            "donor_in_prints": [
+              14.908344268798828,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000207
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 993.52535,
+            "brush_paint": 1756.5268,
+            "deposit": 113.93039,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6427677869796753,
+            "donor_in_prints": [
+              14.907815933227539,
+              5.295132160186768
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000211
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 1237.07916,
+            "brush_paint": 1512.97298,
+            "deposit": 243.55395,
+            "pickup": 0.00014,
+            "contrast_fraction_in_entry": 0.9967320261437909,
+            "mean_entry_depth": 0.642403781414032,
+            "donor_in_prints": [
+              14.908334732055664,
+              5.295964241027832
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000204
+          }
+        ],
+        "decoded_sha256": "2654a81932f79a164e47326e83805b41eda16b1d62f07966d406983fb59de7f8"
+      },
+      "render_and_measure_seconds": 5.420668500009924
+    },
+    "both": {
+      "sequence": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.57155,
+            "brush_paint": 2140.36927,
+            "deposit": 426.57155,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.002178649237472767,
+            "mean_entry_depth": 0.000352165981894359,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": 3.8e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 757.69308,
+            "brush_paint": 1992.63544,
+            "deposit": 400.30886,
+            "pickup": 69.18733,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.6376950740814209,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 0.000106
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 886.48347,
+            "brush_paint": 1863.84508,
+            "deposit": 128.79039,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6369138360023499,
+            "donor_in_prints": [
+              14.15557861328125,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 8.3e-05
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 1000.36109,
+            "brush_paint": 1749.96749,
+            "deposit": 113.87762,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6365115642547607,
+            "donor_in_prints": [
+              14.154667854309082,
+              4.912970542907715
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 5.1e-05
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 1242.18655,
+            "brush_paint": 1508.14197,
+            "deposit": 241.82549,
+            "pickup": 3e-05,
+            "contrast_fraction_in_entry": 0.9967320261437909,
+            "mean_entry_depth": 0.636235237121582,
+            "donor_in_prints": [
+              14.153817176818848,
+              4.913511753082275
+            ],
+            "supplied": 4890.6979,
+            "balance_error": 0.000111
+          }
+        ],
+        "decoded_sha256": "9ee2bf10ab1c74798573492f7b48092c596ea4d1a8066b50d20ab9b0bfe4277e"
+      },
+      "render_and_measure_seconds": 5.788471958017908
+    }
+  },
+  "wiped": {
+    "strokes": [
+      {
+        "stroke": 1,
+        "paint_on_canvas": 426.57155,
+        "brush_paint": 2140.36927,
+        "deposit": 426.57155,
+        "pickup": 0.0,
+        "contrast_fraction_in_entry": 0.002178649237472767,
+        "mean_entry_depth": 0.000352165981894359,
+        "donor_in_prints": [
+          0.0,
+          0.0
+        ],
+        "supplied": 2566.94086,
+        "balance_error": 3.8e-05
+      },
+      {
+        "stroke": 2,
+        "paint_on_canvas": 757.69308,
+        "brush_paint": 1992.63544,
+        "deposit": 400.30886,
+        "pickup": 69.18733,
+        "contrast_fraction_in_entry": 1.0,
+        "mean_entry_depth": 0.6376950740814209,
+        "donor_in_prints": [
+          0.0,
+          0.0
+        ],
+        "supplied": 4890.6979,
+        "balance_error": 0.000106
+      },
+      {
+        "stroke": 3,
+        "paint_on_canvas": 757.69308,
+        "brush_paint": 0.0,
+        "deposit": 0.0,
+        "pickup": 0.0,
+        "contrast_fraction_in_entry": 0.9978213507625272,
+        "mean_entry_depth": 0.6369138360023499,
+        "donor_in_prints": [
+          0.0,
+          0.0
+        ],
+        "supplied": 4890.6979,
+        "balance_error": 0.000106
+      },
+      {
+        "stroke": 4,
+        "paint_on_canvas": 757.69308,
+        "brush_paint": 0.0,
+        "deposit": 0.0,
+        "pickup": 0.0,
+        "contrast_fraction_in_entry": 0.9978213507625272,
+        "mean_entry_depth": 0.6365115642547607,
+        "donor_in_prints": [
+          0.0,
+          0.0
+        ],
+        "supplied": 4890.6979,
+        "balance_error": 0.000106
+      },
+      {
+        "stroke": 5,
+        "paint_on_canvas": 757.69308,
+        "brush_paint": 0.0,
+        "deposit": 0.0,
+        "pickup": 0.0,
+        "contrast_fraction_in_entry": 0.9967320261437909,
+        "mean_entry_depth": 0.636235237121582,
+        "donor_in_prints": [
+          0.0,
+          0.0
+        ],
+        "supplied": 4890.6979,
+        "balance_error": 0.000106
+      }
+    ],
+    "decoded_sha256": "944f0a60d6ce43bb795c4e2e8b4e43f89a6a66173fdd4c487505d84ec964a4a7"
+  }
+}

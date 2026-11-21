@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Sweeping each bristle over its actual travel reduced steady-feed variation from 4.64% to 0.17%. A separate wet-depth update reduced pickup error under step refinement but increased error in the blue left on the brush. On a painted prepared ground, sliding one brush width collected over twelve times as much blue as pressing at a fixed handle position. [Moving contact, smooth and prepared surfaces, and physical oil details](Swept-transfer.md)
+
 A steadily supplied bristle revealed a numerical ripple that was nearly invisible in the paint ledger. Finer spacing removed most of it but left the loaded oil crossing too uniform. A brush charged unevenly at the same total volume changed both its tracks and its later deposits. [Single-bristle control, scanned oils and replay](Contact-sampling.md)
 
 The artist flat now pairs stronger film color with a three-width pressure release. Eight smooth and prepared coupons separate actual gaps, visible backing and covered relief. The separate oil-on-sponge image supplies a color-estimation control. [Artist setup, matched oil details and surface controls](Loaded-body.md)

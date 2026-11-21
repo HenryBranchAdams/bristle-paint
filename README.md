@@ -18,6 +18,8 @@ To leave a lighter passage and keep paint for the next one, ease pressure before
 
 For a lighter streak within a loaded passage, use a partial-width charge. The example keeps the total amount of paint fixed and moves the lightly loaded fifth of the flat from one side to the other. The difference remains visible on the next pull without reloading. [Matched strokes and how to export the artist fork](outputs/paint-physics/Contact-sampling.md#reproduce)
 
+Two experimental options improve numerical sampling of a moving bristle and wet pickup. The strongest visible discrepancy on the reference crossing is still the continuous red entry where the oil breaks into fine tracks. [Matched oil details, lift on two supports and replay settings](outputs/paint-physics/Swept-transfer.md)
+
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)
 
 Sliding contact can also be tested on the same gesture. The depth-resolved experiment moves the upper and lower colors at the expected speeds in a shear test. A narrow streak still blurs on reversal. A related squeeze experiment moves the expected fraction of lower pigment under a test plate and slightly worsens downstream color in scanned crossings. [Pressure and clean prints](outputs/paint-physics/Pressure-layers.md) [Whole oil marks, streak profiles and two receiver prints](outputs/paint-physics/Layered-slide.md)

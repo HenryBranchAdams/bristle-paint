@@ -1,0 +1,34 @@
+{
+  "kernel": "0ac53293032338b7",
+  "engine": "23e7053bfd004f519d9b3eb5c40e20be17afc347d60df05540980b59dc6e1d4a",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "passed": true,
+  "swept_footprint_journal": {
+    "fork_at": 9,
+    "end_revision": 13,
+    "revision_id": "005f1d6668050a6784b5177a07dbc44fa062e2a01f77161562c9c3d80fc5dce8",
+    "image_sha256": "53ed70c1185fb2bf68f2d410cf5871629a41536ab965509c4066755ef6c2a2ad",
+    "balance_error": {
+      "base_mg": 2.866650131855275e-07,
+      "donor_mg": 8.843400733926643e-09,
+      "total_mg": 2.955084156819332e-07
+    }
+  },
+  "integrated_pickup_journal": {
+    "fork_at": 9,
+    "end_revision": 13,
+    "revision_id": "8a6425c8778242cd08ee7ae232855cf5c539718f19ef3b8d15d5dd75420eca24",
+    "image_sha256": "e25720932cb54a23f2daed0933ac2fd1737093b05889f19cd3dfbaaf3c7c0a99",
+    "balance_error": {
+      "base_mg": 2.5474495601862657e-07,
+      "donor_mg": 2.3762828482709608e-08,
+      "total_mg": 2.7850778805404985e-07
+    }
+  },
+  "archived_different_pixels": {
+    "loaded-pull": 0,
+    "dry-tail": 0,
+    "wet-crossing": 0
+  }
+}

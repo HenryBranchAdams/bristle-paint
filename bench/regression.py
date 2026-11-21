@@ -193,12 +193,16 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
     if routing:
         doc["wet_rework"]["squeeze_routing"] = routing
+    if wet_exchange is not None:
+        doc["wet_exchange"] = wet_exchange
+    if footprint is not None:
+        doc["footprint"] = footprint
     if optical_depth_scale is not None:
         doc["optical_depth_scale"]=optical_depth_scale
     if workable:
@@ -569,6 +573,10 @@ def run(strict_reference=False,performance=False):
         receipt["layered_slide_journal"] = squeeze_journal(folder/"layer-slide","pressure-rim/pressure/enabled.json",routing="layered-slide")
         receipt["layered_flow_journal"] = squeeze_journal(folder/"layer-flow","pressure-rim/pressure/enabled.json",routing="layered-flow")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
+        receipt["swept_footprint_journal"] = squeeze_journal(folder/"swept-footprint", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral")
+        assert receipt["swept_footprint_journal"]["image_sha256"] != receipt["pressure_journal"]["image_sha256"]
+        receipt["integrated_pickup_journal"] = squeeze_journal(folder/"integrated-pickup", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral", wet_exchange="integrated_coated_contact")
+        assert receipt["integrated_pickup_journal"]["image_sha256"] != receipt["swept_footprint_journal"]["image_sha256"]
         receipt["optical_depth_journal"] = squeeze_journal(folder/"optical-depth","pressure-rim/pressure/enabled.json",routing="pressure",optical_depth_scale=2)
         assert receipt["optical_depth_journal"]["image_sha256"]!=receipt["pressure_journal"]["image_sha256"]
         assert receipt["optical_depth_journal"]["balance_error"]==receipt["pressure_journal"]["balance_error"]

@@ -110,6 +110,7 @@ struct Paint {
     }
 };
 #include "feed.hpp"
+#include "pickup_rate.hpp"
 struct Cell {
     Color base;          // Paper plus pigment already bound to it.
     Paint exposed, pass; // Earlier mobile coat and paint laid during this contact.
@@ -322,8 +323,10 @@ struct Engine {
     int pixels_per_unit;
     float pitch, cell_area;
     bool integrate_footprint = false;
+    bool sweep_footprint = false;
     bool split_wet_film = false;
     bool coated_contact = false;
+    bool integrate_pickup = false;
     float full_rework_depth = 0;
     bool pickup_undercoat = false;
     float squeeze_depth = -1;
@@ -1292,7 +1295,7 @@ struct Engine {
     }
     void touch(Hair &a, float x, float y, float travel, float fed_travel, float contact, float distance,
                float width, float t, float skim, float peel, float pressure, float ux, float uy,
-               float ferrule_x, float ferrule_y) {
+               float ferrule_x, float ferrule_y, float segment_dx = 0, float segment_dy = 0) {
         if (travel <= .0001f)
             return;
         float cap = a.tip_capacity;
@@ -1369,22 +1372,26 @@ struct Engine {
         float extent = peel > 0 ? std::max({tip_along, sheet_x, sheet_y}) : tip_along;
         if (flank_flux > 0)
             extent = std::max({extent, flank_length, flank_width});
-        int x0 = std::max(0, int(std::floor((x - extent) * pixels_per_unit - .5f)));
-        int x1 = std::min(w - 1, int(std::floor((x + extent) * pixels_per_unit + .5f)));
-        int y0 = std::max(0, int(std::floor((y - extent) * pixels_per_unit - .5f)));
-        int y1 = std::min(h - 1, int(std::floor((y + extent) * pixels_per_unit + .5f)));
+        float half_dx = sweep_footprint ? .5f * segment_dx : 0.f;
+        float half_dy = sweep_footprint ? .5f * segment_dy : 0.f;
+        x -= half_dx;
+        y -= half_dy;
+        int x0 = std::max(0, int(std::floor((x - (extent + std::abs(half_dx))) * pixels_per_unit - .5f)));
+        int x1 = std::min(w - 1, int(std::floor((x + (extent + std::abs(half_dx))) * pixels_per_unit + .5f)));
+        int y0 = std::max(0, int(std::floor((y - (extent + std::abs(half_dy))) * pixels_per_unit - .5f)));
+        int y1 = std::min(h - 1, int(std::floor((y + (extent + std::abs(half_dy))) * pixels_per_unit + .5f)));
         float norm = 1.f / (pi * tip_along * tip_across * .5f + .15f);
         // The leading face can collect wet paint across the bristle's entire
         // diameter even when only one side of its coating prints behind it.
         float pickup_norm = 1.f / (pi * radius * radius * .5f + .15f);
         EllipticFootprint tip_area, pickup_area, sheet_area, flank_area;
         if (integrate_footprint || !contact_ground.limits.empty()) {
-            tip_area = EllipticFootprint::oriented(tip_along, tip_across, ux, uy);
-            pickup_area = EllipticFootprint::oriented(radius, radius, 1, 0);
+            tip_area = EllipticFootprint::oriented(tip_along, tip_across, ux, uy, half_dx, half_dy);
+            pickup_area = EllipticFootprint::oriented(radius, radius, 1, 0, half_dx, half_dy);
             if (sheet_flux > 0)
-                sheet_area = EllipticFootprint::oriented(sheet_x, sheet_y, ux, uy);
+                sheet_area = EllipticFootprint::oriented(sheet_x, sheet_y, ux, uy, half_dx, half_dy);
             if (flank_flux > 0)
-                flank_area = EllipticFootprint::oriented(flank_length, flank_width, ux, uy);
+                flank_area = EllipticFootprint::oriented(flank_length, flank_width, ux, uy, half_dx, half_dy);
         }
         for (int iy = y0; iy <= y1; ++iy)
             for (int ix = x0; ix <= x1; ++ix) {
@@ -1548,14 +1555,23 @@ struct Engine {
                 // On a thin coat, isolated hair grip again controls pickup.
                 float bath = ease(depth / .45f) * bare_core;
                 float pickup_grip = blend(a.grip, flooded_grip, bath);
-                float entrained = draw * pickup_shape * pickup_grip * (1.f - .985f * peel) *
-                                  (.25f + .75f * std::min(1.f, depth)) * cell_area;
-                if (split_wet_film && available > 0 && wet_core > 0 && pickup_shape > 0) {
-                    // The sliding wet diameter intercepts a fraction of the mobile bed.
-                    // Equal partition is the symmetric liquid-bridge approximation.
-                    float swept = 2.f * radius * travel * contact * pickup_shape;
-                    float exchange = .5f * available * wet_core * (1.f - peel) * -std::expm1(-swept);
-                    entrained = std::max(entrained, exchange);
+                float entrained = 0;
+                if (integrate_pickup) {
+                    if (room > 0 && available > 0 && pickup_shape > 0) {
+                        double grip = draw * pickup_shape * pickup_grip * (1. - .985*peel);
+                        double film = radius * travel * contact * pickup_shape * wet_core * (1.-peel);
+                        entrained = float(cell_area * integrated_pickup(depth,grip,film));
+                    }
+                } else {
+                    entrained = draw * pickup_shape * pickup_grip * (1.f - .985f * peel) *
+                                      (.25f + .75f * std::min(1.f, depth)) * cell_area;
+                    if (split_wet_film && available > 0 && wet_core > 0 && pickup_shape > 0) {
+                        // The sliding wet diameter intercepts a fraction of the mobile bed.
+                        // Equal partition is the symmetric liquid-bridge approximation.
+                        float swept = 2.f * radius * travel * contact * pickup_shape;
+                        float exchange = .5f * available * wet_core * (1.f - peel) * -std::expm1(-swept);
+                        entrained = std::max(entrained, exchange);
+                    }
                 }
                 float take = std::min({room, available, entrained});
                 if (take > 0) {
@@ -2052,7 +2068,8 @@ struct Engine {
             for (int i=1;i<=s.hops;++i) {
                 float f=float(i)/s.hops;
                 touch(a,blend(s.old_x,a.x,f),blend(s.old_y,a.y,f),s.travel/s.hops,s.fed/s.hops,
-                      s.force,distance,b.width,t,skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn);
+                      s.force,distance,b.width,t,skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn,
+                      (a.x-s.old_x)/s.hops,(a.y-s.old_y)/s.hops);
             }
         };
         for (Hair &a : b.hairs) {
@@ -2350,8 +2367,9 @@ int bp_enable_leveling(Engine *e, double rate, double threshold) {
 void bp_split_wet_film(Engine *e, int enabled) {
     e->split_wet_film = enabled != 0;
 }
-void bp_coated_contact(Engine *e, int enabled) {
-    e->coated_contact = enabled != 0;
+void bp_coated_contact(Engine *e, int mode) {
+    e->coated_contact = mode != 0;
+    e->integrate_pickup = mode == 2;
 }
 // Optical prefixes can be folded into the backing once the brush has painted.
 int bp_set_optical_depth(Engine *e,float value) {
@@ -2387,8 +2405,9 @@ void bp_squeeze_stats(const Engine *e,double *out) {
 void bp_set_brush_feed(Engine *e, int tool, double length_widths, double seconds) {
     e->brushes[tool].feed = {length_widths, seconds};
 }
-void bp_integrate_footprint(Engine *e, int enabled) {
-    e->integrate_footprint = enabled != 0;
+void bp_integrate_footprint(Engine *e, int mode) {
+    e->integrate_footprint = mode != 0;
+    e->sweep_footprint = mode == 2;
 }
 void bp_ridge_options(Engine *e, double depth_to_length, int use_face_mobility, double timestep_fraction) {
     e->ridge.depth_to_length = depth_to_length;

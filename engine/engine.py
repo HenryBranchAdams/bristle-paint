@@ -26,7 +26,7 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
                                                 SOURCE.parent / "layers.hpp", SOURCE.parent / "aging.hpp", SOURCE.parent / "feed.hpp",
                                                 SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp",
-                                                SOURCE.parent / "sliding_contact.hpp"))
+                                                SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp"))
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
 _BINDING = None
@@ -335,13 +335,13 @@ def config_of(document):
                 depth=number(depth,"squeeze_depth",0,1e6)
             config["wet_rework"]["squeeze_depth"]=depth
     if "wet_exchange" in document:
-        if document["wet_exchange"] not in ("film_split", "coated_contact"):
-            raise ValueError("wet_exchange must be film_split or coated_contact")
+        if document["wet_exchange"] not in ("film_split", "coated_contact", "integrated_coated_contact"):
+            raise ValueError("wet_exchange must be film_split, coated_contact or integrated_coated_contact")
         config["wet_exchange"] = document["wet_exchange"]
     footprint = document.get("footprint", "center")
-    if footprint not in ("center", "cell_integral"):
-        raise ValueError("footprint must be center or cell_integral")
-    if footprint == "cell_integral":
+    if footprint not in ("center", "cell_integral", "swept_cell_integral"):
+        raise ValueError("footprint must be center, cell_integral or swept_cell_integral")
+    if footprint != "center":
         config["footprint"] = footprint
     if "leveling" in document:
         parameters = document["leveling"]
@@ -394,7 +394,7 @@ class Engine:
             if not self.lib.bp_set_optical_depth(self.handle, c["optical_depth_scale"]):
                 raise ValueError("could not set optical depth before painting")
         if "footprint" in c:
-            self.lib.bp_integrate_footprint(self.handle, 1)
+            self.lib.bp_integrate_footprint(self.handle, 2 if c["footprint"] == "swept_cell_integral" else 1)
         if c["format"] == LEGACY_FORMAT:
             self.lib.bp_legacy_aging(self.handle)
         if "wet_rework" in c:
@@ -409,8 +409,8 @@ class Engine:
                 self.lib.bp_pressure_rim(self.handle,1)
         if "wet_exchange" in c:
             self.lib.bp_split_wet_film(self.handle, 1)
-            if c["wet_exchange"] == "coated_contact":
-                self.lib.bp_coated_contact(self.handle, 1)
+            if c["wet_exchange"] != "film_split":
+                self.lib.bp_coated_contact(self.handle, 2 if c["wet_exchange"] == "integrated_coated_contact" else 1)
         if "ground_map" in c["canvas"]:
             g = c["canvas"]["ground_map"]
             try:
