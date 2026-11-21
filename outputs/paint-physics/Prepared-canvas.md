@@ -1,5 +1,7 @@
 # What the flat encounters on prepared canvas
 
+With the frame-tracked flick, the loaded tail patch on prepared ground was 0.7% bare and transmitted 99.6% of backing contrast. Its loaded body patch transmitted 15.8% with 49.2 µm of simulated relief. Fresh blue traveled to both receiver prints. Set blue stayed on the coupon. [Matched smooth and prepared flicks, brush inventories and height fields](Filmed-paths.md#the-same-registered-gesture-on-two-grounds)
+
 The prepared-ground study uses a rigid, warm, prepared-cotton proxy. Here the loaded red body looks more continuous than on the raw cotton relief, while the lighter stroke still exposes fine tracks. The repeated parallel bands and the rounded patch of color at lift occur on the smooth control too. Changing the ground alone cannot explain either feature. [Replay this surface study](../../studies/prepared-oil-flat.json)
 
 ![Matched flat strokes on smooth, raw cotton and prepared surfaces, with native marks and enlarged body details](evidence/prepared-ground/Surface-comparison.png)

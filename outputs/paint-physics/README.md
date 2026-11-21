@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+[Three filmed flicks and their paint budgets](Filmed-paths.md) follows the visible tuft through withdrawal and compares loaded, lightly loaded and overpainted marks on smooth and prepared ground.
+
 [Reworking a pressed return](Pressed-return.md) follows original trail paint onto two clean prints. A replayable split load exposes a visible difference between the two contact rules at a registered location in the first print.
 
 [Return through fresh paint](Return-contact.md) compares an uninterrupted turn, a full lift inside one action and the same lift between two actions. The full lifts now agree on smooth and prepared ground. A passive footprint probe follows the wet sites that remain shielded on the pressed return.
