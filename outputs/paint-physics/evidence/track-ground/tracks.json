@@ -1,0 +1,2468 @@
+{
+  "kernel": "423f6ecdedf95530",
+  "archive_sha256": "24e582caf45d391982776c7ba761139fb8cd532a5166964fec0a11ffc1f16928",
+  "relief_sha256": "cd2fce93c9ac1d6248cff6b1d8d9f70a3993af7245b8ea9df18d1c55dc7a9ba6",
+  "parameters": {
+    "width_px": 48.656490866331865,
+    "pigment": [
+      14,
+      72,
+      246
+    ],
+    "paper": [
+      255,
+      255,
+      255
+    ]
+  },
+  "rows": [
+    {
+      "mark": 5,
+      "scale": 4,
+      "scan": {
+        "0.4": {
+          "area": 0.1327683615819209,
+          "groups_per_transect": 1.0833333333333333,
+          "width_px": 7.230769230769231,
+          "length_px": 8.744186046511627
+        },
+        "0.65": {
+          "area": 0.08403954802259887,
+          "groups_per_transect": 0.7916666666666666,
+          "width_px": 6.2631578947368425,
+          "length_px": 7.67741935483871
+        },
+        "0.85": {
+          "area": 0.04025423728813559,
+          "groups_per_transect": 0.7916666666666666,
+          "width_px": 3.0,
+          "length_px": 4.956521739130435
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1057,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.0018899314783688628,
+                "flank": 0.0,
+                "peeling_sheet": 0.07147349293741828,
+                "between_hairs": 0.0024735798774205633,
+                "foot": 4.326604388414125e-05
+              }
+            },
+            "intermediate": {
+              "cells": 707,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.46330643936104404,
+                "flank": 0.0,
+                "peeling_sheet": 0.7021820732340502,
+                "between_hairs": 0.18935227484011902,
+                "foot": 0.07161770128685799
+              }
+            },
+            "strong": {
+              "cells": 930,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 3.712966774308329,
+                "flank": 2.0062060443040708e-05,
+                "peeling_sheet": 2.8514218567731056,
+                "between_hairs": 1.1544572978140097,
+                "foot": 1.6681109227398672
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4692796610169492,
+              "groups_per_transect": 1.25,
+              "width_px": 22.15,
+              "length_px": 22.15
+            },
+            "0.65": {
+              "area": 0.3573446327683616,
+              "groups_per_transect": 1.1666666666666667,
+              "width_px": 18.071428571428573,
+              "length_px": 17.75438596491228
+            },
+            "0.85": {
+              "area": 0.23269774011299435,
+              "groups_per_transect": 0.875,
+              "width_px": 15.69047619047619,
+              "length_px": 12.673076923076923
+            }
+          },
+          "bare": 0.06850282485875706,
+          "mean_depth": 0.06728007644414902,
+          "supplied": 2348.38703,
+          "balance_error": 4.7e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.4699171523668078,
+            "flank": 0.0,
+            "peeling_sheet": 1.1377109669206615,
+            "between_hairs": 0.5046637785162628,
+            "foot": 0.5141045860200607
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1100,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.004037095142495339,
+                "flank": 0.0,
+                "peeling_sheet": 0.06856770944502116,
+                "between_hairs": 0.0010650322177888118,
+                "foot": 3.7036969757431315e-05
+              }
+            },
+            "intermediate": {
+              "cells": 656,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4598803556524913,
+                "flank": 0.0,
+                "peeling_sheet": 0.5974614285868264,
+                "between_hairs": 0.12551773251392015,
+                "foot": 0.04276116157599773
+              }
+            },
+            "strong": {
+              "cells": 938,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 4.158035722328401,
+                "flank": 0.0,
+                "peeling_sheet": 2.8172442363259673,
+                "between_hairs": 1.136237384315029,
+                "foot": 1.5597779183400131
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.461864406779661,
+              "groups_per_transect": 1.375,
+              "width_px": 19.818181818181817,
+              "length_px": 22.16949152542373
+            },
+            "0.65": {
+              "area": 0.3527542372881356,
+              "groups_per_transect": 1.1875,
+              "width_px": 17.526315789473685,
+              "length_px": 18.5
+            },
+            "0.85": {
+              "area": 0.2263418079096045,
+              "groups_per_transect": 1.6875,
+              "width_px": 7.91358024691358,
+              "length_px": 10.683333333333334
+            }
+          },
+          "bare": 0.0681497175141243,
+          "mean_depth": 0.06785623729228973,
+          "supplied": 2348.38703,
+          "balance_error": 8.5e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.5248358557738657,
+            "flank": 0.0,
+            "peeling_sheet": 0.9388067885549185,
+            "between_hairs": 0.41357495156832236,
+            "foot": 0.6875716798187994
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 945,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.007359913829409494,
+                "flank": 0.0,
+                "peeling_sheet": 0.037522915769439356,
+                "between_hairs": 0.0009715950590349423,
+                "foot": 0.011423083811784994
+              }
+            },
+            "intermediate": {
+              "cells": 890,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.48050933544744623,
+                "flank": 0.0,
+                "peeling_sheet": 0.5680741918363889,
+                "between_hairs": 0.14073955625372753,
+                "foot": 0.25786936966187024
+              }
+            },
+            "strong": {
+              "cells": 859,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 3.7957167373939686,
+                "flank": 0.0,
+                "peeling_sheet": 2.4503418352363138,
+                "between_hairs": 0.9862337884039518,
+                "foot": 1.6381288808311543
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4533898305084746,
+              "groups_per_transect": 2.5625,
+              "width_px": 10.439024390243903,
+              "length_px": 9.441176470588236
+            },
+            "0.65": {
+              "area": 0.3149717514124294,
+              "groups_per_transect": 2.1666666666666665,
+              "width_px": 8.576923076923077,
+              "length_px": 7.559322033898305
+            },
+            "0.85": {
+              "area": 0.1839689265536723,
+              "groups_per_transect": 1.875,
+              "width_px": 5.788888888888889,
+              "length_px": 5.427083333333333
+            }
+          },
+          "bare": 0.020833333333333332,
+          "mean_depth": 0.06361432373523712,
+          "supplied": 2348.38703,
+          "balance_error": -2e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.8751259882431233,
+            "flank": 0.0,
+            "peeling_sheet": 1.0004441270490676,
+            "between_hairs": 0.5270739723862571,
+            "foot": 1.3190382450618292
+          },
+          "low_quartile_bare": 0.046610169491525424,
+          "high_quartile_bare": 0.0
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1040,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.00669738838387425,
+                "flank": 0.0,
+                "peeling_sheet": 0.04990067684895331,
+                "between_hairs": 0.0010762259234217168,
+                "foot": 0.011701130185436448
+              }
+            },
+            "intermediate": {
+              "cells": 788,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4426653336805184,
+                "flank": 2.0200144717819057e-05,
+                "peeling_sheet": 0.5340416615293265,
+                "between_hairs": 0.11591178217122318,
+                "foot": 0.27810550387984023
+              }
+            },
+            "strong": {
+              "cells": 866,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 3.4882388528956887,
+                "flank": 0.0,
+                "peeling_sheet": 2.354303171359432,
+                "between_hairs": 1.0013390022696012,
+                "foot": 1.6110219667809391
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4509180790960452,
+              "groups_per_transect": 2.1875,
+              "width_px": 12.161904761904761,
+              "length_px": 10.05511811023622
+            },
+            "0.65": {
+              "area": 0.3202683615819209,
+              "groups_per_transect": 2.1041666666666665,
+              "width_px": 8.98019801980198,
+              "length_px": 7.686440677966102
+            },
+            "0.85": {
+              "area": 0.17337570621468926,
+              "groups_per_transect": 1.75,
+              "width_px": 5.845238095238095,
+              "length_px": 4.959595959595959
+            }
+          },
+          "bare": 0.01942090395480226,
+          "mean_depth": 0.06107300519943237,
+          "supplied": 2348.38703,
+          "balance_error": -4.1e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.6377388436750693,
+            "flank": 2.0200144717819057e-05,
+            "peeling_sheet": 0.8928710157048394,
+            "between_hairs": 0.403448318869703,
+            "foot": 1.0009706389875892
+          },
+          "low_quartile_bare": 0.0014124293785310734,
+          "high_quartile_bare": 0.022598870056497175
+        }
+      }
+    },
+    {
+      "mark": 5,
+      "scale": 2,
+      "scan": {
+        "0.4": {
+          "area": 0.1327683615819209,
+          "groups_per_transect": 1.0833333333333333,
+          "width_px": 7.230769230769231,
+          "length_px": 8.744186046511627
+        },
+        "0.65": {
+          "area": 0.08403954802259887,
+          "groups_per_transect": 0.7916666666666666,
+          "width_px": 6.2631578947368425,
+          "length_px": 7.67741935483871
+        },
+        "0.85": {
+          "area": 0.04025423728813559,
+          "groups_per_transect": 0.7916666666666666,
+          "width_px": 3.0,
+          "length_px": 4.956521739130435
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 452,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.007059148842951696,
+                "flank": 0.0,
+                "peeling_sheet": 0.11925887904489932,
+                "between_hairs": 0.0036297700299844,
+                "foot": 3.343879819447925e-05
+              }
+            },
+            "intermediate": {
+              "cells": 301,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.8727120881413384,
+                "flank": 0.0,
+                "peeling_sheet": 1.1736419448066278,
+                "between_hairs": 0.33083952788966603,
+                "foot": 0.12312100871317083
+              }
+            },
+            "strong": {
+              "cells": 384,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 6.006962178108015,
+                "flank": 0.0,
+                "peeling_sheet": 4.691741526245342,
+                "between_hairs": 1.892079047223603,
+                "foot": 2.8055325429658593
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4713983050847458,
+              "groups_per_transect": 1.1875,
+              "width_px": 23.42105263157895,
+              "length_px": 22.627118644067796
+            },
+            "0.65": {
+              "area": 0.3499293785310734,
+              "groups_per_transect": 0.9791666666666666,
+              "width_px": 21.085106382978722,
+              "length_px": 17.385964912280702
+            },
+            "0.85": {
+              "area": 0.22951977401129944,
+              "groups_per_transect": 0.6458333333333334,
+              "width_px": 20.967741935483872,
+              "length_px": 13.541666666666666
+            }
+          },
+          "bare": 0.03919491525423729,
+          "mean_depth": 0.06687719374895096,
+          "supplied": 2348.38703,
+          "balance_error": -7.4e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.4473799516956931,
+            "flank": 0.0,
+            "peeling_sheet": 1.137801619076118,
+            "between_hairs": 0.5070905516628036,
+            "foot": 0.5144849588524139
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 470,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.01058125346902905,
+                "flank": 0.0,
+                "peeling_sheet": 0.11375964108680829,
+                "between_hairs": 0.0015986870847988777,
+                "foot": 0.00012998414919343756
+              }
+            },
+            "intermediate": {
+              "cells": 286,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.9531637944178788,
+                "flank": 0.0,
+                "peeling_sheet": 1.0206963955745731,
+                "between_hairs": 0.23679749614689277,
+                "foot": 0.0696291671010084
+              }
+            },
+            "strong": {
+              "cells": 381,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 6.653543601226933,
+                "flank": 0.0,
+                "peeling_sheet": 4.606841415504849,
+                "between_hairs": 1.8496109026715923,
+                "foot": 2.6171293747171362
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4597457627118644,
+              "groups_per_transect": 1.25,
+              "width_px": 21.7,
+              "length_px": 22.448275862068964
+            },
+            "0.65": {
+              "area": 0.3471045197740113,
+              "groups_per_transect": 0.9583333333333334,
+              "width_px": 21.369565217391305,
+              "length_px": 18.203703703703702
+            },
+            "0.85": {
+              "area": 0.2309322033898305,
+              "groups_per_transect": 0.9375,
+              "width_px": 14.533333333333333,
+              "length_px": 12.823529411764707
+            }
+          },
+          "bare": 0.03919491525423729,
+          "mean_depth": 0.06735530495643616,
+          "supplied": 2348.38703,
+          "balance_error": -8e-06,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.494899006994447,
+            "flank": 0.0,
+            "peeling_sheet": 0.9364295791246918,
+            "between_hairs": 0.41712390908345937,
+            "foot": 0.6416247706563397
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 398,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.024035033869475295,
+                "flank": 0.0,
+                "peeling_sheet": 0.054152183543242104,
+                "between_hairs": 0.0010013718443998565,
+                "foot": 0.026027955518333812
+              }
+            },
+            "intermediate": {
+              "cells": 389,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.9172024853413738,
+                "flank": 0.0,
+                "peeling_sheet": 1.0353074953507915,
+                "between_hairs": 0.29023404994076624,
+                "foot": 0.5611405473902431
+              }
+            },
+            "strong": {
+              "cells": 350,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 6.008734866758621,
+                "flank": 0.0,
+                "peeling_sheet": 3.93813976426828,
+                "between_hairs": 1.6047204341228256,
+                "foot": 2.66533464663054
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4661016949152542,
+              "groups_per_transect": 1.7916666666666667,
+              "width_px": 15.348837209302326,
+              "length_px": 12.571428571428571
+            },
+            "0.65": {
+              "area": 0.3142655367231638,
+              "groups_per_transect": 1.4583333333333333,
+              "width_px": 12.714285714285714,
+              "length_px": 9.081632653061224
+            },
+            "0.85": {
+              "area": 0.1740819209039548,
+              "groups_per_transect": 1.5,
+              "width_px": 6.847222222222222,
+              "length_px": 6.1625
+            }
+          },
+          "bare": 0.0014124293785310734,
+          "mean_depth": 0.06349869817495346,
+          "supplied": 2348.38703,
+          "balance_error": -2.9e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.8555684993186963,
+            "flank": 0.0,
+            "peeling_sheet": 0.9975821790641881,
+            "between_hairs": 0.5381873545012018,
+            "foot": 1.3254817123850045
+          },
+          "low_quartile_bare": 0.005625879043600563,
+          "high_quartile_bare": 0.0
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 429,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.024257940797792088,
+                "flank": 0.0,
+                "peeling_sheet": 0.06767831908908632,
+                "between_hairs": 0.002277895653665767,
+                "foot": 0.02709808877127229
+              }
+            },
+            "intermediate": {
+              "cells": 351,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.8972588924813703,
+                "flank": 0.0,
+                "peeling_sheet": 0.9281250688468232,
+                "between_hairs": 0.2242242185638285,
+                "foot": 0.5173824583296761
+              }
+            },
+            "strong": {
+              "cells": 357,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 5.533831768020062,
+                "flank": 0.0,
+                "peeling_sheet": 3.816709111760054,
+                "between_hairs": 1.623673460537145,
+                "foot": 2.624956886593775
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4636299435028249,
+              "groups_per_transect": 1.5833333333333333,
+              "width_px": 17.276315789473685,
+              "length_px": 14.118279569892474
+            },
+            "0.65": {
+              "area": 0.3177966101694915,
+              "groups_per_transect": 1.5416666666666667,
+              "width_px": 12.162162162162161,
+              "length_px": 10.843373493975903
+            },
+            "0.85": {
+              "area": 0.16772598870056496,
+              "groups_per_transect": 1.3125,
+              "width_px": 7.5396825396825395,
+              "length_px": 6.012658227848101
+            }
+          },
+          "bare": 0.002824858757062147,
+          "mean_depth": 0.06069062650203705,
+          "supplied": 2348.38703,
+          "balance_error": -2.4e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.6180203234376445,
+            "flank": 0.0,
+            "peeling_sheet": 0.8885298495413574,
+            "between_hairs": 0.4105723968991758,
+            "foot": 1.0007313336438717
+          },
+          "low_quartile_bare": 0.0,
+          "high_quartile_bare": 0.00847457627118644
+        }
+      }
+    },
+    {
+      "mark": 5,
+      "scale": 1,
+      "scan": {
+        "0.4": {
+          "area": 0.1327683615819209,
+          "groups_per_transect": 1.0833333333333333,
+          "width_px": 7.230769230769231,
+          "length_px": 8.744186046511627
+        },
+        "0.65": {
+          "area": 0.08403954802259887,
+          "groups_per_transect": 0.7916666666666666,
+          "width_px": 6.2631578947368425,
+          "length_px": 7.67741935483871
+        },
+        "0.85": {
+          "area": 0.04025423728813559,
+          "groups_per_transect": 0.7916666666666666,
+          "width_px": 3.0,
+          "length_px": 4.956521739130435
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 125,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.013353664922666653,
+                "flank": 0.0,
+                "peeling_sheet": 0.14013617961832497,
+                "between_hairs": 0.004213967669595824,
+                "foot": 0.00010054751398524964
+              }
+            },
+            "intermediate": {
+              "cells": 81,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.9990985326381762,
+                "flank": 0.0,
+                "peeling_sheet": 1.221872409380321,
+                "between_hairs": 0.3710264738970877,
+                "foot": 0.15668481330053124
+              }
+            },
+            "strong": {
+              "cells": 105,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 6.258999086086383,
+                "flank": 0.0,
+                "peeling_sheet": 5.170736573419895,
+                "between_hairs": 2.0618618281124794,
+                "foot": 3.0300572086802786
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4668079096045198,
+              "groups_per_transect": 1.0,
+              "width_px": 27.541666666666668,
+              "length_px": 22.79310344827586
+            },
+            "0.65": {
+              "area": 0.3382768361581921,
+              "groups_per_transect": 0.75,
+              "width_px": 26.61111111111111,
+              "length_px": 17.74074074074074
+            },
+            "0.85": {
+              "area": 0.22033898305084745,
+              "groups_per_transect": 0.4791666666666667,
+              "width_px": 27.130434782608695,
+              "length_px": 14.181818181818182
+            }
+          },
+          "bare": 0.006355932203389831,
+          "mean_depth": 0.06556545197963715,
+          "supplied": 2348.38703,
+          "balance_error": -2.2e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.3616438366353083,
+            "flank": 0.0,
+            "peeling_sheet": 1.1377236252474097,
+            "between_hairs": 0.5141536443288101,
+            "foot": 0.5156041601411614
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 132,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.021004269564820988,
+                "flank": 0.0,
+                "peeling_sheet": 0.13911919961680602,
+                "between_hairs": 0.002961295108232509,
+                "foot": 0.00010378097811969411
+              }
+            },
+            "intermediate": {
+              "cells": 73,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.9950295840146978,
+                "flank": 0.0,
+                "peeling_sheet": 1.0327756033656226,
+                "between_hairs": 0.26851443992930335,
+                "foot": 0.07847564526598354
+              }
+            },
+            "strong": {
+              "cells": 106,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 7.1091808790033335,
+                "flank": 0.0,
+                "peeling_sheet": 5.105028174240886,
+                "between_hairs": 2.0246654234926806,
+                "foot": 2.840649970936179
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4551553672316384,
+              "groups_per_transect": 0.9791666666666666,
+              "width_px": 27.425531914893618,
+              "length_px": 22.224137931034484
+            },
+            "0.65": {
+              "area": 0.3411016949152542,
+              "groups_per_transect": 0.7916666666666666,
+              "width_px": 25.42105263157895,
+              "length_px": 17.88888888888889
+            },
+            "0.85": {
+              "area": 0.21680790960451976,
+              "groups_per_transect": 0.4791666666666667,
+              "width_px": 26.695652173913043,
+              "length_px": 13.347826086956522
+            }
+          },
+          "bare": 0.006355932203389831,
+          "mean_depth": 0.06629366427659988,
+          "supplied": 2348.38703,
+          "balance_error": 5.5e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.4223256861569638,
+            "flank": 0.0,
+            "peeling_sheet": 0.9322301148025389,
+            "between_hairs": 0.42428014549639337,
+            "foot": 0.6113321842831713
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 113,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.028707932975478023,
+                "flank": 0.0,
+                "peeling_sheet": 0.06692900754904743,
+                "between_hairs": 0.001001995830387353,
+                "foot": 0.03416975500132646
+              }
+            },
+            "intermediate": {
+              "cells": 102,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 1.0179811608348668,
+                "flank": 0.0,
+                "peeling_sheet": 1.0914919559334268,
+                "between_hairs": 0.31455732990799773,
+                "foot": 0.662596244461261
+              }
+            },
+            "strong": {
+              "cells": 96,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 6.302840456116667,
+                "flank": 0.0,
+                "peeling_sheet": 4.294885372273565,
+                "between_hairs": 1.726474316467773,
+                "foot": 2.7445608236179844
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4689265536723164,
+              "groups_per_transect": 1.2291666666666667,
+              "width_px": 22.508474576271187,
+              "length_px": 13.978947368421053
+            },
+            "0.65": {
+              "area": 0.3128531073446328,
+              "groups_per_transect": 1.1666666666666667,
+              "width_px": 15.821428571428571,
+              "length_px": 10.547619047619047
+            },
+            "0.85": {
+              "area": 0.1553672316384181,
+              "groups_per_transect": 0.9791666666666666,
+              "width_px": 9.361702127659575,
+              "length_px": 6.567164179104478
+            }
+          },
+          "bare": 0.0,
+          "mean_depth": 0.0627492293715477,
+          "supplied": 2348.38703,
+          "balance_error": 0.000178,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.7909568003631033,
+            "flank": 0.0,
+            "peeling_sheet": 0.9910751159075851,
+            "between_hairs": 0.5435463746709029,
+            "foot": 1.3308620940856724
+          },
+          "low_quartile_bare": 0.0,
+          "high_quartile_bare": 0.0
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 116,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.0447040714922462,
+                "flank": 0.0,
+                "peeling_sheet": 0.06922728112921445,
+                "between_hairs": 0.0033812677964918303,
+                "foot": 0.037008429157145833
+              }
+            },
+            "intermediate": {
+              "cells": 97,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 1.0862881600390184,
+                "flank": 0.0,
+                "peeling_sheet": 1.0539129972687478,
+                "between_hairs": 0.28747393321944986,
+                "foot": 0.6265616312069711
+              }
+            },
+            "strong": {
+              "cells": 98,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 5.7946764852430475,
+                "flank": 0.0,
+                "peeling_sheet": 4.147628535732095,
+                "between_hairs": 1.7318890719320892,
+                "foot": 2.73917799766345
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4551553672316384,
+              "groups_per_transect": 1.0208333333333333,
+              "width_px": 26.306122448979593,
+              "length_px": 18.154929577464788
+            },
+            "0.65": {
+              "area": 0.3287429378531073,
+              "groups_per_transect": 1.0625,
+              "width_px": 18.254901960784313,
+              "length_px": 14.546875
+            },
+            "0.85": {
+              "area": 0.15360169491525424,
+              "groups_per_transect": 1.0,
+              "width_px": 9.0625,
+              "length_px": 8.055555555555555
+            }
+          },
+          "bare": 0.0,
+          "mean_depth": 0.05987749621272087,
+          "supplied": 2348.38703,
+          "balance_error": -5.9e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 1.5634368589436773,
+            "flank": 0.0,
+            "peeling_sheet": 0.8831906564557056,
+            "between_hairs": 0.4148415959240611,
+            "foot": 1.002361165558965
+          },
+          "low_quartile_bare": 0.0,
+          "high_quartile_bare": 0.0
+        }
+      }
+    },
+    {
+      "mark": 10,
+      "scale": 4,
+      "scan": {
+        "0.4": {
+          "area": 0.15530958145970253,
+          "groups_per_transect": 1.0204081632653061,
+          "width_px": 8.98,
+          "length_px": 14.483870967741936
+        },
+        "0.65": {
+          "area": 0.12417848495330336,
+          "groups_per_transect": 0.9591836734693877,
+          "width_px": 7.638297872340425,
+          "length_px": 11.966666666666667
+        },
+        "0.85": {
+          "area": 0.09996540989277067,
+          "groups_per_transect": 0.8571428571428571,
+          "width_px": 6.880952380952381,
+          "length_px": 10.321428571428571
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1133,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.0020837262048627667,
+                "flank": 0.0,
+                "peeling_sheet": 0.07596157839947758,
+                "between_hairs": 0.0034875766698548864,
+                "foot": 5.674155597175379e-05
+              }
+            },
+            "intermediate": {
+              "cells": 884,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.3400619977850011,
+                "flank": 0.0,
+                "peeling_sheet": 1.0096139364407182,
+                "between_hairs": 0.39007058438002096,
+                "foot": 0.12415220103498267
+              }
+            },
+            "strong": {
+              "cells": 829,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 1.3044486510450453,
+                "flank": 0.0,
+                "peeling_sheet": 2.6976344569324335,
+                "between_hairs": 1.3611650613429012,
+                "foot": 1.7668196842645731
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.41196817710134903,
+              "groups_per_transect": 0.9591836734693877,
+              "width_px": 25.340425531914892,
+              "length_px": 21.267857142857142
+            },
+            "0.65": {
+              "area": 0.2867519889311657,
+              "groups_per_transect": 0.673469387755102,
+              "width_px": 25.12121212121212,
+              "length_px": 15.641509433962264
+            },
+            "0.85": {
+              "area": 0.12383258388101002,
+              "groups_per_transect": 0.9387755102040817,
+              "width_px": 7.782608695652174,
+              "length_px": 8.136363636363637
+            }
+          },
+          "bare": 0.0760982359045313,
+          "mean_depth": 0.05078257992863655,
+          "supplied": 2348.38703,
+          "balance_error": -0.000126,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 3.864534952452496,
+            "flank": 0.0,
+            "peeling_sheet": 7.717641839057299,
+            "between_hairs": 3.526009151098863,
+            "foot": 3.5150312444511185
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1232,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.007593114440073689,
+                "flank": 0.0,
+                "peeling_sheet": 0.0835934348963162,
+                "between_hairs": 0.004050409005568134,
+                "foot": 0.00020285768181590246
+              }
+            },
+            "intermediate": {
+              "cells": 838,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.28088041867451685,
+                "flank": 0.0,
+                "peeling_sheet": 0.9450020535221446,
+                "between_hairs": 0.37094545366501624,
+                "foot": 0.12987159409927423
+              }
+            },
+            "strong": {
+              "cells": 776,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 1.2557682014543352,
+                "flank": 0.0,
+                "peeling_sheet": 2.5338038568790746,
+                "between_hairs": 1.3418545970941815,
+                "foot": 1.597144365674386
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.37841577308889657,
+              "groups_per_transect": 0.9387755102040817,
+              "width_px": 23.782608695652176,
+              "length_px": 19.535714285714285
+            },
+            "0.65": {
+              "area": 0.26807333102732617,
+              "groups_per_transect": 0.7346938775510204,
+              "width_px": 21.52777777777778,
+              "length_px": 14.351851851851851
+            },
+            "0.85": {
+              "area": 0.11380145278450363,
+              "groups_per_transect": 1.5714285714285714,
+              "width_px": 4.2727272727272725,
+              "length_px": 6.450980392156863
+            }
+          },
+          "bare": 0.07644413697682463,
+          "mean_depth": 0.04781278967857361,
+          "supplied": 2348.38703,
+          "balance_error": 4e-06,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 3.457142491321819,
+            "flank": 0.0,
+            "peeling_sheet": 7.304328868132872,
+            "between_hairs": 3.538567497953231,
+            "foot": 3.239852461294774
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1111,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.006895333414921762,
+                "flank": 0.0,
+                "peeling_sheet": 0.0565919169588972,
+                "between_hairs": 0.002983655173461332,
+                "foot": 0.02347755380531767
+              }
+            },
+            "intermediate": {
+              "cells": 1053,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4392562993970038,
+                "flank": 0.0,
+                "peeling_sheet": 0.8904527387178361,
+                "between_hairs": 0.33375755742520036,
+                "foot": 0.4995287567234209
+              }
+            },
+            "strong": {
+              "cells": 682,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 1.3513560767155335,
+                "flank": 0.0,
+                "peeling_sheet": 2.0183307274772906,
+                "between_hairs": 0.9958518245725142,
+                "foot": 1.4490853015737888
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.3853337945347631,
+              "groups_per_transect": 2.3469387755102042,
+              "width_px": 9.68695652173913,
+              "length_px": 9.440677966101696
+            },
+            "0.65": {
+              "area": 0.22933241093047388,
+              "groups_per_transect": 1.816326530612245,
+              "width_px": 7.449438202247191,
+              "length_px": 6.196261682242991
+            },
+            "0.85": {
+              "area": 0.07782774126599792,
+              "groups_per_transect": 1.3061224489795917,
+              "width_px": 3.515625,
+              "length_px": 3.6885245901639343
+            }
+          },
+          "bare": 0.015219647180906262,
+          "mean_depth": 0.04476643353700638,
+          "supplied": 2348.38703,
+          "balance_error": -9.5e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 3.7418001946455974,
+            "flank": 0.0,
+            "peeling_sheet": 6.153549449161712,
+            "between_hairs": 2.7541361861819076,
+            "foot": 3.611328583754865
+          },
+          "low_quartile_bare": 0.027662517289073305,
+          "high_quartile_bare": 0.004149377593360996
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1093,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.012134045865666345,
+                "flank": 0.0,
+                "peeling_sheet": 0.05736032214668105,
+                "between_hairs": 0.0032550205595456285,
+                "foot": 0.015604811014516641
+              }
+            },
+            "intermediate": {
+              "cells": 1027,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4755959889736692,
+                "flank": 0.0,
+                "peeling_sheet": 0.8299542574516224,
+                "between_hairs": 0.30440415452624114,
+                "foot": 0.369398540033929
+              }
+            },
+            "strong": {
+              "cells": 726,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 1.5090501801264797,
+                "flank": 0.0,
+                "peeling_sheet": 2.18724592148212,
+                "between_hairs": 1.0896873804035583,
+                "foot": 1.498725292605233
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.38464199239017643,
+              "groups_per_transect": 1.9795918367346939,
+              "width_px": 11.463917525773196,
+              "length_px": 9.75438596491228
+            },
+            "0.65": {
+              "area": 0.2500864752680733,
+              "groups_per_transect": 1.6122448979591837,
+              "width_px": 9.151898734177216,
+              "length_px": 7.377551020408164
+            },
+            "0.85": {
+              "area": 0.08785887236250432,
+              "groups_per_transect": 1.2857142857142858,
+              "width_px": 4.031746031746032,
+              "length_px": 3.791044776119403
+            }
+          },
+          "bare": 0.01764095468695953,
+          "mean_depth": 0.046742092818021774,
+          "supplied": 2348.38703,
+          "balance_error": 4.5e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 4.178117168433246,
+            "flank": 0.0,
+            "peeling_sheet": 6.313411494038502,
+            "between_hairs": 2.941645170282623,
+            "foot": 3.4030208265050246
+          },
+          "low_quartile_bare": 0.034578146611341634,
+          "high_quartile_bare": 0.008298755186721992
+        }
+      }
+    },
+    {
+      "mark": 16,
+      "scale": 4,
+      "scan": {
+        "0.4": {
+          "area": 0.1472457627118644,
+          "groups_per_transect": 1.4375,
+          "width_px": 6.043478260869565,
+          "length_px": 6.725806451612903
+        },
+        "0.65": {
+          "area": 0.08862994350282485,
+          "groups_per_transect": 1.0833333333333333,
+          "width_px": 4.826923076923077,
+          "length_px": 5.340425531914893
+        },
+        "0.85": {
+          "area": 0.041666666666666664,
+          "groups_per_transect": 0.6041666666666666,
+          "width_px": 4.068965517241379,
+          "length_px": 4.068965517241379
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1074,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.0019417565231795997,
+                "flank": 0.0,
+                "peeling_sheet": 0.0697075127318667,
+                "between_hairs": 0.002584506137663001,
+                "foot": 4.0533856461736675e-05
+              }
+            },
+            "intermediate": {
+              "cells": 710,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.46573873807758726,
+                "flank": 0.0,
+                "peeling_sheet": 0.7124506659622656,
+                "between_hairs": 0.20731469891176782,
+                "foot": 0.0545998907955368
+              }
+            },
+            "strong": {
+              "cells": 880,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 2.9533062519867035,
+                "flank": 0.0,
+                "peeling_sheet": 2.6697976098508476,
+                "between_hairs": 1.1391211979187614,
+                "foot": 1.5903610535160895
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4548022598870056,
+              "groups_per_transect": 1.2291666666666667,
+              "width_px": 21.83050847457627,
+              "length_px": 23.0
+            },
+            "0.65": {
+              "area": 0.3407485875706215,
+              "groups_per_transect": 1.0,
+              "width_px": 20.104166666666668,
+              "length_px": 18.20754716981132
+            },
+            "0.85": {
+              "area": 0.19350282485875706,
+              "groups_per_transect": 1.0833333333333333,
+              "width_px": 10.538461538461538,
+              "length_px": 10.745098039215685
+            }
+          },
+          "bare": 0.07274011299435028,
+          "mean_depth": 0.0618048720061779,
+          "supplied": 2348.38703,
+          "balance_error": 2e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 2.6190562088360783,
+            "flank": 0.0,
+            "peeling_sheet": 2.729815033175615,
+            "between_hairs": 1.1886818283418428,
+            "foot": 1.454552219988974
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1139,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.003615762885909861,
+                "flank": 0.0,
+                "peeling_sheet": 0.0698236042412359,
+                "between_hairs": 0.0007080955703822056,
+                "foot": 0.0001820949430697237
+              }
+            },
+            "intermediate": {
+              "cells": 682,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.491178380235566,
+                "flank": 0.0,
+                "peeling_sheet": 0.6327335563704545,
+                "between_hairs": 0.17220795291337454,
+                "foot": 0.051806870052946784
+              }
+            },
+            "strong": {
+              "cells": 843,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 3.090906038833753,
+                "flank": 0.0,
+                "peeling_sheet": 2.5065687320795185,
+                "between_hairs": 1.0896235381584625,
+                "foot": 1.4538343935335472
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4325564971751412,
+              "groups_per_transect": 1.2916666666666667,
+              "width_px": 19.758064516129032,
+              "length_px": 20.416666666666668
+            },
+            "0.65": {
+              "area": 0.326271186440678,
+              "groups_per_transect": 1.0208333333333333,
+              "width_px": 18.857142857142858,
+              "length_px": 17.11111111111111
+            },
+            "0.85": {
+              "area": 0.18679378531073446,
+              "groups_per_transect": 1.6458333333333333,
+              "width_px": 6.69620253164557,
+              "length_px": 9.446428571428571
+            }
+          },
+          "bare": 0.07274011299435028,
+          "mean_depth": 0.05993414297699928,
+          "supplied": 2348.38703,
+          "balance_error": -2e-06,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 2.6086859745349917,
+            "flank": 0.0,
+            "peeling_sheet": 2.36380444733835,
+            "between_hairs": 1.0256796742361667,
+            "foot": 1.577044556556722
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1002,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.007652290052443996,
+                "flank": 0.0,
+                "peeling_sheet": 0.04873919315286543,
+                "between_hairs": 0.001195585469052567,
+                "foot": 0.016203755656236146
+              }
+            },
+            "intermediate": {
+              "cells": 907,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4843367266087505,
+                "flank": 0.0,
+                "peeling_sheet": 0.5865139088892047,
+                "between_hairs": 0.14923062166348966,
+                "foot": 0.38005630546008057
+              }
+            },
+            "strong": {
+              "cells": 755,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 2.757478946260364,
+                "flank": 3.6110915698005057e-06,
+                "peeling_sheet": 2.1110658733000918,
+                "between_hairs": 0.912830720749978,
+                "foot": 1.4151037656491015
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4209039548022599,
+              "groups_per_transect": 2.1875,
+              "width_px": 11.352380952380953,
+              "length_px": 9.770491803278688
+            },
+            "0.65": {
+              "area": 0.288135593220339,
+              "groups_per_transect": 1.8958333333333333,
+              "width_px": 8.967032967032967,
+              "length_px": 7.418181818181818
+            },
+            "0.85": {
+              "area": 0.13983050847457626,
+              "groups_per_transect": 1.5625,
+              "width_px": 5.28,
+              "length_px": 4.829268292682927
+            }
+          },
+          "bare": 0.012358757062146893,
+          "mean_depth": 0.05523030832409859,
+          "supplied": 2348.38703,
+          "balance_error": -6.8e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 2.786467083760724,
+            "flank": 0.0,
+            "peeling_sheet": 2.008348697871297,
+            "between_hairs": 0.9113105740841524,
+            "foot": 2.1221413442424604
+          },
+          "low_quartile_bare": 0.005649717514124294,
+          "high_quartile_bare": 0.007062146892655367
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1004,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.005804334800922781,
+                "flank": 0.0,
+                "peeling_sheet": 0.041829359947671806,
+                "between_hairs": 0.0007939873256253005,
+                "foot": 0.007113821723623848
+              }
+            },
+            "intermediate": {
+              "cells": 918,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.5843656369778037,
+                "flank": 0.0,
+                "peeling_sheet": 0.6617699868747091,
+                "between_hairs": 0.18307509947277492,
+                "foot": 0.28230772971350626
+              }
+            },
+            "strong": {
+              "cells": 742,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 2.700644383245781,
+                "flank": 0.0,
+                "peeling_sheet": 2.019816461238381,
+                "between_hairs": 0.8671889429507084,
+                "foot": 1.3946879109187056
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4279661016949153,
+              "groups_per_transect": 2.3958333333333335,
+              "width_px": 10.539130434782608,
+              "length_px": 10.271186440677965
+            },
+            "0.65": {
+              "area": 0.2778954802259887,
+              "groups_per_transect": 2.1875,
+              "width_px": 7.495238095238095,
+              "length_px": 7.495238095238095
+            },
+            "0.85": {
+              "area": 0.12252824858757062,
+              "groups_per_transect": 1.375,
+              "width_px": 5.257575757575758,
+              "length_px": 5.257575757575758
+            }
+          },
+          "bare": 0.019067796610169493,
+          "mean_depth": 0.05418579652905464,
+          "supplied": 2348.38703,
+          "balance_error": 3.4e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 2.7456035264142673,
+            "flank": 0.0,
+            "peeling_sheet": 1.9142492719285207,
+            "between_hairs": 0.8611556352213614,
+            "foot": 1.8576055775542895
+          },
+          "low_quartile_bare": 0.015536723163841809,
+          "high_quartile_bare": 0.025423728813559324
+        }
+      }
+    },
+    {
+      "mark": 4,
+      "scale": 4,
+      "scan": {
+        "0.4": {
+          "area": 0.4787270840539606,
+          "groups_per_transect": 1.6734693877551021,
+          "width_px": 16.878048780487806,
+          "length_px": 21.96825396825397
+        },
+        "0.65": {
+          "area": 0.43514354894500173,
+          "groups_per_transect": 1.8571428571428572,
+          "width_px": 13.824175824175825,
+          "length_px": 17.47222222222222
+        },
+        "0.85": {
+          "area": 0.3175371843652715,
+          "groups_per_transect": 3.0,
+          "width_px": 6.244897959183674,
+          "length_px": 10.087912087912088
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1104,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.001324722110379813,
+                "flank": 0.0,
+                "peeling_sheet": 0.08109098969810974,
+                "between_hairs": 0.004909939413276023,
+                "foot": 0.0003990692243619051
+              }
+            },
+            "intermediate": {
+              "cells": 928,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.17557228979249967,
+                "flank": 0.0,
+                "peeling_sheet": 1.1645790268730187,
+                "between_hairs": 0.5275776197872376,
+                "foot": 0.17353073939906657
+              }
+            },
+            "strong": {
+              "cells": 768,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.5424974001608841,
+                "flank": 0.0,
+                "peeling_sheet": 2.5163350142882095,
+                "between_hairs": 1.3841666180270886,
+                "foot": 1.5913956785351362
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4050501556554825,
+              "groups_per_transect": 0.8775510204081632,
+              "width_px": 27.232558139534884,
+              "length_px": 20.910714285714285
+            },
+            "0.65": {
+              "area": 0.2670356278104462,
+              "groups_per_transect": 0.7142857142857143,
+              "width_px": 22.057142857142857,
+              "length_px": 15.755102040816327
+            },
+            "0.85": {
+              "area": 0.07436873054306468,
+              "groups_per_transect": 0.8367346938775511,
+              "width_px": 5.2439024390243905,
+              "length_px": 5.2439024390243905
+            }
+          },
+          "bare": 0.06918021445866482,
+          "mean_depth": 0.04639711230993271,
+          "supplied": 2348.38703,
+          "balance_error": -3.9e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 4.078852233962911,
+            "flank": 0.0,
+            "peeling_sheet": 19.219803497239877,
+            "between_hairs": 9.440343828191676,
+            "foot": 3.4393835862555977
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1215,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.0018478020544596067,
+                "flank": 0.0,
+                "peeling_sheet": 0.09156641567198585,
+                "between_hairs": 0.008961749312623482,
+                "foot": 0.0020026953228401943
+              }
+            },
+            "intermediate": {
+              "cells": 906,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.04183470203756442,
+                "flank": 0.0,
+                "peeling_sheet": 1.1269006773545773,
+                "between_hairs": 0.5603987499450603,
+                "foot": 0.20137293311207355
+              }
+            },
+            "strong": {
+              "cells": 679,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.22864529494944957,
+                "flank": 0.0,
+                "peeling_sheet": 2.283633894084087,
+                "between_hairs": 1.3377003613753808,
+                "foot": 1.4144767840213925
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.3597371151850571,
+              "groups_per_transect": 0.8367346938775511,
+              "width_px": 25.365853658536587,
+              "length_px": 18.24561403508772
+            },
+            "0.65": {
+              "area": 0.2383258388101003,
+              "groups_per_transect": 0.6122448979591837,
+              "width_px": 22.966666666666665,
+              "length_px": 15.311111111111112
+            },
+            "0.85": {
+              "area": 0.04289173296437219,
+              "groups_per_transect": 1.2448979591836735,
+              "width_px": 2.0327868852459017,
+              "length_px": 3.6470588235294117
+            }
+          },
+          "bare": 0.07402282947077136,
+          "mean_depth": 0.04146347567439079,
+          "supplied": 2348.38703,
+          "balance_error": 0.00014,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 3.99841483992575,
+            "flank": 0.0,
+            "peeling_sheet": 19.242876307807112,
+            "between_hairs": 9.387494474969605,
+            "foot": 3.1688237818417586
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1134,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.00494859895223426,
+                "flank": 0.0,
+                "peeling_sheet": 0.07984144970102931,
+                "between_hairs": 0.0030138432652470973,
+                "foot": 0.015443611849653413
+              }
+            },
+            "intermediate": {
+              "cells": 1035,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.17173814860648626,
+                "flank": 0.0,
+                "peeling_sheet": 0.9451545773668736,
+                "between_hairs": 0.3768022684484287,
+                "foot": 0.48893593892578063
+              }
+            },
+            "strong": {
+              "cells": 631,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.6538646519729728,
+                "flank": 0.0,
+                "peeling_sheet": 1.9656676383781253,
+                "between_hairs": 1.022875781421951,
+                "foot": 1.4484059041566777
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.361812521618817,
+              "groups_per_transect": 1.836734693877551,
+              "width_px": 11.622222222222222,
+              "length_px": 8.716666666666667
+            },
+            "0.65": {
+              "area": 0.21411276374956761,
+              "groups_per_transect": 1.469387755102041,
+              "width_px": 8.597222222222221,
+              "length_px": 6.515789473684211
+            },
+            "0.85": {
+              "area": 0.04704254583189208,
+              "groups_per_transect": 1.0,
+              "width_px": 2.7755102040816326,
+              "length_px": 2.9565217391304346
+            }
+          },
+          "bare": 0.022137668626772744,
+          "mean_depth": 0.040927860885858536,
+          "supplied": 2348.38703,
+          "balance_error": 0.00015,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 5.739765488854088,
+            "flank": 0.0,
+            "peeling_sheet": 18.058972428605962,
+            "between_hairs": 8.246069568181658,
+            "foot": 3.726957541278784
+          },
+          "low_quartile_bare": 0.031767955801104975,
+          "high_quartile_bare": 0.004149377593360996
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1148,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.003254454446444686,
+                "flank": 0.0,
+                "peeling_sheet": 0.061401860334764725,
+                "between_hairs": 0.004688436819380411,
+                "foot": 0.024487939474754722
+              }
+            },
+            "intermediate": {
+              "cells": 1022,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.16234412648167487,
+                "flank": 0.0,
+                "peeling_sheet": 0.9719743524372757,
+                "between_hairs": 0.46680980200715605,
+                "foot": 0.46286853077794016
+              }
+            },
+            "strong": {
+              "cells": 630,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.5957100559890279,
+                "flank": 0.0,
+                "peeling_sheet": 1.96067120381584,
+                "between_hairs": 1.0812014332007627,
+                "foot": 1.3746688271110739
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.3597371151850571,
+              "groups_per_transect": 1.9387755102040816,
+              "width_px": 10.947368421052632,
+              "length_px": 8.88888888888889
+            },
+            "0.65": {
+              "area": 0.21584226911103424,
+              "groups_per_transect": 1.7755102040816326,
+              "width_px": 7.172413793103448,
+              "length_px": 6.709677419354839
+            },
+            "0.85": {
+              "area": 0.04081632653061224,
+              "groups_per_transect": 1.0,
+              "width_px": 2.4081632653061225,
+              "length_px": 2.5106382978723403
+            }
+          },
+          "bare": 0.026288481494292634,
+          "mean_depth": 0.040892794728279114,
+          "supplied": 2348.38703,
+          "balance_error": 6.4e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 5.880231976222909,
+            "flank": 0.0,
+            "peeling_sheet": 18.218393849899797,
+            "between_hairs": 8.54344951487323,
+            "foot": 3.526080823565823
+          },
+          "low_quartile_bare": 0.015193370165745856,
+          "high_quartile_bare": 0.019363762102351315
+        }
+      }
+    },
+    {
+      "mark": 6,
+      "scale": 4,
+      "scan": {
+        "0.4": {
+          "area": 0.0888965755793843,
+          "groups_per_transect": 1.1428571428571428,
+          "width_px": 4.589285714285714,
+          "length_px": 9.178571428571429
+        },
+        "0.65": {
+          "area": 0.04254583189207887,
+          "groups_per_transect": 0.5510204081632653,
+          "width_px": 4.555555555555555,
+          "length_px": 6.833333333333333
+        },
+        "0.85": {
+          "area": 0.021791767554479417,
+          "groups_per_transect": 0.3673469387755102,
+          "width_px": 3.5,
+          "length_px": 4.2
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1145,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.002019799097164408,
+                "flank": 0.0,
+                "peeling_sheet": 0.07938534033925314,
+                "between_hairs": 0.007458280106189412,
+                "foot": 6.924809612979602e-05
+              }
+            },
+            "intermediate": {
+              "cells": 866,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.08294431256196035,
+                "flank": 0.0,
+                "peeling_sheet": 1.0933466548902975,
+                "between_hairs": 0.4927545313986947,
+                "foot": 0.17300589551000628
+              }
+            },
+            "strong": {
+              "cells": 764,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4300985350300486,
+                "flank": 0.0,
+                "peeling_sheet": 2.466586525024064,
+                "between_hairs": 1.416464780637155,
+                "foot": 1.618281712552153
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4064337599446558,
+              "groups_per_transect": 0.7551020408163265,
+              "width_px": 31.756756756756758,
+              "length_px": 19.262295081967213
+            },
+            "0.65": {
+              "area": 0.2749913524731927,
+              "groups_per_transect": 0.6122448979591837,
+              "width_px": 26.5,
+              "length_px": 15.9
+            },
+            "0.85": {
+              "area": 0.05845728121757177,
+              "groups_per_transect": 0.6326530612244898,
+              "width_px": 5.451612903225806,
+              "length_px": 7.681818181818182
+            }
+          },
+          "bare": 0.0774818401937046,
+          "mean_depth": 0.046247322112321854,
+          "supplied": 2348.38703,
+          "balance_error": 0.000238,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 5.018885880303031,
+            "flank": 0.0,
+            "peeling_sheet": 18.919447252312793,
+            "between_hairs": 9.088511820599239,
+            "foot": 3.550322301276242
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1230,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.002456721417860064,
+                "flank": 0.0,
+                "peeling_sheet": 0.08988022397307557,
+                "between_hairs": 0.007246603161505702,
+                "foot": 0.0003086168293036304
+              }
+            },
+            "intermediate": {
+              "cells": 847,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.046593385621888334,
+                "flank": 0.0,
+                "peeling_sheet": 1.0593636378505071,
+                "between_hairs": 0.5230733610805096,
+                "foot": 0.1756535850809359
+              }
+            },
+            "strong": {
+              "cells": 698,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.2603554444707204,
+                "flank": 0.0,
+                "peeling_sheet": 2.3177176390479395,
+                "between_hairs": 1.3758023402543713,
+                "foot": 1.4733425990210638
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.3791075752334832,
+              "groups_per_transect": 0.7959183673469388,
+              "width_px": 28.102564102564102,
+              "length_px": 19.571428571428573
+            },
+            "0.65": {
+              "area": 0.25181598062953997,
+              "groups_per_transect": 0.7142857142857143,
+              "width_px": 20.8,
+              "length_px": 14.857142857142858
+            },
+            "0.85": {
+              "area": 0.05292286406087859,
+              "groups_per_transect": 0.8571428571428571,
+              "width_px": 3.642857142857143,
+              "length_px": 6.954545454545454
+            }
+          },
+          "bare": 0.08197855413351782,
+          "mean_depth": 0.04313066601753235,
+          "supplied": 2348.38703,
+          "balance_error": -0.000103,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 4.223215500277047,
+            "flank": 0.0,
+            "peeling_sheet": 18.742126858094238,
+            "between_hairs": 9.180146056101412,
+            "foot": 3.2750700690567847
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1106,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.004761614480915157,
+                "flank": 0.0,
+                "peeling_sheet": 0.06259403155399913,
+                "between_hairs": 0.003460326679626447,
+                "foot": 0.02156612187337396
+              }
+            },
+            "intermediate": {
+              "cells": 1072,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.21960441629596444,
+                "flank": 0.0,
+                "peeling_sheet": 1.0388569820827258,
+                "between_hairs": 0.4066128143273115,
+                "foot": 0.4850133537003902
+              }
+            },
+            "strong": {
+              "cells": 597,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.6351920072742556,
+                "flank": 0.0,
+                "peeling_sheet": 1.8375107703525835,
+                "between_hairs": 0.9873809558811905,
+                "foot": 1.3435418573859725
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.36112071947423036,
+              "groups_per_transect": 2.122448979591837,
+              "width_px": 10.038461538461538,
+              "length_px": 10.235294117647058
+            },
+            "0.65": {
+              "area": 0.21134555517122103,
+              "groups_per_transect": 2.0,
+              "width_px": 6.23469387755102,
+              "length_px": 5.990196078431373
+            },
+            "0.85": {
+              "area": 0.0487720511933587,
+              "groups_per_transect": 0.9183673469387755,
+              "width_px": 3.1333333333333333,
+              "length_px": 3.2790697674418605
+            }
+          },
+          "bare": 0.03286060186786579,
+          "mean_depth": 0.04095032811164856,
+          "supplied": 2348.38703,
+          "balance_error": -0.000344,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 5.8547344071042,
+            "flank": 0.0,
+            "peeling_sheet": 17.391229464056906,
+            "between_hairs": 7.926342018737235,
+            "foot": 3.696512498631002
+          },
+          "low_quartile_bare": 0.058091286307053944,
+          "high_quartile_bare": 0.015214384508990318
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1152,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.004200590218567912,
+                "flank": 0.0,
+                "peeling_sheet": 0.06188694516632077,
+                "between_hairs": 0.0021803864837380204,
+                "foot": 0.022308255136129274
+              }
+            },
+            "intermediate": {
+              "cells": 993,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.17009425552634685,
+                "flank": 0.0,
+                "peeling_sheet": 0.9593125755879925,
+                "between_hairs": 0.3678790884360773,
+                "foot": 0.3985249797348343
+              }
+            },
+            "strong": {
+              "cells": 630,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.6356209006155659,
+                "flank": 0.0,
+                "peeling_sheet": 2.0052774227356824,
+                "between_hairs": 1.1053128703657575,
+                "foot": 1.4153100177848255
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.35489450017295054,
+              "groups_per_transect": 1.469387755102041,
+              "width_px": 14.25,
+              "length_px": 10.6875
+            },
+            "0.65": {
+              "area": 0.22864060878588724,
+              "groups_per_transect": 1.6326530612244898,
+              "width_px": 8.2625,
+              "length_px": 7.184782608695652
+            },
+            "0.85": {
+              "area": 0.048426150121065374,
+              "groups_per_transect": 0.9387755102040817,
+              "width_px": 3.0434782608695654,
+              "length_px": 3.111111111111111
+            }
+          },
+          "bare": 0.025942580421999307,
+          "mean_depth": 0.04150136560201645,
+          "supplied": 2348.38703,
+          "balance_error": 0.00018,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 5.8392804585741365,
+            "flank": 0.0,
+            "peeling_sheet": 17.699330642612473,
+            "between_hairs": 8.230735234440585,
+            "foot": 3.466762398194143
+          },
+          "low_quartile_bare": 0.04426002766251729,
+          "high_quartile_bare": 0.008298755186721992
+        }
+      }
+    },
+    {
+      "mark": 8,
+      "scale": 4,
+      "scan": {
+        "0.4": {
+          "area": 0.19889311656866138,
+          "groups_per_transect": 1.2244897959183674,
+          "width_px": 9.583333333333334,
+          "length_px": 13.372093023255815
+        },
+        "0.65": {
+          "area": 0.15254237288135594,
+          "groups_per_transect": 1.3673469387755102,
+          "width_px": 6.582089552238806,
+          "length_px": 9.8
+        },
+        "0.85": {
+          "area": 0.09996540989277067,
+          "groups_per_transect": 1.2448979591836735,
+          "width_px": 4.737704918032787,
+          "length_px": 5.78
+        }
+      },
+      "modes": {
+        "procedural": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1073,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.001927636127048049,
+                "flank": 0.0,
+                "peeling_sheet": 0.07398018388703245,
+                "between_hairs": 0.0021983137492474413,
+                "foot": 9.208893648970928e-06
+              }
+            },
+            "intermediate": {
+              "cells": 762,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.5085075645562893,
+                "flank": 0.0,
+                "peeling_sheet": 0.8029037509472088,
+                "between_hairs": 0.2545631505685313,
+                "foot": 0.0788384027171719
+              }
+            },
+            "strong": {
+              "cells": 933,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 2.806656840309776,
+                "flank": 0.0,
+                "peeling_sheet": 3.0085206618412563,
+                "between_hairs": 1.2803924634787838,
+                "foot": 1.7961504463463929
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.46523694223452094,
+              "groups_per_transect": 1.183673469387755,
+              "width_px": 23.189655172413794,
+              "length_px": 22.796610169491526
+            },
+            "0.65": {
+              "area": 0.3389830508474576,
+              "groups_per_transect": 0.9183673469387755,
+              "width_px": 21.77777777777778,
+              "length_px": 16.610169491525422
+            },
+            "0.85": {
+              "area": 0.20581113801452786,
+              "groups_per_transect": 0.7346938775510204,
+              "width_px": 16.52777777777778,
+              "length_px": 12.142857142857142
+            }
+          },
+          "bare": 0.06952611553095815,
+          "mean_depth": 0.06248610466718674,
+          "supplied": 2348.38703,
+          "balance_error": -0.000169,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 2.863800519065737,
+            "flank": 0.0,
+            "peeling_sheet": 3.5688262981687116,
+            "between_hairs": 1.5246413701896784,
+            "foot": 1.9912764918299806
+          }
+        },
+        "level": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1139,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.00531839090618355,
+                "flank": 0.0,
+                "peeling_sheet": 0.07355668350353192,
+                "between_hairs": 0.001653759780173067,
+                "foot": 2.9222506756486355e-05
+              }
+            },
+            "intermediate": {
+              "cells": 716,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4709732363052189,
+                "flank": 0.0,
+                "peeling_sheet": 0.6891877508039531,
+                "between_hairs": 0.20384026678609912,
+                "foot": 0.0703332916825105
+              }
+            },
+            "strong": {
+              "cells": 913,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 2.982553674972733,
+                "flank": 0.0,
+                "peeling_sheet": 2.8947017568407025,
+                "between_hairs": 1.2868208382519686,
+                "foot": 1.6351401669068106
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4392943618125216,
+              "groups_per_transect": 1.183673469387755,
+              "width_px": 21.896551724137932,
+              "length_px": 22.280701754385966
+            },
+            "0.65": {
+              "area": 0.3306814251124178,
+              "groups_per_transect": 0.9387755102040817,
+              "width_px": 20.782608695652176,
+              "length_px": 17.703703703703702
+            },
+            "0.85": {
+              "area": 0.20477343479764787,
+              "groups_per_transect": 0.9387755102040817,
+              "width_px": 12.869565217391305,
+              "length_px": 12.333333333333334
+            }
+          },
+          "bare": 0.07021791767554479,
+          "mean_depth": 0.060767970979213715,
+          "supplied": 2348.38703,
+          "balance_error": 0.000178,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 2.914534242514219,
+            "flank": 0.0,
+            "peeling_sheet": 3.2270737132887555,
+            "between_hairs": 1.4152237256429758,
+            "foot": 2.002409899467717
+          }
+        },
+        "cotton": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 983,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.005612124940713394,
+                "flank": 0.0,
+                "peeling_sheet": 0.039584113349237754,
+                "between_hairs": 0.0006948026475955549,
+                "foot": 0.020841845129231255
+              }
+            },
+            "intermediate": {
+              "cells": 951,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.4696852608491018,
+                "flank": 0.0,
+                "peeling_sheet": 0.6846102685278888,
+                "between_hairs": 0.1691546146928113,
+                "foot": 0.3750514904637741
+              }
+            },
+            "strong": {
+              "cells": 834,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 2.7317268660871914,
+                "flank": 0.0,
+                "peeling_sheet": 2.4332449494836688,
+                "between_hairs": 1.0526200099475624,
+                "foot": 1.7076737072361428
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.43548945001729505,
+              "groups_per_transect": 2.4693877551020407,
+              "width_px": 10.40495867768595,
+              "length_px": 9.8359375
+            },
+            "0.65": {
+              "area": 0.2971290210999654,
+              "groups_per_transect": 2.0408163265306123,
+              "width_px": 8.59,
+              "length_px": 7.601769911504425
+            },
+            "0.85": {
+              "area": 0.14597025250778278,
+              "groups_per_transect": 1.8571428571428572,
+              "width_px": 4.637362637362638,
+              "length_px": 4.48936170212766
+            }
+          },
+          "bare": 0.006226219301279834,
+          "mean_depth": 0.05663950741291046,
+          "supplied": 2348.38703,
+          "balance_error": 2.4e-05,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 3.0065111219092344,
+            "flank": 0.0,
+            "peeling_sheet": 2.737519851531108,
+            "between_hairs": 1.135190366722384,
+            "foot": 2.658617003667949
+          },
+          "low_quartile_bare": 0.005532503457814661,
+          "high_quartile_bare": 0.0
+        },
+        "turned": {
+          "spatial_transfer": {
+            "pale": {
+              "cells": 1033,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.006805043557002929,
+                "flank": 0.0,
+                "peeling_sheet": 0.0492522136002502,
+                "between_hairs": 0.001666138960532082,
+                "foot": 0.01924716360410332
+              }
+            },
+            "intermediate": {
+              "cells": 929,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 0.47760171583223865,
+                "flank": 0.0,
+                "peeling_sheet": 0.6921427221855564,
+                "between_hairs": 0.191291397973599,
+                "foot": 0.2954939392611232
+              }
+            },
+            "strong": {
+              "cells": 806,
+              "gross_volumes": {
+                "pickup": 0.0,
+                "tip": 2.562009129010209,
+                "flank": 0.0,
+                "peeling_sheet": 2.345284637734051,
+                "between_hairs": 1.0415034002769705,
+                "foot": 1.5614798010155262
+              }
+            }
+          },
+          "appearance": {
+            "0.4": {
+              "area": 0.4261501210653753,
+              "groups_per_transect": 1.9591836734693877,
+              "width_px": 12.833333333333334,
+              "length_px": 10.352941176470589
+            },
+            "0.65": {
+              "area": 0.28709789000345903,
+              "groups_per_transect": 2.020408163265306,
+              "width_px": 8.383838383838384,
+              "length_px": 6.693548387096774
+            },
+            "0.85": {
+              "area": 0.1418194396402629,
+              "groups_per_transect": 1.836734693877551,
+              "width_px": 4.555555555555555,
+              "length_px": 4.5054945054945055
+            }
+          },
+          "bare": 0.022483569699066067,
+          "mean_depth": 0.05385882779955864,
+          "supplied": 2348.38703,
+          "balance_error": -0.000243,
+          "final_time_window_volume": {
+            "pickup": 0.0,
+            "tip": 2.816580371871307,
+            "flank": 0.0,
+            "peeling_sheet": 2.6912984053916955,
+            "between_hairs": 1.2045977048118548,
+            "foot": 2.336738165606917
+          },
+          "low_quartile_bare": 0.03872752420470263,
+          "high_quartile_bare": 0.0
+        }
+      }
+    }
+  ]
+}

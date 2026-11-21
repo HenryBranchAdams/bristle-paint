@@ -8,6 +8,8 @@ The real flat leaves a dark streak and a broken edge at lift. The engine carries
 
 An agent can edit the lift on one stroke and replay both versions. Across three thick-oil endings, releasing pressure two brush widths earlier raised the pale fraction from 20% to 48%. The scans averaged 73% and retained darker broken tracks. [Matched endings and replay command](outputs/paint-physics/Lift-inputs.md)
 
+A whole curved oil stroke now has a registered replay on measured cotton relief. The weave breaks the broad tracks and a fitted blue profile improves thin-film color. The real dark outer band still exceeds the model’s color range. [Whole stroke, close-ups and headless replay](outputs/paint-physics/Tracks-on-cotton.md)
+
 ## Render a saved stroke
 
 Run `python3 paint.py` from the repository root. The active renderer lives in `engine/` and compiles its bundled C++17 kernel on first use. The example paints a blue stripe with a freshly dipped flat, then picks up that blue with a second, red brush.

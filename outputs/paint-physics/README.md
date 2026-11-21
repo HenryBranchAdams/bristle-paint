@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+On three further thick-oil marks, measured cotton relief narrowed simulated strong tracks from 21.5 to 7.8 source pixels against 8.3 observed. Their length fell to 6.7 pixels against 11.4 observed. A color profile fitted on four other marks reduced midtone green error from 53.5 to 7.5 RGB levels on the same deposits. The loaded flat still misses the dark band around the outside of a real turn. [Full stroke, bristle tracks and replay](Tracks-on-cotton.md)
+
 Starting the lift two brush widths from the endpoint increased the pale fraction on three reserved thick-oil endings from 20.0% to 47.6%. The physical marks averaged 72.5%. All 29 simulated hairs were still pressing at 95% of the original pull. The edited gestures had 6, 15 and 9 pressed hairs at that stage. Middle-of-stroke gaps and dark surviving tracks are the next contact and coverage targets. [Native oil details, lift command and replay](Lift-inputs.md)
 
 Across three render scales the moving flat now puts 0.916, 1.005 and 0.926 nL in the band ahead of its bristles under experimental pressure routing. The earlier model produced 0.715, 0.344 and 0.166 nL. On three additional thick-oil strokes the physical endings were 60% pale, compared with 20% in the new replay. Contact and release during lift are the next visual target. [Pressure transport, real oil endings and measured limits](Pressure-rim.md)
