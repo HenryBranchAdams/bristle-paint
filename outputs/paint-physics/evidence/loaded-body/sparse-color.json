@@ -1,0 +1,95 @@
+{
+  "development": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stock_pigment": [
+    228,
+    229,
+    255
+  ],
+  "darkest_reachable_lower_bound": [
+    219.095,
+    220.095,
+    246.095
+  ],
+  "dark_patch_rgb": [
+    13,
+    85,
+    231
+  ],
+  "rows": [
+    {
+      "mark": 0,
+      "sites": 2499,
+      "ground_like": 0.6066426570628252,
+      "strong": 0.3333333333333333,
+      "below_reachable_rgb": 0.38095238095238093
+    },
+    {
+      "mark": 1,
+      "sites": 2481,
+      "ground_like": 0.49818621523579204,
+      "strong": 0.3486497380088674,
+      "below_reachable_rgb": 0.4727932285368803
+    },
+    {
+      "mark": 2,
+      "sites": 2499,
+      "ground_like": 0.2857142857142857,
+      "strong": 0.6474589835934373,
+      "below_reachable_rgb": 0.7078831532613046
+    },
+    {
+      "mark": 3,
+      "sites": 2499,
+      "ground_like": 0.3865546218487395,
+      "strong": 0.5394157663065227,
+      "below_reachable_rgb": 0.5998399359743898
+    },
+    {
+      "mark": 4,
+      "sites": 2499,
+      "ground_like": 0.4837935174069628,
+      "strong": 0.44617847138855543,
+      "below_reachable_rgb": 0.5074029611844738
+    },
+    {
+      "mark": 5,
+      "sites": 2383,
+      "ground_like": 0.49475451112043645,
+      "strong": 0.4381032312211498,
+      "below_reachable_rgb": 0.49181703734788085
+    },
+    {
+      "mark": 6,
+      "sites": 2499,
+      "ground_like": 0.5918367346938775,
+      "strong": 0.34853941576630654,
+      "below_reachable_rgb": 0.39775910364145656
+    },
+    {
+      "mark": 7,
+      "sites": 2499,
+      "ground_like": 0.32933173269307725,
+      "strong": 0.602641056422569,
+      "below_reachable_rgb": 0.6558623449379752
+    },
+    {
+      "mark": 8,
+      "sites": 2499,
+      "ground_like": 0.6598639455782312,
+      "strong": 0.2424969987995198,
+      "below_reachable_rgb": 0.3241296518607443
+    },
+    {
+      "mark": 9,
+      "sites": 2499,
+      "ground_like": 0.4657863145258103,
+      "strong": 0.46258503401360546,
+      "below_reachable_rgb": 0.5162064825930373
+    }
+  ]
+}

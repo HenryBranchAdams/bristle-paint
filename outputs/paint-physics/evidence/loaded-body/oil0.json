@@ -1,0 +1,152 @@
+{
+  "group": "Dataset/shape/oil0/oil0",
+  "development": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "params": {
+    "width_px": 79.6332663821136,
+    "pigment": [
+      54,
+      47,
+      231
+    ],
+    "paper": [
+      255,
+      255,
+      255
+    ]
+  },
+  "reserved": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "rows": [
+    {
+      "mark": 4,
+      "gain": 1.0,
+      "fields": "1fa9507e5255e6327832ef42200084baaddbcdd9fb05c1ae75a8c78789d7e315",
+      "body_samples": 2499,
+      "body": 49.293512535457424,
+      "lift_samples": 474,
+      "lift": 45.69234263372092,
+      "lift_widths": 2
+    },
+    {
+      "mark": 4,
+      "gain": 2.0,
+      "fields": "1fa9507e5255e6327832ef42200084baaddbcdd9fb05c1ae75a8c78789d7e315",
+      "body_samples": 2499,
+      "body": 37.00092142898756,
+      "lift_samples": 474,
+      "lift": 39.261236196562635,
+      "lift_widths": 2
+    },
+    {
+      "mark": 5,
+      "gain": 1.0,
+      "fields": "988e273dfc445081c22532fabb3330f3fd38231a48650aa9515fc25886638d40",
+      "body_samples": 2499,
+      "body": 57.97410766349189,
+      "lift_samples": 467,
+      "lift": 46.537223203319094,
+      "lift_widths": 2
+    },
+    {
+      "mark": 5,
+      "gain": 2.0,
+      "fields": "988e273dfc445081c22532fabb3330f3fd38231a48650aa9515fc25886638d40",
+      "body_samples": 2499,
+      "body": 33.16518453488062,
+      "lift_samples": 467,
+      "lift": 48.72442499992014,
+      "lift_widths": 2
+    },
+    {
+      "mark": 6,
+      "gain": 1.0,
+      "fields": "151bbd86fc01a4e1aa39d43d70b95120a6961cd26c08c4796dfe59c8f307840c",
+      "body_samples": 2499,
+      "body": 65.22346006858825,
+      "lift_samples": 433,
+      "lift": 43.64073600628481,
+      "lift_widths": 2
+    },
+    {
+      "mark": 6,
+      "gain": 2.0,
+      "fields": "151bbd86fc01a4e1aa39d43d70b95120a6961cd26c08c4796dfe59c8f307840c",
+      "body_samples": 2499,
+      "body": 45.20804424322482,
+      "lift_samples": 433,
+      "lift": 56.21212322065243,
+      "lift_widths": 2
+    },
+    {
+      "mark": 7,
+      "gain": 1.0,
+      "fields": "afe178115083a5cfa6a7c43a57cd7a7abab0f1d1077f371c49dd430e027d38df",
+      "body_samples": 2499,
+      "body": 35.295468450777115,
+      "lift_samples": 469,
+      "lift": 42.67200135225777,
+      "lift_widths": 2
+    },
+    {
+      "mark": 7,
+      "gain": 2.0,
+      "fields": "afe178115083a5cfa6a7c43a57cd7a7abab0f1d1077f371c49dd430e027d38df",
+      "body_samples": 2499,
+      "body": 20.191472828249623,
+      "lift_samples": 469,
+      "lift": 29.91243236009547,
+      "lift_widths": 2
+    },
+    {
+      "mark": 8,
+      "gain": 1.0,
+      "fields": "4137a6f1e28626c165cb2e51e25dd92163ff795b7ee154d3c9925204ba316d5b",
+      "body_samples": 2499,
+      "body": 59.77998811924475,
+      "lift_samples": 438,
+      "lift": 46.04653824021455,
+      "lift_widths": 2
+    },
+    {
+      "mark": 8,
+      "gain": 2.0,
+      "fields": "4137a6f1e28626c165cb2e51e25dd92163ff795b7ee154d3c9925204ba316d5b",
+      "body_samples": 2499,
+      "body": 42.747246611031414,
+      "lift_samples": 438,
+      "lift": 63.1545320279841,
+      "lift_widths": 2
+    },
+    {
+      "mark": 9,
+      "gain": 1.0,
+      "fields": "ec516bd4ad665b7e568496c02159e9f89806d5230816a7ce90a760915831262d",
+      "body_samples": 2499,
+      "body": 42.21519133429697,
+      "lift_samples": 480,
+      "lift": 44.10957079377836,
+      "lift_widths": 2
+    },
+    {
+      "mark": 9,
+      "gain": 2.0,
+      "fields": "ec516bd4ad665b7e568496c02159e9f89806d5230816a7ce90a760915831262d",
+      "body_samples": 2499,
+      "body": 21.866698606336634,
+      "lift_samples": 480,
+      "lift": 34.41764732559165,
+      "lift_widths": 2
+    }
+  ]
+}

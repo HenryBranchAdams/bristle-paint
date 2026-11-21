@@ -431,7 +431,42 @@ static void pressure_pigment_control() {
     close_to(parcel[0].tag,.208);
 }
 
+// Both engines remain alive while aging folds each thin red/blue stack.
+static void independent_optical_depths() {
+    Engine normal(3,3,11,0xffffff,60,false,1),strong(3,3,11,0xffffff,60,false,1);
+    assert(bp_set_optical_depth(&strong,2) && !bp_set_optical_depth(&normal,0));
+    Color red=pigment(rgb(0xe74025)),blue=pigment(rgb(0x254ce0));
+    blue.tracer=1;
+    for (auto *e : {&normal,&strong}) {
+        e->stroke_number=1;
+        Cell &c=e->canvas[4];
+        c.exposed.add(.13,blue); c.exposed_film=.02;
+        c.pass.add(.21,red); c.pass_film=.07;
+        assert(!bp_set_optical_depth(e,3));
+    }
+    Color initial[2];
+    for (int step=0;step<=12;++step) {
+        Color results[2];
+        int arm=0;
+        for (auto *e : {&normal,&strong}) {
+            Cell &c=e->canvas[4];
+            results[arm++]=e->surface_color(c,4);
+            close_to(bp_canvas_amount(e),.34,1e-6); close_to(bp_canvas_donor(e),.13,1e-6);
+        }
+        if (step==0) {
+            for (int i=0;i<2;++i) initial[i]=results[i];
+            assert(std::abs(initial[0].g-initial[1].g)>.05);
+        }
+        for (int i=0;i<2;++i) {
+            close_to(results[i].r,initial[i].r,2e-6); close_to(results[i].g,initial[i].g,2e-6);
+            close_to(results[i].b,initial[i].b,2e-6);
+        }
+        bp_wait(&normal,60); bp_wait(&strong,60);
+    }
+}
+
 int main() {
+    independent_optical_depths();
     pressure_pigment_control();
     gap_tip_controls(true);
     layered_slide_control();

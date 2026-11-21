@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The artist flat now pairs stronger film color with a three-width pressure release. Eight smooth and prepared coupons separate actual gaps, visible backing and covered relief. The photographed sparse blue still breaks into islands that the engine joins into a pale ribbon. [Artist setup, matched oil details and surface controls](Loaded-body.md)
+
 A flooded gap twice as deep as its neighbor now receives the predicted 88.5% of a short squeeze. At the fine brush crossing, most of the forward pile disappears when the same rule extends into the exposed film. Both clean prints carry less donor. The artist flat retains its current pressure routing. [Matched prepared and smooth strokes, physical limits and real oil comparisons](Channel-flow.md)
 
 The artist flat now starts on an effective prepared-cotton ground. Twelve matched strokes separate physical gaps, backing visibility and relief over wet or set paint. In the prepared light stroke the full body contained paint while 56% of the backing contrast remained. [Smooth, raw and prepared coupons](Prepared-canvas.md)

@@ -96,6 +96,7 @@ def binding():
         "bp_enable_leveling": (integer, [ptr, ct.c_double, ct.c_double]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
+        "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_legacy_aging": (None, [ptr]),
         "bp_set_retained_bend": (None, [ptr, integer, number, number]),
         "bp_set_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double), integer]),
@@ -244,7 +245,7 @@ def feed_config(spec, brushes):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -276,6 +277,8 @@ def config_of(document):
     if scale != 1:
         surface["pixels_per_unit"] = scale
     config = dict(format=document["format"], canvas=surface, seed=seed, open_seconds=drying, brushes=dict(sorted(brushes.items())))
+    if "optical_depth_scale" in document:
+        config["optical_depth_scale"] = number(document["optical_depth_scale"], "optical depth scale", 1e-6, 1e6)
     if "retained_bend_mm" in document:
         limits = document["retained_bend_mm"]
         if "ground_map" not in surface or not isinstance(limits, dict) or not limits or set(limits)-set(brushes):
@@ -387,6 +390,9 @@ class Engine:
                                          self.pixels_per_unit)
         if not self.handle:
             raise MemoryError("could not allocate the canvas")
+        if "optical_depth_scale" in c:
+            if not self.lib.bp_set_optical_depth(self.handle, c["optical_depth_scale"]):
+                raise ValueError("could not set optical depth before painting")
         if "footprint" in c:
             self.lib.bp_integrate_footprint(self.handle, 1)
         if c["format"] == LEGACY_FORMAT:

@@ -72,7 +72,7 @@ struct Tables {
         return {unit(1.02f * exp_minus(d.r) - .02f), unit(1.02f * exp_minus(d.g) - .02f),
                 unit(1.02f * exp_minus(d.b) - .02f)};
     }
-    Color coat(Color under, Color paint, float amount, float film = 0) const {
+    Color coat(Color under, Color paint, float amount, float film = 0, float scale = 1) const {
         if (amount <= 0)
             return under;
         // Effective three-band attenuation. Weakly absorbed wavelengths still
@@ -86,7 +86,7 @@ struct Tables {
             float selective = relative * relative;
             float body_depth = (amount - film) * (.20f + .80f * selective);
             float film_depth = film * (.22f + .78f * selective);
-            return blend(colorant, ground, exp_minus(3.9f * (body_depth + film_depth)));
+            return blend(colorant, ground, exp_minus((scale * 3.9f) * (body_depth + film_depth)));
         };
         return {channel(under.r, color.r, paint.r), channel(under.g, color.g, paint.g),
                 channel(under.b, color.b, paint.b)};
@@ -673,10 +673,11 @@ struct Engine {
             c.pass_at = t;
         }
     }
+    float optical_depth_scale = 1;
     bool ordered_aging = true;
     CuringMap curing;
     void seal(Cell &c, size_t i, const FixedCoat &coat) {
-        c.base=coat.render(c.base);
+        c.base=coat.render(optical_depth_scale,c.base);
         for (const auto &slice : coat.history)
             layers.bind(i,w,slice.amount,slice.donor);
     }
@@ -695,7 +696,7 @@ struct Engine {
             coat.expires=at+12.f*open_seconds;
         double wet=t>=coat.expires ? 0 : RidgeFlow::mobile(initial,at,t,open_seconds);
         double fixed=initial-wet, thin=film*(fixed/initial);
-        coat.add(fixed,thin,paint.color,layers.contains(int(i%w),int(i/w),1,1));
+        coat.add(optical_depth_scale,fixed,thin,paint.color,layers.contains(int(i%w),int(i/w),1,1));
         coat.last_wet=wet;
         coat.last_at=t;
         cell.bound+=fixed;
@@ -714,7 +715,7 @@ struct Engine {
         double wet=RidgeFlow::mobile(total,at,t,open_seconds);
         float fixed=float(total-wet);
         float fixed_film=film*float(1.-wet/total);
-        c.base=optics.coat(c.base,p.color,fixed,fixed_film);
+        c.base=optics.coat(c.base,p.color,fixed,fixed_film,optical_depth_scale);
         c.bound+=fixed;
         c.bound_tracer+=fixed*p.color.tracer;
         layers.bind(size_t(&c-canvas.data()),w,fixed,p.color.tracer);
@@ -1257,7 +1258,7 @@ struct Engine {
                 if (full_rework_depth>0) {
                     bury_exposed(c,t);
                 } else {
-                    c.base = optics.coat(c.base, c.exposed.color, c.exposed.amount, c.exposed_film);
+                    c.base = optics.coat(c.base, c.exposed.color, c.exposed.amount, c.exposed_film,optical_depth_scale);
                     c.bound += c.exposed.amount;
                     c.bound_tracer += c.exposed.amount * c.exposed.color.tracer;
                     layers.bind(size_t(&c-canvas.data()), w, c.exposed.amount, c.exposed.color.tracer);
@@ -1279,7 +1280,7 @@ struct Engine {
             float mobile = age >= 12.f ? 0.f : c.exposed.amount * std::exp(-age);
             float bound_fraction = 1.f - mobile / c.exposed.amount;
             float bound_film = c.exposed_film * bound_fraction;
-            c.base = optics.coat(c.base, c.exposed.color, c.exposed.amount - mobile, bound_film);
+            c.base = optics.coat(c.base, c.exposed.color, c.exposed.amount - mobile, bound_film,optical_depth_scale);
             c.exposed_film -= bound_film;
             c.bound += c.exposed.amount - mobile;
             c.bound_tracer += (c.exposed.amount - mobile) * c.exposed.color.tracer;
@@ -2270,14 +2271,14 @@ struct Engine {
             auto found=curing.find(i);
             if (found!=curing.end()) {
                 const auto &coats=found->second.strata;
-                Color under=coats[0].render(c.base,c.buried,c.buried_film);
-                under=coats[1].render(under,c.exposed,c.exposed_film);
-                return coats[2].render(under,c.pass,c.pass_film);
+                Color under=coats[0].render(optical_depth_scale,c.base,c.buried,c.buried_film);
+                under=coats[1].render(optical_depth_scale,under,c.exposed,c.exposed_film);
+                return coats[2].render(optical_depth_scale,under,c.pass,c.pass_film);
             }
         }
-        Color under=optics.coat(c.base,c.buried.color,c.buried.amount,c.buried_film);
-        under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film);
-        return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film);
+        Color under=optics.coat(c.base,c.buried.color,c.buried.amount,c.buried_film,optical_depth_scale);
+        under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,optical_depth_scale);
+        return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film,optical_depth_scale);
     }
     void image(uint8_t *out, int x, int y, int width, int height) const {
         auto relief = [&](int ix, int iy) {
@@ -2352,6 +2353,12 @@ void bp_split_wet_film(Engine *e, int enabled) {
 void bp_coated_contact(Engine *e, int enabled) {
     e->coated_contact = enabled != 0;
 }
+// Optical prefixes can be folded into the backing once the brush has painted.
+int bp_set_optical_depth(Engine *e,float value) {
+    if (!e || e->stroke_number || !std::isfinite(value) || value<=0) return 0;
+    e->optical_depth_scale=value;
+    return 1;
+}
 void bp_legacy_aging(Engine *e) { e->ordered_aging=false; }
 void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
@@ -2359,7 +2366,7 @@ void bp_rework_depth(Engine *e, float depth) {
         auto found=e->curing.find(i);
         if (found!=e->curing.end()) {
             auto &bands=found->second.strata;
-            bands[1].over(std::move(bands[2]));
+            bands[1].over(e->optical_depth_scale,std::move(bands[2]));
             bands[2]={};
         }
     };

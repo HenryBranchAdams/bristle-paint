@@ -4,15 +4,15 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 ## Start with the oil flat
 
-Use the [recommended oil study](studies/prepared-oil-flat.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm effective primed-cotton surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
+Use the [recommended oil study](studies/artist-oil.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm effective primed-cotton surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
 
 ```sh
-python3 paint.py render studies/prepared-oil-flat.json oil-flat.png
+python3 paint.py render studies/artist-oil.json oil-flat.png
 ```
 
-![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/prepared-ground/Oil-flat.png)
+![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/loaded-body/Artist-oil.png)
 
-Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero while moving to lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The height map and contact settings travel with every journal and fork. [Prepared support, operating checks and physical limits](outputs/paint-physics/Prepared-canvas.md)
+Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero over the last three brush widths while moving for the example lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The journal and its forks save the effective primer relief, contact settings and optical response. The starter doubles film attenuation to give a loaded band more body. Change the load when the next stroke needs a different amount of paint. [Matched marks, prepared-surface controls and limits](outputs/paint-physics/Loaded-body.md) [Prepared support, operating checks and physical limits](outputs/paint-physics/Prepared-canvas.md)
 
 To leave a lighter passage and keep paint for the next one, ease pressure before reloading. In the earlier raw-cotton study, lowering the second pull from 0.58 to 0.20 let the third pull deposit 294 native volume units, up from 210 at steady pressure. [Four pulls from one load](outputs/paint-physics/Depletion-tracks.md)
 
@@ -23,7 +23,7 @@ Sliding contact can also be tested on the same gesture. The depth-resolved exper
 To start with these settings on a blank canvas, create the example journal once and fork its initial revision. The new journal accepts one JSON action per line.
 
 ```sh
-printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/prepared-oil-flat.json
+printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/artist-oil.json
 python3 paint.py fork oil-example.sqlite 0 my-oil.sqlite
 python3 paint.py serve my-oil.sqlite
 ```

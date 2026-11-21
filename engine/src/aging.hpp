@@ -16,24 +16,24 @@ struct FixedCoat {
         return {additive.r+ground.r*transmission.r,additive.g+ground.g*transmission.g,
                 additive.b+ground.b*transmission.b};
     }
-    Color render(Color ground,const Paint &wet={},float wet_film=0) const {
+    Color render(float scale,Color ground,const Paint &wet={},float wet_film=0) const {
         Color under=prefix(ground);
         if (amount && same(last,wet.color))
-            return optics.coat(under,last,float(amount+wet.amount),float(film+wet_film));
-        return optics.coat(optics.coat(under,last,float(amount),float(film)),wet.color,wet.amount,wet_film);
+            return optics.coat(under,last,float(amount+wet.amount),float(film+wet_film),scale);
+        return optics.coat(optics.coat(under,last,float(amount),float(film),scale),wet.color,wet.amount,wet_film,scale);
     }
-    void fold_last() {
+    void fold_last(float scale) {
         if (!amount) return;
-        auto white=optics.coat({1,1,1},last,float(amount),float(film));
-        auto black=optics.coat({},last,float(amount),float(film));
-        additive=optics.coat(additive,last,float(amount),float(film));
+        auto white=optics.coat({1,1,1},last,float(amount),float(film),scale);
+        auto black=optics.coat({},last,float(amount),float(film),scale);
+        additive=optics.coat(additive,last,float(amount),float(film),scale);
         transmission={transmission.r*(white.r-black.r),transmission.g*(white.g-black.g),
                       transmission.b*(white.b-black.b)};
         amount=film=0;
     }
-    void add(double q,double thin,Color color,bool record) {
+    void add(float scale,double q,double thin,Color color,bool record) {
         if (q<=0) return;
-        if (amount && !same(color,last)) fold_last();
+        if (amount && !same(color,last)) fold_last(scale);
         last=color;
         amount+=q;
         film+=thin;
@@ -42,9 +42,9 @@ struct FixedCoat {
             else history.push_back({q,color.tracer});
         }
     }
-    void over(FixedCoat &&top) {
+    void over(float scale,FixedCoat &&top) {
         // A moving film from a newer pass demotes the old current pass.
-        fold_last();
+        fold_last(scale);
         top.additive=top.prefix(additive);
         top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
                           transmission.b*top.transmission.b};

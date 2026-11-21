@@ -193,12 +193,14 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
     if routing:
         doc["wet_rework"]["squeeze_routing"] = routing
+    if optical_depth_scale is not None:
+        doc["optical_depth_scale"]=optical_depth_scale
     if workable:
         doc["wet_rework"]["pickup_layers"] = "workable"
     edits = doc["actions"]
@@ -567,6 +569,9 @@ def run(strict_reference=False,performance=False):
         receipt["layered_slide_journal"] = squeeze_journal(folder/"layer-slide","pressure-rim/pressure/enabled.json",routing="layered-slide")
         receipt["layered_flow_journal"] = squeeze_journal(folder/"layer-flow","pressure-rim/pressure/enabled.json",routing="layered-flow")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
+        receipt["optical_depth_journal"] = squeeze_journal(folder/"optical-depth","pressure-rim/pressure/enabled.json",routing="pressure",optical_depth_scale=2)
+        assert receipt["optical_depth_journal"]["image_sha256"]!=receipt["pressure_journal"]["image_sha256"]
+        assert receipt["optical_depth_journal"]["balance_error"]==receipt["pressure_journal"]["balance_error"]
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)
         receipt["orientation"] = orientation_control(folder)

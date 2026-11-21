@@ -1,8 +1,10 @@
 # What the flat encounters on prepared canvas
 
-The artist starter now uses a rigid, warm, prepared-cotton proxy. Here the loaded red body looks more continuous than on the raw cotton relief, while the lighter stroke still exposes fine tracks. The repeated parallel bands and the rounded patch of color at lift occur on the smooth control too. Changing the ground alone cannot explain either feature. [Replayable artist setup](../../studies/prepared-oil-flat.json)
+The prepared-ground study uses a rigid, warm, prepared-cotton proxy. Here the loaded red body looks more continuous than on the raw cotton relief, while the lighter stroke still exposes fine tracks. The repeated parallel bands and the rounded patch of color at lift occur on the smooth control too. Changing the ground alone cannot explain either feature. [Replay this surface study](../../studies/prepared-oil-flat.json)
 
 ![Matched flat strokes on smooth, raw cotton and prepared surfaces, with native marks and enlarged body details](evidence/prepared-ground/Surface-comparison.png)
+
+The [current artist setup](../../studies/artist-oil.json) uses this same embedded support and a stronger film response. On the new smooth and prepared controls, reaching opacity still leaves measurable relief. Film response, mass on the brush and actual gaps are reported separately. [Eight matched coupons with whole marks and bristle details](Loaded-body.md#does-the-ground-show-through-because-paint-is-missing)
 
 ## Provenance and scale
 
