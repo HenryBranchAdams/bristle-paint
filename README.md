@@ -14,6 +14,8 @@ python3 paint.py render studies/oil-flat.json oil-flat.png
 
 Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero while moving to lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. [Operating checks, physical limits and version history](outputs/paint-physics/Ordered-aging.md)
 
+To leave a lighter passage and keep paint for the next one, ease pressure before reloading. On the same flat, lowering the second pull from 0.58 to 0.20 let the third pull deposit 294 native volume units, up from 210 at steady pressure. [Four pulls from one load](outputs/paint-physics/Depletion-tracks.md)
+
 To start with these settings on a blank canvas, create the example journal once and fork its initial revision. The new journal accepts one JSON action per line.
 
 ```sh

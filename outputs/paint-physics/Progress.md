@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Four pulls from a single load separated painted film from bare ground. On the fourth quarter-load pull the tips skipped 7.3% of a native crop and brush displacement filled those cells. Lightening pressure on the second pull saved enough paint to nearly recover its coverage on the third. Bypassing a tip-transfer restriction made the tracks more regular. The recommended flat keeps its existing settings. Next test how far the brush should displace a thin film across relief while retaining the pile-up in a loaded wet crossing. [Depletion, tip overlap and displacement](Depletion-tracks.md)
+
 Version two keeps fixed pigment at its original depth as oil loses workability. One update and sixty now give identical RGB and layer order for an unmoved blue-under-red stack. The recommended oil flat carries one red load through a wet crossing and three further strokes. [Aging, setup and operating checks](Ordered-aging.md)
 
 A flat can retain a directional bend through lift and the next print. The model reduced offset error on a water-wetted nylon test. On real oil scans, matching the simulated tip path still missed 199 of 200 dark endpoint samples in three thick marks. Bend remains experimental. [Mirrored contacts, wet prints and oil marks at two scales](Retained-bend.md)
