@@ -329,7 +329,7 @@ struct Engine {
     float squeeze_depth = -1;
     bool pressure_rim = false;
     double gap_pixel_um=0;
-    bool sliding_contact=false,layered_sliding=false;
+    bool sliding_contact=false,layered_sliding=false,layered_pressure=false;
     static constexpr bool limit_sliding_to_film=true;
     bool gap_wet_film=true;
     ContactGap contact_gap;
@@ -798,6 +798,10 @@ struct Engine {
         std::sort(moving.begin(),moving.end(),[&](int i,int j) {
             return field.pressure[i]==field.pressure[j] ? i<j : field.pressure[i]>field.pressure[j];
         });
+        if (layered_pressure) {
+            pressure_layers(moving,t,distance,width);
+            return;
+        }
         auto &parcels=displacement_parcels;
         parcels.assign(field.wet.size(),{});
         // Arriving liquid can flow through; draw the deficit from this cell's
@@ -861,9 +865,86 @@ struct Engine {
                  {c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at},
                  {c.pass,c.pass_roundoff,c.pass_film,c.pass_at}}};
     }
+    using Layers=std::array<RidgeFlow::Mixture,3>;
+    void receive_layers(int x,int y,const Layers &bands,double share,float t,float distance,float width) {
+        if (share<=0 || bands[0].amount+bands[1].amount+bands[2].amount==0) return;
+        Cell &c=canvas[size_t(y)*w+x];
+        expose(c,t,distance,width);
+        auto slots=wet_slots(c);
+        for (size_t k=0;k<slots.size();++k) {
+            if (bands[k].amount==0) continue;
+            auto &slot=slots[k];
+            RidgeFlow::Mixture mixed;
+            mixed.add_fraction(bands[k],share);
+            mixed.add(slot.paint,slot.film,slot.depth(),slot.depth());
+            mixed.store(slot.paint,slot.remainder,slot.film,slot.at,t,open_seconds);
+        }
+        ridge.mark(x,y);
+    }
+    double draw_pressure_layers(int x,int y,double demand,bool covered,Layers &drawn,
+                                float t,float distance,float width) {
+        Cell &c=canvas[size_t(y)*w+x];
+        if (mobile_depth(c,t)<=0) return 0.;
+        expose(c,t,distance,width);
+        auto slots=wet_slots(c);
+        double wet=slots[0].depth()+slots[1].depth()+slots[2].depth();
+        if (wet<=0) return 0.;
+        double local=std::min(demand,wet),limit=1.,z=0.,below=0.;
+        std::array<double,3> profile{};
+        for (size_t k=0;k<slots.size();++k) {
+            double depth=slots[k].depth(),uniform=local*depth/wet;
+            z=std::clamp(z+depth/wet,0.,1.);
+            // Integral of the pressure-driven velocity from the bed to z.
+            // A wetted tip has two no-slip walls. The exterior film has
+            // zero shear at its upper free surface.
+            double integral=covered ? z*z*(3.-2.*z) : .5*z*z*(3.-z);
+            profile[k]=local*(integral-below);
+            below=integral;
+            if (profile[k]>depth)
+                limit=std::min(limit,std::max(0.,depth-uniform)/(profile[k]-uniform));
+        }
+        double moved=0,tag=0,height=RidgeFlow::height(c);
+        for (size_t k=0;k<slots.size();++k) {
+            auto &s=slots[k];
+            double uniform=local*s.depth()/wet;
+            double amount=uniform+limit*(profile[k]-uniform);
+            lift_wet(s.paint,s.remainder,s.film,amount,drawn[k]);
+            moved+=drawn[k].amount;
+            tag+=drawn[k].tag;
+        }
+        c.rubbed*=float(std::max(0.,1.-moved/height));
+        squeezed_volume+=moved*cell_area;
+        squeezed_donor+=tag*cell_area;
+        ridge.mark(x,y);
+        return moved;
+    }
+    void pressure_layers(const std::vector<int> &moving,float t,float distance,float width) {
+        auto &f=contact_gap;
+        std::vector<Layers> incoming(f.wet.size());
+        for (int i:moving) {
+            double demand=0,p=f.pressure[i];
+            f.neighbors(i,[&](int j){demand+=std::max(0.,p-f.pressure[j]);});
+            if (demand<=0) continue;
+            int x=f.left+i%f.nx,y=f.top+i/f.nx;
+            Layers drawn{};
+            double local=draw_pressure_layers(x,y,demand,std::isfinite(f.gap[i]),drawn,t,distance,width);
+            auto &received=incoming[i];
+            double through=0,available=received[0].amount+received[1].amount+received[2].amount;
+            if (local<demand && available>0) through=std::min(1.,(demand-local)/available);
+            for (size_t k=0;k<drawn.size();++k) drawn[k].add_fraction(received[k],through);
+            f.neighbors(i,[&](int j){
+                if (p<=f.pressure[j]) return;
+                double share=(p-f.pressure[j])/demand;
+                for (size_t k=0;k<drawn.size();++k) incoming[j][k].add_fraction(drawn[k],share);
+            });
+            receive_layers(x,y,received,1.-through,t,distance,width);
+            received={};
+        }
+        for (size_t i=0;i<incoming.size();++i)
+            receive_layers(f.left+i%f.nx,f.top+i/f.nx,incoming[i],1.,t,distance,width);
+    }
     void slide_layers(int left,int top,int nx,const std::vector<double> &outgoing,
                      const std::vector<double> &ex,const std::vector<double> &sy,float t,float distance,float width) {
-        using Layers=std::array<RidgeFlow::Mixture,3>;
         std::vector<Layers> arriving(outgoing.size());
         for (size_t i=0;i<outgoing.size();++i) {
             if (outgoing[i]==0) continue;
@@ -907,16 +988,7 @@ struct Engine {
             auto &bands=arriving[i];
             if (bands[0].amount+bands[1].amount+bands[2].amount==0) continue;
             int x=left+i%nx,y=top+i/nx;
-            Cell &c=canvas[size_t(y)*w+x];
-            expose(c,t,distance,width);
-            auto slots=wet_slots(c);
-            for (size_t k=0;k<slots.size();++k) {
-                if (bands[k].amount==0) continue;
-                auto &slot=slots[k];
-                bands[k].add(slot.paint,slot.film,slot.depth(),slot.depth());
-                bands[k].store(slot.paint,slot.remainder,slot.film,slot.at,t,open_seconds);
-            }
-            ridge.mark(x,y);
+            receive_layers(x,y,bands,1.,t,distance,width);
         }
     }
 
@@ -2297,7 +2369,7 @@ void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled
 void bp_gap_stats(Engine *e,double *out) {
     for (size_t i=0;i<e->gap_status.size();++i) out[i]=e->gap_status[i];
 }
-void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0; e->layered_sliding=enabled==2;}
+void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0; e->layered_sliding=enabled>=2; e->layered_pressure=enabled==3;}
 void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
 void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }

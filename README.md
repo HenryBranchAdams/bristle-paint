@@ -4,26 +4,26 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 ## Start with the oil flat
 
-Use the [recommended oil study](studies/oil-flat.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm working surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
+Use the [recommended oil study](studies/prepared-oil-flat.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm effective primed-cotton surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
 
 ```sh
-python3 paint.py render studies/oil-flat.json oil-flat.png
+python3 paint.py render studies/prepared-oil-flat.json oil-flat.png
 ```
 
-![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/ordered-aging/Oil-flat.png)
+![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/prepared-ground/Oil-flat.png)
 
-Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero while moving to lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. [Operating checks, physical limits and version history](outputs/paint-physics/Ordered-aging.md)
+Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero while moving to lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The height map and contact settings travel with every journal and fork. [Prepared support, operating checks and physical limits](outputs/paint-physics/Prepared-canvas.md)
 
-To leave a lighter passage and keep paint for the next one, ease pressure before reloading. On the same flat, lowering the second pull from 0.58 to 0.20 let the third pull deposit 294 native volume units, up from 210 at steady pressure. [Four pulls from one load](outputs/paint-physics/Depletion-tracks.md)
+To leave a lighter passage and keep paint for the next one, ease pressure before reloading. In the earlier raw-cotton study, lowering the second pull from 0.58 to 0.20 let the third pull deposit 294 native volume units, up from 210 at steady pressure. [Four pulls from one load](outputs/paint-physics/Depletion-tracks.md)
 
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)
 
-Sliding contact can also be tested on the same gesture. The depth-resolved experiment moves the upper and lower colors at the expected speeds in a shear test. A narrow streak still blurs on reversal. [Whole oil marks, streak profiles and two receiver prints](outputs/paint-physics/Layered-slide.md)
+Sliding contact can also be tested on the same gesture. The depth-resolved experiment moves the upper and lower colors at the expected speeds in a shear test. A narrow streak still blurs on reversal. A related squeeze experiment moves the expected fraction of lower pigment under a test plate and slightly worsens downstream color in scanned crossings. [Pressure and clean prints](outputs/paint-physics/Pressure-layers.md) [Whole oil marks, streak profiles and two receiver prints](outputs/paint-physics/Layered-slide.md)
 
 To start with these settings on a blank canvas, create the example journal once and fork its initial revision. The new journal accepts one JSON action per line.
 
 ```sh
-printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/oil-flat.json
+printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/prepared-oil-flat.json
 python3 paint.py fork oil-example.sqlite 0 my-oil.sqlite
 python3 paint.py serve my-oil.sqlite
 ```

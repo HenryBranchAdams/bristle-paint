@@ -68,31 +68,31 @@ def isolate():
     save(OUT/"stage-controls.json",dict(kernel=NATIVE_ID,rows=rows))
 
 
-def main():
-    OUT.mkdir(exist_ok=True,parents=True)
-    base=json.loads((EVIDENCE/"sliding-gap/results.json").read_text())
+def persistent_controls(lib,mode,base):
     dry=[]
     wet=[]
-    with kernel(Path(__file__).with_name("layered_flow.cpp").read_text()) as lib:
-        slide,squeeze=motion_controls(lib)
-        for scale in (1,2,4):
-            for load in ("stock","quarter load"):
-                row,_=fourth_pull(lib,load,"layered-slide",scale=scale,aligned=True)
-                ref=next(r for r in base["dry"] if r["scale"]==scale and r["load"]==load)
-                assert ref["incoming"]==row["incoming"]
-                split,_=fourth_pull(lib,load,"layered-slide",scale=scale,aligned=True,split=True)
-                assert row==split
-                no_failure(row["stroke"])
-                dry.append(dict(scale=scale,load=load,**row))
-            for case in (("deep","shallow","wiped","set") if scale==2 else ("deep",)):
-                row=crossing(scale,case,.25,margins=True,routing="layered-slide",print_gap=25)
-                ref=next(r for r in base["wet"] if r["scale"]==scale and r["case"]==case)
-                assert ref["source_sha256"]==row["source_sha256"]
-                no_failure(row["gross"])
-                wet.append(dict(scale=scale,**row))
+    for scale in (1,2,4):
+        for load in ("stock","quarter load"):
+            row,_=fourth_pull(lib,load,mode,scale=scale,aligned=True)
+            ref=next(r for r in base["dry"] if r["scale"]==scale and r["load"]==load)
+            assert ref["incoming"]==row["incoming"]
+            split,_=fourth_pull(lib,load,mode,scale=scale,aligned=True,split=True)
+            assert row==split
+            no_failure(row["stroke"])
+            dry.append(dict(scale=scale,load=load,**row))
+        for case in (("deep","shallow","wiped","set") if scale==2 else ("deep",)):
+            row=crossing(scale,case,.25,margins=True,routing=mode,print_gap=25)
+            ref=next(r for r in base["wet"] if r["scale"]==scale and r["case"]==case)
+            assert ref["source_sha256"]==row["source_sha256"]
+            no_failure(row["gross"])
+            wet.append(dict(scale=scale,**row))
+    return dry,wet
+
+
+def render_starter(output,mode):
     study=json.loads((ROOT/"studies/oil-flat.json").read_text())
-    study["wet_rework"]["squeeze_routing"]="layered-slide"
-    save(OUT/"study.json",study)
+    study["wet_rework"]["squeeze_routing"]=mode
+    save(output/"study.json",study)
     with Engine(study) as brush:
         states=[]
         for action in study["actions"]:
@@ -103,9 +103,18 @@ def main():
                 no_failure(stats["last_stroke"])
                 states.append(stats)
         w,h,pixels=brush.pixels()
-    Image.frombytes("RGB",(w,h),pixels).save(OUT/"Oil-flat.png")
+    Image.frombytes("RGB",(w,h),pixels).save(output/"Oil-flat.png")
+    return dict(strokes=states,pixel_sha256=hashlib.sha256(pixels).hexdigest())
+
+
+def main():
+    OUT.mkdir(exist_ok=True,parents=True)
+    base=json.loads((EVIDENCE/"sliding-gap/results.json").read_text())
+    with kernel(Path(__file__).with_name("layered_flow.cpp").read_text()) as lib:
+        slide,squeeze=motion_controls(lib)
+        dry,wet=persistent_controls(lib,"layered-slide",base)
     save(OUT/"results.json",dict(engine=ENGINE_ID,kernel=NATIVE_ID,sliding=slide,squeeze=squeeze,dry=dry,
-        wet=wet,starter=dict(strokes=states,pixel_sha256=hashlib.sha256(pixels).hexdigest())))
+        wet=wet,starter=render_starter(OUT,"layered-slide")))
 
 
 if __name__=="__main__":

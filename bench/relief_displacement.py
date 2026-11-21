@@ -157,9 +157,9 @@ def fourth_pull(lib,load,mode,split=False,scale=4,aligned=False):
         for action in doc["actions"][:-1]:
             brush.apply(action)
         result["incoming"]=brush.brush_inventory("flat")
-        lib.trial_route({"still":0,"stock":0,"relief":1,"front":2,"coated":3,"film":4,"both":5,"gap":0,"sliding-gap":0,"layered-slide":0}[mode])
-        if mode in ("gap","sliding-gap","layered-slide"):
-            brush.lib.bp_sliding_contact(brush.handle,{"gap":0,"sliding-gap":1,"layered-slide":2}[mode])
+        lib.trial_route({"still":0,"stock":0,"relief":1,"front":2,"coated":3,"film":4,"both":5,**dict.fromkeys(engine.GAP_ROUTING,0)}[mode])
+        if mode in engine.GAP_ROUTING:
+            brush.lib.bp_sliding_contact(brush.handle,engine.GAP_ROUTING[mode])
             brush.lib.bp_gap_pitch(brush.handle,200/scale)
             brush.config["wet_rework"]["squeeze_routing"]=mode
         if mode=="still":

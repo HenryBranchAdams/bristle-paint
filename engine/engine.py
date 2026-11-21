@@ -18,6 +18,7 @@ import tempfile
 import zlib
 
 ROOT = Path(__file__).resolve().parent
+GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 FORMAT = "bristle-paint/2"
 LEGACY_FORMAT = "bristle-paint/1"
 SOURCE = ROOT / "src" / "bristle.cpp"
@@ -315,9 +316,9 @@ def config_of(document):
                 raise ValueError("wet_rework.pickup_layers must be workable")
             config["wet_rework"]["pickup_layers"] = "workable"
         if "squeeze_routing" in option:
-            if option["squeeze_routing"] not in ("pressure","gap","sliding-gap","layered-slide") or "squeeze_depth" not in option:
-                raise ValueError("squeeze_routing must select pressure, gap, sliding-gap or layered-slide and requires a squeeze_depth")
-            if option["squeeze_routing"] in ("gap","sliding-gap","layered-slide") and "ground_map" not in surface:
+            if option["squeeze_routing"] not in ("pressure",*GAP_ROUTING) or "squeeze_depth" not in option:
+                raise ValueError("squeeze_routing must select a supported pressure or gap model and requires a squeeze_depth")
+            if option["squeeze_routing"] in GAP_ROUTING and "ground_map" not in surface:
                 raise ValueError("gap routing needs a ground_map with physical pitch and height")
             config["wet_rework"]["squeeze_routing"]=option["squeeze_routing"]
         if "squeeze_depth" in option:
@@ -394,9 +395,9 @@ class Engine:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
             if "pickup_layers" in c["wet_rework"]:
                 self.lib.bp_pickup_undercoat(self.handle, 1)
-            if c["wet_rework"].get("squeeze_routing") in ("gap","sliding-gap","layered-slide"):
+            if c["wet_rework"].get("squeeze_routing") in GAP_ROUTING:
                 mm=c["canvas"]["ground_map"]["mm_per_unit"]
-                self.lib.bp_sliding_contact(self.handle,{"gap":0,"sliding-gap":1,"layered-slide":2}[c["wet_rework"]["squeeze_routing"]])
+                self.lib.bp_sliding_contact(self.handle,GAP_ROUTING[c["wet_rework"]["squeeze_routing"]])
                 self.lib.bp_gap_pitch(self.handle,1000*mm/self.pixels_per_unit)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
                 self.lib.bp_pressure_rim(self.handle,1)
@@ -754,7 +755,7 @@ class Engine:
             self.lib.bp_squeeze_stats(self.handle,displacement)
             result["last_stroke"]["displaced_volume"]=displacement[0]
             result["last_stroke"]["displaced_donor"]=displacement[1]
-        if self.config.get("wet_rework",{}).get("squeeze_routing") in ("gap","sliding-gap","layered-slide"):
+        if self.config.get("wet_rework",{}).get("squeeze_routing") in GAP_ROUTING:
             statuses=(ct.c_double*4)()
             self.lib.bp_gap_stats(self.handle,statuses)
             result["last_stroke"]["gap_steps"]=dict(zip(("idle","projected","sealed","unconverged"),map(int,statuses)))

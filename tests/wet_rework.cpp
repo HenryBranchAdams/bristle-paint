@@ -287,11 +287,12 @@ static void confined_charge() {
 
 // Two identical occupied footprints impose the same gap as one. A held tip
 // has no second volume budget. A lifted tip clears the film on this support.
-static void gap_tip_controls() {
+static void gap_tip_controls(bool pressure_layers=false) {
     std::vector<double> original;
     for (int duplicate : {0,1}) {
         Engine e(24,24,2,0xffffff,60,false,1);
         e.paint_unit_um=40; e.full_indent_um=500; e.gap_pixel_um=50;
+        bp_sliding_contact(&e,pressure_layers ? 3 : 0);
         bp_rework_depth(&e,1);
         for (int y=0;y<24;++y) for (int x=0;x<24;++x) {
             auto &c=e.canvas[y*24+x];
@@ -397,7 +398,42 @@ static void layered_slide_control() {
     }
 }
 
+static void pressure_pigment_control() {
+    Engine e(14,1,4,0xffffff,60,false,1);
+    e.stroke_number=1; bp_rework_depth(&e,2); bp_sliding_contact(&e,3);
+    for (int x=1;x<13;++x) {
+        Cell &c=e.canvas[x];
+        c.contact=1;
+        c.buried.add(2,{0,0,1,float(x==1 || x==12)});
+        c.pass.add(3,{1,0,0,0});
+    }
+    auto &f=e.contact_gap;
+    f.reset(0,0,14,1);
+    for (int x=1;x<13;++x) f.gap[x]=4.99;
+    e.project_contact_gap(0,0,8);
+    for (int x:{0,13}) {
+        const Cell &c=e.canvas[x];
+        close_to(c.buried.amount,.06*.352,2e-7);
+        close_to(c.buried.color.tracer,1);
+        close_to(c.pass.amount,.06*(1.-.352),2e-7);
+        close_to(c.pass.color.tracer,0);
+        close_to(c.exposed.amount,0);
+    }
+    close_to(bp_canvas_donor(&e),4);
+    close_to(bp_canvas_amount(&e),60);
+    // Outside the occupied footprint the upper surface is shear-free.
+    Engine open(1,1,2,0xffffff,60,false,1);
+    open.stroke_number=1; bp_rework_depth(&open,2);
+    open.canvas[0].buried.add(2,{0,0,1,1});
+    open.canvas[0].exposed.add(3,{1,0,0,0});
+    Engine::Layers parcel{};
+    close_to(open.draw_pressure_layers(0,0,1,false,parcel,0,0,8),1);
+    close_to(parcel[0].tag,.208);
+}
+
 int main() {
+    pressure_pigment_control();
+    gap_tip_controls(true);
     layered_slide_control();
     sliding_controls();
     confined_charge();

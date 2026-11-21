@@ -1,0 +1,269 @@
+{
+  "archive_sha256": "24e582caf45d391982776c7ba761139fb8cd532a5166964fec0a11ffc1f16928",
+  "rows": [
+    {
+      "series": "oil0",
+      "mark": 23,
+      "cases": {
+        "layered-slide": {
+          "regions": {
+            "last_width": {
+              "valid": 6642,
+              "dark": 3077,
+              "predicted": 1744,
+              "coincident": 1208,
+              "contrast_mae": 0.26463522036774917
+            },
+            "last_quarter": {
+              "valid": 1099,
+              "dark": 93,
+              "predicted": 0,
+              "coincident": 0,
+              "contrast_mae": 0.10601368326072592
+            }
+          },
+          "balance": 0.000651
+        },
+        "layered-flow": {
+          "regions": {
+            "last_width": {
+              "valid": 6642,
+              "dark": 3077,
+              "predicted": 1744,
+              "coincident": 1208,
+              "contrast_mae": 0.26463522036774917
+            },
+            "last_quarter": {
+              "valid": 1099,
+              "dark": 93,
+              "predicted": 0,
+              "coincident": 0,
+              "contrast_mae": 0.10601368326072592
+            }
+          },
+          "balance": 0.000651
+        }
+      }
+    },
+    {
+      "series": "oil0",
+      "mark": 24,
+      "cases": {
+        "layered-slide": {
+          "regions": {
+            "last_width": {
+              "valid": 7600,
+              "dark": 4948,
+              "predicted": 1926,
+              "coincident": 1919,
+              "contrast_mae": 0.34041942821595
+            },
+            "last_quarter": {
+              "valid": 1900,
+              "dark": 401,
+              "predicted": 2,
+              "coincident": 2,
+              "contrast_mae": 0.1921002513661598
+            }
+          },
+          "balance": -0.000253
+        },
+        "layered-flow": {
+          "regions": {
+            "last_width": {
+              "valid": 7600,
+              "dark": 4948,
+              "predicted": 1926,
+              "coincident": 1919,
+              "contrast_mae": 0.3404197729145876
+            },
+            "last_quarter": {
+              "valid": 1900,
+              "dark": 401,
+              "predicted": 2,
+              "coincident": 2,
+              "contrast_mae": 0.1921002513661598
+            }
+          },
+          "balance": -0.000253
+        }
+      }
+    },
+    {
+      "series": "oil0",
+      "mark": 25,
+      "cases": {
+        "layered-slide": {
+          "regions": {
+            "last_width": {
+              "valid": 7505,
+              "dark": 3545,
+              "predicted": 1810,
+              "coincident": 1044,
+              "contrast_mae": 0.3475910443551382
+            },
+            "last_quarter": {
+              "valid": 1805,
+              "dark": 459,
+              "predicted": 0,
+              "coincident": 0,
+              "contrast_mae": 0.30116704935364497
+            }
+          },
+          "balance": -0.00064
+        },
+        "layered-flow": {
+          "regions": {
+            "last_width": {
+              "valid": 7505,
+              "dark": 3545,
+              "predicted": 1810,
+              "coincident": 1044,
+              "contrast_mae": 0.3475913462671529
+            },
+            "last_quarter": {
+              "valid": 1805,
+              "dark": 459,
+              "predicted": 0,
+              "coincident": 0,
+              "contrast_mae": 0.30116704935364497
+            }
+          },
+          "balance": -0.000636
+        }
+      }
+    },
+    {
+      "series": "oil2",
+      "mark": 10,
+      "cases": {
+        "layered-slide": {
+          "regions": {
+            "last_width": {
+              "valid": 2421,
+              "dark": 356,
+              "predicted": 674,
+              "coincident": 199,
+              "contrast_mae": 0.3300738957517591
+            },
+            "last_quarter": {
+              "valid": 555,
+              "dark": 40,
+              "predicted": 5,
+              "coincident": 0,
+              "contrast_mae": 0.1425583047447133
+            }
+          },
+          "balance": 4.7e-05
+        },
+        "layered-flow": {
+          "regions": {
+            "last_width": {
+              "valid": 2421,
+              "dark": 356,
+              "predicted": 674,
+              "coincident": 199,
+              "contrast_mae": 0.3300758422689336
+            },
+            "last_quarter": {
+              "valid": 555,
+              "dark": 40,
+              "predicted": 5,
+              "coincident": 0,
+              "contrast_mae": 0.1425583047447133
+            }
+          },
+          "balance": 4.7e-05
+        }
+      }
+    },
+    {
+      "series": "oil2",
+      "mark": 14,
+      "cases": {
+        "layered-slide": {
+          "regions": {
+            "last_width": {
+              "valid": 2888,
+              "dark": 553,
+              "predicted": 195,
+              "coincident": 135,
+              "contrast_mae": 0.20973450177138628
+            },
+            "last_quarter": {
+              "valid": 705,
+              "dark": 6,
+              "predicted": 2,
+              "coincident": 0,
+              "contrast_mae": 0.05533256321441315
+            }
+          },
+          "balance": 7e-05
+        },
+        "layered-flow": {
+          "regions": {
+            "last_width": {
+              "valid": 2888,
+              "dark": 553,
+              "predicted": 195,
+              "coincident": 135,
+              "contrast_mae": 0.20973539225018176
+            },
+            "last_quarter": {
+              "valid": 705,
+              "dark": 6,
+              "predicted": 2,
+              "coincident": 0,
+              "contrast_mae": 0.05533256321441315
+            }
+          },
+          "balance": 7e-05
+        }
+      }
+    },
+    {
+      "series": "oil2",
+      "mark": 17,
+      "cases": {
+        "layered-slide": {
+          "regions": {
+            "last_width": {
+              "valid": 2830,
+              "dark": 1038,
+              "predicted": 721,
+              "coincident": 556,
+              "contrast_mae": 0.24085704808325728
+            },
+            "last_quarter": {
+              "valid": 683,
+              "dark": 38,
+              "predicted": 0,
+              "coincident": 0,
+              "contrast_mae": 0.098750102242444
+            }
+          },
+          "balance": 0.000109
+        },
+        "layered-flow": {
+          "regions": {
+            "last_width": {
+              "valid": 2830,
+              "dark": 1038,
+              "predicted": 721,
+              "coincident": 556,
+              "contrast_mae": 0.24085548592041098
+            },
+            "last_quarter": {
+              "valid": 683,
+              "dark": 38,
+              "predicted": 0,
+              "coincident": 0,
+              "contrast_mae": 0.098750102242444
+            }
+          },
+          "balance": 0.000109
+        }
+      }
+    }
+  ]
+}

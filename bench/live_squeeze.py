@@ -46,7 +46,7 @@ def add_print_gaps(doc, scale, gap):
     return ((75+gap)*scale,2*(75+gap)*scale)
 
 
-def run(scale, case, depth, leveling=False, margins=False, routing=None, destination=OUT, print_gap=0):
+def run(scale, case, depth, leveling=False, margins=False, routing=None, destination=OUT, print_gap=0, after_crossing=None, after_prints=None):
     doc,labels=study(scale,case if case in ("set","absent","shallow","wiped") else "deep",True)
     if margins:
         add_side_margins(doc,scale)
@@ -94,6 +94,8 @@ def run(scale, case, depth, leveling=False, margins=False, routing=None, destina
             b.apply(doc["actions"][start])
         else:
             b.apply(stroke, observer=observe, interval_ms=4, transfer_sink=lambda block:blocks.append(bytes(block)))
+        if after_crossing is not None:
+            after_crossing(b)
         after=material()
         ledger=b.weigh()
         gross=b.stats()["last_stroke"] if case!="wait" else {}
@@ -147,6 +149,8 @@ def run(scale, case, depth, leveling=False, margins=False, routing=None, destina
         def coupons(field):
             return [float(field[:,x:x+75*scale].sum()*factor) for x in ((75+print_gap)*scale,2*(75+print_gap)*scale)]
         prints=coupons(blue)
+        if after_prints is not None:
+            after_prints(b,blue,factor)
         initial_prints=coupons(after[1])
         if print_gap:
             assert max(initial_prints)<1e-8, initial_prints

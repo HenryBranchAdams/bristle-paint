@@ -1,5 +1,9 @@
 # Measuring oil paint in the headless brush engine
 
+The artist flat now starts on an effective prepared-cotton ground. Twelve matched strokes separate physical gaps, backing visibility and relief over wet or set paint. In the prepared light stroke the full body contained paint while 56% of the backing contrast remained. [Smooth, raw and prepared coupons](Prepared-canvas.md)
+
+An experimental closing-contact calculation now expels 35.2% lower pigment, as predicted for its ideal film. Both receiver prints carry more donor, and photographed downstream color gets slightly worse. Unequal channels expose the next pressure-routing error. [Tagged squeeze and receiver prints](Pressure-layers.md)
+
 The sliding flat now carries the right share from each depth in a two-color shear test. On the finest wet crossing, blue on the first clean print changed from 6.35 to 6.10 µg. A 0.4 mm streak still spreads on reversal, and a stationary squeeze still expels only the top color. [Depth-dependent travel, four-pitch ribbon test and receiver prints](Layered-slide.md)
 
 Sliding the wetted part of the tip carried a thick film 0.077 mm forward across a test ridge and kept 255 of 423 skipped sites bare on a depleted stroke. A two-color shear test then exposed excess movement in the upper coat and zero movement in the lower one, despite correct total travel. The recommended flat keeps pressure routing. [Tagged films, real oil endings and replay](Sliding-gap.md)

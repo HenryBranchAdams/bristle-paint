@@ -14,12 +14,13 @@ from terminal_turn import registered_end
 from track_ground import GROUND, OLD, experiment, fit, gesture, on_ground, prepare_mark, rgb_samples, save, smudges
 
 
-def main(archive,gap=False,sliding=False,layered=False):
+def main(archive,gap=False,sliding=False,layered=False,pressure_layers=False):
+    layered=layered or pressure_layers
     sliding=sliding or layered
     gap=gap or sliding
     output=OUT.parent/("sliding-gap" if sliding else "moving-gap") if gap else OUT
     if layered:
-        output=OUT.parent/"layered-slide"
+        output=OUT.parent/("layered-flow" if pressure_layers else "layered-slide")
     with np.load(GROUND) as bed:
         relief=bed["plain_relief_um"]
     plate=Image.new("RGB",(900,540),"white")
@@ -43,10 +44,10 @@ def main(archive,gap=False,sliding=False,layered=False):
                 frames=[("Real oil",scan)]
                 modes=("gap","sliding-gap") if sliding else ((0,"gap") if gap else range(6))
                 if layered:
-                    modes=("sliding-gap","layered-slide")
+                    modes=("layered-slide","layered-flow") if pressure_layers else ("sliding-gap","layered-slide")
                 for mode in modes:
                     lib.trial_route(0 if gap else mode)
-                    if mode in ("gap","sliding-gap","layered-slide"):
+                    if mode in ("gap","sliding-gap","layered-slide","layered-flow"):
                         doc["wet_rework"]["squeeze_routing"]=mode
                     frame,_,error=render(doc)
                     signal=image_contrast(rgb_samples(np.asarray(frame,dtype=float),sites),params)
@@ -58,11 +59,11 @@ def main(archive,gap=False,sliding=False,layered=False):
                         metrics[label]=dict(valid=int(mask.sum()),dark=int(dark.sum()),predicted=int(predicted.sum()),
                                             coincident=int((dark&predicted).sum()),contrast_mae=float(np.mean(abs(signal[mask]-ref[mask]))))
                     entry["cases"][mode]=dict(regions=metrics,balance=error)
-                    if mode in (0,3,"gap","sliding-gap","layered-slide"):
+                    if mode in (0,3,"gap","sliding-gap","layered-slide","layered-flow"):
                         inv=np.linalg.inv(np.vstack([transform.T,[0,0,1]]))[:2]
                         inv[:,2]-=low
                         label={0:"Current pressure",3:"Receiving film eases the rise","gap":"Moving bristle gap",
-                               "sliding-gap":"Moving gap with sliding","layered-slide":"Sliding by paint depth" }[mode]
+                               "sliding-gap":"Moving gap with sliding","layered-slide":"Sliding by paint depth","layered-flow":"Sliding and pressure by depth" }[mode]
                         frames.append((label,
                                        frame.transform(scan.size,Image.Transform.AFFINE,(inv*scale).ravel(),Image.Resampling.BILINEAR,
                                                        fillcolor=tuple(params["paper"]))))
@@ -92,5 +93,6 @@ if __name__=="__main__":
     p.add_argument("--gap",action="store_true")
     p.add_argument("--sliding",action="store_true")
     p.add_argument("--layered",action="store_true")
+    p.add_argument("--pressure-layers",action="store_true")
     args=p.parse_args()
-    main(args.archive,args.gap,args.sliding,args.layered)
+    main(args.archive,args.gap,args.sliding,args.layered,args.pressure_layers)

@@ -30,15 +30,17 @@ extern "C" void trial_layer_slide(int upper,int sign,int repeats,int layered,int
 
 // Short normal closure, uniform strip between stationary walls, sealed sides.
 // A two-color outlet measures which stratum contributes to the pressure flux.
-extern "C" void trial_squeeze_stack(int steps,double closure,double *out) {
+extern "C" void trial_pressure_stack(int route,int pattern,int steps,double closure,double *out) {
     const int w=64,h=6,start=10,end=54;
     Engine e(w,h,11,0xffffff,60,false,1);
     e.stroke_number=1;
-    bp_rework_depth(&e,2);
+    bp_rework_depth(&e,2); bp_sliding_contact(&e,route);
     for (int y=0;y<h;++y) for (int x=start;x<end;++x) {
         Cell &c=e.canvas[size_t(y)*w+x];
-        c.buried.add(2,{0,0,1,1});
-        c.exposed.add(3,{1,0,0,0});
+        bool edge=x==start || x==end-1;
+        bool tagged=pattern==0 || (pattern==1 && edge) || (pattern==2 && !edge);
+        c.buried.add(2,{0,0,1,float(tagged)});
+        c.exposed.add(3,{1,0,0,float(pattern==3)});
     }
     double total=bp_canvas_amount(&e),donor=bp_canvas_donor(&e);
     for (int s=1;s<=steps;++s) {
@@ -58,6 +60,10 @@ extern "C" void trial_squeeze_stack(int steps,double closure,double *out) {
     }
     out[0]=expelled; out[1]=blue; out[2]=total-bp_canvas_amount(&e);
     out[3]=donor-bp_canvas_donor(&e); out[4]=e.gap_status[ContactGap::unconverged];
+}
+
+extern "C" void trial_squeeze_stack(int steps,double closure,double *out) {
+    trial_pressure_stack(2,0,steps,closure,out);
 }
 
 // 0.4 mm-wide tagged ribbon, run at matched physical width and travel.
@@ -98,4 +104,26 @@ extern "C" void trial_shear_ribbon(int scale,int upper,int reverse,int fed,doubl
         profile[x]=0;
         for (auto &slot:slots) profile[x]+=slot.depth()*slot.paint.color.tracer/(upper ? 3 : 2);
     }
+}
+
+// Equal-length flooded outlets at different roof heights. A small central
+// piston releases a prescribed volume through both branches. A common
+// entrance cell belongs to the piston; both outlet faces are at zero pressure.
+extern "C" void trial_channel_split(int arm,double left_height,double right_height,double *out) {
+    const int n=2*arm+3,mid=n/2;
+    Engine e(n,1,11,0xffffff,60,false,1);
+    e.stroke_number=1; bp_rework_depth(&e,2); bp_sliding_contact(&e,3);
+    auto &f=e.contact_gap;
+    f.reset(0,0,n,1);
+    for (int x=1;x<n-1;++x) {
+        double gap=x<mid ? left_height : x>mid ? right_height : (left_height+right_height)*.5;
+        e.canvas[x].exposed.add(gap+(x==mid?.0625:0.),{0,0,1,1});
+        f.gap[x]=gap;
+    }
+    double initial=bp_canvas_amount(&e);
+    e.project_contact_gap(0,0,4);
+    out[0]=RidgeFlow::height(e.canvas.front());
+    out[1]=RidgeFlow::height(e.canvas.back());
+    out[2]=initial-bp_canvas_amount(&e);
+    out[3]=e.gap_status[ContactGap::unconverged];
 }

@@ -11,7 +11,8 @@ from matched_receiver import (COLOR, NATIVE_ID, OUT as PRIOR, Pair, experiment, 
                               optical_blue, pair_docs, read, render, save, smudges, wider)
 
 
-def compare(raw,pressure=False,gap=False,sliding=False,layered=False):
+def compare(raw,pressure=False,gap=False,sliding=False,layered=False,pressure_layers=False):
+    layered=layered or pressure_layers
     sliding=sliding or layered
     gap=gap or sliding
     destination=OUT.parent/"pressure-rim" if pressure else OUT
@@ -24,11 +25,11 @@ def compare(raw,pressure=False,gap=False,sliding=False,layered=False):
             relief=data["plain_relief_um"]
         destination=OUT.parent/("sliding-gap" if sliding else "moving-gap")
         if layered:
-            destination=OUT.parent/"layered-slide"
+            destination=OUT.parent/("layered-flow" if pressure_layers else "layered-slide")
         destination.mkdir(exist_ok=True,parents=True)
         modes=(("gap" if sliding else "pressure",.25),("sliding-gap" if sliding else "gap",.25))
         if layered:
-            modes=(("sliding-gap",.25),("layered-slide",.25))
+            modes=(("layered-slide" if pressure_layers else "sliding-gap",.25),("layered-flow" if pressure_layers else "layered-slide",.25))
     smudges.ARCHIVE = raw
     protocol = json.loads((PRIOR / "matched-receiver.json").read_text())
     registrations = json.loads((PRIOR / "scan-flanks.json").read_text())["rows"]
@@ -56,7 +57,7 @@ def compare(raw,pressure=False,gap=False,sliding=False,layered=False):
             for name,depth in modes:
                 if depth is not None:
                     doc["wet_rework"] = dict(doc["wet_rework"], squeeze_depth={"by_brush":{"receiver":depth}})
-                if name in ("pressure","gap","sliding-gap","layered-slide"):
+                if name in ("pressure","gap","sliding-gap","layered-slide","layered-flow"):
                     doc["wet_rework"]["squeeze_routing"]=name
                 base, frame, load = render(doc, pair)
                 if name == modes[0][0]:
@@ -94,5 +95,6 @@ if __name__ == "__main__":
     p.add_argument("--gap",action="store_true")
     p.add_argument("--sliding",action="store_true")
     p.add_argument("--layered",action="store_true")
+    p.add_argument("--pressure-layers",action="store_true")
     args=p.parse_args()
-    compare(args.archive,args.pressure,args.gap,args.sliding,args.layered)
+    compare(args.archive,args.pressure,args.gap,args.sliding,args.layered,args.pressure_layers)
