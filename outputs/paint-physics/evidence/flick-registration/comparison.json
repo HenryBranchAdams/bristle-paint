@@ -1,0 +1,3398 @@
+{
+  "kernel": "9477eb805bd93a02",
+  "source": "https://video.wixstatic.com/video/11ea1a_aeecef7542dc4d3187c85dac3ccd08a8/720p/mp4/file.mp4",
+  "sha256": "d452fd565342585e0651f254d9b3341cac33a89c46f1189b17c1f86f5282e7de",
+  "marks": [
+    {
+      "mark": 1,
+      "source_crop": [
+        255,
+        830,
+        200,
+        160
+      ],
+      "before_after_seconds": [
+        3.5,
+        5.4
+      ],
+      "phases": [
+        126,
+        130,
+        138,
+        143
+      ],
+      "paper": "#898689",
+      "stroke": {
+        "op": "stroke",
+        "brush": "flat",
+        "points": [
+          [
+            0.0,
+            116.6652,
+            34.48360000000001,
+            0.0,
+            0.0
+          ],
+          [
+            33.362999999999374,
+            116.6652,
+            34.48360000000001,
+            0.19000284750842683,
+            0.0
+          ],
+          [
+            66.72499999999945,
+            119.24700000000001,
+            36.42100000000001,
+            0.37999999999999745,
+            0.0
+          ],
+          [
+            100.08699999999953,
+            117.83413693346193,
+            36.648023143683716,
+            0.569997152491568,
+            0.0
+          ],
+          [
+            133.44999999999982,
+            117.8193224592221,
+            34.8456712672522,
+            0.76,
+            0.0
+          ],
+          [
+            166.811999999999,
+            117.65044247787608,
+            34.756637168141594,
+            0.76,
+            0.0
+          ],
+          [
+            200.17399999999907,
+            118.07847976307994,
+            34.53158933859821,
+            0.76,
+            0.0
+          ],
+          [
+            233.53699999999935,
+            118.4096742349457,
+            35.935340572556754,
+            0.76,
+            0.0
+          ],
+          [
+            266.89899999999943,
+            118.19891411648567,
+            36.451135241855866,
+            0.76,
+            0.0
+          ],
+          [
+            300.2609999999995,
+            118.10217176702864,
+            36.597729516288254,
+            0.76,
+            0.0
+          ],
+          [
+            333.6239999999989,
+            118.10217176702864,
+            36.597729516288254,
+            0.76,
+            0.0
+          ],
+          [
+            366.9859999999999,
+            118.10217176702864,
+            36.597729516288254,
+            0.76,
+            0.0
+          ],
+          [
+            400.34799999999905,
+            117.97818361303061,
+            36.8182625863771,
+            0.76,
+            0.0
+          ],
+          [
+            433.71099999999933,
+            118.81132075471697,
+            38.33962264150945,
+            0.7163629229373244,
+            0.0
+          ],
+          [
+            446.22137499999906,
+            118.0391334183937,
+            42.87085979032771,
+            0.7,
+            0.0
+          ],
+          [
+            467.0729999999994,
+            116.75209280076535,
+            50.42328390337238,
+            0.6318178845572175,
+            0.0
+          ],
+          [
+            492.09474999999907,
+            115.48188453512299,
+            63.6751779758095,
+            0.55,
+            0.0
+          ],
+          [
+            500.4359999999997,
+            115.05844793713163,
+            68.09282907662083,
+            0.4918137427211275,
+            0.0
+          ],
+          [
+            533.7979999999998,
+            114.32692307692307,
+            68.11538461538461,
+            0.2590896407774613,
+            0.0
+          ],
+          [
+            537.9681249999991,
+            111.42854441942822,
+            72.8950943817026,
+            0.23,
+            0.0
+          ],
+          [
+            567.159999999999,
+            91.13919878296147,
+            106.35420892494929,
+            0.08363773103679491,
+            0.0
+          ],
+          [
+            583.8414999999991,
+            72.48928597326329,
+            129.4643228757949,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "prior_use": "development",
+      "signal_observed": 0.8839405063823228,
+      "film_tracks": {
+        "body_row": 80,
+        "tip_row": 124,
+        "tail": 44,
+        "rows_with_signal": 43,
+        "mean_tracks": 2.8372093023255816,
+        "median_track_width": 5.0,
+        "mean_fill": 0.7600570022627013
+      },
+      "body_sites": 2461,
+      "reveals": [
+        {
+          "threshold": 60,
+          "sites": 2403,
+          "first_clear_contrast": 0.799667865533809,
+          "completed_contrast": 0.8890102758177149
+        },
+        {
+          "threshold": 65,
+          "sites": 2401,
+          "first_clear_contrast": 0.7599859123484338,
+          "completed_contrast": 0.8887928096835304
+        },
+        {
+          "threshold": 70,
+          "sites": 2354,
+          "first_clear_contrast": 0.7076721940643952,
+          "completed_contrast": 0.8909470440496134
+        }
+      ],
+      "trials": [
+        {
+          "offset_px": [
+            0,
+            0
+          ],
+          "volume": 58.43590626760647,
+          "beyond_crop": -2.5131654979304585e-08,
+          "in_body": 36.675181963683805,
+          "credited": 22.77989702086686,
+          "contrast": 0.5308641133978466,
+          "rms": 0.2571182831904506,
+          "tracks": {
+            "body_row": 61,
+            "tip_row": 87,
+            "tail": 26,
+            "rows_with_signal": 26,
+            "mean_tracks": 1.5769230769230769,
+            "median_track_width": 8.0,
+            "mean_fill": 0.8466833786125748
+          },
+          "revealed_floor": 32.39014905132353,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 18.797356981408207,
+          "final_revealed_credit": 22.275661375911092,
+          "native_crop_sha256": "5082fcb9bd6e0a888c28908cdf12012ad4de838d5b1680678d2b7d52e3074bea",
+          "shortfall_on_directly_printed_sites": 10.140179669292325,
+          "shortfall_on_other_sites": 0.045832298219757206,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.06928896401489508,
+                "flank": 0.012355958599718006,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.2909215649792858,
+                "flank": 0.0007813647647499106,
+                "peeling_sheet": 5.292572063341977,
+                "between_hairs": 1.3829426881377986,
+                "foot": 0.4337373053522018
+              },
+              "final": 7.565265135576714,
+              "camera_floor": 17.751277103088796,
+              "residual_after_brush_exchange": 0.08266522638607743
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 4.260438706581184,
+                "flank": 7.357314313404775,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.3635415947747407,
+                "flank": 1.50821461467898,
+                "peeling_sheet": 11.263126509056692,
+                "between_hairs": 1.5784002957147256,
+                "foot": 1.8479090597565615
+              },
+              "final": 29.10991682810709,
+              "camera_floor": 15.214631885290146,
+              "residual_after_brush_exchange": -1.069028265860581
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 2.81504318697944,
+                "flank": 4.097488998135627,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.4164018229734148,
+                "flank": 0.6148311371917449,
+                "peeling_sheet": 9.823888513380465,
+                "between_hairs": 1.319961142986664,
+                "foot": 0.6867485978856914
+              },
+              "final": 21.76072432905432,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.9863609295212932
+            }
+          },
+          "prints": [
+            101.62036363774817,
+            91.31003113248792
+          ],
+          "ledger_error": 3.6e-05,
+          "stock": [],
+          "fraction_width": 0.0,
+          "credited_rigid": 22.77989702086686
+        },
+        {
+          "offset_px": [
+            9,
+            9
+          ],
+          "volume": 60.88261066888087,
+          "beyond_crop": 9.5460990223728e-09,
+          "in_body": 50.74601742646337,
+          "credited": 27.904416985089483,
+          "contrast": 0.667076805692311,
+          "rms": 0.18894930063061863,
+          "tracks": {
+            "body_row": 70,
+            "tip_row": 95,
+            "tail": 25,
+            "rows_with_signal": 25,
+            "mean_tracks": 1.32,
+            "median_track_width": 30.0,
+            "mean_fill": 0.9307737891851418
+          },
+          "revealed_floor": 32.39014905132353,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 26.231976672981546,
+          "final_revealed_credit": 27.395755293990078,
+          "native_crop_sha256": "6cd57c50d20c629b6bb73e52708904d3b5b44b7d7cd166d211c5ec12ca027f28",
+          "shortfall_on_directly_printed_sites": 5.061492003289459,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.05568900156687177,
+                "flank": 0.08275057625459736,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.16359781497441575,
+                "flank": 0.0018754722256457616,
+                "peeling_sheet": 3.3909514584060756,
+                "between_hairs": 0.8417088616739716,
+                "foot": 0.36369960688090136
+              },
+              "final": 5.611662689807417,
+              "camera_floor": 10.673154693096876,
+              "residual_after_brush_exchange": 0.7113898978249491
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 7.018982794212487,
+                "flank": 13.075970908760675,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.257115120892302,
+                "flank": 2.188947638049072,
+                "peeling_sheet": 16.20273972277974,
+                "between_hairs": 2.225274481337596,
+                "foot": 2.6852261320153623
+              },
+              "final": 45.13435473665595,
+              "camera_floor": 22.292754295282066,
+              "residual_after_brush_exchange": -1.5199020613911856
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.5637092457242376,
+                "flank": 0.03888311684354507,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5781658090073365,
+                "flank": 0.0022646685520321657,
+                "peeling_sheet": 6.8026649917598085,
+                "between_hairs": 1.0912527910141758,
+                "foot": 0.2511419974311343
+              },
+              "final": 10.136593232871409,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8085106125391093
+            }
+          },
+          "prints": [
+            101.3944811035296,
+            91.19221181554224
+          ],
+          "ledger_error": 0.000103,
+          "stock": [],
+          "fraction_width": 0.25,
+          "credited_rigid": 27.90167621087312
+        },
+        {
+          "offset_px": [
+            18,
+            17
+          ],
+          "volume": 58.17663225948758,
+          "beyond_crop": -1.1392785381758586e-08,
+          "in_body": 44.73996351576456,
+          "credited": 24.091578997308844,
+          "contrast": 0.6077429849221523,
+          "rms": 0.22222106429400731,
+          "tracks": {
+            "body_row": 77,
+            "tip_row": 120,
+            "tail": 43,
+            "rows_with_signal": 29,
+            "mean_tracks": 1.5517241379310345,
+            "median_track_width": 9.0,
+            "mean_fill": 0.9331850491944527
+          },
+          "revealed_floor": 32.39014905132353,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 23.433156931243758,
+          "final_revealed_credit": 23.814208779121273,
+          "native_crop_sha256": "533b9c0a1662b28a05e31fb8f4c8bc051c40c2751e316e7def343f9c4a399348",
+          "shortfall_on_directly_printed_sites": 8.69303905348248,
+          "shortfall_on_other_sites": 0.18129093758761883,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.25139858034137774,
+                "flank": 0.08270562615704534,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.1915941084933229,
+                "flank": 0.0017142018855135007,
+                "peeling_sheet": 2.281563008498492,
+                "between_hairs": 0.4724528545882868,
+                "foot": 0.12052265569356187
+              },
+              "final": 4.0245502801709705,
+              "camera_floor": 12.898880271241069,
+              "residual_after_brush_exchange": 0.6225992445133683
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 5.975164764279317,
+                "flank": 10.957841454480615,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.0438884786559663,
+                "flank": 2.00319684172689,
+                "peeling_sheet": 15.76661397171193,
+                "between_hairs": 2.1060864572509552,
+                "foot": 1.9845456177465028
+              },
+              "final": 40.71541323559359,
+              "camera_floor": 20.067028717137873,
+              "residual_after_brush_exchange": -1.1219243502586167
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.9777430628505291,
+                "flank": 0.43152728774493626,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.8197315857135087,
+                "flank": 0.07976119728698709,
+                "peeling_sheet": 8.05462317492308,
+                "between_hairs": 1.548344661653511,
+                "foot": 1.025613904142951
+              },
+              "final": 13.436668755115809,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.4993238808003184
+            }
+          },
+          "prints": [
+            101.60854600517004,
+            91.33731482339587
+          ],
+          "ledger_error": 0.0003072119120588468,
+          "stock": [],
+          "fraction_width": 0.5,
+          "credited_rigid": 24.127357495730596
+        },
+        {
+          "offset_px": [
+            -9,
+            -9
+          ],
+          "volume": 61.013951518023546,
+          "beyond_crop": 1.482689526710601e-09,
+          "in_body": 15.594563077041048,
+          "credited": 13.509817666211266,
+          "contrast": 0.3092454834604788,
+          "rms": 0.35106278168536187,
+          "tracks": {
+            "body_row": 52,
+            "tip_row": 79,
+            "tail": 27,
+            "rows_with_signal": 27,
+            "mean_tracks": 1.4074074074074074,
+            "median_track_width": 29.5,
+            "mean_fill": 0.886261945153481
+          },
+          "revealed_floor": 32.39014905132353,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 5.673860401844616,
+          "final_revealed_credit": 13.047743965014465,
+          "native_crop_sha256": "3d15f82492edea1ed8813ad3f4304d3dd1565bdc81741ee5eb9c43e3e0de2c29",
+          "shortfall_on_directly_printed_sites": 16.638965070858127,
+          "shortfall_on_other_sites": 2.8171262513095474,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.01425619393797337,
+                "flank": 0.002939865020993304,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.16605473700899456,
+                "flank": 0.00043563600047656154,
+                "peeling_sheet": 4.186943111937542,
+                "between_hairs": 1.0178918020020098,
+                "foot": 0.627687538546187
+              },
+              "final": 6.118806926370699,
+              "camera_floor": 25.574898248538375,
+              "residual_after_brush_exchange": 0.10259804191652577
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.1727754390686786,
+                "flank": 0.10035326153622187,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.4246156145159744,
+                "flank": 0.03847056491005552,
+                "peeling_sheet": 5.947520426603631,
+                "between_hairs": 1.0242967614257845,
+                "foot": 1.3015536917351442
+              },
+              "final": 9.47575615067035,
+              "camera_floor": 7.391010739840567,
+              "residual_after_brush_exchange": 0.4661703908748578
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 7.438970678369875,
+                "flank": 13.071080213575472,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.4157010944986856,
+                "flank": 2.116441111622244,
+                "peeling_sheet": 16.263971312446966,
+                "between_hairs": 2.180833393368746,
+                "foot": 1.501161761805407
+              },
+              "final": 45.41938843949981,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": -0.5687711261876558
+            }
+          },
+          "prints": [
+            101.28108143588629,
+            91.20779955348837
+          ],
+          "ledger_error": 0.00012612546265700075,
+          "stock": [],
+          "fraction_width": -0.25,
+          "credited_rigid": 13.272198447190073
+        }
+      ],
+      "stock_trials": [
+        {
+          "offset_px": [
+            9,
+            9
+          ],
+          "volume": 60.88261066888087,
+          "beyond_crop": 9.5460990223728e-09,
+          "in_body": 50.74601742646337,
+          "credited": 27.904416985089483,
+          "contrast": 0.667076805692311,
+          "rms": 0.18894930063061863,
+          "tracks": {
+            "body_row": 70,
+            "tip_row": 95,
+            "tail": 25,
+            "rows_with_signal": 25,
+            "mean_tracks": 1.32,
+            "median_track_width": 30.0,
+            "mean_fill": 0.9307737891851418
+          },
+          "revealed_floor": 32.39014905132353,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 26.231976672981546,
+          "final_revealed_credit": 27.395755293990078,
+          "native_crop_sha256": "6cd57c50d20c629b6bb73e52708904d3b5b44b7d7cd166d211c5ec12ca027f28",
+          "shortfall_on_directly_printed_sites": 5.061492003289459,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.05568900156687177,
+                "flank": 0.08275057625459736,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.16359781497441575,
+                "flank": 0.0018754722256457616,
+                "peeling_sheet": 3.3909514584060756,
+                "between_hairs": 0.8417088616739716,
+                "foot": 0.36369960688090136
+              },
+              "final": 5.611662689807417,
+              "camera_floor": 10.673154693096876,
+              "residual_after_brush_exchange": 0.7113898978249491
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 7.018982794212487,
+                "flank": 13.075970908760675,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.257115120892302,
+                "flank": 2.188947638049072,
+                "peeling_sheet": 16.20273972277974,
+                "between_hairs": 2.225274481337596,
+                "foot": 2.6852261320153623
+              },
+              "final": 45.13435473665595,
+              "camera_floor": 22.292754295282066,
+              "residual_after_brush_exchange": -1.5199020613911856
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.5637092457242376,
+                "flank": 0.03888311684354507,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5781658090073365,
+                "flank": 0.0022646685520321657,
+                "peeling_sheet": 6.8026649917598085,
+                "between_hairs": 1.0912527910141758,
+                "foot": 0.2511419974311343
+              },
+              "final": 10.136593232871409,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8085106125391093
+            }
+          },
+          "prints": [
+            101.3944811035296,
+            91.19221181554224
+          ],
+          "ledger_error": 0.000103,
+          "stock": [
+            {
+              "state_sha256": "b842666dc3516c8f316ef5672fabbbee7f289729cd66b1194f692ff77addb520",
+              "eligible": 67.82397747039795,
+              "destination": 0
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            9,
+            9
+          ],
+          "volume": 61.29824160519514,
+          "beyond_crop": 1.62497926226024e-08,
+          "in_body": 51.11575856345735,
+          "credited": 27.919303519251116,
+          "contrast": 0.667832545069861,
+          "rms": 0.18897660697586458,
+          "tracks": {
+            "body_row": 70,
+            "tip_row": 95,
+            "tail": 25,
+            "rows_with_signal": 25,
+            "mean_tracks": 1.36,
+            "median_track_width": 29.5,
+            "mean_fill": 0.9334827391499055
+          },
+          "revealed_floor": 32.39014905132353,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 26.25333909476467,
+          "final_revealed_credit": 27.4105662947768,
+          "native_crop_sha256": "5f183e3eb7bd23684bb14698f444d52f61eb09ddf97ef3f1b53023867e855cd3",
+          "shortfall_on_directly_printed_sites": 5.046605469127826,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.05568900156687177,
+                "flank": 0.08275057625459736,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.1746639149980758,
+                "flank": 0.0018938614985174141,
+                "peeling_sheet": 3.3705931905816073,
+                "between_hairs": 0.8303387284011355,
+                "foot": 0.3638473754188758
+              },
+              "final": 5.5950902724362095,
+              "camera_floor": 10.641695741564035,
+              "residual_after_brush_exchange": 0.715313623716523
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 7.018982794212487,
+                "flank": 13.075970908760675,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.6471063284300103,
+                "flank": 2.1818023556386623,
+                "peeling_sheet": 16.240057327567666,
+                "between_hairs": 2.19692609718769,
+                "foot": 2.683954340557883
+              },
+              "final": 45.52066829102114,
+              "camera_floor": 22.324213246814907,
+              "residual_after_brush_exchange": -1.5241318613338137
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.5637092457242376,
+                "flank": 0.03888311684354507,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.6234794374978396,
+                "flank": 0.0022683949115372805,
+                "peeling_sheet": 6.816602980826582,
+                "between_hairs": 1.0774653138116195,
+                "foot": 0.25125878395376844
+              },
+              "final": 10.182483025487999,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8088157519188748
+            }
+          },
+          "prints": [
+            103.57745686956955,
+            91.52719257658188
+          ],
+          "ledger_error": 4.7e-05,
+          "stock": [
+            {
+              "state_sha256": "b842666dc3516c8f316ef5672fabbbee7f289729cd66b1194f692ff77addb520",
+              "eligible": 67.82397747039795,
+              "destination": 1
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            9,
+            9
+          ],
+          "volume": 62.93629823066386,
+          "beyond_crop": -5.809501857356736e-08,
+          "in_body": 52.69342020119802,
+          "credited": 27.93097771344037,
+          "contrast": 0.6699923190486319,
+          "rms": 0.18902167205824635,
+          "tracks": {
+            "body_row": 70,
+            "tip_row": 95,
+            "tail": 25,
+            "rows_with_signal": 25,
+            "mean_tracks": 1.4,
+            "median_track_width": 29.0,
+            "mean_fill": 0.9423293447406972
+          },
+          "revealed_floor": 32.39014905132353,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 26.27824726828112,
+          "final_revealed_credit": 27.42160498805606,
+          "native_crop_sha256": "6c3fc26a289d7f48d08a7cced8a18f7d5b762a752a549a1444a5cd332487d83d",
+          "shortfall_on_directly_printed_sites": 5.034931274938572,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.041055843456552006,
+                "flank": 0.07973175764515797,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.17009444283380748,
+                "flank": 0.008385897745364898,
+                "peeling_sheet": 3.367398204321805,
+                "between_hairs": 0.8334148171872227,
+                "foot": 0.36387828407164263
+              },
+              "final": 5.58343316626997,
+              "camera_floor": 10.618364441208541,
+              "residual_after_brush_exchange": 0.7194739190084141
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 7.033615952322805,
+                "flank": 13.078989727370113,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.188933153673638,
+                "flank": 4.2195595891142865,
+                "peeling_sheet": 16.256802060592747,
+                "between_hairs": 2.1777308845516976,
+                "foot": 2.6835008178278765
+              },
+              "final": 47.109987034928054,
+              "camera_floor": 22.3475445471704,
+              "residual_after_brush_exchange": -1.529145150525082
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.5637092457242376,
+                "flank": 0.03888311684354507,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5906357202880191,
+                "flank": 0.10698886380055485,
+                "peeling_sheet": 6.817132837774298,
+                "between_hairs": 1.0647028690314375,
+                "foot": 0.2511565652591564
+              },
+              "final": 10.242878087560847,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8096688688396227
+            }
+          },
+          "prints": [
+            111.66297753122288,
+            91.58468155125328
+          ],
+          "ledger_error": 6.373936298587068e-05,
+          "stock": [
+            {
+              "state_sha256": "b842666dc3516c8f316ef5672fabbbee7f289729cd66b1194f692ff77addb520",
+              "eligible": 67.82397747039795,
+              "destination": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mark": 2,
+      "source_crop": [
+        270,
+        664,
+        150,
+        168
+      ],
+      "before_after_seconds": [
+        9.0,
+        10.6
+      ],
+      "phases": [
+        288,
+        294,
+        296,
+        298
+      ],
+      "paper": "#909092",
+      "stroke": {
+        "op": "stroke",
+        "brush": "flat",
+        "points": [
+          [
+            0.0,
+            79.79653465346533,
+            29.68465346534653,
+            0.0,
+            0.0
+          ],
+          [
+            33.36200000000099,
+            84.51398264223725,
+            36.006750241080056,
+            0.1266654011010453,
+            0.0
+          ],
+          [
+            66.72500000000036,
+            84.45441624365482,
+            43.85817258883249,
+            0.25333459889895815,
+            0.0
+          ],
+          [
+            100.08699999999953,
+            84.45441624365482,
+            43.85817258883249,
+            0.37999999999999656,
+            0.0
+          ],
+          [
+            133.44900000000052,
+            82.72701688555344,
+            43.11069418386491,
+            0.5066654011010419,
+            0.0
+          ],
+          [
+            166.8119999999999,
+            82.46017699115043,
+            41.90265486725663,
+            0.6333345988989547,
+            0.0
+          ],
+          [
+            200.1740000000009,
+            81.85365853658539,
+            42.31707317073172,
+            0.76,
+            0.0
+          ],
+          [
+            233.53600000000006,
+            80.8658536585366,
+            44.70731707317074,
+            0.76,
+            0.0
+          ],
+          [
+            266.89900000000125,
+            80.78048780487806,
+            44.775609756097566,
+            0.76,
+            0.0
+          ],
+          [
+            287.750500000001,
+            80.4590592302178,
+            52.49637353543031,
+            0.7,
+            0.0
+          ],
+          [
+            300.2610000000004,
+            80.2662082514735,
+            57.12868369351672,
+            0.6100028774908312,
+            0.0
+          ],
+          [
+            308.60200000000077,
+            77.14379337148874,
+            65.80061884291328,
+            0.55,
+            0.0
+          ],
+          [
+            329.45350000000053,
+            69.33813051691511,
+            87.47941704068727,
+            0.23,
+            0.0
+          ],
+          [
+            333.6239999999998,
+            67.77692307692308,
+            91.8153846153846,
+            0.18399779392370613,
+            0.0
+          ],
+          [
+            350.3050000000003,
+            51.70262083049695,
+            120.19530292716132,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "prior_use": "development",
+      "signal_observed": 0.8522254386228307,
+      "film_tracks": {
+        "body_row": 106,
+        "tip_row": 157,
+        "tail": 51,
+        "rows_with_signal": 48,
+        "mean_tracks": 3.0,
+        "median_track_width": 11.0,
+        "mean_fill": 0.8272543508946842
+      },
+      "body_sites": 3583,
+      "reveals": [
+        {
+          "threshold": 60,
+          "sites": 2348,
+          "first_clear_contrast": 0.855562925866233,
+          "completed_contrast": 0.904337270220057
+        },
+        {
+          "threshold": 65,
+          "sites": 2360,
+          "first_clear_contrast": 0.843042842571062,
+          "completed_contrast": 0.9044027996194692
+        },
+        {
+          "threshold": 70,
+          "sites": 2356,
+          "first_clear_contrast": 0.8170309164655689,
+          "completed_contrast": 0.904123621581133
+        }
+      ],
+      "trials": [
+        {
+          "offset_px": [
+            0,
+            0
+          ],
+          "volume": 46.763437693278796,
+          "beyond_crop": 1.0876661349357164e-08,
+          "in_body": 28.338536048995003,
+          "credited": 19.031779836153284,
+          "contrast": 0.29276475613847686,
+          "rms": 0.2925793354566998,
+          "tracks": {
+            "body_row": 53,
+            "tip_row": 97,
+            "tail": 44,
+            "rows_with_signal": 44,
+            "mean_tracks": 1.25,
+            "median_track_width": 55.0,
+            "mean_fill": 0.9520467388941921
+          },
+          "revealed_floor": 35.48168004024774,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 16.81178826783546,
+          "final_revealed_credit": 17.703013472409186,
+          "native_crop_sha256": "00054149debe8c4b89d2285f6cbb12e040270fe807fccb85a4ea44a47252d305",
+          "shortfall_on_directly_printed_sites": 26.71002325288932,
+          "shortfall_on_other_sites": 3.922945743540822,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.2515978749757661,
+                "flank": 0.0725184683437833,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.8731560663027762,
+                "flank": 0.07587229782643845,
+                "peeling_sheet": 6.587831691679575,
+                "between_hairs": 3.1123450985722627,
+                "foot": 0.8773937134047415
+              },
+              "final": 12.334596340765849,
+              "camera_floor": 42.96756533719599,
+              "residual_after_brush_exchange": 0.4838811296605172
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 3.5678743615686557,
+                "flank": 5.461742045452704,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.61671804106557,
+                "flank": 2.2860626455606043,
+                "peeling_sheet": 2.3913091259183803,
+                "between_hairs": 0.32406611457556744,
+                "foot": 0.3423594304609224
+              },
+              "final": 16.003939708229154,
+              "camera_floor": 6.697183495387435,
+              "residual_after_brush_exchange": -0.9861920563732518
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 2.7598329249026907,
+                "flank": 3.103771295233736,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.0678555031496924,
+                "flank": 0.9647027008270903,
+                "peeling_sheet": 5.867279197176756,
+                "between_hairs": 1.9322981457953972,
+                "foot": 1.2268522448363421
+              },
+              "final": 18.424901633407128,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.5023096214853737
+            }
+          },
+          "prints": [
+            103.09650176496262,
+            91.83894186119255
+          ],
+          "ledger_error": 0.00013477401239470055,
+          "stock": [],
+          "fraction_width": 0.0,
+          "credited_rigid": 19.031779836153284
+        },
+        {
+          "offset_px": [
+            8,
+            10
+          ],
+          "volume": 46.619339622216394,
+          "beyond_crop": -6.748173575488181e-09,
+          "in_body": 39.89931752579013,
+          "credited": 26.52113254554296,
+          "contrast": 0.4061845243053181,
+          "rms": 0.2380890480069744,
+          "tracks": {
+            "body_row": 61,
+            "tip_row": 105,
+            "tail": 44,
+            "rows_with_signal": 44,
+            "mean_tracks": 1.1136363636363635,
+            "median_track_width": 59.0,
+            "mean_fill": 0.9708055282558317
+          },
+          "revealed_floor": 35.48168004024774,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 21.7728292677466,
+          "final_revealed_credit": 22.20917567667948,
+          "native_crop_sha256": "d5c7cfab87ead94f35adabcff6fae7a5f26041648fd1e832f7dfdbdd32852681",
+          "shortfall_on_directly_printed_sites": 22.39371975834903,
+          "shortfall_on_other_sites": 0.749896528691437,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.5142678146256758,
+                "flank": 0.41974190339510103,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.1171788506469122,
+                "flank": 0.13006921991462114,
+                "peeling_sheet": 7.74239745603293,
+                "between_hairs": 3.888333016886294,
+                "foot": 1.391126005300025
+              },
+              "final": 16.042700190094358,
+              "camera_floor": 39.186316477134824,
+              "residual_after_brush_exchange": 0.8395859232927805
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.0005569899215185,
+                "flank": 7.871935412177495,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.988560948077103,
+                "flank": 3.1826487222892506,
+                "peeling_sheet": 3.3841463504120686,
+                "between_hairs": 0.4194394903103144,
+                "foot": 0.32103814926386726
+              },
+              "final": 23.856617335695773,
+              "camera_floor": 10.478432355448604,
+              "residual_after_brush_exchange": -1.3117087267558318
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.11141460845346537,
+                "flank": 0.006025072229767151,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5119279440469157,
+                "flank": 0.01701471823090933,
+                "peeling_sheet": 3.5668496975221125,
+                "between_hairs": 1.2339545400247605,
+                "foot": 0.8007139182565585
+              },
+              "final": 6.720022103174439,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.4721216044099483
+            }
+          },
+          "prints": [
+            102.97615675404137,
+            91.85215028171359
+          ],
+          "ledger_error": 9.7e-05,
+          "stock": [],
+          "fraction_width": 0.25,
+          "credited_rigid": 26.050455512420964
+        },
+        {
+          "offset_px": [
+            16,
+            20
+          ],
+          "volume": 48.22767891960191,
+          "beyond_crop": -5.765402022461785e-08,
+          "in_body": 42.249621038578525,
+          "credited": 26.913189990699365,
+          "contrast": 0.4120008261961529,
+          "rms": 0.23899046390773343,
+          "tracks": {
+            "body_row": 71,
+            "tip_row": 116,
+            "tail": 45,
+            "rows_with_signal": 45,
+            "mean_tracks": 1.1333333333333333,
+            "median_track_width": 61.0,
+            "mean_fill": 0.963499799864876
+          },
+          "revealed_floor": 35.48168004024774,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 19.899680231105926,
+          "final_revealed_credit": 20.060824393555492,
+          "native_crop_sha256": "c69fa29ffe4349349cc63d13ba3b4c0fb9b32be98be25c3cd9e3abe330ac79da",
+          "shortfall_on_directly_printed_sites": 21.049088543295866,
+          "shortfall_on_other_sites": 1.7024702985881959,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.5122046952118964,
+                "flank": 0.2744493944875361,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.2227332165992055,
+                "flank": 0.09882964021770273,
+                "peeling_sheet": 7.677023138508497,
+                "between_hairs": 3.6724571745240966,
+                "foot": 1.2672474942806886
+              },
+              "final": 15.716572943396944,
+              "camera_floor": 38.468131785281,
+              "residual_after_brush_exchange": 0.9916281895673063
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.529011377076545,
+                "flank": 9.24730110135522,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 4.025748208590418,
+                "flank": 3.2338236844708446,
+                "peeling_sheet": 3.6834745399954176,
+                "between_hairs": 0.5731901707790907,
+                "foot": 0.7492204112505535
+              },
+              "final": 26.533048095181584,
+              "camera_floor": 11.196617047302425,
+              "residual_after_brush_exchange": -1.5087213983364798
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.18355327630748855,
+                "flank": 0.11110837734749486,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.298341406557324,
+                "flank": 0.008389536630792033,
+                "peeling_sheet": 3.313511894483917,
+                "between_hairs": 1.1206057703987256,
+                "foot": 0.42545549484962647
+              },
+              "final": 5.97805793867741,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.5170921821020373
+            }
+          },
+          "prints": [
+            102.69380257722378,
+            91.8028105842848
+          ],
+          "ledger_error": 2.4e-05,
+          "stock": [],
+          "fraction_width": 0.5,
+          "credited_rigid": 26.60096624757775
+        },
+        {
+          "offset_px": [
+            -8,
+            -10
+          ],
+          "volume": 47.15704331245281,
+          "beyond_crop": -3.6928156532667344e-08,
+          "in_body": 10.124793211409827,
+          "credited": 9.830022047219803,
+          "contrast": 0.15448938478364374,
+          "rms": 0.3529625671449522,
+          "tracks": {
+            "body_row": 41,
+            "tip_row": 86,
+            "tail": 45,
+            "rows_with_signal": 45,
+            "mean_tracks": 1.2444444444444445,
+            "median_track_width": 50.0,
+            "mean_fill": 0.9460031271953502
+          },
+          "revealed_floor": 35.48168004024774,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 6.5729522077330556,
+          "final_revealed_credit": 9.33518543974259,
+          "native_crop_sha256": "1745cdafd6472336c69aebd8b87e21596e7dac3c20f8072abb89bef3d414955a",
+          "shortfall_on_directly_printed_sites": 25.105750352433,
+          "shortfall_on_other_sites": 14.728976432930626,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.006543190286433522,
+                "flank": 0.00045618740465592627,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5342544201665874,
+                "flank": 0.015099568377330995,
+                "peeling_sheet": 4.9403097265186435,
+                "between_hairs": 2.56096876362167,
+                "foot": 0.7259153348271342
+              },
+              "final": 9.108160057982435,
+              "camera_floor": 48.94288684334606,
+              "residual_after_brush_exchange": 0.324612866779983
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.03629928344921427,
+                "flank": 0.004461514197781677,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.3325183161044024,
+                "flank": 0.04031484305046426,
+                "peeling_sheet": 0.35834544117547396,
+                "between_hairs": 0.125554220953996,
+                "foot": 0.10660635366578973
+              },
+              "final": 1.0166331534273922,
+              "camera_floor": 0.7218619892373681,
+              "residual_after_brush_exchange": 0.012533180830269774
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 7.12328223074332,
+                "flank": 8.822698314511927,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 4.778099765892276,
+                "flank": 3.1379431375965323,
+                "peeling_sheet": 9.344265957151284,
+                "between_hairs": 2.6359202576922667,
+                "foot": 1.5271885196276584
+              },
+              "final": 37.03225013797115,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": -0.33714804524411335
+            }
+          },
+          "prints": [
+            102.80866779216663,
+            91.85835960952653
+          ],
+          "ledger_error": 7.253753028635401e-05,
+          "stock": [],
+          "fraction_width": -0.25,
+          "credited_rigid": 10.007095465602534
+        }
+      ],
+      "stock_trials": [
+        {
+          "offset_px": [
+            8,
+            10
+          ],
+          "volume": 46.619339622216394,
+          "beyond_crop": -6.748173575488181e-09,
+          "in_body": 39.89931752579013,
+          "credited": 26.52113254554296,
+          "contrast": 0.4061845243053181,
+          "rms": 0.2380890480069744,
+          "tracks": {
+            "body_row": 61,
+            "tip_row": 105,
+            "tail": 44,
+            "rows_with_signal": 44,
+            "mean_tracks": 1.1136363636363635,
+            "median_track_width": 59.0,
+            "mean_fill": 0.9708055282558317
+          },
+          "revealed_floor": 35.48168004024774,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 21.7728292677466,
+          "final_revealed_credit": 22.20917567667948,
+          "native_crop_sha256": "d5c7cfab87ead94f35adabcff6fae7a5f26041648fd1e832f7dfdbdd32852681",
+          "shortfall_on_directly_printed_sites": 22.39371975834903,
+          "shortfall_on_other_sites": 0.749896528691437,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.5142678146256758,
+                "flank": 0.41974190339510103,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.1171788506469122,
+                "flank": 0.13006921991462114,
+                "peeling_sheet": 7.74239745603293,
+                "between_hairs": 3.888333016886294,
+                "foot": 1.391126005300025
+              },
+              "final": 16.042700190094358,
+              "camera_floor": 39.186316477134824,
+              "residual_after_brush_exchange": 0.8395859232927805
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.0005569899215185,
+                "flank": 7.871935412177495,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.988560948077103,
+                "flank": 3.1826487222892506,
+                "peeling_sheet": 3.3841463504120686,
+                "between_hairs": 0.4194394903103144,
+                "foot": 0.32103814926386726
+              },
+              "final": 23.856617335695773,
+              "camera_floor": 10.478432355448604,
+              "residual_after_brush_exchange": -1.3117087267558318
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.11141460845346537,
+                "flank": 0.006025072229767151,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5119279440469157,
+                "flank": 0.01701471823090933,
+                "peeling_sheet": 3.5668496975221125,
+                "between_hairs": 1.2339545400247605,
+                "foot": 0.8007139182565585
+              },
+              "final": 6.720022103174439,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.4721216044099483
+            }
+          },
+          "prints": [
+            102.97615675404137,
+            91.85215028171359
+          ],
+          "ledger_error": 9.7e-05,
+          "stock": [
+            {
+              "state_sha256": "c04d604e83d023c4ba56a811ec36eed50fcaca14cd4a4dc0e5b0965acaf7852d",
+              "eligible": 60.25102376937866,
+              "destination": 0
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            8,
+            10
+          ],
+          "volume": 47.239676500635866,
+          "beyond_crop": -4.515264606652636e-09,
+          "in_body": 40.47396485857698,
+          "credited": 26.610595805812945,
+          "contrast": 0.4075814784804257,
+          "rms": 0.2378666564515371,
+          "tracks": {
+            "body_row": 61,
+            "tip_row": 105,
+            "tail": 44,
+            "rows_with_signal": 44,
+            "mean_tracks": 1.1136363636363635,
+            "median_track_width": 59.0,
+            "mean_fill": 0.9721583421086456
+          },
+          "revealed_floor": 35.48168004024774,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 21.848284700755357,
+          "final_revealed_credit": 22.27795192004578,
+          "native_crop_sha256": "0e6547ab342c3f7505064acd640193ca610913385a608948e9923d3ad5e434e0",
+          "shortfall_on_directly_printed_sites": 22.304256765217815,
+          "shortfall_on_other_sites": 0.7498962615526672,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.49948461644189757,
+                "flank": 0.4086734821002656,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.2039361845456695,
+                "flank": 0.12146205384168543,
+                "peeling_sheet": 7.723092743790481,
+                "between_hairs": 3.847497392835651,
+                "foot": 1.390835122832096
+              },
+              "final": 16.036430130955154,
+              "camera_floor": 39.09058315772563,
+              "residual_after_brush_exchange": 0.8414485345674283
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.015340188105297,
+                "flank": 7.883003833472331,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 4.538191575888044,
+                "flank": 3.1620428125253204,
+                "peeling_sheet": 3.419233747612825,
+                "between_hairs": 0.4129478869674426,
+                "foot": 0.3208555619025873
+              },
+              "final": 24.437534727621824,
+              "camera_floor": 10.574165674857795,
+              "residual_after_brush_exchange": -1.314080878852021
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.11141460845346537,
+                "flank": 0.006025072229767151,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.557487116856218,
+                "flank": 0.01687716592401485,
+                "peeling_sheet": 3.577729770394769,
+                "between_hairs": 1.2230565471809856,
+                "foot": 0.800490574712399
+              },
+              "final": 6.765711646574159,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.472630790822544
+            }
+          },
+          "prints": [
+            106.45527955775098,
+            92.44202716100145
+          ],
+          "ledger_error": 8.5193797303873e-05,
+          "stock": [
+            {
+              "state_sha256": "c04d604e83d023c4ba56a811ec36eed50fcaca14cd4a4dc0e5b0965acaf7852d",
+              "eligible": 60.25102376937866,
+              "destination": 1
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            8,
+            10
+          ],
+          "volume": 49.846217346150524,
+          "beyond_crop": 2.7117216916394682e-08,
+          "in_body": 43.08928335552376,
+          "credited": 26.707368880056706,
+          "contrast": 0.4113991804978164,
+          "rms": 0.23741087176678427,
+          "tracks": {
+            "body_row": 62,
+            "tip_row": 105,
+            "tail": 43,
+            "rows_with_signal": 43,
+            "mean_tracks": 1.1162790697674418,
+            "median_track_width": 58.0,
+            "mean_fill": 0.9715108616925675
+          },
+          "revealed_floor": 35.48168004024774,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 21.958048908561977,
+          "final_revealed_credit": 22.371183606815976,
+          "native_crop_sha256": "e68d3ffedd7c39ada85d5c91be2d0cebd65db2f07a2ad8f839d64510b45f6b6e",
+          "shortfall_on_directly_printed_sites": 22.207483646097813,
+          "shortfall_on_other_sites": 0.7498963064289086,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.4481128023710732,
+                "flank": 0.35572247949094243,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.0689978941156462,
+                "flank": 0.19448854478209956,
+                "peeling_sheet": 7.554029659352268,
+                "between_hairs": 3.800834967998823,
+                "foot": 1.3906396884862402
+              },
+              "final": 15.659179226973023,
+              "camera_floor": 38.616559179499745,
+              "residual_after_brush_exchange": 0.8463531903759183
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.066712002176123,
+                "flank": 7.93595483608165,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.8750820340499272,
+                "flank": 6.559698859719973,
+                "peeling_sheet": 3.602203923367874,
+                "between_hairs": 0.39303999244160115,
+                "foot": 0.32085171298960086
+              },
+              "final": 27.430104128550738,
+              "camera_floor": 11.048189653083682,
+              "residual_after_brush_exchange": -1.3234392322760158
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.11141460845346537,
+                "flank": 0.006025072229767151,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5174183760269687,
+                "flank": 0.042992809771320376,
+                "peeling_sheet": 3.5742754489616977,
+                "between_hairs": 1.2278290020105385,
+                "foot": 0.7998941168816514
+              },
+              "final": 6.756933963509549,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.477084529174129
+            }
+          },
+          "prints": [
+            111.96570434972014,
+            92.1106882191595
+          ],
+          "ledger_error": 5.6e-05,
+          "stock": [
+            {
+              "state_sha256": "c04d604e83d023c4ba56a811ec36eed50fcaca14cd4a4dc0e5b0965acaf7852d",
+              "eligible": 60.25102376937866,
+              "destination": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mark": 3,
+      "source_crop": [
+        326,
+        664,
+        182,
+        186
+      ],
+      "before_after_seconds": [
+        10.6,
+        11.9
+      ],
+      "phases": [
+        334,
+        337,
+        338,
+        342
+      ],
+      "paper": "#919093",
+      "stroke": {
+        "op": "stroke",
+        "brush": "flat",
+        "points": [
+          [
+            0.0,
+            125.40552813425467,
+            35.598766041461005,
+            0.0,
+            0.0
+          ],
+          [
+            33.36200000000099,
+            123.59772951628824,
+            44.60217176702862,
+            0.25333080220208826,
+            0.0
+          ],
+          [
+            66.72500000000036,
+            123.59772951628824,
+            44.60217176702862,
+            0.5066691977979118,
+            0.0
+          ],
+          [
+            100.08700000000135,
+            123.48158148505306,
+            41.28269045323047,
+            0.76,
+            0.0
+          ],
+          [
+            133.44900000000052,
+            123.1038572806172,
+            40.78948891031823,
+            0.76,
+            0.0
+          ],
+          [
+            166.8119999999999,
+            124.13379583746286,
+            43.749752229930635,
+            0.7066657785533977,
+            0.0
+          ],
+          [
+            170.9817500000006,
+            122.79356508806069,
+            47.94995190727385,
+            0.7,
+            0.0
+          ],
+          [
+            200.1740000000009,
+            113.41066417212346,
+            77.35537885874646,
+            0.5833328892766975,
+            0.0
+          ],
+          [
+            208.51450000000068,
+            113.38485644037478,
+            77.3640203119694,
+            0.55,
+            0.0
+          ],
+          [
+            233.53600000000188,
+            113.30743324512872,
+            77.38994467163823,
+            0.3366695086291208,
+            0.0
+          ],
+          [
+            246.04725000000076,
+            95.64688736433678,
+            97.55231850155685,
+            0.23,
+            0.0
+          ],
+          [
+            266.89900000000125,
+            66.21311475409838,
+            131.15573770491807,
+            0.10222086044853886,
+            0.0
+          ],
+          [
+            283.58000000000084,
+            43.75899640143944,
+            156.55591763294686,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "prior_use": "development",
+      "signal_observed": 0.8753216264962502,
+      "film_tracks": {
+        "body_row": 113,
+        "tip_row": 172,
+        "tail": 59,
+        "rows_with_signal": 55,
+        "mean_tracks": 3.7454545454545456,
+        "median_track_width": 7.0,
+        "mean_fill": 0.7373578813957563
+      },
+      "body_sites": 3296,
+      "reveals": [
+        {
+          "threshold": 60,
+          "sites": 3014,
+          "first_clear_contrast": 0.8604339050513782,
+          "completed_contrast": 0.8942305936212049
+        },
+        {
+          "threshold": 65,
+          "sites": 2991,
+          "first_clear_contrast": 0.8568756754721376,
+          "completed_contrast": 0.8955521926729126
+        },
+        {
+          "threshold": 70,
+          "sites": 2977,
+          "first_clear_contrast": 0.8507929297961747,
+          "completed_contrast": 0.8961217416808138
+        }
+      ],
+      "trials": [
+        {
+          "offset_px": [
+            0,
+            0
+          ],
+          "volume": 55.28662816002042,
+          "beyond_crop": 2.4505411033715063e-08,
+          "in_body": 32.02672061366104,
+          "credited": 18.674495333061373,
+          "contrast": 0.42999093320305576,
+          "rms": 0.27569700102140143,
+          "tracks": {
+            "body_row": 76,
+            "tip_row": 119,
+            "tail": 43,
+            "rows_with_signal": 43,
+            "mean_tracks": 1.3488372093023255,
+            "median_track_width": 33.0,
+            "mean_fill": 0.9539512051169189
+          },
+          "revealed_floor": 31.17178692203015,
+          "max_simulation_bracket_ms": 1.2618750000004866,
+          "credited_at_reveal": 16.506492286154852,
+          "final_revealed_credit": 18.211063774714944,
+          "native_crop_sha256": "9cb406b151e56efa65ff9df7c59f1ce36540a1212ca8145ff0942ac3593bd308",
+          "shortfall_on_directly_printed_sites": 14.27236619793291,
+          "shortfall_on_other_sites": 0.03214811499674397,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.061562790731651953,
+                "flank": 0.025336521255354214,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.43479771244218485,
+                "flank": 0.001129884745282472,
+                "peeling_sheet": 4.288811525073918,
+                "between_hairs": 1.9957616180740474,
+                "foot": 0.5352007592592116
+              },
+              "final": 7.483626738377666,
+              "camera_floor": 21.78814105130732,
+              "residual_after_brush_exchange": 0.1410259267960079
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 2.707353939703992,
+                "flank": 5.605425916586755,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.1233300970799034,
+                "flank": 2.363100555315424,
+                "peeling_sheet": 8.333366900409644,
+                "between_hairs": 2.5026017091378714,
+                "foot": 1.2522060973141356
+              },
+              "final": 24.543093875283375,
+              "camera_floor": 11.190868594683707,
+              "residual_after_brush_exchange": -1.3442913402643448
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 1.7184915089157133,
+                "flank": 2.356429439206928,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.374561684437337,
+                "flank": 1.257974293558487,
+                "peeling_sheet": 10.351928390933299,
+                "between_hairs": 3.2069890532005987,
+                "foot": 0.7902690216073979
+              },
+              "final": 23.25990752185397,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 1.2032641299941211
+            }
+          },
+          "prints": [
+            103.26280747660911,
+            91.48446153289726
+          ],
+          "ledger_error": 0.000124,
+          "stock": [],
+          "fraction_width": 0.0,
+          "credited_rigid": 18.674495333061373
+        },
+        {
+          "offset_px": [
+            7,
+            10
+          ],
+          "volume": 53.40707731544034,
+          "beyond_crop": -2.375124807940665e-08,
+          "in_body": 40.88290045163444,
+          "credited": 23.354335739601765,
+          "contrast": 0.5548222943787209,
+          "rms": 0.20885027311062693,
+          "tracks": {
+            "body_row": 86,
+            "tip_row": 131,
+            "tail": 45,
+            "rows_with_signal": 45,
+            "mean_tracks": 1.488888888888889,
+            "median_track_width": 13.0,
+            "mean_fill": 0.8983425486854523
+          },
+          "revealed_floor": 31.17178692203015,
+          "max_simulation_bracket_ms": 1.2618750000004866,
+          "credited_at_reveal": 21.522814495532657,
+          "final_revealed_credit": 22.629064907916472,
+          "native_crop_sha256": "a4498345238781416ff2e2063e4a5f67ff60176325537186e6580cc4d6f0de0b",
+          "shortfall_on_directly_printed_sites": 9.624673906389262,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.0891150977561479,
+                "flank": 0.07318797558751539,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.6064376218611289,
+                "flank": 0.06658457283674739,
+                "peeling_sheet": 5.608717707933083,
+                "between_hairs": 2.4773564155778547,
+                "foot": 0.5132154554697028
+              },
+              "final": 10.062853908490752,
+              "camera_floor": 19.687527814880013,
+              "residual_after_brush_exchange": 0.6282390614685873
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 3.5550622466428705,
+                "flank": 6.685069007492483,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.924839954350805,
+                "flank": 2.917843088191271,
+                "peeling_sheet": 10.375940209453567,
+                "between_hairs": 2.939381333011582,
+                "foot": 1.535476963343871
+              },
+              "final": 30.82004654314369,
+              "camera_floor": 13.291481831111014,
+              "residual_after_brush_exchange": -1.1135662593427966
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6194729804237796,
+                "flank": 0.3170518481425144,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.299907851840925,
+                "flank": 0.25072397706183563,
+                "peeling_sheet": 7.0035078991802475,
+                "between_hairs": 2.1943417088216424,
+                "foot": 0.3538448450443516
+              },
+              "final": 12.524176887557154,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.48532577704183666
+            }
+          },
+          "prints": [
+            103.39248267339221,
+            91.59048654676164
+          ],
+          "ledger_error": 0.0001357552750960167,
+          "stock": [],
+          "fraction_width": 0.25,
+          "credited_rigid": 23.8645700099878
+        },
+        {
+          "offset_px": [
+            15,
+            20
+          ],
+          "volume": 55.369383392195026,
+          "beyond_crop": 0.0011976087767706645,
+          "in_body": 42.904438806874865,
+          "credited": 22.53122032917123,
+          "contrast": 0.5527751423861248,
+          "rms": 0.21497959700766686,
+          "tracks": {
+            "body_row": 97,
+            "tip_row": 145,
+            "tail": 48,
+            "rows_with_signal": 40,
+            "mean_tracks": 1.55,
+            "median_track_width": 25.0,
+            "mean_fill": 0.9335957949393047
+          },
+          "revealed_floor": 31.17178692203015,
+          "max_simulation_bracket_ms": 1.2618750000004866,
+          "credited_at_reveal": 21.667574590547105,
+          "final_revealed_credit": 21.865414290995346,
+          "native_crop_sha256": "a0b111ec41dfa87dcc7ef45bc6e957ef68987fd194fa5567a688653931ba19ed",
+          "shortfall_on_directly_printed_sites": 10.02636840384081,
+          "shortfall_on_other_sites": 0.42142091297898787,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.06424833272225255,
+                "flank": 0.05347958559927619,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.49722427680271514,
+                "flank": 0.029371463716037438,
+                "peeling_sheet": 4.84136872258256,
+                "between_hairs": 1.9849680586215388,
+                "foot": 0.36815999876049477
+              },
+              "final": 8.465207250965943,
+              "camera_floor": 18.91299656778574,
+              "residual_after_brush_exchange": 0.6263868121610727
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 4.390695968628666,
+                "flank": 7.65966157404327,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 4.51708962647543,
+                "flank": 3.4321012291755135,
+                "peeling_sheet": 11.139353270390583,
+                "between_hairs": 3.1550416380183712,
+                "foot": 1.4470912854350453
+              },
+              "final": 34.43923155590892,
+              "camera_floor": 14.066013078205287,
+              "residual_after_brush_exchange": -1.301803036257887
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.2777614395714538,
+                "flank": 0.12206999217144464,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.9731004896080182,
+                "flank": 0.08843604089581152,
+                "peeling_sheet": 7.065872102556869,
+                "between_hairs": 2.605250180707949,
+                "foot": 0.656085235178153
+              },
+              "final": 12.463746976543398,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.6751714958536486
+            }
+          },
+          "prints": [
+            103.08561825916578,
+            91.52226824201713
+          ],
+          "ledger_error": 5.832396095684089e-05,
+          "stock": [],
+          "fraction_width": 0.5,
+          "credited_rigid": 22.464214677113723
+        },
+        {
+          "offset_px": [
+            -7,
+            -10
+          ],
+          "volume": 53.25133439315528,
+          "beyond_crop": -2.8530351414701727e-09,
+          "in_body": 13.046214230665031,
+          "credited": 10.590288947177145,
+          "contrast": 0.23404740825912998,
+          "rms": 0.3544546030814246,
+          "tracks": {
+            "body_row": 65,
+            "tip_row": 115,
+            "tail": 50,
+            "rows_with_signal": 49,
+            "mean_tracks": 1.2040816326530612,
+            "median_track_width": 31.0,
+            "mean_fill": 0.9294811821548721
+          },
+          "revealed_floor": 31.17178692203015,
+          "max_simulation_bracket_ms": 1.2618750000004866,
+          "credited_at_reveal": 7.577095687568502,
+          "final_revealed_credit": 10.37821640974339,
+          "native_crop_sha256": "7f1be64399e39f6c47017845556a9f9b74efcf5eef93ca80767001e049baceed",
+          "shortfall_on_directly_printed_sites": 17.623467085186057,
+          "shortfall_on_other_sites": 4.765253613627827,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.012185478774249137,
+                "flank": 0.007438318657318447,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.3303103298928444,
+                "flank": 0.0009561832997426969,
+                "peeling_sheet": 4.127839085848336,
+                "between_hairs": 1.5803370239471586,
+                "foot": 0.12567827205851967
+              },
+              "final": 6.258057703104827,
+              "camera_floor": 28.64677840191871,
+              "residual_after_brush_exchange": 0.07331301062665574
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.07073917881047591,
+                "flank": 0.07405224304340069,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.3200708576482517,
+                "flank": 0.0057930934546266254,
+                "peeling_sheet": 3.627365911649917,
+                "between_hairs": 1.5244045751678907,
+                "foot": 1.0285215998400385
+              },
+              "final": 6.788156527560204,
+              "camera_floor": 4.332231244072318,
+              "residual_after_brush_exchange": 0.13720906794559973
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 4.192338062990914,
+                "flank": 6.697921257543451,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 5.2284343734509235,
+                "flank": 3.2437938322738056,
+                "peeling_sheet": 15.179267544351525,
+                "between_hairs": 4.647589831706017,
+                "foot": 1.226299562433015
+              },
+              "final": 40.20512016534329,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": -0.21052429940631612
+            }
+          },
+          "prints": [
+            103.35433115956721,
+            91.60962594541414
+          ],
+          "ledger_error": 7.488128130717087e-05,
+          "stock": [],
+          "fraction_width": -0.25,
+          "credited_rigid": 10.659126016283533
+        }
+      ],
+      "stock_trials": [
+        {
+          "offset_px": [
+            7,
+            10
+          ],
+          "volume": 53.40707731544034,
+          "beyond_crop": -2.375124807940665e-08,
+          "in_body": 40.88290045163444,
+          "credited": 23.354335739601765,
+          "contrast": 0.5548222943787209,
+          "rms": 0.20885027311062693,
+          "tracks": {
+            "body_row": 86,
+            "tip_row": 131,
+            "tail": 45,
+            "rows_with_signal": 45,
+            "mean_tracks": 1.488888888888889,
+            "median_track_width": 13.0,
+            "mean_fill": 0.8983425486854523
+          },
+          "revealed_floor": 31.17178692203015,
+          "max_simulation_bracket_ms": 1.2618750000004866,
+          "credited_at_reveal": 21.522814495532657,
+          "final_revealed_credit": 22.629064907916472,
+          "native_crop_sha256": "a4498345238781416ff2e2063e4a5f67ff60176325537186e6580cc4d6f0de0b",
+          "shortfall_on_directly_printed_sites": 9.624673906389262,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.0891150977561479,
+                "flank": 0.07318797558751539,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.6064376218611289,
+                "flank": 0.06658457283674739,
+                "peeling_sheet": 5.608717707933083,
+                "between_hairs": 2.4773564155778547,
+                "foot": 0.5132154554697028
+              },
+              "final": 10.062853908490752,
+              "camera_floor": 19.687527814880013,
+              "residual_after_brush_exchange": 0.6282390614685873
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 3.5550622466428705,
+                "flank": 6.685069007492483,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.924839954350805,
+                "flank": 2.917843088191271,
+                "peeling_sheet": 10.375940209453567,
+                "between_hairs": 2.939381333011582,
+                "foot": 1.535476963343871
+              },
+              "final": 30.82004654314369,
+              "camera_floor": 13.291481831111014,
+              "residual_after_brush_exchange": -1.1135662593427966
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6194729804237796,
+                "flank": 0.3170518481425144,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.299907851840925,
+                "flank": 0.25072397706183563,
+                "peeling_sheet": 7.0035078991802475,
+                "between_hairs": 2.1943417088216424,
+                "foot": 0.3538448450443516
+              },
+              "final": 12.524176887557154,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.48532577704183666
+            }
+          },
+          "prints": [
+            103.39248267339221,
+            91.59048654676164
+          ],
+          "ledger_error": 0.0001357552750960167,
+          "stock": [
+            {
+              "state_sha256": "66505905613d9c7712b8580686123aaca1a07e340fb8702017db2a1be93f0c29",
+              "eligible": 42.03258275985718,
+              "destination": 0
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            7,
+            10
+          ],
+          "volume": 53.789527088380304,
+          "beyond_crop": 9.738457151797775e-09,
+          "in_body": 41.195736934607254,
+          "credited": 23.387896352158265,
+          "contrast": 0.5559245478747572,
+          "rms": 0.20876742560961253,
+          "tracks": {
+            "body_row": 86,
+            "tip_row": 131,
+            "tail": 45,
+            "rows_with_signal": 45,
+            "mean_tracks": 1.4222222222222223,
+            "median_track_width": 25.5,
+            "mean_fill": 0.8991644930246382
+          },
+          "revealed_floor": 31.17178692203015,
+          "max_simulation_bracket_ms": 1.2618750000004866,
+          "credited_at_reveal": 21.552227417516406,
+          "final_revealed_credit": 22.65945041461964,
+          "native_crop_sha256": "bb48b2d32701a609cf03c80c3d6a50d6b400fe594799190972820db364050a05",
+          "shortfall_on_directly_printed_sites": 9.591113293832763,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.0891150977561479,
+                "flank": 0.07318797558751539,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.6378636629728641,
+                "flank": 0.06667322702960717,
+                "peeling_sheet": 5.598784063161922,
+                "between_hairs": 2.450361775709795,
+                "foot": 0.5120281211891595
+              },
+              "final": 10.062279451349156,
+              "camera_floor": 19.653392745181918,
+              "residual_after_brush_exchange": 0.6342655279421496
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 3.5550622466428705,
+                "flank": 6.685069007492483,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 4.238416801663282,
+                "flank": 2.9075516887158748,
+                "peeling_sheet": 10.397105947857236,
+                "between_hairs": 2.934063637278817,
+                "foot": 1.5363714426709023
+              },
+              "final": 31.1334574832581,
+              "camera_floor": 13.32561690080911,
+              "residual_after_brush_exchange": -1.1201832890632701
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6194729804237796,
+                "flank": 0.3170518481425144,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.3724689308831357,
+                "flank": 0.24984898945288136,
+                "peeling_sheet": 7.015746466425889,
+                "between_hairs": 2.179343683207482,
+                "foot": 0.35394115564414685
+              },
+              "final": 12.593790144034587,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.4859160898546957
+            }
+          },
+          "prints": [
+            104.80511909987561,
+            91.86521760072725
+          ],
+          "ledger_error": 3.7e-05,
+          "stock": [
+            {
+              "state_sha256": "66505905613d9c7712b8580686123aaca1a07e340fb8702017db2a1be93f0c29",
+              "eligible": 42.03258275985718,
+              "destination": 1
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            7,
+            10
+          ],
+          "volume": 55.24002904490042,
+          "beyond_crop": 1.1452740977802023e-09,
+          "in_body": 42.46636120795392,
+          "credited": 23.430238679117792,
+          "contrast": 0.5580494120564932,
+          "rms": 0.20887215499270492,
+          "tracks": {
+            "body_row": 86,
+            "tip_row": 131,
+            "tail": 45,
+            "rows_with_signal": 45,
+            "mean_tracks": 1.4222222222222223,
+            "median_track_width": 25.5,
+            "mean_fill": 0.8991644930246382
+          },
+          "revealed_floor": 31.17178692203015,
+          "max_simulation_bracket_ms": 1.2618750000004866,
+          "credited_at_reveal": 21.59475120108982,
+          "final_revealed_credit": 22.702455793012632,
+          "native_crop_sha256": "dbed567c7519ee4361bbc976d4353139337d04c7125e30f681bf27c1ce98f268",
+          "shortfall_on_directly_printed_sites": 9.548770966873235,
+          "shortfall_on_other_sites": 0.0,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.0769509579641563,
+                "flank": 0.05838262253831922,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.6047109625151904,
+                "flank": 0.09585491856302056,
+                "peeling_sheet": 5.566862063923421,
+                "between_hairs": 2.4560263982967503,
+                "foot": 0.5123097370599852
+              },
+              "final": 9.968565831958585,
+              "camera_floor": 19.51733679883182,
+              "residual_after_brush_exchange": 0.5974681710977006
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 3.567226386434862,
+                "flank": 6.699874360541677,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 3.8949755517449183,
+                "flank": 4.513370359854211,
+                "peeling_sheet": 10.433069212918138,
+                "between_hairs": 2.9366615991373797,
+                "foot": 1.5361202203552708
+              },
+              "final": 32.49779537599534,
+              "camera_floor": 13.461672847159207,
+              "residual_after_brush_exchange": -1.0835023149911933
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6194729804237796,
+                "flank": 0.3170518481425144,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 1.3113197723264767,
+                "flank": 0.505007645185809,
+                "peeling_sheet": 7.0133981164946935,
+                "between_hairs": 2.167474283814098,
+                "foot": 0.35391008443529753
+              },
+              "final": 12.773667835801218,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.4860331049785227
+            }
+          },
+          "prints": [
+            109.07070918041057,
+            91.75302492066172
+          ],
+          "ledger_error": 3.9e-05,
+          "stock": [
+            {
+              "state_sha256": "66505905613d9c7712b8580686123aaca1a07e340fb8702017db2a1be93f0c29",
+              "eligible": 42.03258275985718,
+              "destination": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mark": 4,
+      "source_crop": [
+        384,
+        682,
+        182,
+        200
+      ],
+      "before_after_seconds": [
+        12.1,
+        13.55
+      ],
+      "phases": [
+        385,
+        390,
+        392,
+        397
+      ],
+      "paper": "#908f90",
+      "stroke": {
+        "op": "stroke",
+        "brush": "flat",
+        "points": [
+          [
+            0.0,
+            127.50000000000003,
+            37.5,
+            0.0,
+            0.0
+          ],
+          [
+            33.362999999999374,
+            127.50000000000003,
+            37.5,
+            0.15200273361628383,
+            0.0
+          ],
+          [
+            66.72500000000036,
+            127.32477788746297,
+            37.61500493583415,
+            0.3040009112054307,
+            0.0
+          ],
+          [
+            100.08699999999953,
+            125.95607107601182,
+            40.97680157946691,
+            0.45599908879456924,
+            0.0
+          ],
+          [
+            133.4499999999989,
+            123.0,
+            39.000000000000014,
+            0.6080018224108531,
+            0.0
+          ],
+          [
+            166.8119999999999,
+            124.0088495575221,
+            36.36725663716814,
+            0.76,
+            0.0
+          ],
+          [
+            200.17499999999927,
+            124.0088495575221,
+            36.36725663716814,
+            0.76,
+            0.0
+          ],
+          [
+            233.53700000000026,
+            124.32063645130188,
+            35.938765670202514,
+            0.76,
+            0.0
+          ],
+          [
+            266.89900000000125,
+            124.36461538461543,
+            41.36307692307696,
+            0.716364111982472,
+            0.0
+          ],
+          [
+            279.41025000000013,
+            119.73266507020516,
+            49.86277532421068,
+            0.7,
+            0.0
+          ],
+          [
+            300.2620000000006,
+            112.01287128712869,
+            64.02871287128711,
+            0.6318172900328605,
+            0.0
+          ],
+          [
+            325.2835,
+            83.45014089870526,
+            95.75179360243719,
+            0.55,
+            0.0
+          ],
+          [
+            333.6239999999998,
+            73.92923076923078,
+            106.32615384615389,
+            0.4918188159766326,
+            0.0
+          ],
+          [
+            366.98599999999897,
+            73.92923076923078,
+            106.32615384615389,
+            0.2590940798831627,
+            0.0
+          ],
+          [
+            371.1567499999999,
+            71.79160941210398,
+            111.46725959092707,
+            0.23,
+            0.0
+          ],
+          [
+            400.34900000000016,
+            56.82979749276761,
+            147.45130183220832,
+            0.08363545203359073,
+            0.0
+          ],
+          [
+            417.02999999999975,
+            63.86463387761423,
+            166.8904715277102,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "prior_use": "subsequent comparison",
+      "signal_observed": 1.0253533317935968,
+      "film_tracks": {
+        "body_row": 156,
+        "tip_row": 178,
+        "tail": 22,
+        "rows_with_signal": 21,
+        "mean_tracks": 2.9047619047619047,
+        "median_track_width": 4.0,
+        "mean_fill": 0.5487590695333942
+      },
+      "body_sites": 6585,
+      "reveals": [
+        {
+          "threshold": 60,
+          "sites": 5639,
+          "first_clear_contrast": 1.0271755175631792,
+          "completed_contrast": 1.011379920512393
+        },
+        {
+          "threshold": 65,
+          "sites": 5611,
+          "first_clear_contrast": 1.0272578395249603,
+          "completed_contrast": 1.0115211776923558
+        },
+        {
+          "threshold": 70,
+          "sites": 5612,
+          "first_clear_contrast": 1.0205592886019592,
+          "completed_contrast": 1.0127318767367284
+        }
+      ],
+      "trials": [
+        {
+          "offset_px": [
+            0,
+            0
+          ],
+          "volume": 71.85736201873407,
+          "beyond_crop": 2.2662021592623205e-08,
+          "in_body": 38.38618524311659,
+          "credited": 13.250619380824173,
+          "contrast": 0.27685748832743856,
+          "rms": 0.467802883018467,
+          "tracks": {
+            "body_row": 101,
+            "tip_row": 135,
+            "tail": 34,
+            "rows_with_signal": 33,
+            "mean_tracks": 1.5454545454545454,
+            "median_track_width": 14.0,
+            "mean_fill": 0.8525552113430901
+          },
+          "revealed_floor": 33.063602215610445,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 11.977574728921734,
+          "final_revealed_credit": 12.816595328269589,
+          "native_crop_sha256": "0b0ce695300697f8edbf264a49eada1e9a4a525dc76e1ac7bd6f90f3f9274f66",
+          "shortfall_on_directly_printed_sites": 20.588332399934693,
+          "shortfall_on_other_sites": 8.07960465148085,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.029210664750922617,
+                "flank": 0.0031284393014525225,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.38647231412724475,
+                "flank": 0.0017113573107416014,
+                "peeling_sheet": 3.2637252366625873,
+                "between_hairs": 0.10721827232624183,
+                "foot": 0.01704755685018755
+              },
+              "final": 4.157700508922242,
+              "camera_floor": 32.82563756033778,
+              "residual_after_brush_exchange": 0.3491866675928632
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 4.413075266485851,
+                "flank": 8.408367429460963,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 5.644926514788926,
+                "flank": 3.408134176059938,
+                "peeling_sheet": 11.84640965470406,
+                "between_hairs": 0.5449088837810961,
+                "foot": 1.4402591189287008
+              },
+              "final": 34.22848473419435,
+              "camera_floor": 9.09291887190193,
+              "residual_after_brush_exchange": -1.4775963100152723
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 2.3978130217831444,
+                "flank": 2.728933184660831,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 4.83261057090449,
+                "flank": 1.5657186592310435,
+                "peeling_sheet": 16.70136685814888,
+                "between_hairs": 0.96057194396232,
+                "foot": 3.1557554925928697
+              },
+              "final": 33.47117675295545,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 1.1284070216716913
+            }
+          },
+          "prints": [
+            99.84933992558759,
+            90.85350639725101
+          ],
+          "ledger_error": 8.944628848439606e-05,
+          "stock": [],
+          "fraction_width": 0.0,
+          "credited_rigid": 13.250619380824173
+        },
+        {
+          "offset_px": [
+            8,
+            9
+          ],
+          "volume": 71.35666208731031,
+          "beyond_crop": -8.879936785888276e-09,
+          "in_body": 57.30831032702307,
+          "credited": 18.819289378687852,
+          "contrast": 0.42857153208312765,
+          "rms": 0.40191422357636836,
+          "tracks": {
+            "body_row": 115,
+            "tip_row": 141,
+            "tail": 26,
+            "rows_with_signal": 26,
+            "mean_tracks": 1.9230769230769231,
+            "median_track_width": 8.0,
+            "mean_fill": 0.8710973133852196
+          },
+          "revealed_floor": 33.063602215610445,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 17.536598000939865,
+          "final_revealed_credit": 18.27389791187936,
+          "native_crop_sha256": "03a8d14c92057e5e6dfaf19228b8381af47ba901c975937a4b06c5042c70aa60",
+          "shortfall_on_directly_printed_sites": 21.779799208167404,
+          "shortfall_on_other_sites": 1.3194678453844553,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.02312196999195261,
+                "flank": 0.02274970132203788,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5270046762496775,
+                "flank": 0.04145183543690353,
+                "peeling_sheet": 4.711716917869575,
+                "between_hairs": 0.23470288919490762,
+                "foot": 0.016776813340296112
+              },
+              "final": 6.3267163614333795,
+              "camera_floor": 29.42598341498524,
+              "residual_after_brush_exchange": 0.7491915580280137
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.049863320278834,
+                "flank": 10.415784999050198,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 8.551290054342953,
+                "flank": 4.600037382082629,
+                "peeling_sheet": 18.518970065154647,
+                "between_hairs": 0.6219884936898925,
+                "foot": 3.7919540753225673
+              },
+              "final": 50.981593965589695,
+              "camera_floor": 12.492573017254472,
+              "residual_after_brush_exchange": -1.5682944243322297
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6645158806890394,
+                "flank": 0.3378637138413035,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.0547146193747983,
+                "flank": 0.17123793802877885,
+                "peeling_sheet": 8.63285158878697,
+                "between_hairs": 0.6972925638597018,
+                "foot": 0.6707754819330364
+              },
+              "final": 14.048351769167178,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8190999826535919
+            }
+          },
+          "prints": [
+            99.76283141845603,
+            90.92446344590951
+          ],
+          "ledger_error": 6.425188462344522e-05,
+          "stock": [],
+          "fraction_width": 0.25,
+          "credited_rigid": 18.823041827664863
+        }
+      ],
+      "stock_trials": [
+        {
+          "offset_px": [
+            8,
+            9
+          ],
+          "volume": 71.35666208731031,
+          "beyond_crop": -8.879936785888276e-09,
+          "in_body": 57.30831032702307,
+          "credited": 18.819289378687852,
+          "contrast": 0.42857153208312765,
+          "rms": 0.40191422357636836,
+          "tracks": {
+            "body_row": 115,
+            "tip_row": 141,
+            "tail": 26,
+            "rows_with_signal": 26,
+            "mean_tracks": 1.9230769230769231,
+            "median_track_width": 8.0,
+            "mean_fill": 0.8710973133852196
+          },
+          "revealed_floor": 33.063602215610445,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 17.536598000939865,
+          "final_revealed_credit": 18.27389791187936,
+          "native_crop_sha256": "03a8d14c92057e5e6dfaf19228b8381af47ba901c975937a4b06c5042c70aa60",
+          "shortfall_on_directly_printed_sites": 21.779799208167404,
+          "shortfall_on_other_sites": 1.3194678453844553,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.02312196999195261,
+                "flank": 0.02274970132203788,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5270046762496775,
+                "flank": 0.04145183543690353,
+                "peeling_sheet": 4.711716917869575,
+                "between_hairs": 0.23470288919490762,
+                "foot": 0.016776813340296112
+              },
+              "final": 6.3267163614333795,
+              "camera_floor": 29.42598341498524,
+              "residual_after_brush_exchange": 0.7491915580280137
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.049863320278834,
+                "flank": 10.415784999050198,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 8.551290054342953,
+                "flank": 4.600037382082629,
+                "peeling_sheet": 18.518970065154647,
+                "between_hairs": 0.6219884936898925,
+                "foot": 3.7919540753225673
+              },
+              "final": 50.981593965589695,
+              "camera_floor": 12.492573017254472,
+              "residual_after_brush_exchange": -1.5682944243322297
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6645158806890394,
+                "flank": 0.3378637138413035,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.0547146193747983,
+                "flank": 0.17123793802877885,
+                "peeling_sheet": 8.63285158878697,
+                "between_hairs": 0.6972925638597018,
+                "foot": 0.6707754819330364
+              },
+              "final": 14.048351769167178,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8190999826535919
+            }
+          },
+          "prints": [
+            99.76283141845603,
+            90.92446344590951
+          ],
+          "ledger_error": 6.425188462344522e-05,
+          "stock": [
+            {
+              "state_sha256": "e9a3df2630c77016b4cf9343d5bdf02cdbf5d6c6e3850e8113170778fc12bbbd",
+              "eligible": 57.059640884399414,
+              "destination": 0
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            8,
+            9
+          ],
+          "volume": 72.41374351250886,
+          "beyond_crop": -4.31986677540408e-08,
+          "in_body": 58.20036527377417,
+          "credited": 18.868535162831872,
+          "contrast": 0.4305670909999381,
+          "rms": 0.4015367176152686,
+          "tracks": {
+            "body_row": 115,
+            "tip_row": 141,
+            "tail": 26,
+            "rows_with_signal": 26,
+            "mean_tracks": 1.9230769230769231,
+            "median_track_width": 8.0,
+            "mean_fill": 0.8710973133852196
+          },
+          "revealed_floor": 33.063602215610445,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 17.58122704100795,
+          "final_revealed_credit": 18.31849960684618,
+          "native_crop_sha256": "26d57944c2e7ce1348da203637dd56d55541ae89a002d497675a1cb5bca0cb1d",
+          "shortfall_on_directly_printed_sites": 21.73055405864339,
+          "shortfall_on_other_sites": 1.319467210764449,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.02312196999195261,
+                "flank": 0.022748173368146468,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5595405289227432,
+                "flank": 0.0411383575415467,
+                "peeling_sheet": 4.670260584733892,
+                "between_hairs": 0.22752001837040853,
+                "foot": 0.01660591072390266
+              },
+              "final": 6.3134764367223095,
+              "camera_floor": 29.363497706130147,
+              "residual_after_brush_exchange": 0.7525408930697282
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.049863320278834,
+                "flank": 10.415786527004089,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 9.436773749934419,
+                "flank": 4.56258553767851,
+                "peeling_sheet": 18.583298095972715,
+                "between_hairs": 0.6212949758199288,
+                "foot": 3.789579336792106
+              },
+              "final": 51.886888837051856,
+              "camera_floor": 12.555058726109564,
+              "residual_after_brush_exchange": -1.5722927064287546
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6645158806890394,
+                "flank": 0.3378637138413035,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.222147249538051,
+                "flank": 0.16994293319403908,
+                "peeling_sheet": 8.637937591536016,
+                "between_hairs": 0.6912554754545868,
+                "foot": 0.6699653187713484
+              },
+              "final": 14.213378281933366,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8197501189089973
+            }
+          },
+          "prints": [
+            101.60867410144638,
+            91.20147995819511
+          ],
+          "ledger_error": 6.7e-05,
+          "stock": [
+            {
+              "state_sha256": "e9a3df2630c77016b4cf9343d5bdf02cdbf5d6c6e3850e8113170778fc12bbbd",
+              "eligible": 57.059640884399414,
+              "destination": 1
+            }
+          ]
+        },
+        {
+          "offset_px": [
+            8,
+            9
+          ],
+          "volume": 75.19975586919111,
+          "beyond_crop": -2.6513887974033423e-08,
+          "in_body": 60.80905508834313,
+          "credited": 18.907235632861205,
+          "contrast": 0.4332280274314629,
+          "rms": 0.40183863361981703,
+          "tracks": {
+            "body_row": 115,
+            "tip_row": 141,
+            "tail": 26,
+            "rows_with_signal": 26,
+            "mean_tracks": 1.8846153846153846,
+            "median_track_width": 8.0,
+            "mean_fill": 0.8721656894535956
+          },
+          "revealed_floor": 33.063602215610445,
+          "max_simulation_bracket_ms": 0.0,
+          "credited_at_reveal": 17.647134202732207,
+          "final_revealed_credit": 18.35642373228956,
+          "native_crop_sha256": "0484ebadbc9564312933fe43227dfc069f05d1d7daa3af3ed8a9ad0aa32f828c",
+          "shortfall_on_directly_printed_sites": 21.691855805643655,
+          "shortfall_on_other_sites": 1.3194649937348526,
+          "routes": {
+            "short": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.01788091328838827,
+                "flank": 0.015316163646492261,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 0.5387421835856007,
+                "flank": 0.05940587551243029,
+                "peeling_sheet": 4.6753217549026305,
+                "between_hairs": 0.2296875105271131,
+                "foot": 0.01680372449024059
+              },
+              "final": 6.242655885616488,
+              "camera_floor": 29.253976684994996,
+              "residual_after_brush_exchange": 0.6894977596635989
+            },
+            "sufficient": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 6.055104376982398,
+                "flank": 10.423218536725743,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 8.349449145896248,
+                "flank": 8.250281386476356,
+                "peeling_sheet": 18.58778281129841,
+                "between_hairs": 0.6201375502891557,
+                "foot": 3.789984138764686
+              },
+              "final": 54.56639920272664,
+              "camera_floor": 12.664579747244716,
+              "residual_after_brush_exchange": -1.5095587437064637
+            },
+            "outside": {
+              "through_press": {
+                "pickup": 0.0,
+                "tip": 0.6645158806890394,
+                "flank": 0.3378637138413035,
+                "peeling_sheet": 0.0,
+                "between_hairs": 0.0,
+                "foot": 0.0
+              },
+              "withdrawal": {
+                "pickup": 0.0,
+                "tip": 2.064348251864241,
+                "flank": 0.4993626589446136,
+                "peeling_sheet": 8.638088957431314,
+                "between_hairs": 0.696161049991075,
+                "foot": 0.6703008793487212
+              },
+              "final": 14.39070080736186,
+              "camera_floor": 0.0,
+              "residual_after_brush_exchange": 0.8200594152515102
+            }
+          },
+          "prints": [
+            106.90274345813816,
+            90.87558245919712
+          ],
+          "ledger_error": 0.00017394364022038644,
+          "stock": [
+            {
+              "state_sha256": "e9a3df2630c77016b4cf9343d5bdf02cdbf5d6c6e3850e8113170778fc12bbbd",
+              "eligible": 57.059640884399414,
+              "destination": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

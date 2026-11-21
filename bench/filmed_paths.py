@@ -175,15 +175,19 @@ def setup(paper_color):
     return doc
 
 
+def starter_replay(paper_color, stroke):
+    doc=setup(paper_color)
+    load=dict(doc["actions"][3],amount=.86,color="#dfc2b3",tracer=1)
+    doc["actions"]=[load,stroke,*receiver_actions(doc)]
+    return doc
+
+
 def export_study(destination,mark):
     observations=json.loads((OUT/"study.json").read_text())["observations"]
     strokes=json.loads((OUT/"gestures.json").read_text())
     action=next(row["action"] for row in strokes if row["mark"]==mark and
                 row["end"]==.5 and row["angle"]=="horizontal")
-    doc=setup(observations[mark-1]["paper"])
-    load=dict(doc["actions"][3],amount=.86,color="#dfc2b3",tracer=1)
-    doc["actions"]=[load,action,*receiver_actions(doc)]
-    save(destination,doc)
+    save(destination,starter_replay(observations[mark-1]["paper"],action))
 
 
 def main(video):

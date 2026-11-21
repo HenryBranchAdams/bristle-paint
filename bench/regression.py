@@ -423,6 +423,57 @@ def shaped_release_control(folder):
     return dict(**receipt,edited_revision=revision,final_revision=replay["revision"],image_sha256=direct["image_sha256"])
 
 
+def move_stroke_control(folder):
+    from pose_clock import move_stroke
+
+    source = ROOT/"studies/artist-flat.json"
+    doc = json.loads(source.read_bytes())
+    stroke = doc["actions"][4]
+    shift = [.75,.25]
+    wanted, receipt = move_stroke(stroke,doc,shift)
+    assert receipt["offset_px"] == [45,15]
+    assert wanted["points"] == [[ms,x+45,y+15,*tail] for ms,x,y,*tail in stroke["points"]]
+    mixed = dict(op="stroke",points=[[0,-3,4,0,190],[17,7,9,1,-179,.3],[28,7,9,0,181]])
+    assert json.dumps(move_stroke(mixed,doc,[0.,0.])[0]) == json.dumps(mixed)
+    other = dict(doc, brushes={"small":20})
+    assert move_stroke(mixed,other,[1,-1])[0]["points"][1] == [17,27,-11,1,-179,.3]
+    for bad in ([0], [True,0], [0,float("nan")], [70,-70]):
+        try:
+            move_stroke(mixed,doc,bad)
+        except ValueError:
+            continue
+        raise AssertionError("invalid stroke offset accepted")
+
+    output = folder/"moved.json"
+    cli("move-stroke",source,output,"--at",5,"--by-widths",*shift)
+    edited = json.loads(output.read_bytes())
+    assert edited == dict(doc,actions=[*doc["actions"][:4],wanted,*doc["actions"][5:]])
+    parent,branch = folder/"place-parent.sqlite",folder/"place-edit.sqlite"
+    preview = dict(op="move-stroke",stroke=stroke,by_widths=shift)
+    initial,proposed,unchanged,_ = cli("serve",parent,"--study",source,
+                                      requests=[preview,dict(op="observe"),dict(op="quit")])
+    assert proposed["stroke"]==wanted and initial["revision_id"]==unchanged["revision_id"]
+    cli("fork",parent,4,branch)
+    steps = [dict(a,id=f"place-{i}",if_revision=i) for i,a in enumerate(edited["actions"][4:],4)]
+    rows = cli("serve",branch,requests=[*steps,dict(op="observe"),dict(op="quit")])
+    deposits = []
+    for revision in (5,6,7):
+        direct = cli("render",output,folder/"moved.png","--at",revision)[0]
+        original = cli("render",source,folder/"prior.png","--at",revision)[0]
+        assert direct["tracer"] == rows[revision-4]["tracer"]
+        assert abs(direct["balance_error"]) < .003
+        def received(reading):
+            t = reading["tracer"]
+            return t["last_deposited"]-t["last_picked_up"]
+        deposits.append([received(original),received(direct)])
+    assert all(abs(a-b)>1e-5 for a,b in deposits)
+    reopened = cli("serve",branch,requests=[dict(op="quit")])[0]
+    final = cli("render",output,folder/"moved.png")[0]
+    assert digest(Path(reopened["image"]).read_bytes()) == final["image_sha256"]
+    return dict(**receipt, edited_revision=5, original_and_moved_net_donor=deposits,
+                final_revision=reopened["revision"], image_sha256=final["image_sha256"])
+
+
 def retime_control(folder):
     from pose_clock import read_path, retime_stroke, sample
 
@@ -833,6 +884,7 @@ def run(strict_reference=False,performance=False):
         receipt["lift_off"] = lift_off_control()
         receipt["shape_lift"] = shaped_release_control(folder)
         receipt["retime"] = retime_control(folder)
+        receipt["move_stroke"] = move_stroke_control(folder)
         receipt["orientation"] = orientation_control(folder)
         receipt["turn_lift"] = turn_lift_control(folder)
         receipt["tip_profile"] = tip_profile_control(folder)

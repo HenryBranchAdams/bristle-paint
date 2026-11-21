@@ -17,7 +17,7 @@ from measurement import brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
 from orientation import orient_stroke, turn_lift_stroke
-from pose_clock import prepare_study, retime_stroke, shape_lift, taper_stroke
+from pose_clock import move_stroke, prepare_study, retime_stroke, shape_lift, taper_stroke
 import finite_film
 import backings
 from film_view import FilmView
@@ -334,6 +334,10 @@ class Session:
             fields(message,("op","stroke","rotation_fraction"),op)
             prepared, receipt = orient_stroke(message.get("stroke"),self.engine.config,message.get("rotation_fraction"))
             return dict(stroke=prepared,**receipt)
+        if op == "move-stroke":
+            fields(message, ("op", "stroke", "by_widths"), op)
+            stroke, receipt = move_stroke(message.get("stroke"), self.engine.config, message.get("by_widths"))
+            return dict(stroke=stroke, **receipt)
         if op == "retime":
             fields(message, ("op","stroke","start_ms","end_ms","speed"), op)
             stroke, receipt = retime_stroke(message.get("stroke"), self.config, message.get("start_ms"),
@@ -569,6 +573,12 @@ def main():
     turn.add_argument("--degrees", type=float, required=True)
     turn.add_argument("--widths", type=float, required=True)
     turn.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
+    move = sub.add_parser("move-stroke", help="replay a stroke at a different canvas position")
+    move.add_argument("study", type=Path)
+    move.add_argument("output", type=Path)
+    move.add_argument("--by-widths", type=float, nargs=2, metavar=("RIGHT","DOWN"), required=True,
+                      help="horizontal and vertical offsets in nominal brush widths")
+    move.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
     speed = sub.add_parser("retime", help="change speed within a timed stroke interval")
     speed.add_argument("study", type=Path)
     speed.add_argument("output", type=Path)
@@ -614,13 +624,15 @@ def main():
         print(encode(result))
         if not result["passed"]:
             sys.exit(1)
-    elif a.op in ("taper","orient","turn-lift","shape-lift","retime"):
+    elif a.op in ("taper","orient","turn-lift","shape-lift","retime","move-stroke"):
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
         doc=read(a.study)
         actions=doc.get("actions",[])
         at=select_stroke(actions,a.at)
-        if a.op=="retime":
+        if a.op=="move-stroke":
+            actions[at-1],receipt=move_stroke(actions[at-1],config_of(doc),a.by_widths)
+        elif a.op=="retime":
             actions[at-1],receipt=retime_stroke(actions[at-1],config_of(doc),a.start_ms,a.end_ms,a.speed)
         elif a.op=="shape-lift":
             actions[at-1],receipt=shape_lift(actions[at-1],config_of(doc),a.last_ms,a.exponent)

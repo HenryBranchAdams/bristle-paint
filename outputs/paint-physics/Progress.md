@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The frozen quarter-width placement rule improved whole-mark contrast error from .468 to .402 on a subsequent filmed flick. Transferring 57.06 units of paint from the brush belly to its exterior increased the next print more than it improved local coverage. The artist can now move a recorded gesture and replay the resulting wet crossing and prints. [Four filmed marks, material accounting and agent replay](Flick-registration.md)
+
 Three separately tracked oil flicks exposed a tradeoff. Travel-dependent bristle recovery improved tail lengths but made each whole-mark contrast error larger. A conditional film budget and two clean prints traced the weak loaded body to a spatial shortfall that faster tip feed barely changed. [Filmed paths, prepared-canvas controls and replay](Filmed-paths.md)
 
 A pressed return can now be tested with a tag applied only to paint already on the canvas. Displaced paint arriving at a site hid re-entry of the brush. Tracking bristle contact recovered 15.50 units and put 9.67 and 3.13 on the next two prints. The fixed time and clearance thresholds still require a physical comparison. [Pressed return, split-load prints and filmed control](Pressed-return.md)

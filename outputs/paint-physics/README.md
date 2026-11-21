@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+[Placing the loaded flat](Flick-registration.md) compares four filmed marks, follows the deposited film during withdrawal and tests where the brush stores paint before its next two landings.
+
 [Three filmed flicks and their paint budgets](Filmed-paths.md) follows the visible tuft through withdrawal and compares loaded, lightly loaded and overpainted marks on smooth and prepared ground.
 
 [Reworking a pressed return](Pressed-return.md) follows original trail paint onto two clean prints. A replayable split load exposes a visible difference between the two contact rules at a registered location in the first print.

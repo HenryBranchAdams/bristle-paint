@@ -172,6 +172,34 @@ def prepare_study(doc,hz):
     return dict(doc,actions=output),dict(hz=hz,strokes=checks)
 
 
+def move_stroke(stroke, config, by_widths):
+    """Translate the commanded path in canvas axes, using this flat's width as the unit."""
+    if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
+        raise ValueError("provide a stroke to move")
+    fields(stroke, ("op", "brush", "points"), "stroke")
+    brushes = config["brushes"]
+    name = stroke.get("brush", "flat" if "flat" in brushes else next(iter(brushes)))
+    if not isinstance(name, str) or name not in brushes:
+        raise ValueError("unknown brush")
+    if not isinstance(by_widths, (list, tuple)) or len(by_widths) != 2:
+        raise ValueError("by_widths needs a signed horizontal and vertical displacement")
+    canvas = config["canvas"]
+    width = brushes[name]
+    offsets = []
+    for value, extent in zip(by_widths, (canvas["width"], canvas["height"])):
+        limit = (extent+8192)/width
+        offsets.append(number(value, "offset in brush widths", -limit, limit)*width)
+    original = stroke.get("points")
+    read_path(original, canvas)
+    points = [list(row) for row in original]
+    for row in points:
+        if offsets[0]:
+            row[1] = number(row[1]+offsets[0], "moved x", -4096, canvas["width"]+4096)
+        if offsets[1]:
+            row[2] = number(row[2]+offsets[1], "moved y", -4096, canvas["height"]+4096)
+    return dict(stroke, points=points), dict(brush=name, by_widths=list(by_widths), offset_px=offsets)
+
+
 def last_contact_distances(path):
     last=next((i for i in range(len(path)-1,-1,-1) if path[i][3]>0),None)
     if last is None: raise ValueError("the stroke needs a contact run")
