@@ -1,0 +1,1218 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "method": "Actual accepted-path replay. The first five stages are total direct demand before store allocation. Each hypothetical upstream factor is evaluated at the unchanged state of that tap. Supports and footprints may evolve via the normal model once the ablation changes the paint state. The only ablated term is low combined-fill release on the existing preferred exterior fraction below crown acceptance and with its stock limit intact. Interior debit is computed before this supplement.",
+  "rows": [
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "peak": 0.2,
+      "variant": 0,
+      "initial": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "final": [
+        65.37796807289124,
+        388.1336679458618,
+        36.68640521168709,
+        20.613914042711258
+      ],
+      "gross": 21.41466,
+      "later": [
+        4.3851,
+        3.7968
+      ],
+      "balance": 1.6132324276441068e-05,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 1.2618945837020874,
+          "above_1": 0.07914426523297491,
+          "above_5": 4.4802867383512545e-05
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 0.9041610956192017,
+          "above_1": 0.03952991452991453,
+          "above_5": 0.00010683760683760684
+        }
+      },
+      "first_rgb_sha256": "8ac211a3cbb0ab9ddecaceb26976e9771a21e3893b907baba06ae903def5f93b",
+      "mean_body_contact": [
+        28.0,
+        11.090909090909092,
+        11.226057978701,
+        49.21062871444324
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 0.7838667595864784,
+          "after support intersection": 0.6424973543538729,
+          "after combined-fill release": 0.6424973543538729,
+          "after grain": 0.40978014353867703,
+          "after crown uptake": 0.40978014353867703,
+          "allocated exterior demand": 0.15937891120928088,
+          "exterior available": 0.15937891128002724,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.13303484598874335,
+          "actual direct interior": 0.022733017750552593,
+          "nominal cells": 899.0,
+          "supported cells": 737.0,
+          "positive accepted cells": 737.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 228.43302925404848,
+          "after support intersection": 194.60792667172743,
+          "after combined-fill release": 194.60783740629648,
+          "after grain": 71.82483472408806,
+          "after crown uptake": 71.82483472408806,
+          "allocated exterior demand": 16.666751212003575,
+          "exterior available": 16.666751212778642,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 16.134590139179533,
+          "actual direct interior": 4.9826846642147355,
+          "nominal cells": 99925.0,
+          "supported cells": 86488.0,
+          "positive accepted cells": 86488.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 2.561907277926451,
+          "after support intersection": 2.1038135169503853,
+          "after combined-fill release": 2.103780920451555,
+          "after grain": 0.5930728900677437,
+          "after crown uptake": 0.5930728900677437,
+          "allocated exterior demand": 0.09728835561833186,
+          "exterior available": 0.09728835574549544,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.09639123142886086,
+          "actual direct interior": 0.04027780541937984,
+          "nominal cells": 1190.0,
+          "supported cells": 1029.0,
+          "positive accepted cells": 1029.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    },
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "peak": 0.2,
+      "variant": 1,
+      "initial": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "final": [
+        65.3779855966568,
+        388.13369274139404,
+        36.686111092567444,
+        20.61367091536522
+      ],
+      "gross": 21.41467,
+      "later": [
+        4.38522,
+        3.79718
+      ],
+      "balance": 1.613140648260014e-05,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 1.2618945837020874,
+          "above_1": 0.07914426523297491,
+          "above_5": 4.4802867383512545e-05
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 0.9041610956192017,
+          "above_1": 0.03952991452991453,
+          "above_5": 0.00010683760683760684
+        }
+      },
+      "first_rgb_sha256": "8ac211a3cbb0ab9ddecaceb26976e9771a21e3893b907baba06ae903def5f93b",
+      "mean_body_contact": [
+        28.0,
+        11.090909090909092,
+        11.22605788412173,
+        49.210628604100755
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 0.7838667595864784,
+          "after support intersection": 0.6424973543538729,
+          "after combined-fill release": 0.6424973543538729,
+          "after grain": 0.40978014353867703,
+          "after crown uptake": 0.40978014353867703,
+          "allocated exterior demand": 0.15937891120928088,
+          "exterior available": 0.15937891128002724,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.13303484598874335,
+          "actual direct interior": 0.022733017750552593,
+          "nominal cells": 899.0,
+          "supported cells": 737.0,
+          "positive accepted cells": 737.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 228.43302929772645,
+          "after support intersection": 194.60792668339536,
+          "after combined-fill release": 194.60783741308694,
+          "after grain": 71.82483411897046,
+          "after crown uptake": 71.82483411897046,
+          "allocated exterior demand": 16.666751027891486,
+          "exterior available": 16.666751028732545,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 16.134593131702545,
+          "actual direct interior": 4.982684617739581,
+          "nominal cells": 99925.0,
+          "supported cells": 86488.0,
+          "positive accepted cells": 86488.0,
+          "extra ablated exterior before flank": 3.1816445784716177e-06
+        },
+        "release": {
+          "footprint potential": 2.56190730947553,
+          "after support intersection": 2.1038135355322796,
+          "after combined-fill release": 2.1037809308204904,
+          "after grain": 0.5930725720600852,
+          "after crown uptake": 0.5930725720600852,
+          "allocated exterior demand": 0.09728824767885519,
+          "exterior available": 0.09728824767082711,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.09639253481615462,
+          "actual direct interior": 0.040277786602434675,
+          "nominal cells": 1190.0,
+          "supported cells": 1029.0,
+          "positive accepted cells": 1029.0,
+          "extra ablated exterior before flank": 1.41320683274743e-06
+        }
+      }
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "peak": 0.58,
+      "variant": 0,
+      "initial": [
+        96.14394092559814,
+        363.2033791542053,
+        81.0612918138504,
+        0.0
+      ],
+      "final": [
+        52.31805086135864,
+        316.6640625,
+        3.1310783166554756,
+        4.5533769726753235
+      ],
+      "gross": 134.39506,
+      "later": [
+        16.47848,
+        12.86851
+      ],
+      "balance": 1.0409599326521857e-05,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 7.170958995819092,
+          "above_1": 0.34063620071684586,
+          "above_5": 0.09334677419354839
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 3.551694869995117,
+          "above_1": 0.2547008547008547,
+          "above_5": 0.02532051282051282
+        }
+      },
+      "first_rgb_sha256": "531871413460219137dac8188db8c5a24e7d864050fa14aa2001246d2c110b82",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        10.788970943324822,
+        10.788970943324822
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 6.138015116646039,
+          "after support intersection": 5.803889559736952,
+          "after combined-fill release": 3.821061482200883,
+          "after grain": 3.28391525529662,
+          "after crown uptake": 3.28391525529662,
+          "allocated exterior demand": 2.300275850846439,
+          "exterior available": 2.3002758509142245,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 1.5844952370368355,
+          "actual direct interior": 0.2126370198304804,
+          "nominal cells": 5725.0,
+          "supported cells": 5688.0,
+          "positive accepted cells": 3439.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 1264.7810476130771,
+          "after support intersection": 1233.9801769397227,
+          "after combined-fill release": 800.1999102864465,
+          "after grain": 412.1050603129605,
+          "after crown uptake": 412.1050603129605,
+          "allocated exterior demand": 71.09976485388759,
+          "exterior available": 71.0997648368505,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 64.40148803060443,
+          "actual direct interior": 66.68206280381376,
+          "nominal cells": 270397.0,
+          "supported cells": 270397.0,
+          "positive accepted cells": 164161.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 17.373338917766254,
+          "after support intersection": 16.439124507675167,
+          "after combined-fill release": 10.171416074672633,
+          "after grain": 2.668421024057076,
+          "after crown uptake": 2.668421024057076,
+          "allocated exterior demand": 0.1734765635059175,
+          "exterior available": 0.17347656363745373,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.17330386831230032,
+          "actual direct interior": 0.459400516365937,
+          "nominal cells": 18390.0,
+          "supported cells": 16907.0,
+          "positive accepted cells": 9773.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "peak": 0.58,
+      "variant": 1,
+      "initial": [
+        96.14394092559814,
+        363.2033791542053,
+        81.0612918138504,
+        0.0
+      ],
+      "final": [
+        52.32323896884918,
+        316.67700242996216,
+        3.0474143648752943,
+        4.49778538942337
+      ],
+      "gross": 134.47829,
+      "later": [
+        16.5027,
+        12.8822
+      ],
+      "balance": 4.5e-05,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 7.1709818840026855,
+          "above_1": 0.34139784946236557,
+          "above_5": 0.09334677419354839
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 3.55438232421875,
+          "above_1": 0.2549145299145299,
+          "above_5": 0.02532051282051282
+        }
+      },
+      "first_rgb_sha256": "98feac5bee6362e2d6a8d71cf2cc007468a50f1d3545c6379e18d45016e4f9d1",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        10.768705066570567,
+        10.768705066570567
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 6.138015116646039,
+          "after support intersection": 5.80388956828808,
+          "after combined-fill release": 3.821061490751675,
+          "after grain": 3.2839152845032236,
+          "after crown uptake": 3.2839152845032236,
+          "allocated exterior demand": 2.300275860026247,
+          "exterior available": 2.300275860067493,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 1.5844968490626197,
+          "actual direct interior": 0.21263702122934008,
+          "nominal cells": 5725.0,
+          "supported cells": 5688.0,
+          "positive accepted cells": 3439.0,
+          "extra ablated exterior before flank": 1.670204832912624e-06
+        },
+        "body": {
+          "footprint potential": 1264.7651310909687,
+          "after support intersection": 1233.9646573941247,
+          "after combined-fill release": 800.0637059523167,
+          "after grain": 411.9915358574525,
+          "after crown uptake": 411.9915358574525,
+          "allocated exterior demand": 71.08069276410174,
+          "exterior available": 71.08069274025068,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 64.49092874037513,
+          "actual direct interior": 66.67295725699955,
+          "nominal cells": 270393.0,
+          "supported cells": 270393.0,
+          "positive accepted cells": 164157.0,
+          "extra ablated exterior before flank": 0.10894073796407824
+        },
+        "release": {
+          "footprint potential": 17.37147743973911,
+          "after support intersection": 16.437381253597195,
+          "after combined-fill release": 10.169518166090429,
+          "after grain": 2.667305691514725,
+          "after crown uptake": 2.667305691514725,
+          "allocated exterior demand": 0.17348369989219356,
+          "exterior available": 0.17348369983087464,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.17651047469355732,
+          "actual direct interior": 0.4592826372889911,
+          "nominal cells": 18397.0,
+          "supported cells": 16913.0,
+          "positive accepted cells": 9777.0,
+          "extra ablated exterior before flank": 0.003212706717224308
+        }
+      }
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "peak": 0.58,
+      "variant": 0,
+      "initial": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "final": [
+        144.4479250907898,
+        1133.1020107269287,
+        0.4593550306653924,
+        1.548562699928957
+      ],
+      "gross": 787.41152,
+      "later": [
+        141.08773,
+        115.70007
+      ],
+      "balance": 0.00014552454240401858,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 20.605031967163086,
+          "above_1": 0.8803539426523298,
+          "above_5": 0.7188844086021505
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 16.25218391418457,
+          "above_1": 0.888034188034188,
+          "above_5": 0.6041666666666666
+        }
+      },
+      "first_rgb_sha256": "f458d8f93f48f51f9b367caa406d4e6a8e9f7b2544d401fbce5a9a2c34e70099",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        28.403276185358852,
+        28.403276185358852
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 11.453471651748465,
+          "after support intersection": 10.832121851291884,
+          "after combined-fill release": 10.832121851291884,
+          "after grain": 10.832121857538699,
+          "after crown uptake": 10.832121857538699,
+          "allocated exterior demand": 8.96302649232101,
+          "exterior available": 8.963026488227968,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 4.979166473673699,
+          "actual direct interior": 0.625236947658771,
+          "nominal cells": 6508.0,
+          "supported cells": 6475.0,
+          "positive accepted cells": 6475.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 1942.4635315110233,
+          "after support intersection": 1899.791921858173,
+          "after combined-fill release": 1899.791921858173,
+          "after grain": 1895.9076582415605,
+          "after crown uptake": 1895.9076582415605,
+          "allocated exterior demand": 356.1548146481514,
+          "exterior available": 356.15481462252706,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 284.56727431514247,
+          "actual direct interior": 450.7486478930538,
+          "nominal cells": 313162.0,
+          "supported cells": 313162.0,
+          "positive accepted cells": 313162.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 25.776677109040115,
+          "after support intersection": 24.765133901155846,
+          "after combined-fill release": 24.765133901155846,
+          "after grain": 22.712808998137113,
+          "after crown uptake": 22.712808998137113,
+          "allocated exterior demand": 0.6893918051241785,
+          "exterior available": 0.6893918057283175,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.6893441455323246,
+          "actual direct interior": 5.138285754101652,
+          "nominal cells": 6876.0,
+          "supported cells": 6517.0,
+          "positive accepted cells": 6517.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "peak": 0.58,
+      "variant": 1,
+      "initial": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "final": [
+        144.4479250907898,
+        1133.1020107269287,
+        0.4593550306653924,
+        1.548562699928957
+      ],
+      "gross": 787.41152,
+      "later": [
+        141.08773,
+        115.70007
+      ],
+      "balance": 0.00014552454240401858,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 20.605031967163086,
+          "above_1": 0.8803539426523298,
+          "above_5": 0.7188844086021505
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 16.25218391418457,
+          "above_1": 0.888034188034188,
+          "above_5": 0.6041666666666666
+        }
+      },
+      "first_rgb_sha256": "f458d8f93f48f51f9b367caa406d4e6a8e9f7b2544d401fbce5a9a2c34e70099",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        28.403276185358852,
+        28.403276185358852
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 11.453471651748465,
+          "after support intersection": 10.832121851291884,
+          "after combined-fill release": 10.832121851291884,
+          "after grain": 10.832121857538699,
+          "after crown uptake": 10.832121857538699,
+          "allocated exterior demand": 8.96302649232101,
+          "exterior available": 8.963026488227968,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 4.979166473673699,
+          "actual direct interior": 0.625236947658771,
+          "nominal cells": 6508.0,
+          "supported cells": 6475.0,
+          "positive accepted cells": 6475.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 1942.4635315110233,
+          "after support intersection": 1899.791921858173,
+          "after combined-fill release": 1899.791921858173,
+          "after grain": 1895.9076582415605,
+          "after crown uptake": 1895.9076582415605,
+          "allocated exterior demand": 356.1548146481514,
+          "exterior available": 356.15481462252706,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 284.56727431514247,
+          "actual direct interior": 450.7486478930538,
+          "nominal cells": 313162.0,
+          "supported cells": 313162.0,
+          "positive accepted cells": 313162.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 25.776677109040115,
+          "after support intersection": 24.765133901155846,
+          "after combined-fill release": 24.765133901155846,
+          "after grain": 22.712808998137113,
+          "after crown uptake": 22.712808998137113,
+          "allocated exterior demand": 0.6893918051241785,
+          "exterior available": 0.6893918057283175,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.6893441455323246,
+          "actual direct interior": 5.138285754101652,
+          "nominal cells": 6876.0,
+          "supported cells": 6517.0,
+          "positive accepted cells": 6517.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    },
+    {
+      "support": "smooth",
+      "wipe": "Even",
+      "peak": 0.2,
+      "variant": 0,
+      "initial": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "final": [
+        65.33948361873627,
+        387.70719814300537,
+        48.70675241947174,
+        6.313064247369766
+      ],
+      "gross": 23.67665,
+      "later": [
+        4.71871,
+        3.94654
+      ],
+      "balance": 3.616482149482181e-05,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 1.4173786640167236,
+          "above_1": 0.09903673835125448,
+          "above_5": 0.0
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 1.061192512512207,
+          "above_1": 0.05993589743589744,
+          "above_5": 0.0
+        }
+      },
+      "first_rgb_sha256": "bc3ca260d1fcf4d783ce871194762163d50b807a6bbc0f9b9375e099826bb680",
+      "mean_body_contact": [
+        28.0,
+        9.0,
+        8.385785979672898,
+        58.173258127259814
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 0.6783265668486574,
+          "after support intersection": 0.674469618034045,
+          "after combined-fill release": 0.674469618034045,
+          "after grain": 0.42938538285890965,
+          "after crown uptake": 0.42938538285890965,
+          "allocated exterior demand": 0.17360708198851174,
+          "exterior available": 0.17360708185975046,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.14778938943992417,
+          "actual direct interior": 0.021418834455546105,
+          "nominal cells": 822.0,
+          "supported cells": 822.0,
+          "positive accepted cells": 822.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 221.62491414746668,
+          "after support intersection": 217.047513680917,
+          "after combined-fill release": 217.0474095021668,
+          "after grain": 80.33588504849035,
+          "after crown uptake": 80.33588504849035,
+          "allocated exterior demand": 18.683395124795172,
+          "exterior available": 18.683395122062848,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 18.071643607899073,
+          "actual direct interior": 5.284650950090823,
+          "nominal cells": 82916.0,
+          "supported cells": 82916.0,
+          "positive accepted cells": 82916.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 2.142428377438687,
+          "after support intersection": 2.1168191820774385,
+          "after combined-fill release": 2.1167767022763626,
+          "after grain": 0.6326712043554632,
+          "after crown uptake": 0.6326712043554632,
+          "allocated exterior demand": 0.11343705110632159,
+          "exterior available": 0.11343705115945224,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.11235644585012233,
+          "actual direct interior": 0.03879307136702552,
+          "nominal cells": 968.0,
+          "supported cells": 968.0,
+          "positive accepted cells": 968.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    },
+    {
+      "support": "smooth",
+      "wipe": "Even",
+      "peak": 0.2,
+      "variant": 1,
+      "initial": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "final": [
+        65.33949899673462,
+        387.707218170166,
+        48.70645748078823,
+        6.312829226255417
+      ],
+      "gross": 23.67666,
+      "later": [
+        4.71883,
+        3.94692
+      ],
+      "balance": 3.632086782090482e-05,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 1.4173786640167236,
+          "above_1": 0.09903673835125448,
+          "above_5": 0.0
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 1.061192512512207,
+          "above_1": 0.05993589743589744,
+          "above_5": 0.0
+        }
+      },
+      "first_rgb_sha256": "bc3ca260d1fcf4d783ce871194762163d50b807a6bbc0f9b9375e099826bb680",
+      "mean_body_contact": [
+        28.0,
+        9.0,
+        8.385785900856838,
+        58.17325809573339
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 0.6783265668486574,
+          "after support intersection": 0.674469618034045,
+          "after combined-fill release": 0.674469618034045,
+          "after grain": 0.42938538285890965,
+          "after crown uptake": 0.42938538285890965,
+          "allocated exterior demand": 0.17360708198851174,
+          "exterior available": 0.17360708185975046,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.14778938943992417,
+          "actual direct interior": 0.021418834455546105,
+          "nominal cells": 822.0,
+          "supported cells": 822.0,
+          "positive accepted cells": 822.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 221.62491421901828,
+          "after support intersection": 217.04751357858115,
+          "after combined-fill release": 217.04740937816183,
+          "after grain": 80.3358843899116,
+          "after crown uptake": 80.3358843899116,
+          "allocated exterior demand": 18.683394931629522,
+          "exterior available": 18.68339492886414,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 18.07164682262885,
+          "actual direct interior": 5.284650900928118,
+          "nominal cells": 82916.0,
+          "supported cells": 82916.0,
+          "positive accepted cells": 82916.0,
+          "extra ablated exterior before flank": 3.4136108741820868e-06
+        },
+        "release": {
+          "footprint potential": 2.1424284025413556,
+          "after support intersection": 2.116819132272906,
+          "after combined-fill release": 2.1167766446193275,
+          "after grain": 0.6326708728489766,
+          "after crown uptake": 0.6326708728489766,
+          "allocated exterior demand": 0.11343694309296874,
+          "exterior available": 0.11343694324807657,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.11235801893515793,
+          "actual direct interior": 0.03879305076687567,
+          "nominal cells": 968.0,
+          "supported cells": 968.0,
+          "positive accepted cells": 968.0,
+          "extra ablated exterior before flank": 1.6828219518970976e-06
+        }
+      }
+    },
+    {
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "peak": 0.58,
+      "variant": 0,
+      "initial": [
+        96.14394092559814,
+        363.2033791542053,
+        81.0612918138504,
+        0.0
+      ],
+      "final": [
+        52.47061014175415,
+        315.3647413253784,
+        3.1058030077256262,
+        4.247934572398663
+      ],
+      "gross": 138.44293,
+      "later": [
+        15.30097,
+        11.47565
+      ],
+      "balance": 6.0201016367500415e-06,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 7.005956649780273,
+          "above_1": 0.3649193548387097,
+          "above_5": 0.08947132616487455
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 3.67484450340271,
+          "above_1": 0.309508547008547,
+          "above_5": 0.023397435897435898
+        }
+      },
+      "first_rgb_sha256": "e74b0044631cc9eea342eaaf64ac29d32ef14c9db1fffaa20552c81aa8dde7f1",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        10.388825743651587,
+        10.388825743651587
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 6.616266871561451,
+          "after support intersection": 6.5940020876410275,
+          "after combined-fill release": 4.487289952415321,
+          "after grain": 3.9758620096865496,
+          "after crown uptake": 3.9758620096865496,
+          "allocated exterior demand": 2.889373809899334,
+          "exterior available": 2.889373809140432,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 1.9791238981094597,
+          "actual direct interior": 0.24990319526261615,
+          "nominal cells": 6052.0,
+          "supported cells": 6052.0,
+          "positive accepted cells": 3765.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 1266.357120811312,
+          "after support intersection": 1261.710116736299,
+          "after combined-fill release": 816.1508126606712,
+          "after grain": 420.9150618806639,
+          "after crown uptake": 420.9150618806639,
+          "allocated exterior demand": 71.08528344472647,
+          "exterior available": 71.08528344248415,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 64.804569740113,
+          "actual direct interior": 69.85978267802867,
+          "nominal cells": 269783.0,
+          "supported cells": 269783.0,
+          "positive accepted cells": 163734.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 17.37684345881366,
+          "after support intersection": 17.328037494283084,
+          "after combined-fill release": 10.765680844079895,
+          "after grain": 2.6483995882687736,
+          "after crown uptake": 2.6483995882687736,
+          "allocated exterior demand": 0.1788586007930637,
+          "exterior available": 0.1788586007431463,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.17868326990339828,
+          "actual direct interior": 0.4756691803438747,
+          "nominal cells": 19234.0,
+          "supported cells": 18537.0,
+          "positive accepted cells": 10810.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    },
+    {
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "peak": 0.58,
+      "variant": 1,
+      "initial": [
+        96.14394092559814,
+        363.2033791542053,
+        81.0612918138504,
+        0.0
+      ],
+      "final": [
+        52.47518312931061,
+        315.3757381439209,
+        3.0281982296146452,
+        4.1976509392261505
+      ],
+      "gross": 138.52006,
+      "later": [
+        15.32133,
+        11.49048
+      ],
+      "balance": 9e-06,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 7.006014823913574,
+          "above_1": 0.36554659498207887,
+          "above_5": 0.08947132616487455
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 3.6750378608703613,
+          "above_1": 0.3096153846153846,
+          "above_5": 0.023397435897435898
+        }
+      },
+      "first_rgb_sha256": "2cacded9db9c876af3d7b4f12fe91aceef4f2083f0597072062fd31735f8f73d",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        10.370123957799485,
+        10.370123957799485
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 6.616266871561451,
+          "after support intersection": 6.5940020915007915,
+          "after combined-fill release": 4.487289956275085,
+          "after grain": 3.975862014605097,
+          "after crown uptake": 3.975862014605097,
+          "allocated exterior demand": 2.8893738114269225,
+          "exterior available": 2.889373810701125,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 1.9791256182104533,
+          "actual direct interior": 0.24990319549499204,
+          "nominal cells": 6052.0,
+          "supported cells": 6052.0,
+          "positive accepted cells": 3765.0,
+          "extra ablated exterior before flank": 1.786451241480391e-06
+        },
+        "body": {
+          "footprint potential": 1266.342709233596,
+          "after support intersection": 1261.6943166945694,
+          "after combined-fill release": 816.0265159593899,
+          "after grain": 420.82164211956314,
+          "after crown uptake": 420.82164211956314,
+          "allocated exterior demand": 71.06992173284098,
+          "exterior available": 71.06992173918096,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 64.88738522855662,
+          "actual direct interior": 69.852298460385,
+          "nominal cells": 269782.0,
+          "supported cells": 269782.0,
+          "positive accepted cells": 163733.0,
+          "extra ablated exterior before flank": 0.09861609396852739
+        },
+        "release": {
+          "footprint potential": 17.374776220051594,
+          "after support intersection": 17.325936949836215,
+          "after combined-fill release": 10.760610402519609,
+          "after grain": 2.645489337416443,
+          "after crown uptake": 2.645489337416443,
+          "allocated exterior demand": 0.17820656424472664,
+          "exterior available": 0.17820656427152662,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.18105239837276485,
+          "actual direct interior": 0.4755555936272793,
+          "nominal cells": 19241.0,
+          "supported cells": 18542.0,
+          "positive accepted cells": 10812.0,
+          "extra ablated exterior before flank": 0.0030248082535768066
+        }
+      }
+    },
+    {
+      "support": "smooth",
+      "wipe": "Loaded",
+      "peak": 0.58,
+      "variant": 0,
+      "initial": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "final": [
+        140.88346362113953,
+        1120.8734617233276,
+        0.36035529084870177,
+        1.2495042625984507
+      ],
+      "gross": 796.04091,
+      "later": [
+        144.62444,
+        119.72511
+      ],
+      "balance": 0.000125760147057008,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 20.658437728881836,
+          "above_1": 0.8805555555555555,
+          "above_5": 0.723252688172043
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 16.416236877441406,
+          "above_1": 0.8883547008547008,
+          "above_5": 0.6141025641025641
+        }
+      },
+      "first_rgb_sha256": "196492d87598f32a6b82bcf14a39ba3f61bdd484829625e038af129171c36e27",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        27.97984214065489,
+        27.97984214065489
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 12.104404821193496,
+          "after support intersection": 11.980858373456293,
+          "after combined-fill release": 11.980858373456293,
+          "after grain": 11.980858376696952,
+          "after crown uptake": 11.980858376696952,
+          "allocated exterior demand": 10.034978478933185,
+          "exterior available": 10.034978481747999,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 5.651320564564914,
+          "actual direct interior": 0.6417774651904982,
+          "nominal cells": 6699.0,
+          "supported cells": 6699.0,
+          "positive accepted cells": 6699.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 1944.22422240369,
+          "after support intersection": 1929.6855313183344,
+          "after combined-fill release": 1929.6855313183344,
+          "after grain": 1929.4226537390402,
+          "after crown uptake": 1929.4226537390402,
+          "allocated exterior demand": 357.8734221027754,
+          "exterior available": 357.8734220823049,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 286.1930780414705,
+          "actual direct interior": 458.69392749753405,
+          "nominal cells": 312845.0,
+          "supported cells": 312845.0,
+          "positive accepted cells": 312845.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 25.815162417850757,
+          "after support intersection": 25.531045952507295,
+          "after combined-fill release": 25.531045952507295,
+          "after grain": 23.816491030184054,
+          "after crown uptake": 23.816491030184054,
+          "allocated exterior demand": 0.7105012517721848,
+          "exterior available": 0.7105012524863017,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.710457478984095,
+          "actual direct interior": 5.365956223016858,
+          "nominal cells": 6934.0,
+          "supported cells": 6624.0,
+          "positive accepted cells": 6624.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    },
+    {
+      "support": "smooth",
+      "wipe": "Loaded",
+      "peak": 0.58,
+      "variant": 1,
+      "initial": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "final": [
+        140.88346362113953,
+        1120.8734617233276,
+        0.36035529084870177,
+        1.2495042625984507
+      ],
+      "gross": 796.04091,
+      "later": [
+        144.62444,
+        119.72511
+      ],
+      "balance": 0.000125760147057008,
+      "h": {
+        "central body": {
+          "x": [
+            84,
+            704
+          ],
+          "p95": 20.658437728881836,
+          "above_1": 0.8805555555555555,
+          "above_5": 0.723252688172043
+        },
+        "late body": {
+          "x": [
+            555,
+            685
+          ],
+          "p95": 16.416236877441406,
+          "above_1": 0.8883547008547008,
+          "above_5": 0.6141025641025641
+        }
+      },
+      "first_rgb_sha256": "196492d87598f32a6b82bcf14a39ba3f61bdd484829625e038af129171c36e27",
+      "mean_body_contact": [
+        28.0,
+        28.0,
+        27.97984214065489,
+        27.97984214065489
+      ],
+      "phases": {
+        "entry": {
+          "footprint potential": 12.104404821193496,
+          "after support intersection": 11.980858373456293,
+          "after combined-fill release": 11.980858373456293,
+          "after grain": 11.980858376696952,
+          "after crown uptake": 11.980858376696952,
+          "allocated exterior demand": 10.034978478933185,
+          "exterior available": 10.034978481747999,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 5.651320564564914,
+          "actual direct interior": 0.6417774651904982,
+          "nominal cells": 6699.0,
+          "supported cells": 6699.0,
+          "positive accepted cells": 6699.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "body": {
+          "footprint potential": 1944.22422240369,
+          "after support intersection": 1929.6855313183344,
+          "after combined-fill release": 1929.6855313183344,
+          "after grain": 1929.4226537390402,
+          "after crown uptake": 1929.4226537390402,
+          "allocated exterior demand": 357.8734221027754,
+          "exterior available": 357.8734220823049,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 286.1930780414705,
+          "actual direct interior": 458.69392749753405,
+          "nominal cells": 312845.0,
+          "supported cells": 312845.0,
+          "positive accepted cells": 312845.0,
+          "extra ablated exterior before flank": 0.0
+        },
+        "release": {
+          "footprint potential": 25.815162417850757,
+          "after support intersection": 25.531045952507295,
+          "after combined-fill release": 25.531045952507295,
+          "after grain": 23.816491030184054,
+          "after crown uptake": 23.816491030184054,
+          "allocated exterior demand": 0.7105012517721848,
+          "exterior available": 0.7105012524863017,
+          "exterior fallback": 0.0,
+          "actual direct exterior": 0.710457478984095,
+          "actual direct interior": 5.365956223016858,
+          "nominal cells": 6934.0,
+          "supported cells": 6624.0,
+          "positive accepted cells": 6624.0,
+          "extra ablated exterior before flank": 0.0
+        }
+      }
+    }
+  ]
+}

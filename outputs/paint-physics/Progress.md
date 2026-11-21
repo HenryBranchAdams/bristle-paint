@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Much of the light wiped flat's exterior charge sat on hairs outside contact. Moving the same paint toward contacting hairs strengthened three successive pulls, and turning interrupted the tracks at firmer pressure. The late band remained pale. A broad Counterweight excerpt spent 87% of its time routing wet paint and solving the pressure field. [Contact and pressure study](Light-contact.md) · [Pressure profile](evidence/counterweight/README.md#cost-of-pushing-wet-paint-with-the-brush)
+
 After a common wet crossing, the compressed brush printed extra blue from its exterior during the next stroke's body. The lower tip transfer limit mostly reduced red, and the firmer controlled wipe became more uniform. [Source separation and native details](Dwell-and-feed.md#separate-compression-from-the-tip-limit)
 
 A brief hold refilled the tips at firm pressure. Slower travel gave more paint immediately after the paths rejoined. Pressure-assisted feed improved later clean marks at matched first release. In a separate wet crossing, the switched-rule replay traced weaker second-print carry to both the crossing and reprinting. Four times the optical depth still left the light prepared wipe mostly transparent. [Hold, pressure feed and fixed-film measurements](Dwell-and-feed.md)

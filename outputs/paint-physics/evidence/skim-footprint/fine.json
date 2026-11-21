@@ -1,0 +1,2132 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "transverse_narrowing": 0.65,
+  "material_pitch_um": 50,
+  "fine_movement": true,
+  "rows": [
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Even",
+      "arm": "stock",
+      "initial": {
+        "tip": 90.99263525009155,
+        "belly": 368.35467529296875,
+        "skin": 81.06128787994385,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 65.64044713973999,
+          "belly": 389.8224411010742,
+          "skin": 39.335185557603836,
+          "pocket": 23.73594456911087
+        },
+        {
+          "tip": 65.49511444568634,
+          "belly": 388.928334236145,
+          "skin": 37.149830639362335,
+          "pocket": 22.46812477707863
+        },
+        {
+          "tip": 65.35901463031769,
+          "belly": 388.0730104446411,
+          "skin": 35.43487265706062,
+          "pocket": 21.2754724919796
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 4.49241,
+          "balance": 0.000171
+        },
+        {
+          "deposit": 3.89899,
+          "balance": 0.000216
+        }
+      ],
+      "gross": 21.87462,
+      "displaced": 13.991615274602655,
+      "balance": 3.6222420931153465e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 0.27831488586962033,
+          "flank": 0.00023082368004878617,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 21.488979046472735,
+          "flank": 0.004106912694572352,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.10298462009901772,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "rgb_sha256": "5eae01a87238aaed1c587545745213d1ecb2ac7e9ca40e126b86e6afa67d975d",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.0782,
+          "ground_like": 0.833,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.8349,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8527,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.00016534391534391533,
+          "above_5_um": 0.0,
+          "depth_p99_um": 2.2033963203430176
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0555,
+          "ground_like": 0.9236,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.7401,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.7899,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.006824020552344252,
+          "above_5_um": 8.028259473346178e-05,
+          "depth_p99_um": 1.837044596672058
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Even",
+      "arm": "narrowed",
+      "initial": {
+        "tip": 90.99263525009155,
+        "belly": 368.35467529296875,
+        "skin": 81.06128787994385,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 65.92048466205597,
+          "belly": 390.7828121185303,
+          "skin": 40.86286041140556,
+          "pocket": 25.340173602104187
+        },
+        {
+          "tip": 65.80900263786316,
+          "belly": 390.1273183822632,
+          "skin": 38.77990132570267,
+          "pocket": 24.195007652044296
+        },
+        {
+          "tip": 65.70077157020569,
+          "belly": 389.4795093536377,
+          "skin": 37.089039742946625,
+          "pocket": 23.06626370549202
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 3.99489,
+          "balance": 0.000212
+        },
+        {
+          "deposit": 3.57564,
+          "balance": 0.000219
+        }
+      ],
+      "gross": 17.50226,
+      "displaced": 11.713053369667989,
+      "balance": 6e-06,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 0.20764845812201854,
+          "flank": 0.0002681833067583739,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 17.199224052785627,
+          "flank": 0.004359414572030841,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.09076171374083604,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "rgb_sha256": "60d65f7d82fec618c080e95c3e1368250e1d2cf4ffb089ce791189ef3eabdcc5",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.0387,
+          "ground_like": 0.8625,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.8038,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8204,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.00016534391534391533,
+          "above_5_um": 0.0,
+          "depth_p99_um": 2.032545566558838
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0276,
+          "ground_like": 0.9095,
+          "strong_color": 0.0002,
+          "native": {
+            "r": 0.7463,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.803,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.007064868336544637,
+          "above_5_um": 8.028259473346178e-05,
+          "depth_p99_um": 2.0575075149536133
+        }
+      }
+    },
+    {
+      "dose_gain": 1.34765625,
+      "support": "prepared",
+      "wipe": "Even",
+      "arm": "matched",
+      "initial": {
+        "tip": 90.99263525009155,
+        "belly": 368.35467529296875,
+        "skin": 81.06128787994385,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 65.6370393037796,
+          "belly": 389.7635669708252,
+          "skin": 39.260335713624954,
+          "pocket": 23.80266308784485
+        },
+        {
+          "tip": 65.48659873008728,
+          "belly": 388.8246464729309,
+          "skin": 36.99112722277641,
+          "pocket": 22.49657443165779
+        },
+        {
+          "tip": 65.34216380119324,
+          "belly": 387.91690397262573,
+          "skin": 35.195804715156555,
+          "pocket": 21.26298215985298
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 4.6645,
+          "balance": 0.00019
+        },
+        {
+          "deposit": 4.0811,
+          "balance": 0.000182
+        }
+      ],
+      "gross": 21.94496,
+      "displaced": 13.075854184499827,
+      "balance": 3.535937310061854e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 0.2795229317572575,
+          "flank": 0.0002486137577761838,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 21.55528523111038,
+          "flank": 0.004093116737894572,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.10580806731770519,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "rgb_sha256": "36dafbffd18b5b083ef0ee72087ed188aee5a5791a1302dbebdc40028bc01c6c",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.0443,
+          "ground_like": 0.8272,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.8094,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8267,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.00016534391534391533,
+          "above_5_um": 0.00016534391534391533,
+          "depth_p99_um": 2.6105287075042725
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0331,
+          "ground_like": 0.8852,
+          "strong_color": 0.0003,
+          "native": {
+            "r": 0.7279,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.782,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.006824020552344252,
+          "above_5_um": 0.00016056518946692356,
+          "depth_p99_um": 2.5266923904418945
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "arm": "stock",
+      "initial": {
+        "tip": 96.14394092559814,
+        "belly": 363.2033791542053,
+        "skin": 81.0612918138504,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 55.0369827747345,
+          "belly": 337.6257905960083,
+          "skin": 4.730652004480362,
+          "pocket": 8.759253442339254
+        },
+        {
+          "tip": 53.44233059883118,
+          "belly": 326.2908101081848,
+          "skin": 3.691781069035642,
+          "pocket": 6.256430819630623
+        },
+        {
+          "tip": 52.33339297771454,
+          "belly": 316.7110071182251,
+          "skin": 3.015702414471889,
+          "pocket": 4.76275397837162
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 16.47136,
+          "balance": 1.3077648759463045e-06
+        },
+        {
+          "deposit": 12.85854,
+          "balance": 4.2e-05
+        }
+      ],
+      "gross": 134.2559,
+      "displaced": 110.2793491167939,
+      "balance": 3.615459968386858e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 2.410034748609295,
+          "flank": 0.16282228812622607,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 130.5706536121596,
+          "flank": 0.13749579699431694,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.4646734359315887,
+          "flank": 0.0,
+          "peeling_sheet": 0.21652191297109116,
+          "between_hairs": 0.10686008098123813,
+          "foot": 0.18683637455675375
+        }
+      },
+      "rgb_sha256": "2b45212e87cad4d975d17250ed5ecdbd5fac5f515c47cd8b1f240891ca07e4e2",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2446,
+          "ground_like": 0.5018,
+          "strong_color": 0.083,
+          "native": {
+            "r": 0.9195,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9437,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.09347442680776014,
+          "depth_p99_um": 10.246527671813965
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.16,
+          "ground_like": 0.6176,
+          "strong_color": 0.0217,
+          "native": {
+            "r": 0.8798,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9017,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.01991008349389852,
+          "depth_p99_um": 6.192413806915283
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "arm": "narrowed",
+      "initial": {
+        "tip": 96.14394092559814,
+        "belly": 363.2033791542053,
+        "skin": 81.0612918138504,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 55.03821909427643,
+          "belly": 337.62693786621094,
+          "skin": 4.734680634923279,
+          "pocket": 8.764649927667936
+        },
+        {
+          "tip": 53.44213509559631,
+          "belly": 326.29181385040283,
+          "skin": 3.694673877907917,
+          "pocket": 6.260713115334511
+        },
+        {
+          "tip": 52.332544684410095,
+          "belly": 316.7109875679016,
+          "skin": 3.017963518082979,
+          "pocket": 4.7660708129405975
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 16.4752,
+          "balance": 0.000101
+        },
+        {
+          "deposit": 12.86183,
+          "balance": 0.000163
+        }
+      ],
+      "gross": 134.24418,
+      "displaced": 110.25058787447631,
+      "balance": 5.1e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 2.359054838077544,
+          "flank": 0.1645617922400322,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 130.6100082699732,
+          "flank": 0.13830848979927418,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.4621035888028313,
+          "flank": 0.0,
+          "peeling_sheet": 0.21658021014227927,
+          "between_hairs": 0.10687620706236904,
+          "foot": 0.18668318891005967
+        }
+      },
+      "rgb_sha256": "bdd13a93c7f9e1742242c3c8e2ef91f9570501f8daaa91140cc8033c47afbd45",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2446,
+          "ground_like": 0.5017,
+          "strong_color": 0.0833,
+          "native": {
+            "r": 0.9195,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9438,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.09347442680776014,
+          "depth_p99_um": 10.2474365234375
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.16,
+          "ground_like": 0.6176,
+          "strong_color": 0.0217,
+          "native": {
+            "r": 0.8797,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9016,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.01991008349389852,
+          "depth_p99_um": 6.193521499633789
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "arm": "matched",
+      "initial": {
+        "tip": 96.14394092559814,
+        "belly": 363.2033791542053,
+        "skin": 81.0612918138504,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 55.03821909427643,
+          "belly": 337.62693786621094,
+          "skin": 4.734680634923279,
+          "pocket": 8.764649927667936
+        },
+        {
+          "tip": 53.44213509559631,
+          "belly": 326.29181385040283,
+          "skin": 3.694673877907917,
+          "pocket": 6.260713115334511
+        },
+        {
+          "tip": 52.332544684410095,
+          "belly": 316.7109875679016,
+          "skin": 3.017963518082979,
+          "pocket": 4.7660708129405975
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 16.4752,
+          "balance": 0.000101
+        },
+        {
+          "deposit": 12.86183,
+          "balance": 0.000163
+        }
+      ],
+      "gross": 134.24418,
+      "displaced": 110.25058787447631,
+      "balance": 5.1e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 2.359054838077544,
+          "flank": 0.1645617922400322,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 130.6100082699732,
+          "flank": 0.13830848979927418,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.4621035888028313,
+          "flank": 0.0,
+          "peeling_sheet": 0.21658021014227927,
+          "between_hairs": 0.10687620706236904,
+          "foot": 0.18668318891005967
+        }
+      },
+      "rgb_sha256": "bdd13a93c7f9e1742242c3c8e2ef91f9570501f8daaa91140cc8033c47afbd45",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2446,
+          "ground_like": 0.5017,
+          "strong_color": 0.0833,
+          "native": {
+            "r": 0.9195,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9438,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.09347442680776014,
+          "depth_p99_um": 10.2474365234375
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.16,
+          "ground_like": 0.6176,
+          "strong_color": 0.0217,
+          "native": {
+            "r": 0.8797,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9016,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.01991008349389852,
+          "depth_p99_um": 6.193521499633789
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Loaded",
+      "arm": "stock",
+      "initial": {
+        "tip": 391.26834297180176,
+        "belly": 1583.9251441955566,
+        "skin": 348.5635542869568,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 172.05995750427246,
+          "belly": 1347.5347805023193,
+          "skin": 3.4498146288096905,
+          "pocket": 12.620908372104168
+        },
+        {
+          "tip": 156.30757927894592,
+          "belly": 1232.6277837753296,
+          "skin": 1.106348783010617,
+          "pocket": 4.21282923963436
+        },
+        {
+          "tip": 144.35727882385254,
+          "belly": 1132.0217151641846,
+          "skin": 0.48711656308432794,
+          "pocket": 1.6450904840606864
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 141.41111,
+          "balance": 0.0005040401147198281
+        },
+        {
+          "deposit": 115.74349,
+          "balance": 0.0006569711902102426
+        }
+      ],
+      "gross": 788.09189,
+      "displaced": 270.30850573074076,
+      "balance": 0.00031280778102882323,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 7.2731237639252395,
+          "flank": 8.591704881616778,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 736.7362473703179,
+          "flank": 29.70999457753595,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 4.352604262643965,
+          "flank": 0.0,
+          "peeling_sheet": 0.6744640799117085,
+          "between_hairs": 0.1866186957428247,
+          "foot": 0.567136658589632
+        }
+      },
+      "rgb_sha256": "5d774d862faf70c754472e50206ecee1ec2db421438edb0c699459c5f7dc5577",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9029,
+          "ground_like": 0.0,
+          "strong_color": 0.937,
+          "native": {
+            "r": 0.8029,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8645,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.7795414462081128,
+          "depth_p99_um": 24.025684356689453
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8125,
+          "ground_like": 0.0,
+          "strong_color": 0.6968,
+          "native": {
+            "r": 0.8531,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.886,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.6297366730892743,
+          "depth_p99_um": 18.721357345581055
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Loaded",
+      "arm": "narrowed",
+      "initial": {
+        "tip": 391.26834297180176,
+        "belly": 1583.9251441955566,
+        "skin": 348.5635542869568,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 172.14035320281982,
+          "belly": 1347.5719833374023,
+          "skin": 3.4677129574120045,
+          "pocket": 12.625187382102013
+        },
+        {
+          "tip": 156.384610414505,
+          "belly": 1232.7403993606567,
+          "skin": 1.1123335510492325,
+          "pocket": 4.217889327629408
+        },
+        {
+          "tip": 144.42127799987793,
+          "belly": 1132.1784238815308,
+          "skin": 0.48927374461027284,
+          "pocket": 1.647952573374253
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 141.35007,
+          "balance": 6.849434930700227e-05
+        },
+        {
+          "deposit": 115.71826,
+          "balance": 0.00011772611878768657
+        }
+      ],
+      "gross": 787.95167,
+      "displaced": 270.2461892530731,
+      "balance": 0.00013518506671061914,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 7.073288085267459,
+          "flank": 8.686267606989919,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 736.7795641620811,
+          "flank": 29.730278312937553,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 4.245503256331886,
+          "flank": 0.0,
+          "peeling_sheet": 0.6743388342958534,
+          "between_hairs": 0.1907458367217195,
+          "foot": 0.5716842941771566
+        }
+      },
+      "rgb_sha256": "a850bada1d1a3be6c208ba1627038d0f429d239209fc8fb3fb84285d3f9cfaae",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9029,
+          "ground_like": 0.0,
+          "strong_color": 0.937,
+          "native": {
+            "r": 0.8029,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8645,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.7795414462081128,
+          "depth_p99_um": 24.02711296081543
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8125,
+          "ground_like": 0.0,
+          "strong_color": 0.6968,
+          "native": {
+            "r": 0.8531,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8861,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.6297366730892743,
+          "depth_p99_um": 18.721895217895508
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "prepared",
+      "wipe": "Loaded",
+      "arm": "matched",
+      "initial": {
+        "tip": 391.26834297180176,
+        "belly": 1583.9251441955566,
+        "skin": 348.5635542869568,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 172.14035320281982,
+          "belly": 1347.5719833374023,
+          "skin": 3.4677129574120045,
+          "pocket": 12.625187382102013
+        },
+        {
+          "tip": 156.384610414505,
+          "belly": 1232.7403993606567,
+          "skin": 1.1123335510492325,
+          "pocket": 4.217889327629408
+        },
+        {
+          "tip": 144.42127799987793,
+          "belly": 1132.1784238815308,
+          "skin": 0.48927374461027284,
+          "pocket": 1.647952573374253
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 141.35007,
+          "balance": 6.849434930700227e-05
+        },
+        {
+          "deposit": 115.71826,
+          "balance": 0.00011772611878768657
+        }
+      ],
+      "gross": 787.95167,
+      "displaced": 270.2461892530731,
+      "balance": 0.00013518506671061914,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 7.073288085267459,
+          "flank": 8.686267606989919,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 736.7795641620811,
+          "flank": 29.730278312937553,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 4.245503256331886,
+          "flank": 0.0,
+          "peeling_sheet": 0.6743388342958534,
+          "between_hairs": 0.1907458367217195,
+          "foot": 0.5716842941771566
+        }
+      },
+      "rgb_sha256": "a850bada1d1a3be6c208ba1627038d0f429d239209fc8fb3fb84285d3f9cfaae",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9029,
+          "ground_like": 0.0,
+          "strong_color": 0.937,
+          "native": {
+            "r": 0.8029,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8645,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.7795414462081128,
+          "depth_p99_um": 24.02711296081543
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8125,
+          "ground_like": 0.0,
+          "strong_color": 0.6968,
+          "native": {
+            "r": 0.8531,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8861,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.6297366730892743,
+          "depth_p99_um": 18.721895217895508
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Even",
+      "arm": "stock",
+      "initial": {
+        "tip": 90.99263525009155,
+        "belly": 368.35467529296875,
+        "skin": 81.06128787994385,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 65.60525846481323,
+          "belly": 389.5835061073303,
+          "skin": 52.29468312859535,
+          "pocket": 9.08672034740448
+        },
+        {
+          "tip": 65.46391940116882,
+          "belly": 388.5992212295532,
+          "skin": 50.24966785311699,
+          "pocket": 7.522810757160187
+        },
+        {
+          "tip": 65.33001482486725,
+          "belly": 387.6654005050659,
+          "skin": 48.649647906422615,
+          "pocket": 6.24089190363884
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 4.73415,
+          "balance": 0.0003780467959018097
+        },
+        {
+          "deposit": 3.94962,
+          "balance": 0.000423
+        }
+      ],
+      "gross": 23.83845,
+      "displaced": 14.820721495986227,
+      "balance": 2.4089504904623027e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 0.2468823981810467,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 23.484345469943953,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.10722660190956394,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "rgb_sha256": "1f1b0fd98f1088374ed919a08e060b3b4fec4cdf6492306d48c4ae9b627489c4",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.0958,
+          "ground_like": 0.7887,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.9468,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9674,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.13866843033509701,
+          "above_5_um": 0.0,
+          "depth_p99_um": 2.518385887145996
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0785,
+          "ground_like": 0.8864,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.9442,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9731,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.13262684649967887,
+          "above_5_um": 0.0,
+          "depth_p99_um": 2.191828727722168
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Even",
+      "arm": "narrowed",
+      "initial": {
+        "tip": 90.99263525009155,
+        "belly": 368.35467529296875,
+        "skin": 81.06128787994385,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 65.88966977596283,
+          "belly": 390.5900659561157,
+          "skin": 54.061466217041016,
+          "pocket": 10.616924226284027
+        },
+        {
+          "tip": 65.77491223812103,
+          "belly": 389.8587498664856,
+          "skin": 52.06205588579178,
+          "pocket": 9.111344337463379
+        },
+        {
+          "tip": 65.66368055343628,
+          "belly": 389.13646364212036,
+          "skin": 50.42072951793671,
+          "pocket": 7.79254475235939
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 4.35068,
+          "balance": 0.00039
+        },
+        {
+          "deposit": 3.79363,
+          "balance": 0.000405
+        }
+      ],
+      "gross": 19.25047,
+      "displaced": 13.144701103924326,
+      "balance": 6e-06,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 0.17721468357083306,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 18.978877673626936,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.09437389625805168,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "rgb_sha256": "87d80848ce46c1dae7279fbbac6df2193748128ecd724fc68364f8a65d31e527",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.0445,
+          "ground_like": 0.8364,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.9082,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9391,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.13866843033509701,
+          "above_5_um": 0.0,
+          "depth_p99_um": 2.3173794746398926
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0333,
+          "ground_like": 0.887,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.9086,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9513,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.13246628131021196,
+          "above_5_um": 0.0,
+          "depth_p99_um": 2.3114914894104004
+        }
+      }
+    },
+    {
+      "dose_gain": 1.35546875,
+      "support": "smooth",
+      "wipe": "Even",
+      "arm": "matched",
+      "initial": {
+        "tip": 90.99263525009155,
+        "belly": 368.35467529296875,
+        "skin": 81.06128787994385,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 65.59402132034302,
+          "belly": 389.4975051879883,
+          "skin": 52.31015518307686,
+          "pocket": 9.15211570262909
+        },
+        {
+          "tip": 65.44456791877747,
+          "belly": 388.46143770217896,
+          "skin": 50.20963194966316,
+          "pocket": 7.54529482126236
+        },
+        {
+          "tip": 65.30216944217682,
+          "belly": 387.4686698913574,
+          "skin": 48.56108944118023,
+          "pocket": 6.222967565059662
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 4.89246,
+          "balance": 0.000381
+        },
+        {
+          "deposit": 4.10602,
+          "balance": 0.000401
+        }
+      ],
+      "gross": 23.85483,
+      "displaced": 14.208742940036467,
+      "balance": 2.9e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 0.2394931137750144,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 23.50687096601085,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.10846587616382566,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "rgb_sha256": "313564094823afaffefb5b2dc57670b222b875254bb081d8b682010cd567dab4",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.0501,
+          "ground_like": 0.8059,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.9121,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9419,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.13866843033509701,
+          "above_5_um": 0.0023148148148148147,
+          "depth_p99_um": 3.018158197402954
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0389,
+          "ground_like": 0.8585,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.9095,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9513,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.13262684649967887,
+          "above_5_um": 0.0,
+          "depth_p99_um": 2.7454512119293213
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "arm": "stock",
+      "initial": {
+        "tip": 96.14394092559814,
+        "belly": 363.2033791542053,
+        "skin": 81.0612918138504,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 54.392638206481934,
+          "belly": 335.1376910209656,
+          "skin": 4.596275147050619,
+          "pocket": 8.10585358396741
+        },
+        {
+          "tip": 53.42487561702728,
+          "belly": 324.1828737258911,
+          "skin": 3.533843553625047,
+          "pocket": 5.8570143878460375
+        },
+        {
+          "tip": 52.56490874290466,
+          "belly": 315.5380368232727,
+          "skin": 2.8989488864317536,
+          "pocket": 4.560227647423744
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 15.23388,
+          "balance": 4.5289373304058245e-05
+        },
+        {
+          "deposit": 11.43651,
+          "balance": 7.226093788403887e-05
+        }
+      ],
+      "gross": 138.17617,
+      "displaced": 111.61905795339982,
+      "balance": 1.4119238073817542e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 2.8573687639920284,
+          "flank": 0.21634006983344298,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 133.9996952703829,
+          "flank": 0.1364136914848776,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.4806215193176375,
+          "flank": 0.0,
+          "peeling_sheet": 0.224304457399044,
+          "between_hairs": 0.1064658602069694,
+          "foot": 0.15495975279799548
+        }
+      },
+      "rgb_sha256": "ade87fb0974682fe91a150cb4aa81a5dc97f12783140730c74036fe9e9bf77fd",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2333,
+          "ground_like": 0.5086,
+          "strong_color": 0.0931,
+          "native": {
+            "r": 0.9538,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9721,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.08206569664902998,
+          "depth_p99_um": 10.278036117553711
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.1726,
+          "ground_like": 0.591,
+          "strong_color": 0.0114,
+          "native": {
+            "r": 0.9414,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9622,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.013888888888888888,
+          "depth_p99_um": 5.428237438201904
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "arm": "narrowed",
+      "initial": {
+        "tip": 96.14394092559814,
+        "belly": 363.2033791542053,
+        "skin": 81.0612918138504,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 54.39464724063873,
+          "belly": 335.1400899887085,
+          "skin": 4.60171140730381,
+          "pocket": 8.113082405511669
+        },
+        {
+          "tip": 53.425665736198425,
+          "belly": 324.18546962738037,
+          "skin": 3.538228158839047,
+          "pocket": 5.8629318773746935
+        },
+        {
+          "tip": 52.56551456451416,
+          "belly": 315.53996992111206,
+          "skin": 2.902704323409125,
+          "pocket": 4.565228745341301
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 15.23723,
+          "balance": 8e-06
+        },
+        {
+          "deposit": 11.43891,
+          "balance": 2.4147473141056253e-05
+        }
+      ],
+      "gross": 138.15908,
+      "displaced": 111.57240377899561,
+      "balance": 2.3005891875982343e-06,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 2.7796226213779445,
+          "flank": 0.22059078164659077,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 134.05925143419975,
+          "flank": 0.13779746761439554,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.47545721190074514,
+          "flank": 0.0,
+          "peeling_sheet": 0.22433080395455662,
+          "between_hairs": 0.10650389516396107,
+          "foot": 0.15552562021653876
+        }
+      },
+      "rgb_sha256": "7e7847ef4ee7b674d8bacb425c1a1343784923fed5646ef8e33b4d1711aaec1c",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2333,
+          "ground_like": 0.5088,
+          "strong_color": 0.0932,
+          "native": {
+            "r": 0.9537,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9721,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.08212081128747796,
+          "depth_p99_um": 10.281732559204102
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.1726,
+          "ground_like": 0.5907,
+          "strong_color": 0.0114,
+          "native": {
+            "r": 0.9413,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9621,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.013888888888888888,
+          "depth_p99_um": 5.429732322692871
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "arm": "matched",
+      "initial": {
+        "tip": 96.14394092559814,
+        "belly": 363.2033791542053,
+        "skin": 81.0612918138504,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 54.39464724063873,
+          "belly": 335.1400899887085,
+          "skin": 4.60171140730381,
+          "pocket": 8.113082405511669
+        },
+        {
+          "tip": 53.425665736198425,
+          "belly": 324.18546962738037,
+          "skin": 3.538228158839047,
+          "pocket": 5.8629318773746935
+        },
+        {
+          "tip": 52.56551456451416,
+          "belly": 315.53996992111206,
+          "skin": 2.902704323409125,
+          "pocket": 4.565228745341301
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 15.23723,
+          "balance": 8e-06
+        },
+        {
+          "deposit": 11.43891,
+          "balance": 2.4147473141056253e-05
+        }
+      ],
+      "gross": 138.15908,
+      "displaced": 111.57240377899561,
+      "balance": 2.3005891875982343e-06,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 2.7796226213779445,
+          "flank": 0.22059078164659077,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 134.05925143419975,
+          "flank": 0.13779746761439554,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 0.47545721190074514,
+          "flank": 0.0,
+          "peeling_sheet": 0.22433080395455662,
+          "between_hairs": 0.10650389516396107,
+          "foot": 0.15552562021653876
+        }
+      },
+      "rgb_sha256": "7e7847ef4ee7b674d8bacb425c1a1343784923fed5646ef8e33b4d1711aaec1c",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2333,
+          "ground_like": 0.5088,
+          "strong_color": 0.0932,
+          "native": {
+            "r": 0.9537,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9721,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.08212081128747796,
+          "depth_p99_um": 10.281732559204102
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.1726,
+          "ground_like": 0.5907,
+          "strong_color": 0.0114,
+          "native": {
+            "r": 0.9413,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9621,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.013888888888888888,
+          "depth_p99_um": 5.429732322692871
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Loaded",
+      "arm": "stock",
+      "initial": {
+        "tip": 391.26834297180176,
+        "belly": 1583.9251441955566,
+        "skin": 348.5635542869568,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 169.9796485900879,
+          "belly": 1341.500337600708,
+          "skin": 3.3604654259979725,
+          "pocket": 12.27334225922823
+        },
+        {
+          "tip": 153.39920163154602,
+          "belly": 1223.760908126831,
+          "skin": 1.0480354074388742,
+          "pocket": 4.0057968934255825
+        },
+        {
+          "tip": 140.86351084709167,
+          "belly": 1119.901650428772,
+          "skin": 0.3820428242638627,
+          "pocket": 1.3331249264303606
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 144.90002,
+          "balance": 0.0002037122746969544
+        },
+        {
+          "deposit": 119.73359,
+          "balance": 0.00018448594778419647
+        }
+      ],
+      "gross": 796.64329,
+      "displaced": 267.87780522424407,
+      "balance": 4.046173353344784e-05,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 7.919569820335705,
+          "flank": 8.567769415055213,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 746.0925915927581,
+          "flank": 28.100505694102665,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 4.585981731223085,
+          "flank": 0.0,
+          "peeling_sheet": 0.7065198653015978,
+          "between_hairs": 0.18361910728313924,
+          "foot": 0.4867313945185515
+        }
+      },
+      "rgb_sha256": "5e3fdd3990336043052f0362c64da2360ac91b9e1d5d5faea0a540c162dd4722",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9101,
+          "ground_like": 0.0,
+          "strong_color": 0.9486,
+          "native": {
+            "r": 0.8612,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9012,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.7798721340388007,
+          "depth_p99_um": 23.68132972717285
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8159,
+          "ground_like": 0.0,
+          "strong_color": 0.714,
+          "native": {
+            "r": 0.8676,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8997,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.6389691714836223,
+          "depth_p99_um": 18.922819137573242
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Loaded",
+      "arm": "narrowed",
+      "initial": {
+        "tip": 391.26834297180176,
+        "belly": 1583.9251441955566,
+        "skin": 348.5635542869568,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 170.0763590335846,
+          "belly": 1341.5520839691162,
+          "skin": 3.3808498717844486,
+          "pocket": 12.279845505952835
+        },
+        {
+          "tip": 153.47680759429932,
+          "belly": 1223.901481628418,
+          "skin": 1.053592341253534,
+          "pocket": 4.011932245619747
+        },
+        {
+          "tip": 140.91732144355774,
+          "belly": 1120.0837707519531,
+          "skin": 0.3836303622060768,
+          "pocket": 1.3360294125793533
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 144.84534,
+          "balance": 0.00011671335846585862
+        },
+        {
+          "deposit": 119.72305,
+          "balance": 0.00010147531315851666
+        }
+      ],
+      "gross": 796.46801,
+      "displaced": 267.80627841190005,
+      "balance": 0.0001030117518894258,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 7.643274579920695,
+          "flank": 8.686155224010506,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 746.1612746236344,
+          "flank": 28.129257677544892,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 4.468904449535956,
+          "flank": 0.0,
+          "peeling_sheet": 0.7065066168469168,
+          "between_hairs": 0.18825984370737406,
+          "foot": 0.48437373299126746
+        }
+      },
+      "rgb_sha256": "8aec8b2b8650e3218af0f44d5e0fc8c18627caf8987a5e8924c705086df7b359",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9101,
+          "ground_like": 0.0,
+          "strong_color": 0.9486,
+          "native": {
+            "r": 0.8611,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.901,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.7799272486772487,
+          "depth_p99_um": 23.68282699584961
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8159,
+          "ground_like": 0.0,
+          "strong_color": 0.7141,
+          "native": {
+            "r": 0.8676,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8997,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.6390494540783558,
+          "depth_p99_um": 18.92353057861328
+        }
+      }
+    },
+    {
+      "dose_gain": 1.0,
+      "support": "smooth",
+      "wipe": "Loaded",
+      "arm": "matched",
+      "initial": {
+        "tip": 391.26834297180176,
+        "belly": 1583.9251441955566,
+        "skin": 348.5635542869568,
+        "pocket": 0.0
+      },
+      "stores_after": [
+        {
+          "tip": 170.0763590335846,
+          "belly": 1341.5520839691162,
+          "skin": 3.3808498717844486,
+          "pocket": 12.279845505952835
+        },
+        {
+          "tip": 153.47680759429932,
+          "belly": 1223.901481628418,
+          "skin": 1.053592341253534,
+          "pocket": 4.011932245619747
+        },
+        {
+          "tip": 140.91732144355774,
+          "belly": 1120.0837707519531,
+          "skin": 0.3836303622060768,
+          "pocket": 1.3360294125793533
+        }
+      ],
+      "followup": [
+        {
+          "deposit": 144.84534,
+          "balance": 0.00011671335846585862
+        },
+        {
+          "deposit": 119.72305,
+          "balance": 0.00010147531315851666
+        }
+      ],
+      "gross": 796.46801,
+      "displaced": 267.80627841190005,
+      "balance": 0.0001030117518894258,
+      "routes_by_phase": {
+        "entry": {
+          "pickup": 0.0,
+          "tip": 7.643274579920695,
+          "flank": 8.686155224010506,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "body": {
+          "pickup": 0.0,
+          "tip": 746.1612746236344,
+          "flank": 28.129257677544892,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "lift": {
+          "pickup": 0.0,
+          "tip": 4.468904449535956,
+          "flank": 0.0,
+          "peeling_sheet": 0.7065066168469168,
+          "between_hairs": 0.18825984370737406,
+          "foot": 0.48437373299126746
+        }
+      },
+      "rgb_sha256": "8aec8b2b8650e3218af0f44d5e0fc8c18627caf8987a5e8924c705086df7b359",
+      "color": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9101,
+          "ground_like": 0.0,
+          "strong_color": 0.9486,
+          "native": {
+            "r": 0.8611,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.901,
+            "pairs": 155,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.7799272486772487,
+          "depth_p99_um": 23.68282699584961
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8159,
+          "ground_like": 0.0,
+          "strong_color": 0.7141,
+          "native": {
+            "r": 0.8676,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8997,
+            "pairs": 102,
+            "separation_px": 13
+          },
+          "bare": 0.0,
+          "above_5_um": 0.6390494540783558,
+          "depth_p99_um": 18.92353057861328
+        }
+      }
+    }
+  ]
+}

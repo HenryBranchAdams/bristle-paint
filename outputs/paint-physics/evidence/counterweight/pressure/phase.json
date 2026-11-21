@@ -1,0 +1,770 @@
+{
+  "native": "483ec97cdc9bbf94",
+  "engine": "22cbcd10bc4b7c2fe8b6290b979950cd0a4c9ec7e51c383e891ff6c88871e0e4",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "gesture_sha256": "f86187f0de8b5e43a84f837368a7f41363273cb408b777ee8b1420effa13ad1f",
+  "counterweight_crop": [
+    490,
+    0,
+    420,
+    600
+  ],
+  "cases": [
+    {
+      "case": "dense-turn",
+      "wall_s": 0.3246716250432655,
+      "width": 600,
+      "height": 300,
+      "brush_widths": {
+        "flat": 60
+      },
+      "profiled_stroke_ms": 360,
+      "prefix": {
+        "brushes": {
+          "flat": {
+            "hairs": 28,
+            "load": 1926.03028,
+            "fill": 0.670133,
+            "tip_color": "#22499b",
+            "picked_up_coat": 115.30299,
+            "between_hairs": 68.40156,
+            "coat_color": "#22499b"
+          }
+        },
+        "time_seconds": 0.72,
+        "supplied": 2431.83868,
+        "wiped": 0.0,
+        "on_paper": 505.8084,
+        "balance_error": -1e-06,
+        "last_stroke": {
+          "deposited": 243.28208,
+          "picked_up": 70.9762,
+          "pickup_film_deposited": 0.66022,
+          "lift_film_deposited": 10.16793,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 10.041615001628704,
+              "mean_ms": 328.0083594059873,
+              "last_ms": 356.0,
+              "mean_center_clearance_um": -152.22242144628498,
+              "volume_above_surface": 0.054369370763135444
+            },
+            "pinned_foot": {
+              "volume": 0.02759335989133649,
+              "mean_ms": 339.79686271474395,
+              "last_ms": 356.0,
+              "mean_center_clearance_um": -31.792745107062387,
+              "volume_above_surface": 0.007529296621214598,
+              "volume_at_break": 0.0030032104114070535
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 1.9287033786601204,
+            "tip": 8.112911622968545,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.12631,
+          "release_bead_deposited": 0.02759,
+          "displaced_volume": 85.74917792654347,
+          "displaced_donor": 85.74917792654347
+        },
+        "tracer": {
+          "supplied": 2431.8386783599854,
+          "wiped": 0.0,
+          "on_brushes": {
+            "flat": 1926.0302825570107
+          },
+          "last_deposited": 243.28207540458146,
+          "last_picked_up": 70.97619683450932
+        }
+      },
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 28,
+            "load": 1966.76405,
+            "fill": 0.634474,
+            "tip_color": "#22499b",
+            "picked_up_coat": 252.38866,
+            "between_hairs": 149.6189,
+            "coat_color": "#22499b"
+          }
+        },
+        "time_seconds": 1.08,
+        "supplied": 2431.83868,
+        "wiped": 0.0,
+        "on_paper": 465.07462,
+        "balance_error": 1.1e-05,
+        "last_stroke": {
+          "deposited": 245.46904,
+          "picked_up": 286.20282,
+          "pickup_film_deposited": 17.77945,
+          "lift_film_deposited": 21.55978,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 19.947414587461534,
+              "mean_ms": 328.48680835274115,
+              "last_ms": 356.0,
+              "mean_center_clearance_um": -136.33745142680894,
+              "volume_above_surface": 0.2739877606924955
+            },
+            "pinned_foot": {
+              "volume": 1.4361494391972096,
+              "mean_ms": 345.17038178635823,
+              "last_ms": 360.0,
+              "mean_center_clearance_um": 3.250381228082645,
+              "volume_above_surface": 0.7657282521204252,
+              "volume_at_break": 0.25548825768055394
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 6.370019996763471,
+            "tip": 13.577394590697942,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 1.61237,
+          "release_bead_deposited": 1.43615,
+          "displaced_volume": 104.28976518125214,
+          "displaced_donor": 104.28976518125214
+        },
+        "tracer": {
+          "supplied": 2431.8386783599854,
+          "wiped": 0.0,
+          "on_brushes": {
+            "flat": 1966.764048486948
+          },
+          "last_deposited": 245.46904737761585,
+          "last_picked_up": 286.20282081426126
+        }
+      },
+      "fields": {
+        "amount": "3cd977b6dc37f75de033fb450d099fc0228b15198cb7fb3f35deb0ddd589d3ba",
+        "mobile": "df494ead70b87091062f3e6551d4d156a87132d31532e13b59b5417d6e1d7c1c",
+        "bound": "7f8060dbf14edc62520692e0c2ea0d2afe64ed07e4c7b09117d7a2dfac11948d",
+        "tracer": "3cd977b6dc37f75de033fb450d099fc0228b15198cb7fb3f35deb0ddd589d3ba",
+        "mobile_tracer": "df494ead70b87091062f3e6551d4d156a87132d31532e13b59b5417d6e1d7c1c",
+        "free_surface_um": "04af64d34ee1d87de583838a5f01f2d8af091ef749f69c73e1034fa0d8990442"
+      },
+      "rgb": "d4261e8a2afbbd0bedda557604e097af5cc536031550738fe38dca1ac9937e22",
+      "parts": {
+        "samples": 87.0,
+        "touches": 2366.0,
+        "sample_s": 0.32257716672029346,
+        "bundles_s": 9.854370728135109e-05,
+        "touch_s": 0.07589078100863844,
+        "raster_s": 0.007394750136882067,
+        "setup_s": 0.007683954550884664,
+        "withdraw_s": 0.003688580123707652,
+        "solve_s": 0.1335428337333724,
+        "route_s": 0.08890250034164637,
+        "setup_calls": 86.0,
+        "pressure_window_visits": 473261.0,
+        "solve_calls": 86.0,
+        "active_solver_cell_visits": 462173.0,
+        "cg_iterations": 9841.0,
+        "cg_iterations_x_cells": 53161740.0,
+        "routed_cells": 473261.0,
+        "zero_pressure_cells": 11088.0,
+        "negative_pressure_cells": 0.0
+      },
+      "matches_original_probe": true
+    },
+    {
+      "case": "counterweight-wide",
+      "wall_s": 1.5646357499063015,
+      "width": 420,
+      "height": 600,
+      "brush_widths": {
+        "flat104": 416,
+        "flat11": 44,
+        "flat122": 488,
+        "flat13": 52,
+        "flat144": 576,
+        "flat15": 60,
+        "flat18": 72,
+        "flat2": 8,
+        "flat21": 84,
+        "flat25": 100,
+        "flat2p5": 10.0,
+        "flat3": 12,
+        "flat30": 120,
+        "flat36": 144,
+        "flat3p75": 15.0,
+        "flat42": 168,
+        "flat4p5": 18.0,
+        "flat50": 200,
+        "flat5p5": 22.0,
+        "flat60": 240,
+        "flat6p5": 26.0,
+        "flat72": 288,
+        "flat8": 32,
+        "flat86": 344,
+        "flat9p5": 38.0
+      },
+      "profiled_stroke_ms": 196.42,
+      "prefix": {
+        "brushes": {
+          "flat104": {
+            "hairs": 191,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat11": {
+            "hairs": 21,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat122": {
+            "hairs": 224,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat13": {
+            "hairs": 24,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat144": {
+            "hairs": 264,
+            "load": 73744.48968,
+            "fill": 0.99,
+            "tip_color": "#253d59",
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat15": {
+            "hairs": 28,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat18": {
+            "hairs": 33,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat2": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat21": {
+            "hairs": 39,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat25": {
+            "hairs": 46,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat2p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat3": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat30": {
+            "hairs": 55,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat36": {
+            "hairs": 66,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat3p75": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat42": {
+            "hairs": 77,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat4p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat50": {
+            "hairs": 92,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat5p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat60": {
+            "hairs": 110,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat6p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat72": {
+            "hairs": 132,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat8": {
+            "hairs": 15,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat86": {
+            "hairs": 158,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat9p5": {
+            "hairs": 18,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 0.50768,
+        "supplied": 194930.46658,
+        "wiped": 120670.57205,
+        "on_paper": 515.40494,
+        "balance_error": -8.9e-05,
+        "last_stroke": {
+          "deposited": 515.40494,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 552.5449693327314,
+          "displaced_donor": 0.0
+        }
+      },
+      "stats": {
+        "brushes": {
+          "flat104": {
+            "hairs": 191,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat11": {
+            "hairs": 21,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat122": {
+            "hairs": 224,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat13": {
+            "hairs": 24,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat144": {
+            "hairs": 264,
+            "load": 73585.30404,
+            "fill": 0.985853,
+            "tip_color": "#243d59",
+            "picked_up_coat": 149.69415,
+            "between_hairs": 54.87288,
+            "coat_color": "#1f3650"
+          },
+          "flat15": {
+            "hairs": 28,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat18": {
+            "hairs": 33,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat2": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat21": {
+            "hairs": 39,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat25": {
+            "hairs": 46,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat2p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat3": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat30": {
+            "hairs": 55,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat36": {
+            "hairs": 66,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat3p75": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat42": {
+            "hairs": 77,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat4p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat50": {
+            "hairs": 92,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat5p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat60": {
+            "hairs": 110,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat6p5": {
+            "hairs": 14,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat72": {
+            "hairs": 132,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat8": {
+            "hairs": 15,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat86": {
+            "hairs": 158,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          },
+          "flat9p5": {
+            "hairs": 18,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 0.7041,
+        "supplied": 194930.46658,
+        "wiped": 120670.57205,
+        "on_paper": 674.5907,
+        "balance_error": -0.00021,
+        "last_stroke": {
+          "deposited": 337.78349,
+          "picked_up": 178.59773,
+          "pickup_film_deposited": 0.00032,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 439.68192085085445,
+          "displaced_donor": 0.0
+        }
+      },
+      "fields": {
+        "amount": "f7ce7a164e04bfb3e1658781e5d886e8888f9444c0ed378e7f04802b11d9d1bf",
+        "mobile": "90587a138ac8855592db2df6bb9e9ad934b5549ed15c9af77cb672f9fc160548",
+        "bound": "1f715002ca178b640c5720e08b50cb2944689e32265e2c323edb0b17d2df8aaf",
+        "tracer": "07d7e8b496595495c81b413e5e23a3a0c62ac87654f49a936b8f5cd44be2eb10",
+        "mobile_tracer": "07d7e8b496595495c81b413e5e23a3a0c62ac87654f49a936b8f5cd44be2eb10",
+        "free_surface_um": "c4600388788094e10a00793dd263f62176dafa53747c492040538926d7db4f07"
+      },
+      "rgb": "9f17a3d998dcabcadabdb4a91989d23b689a056e028e20432be0ead9c2a0ebc8",
+      "parts": {
+        "samples": 22.0,
+        "touches": 5808.0,
+        "sample_s": 1.5607155408943072,
+        "bundles_s": 0.00024775147903710604,
+        "touch_s": 0.0891834581270814,
+        "raster_s": 0.018206040374934673,
+        "setup_s": 0.03315895714331418,
+        "withdraw_s": 0.06137224938720465,
+        "solve_s": 0.5455985013395548,
+        "route_s": 0.8110931641422212,
+        "setup_calls": 22.0,
+        "pressure_window_visits": 2056569.0,
+        "solve_calls": 22.0,
+        "active_solver_cell_visits": 1632136.0,
+        "cg_iterations": 2799.0,
+        "cg_iterations_x_cells": 207748632.0,
+        "routed_cells": 2056569.0,
+        "zero_pressure_cells": 428438.0,
+        "negative_pressure_cells": 0.0
+      },
+      "matches_original_probe": true
+    }
+  ]
+}

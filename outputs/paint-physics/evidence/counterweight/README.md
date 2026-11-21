@@ -16,6 +16,12 @@ A second replay put the original pause into the common fast prefix and enabled r
 
 A small prototype reused the lookup for each cell's ordered history while aging its three coats. On the earlier dense fixture the six-second waits were about 5.1 wall seconds in both builds, with exact paint and RGB agreement. The change stayed experimental. [Earlier dense and separated-paint timing](../../Field-checkpoint.md#where-resting-leveling-spends-time)
 
+## Cost of pushing wet paint with the brush
+
+A separate profile used short segments of Counterweight's broad underpainting and the stroke that crosses it, with the original 576-pixel-wide flat at 50 µm pitch. It timed the crossing in a 420 × 600 window with resting flow off. In a 1.56-second run, pressure routing cost 0.81 s and the pressure solve cost 0.55 s. Tip exchange took 0.09 s. The routing pass visited 2.06 million cells across 22 contact samples. A 60-pixel-wide dense turning control took 0.32 s, including 0.13 s in the solve and 0.09 s in routing. These clips isolate where active displacement spends time before extrapolating to a whole painting. [Pressure phase profiles](pressure/phase.json)
+
+Sorting only the nonzero pressures saved about 5–7 ms of ordering on the broad clip. An alternate pass skipped roughly one fifth of its route visits, with overlapping total times. Reusing the current time for fully workable parcels covered every eligible pressure timestamp call. Its median time gains were 2.4% on the broad clip and 1.6% on the turn, with overlapping ranges. All three trials matched decoded RGB, nine material fields, ordered layers and engine statistics. The experimental shortcuts establish where local work can be avoided. Larger gains still depend on the pressure solve and transport through painted cells. [Paired exactness and timing receipts](pressure/controls.json)
+
 
 ## Where resting flow spends time
 
@@ -67,4 +73,6 @@ Run again with `--first 467` in a second output directory to time the strokes af
 ```sh
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip"
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip" --cached-preview
+python3 bench/counterweight_pressure.py "/path/to/Counterweight - Stroke Record.zip" \
+  --output /path/to/pressure-profile
 ```

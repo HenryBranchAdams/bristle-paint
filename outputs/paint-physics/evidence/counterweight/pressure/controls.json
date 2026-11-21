@@ -1,0 +1,377 @@
+{
+  "native": "483ec97cdc9bbf94",
+  "pressure_controls": {
+    "routing_sort": "Sort nonzero potentials and keep equal-zero cells in their original order before negatives.",
+    "routing_empty_visit": "Track parcels conservatively from pressure sources through downstream transfers and skip provably empty visits.",
+    "all_workable_timestamp": "Return the same timestamp directly when a positive amount is entirely workable."
+  },
+  "exact_fields": [
+    "decoded RGB",
+    "amount",
+    "mobile",
+    "bound",
+    "tracer",
+    "mobile_tracer",
+    "free_surface_um",
+    "buried",
+    "buried_tracer",
+    "bound_tracer",
+    "ordered layer offsets, amount, donor and kind in the selected crop",
+    "complete engine statistics"
+  ],
+  "test_note": "Timings are small paired runs on the development host. Timestamp calls were counted in separate runs.",
+  "cases": {
+    "dense-turn": {
+      "crop": [
+        88,
+        91,
+        12,
+        12
+      ],
+      "ordered_layer_entries": 815,
+      "routing_sort": {
+        "routed_cells": 473261,
+        "zero_pressure_cells": 11088,
+        "negative_pressure_cells": 0,
+        "timings": {
+          "stock": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 0.361288,
+              "median": 0.362224,
+              "maximum": 0.363159
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.108758,
+              "median": 0.110865,
+              "maximum": 0.112973
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.019686,
+              "median": 0.019812,
+              "maximum": 0.019937
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.137569,
+              "median": 0.137589,
+              "maximum": 0.137609
+            }
+          },
+          "trial": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 0.366588,
+              "median": 0.372044,
+              "maximum": 0.377501
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.115129,
+              "median": 0.118552,
+              "maximum": 0.121976
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.019901,
+              "median": 0.020119,
+              "maximum": 0.020338
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.137245,
+              "median": 0.137795,
+              "maximum": 0.138346
+            }
+          }
+        }
+      },
+      "routing_empty_visit": {
+        "empty_visits": 8102,
+        "routed_cells": 473261,
+        "timings": {
+          "stock": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 0.360802,
+              "median": 0.364767,
+              "maximum": 0.368733
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.111629,
+              "median": 0.113348,
+              "maximum": 0.115066
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.019827,
+              "median": 0.019985,
+              "maximum": 0.020144
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.136675,
+              "median": 0.138334,
+              "maximum": 0.139992
+            }
+          },
+          "trial": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 0.351665,
+              "median": 0.353191,
+              "maximum": 0.354716
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.105297,
+              "median": 0.106175,
+              "maximum": 0.107053
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.01962,
+              "median": 0.019674,
+              "maximum": 0.019727
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.136146,
+              "median": 0.136289,
+              "maximum": 0.136432
+            }
+          }
+        }
+      },
+      "all_workable_timestamp": {
+        "separate_count_run": {
+          "positive_available_calls": 757397,
+          "eligible_calls": 757397,
+          "nonpositive_amount": 0
+        },
+        "timings": {
+          "stock": {
+            "wall_s": {
+              "samples": 4,
+              "minimum": 0.398571,
+              "median": 0.414067,
+              "maximum": 0.4738
+            },
+            "route_s": {
+              "samples": 4,
+              "minimum": 0.137588,
+              "median": 0.150414,
+              "maximum": 0.182744
+            },
+            "solve_s": {
+              "samples": 4,
+              "minimum": 0.138171,
+              "median": 0.14041,
+              "maximum": 0.157914
+            }
+          },
+          "trial": {
+            "wall_s": {
+              "samples": 4,
+              "minimum": 0.387206,
+              "median": 0.407438,
+              "maximum": 0.472398
+            },
+            "route_s": {
+              "samples": 4,
+              "minimum": 0.124046,
+              "median": 0.145139,
+              "maximum": 0.182179
+            },
+            "solve_s": {
+              "samples": 4,
+              "minimum": 0.139051,
+              "median": 0.1404,
+              "maximum": 0.158219
+            }
+          }
+        }
+      },
+      "all_trial_outputs_match_uninstrumented_stock": true
+    },
+    "counterweight-wide": {
+      "crop": [
+        153,
+        165,
+        12,
+        12
+      ],
+      "ordered_layer_entries": 680,
+      "routing_sort": {
+        "routed_cells": 2056569,
+        "zero_pressure_cells": 428438,
+        "negative_pressure_cells": 0,
+        "timings": {
+          "stock": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 1.559635,
+              "median": 1.583606,
+              "maximum": 1.607576
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.808637,
+              "median": 0.82537,
+              "maximum": 0.842104
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.103793,
+              "median": 0.103832,
+              "maximum": 0.103871
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.531881,
+              "median": 0.532935,
+              "maximum": 0.533989
+            }
+          },
+          "trial": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 1.542431,
+              "median": 1.547819,
+              "maximum": 1.553206
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.791996,
+              "median": 0.794438,
+              "maximum": 0.79688
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.096927,
+              "median": 0.0978,
+              "maximum": 0.098674
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.530872,
+              "median": 0.532796,
+              "maximum": 0.53472
+            }
+          }
+        }
+      },
+      "routing_empty_visit": {
+        "empty_visits": 407178,
+        "routed_cells": 2056569,
+        "timings": {
+          "stock": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 1.654105,
+              "median": 1.699183,
+              "maximum": 1.744261
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.865286,
+              "median": 0.910258,
+              "maximum": 0.95523
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.106227,
+              "median": 0.106347,
+              "maximum": 0.106467
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.549979,
+              "median": 0.552801,
+              "maximum": 0.555623
+            }
+          },
+          "trial": {
+            "wall_s": {
+              "samples": 2,
+              "minimum": 1.657431,
+              "median": 1.672855,
+              "maximum": 1.688278
+            },
+            "route_s": {
+              "samples": 2,
+              "minimum": 0.886313,
+              "median": 0.89689,
+              "maximum": 0.907467
+            },
+            "sort_s": {
+              "samples": 2,
+              "minimum": 0.105567,
+              "median": 0.106281,
+              "maximum": 0.106994
+            },
+            "solve_s": {
+              "samples": 2,
+              "minimum": 0.54354,
+              "median": 0.545823,
+              "maximum": 0.548105
+            }
+          }
+        }
+      },
+      "all_workable_timestamp": {
+        "separate_count_run": {
+          "positive_available_calls": 2585897,
+          "eligible_calls": 2585897,
+          "nonpositive_amount": 0
+        },
+        "timings": {
+          "stock": {
+            "wall_s": {
+              "samples": 4,
+              "minimum": 1.729091,
+              "median": 1.871027,
+              "maximum": 2.079377
+            },
+            "route_s": {
+              "samples": 4,
+              "minimum": 0.943664,
+              "median": 1.0311,
+              "maximum": 1.082987
+            },
+            "solve_s": {
+              "samples": 4,
+              "minimum": 0.545924,
+              "median": 0.583363,
+              "maximum": 0.714898
+            }
+          },
+          "trial": {
+            "wall_s": {
+              "samples": 4,
+              "minimum": 1.726814,
+              "median": 1.827014,
+              "maximum": 2.000104
+            },
+            "route_s": {
+              "samples": 4,
+              "minimum": 0.946029,
+              "median": 1.003149,
+              "maximum": 1.075622
+            },
+            "solve_s": {
+              "samples": 4,
+              "minimum": 0.543445,
+              "median": 0.565289,
+              "maximum": 0.617773
+            }
+          }
+        }
+      },
+      "all_trial_outputs_match_uninstrumented_stock": true
+    }
+  }
+}
