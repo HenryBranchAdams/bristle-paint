@@ -1,0 +1,198 @@
+{
+  "scale": 4,
+  "kernel": "2205b00342dee6d8",
+  "rows": [
+    {
+      "mode": "tip inside",
+      "pause_seconds": 0.0,
+      "starting_stores_mg": {
+        "tip": 7.7283125778770465,
+        "belly": 5.771687581809998,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.05662796123315881,
+      "balance_mg": {
+        "total_mg": 9.200475581394585e-08,
+        "donor_mg": 2.6035762878962032e-08,
+        "base_mg": 6.596899382316224e-08
+      }
+    },
+    {
+      "mode": "tip inside",
+      "pause_seconds": 0.16,
+      "starting_stores_mg": {
+        "tip": 4.120902041296007,
+        "belly": 9.379098111408235,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.006218187492041081,
+      "balance_mg": {
+        "total_mg": 3.4154257377849717e-07,
+        "donor_mg": 9.665067146613637e-08,
+        "base_mg": 2.448919023123608e-07
+      }
+    },
+    {
+      "mode": "tip inside",
+      "pause_seconds": 0.64,
+      "starting_stores_mg": {
+        "tip": 2.1259975457305913,
+        "belly": 11.37400262792206,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "deposit_mg": 1.4518415266236942e-07,
+      "balance_mg": {
+        "total_mg": 1.4547190119174047e-09,
+        "donor_mg": 4.1166092756839134e-10,
+        "base_mg": 1.0430571961705937e-09
+      }
+    },
+    {
+      "mode": "exterior",
+      "pause_seconds": 0.0,
+      "starting_stores_mg": {
+        "tip": 7.571466680637361,
+        "belly": 3.903533463176728,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.25236135025066697,
+      "balance_mg": {
+        "total_mg": -2.500446356634711e-07,
+        "donor_mg": -7.075832941794147e-08,
+        "base_mg": -1.7928630668961887e-07
+      }
+    },
+    {
+      "mode": "exterior",
+      "pause_seconds": 0.16,
+      "starting_stores_mg": {
+        "tip": 3.8715294369754796,
+        "belly": 7.603470715816499,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.09313205242791134,
+      "balance_mg": {
+        "total_mg": -5.1867985462195065e-09,
+        "donor_mg": -1.4677747905977867e-09,
+        "base_mg": -3.71902331153251e-09
+      }
+    },
+    {
+      "mode": "exterior",
+      "pause_seconds": 0.64,
+      "starting_stores_mg": {
+        "tip": 1.8254575301666263,
+        "belly": 9.649542641578677,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.019161526505443744,
+      "balance_mg": {
+        "total_mg": 1.654563224207095e-07,
+        "donor_mg": 4.6821291732612735e-08,
+        "base_mg": 1.1863503246445362e-07
+      }
+    },
+    {
+      "mode": "wet contact",
+      "pause_seconds": 0.0,
+      "starting_stores_mg": {
+        "tip": 7.571466680637361,
+        "belly": 3.903533463176728,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.362235441045255,
+      "balance_mg": {
+        "total_mg": -3.7089882987118017e-07,
+        "donor_mg": -1.049579871903461e-07,
+        "base_mg": -2.6594084268083407e-07
+      }
+    },
+    {
+      "mode": "wet contact",
+      "pause_seconds": 0.16,
+      "starting_stores_mg": {
+        "tip": 3.8715294369754796,
+        "belly": 7.603470715816499,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.26423776205822286,
+      "balance_mg": {
+        "total_mg": 3.3011431810336944e-08,
+        "donor_mg": 9.341666551421213e-09,
+        "base_mg": 2.366976481482652e-08
+      }
+    },
+    {
+      "mode": "wet contact",
+      "pause_seconds": 0.64,
+      "starting_stores_mg": {
+        "tip": 1.8254575301666263,
+        "belly": 9.649542641578677,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.22057263290441798,
+      "balance_mg": {
+        "total_mg": -5.0335295043169026e-08,
+        "donor_mg": -1.4244022850107285e-08,
+        "base_mg": -3.609127219306174e-08
+      }
+    },
+    {
+      "mode": "wet rework",
+      "pause_seconds": 0.0,
+      "starting_stores_mg": {
+        "tip": 7.571466680637361,
+        "belly": 3.903533463176728,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.36223544169189326,
+      "balance_mg": {
+        "total_mg": -3.725430115508743e-07,
+        "donor_mg": -1.0542326167595206e-07,
+        "base_mg": -2.6711974854265463e-07
+      }
+    },
+    {
+      "mode": "wet rework",
+      "pause_seconds": 0.16,
+      "starting_stores_mg": {
+        "tip": 3.8715294369754796,
+        "belly": 7.603470715816499,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.26423776226630735,
+      "balance_mg": {
+        "total_mg": 3.030949002891248e-08,
+        "donor_mg": 8.577063503878435e-09,
+        "base_mg": 2.1732425636855623e-08
+      }
+    },
+    {
+      "mode": "wet rework",
+      "pause_seconds": 0.64,
+      "starting_stores_mg": {
+        "tip": 1.8254575301666263,
+        "belly": 9.649542641578677,
+        "skin": 2.0250000128803256,
+        "pocket": 0.0
+      },
+      "deposit_mg": 0.22057263291863158,
+      "balance_mg": {
+        "total_mg": -4.985073687180375e-08,
+        "donor_mg": -1.4106901868871091e-08,
+        "base_mg": -3.5743834558843446e-08
+      }
+    }
+  ]
+}

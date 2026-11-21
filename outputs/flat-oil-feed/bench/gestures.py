@@ -11,7 +11,7 @@ from optical_gestures import controls, roadmap
 
 
 def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None, tip_fraction=None, coat_fraction=None,
-        wet_exchange="film_split"):
+        wet_exchange="film_split", wet_rework=None):
     folder = destination / f"gestures/{scale}x"
     folder.mkdir(parents=True, exist_ok=True)
     inputs = selected() if brush_feed is None else brush_feed
@@ -31,6 +31,8 @@ def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None
             if expected_group != group:
                 continue
             doc.update(brush_feed=inputs, wet_exchange=wet_exchange, footprint="cell_integral")
+            if wet_rework is not None:
+                doc["wet_rework"]=wet_rework
             doc["canvas"]["ground_map"]["contact_sampling"] = "source_area"
             for action in doc["actions"]:
                 if action["op"] == "load":
@@ -84,6 +86,8 @@ def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None
     if coat_fraction is not None:
         record["load_coat_fraction"] = coat_fraction
         record["wet_exchange"] = wet_exchange
+    if wet_rework is not None:
+        record["wet_rework"]=wet_rework
     save(folder / (group + ".json"), record)
 
 

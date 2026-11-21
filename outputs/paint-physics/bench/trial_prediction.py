@@ -22,16 +22,22 @@ CONTACT_RELEASE = "flat-oil-contact-film"
 FEED_RELEASE = "flat-oil-feed"
 TIP_RELEASE = "flat-oil-tip-load"
 DIP_RELEASE = "flat-oil-dip"
+ACTIVE_RELEASE = "engine"
+OUTPUTS = Path(__file__).resolve().parents[2]
 
 
 def engine_release(design):
     name = design.get("engine_release", CHARGE_RELEASE if "reservoir_calibration" in design else DEFAULT_RELEASE)
-    weighed_releases = (CHARGE_RELEASE, CONTACT_RELEASE, FEED_RELEASE, TIP_RELEASE, DIP_RELEASE)
+    weighed_releases = (CHARGE_RELEASE, CONTACT_RELEASE, FEED_RELEASE, TIP_RELEASE, DIP_RELEASE, ACTIVE_RELEASE)
     if name not in (DEFAULT_RELEASE, *weighed_releases):
         raise ValueError("unknown flat-brush engine release")
     if "reservoir_calibration" in design and name not in weighed_releases:
         raise ValueError("use the weighed-charge engine for an independent reservoir calibration")
     return name
+
+
+def engine_path(name):
+    return OUTPUTS.parent/"engine" if name==ACTIVE_RELEASE else OUTPUTS/name/"agent"
 
 
 if __name__ == "__main__":
@@ -42,7 +48,7 @@ if __name__ == "__main__":
     release=engine_release(json.loads(args.design.read_bytes()))
 else:
     release=DEFAULT_RELEASE
-AGENT = Path(__file__).resolve().parents[2] / release / "agent"
+AGENT = engine_path(release)
 sys.path.insert(0,str(AGENT))
 from engine import Engine, ENGINE_ID, NATIVE_ID, ROOT as ENGINE_ROOT, config_of, encode
 from measurement import entry, write_measurement
@@ -82,6 +88,8 @@ def common(study, brush):
         result["charge_calibration"] = profile
     if "wet_exchange" in config:
         result["wet_exchange"] = config["wet_exchange"]
+    if "wet_rework" in config:
+        result["wet_rework"] = config["wet_rework"]
     if "brush_feed" in config:
         feed = config["brush_feed"]
         effective_feed = feed["by_brush"].get(brush) if "by_brush" in feed else feed
@@ -354,7 +362,7 @@ def landing_fields(study,spec,brush_name,scale,folder):
 def prediction(design_path,output):
     design_bytes = design_path.read_bytes()
     design = json.loads(design_bytes)
-    expected=AGENT.parents[1]/engine_release(design)/"agent"
+    expected=engine_path(engine_release(design))
     if ENGINE_ROOT.resolve()!=expected.resolve():
         if __name__=="__main__":
             raise RuntimeError("engine selection changed during the trial")

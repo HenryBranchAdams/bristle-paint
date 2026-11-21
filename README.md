@@ -6,10 +6,10 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 ## Render a saved stroke
 
-The current engine is in `outputs/flat-oil-dip/agent`. The renderer uses Python 3 and compiles its bundled C++17 kernel on first use. Run from the repository root. The example below paints a blue stripe with a freshly dipped flat, then picks up that blue with a second, red brush.
+Run `python3 paint.py` from the repository root. The active renderer lives in `engine/` and compiles its bundled C++17 kernel on first use. The example paints a blue stripe with a freshly dipped flat, then picks up that blue with a second, red brush.
 
 ```sh
-PAINT=outputs/flat-oil-dip/agent/paint.py
+PAINT=paint.py
 STUDY=outputs/flat-oil-dip/evidence/film-crossing-14.json
 python3 "$PAINT" render "$STUDY" crossing.png
 python3 "$PAINT" measure "$STUDY" crossing-fields.zip --layers
@@ -22,6 +22,13 @@ For a partial load, the agent can direct the fresh paint toward the tips and ins
 
 ```sh
 python3 "$PAINT" inventory outputs/flat-oil-tip-load/evidence/joined/2x/straight.json --brush flat --at 1
+```
+
+For wet overpainting, a study can set `wet_rework.full_contact_depth` in native paint-depth units. Each bristle can reach farther into a fresh coat as contact increases. The saved deep and shallow studies share a tagged blue stroke and two fresh red passes through revision 9. Each makes a different pressure edit, then prints twice on clean ground. [Blue on the two receiving strokes and comparison to real oils](outputs/paint-physics/Wet-reworking.md)
+
+```sh
+python3 paint.py render outputs/paint-physics/evidence/wet-rework/deep.json deep.png
+python3 paint.py measure outputs/paint-physics/evidence/wet-rework/deep.json underpaint.zip --at 9 --layers
 ```
 
 ## Edit a stroke
@@ -52,6 +59,13 @@ python3 "$PAINT" weigh outputs/flat-oil-charge/evidence/flat-E-eight-traversals.
 
 ## Physics and evidence
 
+The regression command reports the kernel, compiler and platform, checks the wet-paint and journal behavior, and compares decoded RGB on the three accepted swatches. Use `--strict-reference` to require exact agreement with the stored pixels. Add `--performance` to also time 1,024 strokes and a journal fork and replay at 1080 × 1920 and 2160 × 3840.
+
+```sh
+python3 paint.py regress --strict-reference --output regression.json
+```
+
+- [Wet-layer reworking, loading delay, displacement and replay cost](outputs/paint-physics/Wet-reworking.md)
 - [Current wet-bristle contact, thirteen oil crossings, single-fibre coating data and three-scale replay](outputs/flat-oil-dip/README.md)
 - [Matched oil lifts, two-backing measurements and an experimental finite-film rendering](outputs/flat-oil-contact-film/Optical-lift.md)
 - [Current wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)

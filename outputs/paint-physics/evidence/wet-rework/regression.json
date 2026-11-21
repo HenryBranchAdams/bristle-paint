@@ -1,0 +1,227 @@
+{
+  "kernel": "2205b00342dee6d8",
+  "engine": "4d148523de1227b19ad12348389ea8f1fa08069834b97ab2e736dde68e267586",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "python": "3.15.0",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "images": {
+    "loaded-pull": {
+      "current_vs_archived_on_this_host": {
+        "width": 1700,
+        "height": 550,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "archived_on_this_host_vs_stored": {
+        "width": 1700,
+        "height": 550,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_vs_current": {
+        "width": 1700,
+        "height": 550,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_png_sha256": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+      "archived_png_sha256": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+      "current_png_sha256": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+      "current_decoded_sha256": "03f1e18bef299e9188957ed15033d8cc0841d10e0025f783f195f8e2397ce6f1"
+    },
+    "dry-tail": {
+      "current_vs_archived_on_this_host": {
+        "width": 1480,
+        "height": 328,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "archived_on_this_host_vs_stored": {
+        "width": 1480,
+        "height": 328,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_vs_current": {
+        "width": 1480,
+        "height": 328,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_png_sha256": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+      "archived_png_sha256": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+      "current_png_sha256": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+      "current_decoded_sha256": "f50e3c4b573694114960960ed9b0d04b47f05fbf66ed3725d0035f5bed72a2eb"
+    },
+    "wet-crossing": {
+      "current_vs_archived_on_this_host": {
+        "width": 1028,
+        "height": 422,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "archived_on_this_host_vs_stored": {
+        "width": 1028,
+        "height": 422,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_vs_current": {
+        "width": 1028,
+        "height": 422,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      },
+      "stored_png_sha256": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676",
+      "archived_png_sha256": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676",
+      "current_png_sha256": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676",
+      "current_decoded_sha256": "1ecb2fa1ef018b511dfd7a39322c93ecaa9dfe730eba2deb4edde9156dbc310d"
+    }
+  },
+  "kernel_control": "Fresh five-unit promotion, depth-dependent access, set donor and buried ridge passed.",
+  "covered_layer_export": {
+    "revision": 9,
+    "cells": 5625,
+    "entries": 150246,
+    "max_depth_errors": {
+      "amount": 1.1807598365720651e-07,
+      "tracer": 1.1424824641892428e-07,
+      "bound": 3.0917533422325505e-08,
+      "bound_tracer": 3.774956595925527e-08,
+      "buried": 5.90076654205518e-08,
+      "buried_tracer": 5.90076654205518e-08
+    }
+  },
+  "previous_journal": {
+    "revision": 6,
+    "history_id": "ab17048c392a48a298384aa77188d05d5cab268a8aca906e18a0ad279a8e5818",
+    "decoded": {
+      "width": 1028,
+      "height": 422,
+      "different_pixels": 0,
+      "different_channels": 0,
+      "max_channel_delta": 0,
+      "mean_absolute_channel_delta": 0.0,
+      "examples": []
+    }
+  },
+  "two_clean_prints_donor_mg": {
+    "shallow": [
+      0.0011857693475567773,
+      0.001149533864376334
+    ],
+    "deep": [
+      0.0034079765712129624,
+      0.0027186212729494734
+    ],
+    "set": [
+      0.0,
+      0.0
+    ],
+    "wiped": [
+      0.0,
+      0.0
+    ],
+    "absent": [
+      0.0,
+      0.0
+    ]
+  },
+  "passed": true,
+  "performance": {
+    "kernel": "2205b00342dee6d8",
+    "engine": "4d148523de1227b19ad12348389ea8f1fa08069834b97ab2e736dde68e267586",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.15.0",
+    "input_sha256": "b81f6cc7529f902cfb65e724d5e7e15e3ed3a0bed948492d45d654f76e905d28",
+    "runs": [
+      {
+        "width": 1080,
+        "height": 1920,
+        "actions": 2054,
+        "strokes": 1024,
+        "stages": {
+          "render": {
+            "seconds": 7.014969208976254,
+            "peak_rss_mib": 364.796875,
+            "pixel_file_sha256": "6b17096218400244c88dbcfe4f0dae78f175c34562daca16cf63597a20b77021"
+          },
+          "journal": {
+            "seconds": 6.879263042006642,
+            "peak_rss_mib": 353.6875,
+            "journal_bytes": 3903488
+          },
+          "fork": {
+            "seconds": 0.20776870800182223,
+            "peak_rss_mib": 34.140625,
+            "copied_revisions": 2052
+          },
+          "replay": {
+            "seconds": 7.249034999986179,
+            "peak_rss_mib": 372.71875,
+            "revision": 2054,
+            "pixel_file_sha256": "6b17096218400244c88dbcfe4f0dae78f175c34562daca16cf63597a20b77021"
+          }
+        }
+      },
+      {
+        "width": 2160,
+        "height": 3840,
+        "actions": 2054,
+        "strokes": 1024,
+        "stages": {
+          "render": {
+            "seconds": 28.854260875028558,
+            "peak_rss_mib": 1384.875,
+            "pixel_file_sha256": "6a4efa198955524970d6745472edbbb8f704a7aa4450342f3b0b23671d5cb38a"
+          },
+          "journal": {
+            "seconds": 28.31020795798395,
+            "peak_rss_mib": 1326.6875,
+            "journal_bytes": 3907584
+          },
+          "fork": {
+            "seconds": 0.037448582937940955,
+            "peak_rss_mib": 33.75,
+            "copied_revisions": 2052
+          },
+          "replay": {
+            "seconds": 29.686822584015317,
+            "peak_rss_mib": 1386.640625,
+            "revision": 2054,
+            "pixel_file_sha256": "6a4efa198955524970d6745472edbbb8f704a7aa4450342f3b0b23671d5cb38a"
+          }
+        }
+      }
+    ],
+    "conditions": "One fresh process per timed phase, compiled kernel already present. Fork copies all but the final two actions. Replay reconstructs the branch and submits those actions through the real journal, including previews. Peak RSS covers Python and the kernel. These sessions use wet contact and buried layers, without idle ridge leveling."
+  }
+}
