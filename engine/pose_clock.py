@@ -1,6 +1,7 @@
 """Prepare replayable timed poses on a common clock while bounding the change to the gesture."""
 from bisect import bisect_left,bisect_right
 import math
+import sys
 
 from engine import config_of,fields,number,redundant_pose
 
@@ -283,3 +284,48 @@ def shape_lift(stroke, config, last_ms, exponent):
         edited.append(row)
     if len(edited)>MAX_POSES: raise ValueError("the shaped lift exceeds the stroke pose limit")
     return dict(stroke,points=edited),receipt
+
+
+def retime_stroke(stroke, config, start_ms, end_ms, speed):
+    """Change the speed over an interval of the original stroke clock."""
+    if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
+        raise ValueError("provide a stroke to retime")
+    fields(stroke, ("op", "brush", "points"), "stroke")
+    if "brush" in stroke and (not isinstance(stroke["brush"], str) or stroke["brush"] not in config["brushes"]):
+        raise ValueError("unknown brush")
+    original = stroke.get("points")
+    _, path, extended = read_path(original, config["canvas"])
+    duration = path[-1][0]
+    start = number(start_ms, "start_ms", 0, duration)
+    stop = number(end_ms, "end_ms", 0, duration)
+    rate = number(speed, "speed", 0, sys.float_info.max)
+    if start >= stop or rate <= 0:
+        raise ValueError("retime needs a positive speed and a nonempty interval")
+    if rate == 1:
+        return stroke, dict(start_ms=start, end_ms=stop, speed=rate, new_end_ms=stop, duration_ms=duration)
+    new_stop = start + (stop - start) / rate
+    new_duration = new_stop + (duration - stop)
+    if new_duration > 3600000:
+        raise ValueError("retimed stroke exceeds the one-hour duration limit")
+    times = [row[0] for row in path]
+    output = []
+    for t in sorted(set(times) | {start, stop}):
+        i = bisect_left(times, t)
+        if i < len(times) and times[i] == t:
+            row = list(original[i])
+        else:
+            row = list(sample(path, times, t))
+            row[4] = math.remainder(row[4], 360.)
+            if not extended:
+                row.pop()
+        if start < t < stop:
+            row[0] = start + (t - start) / rate
+        elif t >= stop:
+            row[0] = new_stop + (t - stop)
+        if output and row[0] <= output[-1][0]:
+            raise ValueError("retimed poses coincide at this clock precision")
+        output.append(row)
+    if len(output) > MAX_POSES:
+        raise ValueError("retimed stroke exceeds the pose limit")
+    return dict(stroke, points=output), dict(start_ms=start, end_ms=stop, speed=rate,
+                                            new_end_ms=new_stop, duration_ms=new_duration)

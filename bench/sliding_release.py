@@ -16,15 +16,19 @@ from support_handoff import Engine, NATIVE_ID, save
 from wet_tile import OUT, baseline
 
 
-@contextmanager
-def release_law():
+def recovery_kernel(extra_source="", substitutions=()):
     cpp='extern "C" void recovery_settings(float widths,int n){recovery_widths=widths;recovery_refine=n;}'
     expr="std::exp(-dt / 1.10f)"
     trial="std::exp(-dt / 1.10f - (recovery_widths>0 ? slide/(width*recovery_widths) : 0.f))"
     swaps=[("struct ContactHistory {","static float recovery_widths=0;\nstatic int recovery_refine=1;\nstruct ContactHistory {"),
            (expr,trial),("ceil(sweep / .72)","ceil(sweep / (.72/recovery_refine))"),
            ("ceil(travel / .78f)","ceil(travel / (.78f/recovery_refine))")]
-    with kernel(cpp,swaps) as lib:
+    return kernel(cpp+extra_source, [*swaps, *substitutions])
+
+
+@contextmanager
+def release_law():
+    with recovery_kernel() as lib:
         set_law=lib.recovery_settings
         set_law.argtypes=[ct.c_float,ct.c_int]
         set_law.restype=None

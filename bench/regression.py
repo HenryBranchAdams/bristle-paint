@@ -375,6 +375,53 @@ def shaped_release_control(folder):
     return dict(**receipt,edited_revision=revision,final_revision=replay["revision"],image_sha256=direct["image_sha256"])
 
 
+def retime_control(folder):
+    from pose_clock import read_path, retime_stroke, sample
+
+    source=ROOT/"studies/artist-flat.json"
+    doc=json.loads(source.read_bytes())
+    original=doc["actions"][4]
+    args=dict(start_ms=250, end_ms=485, speed=.5)
+    wanted,receipt=retime_stroke(original,doc,**args)
+    assert receipt["new_end_ms"]==720 and receipt["duration_ms"]==770
+
+    # Verify contents of a stop, rotation across 180 degrees, lean, an
+    # airborne segment, and both new boundary knots on the original clock.
+    mixed=dict(op="stroke",points=[[0,1,2,.7,175],[100,1,2,.7,-175,.5],
+                                    [180,35,26,0,5,1],[250,42,32,0,32]])
+    path=read_path(mixed["points"],doc["canvas"])[1]
+    for start,stop,speed in ((40,222,3.),(0,250,.25),(100,180,1.)):
+        action,_=retime_stroke(mixed,doc,start,stop,speed)
+        changed=read_path(action["points"],doc["canvas"])[1]
+        for t in range(251):
+            mapped=min(t,start)+max(0,min(t,stop)-start)/speed+max(0,t-stop)
+            a=sample(path,[p[0] for p in path],t)
+            b=sample(changed,[p[0] for p in changed],mapped)
+            assert all(math.isclose(x,y,abs_tol=1e-9) for x,y in zip(a[1:],b[1:]))
+    assert retime_stroke(mixed,doc,35,140,1)[0]==mixed
+    for bad in ((30,30,1),(0,251,1),(5,100,0),(5,100,-1),(5,100,1e-15),(5,100,1e30)):
+        try: retime_stroke(mixed,doc,*bad)
+        except ValueError: continue
+        raise AssertionError("invalid retiming accepted")
+
+    after=folder/"retimed.json"
+    cli("retime",source,after,"--at",5,"--start-ms",250,"--end-ms",485,"--speed",.5)
+    edited=json.loads(after.read_bytes())
+    assert edited==dict(doc,actions=[*doc["actions"][:4],wanted,*doc["actions"][5:]])
+    parent,branch=folder/"speed-parent.sqlite",folder/"speed-branch.sqlite"
+    preview=dict(op="retime",stroke=original,**args)
+    prior,suggestion,observed,_=cli("serve",parent,"--study",source,
+                                     requests=[preview,dict(op="observe"),dict(op="quit")])
+    assert prior["revision_id"]==observed["revision_id"] and suggestion["stroke"]==wanted
+    cli("fork",parent,4,branch)
+    steps=[dict(a,id=f"retime-{i}",if_revision=i) for i,a in enumerate(edited["actions"][4:],4)]
+    rows=cli("serve",branch,requests=[*steps,dict(op="observe"),dict(op="quit")])
+    final=cli("render",after,folder/"retimed.png")[0]
+    assert final["image_sha256"]==digest(Path(rows[-2]["image"]).read_bytes())
+    return dict(**receipt, edited_revision=5, final_revision=rows[-2]["revision"],
+                image_sha256=final["image_sha256"])
+
+
 def taper_control(folder):
     from measurement import region_mass
     from pose_clock import taper_stroke
@@ -736,6 +783,7 @@ def run(strict_reference=False,performance=False):
         receipt["oil_journal"] = oil_journal(folder)
         receipt["contact_clock"] = contact_clock_control(folder)
         receipt["shape_lift"] = shaped_release_control(folder)
+        receipt["retime"] = retime_control(folder)
         receipt["orientation"] = orientation_control(folder)
         receipt["turn_lift"] = turn_lift_control(folder)
         receipt["tip_profile"] = tip_profile_control(folder)
