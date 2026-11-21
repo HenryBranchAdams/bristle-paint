@@ -24,6 +24,7 @@ from film_view import FilmView
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
+MIXED_LOAD_REFERENCE_ENGINE = "f752a30345603654c770d976c4ce64a389759133e619c646fb049484808920b0"
 WET_TIP_REFERENCE_ENGINE = "88497655b211c1844165377788a836762eed52d9e6b0610994a35071584485da"
 LIFT_BOUNDARY_REFERENCE_ENGINE = "b1882faa7b4ef1836ed1efba20215fb7c6b5a602d607ce9124846ceaaf4b5cdf"
 FIRM_TOUCHDOWN_REFERENCE_ENGINE = "2a443b3898c66ec06e3ffa9eb14df8649973469c7c8c23ac20c09e1c30569605"
@@ -162,6 +163,15 @@ def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, t
         return dict(revision=stop,revision_id=chain,**reading)
 
 
+def carry_study(document, after, at=None, source=None, receiver=None, history_engine=ENGINE_ID):
+    from carry import follow
+    result = follow(document, after, at, source, receiver)
+    chain = revision_id(history_engine,encode(config_of(document)))
+    for action in document.get("actions",[])[:result["revision"]]:
+        chain = revision_id(chain,encode(action))
+    return dict(result, revision_id=chain, history_engine=history_engine)
+
+
 def trace_study(document, path, at=None, crop=None, sample_ms=20, history_engine=ENGINE_ID):
     actions = document.get("actions", [])
     stop = select_stroke(actions, at)
@@ -214,7 +224,7 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
-    if row["engine"] not in (ENGINE_ID,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
+    if row["engine"] not in (ENGINE_ID,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
                              REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
                              MATERIAL_GRID_REFERENCE_ENGINE,TIP_PROFILE_REFERENCE_ENGINE,BEND_REFERENCE_ENGINE):
@@ -364,9 +374,13 @@ class Session:
             prepared, receipt = prepare_study(dict(self.engine.config, actions=[stroke]), message.get("hz", 120))
             return dict(stroke=prepared["actions"][0], hz=receipt["hz"],
                         geometry={k:v for k,v in receipt["strokes"][0].items() if k != "revision"})
-        if op in ("trace", "backings"):
-            allowed = ("op", "at", "crop", "sample_ms") if op == "trace" else ("op", "at", "crop", "dark", "light", "film_palette")
-            fields(message, allowed, op)
+        if op in ("trace", "backings", "carry"):
+            allowed = {
+                "trace": ("op", "at", "crop", "sample_ms"),
+                "backings": ("op", "at", "crop", "dark", "light", "film_palette"),
+                "carry": ("op", "at", "after", "source", "receiver"),
+            }
+            fields(message, allowed[op], op)
             self.db.execute("BEGIN")
             try:
                 self.sync()
@@ -375,6 +389,9 @@ class Session:
             except BaseException:
                 self.db.rollback()
                 raise
+            if op == "carry":
+                return carry_study(doc, message.get("after"), message.get("at"), message.get("source"),
+                                   message.get("receiver"), self.history_engine)
             rect = self.engine.rectangle(message.get("crop"))
             suffix = "-".join(map(str, rect))
             if op == "backings":
@@ -533,6 +550,12 @@ def main():
     w.add_argument("study",type=Path)
     w.add_argument("--at",type=int)
     w.add_argument("--crop",nargs=4,type=int,metavar=("X","Y","W","H"),help="also weigh paint on this rectangle")
+    carry = sub.add_parser("carry",help="follow paint present on the canvas at one revision through later strokes")
+    carry.add_argument("study",type=Path)
+    carry.add_argument("--after",type=int,required=True,help="mark the canvas immediately after this revision")
+    carry.add_argument("--at",type=int,help="stop after this revision")
+    carry.add_argument("--source",nargs=4,type=int,metavar=("X","Y","W","H"),help="source rectangle, default whole canvas")
+    carry.add_argument("--receiver",nargs=4,type=int,metavar=("X","Y","W","H"),help="also track source paint in this rectangle")
     inv=sub.add_parser("inventory",help="read paint in the tip, belly, outer coat and between hairs")
     inv.add_argument("study",type=Path)
     inv.add_argument("--brush",required=True)
@@ -673,6 +696,8 @@ def main():
         print(encode(dict(study=str(a.output.resolve()),**receipt)))
     elif a.op=="weigh":
         print(encode(weigh_study(read(a.study),a.at,crop=a.crop)))
+    elif a.op=="carry":
+        print(encode(carry_study(read(a.study),a.after,a.at,a.source,a.receiver)))
     elif a.op=="inventory":
         print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins,tip_profile=a.tip_profile)))
     elif a.op=="render":

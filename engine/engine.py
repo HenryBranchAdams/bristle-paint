@@ -123,6 +123,7 @@ def binding():
                                      ct.c_double, ct.c_double, integer, ct.POINTER(ct.c_double)]),
         "bp_load_mixture": (integer, [ptr, integer, u32, u32, ct.c_double, number, number, integer, number, number,
                                      ct.c_double, ct.c_double, integer, ct.POINTER(ct.c_double)]),
+        "bp_begin_origin": (integer, [ptr, integer, integer, integer, integer, integer]),
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
         "bp_wait": (None, [ptr, ct.c_double]),

@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The same brush now has a replayable account of which paint came from the first stroke when it returns to a wet mark. A wiped flat carried away more underpaint and released less of it on its next two landings. The paired smooth and prepared panels compare a light pass, a loaded pass and overpainting at whole-stroke scale and native detail. [Paint origin, support relief and two clean prints](Wet-return-carry.md)
+
 A repeated pull now has a pigment-specific measurement of where the backing still shows through. Small transverse offsets filled the thin tracks on both smooth and prepared surfaces. Wet returns from one load picked up enough paint to limit the gain. [Whole pulls, native hiding maps and the physical wedge comparison](Brush-hiding.md)
 
 A single mixed brush can now distinguish blue loaded at the tips from blue acquired on the canvas. Follow that paint through the flick and two clean prints, then compare the same gesture on smooth and prepared ground over fresh and set stripes. [Mixed loads and the surface under the flat](Mixed-load.md)

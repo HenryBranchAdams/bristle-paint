@@ -1,0 +1,921 @@
+{
+  "kernel": "fbef1d4263d182ee",
+  "engine": "7ebf31bd6a5979c96b56ee9cf5910ffd61cd4403c4e3417fa00bfb2dfbb7c404",
+  "offset_unit_um": 50,
+  "rows": [
+    {
+      "support": "smooth",
+      "charge": 0.2,
+      "offset_px": -4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.6444703638553619,
+            3.8157442808151245,
+            12.355879306793213
+          ],
+          "body_surface_p90_minus_p10_um": 11.711408615112305,
+          "painted_area_mm2": 49.49250000000001,
+          "whole_brush_mg": 0.8670106817167103
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.7376097738742828,
+            1.9734679460525513,
+            9.664493560791016
+          ],
+          "body_surface_p90_minus_p10_um": 8.926883697509766,
+          "painted_area_mm2": 59.44000000000001,
+          "whole_brush_mg": 0.9581326906095504
+        }
+      },
+      "marked_mg": 0.2945153342320763,
+      "marked_tagged_fraction": 0.49463263880829705,
+      "picked_up_mg": 0.23847582297393163,
+      "returned_during_pull_mg": 0.047840611504595905,
+      "carried_mg": 0.19063519300814008,
+      "whole_brush_mg": 0.9581326906095504,
+      "print_mg": [
+        0.016875277228778,
+        0.013177550658282433
+      ],
+      "printed_tagged_fraction": [
+        0.5133690310705884,
+        0.5039146019268698
+      ],
+      "final_wipe_mg": 0.16058238641743922,
+      "carried_stores_mg": {
+        "tip": 0.0013112392037361864,
+        "belly": 0.0,
+        "skin": 0.17343080641508107,
+        "pocket": 0.015893148019053047
+      }
+    },
+    {
+      "support": "smooth",
+      "charge": 0.2,
+      "offset_px": 0,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.6444703638553619,
+            3.8157442808151245,
+            12.355879306793213
+          ],
+          "body_surface_p90_minus_p10_um": 11.711408615112305,
+          "painted_area_mm2": 49.49250000000001,
+          "whole_brush_mg": 0.8670106817167103
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.8520434200763702,
+            2.046395421028137,
+            9.688487529754639
+          ],
+          "body_surface_p90_minus_p10_um": 8.836444854736328,
+          "painted_area_mm2": 59.430000000000014,
+          "whole_brush_mg": 0.963357204263886
+        }
+      },
+      "marked_mg": 0.2945153342320763,
+      "marked_tagged_fraction": 0.49463263880829705,
+      "picked_up_mg": 0.25105071218167474,
+      "returned_during_pull_mg": 0.05414390292854594,
+      "carried_mg": 0.1969068322555493,
+      "whole_brush_mg": 0.963357204263886,
+      "print_mg": [
+        0.018045364942198088,
+        0.014534048932032124
+      ],
+      "printed_tagged_fraction": [
+        0.5021367759315817,
+        0.50291624868095
+      ],
+      "final_wipe_mg": 0.16432743827188817,
+      "carried_stores_mg": {
+        "tip": 0.0014113888425938787,
+        "belly": 0.0,
+        "skin": 0.17522206596612935,
+        "pocket": 0.020273376783551653
+      }
+    },
+    {
+      "support": "smooth",
+      "charge": 0.2,
+      "offset_px": 4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.6444703638553619,
+            3.8157442808151245,
+            12.355879306793213
+          ],
+          "body_surface_p90_minus_p10_um": 11.711408615112305,
+          "painted_area_mm2": 49.49250000000001,
+          "whole_brush_mg": 0.8670106817167103
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.8773688077926636,
+            2.2144758701324463,
+            9.73146915435791
+          ],
+          "body_surface_p90_minus_p10_um": 8.854100227355957,
+          "painted_area_mm2": 59.60250000000001,
+          "whole_brush_mg": 0.958115712784958
+        }
+      },
+      "marked_mg": 0.2945153342320763,
+      "marked_tagged_fraction": 0.49463263880829705,
+      "picked_up_mg": 0.2443618247830891,
+      "returned_during_pull_mg": 0.054181048280905336,
+      "carried_mg": 0.19018076897521638,
+      "whole_brush_mg": 0.958115712784958,
+      "print_mg": [
+        0.018422787387570704,
+        0.014106823479428451
+      ],
+      "printed_tagged_fraction": [
+        0.5005810885181772,
+        0.493556407277948
+      ],
+      "final_wipe_mg": 0.15765115390855944,
+      "carried_stores_mg": {
+        "tip": 0.0013772731436602775,
+        "belly": 0.0,
+        "skin": 0.176645301065445,
+        "pocket": 0.012158195006866011
+      }
+    },
+    {
+      "support": "smooth",
+      "charge": 0.86,
+      "offset_px": -4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.782306671142578,
+            18.21331024169922,
+            29.568306922912598
+          ],
+          "body_surface_p90_minus_p10_um": 18.785999298095703,
+          "painted_area_mm2": 51.10000000000001,
+          "whole_brush_mg": 4.150307356209402
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            14.520198822021484,
+            21.077488899230957,
+            28.454066276550293
+          ],
+          "body_surface_p90_minus_p10_um": 13.933868408203125,
+          "painted_area_mm2": 60.335000000000015,
+          "whole_brush_mg": 4.045574897884727
+        }
+      },
+      "marked_mg": 0.8442545403004331,
+      "marked_tagged_fraction": 0.4984797185802624,
+      "picked_up_mg": 0.6517160308765964,
+      "returned_during_pull_mg": 0.3966046956629907,
+      "carried_mg": 0.25511136719919947,
+      "whole_brush_mg": 4.045574897884727,
+      "print_mg": [
+        0.11712601329194551,
+        0.05893464232948986
+      ],
+      "printed_tagged_fraction": [
+        0.5077944252724944,
+        0.50137842969273
+      ],
+      "final_wipe_mg": 0.07905073609383878,
+      "carried_stores_mg": {
+        "tip": 0.004021711220405996,
+        "belly": 0.0,
+        "skin": 0.1630970679354668,
+        "pocket": 0.08799258844813335
+      }
+    },
+    {
+      "support": "smooth",
+      "charge": 0.86,
+      "offset_px": 0,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.782306671142578,
+            18.21331024169922,
+            29.568306922912598
+          ],
+          "body_surface_p90_minus_p10_um": 18.785999298095703,
+          "painted_area_mm2": 51.10000000000001,
+          "whole_brush_mg": 4.150307356209402
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            14.94157361984253,
+            21.35707664489746,
+            27.75227928161621
+          ],
+          "body_surface_p90_minus_p10_um": 12.810705184936523,
+          "painted_area_mm2": 60.867500000000014,
+          "whole_brush_mg": 4.073423613759883
+        }
+      },
+      "marked_mg": 0.8442545403004331,
+      "marked_tagged_fraction": 0.4984797185802624,
+      "picked_up_mg": 0.7060270477643884,
+      "returned_during_pull_mg": 0.4349925391029853,
+      "carried_mg": 0.27103458902278765,
+      "whole_brush_mg": 4.073423613759883,
+      "print_mg": [
+        0.12372819822643366,
+        0.06248855236229637
+      ],
+      "printed_tagged_fraction": [
+        0.5039951514933472,
+        0.49304237477847956
+      ],
+      "final_wipe_mg": 0.08481787522203066,
+      "carried_stores_mg": {
+        "tip": 0.004452123162448407,
+        "belly": 0.0,
+        "skin": 0.17131894500732428,
+        "pocket": 0.09526352026566866
+      }
+    },
+    {
+      "support": "smooth",
+      "charge": 0.86,
+      "offset_px": 4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.782306671142578,
+            18.21331024169922,
+            29.568306922912598
+          ],
+          "body_surface_p90_minus_p10_um": 18.785999298095703,
+          "painted_area_mm2": 51.10000000000001,
+          "whole_brush_mg": 4.150307356209402
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            13.530537605285645,
+            20.678985595703125,
+            28.48481273651123
+          ],
+          "body_surface_p90_minus_p10_um": 14.954277038574219,
+          "painted_area_mm2": 60.97250000000001,
+          "whole_brush_mg": 4.057243469198903
+        }
+      },
+      "marked_mg": 0.8442545403004331,
+      "marked_tagged_fraction": 0.4984797185802624,
+      "picked_up_mg": 0.6656721921685097,
+      "returned_during_pull_mg": 0.399646402221335,
+      "carried_mg": 0.2660258402746319,
+      "whole_brush_mg": 4.057243469198903,
+      "print_mg": [
+        0.12092849757722059,
+        0.06087597295154801
+      ],
+      "printed_tagged_fraction": [
+        0.5124473332436233,
+        0.48762293246352223
+      ],
+      "final_wipe_mg": 0.08422137684195329,
+      "carried_stores_mg": {
+        "tip": 0.004316867234185339,
+        "belly": 0.0,
+        "skin": 0.16896714509963992,
+        "pocket": 0.09274182688055563
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.2,
+      "offset_px": -4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.750752717256546,
+            4.205296039581299,
+            11.972550868988037
+          ],
+          "body_surface_p90_minus_p10_um": 44.52975082397461,
+          "painted_area_mm2": 49.56750000000001,
+          "whole_brush_mg": 0.8658527736809261
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.7772226631641388,
+            2.0439255237579346,
+            9.726186275482178
+          ],
+          "body_surface_p90_minus_p10_um": 42.281890869140625,
+          "painted_area_mm2": 59.562500000000014,
+          "whole_brush_mg": 0.9540218119119249
+        }
+      },
+      "marked_mg": 0.29567320890092585,
+      "marked_tagged_fraction": 0.4987020802720581,
+      "picked_up_mg": 0.23713681771108136,
+      "returned_during_pull_mg": 0.04848542880574388,
+      "carried_mg": 0.18865140375493533,
+      "whole_brush_mg": 0.9540218119119249,
+      "print_mg": [
+        0.016908837610557684,
+        0.012806632612757322
+      ],
+      "printed_tagged_fraction": [
+        0.5133553985489877,
+        0.5018008543059199
+      ],
+      "final_wipe_mg": 0.15893595489704143,
+      "carried_stores_mg": {
+        "tip": 0.001299721142407507,
+        "belly": 0.0,
+        "skin": 0.171120408782959,
+        "pocket": 0.016231273519629615
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.2,
+      "offset_px": 0,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.750752717256546,
+            4.205296039581299,
+            11.972550868988037
+          ],
+          "body_surface_p90_minus_p10_um": 44.52975082397461,
+          "painted_area_mm2": 49.56750000000001,
+          "whole_brush_mg": 0.8658527736809261
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.8310806155204773,
+            2.107945203781128,
+            9.722577095031738
+          ],
+          "body_surface_p90_minus_p10_um": 43.01298904418945,
+          "painted_area_mm2": 59.617500000000014,
+          "whole_brush_mg": 0.9588510480401475
+        }
+      },
+      "marked_mg": 0.29567320890092585,
+      "marked_tagged_fraction": 0.4987020802720581,
+      "picked_up_mg": 0.2491961784758445,
+      "returned_during_pull_mg": 0.05501326914277853,
+      "carried_mg": 0.19418292110000496,
+      "whole_brush_mg": 0.9588510480401475,
+      "print_mg": [
+        0.018503333755270596,
+        0.014375045260431372
+      ],
+      "printed_tagged_fraction": [
+        0.5016613429730443,
+        0.5031714176954322
+      ],
+      "final_wipe_mg": 0.16130455614146183,
+      "carried_stores_mg": {
+        "tip": 0.0013991994874924425,
+        "belly": 0.0,
+        "skin": 0.17368079225540167,
+        "pocket": 0.019102929405141626
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.2,
+      "offset_px": 4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.750752717256546,
+            4.205296039581299,
+            11.972550868988037
+          ],
+          "body_surface_p90_minus_p10_um": 44.52975082397461,
+          "painted_area_mm2": 49.56750000000001,
+          "whole_brush_mg": 0.8658527736809261
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            0.8909122943878174,
+            2.3103166818618774,
+            9.732154369354248
+          ],
+          "body_surface_p90_minus_p10_um": 42.780059814453125,
+          "painted_area_mm2": 59.640000000000015,
+          "whole_brush_mg": 0.9537966037114203
+        }
+      },
+      "marked_mg": 0.29567320890092585,
+      "marked_tagged_fraction": 0.4987020802720581,
+      "picked_up_mg": 0.24136335282363922,
+      "returned_during_pull_mg": 0.05449489352722845,
+      "carried_mg": 0.18686847544067103,
+      "whole_brush_mg": 0.9537966037114203,
+      "print_mg": [
+        0.018857892914820578,
+        0.014104537487895126
+      ],
+      "printed_tagged_fraction": [
+        0.4959223446705296,
+        0.49678558709224646
+      ],
+      "final_wipe_mg": 0.15390605715133232,
+      "carried_stores_mg": {
+        "tip": 0.0013490326893795285,
+        "belly": 0.0,
+        "skin": 0.16805586447238927,
+        "pocket": 0.017463579574152833
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": -4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.689687252044678,
+            18.112491607666016,
+            29.373047828674316
+          ],
+          "body_surface_p90_minus_p10_um": 44.02614974975586,
+          "painted_area_mm2": 51.06500000000001,
+          "whole_brush_mg": 4.159141133715275
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            14.517781734466553,
+            21.0022029876709,
+            28.33460807800293
+          ],
+          "body_surface_p90_minus_p10_um": 44.073936462402344,
+          "painted_area_mm2": 60.47000000000001,
+          "whole_brush_mg": 4.0490007198779185
+        }
+      },
+      "marked_mg": 0.835421179186572,
+      "marked_tagged_fraction": 0.49856815125879095,
+      "picked_up_mg": 0.6423665710472432,
+      "returned_during_pull_mg": 0.3909586656987271,
+      "carried_mg": 0.251407917109262,
+      "whole_brush_mg": 4.0490007198779185,
+      "print_mg": [
+        0.11518085069864567,
+        0.057887326728243524
+      ],
+      "printed_tagged_fraction": [
+        0.5051152999072048,
+        0.4982479539841005
+      ],
+      "final_wipe_mg": 0.07833978794123637,
+      "carried_stores_mg": {
+        "tip": 0.003990708879604937,
+        "belly": 1.1363259136487616e-09,
+        "skin": 0.16250067829608922,
+        "pocket": 0.08491652861691082
+      },
+      "first_print_source_by_receiver_mg": [
+        [
+          0.040984306886695014,
+          0.009218617418887957
+        ],
+        [
+          0.00015571196094201718,
+          0.06482221582739066
+        ]
+      ]
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": 0,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.689687252044678,
+            18.112491607666016,
+            29.373047828674316
+          ],
+          "body_surface_p90_minus_p10_um": 44.02614974975586,
+          "painted_area_mm2": 51.06500000000001,
+          "whole_brush_mg": 4.159141133715275
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            14.90656042098999,
+            21.185745239257812,
+            27.679255485534668
+          ],
+          "body_surface_p90_minus_p10_um": 43.37663269042969,
+          "painted_area_mm2": 60.77000000000001,
+          "whole_brush_mg": 4.0779901893433195
+        }
+      },
+      "marked_mg": 0.835421179186572,
+      "marked_tagged_fraction": 0.49856815125879095,
+      "picked_up_mg": 0.6954029494483064,
+      "returned_during_pull_mg": 0.4275298149589859,
+      "carried_mg": 0.26787319532857906,
+      "whole_brush_mg": 4.0779901893433195,
+      "print_mg": [
+        0.12195321823258516,
+        0.061368465720040545
+      ],
+      "printed_tagged_fraction": [
+        0.5024070254564993,
+        0.49449025263890245
+      ],
+      "final_wipe_mg": 0.08455155083459792,
+      "carried_stores_mg": {
+        "tip": 0.004391318150460722,
+        "belly": 6.4879646743065685e-09,
+        "skin": 0.17055822014331823,
+        "pocket": 0.09292365011449906
+      },
+      "first_print_source_by_receiver_mg": [
+        [
+          0.050773306044892275,
+          0.0028054676029759663
+        ],
+        [
+          0.0009886448038066372,
+          0.06738580323414703
+        ]
+      ]
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": 4,
+      "pitch_um": 50,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.689687252044678,
+            18.112491607666016,
+            29.373047828674316
+          ],
+          "body_surface_p90_minus_p10_um": 44.02614974975586,
+          "painted_area_mm2": 51.06500000000001,
+          "whole_brush_mg": 4.159141133715275
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            13.488234043121338,
+            20.47701358795166,
+            28.270444869995117
+          ],
+          "body_surface_p90_minus_p10_um": 44.42097854614258,
+          "painted_area_mm2": 60.890000000000015,
+          "whole_brush_mg": 4.062968876978279
+        }
+      },
+      "marked_mg": 0.835421179186572,
+      "marked_tagged_fraction": 0.49856815125879095,
+      "picked_up_mg": 0.656898539201281,
+      "returned_during_pull_mg": 0.39357527292256833,
+      "carried_mg": 0.26332328766626883,
+      "whole_brush_mg": 4.062968876978279,
+      "print_mg": [
+        0.11971245896268431,
+        0.059770038551248274
+      ],
+      "printed_tagged_fraction": [
+        0.5122097331195267,
+        0.4894252985356352
+      ],
+      "final_wipe_mg": 0.08384082347268591,
+      "carried_stores_mg": {
+        "tip": 0.004272307858392598,
+        "belly": 0.0,
+        "skin": 0.168148238132,
+        "pocket": 0.09090274249400945
+      },
+      "first_print_source_by_receiver_mg": [
+        [
+          0.05100991288302127,
+          0.00027968706017222157
+        ],
+        [
+          0.004802282335635895,
+          0.06362057324932355
+        ]
+      ]
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": 4,
+      "pitch_um": 50,
+      "condition": "set",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.689687252044678,
+            18.112491607666016,
+            29.373047828674316
+          ],
+          "body_surface_p90_minus_p10_um": 44.02614974975586,
+          "painted_area_mm2": 51.06500000000001,
+          "whole_brush_mg": 4.159141133715275
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            22.590097427368164,
+            31.082396507263184,
+            43.684919357299805
+          ],
+          "body_surface_p90_minus_p10_um": 43.65935516357422,
+          "painted_area_mm2": 53.86250000000001,
+          "whole_brush_mg": 3.5695563202640193
+        }
+      },
+      "marked_mg": 0.835421179186572,
+      "marked_tagged_fraction": 0.49856815125879095,
+      "picked_up_mg": 0.0,
+      "returned_during_pull_mg": 0.0,
+      "carried_mg": 0.0,
+      "whole_brush_mg": 3.5695563202640193,
+      "print_mg": [
+        0.0,
+        0.0
+      ],
+      "printed_tagged_fraction": [
+        null,
+        null
+      ],
+      "final_wipe_mg": 0.0,
+      "carried_stores_mg": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": 4,
+      "pitch_um": 50,
+      "condition": "wipe",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            10.689687252044678,
+            18.112491607666016,
+            29.373047828674316
+          ],
+          "body_surface_p90_minus_p10_um": 44.02614974975586,
+          "painted_area_mm2": 51.06500000000001,
+          "whole_brush_mg": 4.159141133715275
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            2.6217780113220215,
+            10.11252498626709,
+            17.18101978302002
+          ],
+          "body_surface_p90_minus_p10_um": 43.01570510864258,
+          "painted_area_mm2": 60.32500000000001,
+          "whole_brush_mg": 0.40248717620675983
+        }
+      },
+      "marked_mg": 0.835421179186572,
+      "marked_tagged_fraction": 0.49856815125879095,
+      "picked_up_mg": 0.6310088742711046,
+      "returned_during_pull_mg": 0.22852169489922786,
+      "carried_mg": 0.4024871762067599,
+      "whole_brush_mg": 0.40248717620675983,
+      "print_mg": [
+        0.06242763738905186,
+        0.02626252435188724
+      ],
+      "printed_tagged_fraction": [
+        0.5134078392868698,
+        0.5699497822158399
+      ],
+      "final_wipe_mg": 0.31379702392070885,
+      "carried_stores_mg": {
+        "tip": 0.00044615425332449385,
+        "belly": 0.002265499947108329,
+        "skin": 0.3964080693149568,
+        "pocket": 0.0033674521390348678
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": -4,
+      "pitch_um": 25,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            9.988049983978271,
+            17.963260650634766,
+            29.832073593139647
+          ],
+          "body_surface_p90_minus_p10_um": 45.02655792236328,
+          "painted_area_mm2": 44.99125000000001,
+          "whole_brush_mg": 4.159629233140786
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            14.396875190734864,
+            21.10787582397461,
+            28.616927337646484
+          ],
+          "body_surface_p90_minus_p10_um": 43.92238235473633,
+          "painted_area_mm2": 55.18562500000001,
+          "whole_brush_mg": 4.046574748744901
+        }
+      },
+      "marked_mg": 0.8349323869279036,
+      "marked_tagged_fraction": 0.4986428507773797,
+      "picked_up_mg": 0.6368838247969655,
+      "returned_during_pull_mg": 0.3868440484507942,
+      "carried_mg": 0.2500398300428327,
+      "whole_brush_mg": 4.046574748744901,
+      "print_mg": [
+        0.11449411894524851,
+        0.05763593534898497
+      ],
+      "printed_tagged_fraction": [
+        0.5058073365656242,
+        0.498037440634387
+      ],
+      "final_wipe_mg": 0.07790980096343207,
+      "carried_stores_mg": {
+        "tip": 0.003964992447420956,
+        "belly": 1.7754247019183825e-08,
+        "skin": 0.1622186503195763,
+        "pocket": 0.08385617002738642
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": 0,
+      "pitch_um": 25,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            9.988049983978271,
+            17.963260650634766,
+            29.832073593139647
+          ],
+          "body_surface_p90_minus_p10_um": 45.02655792236328,
+          "painted_area_mm2": 44.99125000000001,
+          "whole_brush_mg": 4.159629233140786
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            14.567414855957031,
+            21.189810752868652,
+            28.036579132080078
+          ],
+          "body_surface_p90_minus_p10_um": 43.650535583496094,
+          "painted_area_mm2": 56.31750000000001,
+          "whole_brush_mg": 4.075415799669567
+        }
+      },
+      "marked_mg": 0.8349323869279036,
+      "marked_tagged_fraction": 0.4986428507773797,
+      "picked_up_mg": 0.6907864957160509,
+      "returned_during_pull_mg": 0.4251244171417629,
+      "carried_mg": 0.2656621117100796,
+      "whole_brush_mg": 4.075415799669567,
+      "print_mg": [
+        0.1212722629402942,
+        0.060958802152228965
+      ],
+      "printed_tagged_fraction": [
+        0.5027780228808814,
+        0.49518538431699255
+      ],
+      "final_wipe_mg": 0.0834310867719564,
+      "carried_stores_mg": {
+        "tip": 0.004364406863301994,
+        "belly": 2.4960228038253268e-08,
+        "skin": 0.1703314654874802,
+        "pocket": 0.09096621444419029
+      }
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "offset_px": 4,
+      "pitch_um": 25,
+      "condition": "wet",
+      "surface": {
+        "first_pass": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            9.988049983978271,
+            17.963260650634766,
+            29.832073593139647
+          ],
+          "body_surface_p90_minus_p10_um": 45.02655792236328,
+          "painted_area_mm2": 44.99125000000001,
+          "whole_brush_mg": 4.159629233140786
+        },
+        "overpainted": {
+          "body_unpainted_fraction": 0.0,
+          "body_thickness_p10_p50_p90_um": [
+            13.142052173614502,
+            20.466123580932617,
+            28.58328514099121
+          ],
+          "body_surface_p90_minus_p10_um": 44.607364654541016,
+          "painted_area_mm2": 55.82250000000001,
+          "whole_brush_mg": 4.0608606693941125
+        }
+      },
+      "marked_mg": 0.8349323869279036,
+      "marked_tagged_fraction": 0.4986428507773797,
+      "picked_up_mg": 0.6518365425126426,
+      "returned_during_pull_mg": 0.390150258611137,
+      "carried_mg": 0.2616863555384406,
+      "whole_brush_mg": 4.0608606693941125,
+      "print_mg": [
+        0.1189171417210654,
+        0.059435897267858466
+      ],
+      "printed_tagged_fraction": [
+        0.5118396334367072,
+        0.4898806494679745
+      ],
+      "final_wipe_mg": 0.08333336927669258,
+      "carried_stores_mg": {
+        "tip": 0.004243972897604109,
+        "belly": 0.0,
+        "skin": 0.1675296268177033,
+        "pocket": 0.0899127564606257
+      }
+    }
+  ]
+}

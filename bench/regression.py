@@ -850,6 +850,71 @@ def two_paint_load(folder):
     return dict(weighed_mix=held, native_rgb_sha256=digest(premixed[0]), film_rgb_sha256=digest(premixed[1]))
 
 
+def canvas_origin_control(folder):
+    from carry import follow
+    doc = dict(format="bristle-paint/2", canvas=dict(width=64, height=40),
+               brushes={"flat": 9, "other": 7}, open_seconds=60,
+               wet_rework=dict(full_contact_depth=.6),
+               charge_calibration=dict(mm_per_unit=.1, paint_unit_um=40,
+                                       base_density_mg_per_mm3=1.1, donor_density_mg_per_mm3=1.8))
+    load = dict(op="load", brush="flat", amount=.8, color="#b64e39", donor_color="#344c89")
+    pull = dict(op="stroke", brush="flat", points=[[0, 6, 19, .8, 90], [240, 55, 19, .7, 90]])
+    reload = dict(op="load", brush="flat", color=load["color"], donor_color=load["donor_color"],
+                  tracer=.75, mass_mg=.002, mode="topup")
+    actions = [dict(load, tracer=.2), pull, dict(load, tracer=.85), pull, dict(op="wait", seconds=15),
+               dict(pull, brush="other"), reload, pull, dict(op="wait", seconds=13),
+               dict(op="wipe", brush="other", fraction=.4), dict(op="wipe", brush="flat")]
+    doc["actions"] = actions
+    after = 5
+    rect = (0, 0, 64, 40)
+    parts = [(0, 0, 64, 19), (0, 19, 64, 21)]
+    outputs = [follow(doc, after, None, crop, rect) for crop in (rect, *parts)]
+    with Engine(doc) as plain, Engine(doc) as shadow:
+        for i, action in enumerate(actions, 1):
+            plain.apply(action)
+            shadow.apply(action)
+            if i == after:
+                labels = plain.surface("tracer")
+                amounts = plain.surface("amount")
+                assert sum(plain.surface("bound")) > 0
+                for result, (_, y, width, height) in zip(outputs, [rect, *parts]):
+                    marked = result["stages"][0]["marked"]
+                    region = slice(y * width, (y + height) * width)
+                    assert abs(marked["native_volume"] - math.fsum(amounts[region])) < 1e-5
+                    assert abs(marked["native_tagged_volume"] - math.fsum(labels[region])) < 1e-5
+                assert shadow.lib.bp_begin_origin(shadow.handle, *parts[0], False)
+            assert plain.pixels() == shadow.pixels()
+            for field in ("amount", "mobile", "bound"):
+                assert plain.surface(field) == shadow.surface(field)
+        assert outputs[0]["stages"][1]["on_brushes"]["other"]["mass_mg"] > 0
+    for whole, top, bottom in zip(*(result["stages"] for result in outputs)):
+        for key in ("on_canvas", "in_receiver", "wiped", "marked", "picked_up", "deposited", *doc["brushes"]):
+            group = [s["on_brushes"] if key in doc["brushes"] else s for s in (whole, top, bottom)]
+            if key in group[0]:
+                total, a, b = [g[key] for g in group]
+                for unit in total:
+                    assert math.isclose(total[unit], a[unit]+b[unit], rel_tol=3e-6, abs_tol=1e-6)
+        for name in doc["brushes"]:
+            for unit, total in whole["on_brushes"][name].items():
+                stock = whole["brush_stores"][name]
+                assert math.isclose(total, sum(v[unit] for v in stock.values()), rel_tol=1e-6, abs_tol=1e-8)
+        assert abs(whole["balance_error"]["native_volume"]) < 2e-7 * whole["marked"]["native_volume"]
+    assert follow(doc, 0, len(actions), None, None)["stages"][-1]["on_canvas"]["native_volume"] == 0
+    source, journal, fork = (folder/n for n in ("origin.json", "origin.sqlite", "origin-fork.sqlite"))
+    source.write_text(json.dumps(doc))
+    query = dict(op="carry", after=after, source=list(parts[0]), at=8)
+    expected = cli("carry", source, "--after", after, "--at", 8, "--source", *parts[0])[0]
+    _, before, actual, later, _ = cli("serve", journal, "--study", source,
+                                   requests=[dict(op="observe"), query, dict(op="observe"), dict(op="quit")])
+    assert before == later
+    assert all(actual[k] == v for k, v in expected.items())
+    cli("fork", journal, 8, fork)
+    again = cli("serve", fork, requests=[query, dict(op="quit")])[-2]
+    assert all(again[k] == v for k, v in expected.items())
+    return dict(revision_id=expected["revision_id"], marked=outputs[0]["stages"][0]["marked"],
+                peak_native_balance_error=max(abs(s["balance_error"]["native_volume"]) for s in outputs[0]["stages"]))
+
+
 def check_physical_backings(folder, path, palette, bundle):
     from backings import linear
     from finite_film import Material
@@ -1092,6 +1157,7 @@ def run(strict_reference=False,performance=False):
         receipt["tip_profile"] = tip_profile_control(folder)
         receipt["bend_memory"] = bend_replay(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
+        receipt["canvas_origin"] = canvas_origin_control(folder)
         receipt["two_paint_load"] = two_paint_load(folder)
         receipt["physical_paint_depth"] = physical_paint_depth(folder)
         receipt["covered_layer_export"] = exported_layers(folder)

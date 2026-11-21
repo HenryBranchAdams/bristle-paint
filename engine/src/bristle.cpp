@@ -395,6 +395,7 @@ struct Engine {
     std::vector<Brush> brushes;
     RidgeFlow ridge;
     LayerHistory layers;
+    bool tracking_origin = false;  // Only enabled on an independent measurement replay.
     StrokeTrace *trace = nullptr;
     double supplied_tracer = 0, wiped_tracer = 0, deposited_tracer = 0, picked_tracer = 0;
     Engine(int width, int height, uint32_t s, uint32_t ground, float drying, bool woven, int scale)
@@ -642,6 +643,7 @@ struct Engine {
     }
     void load(int tool, Color color, float amount, float lo, float hi, bool replace, float feather,
               bool weighed = false, double tip_fraction = -1, double coat_fraction = 0) {
+        if (tracking_origin) color.tracer = 0;
         for (Hair &a : brushes[tool].hairs) {
             float coverage = load_coverage(a, lo, hi, feather);
             if (coverage <= 0)
@@ -2836,6 +2838,36 @@ double bp_canvas_donor(const Engine *e) {
         donor += c.bound_tracer + RidgeFlow::upper(c) * c.pass.color.tracer +
                  RidgeFlow::lower(c) * c.exposed.color.tracer + RidgeFlow::undercoat(c)*c.buried.color.tracer;
     return donor * e->cell_area;
+}
+// Begin a passive observation between actions on a private replay. The first
+// replay tracks all source volume, the second its original tagged constituent.
+// No recorded layer observation may share this temporary tracer channel.
+int bp_begin_origin(Engine *e, int x, int y, int w, int h, int pigment_only) {
+    if (e->tracking_origin || e->layers.width || x<0 || y<0 || w<=0 || h<=0 ||
+        w>e->w || h>e->h || x>e->w-w || y>e->h-h) return 0;
+    for (auto &brush : e->brushes)
+        for (auto &hair : brush.hairs)
+            for (auto *p : {&hair.belly,&hair.tip,&hair.skin,&hair.pocket,&hair.lateral_in})
+                p->color.tracer=0;
+    for (int row=0; row<e->h; ++row) {
+        for (int col=0; col<e->w; ++col) {
+            size_t i=size_t(row)*e->w+col;
+            auto &c=e->canvas[i];
+            bool selected=col>=x && col<x+w && row>=y && row<y+h;
+            for (auto *p : {&c.pass,&c.exposed,&c.buried})
+                p->color.tracer=selected ? (pigment_only ? p->color.tracer : 1.f) : 0.f;
+            c.bound_tracer=selected ? (pigment_only ? c.bound_tracer : c.bound) : 0.f;
+            auto it=e->curing.find(i);
+            if (it!=e->curing.end()) {
+                auto &fixed=it->second;
+                fixed.donor=selected ? (pigment_only ? fixed.donor : fixed.bound) : 0.;
+            }
+        }
+    }
+    e->tracking_origin=true;
+    e->supplied_tracer=bp_canvas_donor(e);
+    e->wiped_tracer=e->deposited_tracer=e->picked_tracer=0;
+    return 1;
 }
 void bp_stats(const Engine *e, int tool, double *v) {
     const Brush &b = e->brushes[tool];
