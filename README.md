@@ -16,6 +16,8 @@ Load the flat once and keep using it across strokes. In the example, `amount: 0.
 
 For a dab, press in place, hold, and lift straight up. Moving sideways while lifting spends more of the same charge. The starter saves `pose_sampling: "contact_clock"` so a slow drift receives time for the bristles to settle. [Matched press, moving flick and two subsequent prints](outputs/paint-physics/Pressed-flat.md)
 
+For an edge-led lift, ease pressure and lean the flat toward one corner. The last loaded tracks can land to the side of the handle path. This four-action study shifts the handle half a brush width toward the opposite side, then prints twice from the same brush. It includes the prepared ground used for the comparison. [Replay and inspect the corner lift](outputs/paint-physics/Corner-lift.md#replay)
+
 To inspect whether a texture comes from paint relief, send `{"op":"observe","light":{"azimuth_deg":180,"elevation_deg":25,"ambient":0.4}}` on a mapped ground. Set azimuth to 0 to light the same stroke from the other side. Set ambient to 1 to inspect the pigment color alone. Save the lamp in `canvas.light` to use it for replay. [Prepared-canvas examples and photographed comparisons](outputs/paint-physics/Surface-light.md)
 
 To leave a lighter passage and keep paint for the next one, ease pressure before reloading. In the earlier raw-cotton study, lowering the second pull from 0.58 to 0.20 let the third pull deposit 294 native volume units, up from 210 at steady pressure. [Four pulls from one load](outputs/paint-physics/Depletion-tracks.md)

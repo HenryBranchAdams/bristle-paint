@@ -1,4 +1,5 @@
 """Compare the same flick on smooth and prepared ground, including a wet or set crossing."""
+import base64
 import json
 
 import numpy as np
@@ -17,8 +18,18 @@ DONOR = {"op": "stroke", "brush": "flat", "points": [
     [290, 165, 91, .78, 90], [360, 188, 91, 0, 90]]}
 
 
-def compare(starter, support, case, *, stroke=None, receivers=False):
+def compare(starter, support, case, *, stroke=None, receivers=False, height_bands=False, map_offset=(0, 0)):
     doc = geometry(starter, support, large=True)
+    if map_offset != (0, 0):
+        # Preserve the patch's symmetric boundary extension after translating
+        # the specimen under a fixed handle path. Offsets are in map samples.
+        dx, dy = map_offset
+        ground = doc["canvas"]["ground_map"]
+        h, w = ground["height"], ground["width"]
+        original = np.frombuffer(base64.b64decode(ground["height_um_f32le"]), dtype="<f4").reshape(h, w)
+        moved = np.pad(original, ((0, dy), (0, dx)), mode="symmetric")[dy:dy+h, dx:dx+w]
+        ground["height_um_f32le"] = base64.b64encode(moved.tobytes()).decode()
+        ground["sample_id"] += f" / source offset ({dx}, {dy}) samples"
     doc["brushes"]["flat"] = 50
     # Keep the same donor relief for the wet and set comparison.
     del doc["leveling"]
@@ -89,6 +100,22 @@ def compare(starter, support, case, *, stroke=None, receivers=False):
             relief_before_um=float(np.ptp(np.percentile(before[k], [5, 95]))),
             relief_after_um=float(np.ptp(np.percentile(after[k], [5, 95]))),
             ground_correlation_at_obscuring_sites=corr)
+        if height_bands:
+            # Classify the same registered sites by the bare ground, even
+            # after the original tooth has been covered by a second color.
+            z = ground[k]
+            low, high = np.percentile(z, [25, 75])
+            groups = {"level": np.ones_like(z, dtype=bool)} if low == high else {
+                "valley": z <= low, "crown": z >= high}
+            unit = doc["canvas"]["ground_map"]["paint_unit_um"]
+            regions[name]["ground_quartiles"] = {
+                band: dict(sites=int(mask.sum()), bare=float((film[k][mask] <= 1e-8).mean()),
+                           contacted_by_deposit=float((direct[k][mask] > 0).mean()),
+                           incoming_red_um=float((film[k]-donor[k])[mask].mean()*unit),
+                           backing_contrast=float(backing[k][mask].mean()),
+                           surface_change_um=float((after[k]-before[k])[mask].mean()))
+                for band, mask in groups.items()}
+
     continuation = dict(clean_prints=continuations, initial_surface_um=before) if receivers else {}
     return dict(**continuation, support=support, sample=doc["canvas"]["ground_map"]["sample_id"], case=case,
                 load=start, remaining=end["brushes"]["flat"]["load"], donor_held=blue_held,

@@ -1,0 +1,1292 @@
+{
+  "source": "https://arxiv.org/src/2603.01103",
+  "member": "stroke_data.jpg",
+  "sha256": "3b3d82df6a62f5c59c706414406500f9adf5384d698f6dcdec80e7aba779e6d0",
+  "physical": [
+    {
+      "row": 0,
+      "col": 0,
+      "crop": [
+        9,
+        9,
+        288,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "crop": [
+        306,
+        9,
+        584,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "crop": [
+        602,
+        9,
+        881,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "crop": [
+        899,
+        9,
+        1177,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "crop": [
+        1195,
+        9,
+        1474,
+        287
+      ],
+      "0.15": {
+        "aspect": 3.817392629351942,
+        "body_width": 56.0,
+        "axis_code_amplitude": 281.671794825112,
+        "short_end": 0.21428571428571427,
+        "long_end": 0.32142857142857145,
+        "span_in_widths": 4.232142857142857
+      },
+      "0.25": {
+        "aspect": 3.817392629351942,
+        "body_width": 56.0,
+        "axis_code_amplitude": 281.671794825112,
+        "short_end": 0.14285714285714285,
+        "long_end": 0.30357142857142855,
+        "span_in_widths": 4.142857142857143
+      }
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "crop": [
+        1492,
+        9,
+        1770,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 2.034011813299673,
+        "body_width": 81.0,
+        "axis_code_amplitude": 228.08112591795052,
+        "short_end": 0.2962962962962963,
+        "long_end": 0.9753086419753086,
+        "span_in_widths": 2.5185185185185186
+      }
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "crop": [
+        1788,
+        9,
+        2067,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 1.6892589843314683
+      }
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "crop": [
+        2085,
+        9,
+        2363,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 0,
+      "col": 8,
+      "crop": [
+        2381,
+        9,
+        2660,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.3246476587216613
+      }
+    },
+    {
+      "row": 0,
+      "col": 9,
+      "crop": [
+        2678,
+        9,
+        2956,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 2.574621825242492
+      }
+    },
+    {
+      "row": 0,
+      "col": 10,
+      "crop": [
+        2974,
+        9,
+        3253,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 0,
+      "col": 11,
+      "crop": [
+        3271,
+        9,
+        3549,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.174425852011991
+      }
+    },
+    {
+      "row": 0,
+      "col": 12,
+      "crop": [
+        3567,
+        9,
+        3846,
+        287
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "crop": [
+        9,
+        305,
+        288,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "crop": [
+        306,
+        305,
+        584,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "crop": [
+        602,
+        305,
+        881,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "crop": [
+        899,
+        305,
+        1177,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "crop": [
+        1195,
+        305,
+        1474,
+        583
+      ],
+      "0.15": {
+        "aspect": 3.7140068865973443,
+        "body_width": 47.0,
+        "axis_code_amplitude": 265.30171503403443,
+        "short_end": 0.2765957446808511,
+        "long_end": 0.44680851063829785,
+        "span_in_widths": 4.382978723404255
+      },
+      "0.25": {
+        "aspect": 3.7140068865973443,
+        "body_width": 47.0,
+        "axis_code_amplitude": 265.30171503403443,
+        "short_end": 0.1702127659574468,
+        "long_end": 0.44680851063829785,
+        "span_in_widths": 4.276595744680851
+      }
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "crop": [
+        1492,
+        305,
+        1770,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 1.6393966709757863,
+        "body_width": 79.0,
+        "axis_code_amplitude": 227.54999450670175,
+        "short_end": 0.17721518987341772,
+        "long_end": 0.3037974683544304,
+        "span_in_widths": 2.2531645569620253
+      }
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "crop": [
+        1788,
+        305,
+        2067,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 1.6789063323629785
+      }
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "crop": [
+        2085,
+        305,
+        2363,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 1.5596563377225474,
+        "body_width": 102.0,
+        "axis_code_amplitude": 189.44392310127026,
+        "short_end": 0.5196078431372549,
+        "long_end": 1.4607843137254901,
+        "span_in_widths": 2.1470588235294117
+      }
+    },
+    {
+      "row": 1,
+      "col": 8,
+      "crop": [
+        2381,
+        305,
+        2660,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.119763597350319
+      }
+    },
+    {
+      "row": 1,
+      "col": 9,
+      "crop": [
+        2678,
+        305,
+        2956,
+        583
+      ],
+      "0.15": {
+        "aspect": 3.203769910968527,
+        "body_width": 73.0,
+        "axis_code_amplitude": 345.73689418400227,
+        "short_end": 0.1506849315068493,
+        "long_end": 0.2054794520547945,
+        "span_in_widths": 3.835616438356164
+      },
+      "0.25": {
+        "aspect": 3.203769910968527,
+        "body_width": 73.0,
+        "axis_code_amplitude": 345.73689418400227,
+        "short_end": 0.1095890410958904,
+        "long_end": 0.1917808219178082,
+        "span_in_widths": 3.780821917808219
+      }
+    },
+    {
+      "row": 1,
+      "col": 10,
+      "crop": [
+        2974,
+        305,
+        3253,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 1,
+      "col": 11,
+      "crop": [
+        3271,
+        305,
+        3549,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 1,
+      "col": 12,
+      "crop": [
+        3567,
+        305,
+        3846,
+        583
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 2.1310869942197788,
+        "body_width": 51.0,
+        "axis_code_amplitude": 217.671771252039,
+        "short_end": 0.23529411764705882,
+        "long_end": 0.29411764705882354,
+        "span_in_widths": 3.823529411764706
+      }
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "crop": [
+        9,
+        601,
+        288,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "crop": [
+        306,
+        601,
+        584,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.202731171905618
+      }
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "crop": [
+        602,
+        601,
+        881,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "crop": [
+        899,
+        601,
+        1177,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 1.727485122994403
+      }
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "crop": [
+        1195,
+        601,
+        1474,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "crop": [
+        1492,
+        601,
+        1770,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 1.698737849383766
+      }
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "crop": [
+        1788,
+        601,
+        2067,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "crop": [
+        2085,
+        601,
+        2363,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.4116801390141211
+      }
+    },
+    {
+      "row": 2,
+      "col": 8,
+      "crop": [
+        2381,
+        601,
+        2660,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 2,
+      "col": 9,
+      "crop": [
+        2678,
+        601,
+        2956,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 4.506737187908385
+      }
+    },
+    {
+      "row": 2,
+      "col": 10,
+      "crop": [
+        2974,
+        601,
+        3253,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 2,
+      "col": 11,
+      "crop": [
+        3271,
+        601,
+        3549,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 2,
+      "col": 12,
+      "crop": [
+        3567,
+        601,
+        3846,
+        880
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "crop": [
+        9,
+        898,
+        288,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "crop": [
+        306,
+        898,
+        584,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 4.334232693407564,
+        "body_width": 47.0,
+        "axis_code_amplitude": 211.03080343873972,
+        "short_end": 0.2127659574468085,
+        "long_end": 0.3404255319148936,
+        "span_in_widths": 4.872340425531915
+      }
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "crop": [
+        602,
+        898,
+        881,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "crop": [
+        899,
+        898,
+        1177,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "crop": [
+        1195,
+        898,
+        1474,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 2.0450058556006385,
+        "body_width": 86.0,
+        "axis_code_amplitude": 206.71236053995418,
+        "short_end": 0.36046511627906974,
+        "long_end": 0.5116279069767442,
+        "span_in_widths": 2.4767441860465116
+      }
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "crop": [
+        1492,
+        898,
+        1770,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.4645451566924663
+      }
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "crop": [
+        1788,
+        898,
+        2067,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "crop": [
+        2085,
+        898,
+        2363,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 1.830075987937558
+      }
+    },
+    {
+      "row": 3,
+      "col": 8,
+      "crop": [
+        2381,
+        898,
+        2660,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 9,
+      "crop": [
+        2678,
+        898,
+        2956,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 7.194456171043912,
+        "body_width": 16.0,
+        "axis_code_amplitude": 241.4249365744972,
+        "short_end": 0.125,
+        "long_end": 0.6875,
+        "span_in_widths": 17.4375
+      }
+    },
+    {
+      "row": 3,
+      "col": 10,
+      "crop": [
+        2974,
+        898,
+        3253,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 11,
+      "crop": [
+        3271,
+        898,
+        3549,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 3,
+      "col": 12,
+      "crop": [
+        3567,
+        898,
+        3846,
+        1176
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "crop": [
+        9,
+        1194,
+        288,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 8.772545826934671
+      }
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "crop": [
+        306,
+        1194,
+        584,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "aspect": 2.9265542595298957,
+        "body_width": 68.0,
+        "axis_code_amplitude": 237.49736840647307,
+        "short_end": 0.07352941176470588,
+        "long_end": 0.20588235294117646,
+        "span_in_widths": 3.176470588235294
+      }
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "crop": [
+        602,
+        1194,
+        881,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 2.877521483597248
+      }
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "crop": [
+        899,
+        1194,
+        1177,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "crop": [
+        1195,
+        1194,
+        1474,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 2.7191443015782317
+      }
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "crop": [
+        1492,
+        1194,
+        1770,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "crop": [
+        1788,
+        1194,
+        2067,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "crop": [
+        2085,
+        1194,
+        2363,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 8,
+      "crop": [
+        2381,
+        1194,
+        2660,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 9,
+      "crop": [
+        2678,
+        1194,
+        2956,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "strong boundary clipped",
+        "aspect": 1.9420938104950578
+      }
+    },
+    {
+      "row": 4,
+      "col": 10,
+      "crop": [
+        2974,
+        1194,
+        3253,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 11,
+      "crop": [
+        3271,
+        1194,
+        3549,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    },
+    {
+      "row": 4,
+      "col": 12,
+      "crop": [
+        3567,
+        1194,
+        3846,
+        1472
+      ],
+      "0.15": {
+        "exclude": "low signal over textured ground"
+      },
+      "0.25": {
+        "exclude": "low signal over textured ground"
+      }
+    }
+  ],
+  "summary": {
+    "0.15": {
+      "included": 3,
+      "total": 65,
+      "short_end": [
+        0.18248532289628178,
+        0.21428571428571427,
+        0.24544072948328266
+      ],
+      "long_end": [
+        0.263454011741683,
+        0.32142857142857145,
+        0.3841185410334347
+      ],
+      "span_in_widths": [
+        4.033879647749511,
+        4.232142857142857,
+        4.3075607902735555
+      ]
+    },
+    "0.25": {
+      "included": 11,
+      "total": 65,
+      "short_end": [
+        0.13392857142857142,
+        0.17721518987341772,
+        0.2657952069716776
+      ],
+      "long_end": [
+        0.29884453781512604,
+        0.3404255319148936,
+        0.5995639534883721
+      ],
+      "span_in_widths": [
+        2.4976313522825153,
+        3.780821917808219,
+        4.2097264437689965
+      ]
+    }
+  },
+  "filmed_flick": {
+    "0.15": {
+      "exclude": "low signal over textured ground"
+    },
+    "0.25": {
+      "exclude": "compact or strongly curved",
+      "aspect": 1.179838236419521
+    }
+  },
+  "simulations": [
+    {
+      "lean": 0,
+      "origin": "center",
+      "exponent": 1,
+      "0.15": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.4546085063774157
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.4546085063774157
+      }
+    },
+    {
+      "lean": -0.75,
+      "origin": "center",
+      "exponent": 1,
+      "0.15": {
+        "aspect": 1.6390540854200435,
+        "body_width": 63.0,
+        "axis_code_amplitude": 97.11848433743187,
+        "short_end": 0.14285714285714285,
+        "long_end": 0.42857142857142855,
+        "span_in_widths": 2.0317460317460316
+      },
+      "0.25": {
+        "aspect": 1.6390540854200435,
+        "body_width": 63.0,
+        "axis_code_amplitude": 97.11848433743187,
+        "short_end": 0.12698412698412698,
+        "long_end": 0.4126984126984127,
+        "span_in_widths": 2.0
+      }
+    },
+    {
+      "lean": 0.75,
+      "origin": "center",
+      "exponent": 1,
+      "0.15": {
+        "aspect": 1.760195469666533,
+        "body_width": 58.0,
+        "axis_code_amplitude": 95.4725091322104,
+        "short_end": 0.10344827586206896,
+        "long_end": 0.3448275862068966,
+        "span_in_widths": 2.1206896551724137
+      },
+      "0.25": {
+        "aspect": 1.760195469666533,
+        "body_width": 58.0,
+        "axis_code_amplitude": 95.4725091322104,
+        "short_end": 0.08620689655172414,
+        "long_end": 0.3275862068965517,
+        "span_in_widths": 2.086206896551724
+      }
+    },
+    {
+      "lean": 0.75,
+      "origin": "edge",
+      "exponent": 1,
+      "0.15": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.2222807413690557
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.2222807413690557
+      }
+    },
+    {
+      "lean": 0,
+      "origin": "center",
+      "exponent": 2,
+      "0.15": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.1716471889518918
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.1716471889518918
+      }
+    },
+    {
+      "lean": 0.75,
+      "origin": "center",
+      "exponent": 2,
+      "0.15": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.3844631438638426
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.3844631438638426
+      }
+    },
+    {
+      "lean": 0.75,
+      "origin": "center",
+      "exponent": 4,
+      "0.15": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.019451228055594
+      },
+      "0.25": {
+        "exclude": "compact or strongly curved",
+        "aspect": 1.019451228055594
+      }
+    }
+  ]
+}
