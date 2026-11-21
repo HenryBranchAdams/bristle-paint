@@ -2952,13 +2952,21 @@ double bp_canvas_donor(const Engine *e) {
 // Begin a passive observation between actions on a private replay. The first
 // replay tracks all source volume, the second its original tagged constituent.
 // No recorded layer observation may share this temporary tracer channel.
-int bp_begin_origin(Engine *e, int x, int y, int w, int h, int pigment_only) {
-    if (e->tracking_origin || e->layers.width || x<0 || y<0 || w<=0 || h<=0 ||
-        w>e->w || h>e->h || x>e->w-w || y>e->h-h) return 0;
-    for (auto &brush : e->brushes)
-        for (auto &hair : brush.hairs)
-            for (auto *p : {&hair.belly,&hair.tip,&hair.skin,&hair.pocket,&hair.lateral_in})
-                p->color.tracer=0;
+static int begin_origin(Engine *e, int x, int y, int w, int h, int tool, int store, int pigment_only) {
+    if (e->tracking_origin || e->layers.width) return 0;
+    double brush_volume=0;
+    for (size_t idx=0; idx<e->brushes.size(); ++idx) {
+        for (auto &hair : e->brushes[idx].hairs) {
+            Paint *stores[]={&hair.tip,&hair.belly,&hair.skin,&hair.pocket};
+            for (int j=0; j<4; ++j) {
+                auto &paint=*stores[j];
+                bool selected=int(idx)==tool && j==store;
+                paint.color.tracer=selected ? (pigment_only ? paint.color.tracer : 1.f) : 0.f;
+                if (selected) brush_volume+=double(paint.amount)*paint.color.tracer;
+            }
+            hair.lateral_in.color.tracer=0;
+        }
+    }
     for (int row=0; row<e->h; ++row) {
         for (int col=0; col<e->w; ++col) {
             size_t i=size_t(row)*e->w+col;
@@ -2975,9 +2983,17 @@ int bp_begin_origin(Engine *e, int x, int y, int w, int h, int pigment_only) {
         }
     }
     e->tracking_origin=true;
-    e->supplied_tracer=bp_canvas_donor(e);
+    e->supplied_tracer=tool>=0 ? brush_volume : bp_canvas_donor(e);
     e->wiped_tracer=e->deposited_tracer=e->picked_tracer=0;
     return 1;
+}
+int bp_begin_origin(Engine *e, int x, int y, int w, int h, int pigment_only) {
+    if (x<0 || y<0 || w<=0 || h<=0 || w>e->w || h>e->h || x>e->w-w || y>e->h-h) return 0;
+    return begin_origin(e,x,y,w,h,-1,-1,pigment_only);
+}
+int bp_begin_store_origin(Engine *e, int tool, int store, int pigment_only) {
+    if (tool<0 || size_t(tool)>=e->brushes.size() || store<0 || store>=4) return 0;
+    return begin_origin(e,0,0,0,0,tool,store,pigment_only);
 }
 void bp_stats(const Engine *e, int tool, double *v) {
     const Brush &b = e->brushes[tool];

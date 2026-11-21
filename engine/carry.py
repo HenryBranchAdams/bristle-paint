@@ -1,4 +1,4 @@
-"""Follow material present in a canvas region at one revision through later actions."""
+"""Follow material present in a canvas region or brush store at one revision through later actions."""
 import ctypes
 import math
 import struct
@@ -41,7 +41,7 @@ def apply_with_routes(brush, action):
     return dict(zip(TRANSFER_KINDS, totals))
 
 
-def follow(document, after, at=None, source=None, receiver=None, *, routes=False):
+def follow(document, after, at=None, source=None, receiver=None, *, routes=False, brush_store=None):
     """Use one passive label for all marked paint and a second for its tagged pigment."""
     if not isinstance(routes, bool):
         raise ValueError("routes must be a boolean")
@@ -50,15 +50,30 @@ def follow(document, after, at=None, source=None, receiver=None, *, routes=False
         raise ValueError("study actions must be an array")
     after = number(after, "source revision", 0, len(actions), True)
     stop = number(at if at is not None else len(actions), "last revision", after, len(actions), True)
+    store_names = ("tip", "belly", "skin", "pocket")
+    if brush_store is not None:
+        if source is not None:
+            raise ValueError("choose a canvas source or a brush store")
+        if (not isinstance(brush_store, (list, tuple)) or len(brush_store)!=2
+                or not isinstance(brush_store[0], str) or brush_store[1] not in store_names):
+            raise ValueError("brush_store needs a brush name and a store: tip, belly, skin or pocket")
+        name, store = brush_store
+        store_index = store_names.index(store)
     series = []
     for pigment_only in (False, True):
         with Engine(document) as brush:
-            rect = brush.rectangle(source)
+            rect = brush.rectangle(source) if brush_store is None else None
             target = brush.rectangle(receiver) if receiver is not None else None
             for action in actions[:after]:
                 brush.apply(action)
-            if not brush.lib.bp_begin_origin(brush.handle, *rect, pigment_only):
-                raise ValueError("cannot start canvas-origin measurement")
+            if brush_store is None:
+                marked = brush.lib.bp_begin_origin(brush.handle, *rect, pigment_only)
+            else:
+                if name not in brush.brushes:
+                    raise ValueError("unknown source brush")
+                marked = brush.lib.bp_begin_store_origin(brush.handle, brush.brushes[name], store_index, pigment_only)
+            if not marked:
+                raise ValueError("cannot start paint-origin measurement")
             steps = [(*balances(brush, target, False), {})]
             for action in actions[after:stop]:
                 stroke = isinstance(action, dict) and action.get("op") == "stroke"
@@ -102,4 +117,5 @@ def follow(document, after, at=None, source=None, receiver=None, *, routes=False
             stage["routes"] = {key: quantity(value, channels[key]) for key, value in exchanges.items()}
         stages.append(stage)
     return dict(engine=ENGINE_ID, kernel=NATIVE_ID, after=after, revision=stop,
-                source_xywh=rect, receiver_xywh=target, stages=stages)
+                source_xywh=rect, receiver_xywh=target, stages=stages,
+                **({"brush_store": list(brush_store)} if brush_store is not None else {}))

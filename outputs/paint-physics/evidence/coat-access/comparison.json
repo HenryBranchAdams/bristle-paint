@@ -1,0 +1,4312 @@
+{
+  "kernel": "86f5a963a8d22fc0",
+  "store_unit": "native volume",
+  "window_xywh": [
+    76,
+    40,
+    132,
+    21
+  ],
+  "dry": [
+    {
+      "arm": "Recommended",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.58,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 45.50211,
+          "tip_store_in_footprint": 14.756638835207275,
+          "exterior_store_in_footprint": 29.215752961429587,
+          "original_exterior_in_footprint": 29.337959524310524,
+          "original_exterior_deposited": 29.57444759575221,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 3.1583158111786798,
+              "exterior_store": 4.224660319020192,
+              "from_initial_exterior": 4.253191845523313,
+              "directly_printed": 2475
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.7907297388179989,
+              "exterior_store": 1.1431445924392034,
+              "from_initial_exterior": 1.1508830994473311,
+              "directly_printed": 620
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.9798664433144959,
+              "exterior_store": 1.2059372066611374,
+              "from_initial_exterior": 1.215307014349745,
+              "directly_printed": 609
+            }
+          },
+          "displaced": 32.692183975630634,
+          "remaining": 494.90651,
+          "balance": 2.1e-05,
+          "visible_corr_1mm": 0.5748554272385643,
+          "p95_um": 4.719407081604004,
+          "ground_like": 0.44516594516594515,
+          "blue_rich": 0.0021645021645021645,
+          "empty": 0.0,
+          "mean_um": 1.7462689876556396,
+          "chroma_percentiles": [
+            0.08756564196526603,
+            0.2807450437730885,
+            0.541493671299246,
+            0.6952874636106698
+          ]
+        },
+        {
+          "deposit": 22.65827,
+          "tip_store_in_footprint": 9.55074646222549,
+          "exterior_store_in_footprint": 11.818527986640351,
+          "original_exterior_in_footprint": 12.02820759837576,
+          "original_exterior_deposited": 12.142944651777903,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 2.1866901480043963,
+              "exterior_store": 2.3680222141512886,
+              "from_initial_exterior": 2.417243755611347,
+              "directly_printed": 2462
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.578527449018855,
+              "exterior_store": 0.6970463984592097,
+              "from_initial_exterior": 0.7107583101489477,
+              "directly_printed": 620
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.64890452604423,
+              "exterior_store": 0.6080332044792853,
+              "from_initial_exterior": 0.6229798161093567,
+              "directly_printed": 604
+            }
+          },
+          "displaced": 20.965957931945212,
+          "remaining": 472.24824,
+          "balance": 3.4e-05,
+          "visible_corr_1mm": 0.48097010550776537,
+          "p95_um": 3.091844320297241,
+          "ground_like": 0.6832611832611832,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 1.0607417821884155,
+          "chroma_percentiles": [
+            0.05753002418288487,
+            0.17901018784010347,
+            0.4170114899853979,
+            0.6056723177494261
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Recommended",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 9.1678,
+          "tip_store_in_footprint": 1.9177888336449478,
+          "exterior_store_in_footprint": 7.245664127006317,
+          "original_exterior_in_footprint": 7.2670462995881895,
+          "original_exterior_deposited": 7.271389068773185,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.8795730751783359,
+              "exterior_store": 2.897306534827806,
+              "from_initial_exterior": 2.907734390881603,
+              "directly_printed": 2232
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.11272552482681304,
+              "exterior_store": 0.5391387556258381,
+              "from_initial_exterior": 0.5409571565124011,
+              "directly_printed": 423
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.3499348157286426,
+              "exterior_store": 0.9453730675654266,
+              "from_initial_exterior": 0.9492242249380709,
+              "directly_printed": 690
+            }
+          },
+          "displaced": 3.5317660322665825,
+          "remaining": 531.24079,
+          "balance": 1.1e-05,
+          "visible_corr_1mm": 0.8010447030315166,
+          "p95_um": 2.446237325668335,
+          "ground_like": 0.6919191919191919,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.8525710105895996,
+          "chroma_percentiles": [
+            0.02372624296658091,
+            0.14797780179020883,
+            0.3876804035237341,
+            0.5125789937161549
+          ]
+        },
+        {
+          "deposit": 6.29666,
+          "tip_store_in_footprint": 1.5102238459350255,
+          "exterior_store_in_footprint": 4.78632893793544,
+          "original_exterior_in_footprint": 4.8324538026242525,
+          "original_exterior_deposited": 4.832562016661299,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.7120099495282062,
+              "exterior_store": 2.0548801746961693,
+              "from_initial_exterior": 2.0766341918806903,
+              "directly_printed": 2245
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.09630387940826331,
+              "exterior_store": 0.39781051321832,
+              "from_initial_exterior": 0.40143223507498943,
+              "directly_printed": 423
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.2762456136272411,
+              "exterior_store": 0.6275899660535472,
+              "from_initial_exterior": 0.6354205882693569,
+              "directly_printed": 690
+            }
+          },
+          "displaced": 2.8316991103958484,
+          "remaining": 524.94413,
+          "balance": 1.3e-05,
+          "visible_corr_1mm": 0.7918676831298797,
+          "p95_um": 1.839284896850586,
+          "ground_like": 0.8051948051948052,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.6207642555236816,
+          "chroma_percentiles": [
+            0.018953365560494338,
+            0.1070482687149893,
+            0.30850003261757825,
+            0.4473592395009106
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Recommended",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.58,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 42.822,
+          "tip_store_in_footprint": 13.604978858154729,
+          "exterior_store_in_footprint": 27.701853457906935,
+          "original_exterior_in_footprint": 27.816595141519297,
+          "original_exterior_deposited": 28.039848034464274,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 2.85898652159963,
+              "exterior_store": 3.9093031501488804,
+              "from_initial_exterior": 3.935037887202608,
+              "directly_printed": 2471
+            }
+          },
+          "displaced": 31.672344375259367,
+          "remaining": 497.58659,
+          "balance": 7.043753647906215e-06,
+          "visible_corr_1mm": 0.6239226643223843,
+          "p95_um": 4.28594970703125,
+          "ground_like": 0.47655122655122656,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 1.5991508960723877,
+          "chroma_percentiles": [
+            0.08215772275827661,
+            0.2591249014370321,
+            0.5234130600783309,
+            0.6580100308268224
+          ]
+        },
+        {
+          "deposit": 22.0291,
+          "tip_store_in_footprint": 9.066067755473755,
+          "exterior_store_in_footprint": 11.662559015087576,
+          "original_exterior_in_footprint": 11.866203224625435,
+          "original_exterior_deposited": 11.99099108091127,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 2.0354610677802967,
+              "exterior_store": 2.2960067555180643,
+              "from_initial_exterior": 2.342760279143401,
+              "directly_printed": 2455
+            }
+          },
+          "displaced": 20.699633598559572,
+          "remaining": 475.5575,
+          "balance": 9.93983979924451e-06,
+          "visible_corr_1mm": 0.555532359184799,
+          "p95_um": 2.8923025131225586,
+          "ground_like": 0.6818181818181818,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 1.0123276710510254,
+          "chroma_percentiles": [
+            0.04780088891358152,
+            0.17379888173561941,
+            0.411107547823018,
+            0.5628499972003236
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Recommended",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 9.9173,
+          "tip_store_in_footprint": 1.9942600252753966,
+          "exterior_store_in_footprint": 7.9230441997422085,
+          "original_exterior_in_footprint": 7.948331722882738,
+          "original_exterior_deposited": 7.94833172288272,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.9718367249294355,
+              "exterior_store": 3.470876804362898,
+              "from_initial_exterior": 3.4836306207606618,
+              "directly_printed": 2367
+            }
+          },
+          "displaced": 3.668192067051228,
+          "remaining": 530.49128,
+          "balance": 9e-06,
+          "visible_corr_1mm": 0.92992158769526,
+          "p95_um": 2.515420436859131,
+          "ground_like": 0.6179653679653679,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.9933379292488098,
+          "chroma_percentiles": [
+            0.028513055781152426,
+            0.1842373578901111,
+            0.4052225589260069,
+            0.5546933050708246
+          ]
+        },
+        {
+          "deposit": 6.99431,
+          "tip_store_in_footprint": 1.5958799149520528,
+          "exterior_store_in_footprint": 5.398430222241235,
+          "original_exterior_in_footprint": 5.4553013545765054,
+          "original_exterior_deposited": 5.455301354576491,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.8018549041686299,
+              "exterior_store": 2.544678644250581,
+              "from_initial_exterior": 2.5726441145653403,
+              "directly_printed": 2376
+            }
+          },
+          "displaced": 3.0983193600070584,
+          "remaining": 523.49697,
+          "balance": 9e-06,
+          "visible_corr_1mm": 0.9327496719652479,
+          "p95_um": 1.9737809896469116,
+          "ground_like": 0.7290764790764791,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.7411934733390808,
+          "chroma_percentiles": [
+            0.028513055781152426,
+            0.13267097268913638,
+            0.33101972024874715,
+            0.48795272228654
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Recommended",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.2,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 69.69561,
+          "tip_store_in_footprint": 10.646829589192283,
+          "exterior_store_in_footprint": 50.23808819514305,
+          "original_exterior_in_footprint": 50.37129439711675,
+          "original_exterior_deposited": 59.18198988132084,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 5.857939075096526,
+              "exterior_store": 18.9969238382643,
+              "from_initial_exterior": 19.0687996644967,
+              "directly_printed": 2325
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.6666388752463274,
+              "exterior_store": 3.254934835112204,
+              "from_initial_exterior": 3.2660698283417964,
+              "directly_printed": 427
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 2.514087383156582,
+              "exterior_store": 6.436435006703429,
+              "from_initial_exterior": 6.465125342074139,
+              "directly_printed": 691
+            }
+          },
+          "displaced": 4.836167051776587,
+          "remaining": 2254.06157,
+          "balance": 0.000138,
+          "visible_corr_1mm": 0.8852903218192985,
+          "p95_um": 14.723893165588379,
+          "ground_like": 0.2113997113997114,
+          "blue_rich": 0.18975468975468976,
+          "empty": 0.0,
+          "mean_um": 6.139288902282715,
+          "chroma_percentiles": [
+            0.04226380040777987,
+            0.631921693721211,
+            0.7826885255271648,
+            0.8319322781975658
+          ]
+        },
+        {
+          "deposit": 50.08183,
+          "tip_store_in_footprint": 12.767105508544471,
+          "exterior_store_in_footprint": 37.019388187498336,
+          "original_exterior_in_footprint": 37.35233301790846,
+          "original_exterior_deposited": 37.64766560321211,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.268109855642443,
+              "exterior_store": 15.091175730236685,
+              "from_initial_exterior": 15.254082249052228,
+              "directly_printed": 2342
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.7247729442898202,
+              "exterior_store": 2.6293930565120225,
+              "from_initial_exterior": 2.6537356265941563,
+              "directly_printed": 443
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 2.7538757259708033,
+              "exterior_store": 5.137601743596818,
+              "from_initial_exterior": 5.202376477459849,
+              "directly_printed": 691
+            }
+          },
+          "displaced": 3.952647699923253,
+          "remaining": 2203.97975,
+          "balance": 0.000145,
+          "visible_corr_1mm": 0.8822507029993545,
+          "p95_um": 10.81891918182373,
+          "ground_like": 0.215007215007215,
+          "blue_rich": 0.06240981240981241,
+          "empty": 0.0,
+          "mean_um": 4.930915832519531,
+          "chroma_percentiles": [
+            0.038128732474552285,
+            0.5953922532079362,
+            0.7369801323357005,
+            0.7895093516429453
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Recommended",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 364.76088,
+          "tip_store_in_footprint": 139.22483704270792,
+          "exterior_store_in_footprint": 185.05320957355144,
+          "original_exterior_in_footprint": 185.8805081593974,
+          "original_exterior_deposited": 225.276303676479,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.042184473699436,
+              "exterior_store": 32.69726913519586,
+              "from_initial_exterior": 32.92988233741709,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.712438542561838,
+              "exterior_store": 9.370888283105474,
+              "from_initial_exterior": 9.437823214292541,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.171351373037503,
+              "exterior_store": 6.251917830989602,
+              "from_initial_exterior": 6.304092644039109,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 58.13650037300327,
+          "remaining": 1958.99627,
+          "balance": 0.000116,
+          "visible_corr_1mm": 0.8886213547096863,
+          "p95_um": 27.2626953125,
+          "ground_like": 0.0,
+          "blue_rich": 0.773088023088023,
+          "empty": 0.0,
+          "mean_um": 16.335329055786133,
+          "chroma_percentiles": [
+            0.6735776905322578,
+            0.8170246569943592,
+            0.884166830028546,
+            0.911901552742405
+          ]
+        },
+        {
+          "deposit": 229.28072,
+          "tip_store_in_footprint": 152.5121815270573,
+          "exterior_store_in_footprint": 75.37123467887228,
+          "original_exterior_in_footprint": 76.52785027023057,
+          "original_exterior_deposited": 76.61552296491514,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.42451696340295,
+              "exterior_store": 14.796865445940423,
+              "from_initial_exterior": 15.090088673666479,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.625209959669148,
+              "exterior_store": 4.031238356978065,
+              "from_initial_exterior": 4.110981219260378,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.256532702380875,
+              "exterior_store": 2.9948056097093785,
+              "from_initial_exterior": 3.061486984906492,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 50.72498395555064,
+          "remaining": 1729.71555,
+          "balance": 0.000119,
+          "visible_corr_1mm": 0.9153907263796057,
+          "p95_um": 19.833913803100586,
+          "ground_like": 0.0,
+          "blue_rich": 0.5562770562770563,
+          "empty": 0.0,
+          "mean_um": 11.459010124206543,
+          "chroma_percentiles": [
+            0.5864957578261312,
+            0.7573140236804404,
+            0.8388014762029649,
+            0.8667754734557681
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Recommended",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.2,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 72.3382,
+          "tip_store_in_footprint": 10.535266205778518,
+          "exterior_store_in_footprint": 54.3502654395986,
+          "original_exterior_in_footprint": 54.497901447985,
+          "original_exterior_deposited": 61.9505705875991,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.058201815814487,
+              "exterior_store": 22.36617915625746,
+              "from_initial_exterior": 22.44985255747376,
+              "directly_printed": 2506
+            }
+          },
+          "displaced": 3.982919679216331,
+          "remaining": 2251.41894,
+          "balance": 0.000101,
+          "visible_corr_1mm": 0.9952537559585249,
+          "p95_um": 15.093218803405762,
+          "ground_like": 0.14285714285714285,
+          "blue_rich": 0.21608946608946608,
+          "empty": 0.0,
+          "mean_um": 6.998081207275391,
+          "chroma_percentiles": [
+            0.06731664326470994,
+            0.6580100308268224,
+            0.7933414495722055,
+            0.8213800208360803
+          ]
+        },
+        {
+          "deposit": 52.07957,
+          "tip_store_in_footprint": 12.527861494813584,
+          "exterior_store_in_footprint": 39.5517057074729,
+          "original_exterior_in_footprint": 39.93853849048623,
+          "original_exterior_deposited": 39.93853849048594,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.548130697607547,
+              "exterior_store": 17.322188964608227,
+              "from_initial_exterior": 17.520847587151078,
+              "directly_printed": 2507
+            }
+          },
+          "displaced": 3.150838371909573,
+          "remaining": 2199.33923,
+          "balance": 3.9e-05,
+          "visible_corr_1mm": 0.994708976012715,
+          "p95_um": 12.046944618225098,
+          "ground_like": 0.14285714285714285,
+          "blue_rich": 0.10786435786435787,
+          "empty": 0.0,
+          "mean_um": 5.48905611038208,
+          "chroma_percentiles": [
+            0.062416116453088095,
+            0.6102541227695046,
+            0.7544898721047821,
+            0.7826885255271648
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Recommended",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 367.7442,
+          "tip_store_in_footprint": 141.67126230483694,
+          "exterior_store_in_footprint": 187.55883352233005,
+          "original_exterior_in_footprint": 188.39465021411448,
+          "original_exterior_deposited": 225.90088587487196,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.635148796089695,
+              "exterior_store": 33.01710043013423,
+              "from_initial_exterior": 33.25234247738765,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 57.267382569539706,
+          "remaining": 1956.01291,
+          "balance": 7e-05,
+          "visible_corr_1mm": 0.9290106287972778,
+          "p95_um": 27.16765594482422,
+          "ground_like": 0.0,
+          "blue_rich": 0.7893217893217893,
+          "empty": 0.0,
+          "mean_um": 16.480493545532227,
+          "chroma_percentiles": [
+            0.6778072512273707,
+            0.8170246569943592,
+            0.884166830028546,
+            0.9083421188757789
+          ]
+        },
+        {
+          "deposit": 231.81419,
+          "tip_store_in_footprint": 154.90445622794667,
+          "exterior_store_in_footprint": 75.57907562564091,
+          "original_exterior_in_footprint": 76.73992471534214,
+          "original_exterior_deposited": 76.82821481211928,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.964725329488594,
+              "exterior_store": 14.807695699878582,
+              "from_initial_exterior": 15.102281671094334,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 50.15809962158313,
+          "remaining": 1724.19875,
+          "balance": 0.000109,
+          "visible_corr_1mm": 0.927472243824872,
+          "p95_um": 19.8418025970459,
+          "ground_like": 0.0,
+          "blue_rich": 0.5627705627705628,
+          "empty": 0.0,
+          "mean_um": 11.566569328308105,
+          "chroma_percentiles": [
+            0.5953922532079362,
+            0.7584398807395581,
+            0.8388014762029649,
+            0.8669192993408651
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer paint",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 1.98584,
+          "tip_store_in_footprint": 1.9808845966994824,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.025551878569564257,
+          "original_exterior_deposited": 0.030509275769971905,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.9142267142964973,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.012253729418972091,
+              "directly_printed": 2210
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.11483759050799461,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.0021116895145480525,
+              "directly_printed": 419
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.3671724833998142,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.004569541784387043,
+              "directly_printed": 688
+            }
+          },
+          "displaced": 1.229562423151071,
+          "remaining": 538.42276,
+          "balance": 8e-06,
+          "visible_corr_1mm": 0.8028394525094191,
+          "p95_um": 0.6611824035644531,
+          "ground_like": 0.9981962481962482,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.20055553317070007,
+          "chroma_percentiles": [
+            0.004717739905818691,
+            0.03331386512442152,
+            0.1377579269049082,
+            0.1962693881603328
+          ]
+        },
+        {
+          "deposit": 1.65669,
+          "tip_store_in_footprint": 1.6561263054774016,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.0644357217376187,
+          "original_exterior_deposited": 0.06499934654348201,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.7828545804948068,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.03019265400161715,
+              "directly_printed": 2210
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.10285797217907783,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.004902065547968086,
+              "directly_printed": 420
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.30847035137557055,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.011123549844075622,
+              "directly_printed": 688
+            }
+          },
+          "displaced": 1.0544271684323012,
+          "remaining": 536.76607,
+          "balance": 1.3395566043072904e-06,
+          "visible_corr_1mm": 0.7949176173100884,
+          "p95_um": 0.5617784857749939,
+          "ground_like": 0.9992784992784993,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.17125168442726135,
+          "chroma_percentiles": [
+            0.004717739905818691,
+            0.028513055781152426,
+            0.1225426871653575,
+            0.17901018784010347
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer paint",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 2.07341,
+          "tip_store_in_footprint": 2.0734130060154685,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.03054787461955307,
+          "original_exterior_deposited": 0.03054787461955298,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 1.015108727143324,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.015141954517120963,
+              "directly_printed": 2326
+            }
+          },
+          "displaced": 1.2843812787533873,
+          "remaining": 538.33517,
+          "balance": 1.2e-05,
+          "visible_corr_1mm": 0.8953281804515115,
+          "p95_um": 0.6603990793228149,
+          "ground_like": 0.9902597402597403,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.21988989412784576,
+          "chroma_percentiles": [
+            0.004717739905818691,
+            0.042957719670284625,
+            0.13267097268913638,
+            0.24800443656208862
+          ]
+        },
+        {
+          "deposit": 1.75954,
+          "tip_store_in_footprint": 1.7595380989292821,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.08062632752348782,
+          "original_exterior_deposited": 0.0806263275234881,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.8844459468693202,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.03949392426507365,
+              "directly_printed": 2328
+            }
+          },
+          "displaced": 1.128086220964677,
+          "remaining": 536.57564,
+          "balance": 8e-06,
+          "visible_corr_1mm": 0.8880221001240295,
+          "p95_um": 0.5491459369659424,
+          "ground_like": 0.9927849927849928,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.19118888676166534,
+          "chroma_percentiles": [
+            0.004717739905818691,
+            0.038128732474552285,
+            0.11750121966956606,
+            0.2228313410367333
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer paint",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 156.81068,
+          "tip_store_in_footprint": 80.03919875509165,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.6725978174711471,
+          "original_exterior_deposited": 75.18909128296262,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 27.685110129450813,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.23097493108200046,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 7.5303002286423535,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.06624857036400185,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 5.889271251728548,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.05353354908189092,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 45.760133099317294,
+          "remaining": 2166.94639,
+          "balance": 3.6431267574243975e-05,
+          "visible_corr_1mm": 0.9514323969235694,
+          "p95_um": 21.115690231323242,
+          "ground_like": 0.03932178932178932,
+          "blue_rich": 0.43253968253968256,
+          "empty": 0.0,
+          "mean_um": 9.901419639587402,
+          "chroma_percentiles": [
+            0.3885840903171846,
+            0.7209075403868618,
+            0.8460725343694443,
+            0.8979878896781067
+          ]
+        },
+        {
+          "deposit": 88.69362,
+          "tip_store_in_footprint": 77.54692381393241,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 1.466972732853555,
+          "original_exterior_deposited": 10.381531211786683,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 24.26786466784256,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.4386633898395932,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 6.651968135767967,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.12027006884028388,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 5.23037459688703,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.09944428024679405,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 35.13015582680776,
+          "remaining": 2078.25275,
+          "balance": 9.944032370867717e-05,
+          "visible_corr_1mm": 0.9458190150975543,
+          "p95_um": 13.707674980163574,
+          "ground_like": 0.05735930735930736,
+          "blue_rich": 0.20526695526695526,
+          "empty": 0.0,
+          "mean_um": 6.332762718200684,
+          "chroma_percentiles": [
+            0.3253631583319275,
+            0.621105994698573,
+            0.7826885255271648,
+            0.8138926271589422
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer paint",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 152.84408,
+          "tip_store_in_footprint": 80.07307097607708,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.6712606054158022,
+          "original_exterior_deposited": 71.30592107027284,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 28.195385707553598,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.234409538700682,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 44.121923899681924,
+          "remaining": 2170.91296,
+          "balance": 2.7872290047525894e-05,
+          "visible_corr_1mm": 0.9731962355264111,
+          "p95_um": 21.572668075561523,
+          "ground_like": 0.0367965367965368,
+          "blue_rich": 0.4444444444444444,
+          "empty": 0.0,
+          "mean_um": 10.063332557678223,
+          "chroma_percentiles": [
+            0.4121306145519638,
+            0.7221161766743409,
+            0.8493245029346401,
+            0.8910658423036185
+          ]
+        },
+        {
+          "deposit": 85.42576,
+          "tip_store_in_footprint": 76.54472097496836,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 1.4594816452582315,
+          "original_exterior_deposited": 8.206762692174712,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 24.406470123513376,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.4401002861807157,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 33.52536885454598,
+          "remaining": 2085.48717,
+          "balance": 6.555500874583231e-05,
+          "visible_corr_1mm": 0.9646973510984059,
+          "p95_um": 13.512924194335938,
+          "ground_like": 0.06746031746031746,
+          "blue_rich": 0.21753246753246752,
+          "empty": 0.0,
+          "mean_um": 6.300961494445801,
+          "chroma_percentiles": [
+            0.3085513663336037,
+            0.6082063390256496,
+            0.7823952333730829,
+            0.8145400534604914
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.58,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 12.22814,
+          "tip_store_in_footprint": 3.0899650944248958,
+          "exterior_store_in_footprint": 7.389036244953941,
+          "original_exterior_in_footprint": 7.419132340373181,
+          "original_exterior_deposited": 7.7298780384307415,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.6860357786689291,
+              "exterior_store": 0.9647070084767904,
+              "from_initial_exterior": 0.972279296543474,
+              "directly_printed": 2490
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.00022001712374141705,
+              "exterior_store": 0.00038435406835683956,
+              "from_initial_exterior": 0.00038688827583729956,
+              "directly_printed": 625
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.6728254795852675,
+              "exterior_store": 0.9439280487921182,
+              "from_initial_exterior": 0.9513497339491089,
+              "directly_printed": 610
+            }
+          },
+          "displaced": 9.909201547284054,
+          "remaining": 528.18049,
+          "balance": 2.7e-05,
+          "visible_corr_1mm": 0.23324336171552926,
+          "p95_um": 1.880748987197876,
+          "ground_like": 0.9134199134199135,
+          "blue_rich": 0.002886002886002886,
+          "empty": 0.0,
+          "mean_um": 0.4165779650211334,
+          "chroma_percentiles": [
+            0.009449174267096946,
+            0.02372624296658091,
+            0.21061372209950538,
+            0.6599173294219383
+          ]
+        },
+        {
+          "deposit": 7.13636,
+          "tip_store_in_footprint": 1.8439367660647963,
+          "exterior_store_in_footprint": 3.6915562473325076,
+          "original_exterior_in_footprint": 3.7526573844516213,
+          "original_exterior_deposited": 3.9596585610369277,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.46476007887754844,
+              "exterior_store": 0.5877452384125503,
+              "from_initial_exterior": 0.6018245558501196,
+              "directly_printed": 2472
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.00026653035656021154,
+              "exterior_store": 0.0004560597466874127,
+              "from_initial_exterior": 0.0004644286822911202,
+              "directly_printed": 622
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.4633061426223415,
+              "exterior_store": 0.5855882886215547,
+              "from_initial_exterior": 0.5996161661224078,
+              "directly_printed": 604
+            }
+          },
+          "displaced": 5.337151225992792,
+          "remaining": 521.04414,
+          "balance": 3.6e-05,
+          "visible_corr_1mm": 0.19538914759636147,
+          "p95_um": 1.1116769313812256,
+          "ground_like": 0.9502164502164502,
+          "blue_rich": 0.001443001443001443,
+          "empty": 0.0,
+          "mean_um": 0.2647901773452759,
+          "chroma_percentiles": [
+            0.004717739905818691,
+            0.014194362798030095,
+            0.13267097268913638,
+            0.6102541227695046
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 0.9154,
+          "tip_store_in_footprint": 0.19143224829302974,
+          "exterior_store_in_footprint": 0.7191312731686512,
+          "original_exterior_in_footprint": 0.7214290201542299,
+          "original_exterior_deposited": 0.7262693263719953,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.06921524660493471,
+              "exterior_store": 0.23057007420032852,
+              "from_initial_exterior": 0.23162305409689735,
+              "directly_printed": 2207
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.00521637250310356,
+              "exterior_store": 0.028941215796349718,
+              "from_initial_exterior": 0.029037906932386903,
+              "directly_printed": 419
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.04204569301978721,
+              "exterior_store": 0.1204452489405121,
+              "from_initial_exterior": 0.12109860696961515,
+              "directly_printed": 687
+            }
+          },
+          "displaced": 0.5633288306529585,
+          "remaining": 539.49319,
+          "balance": 4e-06,
+          "visible_corr_1mm": 0.5326074700722307,
+          "p95_um": 0.16409966349601746,
+          "ground_like": 0.9963924963924964,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.06719035655260086,
+          "chroma_percentiles": [
+            0.0,
+            0.009449174267096946,
+            0.03331386512442152,
+            0.1428601802311034
+          ]
+        },
+        {
+          "deposit": 0.73988,
+          "tip_store_in_footprint": 0.1604995806100049,
+          "exterior_store_in_footprint": 0.5788853858799625,
+          "original_exterior_in_footprint": 0.5848944855093416,
+          "original_exterior_deposited": 0.5853905335169007,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.05926948266145777,
+              "exterior_store": 0.19489607086416832,
+              "from_initial_exterior": 0.19735851034601326,
+              "directly_printed": 2204
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.005156748231880567,
+              "exterior_store": 0.028061445495500034,
+              "from_initial_exterior": 0.02830648979029396,
+              "directly_printed": 420
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.032858864210289745,
+              "exterior_store": 0.0892216965586039,
+              "from_initial_exterior": 0.09059533813479609,
+              "directly_printed": 687
+            }
+          },
+          "displaced": 0.461483845496823,
+          "remaining": 538.75332,
+          "balance": 1e-05,
+          "visible_corr_1mm": 0.5782683800086419,
+          "p95_um": 0.14232735335826874,
+          "ground_like": 0.9981962481962482,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.056646931916475296,
+          "chroma_percentiles": [
+            0.0,
+            0.009449174267096946,
+            0.028513055781152426,
+            0.08305512751689692
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.58,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 2.5122,
+          "tip_store_in_footprint": 0.20090004423552393,
+          "exterior_store_in_footprint": 0.5775157595172489,
+          "original_exterior_in_footprint": 0.5785866928810592,
+          "original_exterior_deposited": 0.8875319455416237,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.016822605887423327,
+              "exterior_store": 0.03153784384861957,
+              "from_initial_exterior": 0.031754149594808156,
+              "directly_printed": 2492
+            }
+          },
+          "displaced": 1.2059530105646659,
+          "remaining": 537.89642,
+          "balance": 2e-05,
+          "visible_corr_1mm": 0.544251199479879,
+          "p95_um": 0.05592198669910431,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.01059961412101984,
+          "chroma_percentiles": [
+            0.0,
+            0.0,
+            0.004717739905818691,
+            0.038128732474552285
+          ]
+        },
+        {
+          "deposit": 1.73197,
+          "tip_store_in_footprint": 0.023558179719504815,
+          "exterior_store_in_footprint": 0.06860554968174462,
+          "original_exterior_in_footprint": 0.06941948907802828,
+          "original_exterior_deposited": 0.3108539344563942,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.0006831983400456795,
+              "exterior_store": 0.001129602015427239,
+              "from_initial_exterior": 0.0011511142890221313,
+              "directly_printed": 2472
+            }
+          },
+          "displaced": 0.20559637350596693,
+          "remaining": 536.16441,
+          "balance": 2.2e-05,
+          "visible_corr_1mm": null,
+          "p95_um": 0.00134594039991498,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.0004488285630941391,
+          "chroma_percentiles": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 0.55234,
+          "tip_store_in_footprint": 0.10124906786905145,
+          "exterior_store_in_footprint": 0.4510863226972324,
+          "original_exterior_in_footprint": 0.4526883785184454,
+          "original_exterior_deposited": 0.4526883785184425,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.051262552180803375,
+              "exterior_store": 0.20993890089878076,
+              "from_initial_exterior": 0.2107422436089707,
+              "directly_printed": 2327
+            }
+          },
+          "displaced": 0.4087459979056778,
+          "remaining": 539.85625,
+          "balance": 1.1e-05,
+          "visible_corr_1mm": 0.8390619377283112,
+          "p95_um": 0.13012199103832245,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.05623172968626022,
+          "chroma_percentiles": [
+            0.0,
+            0.014194362798030095,
+            0.028513055781152426,
+            0.04780088891358152
+          ]
+        },
+        {
+          "deposit": 0.52692,
+          "tip_store_in_footprint": 0.09670237887635844,
+          "exterior_store_in_footprint": 0.4302219832443772,
+          "original_exterior_in_footprint": 0.43477556172776805,
+          "original_exterior_deposited": 0.4347755617277674,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.049026837540179134,
+              "exterior_store": 0.20420872444334695,
+              "from_initial_exterior": 0.20647488994461355,
+              "directly_printed": 2318
+            }
+          },
+          "displaced": 0.38746920588253586,
+          "remaining": 539.32935,
+          "balance": 1.1e-05,
+          "visible_corr_1mm": 0.8197480318478577,
+          "p95_um": 0.1269211620092392,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.05453862249851227,
+          "chroma_percentiles": [
+            0.0,
+            0.009449174267096946,
+            0.028513055781152426,
+            0.04780088891358152
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.2,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 69.69561,
+          "tip_store_in_footprint": 10.646829589192283,
+          "exterior_store_in_footprint": 50.23808819514305,
+          "original_exterior_in_footprint": 50.37129439711675,
+          "original_exterior_deposited": 59.18198988132084,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 5.857939075096526,
+              "exterior_store": 18.9969238382643,
+              "from_initial_exterior": 19.0687996644967,
+              "directly_printed": 2325
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.6666388752463274,
+              "exterior_store": 3.254934835112204,
+              "from_initial_exterior": 3.2660698283417964,
+              "directly_printed": 427
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 2.514087383156582,
+              "exterior_store": 6.436435006703429,
+              "from_initial_exterior": 6.465125342074139,
+              "directly_printed": 691
+            }
+          },
+          "displaced": 4.836167051776587,
+          "remaining": 2254.06157,
+          "balance": 0.000138,
+          "visible_corr_1mm": 0.8852903218192985,
+          "p95_um": 14.723893165588379,
+          "ground_like": 0.2113997113997114,
+          "blue_rich": 0.18975468975468976,
+          "empty": 0.0,
+          "mean_um": 6.139288902282715,
+          "chroma_percentiles": [
+            0.04226380040777987,
+            0.631921693721211,
+            0.7826885255271648,
+            0.8319322781975658
+          ]
+        },
+        {
+          "deposit": 50.08183,
+          "tip_store_in_footprint": 12.767105508544471,
+          "exterior_store_in_footprint": 37.019388187498336,
+          "original_exterior_in_footprint": 37.35233301790846,
+          "original_exterior_deposited": 37.64766560321211,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.268109855642443,
+              "exterior_store": 15.091175730236685,
+              "from_initial_exterior": 15.254082249052228,
+              "directly_printed": 2342
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.7247729442898202,
+              "exterior_store": 2.6293930565120225,
+              "from_initial_exterior": 2.6537356265941563,
+              "directly_printed": 443
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 2.7538757259708033,
+              "exterior_store": 5.137601743596818,
+              "from_initial_exterior": 5.202376477459849,
+              "directly_printed": 691
+            }
+          },
+          "displaced": 3.952647699923253,
+          "remaining": 2203.97975,
+          "balance": 0.000145,
+          "visible_corr_1mm": 0.8822507029993545,
+          "p95_um": 10.81891918182373,
+          "ground_like": 0.215007215007215,
+          "blue_rich": 0.06240981240981241,
+          "empty": 0.0,
+          "mean_um": 4.930915832519531,
+          "chroma_percentiles": [
+            0.038128732474552285,
+            0.5953922532079362,
+            0.7369801323357005,
+            0.7895093516429453
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 364.75921,
+          "tip_store_in_footprint": 139.2242172733486,
+          "exterior_store_in_footprint": 185.0521549793842,
+          "original_exterior_in_footprint": 185.87945092047428,
+          "original_exterior_deposited": 225.27524374397436,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.042184473699436,
+              "exterior_store": 32.69726913519586,
+              "from_initial_exterior": 32.92988233741709,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.712438542561838,
+              "exterior_store": 9.370888283105474,
+              "from_initial_exterior": 9.437823214292541,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.171351373037503,
+              "exterior_store": 6.251917830989602,
+              "from_initial_exterior": 6.304092644039109,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 58.13649985764054,
+          "remaining": 1958.99794,
+          "balance": 0.000109,
+          "visible_corr_1mm": 0.8886213547096863,
+          "p95_um": 27.2626953125,
+          "ground_like": 0.0,
+          "blue_rich": 0.773088023088023,
+          "empty": 0.0,
+          "mean_um": 16.335329055786133,
+          "chroma_percentiles": [
+            0.6735776905322578,
+            0.8170246569943592,
+            0.884166830028546,
+            0.911901552742405
+          ]
+        },
+        {
+          "deposit": 229.25541,
+          "tip_store_in_footprint": 152.49624633780707,
+          "exterior_store_in_footprint": 75.36174134280921,
+          "original_exterior_in_footprint": 76.51828768522084,
+          "original_exterior_deposited": 76.6059309028264,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.42450723616132,
+              "exterior_store": 14.797048761621404,
+              "from_initial_exterior": 15.09027383700754,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.625207498690928,
+              "exterior_store": 4.031298710154431,
+              "from_initial_exterior": 4.111042206804013,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.256527899158855,
+              "exterior_store": 2.9948280020796374,
+              "from_initial_exterior": 3.0615096116789244,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 50.723292653250105,
+          "remaining": 1729.74251,
+          "balance": 8.8e-05,
+          "visible_corr_1mm": 0.9153907263796057,
+          "p95_um": 19.833967208862305,
+          "ground_like": 0.0,
+          "blue_rich": 0.5562770562770563,
+          "empty": 0.0,
+          "mean_um": 11.459050178527832,
+          "chroma_percentiles": [
+            0.5864957578261312,
+            0.7573140236804404,
+            0.8388014762029649,
+            0.8667754734557681
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.2,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 72.3382,
+          "tip_store_in_footprint": 10.535266205778518,
+          "exterior_store_in_footprint": 54.3502654395986,
+          "original_exterior_in_footprint": 54.497901447985,
+          "original_exterior_deposited": 61.9505705875991,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.058201815814487,
+              "exterior_store": 22.36617915625746,
+              "from_initial_exterior": 22.44985255747376,
+              "directly_printed": 2506
+            }
+          },
+          "displaced": 3.982919679216331,
+          "remaining": 2251.41894,
+          "balance": 0.000101,
+          "visible_corr_1mm": 0.9952537559585249,
+          "p95_um": 15.093218803405762,
+          "ground_like": 0.14285714285714285,
+          "blue_rich": 0.21608946608946608,
+          "empty": 0.0,
+          "mean_um": 6.998081207275391,
+          "chroma_percentiles": [
+            0.06731664326470994,
+            0.6580100308268224,
+            0.7933414495722055,
+            0.8213800208360803
+          ]
+        },
+        {
+          "deposit": 52.07957,
+          "tip_store_in_footprint": 12.527861494813584,
+          "exterior_store_in_footprint": 39.5517057074729,
+          "original_exterior_in_footprint": 39.93853849048623,
+          "original_exterior_deposited": 39.93853849048594,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.548130697607547,
+              "exterior_store": 17.322188964608227,
+              "from_initial_exterior": 17.520847587151078,
+              "directly_printed": 2507
+            }
+          },
+          "displaced": 3.150838371909573,
+          "remaining": 2199.33923,
+          "balance": 3.9e-05,
+          "visible_corr_1mm": 0.994708976012715,
+          "p95_um": 12.046944618225098,
+          "ground_like": 0.14285714285714285,
+          "blue_rich": 0.10786435786435787,
+          "empty": 0.0,
+          "mean_um": 5.48905611038208,
+          "chroma_percentiles": [
+            0.062416116453088095,
+            0.6102541227695046,
+            0.7544898721047821,
+            0.7826885255271648
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 367.74332,
+          "tip_store_in_footprint": 141.6709858498948,
+          "exterior_store_in_footprint": 187.55820032558566,
+          "original_exterior_in_footprint": 188.39401536225213,
+          "original_exterior_deposited": 225.90025043112217,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.635148796089695,
+              "exterior_store": 33.01710043013423,
+              "from_initial_exterior": 33.25234247738765,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 57.26738197673111,
+          "remaining": 1956.0138,
+          "balance": 7.8e-05,
+          "visible_corr_1mm": 0.9290106287972778,
+          "p95_um": 27.16765594482422,
+          "ground_like": 0.0,
+          "blue_rich": 0.7893217893217893,
+          "empty": 0.0,
+          "mean_um": 16.480493545532227,
+          "chroma_percentiles": [
+            0.6778072512273707,
+            0.8170246569943592,
+            0.884166830028546,
+            0.9083421188757789
+          ]
+        },
+        {
+          "deposit": 231.79757,
+          "tip_store_in_footprint": 154.89435316090803,
+          "exterior_store_in_footprint": 75.57165269087318,
+          "original_exterior_in_footprint": 76.73244711361743,
+          "original_exterior_deposited": 76.82072426143291,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.96471417698123,
+              "exterior_store": 14.807859826462884,
+              "from_initial_exterior": 15.102447374862585,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 50.15752495728979,
+          "remaining": 1724.21624,
+          "balance": 9.1e-05,
+          "visible_corr_1mm": 0.927472243824872,
+          "p95_um": 19.84181022644043,
+          "ground_like": 0.0,
+          "blue_rich": 0.5627705627705628,
+          "empty": 0.0,
+          "mean_um": 11.566604614257812,
+          "chroma_percentiles": [
+            0.5953922532079362,
+            0.7584398807395581,
+            0.8388014762029649,
+            0.8669192993408651
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 0.19431,
+          "tip_store_in_footprint": 0.1893589240891023,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.0023024934656821093,
+          "original_exterior_deposited": 0.0072561333393410185,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.0685975413474554,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.0010621748978735402,
+              "directly_printed": 2206
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.005102026373729236,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 9.545948219481658e-05,
+              "directly_printed": 418
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.041948182647867,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.0006659429030499658,
+              "directly_printed": 687
+            }
+          },
+          "displaced": 0.14209039191316342,
+          "remaining": 540.21428,
+          "balance": 9e-06,
+          "visible_corr_1mm": 0.5661232113144123,
+          "p95_um": 0.0395004041492939,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.01552991196513176,
+          "chroma_percentiles": [
+            0.0,
+            0.0,
+            0.009449174267096946,
+            0.03952913876131449
+          ]
+        },
+        {
+          "deposit": 0.15713,
+          "tip_store_in_footprint": 0.15656681382314502,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.006002873737914692,
+          "original_exterior_deposited": 0.006566252162573058,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.057640086421528985,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.002465897007290077,
+              "directly_printed": 2194
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.004920492598939535,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.00023792586437082724,
+              "directly_printed": 417
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.0323776957747923,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.0014022714129302409,
+              "directly_printed": 686
+            }
+          },
+          "displaced": 0.11402741863449217,
+          "remaining": 540.05717,
+          "balance": 1.4e-05,
+          "visible_corr_1mm": 0.587106298367684,
+          "p95_um": 0.03497471287846565,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.012968272902071476,
+          "chroma_percentiles": [
+            0.0,
+            0.0,
+            0.004717739905818691,
+            0.028513055781152426
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 0.10024,
+          "tip_store_in_footprint": 0.10024200868677252,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.0015913671155187987,
+          "original_exterior_deposited": 0.0015913671155187972,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.05076343710081549,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.0007990075789623796,
+              "directly_printed": 2323
+            }
+          },
+          "displaced": 0.0739145437578661,
+          "remaining": 540.30836,
+          "balance": 3.7431378956398476e-06,
+          "visible_corr_1mm": 0.7758584529624254,
+          "p95_um": 0.0297384150326252,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.01093420758843422,
+          "chroma_percentiles": [
+            0.0,
+            0.0,
+            0.004717739905818691,
+            0.009449174267096946
+          ]
+        },
+        {
+          "deposit": 0.09396,
+          "tip_store_in_footprint": 0.09396046495385,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.004477427925522971,
+          "original_exterior_deposited": 0.004477427925522985,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.04765874004667619,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.0022303412610216945,
+              "directly_printed": 2313
+            }
+          },
+          "displaced": 0.06962873998038434,
+          "remaining": 540.2144,
+          "balance": 7e-06,
+          "visible_corr_1mm": 0.7735272235957004,
+          "p95_um": 0.027540192008018494,
+          "ground_like": 1.0,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.010264403186738491,
+          "chroma_percentiles": [
+            0.0,
+            0.0,
+            0.004717739905818691,
+            0.009449174267096946
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 156.81068,
+          "tip_store_in_footprint": 80.03919875509165,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.6725978174711471,
+          "original_exterior_deposited": 75.18909128296262,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 27.685110129450813,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.23097493108200046,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 7.5303002286423535,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.06624857036400185,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 5.889271251728548,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.05353354908189092,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 45.760133099317294,
+          "remaining": 2166.94639,
+          "balance": 3.6431267574243975e-05,
+          "visible_corr_1mm": 0.9514323969235694,
+          "p95_um": 21.115690231323242,
+          "ground_like": 0.03932178932178932,
+          "blue_rich": 0.43253968253968256,
+          "empty": 0.0,
+          "mean_um": 9.901419639587402,
+          "chroma_percentiles": [
+            0.3885840903171846,
+            0.7209075403868618,
+            0.8460725343694443,
+            0.8979878896781067
+          ]
+        },
+        {
+          "deposit": 88.6935,
+          "tip_store_in_footprint": 77.54680409865605,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 1.4669701115335045,
+          "original_exterior_deposited": 10.381528376575934,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 24.26786466784256,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.4386633898395932,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 6.651968135767967,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.12027006884028388,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 5.23037459688703,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.09944428024679405,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 35.13015576404853,
+          "remaining": 2078.25286,
+          "balance": 9.980652322383321e-05,
+          "visible_corr_1mm": 0.9458190150975543,
+          "p95_um": 13.707674980163574,
+          "ground_like": 0.05735930735930736,
+          "blue_rich": 0.20526695526695526,
+          "empty": 0.0,
+          "mean_um": 6.332762718200684,
+          "chroma_percentiles": [
+            0.3253631583319275,
+            0.621105994698573,
+            0.7826885255271648,
+            0.8138926271589422
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 152.84408,
+          "tip_store_in_footprint": 80.07307097607708,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 0.6712606054158022,
+          "original_exterior_deposited": 71.30592107027284,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 28.195385707553598,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.234409538700682,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 44.121923899681924,
+          "remaining": 2170.91296,
+          "balance": 2.7872290047525894e-05,
+          "visible_corr_1mm": 0.9731962355264111,
+          "p95_um": 21.572668075561523,
+          "ground_like": 0.0367965367965368,
+          "blue_rich": 0.4444444444444444,
+          "empty": 0.0,
+          "mean_um": 10.063332557678223,
+          "chroma_percentiles": [
+            0.4121306145519638,
+            0.7221161766743409,
+            0.8493245029346401,
+            0.8910658423036185
+          ]
+        },
+        {
+          "deposit": 85.42529,
+          "tip_store_in_footprint": 76.54427885292355,
+          "exterior_store_in_footprint": 0.0,
+          "original_exterior_in_footprint": 1.4594721077445316,
+          "original_exterior_deposited": 8.206752217978101,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 24.406470123513376,
+              "exterior_store": 0.0,
+              "from_initial_exterior": 0.4401002861807157,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 33.525368840742466,
+          "remaining": 2085.48763,
+          "balance": 6.482782060857062e-05,
+          "visible_corr_1mm": 0.9646973510984059,
+          "p95_um": 13.512924194335938,
+          "ground_like": 0.06746031746031746,
+          "blue_rich": 0.21753246753246752,
+          "empty": 0.0,
+          "mean_um": 6.300961494445801,
+          "chroma_percentiles": [
+            0.3085513663336037,
+            0.6082063390256496,
+            0.7823952333730829,
+            0.8145400534604914
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Geometric contact",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 17.88434,
+          "tip_store_in_footprint": 4.3496078947283445,
+          "exterior_store_in_footprint": 13.530669293489186,
+          "original_exterior_in_footprint": 13.579297812118206,
+          "original_exterior_deposited": 13.583358802101623,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 2.109339797156422,
+              "exterior_store": 5.722591954666116,
+              "from_initial_exterior": 5.747165247150146,
+              "directly_printed": 2240
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.25588893802839907,
+              "exterior_store": 1.0069676345196414,
+              "from_initial_exterior": 1.010847024453327,
+              "directly_printed": 424
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.8754485910225188,
+              "exterior_store": 1.9332526207691068,
+              "from_initial_exterior": 1.942877103128628,
+              "directly_printed": 690
+            }
+          },
+          "displaced": 4.970193433502337,
+          "remaining": 522.52425,
+          "balance": 1.2e-05,
+          "visible_corr_1mm": 0.8185012241960697,
+          "p95_um": 4.864645957946777,
+          "ground_like": 0.44264069264069267,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 1.784852385520935,
+          "chroma_percentiles": [
+            0.03331386512442152,
+            0.30291423235483145,
+            0.5610116033130894,
+            0.6645869225341194
+          ]
+        },
+        {
+          "deposit": 12.49594,
+          "tip_store_in_footprint": 4.250311740756484,
+          "exterior_store_in_footprint": 8.245632544831269,
+          "original_exterior_in_footprint": 8.341032318021579,
+          "original_exterior_deposited": 8.34103231802157,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 2.0650080269066526,
+              "exterior_store": 3.5792158965438405,
+              "from_initial_exterior": 3.6260394053923344,
+              "directly_printed": 2257
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.25797035038985094,
+              "exterior_store": 0.6642015089184266,
+              "from_initial_exterior": 0.6714481907888936,
+              "directly_printed": 423
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.8523949541466014,
+              "exterior_store": 1.1097256484442513,
+              "from_initial_exterior": 1.127508529553936,
+              "directly_printed": 690
+            }
+          },
+          "displaced": 4.3618974976950815,
+          "remaining": 510.02829,
+          "balance": 2.2e-05,
+          "visible_corr_1mm": 0.8026167653966413,
+          "p95_um": 3.586169719696045,
+          "ground_like": 0.5627705627705628,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 1.277209997177124,
+          "chroma_percentiles": [
+            0.03331386512442152,
+            0.22651213612296595,
+            0.4818463711327041,
+            0.59736914057689
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Geometric contact",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 19.26696,
+          "tip_store_in_footprint": 4.5243252977680335,
+          "exterior_store_in_footprint": 14.742634044540312,
+          "original_exterior_in_footprint": 14.798338477845313,
+          "original_exterior_deposited": 14.798338477845355,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 2.294651191473935,
+              "exterior_store": 6.68852034921564,
+              "from_initial_exterior": 6.717416251992297,
+              "directly_printed": 2374
+            }
+          },
+          "displaced": 4.914660137376113,
+          "remaining": 521.14164,
+          "balance": 2e-06,
+          "visible_corr_1mm": 0.9414669048165134,
+          "p95_um": 4.753902912139893,
+          "ground_like": 0.3874458874458874,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 2.02750301361084,
+          "chroma_percentiles": [
+            0.042957719670284625,
+            0.35957274775880804,
+            0.5718551692153548,
+            0.6952874636106698
+          ]
+        },
+        {
+          "deposit": 13.41325,
+          "tip_store_in_footprint": 4.460561083732101,
+          "exterior_store_in_footprint": 8.952688331721452,
+          "original_exterior_in_footprint": 9.065418862993912,
+          "original_exterior_deposited": 9.06541886299389,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 2.262836593791218,
+              "exterior_store": 4.209809859891454,
+              "from_initial_exterior": 4.2665273664120384,
+              "directly_printed": 2376
+            }
+          },
+          "displaced": 4.548163256978024,
+          "remaining": 507.72839,
+          "balance": 1e-06,
+          "visible_corr_1mm": 0.9404215818217198,
+          "p95_um": 3.5209202766418457,
+          "ground_like": 0.48917748917748916,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 1.4460809230804443,
+          "chroma_percentiles": [
+            0.04780088891358152,
+            0.25885039622641365,
+            0.48795272228654,
+            0.6340920802252512
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Geometric contact",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 364.76296,
+          "tip_store_in_footprint": 139.2256348403285,
+          "exterior_store_in_footprint": 185.05447085259937,
+          "original_exterior_in_footprint": 185.8817728086143,
+          "original_exterior_deposited": 225.27757464551988,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.042184473699436,
+              "exterior_store": 32.69726913519586,
+              "from_initial_exterior": 32.92988233741709,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.712438542561838,
+              "exterior_store": 9.370888283105474,
+              "from_initial_exterior": 9.437823214292541,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.171351373037503,
+              "exterior_store": 6.251917830989602,
+              "from_initial_exterior": 6.304092644039109,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 58.136501534645426,
+          "remaining": 1958.9942,
+          "balance": 0.000114,
+          "visible_corr_1mm": 0.8886213547096863,
+          "p95_um": 27.2626953125,
+          "ground_like": 0.0,
+          "blue_rich": 0.773088023088023,
+          "empty": 0.0,
+          "mean_um": 16.335329055786133,
+          "chroma_percentiles": [
+            0.6735776905322578,
+            0.8170246569943592,
+            0.884166830028546,
+            0.911901552742405
+          ]
+        },
+        {
+          "deposit": 229.37913,
+          "tip_store_in_footprint": 152.58007126187243,
+          "exterior_store_in_footprint": 75.40300522880273,
+          "original_exterior_in_footprint": 76.55992554977445,
+          "original_exterior_deposited": 76.64757860661153,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.424523656421485,
+              "exterior_store": 14.79665943990211,
+              "from_initial_exterior": 15.089880468114371,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.62521121329224,
+              "exterior_store": 4.031168966835472,
+              "from_initial_exterior": 4.110911074463479,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.256536932413891,
+              "exterior_store": 2.994781432449222,
+              "from_initial_exterior": 3.0614625199579333,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 50.72781061715548,
+          "remaining": 1729.61514,
+          "balance": 0.000185,
+          "visible_corr_1mm": 0.9153907263796057,
+          "p95_um": 19.8338680267334,
+          "ground_like": 0.0,
+          "blue_rich": 0.5562770562770563,
+          "empty": 0.0,
+          "mean_um": 11.458964347839355,
+          "chroma_percentiles": [
+            0.5864957578261312,
+            0.7573140236804404,
+            0.8388014762029649,
+            0.8667754734557681
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Geometric contact",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 367.74565,
+          "tip_store_in_footprint": 141.6717285353875,
+          "exterior_store_in_footprint": 187.55985059586666,
+          "original_exterior_in_footprint": 188.3956700110551,
+          "original_exterior_deposited": 225.90190658361084,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.635148796089695,
+              "exterior_store": 33.01710043013423,
+              "from_initial_exterior": 33.25234247738765,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 57.267383095675804,
+          "remaining": 1956.01146,
+          "balance": 7.5e-05,
+          "visible_corr_1mm": 0.9290106287972778,
+          "p95_um": 27.16765594482422,
+          "ground_like": 0.0,
+          "blue_rich": 0.7893217893217893,
+          "empty": 0.0,
+          "mean_um": 16.480493545532227,
+          "chroma_percentiles": [
+            0.6778072512273707,
+            0.8170246569943592,
+            0.884166830028546,
+            0.9083421188757789
+          ]
+        },
+        {
+          "deposit": 231.87911,
+          "tip_store_in_footprint": 154.9446938644318,
+          "exterior_store_in_footprint": 75.6064862355682,
+          "original_exterior_in_footprint": 76.76755388143259,
+          "original_exterior_deposited": 76.85588020041904,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.964737810094775,
+              "exterior_store": 14.807504160731202,
+              "from_initial_exterior": 15.102088107035522,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 50.15887260769441,
+          "remaining": 1724.13243,
+          "balance": 0.000156,
+          "visible_corr_1mm": 0.927472243824872,
+          "p95_um": 19.84178924560547,
+          "ground_like": 0.0,
+          "blue_rich": 0.5627705627705628,
+          "empty": 0.0,
+          "mean_um": 11.566529273986816,
+          "chroma_percentiles": [
+            0.5953922532079362,
+            0.7584398807395581,
+            0.8388014762029649,
+            0.8669192993408651
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.58,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 35.05609,
+          "tip_store_in_footprint": 3.0772988340834253,
+          "exterior_store_in_footprint": 30.382439486857564,
+          "original_exterior_in_footprint": 30.4075492394892,
+          "original_exterior_deposited": 30.651258936498042,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.6698633651361223,
+              "exterior_store": 4.494000694454168,
+              "from_initial_exterior": 4.500641345054791,
+              "directly_printed": 2485
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.00035708907648857556,
+              "exterior_store": 1.2116632257133806,
+              "from_initial_exterior": 1.2116668690928265,
+              "directly_printed": 624
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.659025330078414,
+              "exterior_store": 1.3016028611146417,
+              "from_initial_exterior": 1.3081302409068314,
+              "directly_printed": 609
+            }
+          },
+          "displaced": 27.440434136349836,
+          "remaining": 505.35252,
+          "balance": 1e-05,
+          "visible_corr_1mm": 0.46108435015616867,
+          "p95_um": 3.5343503952026367,
+          "ground_like": 0.6349206349206349,
+          "blue_rich": 0.0025252525252525255,
+          "empty": 0.0,
+          "mean_um": 1.235426664352417,
+          "chroma_percentiles": [
+            0.06731664326470994,
+            0.2000147794171983,
+            0.44081863439382774,
+            0.688636743074263
+          ]
+        },
+        {
+          "deposit": 15.21417,
+          "tip_store_in_footprint": 1.7034046682826551,
+          "exterior_store_in_footprint": 12.114570169845656,
+          "original_exterior_in_footprint": 12.155324003354174,
+          "original_exterior_deposited": 12.27874104268649,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.42826390627869426,
+              "exterior_store": 2.4524105307005133,
+              "from_initial_exterior": 2.462604504096058,
+              "directly_printed": 2465
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.0005370676898265995,
+              "exterior_store": 0.6893323444160983,
+              "from_initial_exterior": 0.6893448939987344,
+              "directly_printed": 618
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.4266547879057022,
+              "exterior_store": 0.6802037679350057,
+              "from_initial_exterior": 0.6903599207018789,
+              "directly_printed": 605
+            }
+          },
+          "displaced": 15.013125279454249,
+          "remaining": 490.13834,
+          "balance": 5.149887620348181e-06,
+          "visible_corr_1mm": 0.3670140123799638,
+          "p95_um": 2.1857306957244873,
+          "ground_like": 0.8488455988455988,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.6817502975463867,
+          "chroma_percentiles": [
+            0.038128732474552285,
+            0.10746329778062419,
+            0.30850003261757825,
+            0.584569772883894
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "prepared",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 7.616,
+          "tip_store_in_footprint": 0.20646665526052665,
+          "exterior_store_in_footprint": 7.405198279314273,
+          "original_exterior_in_footprint": 7.407491110005602,
+          "original_exterior_deposited": 7.411828239493558,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.07551870567787292,
+              "exterior_store": 2.972138840753323,
+              "from_initial_exterior": 2.9731684007385892,
+              "directly_printed": 2231
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.006498097544225571,
+              "exterior_store": 0.5552300809959075,
+              "from_initial_exterior": 0.555338635687501,
+              "directly_printed": 424
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.04304835501607438,
+              "exterior_store": 0.9700964610156502,
+              "from_initial_exterior": 0.970688740791561,
+              "directly_printed": 690
+            }
+          },
+          "displaced": 3.1783055134979783,
+          "remaining": 532.7926,
+          "balance": 3e-06,
+          "visible_corr_1mm": 0.7843582155738426,
+          "p95_um": 1.8930414915084839,
+          "ground_like": 0.7705627705627706,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.6862956881523132,
+          "chroma_percentiles": [
+            0.014194362798030095,
+            0.12759924887520818,
+            0.31972441235815297,
+            0.46969324298263065
+          ]
+        },
+        {
+          "deposit": 5.16038,
+          "tip_store_in_footprint": 0.19801452586812962,
+          "exterior_store_in_footprint": 4.96226380680363,
+          "original_exterior_in_footprint": 4.968370455515864,
+          "original_exterior_deposited": 4.968474943811503,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.07695510553457803,
+              "exterior_store": 2.1313284626648583,
+              "from_initial_exterior": 2.133886625763875,
+              "directly_printed": 2239
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.007746316016084739,
+              "exterior_store": 0.41430530805875987,
+              "from_initial_exterior": 0.4146017372978365,
+              "directly_printed": 422
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 0.038636371948095,
+              "exterior_store": 0.650199449578069,
+              "from_initial_exterior": 0.6514738159847107,
+              "directly_printed": 690
+            }
+          },
+          "displaced": 2.4603533481660347,
+          "remaining": 527.63219,
+          "balance": 2e-05,
+          "visible_corr_1mm": 0.7762828011751589,
+          "p95_um": 1.4237309694290161,
+          "ground_like": 0.8888888888888888,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.494638055562973,
+          "chroma_percentiles": [
+            0.014194362798030095,
+            0.08210547343509399,
+            0.25885039622641365,
+            0.39935643217289646
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.58,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 30.6597,
+          "tip_store_in_footprint": 0.23203715282058865,
+          "exterior_store_in_footprint": 28.848999845870807,
+          "original_exterior_in_footprint": 28.85025375742813,
+          "original_exterior_deposited": 29.082144746872316,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.00997281542793701,
+              "exterior_store": 4.1633951947451955,
+              "from_initial_exterior": 4.163505028380236,
+              "directly_printed": 2482
+            }
+          },
+          "displaced": 25.51527293545124,
+          "remaining": 509.7489,
+          "balance": 4e-06,
+          "visible_corr_1mm": 0.5477327356355223,
+          "p95_um": 2.686856269836426,
+          "ground_like": 0.6897546897546898,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 1.0005781650543213,
+          "chroma_percentiles": [
+            0.05265830277229988,
+            0.17901018784010347,
+            0.39935643217289646,
+            0.5628499972003236
+          ]
+        },
+        {
+          "deposit": 13.43041,
+          "tip_store_in_footprint": 0.07064409326067744,
+          "exterior_store_in_footprint": 11.964546341362299,
+          "original_exterior_in_footprint": 11.966308098292048,
+          "original_exterior_deposited": 12.101593376367417,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.001791714481750755,
+              "exterior_store": 2.379075842858203,
+              "from_initial_exterior": 2.379117651415175,
+              "directly_printed": 2466
+            }
+          },
+          "displaced": 13.935602557219772,
+          "remaining": 496.3185,
+          "balance": 1.4e-05,
+          "visible_corr_1mm": 0.5041823454590095,
+          "p95_um": 1.6533002853393555,
+          "ground_like": 0.8694083694083694,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.5644599199295044,
+          "chroma_percentiles": [
+            0.03331386512442152,
+            0.10246670961896663,
+            0.2807450437730885,
+            0.4636462725638035
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "smooth",
+      "case": "wiped",
+      "peak": 0.2,
+      "prefix": "3912dbbdb340fdf29fb47264ca0d7485123b20326df75692f7f489339edd375e",
+      "steps": [
+        {
+          "deposit": 8.26684,
+          "tip_store_in_footprint": 0.12278502040645237,
+          "exterior_store_in_footprint": 8.144056967578585,
+          "original_exterior_in_footprint": 8.1458357086493,
+          "original_exterior_deposited": 8.14583570864925,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.06225969657469965,
+              "exterior_store": 3.578585808415922,
+              "from_initial_exterior": 3.579466844891345,
+              "directly_printed": 2361
+            }
+          },
+          "displaced": 3.361340741341607,
+          "remaining": 532.14175,
+          "balance": 1e-05,
+          "visible_corr_1mm": 0.9257219905059275,
+          "p95_um": 2.0026841163635254,
+          "ground_like": 0.6984126984126984,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.8111096620559692,
+          "chroma_percentiles": [
+            0.02372624296658091,
+            0.15825942818539046,
+            0.34809715003571695,
+            0.48795272228654
+          ]
+        },
+        {
+          "deposit": 5.79296,
+          "tip_store_in_footprint": 0.14831496795199553,
+          "exterior_store_in_footprint": 5.644647626957254,
+          "original_exterior_in_footprint": 5.650184825628093,
+          "original_exterior_deposited": 5.650184825628067,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 0.07497979253800474,
+              "exterior_store": 2.659749815693524,
+              "from_initial_exterior": 2.6624922891499962,
+              "directly_printed": 2376
+            }
+          },
+          "displaced": 2.7665036293264924,
+          "remaining": 526.34878,
+          "balance": 1.8e-05,
+          "visible_corr_1mm": 0.9304510382612527,
+          "p95_um": 1.6355054378509521,
+          "ground_like": 0.8326118326118326,
+          "blue_rich": 0.0,
+          "empty": 0.0,
+          "mean_um": 0.6037924885749817,
+          "chroma_percentiles": [
+            0.018953365560494338,
+            0.10746329778062419,
+            0.291794998706801,
+            0.41281969105010796
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.2,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 69.69561,
+          "tip_store_in_footprint": 10.646829589192283,
+          "exterior_store_in_footprint": 50.23808819514305,
+          "original_exterior_in_footprint": 50.37129439711675,
+          "original_exterior_deposited": 59.18198988132084,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 5.857939075096526,
+              "exterior_store": 18.9969238382643,
+              "from_initial_exterior": 19.0687996644967,
+              "directly_printed": 2325
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.6666388752463274,
+              "exterior_store": 3.254934835112204,
+              "from_initial_exterior": 3.2660698283417964,
+              "directly_printed": 427
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 2.514087383156582,
+              "exterior_store": 6.436435006703429,
+              "from_initial_exterior": 6.465125342074139,
+              "directly_printed": 691
+            }
+          },
+          "displaced": 4.836167051776587,
+          "remaining": 2254.06157,
+          "balance": 0.000138,
+          "visible_corr_1mm": 0.8852903218192985,
+          "p95_um": 14.723893165588379,
+          "ground_like": 0.2113997113997114,
+          "blue_rich": 0.18975468975468976,
+          "empty": 0.0,
+          "mean_um": 6.139288902282715,
+          "chroma_percentiles": [
+            0.04226380040777987,
+            0.631921693721211,
+            0.7826885255271648,
+            0.8319322781975658
+          ]
+        },
+        {
+          "deposit": 50.08183,
+          "tip_store_in_footprint": 12.767105508544471,
+          "exterior_store_in_footprint": 37.019388187498336,
+          "original_exterior_in_footprint": 37.35233301790846,
+          "original_exterior_deposited": 37.64766560321211,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.268109855642443,
+              "exterior_store": 15.091175730236685,
+              "from_initial_exterior": 15.254082249052228,
+              "directly_printed": 2342
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 0.7247729442898202,
+              "exterior_store": 2.6293930565120225,
+              "from_initial_exterior": 2.6537356265941563,
+              "directly_printed": 443
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 2.7538757259708033,
+              "exterior_store": 5.137601743596818,
+              "from_initial_exterior": 5.202376477459849,
+              "directly_printed": 691
+            }
+          },
+          "displaced": 3.952647699923253,
+          "remaining": 2203.97975,
+          "balance": 0.000145,
+          "visible_corr_1mm": 0.8822507029993545,
+          "p95_um": 10.81891918182373,
+          "ground_like": 0.215007215007215,
+          "blue_rich": 0.06240981240981241,
+          "empty": 0.0,
+          "mean_um": 4.930915832519531,
+          "chroma_percentiles": [
+            0.038128732474552285,
+            0.5953922532079362,
+            0.7369801323357005,
+            0.7895093516429453
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "prepared",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 364.76026,
+          "tip_store_in_footprint": 139.22421939946054,
+          "exterior_store_in_footprint": 185.0532082314583,
+          "original_exterior_in_footprint": 185.88050418356048,
+          "original_exterior_deposited": 225.2762983619808,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.042184473699436,
+              "exterior_store": 32.69726913519586,
+              "from_initial_exterior": 32.92988233741709,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.712438542561838,
+              "exterior_store": 9.370888283105474,
+              "from_initial_exterior": 9.437823214292541,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.171351373037503,
+              "exterior_store": 6.251917830989602,
+              "from_initial_exterior": 6.304092644039109,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 58.136500137272286,
+          "remaining": 1958.99689,
+          "balance": 0.000112,
+          "visible_corr_1mm": 0.8886213547096863,
+          "p95_um": 27.2626953125,
+          "ground_like": 0.0,
+          "blue_rich": 0.773088023088023,
+          "empty": 0.0,
+          "mean_um": 16.335329055786133,
+          "chroma_percentiles": [
+            0.6735776905322578,
+            0.8170246569943592,
+            0.884166830028546,
+            0.911901552742405
+          ]
+        },
+        {
+          "deposit": 229.26324,
+          "tip_store_in_footprint": 152.49685452134057,
+          "exterior_store_in_footprint": 75.36904146866122,
+          "original_exterior_in_footprint": 76.52558445568226,
+          "original_exterior_deposited": 76.61322929819383,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.42454848207623,
+              "exterior_store": 14.796866316372324,
+              "from_initial_exterior": 15.090090244120535,
+              "directly_printed": 2772
+            },
+            "valleys": {
+              "cells": 693,
+              "tip_store": 9.625220306404358,
+              "exterior_store": 4.031238408538722,
+              "from_initial_exterior": 4.110981506636089,
+              "directly_printed": 693
+            },
+            "crowns": {
+              "cells": 693,
+              "tip_store": 7.256536300229002,
+              "exterior_store": 2.994805812914209,
+              "from_initial_exterior": 3.0614872766579353,
+              "directly_printed": 693
+            }
+          },
+          "displaced": 50.724312183793124,
+          "remaining": 1729.73366,
+          "balance": 0.000122,
+          "visible_corr_1mm": 0.9153907263796057,
+          "p95_um": 19.83391761779785,
+          "ground_like": 0.0,
+          "blue_rich": 0.5562770562770563,
+          "empty": 0.0,
+          "mean_um": 11.459017753601074,
+          "chroma_percentiles": [
+            0.5864957578261312,
+            0.7573140236804404,
+            0.8388014762029649,
+            0.8667754734557681
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.2,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 72.3382,
+          "tip_store_in_footprint": 10.535266205778518,
+          "exterior_store_in_footprint": 54.3502654395986,
+          "original_exterior_in_footprint": 54.497901447985,
+          "original_exterior_deposited": 61.9505705875991,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.058201815814487,
+              "exterior_store": 22.36617915625746,
+              "from_initial_exterior": 22.44985255747376,
+              "directly_printed": 2506
+            }
+          },
+          "displaced": 3.982919679216331,
+          "remaining": 2251.41894,
+          "balance": 0.000101,
+          "visible_corr_1mm": 0.9952537559585249,
+          "p95_um": 15.093218803405762,
+          "ground_like": 0.14285714285714285,
+          "blue_rich": 0.21608946608946608,
+          "empty": 0.0,
+          "mean_um": 6.998081207275391,
+          "chroma_percentiles": [
+            0.06731664326470994,
+            0.6580100308268224,
+            0.7933414495722055,
+            0.8213800208360803
+          ]
+        },
+        {
+          "deposit": 52.07957,
+          "tip_store_in_footprint": 12.527861494813584,
+          "exterior_store_in_footprint": 39.5517057074729,
+          "original_exterior_in_footprint": 39.93853849048623,
+          "original_exterior_deposited": 39.93853849048594,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 6.548130697607547,
+              "exterior_store": 17.322188964608227,
+              "from_initial_exterior": 17.520847587151078,
+              "directly_printed": 2507
+            }
+          },
+          "displaced": 3.150838371909573,
+          "remaining": 2199.33923,
+          "balance": 3.9e-05,
+          "visible_corr_1mm": 0.994708976012715,
+          "p95_um": 12.046944618225098,
+          "ground_like": 0.14285714285714285,
+          "blue_rich": 0.10786435786435787,
+          "empty": 0.0,
+          "mean_um": 5.48905611038208,
+          "chroma_percentiles": [
+            0.062416116453088095,
+            0.6102541227695046,
+            0.7544898721047821,
+            0.7826885255271648
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "support": "smooth",
+      "case": "loaded",
+      "peak": 0.58,
+      "prefix": "112deb446c7ac489e5668c1b731033301ae393dea92e743c646e032fff54cde3",
+      "steps": [
+        {
+          "deposit": 367.74394,
+          "tip_store_in_footprint": 141.6709872066175,
+          "exterior_store_in_footprint": 187.55883325911103,
+          "original_exterior_in_footprint": 188.39464830511864,
+          "original_exterior_deposited": 225.90088373566616,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 35.635148796089695,
+              "exterior_store": 33.01710043013423,
+              "from_initial_exterior": 33.25234247738765,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 57.267382503138734,
+          "remaining": 1956.01318,
+          "balance": 7.7e-05,
+          "visible_corr_1mm": 0.9290106287972778,
+          "p95_um": 27.16765594482422,
+          "ground_like": 0.0,
+          "blue_rich": 0.7893217893217893,
+          "empty": 0.0,
+          "mean_um": 16.480493545532227,
+          "chroma_percentiles": [
+            0.6778072512273707,
+            0.8170246569943592,
+            0.884166830028546,
+            0.9083421188757789
+          ]
+        },
+        {
+          "deposit": 231.80468,
+          "tip_store_in_footprint": 154.89456168968522,
+          "exterior_store_in_footprint": 75.57906589810543,
+          "original_exterior_in_footprint": 76.73985835068304,
+          "original_exterior_deposited": 76.82813356886018,
+          "regions": {
+            "whole": {
+              "cells": 2772,
+              "tip_store": 34.9647531590469,
+              "exterior_store": 14.807695557457551,
+              "from_initial_exterior": 15.10228200392444,
+              "directly_printed": 2772
+            }
+          },
+          "displaced": 50.157918574662965,
+          "remaining": 1724.20851,
+          "balance": 8.2e-05,
+          "visible_corr_1mm": 0.927472243824872,
+          "p95_um": 19.8418025970459,
+          "ground_like": 0.0,
+          "blue_rich": 0.5627705627705628,
+          "empty": 0.0,
+          "mean_um": 11.566576957702637,
+          "chroma_percentiles": [
+            0.5953922532079362,
+            0.7584398807395581,
+            0.8388014762029649,
+            0.8669192993408651
+          ]
+        }
+      ]
+    }
+  ],
+  "wet": [
+    {
+      "arm": "Recommended",
+      "prefix": "cde04e6581e191e88ac6f5ea93b3727be864d3379b3d5ed5b80d3c795dac2a78",
+      "steps": [
+        {
+          "deposit": 399.00145,
+          "blue_picked": 73.54900489366585,
+          "blue_deposited": 39.870099510531304,
+          "blue_left": 33.67890878090414,
+          "balance": 3.7657998049667185e-05,
+          "displaced": 97.07428111218572
+        },
+        {
+          "deposit": 128.08176,
+          "blue_picked": 0.0,
+          "blue_deposited": 20.69524594459229,
+          "blue_left": 12.983666682899454,
+          "balance": 6.6e-05,
+          "displaced": 25.296793823605775
+        },
+        {
+          "deposit": 113.56891,
+          "blue_picked": 0.0,
+          "blue_deposited": 7.433001213716181,
+          "blue_left": 5.550664875763967,
+          "balance": 0.000106,
+          "displaced": 24.89070278442984
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer paint",
+      "prefix": "cde04e6581e191e88ac6f5ea93b3727be864d3379b3d5ed5b80d3c795dac2a78",
+      "steps": [
+        {
+          "deposit": 309.77127,
+          "blue_picked": 67.65580812798348,
+          "blue_deposited": 25.88663058316959,
+          "blue_left": 41.76919120774899,
+          "balance": 5e-05,
+          "displaced": 92.0203892113678
+        },
+        {
+          "deposit": 63.85414,
+          "blue_picked": 0.0,
+          "blue_deposited": 4.276544666504995,
+          "blue_left": 37.49264711766461,
+          "balance": 7.4e-05,
+          "displaced": 18.81012622751418
+        },
+        {
+          "deposit": 59.50255,
+          "blue_picked": 0.0,
+          "blue_deposited": 2.7260553504166793,
+          "blue_left": 34.76659264288374,
+          "balance": 2.6275736772163327e-05,
+          "displaced": 18.272937894930216
+        }
+      ]
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "prefix": "cde04e6581e191e88ac6f5ea93b3727be864d3379b3d5ed5b80d3c795dac2a78",
+      "steps": [
+        {
+          "deposit": 398.93287,
+          "blue_picked": 73.54900489366585,
+          "blue_deposited": 39.8420006356634,
+          "blue_left": 33.70701088055542,
+          "balance": 3.4387326969920196e-05,
+          "displaced": 97.07397546359685
+        },
+        {
+          "deposit": 128.04517,
+          "blue_picked": 0.0,
+          "blue_deposited": 20.70451276329779,
+          "blue_left": 13.002499432717041,
+          "balance": 0.0001,
+          "displaced": 25.29510857035491
+        },
+        {
+          "deposit": 113.51566,
+          "blue_picked": 0.0,
+          "blue_deposited": 7.440385670845952,
+          "blue_left": 5.562114305243607,
+          "balance": 0.00015,
+          "displaced": 24.88384749905384
+        }
+      ]
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "prefix": "cde04e6581e191e88ac6f5ea93b3727be864d3379b3d5ed5b80d3c795dac2a78",
+      "steps": [
+        {
+          "deposit": 309.76935,
+          "blue_picked": 67.65580812798348,
+          "blue_deposited": 25.886621858855467,
+          "blue_left": 41.76920307836061,
+          "balance": 2.4554563516687722e-05,
+          "displaced": 92.02037642554126
+        },
+        {
+          "deposit": 63.85068,
+          "blue_picked": 0.0,
+          "blue_deposited": 4.276532346193703,
+          "blue_left": 37.49267268448628,
+          "balance": 5.5e-05,
+          "displaced": 18.809197601064128
+        },
+        {
+          "deposit": 59.49552,
+          "blue_picked": 0.0,
+          "blue_deposited": 2.726026748410586,
+          "blue_left": 34.766644458671685,
+          "balance": 2.408945625376191e-05,
+          "displaced": 18.27021209079787
+        }
+      ]
+    },
+    {
+      "arm": "Geometric contact",
+      "prefix": "cde04e6581e191e88ac6f5ea93b3727be864d3379b3d5ed5b80d3c795dac2a78",
+      "steps": [
+        {
+          "deposit": 399.05293,
+          "blue_picked": 73.54900489366585,
+          "blue_deposited": 39.89056019683022,
+          "blue_left": 33.65845003346435,
+          "balance": 3.5702839582540946e-05,
+          "displaced": 97.07462762617789
+        },
+        {
+          "deposit": 128.12251,
+          "blue_picked": 0.0,
+          "blue_deposited": 20.68991934108738,
+          "blue_left": 12.968531050259001,
+          "balance": 3.5524342992587776e-05,
+          "displaced": 25.297927731433532
+        },
+        {
+          "deposit": 113.67316,
+          "blue_picked": 0.0,
+          "blue_deposited": 7.430937684989783,
+          "blue_left": 5.537594532830624,
+          "balance": 3.414024597248044e-05,
+          "displaced": 24.896954580612505
+        }
+      ]
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "prefix": "cde04e6581e191e88ac6f5ea93b3727be864d3379b3d5ed5b80d3c795dac2a78",
+      "steps": [
+        {
+          "deposit": 398.99184,
+          "blue_picked": 73.54900489366585,
+          "blue_deposited": 39.87004777954683,
+          "blue_left": 33.67896080525675,
+          "balance": 3.733789706927837e-05,
+          "displaced": 97.07422603082038
+        },
+        {
+          "deposit": 128.07005,
+          "blue_picked": 0.0,
+          "blue_deposited": 20.69526502660718,
+          "blue_left": 12.983698528094031,
+          "balance": 8.4e-05,
+          "displaced": 25.296166173023305
+        },
+        {
+          "deposit": 113.54185,
+          "blue_picked": 0.0,
+          "blue_deposited": 7.43296071821825,
+          "blue_left": 5.55073834138463,
+          "balance": 0.000177,
+          "displaced": 24.888317843000916
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.5311898173179017,
+      "blue_printed_downstream": 0.40354102143145887,
+      "blue_remaining": 0.023551526479423046,
+      "tag_error": 4.524442509534765e-08,
+      "volume_error": -1.2923503032169492e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.5311896750514862,
+      "blue_printed_downstream": 0.4035408616049754,
+      "blue_remaining": 0.02355151902884245,
+      "tag_error": -8.264759543408218e-09,
+      "volume_error": -2.9107160859354053e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.5318308283614592,
+      "blue_printed_downstream": 0.39784007032178864,
+      "blue_remaining": 0.023529153782874346,
+      "tag_error": -7.436198323773624e-09,
+      "volume_error": -2.8676000880523134e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.5318307465833296,
+      "blue_printed_downstream": 0.39784004766575354,
+      "blue_remaining": 0.023529151920229197,
+      "tag_error": -2.4684778221484294e-08,
+      "volume_error": -2.8351492922240595e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.5321171963145903,
+      "blue_printed_downstream": 0.3950331964771111,
+      "blue_remaining": 0.02352086966857314,
+      "tag_error": -5.494391563942713e-08,
+      "volume_error": -2.600713276734723e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.5321171183693729,
+      "blue_printed_downstream": 0.3950331435561708,
+      "blue_remaining": 0.023520865943282843,
+      "tag_error": -7.330388651638486e-08,
+      "volume_error": -2.581099465714942e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.532256358232858,
+      "blue_printed_downstream": 0.39363918290041017,
+      "blue_remaining": 0.023517570458352566,
+      "tag_error": -8.786939176275155e-08,
+      "volume_error": -3.936297119366827e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.5322562417677577,
+      "blue_printed_downstream": 0.39363912506679233,
+      "blue_remaining": 0.023517565801739693,
+      "tag_error": 2.2465803439786214e-08,
+      "volume_error": -3.8547707710279155e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.9169290091482694,
+      "blue_printed_downstream": 0.6808324504518539,
+      "blue_remaining": 0.03565846697892994,
+      "tag_error": 6.16857178670216e-08,
+      "volume_error": 1.7032606116629267e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.9169288601381993,
+      "blue_printed_downstream": 0.6808323264662359,
+      "blue_remaining": 0.03565845754928887,
+      "tag_error": -2.3757658063061626e-08,
+      "volume_error": 1.704974231131473e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.9157682109431275,
+      "blue_printed_downstream": 0.6668362327189687,
+      "blue_remaining": 0.03505549905821681,
+      "tag_error": 4.132363873310396e-08,
+      "volume_error": 9.088258515532743e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.9157680594415523,
+      "blue_printed_downstream": 0.6668361395544873,
+      "blue_remaining": 0.035055487183853984,
+      "tag_error": 4.514103046915352e-08,
+      "volume_error": 9.210870349107836e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.9150831282183252,
+      "blue_printed_downstream": 0.6599925732539935,
+      "blue_remaining": 0.03476501535624266,
+      "tag_error": -2.815463684413544e-08,
+      "volume_error": 2.0346981344232518e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.9150829882463976,
+      "blue_printed_downstream": 0.6599923948181439,
+      "blue_remaining": 0.03476500208489597,
+      "tag_error": -8.773492155000895e-08,
+      "volume_error": 1.181693122020988e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.9147145646023113,
+      "blue_printed_downstream": 0.6566046443324001,
+      "blue_remaining": 0.03462279471568763,
+      "tag_error": -6.888728121268173e-08,
+      "volume_error": -4.493819531603549e-06
+    },
+    {
+      "arm": "Recommended",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.9147143779885846,
+      "blue_printed_downstream": 0.6566043957058578,
+      "blue_remaining": 0.03462277469225228,
+      "tag_error": -1.7382981543079268e-07,
+      "volume_error": -4.38204915553797e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.6181054536409079,
+      "blue_printed_downstream": 0.34816422007624065,
+      "blue_remaining": 0.2546342983841896,
+      "tag_error": -4.9613471109211105e-08,
+      "volume_error": -4.300875421137107e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.6181053384097481,
+      "blue_printed_downstream": 0.34816416247782644,
+      "blue_remaining": 0.2546342685818672,
+      "tag_error": -2.6857713386618798e-08,
+      "volume_error": -4.172287454196066e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.6181083886588965,
+      "blue_printed_downstream": 0.3439112974525857,
+      "blue_remaining": 0.25681544095277786,
+      "tag_error": -1.8652234823335334e-07,
+      "volume_error": -6.000736973987841e-07
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.618108297726863,
+      "blue_printed_downstream": 0.34391130484064175,
+      "blue_remaining": 0.25681544095277786,
+      "tag_error": -6.860905354955094e-08,
+      "volume_error": -4.689180066463905e-07
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.618108434346162,
+      "blue_printed_downstream": 0.3417979335757199,
+      "blue_remaining": 0.25786175578832626,
+      "tag_error": -1.2664033066656089e-07,
+      "volume_error": -4.523682843426968e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.6181083215288226,
+      "blue_printed_downstream": 0.3417978812876414,
+      "blue_remaining": 0.2578616961836815,
+      "tag_error": -1.9456553346230976e-07,
+      "volume_error": -5.189818566009308e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.6181084336606659,
+      "blue_printed_downstream": 0.3407455377806339,
+      "blue_remaining": 0.25837378203868866,
+      "tag_error": -1.1537251198845411e-07,
+      "volume_error": 6.0125550618295165e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.61810837854879,
+      "blue_printed_downstream": 0.3407454690298026,
+      "blue_remaining": 0.2583737447857857,
+      "tag_error": -1.193871339566499e-07,
+      "volume_error": 5.925246739479917e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 1.0421024611526661,
+      "blue_printed_downstream": 0.5514364696025342,
+      "blue_remaining": 0.4618452861905098,
+      "tag_error": 1.4761042255173606e-07,
+      "volume_error": -3.0297497630726866e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 1.042102285223507,
+      "blue_printed_downstream": 0.5514363539326564,
+      "blue_remaining": 0.4618452191352844,
+      "tag_error": 1.5389364893536595e-07,
+      "volume_error": -1.82100410484054e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 1.042110787585429,
+      "blue_printed_downstream": 0.5444599495187479,
+      "blue_remaining": 0.4652448073029518,
+      "tag_error": -6.81338252483954e-08,
+      "volume_error": 2.994216352192325e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 1.042110643395418,
+      "blue_printed_downstream": 0.5444598211527218,
+      "blue_remaining": 0.46524470299482346,
+      "tag_error": -1.914569534022803e-07,
+      "volume_error": 4.0702007844117816e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 1.0421109197726395,
+      "blue_printed_downstream": 0.5411106207813609,
+      "blue_remaining": 0.46678896248340607,
+      "tag_error": -1.1303012126262502e-07,
+      "volume_error": -9.307048888018699e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 1.042110795956951,
+      "blue_printed_downstream": 0.5411105622242846,
+      "blue_remaining": 0.4667889177799225,
+      "tag_error": -6.094505522469262e-08,
+      "volume_error": -1.081447355844034e-05
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 1.042110854945534,
+      "blue_printed_downstream": 0.5394695579809841,
+      "blue_remaining": 0.46752429753541946,
+      "tag_error": -2.736182138640686e-07,
+      "volume_error": -7.317886709046206e-06
+    },
+    {
+      "arm": "Hold outer paint",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 1.042110741672289,
+      "blue_printed_downstream": 0.5394695338649885,
+      "blue_remaining": 0.4675242379307747,
+      "tag_error": -1.1952531986381132e-07,
+      "volume_error": -7.039844952316798e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.5311898173179017,
+      "blue_printed_downstream": 0.40352386632782417,
+      "blue_remaining": 0.0235686837695539,
+      "tag_error": 4.7430923189040186e-08,
+      "volume_error": -1.2214905531493514e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.5311896750514862,
+      "blue_printed_downstream": 0.4035237046908836,
+      "blue_remaining": 0.023568674456328154,
+      "tag_error": -9.751365936949696e-09,
+      "volume_error": -2.9814897484214953e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.5318308283614592,
+      "blue_printed_downstream": 0.39782083147882713,
+      "blue_remaining": 0.023548374883830547,
+      "tag_error": -2.517820441028107e-08,
+      "volume_error": -3.3628700961685354e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.5318307465833296,
+      "blue_printed_downstream": 0.3978208113110328,
+      "blue_remaining": 0.023548373021185398,
+      "tag_error": -3.993854269523922e-08,
+      "volume_error": -3.3308808689014313e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.5321171963145903,
+      "blue_printed_downstream": 0.39501289651245486,
+      "blue_remaining": 0.023541160859167576,
+      "tag_error": -6.371797622861664e-08,
+      "volume_error": -4.373176011540636e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.5321171183693729,
+      "blue_printed_downstream": 0.3950128345925632,
+      "blue_remaining": 0.02354115480557084,
+      "tag_error": -9.340520623624116e-08,
+      "volume_error": -4.3816094326132315e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.532256358232858,
+      "blue_printed_downstream": 0.3936183434202585,
+      "blue_remaining": 0.023538414388895035,
+      "tag_error": -8.341900148423065e-08,
+      "volume_error": -1.931668336396797e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.5322562417677577,
+      "blue_printed_downstream": 0.39361829342318666,
+      "blue_remaining": 0.02353841159492731,
+      "tag_error": 3.6615384502169945e-08,
+      "volume_error": -1.8096343161744244e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.9169290091482694,
+      "blue_printed_downstream": 0.6808166131887969,
+      "blue_remaining": 0.0356743085430935,
+      "tag_error": 6.59868231167593e-08,
+      "volume_error": 3.3173444968781496e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.9169288601381993,
+      "blue_printed_downstream": 0.680816498698448,
+      "blue_remaining": 0.03567429701797664,
+      "tag_error": -1.2056759146616969e-08,
+      "volume_error": 3.368178106200048e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.9157682109431275,
+      "blue_printed_downstream": 0.6668189256697714,
+      "blue_remaining": 0.0350727834738791,
+      "tag_error": 1.869010191057896e-08,
+      "volume_error": 6.221276557027977e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.9157680594415523,
+      "blue_printed_downstream": 0.6668188292102376,
+      "blue_remaining": 0.03507277206517756,
+      "tag_error": 1.9678104479226022e-08,
+      "volume_error": 6.325494769754414e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.9150831282183252,
+      "blue_printed_downstream": 0.659974558307559,
+      "blue_remaining": 0.034783031325787306,
+      "tag_error": -2.713152635891447e-08,
+      "volume_error": 1.3593110068654823e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.9150829882463976,
+      "blue_printed_downstream": 0.6599743666745164,
+      "blue_remaining": 0.03478301386348903,
+      "tag_error": -1.0409995532256744e-07,
+      "volume_error": 4.693186639315172e-07
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.9147145646023113,
+      "blue_printed_downstream": 0.6565862562022978,
+      "blue_remaining": 0.034641163190826774,
+      "tag_error": -8.854224375909325e-08,
+      "volume_error": -6.640139716296289e-06
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.9147143779885846,
+      "blue_printed_downstream": 0.6565860103099531,
+      "blue_remaining": 0.03464114642702043,
+      "tag_error": -1.8749095165304652e-07,
+      "volume_error": -6.633783414145e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.6181054536409079,
+      "blue_printed_downstream": 0.34816422007624065,
+      "blue_remaining": 0.2546342983841896,
+      "tag_error": -4.9613471109211105e-08,
+      "volume_error": -4.300875421137107e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.6181053384097481,
+      "blue_printed_downstream": 0.34816416247782644,
+      "blue_remaining": 0.2546342685818672,
+      "tag_error": -2.6857713386618798e-08,
+      "volume_error": -4.172287454196066e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.6181083886588965,
+      "blue_printed_downstream": 0.3439112974525857,
+      "blue_remaining": 0.25681544095277786,
+      "tag_error": -1.8652234823335334e-07,
+      "volume_error": -6.000736973987841e-07
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.618108297726863,
+      "blue_printed_downstream": 0.34391130484064175,
+      "blue_remaining": 0.25681544095277786,
+      "tag_error": -6.860905354955094e-08,
+      "volume_error": -4.689180066463905e-07
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.618108434346162,
+      "blue_printed_downstream": 0.3417979335757199,
+      "blue_remaining": 0.25786175578832626,
+      "tag_error": -1.2664033066656089e-07,
+      "volume_error": -4.523682843426968e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.6181083215288226,
+      "blue_printed_downstream": 0.3417978812876414,
+      "blue_remaining": 0.2578616961836815,
+      "tag_error": -1.9456553346230976e-07,
+      "volume_error": -5.189818566009308e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.6181084336606659,
+      "blue_printed_downstream": 0.3407455377806339,
+      "blue_remaining": 0.25837378203868866,
+      "tag_error": -1.1537251198845411e-07,
+      "volume_error": 6.0125550618295165e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.61810837854879,
+      "blue_printed_downstream": 0.3407454690298026,
+      "blue_remaining": 0.2583737447857857,
+      "tag_error": -1.193871339566499e-07,
+      "volume_error": 5.925246739479917e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 1.0421024611526661,
+      "blue_printed_downstream": 0.5514364696025342,
+      "blue_remaining": 0.4618452861905098,
+      "tag_error": 1.4761042255173606e-07,
+      "volume_error": -3.0297497630726866e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 1.042102285223507,
+      "blue_printed_downstream": 0.5514363539326564,
+      "blue_remaining": 0.4618452191352844,
+      "tag_error": 1.5389364893536595e-07,
+      "volume_error": -1.82100410484054e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 1.042110787585429,
+      "blue_printed_downstream": 0.5444599495187479,
+      "blue_remaining": 0.4652448073029518,
+      "tag_error": -6.81338252483954e-08,
+      "volume_error": 2.994216352192325e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 1.042110643395418,
+      "blue_printed_downstream": 0.5444598211527218,
+      "blue_remaining": 0.46524470299482346,
+      "tag_error": -1.914569534022803e-07,
+      "volume_error": 4.0702007844117816e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 1.0421109197726395,
+      "blue_printed_downstream": 0.5411106207813609,
+      "blue_remaining": 0.46678896248340607,
+      "tag_error": -1.1303012126262502e-07,
+      "volume_error": -9.307048888018699e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 1.042110795956951,
+      "blue_printed_downstream": 0.5411105622242846,
+      "blue_remaining": 0.4667889177799225,
+      "tag_error": -6.094505522469262e-08,
+      "volume_error": -1.081447355844034e-05
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 1.042110854945534,
+      "blue_printed_downstream": 0.5394695579809841,
+      "blue_remaining": 0.46752429753541946,
+      "tag_error": -2.736182138640686e-07,
+      "volume_error": -7.317886709046206e-06
+    },
+    {
+      "arm": "Hold outer + omit boost",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 1.042110741672289,
+      "blue_printed_downstream": 0.5394695338649885,
+      "blue_remaining": 0.4675242379307747,
+      "tag_error": -1.1952531986381132e-07,
+      "volume_error": -7.039844952316798e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.5311898173179017,
+      "blue_printed_downstream": 0.4055065946972689,
+      "blue_remaining": 0.021585957380011678,
+      "tag_error": 4.941082742959679e-08,
+      "volume_error": -6.627639876910507e-07
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.5311896750514862,
+      "blue_printed_downstream": 0.40550644015938464,
+      "blue_remaining": 0.0215859510935843,
+      "tag_error": 2.354392236725289e-09,
+      "volume_error": -1.4707992974649642e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.5318308283614592,
+      "blue_printed_downstream": 0.3998711122038897,
+      "blue_remaining": 0.021498139249160886,
+      "tag_error": 1.9912189230808508e-08,
+      "volume_error": -1.814441983327697e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.5318307465833296,
+      "blue_printed_downstream": 0.39987108869835203,
+      "blue_remaining": 0.021498137153685093,
+      "tag_error": 1.581277331297315e-09,
+      "volume_error": -1.7801139922113407e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.5321171963145903,
+      "blue_printed_downstream": 0.39709645328135845,
+      "blue_remaining": 0.02145762648433447,
+      "tag_error": -4.132390740707592e-08,
+      "volume_error": 2.3631312373595392e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.5321171183693729,
+      "blue_printed_downstream": 0.3970963865252504,
+      "blue_remaining": 0.021457621129229665,
+      "tag_error": -7.514886002368826e-08,
+      "volume_error": 2.365159165407249e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.532256358232858,
+      "blue_printed_downstream": 0.39571844743287254,
+      "blue_remaining": 0.02143830992281437,
+      "tag_error": -8.387246630547907e-08,
+      "volume_error": -4.235612479419615e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.5322562417677577,
+      "blue_printed_downstream": 0.3957183884791772,
+      "blue_remaining": 0.021438305731862783,
+      "tag_error": 2.5808310155639447e-08,
+      "volume_error": -3.5807566280965375e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.9169290091482694,
+      "blue_printed_downstream": 0.6826473343904806,
+      "blue_remaining": 0.03384357981849462,
+      "tag_error": 5.846390926933509e-08,
+      "volume_error": 9.4963874985865e-07
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.9169288601381993,
+      "blue_printed_downstream": 0.6826472155637519,
+      "blue_remaining": 0.03384357178583741,
+      "tag_error": -2.0423591706730804e-08,
+      "volume_error": 9.853383673430471e-07
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.9157682109431275,
+      "blue_printed_downstream": 0.668674679649433,
+      "blue_remaining": 0.03321704757399857,
+      "tag_error": 3.676988491463362e-08,
+      "volume_error": 5.1231926718742216e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.9157680594415523,
+      "blue_printed_downstream": 0.6686745848045419,
+      "blue_remaining": 0.0332170354668051,
+      "tag_error": 3.8674038194130844e-08,
+      "volume_error": 5.236956940990467e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.9150831282183252,
+      "blue_printed_downstream": 0.6618413775000604,
+      "blue_remaining": 0.032916208961978555,
+      "tag_error": -3.0302835352102875e-08,
+      "volume_error": -8.934527997439545e-07
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.9150829882463976,
+      "blue_printed_downstream": 0.661841189141547,
+      "blue_remaining": 0.032916196854785085,
+      "tag_error": -9.864163086348299e-08,
+      "volume_error": -1.0424907230799363e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.9147145646023113,
+      "blue_printed_downstream": 0.658458368641296,
+      "blue_remaining": 0.0327690897975117,
+      "tag_error": -4.949656062791519e-08,
+      "volume_error": -3.4228313126050125e-06
+    },
+    {
+      "arm": "Geometric contact",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.9147143779885846,
+      "blue_printed_downstream": 0.6584581136887396,
+      "blue_remaining": 0.032769073266536,
+      "tag_error": -1.5727265179066308e-07,
+      "volume_error": -3.4863587643485516e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.5311898173179017,
+      "blue_printed_downstream": 0.40353835958143824,
+      "blue_remaining": 0.02355419099330902,
+      "tag_error": 4.790829066791957e-08,
+      "volume_error": -1.1725874475843057e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.5311896750514862,
+      "blue_printed_downstream": 0.4035381970862958,
+      "blue_remaining": 0.023554183542728424,
+      "tag_error": -8.26955304233934e-09,
+      "volume_error": -2.322026841028446e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.5318308283614592,
+      "blue_printed_downstream": 0.39783748680597214,
+      "blue_remaining": 0.02353173913434148,
+      "tag_error": -5.600544916717354e-09,
+      "volume_error": -2.1484150813932956e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.5318307465833296,
+      "blue_printed_downstream": 0.3978374645868808,
+      "blue_remaining": 0.02353173866868019,
+      "tag_error": -2.101519624986281e-08,
+      "volume_error": -2.1159624665756382e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.5321171963145903,
+      "blue_printed_downstream": 0.3950306741924171,
+      "blue_remaining": 0.023523391224443913,
+      "tag_error": -5.567274063977834e-08,
+      "volume_error": -4.166198777966201e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.5321171183693729,
+      "blue_printed_downstream": 0.395030612578663,
+      "blue_remaining": 0.023523386102169752,
+      "tag_error": -8.412250762646067e-08,
+      "volume_error": -4.241711838659512e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.532256358232858,
+      "blue_printed_downstream": 0.3936366807987003,
+      "blue_remaining": 0.02352007245644927,
+      "tag_error": -8.797300532492613e-08,
+      "volume_error": -3.0043752872188634e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 1,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.5322562417677577,
+      "blue_printed_downstream": 0.3936366254775535,
+      "blue_remaining": 0.023520070128142834,
+      "tag_error": 2.720296876645989e-08,
+      "volume_error": -2.241980684658529e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": false,
+      "blue_picked": 0.9169290091482694,
+      "blue_printed_downstream": 0.6808299522187247,
+      "blue_remaining": 0.035660967347212136,
+      "tag_error": 6.382086858991443e-08,
+      "volume_error": 3.0228573884016896e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.4,
+      "reverse": true,
+      "blue_picked": 0.9169288601381993,
+      "blue_printed_downstream": 0.6808298311447055,
+      "blue_remaining": 0.03566095931455493,
+      "tag_error": -1.731392096360196e-08,
+      "volume_error": 3.034808280233392e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": false,
+      "blue_picked": 0.9157682109431275,
+      "blue_printed_downstream": 0.6668339061981823,
+      "blue_remaining": 0.03505783202126622,
+      "tag_error": 4.776590145638693e-08,
+      "volume_error": 9.702814999457132e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.2,
+      "reverse": true,
+      "blue_picked": 0.9157680594415523,
+      "blue_printed_downstream": 0.6668338119666014,
+      "blue_remaining": 0.03505781921558082,
+      "tag_error": 4.958487309636439e-08,
+      "volume_error": 9.799582631586645e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": false,
+      "blue_picked": 0.9150831282183252,
+      "blue_printed_downstream": 0.6599903404107526,
+      "blue_remaining": 0.03476724214851856,
+      "tag_error": -3.4205605459192157e-08,
+      "volume_error": 2.4673811438447046e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.1,
+      "reverse": true,
+      "blue_picked": 0.9150829882463976,
+      "blue_printed_downstream": 0.6599901617497831,
+      "blue_remaining": 0.034767227014526725,
+      "tag_error": -9.587365390473224e-08,
+      "volume_error": 2.3182850128478094e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": false,
+      "blue_picked": 0.9147145646023113,
+      "blue_printed_downstream": 0.6566024664805923,
+      "blue_remaining": 0.03462498006410897,
+      "tag_error": -6.139066810462168e-08,
+      "volume_error": -2.2778629755748625e-06
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "hairs": 2,
+      "step": 0.05,
+      "reverse": true,
+      "blue_picked": 0.9147143779885846,
+      "blue_printed_downstream": 0.6566022194103878,
+      "blue_remaining": 0.034624961437657475,
+      "tag_error": -1.6337988117953728e-07,
+      "volume_error": -2.2642889234703034e-06
+    }
+  ]
+}

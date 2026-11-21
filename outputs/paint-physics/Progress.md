@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The wiped flat deposited 9.17 units at light pressure, including 7.25 directly from the exterior at the tips. Restricting grain transfer weakened the light mark and left the loaded grooves equally parallel. A new replay query follows paint in one brush store into subsequent strokes. [Source isolation, four filmed lifts and the next supply test](Coat-access.md)
+
 An artist can wipe one edge of the flat and carry the other edge through subsequent pulls. The matched experiment isolated an exterior-paint dependency in a light contact and tracked recovered blue through both clean prints. [Edge wipe, store controls and journal replay](Selective-wipe.md)
 
 Pressure moved 17% of a very light wiped stroke’s central paint volume onto sites the bristles skipped. Finer movement steps raised that share while leaving nearly the same paint for the next two prints. A separate ochre opacity card exposed a 43-code red error on a dark backing. [Wiped stroke, two prints and measured optical controls](Scumble-reference.md)

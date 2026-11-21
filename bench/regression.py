@@ -1033,6 +1033,32 @@ def canvas_origin_control(folder):
     cli("fork", journal, 8, fork)
     again = cli("serve", fork, requests=[query, dict(op="quit")])[-2]
     assert all(again[k] == v for k, v in expected.items())
+    # Use a brush that already holds mixed paint, mark it one store at a time,
+    # then follow it through a second brush's pass, a fresh top-up and wipes.
+    with Engine(doc) as brush:
+        for event in actions[:after]:
+            brush.apply(event)
+        stocks=brush.brush_inventory("flat")["stores"]
+    for store, inventory in stocks.items():
+        series=follow(doc,after,brush_store=["flat",store],routes=True)["stages"]
+        initial=series[0]["marked"]
+        assert series[0]["on_canvas"]["native_volume"]==0
+        assert series[0]["on_brushes"]["other"]["native_volume"]==0
+        for key in ("native_volume","native_tagged_volume"):
+            field="native_volume" if key=="native_volume" else "native_donor_volume"
+            assert math.isclose(initial[key],inventory[field],rel_tol=1e-6,abs_tol=1e-7)
+            for stage in series:
+                assert abs(stage["balance_error"][key])<1e-6*max(1,initial[key])
+                if "routes" in stage:
+                    outgoing=sum(q[key] for k,q in stage["routes"].items() if k!="pickup")
+                    assert math.isclose(outgoing,stage["deposited"][key],rel_tol=3e-6,abs_tol=1e-7)
+    query=dict(op="carry",after=after,at=8,brush_store=["flat","tip"],routes=True)
+    response=cli("carry",source,"--after",after,"--at",8,"--brush-store","flat","tip","--routes")[0]
+    _,before,measured,later,_=cli("serve",fork,requests=[dict(op="observe"),query,dict(op="observe"),dict(op="quit")])
+    assert before==later and all(measured[k]==v for k,v in response.items())
+    assert response["source_xywh"] is None and response["brush_store"]==query["brush_store"]
+    assert response["stages"][0]["marked"]["native_tagged_volume"]>0
+    assert response["stages"][-1]["deposited"]["native_volume"]>0
     return dict(revision_id=expected["revision_id"], marked=outputs[0]["stages"][0]["marked"],
                 peak_native_balance_error=max(abs(s["balance_error"]["native_volume"]) for s in outputs[0]["stages"]))
 

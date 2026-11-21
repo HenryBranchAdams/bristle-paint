@@ -1,0 +1,861 @@
+{
+  "kernel": "86f5a963a8d22fc0",
+  "rows": [
+    {
+      "arm": "Recommended",
+      "mark": 1,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "2e93833792a993ca28f978890fe6d005a5482f3bf5311f73149b12a4d082766c",
+      "image_sha256": "f539f2a6bcdea02413b30534edd3cff9c381bef8cb97ac3eda6c0ed93d00076a",
+      "ledger_error": 7.4e-05,
+      "held": 1572.83832,
+      "tagged_held": 1572.8383182287216,
+      "prints": [
+        {
+          "net": 96.60333,
+          "tagged": 96.60332822413864
+        },
+        {
+          "net": 89.15166,
+          "tagged": 89.15166081914236
+        }
+      ],
+      "firm_pair_ms": 11473.488110977554,
+      "overlapping_firm_pair_ms": 9878.500994310894,
+      "pair_motion": null,
+      "whole_rms": 0.1939443532663684,
+      "tail_rows": 21
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "mark": 1,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "ae3b48224df1f5738f458ff9ccf863422504ba1b0fe3b939d02653cea0a80102",
+      "image_sha256": "a30c59fdde21661b16dbb23639681faa4feeb036fe4b536c88e6718a6fc62a5f",
+      "ledger_error": 7.4e-05,
+      "held": 1572.83834,
+      "tagged_held": 1572.838341474533,
+      "prints": [
+        {
+          "net": 96.59892,
+          "tagged": 96.59892100913312
+        },
+        {
+          "net": 89.14036,
+          "tagged": 89.14036285385765
+        }
+      ],
+      "firm_pair_ms": 11473.488110977554,
+      "overlapping_firm_pair_ms": 9878.500994310894,
+      "pair_motion": null,
+      "whole_rms": 0.19394422716439422,
+      "tail_rows": 21
+    },
+    {
+      "arm": "Geometric contact",
+      "mark": 1,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "9d072d4bc2fc39425ce1ed7c42d060f82c665a314d7c14cf28f91be7ffff155f",
+      "image_sha256": "f539f2a6bcdea02413b30534edd3cff9c381bef8cb97ac3eda6c0ed93d00076a",
+      "ledger_error": 7.3e-05,
+      "held": 1572.83831,
+      "tagged_held": 1572.838309288025,
+      "prints": [
+        {
+          "net": 96.60778,
+          "tagged": 96.60778257978374
+        },
+        {
+          "net": 89.16288,
+          "tagged": 89.16288347033024
+        }
+      ],
+      "firm_pair_ms": 11473.488110977554,
+      "overlapping_firm_pair_ms": 9878.500994310894,
+      "pair_motion": null,
+      "whole_rms": 0.1939443532663684,
+      "tail_rows": 21
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "mark": 1,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "e5430637abc48fcc79663471326e39fc6106cc9941175ec77fb336ac29f88843",
+      "image_sha256": "a30c59fdde21661b16dbb23639681faa4feeb036fe4b536c88e6718a6fc62a5f",
+      "ledger_error": 7.4e-05,
+      "held": 1572.83832,
+      "tagged_held": 1572.838319659233,
+      "prints": [
+        {
+          "net": 96.60242,
+          "tagged": 96.60242154081656
+        },
+        {
+          "net": 89.14866,
+          "tagged": 89.14866169970074
+        }
+      ],
+      "firm_pair_ms": 11473.488110977554,
+      "overlapping_firm_pair_ms": 9878.500994310894,
+      "pair_motion": null,
+      "whole_rms": 0.19394422716439422,
+      "tail_rows": 21
+    },
+    {
+      "arm": "Recommended",
+      "mark": 2,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "b4a55147475165cdf87de86af84fa38191d59505a5d6c76553063e62109da219",
+      "image_sha256": "9411f3f3d39600e8d5b2481da0d875b48711520afab63c3d56277b9c968a3000",
+      "ledger_error": 0.00010717339205257304,
+      "held": 1587.66858,
+      "tagged_held": 1587.6685769557953,
+      "prints": [
+        {
+          "net": 99.19209,
+          "tagged": 99.1920917137559
+        },
+        {
+          "net": 89.97331,
+          "tagged": 89.97331462395755
+        }
+      ],
+      "firm_pair_ms": 5802.772958333331,
+      "overlapping_firm_pair_ms": 4959.181583333331,
+      "pair_motion": null,
+      "whole_rms": 0.21713588570891915,
+      "tail_rows": 35
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "mark": 2,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "b4a55147475165cdf87de86af84fa38191d59505a5d6c76553063e62109da219",
+      "image_sha256": "9411f3f3d39600e8d5b2481da0d875b48711520afab63c3d56277b9c968a3000",
+      "ledger_error": 0.00010717339205257304,
+      "held": 1587.66858,
+      "tagged_held": 1587.6685769557953,
+      "prints": [
+        {
+          "net": 99.18875,
+          "tagged": 99.18875331331981
+        },
+        {
+          "net": 89.96373,
+          "tagged": 89.96372775942886
+        }
+      ],
+      "firm_pair_ms": 5802.772958333331,
+      "overlapping_firm_pair_ms": 4959.181583333331,
+      "pair_motion": null,
+      "whole_rms": 0.21713588570891915,
+      "tail_rows": 35
+    },
+    {
+      "arm": "Geometric contact",
+      "mark": 2,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "b4a55147475165cdf87de86af84fa38191d59505a5d6c76553063e62109da219",
+      "image_sha256": "9411f3f3d39600e8d5b2481da0d875b48711520afab63c3d56277b9c968a3000",
+      "ledger_error": 0.00010717339205257304,
+      "held": 1587.66858,
+      "tagged_held": 1587.6685769557953,
+      "prints": [
+        {
+          "net": 99.19526,
+          "tagged": 99.19526605253202
+        },
+        {
+          "net": 89.98195,
+          "tagged": 89.98194644481158
+        }
+      ],
+      "firm_pair_ms": 5802.772958333331,
+      "overlapping_firm_pair_ms": 4959.181583333331,
+      "pair_motion": null,
+      "whole_rms": 0.21713588570891915,
+      "tail_rows": 35
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "mark": 2,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "b4a55147475165cdf87de86af84fa38191d59505a5d6c76553063e62109da219",
+      "image_sha256": "9411f3f3d39600e8d5b2481da0d875b48711520afab63c3d56277b9c968a3000",
+      "ledger_error": 0.00010717339205257304,
+      "held": 1587.66858,
+      "tagged_held": 1587.6685769557953,
+      "prints": [
+        {
+          "net": 99.19145,
+          "tagged": 99.19144680250335
+        },
+        {
+          "net": 89.97104,
+          "tagged": 89.97103984150849
+        }
+      ],
+      "firm_pair_ms": 5802.772958333331,
+      "overlapping_firm_pair_ms": 4959.181583333331,
+      "pair_motion": null,
+      "whole_rms": 0.21713588570891915,
+      "tail_rows": 35
+    },
+    {
+      "arm": "Recommended",
+      "mark": 3,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "8f5434876943e46d134c4b3bae94f63945b94ea65906936ed5c3c1daf7243b0c",
+      "image_sha256": "afaefe3dcf49e7aefb97e2f5259397ef25807bd976fffa5c5883920c453997de",
+      "ledger_error": 7.6e-05,
+      "held": 1569.0025,
+      "tagged_held": 1569.0025008916855,
+      "prints": [
+        {
+          "net": 97.39929,
+          "tagged": 97.39929566981813
+        },
+        {
+          "net": 88.99805,
+          "tagged": 88.99805323317881
+        }
+      ],
+      "firm_pair_ms": 5043.641678966344,
+      "overlapping_firm_pair_ms": 4171.81895448718,
+      "pair_motion": null,
+      "whole_rms": 0.21164786052473847,
+      "tail_rows": 64
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "mark": 3,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "8f5434876943e46d134c4b3bae94f63945b94ea65906936ed5c3c1daf7243b0c",
+      "image_sha256": "afaefe3dcf49e7aefb97e2f5259397ef25807bd976fffa5c5883920c453997de",
+      "ledger_error": 7.6e-05,
+      "held": 1569.0025,
+      "tagged_held": 1569.0025008916855,
+      "prints": [
+        {
+          "net": 97.39479,
+          "tagged": 97.39479556324152
+        },
+        {
+          "net": 88.98561,
+          "tagged": 88.98561498714889
+        }
+      ],
+      "firm_pair_ms": 5043.641678966344,
+      "overlapping_firm_pair_ms": 4171.81895448718,
+      "pair_motion": null,
+      "whole_rms": 0.21164786052473847,
+      "tail_rows": 64
+    },
+    {
+      "arm": "Geometric contact",
+      "mark": 3,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "8f5434876943e46d134c4b3bae94f63945b94ea65906936ed5c3c1daf7243b0c",
+      "image_sha256": "afaefe3dcf49e7aefb97e2f5259397ef25807bd976fffa5c5883920c453997de",
+      "ledger_error": 7.6e-05,
+      "held": 1569.0025,
+      "tagged_held": 1569.0025008916855,
+      "prints": [
+        {
+          "net": 97.40381,
+          "tagged": 97.40381148568873
+        },
+        {
+          "net": 89.00985,
+          "tagged": 89.00985002325183
+        }
+      ],
+      "firm_pair_ms": 5043.641678966344,
+      "overlapping_firm_pair_ms": 4171.81895448718,
+      "pair_motion": null,
+      "whole_rms": 0.21164786052473847,
+      "tail_rows": 64
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "mark": 3,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "8f5434876943e46d134c4b3bae94f63945b94ea65906936ed5c3c1daf7243b0c",
+      "image_sha256": "afaefe3dcf49e7aefb97e2f5259397ef25807bd976fffa5c5883920c453997de",
+      "ledger_error": 7.6e-05,
+      "held": 1569.0025,
+      "tagged_held": 1569.0025008916855,
+      "prints": [
+        {
+          "net": 97.39837,
+          "tagged": 97.39837527223825
+        },
+        {
+          "net": 88.99481,
+          "tagged": 88.99481040261591
+        }
+      ],
+      "firm_pair_ms": 5043.641678966344,
+      "overlapping_firm_pair_ms": 4171.81895448718,
+      "pair_motion": null,
+      "whole_rms": 0.21164786052473847,
+      "tail_rows": 64
+    },
+    {
+      "arm": "Recommended",
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "5c726729b0527e409a211e612e62afb567f2a07c43fde1f1a6ca5c8ee494570d",
+      "image_sha256": "3419cdaf5f9c4437f1cb4c346fc85744389a89f8a7db06d7790981799a52cbb2",
+      "ledger_error": 0.000101,
+      "held": 1512.93429,
+      "tagged_held": 1512.934291958809,
+      "prints": [
+        {
+          "net": 91.01714,
+          "tagged": 91.017142594857
+        },
+        {
+          "net": 84.98847,
+          "tagged": 84.98846941132773
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6355.2505847756465,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          0.9148712158203125,
+          -0.02054595947265625,
+          0.5806961059570312,
+          0.0011444091796875,
+          -0.377044677734375,
+          -0.0196380615234375,
+          0.2837066650390625,
+          0.298828125,
+          0.123016357421875,
+          -1.4879226684570312,
+          -1.6252670288085938,
+          1.9648361206054688,
+          -0.6934890747070312,
+          0.81207275390625,
+          -0.5945587158203125,
+          -0.5937652587890625,
+          0.16220855712890625,
+          -0.29894256591796875,
+          1.852325439453125,
+          -0.00481414794921875,
+          -0.51007080078125,
+          -1.3599014282226562
+        ],
+        "spacing_rms_px": 0.897492446362449,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.085332124129586,
+        "common_tip_supply": 0.9548130829376461
+      },
+      "whole_rms": 0.3307486625224772,
+      "tail_rows": 27,
+      "redistribution_rms_um": 2.485303270259842,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.878477224083646,
+          "off_axis_fraction": 0.005150555610300287,
+          "gradient_rms": 3.8355660372643605
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.865106858135306,
+          "off_axis_fraction": 0.006606889900224694,
+          "gradient_rms": 3.8970196515382507
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.727273401783734,
+          "off_axis_fraction": 0.015867944548585002,
+          "gradient_rms": 3.0276464228844633
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.163893989045874,
+          "off_axis_fraction": 0.019151481061531923,
+          "gradient_rms": 0.05029982330709248
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.14367736973039,
+          "off_axis_fraction": 0.020383348738009816,
+          "gradient_rms": 0.05064189067659318
+        }
+      }
+    },
+    {
+      "arm": "Omit wet grain boost",
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "6f54b32df20a4e250666b64639660bdd17124162595c07e72cce51c23bf33df4",
+      "image_sha256": "4b7b5530db5b471a0866e3fe1f9980864dbdb6a49b637a2b2d2d7afdaa2e8086",
+      "ledger_error": 7.3e-05,
+      "held": 1512.93496,
+      "tagged_held": 1512.9349646568298,
+      "prints": [
+        {
+          "net": 91.00583,
+          "tagged": 91.00582733573358
+        },
+        {
+          "net": 84.97012,
+          "tagged": 84.97011606502831
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6355.2505847756465,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          0.9148712158203125,
+          -0.02054595947265625,
+          0.5806961059570312,
+          0.0011444091796875,
+          -0.377044677734375,
+          -0.0196380615234375,
+          0.2837066650390625,
+          0.298828125,
+          0.123016357421875,
+          -1.4879226684570312,
+          -1.6252670288085938,
+          1.9648361206054688,
+          -0.6934890747070312,
+          0.81207275390625,
+          -0.5945587158203125,
+          -0.5937652587890625,
+          0.16220855712890625,
+          -0.29894256591796875,
+          1.852325439453125,
+          -0.00481414794921875,
+          -0.51007080078125,
+          -1.3599014282226562
+        ],
+        "spacing_rms_px": 0.897492446362449,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.085332124129586,
+        "common_tip_supply": 0.9548130829376461
+      },
+      "whole_rms": 0.33075048519606715,
+      "tail_rows": 27,
+      "redistribution_rms_um": 2.485303270259842,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.878477224083646,
+          "off_axis_fraction": 0.005150555610300287,
+          "gradient_rms": 3.8355660372643605
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.865106858135306,
+          "off_axis_fraction": 0.006606889900224694,
+          "gradient_rms": 3.8970196515382507
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.727273401783734,
+          "off_axis_fraction": 0.015867944548585002,
+          "gradient_rms": 3.0276464228844633
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.163893989045874,
+          "off_axis_fraction": 0.019151481061531923,
+          "gradient_rms": 0.05029982330709248
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.14367736973039,
+          "off_axis_fraction": 0.020383348738009816,
+          "gradient_rms": 0.05064189067659318
+        }
+      }
+    },
+    {
+      "arm": "Geometric contact",
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "0e1f6f74c5a22159d6d199fb6d099969b4f5e19103ab88b6c0fc6cc88b432e43",
+      "image_sha256": "397a193d1c3dd4b77617674711e248151cf7d4c1386239b3ee3938da58798629",
+      "ledger_error": 0.000122,
+      "held": 1512.93386,
+      "tagged_held": 1512.9338561296463,
+      "prints": [
+        {
+          "net": 91.02848,
+          "tagged": 91.02847984532038
+        },
+        {
+          "net": 85.01254,
+          "tagged": 85.01254381582707
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6355.2505847756465,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          0.9148712158203125,
+          -0.02054595947265625,
+          0.5806961059570312,
+          0.0011444091796875,
+          -0.377044677734375,
+          -0.0196380615234375,
+          0.2837066650390625,
+          0.298828125,
+          0.123016357421875,
+          -1.4879226684570312,
+          -1.6252670288085938,
+          1.9648361206054688,
+          -0.6934890747070312,
+          0.81207275390625,
+          -0.5945587158203125,
+          -0.5937652587890625,
+          0.16220855712890625,
+          -0.29894256591796875,
+          1.852325439453125,
+          -0.00481414794921875,
+          -0.51007080078125,
+          -1.3599014282226562
+        ],
+        "spacing_rms_px": 0.897492446362449,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.085332124129586,
+        "common_tip_supply": 0.9548130829376461
+      },
+      "whole_rms": 0.33074371963336757,
+      "tail_rows": 27,
+      "redistribution_rms_um": 2.485303270259842,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.878477224083646,
+          "off_axis_fraction": 0.005150555610300287,
+          "gradient_rms": 3.8355660372643605
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.865106858135306,
+          "off_axis_fraction": 0.006606889900224694,
+          "gradient_rms": 3.8970196515382507
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.727273401783734,
+          "off_axis_fraction": 0.015867944548585002,
+          "gradient_rms": 3.0276464228844633
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.163893989045874,
+          "off_axis_fraction": 0.019151481061531923,
+          "gradient_rms": 0.05029982330709248
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.14367736973039,
+          "off_axis_fraction": 0.020383348738009816,
+          "gradient_rms": 0.05064189067659318
+        }
+      }
+    },
+    {
+      "arm": "Exterior-only wet area",
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "b358bea046674d02937c1ddeb13fb117135e39d5965e944b60e537c3199cddef",
+      "image_sha256": "41982eff8ee4df8f602b15eeffa25eb713ca00d454e47bad07172e692598de35",
+      "ledger_error": 0.00012470958017729572,
+      "held": 1512.93439,
+      "tagged_held": 1512.9343934059143,
+      "prints": [
+        {
+          "net": 91.0145,
+          "tagged": 91.01450073151445
+        },
+        {
+          "net": 84.98191,
+          "tagged": 84.98190968155778
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6355.2505847756465,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          0.9148712158203125,
+          -0.02054595947265625,
+          0.5806961059570312,
+          0.0011444091796875,
+          -0.377044677734375,
+          -0.0196380615234375,
+          0.2837066650390625,
+          0.298828125,
+          0.123016357421875,
+          -1.4879226684570312,
+          -1.6252670288085938,
+          1.9648361206054688,
+          -0.6934890747070312,
+          0.81207275390625,
+          -0.5945587158203125,
+          -0.5937652587890625,
+          0.16220855712890625,
+          -0.29894256591796875,
+          1.852325439453125,
+          -0.00481414794921875,
+          -0.51007080078125,
+          -1.3599014282226562
+        ],
+        "spacing_rms_px": 0.897492446362449,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.085332124129586,
+        "common_tip_supply": 0.9548130829376461
+      },
+      "whole_rms": 0.33074951997294894,
+      "tail_rows": 27,
+      "redistribution_rms_um": 2.485303270259842,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.878477224083646,
+          "off_axis_fraction": 0.005150555610300287,
+          "gradient_rms": 3.8355660372643605
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.865106858135306,
+          "off_axis_fraction": 0.006606889900224694,
+          "gradient_rms": 3.8970196515382507
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.727273401783734,
+          "off_axis_fraction": 0.015867944548585002,
+          "gradient_rms": 3.0276464228844633
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.163893989045874,
+          "off_axis_fraction": 0.019151481061531923,
+          "gradient_rms": 0.05029982330709248
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.14367736973039,
+          "off_axis_fraction": 0.020383348738009816,
+          "gradient_rms": 0.05064189067659318
+        }
+      }
+    }
+  ]
+}

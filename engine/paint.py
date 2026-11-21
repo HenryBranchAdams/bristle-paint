@@ -24,6 +24,7 @@ from film_view import FilmView
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
+RANGE_WIPE_ENGINE = "26c9da4eeb3eef0eacfe4acc500aa06ddf8557027df26dcef1066bc7263cf4b0"
 PRE_RANGE_WIPE_ENGINE = "4f7fbfa07b3878cdf9b75fc39ea3f086ebe59e13ac472c37f71f33e22ff3581c"
 SWEPT_PRESSURE_ENGINE = "82235d80319d1cc2fb0195d1e92822943a7719b451bc0facc5431e944d2fad43"
 RESOLVED_CONTACT_ENGINE = "50f2b07a4390223e18b943ae2d218f85b60ddeba5a4bdb5c26c44265405ba8ba"
@@ -167,9 +168,9 @@ def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, t
         return dict(revision=stop,revision_id=chain,**reading)
 
 
-def carry_study(document, after, at=None, source=None, receiver=None, history_engine=ENGINE_ID, *, routes=False):
+def carry_study(document, after, at=None, source=None, receiver=None, history_engine=ENGINE_ID, *, routes=False, brush_store=None):
     from carry import follow
-    result = follow(document, after, at, source, receiver, routes=routes)
+    result = follow(document, after, at, source, receiver, routes=routes, brush_store=brush_store)
     chain = revision_id(history_engine,encode(config_of(document)))
     for action in document.get("actions",[])[:result["revision"]]:
         chain = revision_id(chain,encode(action))
@@ -228,7 +229,7 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
-    if row["engine"] not in (ENGINE_ID,PRE_RANGE_WIPE_ENGINE,SWEPT_PRESSURE_ENGINE,RESOLVED_CONTACT_ENGINE,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
+    if row["engine"] not in (ENGINE_ID,RANGE_WIPE_ENGINE,PRE_RANGE_WIPE_ENGINE,SWEPT_PRESSURE_ENGINE,RESOLVED_CONTACT_ENGINE,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
                              REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
                              MATERIAL_GRID_REFERENCE_ENGINE,TIP_PROFILE_REFERENCE_ENGINE,BEND_REFERENCE_ENGINE):
@@ -386,7 +387,7 @@ class Session:
             allowed = {
                 "trace": ("op", "at", "crop", "sample_ms"),
                 "backings": ("op", "at", "crop", "dark", "light", "film_palette"),
-                "carry": ("op", "at", "after", "source", "receiver", "routes"),
+                "carry": ("op", "at", "after", "source", "receiver", "routes", "brush_store"),
             }
             fields(message, allowed[op], op)
             self.db.execute("BEGIN")
@@ -399,7 +400,8 @@ class Session:
                 raise
             if op == "carry":
                 return carry_study(doc, message.get("after"), message.get("at"), message.get("source"),
-                                   message.get("receiver"), self.history_engine, routes=message.get("routes", False))
+                                   message.get("receiver"), self.history_engine, routes=message.get("routes", False),
+                                   brush_store=message.get("brush_store"))
             rect = self.engine.rectangle(message.get("crop"))
             suffix = "-".join(map(str, rect))
             if op == "backings":
@@ -563,12 +565,14 @@ def main():
     w.add_argument("study",type=Path)
     w.add_argument("--at",type=int)
     w.add_argument("--crop",nargs=4,type=int,metavar=("X","Y","W","H"),help="also weigh paint on this rectangle")
-    carry = sub.add_parser("carry",help="follow paint present on the canvas at one revision through later strokes")
+    carry = sub.add_parser("carry",help="follow paint from the canvas or a brush store through later strokes")
     carry.add_argument("study",type=Path)
     carry.add_argument("--routes",action="store_true",help="break down source paint exchanged over the whole stroke by transfer mechanism")
-    carry.add_argument("--after",type=int,required=True,help="mark the canvas immediately after this revision")
+    carry.add_argument("--after",type=int,required=True,help="mark source paint immediately after this revision")
     carry.add_argument("--at",type=int,help="stop after this revision")
-    carry.add_argument("--source",nargs=4,type=int,metavar=("X","Y","W","H"),help="source rectangle, default whole canvas")
+    origin = carry.add_mutually_exclusive_group()
+    origin.add_argument("--brush-store",nargs=2,metavar=("BRUSH","STORE"),help="mark one brush store: tip, belly, skin or pocket")
+    origin.add_argument("--source",nargs=4,type=int,metavar=("X","Y","W","H"),help="source rectangle, default whole canvas")
     carry.add_argument("--receiver",nargs=4,type=int,metavar=("X","Y","W","H"),help="also track source paint in this rectangle")
     inv=sub.add_parser("inventory",help="read paint in the tip, belly, outer coat and between hairs")
     inv.add_argument("study",type=Path)
@@ -718,7 +722,7 @@ def main():
     elif a.op=="weigh":
         print(encode(weigh_study(read(a.study),a.at,crop=a.crop)))
     elif a.op=="carry":
-        print(encode(carry_study(read(a.study),a.after,a.at,a.source,a.receiver,routes=a.routes)))
+        print(encode(carry_study(read(a.study),a.after,a.at,a.source,a.receiver,routes=a.routes,brush_store=a.brush_store)))
     elif a.op=="inventory":
         print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins,tip_profile=a.tip_profile)))
     elif a.op=="render":
