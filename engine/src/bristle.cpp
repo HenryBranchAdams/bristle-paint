@@ -9,6 +9,21 @@
 #include <unordered_map>
 
 namespace {
+struct TransferCurve {
+    double decoded[256], boundaries[255];
+    static double linear(double encoded) {
+        return encoded <= .04045 ? encoded / 12.92 : std::pow((encoded + .055) / 1.055, 2.4);
+    }
+    TransferCurve() {
+        for (int i = 0; i < 256; ++i) decoded[i] = linear(i / 255.);
+        for (int i = 0; i < 255; ++i) boundaries[i] = linear((i + .5) / 255.);
+    }
+    uint8_t encode(double value) const {
+        return uint8_t(std::upper_bound(boundaries, boundaries + 255, value) - boundaries);
+    }
+};
+const TransferCurve srgb;
+
 constexpr float pi = 3.14159265358979323846f;
 float unit(float x) {
     return std::clamp(x, 0.f, 1.f);
@@ -2308,7 +2323,7 @@ struct Engine {
         under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,optical_depth_scale);
         return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film,optical_depth_scale);
     }
-    void image(uint8_t *out, int x, int y, int width, int height) const {
+    void image(uint8_t *out, int x, int y, int width, int height, bool depth_shading = true) const {
         auto relief = [&](int ix, int iy) {
             const Cell &c = canvas[size_t(std::clamp(iy, 0, h - 1)) * w + std::clamp(ix, 0, w - 1)];
             return 1.f - optics.exp_minus(.62f * (c.bound + c.exposed.amount + c.pass.amount + c.buried.amount));
@@ -2317,7 +2332,7 @@ struct Engine {
             for (int col = x; col < x + width; ++col) {
                 const Cell &c = canvas[size_t(row) * w + col];
                 Color color=surface_color(c,size_t(row)*w+col);
-                if (c.bound + c.exposed.amount + c.pass.amount + c.buried.amount > 0) {
+                if (depth_shading && c.bound + c.exposed.amount + c.pass.amount + c.buried.amount > 0) {
                     float light = .031f * (relief(col + pixels_per_unit, row + pixels_per_unit) -
                                             relief(col - pixels_per_unit, row - pixels_per_unit));
                     color = {unit(color.r + light), unit(color.g + light), unit(color.b + light)};
@@ -2559,20 +2574,6 @@ int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
 // Resolve an RGB8 view after all optical layers have been evaluated at material
 // resolution. A partial block at the edge has only its actual source samples.
 void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8_t *dst) {
-    struct TransferCurve {
-        double decoded[256], boundaries[255];
-        static double linear(double encoded) {
-            return encoded <= .04045 ? encoded / 12.92 : std::pow((encoded + .055) / 1.055, 2.4);
-        }
-        TransferCurve() {
-            for (int i = 0; i < 256; ++i) decoded[i] = linear(i / 255.);
-            for (int i = 0; i < 255; ++i) boundaries[i] = linear((i + .5) / 255.);
-        }
-        uint8_t encode(double value) const {
-            return uint8_t(std::upper_bound(boundaries, boundaries + 255, value) - boundaries);
-        }
-    };
-    static const TransferCurve curve;
     for (int y = 0; y < height; y += divisor) {
         int bottom = std::min(y + divisor, height);
         for (int x = 0; x < width; x += divisor) {
@@ -2581,16 +2582,44 @@ void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8
             for (int row = y; row < bottom; ++row) {
                 const uint8_t *pixel = src + 3 * (size_t(row) * width + x);
                 for (int col = x; col < right; ++col) {
-                    for (double &channel : sum) channel += curve.decoded[*pixel++];
+                    for (double &channel : sum) channel += srgb.decoded[*pixel++];
                 }
             }
             double count = (bottom - y) * (right - x);
-            for (double channel : sum) *dst++ = curve.encode(channel / count);
+            for (double channel : sum) *dst++ = srgb.encode(channel / count);
         }
     }
 }
 void bp_image(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
     e->image(out, x, y, w, h);
+}
+void bp_albedo(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
+    e->image(out, x, y, w, h, false);
+}
+// One diffuse directional source plus uniform fill, evaluated at material
+// resolution. Surface heights and horizontal distances share micrometre units.
+void bp_surface_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
+                      double pitch_um, double azimuth, double elevation, double ambient) {
+    if (ambient == 1) return;
+    double radians = std::acos(-1.) / 180.;
+    double lx = std::cos(elevation*radians)*std::cos(azimuth*radians);
+    double ly = std::cos(elevation*radians)*std::sin(azimuth*radians);
+    double lz = std::sin(elevation*radians);
+    auto height = [&](int col, int row) {
+        return e->free_surface_um(e->canvas[size_t(row)*e->w+col]);
+    };
+    for (int row=y; row<y+h; ++row) {
+        int top=std::max(0,row-1), bottom=std::min(e->h-1,row+1);
+        for (int col=x; col<x+w; ++col) {
+            int left=std::max(0,col-1), right=std::min(e->w-1,col+1);
+            double dx=(height(right,row)-height(left,row))/(pitch_um*std::max(1,right-left));
+            double dy=(height(col,bottom)-height(col,top))/(pitch_um*std::max(1,bottom-top));
+            double cosine=(lz-lx*dx-ly*dy)/std::sqrt(1+dx*dx+dy*dy);
+            double gain=ambient+(1-ambient)*std::max(0.,cosine);
+            for (int band=0; band<3; ++band, ++rgb)
+                *rgb=srgb.encode(srgb.decoded[*rgb]*gain);
+        }
+    }
 }
 // Same cells, layers and material units used by the solver. Observation is read-only.
 void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int h) {

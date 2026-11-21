@@ -35,7 +35,8 @@ class FilmView:
                 if tag not in (0, 1) or color(action.get("color")) != colors[int(tag)]:
                     raise ValueError("the optical palette and donor tags must match the two loaded colors")
         self.engine = engine
-        self.width, self.height, self.bare = engine.pixels()
+        self.surface_light = "light" in engine.config["canvas"]
+        self.width, self.height, self.bare = engine.pixels(albedo=self.surface_light)
         self.srgb_linear = tuple(linear(code) for code in range(256))
         engine.record_layers()
 
@@ -45,7 +46,7 @@ class FilmView:
         step = engine.pixels_per_unit
         stack = engine.layers()
         offsets, amount, donor = (stack[key] for key in ("layer_offsets", "layer_amount", "layer_donor"))
-        depth = engine.surface("amount")
+        depth = None if self.surface_light else engine.surface("amount")
         output = bytearray(self.bare)
         for pixel in range(w * h):
             start, end = offsets[pixel], offsets[pixel + 1]
@@ -57,13 +58,17 @@ class FilmView:
                 rgb = self.paint.coat(rgb, min(1., donor[i] / amount[i]), amount[i])
             # The native light samples paint height one material unit away on each side.
             # Neighbor coordinates clamp at the actual canvas boundary.
-            y, x = divmod(pixel, w)
-            low = depth[max(0, y - step) * w + max(0, x - step)]
-            high = depth[min(h - 1, y + step) * w + min(w - 1, x + step)]
-            low_t = math.exp(-.62 * low) if .62 * low < 8 else 0.
-            high_t = math.exp(-.62 * high) if .62 * high < 8 else 0.
-            shade = .031 * (low_t - high_t)
+            shade = 0.
+            if depth is not None:
+                y, x = divmod(pixel, w)
+                low = depth[max(0, y - step) * w + max(0, x - step)]
+                high = depth[min(h - 1, y + step) * w + min(w - 1, x + step)]
+                low_t = math.exp(-.62 * low) if .62 * low < 8 else 0.
+                high_t = math.exp(-.62 * high) if .62 * high < 8 else 0.
+                shade = .031 * (low_t - high_t)
             for band, v in enumerate(rgb):
                 signal = 12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055
                 output[pos + band] = round(255 * min(1., max(0., signal + shade)))
+        if self.surface_light:
+            output = engine.illuminate(output, engine.config["canvas"]["light"])
         return w, h, output

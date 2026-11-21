@@ -193,12 +193,14 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
     if routing:
         doc["wet_rework"]["squeeze_routing"] = routing
+    if light is not None:
+        doc["canvas"]["light"] = light
     if tuft_surface is not None:
         doc["canvas"]["ground_map"]["tuft_surface"] = tuft_surface
     if wet_exchange is not None:
@@ -229,6 +231,16 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
     assert json.loads(exported.read_text())==dict(config_of(doc),actions=edits)
     direct = cli("render",exported,folder/"squeeze-replay.png")[0]
     assert direct["image_sha256"]==digest(Path(observed["image"]).read_bytes())
+    if light is not None:
+        other = dict(light, azimuth_deg=light["azimuth_deg"]-180)
+        crop = [11, 7, 13, 16]
+        messages = [dict(op="observe", crop=crop, light=lamp) for lamp in (light,other,light)]
+        _,a,b,repeated,_ = cli("serve", branch, requests=[*messages,quit_request])
+        assert a==repeated and a["image"]!=b["image"]
+        assert a["revision_id"]==b["revision_id"]==observed["revision_id"]
+        with Engine(doc) as replay:
+            for action in edits: replay.apply(action)
+            assert Path(b["image"]).read_bytes()==png(replay.pixels(crop,light=other))
     return dict(fork_at=fork_at,end_revision=observed["revision"],revision_id=observed["revision_id"],
                 image_sha256=direct["image_sha256"],balance_error=weight["balance_error"])
 
@@ -576,6 +588,10 @@ def run(strict_reference=False,performance=False):
         receipt["layered_flow_journal"] = squeeze_journal(folder/"layer-flow","pressure-rim/pressure/enabled.json",routing="layered-flow")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
         receipt["firm_tuft_journal"] = squeeze_journal(folder/"firm-tuft", "pressure-rim/pressure/enabled.json", tuft_surface="firm_at_touchdown")
+        receipt["surface_light_journal"] = squeeze_journal(folder/"surface-light", "pressure-rim/pressure/enabled.json",
+            light=dict(azimuth_deg=135,elevation_deg=25,ambient=.4))
+        assert receipt["surface_light_journal"]["image_sha256"] != receipt["pressure_journal"]["image_sha256"]
+        assert receipt["surface_light_journal"]["balance_error"] == receipt["pressure_journal"]["balance_error"]
         receipt["swept_footprint_journal"] = squeeze_journal(folder/"swept-footprint", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral")
         assert receipt["swept_footprint_journal"]["image_sha256"] != receipt["pressure_journal"]["image_sha256"]
         receipt["integrated_pickup_journal"] = squeeze_journal(folder/"integrated-pickup", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral", wet_exchange="integrated_coated_contact")

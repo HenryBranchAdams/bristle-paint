@@ -528,7 +528,41 @@ static void firm_bed_control(int scale) {
     }
 }
 
+// A calibrated incline gives the same normal at all material pitches,
+// including crop and canvas edges. An opaque level fill hides the incline.
+static void surface_light_control(int scale) {
+    int w=12*scale,h=8*scale;
+    Engine e(w,h,1,0x999999,60,false,scale);
+    double pitch_um=200./scale;
+    e.paint_unit_um=40;
+    for (int y=0;y<h;++y) for (int x=0;x<w;++x) {
+        Cell &cell=e.canvas[y*w+x];
+        cell.ground_um=float((.25*x-.125*y)*pitch_um);
+        cell.bound=2;
+        cell.base=rgb(0x999999);
+    }
+    auto check = [&](int x,int y,int width,int height,double dx,double dy,double az,double el,double ambient) {
+        std::vector<uint8_t> pixels(3*width*height);
+        bp_albedo(&e,pixels.data(),x,y,width,height);
+        bp_surface_light(&e,pixels.data(),x,y,width,height,pitch_um,az,el,ambient);
+        double rad=std::acos(-1.)/180.;
+        double dot=(std::sin(el*rad)-std::cos(el*rad)*(dx*std::cos(az*rad)+dy*std::sin(az*rad)))/
+                   std::sqrt(1+dx*dx+dy*dy);
+        double gain=ambient+(1-ambient)*std::max(0.,dot);
+        double v=gain*std::pow((.6+.055)/1.055,2.4);
+        int code=std::lround(255*(v<=.0031308 ? 12.92*v : 1.055*std::pow(v,1/2.4)-.055));
+        for (auto pixel:pixels) assert(pixel==code);
+    };
+    for (double az : {0.,90.,180.,270.}) {
+        check(0,0,w,h,.25,-.125,az,20,.15);
+        check(w/2,h/2,1,1,.25,-.125,az,0,0);
+    }
+    for (Cell &cell : e.canvas) cell.bound=float((1024.-cell.ground_um)/e.paint_unit_um);
+    check(0,0,w,h,0,0,40,20,.15);
+}
+
 int main() {
+    for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);
     sliding_footprint_control();
     independent_optical_depths();

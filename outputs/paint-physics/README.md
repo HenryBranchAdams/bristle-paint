@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The agent can now relight the same wet stroke. An opaque coat showed progressively less texture as it filled the valleys in a known ground, reaching uniform color at full leveling. On two photographed canvases, inferred relief improved ten of twenty reserved lighting directions. [Matched strokes, height controls and photographed lamps](Surface-light.md)
+
 Changing only the receiving panel from set red to wet red increased the lightly coated flat’s second blue print fivefold on prepared ground. Its sliding bristle sides supplied zero blue on bare smooth ground. Three alternative release calculations strengthened dark tracks but widened faint edges in scanned oils. [Matched panels, native oil details and two-print accounting](Coat-release.md)
 
 Across five landing sites, a fixed thin film gave 9.8–14.2% less pickup on prepared ground than on smooth. Two identical level set surfaces also exposed a residual influence from the buried ground on tuft drag. A selectable firm-surface update corrects that numerical discrepancy. [Crossed donors, common clean prints and overpainting](Support-handoff.md)

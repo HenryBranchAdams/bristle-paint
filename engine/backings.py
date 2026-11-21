@@ -43,10 +43,11 @@ def observe(document, at=None, crop=None, dark=0.053, light=0.75):
         canvas = dict(config["canvas"], paper="#" + f"{code:02x}" * 3)
         with Engine(dict(config, canvas=canvas)) as engine:
             rect = engine.rectangle(crop)
-            bare = engine.pixels(rect)[2]
+            diffuse = "light" in canvas
+            bare = engine.pixels(rect, albedo=diffuse)[2]
             for action in actions[:stop]:
                 engine.apply(action)
-            coated = engine.pixels(rect)[2]
+            coated = engine.pixels(rect, albedo=diffuse)[2]
             amount = engine.surface("amount", rect)
             donor = engine.surface("tracer", rect)
             # Include the hidden bound and mobile stocks, the bristles and the whole-canvas ledger.
@@ -94,6 +95,8 @@ def write(path, observations, revision_id, dark, light):
                     contrast_ratio="Linear sRGB luminance over dark backing divided by luminance over light backing",
                     backing_difference="Coated light-minus-dark luminance divided by the locally bare difference"),
                 undefined="A zero denominator is recorded as NaN.")
+    if "light" in config["canvas"]:
+        meta["illumination"] = "Uniform diffuse fill for backing measurements"
     for source in (config.get("charge_calibration", {}), config["canvas"].get("ground_map", {})):
         if "paint_unit_um" in source:
             meta["paint_unit_um"] = source["paint_unit_um"]

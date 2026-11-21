@@ -11,7 +11,7 @@ import tempfile
 import uuid
 from contextlib import contextmanager
 
-from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, native_name, number, png, reduce_view, ROOT
+from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
 from material_grid import regrid
 from measurement import brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
@@ -24,6 +24,7 @@ from film_view import FilmView
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
+FIRM_TUFT_REFERENCE_ENGINE = "d48d45593b847027d4b908e5a0cdef890a3fe6cfe3dd53a5331cf519e837b09a"
 SWEPT_TRANSFER_REFERENCE_ENGINE = "23e7053bfd004f519d9b3eb5c40e20be17afc347d60df05540980b59dc6e1d4a"
 OPTICAL_DEPTH_REFERENCE_ENGINE = "87b3403abd3c13e978d85586b44257493666743fc7c915cec07acb38700c18a4"
 LAYERED_FLOW_REFERENCE_ENGINE = "dddb859b82f05b68d5b52a4a89374c18164ca15c169c3222815a4c21c68d617c"
@@ -204,7 +205,7 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
-    if row["engine"] not in (ENGINE_ID,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
+    if row["engine"] not in (ENGINE_ID,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
                              REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
                              MATERIAL_GRID_REFERENCE_ENGINE,TIP_PROFILE_REFERENCE_ENGINE,BEND_REFERENCE_ENGINE):
@@ -293,22 +294,25 @@ class Session:
             x,y,w,h=[number(v,"crop coordinate",0,4096,True) for v in crop]
             if not w or not h or x+w>self.engine.width or y+h>self.engine.height:
                 raise ValueError("crop must lie inside the canvas")
-    def image(self, revision, crop=None, view_divisor=1):
+    def image(self, revision, crop=None, view_divisor=1, light=None):
         self.validate_crop(crop)
         suffix = "" if crop is None else "-"+"-".join(map(str,crop))
         number(view_divisor, "view divisor", 1, 4096, True)
         if view_divisor != 1:
             suffix += f"-view{view_divisor}"
+        if light is not None:
+            light = light_config(light, self.config["canvas"])
+            suffix += "-light-" + hashlib.sha256(encode(light).encode()).hexdigest()[:16]
         target = self.previews/f"{revision:06d}{suffix}.png"
         if not target.is_file():
             if revision == self.revision:
-                data = png(reduce_view(self.engine.pixels(crop), view_divisor))
+                data = png(reduce_view(self.engine.pixels(crop, light=light), view_divisor))
             else:
                 doc = export_study(self.db, revision)
                 with Engine(doc) as e:
                     for action in doc["actions"]:
                         e.apply(action)
-                    data = png(reduce_view(e.pixels(crop), view_divisor))
+                    data = png(reduce_view(e.pixels(crop, light=light), view_divisor))
             atomic_write(target, data)
         return str(target)
 
@@ -363,7 +367,7 @@ class Session:
             dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh", "inventory"):
-            allowed = {"observe":("op","crop","view_divisor"), "measure":("op","crop","opaque_pair","layers"),
+            allowed = {"observe":("op","crop","view_divisor","light"), "measure":("op","crop","opaque_pair","layers"),
                        "weigh":("op","crop"), "inventory":("op","brush","bins","tip_profile")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
@@ -396,7 +400,7 @@ class Session:
                                               message.get("tip_profile", False))
                     result = dict(revision=self.revision,revision_id=self.digest,**reading)
                 else:
-                    result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop,message.get("view_divisor",1)), **self.engine.stats())
+                    result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop,message.get("view_divisor",1),message.get("light")), **self.engine.stats())
                 self.db.commit()
                 return result
             except BaseException:

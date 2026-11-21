@@ -128,6 +128,9 @@ def binding():
         "bp_hair_states": (integer, [ptr, integer, ct.POINTER(number), integer]),
         "bp_reduce_rgb": (None, [ct.c_char_p, integer, integer, integer, ct.POINTER(ct.c_uint8)]),
         "bp_image": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
+        "bp_albedo": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
+        "bp_surface_light": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
+                                    ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
         "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_canvas_amount": (ct.c_double, [ptr]),
@@ -246,13 +249,22 @@ def feed_config(spec, brushes):
     return parameters(spec)
 
 
+def light_config(light, canvas):
+    if "ground_map" not in canvas:
+        raise ValueError("surface lighting needs a ground_map with physical height and pitch")
+    fields(light, ("azimuth_deg", "elevation_deg", "ambient"), "light")
+    return dict(azimuth_deg=number(light.get("azimuth_deg"), "azimuth_deg", -360, 360),
+                elevation_deg=number(light.get("elevation_deg"), "elevation_deg", 0, 90),
+                ambient=number(light.get("ambient"), "ambient", 0, 1))
+
+
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
-    fields(canvas, ("width", "height", "paper", "support", "pixels_per_unit", "ground_map"), "canvas")
+    fields(canvas, ("width", "height", "paper", "support", "pixels_per_unit", "ground_map", "light"), "canvas")
     w = number(canvas["width"], "width", 1, 4096, True)
     h = number(canvas["height"], "height", 1, 4096, True)
     if w*h > 8388608:
@@ -275,6 +287,8 @@ def config_of(document):
     surface = dict(width=w, height=h, paper=paper.lower())
     if "ground_map" in canvas:
         surface["ground_map"] = ground_config(canvas["ground_map"], w, h, scale)
+    if "light" in canvas:
+        surface["light"] = light_config(canvas["light"], surface)
     if support == "primed_canvas":
         surface["support"] = support
     if scale != 1:
@@ -628,10 +642,32 @@ class Engine:
                 raise ValueError("crop must lie inside the canvas")
         return x, y, w, h
 
-    def pixels(self, crop=None):
-        x, y, w, h = self.rectangle(crop)
+    def illuminate(self, albedo, light, crop=None):
+        """Light native-resolution sRGB colors on the current free surface."""
+        rect = self.rectangle(crop)
+        canvas = self.config["canvas"]
+        light = light_config(light, canvas)
+        size = 3 * rect[2] * rect[3]
+        if len(albedo) != size:
+            raise ValueError("albedo size must match the RGB crop")
+        buf = (ct.c_uint8 * size).from_buffer_copy(albedo)
+        pitch_um = 1000 * canvas["ground_map"]["mm_per_unit"] / self.pixels_per_unit
+        self.lib.bp_surface_light(self.handle, buf, *rect, pitch_um,
+                                  light["azimuth_deg"], light["elevation_deg"], light["ambient"])
+        return bytes(buf)
+
+    def pixels(self, crop=None, *, albedo=False, light=None):
+        rect = self.rectangle(crop)
+        x, y, w, h = rect
         buf = (ct.c_uint8 * (w*h*3))()
-        self.lib.bp_image(self.handle, buf, x, y, w, h)
+        if light is None:
+            light = self.config["canvas"].get("light")
+        if albedo or light is not None:
+            self.lib.bp_albedo(self.handle, buf, *rect)
+            if not albedo:
+                return w, h, self.illuminate(buf, light, rect)
+        else:
+            self.lib.bp_image(self.handle, buf, *rect)
         return w, h, bytes(buf)
 
     def record_layers(self, crop=None):
