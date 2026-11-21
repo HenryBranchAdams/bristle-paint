@@ -7,7 +7,47 @@ static void close_to(double actual,double expected,double tolerance=1e-6) {
     assert(std::abs(actual-expected)<=tolerance);
 }
 
+static void squeeze_controls(int scale) {
+    int n=32*scale;
+    Engine brush(n,n,13,0xffffff,60,false,scale);
+    bp_rework_depth(&brush,2);
+    ++brush.stroke_number;
+    for (Cell &c : brush.canvas) {
+        c.exposed.add(.25f,{1,0,0,0});
+        c.buried.add(1.5f,{0,0,1,1});
+        c.bound=.125f;
+    }
+    double mass=bp_canvas_amount(&brush), donor=bp_canvas_donor(&brush);
+    SqueezePatch::Tip tip{n*.5,n*.5,4.*scale,.75};
+    brush.squeeze({tip},0);
+    double expected=pi*16*.75/2;
+    close_to(brush.squeezed_volume,expected,.002);
+    assert(brush.squeezed_donor>0 && brush.squeezed_donor<brush.squeezed_volume);
+    double centre=RidgeFlow::height(brush.canvas[n*(n/2)+n/2]);
+    assert(centre<1.3);
+    double first=brush.squeezed_volume;
+    // Identical pose and overlapping identical hairs cannot expel the film twice.
+    brush.squeeze({tip,tip},0);
+    brush.squeeze({},0);
+    close_to(brush.squeezed_volume,first);
+    // Follow a displaced source to an edge where some routes are closed.
+    tip.x=.2;
+    brush.squeeze({tip},0);
+    assert(brush.squeezed_volume>first);
+    close_to(bp_canvas_amount(&brush),mass,1e-5);
+    close_to(bp_canvas_donor(&brush),donor,1e-5);
+    for (const Cell &c : brush.canvas) {
+        close_to(c.bound,.125);
+        assert(c.exposed.amount>=0 && c.buried.amount>=0 && c.pass.amount>=0);
+    }
+    first=brush.squeezed_volume;
+    brush.squeeze({},780);
+    brush.squeeze({tip},780);
+    close_to(brush.squeezed_volume,first);
+}
+
 int main() {
+    for (int scale : {1,2,4}) squeeze_controls(scale);
     for (bool workable : {false,true}) {
         Engine brush(4,4,13,0xffffff,60,false,1);
         if (workable) bp_rework_depth(&brush,8);

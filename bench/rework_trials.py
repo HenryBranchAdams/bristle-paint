@@ -117,13 +117,13 @@ def delays(scale):
     print(scale,[(r["pause_seconds"],r["deposit_mg"]) for r in rows if r["mode"]=="wet rework"],flush=True)
 
 
-def gestures(scale,group):
+def gestures(scale,group,*,destination=OUT,rework=REWORK):
     import engine
     sys.path.insert(1,str(ROOT/"outputs/flat-oil-feed/bench"))
     from gestures import run
     feed=json.loads((ROOT/"outputs/flat-oil-feed/evidence/development.json").read_text())["selected"]
-    run(scale,group,implementation=engine,destination=OUT,brush_feed=feed,tip_fraction=1,coat_fraction=.15,
-        wet_exchange="coated_contact",wet_rework=REWORK)
+    run(scale,group,implementation=engine,destination=destination,brush_feed=feed,tip_fraction=1,coat_fraction=.15,
+        wet_exchange="coated_contact",wet_rework=rework)
 
 
 if __name__=="__main__":

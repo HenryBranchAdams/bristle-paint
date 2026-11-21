@@ -22,7 +22,8 @@ FORMAT = "bristle-paint/1"
 SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
-                                                SOURCE.parent / "layers.hpp", SOURCE.parent / "feed.hpp"))
+                                                SOURCE.parent / "layers.hpp", SOURCE.parent / "feed.hpp",
+                                                SOURCE.parent / "squeeze.hpp"))
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
 _BINDING = None
@@ -96,6 +97,8 @@ def binding():
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
         "bp_rework_depth": (None, [ptr, number]),
+        "bp_squeeze_depth": (None, [ptr, number]),
+        "bp_squeeze_stats": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_set_brush_feed": (None, [ptr, integer, ct.c_double, ct.c_double]),
         "bp_charge_capacity": (integer, [ptr, integer, ct.c_double]),
         "bp_load_coated": (integer, [ptr, integer, u32, ct.c_double, number, number, integer, number, number,
@@ -266,8 +269,18 @@ def config_of(document):
         config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_rework" in document:
         option=document["wet_rework"]
-        fields(option,("full_contact_depth",),"wet_rework")
+        fields(option,("full_contact_depth","squeeze_depth"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
+        if "squeeze_depth" in option:
+            depth=option["squeeze_depth"]
+            if isinstance(depth,dict):
+                by_brush=depth.get("by_brush")
+                if set(depth)!={"by_brush"} or not isinstance(by_brush,dict) or not by_brush or set(by_brush)-set(brushes):
+                    raise ValueError("squeeze_depth.by_brush must name configured brushes")
+                depth={"by_brush": {k:number(v,"squeeze_depth",0,1e6) for k,v in by_brush.items()}}
+            else:
+                depth=number(depth,"squeeze_depth",0,1e6)
+            config["wet_rework"]["squeeze_depth"]=depth
     if "wet_exchange" in document:
         if document["wet_exchange"] not in ("film_split", "coated_contact"):
             raise ValueError("wet_exchange must be film_split or coated_contact")
@@ -465,6 +478,11 @@ class Engine:
                 while len(vertices)>=3 and redundant_pose(*vertices[-3:]):
                     vertices.pop(-2)
             poses=(Pose*len(vertices))(*(Pose(*row) for row in vertices))
+            depth=self.config.get("wet_rework",{}).get("squeeze_depth")
+            if depth is not None:
+                if isinstance(depth,dict):
+                    depth=depth["by_brush"].get(name,-1.)
+                self.lib.bp_squeeze_depth(self.handle,depth)
             if transfer_sink is not None:
                 self.trace_pose_samples(tool, poses, transfer_sink, transfer_crop, observer, interval_ms)
             elif observer is None:
@@ -653,6 +671,11 @@ class Engine:
             if "leveling" in self.config:
                 result["leveling"] = dict(steps=int(details[5]), volume_across_faces=details[6],
                                           limited_donors=int(details[7]))
+        if "squeeze_depth" in self.config.get("wet_rework",{}):
+            displacement=(ct.c_double*2)()
+            self.lib.bp_squeeze_stats(self.handle,displacement)
+            result["last_stroke"]["displaced_volume"]=displacement[0]
+            result["last_stroke"]["displaced_donor"]=displacement[1]
         return result
 
 

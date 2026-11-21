@@ -280,6 +280,7 @@ struct FilmPixel {
 };
 #include "transfer.hpp"
 #include "footprint.hpp"
+#include "squeeze.hpp"
 #include "ground_contact.hpp"
 struct Engine {
     int w, h;
@@ -291,6 +292,9 @@ struct Engine {
     bool split_wet_film = false;
     bool coated_contact = false;
     float full_rework_depth = 0;
+    float squeeze_depth = -1;
+    SqueezePatch previous_patch, current_patch;
+    double squeezed_volume=0, squeezed_donor=0;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
     GroundContact contact_ground;
     double full_indent_um = 0, paint_unit_um = 0;
@@ -637,6 +641,86 @@ struct Engine {
         settle_stratum(c,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
         settle_stratum(c,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
         settle_stratum(c,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t);
+    }
+    static void lift_wet(Paint &p,double &roundoff,float &film,double &budget,RidgeFlow::Mixture &parcel) {
+        double total=double(p.amount)+roundoff;
+        if (budget<=0 || total<=0) return;
+        double take=std::min(total,budget);
+        parcel.add(p,film,take,take);
+        film*=float((total-take)/total);
+        p.amount=float(total-take);
+        roundoff=(total-take)-p.amount;
+        budget-=take;
+    }
+    void receive_displacement(int x,int y,const Paint &pigment,float thin,double depth,float t) {
+        Cell &c=canvas[size_t(y)*w+x];
+        settle_workable(c,t);
+        // Displaced surface paint remains available to the approaching tips.
+        // A current-pass deposit at this site still lies above this underpaint.
+        bool current=c.contact==stroke_number;
+        Paint &store=current ? c.exposed : c.pass;
+        double &correction=current ? c.exposed_roundoff : c.pass_roundoff;
+        float &film=current ? c.exposed_film : c.pass_film;
+        float &at=current ? c.exposed_at : c.pass_at;
+        RidgeFlow::Mixture result;
+        double prior=double(store.amount)+correction;
+        result.add(store,film,prior,prior);
+        result.add(pigment,thin,depth,depth);
+        result.store(store,correction,film,at,t,open_seconds);
+        ridge.mark(x,y);
+    }
+    void squeeze(const std::vector<SqueezePatch::Tip> &tips,float t) {
+        current_patch.raster(tips,w,h);
+        double radius=0;
+        for (const auto &tip : tips) radius+=tip.r;
+        if (!tips.empty()) radius/=tips.size();
+        for (int y=current_patch.top;y<current_patch.bottom;++y) {
+            for (int x=current_patch.left;x<current_patch.right;++x) {
+                double budget=double(current_patch.at(x,y))-previous_patch.at(x,y);
+                if (budget<=0) continue;
+                Cell &c=canvas[size_t(y)*w+x];
+                if (mobile_depth(c,t)<=0) continue;
+                SqueezePatch::Outlet rays[8];
+                int count=0;
+                double weight=current_patch.outlets(x,y,w,h,rays,count);
+                if (count==0) continue;
+                settle_workable(c,t);
+                double height=RidgeFlow::height(c);
+                RidgeFlow::Mixture parcel;
+                lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,parcel);
+                lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,parcel);
+                lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
+                if (parcel.amount<=0) continue;
+                c.rubbed*=float(std::max(0.,1.-parcel.amount/height));
+                squeezed_volume+=parcel.amount*cell_area;
+                squeezed_donor+=parcel.tag*cell_area;
+                ridge.mark(x,y);
+                // Each extensive transfer carries the parcel's pigment and
+                // its thin-film fraction.
+                Paint pigment;
+                double correction=0;
+                float thin=0,at=t;
+                parcel.store(pigment,correction,thin,at,t,open_seconds);
+                for (int i=0;i<count;++i) {
+                    const auto &r=rays[i];
+                    double ray_length=std::hypot(r.dx,r.dy);
+                    double extent=std::max(1.,radius/ray_length);
+                    int available=1;
+                    while (available<extent) {
+                        int xx=r.x+available*r.dx, yy=r.y+available*r.dy;
+                        if (xx<0 || yy<0 || xx>=w || yy>=h || current_patch.at(xx,yy)>0) break;
+                        ++available;
+                    }
+                    double span=std::min(extent,double(available));
+                    for (int k=0;k<available;++k) {
+                        double share=std::min(1.,span-k)/span;
+                        receive_displacement(r.x+k*r.dx,r.y+k*r.dy,pigment,thin,
+                                             parcel.amount*r.weight/weight*share,t);
+                    }
+                }
+            }
+        }
+        std::swap(previous_patch,current_patch);
     }
     void bury_exposed(Cell &c,float t) {
         if (c.exposed.amount<=0) return;
@@ -1441,6 +1525,21 @@ struct Engine {
         // Rolling a cleanly loaded flat onto its edge presents little wetted
         // flank. A soaked tuft retains a connected film across its retreat.
         float sheet_contact = std::max(surface_wet, .58f * broad_face * broad_face);
+        struct Sweep {
+            Hair *hair;
+            float old_x,old_y,travel,fed,force,peel,dir_x,dir_y;
+            int hops;
+        };
+        std::vector<Sweep> sweeps;
+        std::vector<SqueezePatch::Tip> solids;
+        auto exchange=[&](const Sweep &s) {
+            Hair &a=*s.hair;
+            for (int i=1;i<=s.hops;++i) {
+                float f=float(i)/s.hops;
+                touch(a,blend(s.old_x,a.x,f),blend(s.old_y,a.y,f),s.travel/s.hops,s.fed/s.hops,
+                      s.force,distance,b.width,t,skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn);
+            }
+        };
         for (Hair &a : b.hairs) {
             a.peel_contact = 0;
             a.foot.demand = 0;
@@ -1548,13 +1647,17 @@ struct Engine {
                 dir_x = (a.x - old_x) / travel;
                 dir_y = (a.y - old_y) / travel;
             }
-            for (int i = 1; i <= hops; ++i) {
-                float f = float(i) / hops;
-                touch(a, blend(old_x, a.x, f), blend(old_y, a.y, f), travel / hops, fed_travel / hops,
-                      std::sqrt(transfer_force), distance, b.width, t, skim, contact_peel, pressure, dir_x, dir_y,
-                      cs, sn);
+            Sweep sweep{&a,old_x,old_y,travel,fed_travel,std::sqrt(transfer_force),contact_peel,dir_x,dir_y,hops};
+            if (squeeze_depth<0) exchange(sweep);
+            else {
+                sweeps.push_back(sweep);
+                if (squeeze_depth>0 && transfer_force>0 && (a.mechanical_contact || a.immersed_only))
+                    solids.push_back({a.x*pixels_per_unit,a.y*pixels_per_unit,a.radius*pixels_per_unit,
+                                      squeeze_depth*transfer_force});
             }
         }
+        if (squeeze_depth>0) squeeze(solids,t);
+        for (const auto &s : sweeps) exchange(s);
         if (unloading > 0 && pressure > 0)
             for (size_t i = 1; i < b.hairs.size(); ++i)
                 print_between(b.hairs[i - 1], b.hairs[i], history.release_face >= 0 ? 1.f : -1.f, b.width,
@@ -1569,6 +1672,8 @@ struct Engine {
         Brush &b = brushes[tool];
         contact_feed = b.feed;
         ++stroke_number;
+        previous_patch = {};
+        squeezed_volume=squeezed_donor=0;
         transferred_out = 0;
         transferred_in = 0;
         picked_tracer = deposited_tracer = 0;
@@ -1710,6 +1815,11 @@ void bp_coated_contact(Engine *e, int enabled) {
 void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
     e->ridge.settle_before_mix = [e](Cell &c,float t){ e->settle_workable(c,t); };
+}
+void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
+void bp_squeeze_stats(const Engine *e,double *out) {
+    out[0]=e->squeezed_volume;
+    out[1]=e->squeezed_donor;
 }
 void bp_set_brush_feed(Engine *e, int tool, double length_widths, double seconds) {
     e->brushes[tool].feed = {length_widths, seconds};

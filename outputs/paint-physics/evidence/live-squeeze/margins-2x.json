@@ -1,0 +1,200 @@
+[
+  {
+    "case": "deep",
+    "depth": 0,
+    "leveling": false,
+    "side_margins": true,
+    "source_sha256": "c2cd8b18a9166bba1db975973d153dec38d7336d691057483f303bfe2add5150",
+    "gross": {
+      "deposited": 17.08684,
+      "picked_up": 257.2008,
+      "pickup_film_deposited": 15.43793,
+      "lift_film_deposited": 0.0,
+      "interhair_film_deposited": 0.0,
+      "release_bead_deposited": 0.0,
+      "displaced_volume": 0.0,
+      "displaced_donor": 0.0
+    },
+    "residual": {
+      "net_mm3": 1.5777041745290467e-10,
+      "signed_gain_mm3": 1.2658559509374573e-08,
+      "tagged_net_mm3": -3.388751534487792e-10,
+      "at_crossing": {
+        "ms": 294.2352941176471,
+        "residual_mm3": -9.13298341104573e-10,
+        "regions": {
+          "front": {
+            "cells": 1510,
+            "volume_mm3": 3.4983269014115877e-12,
+            "blue_ug": 5.829233121565903e-09
+          },
+          "side_low": {
+            "cells": 240,
+            "volume_mm3": 0.0,
+            "blue_ug": 0.0
+          },
+          "side_high": {
+            "cells": 240,
+            "volume_mm3": 0.0,
+            "blue_ug": 0.0
+          }
+        }
+      }
+    },
+    "brush_after": {
+      "volume_mm3": 0.38418234489066533,
+      "total_mg": 0.5318377266372973,
+      "donor_mg": 0.3320978146759527,
+      "base_mg": 0.1997399119613446,
+      "internal_capacity_mm3": 39.999999949646
+    },
+    "prints_blue_ug": [
+      3.4120672046577423,
+      3.052704053677327
+    ],
+    "final_ledger": {
+      "brushes": {
+        "flat": {
+          "volume_mm3": 0.0,
+          "total_mg": 0.0,
+          "donor_mg": 0.0,
+          "base_mg": 0.0,
+          "internal_capacity_mm3": 39.99999993133546
+        },
+        "receiver": {
+          "volume_mm3": 0.0,
+          "total_mg": 0.0,
+          "donor_mg": 0.0,
+          "base_mg": 0.0,
+          "internal_capacity_mm3": 39.999999949646
+        }
+      },
+      "on_canvas": {
+        "volume_mm3": 0.3338158675981229,
+        "total_mg": 0.4708553385740601,
+        "donor_mg": 0.3448110697090504,
+        "base_mg": 0.1260442688650097
+      },
+      "supplied": {
+        "volume_mm3": 34.47567813491822,
+        "total_mg": 49.000003649681105,
+        "donor_mg": 38.00000370404054,
+        "base_mg": 10.999999945640566
+      },
+      "wiped": {
+        "volume_mm3": 34.14186232428538,
+        "total_mg": 48.529148385055805,
+        "donor_mg": 37.655192651976755,
+        "base_mg": 10.87395573307905
+      },
+      "balance_error": {
+        "total_mg": -7.394876039290565e-08,
+        "donor_mg": -1.7645267802457454e-08,
+        "base_mg": -5.630349436680504e-08
+      },
+      "unit_volume_mm3": 0.0016000000000000003,
+      "base_density_mg_per_mm3": 1.25,
+      "donor_density_mg_per_mm3": 1.48
+    },
+    "final_image": "c49d9d7397f40dd650dacb39c39369dde28f88decc37558513f4ee696c94faae"
+  },
+  {
+    "case": "deep",
+    "depth": 0.25,
+    "leveling": false,
+    "side_margins": true,
+    "source_sha256": "c2cd8b18a9166bba1db975973d153dec38d7336d691057483f303bfe2add5150",
+    "gross": {
+      "deposited": 15.04456,
+      "picked_up": 246.82428,
+      "pickup_film_deposited": 13.60942,
+      "lift_film_deposited": 0.0,
+      "interhair_film_deposited": 0.0,
+      "release_bead_deposited": 0.0,
+      "displaced_volume": 166.07620827909406,
+      "displaced_donor": 84.07828221511151
+    },
+    "residual": {
+      "net_mm3": -5.97861310325243e-10,
+      "signed_gain_mm3": 0.053043880371997316,
+      "tagged_net_mm3": -1.8171381611864494e-09,
+      "at_crossing": {
+        "ms": 294.2352941176471,
+        "residual_mm3": 4.064352028265717e-11,
+        "regions": {
+          "front": {
+            "cells": 1510,
+            "volume_mm3": 0.00027921028587543656,
+            "blue_ug": 0.16656832863277982
+          },
+          "side_low": {
+            "cells": 240,
+            "volume_mm3": 0.000503724562054049,
+            "blue_ug": 0.24122460442520977
+          },
+          "side_high": {
+            "cells": 240,
+            "volume_mm3": 7.209014757536353e-05,
+            "blue_ug": 0.0680641931295395
+          }
+        }
+      }
+    },
+    "brush_after": {
+      "volume_mm3": 0.3708475680109114,
+      "total_mg": 0.5136652542192894,
+      "donor_mg": 0.32241989314940056,
+      "base_mg": 0.19124536106988882,
+      "internal_capacity_mm3": 39.999999949646
+    },
+    "prints_blue_ug": [
+      0.5913992476356813,
+      0.5656277536931718
+    ],
+    "final_ledger": {
+      "brushes": {
+        "flat": {
+          "volume_mm3": 0.0,
+          "total_mg": 0.0,
+          "donor_mg": 0.0,
+          "base_mg": 0.0,
+          "internal_capacity_mm3": 39.99999993133546
+        },
+        "receiver": {
+          "volume_mm3": 0.0,
+          "total_mg": 0.0,
+          "donor_mg": 0.0,
+          "base_mg": 0.0,
+          "internal_capacity_mm3": 39.999999949646
+        }
+      },
+      "on_canvas": {
+        "volume_mm3": 0.34079437961555054,
+        "total_mg": 0.4802576289309982,
+        "donor_mg": 0.3491812544743862,
+        "base_mg": 0.131076374456612
+      },
+      "supplied": {
+        "volume_mm3": 34.47567813491822,
+        "total_mg": 49.000003649681105,
+        "donor_mg": 38.00000370404054,
+        "base_mg": 10.999999945640566
+      },
+      "wiped": {
+        "volume_mm3": 34.134883802298326,
+        "total_mg": 48.519746082659324,
+        "donor_mg": 37.65082246993005,
+        "base_mg": 10.86892361272928
+      },
+      "balance_error": {
+        "total_mg": -6.1909217641265e-08,
+        "donor_mg": -2.0363897235142758e-08,
+        "base_mg": -4.1545325707437186e-08
+      },
+      "unit_volume_mm3": 0.0016000000000000003,
+      "base_density_mg_per_mm3": 1.25,
+      "donor_density_mg_per_mm3": 1.48
+    },
+    "final_image": "af4b1ec065c59ccb92bf78439b8a76f65ce5a27f801dcf8580fe2f24b44e5af9"
+  }
+]
