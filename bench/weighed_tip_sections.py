@@ -16,6 +16,7 @@ from material_grid import regrid
 
 def document():
     base=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    base.pop("bundle_contact",None)  # Original weighed-tip study configuration.
     base.pop("wet_tip_shape",None)
     base["charge_calibration"]=dict(base_density_mg_per_mm3=1.25,donor_density_mg_per_mm3=1.25)
     return base

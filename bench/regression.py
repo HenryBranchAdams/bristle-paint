@@ -268,6 +268,23 @@ def oil_journal(folder):
     exported=json.loads(path.read_text())
     assert config_of(exported)==config_of(study) and exported["actions"]==study["actions"][:2]
     assert exported["wet_tip_shape"]=="exterior_fraction"
+    assert exported["bundle_contact"]=={"drive":"previous_contact"}
+    # Reopening a prior starter with --oil must retain its saved setup.
+    previous=dict(exported)
+    previous.pop("bundle_contact")
+    old_file=folder/"prior-flat.json"
+    old_file.write_text(json.dumps(previous))
+    old_db=folder/"prior-flat.sqlite"
+    initial=cli("serve",old_db,"--study",old_file,requests=[dict(op="quit")])[0]
+    again=cli("serve",old_db,"--oil",requests=[dict(op="quit")])[0]
+    assert initial["revision_id"]==again["revision_id"]
+    cli("export",old_db,old_file)
+    assert json.loads(old_file.read_bytes())==previous
+    for bundle in ("previous_contact",{},{"drive":"other"},
+                   {"drive":"previous_contact","rest_seconds":0},{"drive":"previous_contact","rest_seconds":True}):
+        try: config_of(dict(exported,bundle_contact=bundle))
+        except ValueError: continue
+        raise AssertionError("invalid bundle contact accepted")
     earlier=dict(exported)
     earlier.pop("wet_tip_shape")
     with Engine(earlier) as control:

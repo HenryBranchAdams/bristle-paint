@@ -95,6 +95,7 @@ def binding():
         "bp_firm_tuft_bed": (None, [ptr, integer]),
         "bp_destroy": (None, [ptr]),
         "bp_enable_leveling": (integer, [ptr, ct.c_double, ct.c_double]),
+        "bp_bundle_contact": (None, [ptr, ct.c_double]),
         "bp_contact_clock": (None, [ptr, integer]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
@@ -269,7 +270,7 @@ def light_config(light, canvas):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling", "wet_tip_shape"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -368,6 +369,14 @@ def config_of(document):
             else:
                 depth=number(depth,"squeeze_depth",0,1e6)
             config["wet_rework"]["squeeze_depth"]=depth
+    if "bundle_contact" in document:
+        bundle = document["bundle_contact"]
+        fields(bundle, ("drive", "rest_seconds"), "bundle_contact")
+        if bundle.get("drive") != "previous_contact":
+            raise ValueError("bundle_contact.drive must be previous_contact")
+        config["bundle_contact"] = {"drive": "previous_contact"}
+        if "rest_seconds" in bundle:
+            config["bundle_contact"]["rest_seconds"] = number(bundle["rest_seconds"], "bundle_contact.rest_seconds", 1e-6, 1e6)
     if "wet_tip_shape" in document:
         if document["wet_tip_shape"] != "exterior_fraction":
             raise ValueError("wet_tip_shape must be exterior_fraction")
@@ -455,6 +464,8 @@ class Engine:
                 self.lib.bp_gap_pitch(self.handle,1000*mm/self.pixels_per_unit)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
                 self.lib.bp_pressure_rim(self.handle,1)
+        if "bundle_contact" in c:
+            self.lib.bp_bundle_contact(self.handle, c["bundle_contact"].get("rest_seconds", 0))
         if "wet_tip_shape" in c:
             self.lib.bp_inventory_tip_shape(self.handle, 1)
         if "wet_exchange" in c:

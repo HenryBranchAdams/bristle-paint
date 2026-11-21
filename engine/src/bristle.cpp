@@ -247,6 +247,18 @@ struct Hair {
         take(skin, skin_mobility);
         take(pocket, pocket_mobility);
     }
+    bool sheltered = false;
+    bool supported() const { return down && (mechanical_contact || immersed_only); }
+    // In a suspended tuft only a previously formed pocket can draw in oil.
+    // For fixed topology the equilibrium and exponential approach compose over time.
+    void relax_coat(Paint &outer_coat, Paint &reservoir, float fraction) const {
+        if (fraction <= 0) return;
+        float ratio = sheltered ? .55f + 1.35f * skin_share : 0.f;
+        float target = (outer_coat.amount + reservoir.amount) * ratio / (1.f + ratio);
+        float q = (target - reservoir.amount) * fraction;
+        if (q > 0) reservoir.add(outer_coat.remove(q), outer_coat.color);
+        else outer_coat.add(reservoir.remove(std::min(-q, std::max(0.f, skin_capacity-outer_coat.amount))), reservoir.color);
+    }
     void exchange_pocket(bool touching_neighbor, float advance) {
         // Oil in the gap is shielded from the sheet. It wicks in while the
         // hairs touch and feeds the exposed film as the gap opens.
@@ -270,6 +282,14 @@ struct Brush {
     float exterior_fill = 0;
     double feed_time = 0;
     BrushFeed feed;
+    void clear_links(size_t i) {
+        hairs[i].sheltered=false;
+        hairs[i].bridged_left=false;
+        if (i+1<hairs.size()) hairs[i+1].bridged_left=false;
+        if (i>0 && !hairs[i-1].bridged_left) hairs[i-1].sheltered=false;
+        if (i+1<hairs.size() && (i+2==hairs.size() || !hairs[i+2].bridged_left))
+            hairs[i+1].sheltered=false;
+    }
     float bend_limit = 0, bend_indent = 0;
 };
 struct Pose {
@@ -356,6 +376,14 @@ struct Engine {
     int pixels_per_unit;
     float pitch, cell_area;
     bool contact_clock = false;
+    bool resolved_bundles = false;
+    double coat_rest_seconds = 0;
+    float coat_relaxation(double seconds) const {
+        return coat_rest_seconds > 0 ? float(-std::expm1(-seconds/coat_rest_seconds)) : 0.f;
+    }
+    static float tuft_relaxation(double seconds) {
+        return float(-std::expm1(-seconds * (.32 / (.0125 * 5.5))));
+    }
     bool integrate_footprint = false;
     bool sweep_footprint = false;
     bool firm_tuft_bed = false;
@@ -551,9 +579,19 @@ struct Engine {
         }
         b.feed_time = now;
     }
-    void finish_time(double now) {
-        for (Brush &b : brushes)
+    void finish_time(double now, Brush *moving=nullptr) {
+        for (Brush &b : brushes) {
+            if (resolved_bundles && &b!=moving && now>b.feed_time) {
+                double elapsed=now-b.feed_time;
+                float relax=tuft_relaxation(elapsed), coat=coat_relaxation(elapsed);
+                for (Hair &a : b.hairs) {
+                    a.deflection=blend(a.deflection,0.f,relax);
+                    a.compression=blend(a.compression,0.f,relax);
+                    a.relax_coat(a.skin,a.pocket,coat);
+                }
+            }
             feed_until(b, now);
+        }
         time = now;
     }
     void finish_wait(double now) {
@@ -649,6 +687,7 @@ struct Engine {
             if (coverage <= 0)
                 continue;
             if (replace) {
+                if (resolved_bundles && coverage>=1) brushes[tool].clear_links(a.ordinal);
                 discard(a.skin, coverage);
                 discard(a.pocket, coverage);
                 discard(a.belly, coverage);
@@ -712,9 +751,11 @@ struct Engine {
         return true;
     }
     void wipe(int tool, float fraction) {
-        for (Hair &a : brushes[tool].hairs)
+        for (Hair &a : brushes[tool].hairs) {
+            if (resolved_bundles && fraction>=1) brushes[tool].clear_links(a.ordinal);
             for (Paint *p : {&a.tip, &a.belly, &a.skin, &a.pocket})
                 discard(*p, fraction);
+        }
     }
     bool deposition_clock = false;
     void date_deposit(Cell &c, float added, float t) const {
@@ -2004,7 +2045,7 @@ struct Engine {
         interhair_print += delivered;
     }
     void wet_bundles(Brush &b, const Pose &p, float cs, float sn, float splay, float advance,
-                     float side_velocity, float unloading, float airborne_seconds) {
+                     float side_velocity, float unloading, float airborne_seconds, float dt) {
         auto &hairs = b.hairs;
         const float root_scale = b.width * .5f * splay;
         // An unloaded tuft in flight relaxes in elapsed time. The nominal
@@ -2012,6 +2053,8 @@ struct Engine {
         const float relax = airborne_seconds >= 0
             ? -std::expm1(-airborne_seconds * (.32f / (.0125f * 5.5f)))
             : 1.f - std::exp(-std::max(.32f, advance) / 5.5f);
+        const float free_relax = resolved_bundles ? tuft_relaxation(dt) : 0.f;
+        const float free_coat = resolved_bundles ? coat_relaxation(dt) : 0.f;
         float exterior = 0, capacity = 0;
         for (size_t i = 0; i < hairs.size(); ++i) {
             Hair &a = hairs[i];
@@ -2029,8 +2072,9 @@ struct Engine {
             float tension = .034f * std::abs(a.deflection - left.deflection) +
                             unloading * (.16f + .23f * std::abs(a.flex - left.flex));
             // A formed meniscus survives a little farther than an unformed one can span.
-            a.bridged_left = liquid > a.bridge_threshold + tension - (a.bridged_left ? .105f : 0.f);
-            if (a.bridged_left && p.pressure > 0 && (a.skin.amount > 0 || left.skin.amount > 0)) {
+            bool driven = !resolved_bundles || (p.pressure > 0 && (a.supported() || left.supported()));
+            if (driven) a.bridged_left = liquid > a.bridge_threshold + tension - (a.bridged_left ? .105f : 0.f);
+            if (a.bridged_left && p.pressure > 0 && driven && (a.skin.amount > 0 || left.skin.amount > 0)) {
                 // Equalize neighboring external films through their shared meniscus.
                 // All fluxes use the pre-step inventory. Each pair exchanges at most
                 // a fraction of its two-reservoir equilibrium, even for stiff steps.
@@ -2054,6 +2098,7 @@ struct Engine {
                 ++end;
             float weight = 0, center = 0, film = 0, pickup = 0, flex = 0;
             float core_stock = 0, outer_stock = 0;
+            bool group_supported = !resolved_bundles;
             for (size_t j = start; j <= end; ++j) {
                 const Hair &a = hairs[j];
                 float k = (.30f + a.film + 1.1f * a.outer) * a.radius / a.flex;
@@ -2061,6 +2106,7 @@ struct Engine {
                 film += k * a.film;
                 pickup += k * a.outer;
                 flex += k * a.flex;
+                group_supported |= p.pressure>0 && a.supported();
                 core_stock += a.tip.amount + a.belly.amount;
                 outer_stock += a.skin.amount + a.pocket.amount;
                 weight += k;
@@ -2071,7 +2117,7 @@ struct Engine {
             flex /= weight;
             float x = float(p.x) + center * cs, y = float(p.y) + center * sn;
             float grade = bed_at(x + 3.f * cs, y + 3.f * sn) - bed_at(x - 3.f * cs, y - 3.f * sn);
-            float force = airborne_seconds >= 0 ? 0.f :
+            float force = airborne_seconds >= 0 || !group_supported ? 0.f :
                 unit(float(p.pressure) + float(p.lean) * center / std::max(1.f, root_scale) * .56f);
             float grip = force * film * (.27f + .95f * pickup);
             float drag = -std::clamp(grade * 32.f + 1.4f * side_velocity, -3.4f, 3.4f) * grip * flex;
@@ -2086,10 +2132,15 @@ struct Engine {
                 a.rim_side = edge >= 0 ? 1.f : -1.f;
                 a.skin.remove(a.lateral_out);
                 a.skin.add(a.lateral_in.amount, a.lateral_in.color);
-                if (p.pressure > 0)
+                if (p.pressure > 0 && (!resolved_bundles || a.supported())) {
+                    a.sheltered=end>start;
                     a.exchange_pocket(end > start, advance);
-                a.compression = blend(a.compression, (center - a.u * root_scale) * close, relax);
-                a.deflection = blend(a.deflection, drag, relax);
+                } else if (resolved_bundles) {
+                    a.relax_coat(a.skin,a.pocket,free_coat);
+                }
+                float response = group_supported ? relax : free_relax;
+                a.compression = blend(a.compression, (center - a.u * root_scale) * close, response);
+                a.deflection = blend(a.deflection, drag, response);
             }
             start = end + 1;
         }
@@ -2135,7 +2186,7 @@ struct Engine {
         };
         float side_drive = ux*cs + uy*sn;
         if (contact_clock) side_drive *= std::min(1.f,lag_limit);
-        wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading, airborne ? dt : -1.f);
+        wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading, airborne ? dt : -1.f, dt);
         float broad_face = ease((std::abs(history.face) - .28f) / .58f);
         float surface_wet = ease(b.exterior_fill / .26f);
         // Rolling a cleanly loaded flat onto its edge presents little wetted
@@ -2408,7 +2459,7 @@ struct Engine {
                 previous_fraction = f;
             }
         }
-        finish_time(time + (poses[count - 1].ms - start_ms) * .001);
+        finish_time(time + (poses[count - 1].ms - start_ms) * .001, &b);
         for (Hair &a : b.hairs) {
             a.down = false;
             a.foot = {};
@@ -2542,6 +2593,10 @@ void bp_squeeze_stats(const Engine *e,double *out) {
 void bp_set_brush_feed(Engine *e, int tool, double length_widths, double seconds) {
     e->brushes[tool].feed = {length_widths, seconds};
 }
+void bp_bundle_contact(Engine *e, double rest_seconds) {
+    e->resolved_bundles=true;
+    e->coat_rest_seconds=rest_seconds;
+}
 void bp_contact_clock(Engine *e, int enabled) { e->contact_clock = enabled != 0; }
 void bp_integrate_footprint(Engine *e, int mode) {
     e->integrate_footprint = mode != 0;
@@ -2663,13 +2718,15 @@ int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
     if (!out || capacity < n)
         return n;
     double relaxation = 0;
-    if (b.feed.active()) {
+    float coat_relaxation=0;
+    if (b.feed.active() || e->coat_rest_seconds>0) {
         // An idle brush can be observed partway through another brush's
         // stroke or a timed rest. Reading it never subdivides its evolution.
         double now = std::max(e->time, e->ridge.time);
         for (const auto &brush : e->brushes)
             now = std::max(now, brush.feed_time);
-        relaxation = b.feed.relaxation(now - b.feed_time);
+        if (b.feed.active()) relaxation = b.feed.relaxation(now - b.feed_time);
+        coat_relaxation = e->coat_relaxation(now - b.feed_time);
     }
     for (const Hair &a : b.hairs) {
         *out++ = a.u;
@@ -2678,10 +2735,11 @@ int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
         *out++ = a.y * e->pixels_per_unit;
         *out++ = a.down ? float(a.contact_kind()) : 0.f;
         *out++ = a.radius * e->pixels_per_unit;
-        Paint tip = a.tip, belly = a.belly;
+        Paint tip = a.tip, belly = a.belly, skin = a.skin, pocket = a.pocket;
+        a.relax_coat(skin,pocket,coat_relaxation);
         if (relaxation > 0)
             BrushFeed::exchange(belly, tip, a.belly_capacity, a.tip_capacity, relaxation);
-        for (const Paint *p : std::initializer_list<const Paint *>{&tip, &belly, &a.skin, &a.pocket}) {
+        for (const Paint *p : std::initializer_list<const Paint *>{&tip, &belly, &skin, &pocket}) {
             *out++ = p->amount;
             *out++ = p->amount * p->color.tracer;
         }

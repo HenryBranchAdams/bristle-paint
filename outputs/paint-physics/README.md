@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+A wet flat carried through air now produces the same two clean prints as a wait of equal duration when every tip clears the canvas. The recommended configuration saves this contact rule. An optional suspended-coat relaxation remains uncalibrated. [Matched paths, thirteen oil crossings and four filmed flicks](Suspended-coat.md)
+
 The first receiver can now be pressed more lightly while keeping the gesture and second landing fixed. A near-zero pressure on a smooth receiver deposited zero paint and still reduced the following print by 41%. The matched loaded windows also show how strongly relief can differ at similar film thickness and hiding. [Sweep, exchange controls and smooth–prepared comparison](Print-pressure.md)
 
 Replaying the same bristle paths and direct tip widths had little effect on the first clean print. Across three internal loads, recovered paint switched from printing predominantly at the bristle flanks to printing at the tips. The headless `carry --routes` observation measures each contribution. [Matched geometry, paint between hairs and two prints](Print-contact.md)
@@ -110,7 +112,7 @@ The headless brush can now start from a balance reading and carry that paint thr
 
 The joined physical trial freezes a straight pull and a wet crossing through two landings using one gravimetrically fitted thickness scale. Experiments on real flat brushes now test force and film transfer across fluids, and contrast depletion across four successive strokes. [Physical evidence, failures and headless commands](Flat-brush-trials.md)
 
-The current layer test keeps the artist’s preferred colors and records where red and blue sit inside the same deposit. It includes matched magnifications of a real crossing, a withheld glaze thickness and 17 reserved oil tints over measured black and white cards. [Crossing and physical measurements](../flat-oil-layers/README.md)
+The ordered-layer study records where red and blue sit inside the same deposit under its archived optical settings. It includes matched magnifications of a real crossing, a withheld glaze thickness and 17 reserved oil tints over measured black and white cards. [Crossing and physical measurements](../flat-oil-layers/README.md)
 
 Five pure Winton oil paints and four white tints now predict 24 reserved opaque mixtures with a mean color error of 3.39 ΔE₀₀, compared with 11.77 in the current engine. The measured palette is available as a second view of a saved stroke’s actual deposited amounts. Henry’s preferred swatches replay identically. [Physical mixtures and the same crossing](evidence/weighed-oil-mixtures/Weighed-red-and-blue.png) · [Calibration, errors and limits](Pigment-and-surface.md)
 

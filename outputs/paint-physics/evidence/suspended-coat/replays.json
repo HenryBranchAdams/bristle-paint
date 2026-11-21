@@ -1,0 +1,2081 @@
+{
+  "kernel": "65b777d5800d0b2e",
+  "store_order": [
+    "tip",
+    "belly",
+    "skin",
+    "pocket"
+  ],
+  "rows": [
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.000319723743456998,
+        0.002391929697617889,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03829824695831519,
+        0.01770702559406
+      ],
+      "wipe_mg": 0.34648190973160375,
+      "rgb_sha256": [
+        "855b48e0a7b829aecdde0d04aba2f43489c2b2f4f84f0f3837f0a351dd673ca4",
+        "fc0ba4cbad163f3f984424e98a4908252a1a8ef7bb766003bbf6c418e698f8dd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.00031972373745607917,
+        0.0023919294158741837,
+        0.2570835768795014,
+        0.14269195863723758
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.02821017979304092,
+        0.0200454425175042
+      ],
+      "wipe_mg": 0.35423155281357743,
+      "rgb_sha256": [
+        "e9c71a1c69224831c2db51ebcd4b1bc7bde8afb5b651bd1f77d424e75ef01466",
+        "5c0a06cdb4ed5daa64716adebbc4bf6671eb02b8790e2cb53333d3ffd45319ce"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 129,
+          "different_pixels": 8090
+        },
+        {
+          "max_channel": 54,
+          "different_pixels": 7141
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.0003197237545304234,
+        0.002391929434873164,
+        0.2684321065330506,
+        0.13134340171231776
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.02382587213014687,
+        0.01970562344073433
+      ],
+      "wipe_mg": 0.35895567669039125,
+      "rgb_sha256": [
+        "4c76ea6cfa1a58810854ecc3db1848fc37fd36d7e2d717ac357afd3d333058c2",
+        "1f87ee49fddcb2dad4e9351116872d7851272622e04cc8aefbf1640f831c7b90"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 162,
+          "different_pixels": 8656
+        },
+        {
+          "max_channel": 85,
+          "different_pixels": 7319
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.0001397340319605428,
+        0.0025719189955666667,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03869166158102483,
+        0.020643433024812165
+      ],
+      "wipe_mg": 0.34315207737866926,
+      "rgb_sha256": [
+        "02619d43c429f7c59954b124e0d6682100e08b55a0e79e00cb7e6a09d7cd3b82",
+        "9fbeed41d57e1a528f512c62794271e046c57eb67eb24896df5f435141370d93"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.00013973403280295317,
+        0.002571919113900513,
+        0.2656502329444886,
+        0.13412530109405518
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.02853520804518826,
+        0.022722020134558943
+      ],
+      "wipe_mg": 0.351229936825308,
+      "rgb_sha256": [
+        "d9b8d340c442a9dba22ce30e17cf0923ec3d0ec5bfc033c92320114e2d0dd572",
+        "1b7b2eec3202c8af2d135e86516ef1d7eb077789ca0cad0b492dc732d6d3ed10"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 149,
+          "different_pixels": 8208
+        },
+        {
+          "max_channel": 48,
+          "different_pixels": 6823
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.00013973403404874267,
+        0.002571919118594379,
+        0.29826353495597846,
+        0.10151196210661206
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.02414701364690141,
+        0.020593201902034466
+      ],
+      "wipe_mg": 0.3577469186273625,
+      "rgb_sha256": [
+        "0b9a83e87dac1db0af4c47ef1b822dfdfacaf2ec474d2b389c0ccbd1e33a97fc",
+        "f1db77e41de115aa6d0ef46327521d476bef9221b305fdd55adfd847132b8411"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 161,
+          "different_pixels": 8720
+        },
+        {
+          "max_channel": 98,
+          "different_pixels": 7752
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        6.796140482976626e-05,
+        0.002643691745176912,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.04222794443630426,
+        0.025543144581340556
+      ],
+      "wipe_mg": 0.33471606309192636,
+      "rgb_sha256": [
+        "d6c9e8d0586139a7d7beb2a2288eb3e0e32284f9db91b978e0874e4f55214e4e",
+        "ce988c4101bf30f1d30bb37efbea31e0b2e5767c8e1da791c57f75e8f672ec0d"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        6.796140872313118e-05,
+        0.0026436918471194814,
+        0.2631883067131043,
+        0.13658721520662312
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.030350620285812504,
+        0.027359739269806577
+      ],
+      "wipe_mg": 0.3447767366949258,
+      "rgb_sha256": [
+        "1c28452962c0817ae2f3cc2a17cdb0d083eb2d4fc44edd7a85fbe7fa2bb1fd32",
+        "03aa21831ddeab56b765e807db18f0fb90458a8751ab8b91cd375aea8abc8011"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 154,
+          "different_pixels": 8243
+        },
+        {
+          "max_channel": 111,
+          "different_pixels": 7702
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        6.796141131948391e-05,
+        0.002643691690526903,
+        0.31564142452239996,
+        0.08413408400445946
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.0295800049686107,
+        0.021268213236515416
+      ],
+      "wipe_mg": 0.35163896040969667,
+      "rgb_sha256": [
+        "a3a99b98131b820e65966989e00a5d23871946aab615bf7a960c119d64937ec3",
+        "009ba8742656cf6a75261a12668168f841f75da2368e2c12b91a6f8f13744e40"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 145,
+          "different_pixels": 8540
+        },
+        {
+          "max_channel": 122,
+          "different_pixels": 7953
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 1e-09,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.00013973403482901635,
+        0.0025719193138927228,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.037988764909067094,
+        0.020546757253803782
+      ],
+      "wipe_mg": 0.3439516058624982,
+      "rgb_sha256": [
+        "f61813c6ff320b0dafa40a777e216d8e706dcb08f2e6e410575b299f26e661c3",
+        "0f195ebc7059541a380959667c22db60d892b7e59493605e5a61be8349d9790d"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 41,
+          "different_pixels": 3720
+        },
+        {
+          "max_channel": 33,
+          "different_pixels": 3088
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 4,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.0001397340433482896,
+        0.0025719192894361922,
+        0.2956009598445893,
+        0.10417450046562592
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.024031407276199856,
+        0.020643873960284803
+      ],
+      "wipe_mg": 0.35781182902187236,
+      "rgb_sha256": [
+        "affe3d9c2588938d6d02a1116e2e3b8e528b4bd60c7f9fb3e36ca9a3c6189411",
+        "ec03e9483c7f377deff309c514faeeef763e842eca00ee4db3704bb6151a610e"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 161,
+          "different_pixels": 8719
+        },
+        {
+          "max_channel": 95,
+          "different_pixels": 7761
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "split wait",
+      "duration_ms": 265,
+      "peak": 0.0,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.00013973403605763455,
+        0.0025719190600886946,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.038691661662975024,
+        0.020643432989116122
+      ],
+      "wipe_mg": 0.3431520777311655,
+      "rgb_sha256": [
+        "02619d43c429f7c59954b124e0d6682100e08b55a0e79e00cb7e6a09d7cd3b82",
+        "9fbeed41d57e1a528f512c62794271e046c57eb67eb24896df5f435141370d93"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "recessed",
+      "interval": "spare",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.0001397340319605428,
+        0.0025719189955666667,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03869166129108984,
+        0.020643433052013722
+      ],
+      "wipe_mg": 0.3431520773879825,
+      "rgb_sha256": [
+        "02619d43c429f7c59954b124e0d6682100e08b55a0e79e00cb7e6a09d7cd3b82",
+        "9fbeed41d57e1a528f512c62794271e046c57eb67eb24896df5f435141370d93"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 1435,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.002217509821392596,
+        0.0039404133673757325,
+        0.29209683033466344,
+        0.07355997228878086
+      ],
+      "intervening_mg": 0.030672422643960855,
+      "prints_mg": [
+        0.016124637436267464,
+        0.014623666901402162
+      ],
+      "wipe_mg": 0.3410664361229613,
+      "rgb_sha256": [
+        "a04be2e1784eb646ff10fe90cc7753a1a8cb1637ae1c3d4200391e5cf6232e6e",
+        "65485ff7eb0d482ed2a45865e32f8e01bb612434f85604ea08f2ee252d2a6a21"
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 2,
+      "reached_hair_samples": 2846,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.00224957164477557,
+        0.003965116319097579,
+        0.2909040723943711,
+        0.07451096157447204
+      ],
+      "intervening_mg": 0.030857432417595046,
+      "prints_mg": [
+        0.015955762284532025,
+        0.014617848362705707
+      ],
+      "wipe_mg": 0.34105614447475097,
+      "rgb_sha256": [
+        "e0553edefaf56bc266c125912211b2001aa3113b8bbe06c49dd01ada6d7d6234",
+        "0478e646c958f6d1edc5e9e005d6a552454d082e51eaa034c5cf3495462fef22"
+      ]
+    },
+    {
+      "model": "previous",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 4,
+      "reached_hair_samples": 5619,
+      "incoming_hairs": [
+        "628810c123f39d6aa7b905acd19858349ac62a1d6613494dab18789b545f04c6",
+        "6d7093c855231b5ad2d8f449fa5263c60b89100720b434c1c760bdbcea286850"
+      ],
+      "entry_stores_mg": [
+        0.0004461532539210749,
+        0.002265499947108329,
+        0.39640806931495676,
+        0.003367452139034868
+      ],
+      "exit_stores_mg": [
+        0.0022802765386924152,
+        0.004032447785660626,
+        0.2893917759990693,
+        0.07555510294528447
+      ],
+      "intervening_mg": 0.031227638278780175,
+      "prints_mg": [
+        0.015812225261674584,
+        0.014562436428500147
+      ],
+      "wipe_mg": 0.3408850208282586,
+      "rgb_sha256": [
+        "f242b67a74a6894000822256b247bea70eb17be633f240006663a51f7780f75c",
+        "fd9611d0b7ec32c055183ec47f4798e787a21835e1a5f923bc7cc57f9135ea45"
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.00031978589442762317,
+        0.0023941949906013914,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03838291694728384,
+        0.017571757555406423
+      ],
+      "wipe_mg": 0.34660323229572587,
+      "rgb_sha256": [
+        "40d9b749e8b38a7a8fa0ba88b37da76e127279d20179028bd4067b94995b1421",
+        "5d09f8177e95a16ccee6d66513b0b2922198d7dd1c39d922ea9a595bf728bd66"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.00031978590075101246,
+        0.00239419488105923,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.038382916965410616,
+        0.017571758281140097
+      ],
+      "wipe_mg": 0.34660323434127815,
+      "rgb_sha256": [
+        "40d9b749e8b38a7a8fa0ba88b37da76e127279d20179028bd4067b94995b1421",
+        "5d09f8177e95a16ccee6d66513b0b2922198d7dd1c39d922ea9a595bf728bd66"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.00031978589203179587,
+        0.0023941949191316966,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.038382918240059336,
+        0.01757175848387039
+      ],
+      "wipe_mg": 0.34660323239265795,
+      "rgb_sha256": [
+        "40d9b749e8b38a7a8fa0ba88b37da76e127279d20179028bd4067b94995b1421",
+        "5d09f8177e95a16ccee6d66513b0b2922198d7dd1c39d922ea9a595bf728bd66"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.0001397551883364213,
+        0.0025742251869104804,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03853929578844495,
+        0.0264062906874346
+      ],
+      "wipe_mg": 0.33761235965804876,
+      "rgb_sha256": [
+        "3d450f41362ebb5926ac55e8d6bdb4099b40fc0de4e99dc0ea370dede481466f",
+        "56a6087b37ac9d790405f14e42466044a0fb224ed83ae4ebfd428595a5b58ebd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.0001397551872133045,
+        0.0025742257831618195,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03853929573026332,
+        0.02640629008787871
+      ],
+      "wipe_mg": 0.3376123594233205,
+      "rgb_sha256": [
+        "3d450f41362ebb5926ac55e8d6bdb4099b40fc0de4e99dc0ea370dede481466f",
+        "56a6087b37ac9d790405f14e42466044a0fb224ed83ae4ebfd428595a5b58ebd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.00013975518416322306,
+        0.002574225935209543,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.038539296069422094,
+        0.026406289897360415
+      ],
+      "wipe_mg": 0.3376123589185111,
+      "rgb_sha256": [
+        "3d450f41362ebb5926ac55e8d6bdb4099b40fc0de4e99dc0ea370dede481466f",
+        "56a6087b37ac9d790405f14e42466044a0fb224ed83ae4ebfd428595a5b58ebd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        6.796621632740427e-05,
+        0.0026460133923962717,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.04224318406768868,
+        0.024927092580534944
+      ],
+      "wipe_mg": 0.33538760470684104,
+      "rgb_sha256": [
+        "d7a550086f6fb6c349e0e3066834eb305128aacf9fc03d2032da73ee9c0bcb70",
+        "5e06b5d10dee652e0f93b411165f48de2824bb6ad714b461a389063c7719abda"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        6.796621364286694e-05,
+        0.0026460149103775627,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.04224318463051949,
+        0.024927094056846264
+      ],
+      "wipe_mg": 0.3353876067862812,
+      "rgb_sha256": [
+        "d7a550086f6fb6c349e0e3066834eb305128aacf9fc03d2032da73ee9c0bcb70",
+        "5e06b5d10dee652e0f93b411165f48de2824bb6ad714b461a389063c7719abda"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        6.796621526424135e-05,
+        0.002646014687959106,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.04224318348304773,
+        0.024927094100918302
+      ],
+      "wipe_mg": 0.3353876069179562,
+      "rgb_sha256": [
+        "d7a550086f6fb6c349e0e3066834eb305128aacf9fc03d2032da73ee9c0bcb70",
+        "376d09c2423b739f49786e6a1e92ca121b406ad57de63b5a295d871147ff61e6"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 1,
+          "different_pixels": 1
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 1e-09,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.0001397551936471428,
+        0.002574225786961616,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.038539296619650706,
+        0.026406290818360958
+      ],
+      "wipe_mg": 0.33761235958507263,
+      "rgb_sha256": [
+        "3d450f41362ebb5926ac55e8d6bdb4099b40fc0de4e99dc0ea370dede481466f",
+        "56a6087b37ac9d790405f14e42466044a0fb224ed83ae4ebfd428595a5b58ebd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 4,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.00013975518599138015,
+        0.00257422605181113,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03853929570431917,
+        0.026406290025895757
+      ],
+      "wipe_mg": 0.33761236037752573,
+      "rgb_sha256": [
+        "3d450f41362ebb5926ac55e8d6bdb4099b40fc0de4e99dc0ea370dede481466f",
+        "56a6087b37ac9d790405f14e42466044a0fb224ed83ae4ebfd428595a5b58ebd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "split wait",
+      "duration_ms": 265,
+      "peak": 0.0,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.00013975518872131948,
+        0.0025742256692610687,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.0385392955597484,
+        0.02640629028949842
+      ],
+      "wipe_mg": 0.3376123601560467,
+      "rgb_sha256": [
+        "3d450f41362ebb5926ac55e8d6bdb4099b40fc0de4e99dc0ea370dede481466f",
+        "56a6087b37ac9d790405f14e42466044a0fb224ed83ae4ebfd428595a5b58ebd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "recessed",
+      "interval": "spare",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.0001397551883364213,
+        0.0025742251869104804,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03853929578844495,
+        0.0264062906874346
+      ],
+      "wipe_mg": 0.33761235965804876,
+      "rgb_sha256": [
+        "3d450f41362ebb5926ac55e8d6bdb4099b40fc0de4e99dc0ea370dede481466f",
+        "56a6087b37ac9d790405f14e42466044a0fb224ed83ae4ebfd428595a5b58ebd"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 1435,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.0022941675683856018,
+        0.004071010641753674,
+        0.26424602862834934,
+        0.09237902306035164
+      ],
+      "intervening_mg": 0.03956766565375697,
+      "prints_mg": [
+        0.01351898281077754,
+        0.0171671247388847
+      ],
+      "wipe_mg": 0.3323041420122039,
+      "rgb_sha256": [
+        "3f6cdd9fcb605d4de7704200bb7d5201e6f31540e2624acb4c71314c86cc25d6",
+        "47baa3eec723318a366b17e0455a431ad66a4e586a4dacefcc2c73769480acbe"
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 2,
+      "reached_hair_samples": 2846,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.0023223919091373687,
+        0.004091144992634655,
+        0.2562282633447648,
+        0.100904363193512
+      ],
+      "intervening_mg": 0.039011817189364015,
+      "prints_mg": [
+        0.013313640561612383,
+        0.017411040244807708
+      ],
+      "wipe_mg": 0.33282148218971697,
+      "rgb_sha256": [
+        "4937e09a24dc030c8d2078516916a121f3921e4988b688c2c8812cb5d5b6bfdf",
+        "0242a24a8a2a564b7971298ebc1250067f19765aec39cfb5e8e86a9e7a4fc4b4"
+      ]
+    },
+    {
+      "model": "resolved",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 4,
+      "reached_hair_samples": 5619,
+      "incoming_hairs": [
+        "41e859ed2daaadecf4d1485f1dead63473eff7a4662bd1694c788a7dba27f7c6",
+        "33144a979ba951b801109ae8345158e3187d621034612345f45f93e961ac1c78"
+      ],
+      "entry_stores_mg": [
+        0.0004462442044389901,
+        0.0022677367575466637,
+        0.39271662063598645,
+        0.007127308107912542
+      ],
+      "exit_stores_mg": [
+        0.002361011654399336,
+        0.004171494974866511,
+        0.2517195512199403,
+        0.10504118103027346
+      ],
+      "intervening_mg": 0.03926474999037369,
+      "prints_mg": [
+        0.013063146656896165,
+        0.017464432579680247
+      ],
+      "wipe_mg": 0.33276567811954083,
+      "rgb_sha256": [
+        "4604aa03bc6ca8c5f9f00d48c4c46d024b95809f91c618d3e615728c308037e6",
+        "9446ef1ef9b47f36263b2100867c3814a752af6724ab19559acf05336a6f3a08"
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.0003197867192814011,
+        0.0023941956539265817,
+        0.3950170736885072,
+        0.004826907031089069
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.0385772674464209,
+        0.017629857248006007
+      ],
+      "wipe_mg": 0.346350840316962,
+      "rgb_sha256": [
+        "3db409663fb21f528bd49e4f93db4e1e6ecb5b1fef9ff7b93187e819f711c194",
+        "0ff4b3789afcde242a7014d82709505663fba4d6b4b0f59d530bf4e1fa61bef1"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.0003197867244033842,
+        0.002394195416811854,
+        0.39501706527709973,
+        0.004826907238513232
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.038577265377742,
+        0.01762985617389986
+      ],
+      "wipe_mg": 0.34635082996431976,
+      "rgb_sha256": [
+        "3db409663fb21f528bd49e4f93db4e1e6ecb5b1fef9ff7b93187e819f711c194",
+        "0ff4b3789afcde242a7014d82709505663fba4d6b4b0f59d530bf4e1fa61bef1"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 65,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.0003197867169600796,
+        0.0023941953710839158,
+        0.39501704588890085,
+        0.004826907425522805
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03857726281268055,
+        0.017629856587895634
+      ],
+      "wipe_mg": 0.346350805067576,
+      "rgb_sha256": [
+        "3db409663fb21f528bd49e4f93db4e1e6ecb5b1fef9ff7b93187e819f711c194",
+        "0ff4b3789afcde242a7014d82709505663fba4d6b4b0f59d530bf4e1fa61bef1"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.00013975555512850407,
+        0.0025742259052209562,
+        0.39767511133193983,
+        0.0021688691662251954
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03900945824281095,
+        0.026620069763793157
+      ],
+      "wipe_mg": 0.3369284364163586,
+      "rgb_sha256": [
+        "4a1aec5359220c279b44afa6174b24ca4a4a6ae7dba0328603aeaed587198c00",
+        "604de5eac04301885e366258d1a9570d38fbd067b877c49d084e5edeab6adc28"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.00013975555292505308,
+        0.0025742267446219927,
+        0.39767511054039006,
+        0.0021688692848384383
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.039009456630688256,
+        0.026620070878221703
+      ],
+      "wipe_mg": 0.33692843619142787,
+      "rgb_sha256": [
+        "2724519cd8b98614171c8ecdf81a2c56c2d0005c9b574d39839954e673cf132a",
+        "604de5eac04301885e366258d1a9570d38fbd067b877c49d084e5edeab6adc28"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 1,
+          "different_pixels": 1
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.000139755551663111,
+        0.002574226963855327,
+        0.3976751217269898,
+        0.0021688692107051616
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.039009457870604766,
+        0.02662007059614855
+      ],
+      "wipe_mg": 0.33692843693841146,
+      "rgb_sha256": [
+        "40c8fe1c04c7066e8396933685e043a8ac234f9deafbac4baf7f732aa8c3f15b",
+        "604de5eac04301885e366258d1a9570d38fbd067b877c49d084e5edeab6adc28"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 1,
+          "different_pixels": 2
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "wait",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        6.796639831016367e-05,
+        0.0026460146999731666,
+        0.3997537889194489,
+        9.019377177348363e-05
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.042773108760398346,
+        0.024909185725365615
+      ],
+      "wipe_mg": 0.3348756530095326,
+      "rgb_sha256": [
+        "40a2bc62edd6d213c6aa6f6e2e5d16be1f09a32351ee7023e9b1af35efcb1e62",
+        "f6e9fb5e9d589df29d08e355c1d32bf0a01831b99bff45f1c033d54bfae85524"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "still",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        6.79663953252748e-05,
+        0.002646015987731517,
+        0.3997537841129304,
+        9.019384079379962e-05
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.04277310604371263,
+        0.024909182025345606
+      ],
+      "wipe_mg": 0.33487564492820976,
+      "rgb_sha256": [
+        "40a2bc62edd6d213c6aa6f6e2e5d16be1f09a32351ee7023e9b1af35efcb1e62",
+        "f6e9fb5e9d589df29d08e355c1d32bf0a01831b99bff45f1c033d54bfae85524"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 1060,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        6.796639786167363e-05,
+        0.002646015837509186,
+        0.3997537728309632,
+        9.019386275671424e-05
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.042773099317941786,
+        0.024909181674890132
+      ],
+      "wipe_mg": 0.33487564019533206,
+      "rgb_sha256": [
+        "40a2bc62edd6d213c6aa6f6e2e5d16be1f09a32351ee7023e9b1af35efcb1e62",
+        "8940fe4d1a2e4bacf65fedcf663bf6c64a355a788d935a166ad0f12bc2ab5b89"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 1,
+          "different_pixels": 1
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 1e-09,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.0001397555615800957,
+        0.0025742267834395175,
+        0.39767511862754834,
+        0.0021688692922145134
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03900945769852116,
+        0.02662007140881384
+      ],
+      "wipe_mg": 0.3369284395587574,
+      "rgb_sha256": [
+        "40c8fe1c04c7066e8396933685e043a8ac234f9deafbac4baf7f732aa8c3f15b",
+        "604de5eac04301885e366258d1a9570d38fbd067b877c49d084e5edeab6adc28"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 1,
+          "different_pixels": 2
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 4,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.000139755552373681,
+        0.0025742267697863286,
+        0.39767502060890203,
+        0.002168869045078755
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.039009446093397966,
+        0.02662006708880773
+      ],
+      "wipe_mg": 0.3369283591145488,
+      "rgb_sha256": [
+        "384918fc9b8a37b3db71037a7e2e15d16c876d0692fb479627a09e5cbb13859a",
+        "4a0c13a056fb962204c89f73518327f944196131b83eed6294596826f3a9ec0a"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 1,
+          "different_pixels": 3
+        },
+        {
+          "max_channel": 1,
+          "different_pixels": 1
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "split wait",
+      "duration_ms": 265,
+      "peak": 0.0,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.0001397555552852282,
+        0.0025742265191487975,
+        0.3976751088237763,
+        0.0021688692603260284
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03900945939391831,
+        0.026620071372165197
+      ],
+      "wipe_mg": 0.33692843428478825,
+      "rgb_sha256": [
+        "18b14dcb13219fac7b098b0591a0b5f4fe4365e1eb8577dc64be885ce9655e14",
+        "604de5eac04301885e366258d1a9570d38fbd067b877c49d084e5edeab6adc28"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 1,
+          "different_pixels": 3
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "recessed",
+      "interval": "spare",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 0,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.00013975555512850407,
+        0.0025742259052209562,
+        0.39767511133193983,
+        0.0021688691662251954
+      ],
+      "intervening_mg": 0.0,
+      "prints_mg": [
+        0.03900945824281095,
+        0.026620070064355024
+      ],
+      "wipe_mg": 0.3369284346209922,
+      "rgb_sha256": [
+        "4a1aec5359220c279b44afa6174b24ca4a4a6ae7dba0328603aeaed587198c00",
+        "604de5eac04301885e366258d1a9570d38fbd067b877c49d084e5edeab6adc28"
+      ],
+      "wait_pixel_deltas": [
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        },
+        {
+          "max_channel": 0,
+          "different_pixels": 0
+        }
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 1,
+      "reached_hair_samples": 1435,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.0022949725526571277,
+        0.00407230261527002,
+        0.2673034534168244,
+        0.08918702131479982
+      ],
+      "intervening_mg": 0.039700220621364246,
+      "prints_mg": [
+        0.013624710503335496,
+        0.017318061501014573
+      ],
+      "wipe_mg": 0.3319149904838429,
+      "rgb_sha256": [
+        "f38d58ca209a40d8d2c123e1bc07eda96cbd201e0cff2dcb8700b8098e7b1ab4",
+        "299c77f0bf380db39c39dcb4000cb6c58e952f3a7b77a0d2a1bfe12a1b0871a9"
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 2,
+      "reached_hair_samples": 2846,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.002323207228221,
+        0.0040924465780705225,
+        0.260031747956276,
+        0.09696858452916148
+      ],
+      "intervening_mg": 0.03914203930451521,
+      "prints_mg": [
+        0.013440351214390236,
+        0.01750276521479873
+      ],
+      "wipe_mg": 0.332472865296561,
+      "rgb_sha256": [
+        "ff273b460aa95a4c295a0407fe2dbb905de1b9a9d4c855a498682088ecea0cea",
+        "08e08c19b9fdb91cc29f5ca03b66e7a3004efa0b18ac1552a4bc1c4460ec509c"
+      ]
+    },
+    {
+      "model": "rest 0.25 s",
+      "support": "smooth at datum",
+      "interval": "travel",
+      "duration_ms": 265,
+      "peak": 0.62,
+      "refinement": 4,
+      "reached_hair_samples": 5619,
+      "incoming_hairs": [
+        "47a5febda33466572d0be99bbe236dcffd073bebf0961c69b46a8108b414e052",
+        "af421fdbd42a4c4bf1ff402c762347a9c353086e7b83df8e4babdd59b879a29c"
+      ],
+      "entry_stores_mg": [
+        0.00044624535563751136,
+        0.0022677368426509206,
+        0.39358382014274607,
+        0.006260160940289499
+      ],
+      "exit_stores_mg": [
+        0.0023618955703452234,
+        0.004172941201105715,
+        0.2559009609889985,
+        0.10072436708211902
+      ],
+      "intervening_mg": 0.03939792380753647,
+      "prints_mg": [
+        0.013262888408082872,
+        0.017501143464137316
+      ],
+      "wipe_mg": 0.33239615029865044,
+      "rgb_sha256": [
+        "03697663a9c938562d90c7f5636dd4b1c0d16b6619eece471d19ff738946273a",
+        "fd952f0a0c585f8301d44c394ff8281fd6e499838ef5b4d688e7bfdd0a2d7dd0"
+      ]
+    }
+  ]
+}

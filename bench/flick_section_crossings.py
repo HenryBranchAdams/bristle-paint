@@ -14,7 +14,7 @@ from scan_flanks import optical_blue
 from wet_tile import Engine, NATIVE_ID, baseline, save
 
 
-def main(archive):
+def main(archive, bundles=False):
     smudges.ARCHIVE=archive
     fit=experiment.fitted()
     starter=baseline()
@@ -40,7 +40,10 @@ def main(archive):
                     a["coat_fraction"]=.15
                     a["tip_fraction"]=1
             prefix=[]
-            for law in (0,4):
+            arms=[(MODES[0],0,None),(MODES[4],4,None)]
+            if bundles:
+                arms=[("previous",4,None),("resolved",4,0.),("rest 0.25 s",4,.25)]
+            for arm,law,rest_seconds in arms:
                 with Engine(doc) as b:
                     for a in doc["actions"][:3]: b.apply(a)
                     pre=hashlib.sha256(b.hair_states("receiver"))
@@ -48,6 +51,8 @@ def main(archive):
                         pre.update(b.surface(field))
                     prefix.append(pre.hexdigest())
                     b.lib.bp_inventory_tip_shape(b.handle, law==4)
+                    if rest_seconds is not None:
+                        b.lib.bp_bundle_contact(b.handle,rest_seconds)
                     b.apply(doc["actions"][3])
                     final=experiment.registered_frame(b,p,2)
                     state=b.stats()
@@ -64,15 +69,19 @@ def main(archive):
                     tracer=state["tracer"]
                     on_canvas=b.lib.bp_canvas_donor(b.handle)
                     tag_error=tracer["supplied"]-tracer["wiped"]-sum(tracer["on_brushes"].values())-on_canvas
-                    rows.append(dict(mark=mark,law=MODES[law],wake=scores,prefix=prefix[-1],tag_error=tag_error,
+                    rows.append(dict(mark=mark,law=arm,wake=scores,prefix=prefix[-1],tag_error=tag_error,
                         red_region_rgb_mae=float(abs(final.astype(float)-p.photo)[mask].mean()),
                         receiver_tag=state["tracer"]["on_brushes"]["receiver"],mass_error=state["balance_error"]))
                     assert max(abs(state["balance_error"]),abs(tag_error))<.003
-            assert prefix[0]==prefix[1]
-    save(OUT/"loaded-crossings.json",dict(kernel=NATIVE_ID,analysis_pixels_per_source_pixel=.32,rows=rows))
+            assert len(set(prefix))==1
+    destination=OUT.parent/"suspended-coat" if bundles else OUT
+    destination.mkdir(parents=True,exist_ok=True)
+    save(destination/"loaded-crossings.json",dict(kernel=NATIVE_ID,analysis_pixels_per_source_pixel=.32,rows=rows))
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path)
-    main(parser.parse_args().archive)
+    parser.add_argument("--suspended-coat",action="store_true",help="compare local bristle exchange on the receiving stroke")
+    args=parser.parse_args()
+    main(args.archive,args.suspended_coat)

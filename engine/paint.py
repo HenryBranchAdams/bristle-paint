@@ -24,6 +24,7 @@ from film_view import FilmView
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
+PRIOR_BUNDLE_ENGINE = "7ebf31bd6a5979c96b56ee9cf5910ffd61cd4403c4e3417fa00bfb2dfbb7c404"
 MIXED_LOAD_REFERENCE_ENGINE = "f752a30345603654c770d976c4ce64a389759133e619c646fb049484808920b0"
 WET_TIP_REFERENCE_ENGINE = "88497655b211c1844165377788a836762eed52d9e6b0610994a35071584485da"
 LIFT_BOUNDARY_REFERENCE_ENGINE = "b1882faa7b4ef1836ed1efba20215fb7c6b5a602d607ce9124846ceaaf4b5cdf"
@@ -224,7 +225,7 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
-    if row["engine"] not in (ENGINE_ID,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
+    if row["engine"] not in (ENGINE_ID,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
                              REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
                              MATERIAL_GRID_REFERENCE_ENGINE,TIP_PROFILE_REFERENCE_ENGINE,BEND_REFERENCE_ENGINE):
@@ -526,8 +527,13 @@ def serve(path, initial, oil=False):
             pass
     session = Session(path)
     try:
-        if document is not None and config_of(document) != session.config:
-            raise ValueError("requested canvas and brushes differ from the existing session")
+        if document is not None:
+            requested=config_of(document)
+            if oil and "bundle_contact" not in session.config:
+                # The preceding oil starter differs by this setting alone.
+                requested.pop("bundle_contact",None)
+            if requested!=session.config:
+                raise ValueError("requested canvas and brushes differ from the existing session")
         print(encode(dict(ok=True,session=str(path.resolve()),kernel=NATIVE_ID,**session.handle({"op":"observe"}))),flush=True)
         for line in sys.stdin:
             try:

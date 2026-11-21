@@ -15,11 +15,13 @@ PATCHES = {"body": (118, 48, 26, 16), "crossing": (86, 83, 32, 17),
 CROP = (0, 0, 182, 200)
 
 
-def main(*, wet_tip_shape=None, output=OUT):
+def main(*, wet_tip_shape=None, bundle_contact=None, output=OUT):
     mark = json.loads((REGISTERED / "comparison.json").read_text())["marks"][3]
     starter = setup(mark["paper"])
     if wet_tip_shape is not None:
         starter["wet_tip_shape"] = wet_tip_shape
+    if bundle_contact is not None:
+        starter["bundle_contact"] = bundle_contact
     stroke, _, _ = path(starter, mark, "late")
     cases = ("loaded", "light", "wet", "set")
     sheet = Image.new("RGB", (4 * 192, 2 * 267), "#faf8f4")
@@ -48,6 +50,8 @@ def main(*, wet_tip_shape=None, output=OUT):
     report=dict(kernel=NATIVE_ID, patches_xywh=PATCHES, rows=rows)
     if wet_tip_shape is not None:
         report["wet_tip_shape"]=wet_tip_shape
+    if bundle_contact is not None:
+        report["bundle_contact"] = bundle_contact
     save(output / "coupon-lift.json", report)
     sheet.save(output / "Coupon-lift.png")
 

@@ -34,8 +34,8 @@ def controls():
         ("if (squeeze_depth>0) squeeze(solids", "if (squeeze_depth>0 && section_trial!=1) squeeze(solids"),
         ("inventory_tip_shape ? std::sqrt(a.exterior_share) : 1.f",
          "(inventory_tip_shape || section_trial==4) ? std::sqrt(a.exterior_share) : (section_trial==2 ? 0.f : 1.f)"),
-        ("(center - a.u * root_scale) * close, relax",
-         "(center - a.u * root_scale) * (section_trial==3 ? 0.f : close), relax"),
+        ("(center - a.u * root_scale) * close, response",
+         "(center - a.u * root_scale) * (section_trial==3 ? 0.f : close), response"),
     ])
 
 
@@ -207,42 +207,54 @@ def main(video):
     plate(pictures,phys,windows,rows)
 
 
-def followthrough(video, mark, select):
+def followthrough(video, mark, select, *, bundle_trial=False, collect_image=None):
     # Run the revised contact on the measured passage and both subsequent prints.
     # Donor preparation always uses the shipping rule, including its wipe.
+    labels = ("previous","resolved","rest 0.25 s") if bundle_trial else MODES
+    laws = (0,1,2) if bundle_trial else (0,2,4)
+    def bundle_setup(brush,law):
+        if bundle_trial and law:
+            brush.lib.bp_bundle_contact(brush.handle,0 if law==1 else .25)
     clock=movie(video)
     marks=json.loads((REGISTERED/"comparison.json").read_text())["marks"]
     images=[]
     for m,spec in zip(marks,[*MARKS,FOURTH]):
         _,_,phys=observe(video,clock,m["mark"],spec)
         doc=geometry(baseline(),"prepared",True)
+        if bundle_trial:
+            doc["wet_tip_shape"]="exterior_fraction"
         doc["canvas"]["paper"]=m["paper"]
         doc["brushes"]["flat"]=50
         doc["wet_rework"]["contact_boundary"]="lift_off"
         stroke,_,_=path(doc,m,"late")
         rect=(0,0,phys[4].shape[1],phys[4].shape[0])
-        for law in (0,2,4):
+        for law in laws:
             select(law,1)
             with Engine(doc) as b:
+                bundle_setup(b,law)
                 before=np.frombuffer(b.pixels(rect)[2],np.uint8).reshape(*phys[4].shape,3).astype(float)
                 b.apply(dict(doc["actions"][3],amount=.86,tracer=1,color="#dfc2b3"))
                 b.apply(stroke)
                 after=np.frombuffer(b.pixels(rect)[2],np.uint8).reshape(before.shape)
+                if collect_image:
+                    collect_image(m["mark"],labels[law],phys,before,after)
                 signal=(after-before)@phys[3]/(phys[3]@phys[3])
                 valid=phys[5]
                 body=valid&(phys[4]>=.6*phys[6])
-                images.append(dict(mark=m["mark"],law=MODES[law],body=float(signal[body].mean()),
+                images.append(dict(mark=m["mark"],law=labels[law],body=float(signal[body].mean()),
                     rms=rms(signal[valid]-phys[4][valid]),tail=phys[7](signal)["tail"],ledger=check_ledger(b)[1]))
     transfers=[]
     for support in ("smooth","prepared"):
         doc=geometry(baseline(),support,True)
+        if bundle_trial:
+            doc["wet_tip_shape"]="exterior_fraction"
         doc["canvas"]["paper"]=mark["paper"]
         doc["brushes"]["flat"]=50
         doc["wet_rework"]["contact_boundary"]="lift_off"
         del doc["leveling"]
         stroke,_,_=path(doc,mark,"late")
         for bed,charge in (("bare",.86),("bare",.2),("wet",.86),("wet",.2),("set",.2)):
-            for law in (0,2,4):
+            for law in laws:
                 select(0,1)
                 with Engine(doc) as b:
                     if bed!="bare":
@@ -255,6 +267,7 @@ def followthrough(video, mark, select):
                     for name in ("amount","tracer","mobile","bound"):
                         h.update(surface(b,name).tobytes())
                     select(law,1)
+                    bundle_setup(b,law)
                     stages=[]
                     for i,action in enumerate([stroke,*receiver_actions(doc)]):
                         previous=b.canvas_amount()
@@ -269,7 +282,7 @@ def followthrough(video, mark, select):
                             tag_held=tag["on_brushes"]["flat"],tag_net=tag["last_deposited"]-tag["last_picked_up"],
                             error=check_ledger(b)[1]))
                     if bed=="set": assert all(z["tag_held"]==0 and z["tag_net"]==0 for z in stages)
-                    transfers.append(dict(support=support,bed=bed,charge=charge,law=MODES[law],
+                    transfers.append(dict(support=support,bed=bed,charge=charge,law=labels[law],
                                           prefix=h.hexdigest(),stages=stages))
             assert len({r["prefix"] for r in transfers[-3:]})==1
     return dict(kernel=NATIVE_ID,filmed=images,transfers=transfers)

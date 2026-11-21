@@ -33,6 +33,7 @@
     "wet_length_widths": 1,
     "recharge_seconds": 0.16
   },
+  "bundle_contact": {"drive": "previous_contact"},
   "wet_tip_shape": "exterior_fraction",
   "wet_exchange": "coated_contact",
   "wet_rework": {

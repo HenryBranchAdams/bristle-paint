@@ -166,7 +166,7 @@ def main():
     prepared.pop("leveling")
     hover=hover_sampling(prepared)
     assert all(row["rgb_delta_vs_two_hover_endpoints"]["maximum"]==0 for row in hover)
-    with kernel(substitutions=(("unloading, airborne ? dt : -1.f);","unloading, -1.f);"),)):
+    with kernel(substitutions=(("unloading, airborne ? dt : -1.f, dt);","unloading, -1.f, dt);"),)):
         per_sample=hover_sampling(prepared)
     save(OUT/"hover.json",dict(kernel=NATIVE_ID,elapsed_time=hover,per_sample_control=per_sample))
     refined=[]

@@ -16,15 +16,18 @@ sys.path.insert(1,str(ROOT/"outputs/flat-oil-feed/bench"))
 from gestures import run as gesture_suite
 
 
-def main(scale):
+def main(scale, bundles=False):
     starter=baseline()
     rows=[]
-    for name in ("starter","exterior fraction"):
+    models=("previous","resolved") if bundles else ("starter","exterior fraction")
+    for name in models:
         def configured(doc):
             doc=dict(doc,format=starter["format"],pose_sampling=starter["pose_sampling"],
                      optical_depth_scale=starter["optical_depth_scale"])
             doc["canvas"]["ground_map"]["tuft_surface"]="firm_at_touchdown"
-            if name=="exterior fraction":
+            if name=="resolved":
+                doc["bundle_contact"]={"drive":"previous_contact"}
+            if bundles or name=="exterior fraction":
                 doc["wet_tip_shape"]="exterior_fraction"
             return Engine(doc)
         with tempfile.TemporaryDirectory() as temp:
@@ -37,11 +40,17 @@ def main(scale):
                 path=Path(temp)/f"gestures/{scale}x/{group}.json"
                 rows.append(dict(model=name,group=group,results=json.loads(path.read_text())))
     out=dict(kernel=NATIVE_ID,scale=scale,groups=rows)
+    destination=OUT.parent/"suspended-coat" if bundles else OUT
+    destination.mkdir(parents=True,exist_ok=True)
     if scale==1:
-        prepared_panels(wet_tip_shape="exterior_fraction",output=OUT)
+        prepared_panels(wet_tip_shape="exterior_fraction", output=destination,
+                        bundle_contact={"drive":"previous_contact"} if bundles else None)
         ops={}
-        for name in ("starter","exterior fraction"):
+        for name in models:
             artist=json.loads((ROOT/"studies/artist-flat.json").read_text())
+            artist.pop("bundle_contact",None)  # Freeze the historical wet-tip comparison.
+            if name=="resolved":
+                artist["bundle_contact"]={"drive":"previous_contact"}
             if name=="starter":
                 artist.pop("wet_tip_shape",None)
             else:
@@ -51,10 +60,12 @@ def main(scale):
             assert ops[name]["wipe after crossing"][-1]["donor_in_prints"]==[0,0]
             assert min(ops[name]["recommended"][-1]["donor_in_prints"])>0
         out["operating"]=ops
-    save(OUT/f"suite-{scale}x.json",out)
+    save(destination/f"suite-{scale}x.json",out)
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scale",type=int,choices=[1,2,4])
-    main(parser.parse_args().scale)
+    parser.add_argument("--suspended-coat",action="store_true")
+    args=parser.parse_args()
+    main(args.scale,args.suspended_coat)

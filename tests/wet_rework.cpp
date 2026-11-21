@@ -680,7 +680,96 @@ static void peeling_sources() {
     }
 }
 
+static void bundle_pair_control() {
+    for (int touching : {-1,0,1}) {
+        Engine e(24,24,1,0xffffff,60,false,1);
+        e.resolved_bundles=true;
+        e.add_brush(6,1);
+        Brush &b=e.brushes[0];
+        b.hairs.resize(2);
+        int rich=touching==1 ? 1 : 0;
+        for (int j=0;j<2;++j) {
+            Hair &a=b.hairs[j];
+            a.skin_capacity=2;
+            a.skin.amount=j==rich ? 2 : 1;
+            a.skin.color.tracer=j==rich ? 1 : 0;
+            a.x=a.y=12;
+            a.u=j==0 ? -.01f : .01f;
+            a.bridged_left=j!=0;
+            a.bridge_threshold=0;
+            a.down=j==touching;
+            a.mechanical_contact=j==0 && a.down;
+            a.immersed_only=j==1 && a.down;
+        }
+        e.wet_bundles(b,{10,12,12,.5,0,0},1,0,1,1,0,0,-1,.01);
+        double volume=0,tag=0;
+        for (auto &a : b.hairs) for (auto *p : {&a.skin,&a.pocket}) {
+            volume+=p->amount;
+            tag+=p->amount*p->color.tracer;
+        }
+        close_to(volume,3,1e-6);
+        close_to(tag,2,1e-6);
+        assert(b.hairs[1-rich].pocket.amount==0);
+        assert((b.hairs[rich].pocket.amount>0)==(touching>=0));
+        assert((b.hairs[1-rich].skin.color.tracer>0)==(touching>=0));
+    }
+}
+
+static void idle_coat_observation() {
+    Engine e(24,24,1,0xffffff,60,false,1);
+    bp_bundle_contact(&e,.25);
+    e.add_brush(6,1);
+    e.add_brush(6,2);
+    Hair &a=e.brushes[0].hairs[0];
+    a.skin_capacity=2;
+    a.skin.amount=2;
+    a.skin.color.tracer=1;
+    a.sheltered=true;
+    // The second brush is halfway through a stroke and the idle brush has
+    // not yet been advanced. A read at this clock must match finalization.
+    e.brushes[1].feed_time=.25;
+    int count=bp_hair_states(&e,0,nullptr,0);
+    std::vector<float> pending(14*count), committed(14*count);
+    bp_hair_states(&e,0,pending.data(),count);
+    assert(pending[12]>0 && a.pocket.amount==0);
+    e.finish_time(.25,&e.brushes[1]);
+    bp_hair_states(&e,0,committed.data(),count);
+    assert(pending==committed);
+}
+
+static void suspended_coat_control() {
+    for (int steps : {1,8,64}) {
+        Engine e(24,24,1,0xffffff,60,false,1);
+        e.resolved_bundles=true;
+        e.coat_rest_seconds=.25;
+        e.add_brush(6,1);
+        Hair &a=e.brushes[0].hairs[0];
+        a.skin_capacity=2;
+        a.skin_share=1.f/3.f;
+        a.sheltered=true;
+        a.skin.amount=2;
+        a.skin.color.tracer=1;
+        a.pocket.amount=.5;
+        a.pocket.color.tracer=0;
+        for (int k=1;k<=steps;++k) e.finish_wait(.25*k/steps);
+        double target=1.25;
+        close_to(a.pocket.amount,target+(.5-target)*std::exp(-1.),2e-6);
+        close_to(a.skin.amount+a.pocket.amount,2.5,2e-6);
+        close_to(a.skin.amount*a.skin.color.tracer+a.pocket.amount*a.pocket.color.tracer,2,3e-6);
+        a.sheltered=false;
+        e.finish_wait(20);
+        close_to(a.skin.amount,2,2e-6);
+        close_to(a.pocket.amount,.5,2e-6);
+        a.sheltered=true;
+        e.wipe(0,1);
+        assert(!a.sheltered && !a.bridged_left);
+    }
+}
+
 int main() {
+    suspended_coat_control();
+    bundle_pair_control();
+    idle_coat_observation();
     peeling_sources();
     displaced_age();
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
