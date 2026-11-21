@@ -22,6 +22,10 @@ A separate profile used short segments of Counterweight's broad underpainting an
 
 Sorting only the nonzero pressures saved about 5–7 ms of ordering on the broad clip. An alternate pass skipped roughly one fifth of its route visits, with overlapping total times. Reusing the current time for fully workable parcels covered every eligible pressure timestamp call. Its median time gains were 2.4% on the broad clip and 1.6% on the turn, with overlapping ranges. All three trials matched decoded RGB, nine material fields, ordered layers and engine statistics. The experimental shortcuts establish where local work can be avoided. Larger gains still depend on the pressure solve and transport through painted cells. [Paired exactness and timing receipts](pressure/controls.json)
 
+The shipping pressure path now records the receive fraction during routing and applies the finished parcels to the canvas in row order. Each cell receives after its upstream parcels have arrived. Older and fresh paint keep their original order within a cell. Four paired runs of the broad wet crossing fell from a median **1.774 s to 1.454 s**, an 18% reduction. The dense turn ran in 0.423 s before and 0.382 s after in that paired benchmark. Its earlier instrumented ranges overlapped. The measured speedup is for the tested strokes. [Uninstrumented timing pairs](pressure/receivers-timing.json) · [Routing phase and receive counts](pressure/receivers-profile.json)
+
+Two aged, overlapping three-color controls matched full decoded RGB, all eleven native field digests, ordered layer readouts, statistics and public material exports. The second control used coarser material sampling and a swept pressure step. The complete strict regression passed with zero decoded pixel differences for the archived loaded pull, dry tail and wet crossing. A rerun from Counterweight’s action log matched the previous underpaint and the final result after seven fast glint strokes in RGB and measured material fields. With resting flow enabled, both runs reached their wall limit during the seventh stroke. That replay ran alongside other jobs and establishes exactness for the fast result and the cost of leaving resting flow on in this case. [Overlap and layer proof](pressure/receivers-exact.json) · [Full regression](pressure/receivers-regression.json) · [Glint replay and memory](pressure/receivers-glint.json)
+
 
 ## Where resting flow spends time
 
@@ -75,4 +79,6 @@ python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.z
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip" --cached-preview
 python3 bench/counterweight_pressure.py "/path/to/Counterweight - Stroke Record.zip" \
   --output /path/to/pressure-profile
+python3 bench/pressure_receivers.py "/path/to/Counterweight - Stroke Record.zip" \
+  --output /path/to/pressure-comparison
 ```

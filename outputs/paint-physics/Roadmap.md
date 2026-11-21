@@ -15,7 +15,7 @@ Judge the whole stroke and native detail against real oil. Look for substantial 
 
 ## Next painting checkpoint
 
-On Counterweight's accumulated underpaint, the native crop took 58.53 seconds for six strokes with resting flow and 0.44 seconds without. Use `--oil-fast` for ordinary painting. Reopening a verified preview takes about 70 ms through the CLI. The first edit still reconstructs the paint state, which took 142–156 seconds on the crop. Pressure routing through wet paint and solving the pressure field accounted for 87% of a separate broad crossing. Focus further work on transport through painted cells and measure how replay time and memory scale to the whole canvas. [Counterweight timings, journal and paint fields](evidence/counterweight/README.md)
+On Counterweight's accumulated underpaint, the native crop took 58.53 seconds for six strokes with resting flow and 0.44 seconds without. Use `--oil-fast` for ordinary painting. Applying routed pressure parcels in row order shortened a separate broad wet crossing by 18% in paired tests. The updated kernel reproduced the crop after all seven fast closing strokes. Reopening a verified preview takes about 70 ms through the CLI. The first edit still reconstructs the paint state, which took 142–156 seconds on the crop. Measure how this cost and peak memory scale to a whole canvas. [Counterweight timings, journal and paint fields](evidence/counterweight/README.md)
 
 <a id="the-prepared-canvas-is-part-of-the-contact-model"></a>
 

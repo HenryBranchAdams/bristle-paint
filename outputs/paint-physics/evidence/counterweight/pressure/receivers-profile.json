@@ -1,0 +1,114 @@
+{
+  "baseline_commit": "2b976f53ead3aeb1300d70a8d3234a0a630235e5",
+  "baseline_native": "483ec97cdc9bbf94",
+  "scope": "Scratch prototype with separate profiling and counting builds. The timed suffix is one stroke on an identical developed prefix. Use receivers-timing.json for the uninstrumented production comparison.",
+  "route_note": "Route time includes sorting, transfers and canvas writes in both arms. Deferred receive time is a subset of route time.",
+  "checked_against_uninstrumented_baseline": [
+    "decoded RGB",
+    "nine native material fields",
+    "ordered offsets, amount, donor and kind in the recorded crop",
+    "complete engine statistics"
+  ],
+  "cases": {
+    "counterweight-wide": {
+      "routed_cells": 2056569,
+      "receive_counts": {
+        "receive_callbacks": 1908216,
+        "older_only": 53043,
+        "fresh_only": 363136,
+        "both": 1084859,
+        "no_parcel": 407178,
+        "repeat_callbacks": 0,
+        "older_aged_calls": 1078257,
+        "fresh_aged_calls": 320779,
+        "send_callbacks": 3262285
+      },
+      "all_states_match_uninstrumented_baseline": true,
+      "final_decoded_rgb_sha256": "9f17a3d998dcabcadabdb4a91989d23b689a056e028e20432be0ead9c2a0ebc8",
+      "interleaved_runs": [
+        {
+          "run": "stock-1",
+          "wall_s": 1.747261,
+          "route_s": 0.927808,
+          "deferred_receive_s": 0.0,
+          "solve_s": 0.574729,
+          "sort_s": 0.109102
+        },
+        {
+          "run": "deferred-2",
+          "wall_s": 1.445321,
+          "route_s": 0.640432,
+          "deferred_receive_s": 0.405013,
+          "solve_s": 0.576134,
+          "sort_s": 0.108303
+        },
+        {
+          "run": "deferred-3",
+          "wall_s": 1.461667,
+          "route_s": 0.64253,
+          "deferred_receive_s": 0.404954,
+          "solve_s": 0.593248,
+          "sort_s": 0.109913
+        },
+        {
+          "run": "stock-4",
+          "wall_s": 1.712683,
+          "route_s": 0.894779,
+          "deferred_receive_s": 0.0,
+          "solve_s": 0.585244,
+          "sort_s": 0.108775
+        }
+      ]
+    },
+    "dense-turn": {
+      "routed_cells": 473261,
+      "receive_counts": {
+        "receive_callbacks": 431520,
+        "older_only": 2959,
+        "fresh_only": 94294,
+        "both": 326165,
+        "no_parcel": 8102,
+        "repeat_callbacks": 0,
+        "older_aged_calls": 320462,
+        "fresh_aged_calls": 90532,
+        "send_callbacks": 915169
+      },
+      "all_states_match_uninstrumented_baseline": true,
+      "final_decoded_rgb_sha256": "d4261e8a2afbbd0bedda557604e097af5cc536031550738fe38dca1ac9937e22",
+      "interleaved_runs": [
+        {
+          "run": "stock-1",
+          "wall_s": 0.404074,
+          "route_s": 0.137329,
+          "deferred_receive_s": 0.0,
+          "solve_s": 0.143274,
+          "sort_s": 0.020776
+        },
+        {
+          "run": "deferred-2",
+          "wall_s": 0.382598,
+          "route_s": 0.114964,
+          "deferred_receive_s": 0.071057,
+          "solve_s": 0.144655,
+          "sort_s": 0.020644
+        },
+        {
+          "run": "deferred-3",
+          "wall_s": 0.421066,
+          "route_s": 0.133715,
+          "deferred_receive_s": 0.086616,
+          "solve_s": 0.159525,
+          "sort_s": 0.020589
+        },
+        {
+          "run": "stock-4",
+          "wall_s": 0.398164,
+          "route_s": 0.134274,
+          "deferred_receive_s": 0.0,
+          "solve_s": 0.141888,
+          "sort_s": 0.020459
+        }
+      ]
+    }
+  }
+}

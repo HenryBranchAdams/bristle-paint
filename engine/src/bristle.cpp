@@ -409,6 +409,7 @@ struct Engine {
     struct DisplacedPaint { RidgeFlow::Mixture older, fresh; };
     RimPressure rim_field;
     std::vector<DisplacedPaint> displacement_parcels;
+    std::vector<double> pressure_receiving_fraction;
     double squeezed_volume=0, squeezed_donor=0;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
     GroundContact contact_ground;
@@ -1274,14 +1275,23 @@ struct Engine {
             field.source[i]=p.older.amount+p.fresh.amount;
         }
         field.solve();
+        pressure_receiving_fraction.assign(batches.size(),-1.);
         field.route([&](int i,int j,double share) {
             batches[j].older.add_fraction(batches[i].older,share);
             batches[j].fresh.add_fraction(batches[i].fresh,share);
         },[&](int i,double share) {
+            pressure_receiving_fraction[i]=share;
+        });
+        // Upstream parcels reach each cell before its receive callback. Apply
+        // those independent canvas writes in row order, keeping old paint
+        // below fresh paint at each cell.
+        for (int i=0;i<nx*ny;++i) {
+            double share=pressure_receiving_fraction[i];
+            if (share<0) continue;
             int x=x0+i%nx, y=y0+i/nx;
             receive_displacement(x,y,batches[i].older,share,false,t,distance,width);
             receive_displacement(x,y,batches[i].fresh,share,true,t,distance,width);
-        });
+        }
     }
     void squeeze(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
         if (gap_pixel_um>0) {
