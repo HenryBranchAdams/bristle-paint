@@ -14,12 +14,15 @@ from scan_flanks import optical_blue
 from wet_tile import Engine, NATIVE_ID, baseline, save
 
 
-def main(archive, bundles=False):
+def main(archive, bundles=False, *, arms=None, configure_receiver=None, destination=None):
     smudges.ARCHIVE=archive
     fit=experiment.fitted()
     starter=baseline()
     with np.load(GROUND) as data:
         relief=prepare(data["plain_relief_um"].astype(float))
+    if arms is None:
+        arms=[("previous",4,None),("resolved",4,0.),("rest 0.25 s",4,.25)] if bundles else [
+            (MODES[0],0,None),(MODES[4],4,None)]
     rows=[]
     with experiment.archive() as source:
         for mark in PLAN_DATA["regression_marks"]:
@@ -40,9 +43,6 @@ def main(archive, bundles=False):
                     a["coat_fraction"]=.15
                     a["tip_fraction"]=1
             prefix=[]
-            arms=[(MODES[0],0,None),(MODES[4],4,None)]
-            if bundles:
-                arms=[("previous",4,None),("resolved",4,0.),("rest 0.25 s",4,.25)]
             for arm,law,rest_seconds in arms:
                 with Engine(doc) as b:
                     for a in doc["actions"][:3]: b.apply(a)
@@ -53,6 +53,8 @@ def main(archive, bundles=False):
                     b.lib.bp_inventory_tip_shape(b.handle, law==4)
                     if rest_seconds is not None:
                         b.lib.bp_bundle_contact(b.handle,rest_seconds)
+                    if configure_receiver is not None:
+                        configure_receiver(b,arm)
                     b.apply(doc["actions"][3])
                     final=experiment.registered_frame(b,p,2)
                     state=b.stats()
@@ -74,7 +76,8 @@ def main(archive, bundles=False):
                         receiver_tag=state["tracer"]["on_brushes"]["receiver"],mass_error=state["balance_error"]))
                     assert max(abs(state["balance_error"]),abs(tag_error))<.003
             assert len(set(prefix))==1
-    destination=OUT.parent/"suspended-coat" if bundles else OUT
+    if destination is None:
+        destination=OUT.parent/"suspended-coat" if bundles else OUT
     destination.mkdir(parents=True,exist_ok=True)
     save(destination/"loaded-crossings.json",dict(kernel=NATIVE_ID,analysis_pixels_per_source_pixel=.32,rows=rows))
 

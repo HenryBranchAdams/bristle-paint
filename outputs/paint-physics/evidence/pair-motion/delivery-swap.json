@@ -1,0 +1,109 @@
+{
+  "kernel": "65b777d5800d0b2e",
+  "analysis_crop": [
+    56,
+    51,
+    100,
+    79
+  ],
+  "results": {
+    "common 0.6 mm": {
+      "unscaled_trial_to_starter_total": 1.0062029880765617,
+      "rows": [
+        {
+          "footprints": "starter",
+          "delivery": "starter",
+          "fallback_share": 0.0,
+          "texture": {
+            "tangent_deg_from_down": -41.878477224083646,
+            "off_axis_fraction": 0.005150555610300287,
+            "gradient_rms": 3.8355660372643605
+          },
+          "minor_gradient_um_per_px": 0.275268492663206
+        },
+        {
+          "footprints": "starter",
+          "delivery": "trial",
+          "fallback_share": 3.1062093559028856e-06,
+          "texture": {
+            "tangent_deg_from_down": -41.804762649519546,
+            "off_axis_fraction": 0.00480809168024194,
+            "gradient_rms": 3.821495855019864
+          },
+          "minor_gradient_um_per_px": 0.26498406794175866
+        },
+        {
+          "footprints": "trial",
+          "delivery": "starter",
+          "fallback_share": 3.337703336197146e-06,
+          "texture": {
+            "tangent_deg_from_down": -42.18200597012255,
+            "off_axis_fraction": 0.006300368034383783,
+            "gradient_rms": 3.8868699645613227
+          },
+          "minor_gradient_um_per_px": 0.30851975032293616
+        },
+        {
+          "footprints": "trial",
+          "delivery": "trial",
+          "fallback_share": 0.0,
+          "texture": {
+            "tangent_deg_from_down": -42.15166681313815,
+            "off_axis_fraction": 0.005751650426559556,
+            "gradient_rms": 3.862707132459541
+          },
+          "minor_gradient_um_per_px": 0.2929463038667059
+        }
+      ]
+    },
+    "per hair 0.6 mm": {
+      "unscaled_trial_to_starter_total": 1.0051886579430562,
+      "rows": [
+        {
+          "footprints": "starter",
+          "delivery": "starter",
+          "fallback_share": 0.0,
+          "texture": {
+            "tangent_deg_from_down": -41.878477224083646,
+            "off_axis_fraction": 0.005150555610300287,
+            "gradient_rms": 3.8355660372643605
+          },
+          "minor_gradient_um_per_px": 0.275268492663206
+        },
+        {
+          "footprints": "starter",
+          "delivery": "trial",
+          "fallback_share": 0.0,
+          "texture": {
+            "tangent_deg_from_down": -42.24486440266234,
+            "off_axis_fraction": 0.006210217322126836,
+            "gradient_rms": 3.8641244345769707
+          },
+          "minor_gradient_um_per_px": 0.3045120636643794
+        },
+        {
+          "footprints": "trial",
+          "delivery": "starter",
+          "fallback_share": 0.00013778764938488265,
+          "texture": {
+            "tangent_deg_from_down": -41.536919068262634,
+            "off_axis_fraction": 0.007149609825678456,
+            "gradient_rms": 3.8091779165629385
+          },
+          "minor_gradient_um_per_px": 0.322086430783178
+        },
+        {
+          "footprints": "trial",
+          "delivery": "trial",
+          "fallback_share": 0.0,
+          "texture": {
+            "tangent_deg_from_down": -41.73586291905918,
+            "off_axis_fraction": 0.00772228944650464,
+            "gradient_rms": 3.813833505965575
+          },
+          "minor_gradient_um_per_px": 0.33514656130185405
+        }
+      ]
+    }
+  }
+}

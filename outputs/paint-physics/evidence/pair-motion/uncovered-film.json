@@ -1,0 +1,162 @@
+{
+  "registered_box": [
+    56,
+    51,
+    100,
+    79
+  ],
+  "sites": 390,
+  "last_frame": 407,
+  "untouched_ground_sites": 3073,
+  "threshold_checks": [
+    {
+      "chroma_threshold": 55,
+      "last_visible_frame": 396,
+      "first_clear_frame": 397
+    },
+    {
+      "chroma_threshold": 65,
+      "last_visible_frame": 396,
+      "first_clear_frame": 397
+    },
+    {
+      "chroma_threshold": 75,
+      "last_visible_frame": 396,
+      "first_clear_frame": 397
+    }
+  ],
+  "frames": [
+    {
+      "frame": 397,
+      "ms_after_clear": 0.0,
+      "mean_signal": 0.9214828974868735,
+      "patch_rms_to_final": 0.03614516752617185,
+      "untouched_rms_to_final": 0.019382656281609317,
+      "texture": {
+        "tangent_deg_from_down": -40.355921325038366,
+        "off_axis_fraction": 0.2709901026872276,
+        "gradient_rms": 0.022801523480761088
+      }
+    },
+    {
+      "frame": 398,
+      "ms_after_clear": 33.36199999999917,
+      "mean_signal": 0.9184589896518324,
+      "patch_rms_to_final": 0.03533291953439369,
+      "untouched_rms_to_final": 0.019091648263892414,
+      "texture": {
+        "tangent_deg_from_down": -36.95044256524583,
+        "off_axis_fraction": 0.2683705914264662,
+        "gradient_rms": 0.022732151499185192
+      }
+    },
+    {
+      "frame": 399,
+      "ms_after_clear": 66.72399999999834,
+      "mean_signal": 0.9141983993475046,
+      "patch_rms_to_final": 0.03547388624223957,
+      "untouched_rms_to_final": 0.019239324259539874,
+      "texture": {
+        "tangent_deg_from_down": -37.179768336605434,
+        "off_axis_fraction": 0.2745801624364577,
+        "gradient_rms": 0.022649532245010817
+      }
+    },
+    {
+      "frame": 400,
+      "ms_after_clear": 100.08699999999953,
+      "mean_signal": 0.9157501146964367,
+      "patch_rms_to_final": 0.034086719500262666,
+      "untouched_rms_to_final": 0.0189692936143018,
+      "texture": {
+        "tangent_deg_from_down": -37.20411589370007,
+        "off_axis_fraction": 0.2508245020266645,
+        "gradient_rms": 0.022621234534507623
+      }
+    },
+    {
+      "frame": 401,
+      "ms_after_clear": 133.4489999999987,
+      "mean_signal": 0.9239302645664476,
+      "patch_rms_to_final": 0.03209534106876618,
+      "untouched_rms_to_final": 0.017407045287889125,
+      "texture": {
+        "tangent_deg_from_down": -37.26252014178222,
+        "off_axis_fraction": 0.22565219793332408,
+        "gradient_rms": 0.023456604800937326
+      }
+    },
+    {
+      "frame": 402,
+      "ms_after_clear": 166.8109999999997,
+      "mean_signal": 0.9257016873120252,
+      "patch_rms_to_final": 0.03415919579386792,
+      "untouched_rms_to_final": 0.01710561812032912,
+      "texture": {
+        "tangent_deg_from_down": -38.11100682427882,
+        "off_axis_fraction": 0.21969265667711094,
+        "gradient_rms": 0.023386697361371684
+      }
+    },
+    {
+      "frame": 403,
+      "ms_after_clear": 200.17399999999907,
+      "mean_signal": 0.9221506856298108,
+      "patch_rms_to_final": 0.03548124477912025,
+      "untouched_rms_to_final": 0.013314148488375682,
+      "texture": {
+        "tangent_deg_from_down": -39.36188338353935,
+        "off_axis_fraction": 0.21596132922571723,
+        "gradient_rms": 0.023332443637017104
+      }
+    },
+    {
+      "frame": 404,
+      "ms_after_clear": 233.53599999999824,
+      "mean_signal": 0.9200214100015293,
+      "patch_rms_to_final": 0.026437672147932176,
+      "untouched_rms_to_final": 0.011985491241249433,
+      "texture": {
+        "tangent_deg_from_down": -35.11481577488104,
+        "off_axis_fraction": 0.21077689753056825,
+        "gradient_rms": 0.02705065161902364
+      }
+    },
+    {
+      "frame": 405,
+      "ms_after_clear": 266.89799999999923,
+      "mean_signal": 0.9073828821940153,
+      "patch_rms_to_final": 0.019891975707146712,
+      "untouched_rms_to_final": 0.011724405498302715,
+      "texture": {
+        "tangent_deg_from_down": -34.68033929478417,
+        "off_axis_fraction": 0.2023762646574601,
+        "gradient_rms": 0.02834428924408243
+      }
+    },
+    {
+      "frame": 406,
+      "ms_after_clear": 300.2609999999986,
+      "mean_signal": 0.9086098791864199,
+      "patch_rms_to_final": 0.01762599449257265,
+      "untouched_rms_to_final": 0.011294999974520931,
+      "texture": {
+        "tangent_deg_from_down": -34.93873019968414,
+        "off_axis_fraction": 0.20628181523389824,
+        "gradient_rms": 0.028106853321607953
+      }
+    },
+    {
+      "frame": 407,
+      "ms_after_clear": 333.6229999999996,
+      "mean_signal": 0.9092073201814752,
+      "patch_rms_to_final": 0.0,
+      "untouched_rms_to_final": 0.0,
+      "texture": {
+        "tangent_deg_from_down": -34.899845185943676,
+        "off_axis_fraction": 0.19418273944511424,
+        "gradient_rms": 0.02866536108045881
+      }
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 """Carry a fixed residual bend from the nylon experiment into oil-mark and wet-print trials."""
 import argparse
-import copy
 import json
 from pathlib import Path
 
@@ -9,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from matplotlib import font_manager
 
 from bend_memory import OUT
-from engine import HAIR_FIELDS
+from bend_path import match_tip_path, tip_path as sample_tip_path
 from ferrule_prints import document
 from ferrule_turn import source_image
 from lift_path import observations, render, image_contrast, score
@@ -20,34 +19,11 @@ from track_ground import (Engine, GROUND, OLD, NATIVE_ID, experiment, fit, gestu
 
 
 def tip_path(doc):
-    stroke=doc["actions"][-1]
-    times=[p[0] for p in stroke["points"]]
-    samples=[]
-    with Engine(doc) as brush:
-        for action in doc["actions"][:-1]:
-            brush.apply(action)
-        def observe(ms):
-            hairs=np.array(brush.hair_states("flat")).reshape(-1,len(HAIR_FIELDS))
-            samples.append((ms,*hairs[:,2:4].mean(axis=0,dtype=np.float64)))
-        brush.apply(stroke,observer=observe,interval_ms=.1)
-    t,x,y=np.asarray(samples).T
-    return np.column_stack([np.interp(times,t,axis) for axis in (x,y)])
+    return sample_tip_path(doc, Engine)
 
 
 def follow_tips(original, bent):
-    # The original gesture already uses the scanned spine. Estimate this extra
-    # correction at fixed iteration count using only the simulated tip geometry.
-    reference=tip_path(original)
-    adjusted=copy.deepcopy(bent)
-    rms=[]
-    for step in range(3):
-        difference=reference-tip_path(adjusted)
-        rms.append(float(np.sqrt(np.mean(np.sum(difference**2,axis=1)))))
-        if step<2:
-            for pose,delta in zip(adjusted["actions"][-1]["points"],difference):
-                pose[1]+=float(delta[0])
-                pose[2]+=float(delta[1])
-    return adjusted,rms
+    return match_tip_path(original, bent, Engine)
 
 
 def compare_oils(archive, limit):

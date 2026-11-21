@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The registered oil flick already shows variation across its grooves in the first clear film frame. Giving individual bristles different bend limits improved the texture slightly once their mean path was matched. It also weakened the next clean print. A separate test isolated pressure-driven displacement as the main source of sampling-dependent texture in the loaded mark. The bend trial stays experimental. [Filmed release, paired bristles, wet crossings and replay](Pair-motion.md)
+
 A wet flat carried through air now produces the same two clean prints as a wait of equal duration when every tip clears the canvas. The recommended configuration saves this contact rule. An optional suspended-coat relaxation remains uncalibrated. [Matched paths, thirteen oil crossings and four filmed flicks](Suspended-coat.md)
 
 The first receiver can now be pressed more lightly while keeping the gesture and second landing fixed. A near-zero pressure on a smooth receiver deposited zero paint and still reduced the following print by 41%. The matched loaded windows also show how strongly relief can differ at similar film thickness and hiding. [Sweep, exchange controls and smooth–prepared comparison](Print-pressure.md)

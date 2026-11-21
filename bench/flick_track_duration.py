@@ -47,7 +47,7 @@ def contributions(events, crossings):
     return dict(sections=sections, overlap=overlap)
 
 
-def traced_deposits(brush, stroke):
+def traced_deposits(brush, stroke, on_sample=None):
     chunks = []
     previous = None
     hairs = len(brush.hair_states("flat")) // len(HAIR_FIELDS)
@@ -56,6 +56,8 @@ def traced_deposits(brush, stroke):
     def observe(ms):
         nonlocal previous
         states = np.asarray(brush.hair_states("flat")).reshape(hairs, len(HAIR_FIELDS))
+        if on_sample is not None:
+            on_sample(ms, states)
         current = states[:, 2:5].copy()  # x, y and contact
         if previous is not None:
             touching = (previous[:, 2] == 1) & (current[:, 2] == 1)
