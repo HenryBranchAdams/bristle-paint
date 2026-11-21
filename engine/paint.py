@@ -16,7 +16,7 @@ from material_grid import regrid
 from measurement import brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
-from orientation import orient_stroke
+from orientation import orient_stroke, turn_lift_stroke
 from pose_clock import prepare_study, taper_stroke
 import finite_film
 import backings
@@ -305,6 +305,11 @@ class Session:
         if not isinstance(message, dict):
             raise ValueError("send one JSON object per line")
         op = message.get("op")
+        if op == "turn-lift":
+            fields(message, ("op","stroke","widths","degrees"), op)
+            prepared, receipt = turn_lift_stroke(message.get("stroke"), self.engine.config,
+                                                 message.get("widths"), message.get("degrees"))
+            return dict(stroke=prepared, **receipt)
         if op == "orient":
             fields(message,("op","stroke","rotation_fraction"),op)
             prepared, receipt = orient_stroke(message.get("stroke"),self.engine.config,message.get("rotation_fraction"))
@@ -522,6 +527,12 @@ def main():
     orient.add_argument("output",type=Path)
     orient.add_argument("--rotation-fraction",type=float,required=True,help="0 holds the initial angle, 1 follows every recorded turn")
     orient.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
+    turn = sub.add_parser("turn-lift", help="rotate the flat in the canvas plane during its final contact run")
+    turn.add_argument("study", type=Path)
+    turn.add_argument("output", type=Path)
+    turn.add_argument("--degrees", type=float, required=True)
+    turn.add_argument("--widths", type=float, required=True)
+    turn.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
     taper=sub.add_parser("taper",help="ease the final contact pressure over a distance in brush widths")
     taper.add_argument("study",type=Path)
     taper.add_argument("output",type=Path)
@@ -550,13 +561,15 @@ def main():
         print(encode(result))
         if not result["passed"]:
             sys.exit(1)
-    elif a.op in ("taper","orient"):
+    elif a.op in ("taper","orient","turn-lift"):
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
         doc=read(a.study)
         actions=doc.get("actions",[])
         at=select_stroke(actions,a.at)
-        if a.op=="orient":
+        if a.op=="turn-lift":
+            actions[at-1],receipt=turn_lift_stroke(actions[at-1],config_of(doc),a.widths,a.degrees)
+        elif a.op=="orient":
             actions[at-1],receipt=orient_stroke(actions[at-1],config_of(doc),a.rotation_fraction)
         else:
             actions[at-1],receipt=taper_stroke(actions[at-1],config_of(doc),a.widths,a.from_pressure)

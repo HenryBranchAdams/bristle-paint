@@ -280,6 +280,42 @@ def orientation_control(folder):
     return receipt
 
 
+def turn_lift_control(folder):
+    from orientation import turn_lift_stroke
+    from pose_clock import read_path
+
+    cfg = dict(canvas=dict(width=90,height=32), brushes=dict(flat=10))
+    # The first contact and flight precede a second contact, then an airborne exit.
+    source = dict(op="stroke",points=[[0,4,16,.3,0],[10,8,16,0,0],[20,20,16,0,0],
+                                      [40,40,16,.7,170],[60,60,16,0,-80],[70,70,16,0,-80]])
+    revised, receipt = turn_lift_stroke(source,cfg,1,150)
+    _,path,_ = read_path(revised["points"],cfg["canvas"])
+    assert path[-2][4]==430 and path[-1][4]==430
+    assert revised["points"][:4] == source["points"][:4]
+    boundary=next(row for row in path if row[0]==50)
+    assert boundary[1:5]==(50,16,.35,225)
+    assert all(len(row)==5 for row in revised["points"])
+    assert turn_lift_stroke(source,cfg,1,0)[0]==source
+    for i in range(1,len(path)):
+        assert abs(path[i][4]-path[i-1][4])<=179
+    prefix = dict(op="stroke",points=[[0,4,16,.3,620,.3],[10,8,16,0,800,.3],
+                                      [20,20,16,0,620,.1],[40,40,16,.7,670,0],[60,60,16,0,710,.4]])
+    turned,_=turn_lift_stroke(prefix,cfg,1,90)
+    assert turned["points"][:4]==prefix["points"][:4] and turned["points"][-1][5]==.4
+    negative,_=turn_lift_stroke(source,cfg,100,-180)
+    _,negative_path,_=read_path(negative["points"],cfg["canvas"])
+    assert negative_path[-1][4]==100
+    study,output=folder/"turn-at-lift.json",folder/"edited-lift.json"
+    doc=dict(format="bristle-paint/1",**cfg,actions=[dict(op="load",color="#1645af"),source])
+    study.write_text(json.dumps(doc))
+    cli("turn-lift",study,output,"--widths",1,"--degrees",150)
+    assert json.loads(output.read_text())["actions"][-1]==revised
+    before,edit,after,_=cli("serve",folder/"finish.sqlite","--study",study,
+        requests=[dict(op="turn-lift",stroke=source,widths=1,degrees=150),dict(op="observe"),dict(op="quit")])
+    assert edit["stroke"]==revised and before["revision_id"]==after["revision_id"]
+    return receipt
+
+
 def transverse_inventory(folder):
     source = ROOT/"outputs/paint-physics/evidence/pressure-rim/pressure/enabled.json"
     doc = json.loads(source.read_bytes())
@@ -417,6 +453,7 @@ def run(strict_reference=False,performance=False):
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)
         receipt["orientation"] = orientation_control(folder)
+        receipt["turn_lift"] = turn_lift_control(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")

@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+A signed turn during lift now replays through the public stroke editor. On three additional regular-oil scans a quarter turn reduced mean ending-span error from 11.3 to 8.6 source pixels. The thick-oil point on mark 09 remained much too wide. [Six registered endings, level-ground controls and the next touchdown](Terminal-turn.md)
+
 The agent can now inspect one wet canvas at several image sizes. On the 25 µm crossing, peak process memory fell from 1,406 to 318 MiB with identical print masses and pixels. Halving the material pitch from 50 to 25 µm still reduced the first clean print’s blue by 5.5%. Three real oil endings retain narrower dark tracks than their replays. [Material sampling, physical oil details and both landings](Material-pitch.md)
 
 A clean brush can now pick up a wet film after its covering coat is removed. At 4× it carried 0.232 mg from a prescribed 16 µm film, with the same pickup map in either wet layer. At the same initial blue mass, averaging the fine stripe over 0.2 mm squares raises pickup from 1.330 to 1.426 mg, close to the coarse stripe’s 1.428 mg. The two remote prints still overshoot at 2×. [Single-cover maps and whole-stroke replay](Single-cover.md)

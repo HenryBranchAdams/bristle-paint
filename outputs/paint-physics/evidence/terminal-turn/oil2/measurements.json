@@ -1,0 +1,2823 @@
+{
+  "group": "Dataset/shape/oil2/oil2",
+  "kernel": "3697a415dbb72716",
+  "archive_sha256": "24e582caf45d391982776c7ba761139fb8cd532a5166964fec0a11ffc1f16928",
+  "parameters": {
+    "width_px": 48.656490866331865,
+    "pigment": [
+      14,
+      72,
+      246
+    ],
+    "paper": [
+      255,
+      255,
+      255
+    ]
+  },
+  "material_scale": 4,
+  "rows": [
+    {
+      "mark": 4,
+      "valid_samples": 2693,
+      "scan": {
+        "quarters": [
+          {
+            "span_px": 44.84615384615385,
+            "dark_runs_per_transect": 1.6923076923076923,
+            "dark_run_width_px": 23.90909090909091
+          },
+          {
+            "span_px": 41.25,
+            "dark_runs_per_transect": 2.0833333333333335,
+            "dark_run_width_px": 16.44
+          },
+          {
+            "span_px": 37.166666666666664,
+            "dark_runs_per_transect": 2.1666666666666665,
+            "dark_run_width_px": 11.076923076923077
+          },
+          {
+            "span_px": 8.25,
+            "dark_runs_per_transect": 0.75,
+            "dark_run_width_px": 3.3333333333333335
+          }
+        ],
+        "span_px": 33.12244897959184,
+        "dark": 0.46602302265131823,
+        "pale": 0.41180839212773857
+      },
+      "trials": [
+        {
+          "degrees": 0,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 54.76923076923077,
+                "dark_runs_per_transect": 3.0,
+                "dark_run_width_px": 11.615384615384615
+              },
+              {
+                "span_px": 43.0,
+                "dark_runs_per_transect": 2.6666666666666665,
+                "dark_run_width_px": 5.15625
+              },
+              {
+                "span_px": 30.083333333333332,
+                "dark_runs_per_transect": 0.08333333333333333,
+                "dark_run_width_px": 1.0
+              },
+              {
+                "span_px": 8.5,
+                "dark_runs_per_transect": 0.0,
+                "dark_run_width_px": null
+              }
+            ],
+            "span_px": 34.51020408163265,
+            "dark": 0.2298551800965466,
+            "pale": 0.35870776086149275
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9983275940599325,
+              "pressed": 29,
+              "pressed_widths": 1.1687773106467811
+            },
+            {
+              "remaining_widths": 0.9274543205293652,
+              "pressed": 28,
+              "pressed_widths": 1.1138014216126428
+            },
+            {
+              "remaining_widths": 0.8887955011075563,
+              "pressed": 27,
+              "pressed_widths": 1.1613799770637903
+            },
+            {
+              "remaining_widths": 0.8501366816857402,
+              "pressed": 25,
+              "pressed_widths": 1.158497208113317
+            },
+            {
+              "remaining_widths": 0.7728190428421189,
+              "pressed": 25,
+              "pressed_widths": 1.1248202614691178
+            },
+            {
+              "remaining_widths": 0.7341588485552638,
+              "pressed": 26,
+              "pressed_widths": 1.145958713466574
+            },
+            {
+              "remaining_widths": 0.6954986542684087,
+              "pressed": 27,
+              "pressed_widths": 1.14387830191043
+            },
+            {
+              "remaining_widths": 0.6181782656946987,
+              "pressed": 18,
+              "pressed_widths": 1.055596097753772
+            },
+            {
+              "remaining_widths": 0.5795180714078436,
+              "pressed": 21,
+              "pressed_widths": 1.1320838108667703
+            },
+            {
+              "remaining_widths": 0.5151184704510855,
+              "pressed": 19,
+              "pressed_widths": 1.0412355373579592
+            },
+            {
+              "remaining_widths": 0.48291866997270094,
+              "pressed": 14,
+              "pressed_widths": 1.03812797389155
+            },
+            {
+              "remaining_widths": 0.4185190690159428,
+              "pressed": 17,
+              "pressed_widths": 0.8623590216159661
+            },
+            {
+              "remaining_widths": 0.38631926853756193,
+              "pressed": 17,
+              "pressed_widths": 0.8603314569983542
+            },
+            {
+              "remaining_widths": 0.32196375768837227,
+              "pressed": 10,
+              "pressed_widths": 1.0035480819918416
+            },
+            {
+              "remaining_widths": 0.2576082468391826,
+              "pressed": 9,
+              "pressed_widths": 1.0477771419648736
+            },
+            {
+              "remaining_widths": 0.2254304914145859,
+              "pressed": 8,
+              "pressed_widths": 0.8241610358970354
+            },
+            {
+              "remaining_widths": 0.1610439466583286,
+              "pressed": 5,
+              "pressed_widths": 0.5211353630453726
+            },
+            {
+              "remaining_widths": 0.12883515732666437,
+              "pressed": 6,
+              "pressed_widths": 0.6965997324866087
+            },
+            {
+              "remaining_widths": 0.06441757866332853,
+              "pressed": 3,
+              "pressed_widths": 0.13967140188672098
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 1012.22728,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 0.3129646917958793,
+          "landing_centroid_widths": 0.033331274425698235,
+          "balance_error": 0.000126,
+          "upper_datum": {
+            "datum_um": 74.27054595947266,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 43.15384615384615,
+                  "dark_runs_per_transect": 2.3846153846153846,
+                  "dark_run_width_px": 4.67741935483871
+                },
+                {
+                  "span_px": 24.916666666666668,
+                  "dark_runs_per_transect": 1.0,
+                  "dark_run_width_px": 2.8333333333333335
+                },
+                {
+                  "span_px": 0.75,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                },
+                {
+                  "span_px": 1.0833333333333333,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                }
+              ],
+              "span_px": 18.0,
+              "dark": 0.06646862235425176,
+              "pale": 0.649090233939844
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9983275940599325,
+                "pressed": 22,
+                "pressed_widths": 1.115515062976572
+              },
+              {
+                "remaining_widths": 0.9274543205293652,
+                "pressed": 20,
+                "pressed_widths": 1.159475021514408
+              },
+              {
+                "remaining_widths": 0.8887955011075563,
+                "pressed": 18,
+                "pressed_widths": 1.1583262202849105
+              },
+              {
+                "remaining_widths": 0.8501366816857402,
+                "pressed": 18,
+                "pressed_widths": 1.1271351116721227
+              },
+              {
+                "remaining_widths": 0.7728190428421189,
+                "pressed": 18,
+                "pressed_widths": 1.1492173936195365
+              },
+              {
+                "remaining_widths": 0.7341588485552638,
+                "pressed": 15,
+                "pressed_widths": 1.0969894019807824
+              },
+              {
+                "remaining_widths": 0.6954986542684087,
+                "pressed": 15,
+                "pressed_widths": 1.0583708274589498
+              },
+              {
+                "remaining_widths": 0.6181782656946987,
+                "pressed": 8,
+                "pressed_widths": 0.7754394202619503
+              },
+              {
+                "remaining_widths": 0.5795180714078436,
+                "pressed": 3,
+                "pressed_widths": 0.3903949527498621
+              },
+              {
+                "remaining_widths": 0.5151184704510855,
+                "pressed": 7,
+                "pressed_widths": 0.7540245062788636
+              },
+              {
+                "remaining_widths": 0.48291866997270094,
+                "pressed": 7,
+                "pressed_widths": 0.6268104023281086
+              },
+              {
+                "remaining_widths": 0.4185190690159428,
+                "pressed": 5,
+                "pressed_widths": 0.6234923738006835
+              },
+              {
+                "remaining_widths": 0.38631926853756193,
+                "pressed": 2,
+                "pressed_widths": 0.18667309306659033
+              },
+              {
+                "remaining_widths": 0.32196375768837227,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.2576082468391826,
+                "pressed": 1,
+                "pressed_widths": 0.11868676132185926
+              },
+              {
+                "remaining_widths": 0.2254304914145859,
+                "pressed": 2,
+                "pressed_widths": 0.45696283794643405
+              },
+              {
+                "remaining_widths": 0.1610439466583286,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.12883515732666437,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.06441757866332853,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 875.97134,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 0.12099112853570747,
+            "landing_centroid_widths": 0.05815404446617926,
+            "balance_error": 5e-06
+          }
+        },
+        {
+          "degrees": -90,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 56.30769230769231,
+                "dark_runs_per_transect": 3.6153846153846154,
+                "dark_run_width_px": 9.51063829787234
+              },
+              {
+                "span_px": 41.5,
+                "dark_runs_per_transect": 2.9166666666666665,
+                "dark_run_width_px": 5.228571428571429
+              },
+              {
+                "span_px": 17.333333333333332,
+                "dark_runs_per_transect": 0.5,
+                "dark_run_width_px": 2.0
+              },
+              {
+                "span_px": 4.083333333333333,
+                "dark_runs_per_transect": 0.4166666666666667,
+                "dark_run_width_px": 1.2
+              }
+            ],
+            "span_px": 30.346938775510203,
+            "dark": 0.24062383958410694,
+            "pale": 0.36316375789082805
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9999999999999994,
+              "pressed": 29,
+              "pressed_widths": 1.1689069563889118
+            },
+            {
+              "remaining_widths": 0.9446360180501732,
+              "pressed": 29,
+              "pressed_widths": 1.1661388412403209
+            },
+            {
+              "remaining_widths": 0.9016817742481568,
+              "pressed": 27,
+              "pressed_widths": 1.163779245668705
+            },
+            {
+              "remaining_widths": 0.8372504085451397,
+              "pressed": 28,
+              "pressed_widths": 1.1582210001845061
+            },
+            {
+              "remaining_widths": 0.794296164743127,
+              "pressed": 26,
+              "pressed_widths": 1.1527015996813013
+            },
+            {
+              "remaining_widths": 0.7298632714122787,
+              "pressed": 29,
+              "pressed_widths": 1.1376055675974823
+            },
+            {
+              "remaining_widths": 0.6869074999824422,
+              "pressed": 25,
+              "pressed_widths": 1.1308225164066443
+            },
+            {
+              "remaining_widths": 0.643951728552602,
+              "pressed": 23,
+              "pressed_widths": 1.0483595332284352
+            },
+            {
+              "remaining_widths": 0.5795180714078436,
+              "pressed": 20,
+              "pressed_widths": 0.9428581497200689
+            },
+            {
+              "remaining_widths": 0.5312183706902722,
+              "pressed": 16,
+              "pressed_widths": 0.9987754698753016
+            },
+            {
+              "remaining_widths": 0.48291866997270094,
+              "pressed": 17,
+              "pressed_widths": 1.0557104303981342
+            },
+            {
+              "remaining_widths": 0.43461896925513327,
+              "pressed": 16,
+              "pressed_widths": 1.0363663148716107
+            },
+            {
+              "remaining_widths": 0.38631926853756193,
+              "pressed": 17,
+              "pressed_widths": 0.8419569710401283
+            },
+            {
+              "remaining_widths": 0.33805263540066877,
+              "pressed": 14,
+              "pressed_widths": 0.7697313688202373
+            },
+            {
+              "remaining_widths": 0.2656526856953327,
+              "pressed": 11,
+              "pressed_widths": 0.6186307327837561
+            },
+            {
+              "remaining_widths": 0.21738605255843949,
+              "pressed": 8,
+              "pressed_widths": 0.46444383903929626
+            },
+            {
+              "remaining_widths": 0.1690961439912465,
+              "pressed": 5,
+              "pressed_widths": 0.2301016801306959
+            },
+            {
+              "remaining_widths": 0.12078295999374647,
+              "pressed": 4,
+              "pressed_widths": 0.13496116441465317
+            },
+            {
+              "remaining_widths": 0.07246977599624642,
+              "pressed": 4,
+              "pressed_widths": 0.127578336917865
+            },
+            {
+              "remaining_widths": 0.024156591998746372,
+              "pressed": 3,
+              "pressed_widths": 0.11231539508469443
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 1012.43482,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 0.3149426372218773,
+          "landing_centroid_widths": 0.0333638926073265,
+          "balance_error": 0.000111
+        },
+        {
+          "degrees": 90,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 55.61538461538461,
+                "dark_runs_per_transect": 3.1538461538461537,
+                "dark_run_width_px": 11.536585365853659
+              },
+              {
+                "span_px": 41.75,
+                "dark_runs_per_transect": 3.0,
+                "dark_run_width_px": 5.083333333333333
+              },
+              {
+                "span_px": 18.75,
+                "dark_runs_per_transect": 0.25,
+                "dark_run_width_px": 1.6666666666666667
+              },
+              {
+                "span_px": 0.4166666666666667,
+                "dark_runs_per_transect": 0.08333333333333333,
+                "dark_run_width_px": 1.0
+              }
+            ],
+            "span_px": 29.6734693877551,
+            "dark": 0.24582250278499815,
+            "pale": 0.39101373932417377
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9999999999999994,
+              "pressed": 29,
+              "pressed_widths": 1.1689069563889118
+            },
+            {
+              "remaining_widths": 0.9446360180501732,
+              "pressed": 28,
+              "pressed_widths": 1.113143122662458
+            },
+            {
+              "remaining_widths": 0.9016817742481568,
+              "pressed": 27,
+              "pressed_widths": 1.1527176864360227
+            },
+            {
+              "remaining_widths": 0.8372504085451397,
+              "pressed": 24,
+              "pressed_widths": 1.1205434041026263
+            },
+            {
+              "remaining_widths": 0.794296164743127,
+              "pressed": 27,
+              "pressed_widths": 1.1253451550153273
+            },
+            {
+              "remaining_widths": 0.7298632714122787,
+              "pressed": 25,
+              "pressed_widths": 1.1037255140847957
+            },
+            {
+              "remaining_widths": 0.6869074999824422,
+              "pressed": 26,
+              "pressed_widths": 1.0798553161304758
+            },
+            {
+              "remaining_widths": 0.643951728552602,
+              "pressed": 21,
+              "pressed_widths": 1.0413039938939455
+            },
+            {
+              "remaining_widths": 0.5795180714078436,
+              "pressed": 26,
+              "pressed_widths": 1.0434741640647849
+            },
+            {
+              "remaining_widths": 0.5365850041033345,
+              "pressed": 20,
+              "pressed_widths": 1.0252462298418608
+            },
+            {
+              "remaining_widths": 0.4721854031465764,
+              "pressed": 17,
+              "pressed_widths": 0.9525451456020176
+            },
+            {
+              "remaining_widths": 0.429252335842071,
+              "pressed": 18,
+              "pressed_widths": 0.929774320364192
+            },
+            {
+              "remaining_widths": 0.38631926853756193,
+              "pressed": 16,
+              "pressed_widths": 0.8586610944099359
+            },
+            {
+              "remaining_widths": 0.32839930877328943,
+              "pressed": 17,
+              "pressed_widths": 0.6471945916754649
+            },
+            {
+              "remaining_widths": 0.2704793490090205,
+              "pressed": 13,
+              "pressed_widths": 0.6270796984018638
+            },
+            {
+              "remaining_widths": 0.2318660424995067,
+              "pressed": 9,
+              "pressed_widths": 0.459629525472381
+            },
+            {
+              "remaining_widths": 0.17178020976888336,
+              "pressed": 5,
+              "pressed_widths": 0.32752446059371004
+            },
+            {
+              "remaining_widths": 0.12883515732666437,
+              "pressed": 2,
+              "pressed_widths": 0.2778641731376307
+            },
+            {
+              "remaining_widths": 0.06441757866332853,
+              "pressed": 1,
+              "pressed_widths": 0.11134597076819071
+            },
+            {
+              "remaining_widths": 0.021472526221109508,
+              "pressed": 2,
+              "pressed_widths": 0.11134597076819071
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 1012.41574,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 0.3117400052229362,
+          "landing_centroid_widths": 0.032286994056985804,
+          "balance_error": 9.4e-05
+        }
+      ]
+    },
+    {
+      "mark": 9,
+      "valid_samples": 2615,
+      "scan": {
+        "quarters": [
+          {
+            "span_px": 17.76923076923077,
+            "dark_runs_per_transect": 1.0769230769230769,
+            "dark_run_width_px": 10.928571428571429
+          },
+          {
+            "span_px": 14.5,
+            "dark_runs_per_transect": 1.0833333333333333,
+            "dark_run_width_px": 5.384615384615385
+          },
+          {
+            "span_px": 11.166666666666666,
+            "dark_runs_per_transect": 1.1666666666666667,
+            "dark_run_width_px": 5.714285714285714
+          },
+          {
+            "span_px": 7.833333333333333,
+            "dark_runs_per_transect": 0.9166666666666666,
+            "dark_run_width_px": 3.8181818181818183
+          }
+        ],
+        "span_px": 12.918367346938776,
+        "dark": 0.13193116634799235,
+        "pale": 0.7296367112810708
+      },
+      "trials": [
+        {
+          "degrees": 0,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 58.23076923076923,
+                "dark_runs_per_transect": 3.230769230769231,
+                "dark_run_width_px": 11.69047619047619
+              },
+              {
+                "span_px": 47.083333333333336,
+                "dark_runs_per_transect": 3.1666666666666665,
+                "dark_run_width_px": 6.7105263157894735
+              },
+              {
+                "span_px": 32.416666666666664,
+                "dark_runs_per_transect": 1.5,
+                "dark_run_width_px": 2.4444444444444446
+              },
+              {
+                "span_px": 11.75,
+                "dark_runs_per_transect": 0.3333333333333333,
+                "dark_run_width_px": 1.0
+              }
+            ],
+            "span_px": 37.795918367346935,
+            "dark": 0.30363288718929254,
+            "pale": 0.30095602294455065
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9900779658567826,
+              "pressed": 29,
+              "pressed_widths": 1.1624732161336333
+            },
+            {
+              "remaining_widths": 0.957094263263578,
+              "pressed": 29,
+              "pressed_widths": 1.1523980978039239
+            },
+            {
+              "remaining_widths": 0.8911268580771707,
+              "pressed": 28,
+              "pressed_widths": 1.1073856349154245
+            },
+            {
+              "remaining_widths": 0.8581431554839661,
+              "pressed": 29,
+              "pressed_widths": 1.148425066292228
+            },
+            {
+              "remaining_widths": 0.7921757502975587,
+              "pressed": 25,
+              "pressed_widths": 1.1460052990651641
+            },
+            {
+              "remaining_widths": 0.759168844348044,
+              "pressed": 26,
+              "pressed_widths": 1.1439184764749475
+            },
+            {
+              "remaining_widths": 0.6931550324490154,
+              "pressed": 26,
+              "pressed_widths": 1.1391818064034456
+            },
+            {
+              "remaining_widths": 0.6271412205499878,
+              "pressed": 26,
+              "pressed_widths": 1.1338667095464412
+            },
+            {
+              "remaining_widths": 0.5941343146004731,
+              "pressed": 18,
+              "pressed_widths": 1.072044063103137
+            },
+            {
+              "remaining_widths": 0.5281236042736236,
+              "pressed": 16,
+              "pressed_widths": 1.1205421581082524
+            },
+            {
+              "remaining_widths": 0.49511824911019836,
+              "pressed": 18,
+              "pressed_widths": 1.1197748492046073
+            },
+            {
+              "remaining_widths": 0.42910753878334884,
+              "pressed": 17,
+              "pressed_widths": 1.0188381921357688
+            },
+            {
+              "remaining_widths": 0.39610218361992455,
+              "pressed": 10,
+              "pressed_widths": 1.030280396682233
+            },
+            {
+              "remaining_widths": 0.3168835403272033,
+              "pressed": 10,
+              "pressed_widths": 0.807598144708583
+            },
+            {
+              "remaining_widths": 0.27727421868084307,
+              "pressed": 12,
+              "pressed_widths": 1.0471043190375253
+            },
+            {
+              "remaining_widths": 0.23766489703448196,
+              "pressed": 13,
+              "pressed_widths": 0.9938751548661359
+            },
+            {
+              "remaining_widths": 0.16504631282343496,
+              "pressed": 8,
+              "pressed_widths": 0.990084735861731
+            },
+            {
+              "remaining_widths": 0.13203705025874723,
+              "pressed": 5,
+              "pressed_widths": 0.8442995617305444
+            },
+            {
+              "remaining_widths": 0.06601852512937453,
+              "pressed": 5,
+              "pressed_widths": 0.445036440319562
+            },
+            {
+              "remaining_widths": 0.03300926256468681,
+              "pressed": 4,
+              "pressed_widths": 0.44230820828129375
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 506.57644,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 1.3058722533396594,
+          "landing_centroid_widths": -0.00012410697822304407,
+          "balance_error": 4.5e-05,
+          "level_ground": {
+            "datum_um": 0,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 57.76923076923077,
+                  "dark_runs_per_transect": 1.3846153846153846,
+                  "dark_run_width_px": 36.388888888888886
+                },
+                {
+                  "span_px": 47.583333333333336,
+                  "dark_runs_per_transect": 3.0,
+                  "dark_run_width_px": 9.11111111111111
+                },
+                {
+                  "span_px": 27.416666666666668,
+                  "dark_runs_per_transect": 0.9166666666666666,
+                  "dark_run_width_px": 3.090909090909091
+                },
+                {
+                  "span_px": 0.9166666666666666,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                }
+              ],
+              "span_px": 33.91836734693877,
+              "dark": 0.3889101338432122,
+              "pale": 0.341491395793499
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9900779658567826,
+                "pressed": 29,
+                "pressed_widths": 1.161496782800075
+              },
+              {
+                "remaining_widths": 0.957094263263578,
+                "pressed": 29,
+                "pressed_widths": 1.1517164007399394
+              },
+              {
+                "remaining_widths": 0.8911268580771707,
+                "pressed": 29,
+                "pressed_widths": 1.1492974733888848
+              },
+              {
+                "remaining_widths": 0.8581431554839661,
+                "pressed": 29,
+                "pressed_widths": 1.147881884342112
+              },
+              {
+                "remaining_widths": 0.7921757502975587,
+                "pressed": 29,
+                "pressed_widths": 1.1446302781287916
+              },
+              {
+                "remaining_widths": 0.759168844348044,
+                "pressed": 29,
+                "pressed_widths": 1.1436280234812959
+              },
+              {
+                "remaining_widths": 0.6931550324490154,
+                "pressed": 27,
+                "pressed_widths": 1.1388730770781519
+              },
+              {
+                "remaining_widths": 0.6271412205499878,
+                "pressed": 25,
+                "pressed_widths": 1.1336361732408684
+              },
+              {
+                "remaining_widths": 0.5941343146004731,
+                "pressed": 23,
+                "pressed_widths": 1.0857551600146724
+              },
+              {
+                "remaining_widths": 0.5281236042736236,
+                "pressed": 16,
+                "pressed_widths": 1.0298044253981375
+              },
+              {
+                "remaining_widths": 0.49511824911019836,
+                "pressed": 15,
+                "pressed_widths": 1.0271529421820151
+              },
+              {
+                "remaining_widths": 0.42910753878334884,
+                "pressed": 10,
+                "pressed_widths": 0.9486198486926625
+              },
+              {
+                "remaining_widths": 0.39610218361992455,
+                "pressed": 9,
+                "pressed_widths": 0.9454963727690551
+              },
+              {
+                "remaining_widths": 0.3168835403272033,
+                "pressed": 6,
+                "pressed_widths": 0.5362789470159278
+              },
+              {
+                "remaining_widths": 0.27727421868084307,
+                "pressed": 6,
+                "pressed_widths": 0.5337096512133945
+              },
+              {
+                "remaining_widths": 0.23766489703448196,
+                "pressed": 6,
+                "pressed_widths": 0.5310653177542682
+              },
+              {
+                "remaining_widths": 0.16504631282343496,
+                "pressed": 5,
+                "pressed_widths": 0.52483314005679
+              },
+              {
+                "remaining_widths": 0.13203705025874723,
+                "pressed": 3,
+                "pressed_widths": 0.14605603445439858
+              },
+              {
+                "remaining_widths": 0.06601852512937453,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.03300926256468681,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 524.70037,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 1.5316011901211803,
+            "landing_centroid_widths": -0.002181335660368968,
+            "balance_error": -4.6e-05
+          },
+          "upper_datum": {
+            "datum_um": 74.27054595947266,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 45.15384615384615,
+                  "dark_runs_per_transect": 3.1538461538461537,
+                  "dark_run_width_px": 5.439024390243903
+                },
+                {
+                  "span_px": 25.916666666666668,
+                  "dark_runs_per_transect": 1.0833333333333333,
+                  "dark_run_width_px": 4.769230769230769
+                },
+                {
+                  "span_px": 7.333333333333333,
+                  "dark_runs_per_transect": 0.4166666666666667,
+                  "dark_run_width_px": 2.8
+                },
+                {
+                  "span_px": 0.16666666666666666,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                }
+              ],
+              "span_px": 20.163265306122447,
+              "dark": 0.11434034416826004,
+              "pale": 0.6122370936902486
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9900779658567826,
+                "pressed": 23,
+                "pressed_widths": 1.0850428567882968
+              },
+              {
+                "remaining_widths": 0.957094263263578,
+                "pressed": 20,
+                "pressed_widths": 1.075316721919825
+              },
+              {
+                "remaining_widths": 0.8911268580771707,
+                "pressed": 22,
+                "pressed_widths": 1.1086508540634215
+              },
+              {
+                "remaining_widths": 0.8581431554839661,
+                "pressed": 19,
+                "pressed_widths": 1.0565413308107352
+              },
+              {
+                "remaining_widths": 0.7921757502975587,
+                "pressed": 19,
+                "pressed_widths": 1.065608024542627
+              },
+              {
+                "remaining_widths": 0.759168844348044,
+                "pressed": 16,
+                "pressed_widths": 1.1569213893735857
+              },
+              {
+                "remaining_widths": 0.6931550324490154,
+                "pressed": 16,
+                "pressed_widths": 1.1540086464360175
+              },
+              {
+                "remaining_widths": 0.6271412205499878,
+                "pressed": 8,
+                "pressed_widths": 0.6842748158338794
+              },
+              {
+                "remaining_widths": 0.5941343146004731,
+                "pressed": 5,
+                "pressed_widths": 0.6136181662679425
+              },
+              {
+                "remaining_widths": 0.5281236042736236,
+                "pressed": 8,
+                "pressed_widths": 0.8125983814494786
+              },
+              {
+                "remaining_widths": 0.49511824911019836,
+                "pressed": 8,
+                "pressed_widths": 0.810618216498514
+              },
+              {
+                "remaining_widths": 0.42910753878334884,
+                "pressed": 3,
+                "pressed_widths": 0.7765078709840613
+              },
+              {
+                "remaining_widths": 0.39610218361992455,
+                "pressed": 2,
+                "pressed_widths": 0.18490788025535096
+              },
+              {
+                "remaining_widths": 0.3168835403272033,
+                "pressed": 7,
+                "pressed_widths": 0.7626969221332217
+              },
+              {
+                "remaining_widths": 0.27727421868084307,
+                "pressed": 7,
+                "pressed_widths": 0.761503290577362
+              },
+              {
+                "remaining_widths": 0.23766489703448196,
+                "pressed": 3,
+                "pressed_widths": 0.17914488318677735
+              },
+              {
+                "remaining_widths": 0.16504631282343496,
+                "pressed": 1,
+                "pressed_widths": 0.11868676132185926
+              },
+              {
+                "remaining_widths": 0.13203705025874723,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.06601852512937453,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.03300926256468681,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 435.60648,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 0.5984287727731497,
+            "landing_centroid_widths": -0.0005174562970971343,
+            "balance_error": 7.7e-05
+          }
+        },
+        {
+          "degrees": -90,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 57.92307692307692,
+                "dark_runs_per_transect": 3.3076923076923075,
+                "dark_run_width_px": 11.69767441860465
+              },
+              {
+                "span_px": 44.833333333333336,
+                "dark_runs_per_transect": 3.1666666666666665,
+                "dark_run_width_px": 7.421052631578948
+              },
+              {
+                "span_px": 25.583333333333332,
+                "dark_runs_per_transect": 1.6666666666666667,
+                "dark_run_width_px": 4.25
+              },
+              {
+                "span_px": 3.8333333333333335,
+                "dark_runs_per_transect": 0.4166666666666667,
+                "dark_run_width_px": 2.0
+              }
+            ],
+            "span_px": 33.55102040816327,
+            "dark": 0.3365200764818356,
+            "pale": 0.3005736137667304
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9460996957325111,
+              "pressed": 28,
+              "pressed_widths": 1.1539368209747987
+            },
+            {
+              "remaining_widths": 0.9021214256082386,
+              "pressed": 28,
+              "pressed_widths": 1.15398656508245
+            },
+            {
+              "remaining_widths": 0.8581431554839661,
+              "pressed": 27,
+              "pressed_widths": 1.1005365356429337
+            },
+            {
+              "remaining_widths": 0.7921757502975587,
+              "pressed": 27,
+              "pressed_widths": 1.1449623781034108
+            },
+            {
+              "remaining_widths": 0.7426653913732871,
+              "pressed": 23,
+              "pressed_widths": 1.1368267825658747
+            },
+            {
+              "remaining_widths": 0.6931550324490154,
+              "pressed": 24,
+              "pressed_widths": 1.1275451620122283
+            },
+            {
+              "remaining_widths": 0.6436446735247447,
+              "pressed": 21,
+              "pressed_widths": 1.110964645282328
+            },
+            {
+              "remaining_widths": 0.5941343146004731,
+              "pressed": 23,
+              "pressed_widths": 1.1020443571662633
+            },
+            {
+              "remaining_widths": 0.5446262818553361,
+              "pressed": 18,
+              "pressed_widths": 1.0070531419020408
+            },
+            {
+              "remaining_widths": 0.49511824911019836,
+              "pressed": 13,
+              "pressed_widths": 0.9661647421145425
+            },
+            {
+              "remaining_widths": 0.4456102163650615,
+              "pressed": 18,
+              "pressed_widths": 0.9592041305553753
+            },
+            {
+              "remaining_widths": 0.39610218361992455,
+              "pressed": 17,
+              "pressed_widths": 0.8981201624764943
+            },
+            {
+              "remaining_widths": 0.3300866475426576,
+              "pressed": 13,
+              "pressed_widths": 0.8769182308408046
+            },
+            {
+              "remaining_widths": 0.2860762901578117,
+              "pressed": 13,
+              "pressed_widths": 0.6562795964233981
+            },
+            {
+              "remaining_widths": 0.24206593277296673,
+              "pressed": 10,
+              "pressed_widths": 0.6379900699465607
+            },
+            {
+              "remaining_widths": 0.17604940034499691,
+              "pressed": 7,
+              "pressed_widths": 0.3999662628000961
+            },
+            {
+              "remaining_widths": 0.13203705025874723,
+              "pressed": 5,
+              "pressed_widths": 0.28309708511787673
+            },
+            {
+              "remaining_widths": 0.08802470017249846,
+              "pressed": 2,
+              "pressed_widths": 0.10115946622813494
+            },
+            {
+              "remaining_widths": 0.022006175043124843,
+              "pressed": 4,
+              "pressed_widths": 0.3759696572040726
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 507.57919,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 1.309937666513262,
+          "landing_centroid_widths": -0.0013958295852973897,
+          "balance_error": 2.9e-05,
+          "level_ground": {
+            "datum_um": 0,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 57.23076923076923,
+                  "dark_runs_per_transect": 1.5384615384615385,
+                  "dark_run_width_px": 32.15
+                },
+                {
+                  "span_px": 45.0,
+                  "dark_runs_per_transect": 3.0833333333333335,
+                  "dark_run_width_px": 9.35135135135135
+                },
+                {
+                  "span_px": 23.916666666666668,
+                  "dark_runs_per_transect": 2.1666666666666665,
+                  "dark_run_width_px": 2.5
+                },
+                {
+                  "span_px": 3.6666666666666665,
+                  "dark_runs_per_transect": 0.5833333333333334,
+                  "dark_run_width_px": 2.142857142857143
+                }
+              ],
+              "span_px": 32.95918367346939,
+              "dark": 0.40879541108986617,
+              "pale": 0.32734225621414914
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9460996957325111,
+                "pressed": 29,
+                "pressed_widths": 1.1533178376505004
+              },
+              {
+                "remaining_widths": 0.9021214256082386,
+                "pressed": 29,
+                "pressed_widths": 1.1534206507109483
+              },
+              {
+                "remaining_widths": 0.8581431554839661,
+                "pressed": 29,
+                "pressed_widths": 1.1516762787585078
+              },
+              {
+                "remaining_widths": 0.7921757502975587,
+                "pressed": 29,
+                "pressed_widths": 1.1450177660061098
+              },
+              {
+                "remaining_widths": 0.7426653913732871,
+                "pressed": 28,
+                "pressed_widths": 1.137013535329374
+              },
+              {
+                "remaining_widths": 0.6931550324490154,
+                "pressed": 27,
+                "pressed_widths": 1.1277072137021653
+              },
+              {
+                "remaining_widths": 0.6436446735247447,
+                "pressed": 25,
+                "pressed_widths": 1.1167258465532115
+              },
+              {
+                "remaining_widths": 0.5941343146004731,
+                "pressed": 23,
+                "pressed_widths": 1.0379250962008202
+              },
+              {
+                "remaining_widths": 0.5446262818553361,
+                "pressed": 17,
+                "pressed_widths": 0.9360867341923453
+              },
+              {
+                "remaining_widths": 0.49511824911019836,
+                "pressed": 15,
+                "pressed_widths": 0.9196723714587602
+              },
+              {
+                "remaining_widths": 0.4456102163650615,
+                "pressed": 14,
+                "pressed_widths": 0.8852423528979789
+              },
+              {
+                "remaining_widths": 0.39610218361992455,
+                "pressed": 9,
+                "pressed_widths": 0.8487929577936982
+              },
+              {
+                "remaining_widths": 0.3300866475426576,
+                "pressed": 6,
+                "pressed_widths": 0.4382975045323876
+              },
+              {
+                "remaining_widths": 0.2860762901578117,
+                "pressed": 6,
+                "pressed_widths": 0.41672270197463396
+              },
+              {
+                "remaining_widths": 0.24206593277296673,
+                "pressed": 6,
+                "pressed_widths": 0.39991783269182285
+              },
+              {
+                "remaining_widths": 0.17604940034499691,
+                "pressed": 5,
+                "pressed_widths": 0.38316277439821766
+              },
+              {
+                "remaining_widths": 0.13203705025874723,
+                "pressed": 3,
+                "pressed_widths": 0.12784792797598524
+              },
+              {
+                "remaining_widths": 0.08802470017249846,
+                "pressed": 1,
+                "pressed_widths": 0.06393039283560441
+              },
+              {
+                "remaining_widths": 0.022006175043124843,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 525.7805,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 1.5431339943518765,
+            "landing_centroid_widths": -0.005264624478090141,
+            "balance_error": -9.8e-05
+          },
+          "upper_datum": {
+            "datum_um": 74.27054595947266,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 45.07692307692308,
+                  "dark_runs_per_transect": 3.3076923076923075,
+                  "dark_run_width_px": 5.441860465116279
+                },
+                {
+                  "span_px": 27.166666666666668,
+                  "dark_runs_per_transect": 1.3333333333333333,
+                  "dark_run_width_px": 4.25
+                },
+                {
+                  "span_px": 8.25,
+                  "dark_runs_per_transect": 0.6666666666666666,
+                  "dark_run_width_px": 3.25
+                },
+                {
+                  "span_px": 1.1666666666666667,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                }
+              ],
+              "span_px": 20.918367346938776,
+              "dark": 0.1254302103250478,
+              "pale": 0.5789674952198853
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9460996957325111,
+                "pressed": 20,
+                "pressed_widths": 1.129121751798101
+              },
+              {
+                "remaining_widths": 0.9021214256082386,
+                "pressed": 22,
+                "pressed_widths": 1.0791138894775227
+              },
+              {
+                "remaining_widths": 0.8581431554839661,
+                "pressed": 20,
+                "pressed_widths": 1.0238196120811303
+              },
+              {
+                "remaining_widths": 0.7921757502975587,
+                "pressed": 16,
+                "pressed_widths": 1.0963298489774875
+              },
+              {
+                "remaining_widths": 0.7426653913732871,
+                "pressed": 16,
+                "pressed_widths": 1.1535436714527794
+              },
+              {
+                "remaining_widths": 0.6931550324490154,
+                "pressed": 11,
+                "pressed_widths": 0.902085451627741
+              },
+              {
+                "remaining_widths": 0.6436446735247447,
+                "pressed": 12,
+                "pressed_widths": 0.8920400315511925
+              },
+              {
+                "remaining_widths": 0.5941343146004731,
+                "pressed": 11,
+                "pressed_widths": 0.676197321727778
+              },
+              {
+                "remaining_widths": 0.5446262818553361,
+                "pressed": 7,
+                "pressed_widths": 0.427158244494497
+              },
+              {
+                "remaining_widths": 0.49511824911019836,
+                "pressed": 2,
+                "pressed_widths": 0.4026634219699393
+              },
+              {
+                "remaining_widths": 0.4456102163650615,
+                "pressed": 7,
+                "pressed_widths": 0.6091973484569289
+              },
+              {
+                "remaining_widths": 0.39610218361992455,
+                "pressed": 5,
+                "pressed_widths": 0.7139711135895607
+              },
+              {
+                "remaining_widths": 0.3300866475426576,
+                "pressed": 5,
+                "pressed_widths": 0.4977114291197087
+              },
+              {
+                "remaining_widths": 0.2860762901578117,
+                "pressed": 4,
+                "pressed_widths": 0.4912201966309921
+              },
+              {
+                "remaining_widths": 0.24206593277296673,
+                "pressed": 1,
+                "pressed_widths": 0.11868676132185926
+              },
+              {
+                "remaining_widths": 0.17604940034499691,
+                "pressed": 1,
+                "pressed_widths": 0.06393039283560441
+              },
+              {
+                "remaining_widths": 0.13203705025874723,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.08802470017249846,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.022006175043124843,
+                "pressed": 1,
+                "pressed_widths": 0.11868676132185926
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 436.06969,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 0.602365439490747,
+            "landing_centroid_widths": 0.0025370311829900545,
+            "balance_error": 1.8e-05
+          }
+        },
+        {
+          "degrees": 90,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 55.30769230769231,
+                "dark_runs_per_transect": 3.3076923076923075,
+                "dark_run_width_px": 11.767441860465116
+              },
+              {
+                "span_px": 44.666666666666664,
+                "dark_runs_per_transect": 3.9166666666666665,
+                "dark_run_width_px": 6.0638297872340425
+              },
+              {
+                "span_px": 27.333333333333332,
+                "dark_runs_per_transect": 2.0,
+                "dark_run_width_px": 3.1666666666666665
+              },
+              {
+                "span_px": 9.75,
+                "dark_runs_per_transect": 0.4166666666666667,
+                "dark_run_width_px": 2.4
+              }
+            ],
+            "span_px": 34.69387755102041,
+            "dark": 0.3361376673040153,
+            "pale": 0.297131931166348
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9406024119669771,
+              "pressed": 28,
+              "pressed_widths": 1.1470955486740613
+            },
+            {
+              "remaining_widths": 0.8911268580771707,
+              "pressed": 28,
+              "pressed_widths": 1.1386812311838663
+            },
+            {
+              "remaining_widths": 0.8416513041873643,
+              "pressed": 24,
+              "pressed_widths": 1.0339257277912008
+            },
+            {
+              "remaining_widths": 0.7921757502975587,
+              "pressed": 27,
+              "pressed_widths": 1.0234274811050685
+            },
+            {
+              "remaining_widths": 0.7481665423648737,
+              "pressed": 25,
+              "pressed_widths": 1.0763213903515163
+            },
+            {
+              "remaining_widths": 0.7041573344321876,
+              "pressed": 25,
+              "pressed_widths": 1.0629700854161055
+            },
+            {
+              "remaining_widths": 0.6381435225331582,
+              "pressed": 21,
+              "pressed_widths": 0.9762044051227731
+            },
+            {
+              "remaining_widths": 0.5941343146004731,
+              "pressed": 22,
+              "pressed_widths": 0.9593498139109214
+            },
+            {
+              "remaining_widths": 0.5501271743825731,
+              "pressed": 20,
+              "pressed_widths": 0.9532146494695524
+            },
+            {
+              "remaining_widths": 0.4841164640557245,
+              "pressed": 17,
+              "pressed_widths": 0.9162392664665673
+            },
+            {
+              "remaining_widths": 0.44010932383782453,
+              "pressed": 13,
+              "pressed_widths": 0.8842328687042476
+            },
+            {
+              "remaining_widths": 0.39610218361992455,
+              "pressed": 15,
+              "pressed_widths": 0.8406704541861362
+            },
+            {
+              "remaining_widths": 0.3300866475426576,
+              "pressed": 15,
+              "pressed_widths": 0.7879536781722167
+            },
+            {
+              "remaining_widths": 0.2860762901578117,
+              "pressed": 10,
+              "pressed_widths": 0.6915502351771031
+            },
+            {
+              "remaining_widths": 0.24206593277296673,
+              "pressed": 13,
+              "pressed_widths": 0.6672535533264525
+            },
+            {
+              "remaining_widths": 0.17604940034499691,
+              "pressed": 10,
+              "pressed_widths": 0.5621449241683795
+            },
+            {
+              "remaining_widths": 0.13203705025874723,
+              "pressed": 8,
+              "pressed_widths": 0.49003190720146567
+            },
+            {
+              "remaining_widths": 0.08802470017249846,
+              "pressed": 3,
+              "pressed_widths": 0.2534925191304027
+            },
+            {
+              "remaining_widths": 0.022006175043124843,
+              "pressed": 6,
+              "pressed_widths": 0.31936948673222104
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 508.33319,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 1.3108658881909663,
+          "landing_centroid_widths": -8.431340831996549e-05,
+          "balance_error": 9.7e-05,
+          "level_ground": {
+            "datum_um": 0,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 56.69230769230769,
+                  "dark_runs_per_transect": 1.0,
+                  "dark_run_width_px": 49.0
+                },
+                {
+                  "span_px": 44.333333333333336,
+                  "dark_runs_per_transect": 3.8333333333333335,
+                  "dark_run_width_px": 7.782608695652174
+                },
+                {
+                  "span_px": 25.916666666666668,
+                  "dark_runs_per_transect": 2.5,
+                  "dark_run_width_px": 2.1
+                },
+                {
+                  "span_px": 2.6666666666666665,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                }
+              ],
+              "span_px": 32.89795918367347,
+              "dark": 0.40458891013384324,
+              "pale": 0.3464627151051625
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9406024119669771,
+                "pressed": 29,
+                "pressed_widths": 1.1466727309507985
+              },
+              {
+                "remaining_widths": 0.8911268580771707,
+                "pressed": 29,
+                "pressed_widths": 1.1384321960200838
+              },
+              {
+                "remaining_widths": 0.8416513041873643,
+                "pressed": 29,
+                "pressed_widths": 1.1280742769675158
+              },
+              {
+                "remaining_widths": 0.7921757502975587,
+                "pressed": 29,
+                "pressed_widths": 1.1160521538093717
+              },
+              {
+                "remaining_widths": 0.7481665423648737,
+                "pressed": 28,
+                "pressed_widths": 1.1047006417441287
+              },
+              {
+                "remaining_widths": 0.7041573344321876,
+                "pressed": 27,
+                "pressed_widths": 1.0893091642381336
+              },
+              {
+                "remaining_widths": 0.6381435225331582,
+                "pressed": 25,
+                "pressed_widths": 1.0633748569273083
+              },
+              {
+                "remaining_widths": 0.5941343146004731,
+                "pressed": 23,
+                "pressed_widths": 1.024619377086163
+              },
+              {
+                "remaining_widths": 0.5501271743825731,
+                "pressed": 17,
+                "pressed_widths": 1.008189828407584
+              },
+              {
+                "remaining_widths": 0.4841164640557245,
+                "pressed": 15,
+                "pressed_widths": 0.980175092677371
+              },
+              {
+                "remaining_widths": 0.44010932383782453,
+                "pressed": 12,
+                "pressed_widths": 0.8173305588076584
+              },
+              {
+                "remaining_widths": 0.39610218361992455,
+                "pressed": 9,
+                "pressed_widths": 0.7666495706465323
+              },
+              {
+                "remaining_widths": 0.3300866475426576,
+                "pressed": 6,
+                "pressed_widths": 0.40273910522511014
+              },
+              {
+                "remaining_widths": 0.2860762901578117,
+                "pressed": 6,
+                "pressed_widths": 0.38419140419270686
+              },
+              {
+                "remaining_widths": 0.24206593277296673,
+                "pressed": 6,
+                "pressed_widths": 0.3684066763079616
+              },
+              {
+                "remaining_widths": 0.17604940034499691,
+                "pressed": 5,
+                "pressed_widths": 0.34157314351878815
+              },
+              {
+                "remaining_widths": 0.13203705025874723,
+                "pressed": 3,
+                "pressed_widths": 0.14008996495185916
+              },
+              {
+                "remaining_widths": 0.08802470017249846,
+                "pressed": 1,
+                "pressed_widths": 0.06393039283560441
+              },
+              {
+                "remaining_widths": 0.022006175043124843,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 525.8998,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 1.5406598447952824,
+            "landing_centroid_widths": 0.00025559168064474293,
+            "balance_error": -0.000108
+          },
+          "upper_datum": {
+            "datum_um": 74.27054595947266,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 46.30769230769231,
+                  "dark_runs_per_transect": 3.4615384615384617,
+                  "dark_run_width_px": 5.6
+                },
+                {
+                  "span_px": 28.5,
+                  "dark_runs_per_transect": 1.1666666666666667,
+                  "dark_run_width_px": 4.214285714285714
+                },
+                {
+                  "span_px": 7.5,
+                  "dark_runs_per_transect": 0.4166666666666667,
+                  "dark_run_width_px": 3.2
+                },
+                {
+                  "span_px": 0.25,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                }
+              ],
+              "span_px": 21.163265306122447,
+              "dark": 0.12504780114722752,
+              "pale": 0.5820267686424474
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9406024119669771,
+                "pressed": 21,
+                "pressed_widths": 1.1273849257296877
+              },
+              {
+                "remaining_widths": 0.8911268580771707,
+                "pressed": 22,
+                "pressed_widths": 1.1103038457169172
+              },
+              {
+                "remaining_widths": 0.8416513041873643,
+                "pressed": 18,
+                "pressed_widths": 1.0005590263415487
+              },
+              {
+                "remaining_widths": 0.7921757502975587,
+                "pressed": 17,
+                "pressed_widths": 1.0238072536533194
+              },
+              {
+                "remaining_widths": 0.7481665423648737,
+                "pressed": 17,
+                "pressed_widths": 1.0294422573189748
+              },
+              {
+                "remaining_widths": 0.7041573344321876,
+                "pressed": 16,
+                "pressed_widths": 1.0175444907208768
+              },
+              {
+                "remaining_widths": 0.6381435225331582,
+                "pressed": 7,
+                "pressed_widths": 0.7082212195416916
+              },
+              {
+                "remaining_widths": 0.5941343146004731,
+                "pressed": 9,
+                "pressed_widths": 0.7990587110781185
+              },
+              {
+                "remaining_widths": 0.5501271743825731,
+                "pressed": 8,
+                "pressed_widths": 0.7169467557562103
+              },
+              {
+                "remaining_widths": 0.4841164640557245,
+                "pressed": 5,
+                "pressed_widths": 0.40482738255800804
+              },
+              {
+                "remaining_widths": 0.44010932383782453,
+                "pressed": 4,
+                "pressed_widths": 0.5545312017879009
+              },
+              {
+                "remaining_widths": 0.39610218361992455,
+                "pressed": 4,
+                "pressed_widths": 0.5477020577111879
+              },
+              {
+                "remaining_widths": 0.3300866475426576,
+                "pressed": 5,
+                "pressed_widths": 0.4527798205126234
+              },
+              {
+                "remaining_widths": 0.2860762901578117,
+                "pressed": 4,
+                "pressed_widths": 0.15571752002107686
+              },
+              {
+                "remaining_widths": 0.24206593277296673,
+                "pressed": 4,
+                "pressed_widths": 0.15658535534741314
+              },
+              {
+                "remaining_widths": 0.17604940034499691,
+                "pressed": 3,
+                "pressed_widths": 0.44226930876794807
+              },
+              {
+                "remaining_widths": 0.13203705025874723,
+                "pressed": 1,
+                "pressed_widths": 0.11868676132185926
+              },
+              {
+                "remaining_widths": 0.08802470017249846,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.022006175043124843,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 436.37615,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 0.5961224672459475,
+            "landing_centroid_widths": -0.004665328625755952,
+            "balance_error": 8.9e-05
+          }
+        }
+      ],
+      "crossed_datums": [
+        {
+          "pull_datum_um": 0,
+          "receiver_datum_um": 0,
+          "landing_volume": 1.3058835455895696,
+          "balance_error": -2.3e-05
+        },
+        {
+          "pull_datum_um": 0,
+          "receiver_datum_um": 74.27054595947266,
+          "landing_volume": 0.50154160935871,
+          "balance_error": 3.5e-05
+        },
+        {
+          "pull_datum_um": 74.27054595947266,
+          "receiver_datum_um": 0,
+          "landing_volume": 1.445528962497666,
+          "balance_error": -4.7e-05
+        },
+        {
+          "pull_datum_um": 74.27054595947266,
+          "receiver_datum_um": 74.27054595947266,
+          "landing_volume": 0.5984331497709612,
+          "balance_error": -1e-05
+        }
+      ]
+    },
+    {
+      "mark": 14,
+      "valid_samples": 2888,
+      "scan": {
+        "quarters": [
+          {
+            "span_px": 30.76923076923077,
+            "dark_runs_per_transect": 1.9230769230769231,
+            "dark_run_width_px": 12.36
+          },
+          {
+            "span_px": 23.5,
+            "dark_runs_per_transect": 1.25,
+            "dark_run_width_px": 9.066666666666666
+          },
+          {
+            "span_px": 13.083333333333334,
+            "dark_runs_per_transect": 1.0,
+            "dark_run_width_px": 8.5
+          },
+          {
+            "span_px": 3.25,
+            "dark_runs_per_transect": 0.25,
+            "dark_run_width_px": 2.0
+          }
+        ],
+        "span_px": 17.918367346938776,
+        "dark": 0.1914819944598338,
+        "pale": 0.66101108033241
+      },
+      "trials": [
+        {
+          "degrees": 0,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 47.38461538461539,
+                "dark_runs_per_transect": 3.076923076923077,
+                "dark_run_width_px": 3.825
+              },
+              {
+                "span_px": 24.0,
+                "dark_runs_per_transect": 0.25,
+                "dark_run_width_px": 5.0
+              },
+              {
+                "span_px": 14.166666666666666,
+                "dark_runs_per_transect": 0.16666666666666666,
+                "dark_run_width_px": 1.5
+              },
+              {
+                "span_px": 1.4166666666666667,
+                "dark_runs_per_transect": 0.08333333333333333,
+                "dark_run_width_px": 2.0
+              }
+            ],
+            "span_px": 22.26530612244898,
+            "dark": 0.05990304709141274,
+            "pale": 0.5734072022160664
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9651763363945928,
+              "pressed": 27,
+              "pressed_widths": 1.149580807670826
+            },
+            {
+              "remaining_widths": 0.9265688099848679,
+              "pressed": 24,
+              "pressed_widths": 1.03262539923206
+            },
+            {
+              "remaining_widths": 0.8879612835751431,
+              "pressed": 24,
+              "pressed_widths": 1.0672657877811942
+            },
+            {
+              "remaining_widths": 0.8107462307556972,
+              "pressed": 20,
+              "pressed_widths": 1.1389748850194086
+            },
+            {
+              "remaining_widths": 0.7721387043459723,
+              "pressed": 22,
+              "pressed_widths": 1.137294913134375
+            },
+            {
+              "remaining_widths": 0.7335326319914364,
+              "pressed": 22,
+              "pressed_widths": 1.1357332339797623
+            },
+            {
+              "remaining_widths": 0.6563204872823644,
+              "pressed": 18,
+              "pressed_widths": 1.0121565263738876
+            },
+            {
+              "remaining_widths": 0.6177144149278284,
+              "pressed": 12,
+              "pressed_widths": 0.7184552162145741
+            },
+            {
+              "remaining_widths": 0.5791083425732924,
+              "pressed": 14,
+              "pressed_widths": 1.1215792935873232
+            },
+            {
+              "remaining_widths": 0.5018936028047722,
+              "pressed": 14,
+              "pressed_widths": 1.032371606339421
+            },
+            {
+              "remaining_widths": 0.4632862329205159,
+              "pressed": 10,
+              "pressed_widths": 1.0274022559164981
+            },
+            {
+              "remaining_widths": 0.42467886303625585,
+              "pressed": 10,
+              "pressed_widths": 0.7836437038098849
+            },
+            {
+              "remaining_widths": 0.3474645644058552,
+              "pressed": 9,
+              "pressed_widths": 0.9159734360749002
+            },
+            {
+              "remaining_widths": 0.30885763565971464,
+              "pressed": 9,
+              "pressed_widths": 0.7001440750798202
+            },
+            {
+              "remaining_widths": 0.27025070691357406,
+              "pressed": 4,
+              "pressed_widths": 0.9072494484229826
+            },
+            {
+              "remaining_widths": 0.1930368494212929,
+              "pressed": 6,
+              "pressed_widths": 0.8996492314428014
+            },
+            {
+              "remaining_widths": 0.15442947953703284,
+              "pressed": 6,
+              "pressed_widths": 0.7016050764664418
+            },
+            {
+              "remaining_widths": 0.11582210965277646,
+              "pressed": 7,
+              "pressed_widths": 0.724097058021112
+            },
+            {
+              "remaining_widths": 0.038607369884260036,
+              "pressed": 4,
+              "pressed_widths": 0.512615524009048
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 1344.65059,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 0.12722575017301488,
+          "landing_centroid_widths": 0.05031140463994786,
+          "balance_error": 8.4e-05,
+          "upper_datum": {
+            "datum_um": 74.27054595947266,
+            "appearance": {
+              "quarters": [
+                {
+                  "span_px": 22.76923076923077,
+                  "dark_runs_per_transect": 0.9230769230769231,
+                  "dark_run_width_px": 2.0833333333333335
+                },
+                {
+                  "span_px": 9.083333333333334,
+                  "dark_runs_per_transect": 0.5,
+                  "dark_run_width_px": 1.1666666666666667
+                },
+                {
+                  "span_px": 0.6666666666666666,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                },
+                {
+                  "span_px": 0.0,
+                  "dark_runs_per_transect": 0.0,
+                  "dark_run_width_px": null
+                }
+              ],
+              "span_px": 8.428571428571429,
+              "dark": 0.0110803324099723,
+              "pale": 0.8739612188365651
+            },
+            "trace": [
+              {
+                "remaining_widths": 0.9651763363945928,
+                "pressed": 15,
+                "pressed_widths": 0.993112599237072
+              },
+              {
+                "remaining_widths": 0.9265688099848679,
+                "pressed": 9,
+                "pressed_widths": 0.9911974840165694
+              },
+              {
+                "remaining_widths": 0.8879612835751431,
+                "pressed": 8,
+                "pressed_widths": 0.7594226038965589
+              },
+              {
+                "remaining_widths": 0.8107462307556972,
+                "pressed": 8,
+                "pressed_widths": 0.820731879390904
+              },
+              {
+                "remaining_widths": 0.7721387043459723,
+                "pressed": 8,
+                "pressed_widths": 0.8449531750795124
+              },
+              {
+                "remaining_widths": 0.7335326319914364,
+                "pressed": 9,
+                "pressed_widths": 0.9794151251093126
+              },
+              {
+                "remaining_widths": 0.6563204872823644,
+                "pressed": 7,
+                "pressed_widths": 0.5640113088586135
+              },
+              {
+                "remaining_widths": 0.6177144149278284,
+                "pressed": 6,
+                "pressed_widths": 0.5328992493461947
+              },
+              {
+                "remaining_widths": 0.5791083425732924,
+                "pressed": 4,
+                "pressed_widths": 0.531394751692552
+              },
+              {
+                "remaining_widths": 0.5018936028047722,
+                "pressed": 1,
+                "pressed_widths": 0.08729225071251288
+              },
+              {
+                "remaining_widths": 0.4632862329205159,
+                "pressed": 3,
+                "pressed_widths": 0.41843186440053814
+              },
+              {
+                "remaining_widths": 0.42467886303625585,
+                "pressed": 4,
+                "pressed_widths": 0.5220853734106017
+              },
+              {
+                "remaining_widths": 0.3474645644058552,
+                "pressed": 1,
+                "pressed_widths": 0.11868676132185926
+              },
+              {
+                "remaining_widths": 0.30885763565971464,
+                "pressed": 1,
+                "pressed_widths": 0.11868676132185926
+              },
+              {
+                "remaining_widths": 0.27025070691357406,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.1930368494212929,
+                "pressed": 1,
+                "pressed_widths": 0.08729225071251288
+              },
+              {
+                "remaining_widths": 0.15442947953703284,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.11582210965277646,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.038607369884260036,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              },
+              {
+                "remaining_widths": 0.0,
+                "pressed": 0,
+                "pressed_widths": 0.0
+              }
+            ],
+            "whole_stroke_deposit": 1139.14014,
+            "landing": {
+              "op": "stroke",
+              "brush": "flat",
+              "points": [
+                [
+                  0,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ],
+                [
+                  60,
+                  37.99098806843192,
+                  37.99098806843192,
+                  0.48,
+                  0
+                ]
+              ]
+            },
+            "landing_volume": 0.042949397398012706,
+            "landing_centroid_widths": 0.08563301890433393,
+            "balance_error": 6e-05
+          }
+        },
+        {
+          "degrees": -90,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 47.46153846153846,
+                "dark_runs_per_transect": 3.076923076923077,
+                "dark_run_width_px": 4.025
+              },
+              {
+                "span_px": 29.583333333333332,
+                "dark_runs_per_transect": 0.4166666666666667,
+                "dark_run_width_px": 1.4
+              },
+              {
+                "span_px": 5.666666666666667,
+                "dark_runs_per_transect": 0.0,
+                "dark_run_width_px": null
+              },
+              {
+                "span_px": 0.5833333333333334,
+                "dark_runs_per_transect": 0.0,
+                "dark_run_width_px": null
+              }
+            ],
+            "span_px": 21.367346938775512,
+            "dark": 0.05817174515235457,
+            "pale": 0.5903739612188366
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9825881681972998,
+              "pressed": 26,
+              "pressed_widths": 1.0637556269730783
+            },
+            {
+              "remaining_widths": 0.9410466323885175,
+              "pressed": 24,
+              "pressed_widths": 1.0299660454324189
+            },
+            {
+              "remaining_widths": 0.8927872243763596,
+              "pressed": 20,
+              "pressed_widths": 1.0622943351147258
+            },
+            {
+              "remaining_widths": 0.8203981123581302,
+              "pressed": 18,
+              "pressed_widths": 1.0364073080251828
+            },
+            {
+              "remaining_widths": 0.7721387043459723,
+              "pressed": 23,
+              "pressed_widths": 1.1327567840986639
+            },
+            {
+              "remaining_widths": 0.7238811139028024,
+              "pressed": 22,
+              "pressed_widths": 1.036198083582381
+            },
+            {
+              "remaining_widths": 0.6756235234596287,
+              "pressed": 22,
+              "pressed_widths": 1.1120180653307206
+            },
+            {
+              "remaining_widths": 0.6273659330164624,
+              "pressed": 16,
+              "pressed_widths": 1.1020986671287656
+            },
+            {
+              "remaining_widths": 0.5791083425732924,
+              "pressed": 11,
+              "pressed_widths": 0.899193732726905
+            },
+            {
+              "remaining_widths": 0.5308491302179701,
+              "pressed": 13,
+              "pressed_widths": 0.7283609715720832
+            },
+            {
+              "remaining_widths": 0.4825899178626441,
+              "pressed": 13,
+              "pressed_widths": 0.845781236009164
+            },
+            {
+              "remaining_widths": 0.4102010993296588,
+              "pressed": 7,
+              "pressed_widths": 0.629107117253359
+            },
+            {
+              "remaining_widths": 0.3619421626856589,
+              "pressed": 8,
+              "pressed_widths": 0.5943964424604706
+            },
+            {
+              "remaining_widths": 0.3136835017529813,
+              "pressed": 10,
+              "pressed_widths": 0.497267324147392
+            },
+            {
+              "remaining_widths": 0.26542484082030743,
+              "pressed": 5,
+              "pressed_widths": 0.4069997965985853
+            },
+            {
+              "remaining_widths": 0.21716617988762985,
+              "pressed": 6,
+              "pressed_widths": 0.3187383888036809
+            },
+            {
+              "remaining_widths": 0.16890724324363357,
+              "pressed": 9,
+              "pressed_widths": 0.3753362305214181
+            },
+            {
+              "remaining_widths": 0.12064803088831125,
+              "pressed": 4,
+              "pressed_widths": 0.20690892048530785
+            },
+            {
+              "remaining_widths": 0.07238881853298164,
+              "pressed": 3,
+              "pressed_widths": 0.1260517955169157
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 1344.48172,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 0.12835443137420652,
+          "landing_centroid_widths": 0.05020097844113684,
+          "balance_error": 7.8e-05
+        },
+        {
+          "degrees": 90,
+          "appearance": {
+            "quarters": [
+              {
+                "span_px": 47.30769230769231,
+                "dark_runs_per_transect": 3.076923076923077,
+                "dark_run_width_px": 4.6
+              },
+              {
+                "span_px": 29.5,
+                "dark_runs_per_transect": 0.4166666666666667,
+                "dark_run_width_px": 3.0
+              },
+              {
+                "span_px": 4.666666666666667,
+                "dark_runs_per_transect": 0.3333333333333333,
+                "dark_run_width_px": 1.75
+              },
+              {
+                "span_px": 0.25,
+                "dark_runs_per_transect": 0.0,
+                "dark_run_width_px": null
+              }
+            ],
+            "span_px": 20.979591836734695,
+            "dark": 0.07132963988919667,
+            "pale": 0.5869113573407202
+          },
+          "trace": [
+            {
+              "remaining_widths": 0.9825881681972998,
+              "pressed": 26,
+              "pressed_widths": 1.0635885309688238
+            },
+            {
+              "remaining_widths": 0.9437277106114135,
+              "pressed": 24,
+              "pressed_widths": 1.0602322167674099
+            },
+            {
+              "remaining_widths": 0.8793818332618721,
+              "pressed": 20,
+              "pressed_widths": 1.1291501614491892
+            },
+            {
+              "remaining_widths": 0.8364845816955137,
+              "pressed": 23,
+              "pressed_widths": 1.1235280261872056
+            },
+            {
+              "remaining_widths": 0.7721387043459723,
+              "pressed": 21,
+              "pressed_widths": 1.1088836675359717
+            },
+            {
+              "remaining_widths": 0.7292430683964854,
+              "pressed": 23,
+              "pressed_widths": 1.0828934412857243
+            },
+            {
+              "remaining_widths": 0.6863474324470022,
+              "pressed": 16,
+              "pressed_widths": 1.0033743041923737
+            },
+            {
+              "remaining_widths": 0.6220039785227792,
+              "pressed": 19,
+              "pressed_widths": 0.9871610391341316
+            },
+            {
+              "remaining_widths": 0.5791083425732924,
+              "pressed": 17,
+              "pressed_widths": 0.8563063544004916
+            },
+            {
+              "remaining_widths": 0.5308491302179701,
+              "pressed": 9,
+              "pressed_widths": 0.9022760439537733
+            },
+            {
+              "remaining_widths": 0.4825899178626441,
+              "pressed": 11,
+              "pressed_widths": 0.766801775458532
+            },
+            {
+              "remaining_widths": 0.4102010993296588,
+              "pressed": 13,
+              "pressed_widths": 0.7385116120768968
+            },
+            {
+              "remaining_widths": 0.3619421626856589,
+              "pressed": 9,
+              "pressed_widths": 0.6843074020002814
+            },
+            {
+              "remaining_widths": 0.3136835017529813,
+              "pressed": 7,
+              "pressed_widths": 0.5530458223228927
+            },
+            {
+              "remaining_widths": 0.26542484082030743,
+              "pressed": 6,
+              "pressed_widths": 0.44637639734594337
+            },
+            {
+              "remaining_widths": 0.21716617988762985,
+              "pressed": 5,
+              "pressed_widths": 0.25364293047138825
+            },
+            {
+              "remaining_widths": 0.16890724324363357,
+              "pressed": 9,
+              "pressed_widths": 0.24139790131466757
+            },
+            {
+              "remaining_widths": 0.12064803088831125,
+              "pressed": 7,
+              "pressed_widths": 0.23394247283147657
+            },
+            {
+              "remaining_widths": 0.07238881853298164,
+              "pressed": 4,
+              "pressed_widths": 0.15193211142697383
+            },
+            {
+              "remaining_widths": 0.0,
+              "pressed": 0,
+              "pressed_widths": 0.0
+            }
+          ],
+          "whole_stroke_deposit": 1344.65737,
+          "landing": {
+            "op": "stroke",
+            "brush": "flat",
+            "points": [
+              [
+                0,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ],
+              [
+                60,
+                37.99098806843192,
+                37.99098806843192,
+                0.48,
+                0
+              ]
+            ]
+          },
+          "landing_volume": 0.1273691109026468,
+          "landing_centroid_widths": 0.05117339723920543,
+          "balance_error": 0.000136
+        }
+      ]
+    }
+  ]
+}
