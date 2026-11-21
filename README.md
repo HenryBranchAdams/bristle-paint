@@ -91,6 +91,8 @@ python3 paint.py render outputs/paint-physics/evidence/wet-rework/deep.json deep
 python3 paint.py measure outputs/paint-physics/evidence/wet-rework/deep.json underpaint.zip --at 9 --layers
 ```
 
+For an experimental measured-paint replay, the lapis and red-lake study uses fitted optical coefficients from oil drawdowns. Supply its palette to see the thin layers over the prepared ground. [Render command, reference swatches and thickness assumptions](outputs/paint-physics/Flick-optics.md#using-the-measured-paint-study)
+
 ## Edit a stroke
 
 The example puts down the blue stripe in the first two actions and loads the red brush in the third. Start a journal, fork revision 3, then send a new stroke to paint across that same wet blue.

@@ -1,0 +1,461 @@
+{
+  "rows": [
+    {
+      "support": "prepared",
+      "charge": 0.2,
+      "fan": "stock",
+      "deposit": 36.19547,
+      "material": "b4928ecf7dc4824764b2fa8ed4dc3f32aee6246780ed46315a74591e36620b46",
+      "views": {
+        "native": {
+          "body_rgb": [
+            170.4203928123694,
+            175.3877977434183,
+            171.1587964897618
+          ],
+          "body_mae": 22.773227469006827,
+          "visible_margin": 966,
+          "tracks": {
+            "body_row": null,
+            "tip_row": 101,
+            "tail": null
+          },
+          "width_errors": [
+            14.73913043478261,
+            11.615942028985508
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            197.80484747179273,
+            174.09235269536148,
+            163.4843292937735
+          ],
+          "body_mae": 15.684496447973256,
+          "visible_margin": 1105,
+          "tracks": {
+            "body_row": 84,
+            "tip_row": 106,
+            "tail": 22,
+            "rows_with_signal": 22,
+            "mean_tracks": 1.4545454545454546,
+            "median_track_width": 18.0,
+            "mean_fill": 0.8943246639586578
+          },
+          "width_errors": [
+            16.3768115942029,
+            7.0144927536231885
+          ]
+        }
+      },
+      "prints": [
+        19.74907140155757,
+        16.537109475859904
+      ]
+    },
+    {
+      "support": "prepared",
+      "charge": 0.2,
+      "fan": "narrow",
+      "deposit": 34.64602,
+      "material": "de2096a8a6e1ab6e4d48fab6ca75c413e70d4819d083537921ad7d850305c7c5",
+      "views": {
+        "native": {
+          "body_rgb": [
+            171.19389887170914,
+            175.27287923109068,
+            170.5574592561638
+          ],
+          "body_mae": 22.961136648558295,
+          "visible_margin": 600,
+          "tracks": {
+            "body_row": 78,
+            "tip_row": 101,
+            "tail": 23,
+            "rows_with_signal": 23,
+            "mean_tracks": 1.173913043478261,
+            "median_track_width": 27.0,
+            "mean_fill": 0.9744188636553018
+          },
+          "width_errors": [
+            10.623188405797102,
+            8.405797101449275
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            197.02298370246552,
+            173.9001253656498,
+            163.4876723777685
+          ],
+          "body_mae": 16.038166875609416,
+          "visible_margin": 709,
+          "tracks": {
+            "body_row": 90,
+            "tip_row": 107,
+            "tail": 17,
+            "rows_with_signal": 17,
+            "mean_tracks": 1.3529411764705883,
+            "median_track_width": 14.0,
+            "mean_fill": 0.9323494129813125
+          },
+          "width_errors": [
+            11.847826086956522,
+            6.405797101449275
+          ]
+        }
+      },
+      "prints": [
+        19.872921873319925,
+        16.634116943049307
+      ]
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "fan": "stock",
+      "deposit": 77.91464,
+      "material": "68a37c701e35d0dbf50e1f9e46de979cd8d7889ffac0b3ff35d41e62f6a2b72a",
+      "views": {
+        "native": {
+          "body_rgb": [
+            180.71750940242373,
+            181.68909318846636,
+            174.3476807354785
+          ],
+          "body_mae": 17.57097088731021,
+          "visible_margin": 1569,
+          "tracks": {
+            "body_row": 89,
+            "tip_row": 107,
+            "tail": 18,
+            "rows_with_signal": 18,
+            "mean_tracks": 1.5,
+            "median_track_width": 10.0,
+            "mean_fill": 0.852287502860716
+          },
+          "width_errors": [
+            22.130434782608695,
+            10.340579710144928
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            205.486000835771,
+            180.05557877141663,
+            167.88591725867113
+          ],
+          "body_mae": 10.672934949157264,
+          "visible_margin": 1814,
+          "tracks": {
+            "body_row": 93,
+            "tip_row": 109,
+            "tail": 16,
+            "rows_with_signal": 16,
+            "mean_tracks": 1.25,
+            "median_track_width": 28.5,
+            "mean_fill": 0.8920644859598132
+          },
+          "width_errors": [
+            26.52173913043478,
+            15.565217391304348
+          ]
+        }
+      },
+      "prints": [
+        98.64635178552112,
+        90.38783681790494
+      ]
+    },
+    {
+      "support": "prepared",
+      "charge": 0.86,
+      "fan": "narrow",
+      "deposit": 74.29882,
+      "material": "4247a90abe1acb2bd0884245e119402c36a4b3af798579abf81790a2772e74de",
+      "views": {
+        "native": {
+          "body_rgb": [
+            181.15587129126618,
+            181.25449226911826,
+            173.70330129544504
+          ],
+          "body_mae": 17.86975901936203,
+          "visible_margin": 1081,
+          "tracks": {
+            "body_row": 90,
+            "tip_row": 107,
+            "tail": 17,
+            "rows_with_signal": 17,
+            "mean_tracks": 1.4705882352941178,
+            "median_track_width": 12.0,
+            "mean_fill": 0.875857843137255
+          },
+          "width_errors": [
+            16.731884057971016,
+            9.369565217391305
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            204.74801504387798,
+            179.69368992895946,
+            167.6949435854576
+          ],
+          "body_mae": 11.190416492547708,
+          "visible_margin": 1254,
+          "tracks": {
+            "body_row": 92,
+            "tip_row": 110,
+            "tail": 18,
+            "rows_with_signal": 18,
+            "mean_tracks": 1.3333333333333333,
+            "median_track_width": 20.5,
+            "mean_fill": 0.8793029568029568
+          },
+          "width_errors": [
+            20.63768115942029,
+            12.0
+          ]
+        }
+      },
+      "prints": [
+        99.03642693455723,
+        90.56932017354964
+      ]
+    },
+    {
+      "support": "smooth",
+      "charge": 0.2,
+      "fan": "stock",
+      "deposit": 36.508,
+      "material": "3c0ed44c7af0c9b827926ff54c153af6c8c37b61ee27223c9f7dde6ea0f6455f",
+      "views": {
+        "native": {
+          "body_rgb": [
+            170.53781863769328,
+            175.52611784371084,
+            171.24529878813206
+          ],
+          "body_mae": 22.727956539908064,
+          "visible_margin": 985,
+          "tracks": {
+            "body_row": null,
+            "tip_row": 101,
+            "tail": null
+          },
+          "width_errors": [
+            14.717391304347826,
+            10.91304347826087
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            197.98662766402006,
+            174.20518178019222,
+            163.57208524864188
+          ],
+          "body_mae": 15.64201142220365,
+          "visible_margin": 1120,
+          "tracks": {
+            "body_row": 85,
+            "tip_row": 105,
+            "tail": 20,
+            "rows_with_signal": 20,
+            "mean_tracks": 1.65,
+            "median_track_width": 9.0,
+            "mean_fill": 0.9006770894875734
+          },
+          "width_errors": [
+            16.666666666666668,
+            7.231884057971015
+          ]
+        }
+      },
+      "prints": [
+        19.823781596679023,
+        16.704707855662917
+      ]
+    },
+    {
+      "support": "smooth",
+      "charge": 0.2,
+      "fan": "narrow",
+      "deposit": 34.81408,
+      "material": "20682fad2b3e686f2ff63a0cef304a0a10045e4c166b2d9871854cc75eaddb8c",
+      "views": {
+        "native": {
+          "body_rgb": [
+            171.40367739239448,
+            175.45089845382364,
+            170.67321353949018
+          ],
+          "body_mae": 22.940103078423178,
+          "visible_margin": 623,
+          "tracks": {
+            "body_row": 81,
+            "tip_row": 103,
+            "tail": 22,
+            "rows_with_signal": 22,
+            "mean_tracks": 1.3181818181818181,
+            "median_track_width": 22.0,
+            "mean_fill": 0.8835173005421315
+          },
+          "width_errors": [
+            10.528985507246377,
+            8.333333333333334
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            197.22356874216464,
+            174.05850396991224,
+            163.6009193480986
+          ],
+          "body_mae": 16.06602590890096,
+          "visible_margin": 736,
+          "tracks": {
+            "body_row": 87,
+            "tip_row": 105,
+            "tail": 18,
+            "rows_with_signal": 18,
+            "mean_tracks": 1.5,
+            "median_track_width": 20.0,
+            "mean_fill": 0.8927379335225412
+          },
+          "width_errors": [
+            12.079710144927537,
+            6.3478260869565215
+          ]
+        }
+      },
+      "prints": [
+        19.948220190396594,
+        16.823092506386168
+      ]
+    },
+    {
+      "support": "smooth",
+      "charge": 0.86,
+      "fan": "stock",
+      "deposit": 78.31865,
+      "material": "81542cc2f1d6ba0f071902b1a2fdb8b6c37316d1bcb8ca1eee7a37e14949cbcf",
+      "views": {
+        "native": {
+          "body_rgb": [
+            180.909318846636,
+            181.8190555787714,
+            174.41955704137067
+          ],
+          "body_mae": 17.54283326368575,
+          "visible_margin": 1570,
+          "tracks": {
+            "body_row": 87,
+            "tip_row": 105,
+            "tail": 18,
+            "rows_with_signal": 18,
+            "mean_tracks": 1.2222222222222223,
+            "median_track_width": 35.0,
+            "mean_fill": 0.9652506405366817
+          },
+          "width_errors": [
+            22.384057971014492,
+            10.123188405797102
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            205.63978269954032,
+            180.1792728792311,
+            167.98161303802758
+          ],
+          "body_mae": 10.693132748293634,
+          "visible_margin": 1831,
+          "tracks": {
+            "body_row": 93,
+            "tip_row": 109,
+            "tail": 16,
+            "rows_with_signal": 16,
+            "mean_tracks": 1.125,
+            "median_track_width": 32.5,
+            "mean_fill": 0.9505051527419948
+          },
+          "width_errors": [
+            26.71014492753623,
+            15.652173913043478
+          ]
+        }
+      },
+      "prints": [
+        100.26421613593685,
+        91.93193487420591
+      ]
+    },
+    {
+      "support": "smooth",
+      "charge": 0.86,
+      "fan": "narrow",
+      "deposit": 74.49053,
+      "material": "19e892c4e693a70285f8a6b0ceef3d42316d37c9274eac68f4f54443596ff655",
+      "views": {
+        "native": {
+          "body_rgb": [
+            181.32427914751358,
+            181.35938152946093,
+            173.74216464688675
+          ],
+          "body_mae": 17.868783953196825,
+          "visible_margin": 1081,
+          "tracks": {
+            "body_row": 88,
+            "tip_row": 106,
+            "tail": 18,
+            "rows_with_signal": 18,
+            "mean_tracks": 1.1666666666666667,
+            "median_track_width": 33.0,
+            "mean_fill": 0.9661053413913826
+          },
+          "width_errors": [
+            16.920289855072465,
+            9.13768115942029
+          ]
+        },
+        "fitted pink": {
+          "body_rgb": [
+            204.86376932720435,
+            179.7818637693272,
+            167.77141663184287
+          ],
+          "body_mae": 11.27608301991921,
+          "visible_margin": 1259,
+          "tracks": {
+            "body_row": 92,
+            "tip_row": 109,
+            "tail": 17,
+            "rows_with_signal": 17,
+            "mean_tracks": 1.2941176470588236,
+            "median_track_width": 17.5,
+            "mean_fill": 0.950495774829848
+          },
+          "width_errors": [
+            20.753623188405797,
+            11.81159420289855
+          ]
+        }
+      },
+      "prints": [
+        100.67525336925314,
+        92.12733657857895
+      ]
+    }
+  ],
+  "source_tracks": {
+    "body_row": 80,
+    "tip_row": 124,
+    "tail": 44,
+    "rows_with_signal": 43,
+    "mean_tracks": 2.8372093023255816,
+    "median_track_width": 5.0,
+    "mean_fill": 0.7600570022627013
+  }
+}

@@ -1,5 +1,6 @@
 """Trace paint from a flat brush into the photographed body and its margins."""
 import argparse
+from contextlib import contextmanager
 import ctypes as ct
 import hashlib
 import json
@@ -134,31 +135,14 @@ def run(doc, charge, paper, paint, observed, peak, mode=0, switch=None, turn=0, 
                     mass_error=s["balance_error"], tag_error=err), end
 
 
-def main(video):
-    _, _, _, _, physical, paper, paint, observed = filmed(video)
-    peak = score(observed)["peak95"]
-    starter = json.loads((ROOT/"studies/artist-flat.json").read_text())
-    rows = []
-    plate = Image.new("RGB", (6*208, 2*253+23), "#f6f3ec")
-    pen = ImageDraw.Draw(plate)
-    def panel(arr, col, row, title):
-        img = Image.fromarray(arr)
-        x, y = 5 + 208 * col, 3 + 253 * row
-        pen.text((x, y), title, fill="black")
-        plate.paste(img, (x, y+17))
-        cut = img.crop((82, 47, 172, 78)).resize((180, 62), Image.Resampling.NEAREST)
-        plate.paste(cut, (x, y+181))
-    for j in range(2):
-        panel(physical, 0, j, "Filmed oil / native frame")
+@contextmanager
+def body_kernel():
     # Withhold at the offer, before any of the hair's reservoirs are debited.
     hook = "        // An external coat is already outside the hairs."
     trial = """
         if ((body_trial==1 && std::abs(a.u)>.5f) ||
             (body_trial==2 && std::abs(a.u)<=.5f)) sheet_flux=0;
 """
-    switches = [("stock",0,0), ("withhold outer sheet",1,0),
-                ("withhold inner sheet",2,0), ("turn +30",0,30), ("turn -30",0,-30),
-                ("narrow fan",3,0), ("wide fan",4,0)]
     geometry_hook = "            // A previously touching wet hair"
     fan = """
             if (body_trial==3 || body_trial==4) {
@@ -175,6 +159,29 @@ def main(video):
         (geometry_hook,fan+geometry_hook), (hook, trial+hook)]) as lib:
         lib.body_switch.argtypes = [ct.c_int, ct.c_int]
         lib.body_switch.restype = None
+        yield lib
+
+
+def main(video):
+    _, _, _, _, physical, paper, paint, observed = filmed(video)
+    peak = score(observed)["peak95"]
+    starter = json.loads((ROOT/"studies/artist-flat.json").read_text())
+    rows = []
+    plate = Image.new("RGB", (6*208, 2*253+23), "#f6f3ec")
+    pen = ImageDraw.Draw(plate)
+    def panel(arr, col, row, title):
+        img = Image.fromarray(arr)
+        x, y = 5 + 208 * col, 3 + 253 * row
+        pen.text((x, y), title, fill="black")
+        plate.paste(img, (x, y+17))
+        cut = img.crop((82, 47, 172, 78)).resize((180, 62), Image.Resampling.NEAREST)
+        plate.paste(cut, (x, y+181))
+    for j in range(2):
+        panel(physical, 0, j, "Filmed oil / native frame")
+    switches = [("stock",0,0), ("withhold outer sheet",1,0),
+                ("withhold inner sheet",2,0), ("turn +30",0,30), ("turn -30",0,-30),
+                ("narrow fan",3,0), ("wide fan",4,0)]
+    with body_kernel() as lib:
         for support in ("smooth", "prepared"):
             doc = geometry(starter, support, True)
             doc["canvas"]["paper"] = color_text(paper)

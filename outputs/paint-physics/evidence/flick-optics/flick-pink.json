@@ -1,0 +1,67 @@
+{
+  "format": "bristle-finite-paint/1",
+  "basis": "linear-sRGB",
+  "coefficient_unit": "per native paint depth unit",
+  "spectrum_to_linear_srgb": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "native_pair": [
+    "flick paint (tagged)",
+    "flick paint"
+  ],
+  "paints": {
+    "flick paint (tagged)": {
+      "load_color": "#dfc2b3",
+      "absorption": [
+        0.4096304939678884,
+        0.934316430213814,
+        1.1652489370664039
+      ],
+      "scattering": [
+        8.800885368373732,
+        4.753362804793615,
+        3.482854884113452
+      ]
+    },
+    "flick paint": {
+      "load_color": "#dfc2b3",
+      "absorption": [
+        0.4096304939678884,
+        0.934316430213814,
+        1.1652489370664039
+      ],
+      "scattering": [
+        8.800885368373732,
+        4.753362804793615,
+        3.482854884113452
+      ]
+    }
+  },
+  "backings": {
+    "white": [
+      1,
+      1,
+      1
+    ],
+    "black": [
+      0,
+      0,
+      0
+    ]
+  },
+  "source": "First filmed flick; relative red/blue fitted conditional on green, thickness scale assumed."
+}
