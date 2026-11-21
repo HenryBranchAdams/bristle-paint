@@ -3,18 +3,36 @@
     struct LeavingTip {
         Hair *hair;
         float x,y,approach,overlap,normal_fraction;
+        float final_approach=0;
     };
+    struct SplitSite {
+        int x,y,slot;
+        double wet=0, coverage=0;
+    };
+    struct SplitTap {size_t tip,site; double weight,outside;};
+
+    SplitSite split_site(int x,int y,float t,float distance,float width) {
+        size_t k=size_t(y)*w+x;
+        Cell &c=canvas[k];
+        expose(c,t,distance,width);
+        auto fixed=curing.find(k);
+        const Paint *paint[3]={&c.buried,&c.exposed,&c.pass};
+        int slot=2;
+        while (slot>=0 && paint[slot]->amount<=0) {
+            if (fixed!=curing.end()) {
+                const auto &coat=fixed->second.strata[slot];
+                if (coat.amount || coat.transmission.r!=1 || coat.transmission.g!=1 ||
+                    coat.transmission.b!=1) { slot=-1; break; }
+            }
+            --slot;
+        }
+        double wet=slot>=0 ? std::min(paint[slot]->amount,full_rework_depth)*cell_area : 0;
+        return {x,y,slot,wet,0};
+    }
     void split_departing(Brush &brush,const std::vector<LeavingTip> &tips,float t,float distance) {
-        struct Site {
-            int x,y,slot;
-            double wet=0, coverage=0;
-        };
-        struct Tap {size_t tip,site; double weight,outside;};
-        std::vector<Site> sites;
+        std::vector<SplitSite> sites;
         std::unordered_map<size_t,size_t> lookup;
-        std::vector<Tap> taps;
-        std::vector<double> requested(tips.size()),give(tips.size());
-        std::vector<Paint> received(tips.size());
+        std::vector<SplitTap> taps;
         for (size_t i=0;i<tips.size();++i) {
             const LeavingTip &s=tips[i];
             Hair &hair=*s.hair;
@@ -34,34 +52,22 @@
                     weight*=s.normal_fraction;
                     if (weight<=0) continue;
                     auto pos=lookup.emplace(k,sites.size());
-                    if (pos.second) {
-                        expose(c,t,distance,brush.width);
-                        // A set film over a wet coat shields that coat from an
-                        // unloaded tip. Inspect layers in visible order.
-                        auto fixed=curing.find(k);
-                        const Paint *paint[3]={&c.buried,&c.exposed,&c.pass};
-                        int slot=2;
-                        while (slot>=0 && paint[slot]->amount<=0) {
-                            if (fixed!=curing.end()) {
-                                const auto &coat=fixed->second.strata[slot];
-                                if (!coat.amount && coat.transmission.r==1 && coat.transmission.g==1 &&
-                                    coat.transmission.b==1) { --slot; continue; }
-                                slot=-1;
-                                break;
-                            }
-                            --slot;
-                        }
-                        double wet=slot>=0 ? std::min(paint[slot]->amount,full_rework_depth)*cell_area : 0;
-                        sites.push_back({x,y,slot,wet,0});
-                    }
-                    Site &site=sites[pos.first->second];
+                    if (pos.second) sites.push_back(split_site(x,y,t,distance,brush.width));
+                    SplitSite &site=sites[pos.first->second];
                     site.coverage+=weight;
                     taps.push_back({i,pos.first->second,weight,dose*weight*cell_area/(.5*face)});
                 }
         }
+        exchange_departures(tips,sites,taps,t);
+    }
+
+    void exchange_departures(const std::vector<LeavingTip> &tips,const std::vector<SplitSite> &sites,
+                             const std::vector<SplitTap> &taps,float t,bool grouped=false) {
+        std::vector<double> requested(tips.size()),give(tips.size());
+        std::vector<Paint> received(tips.size());
         std::vector<double> changes;
         for (const auto &tap:taps) {
-            const Site &s=sites[tap.site];
+            const SplitSite &s=sites[tap.site];
             double bed=s.wet*tap.weight/std::max(1.,s.coverage);
             double q=split_to_ground*tap.outside-(1-split_to_ground)*bed;
             changes.push_back(q);
@@ -72,7 +78,7 @@
         for (size_t j=0;j<taps.size();++j) {
             const auto &tap=taps[j];
             if (changes[j]>=0) continue;
-            const Site &s=sites[tap.site];
+            const SplitSite &s=sites[tap.site];
             Cell &c=canvas[size_t(s.y)*w+s.x];
             Hair &hair=*tips[tap.tip].hair;
             double room=std::max(0.,double(hair.skin_capacity-hair.skin.amount)+give[tap.tip]);
@@ -95,12 +101,19 @@
             split_uptake+=volume;
             if (trace) trace->record(TransferKind::pickup,s.x,s.y,hair.ordinal,hair.ordinal,2,volume,donor);
         }
+        // On a receding face, a single pose can emit many sub-float cell doses.
+        // Debit the skin once and distribute the quantity it actually released.
+        std::vector<double> ratio(tips.size(),1);
+        if (grouped)
+            for (size_t i=0;i<tips.size();++i)
+                if (give[i]>0) ratio[i]=tips[i].hair->skin.remove(float(give[i]))/give[i];
         for (size_t j=0;j<taps.size();++j) {
             const auto &tap=taps[j];
             if (changes[j]<=0) continue;
-            const Site &s=sites[tap.site];
+            const SplitSite &s=sites[tap.site];
             Hair &hair=*tips[tap.tip].hair;
-            float volume=hair.skin.remove(float(changes[j])),depth=volume/cell_area;
+            float volume=grouped ? float(changes[j]*ratio[tap.tip]) : hair.skin.remove(float(changes[j]));
+            float depth=volume/cell_area;
             Color color=hair.skin.color;
             Cell &c=canvas[size_t(s.y)*w+s.x];
             c.pass.add(depth,color);

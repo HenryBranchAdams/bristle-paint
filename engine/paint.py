@@ -17,7 +17,7 @@ from measurement import brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
 from orientation import orient_stroke, turn_lift_stroke
-from pose_clock import prepare_study, taper_stroke
+from pose_clock import prepare_study, shape_lift, taper_stroke
 import finite_film
 import backings
 from film_view import FilmView
@@ -332,6 +332,10 @@ class Session:
             fields(message,("op","stroke","rotation_fraction"),op)
             prepared, receipt = orient_stroke(message.get("stroke"),self.engine.config,message.get("rotation_fraction"))
             return dict(stroke=prepared,**receipt)
+        if op == "shape-lift":
+            fields(message,("op","stroke","last_ms","exponent"),op)
+            prepared,receipt=shape_lift(message.get("stroke"),self.config,message.get("last_ms"),message.get("exponent"))
+            return dict(stroke=prepared,**receipt)
         if op == "taper":
             fields(message,("op","stroke","widths","from_pressure"),op)
             prepared,receipt=taper_stroke(message.get("stroke"),self.engine.config,message.get("widths"),message.get("from_pressure",1.))
@@ -553,6 +557,12 @@ def main():
     turn.add_argument("--degrees", type=float, required=True)
     turn.add_argument("--widths", type=float, required=True)
     turn.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
+    shape=sub.add_parser("shape-lift",help="reshape pressure during the last timed release")
+    shape.add_argument("study",type=Path)
+    shape.add_argument("output",type=Path)
+    shape.add_argument("--last-ms",type=float,required=True,help="duration ending at the last commanded lift-off")
+    shape.add_argument("--exponent",type=float,required=True,help="below 1 holds pressure longer, above 1 releases earlier")
+    shape.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
     taper=sub.add_parser("taper",help="ease the final contact pressure over a distance in brush widths")
     taper.add_argument("study",type=Path)
     taper.add_argument("output",type=Path)
@@ -581,13 +591,15 @@ def main():
         print(encode(result))
         if not result["passed"]:
             sys.exit(1)
-    elif a.op in ("taper","orient","turn-lift"):
+    elif a.op in ("taper","orient","turn-lift","shape-lift"):
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
         doc=read(a.study)
         actions=doc.get("actions",[])
         at=select_stroke(actions,a.at)
-        if a.op=="turn-lift":
+        if a.op=="shape-lift":
+            actions[at-1],receipt=shape_lift(actions[at-1],config_of(doc),a.last_ms,a.exponent)
+        elif a.op=="turn-lift":
             actions[at-1],receipt=turn_lift_stroke(actions[at-1],config_of(doc),a.widths,a.degrees)
         elif a.op=="orient":
             actions[at-1],receipt=orient_stroke(actions[at-1],config_of(doc),a.rotation_fraction)

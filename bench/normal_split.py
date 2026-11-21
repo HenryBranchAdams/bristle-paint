@@ -15,21 +15,29 @@ OUT=ROOT/"outputs/paint-physics/evidence/normal-split"
 PTR=ct.POINTER(ct.c_double)
 
 
-def trial_kernel():
+def trial_kernel(extra_api="", substitutions=()):
     subs=[
-        ("struct Tables {","""static bool split_on=false;
+        ("struct Tables {","""static bool split_on=false, receding_on=false;
+static double split_unit_um=200;
 static float split_to_ground=.5f,split_tip_step=.78f;
 static double split_pose_step=.72;
 struct Tables {"""),
         ("ceil(sweep / .72)","ceil(sweep / split_pose_step)"),
         ("ceil(travel / .78f)","ceil(travel / split_tip_step)"),
-        ("    void sample(Brush",Path(__file__).with_suffix(".inc").read_text()+"\n    void sample(Brush"),
-        ("    double current_pose_ms=0;", "    double current_pose_ms=0,split_deposit=0,split_uptake=0;"),
-        ("        moving_film={};","        split_deposit=split_uptake=0;\n        moving_film={};"),
+        ("    void sample(Brush",Path(__file__).with_suffix(".inc").read_text()+
+         Path(__file__).with_name("receding_contact.inc").read_text()+"\n    void sample(Brush"),
+        ("    double current_pose_ms=0;", "    double current_pose_ms=0,split_deposit=0,split_uptake=0,receding_area=0;"),
+        ("        moving_film={};","        split_deposit=split_uptake=receding_area=0;\n        moving_film={};"),
         ("        std::vector<Sweep> sweeps;","        std::vector<LeavingTip> leaving;\n        std::vector<Sweep> sweeps;"),
         ("                auto surfaces = interfaces_at(px, py, t);", """                float last_approach=a.nominal_approach, last_overlap=a.tip_overlap;
                 auto surfaces = interfaces_at(px, py, t);"""),
-        ("                a.tip_overlap = std::max(0.f, -gap);","""                if (split_on && prior_solid && last_overlap>0 && (gap>=0 || pressure<=0)) {
+        ("                a.tip_overlap = std::max(0.f, -gap);","""                if (receding_on && p.ms>0 && last_approach>a.nominal_approach) {
+                    double rise=(last_approach-a.nominal_approach)*full_indent_um;
+                    double advance=split_unit_um*std::hypot(px-a.x,py-a.y);
+                    float end=pressure>0 ? a.nominal_approach : -1e6f;
+                    leaving.push_back({&a,.5f*(a.x+px),.5f*(a.y+py),last_approach,0,
+                                       float(rise/std::hypot(rise,advance)),end});
+                } else if (split_on && prior_solid && last_overlap>0 && (gap>=0 || pressure<=0)) {
                     double rise=(last_approach-a.nominal_approach)*full_indent_um;
                     if (rise>0) {
                         // These mapped coupons use 200 micrometers per native length unit.
@@ -39,17 +47,17 @@ struct Tables {"""),
                 }
                 a.tip_overlap = std::max(0.f, -gap);"""),
         ("        for (Hair &a : b.hairs)\n            if (a.foot.breaking)",
-         "        if (!leaving.empty()) split_departing(b,leaving,t,distance);\n        for (Hair &a : b.hairs)\n            if (a.foot.breaking)")]
+         "        if (!leaving.empty()) {\n            if (receding_on) recede(b,leaving,t,distance);\n            else split_departing(b,leaving,t,distance);\n        }\n        for (Hair &a : b.hairs)\n            if (a.foot.breaking)")]
     api="""
 extern "C" void lift_settings(int mode,float tip,double pose) {
-    split_on=mode!=0; split_to_ground=mode==1 ? .25f : (mode==3 ? .75f : .5f);
+    receding_on=mode==4; split_on=mode>0 && mode<4; split_to_ground=mode==1 ? .25f : (mode==3 ? .75f : .5f);
     split_pose_step=pose; split_tip_step=tip;
 }
 extern "C" void split_amounts(Engine *e,double *out) {
     out[0]=e->split_deposit; out[1]=e->split_uptake;
 }
 """
-    return kernel(api+Path(__file__).with_name("normal_split_control.cpp").read_text(),subs)
+    return kernel(extra_api+api+Path(__file__).with_name("normal_split_control.cpp").read_text(),[*subs,*substitutions])
 
 
 def amounts(lib,engine):

@@ -53,7 +53,7 @@ def score(response):
     return dict(peak95=peak,end_row=result,tail_pixels=result["0.10/3"]-result["0.60/3"])
 
 
-def main(video):
+def main(video, *, factory=trial_kernel, variants=((0,MODES[0]),(3,MODES[3])), out=OUT):
     assert hashlib.sha256(video.read_bytes()).hexdigest()==DIGEST
     before=frame(video,3.50)
     after=frame(video,5.40)
@@ -76,10 +76,10 @@ def main(video):
     smooth=geometry(starter,"smooth",large=True)
     smooth["canvas"]["paper"]=color_text(paper)
     smooth["brushes"]["flat"]=50
-    with trial_kernel() as lib:
+    with factory() as lib:
         lib.lift_settings.argtypes=[ct.c_int,ct.c_float,ct.c_double]
         for j,amount in enumerate((.2,.86)):
-            for col,mode in enumerate((0,3),1):
+            for col,(mode,label) in enumerate(variants,1):
                 lib.lift_settings(mode,.78,.72)
                 with Engine(smooth) as b:
                     w,h,blank=b.pixels((0,0,200,160))
@@ -88,11 +88,12 @@ def main(video):
                     _,_,data=b.pixels((0,0,w,h))
                     image=np.frombuffer(data,np.uint8).reshape(h,w,3)
                     sc=score(contrast(np.frombuffer(blank,np.uint8).reshape(h,w,3),image,axis))
-                    rows.append(dict(case=MODES[mode],charge=amount,**sc))
+                    rows.append(dict(case=label,charge=amount,**sc))
                     assert abs(b.stats()["balance_error"])<.001
-                    paste(image,col,j,f"{MODES[mode]} / {amount:.0%}")
-    plate.save(OUT/"Filmed-lift.png")
-    save(OUT/"filmed.json",dict(video=SOURCE,sha256=DIGEST,crop_xywh=CROP,
+                    paste(image,col,j,f"{label} / {amount:.0%}")
+    out.mkdir(parents=True,exist_ok=True)
+    plate.save(out/"Filmed-lift.png")
+    save(out/"filmed.json",dict(video=SOURCE,sha256=DIGEST,crop_xywh=CROP,
           before_s=3.5,thresholds_relative_to="95th percentile optical signal within each scoring window",
           blank_abs_p99=float(np.quantile(abs(noise),.99)),color_axis=axis.tolist(),points=POINTS,
           nominal_width_px=50,support="smooth",paper=color_text(paper),load_color=color_text(loaded),rows=rows))
@@ -101,4 +102,11 @@ def main(video):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video",type=Path)
-    main(parser.parse_args().video)
+    parser.add_argument("--receding",action="store_true",help="compare the receding-contact trial with the starter")
+    args=parser.parse_args()
+    if args.receding:
+        from normal_split import trial_kernel as receding_kernel
+        main(args.video,factory=receding_kernel,variants=((0,"starter"),(4,"receding area")),
+             out=ROOT/"outputs/paint-physics/evidence/receding-contact")
+    else:
+        main(args.video)

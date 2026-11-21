@@ -224,3 +224,62 @@ def taper_stroke(stroke, config, widths, from_pressure=1.):
     return dict(stroke,points=output),dict(brush=name,requested_widths=widths,
         available_widths=remaining[start]/brushes[name],from_pressure=from_pressure,lift_off_ms=path[stop][0],
         input_poses=len(original),output_poses=len(output))
+
+
+def shape_lift(stroke, config, last_ms, exponent):
+    """Bend the pressure curve in the final timed release, including a stationary lift."""
+    if not isinstance(stroke,dict) or stroke.get("op")!="stroke":
+        raise ValueError("provide a stroke with a final pressure release")
+    fields(stroke,("op","brush","points"),"stroke")
+    if "brush" in stroke and (not isinstance(stroke["brush"],str) or stroke["brush"] not in config["brushes"]):
+        raise ValueError("unknown brush")
+    last_ms=number(last_ms,"release duration in ms",0,3600000)
+    exponent=number(exponent,"release exponent",0,1e6)
+    if last_ms==0 or exponent==0:
+        raise ValueError("release duration and exponent must be positive")
+    original=stroke.get("points")
+    _,path,extended=read_path(original,config["canvas"])
+    last=next((i for i in reversed(range(len(path))) if path[i][3]>0),None)
+    if last is None or last+1==len(path):
+        raise ValueError("shape-lift needs positive pressure followed by a zero-pressure pose")
+    begin=last
+    while begin>0 and path[begin-1][3]>=path[begin][3]:
+        begin-=1
+    stop=path[last+1][0]
+    start=max(path[begin][0],stop-last_ms)
+    if not start<stop:
+        raise ValueError("release duration is below the time resolution of the stroke")
+    times=[row[0] for row in path]
+    peak=sample(path,times,start)[3]
+    if peak<=0: raise ValueError("no resolvable pressure in the release interval")
+    receipt=dict(start_ms=start,lift_off_ms=stop,start_pressure=peak,exponent=exponent)
+    if exponent==1:
+        return stroke,receipt
+
+    # Four linear chords in pressure space. Add their crossings to the
+    # authored polyline so redundant input keyframes describe the same edit.
+    knots={start}
+    for i in range(max(1,bisect_right(times,start)),last+2):
+        a,b=path[i-1],path[i]
+        for q in (.25,.5,.75):
+            level=peak*q
+            if b[3]<level<a[3]:
+                t=a[0]+(b[0]-a[0])*(a[3]-level)/(a[3]-b[3])
+                if start<t<stop: knots.add(t)
+    levels=[(q/4)**exponent for q in range(5)]
+    edited=[]
+    for t in sorted(set(times)|knots):
+        i=bisect_left(times,t)
+        if i<len(times) and times[i]==t:
+            row=list(original[i])
+        else:
+            row=list(sample(path,times,t))
+            row[4]=math.remainder(row[4],360.)
+            if not extended: row.pop()
+        if start<t<stop:
+            u=min(4.,max(0.,4*row[3]/peak))
+            j=min(3,int(u))
+            row[3]=peak*(levels[j]+(u-j)*(levels[j+1]-levels[j]))
+        edited.append(row)
+    if len(edited)>MAX_POSES: raise ValueError("the shaped lift exceeds the stroke pose limit")
+    return dict(stroke,points=edited),receipt

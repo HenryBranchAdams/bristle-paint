@@ -1,0 +1,964 @@
+{
+  "rows": [
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 1,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 439.41603296221365,
+      "prints": [
+        20.94355394022249,
+        18.170660937710746
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -4.8e-05,
+      "tag_error": -4.824247670853765e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 4,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 439.22298783192673,
+      "prints": [
+        20.90895436851109,
+        18.145889093325263
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -3.5e-05,
+      "tag_error": -3.5194245413094905e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 8,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 439.1058218161543,
+      "prints": [
+        20.890966754877816,
+        18.130665178389105
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -7.4e-05,
+      "tag_error": -7.40813467245971e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 16,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 439.02004432899776,
+      "prints": [
+        20.874621477043988,
+        18.120026963823744
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -3.5e-05,
+      "tag_error": -3.451045361657634e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 1,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.05789349369025346,
+      "pickup": 0.05460649221290185,
+      "held": 439.4127367732035,
+      "prints": [
+        20.942148427848387,
+        18.169888683148255
+      ],
+      "rgb_rms": 0.8354836468220924,
+      "max_rgb": 35,
+      "changed_pixels": 549,
+      "ledger": -4.7e-05,
+      "tag_error": -4.732454135591979e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 4,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.06923120313641859,
+      "pickup": 0.033539787485518675,
+      "held": 439.18728930631914,
+      "prints": [
+        20.89747367538176,
+        18.139852998391067
+      ],
+      "rgb_rms": 0.8345577871836135,
+      "max_rgb": 34,
+      "changed_pixels": 520,
+      "ledger": -4.6e-05,
+      "tag_error": -4.642160524781502e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 8,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.06755687138262029,
+      "pickup": 0.027947152826063124,
+      "held": 439.0662068928559,
+      "prints": [
+        20.878591880796264,
+        18.12391608986612
+      ],
+      "rgb_rms": 0.7813764778573831,
+      "max_rgb": 32,
+      "changed_pixels": 501,
+      "ledger": -6.5e-05,
+      "tag_error": -6.479114318835855e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 16,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.06302015261445243,
+      "pickup": 0.02634974285959302,
+      "held": 438.98335477931323,
+      "prints": [
+        20.863159776890647,
+        18.113767466632652
+      ],
+      "rgb_rms": 0.7234737372648055,
+      "max_rgb": 29,
+      "changed_pixels": 487,
+      "ledger": -4.4e-05,
+      "tag_error": -4.3853596395138084e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 1,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 16.53795469207372,
+      "deposited": 0.06753898096034916,
+      "pickup": 0.038777629077936145,
+      "held": 439.38712187827696,
+      "prints": [
+        20.934962058485077,
+        18.165490906097006
+      ],
+      "rgb_rms": 0.7804162217475151,
+      "max_rgb": 104,
+      "changed_pixels": 809,
+      "ledger": -3.5e-05,
+      "tag_error": -3.4783954902195546e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 4,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 16.792003528165708,
+      "deposited": 0.0839311772767122,
+      "pickup": 0.018321396473093297,
+      "held": 439.15767505893746,
+      "prints": [
+        20.894481889981694,
+        18.134145681757392
+      ],
+      "rgb_rms": 0.6855186546643769,
+      "max_rgb": 34,
+      "changed_pixels": 892,
+      "ledger": -5e-05,
+      "tag_error": -4.985855863992583e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 8,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 17.985911482727268,
+      "deposited": 0.09460421225041299,
+      "pickup": 0.0174969393849541,
+      "held": 439.02915598256186,
+      "prints": [
+        20.868401444147022,
+        18.117595027507
+      ],
+      "rgb_rms": 0.7724730187729167,
+      "max_rgb": 31,
+      "changed_pixels": 900,
+      "ledger": -2.7e-05,
+      "tag_error": -2.748981106037718e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 16,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 18.90840609933139,
+      "deposited": 0.10358680253797091,
+      "pickup": 0.016986960300553272,
+      "held": 438.9338834829432,
+      "prints": [
+        20.849228745611175,
+        18.105343987181143
+      ],
+      "rgb_rms": 0.8250659470395598,
+      "max_rgb": 28,
+      "changed_pixels": 892,
+      "ledger": -2.8e-05,
+      "tag_error": -2.77945023015036e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 1,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 403.79520685060197,
+      "prints": [
+        17.093980973460887,
+        15.776941738304012
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -5.8e-05,
+      "tag_error": -5.8295068299685227e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 4,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 402.70475112094255,
+      "prints": [
+        17.07714100191959,
+        15.676906648267204
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": 9e-06,
+      "tag_error": 1.0100280718461363e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 8,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 402.0777356776066,
+      "prints": [
+        16.99521501121396,
+        15.640812450094353
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": 4e-06,
+      "tag_error": 6.155287707088064e-06
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 16,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 401.668714054219,
+      "prints": [
+        16.949171822621505,
+        15.609359167273537
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": 1.4e-05,
+      "tag_error": 2.0566009197864332e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 1,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.003138155505594,
+      "pickup": 0.14647193125804236,
+      "held": 403.9237071668072,
+      "prints": [
+        17.12229933501037,
+        15.799427249231863
+      ],
+      "rgb_rms": 0.2665425329567497,
+      "max_rgb": 8,
+      "changed_pixels": 640,
+      "ledger": -4e-05,
+      "tag_error": -4.04176563222336e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 4,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.003542139770063994,
+      "pickup": 0.09902125109438047,
+      "held": 402.79932038592415,
+      "prints": [
+        17.097329301424445,
+        15.692551183499527
+      ],
+      "rgb_rms": 0.2393810610944698,
+      "max_rgb": 8,
+      "changed_pixels": 562,
+      "ledger": -1.1e-05,
+      "tag_error": -1.0681279604796146e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 8,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.003021906781926237,
+      "pickup": 0.08943933156181096,
+      "held": 402.16331284331375,
+      "prints": [
+        17.013353435094302,
+        15.655026920766987
+      ],
+      "rgb_rms": 0.22047048751044943,
+      "max_rgb": 7,
+      "changed_pixels": 501,
+      "ledger": -2e-06,
+      "tag_error": -2.286595304212824e-07
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 16,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 0.0,
+      "deposited": 0.00290024419057211,
+      "pickup": 0.08415268637077786,
+      "held": 401.7495883933427,
+      "prints": [
+        16.9667526247961,
+        15.624188002950998
+      ],
+      "rgb_rms": 0.21200265679489783,
+      "max_rgb": 7,
+      "changed_pixels": 480,
+      "ledger": -2.1e-05,
+      "tag_error": -1.3576401784121117e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 1,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 3.169156564156025,
+      "deposited": 0.006036590218539507,
+      "pickup": 0.14737821752318597,
+      "held": 403.9017323953317,
+      "prints": [
+        17.118387975776848,
+        15.797550917333682
+      ],
+      "rgb_rms": 0.19151820401788988,
+      "max_rgb": 25,
+      "changed_pixels": 764,
+      "ledger": -5.5e-05,
+      "tag_error": -5.4964778513522106e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 4,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 3.152198726861286,
+      "deposited": 0.007569113896576681,
+      "pickup": 0.11915862991501232,
+      "held": 402.79245863188544,
+      "prints": [
+        17.097167230572502,
+        15.693389691239814
+      ],
+      "rgb_rms": 0.09174442048689495,
+      "max_rgb": 1,
+      "changed_pixels": 611,
+      "ledger": -2.2e-05,
+      "tag_error": -2.0904214210304417e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 8,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 3.118977133777157,
+      "deposited": 0.007927477759685655,
+      "pickup": 0.11520281001934149,
+      "held": 402.1629048060232,
+      "prints": [
+        17.01448805776434,
+        15.656771986871338
+      ],
+      "rgb_rms": 0.08706310997803615,
+      "max_rgb": 1,
+      "changed_pixels": 563,
+      "ledger": 8e-06,
+      "tag_error": 1.0081745557499744e-05
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 16,
+      "before_lift": "a6e61eb5dad2cb8b4c00b8df792016907a0a7c8ec9ffa920e8b4b750e3a149d4",
+      "area": 3.0980458713232135,
+      "deposited": 0.008126398210649958,
+      "pickup": 0.11367767131262523,
+      "held": 401.75321261117347,
+      "prints": [
+        16.96867005840706,
+        15.626779072742629
+      ],
+      "rgb_rms": 0.08786065130431853,
+      "max_rgb": 1,
+      "changed_pixels": 561,
+      "ledger": -7.6e-05,
+      "tag_error": -6.984986620750533e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 1,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 438.63803438685864,
+      "prints": [
+        20.773371308134465,
+        17.910316737328237
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -2.1e-05,
+      "tag_error": -2.0658457543731856e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 4,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 438.35841594818885,
+      "prints": [
+        20.724706448253865,
+        17.876659128490424
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": 1.1e-05,
+      "tag_error": 1.0417218732072797e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 8,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 438.1937062926172,
+      "prints": [
+        20.692447363651944,
+        17.857395213931625
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -1.2e-05,
+      "tag_error": -1.1892105760580307e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 0,
+      "steps": 16,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 438.06543061761295,
+      "prints": [
+        20.675066882666105,
+        17.841155179385478
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -8.1e-05,
+      "tag_error": -8.057829492713608e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 1,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.046561043714193964,
+      "pickup": 0.09591772125587468,
+      "held": 438.6873905419561,
+      "prints": [
+        20.78754129370383,
+        17.918006646008056
+      ],
+      "rgb_rms": 0.9319154102413149,
+      "max_rgb": 45,
+      "changed_pixels": 544,
+      "ledger": -2.1e-05,
+      "tag_error": -2.1077659710044827e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 4,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.053546857598612344,
+      "pickup": 0.053693721114223186,
+      "held": 438.3585714120036,
+      "prints": [
+        20.723678900758685,
+        17.876210548144364
+      ],
+      "rgb_rms": 0.832968204979009,
+      "max_rgb": 38,
+      "changed_pixels": 503,
+      "ledger": 2e-06,
+      "tag_error": 9.627668760003871e-07
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 8,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.04694996738377357,
+      "pickup": 0.035715679205679786,
+      "held": 438.18246701728094,
+      "prints": [
+        20.68833981570209,
+        17.85513075747351
+      ],
+      "rgb_rms": 0.6946747509969101,
+      "max_rgb": 29,
+      "changed_pixels": 450,
+      "ledger": -1.2e-05,
+      "tag_error": -1.2163385548547012e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 2,
+      "steps": 16,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.04206101144334695,
+      "pickup": 0.025886418660507383,
+      "held": 438.04925448326503,
+      "prints": [
+        20.669509046685388,
+        17.83797310702979
+      ],
+      "rgb_rms": 0.6095943591750954,
+      "max_rgb": 27,
+      "changed_pixels": 420,
+      "ledger": -4.5e-05,
+      "tag_error": -4.510856646788852e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 1,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 15.64772402380209,
+      "deposited": 0.0593867888938524,
+      "pickup": 0.07196013243009647,
+      "held": 438.6506078674647,
+      "prints": [
+        20.77666933117813,
+        17.91195830563557
+      ],
+      "rgb_rms": 0.7205028445178641,
+      "max_rgb": 58,
+      "changed_pixels": 766,
+      "ledger": -2.7e-05,
+      "tag_error": -2.7509614312748454e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 4,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 15.966972274400264,
+      "deposited": 0.07201206486304543,
+      "pickup": 0.04093210032608688,
+      "held": 438.32753565344865,
+      "prints": [
+        20.7154261316794,
+        17.87122580656606
+      ],
+      "rgb_rms": 0.6917062210792685,
+      "max_rgb": 29,
+      "changed_pixels": 842,
+      "ledger": 7e-06,
+      "tag_error": 6.7725382564276515e-06
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 8,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 17.426052138736306,
+      "deposited": 0.0812637320797835,
+      "pickup": 0.03530865697134067,
+      "held": 438.147977422881,
+      "prints": [
+        20.678626528363328,
+        17.84953080088175
+      ],
+      "rgb_rms": 0.7506197835947368,
+      "max_rgb": 31,
+      "changed_pixels": 845,
+      "ledger": -3.7e-05,
+      "tag_error": -3.675534983926809e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "mode": 4,
+      "steps": 16,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 18.626112506877902,
+      "deposited": 0.09142701198647235,
+      "pickup": 0.030966784740656207,
+      "held": 438.0051175045792,
+      "prints": [
+        20.65802457976344,
+        17.830679523759628
+      ],
+      "rgb_rms": 0.7946616671128484,
+      "max_rgb": 29,
+      "changed_pixels": 833,
+      "ledger": -1.7e-05,
+      "tag_error": -1.6702877815077954e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 1,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 403.4546502698116,
+      "prints": [
+        16.93473749148989,
+        15.527578605000176
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": 6e-06,
+      "tag_error": 4.610707520669166e-06
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 4,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 402.63465883820925,
+      "prints": [
+        16.841434676622402,
+        15.478048012766665
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": 2e-06,
+      "tag_error": 2.389625279874963e-06
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 8,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 402.10928469460066,
+      "prints": [
+        16.780636578777298,
+        15.43535775407818
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -1.9e-05,
+      "tag_error": -1.6865702377799607e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 0,
+      "steps": 16,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0,
+      "pickup": 0.0,
+      "held": 401.6760840588041,
+      "prints": [
+        16.732843489803933,
+        15.4046265623304
+      ],
+      "rgb_rms": 0.0,
+      "max_rgb": 0,
+      "changed_pixels": 0,
+      "ledger": -2.4e-05,
+      "tag_error": -1.7409527998779595e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 1,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.001994668672131883,
+      "pickup": 0.11896913442853226,
+      "held": 403.5628426991383,
+      "prints": [
+        16.9584188793893,
+        15.54610887115863
+      ],
+      "rgb_rms": 0.19720069431745343,
+      "max_rgb": 6,
+      "changed_pixels": 497,
+      "ledger": -2.4e-05,
+      "tag_error": -2.4875732918872018e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 4,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.002260119705348183,
+      "pickup": 0.08751546192316621,
+      "held": 402.71547895026185,
+      "prints": [
+        16.857790315056633,
+        15.490950413244072
+      ],
+      "rgb_rms": 0.180454174452632,
+      "max_rgb": 7,
+      "changed_pixels": 410,
+      "ledger": -0.0,
+      "tag_error": 2.8021275966239045e-08
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 8,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0019704849900164666,
+      "pickup": 0.08696866699938621,
+      "held": 402.190660951895,
+      "prints": [
+        16.79802207840526,
+        15.449287567000864
+      ],
+      "rgb_rms": 0.18128976370059907,
+      "max_rgb": 7,
+      "changed_pixels": 405,
+      "ledger": 3e-06,
+      "tag_error": 5.620866232902699e-06
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 2,
+      "steps": 16,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 0.0,
+      "deposited": 0.0017602995851467088,
+      "pickup": 0.09145636824429938,
+      "held": 401.7622454960299,
+      "prints": [
+        16.751987864444327,
+        15.418163687543375
+      ],
+      "rgb_rms": 0.2012562850246043,
+      "max_rgb": 11,
+      "changed_pixels": 366,
+      "ledger": -2e-05,
+      "tag_error": -1.2466031250824017e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 1,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 3.289970697265507,
+      "deposited": 0.005295407721074879,
+      "pickup": 0.15629192352117105,
+      "held": 403.57627895895905,
+      "prints": [
+        16.961852009964154,
+        15.5497985979193
+      ],
+      "rgb_rms": 0.10926865578428592,
+      "max_rgb": 6,
+      "changed_pixels": 815,
+      "ledger": 2.4e-05,
+      "tag_error": 2.3830858481233008e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 4,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 3.334955424917393,
+      "deposited": 0.007225494851362878,
+      "pickup": 0.13048652313567327,
+      "held": 402.7325501468956,
+      "prints": [
+        16.862507283711683,
+        15.49543620377726
+      ],
+      "rgb_rms": 0.0919975090242484,
+      "max_rgb": 1,
+      "changed_pixels": 637,
+      "ledger": -3e-05,
+      "tag_error": -3.0158172023675434e-05
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 8,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 3.3779745227894473,
+      "deposited": 0.00789902120901785,
+      "pickup": 0.12906026957662667,
+      "held": 402.205219598634,
+      "prints": [
+        16.802346218054975,
+        15.45350412902841
+      ],
+      "rgb_rms": 0.08799287207333494,
+      "max_rgb": 1,
+      "changed_pixels": 580,
+      "ledger": -5e-06,
+      "tag_error": -3.1064511460954236e-06
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "mode": 4,
+      "steps": 16,
+      "before_lift": "2245f3a019b458925373215f7601bce7f0c52e2a8e438a8f1fbbcbc363074505",
+      "area": 3.5588363484534646,
+      "deposited": 0.008943570011786802,
+      "pickup": 0.135870355582229,
+      "held": 401.77657210526354,
+      "prints": [
+        16.756625775667114,
+        15.42260903609585
+      ],
+      "rgb_rms": 0.08995286464111556,
+      "max_rgb": 1,
+      "changed_pixels": 592,
+      "ledger": -7.3e-05,
+      "tag_error": -6.673836313098036e-05
+    }
+  ]
+}

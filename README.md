@@ -50,6 +50,8 @@ python3 paint.py serve my-oil.sqlite
 
 The real flat leaves a dark streak and a broken edge at lift. The engine carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. The two lower rows show the original scan pixels beside the registered render. [Oil comparisons, three isolated thick-oil lifts and replay](outputs/paint-physics/Pressure-rim.md)
 
+To hold pressure longer on an existing release, run `python3 paint.py shape-lift studies/artist-oil.json /tmp/later-lift.json --at 5 --last-ms 75 --exponent 0.5`. An exponent above 1 releases pressure earlier. The same edit works on a stationary lift. A live agent can preview it with the `shape-lift` operation and replay the revised stroke on a fork. [Timed lift controls and filmed comparison](outputs/paint-physics/Receding-contact.md)
+
 An agent can edit the lift on one stroke and replay both versions. Across three thick-oil endings, releasing pressure two brush widths earlier raised the pale fraction from 20% to 48%. The scans averaged 73% and retained darker broken tracks. [Matched endings and replay command](outputs/paint-physics/Lift-inputs.md) An agent can also turn the flat during the last brush width using `turn-lift`. [Six real oil endings and the next touchdown](outputs/paint-physics/Terminal-turn.md) A measured tip-height profile can also drive the simulated flat. [Brush calibration and six oil endings](outputs/paint-physics/Last-bristles.md)
 
 An optional directional bend carries from lift to the next print. A quarter-turn in the air rotates the tip offset. [Experiment and measurements](outputs/paint-physics/Retained-bend.md)

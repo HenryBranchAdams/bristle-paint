@@ -248,6 +248,57 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
                 image_sha256=direct["image_sha256"],balance_error=weight["balance_error"])
 
 
+def shaped_release_control(folder):
+    from pose_clock import interpolate, read_path, sample, shape_lift
+
+    doc=json.loads((ROOT/"studies/artist-oil.json").read_bytes())
+    # A stationary release after an earlier touch, with brush roll and lean.
+    pts=[[0,12,20,1,0],[10,15,22,0,0],[20,22,30,.8,175,.2],
+         [35,22,30,.8,179,.2],[75,22,30,0,-165,.4],[85,40,30,0,-165,.4]]
+    act=dict(op="stroke",brush="flat",points=pts)
+    changed,r=shape_lift(act,doc,33,.5)
+    assert r["start_ms"]==42 and r["lift_off_ms"]==75
+    assert changed["points"][:4]==pts[:4] and changed["points"][-2:]==pts[-2:]
+    original=read_path(pts,doc["canvas"])[1]
+    times=[p[0] for p in original]
+    shaped=read_path(changed["points"],doc["canvas"])[1]
+    for p in shaped:
+        old=sample(original,times,p[0])
+        for k in (0,1,2,4,5):
+            assert math.isclose(p[k],old[k],abs_tol=1e-10)
+        assert p[3]+1e-10>=old[3]
+    assert shape_lift(act,doc,33,1)[0]==act
+    split=pts[:4]+[list(interpolate(original[3],original[4],55))]+pts[4:]
+    again=read_path(shape_lift(dict(act,points=split),doc,33,.5)[0]["points"],doc["canvas"])[1]
+    for t in range(76):
+        p1=sample(shaped,[p[0] for p in shaped],t)
+        p2=sample(again,[p[0] for p in again],t)
+        assert all(math.isclose(x,y,abs_tol=1e-10) for x,y in zip(p1,p2))
+    for path,duration,power in ((pts[:4],33,.5),(pts,0,1),(pts,10,0),(pts[-1:],33,.5)):
+        try: shape_lift(dict(act,points=path),doc,duration,power)
+        except ValueError: continue
+        raise AssertionError("accepted an invalid timed release")
+    source=ROOT/"studies/artist-oil.json"
+    after=folder/"shaped-lift.json"
+    revision=5
+    cli("shape-lift",source,after,"--at",revision,"--last-ms",75,"--exponent",.5)
+    edited=json.loads(after.read_bytes())
+    wanted,receipt=shape_lift(doc["actions"][revision-1],doc,75,.5)
+    assert edited==dict(doc,actions=[*doc["actions"][:revision-1],wanted,*doc["actions"][revision:]])
+    parent,branch=folder/"shape-parent.sqlite",folder/"shape-branch.sqlite"
+    args=dict(op="shape-lift",stroke=doc["actions"][revision-1],last_ms=75,exponent=.5)
+    orig,suggestion,observed,_=cli("serve",parent,"--study",source,requests=[args,dict(op="observe"),dict(op="quit")])
+    assert orig["revision_id"]==observed["revision_id"] and suggestion["stroke"]==wanted
+    cli("fork",parent,revision-1,branch)
+    commands=[dict(action,id=f"shape-{i}",if_revision=i)
+              for i,action in enumerate(edited["actions"][revision-1:],revision-1)]
+    cli("serve",branch,requests=[*commands,dict(op="quit")])
+    replay=cli("serve",branch,requests=[dict(op="quit")])[0]
+    direct=cli("render",after,folder/"shaped-lift.png")[0]
+    assert digest(Path(replay["image"]).read_bytes())==direct["image_sha256"]
+    return dict(**receipt,edited_revision=revision,final_revision=replay["revision"],image_sha256=direct["image_sha256"])
+
+
 def taper_control(folder):
     from measurement import region_mass
     from pose_clock import taper_stroke
@@ -606,6 +657,7 @@ def run(strict_reference=False,performance=False):
         assert receipt["optical_depth_journal"]["balance_error"]==receipt["pressure_journal"]["balance_error"]
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)
+        receipt["shape_lift"] = shaped_release_control(folder)
         receipt["orientation"] = orientation_control(folder)
         receipt["turn_lift"] = turn_lift_control(folder)
         receipt["tip_profile"] = tip_profile_control(folder)
