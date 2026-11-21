@@ -41,12 +41,12 @@ MODES = (("starter", 0., False), ("common 0.2 mm", .2, False),
          ("per hair 0.6 mm", .6, True))
 
 
-def motion_kernel():
+def motion_kernel(extra_source="", extra_swaps=()):
     swaps = [("struct Hair {","static int motion_track_factor=0;\nstruct Hair {"),
              ("(.78f/recovery_refine)","(.78f/(motion_track_factor ? motion_track_factor : recovery_refine))"),
              ("float bend_across = 0,", "float motion_factor=1; float bend_across = 0,"),
              ("b.bend_indent,b.bend_limit);","b.bend_indent,b.bend_limit*a.motion_factor);")]
-    return recovery_kernel(HOOK,swaps)
+    return recovery_kernel(HOOK+extra_source,[*swaps,*extra_swaps])
 
 
 def bend(brush, limit, name="flat"):
@@ -74,7 +74,7 @@ def pair_motion(events, crossings):
                 common_tip_supply=shared.get("common_share"))
 
 
-def replay(phys, mark, mode, fine, lib, *, support="prepared", bed="bare", charge=.86, reset=False, corrected=False, matched_paths=None, tip_maps=None, stage_probe=None, track_steps=None, squeeze=True, leveling=True):
+def replay(phys, mark, mode, fine, lib, *, support="prepared", bed="bare", charge=.86, reset=False, corrected=False, matched_paths=None, tip_maps=None, stage_probe=None, track_steps=None, squeeze=True, leveling=True, contact_trial=None):
     doc = geometry(setup(mark["paper"]),support,True)
     doc.update(bundle_contact={"drive":"previous_contact"},wet_tip_shape="exterior_fraction")
     # Match the existing photographed gesture for bare panels. For fresh/set strata
@@ -106,6 +106,8 @@ def replay(phys, mark, mode, fine, lib, *, support="prepared", bed="bare", charg
     h,w = phys[4].shape
     rect = (0,0,w,h)
     with Engine(doc) as brush:
+        if contact_trial:
+            contact_trial(brush,False)
         def rgb():
             return np.frombuffer(brush.pixels(rect)[2],np.uint8).reshape(h,w,3)
         if lib:
@@ -130,6 +132,8 @@ def replay(phys, mark, mode, fine, lib, *, support="prepared", bed="bare", charg
             lib.motion_track_steps(hops)
             lib.motion_trial(brush.handle,brush.brushes["flat"],vary)
         bend(brush,limit)
+        if contact_trial:
+            contact_trial(brush,True)
         pair_time = np.zeros(2)
         previous_ms = gesture["points"][0][0]
         def overlap(ms, hairs):

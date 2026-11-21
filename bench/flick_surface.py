@@ -19,7 +19,7 @@ DONOR = {"op": "stroke", "brush": "flat", "points": [
 
 
 def compare(starter, support, case, *, stroke=None, receivers=False, height_bands=False, map_offset=(0, 0),
-            crop=CROP, patches=PATCHES, paint_color=None):
+            crop=CROP, patches=PATCHES, paint_color=None, thickness_thresholds_um=()):
     doc = geometry(starter, support, large=True)
     if map_offset != (0, 0):
         # Preserve the patch's symmetric boundary extension after translating
@@ -103,6 +103,10 @@ def compare(starter, support, case, *, stroke=None, receivers=False, height_band
             relief_before_um=float(np.ptp(np.percentile(before[k], [5, 95]))),
             relief_after_um=float(np.ptp(np.percentile(after[k], [5, 95]))),
             ground_correlation_at_obscuring_sites=corr)
+        if thickness_thresholds_um:
+            thickness=film[k]*doc["canvas"]["ground_map"]["paint_unit_um"]
+            regions[name]["fraction_below_um"]={str(t):float((thickness<t).mean()) for t in thickness_thresholds_um}
+            regions[name]["exactly_empty"]=float((thickness==0).mean())
         if height_bands:
             # Classify the same registered sites by the bare ground, even
             # after the original tooth has been covered by a second color.

@@ -402,6 +402,8 @@ struct Engine {
     bool gap_wet_film=true;
     ContactGap contact_gap;
     std::array<unsigned,4> gap_status{};
+    double swept_pressure_px=0;
+    std::vector<SqueezePatch::Tip> previous_solids, next_solids, phase_solids;
     SqueezePatch previous_patch, current_patch;
     struct DisplacedPaint { RidgeFlow::Mixture older, fresh; };
     RimPressure rim_field;
@@ -2145,6 +2147,31 @@ struct Engine {
             start = end + 1;
         }
     }
+    template<class Sweeps,class Stamp>
+    void advance_swept_pressure(const Sweeps &sweeps,Stamp stamp,float t,float distance,float width) {
+        if (previous_solids.size()!=next_solids.size()) previous_solids.assign(next_solids.size(),{});
+        double span=0;
+        for (size_t i=0;i<next_solids.size();++i)
+            span=std::max(span,SqueezePatch::change_span(previous_solids[i],next_solids[i],squeeze_depth));
+        const int phases=std::max(1,int(std::ceil(span/swept_pressure_px)));
+        auto project=[&](double fraction) {
+            phase_solids.clear();
+            for (size_t i=0;i<next_solids.size();++i) {
+                auto tip=SqueezePatch::between(previous_solids[i],next_solids[i],fraction);
+                if (tip.depth>0) phase_solids.push_back(tip);
+            }
+            squeeze(phase_solids,t,distance,width);
+        };
+        for (int j=0;j<phases;++j) {
+            project(double(j+1)/phases);
+            for (const auto &s:sweeps) {
+                int begin=int(int64_t(s.hops)*j/phases)+1;
+                int end=int(int64_t(s.hops)*(j+1)/phases);
+                for (int i=begin;i<=end;++i) stamp(s,i);
+            }
+        }
+        previous_solids.swap(next_solids);
+    }
     // At the nominal hold cadence the tip relaxes through .32/1.55 of an
     // exponential time constant. A first-order follower at constant speed
     // lags by speed*tau. Cap that distance at the fully sliding deflection.
@@ -2199,14 +2226,17 @@ struct Engine {
         };
         std::vector<Sweep> sweeps;
         std::vector<SqueezePatch::Tip> solids;
-        auto exchange=[&](const Sweep &s) {
+        bool swept_pressure=swept_pressure_px>0 && squeeze_depth>0 && pressure_rim && gap_pixel_um==0;
+        if (swept_pressure) next_solids.assign(b.hairs.size(),{});
+        auto stamp=[&](const Sweep &s,int i) {
             Hair &a=*s.hair;
-            for (int i=1;i<=s.hops;++i) {
-                float f=float(i)/s.hops;
-                touch(a,blend(s.old_x,a.x,f),blend(s.old_y,a.y,f),s.travel/s.hops,s.fed/s.hops,
-                      s.force,distance,b.width,t,skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn,
-                      (a.x-s.old_x)/s.hops,(a.y-s.old_y)/s.hops);
-            }
+            float f=float(i)/s.hops;
+            touch(a,blend(s.old_x,a.x,f),blend(s.old_y,a.y,f),s.travel/s.hops,s.fed/s.hops,
+                  s.force,distance,b.width,t,skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn,
+                  (a.x-s.old_x)/s.hops,(a.y-s.old_y)/s.hops);
+        };
+        auto exchange=[&](const Sweep &s) {
+            for (int i=1;i<=s.hops;++i) stamp(s,i);
         };
         for (Hair &a : b.hairs) {
             bool prior_solid=a.down && (a.mechanical_contact || a.immersed_only);
@@ -2307,6 +2337,8 @@ struct Engine {
             float travel = entering ? .62f * std::sqrt(transfer_force) : std::hypot(a.x - old_x, a.y - old_y);
             // Rotating the brush also sweeps the outer hairs. Subdivide their own tracks.
             int hops = std::max(1, int(std::ceil(travel / .78f)));
+            if (swept_pressure)
+                hops=std::max(hops,int(std::ceil(travel*pixels_per_unit/swept_pressure_px)));
             if (entering) {
                 old_x = a.x;
                 old_y = a.y;
@@ -2334,14 +2366,21 @@ struct Engine {
             if (squeeze_depth<0) exchange(sweep);
             else {
                 sweeps.push_back(sweep);
-                if (squeeze_depth>0 && transfer_force>0 && (a.mechanical_contact || a.immersed_only))
-                    solids.push_back({a.x*pixels_per_unit,a.y*pixels_per_unit,a.radius*pixels_per_unit,
+                if (squeeze_depth>0 && transfer_force>0 && (a.mechanical_contact || a.immersed_only)) {
+                    SqueezePatch::Tip tip{a.x*pixels_per_unit,a.y*pixels_per_unit,a.radius*pixels_per_unit,
                                       squeeze_depth*transfer_force,-a.nominal_approach*full_indent_um,
-                                      (a.x-old_x)*pixels_per_unit,(a.y-old_y)*pixels_per_unit,prior_solid});
+                                      (a.x-old_x)*pixels_per_unit,(a.y-old_y)*pixels_per_unit,prior_solid};
+                    if (swept_pressure) next_solids[a.ordinal]=tip;
+                    else solids.push_back(tip);
+                }
             }
         }
-        if (squeeze_depth>0) squeeze(solids,t,distance,b.width);
-        for (const auto &s : sweeps) exchange(s);
+        if (swept_pressure) {
+            advance_swept_pressure(sweeps,stamp,t,distance,b.width);
+        } else {
+            if (squeeze_depth>0) squeeze(solids,t,distance,b.width);
+            for (const auto &s : sweeps) exchange(s);
+        }
         if (unloading > 0 && pressure > 0)
             for (size_t i = 1; i < b.hairs.size(); ++i)
                 print_between(b.hairs[i - 1], b.hairs[i], history.release_face >= 0 ? 1.f : -1.f, b.width,
@@ -2392,6 +2431,7 @@ struct Engine {
             average_bed(1.f, true);
         ++stroke_number;
         previous_patch = {};
+        previous_solids.clear();
         for (Hair &a : b.hairs) {
             a.down = false;
             a.foot = {};
@@ -2584,6 +2624,7 @@ void bp_gap_stats(Engine *e,double *out) {
 }
 void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0; e->layered_sliding=enabled>=2; e->layered_pressure=enabled==3;}
 void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
+void bp_swept_pressure(Engine *e,double step_px) { e->swept_pressure_px=step_px; }
 void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
 void bp_squeeze_stats(const Engine *e,double *out) {

@@ -18,6 +18,24 @@ struct SqueezePatch {
     float at(int x,int y) const { return contains(x,y) ? depth[index(x,y)] : 0.f; }
     struct Tip { double x,y,r,depth,plane_um=0,dx=0,dy=0; bool sustained=false; };
 
+    // Geometry for an interval between two resolved tuft poses. Vector slots are
+    // permanent hair ordinals. An absent contact has zero radius and depth.
+    static double change_span(const Tip &a,const Tip &b,double full_depth) {
+        double travel=a.r>0 && b.r>0 ? std::hypot(b.x-a.x,b.y-a.y) : 0.;
+        double seating=std::max(a.r,b.r)*std::abs(b.depth-a.depth)/full_depth;
+        return std::max(travel,seating);
+    }
+    static Tip between(const Tip &a,const Tip &b,double fraction) {
+        Tip result=b.r>0 ? b : a;
+        if (a.r>0 && b.r>0) {
+            result.x=a.x+(b.x-a.x)*fraction;
+            result.y=a.y+(b.y-a.y)*fraction;
+            result.r=a.r+(b.r-a.r)*fraction;
+        }
+        result.depth=a.depth+(b.depth-a.depth)*fraction;
+        return result;
+    }
+
     void raster(const std::vector<Tip> &tips,int w,int h,bool sample_area=false) {
         left=w; top=h; right=0; bottom=0;
         for (const auto &a : tips) {

@@ -1,0 +1,302 @@
+{
+  "kernel": "dd98d7b05567f645",
+  "step_um": 25,
+  "rows": [
+    {
+      "mode": "starter",
+      "support": "smooth",
+      "tail": {
+        "bare": 0.28194444444444444,
+        "direct_deposit": 0.6763888888888889,
+        "obscuring": 0.0,
+        "backing_visible": 0.9878772497177124,
+        "mean_red_um": 0.038642607629299164,
+        "relief_before_um": 0.0,
+        "relief_after_um": 0.18689778745174399,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.4083333333333333,
+          "0.01": 0.5486111111111112,
+          "0.1": 0.8611111111111112,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.27361111111111114,
+        "ground_quartiles": {
+          "level": {
+            "sites": 720,
+            "bare": 0.28194444444444444,
+            "contacted_by_deposit": 0.6763888888888889,
+            "incoming_red_um": 0.038642607629299164,
+            "backing_contrast": 0.9878772497177124,
+            "surface_change_um": 0.03864261135458946
+          }
+        }
+      },
+      "remaining": 349.8113,
+      "balance_error": -5e-06
+    },
+    {
+      "mode": "starter",
+      "support": "prepared",
+      "tail": {
+        "bare": 0.25972222222222224,
+        "direct_deposit": 0.6111111111111112,
+        "obscuring": 0.0,
+        "backing_visible": 0.9854164719581604,
+        "mean_red_um": 0.04661637917160988,
+        "relief_before_um": 56.54735708236691,
+        "relief_after_um": 56.65991659164425,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.3611111111111111,
+          "0.01": 0.5430555555555555,
+          "0.1": 0.8388888888888889,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.25555555555555554,
+        "ground_quartiles": {
+          "valley": {
+            "sites": 180,
+            "bare": 0.15,
+            "contacted_by_deposit": 0.5277777777777778,
+            "incoming_red_um": 0.02008136361837387,
+            "backing_contrast": 0.9937015771865845,
+            "surface_change_um": 0.020081382244825363
+          },
+          "crown": {
+            "sites": 180,
+            "bare": 0.3388888888888889,
+            "contacted_by_deposit": 0.65,
+            "incoming_red_um": 0.06926867365837097,
+            "backing_contrast": 0.9782851934432983,
+            "surface_change_um": 0.06926853954792023
+          }
+        }
+      },
+      "remaining": 350.14178,
+      "balance_error": -8e-06
+    },
+    {
+      "mode": "fine pressure only",
+      "support": "smooth",
+      "tail": {
+        "bare": 0.0,
+        "direct_deposit": 0.6763888888888889,
+        "obscuring": 0.0,
+        "backing_visible": 0.9876151084899902,
+        "mean_red_um": 0.040018804371356964,
+        "relief_before_um": 0.0,
+        "relief_after_um": 0.17636054055692504,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.2708333333333333,
+          "0.01": 0.5444444444444444,
+          "0.1": 0.8597222222222223,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.0,
+        "ground_quartiles": {
+          "level": {
+            "sites": 720,
+            "bare": 0.0,
+            "contacted_by_deposit": 0.6763888888888889,
+            "incoming_red_um": 0.040018804371356964,
+            "backing_contrast": 0.9876151084899902,
+            "surface_change_um": 0.040018800646066666
+          }
+        }
+      },
+      "remaining": 349.70704,
+      "balance_error": 0.0
+    },
+    {
+      "mode": "fine pressure only",
+      "support": "prepared",
+      "tail": {
+        "bare": 0.0,
+        "direct_deposit": 0.6111111111111112,
+        "obscuring": 0.0,
+        "backing_visible": 0.9852107763290405,
+        "mean_red_um": 0.04810307174921036,
+        "relief_before_um": 56.54735708236691,
+        "relief_after_um": 56.63298740386959,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.21944444444444444,
+          "0.01": 0.5333333333333333,
+          "0.1": 0.8333333333333334,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.0,
+        "ground_quartiles": {
+          "valley": {
+            "sites": 180,
+            "bare": 0.0,
+            "contacted_by_deposit": 0.5277777777777778,
+            "incoming_red_um": 0.023362312465906143,
+            "backing_contrast": 0.9930169582366943,
+            "surface_change_um": 0.023362303152680397
+          },
+          "crown": {
+            "sites": 180,
+            "bare": 0.0,
+            "contacted_by_deposit": 0.65,
+            "incoming_red_um": 0.06894680857658386,
+            "backing_contrast": 0.9786099195480347,
+            "surface_change_um": 0.06894680857658386
+          }
+        }
+      },
+      "remaining": 350.02677,
+      "balance_error": -3.7e-05
+    },
+    {
+      "mode": "fine stamps only",
+      "support": "smooth",
+      "tail": {
+        "bare": 0.2875,
+        "direct_deposit": 0.6763888888888889,
+        "obscuring": 0.0,
+        "backing_visible": 0.9902173280715942,
+        "mean_red_um": 0.03138677775859833,
+        "relief_before_um": 0.0,
+        "relief_after_um": 0.1717462226748466,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.4486111111111111,
+          "0.01": 0.5902777777777778,
+          "0.1": 0.8972222222222223,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.27361111111111114,
+        "ground_quartiles": {
+          "level": {
+            "sites": 720,
+            "bare": 0.2875,
+            "contacted_by_deposit": 0.6763888888888889,
+            "incoming_red_um": 0.03138677775859833,
+            "backing_contrast": 0.9902173280715942,
+            "surface_change_um": 0.03138677403330803
+          }
+        }
+      },
+      "remaining": 349.51969,
+      "balance_error": 1.4e-05
+    },
+    {
+      "mode": "fine stamps only",
+      "support": "prepared",
+      "tail": {
+        "bare": 0.2611111111111111,
+        "direct_deposit": 0.6111111111111112,
+        "obscuring": 0.0,
+        "backing_visible": 0.9882098436355591,
+        "mean_red_um": 0.03791680186986923,
+        "relief_before_um": 56.54735708236691,
+        "relief_after_um": 56.62250671386715,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.38472222222222224,
+          "0.01": 0.5777777777777777,
+          "0.1": 0.8652777777777778,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.25555555555555554,
+        "ground_quartiles": {
+          "valley": {
+            "sites": 180,
+            "bare": 0.15,
+            "contacted_by_deposit": 0.5277777777777778,
+            "incoming_red_um": 0.015315953642129898,
+            "backing_contrast": 0.9954352378845215,
+            "surface_change_um": 0.015315966680645943
+          },
+          "crown": {
+            "sites": 180,
+            "bare": 0.3388888888888889,
+            "contacted_by_deposit": 0.65,
+            "incoming_red_um": 0.05738149955868721,
+            "backing_contrast": 0.9819180965423584,
+            "surface_change_um": 0.05738168954849243
+          }
+        }
+      },
+      "remaining": 349.86554,
+      "balance_error": -2e-06
+    },
+    {
+      "mode": "both",
+      "support": "smooth",
+      "tail": {
+        "bare": 0.0,
+        "direct_deposit": 0.6763888888888889,
+        "obscuring": 0.0,
+        "backing_visible": 0.9895917177200317,
+        "mean_red_um": 0.03361563757061958,
+        "relief_before_um": 0.0,
+        "relief_after_um": 0.15308548546490774,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.26944444444444443,
+          "0.01": 0.5708333333333333,
+          "0.1": 0.8930555555555556,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.0,
+        "ground_quartiles": {
+          "level": {
+            "sites": 720,
+            "bare": 0.0,
+            "contacted_by_deposit": 0.6763888888888889,
+            "incoming_red_um": 0.03361563757061958,
+            "backing_contrast": 0.9895917177200317,
+            "surface_change_um": 0.033615630120038986
+          }
+        }
+      },
+      "remaining": 349.27214,
+      "balance_error": -1.2e-05
+    },
+    {
+      "mode": "both",
+      "support": "prepared",
+      "tail": {
+        "bare": 0.0,
+        "direct_deposit": 0.6083333333333333,
+        "obscuring": 0.0,
+        "backing_visible": 0.9877033829689026,
+        "mean_red_um": 0.039997927844524384,
+        "relief_before_um": 56.54735708236691,
+        "relief_after_um": 56.608413600921594,
+        "ground_correlation_at_obscuring_sites": null,
+        "fraction_below_um": {
+          "0.001": 0.22361111111111112,
+          "0.01": 0.5541666666666667,
+          "0.1": 0.8611111111111112,
+          "1.0": 1.0
+        },
+        "exactly_empty": 0.0,
+        "ground_quartiles": {
+          "valley": {
+            "sites": 180,
+            "bare": 0.0,
+            "contacted_by_deposit": 0.5277777777777778,
+            "incoming_red_um": 0.022027038037776947,
+            "backing_contrast": 0.9934136271476746,
+            "surface_change_um": 0.022027041763067245
+          },
+          "crown": {
+            "sites": 180,
+            "bare": 0.0,
+            "contacted_by_deposit": 0.65,
+            "incoming_red_um": 0.05333424359560013,
+            "backing_contrast": 0.9834845066070557,
+            "surface_change_um": 0.05333423987030983
+          }
+        }
+      },
+      "remaining": 349.60359,
+      "balance_error": -3.2e-05
+    }
+  ]
+}
