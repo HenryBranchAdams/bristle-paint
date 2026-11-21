@@ -1,0 +1,21 @@
+{
+  "kernel": "ca34e45412654acb",
+  "engine": "2a443b3898c66ec06e3ffa9eb14df8649973469c7c8c23ac20c09e1c30569605",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "strict_regression": true,
+  "decoded_pixel_deltas": {
+    "loaded-pull": 0,
+    "dry-tail": 0,
+    "wet-crossing": 0
+  },
+  "fork_revision": 1,
+  "final_revision": 4,
+  "final_revision_id": "4f3f2bcb912de495c6c90db257590b35a377b45a18bc4c7de9a81143bcef93a9",
+  "first_stroke_rgb_sha256": "6a903ba369c698f700f85918261e0b8a7dfe92865007f3fc5f33876962cc70e1",
+  "final_png_sha256": "37b6fdf90172b1fb430eab4c7cdc606cad3f0c32527ea0924ebb63d2db7e3a84",
+  "prints": [
+    32.67778831062651,
+    29.50173909518307
+  ]
+}

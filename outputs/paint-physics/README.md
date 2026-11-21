@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The loaded flick’s broken tail extended from 18 to 34 pixels against 44 filmed when the tuft recovered with travel as well as time. On a fixed wet stripe, that rule increased blue carried away from 0.770 to 13.395 native units. Most of the extra blue was drawn from sites that both brushes reached, during release. Keep the trial experimental and isolate what changes the volume drawn at shared sites. [Filmed lift, matched supports and two clean prints](Linen-and-pickup.md)
+
 The oil starter now reads the built-up firm surface for tuft drag and lift adhesion. A blank artist journal starts with `python3 paint.py serve my-oil.sqlite --oil`. On a resolved level undercoat, changing the hidden ground changed blue pickup by less than one millionth of a native unit. Coarsening paint cells from 50 to 100 µm merged a level fill and a conforming coat into the same material record. Keep the fine grid and reduce the preview separately. [Buried ground, artist sequence and replay](Firm-touchdown.md)
 
 Moving the handle half a brush width during a corner lift put visible paint on 46 of 69 photographed tip sites, up from zero with the same pressure and lean. Median tracks widened from 8 to 15 pixels against 5 in the oil. On prepared ground the light tail skipped 34% of its patch, while the loaded tail covered it and still transmitted 86% of backing contrast. [Corner lift, matched supports and two receiver prints](Corner-lift.md)

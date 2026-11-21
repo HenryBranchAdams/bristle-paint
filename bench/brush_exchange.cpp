@@ -147,3 +147,22 @@ extern "C" void trial_interfaces(Engine *e, const double *xy, size_t n, double *
         out[2*i+1] = heights.second;
     }
 }
+
+// Lay a prescribed fresh, untagged coat above a seeded wet blue film.
+// Keep separate strata so a shallow contact can stop within the cover.
+extern "C" int trial_seed_fresh_cover(Engine *e, const float *depth, size_t n, uint32_t color) {
+    if (e->stroke_number || n != e->canvas.size() || e->supplied != e->supplied_tracer)
+        return 0;
+    for (size_t i = 0; i < n; ++i)
+        if (depth[i] < 0 || !std::isfinite(depth[i]) || e->canvas[i].pass.amount > 0)
+            return 0;
+    double added = 0;
+    Color tint = pigment(rgb(color));
+    for (size_t i = 0; i < n; ++i) {
+        e->canvas[i].pass.add(depth[i], tint);
+        added += depth[i] * e->cell_area;
+    }
+    e->paper_paint += added;
+    e->supplied += added;
+    return 1;
+}
