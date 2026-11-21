@@ -146,6 +146,20 @@ struct Cell {
 #include "ridge.hpp"
 #include "aging.hpp"
 #include "layers.hpp"
+// Positive accepted deposits only. Time is relative to the current gesture.
+struct ReleaseTiming {
+    double volume=0, time_moment=0, last_ms=0, clearance_moment=0, above_surface=0, at_break=0;
+    void record(double amount,double ms,double clearance,bool breaking=false) {
+        if (amount<=0) return;
+        volume+=amount;
+        time_moment+=amount*ms;
+        last_ms=ms;
+        clearance_moment+=amount*clearance;
+        if (clearance>0) above_surface+=amount;
+        if (breaking) at_break+=amount;
+    }
+};
+
 // A wet contact line can remain attached to a point on the support while the
 // hair rises. Capacity is a limit on transferable volume, not extra paint.
 // Pigment stays in the brush until the substrate accepts it.
@@ -178,6 +192,7 @@ struct Hair {
     bool mechanical_contact = false; // Distinguishes a pressed tip from a stretched liquid bridge.
     bool immersed_only = false;
     float nominal_approach = 0, tip_overlap = 0;
+    double center_clearance_um = 0; // At the predicted hair center before this pose exchanges paint.
     void update_bend(float x, float y, float cs, float sn, float approach, bool pressed,
                      float indentation, float limit) {
         if (down && mechanical_contact && pressed) {
@@ -368,6 +383,8 @@ struct Engine {
     double time = 0, supplied = 0, waste = 0, paper_paint = 0, transferred_out = 0, transferred_in = 0;
     float open_seconds;
     float last_sample_time = 0;
+    ReleaseTiming moving_film, pinned_foot;
+    double current_pose_ms=0;
     std::array<double,3> peeling_supply{}; // Exterior coat, tip and belly, in ledger volume units.
     double lift_film = 0, interhair_print = 0, edge_bead = 0, pickup_film = 0;
     std::vector<Cell> canvas;
@@ -1357,6 +1374,7 @@ struct Engine {
             tip_budget = float(BrushFeed::swept_volume(a.tip.amount, travel * contact, width * contact_feed.wet_length_widths));
             tip_share = std::min(1.f, tip_budget / wanted);
         }
+        double moving_deposit=0;
         float picked = 0, from_tip = 0, from_skin = 0, from_shank = 0;
         Paint uptake;
         float skin_fraction = unit(skin_fill * 2.0f) * a.skin_share;
@@ -1576,6 +1594,7 @@ struct Engine {
                     qt += film_tip;
                     from_shank += qb;
                     c.pass_film += (surface + film_tip + qb) / cell_area;
+                    moving_deposit+=double(surface)+film_tip+qb;
                     peeling_supply[0] += surface;
                     peeling_supply[1] += film_tip;
                     peeling_supply[2] += qb;
@@ -1657,6 +1676,7 @@ struct Engine {
                     from_skin += qs;
                 }
             }
+        moving_film.record(moving_deposit,current_pose_ms,a.center_clearance_um);
         float laid = from_tip + from_skin + from_shank;
         a.tip.remove(from_tip);
         a.skin.remove(from_skin);
@@ -1871,6 +1891,7 @@ struct Engine {
             date_deposit(c, q, t);
             c.rubbed *= optics.exp_minus(6.f * q);
         }
+        pinned_foot.record(oil.amount,current_pose_ms,hair.center_clearance_um,foot.breaking);
         foot.delivered += oil.amount;
         edge_bead += oil.amount;
         transferred_out += oil.amount;
@@ -2063,6 +2084,7 @@ struct Engine {
     }
     void sample(Brush &b, ContactHistory &history, const Pose &p, float distance, float delta, float dx,
                 float dy, float t) {
+        current_pose_ms=p.ms;
         last_sample_time = t;
         if (trace)
             trace->ms = p.ms;
@@ -2175,6 +2197,7 @@ struct Engine {
                 if (b.bend_limit > 0)
                     a.solid_approach = unit(float(-gap + surfaces.first / full_indent_um));
                 gap -= float(surfaces.second / full_indent_um);
+                a.center_clearance_um=gap*full_indent_um;
                 a.tip_overlap = std::max(0.f, -gap);
                 transfer_force = unit(a.tip_overlap / (1.f - a.reach));
                 a.mechanical_contact = pressure > 0 && force > 0;
@@ -2264,6 +2287,8 @@ struct Engine {
         transferred_out = 0;
         transferred_in = 0;
         picked_tracer = deposited_tracer = 0;
+        moving_film={};
+        pinned_foot={};
         peeling_supply.fill(0);
         lift_film = 0;
         pickup_film = 0;
@@ -2777,6 +2802,16 @@ void bp_stats(const Engine *e, int tool, double *v) {
 }
 double bp_release_bead(const Engine *e) {
     return e->edge_bead;
+}
+void bp_release_timing(const Engine *e, double *out) {
+    for (const ReleaseTiming *r : {&e->moving_film, &e->pinned_foot}) {
+        *out++=r->volume;
+        *out++=r->time_moment;
+        *out++=r->last_ms;
+        *out++=r->clearance_moment;
+        *out++=r->above_surface;
+        *out++=r->at_break;
+    }
 }
 void bp_peeling_supply(const Engine *e, double *out) {
     std::copy(e->peeling_supply.begin(), e->peeling_supply.end(), out);

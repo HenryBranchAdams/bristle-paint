@@ -1,0 +1,993 @@
+{
+  "kernel": "ae3d52309b910a2d",
+  "rows": [
+    {
+      "support": "smooth",
+      "travel_mm": 0.0,
+      "points": [
+        [
+          0,
+          20,
+          56,
+          0.3,
+          90
+        ],
+        [
+          55,
+          41,
+          56,
+          0.76,
+          90
+        ],
+        [
+          395,
+          190,
+          56,
+          0.76,
+          90
+        ],
+        [
+          495,
+          190,
+          56,
+          0.37,
+          90
+        ],
+        [
+          550,
+          190,
+          56,
+          0,
+          90
+        ]
+      ],
+      "release": {
+        "moving film": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": null
+        },
+        "pinned foot": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": null
+        }
+      },
+      "held_at_lift": 439.41603296221365,
+      "clean_prints": [
+        20.94355394022249,
+        18.170660937710746
+      ],
+      "ledger_error": -4.8e-05,
+      "donor_error": -4.825007579256635e-05,
+      "readout": {
+        "peeling_sheet": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0
+        },
+        "pinned_foot": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0,
+          "volume_at_break": 0.0
+        }
+      },
+      "image_sha256": "f3faa06c40f0809894433c370ea61914fc9b6a95cae716c28f5a34097d80cb46"
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 1.35,
+      "points": [
+        [
+          0,
+          20,
+          56,
+          0.3,
+          90
+        ],
+        [
+          55,
+          41,
+          56,
+          0.76,
+          90
+        ],
+        [
+          395,
+          190,
+          56,
+          0.76,
+          90
+        ],
+        [
+          495,
+          207.5,
+          56,
+          0.37,
+          90
+        ],
+        [
+          550,
+          217.0,
+          56,
+          0,
+          90
+        ]
+      ],
+      "release": {
+        "moving film": {
+          "intervals": [
+            {
+              "volume": 0.4081196752869506,
+              "width_mm": 2.6500000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -227.98219569683226,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 3.647959960534818,
+              "width_mm": 2.6500000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -187.1477155020822,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 4.51608926345097,
+              "width_mm": 2.9000000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -122.1905147677276,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 2.776949137325617,
+              "width_mm": 2.7,
+              "contributors": 28,
+              "weighted_center_gap_um": -61.53657492056767,
+              "positive_gap_volume": 0.03638983289547711,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.23816750212590235,
+              "width_mm": 1.6,
+              "contributors": 14,
+              "weighted_center_gap_um": -30.796159659829367,
+              "positive_gap_volume": 0.021266779770773927,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": {
+            "ms": 540.8333333333334,
+            "volume": 0.004620944518898645,
+            "width_mm": 0.7000000000000001,
+            "contributors": 3
+          }
+        },
+        "pinned foot": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.13769017854666632,
+              "width_mm": 2.5,
+              "contributors": 27,
+              "weighted_center_gap_um": -77.78527628866694,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 2.749807515257368,
+              "width_mm": 2.3000000000000003,
+              "contributors": 28,
+              "weighted_center_gap_um": -41.5480892590795,
+              "positive_gap_volume": 0.43898677080869675,
+              "breaking_volume": 0.2132066823542118
+            },
+            {
+              "volume": 1.29243000796498,
+              "width_mm": 1.8,
+              "contributors": 22,
+              "weighted_center_gap_um": 8.132179732383031,
+              "positive_gap_volume": 0.855249579064548,
+              "breaking_volume": 0.5986992102116346
+            }
+          ],
+          "last": {
+            "ms": 550.0,
+            "volume": 0.1120387017508121,
+            "width_mm": 0.65,
+            "contributors": 3
+          }
+        }
+      },
+      "held_at_lift": 419.5444412712586,
+      "clean_prints": [
+        19.1018682332457,
+        16.692745767863038
+      ],
+      "ledger_error": -4e-05,
+      "donor_error": -3.989219169397984e-05,
+      "readout": {
+        "peeling_sheet": {
+          "volume": 11.58728553872426,
+          "mean_ms": 468.75267008601367,
+          "last_ms": 540.8333333333334,
+          "mean_center_clearance_um": -129.9521999817519,
+          "volume_above_surface": 0.057656612679112984
+        },
+        "pinned_foot": {
+          "volume": 4.17992779507631,
+          "mean_ms": 512.6152100787641,
+          "last_ms": 550.0,
+          "mean_center_clearance_um": -27.380675910080758,
+          "volume_above_surface": 1.2942363498732448,
+          "volume_at_break": 0.8119058925658464
+        }
+      },
+      "image_sha256": "d6607cb65d090e88274bf0e330da3b09084cdc01871a2eed3d30f4daadebe788"
+    },
+    {
+      "support": "smooth",
+      "travel_mm": 2.7,
+      "points": [
+        [
+          0,
+          20,
+          56,
+          0.3,
+          90
+        ],
+        [
+          55,
+          41,
+          56,
+          0.76,
+          90
+        ],
+        [
+          395,
+          190,
+          56,
+          0.76,
+          90
+        ],
+        [
+          495,
+          225,
+          56,
+          0.37,
+          90
+        ],
+        [
+          550,
+          244,
+          56,
+          0,
+          90
+        ]
+      ],
+      "release": {
+        "moving film": {
+          "intervals": [
+            {
+              "volume": 1.8538831058541598,
+              "width_mm": 2.6500000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -227.61513862506757,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 9.506608705561806,
+              "width_mm": 2.9000000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -182.49600378460988,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 7.230416689341697,
+              "width_mm": 3.0,
+              "contributors": 28,
+              "weighted_center_gap_um": -124.42602897121736,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 5.3698858073885205,
+              "width_mm": 2.7,
+              "contributors": 28,
+              "weighted_center_gap_um": -68.33647790674222,
+              "positive_gap_volume": 0.09448831489344071,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.2782197520784684,
+              "width_mm": 1.4500000000000002,
+              "contributors": 12,
+              "weighted_center_gap_um": -28.63600903507691,
+              "positive_gap_volume": 0.015004695643118408,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": {
+            "ms": 544.5,
+            "volume": 4.536354464035211e-05,
+            "width_mm": 0.55,
+            "contributors": 2
+          }
+        },
+        "pinned foot": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.05662325259800333,
+              "width_mm": 2.5500000000000003,
+              "contributors": 24,
+              "weighted_center_gap_um": -78.46195055124112,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 2.943113292848972,
+              "width_mm": 2.25,
+              "contributors": 28,
+              "weighted_center_gap_um": -40.2718029410157,
+              "positive_gap_volume": 0.548836387693882,
+              "breaking_volume": 0.26656139083206654
+            },
+            {
+              "volume": 0.7807545717773786,
+              "width_mm": 1.6500000000000001,
+              "contributors": 18,
+              "weighted_center_gap_um": -4.548057127217167,
+              "positive_gap_volume": 0.3780942705925554,
+              "breaking_volume": 0.23754386906512082
+            }
+          ],
+          "last": {
+            "ms": 550.0,
+            "volume": 0.003186914809367336,
+            "width_mm": 0.6000000000000001,
+            "contributors": 1
+          }
+        }
+      },
+      "held_at_lift": 403.79520685060197,
+      "clean_prints": [
+        17.093980973460887,
+        15.776941738304012
+      ],
+      "ledger_error": -5.8e-05,
+      "donor_error": -5.8277694051867e-05,
+      "readout": {
+        "peeling_sheet": {
+          "volume": 24.23901406022465,
+          "mean_ms": 462.61036255199264,
+          "last_ms": 544.5,
+          "mean_center_clearance_um": -141.56797710287978,
+          "volume_above_surface": 0.10949301042101878
+        },
+        "pinned_foot": {
+          "volume": 3.780491095938487,
+          "mean_ms": 510.3028548225878,
+          "last_ms": 550.0,
+          "mean_center_clearance_um": -33.46606592088558,
+          "volume_above_surface": 0.9269306582864374,
+          "volume_at_break": 0.5041052598971874
+        }
+      },
+      "image_sha256": "f13d2b0a132a1b50fa8413a8780075aaf659338589aacccde9fe76999c0252dd"
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 0.0,
+      "points": [
+        [
+          0,
+          20,
+          56,
+          0.3,
+          90
+        ],
+        [
+          55,
+          41,
+          56,
+          0.76,
+          90
+        ],
+        [
+          395,
+          190,
+          56,
+          0.76,
+          90
+        ],
+        [
+          495,
+          190,
+          56,
+          0.37,
+          90
+        ],
+        [
+          550,
+          190,
+          56,
+          0,
+          90
+        ]
+      ],
+      "release": {
+        "moving film": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": null
+        },
+        "pinned foot": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": null
+        }
+      },
+      "held_at_lift": 438.63803438685864,
+      "clean_prints": [
+        20.773371308134465,
+        17.910316737328237
+      ],
+      "ledger_error": -2.1e-05,
+      "donor_error": -2.0686596599261975e-05,
+      "readout": {
+        "peeling_sheet": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0
+        },
+        "pinned_foot": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0,
+          "volume_at_break": 0.0
+        }
+      },
+      "image_sha256": "3c22dcee6e30ae7207d363492af8b4b6a2830e66b30c0582b4b2f986df66134e"
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 1.35,
+      "points": [
+        [
+          0,
+          20,
+          56,
+          0.3,
+          90
+        ],
+        [
+          55,
+          41,
+          56,
+          0.76,
+          90
+        ],
+        [
+          395,
+          190,
+          56,
+          0.76,
+          90
+        ],
+        [
+          495,
+          207.5,
+          56,
+          0.37,
+          90
+        ],
+        [
+          550,
+          217.0,
+          56,
+          0,
+          90
+        ]
+      ],
+      "release": {
+        "moving film": {
+          "intervals": [
+            {
+              "volume": 0.4111476297196462,
+              "width_mm": 2.6500000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -229.72232926606398,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 3.67342933109512,
+              "width_mm": 2.6500000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -182.00921501171274,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 4.4564492347305364,
+              "width_mm": 2.9000000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -117.88934232982929,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 2.5502357054648814,
+              "width_mm": 2.7,
+              "contributors": 28,
+              "weighted_center_gap_um": -61.96299651523355,
+              "positive_gap_volume": 0.057907182237253996,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.22614370837185716,
+              "width_mm": 1.55,
+              "contributors": 14,
+              "weighted_center_gap_um": -31.33591669344301,
+              "positive_gap_volume": 0.025623578411870917,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": {
+            "ms": 540.8333333333334,
+            "volume": 0.001987590918495465,
+            "width_mm": 0.45,
+            "contributors": 3
+          }
+        },
+        "pinned foot": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.10729528696752791,
+              "width_mm": 2.6500000000000004,
+              "contributors": 27,
+              "weighted_center_gap_um": -69.61186073505237,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 3.0545684709242953,
+              "width_mm": 2.5,
+              "contributors": 28,
+              "weighted_center_gap_um": -32.32650860187668,
+              "positive_gap_volume": 0.7637230111286044,
+              "breaking_volume": 0.37616417929530144
+            },
+            {
+              "volume": 1.8309565623523605,
+              "width_mm": 1.85,
+              "contributors": 21,
+              "weighted_center_gap_um": 7.436746061370163,
+              "positive_gap_volume": 1.1009313060203567,
+              "breaking_volume": 0.7676198153058067
+            }
+          ],
+          "last": {
+            "ms": 550.0,
+            "volume": 0.047099377925760064,
+            "width_mm": 0.30000000000000004,
+            "contributors": 3
+          }
+        }
+      },
+      "held_at_lift": 418.3187291196541,
+      "clean_prints": [
+        18.74483010797552,
+        16.406811757622926
+      ],
+      "ledger_error": -3.4e-05,
+      "donor_error": -3.4693111615524685e-05,
+      "readout": {
+        "peeling_sheet": {
+          "volume": 11.317405609382046,
+          "mean_ms": 467.80796326273946,
+          "last_ms": 540.8333333333334,
+          "mean_center_clearance_um": -128.4324661823713,
+          "volume_above_surface": 0.08353076065784665
+        },
+        "pinned_foot": {
+          "volume": 4.992820221002148,
+          "mean_ms": 514.1762584996138,
+          "last_ms": 550.0,
+          "mean_center_clearance_um": -18.545871041486635,
+          "volume_above_surface": 1.8646543171489611,
+          "volume_at_break": 1.1437839946011081
+        }
+      },
+      "image_sha256": "5bcbf57e9885e3ebe1ac629414f745749c5c87ae4bfd741d7ea9c2f3ce5cbc54"
+    },
+    {
+      "support": "prepared",
+      "travel_mm": 2.7,
+      "points": [
+        [
+          0,
+          20,
+          56,
+          0.3,
+          90
+        ],
+        [
+          55,
+          41,
+          56,
+          0.76,
+          90
+        ],
+        [
+          395,
+          190,
+          56,
+          0.76,
+          90
+        ],
+        [
+          495,
+          225,
+          56,
+          0.37,
+          90
+        ],
+        [
+          550,
+          244,
+          56,
+          0,
+          90
+        ]
+      ],
+      "release": {
+        "moving film": {
+          "intervals": [
+            {
+              "volume": 1.8635483947542286,
+              "width_mm": 2.6,
+              "contributors": 28,
+              "weighted_center_gap_um": -222.63856974819694,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 9.428901732078842,
+              "width_mm": 2.9000000000000004,
+              "contributors": 28,
+              "weighted_center_gap_um": -178.22512920611894,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 7.12619868001525,
+              "width_mm": 3.0,
+              "contributors": 28,
+              "weighted_center_gap_um": -121.29654575012613,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 5.175648463567521,
+              "width_mm": 2.75,
+              "contributors": 28,
+              "weighted_center_gap_um": -68.30758769390947,
+              "positive_gap_volume": 0.05143219808636641,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.2584878789188196,
+              "width_mm": 1.6,
+              "contributors": 12,
+              "weighted_center_gap_um": -23.289851609629288,
+              "positive_gap_volume": 0.01490383860913151,
+              "breaking_volume": 0.0
+            }
+          ],
+          "last": {
+            "ms": 539.0,
+            "volume": 0.004642801822817394,
+            "width_mm": 0.9,
+            "contributors": 4
+          }
+        },
+        "pinned foot": {
+          "intervals": [
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0,
+              "width_mm": null,
+              "contributors": 0,
+              "weighted_center_gap_um": null,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 0.05578607321775405,
+              "width_mm": 2.6,
+              "contributors": 24,
+              "weighted_center_gap_um": -72.7066379411733,
+              "positive_gap_volume": 0.0,
+              "breaking_volume": 0.0
+            },
+            {
+              "volume": 2.886008503902118,
+              "width_mm": 2.35,
+              "contributors": 28,
+              "weighted_center_gap_um": -35.76601832750111,
+              "positive_gap_volume": 0.4993450897745788,
+              "breaking_volume": 0.34217399498447776
+            },
+            {
+              "volume": 0.8672966446108106,
+              "width_mm": 1.9000000000000001,
+              "contributors": 17,
+              "weighted_center_gap_um": -2.042460252386039,
+              "positive_gap_volume": 0.3669245461933315,
+              "breaking_volume": 0.270253658760339
+            }
+          ],
+          "last": {
+            "ms": 544.5,
+            "volume": 0.019917331531330407,
+            "width_mm": 0.75,
+            "contributors": 3
+          }
+        }
+      },
+      "held_at_lift": 403.4546502698116,
+      "clean_prints": [
+        16.93473749148989,
+        15.527578605000176
+      ],
+      "ledger_error": 6e-06,
+      "donor_error": 4.63462691868699e-06,
+      "readout": {
+        "peeling_sheet": {
+          "volume": 23.85278514933465,
+          "mean_ms": 462.1981001151247,
+          "last_ms": 539.0,
+          "mean_center_clearance_um": -139.15794114398588,
+          "volume_above_surface": 0.06633603665567235
+        },
+        "pinned_foot": {
+          "volume": 3.809091218823596,
+          "mean_ms": 511.1235576868502,
+          "last_ms": 544.5,
+          "mean_center_clearance_um": -28.62847442253568,
+          "volume_above_surface": 0.8662696359679103,
+          "volume_at_break": 0.6124276537448168
+        }
+      },
+      "image_sha256": "287b4d44192a2c7d8a6ecf67a1c3cd076f181a0d26c862cb87b6092096ff93cb"
+    }
+  ]
+}

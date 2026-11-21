@@ -1,0 +1,54 @@
+{
+  "render": {
+    "peeling_sheet": {
+      "last_ms": 539.0,
+      "mean_center_clearance_um": -139.15794114398588,
+      "mean_ms": 462.1981001151247,
+      "volume": 23.85278514933465,
+      "volume_above_surface": 0.06633603665567235
+    },
+    "pinned_foot": {
+      "last_ms": 544.5,
+      "mean_center_clearance_um": -28.62847442253568,
+      "mean_ms": 511.1235576868502,
+      "volume": 3.809091218823596,
+      "volume_above_surface": 0.8662696359679103,
+      "volume_at_break": 0.6124276537448168
+    }
+  },
+  "fork_matches": true,
+  "empty": {
+    "peeling_sheet": {
+      "last_ms": null,
+      "mean_center_clearance_um": null,
+      "mean_ms": null,
+      "volume": 0.0,
+      "volume_above_surface": 0.0
+    },
+    "pinned_foot": {
+      "last_ms": null,
+      "mean_center_clearance_um": null,
+      "mean_ms": null,
+      "volume": 0.0,
+      "volume_above_surface": 0.0,
+      "volume_at_break": 0.0
+    }
+  },
+  "unmapped": {
+    "peeling_sheet": {
+      "last_ms": 544.5,
+      "mean_center_clearance_um": null,
+      "mean_ms": 462.22842836222776,
+      "volume": 23.628243847467168,
+      "volume_above_surface": null
+    },
+    "pinned_foot": {
+      "last_ms": 544.5,
+      "mean_center_clearance_um": null,
+      "mean_ms": 507.8701480059534,
+      "volume": 4.9979987098049605,
+      "volume_above_surface": null,
+      "volume_at_break": 0.6517521330388263
+    }
+  }
+}

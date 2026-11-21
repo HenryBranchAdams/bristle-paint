@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The moving film printed almost entirely while the light flat still overlapped the prepared surface. Stopping forward motion suppressed both release routes. A filmed natural-bristle flick left faint tracks 39 pixels beyond its stronger color, compared with 12–13 in the starter replay. [Release timing, filmed mark and two clean prints](Lift-width.md)
+
 Requiring neighboring hairs to share a mechanical group removed 94% of their shared deposit on the light prepared pull. The rounded ending persisted on both supports and the trial missed more dark tracks in scanned oils. [Pair spacing, two clean prints and oil endings](Pair-bridges.md)
 
 On the prepared light pull, 21.02 of the 23.85 units in the peeling film came from the tips. An earlier pressure release moved that deposit 4.49 mm upstream and left a faint end. Restricting tip supply also weakened dark endings on real oil scans. [Artist forks, two prints and six scanned endings](Lift-supply.md)

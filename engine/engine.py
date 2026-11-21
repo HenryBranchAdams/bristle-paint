@@ -136,6 +136,7 @@ def binding():
         "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_canvas_amount": (ct.c_double, [ptr]),
         "bp_release_bead": (ct.c_double, [ptr]),
+        "bp_release_timing": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_peeling_supply": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_pickup_film": (ct.c_double, [ptr]),
         "bp_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
@@ -776,6 +777,21 @@ class Engine:
                     unit_volume_mm3=self.volume_unit_mm3,base_density_mg_per_mm3=self.charge["base_density_mg_per_mm3"],
                     donor_density_mg_per_mm3=self.charge["donor_density_mg_per_mm3"])
 
+    def release_timing(self):
+        values=(ct.c_double*12)()
+        self.lib.bp_release_timing(self.handle,values)
+        mapped="ground_map" in self.config["canvas"]
+        timing={}
+        for offset,name in ((0,"peeling_sheet"),(6,"pinned_foot")):
+            volume,moment,last,clearance,above,breaking=values[offset:offset+6]
+            timing[name]=dict(volume=volume,mean_ms=moment/volume if volume else None,
+                              last_ms=last if volume else None,
+                              mean_center_clearance_um=clearance/volume if mapped and volume else None,
+                              volume_above_surface=above if mapped else None)
+            if name=="pinned_foot":
+                timing[name]["volume_at_break"]=breaking
+        return timing
+
     def stats(self):
         brushes, total = {}, 0
         for name, idx in self.brushes.items():
@@ -794,6 +810,7 @@ class Engine:
                     last_stroke=dict(deposited=round(v[11], 5), picked_up=round(v[12], 5),
                                      pickup_film_deposited=round(self.lib.bp_pickup_film(self.handle), 5),
                                      lift_film_deposited=round(v[18], 5),
+                                     release_timing=self.release_timing(),
                                      peeling_sheet_sources=dict(zip(("exterior","tip","belly"),peeling)),
                                      interhair_film_deposited=round(v[19], 5),
                                      release_bead_deposited=round(self.lib.bp_release_bead(self.handle), 5)))

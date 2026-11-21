@@ -62,7 +62,7 @@ extern "C" void lift_settings(int mode,float tip,double pose) {
     return kernel(api+Path(__file__).with_name("lift_supply_control.cpp").read_text(),subs)
 
 
-def measure(lib, doc, amount, mode, refined=False, lift_duration=1, stroke=GESTURE, common_print=False):
+def measure(lib, doc, amount, mode, refined=False, lift_duration=1, stroke=GESTURE, common_print=False, transfer_observer=None):
     lib.lift_settings(mode, .195 if refined else .78, .18 if refined else .72)
     gesture=dict(stroke,points=[p.copy() for p in stroke["points"]])
     for p in gesture["points"]:
@@ -72,6 +72,8 @@ def measure(lib, doc, amount, mode, refined=False, lift_duration=1, stroke=GESTU
     sheet_columns=np.zeros(doc["canvas"]["width"])
     def collect(s):
         e=np.frombuffer(s,dtype=EVENT)
+        if transfer_observer is not None:
+            transfer_observer(e)
         sheet=e[e["kind"]==3]
         np.add.at(sheet_columns,sheet["x"],sheet["volume"])
         for k,mask in enumerate((np.ones(len(e),bool), (e["x"]>=BODY[0])&(e["x"]<BODY[1]),
@@ -128,7 +130,8 @@ def measure(lib, doc, amount, mode, refined=False, lift_duration=1, stroke=GESTU
         tagged_paper=float(np.asarray(b.surface("tracer")).sum(dtype=float))/b.pixels_per_unit**2
         donor_error=mass["supplied"]-mass["wiped"]-tagged_paper-held
         assert max(abs(final["balance_error"]),abs(donor_error))<2e-6*max(1,state["supplied"])
-        return dict(channels=accum.tolist(), sheet_source=list(sources), contact_trace=inventory,
+        return dict(release_timing=state["last_stroke"]["release_timing"],
+                    channels=accum.tolist(), sheet_source=list(sources), contact_trace=inventory,
                     sheet_hairs_in_ending=len(sheet_hairs), effect=metrics, prints=prints,
                     sheet_centroid_x=float(sheet_columns@(np.arange(len(sheet_columns))+.5)/sheet_columns.sum()) if sheet_columns.any() else None,
                     at_lift=state["tracer"]["on_brushes"]["flat"],remaining=held,
