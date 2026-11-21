@@ -277,6 +277,54 @@ def oil_journal(folder):
                 tuft_surface=exported["canvas"]["ground_map"]["tuft_surface"])
 
 
+def lift_off_control():
+    doc=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    assert doc["wet_rework"]["contact_boundary"]=="lift_off"
+    # Turn back over fresh paint after an airborne translation and roll.
+    points=[[0,125,95,.12,90],[50,128,95,.62,90],[200,155,95,.62,90],
+            [240,155,95,0,90],[260,156,96,0,86],[280,157,97,0,82],
+            [325,155,96,0,90],[365,155,96,.58,90],[490,125,95,.58,90],[540,121,96,0,90]]
+    rows=[]
+    for breaks in ([],[3],[4],[6],[3,4,5,6]):
+        ends=[0,*breaks,len(points)-1]
+        with Engine(doc) as b:
+            b.apply(dict(doc["actions"][0],amount=.72,range=[0,.5]))
+            b.apply(dict(doc["actions"][3],amount=.72,range=[.5,1]))
+            pickup=0
+            for lo,hi in zip(ends,ends[1:]):
+                segment=[[t-points[lo][0],*pose] for t,*pose in points[lo:hi+1]]
+                ticks=[]
+                b.apply(dict(op="stroke",brush="flat",points=segment),observer=ticks.append,interval_ms=2)
+                assert ticks[0]==0 and ticks[-1]==segment[-1][0]
+                assert all(x<y for x,y in zip(ticks,ticks[1:]))
+                pickup+=b.stats()["tracer"]["last_picked_up"]
+            assert pickup>0
+            def snapshot():
+                assert abs(b.stats()["balance_error"])<.001
+                return [digest(b.pixels()[2]),digest(b.surface("amount")),digest(b.surface("tracer")),
+                        digest(b.hair_states("flat"))]
+            states=[snapshot()]
+            for action in doc["actions"][5:7]:
+                b.apply(action)
+                states.append(snapshot())
+            rows.append((pickup,states))
+    assert all(row==rows[0] for row in rows)
+    hover=[]
+    for intervals in (1,16):
+        # Repeated zero poses sample the same motionless 64 ms in flight.
+        still=[[240+64*k/intervals,155,95,0,90] for k in range(1,intervals+1)]
+        poses=points[:4]+still+[[340,155,95,.58,90],[474,135,95,.58,90],[524,131,96,0,90]]
+        with Engine(doc) as b:
+            b.apply(doc["actions"][0])
+            b.apply(dict(op="stroke",points=poses))
+            hover.append((b.stats()["tracer"]["on_brushes"]["flat"],b.pixels()))
+    held_diff=abs(hover[0][0]-hover[1][0])
+    drift=differences(hover[0][1],hover[1][1])
+    assert held_diff<.001 and drift["max_channel_delta"]<=1 and drift["different_pixels"]<.001*b.width*b.height
+    return dict(airborne_splits=len(rows)-1,blue_pickup=rows[0][0],return_and_print_hashes=rows[0][1],
+                hover_subdivision_blue_difference=held_diff,hover_rgb_drift=drift)
+
+
 def contact_clock_control(folder):
     doc=json.loads((ROOT/"studies/artist-flat.json").read_text())
     assert doc["pose_sampling"]=="contact_clock"
@@ -782,6 +830,7 @@ def run(strict_reference=False,performance=False):
         receipt["taper"] = taper_control(folder)
         receipt["oil_journal"] = oil_journal(folder)
         receipt["contact_clock"] = contact_clock_control(folder)
+        receipt["lift_off"] = lift_off_control()
         receipt["shape_lift"] = shaped_release_control(folder)
         receipt["retime"] = retime_control(folder)
         receipt["orientation"] = orientation_control(folder)

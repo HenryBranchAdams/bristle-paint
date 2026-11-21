@@ -4,7 +4,7 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 ## Start with the oil flat
 
-Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at the start of each stroke. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.
+Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at each new landing. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.
 
 ```sh
 python3 paint.py serve my-oil.sqlite --oil
@@ -19,6 +19,8 @@ python3 paint.py render studies/artist-flat.json oil-flat.png
 ![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/firm-touchdown/Artist-flat.png)
 
 Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero over the last three brush widths while moving for the example lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The journal and its forks save the effective primer relief, physical pitch, contact settings and optical response. The cotton geometry comes from a published reconstruction. Primer fill and fine tooth are assumptions for this support. The starter doubles film attenuation to give a loaded band more body. Change the load when the next stroke needs a different amount of paint. [Matched marks, prepared-surface controls and limits](outputs/paint-physics/Loaded-body.md) [Prepared support, operating checks and physical limits](outputs/paint-physics/Prepared-canvas.md)
+
+To rework fresh paint, bring pressure to zero and press down again over the trail. Keep the paint on the flat. The oil starter saves `wet_rework.contact_boundary` as `lift_off`, so the lift can sit inside one stroke or between two strokes. [Matched returns through wet paint](outputs/paint-physics/Return-contact.md)
 
 For a dab, press in place, hold, and lift straight up. Moving sideways while lifting spends more of the same charge. The starter saves `pose_sampling: "contact_clock"` so a slow drift receives time for the bristles to settle. [Matched press, moving flick and two subsequent prints](outputs/paint-physics/Pressed-flat.md)
 

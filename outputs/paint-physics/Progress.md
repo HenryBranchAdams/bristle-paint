@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The recommended flat now recognizes a full lift within one recorded gesture. Splitting a lifted return into two actions gives the same transfers, wet paint maps, rendered image and two prints. The pressed short return still collects zero paint on both supports. [Short and long returns, overlapping hairs and movement sampling](Return-contact.md)
+
 On the lifting flat, 94% of the extra blue in the travel-recovery trial came from larger transfers per visit at shared sites. Restoring both original pickup terms retained the longer filmed tail and removed the 17-fold increase on the prepared crossing. Subsequent deposits still weakened on the long pressure pulse. The public `retime` edit now changes how fast an agent executes any interval of a recorded stroke. [Pickup, persistent strokes and timed forks](Pickup-on-lift.md)
 
 The loaded flick’s broken tail extended from 18 to 34 pixels against 44 filmed when the tuft recovered with travel as well as time. On a fixed wet stripe, that rule increased blue carried away from 0.770 to 13.395 native units. Most of the extra blue was drawn from sites that both brushes reached, during release. Keep the trial experimental and isolate what changes the volume drawn at shared sites. [Filmed lift, matched supports and two clean prints](Linen-and-pickup.md)

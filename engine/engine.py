@@ -107,6 +107,7 @@ def binding():
         "bp_add_brush": (integer, [ptr, number, u32]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
+        "bp_split_at_lift": (None, [ptr, integer]),
         "bp_pickup_undercoat": (None, [ptr, integer]),
         "bp_rework_depth": (None, [ptr, number]),
         "bp_pressure_rim": (None, [ptr, integer]),
@@ -333,8 +334,12 @@ def config_of(document):
         config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_rework" in document:
         option=document["wet_rework"]
-        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","pickup_layers","drying_clock"),"wet_rework")
+        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","pickup_layers","drying_clock","contact_boundary"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
+        if "contact_boundary" in option:
+            if option["contact_boundary"] != "lift_off":
+                raise ValueError("wet_rework.contact_boundary must be lift_off")
+            config["wet_rework"]["contact_boundary"] = "lift_off"
         if "drying_clock" in option:
             if option["drying_clock"] != "deposition" or document["format"] != FORMAT:
                 raise ValueError("wet_rework.drying_clock requires deposition and bristle-paint/2")
@@ -430,6 +435,8 @@ class Engine:
             self.lib.bp_legacy_aging(self.handle)
         if "wet_rework" in c:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
+            if "contact_boundary" in c["wet_rework"]:
+                self.lib.bp_split_at_lift(self.handle, 1)
             if "drying_clock" in c["wet_rework"]:
                 self.lib.bp_deposition_clock(self.handle)
             if "pickup_layers" in c["wet_rework"]:
@@ -571,6 +578,7 @@ class Engine:
             if not isinstance(points, list) or not 1 <= len(points) <= 8192:
                 raise ValueError("a stroke needs one to 8192 timed poses")
             vertices = []
+            lift_boundary = self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off"
             previous = -1
             for i, row in enumerate(points):
                 if not isinstance(row, (list, tuple)) or len(row) not in (5, 6):
@@ -586,6 +594,9 @@ class Engine:
                 lean = number(row[5], "lean", -1, 1) if len(row) == 6 else 0
                 vertices.append((ms, x / self.pixels_per_unit, y / self.pixels_per_unit, pressure, angle, lean))
                 while len(vertices)>=3 and redundant_pose(*vertices[-3:]):
+                    # An explicit zero can be a journal boundary, even in a stationary hover.
+                    if lift_boundary and vertices[-2][3] == 0:
+                        break
                     vertices.pop(-2)
             poses=(Pose*len(vertices))(*(Pose(*row) for row in vertices))
             depth=self.config.get("wet_rework",{}).get("squeeze_depth")

@@ -1,0 +1,15 @@
+{
+  "kernel": "9477eb805bd93a02",
+  "commit": "685557fc04e859b357403da23acddf5ba0f712bb",
+  "revision": 3,
+  "history_id": "be4c1ac1adea49f34ec5576a6567bb99081b3c6dbacc15e44b7fc2025cafec0a",
+  "decoded": {
+    "width": 600,
+    "height": 300,
+    "different_pixels": 0,
+    "different_channels": 0,
+    "max_channel_delta": 0,
+    "mean_absolute_channel_delta": 0.0,
+    "examples": []
+  }
+}

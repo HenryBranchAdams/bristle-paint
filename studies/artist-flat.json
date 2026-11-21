@@ -39,7 +39,8 @@
     "pickup_layers": "workable",
     "squeeze_depth": 0.25,
     "squeeze_routing": "pressure",
-    "drying_clock": "deposition"
+    "drying_clock": "deposition",
+    "contact_boundary": "lift_off"
   },
   "leveling": {
     "capillary_rate": 0.003,

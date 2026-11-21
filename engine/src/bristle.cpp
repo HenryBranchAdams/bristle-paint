@@ -364,6 +364,7 @@ struct Engine {
     bool integrate_pickup = false;
     float full_rework_depth = 0;
     bool pickup_undercoat = false;
+    bool split_at_lift = false;
     float squeeze_depth = -1;
     bool pressure_rim = false;
     double gap_pixel_um=0;
@@ -1997,10 +1998,14 @@ struct Engine {
         interhair_print += delivered;
     }
     void wet_bundles(Brush &b, const Pose &p, float cs, float sn, float splay, float advance,
-                     float side_velocity, float unloading) {
+                     float side_velocity, float unloading, float airborne_seconds) {
         auto &hairs = b.hairs;
         const float root_scale = b.width * .5f * splay;
-        const float relax = 1.f - std::exp(-std::max(.32f, advance) / 5.5f);
+        // An unloaded tuft in flight relaxes in elapsed time. The nominal
+        // 12.5 ms contact tick supplies the old per-tick relaxation scale.
+        const float relax = airborne_seconds >= 0
+            ? -std::expm1(-airborne_seconds * (.32f / (.0125f * 5.5f)))
+            : 1.f - std::exp(-std::max(.32f, advance) / 5.5f);
         float exterior = 0, capacity = 0;
         for (size_t i = 0; i < hairs.size(); ++i) {
             Hair &a = hairs[i];
@@ -2060,7 +2065,7 @@ struct Engine {
             flex /= weight;
             float x = float(p.x) + center * cs, y = float(p.y) + center * sn;
             float grade = bed_at(x + 3.f * cs, y + 3.f * sn) - bed_at(x - 3.f * cs, y - 3.f * sn);
-            float force =
+            float force = airborne_seconds >= 0 ? 0.f :
                 unit(float(p.pressure) + float(p.lean) * center / std::max(1.f, root_scale) * .56f);
             float grip = force * film * (.27f + .95f * pickup);
             float drag = -std::clamp(grade * 32.f + 1.4f * side_velocity, -3.4f, 3.4f) * grip * flex;
@@ -2088,11 +2093,11 @@ struct Engine {
     // lags by speed*tau. Cap that distance at the fully sliding deflection.
     static constexpr float tip_relax_seconds = .0125f*1.55f/.32f;
     void sample(Brush &b, ContactHistory &history, const Pose &p, float distance, float delta, float dx,
-                float dy, float t) {
-        current_pose_ms=p.ms;
+                float dy, float t, double start_ms, bool airborne) {
+        current_pose_ms = start_ms + p.ms;
         last_sample_time = t;
         if (trace)
-            trace->ms = p.ms;
+            trace->ms = current_pose_ms;
         float pressure = float(p.pressure);
         float theta = float(p.angle * pi / 180.0);
         float cs = std::cos(theta), sn = std::sin(theta);
@@ -2124,7 +2129,7 @@ struct Engine {
         };
         float side_drive = ux*cs + uy*sn;
         if (contact_clock) side_drive *= std::min(1.f,lag_limit);
-        wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading);
+        wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading, airborne ? dt : -1.f);
         float broad_face = ease((std::abs(history.face) - .28f) / .58f);
         float surface_wet = ease(b.exterior_fill / .26f);
         // Rolling a cleanly loaded flat onto its edge presents little wetted
@@ -2292,13 +2297,7 @@ struct Engine {
     }
     void stroke(int tool, const Pose *poses, int count, Observer observe = nullptr, double interval = 0) {
         Brush &b = brushes[tool];
-        // Bundle drag and lift adhesion use a tuft-wide average. Local tip
-        // overlap and wet paint exchange still follow each contact within the stroke.
-        if (firm_tuft_bed && (stroke_number > 0 || paper_paint > 0))
-            average_bed(1.f, true);
         contact_feed = b.feed;
-        ++stroke_number;
-        previous_patch = {};
         gap_status.fill(0);
         squeezed_volume=squeezed_donor=0;
         transferred_out = 0;
@@ -2311,15 +2310,42 @@ struct Engine {
         pickup_film = 0;
         interhair_print = 0;
         edge_bead = 0;
+        // Each contacted run starts with the same material state as a new
+        // public stroke. Keep transfer totals and the observer on the action clock.
+        int first = 0;
+        double next = interval;
+        if (split_at_lift) {
+            for (int i = 1; i + 1 < count; ++i) {
+                if (poses[i].pressure == 0) {
+                    contact_run(b, poses + first, i - first + 1, observe, interval, next, false);
+                    first = i;
+                }
+            }
+        }
+        contact_run(b, poses + first, count - first, observe, interval, next, true);
+    }
+
+    void contact_run(Brush &b, const Pose *poses, int count, Observer observe, double interval,
+                     double &next, bool final_run) {
+        // Bundle drag and lift adhesion use a tuft-wide average. Local tip
+        // overlap and wet paint exchange still follow each contact within the stroke.
+        const bool air_only = split_at_lift && count <= 2 &&
+                              poses[0].pressure == 0 && poses[count - 1].pressure == 0;
+        if (firm_tuft_bed && !air_only && (stroke_number > 0 || paper_paint > 0))
+            average_bed(1.f, true);
+        ++stroke_number;
+        previous_patch = {};
         for (Hair &a : b.hairs) {
             a.down = false;
             a.foot = {};
         }
         float distance = 0;
         ContactHistory history;
-        sample(b, history, poses[0], 0, 0, 0, 0, float(time));
-        double next = interval;
-        if (observe)
+        const double start_ms = poses[0].ms;
+        Pose first = poses[0];
+        first.ms = 0;
+        sample(b, history, first, 0, 0, 0, 0, float(time), start_ms, air_only);
+        if (observe && start_ms == 0)
             observe(0);
         for (int i = 1; i < count; ++i) {
             const Pose &a = poses[i - 1], &z = poses[i];
@@ -2334,7 +2360,8 @@ struct Engine {
             // initial capillary transient in time. Grow the interval as the
             // held brush settles, including for very long commanded holds.
             bool hold = sweep < 1e-9 && a.pressure > 0;
-            double duration = z.ms - a.ms;
+            double begin = a.ms - start_ms;
+            double duration = (z.ms - start_ms) - begin;
             constexpr double initial_ms = 12.5, growth = .06;
             // A slow drift leaves just as much time for wet contact to evolve
             // as a stationary hold. Bound each advance in time and geometry.
@@ -2351,7 +2378,7 @@ struct Engine {
                     if (1.-f < 1e-12) f = 1.;
                 } else if (hold && k < n)
                     f = initial_ms * std::expm1(k * std::log1p(growth)) / (growth * duration);
-                Pose p{a.ms + (z.ms - a.ms) * f,
+                Pose p{begin + duration * f,
                        a.x + dx * f,
                        a.y + dy * f,
                        a.pressure + (z.pressure - a.pressure) * f,
@@ -2365,17 +2392,17 @@ struct Engine {
                 ridge.advance(canvas, time + p.ms * .001, open_seconds);
                 feed_until(b, time + p.ms * .001);
                 sample(b, history, p, distance, advance, step_x, step_y,
-                       float(time + p.ms * .001));
+                       float(time + p.ms * .001), start_ms, air_only);
                 bool last = timed ? f == 1. : k == n;
-                if (observe && (p.ms >= next || (i == count - 1 && last))) {
-                    observe(p.ms);
-                    next = (std::floor(p.ms / interval) + 1.0) * interval;
+                if (observe && (current_pose_ms >= next || (final_run && i == count - 1 && last))) {
+                    observe(current_pose_ms);
+                    next = (std::floor(current_pose_ms / interval) + 1.0) * interval;
                 }
                 if (last) break;
                 previous_fraction = f;
             }
         }
-        finish_time(time + poses[count - 1].ms * .001);
+        finish_time(time + (poses[count - 1].ms - start_ms) * .001);
         for (Hair &a : b.hairs) {
             a.down = false;
             a.foot = {};
@@ -2492,6 +2519,7 @@ void bp_rework_depth(Engine *e, float depth) {
     };
     e->ridge.settle_before_mix = [e](Cell &c,float t){ e->settle_workable(c,t); };
 }
+void bp_split_at_lift(Engine *e, int enabled) { e->split_at_lift = enabled != 0; }
 void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled != 0; }
 void bp_gap_stats(Engine *e,double *out) {
     for (size_t i=0;i<e->gap_status.size();++i) out[i]=e->gap_status[i];

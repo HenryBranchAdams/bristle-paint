@@ -1,0 +1,97 @@
+{
+  "kernel": "9477eb805bd93a02",
+  "elapsed_time": [
+    {
+      "intervals": 1,
+      "blue_on_brush": 992.6451339071646,
+      "balance_error": 7.2e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 0,
+        "different_channels": 0
+      }
+    },
+    {
+      "intervals": 2,
+      "blue_on_brush": 992.645137721788,
+      "balance_error": 7e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 0,
+        "different_channels": 0
+      }
+    },
+    {
+      "intervals": 4,
+      "blue_on_brush": 992.6451412986032,
+      "balance_error": 8e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 0,
+        "different_channels": 0
+      }
+    },
+    {
+      "intervals": 8,
+      "blue_on_brush": 992.645123417689,
+      "balance_error": 6.2e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 0,
+        "different_channels": 0
+      }
+    },
+    {
+      "intervals": 16,
+      "blue_on_brush": 992.6451451138269,
+      "balance_error": 5.2e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 0,
+        "different_channels": 0
+      }
+    }
+  ],
+  "per_sample_control": [
+    {
+      "intervals": 1,
+      "blue_on_brush": 992.6369489262851,
+      "balance_error": 9.1e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 0,
+        "different_channels": 0
+      }
+    },
+    {
+      "intervals": 2,
+      "blue_on_brush": 992.6423980594515,
+      "balance_error": 6.590530540506734e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 5,
+        "different_channels": 667
+      }
+    },
+    {
+      "intervals": 4,
+      "blue_on_brush": 992.6512432939568,
+      "balance_error": 0.00013,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 13,
+        "different_channels": 1465
+      }
+    },
+    {
+      "intervals": 8,
+      "blue_on_brush": 992.6635191567245,
+      "balance_error": 7.4e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 23,
+        "different_channels": 2246
+      }
+    },
+    {
+      "intervals": 16,
+      "blue_on_brush": 992.6772764546629,
+      "balance_error": 9.522025425212632e-05,
+      "rgb_delta_vs_two_hover_endpoints": {
+        "maximum": 131,
+        "different_channels": 2692
+      }
+    }
+  ]
+}

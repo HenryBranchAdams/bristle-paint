@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+[Return through fresh paint](Return-contact.md) compares an uninterrupted turn, a full lift inside one action and the same lift between two actions. The full lifts now agree on smooth and prepared ground. A passive footprint probe follows the wet sites that remain shielded on the pressed return.
+
 On the lifting flat, 94% of the extra blue in the travel-recovery trial came from larger transfers per visit at shared sites. Restoring both original pickup terms retained the longer filmed tail and removed the 17-fold increase on the prepared crossing. Subsequent deposits still weakened on the long pressure pulse. The public `retime` edit now changes how fast an agent executes any interval of a recorded stroke. [Pickup, persistent strokes and timed forks](Pickup-on-lift.md)
 
 The loaded flick’s broken tail extended from 18 to 34 pixels against 44 filmed when the tuft recovered with travel as well as time. On a fixed wet stripe, that rule increased blue carried away from 0.770 to 13.395 native units. Most of the extra blue was drawn from sites that both brushes reached, during release. Keep the trial experimental and isolate what changes the volume drawn at shared sites. [Filmed lift, matched supports and two clean prints](Linen-and-pickup.md)
