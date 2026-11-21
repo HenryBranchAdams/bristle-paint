@@ -1,5 +1,6 @@
 // A flat brush, finite paint carried on individual hairs, and an accessible wet surface.
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <functional>
@@ -311,6 +312,7 @@ struct FilmPixel {
 #include "footprint.hpp"
 #include "squeeze.hpp"
 #include "pressure_rim.hpp"
+#include "contact_gap.hpp"
 #include "ground_contact.hpp"
 struct Engine {
     int w, h;
@@ -325,6 +327,10 @@ struct Engine {
     bool pickup_undercoat = false;
     float squeeze_depth = -1;
     bool pressure_rim = false;
+    double gap_pixel_um=0;
+    bool gap_wet_film=true;
+    ContactGap contact_gap;
+    std::array<unsigned,4> gap_status{};
     SqueezePatch previous_patch, current_patch;
     struct DisplacedPaint { RidgeFlow::Mixture older, fresh; };
     RimPressure rim_field;
@@ -777,6 +783,104 @@ struct Engine {
         squeezed_donor+=(fresh.tag+older.tag)*cell_area;
         ridge.mark(x,y);
     }
+    void project_contact_gap(float t,float distance,float width) {
+        auto &field=contact_gap;
+        auto cell_at=[&](int i)->Cell& {return canvas[size_t(field.top+i/field.nx)*w+field.left+i%field.nx];};
+        for (int i=0;i<field.nx*field.ny;++i) field.wet[i]=mobile_depth(cell_at(i),t);
+        auto status=field.solve();
+        ++gap_status[status];
+        if (status!=ContactGap::projected) return;
+        std::vector<int> moving;
+        for (int i=0;i<field.nx*field.ny;++i) if (field.pressure[i]>0) moving.push_back(i);
+        std::sort(moving.begin(),moving.end(),[&](int i,int j) {
+            return field.pressure[i]==field.pressure[j] ? i<j : field.pressure[i]>field.pressure[j];
+        });
+        auto &parcels=displacement_parcels;
+        parcels.assign(field.wet.size(),{});
+        // Arriving liquid can flow through; draw the deficit from this cell's
+        // topmost workable layers. Keep older and current-pass paint distinct.
+        auto receive=[&](int i,double share) {
+            if (share<=0) return;
+            int x=field.left+i%field.nx,y=field.top+i/field.nx;
+            receive_displacement(x,y,parcels[i].older,share,false,t,distance,width);
+            receive_displacement(x,y,parcels[i].fresh,share,true,t,distance,width);
+        };
+        for (int i:moving) {
+            double total=0, p=field.pressure[i];
+            field.neighbors(i,[&](int j){total+=std::max(0.,p-field.pressure[j]);});
+            if (total<=0) continue;
+            auto &a=parcels[i];
+            double needed=total-a.older.amount-a.fresh.amount;
+            if (needed>0)
+                take_displacement(field.left+i%field.nx,field.top+i/field.nx,needed,t,a.older,a.fresh);
+            double amount=a.older.amount+a.fresh.amount;
+            if (amount<=0) continue;
+            double denominator=std::max(amount,total);
+            field.neighbors(i,[&](int j){
+                if (p<=field.pressure[j]) return;
+                double share=(p-field.pressure[j])/denominator;
+                parcels[j].older.add_fraction(a.older,share);
+                parcels[j].fresh.add_fraction(a.fresh,share);
+            });
+            receive(i,1.-total/denominator);
+            a={};
+        }
+        for (int i=0;i<field.nx*field.ny;++i)
+            if (parcels[i].older.amount+parcels[i].fresh.amount>0) receive(i,1.);
+    }
+
+    void squeeze_under_tips(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
+        if (tips.empty()) return;
+        int left=w,top=h,right=0,bottom=0;
+        double radius=0,excluded=0;
+        for (const auto &tip:tips) {
+            radius+=tip.r;
+            excluded=std::max(excluded,tip.depth);
+            left=std::min(left,std::clamp(int(std::floor(tip.x-tip.r))-1,0,w));
+            right=std::max(right,std::clamp(int(std::ceil(tip.x+tip.r))+1,0,w));
+            top=std::min(top,std::clamp(int(std::floor(tip.y-tip.r))-1,0,h));
+            bottom=std::max(bottom,std::clamp(int(std::ceil(tip.y+tip.r))+1,0,h));
+        }
+        if (left>=right || top>=bottom) return;
+        radius/=tips.size();
+        if (gap_wet_film) {
+            int halo=int(std::ceil(5*radius));
+            left=std::max(0,left-halo); top=std::max(0,top-halo);
+            right=std::min(w,right+halo); bottom=std::min(h,bottom+halo);
+        }
+        auto &field=contact_gap;
+        field.reset(left,top,right-left,bottom-top);
+        // Seat each rounded tip on the highest firm contact it spans. The
+        // nominal plane limits immersion after release. Pressure flattens the
+        // spherical cap by the specified squeeze depth at full transfer force.
+        for (const auto &tip:tips) {
+            double plane=tip.plane_um/paint_unit_um;
+            int x0=std::max(left,int(std::floor(tip.x-tip.r))),x1=std::min(right,int(std::ceil(tip.x+tip.r)));
+            int y0=std::max(top,int(std::floor(tip.y-tip.r))),y1=std::min(bottom,int(std::ceil(tip.y+tip.r)));
+            auto footprint=[&](const auto &visit) {
+                for (int y=y0;y<y1;++y) for (int x=x0;x<x1;++x) {
+                    double dx=x+.5-tip.x,dy=y+.5-tip.y,r2=tip.r*tip.r-dx*dx-dy*dy;
+                    if (r2<=0) continue;
+                    double sag=std::max(0.,(tip.r-std::sqrt(r2))*gap_pixel_um/paint_unit_um-tip.depth);
+                    double firm=firm_surface_um(canvas[size_t(y)*w+x],t)/paint_unit_um;
+                    visit(size_t(y-top)*field.nx+x-left,sag-firm);
+                }
+            };
+            footprint([&](size_t,double delta){plane=std::max(plane,-delta);});
+            footprint([&](size_t i,double delta){field.gap[i]=std::min(field.gap[i],std::max(0.,plane+delta));});
+        }
+        if (gap_wet_film && radius>0 && excluded>0) {
+            for (int i=0;i<field.nx*field.ny;++i) {
+                if (std::isfinite(field.gap[i])) continue;
+                const Cell &cell=canvas[size_t(top+i/field.nx)*w+left+i%field.nx];
+                double wet=mobile_depth(cell,t);
+                if (wet<=0) continue;
+                double film=std::min(1.,wet/excluded);
+                field.release[i]=1./(radius*radius*film*film*film);
+            }
+        }
+        project_contact_gap(t,distance,width);
+    }
     void squeeze_by_pressure(double length,float t,float distance,float width) {
         int margin=int(std::ceil(5*length));
         int x0=std::max(0,current_patch.left-margin), y0=std::max(0,current_patch.top-margin);
@@ -819,6 +923,10 @@ struct Engine {
         });
     }
     void squeeze(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
+        if (gap_pixel_um>0) {
+            squeeze_under_tips(tips,t,distance,width);
+            return;
+        }
         current_patch.raster(tips,w,h,pressure_rim);
         double radius=0;
         for (const auto &tip : tips) radius+=tip.r;
@@ -1818,7 +1926,7 @@ struct Engine {
                 sweeps.push_back(sweep);
                 if (squeeze_depth>0 && transfer_force>0 && (a.mechanical_contact || a.immersed_only))
                     solids.push_back({a.x*pixels_per_unit,a.y*pixels_per_unit,a.radius*pixels_per_unit,
-                                      squeeze_depth*transfer_force});
+                                      squeeze_depth*transfer_force,-a.nominal_approach*full_indent_um});
             }
         }
         if (squeeze_depth>0) squeeze(solids,t,distance,b.width);
@@ -1838,6 +1946,7 @@ struct Engine {
         contact_feed = b.feed;
         ++stroke_number;
         previous_patch = {};
+        gap_status.fill(0);
         squeezed_volume=squeezed_donor=0;
         transferred_out = 0;
         transferred_in = 0;
@@ -2002,6 +2111,10 @@ void bp_rework_depth(Engine *e, float depth) {
     e->ridge.settle_before_mix = [e](Cell &c,float t){ e->settle_workable(c,t); };
 }
 void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled != 0; }
+void bp_gap_stats(Engine *e,double *out) {
+    for (size_t i=0;i<e->gap_status.size();++i) out[i]=e->gap_status[i];
+}
+void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
 void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
 void bp_squeeze_stats(const Engine *e,double *out) {

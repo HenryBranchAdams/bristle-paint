@@ -11,11 +11,18 @@ from matched_receiver import (COLOR, NATIVE_ID, OUT as PRIOR, Pair, experiment, 
                               optical_blue, pair_docs, read, render, save, smudges, wider)
 
 
-def compare(raw,pressure=False):
+def compare(raw,pressure=False,gap=False):
     destination=OUT.parent/"pressure-rim" if pressure else OUT
     modes=(("previous",None),("zero",0),("squeeze",.25))
     if pressure:
         modes+=(("pressure",.25),)
+    if gap:
+        from ground_coupon import GROUND, on_ground
+        with np.load(GROUND) as data:
+            relief=data["plain_relief_um"]
+        destination=OUT.parent/"moving-gap"
+        destination.mkdir(exist_ok=True,parents=True)
+        modes=(("pressure",.25),("gap",.25))
     smudges.ARCHIVE = raw
     protocol = json.loads((PRIOR / "matched-receiver.json").read_text())
     registrations = json.loads((PRIOR / "scan-flanks.json").read_text())["rows"]
@@ -30,6 +37,8 @@ def compare(raw,pressure=False):
             pair = Pair(source, mark, fit["source_widths"])
             _, original = pair_docs(pair, fit, 2)
             doc = wider(original, protocol["width_multiplier"])
+            if gap:
+                doc=on_ground(doc,relief,"cotton")
             chips = json.loads((archive / f"{mark:02}.json").read_text())
             photo_chips = json.loads((photos / f"{mark:02}.json").read_text())
             paper, red, blue = (np.array(chips[k]) for k in ("paper","receiver","donor"))
@@ -41,12 +50,12 @@ def compare(raw,pressure=False):
             for name,depth in modes:
                 if depth is not None:
                     doc["wet_rework"] = dict(doc["wet_rework"], squeeze_depth={"by_brush":{"receiver":depth}})
-                if name=="pressure":
-                    doc["wet_rework"]["squeeze_routing"]="pressure"
+                if name in ("pressure","gap"):
+                    doc["wet_rework"]["squeeze_routing"]=name
                 base, frame, load = render(doc, pair)
-                if name == "previous":
+                if name == modes[0][0]:
                     source_base, source_load = base, load
-                    if mark in (14,23):
+                    if not gap and mark in (14,23):
                         with Image.open(PRIOR / f"wide-receiver-{mark}.png") as im:
                             assert np.array_equal(frame, im)
                 assert np.array_equal(base, source_base) and load == source_load
@@ -76,5 +85,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
     p.add_argument("--pressure",action="store_true")
+    p.add_argument("--gap",action="store_true")
     args=p.parse_args()
-    compare(args.archive,args.pressure)
+    compare(args.archive,args.pressure,args.gap)

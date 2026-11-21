@@ -16,7 +16,7 @@ struct SqueezePatch {
     }
     size_t index(int x,int y) const { return size_t(y-top)*(right-left)+x-left; }
     float at(int x,int y) const { return contains(x,y) ? depth[index(x,y)] : 0.f; }
-    struct Tip { double x,y,r,depth; };
+    struct Tip { double x,y,r,depth,plane_um=0; };
 
     void raster(const std::vector<Tip> &tips,int w,int h,bool sample_area=false) {
         left=w; top=h; right=0; bottom=0;

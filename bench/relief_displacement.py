@@ -20,10 +20,13 @@ BENCH = Path(__file__).resolve().parent
 
 
 @contextmanager
-def kernel():
+def kernel(extra_source=""):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder)
         source = engine.SOURCE.read_text()
+        source = source.replace("bool gap_wet_film=true;", "bool gap_wet_film=trial_spread!=0;")
+        source = source.replace("double film=std::min(1.,wet/excluded);",
+                                "double film=trial_spread==2 ? 1. : std::min(1.,wet/excluded);")
         hook = '        field.solve();'
         assert source.count(hook) == 1
         source = source.replace(hook, hook+'''
@@ -47,14 +50,17 @@ def kernel():
         assert source.count(include) == 1
         source = source.replace(include,include+'\n#include "relief_displacement.hpp"')
         trial = path/"bristle.cpp"
-        trial.write_text('static int relief_trial=0;\nextern "C" void trial_route(int on){relief_trial=on;}\n'+
-                         source+'\n'+(BENCH/"relief_coupon.cpp").read_text())
+        trial.write_text('static int trial_spread=1;\nextern "C" void trial_gap_open(int on){trial_spread=on;}\n'
+                         'static int relief_trial=0;\nextern "C" void trial_route(int on){relief_trial=on;}\n'+
+                         source+'\n'+(BENCH/"relief_coupon.cpp").read_text()+extra_source)
         for header in engine.SOURCE.parent.glob("*.hpp"):
             (path/header.name).symlink_to(header)
         (path/"relief_displacement.hpp").symlink_to(BENCH/"relief_displacement.hpp")
         with patch.object(engine,"SOURCE",trial),patch.object(engine,"ROOT",path),patch.object(engine,"_BINDING",None):
             engine.compile_native(path/"bin"/engine.native_name())
             lib=engine.binding()
+            lib.trial_gap_open.argtypes=[ctypes.c_int]
+            lib.trial_gap_open.restype=None
             lib.trial_route.argtypes=[ctypes.c_int]
             lib.trial_route.restype=None
             lib.trial_step.argtypes=[ctypes.c_int,ctypes.c_float,ctypes.c_float,ctypes.c_float,ctypes.c_int,ctypes.c_int,
@@ -146,7 +152,10 @@ def fourth_pull(lib,load,mode,split=False,scale=4,aligned=False):
         for action in doc["actions"][:-1]:
             brush.apply(action)
         result["incoming"]=brush.brush_inventory("flat")
-        lib.trial_route({"still":0,"stock":0,"relief":1,"front":2,"coated":3,"film":4,"both":5}[mode])
+        lib.trial_route({"still":0,"stock":0,"relief":1,"front":2,"coated":3,"film":4,"both":5,"gap":0}[mode])
+        if mode=="gap":
+            brush.lib.bp_gap_pitch(brush.handle,200/scale)
+            brush.config["wet_rework"]["squeeze_routing"]="gap"
         if mode=="still":
             brush.config["wet_rework"]["squeeze_depth"]=0
         action=doc["actions"][-1]

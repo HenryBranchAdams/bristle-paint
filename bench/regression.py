@@ -193,10 +193,12 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
+    if routing:
+        doc["wet_rework"]["squeeze_routing"] = routing
     if workable:
         doc["wet_rework"]["pickup_layers"] = "workable"
     edits = doc["actions"]
@@ -560,6 +562,7 @@ def run(strict_reference=False,performance=False):
                 current_decoded_sha256=digest(current[2]))
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
+        receipt["gap_journal"] = squeeze_journal(folder/"gap", "pressure-rim/pressure/enabled.json", routing="gap")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)

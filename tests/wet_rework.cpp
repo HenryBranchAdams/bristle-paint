@@ -253,7 +253,74 @@ static void rework_aged_stack() {
     close_to(actual.r,expected.r,2e-6); close_to(actual.g,expected.g,2e-6); close_to(actual.b,expected.b,2e-6);
 }
 
+// A fully confined 3-cell charge has enough space immediately beside it.
+// The outside canvas must receive nothing. An immobile undercoat stays fixed.
+static void confined_charge() {
+    Engine e(11,7,13,0xffffff,60,false,1);
+    bp_rework_depth(&e,1);
+    ++e.stroke_number;
+    for (auto &c:e.canvas) c.bound=.125;
+    for (int x=4;x<=6;++x) {
+        auto &c=e.canvas[3*11+x];
+        c.pass.add(.5,{1,0,0,0});
+        c.contact=e.stroke_number;
+        c.buried.add(.5,{0,0,1,1});
+    }
+    auto &f=e.contact_gap;
+    f.reset(0,0,11,7);
+    for (int y=1;y<6;++y) for (int x=1;x<10;++x) f.gap[y*11+x]=.6;
+    double mass=bp_canvas_amount(&e), donor=bp_canvas_donor(&e);
+    for (int n=0;n<2;++n) e.project_contact_gap(0,0,1);
+    assert(e.gap_status[ContactGap::projected]>=1);
+    assert(e.gap_status[ContactGap::unconverged]==0);
+    close_to(bp_canvas_amount(&e),mass);
+    close_to(bp_canvas_donor(&e),donor);
+    for (int y=0;y<7;++y) for (int x=0;x<11;++x) {
+        const auto &c=e.canvas[y*11+x];
+        close_to(c.bound,.125);
+        double wet=e.mobile_depth(c,0);
+        assert(wet<=.600001);
+        if (x==0 || x==10 || y==0 || y==6) close_to(wet,0);
+        if (x>=4 && x<=6 && y==3) close_to(c.buried.amount,.5);
+    }
+}
+
+// Two identical occupied footprints impose the same gap as one. A held tip
+// has no second volume budget. A lifted tip clears the film on this support.
+static void gap_tip_controls() {
+    std::vector<double> original;
+    for (int duplicate : {0,1}) {
+        Engine e(24,24,2,0xffffff,60,false,1);
+        e.paint_unit_um=40; e.full_indent_um=500; e.gap_pixel_um=50;
+        bp_rework_depth(&e,1);
+        for (int y=0;y<24;++y) for (int x=0;x<24;++x) {
+            auto &c=e.canvas[y*24+x];
+            c.ground_um=x>=12 ? 20 : 0;
+            c.exposed.add(.6f,{0,0,1,1});
+        }
+        double mass=bp_canvas_amount(&e);
+        SqueezePatch::Tip disk{12.2,12.,3.,.25,100};
+        e.squeeze({disk},0,0,4);
+        close_to(e.squeezed_volume,0);
+        disk.plane_um=-100;
+        std::vector<SqueezePatch::Tip> tips(1+duplicate,disk);
+        e.squeeze(tips,0,0,4);
+        double first=e.squeezed_volume;
+        assert(first>0);
+        e.squeeze(tips,0,0,4);
+        close_to(first,e.squeezed_volume,1e-6);
+        close_to(bp_canvas_amount(&e),mass,1e-5);
+        close_to(bp_canvas_donor(&e),mass,1e-5);
+        std::vector<double> heights;
+        for (const auto &c:e.canvas) heights.push_back(RidgeFlow::height(c));
+        if (duplicate) assert(original==heights);
+        else original=heights;
+    }
+}
+
 int main() {
+    confined_charge();
+    gap_tip_controls();
     rework_aged_stack();
     for (bool reversed : {false,true})
         for (bool deep : {false,true})

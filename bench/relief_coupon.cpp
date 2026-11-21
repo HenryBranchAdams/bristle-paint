@@ -41,7 +41,7 @@ extern "C" void trial_step(int scale,float rise,float depth,float prewet,int dup
 
 // A finite puddle spans the gap between broad parallel plates. The upper
 // plate stays well beyond the advancing meniscus throughout the press.
-extern "C" void trial_puddle(int scale,int steps,double *out,double *image) {
+static void measure_puddle(int scale,int steps,double *out,double *image,bool confined) {
     const int n=32*scale;
     const double radius=3., plate_half=8., start_gap=.5, end_gap=.4;
     Engine brush(n,n,13,0xffffff,60,false,scale);
@@ -69,7 +69,13 @@ extern "C" void trial_puddle(int scale,int steps,double *out,double *image) {
         size_t area=size_t(p.right-p.left)*(p.bottom-p.top);
         p.depth.assign(area,float((start_gap-end_gap)*step/steps));
         p.occupied.assign(area,0xffff);
-        brush.squeeze_by_pressure(2.*scale,0,0,16);
+        if (confined) {
+            auto &f=brush.contact_gap;
+            f.reset(p.left-1,p.top-1,p.right-p.left+2,p.bottom-p.top+2);
+            for (int j=1;j<f.ny-1;++j) for (int i=1;i<f.nx-1;++i)
+                f.gap[j*f.nx+i]=start_gap-(start_gap-end_gap)*step/steps;
+            brush.project_contact_gap(0,0,16);
+        } else brush.squeeze_by_pressure(2.*scale,0,0,16);
         std::swap(brush.previous_patch,brush.current_patch);
     }
     double end_radius=std::sqrt(volume/(pi*end_gap));
@@ -93,4 +99,12 @@ extern "C" void trial_puddle(int scale,int steps,double *out,double *image) {
     out[0]=volume;out[1]=end_radius;out[2]=r99;out[3]=beyond/volume;
     out[4]=outside_plate/volume;out[5]=overfull/volume;
     out[6]=bp_canvas_amount(&brush)-volume;out[7]=bp_canvas_donor(&brush)-volume;
+}
+
+extern "C" void trial_puddle(int scale,int steps,double *out,double *image) {
+    measure_puddle(scale,steps,out,image,false);
+}
+
+extern "C" void trial_puddle_gap(int scale,int steps,double *out,double *image) {
+    measure_puddle(scale,steps,out,image,true);
 }
