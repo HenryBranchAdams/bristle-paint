@@ -4,15 +4,17 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 ## Start with the oil flat
 
-Use the [recommended oil study](studies/artist-oil.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm effective primed-cotton surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
+Use the [recommended oil study](studies/artist-flat.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm effective primed-cotton surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
 
 ```sh
-python3 paint.py render studies/artist-oil.json oil-flat.png
+python3 paint.py render studies/artist-flat.json oil-flat.png
 ```
 
 ![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/loaded-body/Artist-oil.png)
 
 Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero over the last three brush widths while moving for the example lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The journal and its forks save the effective primer relief, physical pitch, contact settings and optical response. The cotton geometry comes from a published reconstruction. Primer fill and fine tooth are assumptions for this support. The starter doubles film attenuation to give a loaded band more body. Change the load when the next stroke needs a different amount of paint. [Matched marks, prepared-surface controls and limits](outputs/paint-physics/Loaded-body.md) [Prepared support, operating checks and physical limits](outputs/paint-physics/Prepared-canvas.md)
+
+For a dab, press in place, hold, and lift straight up. Moving sideways while lifting spends more of the same charge. The starter saves `pose_sampling: "contact_clock"` so a slow drift receives time for the bristles to settle. [Matched press, moving flick and two subsequent prints](outputs/paint-physics/Pressed-flat.md)
 
 To inspect whether a texture comes from paint relief, send `{"op":"observe","light":{"azimuth_deg":180,"elevation_deg":25,"ambient":0.4}}` on a mapped ground. Set azimuth to 0 to light the same stroke from the other side. Set ambient to 1 to inspect the pigment color alone. Save the lamp in `canvas.light` to use it for replay. [Prepared-canvas examples and photographed comparisons](outputs/paint-physics/Surface-light.md)
 
@@ -39,7 +41,7 @@ Sliding contact can also be tested on the same gesture. The depth-resolved exper
 To start with these settings on a blank canvas, create the example journal once and fork its initial revision. The new journal accepts one JSON action per line.
 
 ```sh
-printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/artist-oil.json
+printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/artist-flat.json
 python3 paint.py fork oil-example.sqlite 0 my-oil.sqlite
 python3 paint.py serve my-oil.sqlite
 ```
@@ -50,7 +52,7 @@ python3 paint.py serve my-oil.sqlite
 
 The real flat leaves a dark streak and a broken edge at lift. The engine carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. The two lower rows show the original scan pixels beside the registered render. [Oil comparisons, three isolated thick-oil lifts and replay](outputs/paint-physics/Pressure-rim.md)
 
-To hold pressure longer on an existing release, run `python3 paint.py shape-lift studies/artist-oil.json /tmp/later-lift.json --at 5 --last-ms 75 --exponent 0.5`. An exponent above 1 releases pressure earlier. The same edit works on a stationary lift. A live agent can preview it with the `shape-lift` operation and replay the revised stroke on a fork. [Timed lift controls and filmed comparison](outputs/paint-physics/Receding-contact.md)
+To hold pressure longer on an existing release, run `python3 paint.py shape-lift studies/artist-flat.json /tmp/later-lift.json --at 5 --last-ms 75 --exponent 0.5`. An exponent above 1 releases pressure earlier. The same edit works on a stationary lift. A live agent can preview it with the `shape-lift` operation and replay the revised stroke on a fork. [Timed lift controls and filmed comparison](outputs/paint-physics/Receding-contact.md)
 
 An agent can edit the lift on one stroke and replay both versions. Across three thick-oil endings, releasing pressure two brush widths earlier raised the pale fraction from 20% to 48%. The scans averaged 73% and retained darker broken tracks. [Matched endings and replay command](outputs/paint-physics/Lift-inputs.md) An agent can also turn the flat during the last brush width using `turn-lift`. [Six real oil endings and the next touchdown](outputs/paint-physics/Terminal-turn.md) A measured tip-height profile can also drive the simulated flat. [Brush calibration and six oil endings](outputs/paint-physics/Last-bristles.md)
 

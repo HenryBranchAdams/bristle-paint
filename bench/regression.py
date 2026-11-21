@@ -248,6 +248,53 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
                 image_sha256=direct["image_sha256"],balance_error=weight["balance_error"])
 
 
+def contact_clock_control(folder):
+    doc=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    assert doc["pose_sampling"]=="contact_clock"
+    doc["brushes"]["flat"]=50
+    for dx in (0.,.00001,.01,-.01):
+        # An approaching flat followed by a 330 ms slow drift, then a release.
+        pts=[[0,129,24,0,0],[100,129,24,.76,0],[430,129+dx,24,.76,0],[562,129+dx,24,0,0]]
+        study=dict(doc,actions=[doc["actions"][3],dict(op="stroke",brush="flat",points=pts)])
+        with Engine(study) as b:
+            b.apply(study["actions"][0])
+            snapshots=[]
+            clocks=[]
+            def record(t):
+                clocks.append(t)
+                if t in (100,430,562): snapshots.append(b.canvas_amount())
+            b.apply(study["actions"][1],observer=record,interval_ms=.1)
+            assert len(snapshots)==3 and abs(b.stats()["balance_error"])<.001
+        if dx==0:
+            reference=snapshots
+            times=clocks
+        assert clocks==times and max(abs(a-z) for a,z in zip(snapshots,reference))<.003
+    # Very long near-stationary contact has bounded sample count and ends on
+    # the authored time. Airborne travel cannot produce paint.
+    bare=dict(format="bristle-paint/2",canvas=dict(width=48,height=32),brushes=dict(flat=4),
+              pose_sampling="contact_clock")
+    with Engine(bare) as b:
+        times=[]
+        b.apply(dict(op="stroke",points=[[0,12,12,.75,0],[3600000,12.00001,12,.75,0]]),
+                observer=times.append,interval_ms=.1)
+        assert 100<len(times)<250 and times[-1]==3600000 and all(z>a for a,z in zip(times,times[1:]))
+    with Engine(bare) as b:
+        b.apply(dict(op="load",color="#cc6030",amount=.8))
+        b.apply(dict(op="stroke",points=[[0,12,12,0,0],[3600000,12.00001,12,0,0]]))
+        assert b.canvas_amount()==0
+    study_file=folder/"clock.json"
+    study_file.write_text(json.dumps(study))
+    parent,branch=folder/"clock-parent.sqlite",folder/"clock-fork.sqlite"
+    cli("serve",parent,"--study",study_file,requests=[dict(op="quit")])
+    cli("fork",parent,1,branch)
+    edit=dict(study["actions"][1],id="press",if_revision=1)
+    last=cli("serve",branch,requests=[edit,dict(op="quit")])[1]
+    direct=cli("render",study_file,folder/"clock-direct.png")[0]
+    assert digest(Path(last["image"]).read_bytes())==direct["image_sha256"]
+    return dict(press_hold_release=reference,long_hold_samples=len(times),
+                image_sha256=direct["image_sha256"],kernel=NATIVE_ID)
+
+
 def shaped_release_control(folder):
     from pose_clock import interpolate, read_path, sample, shape_lift
 
@@ -657,6 +704,7 @@ def run(strict_reference=False,performance=False):
         assert receipt["optical_depth_journal"]["balance_error"]==receipt["pressure_journal"]["balance_error"]
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)
+        receipt["contact_clock"] = contact_clock_control(folder)
         receipt["shape_lift"] = shaped_release_control(folder)
         receipt["orientation"] = orientation_control(folder)
         receipt["turn_lift"] = turn_lift_control(folder)

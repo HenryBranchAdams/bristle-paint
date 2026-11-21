@@ -95,6 +95,7 @@ def binding():
         "bp_firm_tuft_bed": (None, [ptr, integer]),
         "bp_destroy": (None, [ptr]),
         "bp_enable_leveling": (integer, [ptr, ct.c_double, ct.c_double]),
+        "bp_contact_clock": (None, [ptr, integer]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
         "bp_set_optical_depth": (integer, [ptr, number]),
@@ -263,7 +264,7 @@ def light_config(light, canvas):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -362,6 +363,10 @@ def config_of(document):
         if document["wet_exchange"] not in ("film_split", "coated_contact", "integrated_coated_contact"):
             raise ValueError("wet_exchange must be film_split, coated_contact or integrated_coated_contact")
         config["wet_exchange"] = document["wet_exchange"]
+    if "pose_sampling" in document:
+        if document["pose_sampling"] != "contact_clock":
+            raise ValueError("pose_sampling must be contact_clock")
+        config["pose_sampling"] = "contact_clock"
     footprint = document.get("footprint", "center")
     if footprint not in ("center", "cell_integral", "swept_cell_integral"):
         raise ValueError("footprint must be center, cell_integral or swept_cell_integral")
@@ -417,6 +422,8 @@ class Engine:
         if "optical_depth_scale" in c:
             if not self.lib.bp_set_optical_depth(self.handle, c["optical_depth_scale"]):
                 raise ValueError("could not set optical depth before painting")
+        if "pose_sampling" in c:
+            self.lib.bp_contact_clock(self.handle, 1)
         if "footprint" in c:
             self.lib.bp_integrate_footprint(self.handle, 2 if c["footprint"] == "swept_cell_integral" else 1)
         if c["format"] == LEGACY_FORMAT:

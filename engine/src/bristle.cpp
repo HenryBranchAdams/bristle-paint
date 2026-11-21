@@ -355,6 +355,7 @@ struct Engine {
     // Each canvas cell stores volume per unit area at the requested sampling density.
     int pixels_per_unit;
     float pitch, cell_area;
+    bool contact_clock = false;
     bool integrate_footprint = false;
     bool sweep_footprint = false;
     bool firm_tuft_bed = false;
@@ -2082,6 +2083,10 @@ struct Engine {
             start = end + 1;
         }
     }
+    // At the nominal hold cadence the tip relaxes through .32/1.55 of an
+    // exponential time constant. A first-order follower at constant speed
+    // lags by speed*tau. Cap that distance at the fully sliding deflection.
+    static constexpr float tip_relax_seconds = .0125f*1.55f/.32f;
     void sample(Brush &b, ContactHistory &history, const Pose &p, float distance, float delta, float dx,
                 float dy, float t) {
         current_pose_ms=p.ms;
@@ -2108,7 +2113,18 @@ struct Engine {
         float splay = .56f + .51f * std::sqrt(pressure);
         float dt = float(std::max(0., p.ms - history.previous_ms) * .001);
         float unloading = history.unload(p, cs, sn, ux, uy, delta, swept, b.width);
-        wet_bundles(b, p, cs, sn, splay, delta, ux * cs + uy * sn, unloading);
+        float travel_rate = dt > 0 ? swept/dt : 0;
+        float lag_limit = travel_rate*tip_relax_seconds;
+        if (contact_clock && swept>0) {
+            ux=dx/swept;
+            uy=dy/swept;
+        }
+        auto drag_offset = [&](float direction,float flex,float force) {
+            return contact_clock ? direction*std::min(flex*force,lag_limit) : direction*flex*force;
+        };
+        float side_drive = ux*cs + uy*sn;
+        if (contact_clock) side_drive *= std::min(1.f,lag_limit);
+        wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading);
         float broad_face = ease((std::abs(history.face) - .28f) / .58f);
         float surface_wet = ease(b.exterior_fill / .26f);
         // Rolling a cleanly loaded flat onto its edge presents little wetted
@@ -2186,7 +2202,8 @@ struct Engine {
             float transfer_force = force;
             a.immersed_only = false;
             if (full_indent_um > 0) {
-                float px = target_x - ux * a.flex * force, py = target_y - uy * a.flex * force;
+                float px = target_x - drag_offset(ux,a.flex,force);
+                float py = target_y - drag_offset(uy,a.flex,force);
                 if (a.down) {
                     px = blend(a.x, px, spring);
                     py = blend(a.y, py, spring);
@@ -2216,8 +2233,8 @@ struct Engine {
                 a.y = target_y;
                 continue;
             }
-            target_x -= ux * a.flex * force;
-            target_y -= uy * a.flex * force;
+            target_x -= drag_offset(ux,a.flex,force);
+            target_y -= drag_offset(uy,a.flex,force);
             float old_x = a.x, old_y = a.y;
             bool entering = !a.down;
             if (entering || unloading == 0)
@@ -2319,12 +2336,20 @@ struct Engine {
             bool hold = sweep < 1e-9 && a.pressure > 0;
             double duration = z.ms - a.ms;
             constexpr double initial_ms = 12.5, growth = .06;
-            if (hold)
+            // A slow drift leaves just as much time for wet contact to evolve
+            // as a stationary hold. Bound each advance in time and geometry.
+            bool timed = contact_clock && (a.pressure > 0 || z.pressure > 0) && duration/n > initial_ms;
+            if (hold && !timed)
                 n = std::max(
                     1, int(std::ceil(std::log1p(duration * growth / initial_ms) / std::log1p(growth))));
-            for (int k = 1; k <= n; ++k) {
+            double previous_fraction = 0;
+            for (int k = 1; ; ++k) {
                 double f = double(k) / n;
-                if (hold && k < n)
+                if (timed) {
+                    double clock_step = initial_ms/duration + growth*previous_fraction;
+                    f = std::min(1., previous_fraction + std::min(1./n, clock_step));
+                    if (1.-f < 1e-12) f = 1.;
+                } else if (hold && k < n)
                     f = initial_ms * std::expm1(k * std::log1p(growth)) / (growth * duration);
                 Pose p{a.ms + (z.ms - a.ms) * f,
                        a.x + dx * f,
@@ -2332,15 +2357,22 @@ struct Engine {
                        a.pressure + (z.pressure - a.pressure) * f,
                        a.angle + turn * f,
                        a.lean + (z.lean - a.lean) * f};
-                distance += float(sweep / n);
+                double fraction = f-previous_fraction;
+                float advance = timed ? float(sweep*fraction) : float(sweep/n);
+                float step_x = timed ? float(dx*fraction) : float(dx/n);
+                float step_y = timed ? float(dy*fraction) : float(dy/n);
+                distance += advance;
                 ridge.advance(canvas, time + p.ms * .001, open_seconds);
                 feed_until(b, time + p.ms * .001);
-                sample(b, history, p, distance, float(sweep / n), float(dx / n), float(dy / n),
+                sample(b, history, p, distance, advance, step_x, step_y,
                        float(time + p.ms * .001));
-                if (observe && (p.ms >= next || (i == count - 1 && k == n))) {
+                bool last = timed ? f == 1. : k == n;
+                if (observe && (p.ms >= next || (i == count - 1 && last))) {
                     observe(p.ms);
                     next = (std::floor(p.ms / interval) + 1.0) * interval;
                 }
+                if (last) break;
+                previous_fraction = f;
             }
         }
         finish_time(time + poses[count - 1].ms * .001);
@@ -2475,6 +2507,7 @@ void bp_squeeze_stats(const Engine *e,double *out) {
 void bp_set_brush_feed(Engine *e, int tool, double length_widths, double seconds) {
     e->brushes[tool].feed = {length_widths, seconds};
 }
+void bp_contact_clock(Engine *e, int enabled) { e->contact_clock = enabled != 0; }
 void bp_integrate_footprint(Engine *e, int mode) {
     e->integrate_footprint = mode != 0;
     e->sweep_footprint = mode == 2;

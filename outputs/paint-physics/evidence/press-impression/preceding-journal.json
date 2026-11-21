@@ -1,0 +1,14 @@
+{
+  "source_commit": "07b9ca1",
+  "revision": 49,
+  "history_id": "120a811b5f608d4f1a49272b11b74fa472d35c0c2b4fc1c5eb32ad887bf21406",
+  "decoded": {
+    "width": 600,
+    "height": 300,
+    "different_pixels": 0,
+    "different_channels": 0,
+    "max_channel_delta": 0,
+    "mean_absolute_channel_delta": 0.0,
+    "examples": []
+  }
+}
