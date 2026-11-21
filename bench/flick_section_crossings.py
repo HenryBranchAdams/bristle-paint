@@ -14,7 +14,7 @@ from scan_flanks import optical_blue
 from wet_tile import Engine, NATIVE_ID, baseline, save
 
 
-def main(archive, bundles=False, *, arms=None, configure_receiver=None, destination=None):
+def main(archive, bundles=False, *, arms=None, configure_receiver=None, destination=None, configure_prefix=None):
     smudges.ARCHIVE=archive
     fit=experiment.fitted()
     starter=baseline()
@@ -45,6 +45,8 @@ def main(archive, bundles=False, *, arms=None, configure_receiver=None, destinat
             prefix=[]
             for arm,law,rest_seconds in arms:
                 with Engine(doc) as b:
+                    if configure_prefix is not None:
+                        configure_prefix(b)
                     for a in doc["actions"][:3]: b.apply(a)
                     pre=hashlib.sha256(b.hair_states("receiver"))
                     for field in ("amount","tracer","mobile","bound"):
