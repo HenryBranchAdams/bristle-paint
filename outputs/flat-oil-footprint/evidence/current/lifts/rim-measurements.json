@@ -1,0 +1,51 @@
+{
+  "kernel": "a43c7d811f96b24f",
+  "contrast_cutoff": 0.15,
+  "dark_rim_pp": 10,
+  "gestures": {
+    "slow": {
+      "Filmed oil \u00b7 MoMA": {
+        "eligible": 29,
+        "dark_rim_rows": 18,
+        "median_rim_contrast_pp": 20.55
+      },
+      "Earlier engine": {
+        "eligible": 29,
+        "dark_rim_rows": 29,
+        "median_rim_contrast_pp": 21.62
+      },
+      "Integrated contact": {
+        "eligible": 29,
+        "dark_rim_rows": 29,
+        "median_rim_contrast_pp": 21.44
+      },
+      "Bizarro\u2019s digital brush": {
+        "eligible": 0,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": null
+      }
+    },
+    "quick": {
+      "Filmed oil \u00b7 MoMA": {
+        "eligible": 29,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": -12.57
+      },
+      "Earlier engine": {
+        "eligible": 24,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": -17.11
+      },
+      "Integrated contact": {
+        "eligible": 24,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": -17.4
+      },
+      "Bizarro\u2019s digital brush": {
+        "eligible": 5,
+        "dark_rim_rows": 1,
+        "median_rim_contrast_pp": null
+      }
+    }
+  }
+}

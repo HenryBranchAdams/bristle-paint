@@ -1,0 +1,370 @@
+{
+  "becker": {
+    "source": "https://www.youtube.com/watch?v=QsxPlXGykn8&t=47s",
+    "frame_seconds": 53.42,
+    "source_frame_sha256": "cca1fb78ead39f0e167be30b62ccbbf9c7a9b2172d171cd27898853fb9d85ecd",
+    "image_size": [
+      640,
+      360
+    ],
+    "relative_darkness": {
+      "median": 0.2177,
+      "p90": 0.2356
+    },
+    "sampled_rows": [
+      152,
+      203
+    ],
+    "stain_x": [
+      276,
+      316
+    ],
+    "adjacent_paper_x": [
+      [
+        255,
+        270
+      ],
+      [
+        318,
+        334
+      ]
+    ]
+  },
+  "anoop": {
+    "source": "https://www.youtube.com/watch?v=EQDH02whCQo&t=257s",
+    "frame_seconds": 261.1,
+    "source_frame_sha256": "3cea471d1d711f3fde3b7f8cd42fcf4e641d02ce490fecb083be1ba3655aefc5",
+    "image_size": [
+      640,
+      360
+    ],
+    "tip_body_by_rgb_threshold": {
+      "14": {
+        "tip_px": 6.0,
+        "body_px": 20.5,
+        "ratio": 0.29268
+      },
+      "20": {
+        "tip_px": 6,
+        "body_px": 19.5,
+        "ratio": 0.30769
+      },
+      "28": {
+        "tip_px": 6,
+        "body_px": 18.5,
+        "ratio": 0.32432
+      }
+    },
+    "background_rect": [
+      201,
+      183,
+      242,
+      189
+    ],
+    "leaf_rect": [
+      204,
+      189,
+      265,
+      224
+    ]
+  },
+  "moma": {
+    "source": "https://www.youtube.com/watch?v=r7sJ_WNiSrs&t=535s",
+    "frame_seconds": 537,
+    "source_frame_sha256": "c0bdf4c1aaf823b384c72219cd1de0ef14717a9bbb8333bab706da4eb3c7147b"
+  },
+  "bizarro": {
+    "source": "https://brushes.bizar.ro/",
+    "notes": "https://brushes.bizar.ro/llms.txt",
+    "comparison": {
+      "dry-pull": {
+        "input": {
+          "format": "brush-study/1",
+          "width": 740,
+          "height": 164,
+          "seed": 242,
+          "lift_policy": "keep",
+          "actions": [
+            {
+              "op": "load",
+              "color": "#254c59",
+              "width_px": 63,
+              "depletion": 0.55,
+              "spread": 0.8
+            },
+            {
+              "op": "stroke",
+              "points": [
+                [
+                  0,
+                  30,
+                  99,
+                  0
+                ],
+                [
+                  5,
+                  42,
+                  96,
+                  0.83
+                ],
+                [
+                  12,
+                  95,
+                  90,
+                  0.83
+                ],
+                [
+                  42,
+                  312,
+                  76,
+                  0.83
+                ],
+                [
+                  77,
+                  555,
+                  79,
+                  0.83
+                ],
+                [
+                  96,
+                  695,
+                  89,
+                  0.83
+                ],
+                [
+                  99,
+                  713,
+                  90,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "receipt": {
+          "revision": 2,
+          "parent_document_sha256": "c57ceb448a3429a7b77b009802da224b103c2941e0ca6094d906da37088ee5eb",
+          "document_sha256": "80d753eae8a1760b6e846b42f69609dc36b397f422f055102b0fed10f5a3a237",
+          "png_sha256": "249dd818815c82598621cca5fb23f772e8199b9b59f11ec4e696bae6411091df",
+          "frame": 115,
+          "strokes": 1,
+          "brush": {
+            "status": "carried",
+            "mode": "paint",
+            "bristles": 60,
+            "mean_relative_load": 0.1770525522530079,
+            "full_tip_width_px": 66.37835057945921
+          }
+        },
+        "runtime": {
+          "browser": "157.0.8103.79",
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "description": ""
+          },
+          "renderer_sha256": [
+            "86e79f698c43a438e78cdb3d2e7572679c07718b041a0da44460e41ec72efeb4",
+            "e66d58fbde665aa17e59ae247769c9a27af85cca687635564bdfd538672551ea"
+          ],
+          "driver_sha256": "471b2e0d7e37e94d4244dae6bda588b327d2e1881b384d4a376e9def7f4724b4",
+          "frames_per_second": 60
+        }
+      },
+      "wet-crossing": {
+        "input": {
+          "format": "brush-study/1",
+          "width": 514,
+          "height": 211,
+          "seed": 845,
+          "lift_policy": "keep",
+          "actions": [
+            {
+              "op": "load",
+              "color": "#e5dc31",
+              "width_px": 78,
+              "depletion": 0.55,
+              "spread": 0.8
+            },
+            {
+              "op": "stroke",
+              "points": [
+                [
+                  0,
+                  229,
+                  5,
+                  0
+                ],
+                [
+                  3,
+                  230,
+                  13,
+                  0.94
+                ],
+                [
+                  17,
+                  232,
+                  109,
+                  0.95
+                ],
+                [
+                  30,
+                  232,
+                  196,
+                  0.95
+                ],
+                [
+                  32,
+                  232,
+                  209,
+                  0
+                ]
+              ]
+            },
+            {
+              "op": "load",
+              "color": "#f4e435",
+              "width_px": 78,
+              "depletion": 0.55,
+              "spread": 0.8
+            },
+            {
+              "op": "stroke",
+              "points": [
+                [
+                  0,
+                  229,
+                  200,
+                  0.97
+                ],
+                [
+                  14,
+                  229,
+                  113,
+                  0.97
+                ],
+                [
+                  30,
+                  229,
+                  12,
+                  0.97
+                ]
+              ]
+            },
+            {
+              "op": "load",
+              "color": "#30274f",
+              "width_px": 65,
+              "depletion": 0.55,
+              "spread": 0.8
+            },
+            {
+              "op": "stroke",
+              "points": [
+                [
+                  0,
+                  75,
+                  141,
+                  0
+                ],
+                [
+                  5,
+                  86,
+                  139,
+                  0.92
+                ],
+                [
+                  13,
+                  130,
+                  137,
+                  1
+                ],
+                [
+                  23,
+                  183,
+                  126,
+                  0.99
+                ],
+                [
+                  33,
+                  250,
+                  106,
+                  0.97
+                ],
+                [
+                  42,
+                  303,
+                  92,
+                  0.96
+                ],
+                [
+                  51,
+                  356,
+                  82,
+                  0.93
+                ],
+                [
+                  57,
+                  391,
+                  82,
+                  0.87
+                ],
+                [
+                  61,
+                  407,
+                  87,
+                  0.82
+                ],
+                [
+                  67,
+                  415,
+                  97,
+                  0.57
+                ],
+                [
+                  71,
+                  424,
+                  111,
+                  0
+                ]
+              ]
+            }
+          ]
+        },
+        "receipt": {
+          "revision": 6,
+          "parent_document_sha256": "33925c9e0e6aa231500da9ff38978cde1e414092b16fedc090d0e429ff086054",
+          "document_sha256": "3c4fddfafc572205032ddafb0b1a1ceeee94a000917bf88807f5461e937ced4f",
+          "png_sha256": "4ccd01ddf539cd52a8c97d4c7e36b6803f8668e1c329be3b5f4f438e5c3d8961",
+          "frame": 181,
+          "strokes": 3,
+          "brush": {
+            "status": "carried",
+            "mode": "paint",
+            "bristles": 57,
+            "mean_relative_load": 0.18181524928985981,
+            "full_tip_width_px": 62.617812000913545
+          }
+        },
+        "runtime": {
+          "browser": "157.0.8103.79",
+          "adapter": {
+            "vendor": "apple",
+            "architecture": "metal-3",
+            "description": ""
+          },
+          "renderer_sha256": [
+            "86e79f698c43a438e78cdb3d2e7572679c07718b041a0da44460e41ec72efeb4",
+            "e66d58fbde665aa17e59ae247769c9a27af85cca687635564bdfd538672551ea"
+          ],
+          "driver_sha256": "471b2e0d7e37e94d4244dae6bda588b327d2e1881b384d4a376e9def7f4724b4",
+          "frames_per_second": 60
+        }
+      }
+    },
+    "verified_live_assets": {
+      "https://brushes.bizar.ro/assets/index-BDc8ZnwA.js": "86e79f698c43a438e78cdb3d2e7572679c07718b041a0da44460e41ec72efeb4",
+      "https://brushes.bizar.ro/assets/Settings-BhEa0JS9.js": "e66d58fbde665aa17e59ae247769c9a27af85cca687635564bdfd538672551ea"
+    }
+  }
+}

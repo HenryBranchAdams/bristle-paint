@@ -1,0 +1,446 @@
+{
+  "support": "Measured cotton textile topography used as a numerical contact and leveling control.",
+  "assumed_scales": {
+    "mm_per_length_unit": 0.2,
+    "um_per_depth_unit": 40
+  },
+  "donor_unit": "native volume",
+  "versions": {
+    "before": {
+      "scales": {
+        "1": {
+          "kernel": "146d09ea329b5be5",
+          "settings": {
+            "capillary_rate": 0.003,
+            "yield_threshold": 0.025,
+            "curvature": "graph",
+            "depth_to_length": 0.2,
+            "step_control": "face_mobility"
+          },
+          "audited_ledgers": 35,
+          "max_abs_paint_and_donor_error": [
+            0.0026001485384767875,
+            0.0026022603542514844
+          ],
+          "plain_pull_covered_fraction": 0.9948717948717949,
+          "contact_samples": {
+            "pressure_and_lift": 43,
+            "turn_and_reversal": 62
+          },
+          "dry_deposit_per_15mm": [
+            911.1684332667053,
+            1289.3307766889948,
+            815.0713842155149,
+            454.8498061451691,
+            310.93066596113965,
+            240.2760616467273,
+            194.39980202540548,
+            160.6397835118148,
+            133.693920644759,
+            106.95598937044596
+          ],
+          "dry_first_and_last_segment_ratio": 8.51909686058665,
+          "donor_on_first_and_second_coupons": {
+            "wet": [
+              120.2357496034198,
+              76.3241672234436
+            ],
+            "skim": [
+              30.95695999669915,
+              18.789280386973687
+            ],
+            "absent": [
+              0.0,
+              0.0
+            ],
+            "wipe": [
+              0.0,
+              0.0
+            ],
+            "set": [
+              0.0,
+              0.0
+            ]
+          },
+          "rest_seconds": [
+            0,
+            10,
+            60
+          ],
+          "rest_rms_wet_slope": [
+            0.258752989746787,
+            0.22112343156225414,
+            0.1901874119455662
+          ],
+          "rest_excess_area_mm2": [
+            6.04571964756378,
+            5.020657500204928,
+            4.200382317884614
+          ]
+        },
+        "2": {
+          "kernel": "146d09ea329b5be5",
+          "settings": {
+            "capillary_rate": 0.003,
+            "yield_threshold": 0.025,
+            "curvature": "graph",
+            "depth_to_length": 0.2,
+            "step_control": "face_mobility"
+          },
+          "audited_ledgers": 35,
+          "max_abs_paint_and_donor_error": [
+            0.0029778282382721954,
+            0.002979048330871592
+          ],
+          "plain_pull_covered_fraction": 0.9237179487179488,
+          "contact_samples": {
+            "pressure_and_lift": 43,
+            "turn_and_reversal": 62
+          },
+          "dry_deposit_per_15mm": [
+            930.485109227938,
+            1275.552845668085,
+            815.2157144562783,
+            452.6715766773208,
+            310.84917429167103,
+            241.3752568239025,
+            196.282270185862,
+            161.49349435010015,
+            134.23510688745685,
+            107.29532194412981
+          ],
+          "dry_first_and_last_segment_ratio": 8.672187122123132,
+          "donor_on_first_and_second_coupons": {
+            "wet": [
+              120.53138279418935,
+              78.81148589769425
+            ],
+            "skim": [
+              32.68984972234587,
+              20.01506105169733
+            ],
+            "absent": [
+              0.0,
+              0.0
+            ],
+            "wipe": [
+              0.0,
+              0.0
+            ],
+            "set": [
+              0.0,
+              0.0
+            ]
+          },
+          "rest_seconds": [
+            0,
+            10,
+            60
+          ],
+          "rest_rms_wet_slope": [
+            0.4082640874771839,
+            0.29158848444610586,
+            0.2539576286545939
+          ],
+          "rest_excess_area_mm2": [
+            20.94868377243978,
+            14.507672125578772,
+            12.11655904768427
+          ]
+        },
+        "4": {
+          "kernel": "146d09ea329b5be5",
+          "settings": {
+            "capillary_rate": 0.003,
+            "yield_threshold": 0.025,
+            "curvature": "graph",
+            "depth_to_length": 0.2,
+            "step_control": "face_mobility"
+          },
+          "audited_ledgers": 35,
+          "max_abs_paint_and_donor_error": [
+            0.004268489928563213,
+            0.004269020018455194
+          ],
+          "plain_pull_covered_fraction": 0.8248397435897435,
+          "contact_samples": {
+            "pressure_and_lift": 43,
+            "turn_and_reversal": 62
+          },
+          "dry_deposit_per_15mm": [
+            939.2562442134742,
+            1272.5161409248642,
+            813.7102676297411,
+            451.0191577592047,
+            310.5288500828022,
+            241.77550797737354,
+            196.76606860314232,
+            161.98228335073253,
+            134.4645901717404,
+            107.60431161926256
+          ],
+          "dry_first_and_last_segment_ratio": 8.728797481060557,
+          "donor_on_first_and_second_coupons": {
+            "wet": [
+              124.55888260394798,
+              83.41393082145602
+            ],
+            "skim": [
+              33.71388513468199,
+              20.67589943015237
+            ],
+            "absent": [
+              0.0,
+              0.0
+            ],
+            "wipe": [
+              0.0,
+              0.0
+            ],
+            "set": [
+              0.0,
+              0.0
+            ]
+          },
+          "rest_seconds": [
+            0,
+            10,
+            60
+          ],
+          "rest_rms_wet_slope": [
+            0.5570970524507707,
+            0.39097487675918907,
+            0.3563719133283082
+          ],
+          "rest_excess_area_mm2": [
+            40.9558942834322,
+            27.32265854259873,
+            24.211889664307144
+          ]
+        }
+      },
+      "coarse_minus_fine_fraction_wet": [
+        -0.03470754481857519,
+        -0.08499495861414041
+      ]
+    },
+    "after": {
+      "scales": {
+        "1": {
+          "kernel": "4c07e9d8889b5a8e",
+          "settings": {
+            "capillary_rate": 0.003,
+            "yield_threshold": 0.025,
+            "curvature": "graph",
+            "depth_to_length": 0.2,
+            "step_control": "face_mobility"
+          },
+          "audited_ledgers": 35,
+          "max_abs_paint_and_donor_error": [
+            0.0025358994580528815,
+            0.002543127545322932
+          ],
+          "plain_pull_covered_fraction": 0.9943589743589744,
+          "contact_samples": {
+            "pressure_and_lift": 43,
+            "turn_and_reversal": 62
+          },
+          "dry_deposit_per_15mm": [
+            978.8688813669542,
+            1284.9430309077518,
+            792.824835321527,
+            442.359735763956,
+            305.392043214911,
+            236.30238911576956,
+            189.89932721185727,
+            156.61216177010192,
+            130.53908736617163,
+            104.70400144762955
+          ],
+          "dry_first_and_last_segment_ratio": 9.348915684531512,
+          "donor_on_first_and_second_coupons": {
+            "wet": [
+              120.15246147657591,
+              76.23673261370072
+            ],
+            "skim": [
+              37.2857443151535,
+              22.911088107303613
+            ],
+            "absent": [
+              0.0,
+              0.0
+            ],
+            "wipe": [
+              0.0,
+              0.0
+            ],
+            "set": [
+              0.0,
+              0.0
+            ]
+          },
+          "rest_seconds": [
+            0,
+            10,
+            60
+          ],
+          "rest_rms_wet_slope": [
+            0.2587532406399617,
+            0.2211237179039074,
+            0.19018759985502795
+          ],
+          "rest_excess_area_mm2": [
+            6.045729310221669,
+            5.02066612438869,
+            4.200387698707788
+          ]
+        },
+        "2": {
+          "kernel": "4c07e9d8889b5a8e",
+          "settings": {
+            "capillary_rate": 0.003,
+            "yield_threshold": 0.025,
+            "curvature": "graph",
+            "depth_to_length": 0.2,
+            "step_control": "face_mobility"
+          },
+          "audited_ledgers": 35,
+          "max_abs_paint_and_donor_error": [
+            0.0038257531932686106,
+            0.0038330569650497637
+          ],
+          "plain_pull_covered_fraction": 0.913974358974359,
+          "contact_samples": {
+            "pressure_and_lift": 43,
+            "turn_and_reversal": 62
+          },
+          "dry_deposit_per_15mm": [
+            997.3911295375706,
+            1270.0378213262763,
+            793.0385268569675,
+            440.2689431279432,
+            305.2211461731091,
+            237.68405126973065,
+            191.91409137814003,
+            157.71574953589862,
+            131.35948407689182,
+            105.17679799990307
+          ],
+          "dry_first_and_last_segment_ratio": 9.482995760514498,
+          "donor_on_first_and_second_coupons": {
+            "wet": [
+              120.8623208373239,
+              78.79292496531656
+            ],
+            "skim": [
+              42.91269890695815,
+              25.914137781445536
+            ],
+            "absent": [
+              0.0,
+              0.0
+            ],
+            "wipe": [
+              0.0,
+              0.0
+            ],
+            "set": [
+              0.0,
+              0.0
+            ]
+          },
+          "rest_seconds": [
+            0,
+            10,
+            60
+          ],
+          "rest_rms_wet_slope": [
+            0.4082643796856329,
+            0.29158883224090043,
+            0.25395788792973967
+          ],
+          "rest_excess_area_mm2": [
+            20.948713704819106,
+            14.50769916244708,
+            12.11657699153356
+          ]
+        },
+        "4": {
+          "kernel": "4c07e9d8889b5a8e",
+          "settings": {
+            "capillary_rate": 0.003,
+            "yield_threshold": 0.025,
+            "curvature": "graph",
+            "depth_to_length": 0.2,
+            "step_control": "face_mobility"
+          },
+          "audited_ledgers": 35,
+          "max_abs_paint_and_donor_error": [
+            0.003599419018428307,
+            0.0036018207520100987
+          ],
+          "plain_pull_covered_fraction": 0.8120512820512821,
+          "contact_samples": {
+            "pressure_and_lift": 43,
+            "turn_and_reversal": 62
+          },
+          "dry_deposit_per_15mm": [
+            1007.7108370375939,
+            1265.4124330948705,
+            791.4686275141436,
+            438.48822894558424,
+            305.0243296916343,
+            238.13980021190835,
+            192.4698280182255,
+            158.1620991687629,
+            131.642016423875,
+            105.51813882258183
+          ],
+          "dry_first_and_last_segment_ratio": 9.550119517668508,
+          "donor_on_first_and_second_coupons": {
+            "wet": [
+              124.83801467121393,
+              83.14453952479008
+            ],
+            "skim": [
+              41.07646178263335,
+              25.152868676433755
+            ],
+            "absent": [
+              0.0,
+              0.0
+            ],
+            "wipe": [
+              0.0,
+              0.0
+            ],
+            "set": [
+              0.0,
+              0.0
+            ]
+          },
+          "rest_seconds": [
+            0,
+            10,
+            60
+          ],
+          "rest_rms_wet_slope": [
+            0.5570972651592087,
+            0.3909751363365872,
+            0.3563720982008202
+          ],
+          "rest_excess_area_mm2": [
+            40.955937266983156,
+            27.32268775253145,
+            24.211909008008668
+          ]
+        }
+      },
+      "coarse_minus_fine_fraction_wet": [
+        -0.03753306400280687,
+        -0.08308190712908747
+      ]
+    }
+  }
+}

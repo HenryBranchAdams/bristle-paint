@@ -1,0 +1,41 @@
+{
+  "kernel": "a43c7d811f96b24f",
+  "exact_default_fields": {
+    "mapped_light_pull": [
+      "occupied.npy",
+      "amount.npy",
+      "mobile.npy",
+      "tooth.npy",
+      "tracer.npy",
+      "bound.npy",
+      "bound_tracer.npy",
+      "ground_um.npy",
+      "free_surface_um.npy",
+      "firm_surface_um.npy",
+      "ridge_pressure.npy",
+      "appearance.png"
+    ],
+    "turn_and_reversal": [
+      "occupied.npy",
+      "amount.npy",
+      "mobile.npy",
+      "tooth.npy",
+      "appearance.png"
+    ],
+    "wet_crossing": [
+      "occupied.npy",
+      "amount.npy",
+      "mobile.npy",
+      "tooth.npy",
+      "tracer.npy",
+      "bound.npy",
+      "bound_tracer.npy",
+      "appearance.png"
+    ]
+  },
+  "explicit_center_same_canonical_config": true,
+  "invalid_footprint_rejected": true,
+  "opt_in_changed_deposit": true,
+  "opt_in_direct_restart_and_fork_identical": true,
+  "amount_sha256": "159e59407a72ba9ede3741a1cc0880c07edbcb5424f16b15f2e2212425f9ca26"
+}

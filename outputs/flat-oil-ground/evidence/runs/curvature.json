@@ -1,0 +1,102 @@
+{
+  "kernel": "22cb1dde26a09552",
+  "sinusoid_relative_l2_at_64_128_256": {
+    "0.02": [
+      0.0027265159168066845,
+      0.0006822561982993068,
+      0.00017060327557044647
+    ],
+    "1.5": [
+      0.008352447332100693,
+      0.0021102672913781892,
+      0.0005289734651846058
+    ]
+  },
+  "physical_units": "height and lateral distances in micrometres",
+  "scales": {
+    "1": {
+      "ground_geometry": {
+        "cell_pitch_um": 200.0,
+        "sampled_cells": 4761,
+        "slope_median_p95_p99": [
+          0.18519613139799757,
+          0.3456919798148334,
+          0.41113546112228466
+        ],
+        "fraction_slope_above_one": 0.0,
+        "rms_curvature_small_over_graph": 1.0734131384154855,
+        "relative_rms_curvature_gradient_difference": 0.08064709205140609,
+        "fraction_opposed_curvature_gradients": 0.0004200798151648813
+      },
+      "wet_stroke_geometry": {
+        "cell_pitch_um": 200.0,
+        "sampled_cells": 3362,
+        "slope_median_p95_p99": [
+          0.20018845663709564,
+          0.38948102422706904,
+          0.46810917873563795
+        ],
+        "fraction_slope_above_one": 0.0,
+        "rms_curvature_small_over_graph": 1.0924607596905802,
+        "relative_rms_curvature_gradient_difference": 0.10249289230654021,
+        "fraction_opposed_curvature_gradients": 0.000594883997620464
+      }
+    },
+    "2": {
+      "ground_geometry": {
+        "cell_pitch_um": 100.0,
+        "sampled_cells": 20736,
+        "slope_median_p95_p99": [
+          0.35279198468525685,
+          0.6987122322208494,
+          0.9054332780361222
+        ],
+        "fraction_slope_above_one": 0.004340277777777778,
+        "rms_curvature_small_over_graph": 1.2723070582251108,
+        "relative_rms_curvature_gradient_difference": 0.3313171724171699,
+        "fraction_opposed_curvature_gradients": 0.0018325617283950616
+      },
+      "wet_stroke_geometry": {
+        "cell_pitch_um": 100.0,
+        "sampled_cells": 15252,
+        "slope_median_p95_p99": [
+          0.3807691530027275,
+          0.7652489120531897,
+          0.9829192125660307
+        ],
+        "fraction_slope_above_one": 0.008982428533962758,
+        "rms_curvature_small_over_graph": 1.2864970960443731,
+        "relative_rms_curvature_gradient_difference": 0.34053955162648836,
+        "fraction_opposed_curvature_gradients": 0.0032782585890375033
+      }
+    },
+    "4": {
+      "ground_geometry": {
+        "cell_pitch_um": 50.0,
+        "sampled_cells": 86436,
+        "slope_median_p95_p99": [
+          0.46530454334700194,
+          1.2035208587541408,
+          1.7857208473232757
+        ],
+        "fraction_slope_above_one": 0.09341015317691702,
+        "rms_curvature_small_over_graph": 1.7707970912172697,
+        "relative_rms_curvature_gradient_difference": 0.9374662328901491,
+        "fraction_opposed_curvature_gradients": 0.006004442593363876
+      },
+      "wet_stroke_geometry": {
+        "cell_pitch_um": 50.0,
+        "sampled_cells": 59106,
+        "slope_median_p95_p99": [
+          0.45944494233244654,
+          1.0723250916311136,
+          1.5131401353247744
+        ],
+        "fraction_slope_above_one": 0.06637228030995161,
+        "rms_curvature_small_over_graph": 1.5783912097813841,
+        "relative_rms_curvature_gradient_difference": 0.7561428818751159,
+        "fraction_opposed_curvature_gradients": 0.009880553581700674
+      }
+    }
+  }
+}

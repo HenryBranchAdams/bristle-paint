@@ -1,0 +1,210 @@
+{
+  "evidence": "manufactured scan pair and synthetic weighings",
+  "blank": {
+    "identity": {
+      "sample_id": "numerical-fixture",
+      "brush_id": "synthetic",
+      "paint_lot": "synthetic",
+      "support_id": "analytic-ground",
+      "phase": "release"
+    },
+    "elapsed_since_release_s": 0,
+    "painted_pitch_xy_mm": [
+      0.05,
+      0.05
+    ],
+    "painted_to_ground_affine": [
+      [
+        1.01,
+        0.010999999999999767
+      ],
+      [
+        -0.016000000000000302,
+        1.0200000000000005
+      ],
+      [
+        4.250000000000006,
+        3.5999999999999996
+      ]
+    ],
+    "registration_rms_px": 2.142701675078985e-14,
+    "vertical_drift_um_per_mm_and_offset": [
+      0.7599999999999982,
+      -0.4399999999999919,
+      3.099999999999997
+    ],
+    "reference_rms_um": 5.5116274579867296e-15,
+    "valid_reference_samples": 2332,
+    "coupon_samples": 3380,
+    "valid_coupon_samples": 3380,
+    "observed_area_fraction": 1.0,
+    "full_coupon": true,
+    "signed_relief_volume_mm3": -1.3757883721154943e-17,
+    "positive_relief_volume_mm3": 9.986456106503285e-18,
+    "negative_relief_volume_mm3": -2.374433982765823e-17,
+    "p05_50_95_height_um": [
+      -8.881784197001252e-15,
+      -1.7763568394002505e-15,
+      6.661338147750939e-15
+    ],
+    "independent_registration_rms_px": 1.2560739669470201e-14,
+    "coupon_mass_change_mg": 0.12000000000000455,
+    "mass_implied_volume_mm3": 0.08000000000000303,
+    "mass_implied_minus_above_ground_mm3": 0.08000000000000304
+  },
+  "rectangle": {
+    "identity": {
+      "sample_id": "numerical-fixture",
+      "brush_id": "synthetic",
+      "paint_lot": "synthetic",
+      "support_id": "analytic-ground",
+      "phase": "release"
+    },
+    "elapsed_since_release_s": 0,
+    "painted_pitch_xy_mm": [
+      0.05,
+      0.05
+    ],
+    "painted_to_ground_affine": [
+      [
+        1.01,
+        0.010999999999999767
+      ],
+      [
+        -0.016000000000000302,
+        1.0200000000000005
+      ],
+      [
+        4.250000000000006,
+        3.5999999999999996
+      ]
+    ],
+    "registration_rms_px": 2.142701675078985e-14,
+    "vertical_drift_um_per_mm_and_offset": [
+      0.7599999999999982,
+      -0.4399999999999919,
+      3.099999999999997
+    ],
+    "reference_rms_um": 5.5116274579867296e-15,
+    "valid_reference_samples": 2332,
+    "coupon_samples": 3380,
+    "valid_coupon_samples": 3380,
+    "observed_area_fraction": 1.0,
+    "full_coupon": true,
+    "signed_relief_volume_mm3": 0.08000000000000002,
+    "positive_relief_volume_mm3": 0.08000000000000002,
+    "negative_relief_volume_mm3": -2.0611290452166035e-17,
+    "p05_50_95_height_um": [
+      -8.881784197001252e-15,
+      -8.881784197001252e-16,
+      80.0
+    ],
+    "independent_registration_rms_px": 1.2560739669470201e-14,
+    "coupon_mass_change_mg": 0.12000000000000455,
+    "mass_implied_volume_mm3": 0.08000000000000303,
+    "mass_implied_minus_above_ground_mm3": 3.011479954295737e-15
+  },
+  "four_missing_samples": {
+    "identity": {
+      "sample_id": "numerical-fixture",
+      "brush_id": "synthetic",
+      "paint_lot": "synthetic",
+      "support_id": "analytic-ground",
+      "phase": "release"
+    },
+    "elapsed_since_release_s": 0,
+    "painted_pitch_xy_mm": [
+      0.05,
+      0.05
+    ],
+    "painted_to_ground_affine": [
+      [
+        1.01,
+        0.010999999999999767
+      ],
+      [
+        -0.016000000000000302,
+        1.0200000000000005
+      ],
+      [
+        4.250000000000006,
+        3.5999999999999996
+      ]
+    ],
+    "registration_rms_px": 2.142701675078985e-14,
+    "vertical_drift_um_per_mm_and_offset": [
+      0.7599999999999982,
+      -0.4399999999999919,
+      3.099999999999997
+    ],
+    "reference_rms_um": 5.5116274579867296e-15,
+    "valid_reference_samples": 2332,
+    "coupon_samples": 3380,
+    "valid_coupon_samples": 3376,
+    "observed_area_fraction": 0.9988165680473373,
+    "full_coupon": false,
+    "signed_relief_volume_mm3": 0.07920000000000002,
+    "positive_relief_volume_mm3": 0.07920000000000002,
+    "negative_relief_volume_mm3": -2.0611290452166035e-17,
+    "p05_50_95_height_um": [
+      -8.881784197001252e-15,
+      -8.881784197001252e-16,
+      80.0
+    ],
+    "independent_registration_rms_px": 1.2560739669470201e-14,
+    "coupon_mass_change_mg": 0.12000000000000455
+  },
+  "symmetric_noise": {
+    "identity": {
+      "sample_id": "numerical-fixture",
+      "brush_id": "synthetic",
+      "paint_lot": "synthetic",
+      "support_id": "analytic-ground",
+      "phase": "release"
+    },
+    "elapsed_since_release_s": 0,
+    "painted_pitch_xy_mm": [
+      0.05,
+      0.05
+    ],
+    "painted_to_ground_affine": [
+      [
+        1.01,
+        0.010999999999999767
+      ],
+      [
+        -0.016000000000000302,
+        1.0200000000000005
+      ],
+      [
+        4.250000000000006,
+        3.5999999999999996
+      ]
+    ],
+    "registration_rms_px": 2.142701675078985e-14,
+    "vertical_drift_um_per_mm_and_offset": [
+      0.7599999999999982,
+      -0.4399999999999919,
+      3.099999999999997
+    ],
+    "reference_rms_um": 5.5116274579867296e-15,
+    "valid_reference_samples": 2332,
+    "coupon_samples": 3380,
+    "valid_coupon_samples": 3380,
+    "observed_area_fraction": 1.0,
+    "full_coupon": true,
+    "signed_relief_volume_mm3": 0.08000000000000002,
+    "positive_relief_volume_mm3": 0.08372500000000002,
+    "negative_relief_volume_mm3": -0.0037250000000000057,
+    "p05_50_95_height_um": [
+      -1.000000000000007,
+      0.9999999999999929,
+      80.99999999999999
+    ],
+    "independent_registration_rms_px": 1.2560739669470201e-14,
+    "coupon_mass_change_mg": 0.12000000000000455,
+    "mass_implied_volume_mm3": 0.08000000000000303,
+    "mass_implied_minus_above_ground_mm3": 3.011479954295737e-15
+  },
+  "archive_roundtrip_and_line_times_exact": true
+}

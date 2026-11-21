@@ -1,0 +1,17 @@
+{
+  "source": "US20240197066A1, Figure 11, drawing sheet 4 (PDF page 5), first use and one load per head",
+  "pdf_sha256": "eef2744770f6ed64044ec7670728bcbc28b1024dc30a4f4a649ee1eabbf28605",
+  "page_pixels": [2560,3300],
+  "provenance": "Retrospective comparison. Both brush photographs were inspected to locate lanes. Optical normalization uses only the first 10% of lane one. No native deposition parameters are estimated from any photographed lane.",
+  "source_lanes": {
+    "conventional": {"centers_x_px":[522,595,674,745],"blank_x_px":[450,806]},
+    "HX3": {"centers_x_px":[912,985,1061,1133],"blank_x_px":[820,1209]}
+  },
+  "top_bottom_y_px":[1862,2846],
+  "half_width_px":10,
+  "sensitivity":{"center_offsets_px":[-5,0,5],"half_widths_px":[6,10,14],"symmetric_endpoint_insets_px":[-8,0,8]},
+  "observed_motion":{"width_mm":63,"travel_mm":750,"speed_mm_s":100,"prescribed_displacement_mm":25,"brush_pitch_degrees":30},
+  "native_proxy":{"mm_per_material_unit":1,"pressure":0.36,"initial_load":1,"yaw_degrees":0,"seed":2026,"open_seconds":60,"half_width_mm":7.5},
+  "metric":"Twenty equal longitudinal bins per lane, oriented in the direction of travel. Subtract a registered bare-paper reference at the same row, then divide by first-stroke entry contrast. Retain signed contrasts and score each entire profile. Compare the fixed native proxy to repeating its normalized photographed first-stroke profile on later passes. Inspect each photographed head independently.",
+  "scope":"Scalar contrast in the printed halftone and in the native render. Individual weights, calibrated wet film, force, actual loaded mass and the native pressure conversion are unknown. The central bands reduce shared-edge contamination."
+}

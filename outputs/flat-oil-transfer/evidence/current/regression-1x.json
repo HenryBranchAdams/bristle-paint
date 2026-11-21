@@ -1,0 +1,58 @@
+{
+  "scale": 1,
+  "kernel": "b16b109e1451ca3c",
+  "previous_kernel": "e0414e9c5341ebbc",
+  "identical_checkpoint_fields": false,
+  "identical_section_csv": false,
+  "identical_images": [
+    "flow-cross_60.png",
+    "flow-cross_release.png",
+    "flow-straight_60.png",
+    "flow-straight_release.png"
+  ],
+  "pressure_and_turn_traces_identical": true,
+  "new_minus_earlier": {
+    "straight_release": {
+      "canvas_units": 0.0,
+      "donor_units": 0.0,
+      "section_peak_depth": 0.0,
+      "section_90pct_width_mm": 0.0,
+      "mass_fraction_in_last_50mm": 0.0
+    },
+    "cross_release": {
+      "canvas_units": -5.025307473260909e-06,
+      "donor_units": -5.025307473260909e-06,
+      "section_peak_depth": 0.0,
+      "section_90pct_width_mm": -2.6059982971560203e-07,
+      "mass_fraction_in_last_50mm": 1.8853335559398943e-11
+    },
+    "cross_10": {
+      "canvas_units": -1.2216965842526406e-05,
+      "donor_units": -1.2216965842526406e-05,
+      "section_peak_depth": 0.0,
+      "section_90pct_width_mm": -2.7139941138898394e-07,
+      "mass_fraction_in_last_50mm": 2.8143931629642793e-11
+    },
+    "cross_60": {
+      "canvas_units": -8.588831406086683e-07,
+      "donor_units": -8.588831406086683e-07,
+      "section_peak_depth": 0.0,
+      "section_90pct_width_mm": -2.3570212448476013e-07,
+      "mass_fraction_in_last_50mm": 1.788423575899145e-11
+    },
+    "cross_600": {
+      "canvas_units": -9.84931830316782e-07,
+      "donor_units": -9.84931830316782e-07,
+      "section_peak_depth": 0.0,
+      "section_90pct_width_mm": -2.2544897149145982e-07,
+      "mass_fraction_in_last_50mm": -3.950312299494385e-13
+    },
+    "straight_60": {
+      "canvas_units": 0.0,
+      "donor_units": 0.0,
+      "section_peak_depth": 0.0,
+      "section_90pct_width_mm": 0.0,
+      "mass_fraction_in_last_50mm": 0.0
+    }
+  }
+}

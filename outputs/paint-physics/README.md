@@ -1,0 +1,96 @@
+# Measuring oil paint in the headless brush engine
+
+The current wet-contact trial improves the blue carried through a loaded red stroke. A matched detail shows where it departs from the real oil as the brush lifts. [Scanned oil and the two engines](../flat-oil-contact-film/Wet-blue-crossing.png) · [Native transfers, two following landings and resolution tests](../flat-oil-contact-film/README.md)
+
+The headless brush can now start from a balance reading and carry that paint through a pull, a wet crossing and both landings. Tests against six real flat brushes separate the paint initially picked up from the fraction they actually released. A second study measures water loss on successive artist-brush strokes. [Weighed-load engine, calibrated-input replays and limits](../flat-oil-charge/README.md)
+
+The joined physical trial freezes a straight pull and a wet crossing through two landings using one gravimetrically fitted thickness scale. Experiments on real flat brushes now test force and film transfer across fluids, and contrast depletion across four successive strokes. [Physical evidence, failures and headless commands](Flat-brush-trials.md)
+
+The current layer test keeps the artist’s preferred colors and records where red and blue sit inside the same deposit. It includes matched magnifications of a real crossing, a withheld glaze thickness and 17 reserved oil tints over measured black and white cards. [Crossing and physical measurements](../flat-oil-layers/README.md)
+
+Five pure Winton oil paints and four white tints now predict 24 reserved opaque mixtures with a mean color error of 3.39 ΔE₀₀, compared with 11.77 in the current engine. The measured palette is available as a second view of a saved stroke’s actual deposited amounts. Henry’s preferred swatches replay identically. [Physical mixtures and the same crossing](evidence/weighed-oil-mixtures/Weighed-red-and-blue.png) · [Calibration, errors and limits](Pigment-and-surface.md)
+
+Thirteen reserved pairs of photographs now test a loaded brush crossing wet oil. The red stroke carries a visible band of blue farther than either native release predicts. Switching only the color calculation also changes the apparent carried blue on identical material fields. The comparison includes the separate donor pulls, a donor-free control for each gesture, and Bizarro’s digital brush on three registered paths. [Loaded crossings and accepted colors](../flat-oil-color-texture/README.md)
+
+The preceding headless trial lets a finite bristle feel measured thread crests inside a paint cell. The pattern on two receiving coupons agrees more closely across grids, while the coarse brush leaves too little paint. One photographed stripe gains fine contrast under the brush while the model loses most of it. [Ground contact and evidence](../flat-oil-microrelief/README.md) · [Registered photographs](../flat-oil-microrelief/evidence/Scanned-oil-crossings.png) · [Timed ridge results](../flat-oil-curvature/README.md) · [Pigment and surface results](Pigment-and-surface.md) · [Full roadmap progress](Progress.md)
+
+**The experimental headless engine now levels wet ridges during painting and after the brush leaves.** On the same straight pull, the moving-paint version reduced a sampled ridge from 1.75 to 1.43 engine height units over 60 simulated seconds. This page records the preceding measurement build. Its ten-minute simulated rest changed zero cells in the deposit. The baseline and its underlying research remain available for comparison. [Moving-paint engine and physical comparisons](../flat-oil-engine/README.md) · [Baseline stroke results](evidence/engine-results.json) · [Research and implementation references](Sources.md)
+
+The engineering roadmap tracks ridge leveling alongside brush contact, wet pickup, prepared canvas, pigment optics and physical calibration. Each work item has a comparison that can show where the model still misses. [Engineering roadmap](Roadmap.md)
+
+## What the physical strokes establish
+
+Ranquet and colleagues pulled a 15 mm Gussow flat across Fabriano hot-press paper. Their fixture held the handle at 60° to the surface and traveled at 20 mm/s. They made approximately 20 × 150 mm strokes in triplicate. At the same total solids fraction, changing how protein entered an ultramarine and linseed-oil paint produced markedly different ridges. The stated uncertainties are standard deviations. [Figure 3](sources/Ranquet-2023.pdf) · [Published experimental methods](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-023-36859-5/MediaObjects/41467_2023_36859_MOESM1_ESM.pdf) · [Thesis, section 2.3.2](https://publikationen.bibliothek.kit.edu/1000162025/151394380)
+
+| Ultramarine formulation, 32% solids by volume | Measured yield stress | Reported surface roughness Rz |
+| --- | ---: | ---: |
+| Pigment and oil | 10 ± 1 Pa | 59 ± 6 µm |
+| Protein-coated pigment in oil | 21 ± 5 Pa | 66 ± 4 µm |
+| Oil paint with an egg-yolk capillary network | 3,075 ± 392 Pa | 350 ± 29 µm |
+
+The protein-containing recipes used 2% egg-yolk solids by volume. Rz characterizes variation in surface height. The mean height of the layer requires its own measurement. There is also an important timing ambiguity. The journal supplement and thesis methods describe scanning fresh strokes, while the journal results and the thesis results call these dry-layer profiles. Neither gives an elapsed time for the plotted traces. Use the values as formulation-specific relief evidence. A relaxation rate requires a timed series. [Article and data availability](https://pmc.ncbi.nlm.nih.gov/articles/PMC10050151/) · [Supplementary methods](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-023-36859-5/MediaObjects/41467_2023_36859_MOESM1_ESM.pdf)
+
+![Published profiles of three oil formulations and three locations on the simulated stroke](Brushstroke-profiles.png)
+
+I extracted the vector centerlines from Figure 3b, used each panel’s axis ticks to recover millimetres and micrometres, and resampled at 50 µm laterally. The CSV contains the displayed traces. Original profilometer files and replicate-level traces would have to come from the authors. The simulated plots use the engine’s recorded amount per area. I matched nominal brush width, travel distance and speed. The virtual pressure of 0.72, full brushload, 0.2 mm per material length unit, generic paper and 60-second mobility parameter are experimental choices. The gesture format expresses in-plane rotation and side loading. A physical handle pitch of 60° and a normal force in newtons cannot be specified by those controls. [Published trace data](evidence/ranquet-profiles.csv) · [Simulated sections](evidence/engine-profiles.csv) · [Gesture](agent/studies/straight-and-crossing.json)
+
+**One comparison works before vertical calibration.** Across the central 10 mm, the lateral distance over which neighboring heights remained correlated was 0.156 mm for the plain oil trace. At 10 mm into the virtual stroke it was 0.082–0.090 mm across three simulated brush and paper seeds at 4×. The early virtual deposit has finer transverse structure in this test. The physical sections’ positions along the strokes and the original load are unknown. This comparison can guide a test of bristle spacing, contact and leveling. It cannot identify which of them caused the difference. I measured the first interpolated half-height crossing of the autocorrelation after removing a straight-line trend. This length is distinct from ridge-to-ridge spacing. [Reference measurements](evidence/physical-reference.json) · [Calculation](bench/references.py)
+
+## What the baseline engine does in six experiments
+
+| Action | Result | Physical measurement it can be checked against |
+| --- | --- | --- |
+| Straight pull | On the primary 4× run, the central 90% of deposit at 10 mm occupied 13.49 mm across the stroke. At 75 mm it occupied 12.51 mm. | A registered cross-section and a weighed coupon. The paper’s nominal 20 mm overall mark width uses a different definition. |
+| Pressure ramp and lift | Near pressure 0.42 the span of mechanically pressed tip centers was 13.29 mm on loading and 15.98 mm on unloading. Both samples had 138 pressed tips. Up to 31 additional tips retained only a liquid bridge at other times during release. | Synchronized force, side view and contact footprint during loading and unloading. |
+| Turn and reversal | The tip centroid lagged the handle by 0.40 mm at 50 ms after a right-angle turn. At the sample 43 ms after reversal it lagged in the new direction by 0.34 mm along the return axis. | A registered handle trajectory and footprint centroid for the same flat. The simulated centroid weights pressed tips equally. |
+| Run without reloading | Half the deposit was down by 36.93 mm and 90% by 91.39 mm. The final 50 mm received 6.98% of the total. | Deposit mass or a lengthwise profile in equal path segments, plus initial and residual brush load. |
+| Cross a wet stripe | A wiped brush picked up 3,289 inventory units and redeposited 1,841. Of those, 1,089 landed on initially bare cells. Aged and absent donors yielded zero pickup. Changing the donor from blue to red gave identical amount maps. | A two-color crossing photographed before and after, with donor loss and receiver gain weighed or profiled. |
+| Leave the stroke undisturbed | At 0, 60 and 600 seconds after the stroke, the age-weighted mobile inventory was 26,902, 9,897 and zero units. All three amount maps and RGB images were identical. | The same wet ridge measured repeatedly from a known time after brush release. |
+
+Straight and depletion share one continuous 150 mm pull. The crossing uses the same flat wiped clean. A resolution sweep kept seed and physical geometry fixed. At 1×, 2× and 4× the engine deposited 29,390, 29,363 and 29,363 inventory units respectively. Fine texture was more sensitive to resolution than the total. At 4× each native cell spans 50 µm for this chosen lateral scale. The pressure, turn, crossing and rest measurements used 2×. These are virtual experiments. The three seeds represent variation in simulated hairs and paper. [Raw results](evidence/engine-results.json) · [Pressure trace](evidence/pressure-ramp.csv) · [Reversal trace](evidence/turn-and-reversal.csv) · [Crossing image](evidence/wet-crossing.png)
+
+## Two other physical datasets
+
+**Surface relief.** The Ji archive contains twelve height maps. I verified the inventory and decoded all 2,401 × 3,001 pixels in the first one. Its three identical 16-bit channels encode height after the authors removed support curvature. The central 90% of the values spans −74.0 to +77.5 µm. About 0.13% of pixels lie at the lower encoding limit and 1.13% at the upper one. These are heights relative to a filtered surface on canvas paper. Inferring individual brush loads, durations or absolute film thickness from them would require additional measurements. [Measured 10 mm patch](Real-surface.png) · [Archive inventory](evidence/ji-archive.csv) · [Authors’ data preparation](https://hinczlab.org/PDF/Ji2021.pdf)
+
+**Pigment hiding power.** TU Delft’s public paintout table has 29 black/white backing pairs, each sampled in 204 wavelength bands. For the unmixed swatches, switching from black to white backing raised average reflectance over 400–700 nm by **0.76 percentage points for titanium white and 27.71 points for chalk white**. These are measured differences in those applications. Film thickness is unspecified. In a separate engine test, two pale RGB loads left exactly the same material map. At a fixed band of paint amount their median retained ground contrast was 20.6% and 21.3% in rendered RGB. The model’s body-coat attenuation depends on amount, and a pigment-specific scattering coefficient is unavailable. Spectral reflectance and rendered RGB contrast have different definitions. [Measured spectra](Paint-and-ground.png) · [All 29 pairs](evidence/backing-pairs.csv) · [Engine control](evidence/optics-results.json) · [Original paintout table](https://osf.io/download/sdt3y/)
+
+## Where the research fits in the baseline build
+
+| Existing component | What the source actually computes | Next change with an observable test |
+| --- | --- | --- |
+| Flat brush and wet bundles | Seeded hairs carry separate tip, belly, exterior and pocket inventories. A moving target, spring-like lag, local pressure and wet-neighbor rules move each hair. | Measure the footprint of this flat at several forces and pitches. Fit the centroid and footprint width separately through a turn and lift. |
+| Brush-to-surface transfer | Finite stores feed local deposits. A pass layer and exposed layer limit immediate re-pickup. Neighboring coats exchange color and deposits can pool pigment. | Use a striped donor, vary native resolution and the number of exchanges, and measure surviving transverse color contrast along with transferred volume. |
+| Surface and wetness | Procedural fiber relief sets contact probability and drag. Deposited amount affects wet pickup and lighting. The ground has no measured absorbency or physical height scale. | Record bare support topography before painting, register the wet scan to it, and run the same gesture on that support. |
+| Resting paint | The clock ages mobile coats. No lateral material flux takes place during a wait. | Add conservative transport between adjacent wet cells, carry pigment with that flux and test flow below and above an independently measured yield stress. |
+| Appearance | Three-channel density mixing, exponential attenuation, a separate thin-film approximation and relief shading produce RGB. Bound layers retain their appearance in the base. | Use identifiable pigment fractions and finite-layer absorption and scattering. Compare measured black/white drawdowns at known film thickness, with the mechanics frozen. |
+
+The baseline measurement build exposes a read-only `measure` command to both the CLI and the live agent. A measurement contains cell occupancy, paint per area, age-weighted mobile depth, procedural support relief and the ordinary RGB rendering. Optional in-stroke telemetry records pressed and bridge-only tip counts plus the centroid and bounds of mechanically pressed tip centers. Positive occupancy includes very small deposits. Amount has its own continuous values, and optical visibility can use an explicitly chosen image threshold. [Native brush and surface](agent/src/bristle.cpp) · [Measurement format](agent/measurement.py) · [Example measurement](evidence/straight-material.zip)
+
+## First calibration milestone
+
+1. **Match one physical setup.** Specify paint batch and preparation, brush width and exposed bristle length, support and ground, temperature, stroke speed, handle pitch and force. Weigh the brush and a removable support coupon before and immediately after painting. Record wet density and elapsed time. Start with the published hot-press-paper setup for comparison. Repeat later on a separately documented primed canvas.
+2. **Locate the material.** Scan the bare coupon and the same registered transverse lines after deposition. A proposed schedule is the earliest recorded accessible time, then 10, 60 and 600 seconds. Use the actual scan time for each line. Record overhead and side views and weighing uncertainty. Use independent pulls to estimate repeatability and reserve fresh coupons for validation.
+3. **Fit volume once.** If the reference coupon gains wet mass Δm and wet density is ρ, its deposited volume is Δm/ρ. Dividing that by integrated engine amount gives one volume scale. Freeze it before predicting another coupon. Match the simulated support’s absorbed fraction to the measured experiment before interpreting that volume as above-ground film thickness. The included tool predicts mass and exports thickness using the fitted scale. The shipped test uses synthetic arithmetic inputs. [Volume calibration tool](bench/volume_scale.py)
+4. **Require a prediction.** On the reserved pulls compare mass, width, depletion, ridge profile and its time evolution. On a second, crossing pass compare displaced volume and surviving donor streaks. Judge errors against the variation of repeated real strokes and instrumental uncertainty. Fit spectra to separate paintouts at known thickness. A good color match then has an independent mass and height check.
+
+For the resting-paint implementation I included a small finite-volume reference on a horizontal, prewetted plane. A sinusoidal ridge with zero yield stress retained 0.36893 of its amplitude after one dimensionless time unit. The small-amplitude analytical value is 0.36788. At half the initial peak wall stress the same ridge retained 0.87275, and a threshold above the highest initial stress arrested it exactly. All four runs conserved volume to within 5 × 10⁻¹⁵ relative error. These are verification targets for a solver. Predicting seconds for a paint requires measured film depth, surface tension and rheology. [Reference implementation](bench/leveling.py) · [Numerical checks](evidence/leveling-reference.json) · [Viscoplastic thin-layer equations](https://doi.org/10.1017/jfm.2020.886)
+
+## Run the measurements
+
+From this directory, the painting commands need Python 3.9+ and the bundled macOS arm64 library, or a C++17 compiler on another supported platform.
+
+```sh
+python3 agent/paint.py measure agent/studies/straight-and-crossing.json straight.zip --at 2 --trace-ms 25
+python3 agent/paint.py render agent/studies/straight-and-crossing.json crossing.png
+python3 agent/paint.py serve study.sqlite --study agent/studies/blank.json
+```
+
+In a live session send `{"op":"measure"}` or `{"op":"measure","crop":[20,20,100,80]}`. The agent returns a local ZIP and the current revision ID. Measurements can also be reproduced from an exported gesture document at an earlier revision. The measurement build uses kernel `d8b5aad6c5a0f5d1`. For a session saved with the previous build, use its exported gesture document to start a new journal. Six public replays matched the preceding pickup-film build pixel for pixel and reproduced its paint ledger. Crop, fork, restart, and exported measurement checks passed, as did the existing dry, lift and wet-transfer regression suite. [Verification receipts](evidence/verification.json) · [Existing regression results](evidence/v4-regressions.json)
+
+The research runner uses NumPy, Pillow, pdfplumber, Matplotlib and FFmpeg. The source measurements it reads are bundled. Run the first command for the research figures, CSVs and numerical benchmarks. The second command also checks the previous engine and its regression fixtures from the original workspace.
+
+```sh
+python3 bench/reproduce.py --output reproduced
+python3 bench/reproduce.py --output reproduced --previous-agent ../pickup-film/agent --v4-fixtures ../bristle-paint-v4
+```

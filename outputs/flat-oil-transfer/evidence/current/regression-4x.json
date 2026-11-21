@@ -1,0 +1,46 @@
+{
+  "scale": 4,
+  "kernel": "b16b109e1451ca3c",
+  "previous_kernel": "e0414e9c5341ebbc",
+  "identical_checkpoint_fields": false,
+  "identical_section_csv": false,
+  "identical_images": [],
+  "pressure_and_turn_traces_identical": null,
+  "new_minus_earlier": {
+    "straight_release": {
+      "canvas_units": 3.968500095652416e-06,
+      "donor_units": 3.968500095652416e-06,
+      "section_peak_depth": -2.384185791015625e-07,
+      "section_90pct_width_mm": 1.1079856498952267e-07,
+      "mass_fraction_in_last_50mm": -8.868669687522868e-12
+    },
+    "cross_release": {
+      "canvas_units": -0.00047950340012903325,
+      "donor_units": -0.00047950340012903325,
+      "section_peak_depth": -1.341104507446289e-06,
+      "section_90pct_width_mm": 1.611606959173173e-05,
+      "mass_fraction_in_last_50mm": 1.2820455114193052e-09
+    },
+    "cross_10": {
+      "canvas_units": -0.00048456615695613436,
+      "donor_units": -0.00048456615695613436,
+      "section_peak_depth": 8.940696716308594e-08,
+      "section_90pct_width_mm": 1.6249138017343512e-05,
+      "mass_fraction_in_last_50mm": 1.2805079913080775e-09
+    },
+    "cross_60": {
+      "canvas_units": -0.00048143747699214146,
+      "donor_units": -0.00048143747699214146,
+      "section_peak_depth": -2.9802322387695312e-08,
+      "section_90pct_width_mm": 1.6226178743750097e-05,
+      "mass_fraction_in_last_50mm": 1.2730115156456279e-09
+    },
+    "cross_600": {
+      "canvas_units": -0.00048115157915162854,
+      "donor_units": -0.00048115157915162854,
+      "section_peak_depth": -2.980232238769531e-07,
+      "section_90pct_width_mm": 1.6123528688183342e-05,
+      "mass_fraction_in_last_50mm": 1.275490338348284e-09
+    }
+  }
+}

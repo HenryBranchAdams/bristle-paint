@@ -1,0 +1,22 @@
+{
+  "kernel": "a43c7d811f96b24f",
+  "partial": {
+    "common_cell_xy_mm": [
+      0.2,
+      0.2
+    ],
+    "scored_area_fraction": 0.6666666666666666,
+    "complete_coupon": false,
+    "measured_on_scored_area_mg": 0.15585097380907584,
+    "predicted_on_scored_area_mg": 0.15585097380907584,
+    "absolute_areal_error_mg": 8.38855452718653e-18,
+    "normalized_shape_tv": 2.6923283670532262e-17
+  },
+  "unmeasured_donor_is_missing": true,
+  "development_specimen_rejected": true,
+  "signed_balance_change_retained": true,
+  "mistimed_spatial_comparison_skipped": true,
+  "known_assay_residual_mg": -0.0010000000000000009,
+  "shifted_map_aligned_mass_mg": 2.4424906541753444e-15,
+  "shifted_map_shape_tv": 0.27672614492918934
+}

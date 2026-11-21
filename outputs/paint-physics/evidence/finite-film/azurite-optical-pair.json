@@ -1,0 +1,72 @@
+{
+  "source": "https://www.mdpi.com/2079-6412/12/5/601",
+  "pdf_sha256": "e2f57bfe326a357f622181f3c8463c4055c407186aba0cc1d9ea1f607487ee34",
+  "figure": 2,
+  "panel": "D",
+  "thickness_table": 2,
+  "jpeg_sha256": "fd3be085c8fec90a97353a4fbf6cbc9d5bb19f9a422e447d1225c2f77bf2a292",
+  "reported_four_coats_um": [
+    441,
+    5
+  ],
+  "reported_five_coats_um": [
+    441,
+    8
+  ],
+  "wavelength_nm": [
+    555,
+    635
+  ],
+  "digitized_bands": 17,
+  "rms_reflectance_difference": 0.04800138062202374,
+  "mean_reflectance_difference": 0.047981478332384864,
+  "reflection_difference_range": [
+    0.0456582302449009,
+    0.049384121337504805
+  ],
+  "equal_mean_depth_best_possible_two_sample_rmse": 0.02400069031101187,
+  "digitization_max_change": 0.0004507531844364365,
+  "calibration": {
+    "x_ticks_px": [
+      1623.0,
+      1836.0,
+      2048.0,
+      2262.0,
+      2475.0
+    ],
+    "y_ticks_px": [
+      1163.5,
+      1337.5,
+      1513.0,
+      1688.5,
+      1863.0
+    ],
+    "legend_5L": [
+      44,
+      43
+    ],
+    "curve_5L": [
+      44,
+      44
+    ],
+    "legend_4L": [
+      8,
+      8,
+      32,
+      8,
+      9,
+      32,
+      9
+    ],
+    "curve_4L": [
+      9,
+      8,
+      32,
+      8,
+      8,
+      32,
+      9,
+      9
+    ]
+  }
+}

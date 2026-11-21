@@ -1,0 +1,56 @@
+# Bristle Paint
+
+Bristle Paint is a headless oil-brush engine for an artist or agent to paint one stroke at a time. A stroke records handle position, elapsed time, pressure and brush rotation. Individual bristles carry paint, pick up wet color and leave it on the surface or on the next stroke. A journal can replay the mark and fork from the instant before it was made.
+
+![Scanned oil paint and two matched engine replays](outputs/flat-oil-contact-film/Wet-blue-crossing.png)
+
+## Render a saved stroke
+
+The current engine is in `outputs/flat-oil-contact-film/agent`. The renderer uses Python 3 and compiles its bundled C++17 kernel on first use. Run from the repository root.
+
+```sh
+PAINT=outputs/flat-oil-contact-film/agent/paint.py
+STUDY=outputs/flat-oil-contact-film/evidence/wet-crossing-14.json
+python3 "$PAINT" render "$STUDY" crossing.png
+python3 "$PAINT" measure "$STUDY" crossing-fields.zip --layers
+```
+
+## Edit a stroke
+
+The example puts down the blue stripe in the first two actions and loads the red brush in the third. Start a journal, fork revision 3, then send a new stroke to paint across that same wet blue.
+
+```sh
+printf '%s\n' '{"op":"quit"}' | python3 "$PAINT" serve painting.sqlite --study "$STUDY"
+python3 "$PAINT" fork painting.sqlite 3 changed-lift.sqlite
+python3 "$PAINT" serve changed-lift.sqlite
+```
+
+The live process reads one JSON object per line. An edit has a stable request ID. The five numbers in each point below are milliseconds, canvas x, canvas y, pressure and ferrule angle in degrees. The coordinates in this illustrative edit are pixels of the saved 2× study.
+
+```json
+{"op":"stroke","id":"my-lift","brush":"receiver","if_revision":3,"points":[[0,393,110,0,30],[100,355,175,0.8,30],[500,220,390,0.8,30],[750,145,530,0.22,30],[820,135,550,0,30]]}
+{"op":"observe"}
+{"op":"quit"}
+```
+
+For a study with a physical charge calibration, `weigh` returns base and donor masses on each brush, on the canvas, supplied and wiped. The measured-load example includes a complete eight-traversal gesture.
+
+```sh
+python3 "$PAINT" weigh outputs/flat-oil-charge/evidence/flat-E-eight-traversals.json --at 1
+```
+
+## Physics and evidence
+
+- [Current wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)
+- [Weighed loads, transfer and brush discharge experiments](outputs/flat-oil-charge/README.md)
+- [Research roadmap](outputs/paint-physics/Roadmap.md) and [engineering progress](outputs/paint-physics/Progress.md)
+- [Earlier accepted color and texture swatches](outputs/flat-oil-color-texture/README.md) and [stroke-specific lift replay](outputs/flat-oil-microrelief/evidence/artist-lift-01/Replay.md)
+
+The versioned directories keep earlier engine sources, their gestures and their recorded evidence together. The default render needs the bundled source and the chosen study. The image-analysis tools for the current comparisons additionally use Python 3.11 or newer, NumPy and Pillow. The published comparison scores can be recomputed from the included sampled fields.
+
+```sh
+python3 -m pip install numpy pillow
+python3 outputs/flat-oil-contact-film/bench/crossings.py 2 --score-saved
+```
+
+To replay all thirteen source-image comparisons from the authors’ data, place Princeton’s original archive at `work/overnight/RealBrush.zip`. Its SHA-256 is `24e582caf45d391982776c7ba761139fb8cd532a5166964fec0a11ffc1f16928`. Other historical studies identify their raw experimental inputs in their individual methods and source records. The checkpoint includes engine source, stroke documents, evaluation code, numerical results and comparison evidence. Large source downloads, local runtimes, machine binaries and the rendered art-video gallery stay with the working project. [Dataset download](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/Dataset.zip) · [RealBrush authors and project](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/index.php)

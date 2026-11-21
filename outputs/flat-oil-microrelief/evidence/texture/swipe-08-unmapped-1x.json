@@ -1,0 +1,47 @@
+{
+  "mark": 8,
+  "medium": "unmapped",
+  "scale": 1,
+  "kernel": "146d09ea329b5be5",
+  "sigma_px": [
+    1.4709099917072346,
+    5.883639966828938
+  ],
+  "exclusion_margin_px": 18,
+  "regions": {
+    "crossed": {
+      "pixels": 4610,
+      "rms_before": 0.020266535965596362,
+      "rms_after": 0.021948290574696504,
+      "correlation": 0.08401378292798897,
+      "projection": 0.09098540190159815,
+      "contrast_ratio": 1.0829818481044329,
+      "change_in_native_donor_fraction": -0.6897840499777635,
+      "donor_depth_texture": {
+        "pixels": 4610,
+        "rms_before": 0.1184516825335754,
+        "rms_after": 0.04222272940624756,
+        "correlation": 0.18872581209711123,
+        "projection": 0.06727231497021542,
+        "contrast_ratio": 0.3564552947087048
+      }
+    },
+    "untouched": {
+      "pixels": 1358,
+      "rms_before": 0.01830968054242208,
+      "rms_after": 0.018252763850504877,
+      "correlation": 0.9999183313339274,
+      "projection": 0.9968100278616173,
+      "contrast_ratio": 0.9968914426559582,
+      "change_in_native_donor_fraction": 2.2064597890350125e-05,
+      "donor_depth_texture": {
+        "pixels": 1358,
+        "rms_before": 0.1249171978964951,
+        "rms_after": 0.12484200187387821,
+        "correlation": 0.9999957908765374,
+        "projection": 0.9993938264763287,
+        "contrast_ratio": 0.999398033066038
+      }
+    }
+  }
+}

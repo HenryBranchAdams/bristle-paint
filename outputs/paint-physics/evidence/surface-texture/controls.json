@@ -1,0 +1,32 @@
+{
+  "manufactured": [
+    {
+      "expected_axis": 0,
+      "profile": {
+        "p95_minus_p05": 1.997899947498693,
+        "median_wavelength_mm": 0.5,
+        "directional_coherence": 0.9983165164158577,
+        "ridge_axis_deg": 0.0
+      }
+    },
+    {
+      "expected_axis": 90,
+      "profile": {
+        "p95_minus_p05": 1.997899947498685,
+        "median_wavelength_mm": 0.5,
+        "directional_coherence": 0.9983165164158567,
+        "ridge_axis_deg": 90.0
+      }
+    },
+    {
+      "expected_axis": 135,
+      "profile": {
+        "p95_minus_p05": 1.9842294026289533,
+        "median_wavelength_mm": 0.5892556509887895,
+        "directional_coherence": 0.9976619226835963,
+        "ridge_axis_deg": 135.0
+      }
+    }
+  ],
+  "max_filtered_plane_error": 1.3322676295501878e-15
+}

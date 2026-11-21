@@ -1,0 +1,226 @@
+{
+  "kernel": "22cb1dde26a09552",
+  "scale": 2,
+  "cases": {
+    "wet": [
+      {
+        "paint_on_canvas": 3505.5030826086695,
+        "donor_on_canvas": 3505.5030826086695,
+        "remaining_brush": 20389.58634,
+        "paint_error": 0.00033739132777554914,
+        "donor_error": 0.0003388334371265955,
+        "seconds": 0.53,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 2698.1741724062804,
+        "donor_on_canvas": 2698.1741724062804,
+        "remaining_brush": 807.32889,
+        "paint_error": 0.0003575937171262922,
+        "donor_error": 0.0003605016727306065,
+        "seconds": 1.14,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 2820.9321694722366,
+        "donor_on_canvas": 2820.9321694722366,
+        "remaining_brush": 684.57095,
+        "paint_error": 0.00030052776037337026,
+        "donor_error": 0.00029819011069776025,
+        "seconds": 1.67,
+        "first_landing": 122.7579975785523,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 2902.1698616205827,
+        "donor_on_canvas": 2902.1698616205827,
+        "remaining_brush": 603.33326,
+        "paint_error": 0.00029837941474397667,
+        "donor_error": 0.0002977745366479212,
+        "seconds": 2.2,
+        "first_landing": 122.75799754677399,
+        "second_landing": 81.23769341978914
+      }
+    ],
+    "skim": [
+      {
+        "paint_on_canvas": 3505.5030826086695,
+        "donor_on_canvas": 3505.5030826086695,
+        "remaining_brush": 20389.58634,
+        "paint_error": 0.00033739132777554914,
+        "donor_error": 0.0003388334371265955,
+        "seconds": 0.53,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 2057.8024338103633,
+        "donor_on_canvas": 1353.392377425314,
+        "remaining_brush": 4434.58684,
+        "paint_error": 0.00036618963440560037,
+        "donor_error": 0.00038162805776664754,
+        "seconds": 1.04,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 1527.4612037908614,
+        "donor_on_canvas": 1082.036936663258,
+        "remaining_brush": 530.34124,
+        "paint_error": 0.00034620913652361196,
+        "donor_error": 0.0003299492386759084,
+        "seconds": 1.65,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 1597.4923693319843,
+        "donor_on_canvas": 1118.771444525838,
+        "remaining_brush": 460.31008,
+        "paint_error": 0.00034066801367771404,
+        "donor_error": 0.00024911527361837216,
+        "seconds": 2.18,
+        "first_landing": 36.73442732748032,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 1639.7914830554528,
+        "donor_on_canvas": 1140.9442248132762,
+        "remaining_brush": 418.01098,
+        "paint_error": 0.00032694454512238735,
+        "donor_error": 0.00015193352123787918,
+        "seconds": 2.71,
+        "first_landing": 36.734415884623886,
+        "second_landing": 22.172680756386885
+      }
+    ],
+    "absent": [
+      {
+        "paint_on_canvas": 0.0,
+        "donor_on_canvas": 0.0,
+        "remaining_brush": 0.0,
+        "paint_error": 0.0,
+        "donor_error": 0.0,
+        "seconds": 0.53,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 0.0,
+        "donor_on_canvas": 0.0,
+        "remaining_brush": 0.0,
+        "paint_error": 0.0,
+        "donor_error": 0.0,
+        "seconds": 1.14,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 0.0,
+        "donor_on_canvas": 0.0,
+        "remaining_brush": 0.0,
+        "paint_error": 0.0,
+        "donor_error": 0.0,
+        "seconds": 1.67,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 0.0,
+        "donor_on_canvas": 0.0,
+        "remaining_brush": 0.0,
+        "paint_error": 0.0,
+        "donor_error": 0.0,
+        "seconds": 2.2,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      }
+    ],
+    "wipe": [
+      {
+        "paint_on_canvas": 3505.5030826086695,
+        "donor_on_canvas": 3505.5030826086695,
+        "remaining_brush": 20389.58634,
+        "paint_error": 0.00033739132777554914,
+        "donor_error": 0.0003388334371265955,
+        "seconds": 0.53,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 2698.1741724062804,
+        "donor_on_canvas": 2698.1741724062804,
+        "remaining_brush": 807.32889,
+        "paint_error": 0.0003575937171262922,
+        "donor_error": 0.0003605016727306065,
+        "seconds": 1.14,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 2698.1741718936846,
+        "donor_on_canvas": 2698.1741718936846,
+        "remaining_brush": 0.0,
+        "paint_error": 0.000358106315616169,
+        "donor_error": 0.00036101426849199925,
+        "seconds": 1.67,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 2698.1741706540197,
+        "donor_on_canvas": 2698.1741706540197,
+        "remaining_brush": 0.0,
+        "paint_error": 0.00035934598054154776,
+        "donor_error": 0.000362253933417378,
+        "seconds": 2.2,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      }
+    ],
+    "set": [
+      {
+        "paint_on_canvas": 3505.5030826086695,
+        "donor_on_canvas": 3505.5030826086695,
+        "remaining_brush": 20389.58634,
+        "paint_error": 0.00033739132777554914,
+        "donor_error": 0.0003388334371265955,
+        "seconds": 0.53,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 3505.5030840921318,
+        "donor_on_canvas": 3505.5030840921318,
+        "remaining_brush": 0.0,
+        "paint_error": 0.00033590786551940255,
+        "donor_error": 0.00033734997487044893,
+        "seconds": 901.14,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 3505.5030840921318,
+        "donor_on_canvas": 3505.5030840921318,
+        "remaining_brush": 0.0,
+        "paint_error": 0.00033590786551940255,
+        "donor_error": 0.00033734997487044893,
+        "seconds": 901.67,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      },
+      {
+        "paint_on_canvas": 3505.5030840921318,
+        "donor_on_canvas": 3505.5030840921318,
+        "remaining_brush": 0.0,
+        "paint_error": 0.00033590786551940255,
+        "donor_error": 0.00033734997487044893,
+        "seconds": 902.2,
+        "first_landing": 0.0,
+        "second_landing": 0.0
+      }
+    ]
+  }
+}

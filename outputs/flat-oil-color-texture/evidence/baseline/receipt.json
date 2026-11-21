@@ -1,0 +1,120 @@
+{
+  "kernel": "146d09ea329b5be5",
+  "engine": "80565b5a6351e6a8889837ffe8090765beb2d8dc1eb6cc2294ad0dc830ef2aed",
+  "marks": {
+    "loaded-pull": {
+      "study_sha256": "b5f354af052ea576b9d30ef10477742bc3d9d99ed52dcc88c48139ec4f0e3c8d",
+      "ground_sha256": "d3333eb5d93fdc39c8d6e0639e9cd0d9e237f5552efab36bdd27390ada057883",
+      "image_sha256": "e8cdcecba6715ed2bf39b77e43504bd9a4a34151337a4974fce7bbe817dc1b88",
+      "supplied": 29868.86167,
+      "on_surface": 13553.907311551677,
+      "on_brushes": 16314.9583,
+      "balance_error": -0.003941551678508404,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 138,
+            "load": 16314.9583,
+            "fill": 0.54622,
+            "tip_color": "#2847a4",
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 3.0,
+        "supplied": 29868.86167,
+        "wiped": 0.0,
+        "on_paper": 13553.90741,
+        "balance_error": -0.004036,
+        "last_stroke": {
+          "deposited": 13553.90741,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 1758.14271,
+          "interhair_film_deposited": 52.92995,
+          "release_bead_deposited": 349.37041
+        }
+      }
+    },
+    "dry-tail": {
+      "study_sha256": "f77f18a51a0e75b8dfa1d3a1938423be75ef7444ac1a226f958f42e0b00f5364",
+      "ground_sha256": "d9033579af8f0a282df0e011061f77b5679d7dc30e63168f44b7071550d25485",
+      "image_sha256": "3a1e5f59d4cba58489eb291d2baa6a7cee341c0697b2789ca8d3c962ed5d7590",
+      "supplied": 18985.3011,
+      "on_surface": 18790.002243858777,
+      "on_brushes": 195.29796,
+      "balance_error": 0.0008961412240751088,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 116,
+            "load": 195.29796,
+            "fill": 0.008641,
+            "tip_color": "#254c59",
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 1.65,
+        "supplied": 18985.3011,
+        "wiped": 0.0,
+        "on_paper": 18790.00225,
+        "balance_error": 0.000883,
+        "last_stroke": {
+          "deposited": 18790.00225,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 7.34038,
+          "interhair_film_deposited": 2.08964,
+          "release_bead_deposited": 4.8677
+        }
+      }
+    },
+    "wet-crossing": {
+      "study_sha256": "9faa877460af5a2f77e3ce22668a46b97ccb41374315a6512cc9fd489b118955",
+      "ground_sha256": "5bf473956e5317c3960bbb528f5e785117d97a1d4c8f7b25c5fcc5356f2f0029",
+      "image_sha256": "34c3e75deb0de3a4b7a696f23ad312203c1d9c9d40624d4b7dba21d25d144e5f",
+      "supplied": 86014.28476,
+      "on_surface": 44471.49647465207,
+      "on_brushes": 28385.02291,
+      "balance_error": -0.003304652069346048,
+      "stats": {
+        "brushes": {
+          "donor": {
+            "hairs": 143,
+            "load": 24062.40086,
+            "fill": 0.581566,
+            "tip_color": "#ebdf33",
+            "picked_up_coat": 5484.13965,
+            "between_hairs": 3328.1516,
+            "coat_color": "#e5dc31"
+          },
+          "flat": {
+            "hairs": 119,
+            "load": 4322.62205,
+            "fill": 0.136323,
+            "tip_color": "#6f6240",
+            "picked_up_coat": 1306.6261,
+            "between_hairs": 669.68426,
+            "coat_color": "#eee133"
+          }
+        },
+        "time_seconds": 2.215,
+        "supplied": 86014.28476,
+        "wiped": 13157.76868,
+        "on_paper": 44471.49678,
+        "balance_error": -0.003605,
+        "last_stroke": {
+          "deposited": 22967.36495,
+          "picked_up": 5166.1314,
+          "pickup_film_deposited": 148.10093,
+          "lift_film_deposited": 2262.98942,
+          "interhair_film_deposited": 158.81571,
+          "release_bead_deposited": 278.14101
+        }
+      }
+    }
+  }
+}

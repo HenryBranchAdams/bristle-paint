@@ -1,0 +1,463 @@
+{
+  "evidence": "Numerical one-input perturbations after the fixed comparison. The actual lift history and brush weights in the scans were not measured.",
+  "primary_lift_fraction": 0.09,
+  "later_lift_fraction": 0.03,
+  "earlier_lift_fraction": 0.18,
+  "increased_receiver_capacity_and_dose_factor": 2,
+  "mean_across_13": {
+    "recorded_proxy": {
+      "end_visible_ground": 0.45274944327386024,
+      "end_area_without_any_deposited_paint": 0.04323014918572962,
+      "downstream_blue": 0.22632630738799814,
+      "supplied_volume_units": 13228.674570000001,
+      "returned_receiver_volume_units": 365.1381284615385
+    },
+    "later_lift": {
+      "end_visible_ground": 0.3744690282756555,
+      "end_area_without_any_deposited_paint": 0.19169033920558481,
+      "downstream_blue": 0.22632630738799814,
+      "supplied_volume_units": 13228.674570000001,
+      "returned_receiver_volume_units": 315.18326230769225
+    },
+    "earlier_lift": {
+      "end_visible_ground": 0.6569731359915905,
+      "end_area_without_any_deposited_paint": 0.11553032641538584,
+      "downstream_blue": 0.22632630738799814,
+      "supplied_volume_units": 13228.674570000001,
+      "returned_receiver_volume_units": 448.3617776923077
+    },
+    "double_receiver_charge": {
+      "end_visible_ground": 0.18098922181753513,
+      "end_area_without_any_deposited_paint": 0.027599452147643814,
+      "downstream_blue": 0.2039535082576888,
+      "supplied_volume_units": 19054.196560000004,
+      "returned_receiver_volume_units": 3258.173917692308
+    }
+  },
+  "rows": {
+    "recorded_proxy": [
+      {
+        "mark": 14,
+        "end_visible_ground": 0.2547559966914806,
+        "end_area_without_any_deposited_paint": 0.041121054254315004,
+        "downstream_blue": 0.20836535980976228,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 616.95266
+      },
+      {
+        "mark": 15,
+        "end_visible_ground": 0.38649155722326456,
+        "end_area_without_any_deposited_paint": 0.03972331409801071,
+        "downstream_blue": 0.2521849247678432,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 246.95386
+      },
+      {
+        "mark": 16,
+        "end_visible_ground": 0.587650444793302,
+        "end_area_without_any_deposited_paint": 0.04055570034239545,
+        "downstream_blue": 0.2526225671768745,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 122.88008
+      },
+      {
+        "mark": 17,
+        "end_visible_ground": 0.5213675213675214,
+        "end_area_without_any_deposited_paint": 0.038393508841525884,
+        "downstream_blue": 0.18141299954735007,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 150.18554
+      },
+      {
+        "mark": 18,
+        "end_visible_ground": 0.25240384615384615,
+        "end_area_without_any_deposited_paint": 0.03298610631541759,
+        "downstream_blue": 0.18676100159335127,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 597.52636
+      },
+      {
+        "mark": 20,
+        "end_visible_ground": 0.3665973665973666,
+        "end_area_without_any_deposited_paint": 0.03231669037638972,
+        "downstream_blue": 0.25861011659102934,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 320.55448
+      },
+      {
+        "mark": 21,
+        "end_visible_ground": 0.35824175824175825,
+        "end_area_without_any_deposited_paint": 0.03957435959590414,
+        "downstream_blue": 0.23235172278375282,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 443.37764
+      },
+      {
+        "mark": 22,
+        "end_visible_ground": 0.19413919413919414,
+        "end_area_without_any_deposited_paint": 0.059295663011844496,
+        "downstream_blue": 0.1910285816799827,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 867.45689
+      },
+      {
+        "mark": 23,
+        "end_visible_ground": 0.18213969938107868,
+        "end_area_without_any_deposited_paint": 0.04102895925577197,
+        "downstream_blue": 0.2015382523192232,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 781.40887
+      },
+      {
+        "mark": 24,
+        "end_visible_ground": 0.3167420814479638,
+        "end_area_without_any_deposited_paint": 0.02974765184877174,
+        "downstream_blue": 0.1889535239759155,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 459.51742
+      },
+      {
+        "mark": 25,
+        "end_visible_ground": 0.727238944630249,
+        "end_area_without_any_deposited_paint": 0.06165308306872663,
+        "downstream_blue": 0.3016560036332724,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 48.48038
+      },
+      {
+        "mark": 26,
+        "end_visible_ground": 0.9591910436980859,
+        "end_area_without_any_deposited_paint": 0.0637980622685446,
+        "downstream_blue": 0.24934257672536006,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 23.33864
+      },
+      {
+        "mark": 27,
+        "end_visible_ground": 0.7787833081950729,
+        "end_area_without_any_deposited_paint": 0.04179778613686715,
+        "downstream_blue": 0.2374143654402586,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 68.16285
+      }
+    ],
+    "later_lift": [
+      {
+        "mark": 14,
+        "end_visible_ground": 0.16790736145574855,
+        "end_area_without_any_deposited_paint": 0.0611987602234996,
+        "downstream_blue": 0.20836535980976228,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 538.37956
+      },
+      {
+        "mark": 15,
+        "end_visible_ground": 0.3158223889931207,
+        "end_area_without_any_deposited_paint": 0.177269263468901,
+        "downstream_blue": 0.2521849247678432,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 191.9333
+      },
+      {
+        "mark": 16,
+        "end_visible_ground": 0.5290423861852434,
+        "end_area_without_any_deposited_paint": 0.23275158392885403,
+        "downstream_blue": 0.2526225671768745,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 105.79314
+      },
+      {
+        "mark": 17,
+        "end_visible_ground": 0.41937321937321936,
+        "end_area_without_any_deposited_paint": 0.20528981192451035,
+        "downstream_blue": 0.18141299954735007,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 124.77101
+      },
+      {
+        "mark": 18,
+        "end_visible_ground": 0.13862179487179488,
+        "end_area_without_any_deposited_paint": 0.07382020250602005,
+        "downstream_blue": 0.18676100159335127,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 507.97144
+      },
+      {
+        "mark": 20,
+        "end_visible_ground": 0.28205128205128205,
+        "end_area_without_any_deposited_paint": 0.16959748867153435,
+        "downstream_blue": 0.25861011659102934,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 272.2227
+      },
+      {
+        "mark": 21,
+        "end_visible_ground": 0.22417582417582418,
+        "end_area_without_any_deposited_paint": 0.11423784305249582,
+        "downstream_blue": 0.23235172278375282,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 361.7245
+      },
+      {
+        "mark": 22,
+        "end_visible_ground": 0.09798534798534798,
+        "end_area_without_any_deposited_paint": 0.06495264170904123,
+        "downstream_blue": 0.1910285816799827,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 782.43647
+      },
+      {
+        "mark": 23,
+        "end_visible_ground": 0.08134394341290893,
+        "end_area_without_any_deposited_paint": 0.027803546169838166,
+        "downstream_blue": 0.2015382523192232,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 687.56335
+      },
+      {
+        "mark": 24,
+        "end_visible_ground": 0.26998491704374056,
+        "end_area_without_any_deposited_paint": 0.19249329099610227,
+        "downstream_blue": 0.1889535239759155,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 394.6618
+      },
+      {
+        "mark": 25,
+        "end_visible_ground": 0.6737272389446303,
+        "end_area_without_any_deposited_paint": 0.373720540677667,
+        "downstream_blue": 0.3016560036332724,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 44.84657
+      },
+      {
+        "mark": 26,
+        "end_visible_ground": 0.9284940411700975,
+        "end_area_without_any_deposited_paint": 0.4011518587130374,
+        "downstream_blue": 0.24934257672536006,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 22.62536
+      },
+      {
+        "mark": 27,
+        "end_visible_ground": 0.7395676219205631,
+        "end_area_without_any_deposited_paint": 0.39768757763110046,
+        "downstream_blue": 0.2374143654402586,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 62.45321
+      }
+    ],
+    "earlier_lift": [
+      {
+        "mark": 14,
+        "end_visible_ground": 0.3680727874276261,
+        "end_area_without_any_deposited_paint": 0.13354446500376263,
+        "downstream_blue": 0.20836535980976228,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 758.55683
+      },
+      {
+        "mark": 15,
+        "end_visible_ground": 0.7598499061913696,
+        "end_area_without_any_deposited_paint": 0.11118537445037835,
+        "downstream_blue": 0.2521849247678432,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 335.62124
+      },
+      {
+        "mark": 16,
+        "end_visible_ground": 0.8937728937728938,
+        "end_area_without_any_deposited_paint": 0.11528085665468345,
+        "downstream_blue": 0.2526225671768745,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 168.02333
+      },
+      {
+        "mark": 17,
+        "end_visible_ground": 0.8962962962962963,
+        "end_area_without_any_deposited_paint": 0.11624582629945368,
+        "downstream_blue": 0.18141299954735007,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 190.83899
+      },
+      {
+        "mark": 18,
+        "end_visible_ground": 0.38461538461538464,
+        "end_area_without_any_deposited_paint": 0.12326295208524642,
+        "downstream_blue": 0.18676100159335127,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 720.90691
+      },
+      {
+        "mark": 20,
+        "end_visible_ground": 0.7498267498267498,
+        "end_area_without_any_deposited_paint": 0.103946281585866,
+        "downstream_blue": 0.25861011659102934,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 424.10214
+      },
+      {
+        "mark": 21,
+        "end_visible_ground": 0.49157509157509155,
+        "end_area_without_any_deposited_paint": 0.110142030770986,
+        "downstream_blue": 0.23235172278375282,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 576.58501
+      },
+      {
+        "mark": 22,
+        "end_visible_ground": 0.33791208791208793,
+        "end_area_without_any_deposited_paint": 0.09306240755250596,
+        "downstream_blue": 0.1910285816799827,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 995.61629
+      },
+      {
+        "mark": 23,
+        "end_visible_ground": 0.3306808134394341,
+        "end_area_without_any_deposited_paint": 0.09239106658180068,
+        "downstream_blue": 0.2015382523192232,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 924.60207
+      },
+      {
+        "mark": 24,
+        "end_visible_ground": 0.5075414781297134,
+        "end_area_without_any_deposited_paint": 0.10860491336239812,
+        "downstream_blue": 0.1889535239759155,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 562.73071
+      },
+      {
+        "mark": 25,
+        "end_visible_ground": 0.9022668153102936,
+        "end_area_without_any_deposited_paint": 0.1319945726663905,
+        "downstream_blue": 0.3016560036332724,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 54.0406
+      },
+      {
+        "mark": 26,
+        "end_visible_ground": 0.9956663055254604,
+        "end_area_without_any_deposited_paint": 0.1407201469077243,
+        "downstream_blue": 0.24934257672536006,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 25.24996
+      },
+      {
+        "mark": 27,
+        "end_visible_ground": 0.9225741578682756,
+        "end_area_without_any_deposited_paint": 0.1215133494788199,
+        "downstream_blue": 0.2374143654402586,
+        "supplied_volume_units": 13228.67457,
+        "returned_receiver_volume_units": 91.82903
+      }
+    ],
+    "double_receiver_charge": [
+      {
+        "mark": 14,
+        "end_visible_ground": 0.1662531017369727,
+        "end_area_without_any_deposited_paint": 0.022130698773917674,
+        "downstream_blue": 0.1875657538187128,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 4599.13467
+      },
+      {
+        "mark": 15,
+        "end_visible_ground": 0.15322076297686055,
+        "end_area_without_any_deposited_paint": 0.021765139444589424,
+        "downstream_blue": 0.23429945281267953,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 3188.35011
+      },
+      {
+        "mark": 16,
+        "end_visible_ground": 0.16326530612244897,
+        "end_area_without_any_deposited_paint": 0.026304610731575927,
+        "downstream_blue": 0.21599170689312774,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 2204.82308
+      },
+      {
+        "mark": 17,
+        "end_visible_ground": 0.1606837606837607,
+        "end_area_without_any_deposited_paint": 0.022247789923191732,
+        "downstream_blue": 0.16130076672403681,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 2387.1058
+      },
+      {
+        "mark": 18,
+        "end_visible_ground": 0.14983974358974358,
+        "end_area_without_any_deposited_paint": 0.012324914611043533,
+        "downstream_blue": 0.16741613459507795,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 4440.69214
+      },
+      {
+        "mark": 20,
+        "end_visible_ground": 0.15176715176715178,
+        "end_area_without_any_deposited_paint": 0.017861633259702536,
+        "downstream_blue": 0.24547113216420974,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 3633.45529
+      },
+      {
+        "mark": 21,
+        "end_visible_ground": 0.15457875457875458,
+        "end_area_without_any_deposited_paint": 0.02087160772151046,
+        "downstream_blue": 0.22284564506875476,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 4076.19059
+      },
+      {
+        "mark": 22,
+        "end_visible_ground": 0.16758241758241757,
+        "end_area_without_any_deposited_paint": 0.01744762704777318,
+        "downstream_blue": 0.18617456992049505,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 5234.86412
+      },
+      {
+        "mark": 23,
+        "end_visible_ground": 0.14765694076038904,
+        "end_area_without_any_deposited_paint": 0.010421659330635063,
+        "downstream_blue": 0.19146644943656654,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 5071.97405
+      },
+      {
+        "mark": 24,
+        "end_visible_ground": 0.1455505279034691,
+        "end_area_without_any_deposited_paint": 0.015647027358984492,
+        "downstream_blue": 0.17781909336153554,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 4082.03704
+      },
+      {
+        "mark": 25,
+        "end_visible_ground": 0.2630992196209587,
+        "end_area_without_any_deposited_paint": 0.06165308306872663,
+        "downstream_blue": 0.23063682618521034,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 867.16289
+      },
+      {
+        "mark": 26,
+        "end_visible_ground": 0.3629469122426869,
+        "end_area_without_any_deposited_paint": 0.0637980622685446,
+        "downstream_blue": 0.215962656753635,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 678.9115
+      },
+      {
+        "mark": 27,
+        "end_visible_ground": 0.16641528406234288,
+        "end_area_without_any_deposited_paint": 0.046319024379174345,
+        "downstream_blue": 0.21444541961591249,
+        "supplied_volume_units": 19054.19656,
+        "returned_receiver_volume_units": 1891.55965
+      }
+    ]
+  }
+}

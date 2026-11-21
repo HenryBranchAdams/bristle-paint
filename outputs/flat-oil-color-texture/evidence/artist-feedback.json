@@ -1,0 +1,15 @@
+{
+  "sheet": "../oil-paint-swatch-sheet.png",
+  "feedback": [
+    {
+      "date": "2026-11-20",
+      "artist": "Henry",
+      "comment": "Colors look much better in the after version",
+      "aspect": "color",
+      "preferred": "revised",
+      "preferred_kernel": "4c07e9d8889b5a8e",
+      "compared_to": "baseline",
+      "comparison_kernel": "146d09ea329b5be5"
+    }
+  ]
+}

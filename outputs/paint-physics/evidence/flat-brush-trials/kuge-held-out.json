@@ -1,0 +1,1252 @@
+{
+  "development_rows": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    32,
+    33,
+    34,
+    35
+  ],
+  "models": {
+    "102mm": {
+      "count": 4,
+      "log_film": [
+        3.972370695295212,
+        0.19316492318466905
+      ],
+      "mean": {
+        "film_um": 36.5,
+        "drag_N": 4.496349025000001,
+        "normal_N": 2.1403013625000002
+      },
+      "drag_N": [
+        3.497528569846044,
+        0.12759089108389338
+      ],
+      "normal_N": [
+        3.0902275886744066,
+        -0.12134506560828379
+      ],
+      "proxy_range_N": [
+        3.6517031250000005,
+        12.833154545454544
+      ]
+    },
+    "76mm": {
+      "count": 15,
+      "log_film": [
+        4.02895797923626,
+        0.21423124479318723
+      ],
+      "mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "drag_N": [
+        1.6007909138518623,
+        0.1882925929167496
+      ],
+      "normal_N": [
+        2.84485377979452,
+        -0.15763719395617404
+      ],
+      "proxy_range_N": [
+        1.4202343750000002,
+        10.864583571428572
+      ]
+    }
+  },
+  "groups": {
+    "same_precoat": {
+      "conditions": 10,
+      "training_mean": {
+        "film_um": {
+          "mae": 4.8,
+          "bias": 3.5
+        },
+        "drag_N": {
+          "mae": 0.392331377666667,
+          "bias": 0.38108641900000045
+        },
+        "normal_N": {
+          "mae": 0.2946898325,
+          "bias": 0.15200307500000018
+        }
+      },
+      "proportional": {
+        "film_um": {
+          "mae": 3.657823273608881,
+          "bias": 1.527398922026491
+        },
+        "drag_N": {
+          "mae": 0.21143062638499535,
+          "bias": 0.19118057424073093
+        },
+        "normal_N": {
+          "mae": 0.3109819029936806,
+          "bias": 0.3109819029936806
+        }
+      },
+      "cap": {
+        "film_um": {
+          "mae": 3.65782327360888,
+          "bias": 1.5273989220264912
+        },
+        "drag_N": {
+          "mae": 0.21143062638499535,
+          "bias": 0.19118057424073093
+        },
+        "normal_N": {
+          "mae": 0.3109819029936806,
+          "bias": 0.3109819029936806
+        }
+      },
+      "observed_film_diagnostic": {
+        "drag_N": {
+          "mae": 0.28979206912491123,
+          "bias": 0.25293072460302224
+        },
+        "normal_N": {
+          "mae": 0.2603642367535402,
+          "bias": 0.2504379582415767
+        }
+      }
+    },
+    "thinner_precoat": {
+      "conditions": 8,
+      "training_mean": {
+        "film_um": {
+          "mae": 18.125,
+          "bias": 18.125
+        },
+        "drag_N": {
+          "mae": 0.3679128191666672,
+          "bias": 0.3679128191666672
+        },
+        "normal_N": {
+          "mae": 0.23413376875000005,
+          "bias": 0.12626061875000008
+        }
+      },
+      "proportional": {
+        "film_um": {
+          "mae": 5.954365088389152,
+          "bias": -5.954365088389152
+        },
+        "drag_N": {
+          "mae": 2.076150162182494,
+          "bias": 2.076150162182494
+        },
+        "normal_N": {
+          "mae": 1.3276964071130575,
+          "bias": -1.3038633027110187
+        }
+      },
+      "cap": {
+        "film_um": {
+          "mae": 7.801835817709335,
+          "bias": 7.801835817709335
+        },
+        "drag_N": {
+          "mae": 0.5478871143169715,
+          "bias": 0.5478871143169715
+        },
+        "normal_N": {
+          "mae": 0.38919862542312245,
+          "bias": -0.024412556611060177
+        }
+      },
+      "observed_film_diagnostic": {
+        "drag_N": {
+          "mae": 0.9825358457405002,
+          "bias": 0.9825358457405002
+        },
+        "normal_N": {
+          "mae": 0.5231760017513664,
+          "bias": -0.388297324019353
+        }
+      }
+    },
+    "shortened_hair": {
+      "conditions": 6,
+      "training_mean": {
+        "film_um": {
+          "mae": 6.166666666666667,
+          "bias": 6.166666666666667
+        },
+        "drag_N": {
+          "mae": 2.614126001666666,
+          "bias": -2.614126001666666
+        },
+        "normal_N": {
+          "mae": 4.427702474999999,
+          "bias": -4.427702474999999
+        }
+      },
+      "proportional": {
+        "film_um": {
+          "mae": 2.7246463736813418,
+          "bias": 2.7246463736813418
+        },
+        "drag_N": {
+          "mae": 2.90421764570293,
+          "bias": -2.90421764570293
+        },
+        "normal_N": {
+          "mae": 4.184839853334217,
+          "bias": -4.184839853334217
+        }
+      },
+      "cap": {
+        "film_um": {
+          "mae": 2.724646373681342,
+          "bias": 2.724646373681342
+        },
+        "drag_N": {
+          "mae": 2.90421764570293,
+          "bias": -2.90421764570293
+        },
+        "normal_N": {
+          "mae": 4.184839853334217,
+          "bias": -4.184839853334217
+        }
+      },
+      "observed_film_diagnostic": {
+        "drag_N": {
+          "mae": 2.8367837962949563,
+          "bias": -2.8367837962949563
+        },
+        "normal_N": {
+          "mae": 4.241294983266152,
+          "bias": -4.241294983266152
+        }
+      }
+    }
+  },
+  "held_rows": [
+    {
+      "run": 1,
+      "group": "shortened_hair",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": true,
+        "speed": 0.278,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.0011,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 23220.0
+      },
+      "observed": {
+        "film_um": 28.0,
+        "drag_N": 4.40318585,
+        "normal_N": 7.07059465
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 29.488782806781522,
+        "drag_N": 1.9468224373702188,
+        "normal_N": 2.555158696505021
+      },
+      "cap": {
+        "film_um": 29.488782806781526,
+        "drag_N": 1.9468224373702185,
+        "normal_N": 2.5551586965050213
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 1.9648915411137953,
+        "normal_N": 2.5400313738243048
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 682.668,
+      "predicted_wet_mass_mg": 718.9660136121403
+    },
+    {
+      "run": 2,
+      "group": "shortened_hair",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": true,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.0011,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 23220.0
+      },
+      "observed": {
+        "film_um": 32.0,
+        "drag_N": 4.7660319,
+        "normal_N": 6.7665885
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 32.96793655515248,
+        "drag_N": 2.121707081798964,
+        "normal_N": 2.4087465398358554
+      },
+      "cap": {
+        "film_um": 32.96793655515248,
+        "drag_N": 2.121707081798964,
+        "normal_N": 2.4087465398358554
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.1372348757722275,
+        "normal_N": 2.3957467832742303
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 780.192,
+      "predicted_wet_mass_mg": 803.7912611511725
+    },
+    {
+      "run": 3,
+      "group": "shortened_hair",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": true,
+        "speed": 0.706,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.0011,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 23220.0
+      },
+      "observed": {
+        "film_um": 35.0,
+        "drag_N": 5.16810455,
+        "normal_N": 6.1781895
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 35.92147559573416,
+        "drag_N": 2.3143679409018465,
+        "normal_N": 2.247452265091909
+      },
+      "cap": {
+        "film_um": 35.92147559573416,
+        "drag_N": 2.3143679409018465,
+        "normal_N": 2.247452265091909
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.3329219489557333,
+        "normal_N": 2.2319189840374163
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 853.335,
+      "predicted_wet_mass_mg": 875.8014964995945
+    },
+    {
+      "run": 4,
+      "group": "shortened_hair",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": true,
+        "speed": 0.278,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.0011,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 23220.0
+      },
+      "observed": {
+        "film_um": 31.0,
+        "drag_N": 5.1779112000000005,
+        "normal_N": 6.5704555000000004
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 34.44440889363181,
+        "drag_N": 2.2125155498832387,
+        "normal_N": 2.3327223485784065
+      },
+      "cap": {
+        "film_um": 34.44440889363181,
+        "drag_N": 2.2125155498832387,
+        "normal_N": 2.3327223485784065
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.2797239879843167,
+        "normal_N": 2.276455931358716
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 763.0092,
+      "predicted_wet_mass_mg": 847.7871249807384
+    },
+    {
+      "run": 5,
+      "group": "shortened_hair",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": true,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.0011,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 23220.0
+      },
+      "observed": {
+        "film_um": 33.0,
+        "drag_N": 5.7466969,
+        "normal_N": 6.2370294
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 38.52937168797424,
+        "drag_N": 2.523536739586026,
+        "normal_N": 2.072337662987851
+      },
+      "cap": {
+        "film_um": 38.52937168797424,
+        "drag_N": 2.523536739586026,
+        "normal_N": 2.072337662987851
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.676723985955242,
+        "normal_N": 1.9440904107011243
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 812.2356,
+      "predicted_wet_mass_mg": 948.3311312304476
+    },
+    {
+      "run": 6,
+      "group": "shortened_hair",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": true,
+        "speed": 0.706,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.0011,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 23220.0
+      },
+      "observed": {
+        "film_um": 38.0,
+        "drag_N": 6.14876955,
+        "normal_N": 5.687857
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 41.995902702813844,
+        "drag_N": 2.866444326242129,
+        "normal_N": 1.785257916995659
+      },
+      "cap": {
+        "film_um": 41.995902702813844,
+        "drag_N": 2.866444326242129,
+        "normal_N": 1.785257916995659
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.9985008324489466,
+        "normal_N": 1.6747011672072982
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 935.3016,
+      "predicted_wet_mass_mg": 1033.6535524048977
+    },
+    {
+      "run": 7,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00106,
+        "precoat": 20.0,
+        "density": 1.05,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 12.0,
+        "drag_N": 1.9221034000000001,
+        "normal_N": 2.32417605
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 6.57098421920216,
+        "drag_N": 4.079245785434951,
+        "normal_N": 0.7699093263177561
+      },
+      "cap": {
+        "film_um": 20.0,
+        "drag_N": 2.4229743000714845,
+        "normal_N": 2.1565278084253228
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.9641448425196297,
+        "normal_N": 1.7034637529476655
+      },
+      "extrapolated_force": true,
+      "inferred_wet_mass_mg_from_rounded_film": 255.14999999999998,
+      "predicted_wet_mass_mg": 139.71555196078592
+    },
+    {
+      "run": 8,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00106,
+        "precoat": 20.0,
+        "density": 1.05,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 14.0,
+        "drag_N": 2.02997655,
+        "normal_N": 1.99074995
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 7.163264090003594,
+        "drag_N": 5.00216288339031,
+        "normal_N": -0.002750178351035082
+      },
+      "cap": {
+        "film_um": 20.0,
+        "drag_N": 2.8281100772552854,
+        "normal_N": 1.8173510723826851
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 3.3488256766014457,
+        "normal_N": 1.3814117470029124
+      },
+      "extrapolated_force": true,
+      "inferred_wet_mass_mg_from_rounded_film": 297.675,
+      "predicted_wet_mass_mg": 152.3089027137014
+    },
+    {
+      "run": 9,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00106,
+        "precoat": 20.0,
+        "density": 1.06,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 14.0,
+        "drag_N": 2.36340265,
+        "normal_N": 1.87307015
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 7.689637615165111,
+        "drag_N": 6.012484495417248,
+        "normal_N": -0.8485841086513148
+      },
+      "cap": {
+        "film_um": 20.0,
+        "drag_N": 3.3053005424393236,
+        "normal_N": 1.417850673832692
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 4.03070760804015,
+        "normal_N": 0.8105451366050271
+      },
+      "extrapolated_force": true,
+      "inferred_wet_mass_mg_from_rounded_film": 300.51,
+      "predicted_wet_mass_mg": 165.0580714095191
+    },
+    {
+      "run": 10,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00106,
+        "precoat": 20.0,
+        "density": 1.06,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 17.0,
+        "drag_N": 2.52030905,
+        "normal_N": 1.569064
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 8.3840744059975,
+        "drag_N": 7.658807780793486,
+        "normal_N": -2.2268740298388296
+      },
+      "cap": {
+        "film_um": 20.0,
+        "drag_N": 4.149747421990586,
+        "normal_N": 0.71088586722257
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 4.59710984053284,
+        "normal_N": 0.33635729311329454
+      },
+      "extrapolated_force": true,
+      "inferred_wet_mass_mg_from_rounded_film": 364.905,
+      "predicted_wet_mass_mg": 179.96415712473635
+    },
+    {
+      "run": 11,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00106,
+        "precoat": 60.0,
+        "density": 1.05,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 26.0,
+        "drag_N": 2.0397832,
+        "normal_N": 2.08881645
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 19.75312163314958,
+        "drag_N": 2.433133967980062,
+        "normal_N": 2.1480222080943374
+      },
+      "cap": {
+        "film_um": 32.967936555152455,
+        "drag_N": 2.1027646756917964,
+        "normal_N": 2.424604984925261
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.235239102040451,
+        "normal_N": 2.313698355423437
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 552.8249999999999,
+      "predicted_wet_mass_mg": 420.00074872484294
+    },
+    {
+      "run": 12,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00106,
+        "precoat": 60.0,
+        "density": 1.05,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 28.0,
+        "drag_N": 2.157463,
+        "normal_N": 1.85345685
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 21.527166154711313,
+        "drag_N": 2.741830738358285,
+        "normal_N": 1.8895835095138171
+      },
+      "cap": {
+        "film_um": 35.921475595734144,
+        "drag_N": 2.288419685372756,
+        "normal_N": 2.26917595653564
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.4804125032737065,
+        "normal_N": 2.108440961043673
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 595.35,
+      "predicted_wet_mass_mg": 457.7213703645493
+    },
+    {
+      "run": 13,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00106,
+        "precoat": 60.0,
+        "density": 1.06,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 27.0,
+        "drag_N": 2.3928226,
+        "normal_N": 1.7259704
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 23.09776520450381,
+        "drag_N": 3.0781127640962644,
+        "normal_N": 1.608050635097081
+      },
+      "cap": {
+        "film_um": 38.52937168797424,
+        "drag_N": 2.4899823459229657,
+        "normal_N": 2.100429158144457
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.8660129112966155,
+        "normal_N": 1.7856190944609434
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 579.555,
+      "predicted_wet_mass_mg": 495.79353011467424
+    },
+    {
+      "run": 14,
+      "group": "thinner_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00106,
+        "precoat": 60.0,
+        "density": 1.06,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 29.0,
+        "drag_N": 2.59876225,
+        "normal_N": 1.4906108
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 25.179065970153715,
+        "drag_N": 3.628045581989346,
+        "normal_N": 1.1476508661300375
+      },
+      "cap": {
+        "film_um": 41.995902702813844,
+        "drag_N": 2.820420565791574,
+        "normal_N": 1.8237886756428907
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 3.362456981619162,
+        "normal_N": 1.3699997172482234
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 622.485,
+      "predicted_wet_mass_mg": 540.4686510493495
+    },
+    {
+      "run": 15,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.278,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00106,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 34.0,
+        "drag_N": 1.85345685,
+        "normal_N": 2.3339827
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 29.488782806781522,
+        "drag_N": 1.934239472878642,
+        "normal_N": 2.5656930631700936
+      },
+      "cap": {
+        "film_um": 29.488782806781526,
+        "drag_N": 1.934239472878642,
+        "normal_N": 2.5656930631700936
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 1.8907520092462913,
+        "normal_N": 2.6021004525054026
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 722.925,
+      "predicted_wet_mass_mg": 627.0052444291921
+    },
+    {
+      "run": 16,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00106,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 33.0,
+        "drag_N": 2.1182364,
+        "normal_N": 2.1378497
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 32.96793655515248,
+        "drag_N": 2.1027646756917964,
+        "normal_N": 2.4246049849252613
+      },
+      "cap": {
+        "film_um": 32.96793655515248,
+        "drag_N": 2.1027646756917964,
+        "normal_N": 2.4246049849252613
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.102283979758851,
+        "normal_N": 2.4250074200760117
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 701.6625,
+      "predicted_wet_mass_mg": 700.9807510039295
+    },
+    {
+      "run": 17,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00106,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 38.0,
+        "drag_N": 2.2555295,
+        "normal_N": 1.87307015
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 35.92147559573416,
+        "drag_N": 2.288419685372756,
+        "normal_N": 2.26917595653564
+      },
+      "cap": {
+        "film_um": 35.92147559573416,
+        "drag_N": 2.288419685372756,
+        "normal_N": 2.26917595653564
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.2512647371602115,
+        "normal_N": 2.300281809862553
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 807.975,
+      "predicted_wet_mass_mg": 763.7803748542975
+    },
+    {
+      "run": 18,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.278,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00106,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 36.0,
+        "drag_N": 2.2751428000000002,
+        "normal_N": 1.95152335
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 34.44440889363181,
+        "drag_N": 2.1902710176639157,
+        "normal_N": 2.351345309713538
+      },
+      "cap": {
+        "film_um": 34.44440889363181,
+        "drag_N": 2.1902710176639157,
+        "normal_N": 2.351345309713538
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.1650737239595346,
+        "normal_N": 2.372440301360949
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 772.74,
+      "predicted_wet_mass_mg": 739.3492369018068
+    },
+    {
+      "run": 19,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00106,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 41.0,
+        "drag_N": 2.4908891,
+        "normal_N": 1.71616375
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 38.52937168797424,
+        "drag_N": 2.4899823459229657,
+        "normal_N": 2.100429158144457
+      },
+      "cap": {
+        "film_um": 38.52937168797424,
+        "drag_N": 2.4899823459229657,
+        "normal_N": 2.100429158144457
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.4368686365119583,
+        "normal_N": 2.1448955706700774
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 880.0649999999999,
+      "predicted_wet_mass_mg": 827.0329632823671
+    },
+    {
+      "run": 20,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "76mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00106,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 20250.0
+      },
+      "observed": {
+        "film_um": 42.0,
+        "drag_N": 2.67721545,
+        "normal_N": 1.4709975
+      },
+      "training_mean": {
+        "film_um": 39.0,
+        "drag_N": 2.620990656666667,
+        "normal_N": 1.99074995
+      },
+      "proportional": {
+        "film_um": 41.995902702813844,
+        "drag_N": 2.820420565791574,
+        "normal_N": 1.8237886756428907
+      },
+      "cap": {
+        "film_um": 41.995902702813844,
+        "drag_N": 2.820420565791574,
+        "normal_N": 1.8237886756428907
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 2.8203024869193234,
+        "normal_N": 1.823887530418847
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 901.53,
+      "predicted_wet_mass_mg": 901.4420515158992
+    },
+    {
+      "run": 21,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "102mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00186,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 27000.0
+      },
+      "observed": {
+        "film_um": 24.0,
+        "drag_N": 3.6088472,
+        "normal_N": 2.36340265
+      },
+      "training_mean": {
+        "film_um": 36.5,
+        "drag_N": 4.496349025000001,
+        "normal_N": 2.1403013625000002
+      },
+      "proportional": {
+        "film_um": 32.83156779766697,
+        "drag_N": 4.09683473027173,
+        "normal_N": 2.520258645448774
+      },
+      "cap": {
+        "film_um": 32.83156779766697,
+        "drag_N": 4.09683473027173,
+        "normal_N": 2.520258645448774
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 4.313950355876561,
+        "normal_N": 2.3137712574401825
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 680.4000000000001,
+      "predicted_wet_mass_mg": 930.7749470638587
+    },
+    {
+      "run": 22,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "102mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.17099999999999999,
+        "tau": 0.523,
+        "area": 0.00186,
+        "precoat": 100.0,
+        "density": 1.05,
+        "strip_area_mm2": 27000.0
+      },
+      "observed": {
+        "film_um": 27.0,
+        "drag_N": 3.87362675,
+        "normal_N": 1.96133
+      },
+      "training_mean": {
+        "film_um": 36.5,
+        "drag_N": 4.496349025000001,
+        "normal_N": 2.1403013625000002
+      },
+      "proportional": {
+        "film_um": 35.47168922699664,
+        "drag_N": 4.325380444610145,
+        "normal_N": 2.3029006940676506
+      },
+      "cap": {
+        "film_um": 35.47168922699664,
+        "drag_N": 4.325380444610145,
+        "normal_N": 2.3029006940676506
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 4.581737904543656,
+        "normal_N": 2.059092436828104
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 765.45,
+      "predicted_wet_mass_mg": 1005.6223895853548
+    },
+    {
+      "run": 23,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "102mm",
+        "shortened": false,
+        "speed": 0.47100000000000003,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00186,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 27000.0
+      },
+      "observed": {
+        "film_um": 32.0,
+        "drag_N": 4.28550605,
+        "normal_N": 1.73577705
+      },
+      "training_mean": {
+        "film_um": 36.5,
+        "drag_N": 4.496349025000001,
+        "normal_N": 2.1403013625000002
+      },
+      "proportional": {
+        "film_um": 37.78549222331446,
+        "drag_N": 4.575434433432356,
+        "normal_N": 2.0650873406105195
+      },
+      "cap": {
+        "film_um": 37.78549222331446,
+        "drag_N": 4.575434433432356,
+        "normal_N": 2.0650873406105195
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 4.768532501146605,
+        "normal_N": 1.8814418037186136
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 915.84,
+      "predicted_wet_mass_mg": 1081.42078743126
+    },
+    {
+      "run": 24,
+      "group": "same_precoat",
+      "inputs_si": {
+        "brush": "102mm",
+        "shortened": false,
+        "speed": 0.706,
+        "eta_inf": 0.358,
+        "tau": 0.351,
+        "area": 0.00186,
+        "precoat": 100.0,
+        "density": 1.06,
+        "strip_area_mm2": 27000.0
+      },
+      "observed": {
+        "film_um": 38.0,
+        "drag_N": 4.4620257500000005,
+        "normal_N": 1.44157755
+      },
+      "training_mean": {
+        "film_um": 36.5,
+        "drag_N": 4.496349025000001,
+        "normal_N": 2.1403013625000002
+      },
+      "proportional": {
+        "film_um": 40.837361730198786,
+        "drag_N": 4.988534220771429,
+        "normal_N": 1.6722096016779806
+      },
+      "cap": {
+        "film_um": 40.837361730198786,
+        "drag_N": 4.988534220771429,
+        "normal_N": 1.6722096016779806
+      },
+      "observed_film_diagnostic": {
+        "drag_N": 5.099016760907231,
+        "normal_N": 1.567135399535026
+      },
+      "extrapolated_force": false,
+      "inferred_wet_mass_mg_from_rounded_film": 1087.56,
+      "predicted_wet_mass_mg": 1168.7652927182894
+    }
+  ],
+  "units": "SI except film and precoat in \u00b5m, density in mg/mm\u00b3, strip area in mm\u00b2",
+  "scope": "Cross-paper observational benchmark of a repeatedly traversed precoat on scuffed Mylar. Each gravimetric film mean has one equivalent mass. Native stroke replay and artist oil/primed canvas require separate comparisons."
+}

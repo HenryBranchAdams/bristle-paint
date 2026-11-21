@@ -1,0 +1,206 @@
+{
+  "document": "../studies/wet-crossing-canvas.json",
+  "document_sha256": "46e92275d21701b7a56b4b49f0779df195100559a9e06aada6b68625a670a43f",
+  "gesture": {
+    "nominal_width_px": 65,
+    "yellow_far_edge_x": 270,
+    "lift_x": 424,
+    "edge_scan_first_y": 73
+  },
+  "references": {
+    "brushes": {
+      "url": "https://brushes.bizar.ro/",
+      "author": "Luis Bizarro",
+      "browser_render": "bizarro.png",
+      "input": "bizarro-gesture.json",
+      "runtime": "bizarro-runtime.json",
+      "receipt": "bizarro-receipt.json"
+    },
+    "filmed_oil": {
+      "title": "How to paint like Willem de Kooning",
+      "publisher": "The Museum of Modern Art",
+      "painter": "Corey D’Augustine",
+      "url": "https://www.youtube.com/watch?v=r7sJ_WNiSrs&t=535s",
+      "frame_size": [
+        1280,
+        720
+      ],
+      "source_fps": "24000/1001",
+      "before": {
+        "file": "oil-before.png",
+        "source_seconds": 535.910375,
+        "source_crop_xyxy": [
+          400,
+          0,
+          850,
+          350
+        ],
+        "source_frame_png_sha256": "00cece23a0ebb790140160cd0615f73489c12eed4df2b57285488f7f1509e0aa"
+      },
+      "after": {
+        "file": "oil-after.png",
+        "source_seconds": 536.994792,
+        "source_crop_xyxy": [
+          40,
+          14,
+          958,
+          412
+        ],
+        "source_frame_png_sha256": "4409c92a3d0ef7eebb7a6d8ac105260028d58df01a17111fbd25068f310ceec7"
+      },
+      "registration": {
+        "pre_frame": 35,
+        "post_frame": 61,
+        "affine": [
+          [
+            1.0122919409441309,
+            -0.008168766848439625,
+            -26.599025923139216
+          ],
+          [
+            -0.0044256629678542875,
+            1.0112688859633125,
+            -38.88111638768731
+          ]
+        ],
+        "inliers": 21,
+        "survivors": 31,
+        "rms_px": 0.908
+      },
+      "nominal_width_px": 140,
+      "yellow_far_edge_x": 521,
+      "lift_x": 754,
+      "centerline_xy": [
+        [
+          510,
+          204
+        ],
+        [
+          560,
+          185
+        ],
+        [
+          600,
+          169
+        ],
+        [
+          640,
+          156
+        ],
+        [
+          680,
+          153
+        ],
+        [
+          705,
+          155
+        ],
+        [
+          730,
+          161
+        ],
+        [
+          752,
+          167
+        ],
+        [
+          778,
+          175
+        ]
+      ],
+      "edge_scan_first_y": 162
+    }
+  },
+  "image_sha256": {
+    "after-canvas.png": "ce07c41bf4131e27b1626ac801e00402f4aa0406710a4bf79adc53c7c1e2575e",
+    "after-paper.png": "e1e228027d5c570c4a3f58c5fce64a70d0c3c8413e511bc2264f6dc64c33073f",
+    "before-canvas.png": "c85250700fea277e5c4678c80a6f820aecf5ab0ef12a37b15033e5b6fb56ae89",
+    "before-paper.png": "adbb4c3623c0cc41b97f1de6fb3238d7f8ca0613071cdf3ddf377a494b90b973",
+    "bizarro-ground.png": "940c93e52ed2c522aca93da1d5c3f24811eaab45321b90ea2a3727b6a2b6db07",
+    "bizarro.png": "4ccd01ddf539cd52a8c97d4c7e36b6803f8668e1c329be3b5f4f438e5c3d8961",
+    "ground.png": "17b8faa86314a88875619edf7b05f6defa9e6a941b90af28cb87dfd3603a9de7",
+    "oil-after.png": "4f3793e89eac87079fb1fe6473d3f836078d13dc3a4cab2570339fd56aa12441",
+    "oil-before.png": "0998b29a40d829737ee30f4061798b5abebeff6430b040e4031a2b1675cc90cd",
+    "quick-after.png": "d69085221d9d0571e053580cf8fc74398d066888fccd415079e4ee63576aba61",
+    "quick-before.png": "469e4a6876df98bfde02bcb9811e46a2563ea1fe116a1af2559a7b6a068dc3f0",
+    "quick-bizarro.png": "67bc7c566ef85db06eb3ea52ce88d091a81c89cb81cab42459acc015da1803b4",
+    "quick-oil-after.png": "4c44c87e79595905af7df1468923fc9bfcb6681e5dbf817b1147bced9e0ed540",
+    "quick-oil-before.png": "ca106a483a96bbd3fc4bb5df2b1467f20a135b94073f4def01788df89f3b596e"
+  },
+  "quick_crossing": {
+    "document": "../studies/quick-crossing-canvas.json",
+    "document_sha256": "dcf8812a23dab2381f667c41752e168f1310b804658e83fd8e82e180ef94eac8",
+    "gesture": {
+      "nominal_width_px": 65,
+      "yellow_far_edge_x": 270,
+      "lift_x": 391,
+      "edge_scan_first_y": 69
+    },
+    "references": {
+      "filmed_oil": {
+        "title": "How to paint like Willem de Kooning",
+        "publisher": "The Museum of Modern Art",
+        "painter": "Corey D’Augustine",
+        "url": "https://www.youtube.com/watch?v=r7sJ_WNiSrs&t=539s",
+        "frame_size": [
+          1280,
+          720
+        ],
+        "source_fps": "24000/1001",
+        "nominal_width_px": 140,
+        "lift_x": 660,
+        "yellow_far_edge_x": 410,
+        "edge_scan_first_y": 414,
+        "registration": {
+          "before_index": 11,
+          "after_index": 19,
+          "affine": [
+            [
+              1.0700243662177986,
+              0.005114140719552605,
+              -64.6082216634289
+            ],
+            [
+              -0.025856617843512973,
+              1.0079756270020215,
+              12.971957812004188
+            ]
+          ],
+          "inliers": 47,
+          "survivors": 86,
+          "rms_px": 1.242
+        },
+        "before": {
+          "file": "quick-oil-before.png",
+          "source_seconds": 539.872667,
+          "source_crop_xyxy": [
+            345,
+            246,
+            882,
+            646
+          ],
+          "source_frame_png_sha256": "61e83f08ec8d33237de35657417be8f30db0a4ef891106a12426ba1676cdc5c9"
+        },
+        "after": {
+          "file": "quick-oil-after.png",
+          "source_seconds": 540.206333,
+          "source_crop_xyxy": [
+            20,
+            280,
+            845,
+            693
+          ],
+          "source_frame_png_sha256": "d87e5fc16dd9f19b33ce323cdc7d04dc945854e3aee9ab7600a5ee471f8594f8"
+        }
+      },
+      "brushes": {
+        "url": "https://brushes.bizar.ro/",
+        "author": "Luis Bizarro",
+        "browser_render": "quick-bizarro.png",
+        "input": "quick-bizarro-gesture.json",
+        "runtime": "bizarro-runtime.json",
+        "receipt": "quick-bizarro-receipt.json"
+      }
+    }
+  }
+}

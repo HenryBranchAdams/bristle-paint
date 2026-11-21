@@ -1,0 +1,44 @@
+{
+  "paper": "https://arxiv.org/pdf/2007.03647",
+  "repository_revision": "699b891446fd837d7711ee0fa8389d05fd26d68d",
+  "motion": {
+    "source": "https://github.com/manuelladron/ArtisticStyleRoboticPainting/blob/699b891446fd837d7711ee0fa8389d05fd26d68d/raw_data/Mocap_session_sample_01.csv",
+    "git_blob": "fff274b7781052c3c95584351143aebc84e4c0fd",
+    "bytes": 4457287,
+    "sha256": "83874c0f5672f37a6c4e456ca8114b6b6ee9eb5876b054df724f3c5eb6bdfddf",
+    "take": "110909_1",
+    "capture_hz": 120.0,
+    "exported_hz": 120.0,
+    "frames": 7160,
+    "missing_frame_numbers": 0,
+    "timespan_seconds": [
+      0.0,
+      59.658333
+    ],
+    "median_interval_seconds": 0.008333000000000368,
+    "position_units": "Millimeters",
+    "coordinate_space": "Global",
+    "rotation_order": "XYZ",
+    "complete_pose_frames": {
+      "brush_medium": 7144,
+      "paper_holder": 6008
+    },
+    "both_poses_complete": 5993
+  },
+  "sheet": {
+    "source": "https://github.com/manuelladron/ArtisticStyleRoboticPainting/blob/699b891446fd837d7711ee0fa8389d05fd26d68d/processed_data/brushstroke_scans/01.jpg",
+    "git_blob": "037341f310c7068c52e6d07696a58bee98f4892a",
+    "bytes": 2186126,
+    "sha256": "3db01f22857a2393c970c3622d2313c1d38cb5636f50e529929ea6e3223a297a",
+    "pixels": [
+      3275,
+      4347
+    ],
+    "dpi_metadata": [
+      400,
+      400
+    ]
+  },
+  "stroke_to_mark_registration": "unverified",
+  "physical_use": "Candidate handle kinematics. The two files supply no measured force, paint load or timed relief."
+}

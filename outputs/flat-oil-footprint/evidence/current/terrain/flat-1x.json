@@ -1,0 +1,42 @@
+{
+  "kernel": "a43c7d811f96b24f",
+  "contact": "cell_integral",
+  "condition": "flat",
+  "native_ground_rms_um": 52.08894027555994,
+  "test_ground_rms_um": 0.0,
+  "stage_ledgers": [
+    {
+      "paint_on_canvas": 3619.989658258506,
+      "donor_on_canvas": 3619.989658258506,
+      "remaining_brush": 20275.09976,
+      "paint_error": 0.00034174149186583236,
+      "donor_error": 0.0003472346579656005,
+      "seconds": 0.53
+    },
+    {
+      "paint_on_canvas": 2787.1821145368485,
+      "donor_on_canvas": 2787.1821145368485,
+      "remaining_brush": 832.80754,
+      "paint_error": 0.0003454631496424554,
+      "donor_error": 0.00034761475126288133,
+      "seconds": 1.14
+    },
+    {
+      "paint_on_canvas": 2915.992032563997,
+      "donor_on_canvas": 2915.992032563997,
+      "remaining_brush": 703.99763,
+      "paint_error": 0.00033743600124580553,
+      "donor_error": 0.00034466912347852485,
+      "seconds": 1.67
+    },
+    {
+      "paint_on_canvas": 2998.929519756861,
+      "donor_on_canvas": 2998.929519756861,
+      "remaining_brush": 621.06013,
+      "paint_error": 0.0003502431372908177,
+      "donor_error": 0.0003509872749418719,
+      "seconds": 2.2
+    }
+  ],
+  "filter": "constant at same datum"
+}

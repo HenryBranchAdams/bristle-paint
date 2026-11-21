@@ -1,0 +1,105 @@
+{
+  "kernel": "22cb1dde26a09552",
+  "native_scale": 4,
+  "machine": "arm64",
+  "steady_pull": {
+    "split": [
+      {
+        "model_seconds": 0.57,
+        "cpu_seconds": 2.853993,
+        "peak_depth": 3.7691030502319336,
+        "steps": 682,
+        "volume_across_faces": 677.741057996331,
+        "limited_donors": 18562
+      },
+      {
+        "model_seconds": 0.82,
+        "cpu_seconds": 6.022187,
+        "peak_depth": 4.08082389831543,
+        "steps": 1204,
+        "volume_across_faces": 1036.4107025500002,
+        "limited_donors": 77766
+      },
+      {
+        "model_seconds": 1.57,
+        "cpu_seconds": 18.537498,
+        "peak_depth": 4.519701957702637,
+        "steps": 3278,
+        "volume_across_faces": 1652.0449177495386,
+        "limited_donors": 488818
+      }
+    ],
+    "single": [
+      {
+        "model_seconds": 0.57,
+        "cpu_seconds": 2.739839,
+        "peak_depth": 3.7691030502319336,
+        "steps": 682,
+        "volume_across_faces": 677.741057996331,
+        "limited_donors": 18562
+      },
+      {
+        "model_seconds": 1.57,
+        "cpu_seconds": 17.468307,
+        "peak_depth": 4.519701957702637,
+        "steps": 3277,
+        "volume_across_faces": 1652.0448963989018,
+        "limited_donors": 488996
+      }
+    ],
+    "depth_relative_l1": 2.382239575216643e-08,
+    "donor_relative_l1": 2.382239575216643e-08,
+    "peak_cell_difference": 7.56978988647461e-05,
+    "deposited_volume_relative_change": -5.147351921008927e-12
+  },
+  "donor_stripe": {
+    "split": [
+      {
+        "model_seconds": 0.53,
+        "cpu_seconds": 5.6295649999999995,
+        "peak_depth": 11.289402961730957,
+        "steps": 7354,
+        "volume_across_faces": 1656.4331169553425,
+        "limited_donors": 6954
+      },
+      {
+        "model_seconds": 0.78,
+        "cpu_seconds": 14.832620999999996,
+        "peak_depth": 11.118059158325195,
+        "steps": 19079,
+        "volume_across_faces": 2607.94052876975,
+        "limited_donors": 30824
+      },
+      {
+        "model_seconds": 1.53,
+        "cpu_seconds": 43.103516,
+        "peak_depth": 11.219843864440918,
+        "steps": 54161,
+        "volume_across_faces": 3718.2100396964006,
+        "limited_donors": 147591
+      }
+    ],
+    "single": [
+      {
+        "model_seconds": 0.53,
+        "cpu_seconds": 5.854258999999999,
+        "peak_depth": 11.289402961730957,
+        "steps": 7354,
+        "volume_across_faces": 1656.4331169553425,
+        "limited_donors": 6954
+      },
+      {
+        "model_seconds": 1.53,
+        "cpu_seconds": 43.059426,
+        "peak_depth": 11.219843864440918,
+        "steps": 54160,
+        "volume_across_faces": 3718.210039802977,
+        "limited_donors": 147591
+      }
+    ],
+    "depth_relative_l1": 4.227833067915997e-11,
+    "donor_relative_l1": 4.227833067915997e-11,
+    "peak_cell_difference": 4.76837158203125e-07,
+    "deposited_volume_relative_change": 1.4972958734103513e-11
+  }
+}

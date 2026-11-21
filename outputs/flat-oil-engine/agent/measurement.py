@@ -1,0 +1,90 @@
+"""Portable material measurements. Writing a bundle requires only Python's standard library."""
+import csv
+import io
+import os
+import struct
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+from engine import ENGINE_ID, NATIVE_ID, encode, png
+
+
+CONTACT_COLUMNS = (
+    "revision", "brush", "stroke_ms", "pressed_tips", "bridge_only_tips",
+    "centroid_x_px", "centroid_y_px", "min_x_px", "min_y_px", "max_x_px", "max_y_px",
+)
+
+
+def entry(name):
+    # A replay of the same revision can be compared byte for byte.
+    info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    return info
+
+
+def write_plane(archive, name, dtype, width, height, data):
+    descriptor = repr(dict(descr=dtype, fortran_order=False, shape=(height, width))).encode("ascii")
+    padding = (-(10 + len(descriptor) + 1)) % 64
+    header = descriptor + b" " * padding + b"\n"
+    with archive.open(entry(name + ".npy"), "w") as stream:
+        stream.write(b"\x93NUMPY\x01\x00" + struct.pack("<H", len(header)) + header)
+        stream.write(data)
+
+
+def write_measurement(path, engine, revision, digest, crop=None, trace=None):
+    x, y, w, h = engine.rectangle(crop)
+    metadata = dict(
+        format="bristle-measurement/1", revision=revision, revision_id=digest,
+        kernel=NATIVE_ID, engine=ENGINE_ID, crop_xywh=[x, y, w, h],
+        canvas_size=[engine.width, engine.height], pixels_per_unit=engine.pixels_per_unit,
+        cell_area_material_units2=1 / engine.pixels_per_unit ** 2,
+        time_seconds=engine.stats()["time_seconds"],
+        fields=dict(amount="All stored paint per unit area, in engine units",
+                    occupied="True where the cell contains a positive amount of paint",
+                    mobile="Age-weighted depth used by the wet-contact model, in engine units",
+                    tooth="Procedural support contact relief, normalized from 0 to 1",
+                    appearance="Rendered RGB, 8 bits per channel"),
+    )
+    if trace is not None:
+        metadata["contact"] = (
+            "Tip counts and centers during each stroke, in full-canvas pixel coordinates. "
+            "The bounding box encloses pressed tip centers. A liquid bridge can persist beyond contact."
+        )
+    if "leveling" in engine.config:
+        metadata["leveling"] = engine.config["leveling"]
+    if engine.tracer_in_use or "leveling" in engine.config:
+        metadata["fields"].update(tracer="Passive donor tracer per unit area, including bound material",
+                                  bound="Immobilized base inventory per unit area",
+                                  bound_tracer="Donor tracer in the immobilized base per unit area")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(dir=path.parent, prefix="." + path.name + ".")
+    try:
+        with os.fdopen(fd, "wb") as output, zipfile.ZipFile(output, "w") as archive:
+            archive.writestr(entry("metadata.json"), (encode(metadata) + "\n").encode())
+            for name in ("amount", "mobile", "tooth", "tracer", "bound", "bound_tracer"):
+                if name not in metadata["fields"]:
+                    continue
+                values = engine.surface(name, (x, y, w, h))
+                if name == "amount":
+                    mask = bytes(v > 0 for v in values)
+                    write_plane(archive, "occupied", "|b1", w, h, mask)
+                if sys.byteorder != "little":
+                    values.byteswap()
+                write_plane(archive, name, "<f4", w, h, values)
+            archive.writestr(entry("appearance.png"), png(engine.pixels((x, y, w, h))))
+            if trace is not None:
+                archive.writestr(entry("contact.csv"), trace.encode())
+        os.replace(temporary, path)
+    finally:
+        Path(temporary).unlink(missing_ok=True)
+    return dict(measurement=str(path.resolve()), revision=revision, revision_id=digest)
+
+
+def trace_csv():
+    stream = io.StringIO(newline="")
+    rows = csv.writer(stream, lineterminator="\n")
+    rows.writerow(CONTACT_COLUMNS)
+    return stream, rows

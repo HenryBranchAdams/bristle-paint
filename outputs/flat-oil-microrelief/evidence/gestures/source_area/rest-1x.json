@@ -1,0 +1,55 @@
+{
+  "kernel": "146d09ea329b5be5",
+  "scale": 1,
+  "settings": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025,
+    "curvature": "graph",
+    "depth_to_length": 0.2,
+    "step_control": "face_mobility"
+  },
+  "rest": [
+    {
+      "elapsed_s": 0,
+      "cpu_s": 0.06963599999999999,
+      "steps": 80,
+      "rms_wet_slope": 0.258752989746787,
+      "excess_surface_area_mm2": 6.04571964756378,
+      "section_max": 1.4740417003631592,
+      "paint_on_canvas": 3637.696962081962,
+      "donor_on_canvas": 3637.696962081962,
+      "remaining_brush": 18763.94891,
+      "paint_error": 0.00036791803722735494,
+      "donor_error": 0.0003703002403199207,
+      "seconds": 0.57
+    },
+    {
+      "elapsed_s": 10,
+      "cpu_s": 0.071333,
+      "steps": 84,
+      "rms_wet_slope": 0.22112343156225414,
+      "excess_surface_area_mm2": 5.020657500204928,
+      "section_max": 1.60127592086792,
+      "paint_on_canvas": 3637.6969614403815,
+      "donor_on_canvas": 3637.6969614403815,
+      "remaining_brush": 18763.94891,
+      "paint_error": 0.0003685596175273531,
+      "donor_error": 0.00037094182061991887,
+      "seconds": 10.57
+    },
+    {
+      "elapsed_s": 60,
+      "cpu_s": 0.07726799999999999,
+      "steps": 101,
+      "rms_wet_slope": 0.1901874119455662,
+      "excess_surface_area_mm2": 4.200382317884614,
+      "section_max": 1.9340523481369019,
+      "paint_on_canvas": 3637.696962536722,
+      "donor_on_canvas": 3637.696962536722,
+      "remaining_brush": 18763.94891,
+      "paint_error": 0.00036746327714354265,
+      "donor_error": 0.0003698454802361084,
+      "seconds": 60.57
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "revision": 4,
+  "parent_document_sha256": "af2c8656a277f61287019b3f760f3dda60758b30ec0b046de59718f550c362a6",
+  "document_sha256": "055d306eca85a856ec51460379e2f9f2a5a798fa946f058ecb14e3e52e04fb25",
+  "png_sha256": "58c48c1f17b36cb5ba39703cc00d3a9f4a8716e507f9db02d638376a964026f3",
+  "frame": 96,
+  "strokes": 2,
+  "brush": {
+    "status": "carried",
+    "mode": "paint",
+    "bristles": 46,
+    "mean_relative_load": 0.3827853947472961,
+    "full_tip_width_px": 50.46908930928614
+  }
+}

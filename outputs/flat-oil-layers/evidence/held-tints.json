@@ -1,0 +1,761 @@
+{
+  "wavelength_nm": [
+    400.2,
+    699.6
+  ],
+  "bands": 103,
+  "captures": 15,
+  "raw_paint_regions": 58,
+  "independent_bare_tiles": 116,
+  "median_rms_between_adjacent_bare_tiles": 0.005373710399547572,
+  "max_rms_between_adjacent_bare_tiles": 0.01130772953849365,
+  "mean_reflectance_range_across_cards": {
+    "white": [
+      0.8041737316505423,
+      0.879831097247531
+    ],
+    "black": [
+      0.03239985156939953,
+      0.039818997563685746
+    ]
+  },
+  "calibration": {
+    "Chalk white": {
+      "censored_bands": 0,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": 0.3033617436885834,
+      "median_contrast_floor": 0.006011034715016895,
+      "black_and_white_fit_rms": 4.306827391808997e-17
+    },
+    "Titanium white": {
+      "censored_bands": 67,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": 0.006152093410491943,
+      "median_contrast_floor": 0.008659191928895997,
+      "black_and_white_fit_rms": 0.0037063824460912666
+    },
+    "French Ochre 40030": {
+      "censored_bands": 0,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": 0.012502670288085938,
+      "median_contrast_floor": 0.003577166217368028,
+      "black_and_white_fit_rms": 2.6638362254225312e-17
+    },
+    "Red lake": {
+      "censored_bands": 61,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": -0.0004690438508987427,
+      "median_contrast_floor": 0.001951059783720987,
+      "black_and_white_fit_rms": 0.0018212425376372483
+    },
+    "Bone black": {
+      "censored_bands": 103,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": -0.0034906361252069473,
+      "median_contrast_floor": 0.0019029721203642214,
+      "black_and_white_fit_rms": 0.006879173364700675
+    },
+    "Jaune de reseda": {
+      "censored_bands": 0,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": 0.4426412582397461,
+      "median_contrast_floor": 0.00750682396300864,
+      "black_and_white_fit_rms": 5.517751962343611e-17
+    },
+    "Lapis Lazuli from chile": {
+      "censored_bands": 0,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": 0.010643485933542252,
+      "median_contrast_floor": 0.0015098256281039922,
+      "black_and_white_fit_rms": 7.532449977922395e-18
+    },
+    "Indigo": {
+      "censored_bands": 103,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": -0.001236436888575554,
+      "median_contrast_floor": 0.001036873145397259,
+      "black_and_white_fit_rms": 0.005171117634801613
+    },
+    "Raw umber greenish": {
+      "censored_bands": 103,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": -0.0011741071939468384,
+      "median_contrast_floor": 0.001,
+      "black_and_white_fit_rms": 0.002013241763586636
+    },
+    "French Ochre JALS 40060": {
+      "censored_bands": 36,
+      "energy_constrained_bands": 0,
+      "bands": 103,
+      "median_paint_contrast": 0.010613352060317993,
+      "median_contrast_floor": 0.0038844719227104484,
+      "black_and_white_fit_rms": 0.00048002794750096495
+    }
+  },
+  "training": "unmixed paints only",
+  "held_out_tints": [
+    {
+      "paint": "Bone black",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.3710492305167596,
+            "delta_e00": 25.233234651314596
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.18754498064324143,
+            "delta_e00": 30.228249893609615
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.36829837986321606,
+            "delta_e00": 23.91697149410703
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.38095699542917105,
+            "delta_e00": 26.248200848421224
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.17724445829910954,
+            "delta_e00": 29.12639027237658
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.374337005332189,
+            "delta_e00": 24.56741403942717
+          }
+        }
+      }
+    },
+    {
+      "paint": "Bone black",
+      "mass_fraction": 0.5,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.3496562905200531,
+            "delta_e00": 32.76336388563302
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.12026869718257555,
+            "delta_e00": 22.181244737921663
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.3038738339207324,
+            "delta_e00": 28.544389248878797
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.34915111404239935,
+            "delta_e00": 32.52800579838028
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.12005307416861703,
+            "delta_e00": 22.383229278866164
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.30155438564497683,
+            "delta_e00": 27.91102472761551
+          }
+        }
+      }
+    },
+    {
+      "paint": "Chalk white",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.047536421404344255,
+            "delta_e00": 3.5960329487813047
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.1799332059411511,
+            "delta_e00": 7.99084146090849
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.08528253057962903,
+            "delta_e00": 4.234577984242237
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.04831649447593826,
+            "delta_e00": 4.003565163141523
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.16982645296567486,
+            "delta_e00": 8.103478386264934
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.15546032209469013,
+            "delta_e00": 4.506007883207635
+          }
+        }
+      }
+    },
+    {
+      "paint": "Chalk white",
+      "mass_fraction": 0.49,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.06126523801989378,
+            "delta_e00": 3.534668150478582
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.2226097526372759,
+            "delta_e00": 9.091388652848668
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.13396146685899235,
+            "delta_e00": 5.258241792517353
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.029741776578468698,
+            "delta_e00": 3.077129102797214
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.16229724250859734,
+            "delta_e00": 7.933334754681373
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.20473773837509868,
+            "delta_e00": 7.042505949725671
+          }
+        }
+      }
+    },
+    {
+      "paint": "French Ochre 40030",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.11002434568907167,
+            "delta_e00": 9.774952333747837
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.2951495448792024,
+            "delta_e00": 16.208740436468375
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.08900789784615287,
+            "delta_e00": 7.7722497022123544
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.1253317573311205,
+            "delta_e00": 9.820973912953802
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.26321489272599197,
+            "delta_e00": 15.273100783696393
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.0961714385975316,
+            "delta_e00": 8.318480792504303
+          }
+        }
+      }
+    },
+    {
+      "paint": "French Ochre 40030",
+      "mass_fraction": 0.5,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.16011636341305688,
+            "delta_e00": 12.179311077929142
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.20560186865148722,
+            "delta_e00": 14.417167168313188
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.10661126663007452,
+            "delta_e00": 9.661326482043254
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.18930954687997378,
+            "delta_e00": 13.406019360861908
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.16856575122322906,
+            "delta_e00": 12.883262077765481
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.12619401909090994,
+            "delta_e00": 10.885649781699835
+          }
+        }
+      }
+    },
+    {
+      "paint": "French Ochre JALS 40060",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.09537317937780185,
+            "delta_e00": 9.125098298233544
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.3172584878807185,
+            "delta_e00": 20.559929000801073
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.0851311823261697,
+            "delta_e00": 8.74238131957327
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.12372325732407367,
+            "delta_e00": 9.605541811250626
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.27093690959441213,
+            "delta_e00": 19.268360414282622
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.10209976955753877,
+            "delta_e00": 9.54209996901019
+          }
+        }
+      }
+    },
+    {
+      "paint": "French Ochre JALS 40060",
+      "mass_fraction": 0.5,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.10670783187643211,
+            "delta_e00": 9.84269913650836
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.2685954416641759,
+            "delta_e00": 20.907548385917142
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.07963996972088347,
+            "delta_e00": 8.170075582130044
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.11853236696466031,
+            "delta_e00": 10.185561968134554
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.25271131559904875,
+            "delta_e00": 20.520363725166927
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.08977175622636656,
+            "delta_e00": 9.216746012548331
+          }
+        }
+      }
+    },
+    {
+      "paint": "Indigo",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.23764823937711613,
+            "delta_e00": 17.341991073583767
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.3064131501354977,
+            "delta_e00": 43.42089097688969
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.2483282494352453,
+            "delta_e00": 17.030646768272057
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.25052773913148385,
+            "delta_e00": 17.901263872657793
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.29174295041510334,
+            "delta_e00": 42.1922907110859
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.2552554100169706,
+            "delta_e00": 17.061750428882608
+          }
+        }
+      }
+    },
+    {
+      "paint": "Indigo",
+      "mass_fraction": 0.5,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.2538477888530871,
+            "delta_e00": 23.6970422065944
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.20483266809957892,
+            "delta_e00": 33.843485077638086
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.22422085785195156,
+            "delta_e00": 20.641522727371267
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.2551122780411491,
+            "delta_e00": 23.92936676163934
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.20342175902768314,
+            "delta_e00": 33.605098719747915
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.22129349179763094,
+            "delta_e00": 20.244569272848477
+          }
+        }
+      }
+    },
+    {
+      "paint": "Jaune de reseda",
+      "mass_fraction": 0.5,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.05700205013093371,
+            "delta_e00": 3.8392206904980894
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.2191684343627833,
+            "delta_e00": 12.806794458582983
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.06262323702575802,
+            "delta_e00": 5.377730340793308
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.05237174456691613,
+            "delta_e00": 3.6030635936994053
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.21656890047630514,
+            "delta_e00": 13.51558968871467
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.2765036787897881,
+            "delta_e00": 17.30545337974669
+          }
+        }
+      }
+    },
+    {
+      "paint": "Lapis Lazuli from chile",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.18114058813718328,
+            "delta_e00": 5.976969462209751
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.703127387741503,
+            "delta_e00": 54.63537766086972
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.2266008785531512,
+            "delta_e00": 7.235013322567795
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.16757416134474665,
+            "delta_e00": 5.424860952593908
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.6878017833025752,
+            "delta_e00": 54.31430606586414
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.22685232845463915,
+            "delta_e00": 7.069412262405078
+          }
+        }
+      }
+    },
+    {
+      "paint": "Lapis Lazuli from chile",
+      "mass_fraction": 0.5,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.17970854136090464,
+            "delta_e00": 6.362449044225136
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.640816436346874,
+            "delta_e00": 57.19203861515028
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.2716215972902441,
+            "delta_e00": 11.1614826886394
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.15937522407924595,
+            "delta_e00": 5.254792634602477
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.6179726250626979,
+            "delta_e00": 56.256589476554005
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.26932363543324067,
+            "delta_e00": 10.579975953228802
+          }
+        }
+      }
+    },
+    {
+      "paint": "Raw umber greenish",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.05605396105558289,
+            "delta_e00": 4.347485987712481
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.46104358694386904,
+            "delta_e00": 47.63331732620329
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.06447276172590484,
+            "delta_e00": 3.3009769285927906
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.06279900651212178,
+            "delta_e00": 4.397066389013458
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.45138164645985157,
+            "delta_e00": 47.202777999830985
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.06864803890583057,
+            "delta_e00": 3.442721183277509
+          }
+        }
+      }
+    },
+    {
+      "paint": "Raw umber greenish",
+      "mass_fraction": 0.49,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.0880237324722302,
+            "delta_e00": 7.640918921604762
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.3508342923600193,
+            "delta_e00": 46.32644952336816
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.06126561223996016,
+            "delta_e00": 4.157990916508077
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.09254365270810978,
+            "delta_e00": 7.598679783660561
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.3451730016968439,
+            "delta_e00": 46.06655706323622
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.06352697315009849,
+            "delta_e00": 4.369892244830636
+          }
+        }
+      }
+    },
+    {
+      "paint": "Red lake",
+      "mass_fraction": 0.33,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.14470213507816437,
+            "delta_e00": 17.301582403015818
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.3056236956104611,
+            "delta_e00": 32.644235040585464
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.14458420025628893,
+            "delta_e00": 17.654515920810844
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.1582871132540932,
+            "delta_e00": 18.681580406134643
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.2894121719469373,
+            "delta_e00": 31.534212740409647
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.1575512541997633,
+            "delta_e00": 19.27172288236404
+          }
+        }
+      }
+    },
+    {
+      "paint": "Red lake",
+      "mass_fraction": 0.49,
+      "backings": {
+        "white": {
+          "finite": {
+            "rms_reflectance": 0.1805308267509663,
+            "delta_e00": 22.908721409343837
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.23714783376831633,
+            "delta_e00": 28.537905905297613
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.15468385001300922,
+            "delta_e00": 19.93637025628942
+          }
+        },
+        "black": {
+          "finite": {
+            "rms_reflectance": 0.19444573978077215,
+            "delta_e00": 24.09596182757889
+          },
+          "opaque_equal_scatter": {
+            "rms_reflectance": 0.21919333451365014,
+            "delta_e00": 26.88912126058545
+          },
+          "linear_reflectance": {
+            "rms_reflectance": 0.17027953053024153,
+            "delta_e00": 21.44910743920275
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "finite": {
+      "rms_reflectance": 0.15995549213170665,
+      "delta_e00": 12.800805172615767
+    },
+    "opaque_equal_scatter": {
+      "rms_reflectance": 0.2980437569069135,
+      "delta_e00": 28.99099022766185
+    },
+    "linear_reflectance": {
+      "rms_reflectance": 0.1726402514216138,
+      "delta_e00": 12.517088167002193
+    }
+  },
+  "sensitivity": [
+    {
+      "floor_multiplier": 0.5,
+      "pigment_paint_to_titanium_paint_density": 0.5,
+      "rms_reflectance": 0.12862395644197924,
+      "delta_e00": 11.975458607492907
+    },
+    {
+      "floor_multiplier": 0.5,
+      "pigment_paint_to_titanium_paint_density": 1.0,
+      "rms_reflectance": 0.16244151895522302,
+      "delta_e00": 13.168167999174363
+    },
+    {
+      "floor_multiplier": 0.5,
+      "pigment_paint_to_titanium_paint_density": 2.0,
+      "rms_reflectance": 0.21272310480276627,
+      "delta_e00": 14.467042227334467
+    },
+    {
+      "floor_multiplier": 1.0,
+      "pigment_paint_to_titanium_paint_density": 0.5,
+      "rms_reflectance": 0.12851884333441305,
+      "delta_e00": 11.582432878619393
+    },
+    {
+      "floor_multiplier": 1.0,
+      "pigment_paint_to_titanium_paint_density": 1.0,
+      "rms_reflectance": 0.15995549213170665,
+      "delta_e00": 12.800805172615767
+    },
+    {
+      "floor_multiplier": 1.0,
+      "pigment_paint_to_titanium_paint_density": 2.0,
+      "rms_reflectance": 0.21041800262421878,
+      "delta_e00": 14.219172570271624
+    },
+    {
+      "floor_multiplier": 2.0,
+      "pigment_paint_to_titanium_paint_density": 0.5,
+      "rms_reflectance": 0.13034088061494614,
+      "delta_e00": 11.003912448435138
+    },
+    {
+      "floor_multiplier": 2.0,
+      "pigment_paint_to_titanium_paint_density": 1.0,
+      "rms_reflectance": 0.15492500243789287,
+      "delta_e00": 12.151506361994674
+    },
+    {
+      "floor_multiplier": 2.0,
+      "pigment_paint_to_titanium_paint_density": 2.0,
+      "rms_reflectance": 0.20529880076776125,
+      "delta_e00": 13.768398223776098
+    }
+  ],
+  "excluded_tints": [
+    "Krapplack red 0.33",
+    "Krapplack red 0.50"
+  ],
+  "excluded_reason": "no matched pure base paint",
+  "interpretation": "Measured bare-card and dry-paint spectra. The fraction-to-volume conversion, optical thickness per application and censoring regularization are model assumptions."
+}

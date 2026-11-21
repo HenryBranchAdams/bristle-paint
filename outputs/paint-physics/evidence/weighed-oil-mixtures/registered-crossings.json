@@ -1,0 +1,194 @@
+{
+  "pigment_codes": [
+    "CB",
+    "CR"
+  ],
+  "mixed_mass_fraction_interval": [
+    0.05,
+    0.95
+  ],
+  "endpoint_source": "Winton measured pure paint in both opaque mixing laws",
+  "material_source": "RealBrush paths replayed by the preferred engine. Pigment identities in the original scans are unknown.",
+  "rows": [
+    {
+      "index": 14,
+      "scale": 1,
+      "study_sha256": "6d3e22957c631a3fa3f5404ff42400845837e1c82cda0156d0074805e94dbdcf",
+      "bundle_sha256": "1d96078e67bc8022929b8695d42b1a8901edc6d9ebfd18c2acbf2e1ffc40d8ca",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.22044710086945185,
+          "mixed_area_fraction_of_camera_window": 0.8970899987476196,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.496611547022434
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.13955413018769394,
+          "mixed_area_fraction_of_camera_window": 0.9029846375983527,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.051827309474762
+        }
+      }
+    },
+    {
+      "index": 14,
+      "scale": 2,
+      "study_sha256": "afc949916419ac97991bb427a580bc5336c2ae9f403b542fdac0ae15348f7337",
+      "bundle_sha256": "83452ab7ed83369df2328a3c7822ed8919ac0b0d69ce12f3a08c1e1edfb39df8",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.18766613161008144,
+          "mixed_area_fraction_of_camera_window": 0.8060835532071845,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.181208736457117
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.12626244247389118,
+          "mixed_area_fraction_of_camera_window": 0.7961898670780638,
+          "mean_optical_law_delta_e_on_mixed_cells": 7.822330645018928
+        }
+      }
+    },
+    {
+      "index": 14,
+      "scale": 4,
+      "study_sha256": "29bcd10821ff823108222fbb6e92c1f83515e023afdac358a2131df996096a44",
+      "bundle_sha256": "f7bdeaa0bed19493b324dacaf96618350fd6feaeed5ec060bb6b90e1ba296433",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.16611620249338424,
+          "mixed_area_fraction_of_camera_window": 0.7133074683596715,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.03152108041824
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.11506907869821609,
+          "mixed_area_fraction_of_camera_window": 0.7219244171171597,
+          "mean_optical_law_delta_e_on_mixed_cells": 7.580708268094907
+        }
+      }
+    },
+    {
+      "index": 23,
+      "scale": 1,
+      "study_sha256": "a83bf86454d85de001713360e3408106566b801d1a2d93698655c03dd77f6e17",
+      "bundle_sha256": "78523e8563640e94e9966ee3eeb721a40c9933820cb92be52975ca42ba6a2f18",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.22933416035712573,
+          "mixed_area_fraction_of_camera_window": 0.9418262546068352,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.70114735841659
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.1291040664570194,
+          "mixed_area_fraction_of_camera_window": 0.9204108280355133,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.021651912489803
+        }
+      }
+    },
+    {
+      "index": 23,
+      "scale": 2,
+      "study_sha256": "99f8d38bcd7556716e928a1c36e52046189f067195068c0cf8127151918b0001",
+      "bundle_sha256": "1cc182a2496cda208a8a6e7b24fa6ac455766d755dcd746127ee1df92015e7f7",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.1948646830058193,
+          "mixed_area_fraction_of_camera_window": 0.8077212297356922,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.433607120876278
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.11685545625640183,
+          "mixed_area_fraction_of_camera_window": 0.8279673534615104,
+          "mean_optical_law_delta_e_on_mixed_cells": 7.823385500793196
+        }
+      }
+    },
+    {
+      "index": 23,
+      "scale": 4,
+      "study_sha256": "b952a22926656d86b89649edf73ea81e7828651f60f45a221c51753f82cd8b4f",
+      "bundle_sha256": "f9dcfcca55d63c0d37da6e05a33d8c590e38266b5dbaa29bc713706b562148b6",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.1764099335060904,
+          "mixed_area_fraction_of_camera_window": 0.697949074367795,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.231095194254902
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.10525990437137119,
+          "mixed_area_fraction_of_camera_window": 0.7393840905379654,
+          "mean_optical_law_delta_e_on_mixed_cells": 7.6380879206439305
+        }
+      }
+    },
+    {
+      "index": 27,
+      "scale": 1,
+      "study_sha256": "797be3545cd35f0e5f394abf3901100926c9a9bd3118129210a265d506587fcc",
+      "bundle_sha256": "664b3658345764905ffa4901e772a175669e8f8f0467c1117e6e7d619b1bd024",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.28113799145617496,
+          "mixed_area_fraction_of_camera_window": 0.9558483559814149,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.904475000375422
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.1640153423549829,
+          "mixed_area_fraction_of_camera_window": 0.9444651327874475,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.529484883321112
+        }
+      }
+    },
+    {
+      "index": 27,
+      "scale": 2,
+      "study_sha256": "ef8c645e2f17ab44cbad8de663207653662f73170804c7c25b938fce808b1139",
+      "bundle_sha256": "20f556dfe190e74fea71f216e2309cb971cf8bc8b5b087a91fff15a0768717a6",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.24177961395542455,
+          "mixed_area_fraction_of_camera_window": 0.850544922546306,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.514632881162141
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.14967456898092216,
+          "mixed_area_fraction_of_camera_window": 0.8354473166897735,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.22209602845789
+        }
+      }
+    },
+    {
+      "index": 27,
+      "scale": 4,
+      "study_sha256": "32b31327ed0e483f4d0ba71093871bfe6b3b023702cd54bdab99896f5f00d498",
+      "bundle_sha256": "e768497a4e7f5170bc6224ac273fafad98d9312a530b9f18238bfd9b4f72933c",
+      "max_channel_difference_vs_dense_independent_lookup": 1,
+      "registered_paint_and_tracer_match_archive": true,
+      "windows": {
+        "near": {
+          "tagged_share_of_paint_mass": 0.22002113459514172,
+          "mixed_area_fraction_of_camera_window": 0.7474847076673407,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.291105434335854
+        },
+        "far": {
+          "tagged_share_of_paint_mass": 0.1386926094226514,
+          "mixed_area_fraction_of_camera_window": 0.7434323478858912,
+          "mean_optical_law_delta_e_on_mixed_cells": 8.018613507296653
+        }
+      }
+    }
+  ]
+}

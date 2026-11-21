@@ -1,0 +1,10 @@
+{
+  "kernel": "22cb1dde26a09552",
+  "native_scale": 4,
+  "study_source_sha256": "7385d60bea989adef8792b1fe734ee915d981cab6bbf7b6e88b2fcd7e192aeb8",
+  "public_revision_id": "9c18d0612c50bc1433b76571755139cedb135cd4426caaf0dde69cf066fcf94f",
+  "image_sha256": "22dc24e8657b55e7b33a29ff884d77ae8061f33d7ee56a21e3a6684eac709db0",
+  "ordinary_measurement_matches_benchmark_image_depth_and_bare_scan": true,
+  "maximum_interface_identity_error_um": 2.1159648895263672e-05,
+  "sampled_contact_rows": 39
+}

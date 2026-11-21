@@ -1,0 +1,347 @@
+{
+  "kernel": "d8b5aad6c5a0f5d1",
+  "mm_per_material_unit": 0.2,
+  "straight_and_depletion": [
+    {
+      "scale": 1,
+      "seed": 2026,
+      "deposited_units": 29389.912346107947,
+      "supplied_units": 29868.86167,
+      "material_balance_error": 0.001053,
+      "hairs": 138,
+      "volume_at_50pct_mm": 37.112059662409614,
+      "volume_at_90pct_mm": 91.79445127924438,
+      "volume_in_last_50mm_fraction": 0.07172694867183273,
+      "sections": {
+        "10": {
+          "acf_half_mm": 0.10173682556972063,
+          "p95_minus_p05": 1.0100392699241647,
+          "center_90pct_volume_width_mm": 13.5435878316049,
+          "peak_depth": 2.146998167037964
+        },
+        "75": {
+          "acf_half_mm": 0.13922231160091114,
+          "p95_minus_p05": 0.8754702729056593,
+          "center_90pct_volume_width_mm": 12.428045242240874,
+          "peak_depth": 1.3329246044158936
+        },
+        "140": {
+          "acf_half_mm": 0.19972236299465224,
+          "p95_minus_p05": 0.4504747465252876,
+          "center_90pct_volume_width_mm": 10.654441222407229,
+          "peak_depth": 0.7111560106277466
+        }
+      }
+    },
+    {
+      "scale": 2,
+      "seed": 2026,
+      "deposited_units": 29363.366407745416,
+      "supplied_units": 29868.86167,
+      "material_balance_error": 0.000549,
+      "hairs": 138,
+      "volume_at_50pct_mm": 36.89855688088215,
+      "volume_at_90pct_mm": 91.30451498699549,
+      "volume_in_last_50mm_fraction": 0.0695834277268642,
+      "sections": {
+        "10": {
+          "acf_half_mm": 0.09153073177217579,
+          "p95_minus_p05": 1.2641001343727112,
+          "center_90pct_volume_width_mm": 13.489378575344613,
+          "peak_depth": 2.1106972694396973
+        },
+        "75": {
+          "acf_half_mm": 0.10053050972722305,
+          "p95_minus_p05": 0.9506811145693064,
+          "center_90pct_volume_width_mm": 12.506039015078334,
+          "peak_depth": 1.3631181716918945
+        },
+        "140": {
+          "acf_half_mm": 0.1571984468652602,
+          "p95_minus_p05": 0.6270688772201538,
+          "center_90pct_volume_width_mm": 10.63800967533103,
+          "peak_depth": 0.7464889287948608
+        }
+      }
+    },
+    {
+      "scale": 4,
+      "seed": 2026,
+      "deposited_units": 29362.788732641457,
+      "supplied_units": 29868.86167,
+      "material_balance_error": -0.001368,
+      "hairs": 138,
+      "volume_at_50pct_mm": 36.933189449817476,
+      "volume_at_90pct_mm": 91.38904979028638,
+      "volume_in_last_50mm_fraction": 0.06978087892265493,
+      "sections": {
+        "10": {
+          "acf_half_mm": 0.08985138830485634,
+          "p95_minus_p05": 1.2960690557956691,
+          "center_90pct_volume_width_mm": 13.48980073082385,
+          "peak_depth": 2.0821367502212556
+        },
+        "75": {
+          "acf_half_mm": 0.09750828479182544,
+          "p95_minus_p05": 0.9807508680969506,
+          "center_90pct_volume_width_mm": 12.510080267577084,
+          "peak_depth": 1.311470627784729
+        },
+        "140": {
+          "acf_half_mm": 0.159391457396501,
+          "p95_minus_p05": 0.6070011258125313,
+          "center_90pct_volume_width_mm": 10.600401069706777,
+          "peak_depth": 0.7808940410614015
+        }
+      }
+    },
+    {
+      "scale": 4,
+      "seed": 2027,
+      "deposited_units": 27747.97540852427,
+      "supplied_units": 28237.02833,
+      "material_balance_error": -0.00036,
+      "hairs": 138,
+      "volume_at_50pct_mm": 34.88435937724211,
+      "volume_at_90pct_mm": 88.08058980127595,
+      "volume_in_last_50mm_fraction": 0.0623372936140429,
+      "sections": {
+        "10": {
+          "acf_half_mm": 0.08175710788846251,
+          "p95_minus_p05": 1.2312773615121806,
+          "center_90pct_volume_width_mm": 13.145268297423012,
+          "peak_depth": 2.153196930885315
+        },
+        "75": {
+          "acf_half_mm": 0.10695104944213817,
+          "p95_minus_p05": 0.8410057667642814,
+          "center_90pct_volume_width_mm": 13.051297913731483,
+          "peak_depth": 1.2686773538589478
+        },
+        "140": {
+          "acf_half_mm": 0.1069404253989606,
+          "p95_minus_p05": 0.31151336431503296,
+          "center_90pct_volume_width_mm": 13.764976625660882,
+          "peak_depth": 0.7005373239517212
+        }
+      }
+    },
+    {
+      "scale": 4,
+      "seed": 2028,
+      "deposited_units": 28072.037631130574,
+      "supplied_units": 28475.32147,
+      "material_balance_error": -0.000322,
+      "hairs": 138,
+      "volume_at_50pct_mm": 34.05127212276972,
+      "volume_at_90pct_mm": 85.44474164219517,
+      "volume_in_last_50mm_fraction": 0.052338479927918555,
+      "sections": {
+        "10": {
+          "acf_half_mm": 0.08619622842474062,
+          "p95_minus_p05": 1.4437463879585266,
+          "center_90pct_volume_width_mm": 13.249881076960293,
+          "peak_depth": 2.3107556104660034
+        },
+        "75": {
+          "acf_half_mm": 0.1327605476326543,
+          "p95_minus_p05": 0.9822287780698388,
+          "center_90pct_volume_width_mm": 13.329028721874714,
+          "peak_depth": 1.167756378650665
+        },
+        "140": {
+          "acf_half_mm": 0.11011155743117884,
+          "p95_minus_p05": 0.16526753269135855,
+          "center_90pct_volume_width_mm": 8.904154378145764,
+          "peak_depth": 0.3716131001710892
+        }
+      }
+    }
+  ],
+  "pressure": {
+    "samples": 151,
+    "maximum_pressed_tips": 138,
+    "maximum_bridge_only_tips": 31,
+    "selected": [
+      {
+        "stroke_ms": 0.0,
+        "handle_x_mm": 10.0,
+        "handle_y_mm": 27.200000000000003,
+        "pressure": 0.0,
+        "pressed_tips": 0,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": null,
+        "center_x_mm": null,
+        "center_y_mm": null,
+        "offset_mm": null
+      },
+      {
+        "stroke_ms": 740.506329113924,
+        "handle_x_mm": 24.810126582278485,
+        "handle_y_mm": 27.200000000000003,
+        "pressure": 0.41468354430379745,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 13.293394470214844,
+        "center_x_mm": 24.50456143807674,
+        "center_y_mm": 27.200795535764833,
+        "offset_mm": 0.30556617978465206
+      },
+      {
+        "stroke_ms": 1500.0,
+        "handle_x_mm": 40.0,
+        "handle_y_mm": 27.200000000000003,
+        "pressure": 0.84,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 15.263433837890625,
+        "center_x_mm": 39.55383152616197,
+        "center_y_mm": 27.18987938701243,
+        "offset_mm": 0.44628324397651575
+      },
+      {
+        "stroke_ms": 2240.506329113924,
+        "handle_x_mm": 54.810126582278485,
+        "handle_y_mm": 27.200000000000003,
+        "pressure": 0.4253164556962025,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 15.977410888671876,
+        "center_x_mm": 53.640382451596466,
+        "center_y_mm": 27.19420258895211,
+        "offset_mm": 1.1697584969727293
+      },
+      {
+        "stroke_ms": 3000.0,
+        "handle_x_mm": 70.0,
+        "handle_y_mm": 27.200000000000003,
+        "pressure": 0.0,
+        "pressed_tips": 0,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": null,
+        "center_x_mm": null,
+        "center_y_mm": null,
+        "offset_mm": null
+      }
+    ]
+  },
+  "turn": {
+    "samples": 124,
+    "maximum_pressed_tips": 138,
+    "maximum_bridge_only_tips": 0,
+    "selected": [
+      {
+        "stroke_ms": 1206.896551724138,
+        "handle_x_mm": 34.13793103448276,
+        "handle_y_mm": 27.200000000000003,
+        "pressure": 0.72,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 14.791767883300782,
+        "center_x_mm": 33.70029582148013,
+        "center_y_mm": 27.202515201292176,
+        "offset_mm": 0.43764244069491015
+      },
+      {
+        "stroke_ms": 1300.0,
+        "handle_x_mm": 35.0,
+        "handle_y_mm": 28.200000000000003,
+        "pressure": 0.72,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 14.758512878417969,
+        "center_x_mm": 34.9412500353827,
+        "center_y_mm": 27.802962217469144,
+        "offset_mm": 0.4013608838683129
+      },
+      {
+        "stroke_ms": 1742.857142857143,
+        "handle_x_mm": 35.0,
+        "handle_y_mm": 37.05714285714286,
+        "pressure": 0.72,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 14.778436279296876,
+        "center_x_mm": 34.95838264797045,
+        "center_y_mm": 36.625755708113964,
+        "offset_mm": 0.4333899818145639
+      },
+      {
+        "stroke_ms": 1842.857142857143,
+        "handle_x_mm": 35.0,
+        "handle_y_mm": 37.34285714285715,
+        "pressure": 0.72,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 14.711712646484376,
+        "center_x_mm": 34.96001191070115,
+        "center_y_mm": 37.685214410311936,
+        "offset_mm": 0.34468470500572246
+      },
+      {
+        "stroke_ms": 2200.0,
+        "handle_x_mm": 35.0,
+        "handle_y_mm": 30.200000000000003,
+        "pressure": 0.72,
+        "pressed_tips": 138,
+        "bridge_only_tips": 0,
+        "tip_width_y_mm": 14.497224426269533,
+        "center_x_mm": 34.96073953379756,
+        "center_y_mm": 30.64828994308693,
+        "offset_mm": 0.4500058413835475
+      }
+    ]
+  },
+  "wet_crossing": {
+    "fresh_blue": {
+      "picked_up_units": 3288.6061,
+      "redeposited_units": 1841.30899,
+      "printed_on_initially_bare_units": 1089.3429281996707,
+      "inventory_change_units": -1447.2971097263023,
+      "changed_bare_cells": 16003,
+      "balance_error": 0.000702
+    },
+    "fresh_red": {
+      "picked_up_units": 3288.6061,
+      "redeposited_units": 1841.30899,
+      "printed_on_initially_bare_units": 1089.3429281996707,
+      "inventory_change_units": -1447.2971097263023,
+      "changed_bare_cells": 15983,
+      "balance_error": 0.000702
+    },
+    "aged": {
+      "picked_up_units": 0.0,
+      "redeposited_units": 0.0,
+      "printed_on_initially_bare_units": 0.0,
+      "inventory_change_units": 0.0,
+      "changed_bare_cells": 0,
+      "balance_error": 0.000549
+    },
+    "blank": {
+      "picked_up_units": 0.0,
+      "redeposited_units": 0.0,
+      "printed_on_initially_bare_units": 0.0,
+      "inventory_change_units": 0.0,
+      "changed_bare_cells": 0,
+      "balance_error": 0.0
+    },
+    "recolor_same_amount_every_cell": true
+  },
+  "undisturbed": {
+    "0": {
+      "mobile_units": 26902.4607679182,
+      "changed_amount_cells": 0,
+      "rgb_identical": true
+    },
+    "60": {
+      "mobile_units": 9896.86216829971,
+      "changed_amount_cells": 0,
+      "rgb_identical": true
+    },
+    "600": {
+      "mobile_units": 0.0,
+      "changed_amount_cells": 0,
+      "rgb_identical": true
+    }
+  }
+}

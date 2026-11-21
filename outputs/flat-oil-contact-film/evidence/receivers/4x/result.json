@@ -1,0 +1,64 @@
+{
+  "scale": 4,
+  "evidence": "Manufactured same-load, same-pose transfer. Receiver mass is a prediction.",
+  "kernel": "7faaea2e4e0e3778",
+  "settings": {
+    "brush_width_mm": 15.0,
+    "charge_calibration": {
+      "base_density_mg_per_mm3": 1.25,
+      "capacity_mm3": {
+        "flat": 40.0
+      },
+      "donor_density_mg_per_mm3": 1.48,
+      "mm_per_unit": 0.2,
+      "paint_unit_um": 40.0
+    },
+    "contact_sampling": "source_area",
+    "footprint": "cell_integral",
+    "full_indent_um": 500.0,
+    "leveling": {
+      "capillary_rate": 0.003,
+      "curvature": "graph",
+      "depth_to_length": 0.2,
+      "step_control": "face_mobility",
+      "yield_threshold": 0.025
+    },
+    "mm_per_unit": 0.2,
+    "open_seconds": 60.0,
+    "paint_unit_um": 40.0,
+    "paper": "#eee8dc",
+    "seed": 2026,
+    "support": "primed_canvas",
+    "wet_exchange": "film_split"
+  },
+  "stages": {
+    "before": {
+      "straight_mg": 1.0641271494276225,
+      "before_pull_mg": 13.500000153203013,
+      "donor_mg": [
+        0.37183528860124365,
+        0.18287421317094693
+      ],
+      "total_mg": [
+        1.1401904125062534,
+        0.7293552492682907
+      ]
+    },
+    "after": {
+      "straight_mg": 1.0641271494276225,
+      "before_pull_mg": 13.500000153203013,
+      "donor_mg": [
+        1.110718253439704,
+        0.47849900659490274
+      ],
+      "total_mg": [
+        1.9972150694190045,
+        0.9743285629285019
+      ]
+    },
+    "same_grid_donor_shape_change": [
+      0.29278179536346755,
+      0.2807259046322754
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+brush,filament,width_mm,thickness_mm,bristle_length_mm,bristle_mass_g,pickup_g,four_cycle_release_g,fully_covered_cm2
+A,circular,50,15,70,19,4.0,3.0,205
+B,Greek cross,50,15,70,16,4.5,3.25,275
+C,potent cross,50,15,70,16,5.0,4.0,260
+D,trefoil,80,19,95.25,82,8.0,5.1,198
+E,Greek cross,80,19,95.25,55,10.0,6.3,420
+F,potent cross,80,19,95.25,71,9.1,6.4,405

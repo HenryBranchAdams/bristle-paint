@@ -1,0 +1,105 @@
+{
+  "kernel": "942567a9914627d4",
+  "scale": 1,
+  "hold_s": 0.1,
+  "cases": {
+    "small-peak-1": {
+      "cpu_s": 0.028059,
+      "steps": 86,
+      "volume_across_faces": 343.5557525644707,
+      "limited_donors": 6,
+      "paint_on_canvas": 3499.684670488945,
+      "donor_on_canvas": 3499.684670488945,
+      "remaining_brush": 20395.40479,
+      "paint_error": 0.00029951105352665763,
+      "donor_error": 0.0002984594193549128,
+      "seconds": 0.63
+    },
+    "small-faces-1": {
+      "cpu_s": 0.02612700000000001,
+      "steps": 82,
+      "volume_across_faces": 344.3746300942083,
+      "limited_donors": 6,
+      "paint_on_canvas": 3499.684658568948,
+      "donor_on_canvas": 3499.684658568948,
+      "remaining_brush": 20395.40479,
+      "paint_error": 0.00031143105024966644,
+      "donor_error": 0.00031037941607792163,
+      "seconds": 0.63
+    },
+    "graph-peak-1": {
+      "cpu_s": 0.02398,
+      "steps": 86,
+      "volume_across_faces": 318.8301783309769,
+      "limited_donors": 6,
+      "paint_on_canvas": 3498.594358579101,
+      "donor_on_canvas": 3498.594358579101,
+      "remaining_brush": 20396.49464,
+      "paint_error": 0.0007614208971062908,
+      "donor_error": 0.0007599435430165613,
+      "seconds": 0.63
+    },
+    "graph-faces-1": {
+      "cpu_s": 0.024173999999999973,
+      "steps": 82,
+      "volume_across_faces": 319.5490046872984,
+      "limited_donors": 6,
+      "paint_on_canvas": 3498.594356689572,
+      "donor_on_canvas": 3498.594356689572,
+      "remaining_brush": 20396.49464,
+      "paint_error": 0.0007633104260094115,
+      "donor_error": 0.000761833071919682,
+      "seconds": 0.63
+    },
+    "graph-faces-0.5": {
+      "cpu_s": 0.024941999999999964,
+      "steps": 90,
+      "volume_across_faces": 318.5542525289295,
+      "limited_donors": 6,
+      "paint_on_canvas": 3498.594342714786,
+      "donor_on_canvas": 3498.594342714786,
+      "remaining_brush": 20396.49464,
+      "paint_error": 0.0007772852122798213,
+      "donor_error": 0.0007758078581900918,
+      "seconds": 0.63
+    },
+    "graph-faces-0.25": {
+      "cpu_s": 0.031288999999999956,
+      "steps": 126,
+      "volume_across_faces": 317.5501263499467,
+      "limited_donors": 5,
+      "paint_on_canvas": 3498.581588337417,
+      "donor_on_canvas": 3498.581588337417,
+      "remaining_brush": 20396.50729,
+      "paint_error": 0.0008816625804684008,
+      "donor_error": 0.0008854174657244585,
+      "seconds": 0.63
+    }
+  },
+  "comparisons": {
+    "small-peak-1 vs small-faces-1": {
+      "relative_l1": 0.00034827304860645005,
+      "peak_cell_depth_difference": 0.009293556213378906
+    },
+    "graph-peak-1 vs graph-faces-1": {
+      "relative_l1": 0.0003176394514011304,
+      "peak_cell_depth_difference": 0.008993148803710938
+    },
+    "small-peak-1 vs graph-peak-1": {
+      "relative_l1": 0.009946388656976578,
+      "peak_cell_depth_difference": 0.2971491813659668
+    },
+    "small-faces-1 vs graph-faces-1": {
+      "relative_l1": 0.009989167403917417,
+      "peak_cell_depth_difference": 0.2977883815765381
+    },
+    "graph-faces-1 vs graph-faces-0.25": {
+      "relative_l1": 0.0007654531431707497,
+      "peak_cell_depth_difference": 0.021730422973632812
+    },
+    "graph-faces-0.5 vs graph-faces-0.25": {
+      "relative_l1": 0.0003264749165798917,
+      "peak_cell_depth_difference": 0.009295940399169922
+    }
+  }
+}

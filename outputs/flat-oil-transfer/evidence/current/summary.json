@@ -1,0 +1,508 @@
+{
+  "kernel": "b16b109e1451ca3c",
+  "cutoff": 0.12,
+  "downstream_range_brush_widths": [
+    0.125,
+    1
+  ],
+  "pressure_load": [
+    {
+      "source_load": 0.85,
+      "receiver_pressure": 0.85,
+      "mean_source_error": 0.06778844585469591,
+      "mean_near_error": 0.15898717525711142,
+      "mean_absolute_width_error": 0.17251803461889023,
+      "marks": 12
+    },
+    {
+      "source_load": 0.85,
+      "receiver_pressure": 0.5,
+      "mean_source_error": 0.06778844585469591,
+      "mean_near_error": 0.16271259073463443,
+      "mean_absolute_width_error": 0.09247846313376391,
+      "marks": 12
+    },
+    {
+      "source_load": 0.3,
+      "receiver_pressure": 0.85,
+      "mean_source_error": 0.17364729694213368,
+      "mean_near_error": 0.2284745349185361,
+      "mean_absolute_width_error": 0.10818338888856775,
+      "marks": 12
+    },
+    {
+      "source_load": 0.3,
+      "receiver_pressure": 0.5,
+      "mean_source_error": 0.17364729694213368,
+      "mean_near_error": 0.24881436862514714,
+      "mean_absolute_width_error": 0.13495325422100288,
+      "marks": 12
+    }
+  ],
+  "selected_trials": [
+    {
+      "mark": 8,
+      "load": 0.85,
+      "pressure": 0.85,
+      "width": 0.7807659932659933,
+      "observed_width": 0.40324074074074073,
+      "near_error": 0.21854819763875957,
+      "source_error": 0.06816636172294165,
+      "extra_samples": 689,
+      "missed_samples": 0,
+      "flow_steps": 1435,
+      "limited_donors": 116,
+      "end_time_s": 1.692629,
+      "paint_balance_error": -0.001437
+    },
+    {
+      "mark": 8,
+      "load": 0.85,
+      "pressure": 0.5,
+      "width": 0.6390572390572391,
+      "observed_width": 0.40324074074074073,
+      "near_error": 0.1562085939899356,
+      "source_error": 0.06816636172294165,
+      "extra_samples": 442,
+      "missed_samples": 11,
+      "flow_steps": 1391,
+      "limited_donors": 11,
+      "end_time_s": 1.692629,
+      "paint_balance_error": -0.008404
+    },
+    {
+      "mark": 8,
+      "load": 0.3,
+      "pressure": 0.85,
+      "width": 0.7014309764309765,
+      "observed_width": 0.40324074074074073,
+      "near_error": 0.1425864679566264,
+      "source_error": 0.1970939936888123,
+      "extra_samples": 554,
+      "missed_samples": 10,
+      "flow_steps": 1434,
+      "limited_donors": 105,
+      "end_time_s": 1.692629,
+      "paint_balance_error": 0.000282
+    },
+    {
+      "mark": 8,
+      "load": 0.3,
+      "pressure": 0.5,
+      "width": 0.5405723905723906,
+      "observed_width": 0.40324074074074073,
+      "near_error": 0.1444880801643612,
+      "source_error": 0.1970939936888123,
+      "extra_samples": 310,
+      "missed_samples": 59,
+      "flow_steps": 1390,
+      "limited_donors": 5,
+      "end_time_s": 1.692629,
+      "paint_balance_error": -0.00088
+    },
+    {
+      "mark": 4,
+      "load": 0.85,
+      "pressure": 0.85,
+      "width": 0.7877501020824826,
+      "observed_width": 0.7362596978358514,
+      "near_error": 0.09263016106998695,
+      "source_error": 0.10114778968815487,
+      "extra_samples": 124,
+      "missed_samples": 25,
+      "flow_steps": 1609,
+      "limited_donors": 19,
+      "end_time_s": 1.924566,
+      "paint_balance_error": -0.002441
+    },
+    {
+      "mark": 4,
+      "load": 0.85,
+      "pressure": 0.5,
+      "width": 0.6454879542670479,
+      "observed_width": 0.7362596978358514,
+      "near_error": 0.15787900538925595,
+      "source_error": 0.10114778968815487,
+      "extra_samples": 9,
+      "missed_samples": 177,
+      "flow_steps": 1577,
+      "limited_donors": 11,
+      "end_time_s": 1.924566,
+      "paint_balance_error": -0.003331
+    },
+    {
+      "mark": 4,
+      "load": 0.3,
+      "pressure": 0.85,
+      "width": 0.7521845651286239,
+      "observed_width": 0.7362596978358514,
+      "near_error": 0.2276351765983753,
+      "source_error": 0.1428528895494983,
+      "extra_samples": 109,
+      "missed_samples": 77,
+      "flow_steps": 1607,
+      "limited_donors": 95,
+      "end_time_s": 1.924566,
+      "paint_balance_error": -0.000156
+    },
+    {
+      "mark": 4,
+      "load": 0.3,
+      "pressure": 0.5,
+      "width": 0.5902817476521028,
+      "observed_width": 0.7362596978358514,
+      "near_error": 0.28929572153102345,
+      "source_error": 0.1428528895494983,
+      "extra_samples": 9,
+      "missed_samples": 280,
+      "flow_steps": 1575,
+      "limited_donors": 17,
+      "end_time_s": 1.924566,
+      "paint_balance_error": -0.000575
+    }
+  ],
+  "traced_replays": [
+    {
+      "mark": 8,
+      "scale": 1,
+      "width": 0.7807659932659933,
+      "observed_width": 0.40324074074074073,
+      "extra_samples": 689,
+      "missed_samples": 0,
+      "observed_blue": 737,
+      "observed_clear": 1630,
+      "near_error": 0.21854819763875957,
+      "source_error": 0.06816636172294165,
+      "hairs": 270,
+      "events": 5020051,
+      "exit": {
+        "actual_bw": 0.0010435261090146247,
+        "ms": 414.07716,
+        "pressed": 270,
+        "bridge_only": 0,
+        "pressed_center_span_bw": 1.0256289881961187
+      },
+      "scan_blue": {
+        "gross_sampled_donor": 223.13315746444795,
+        "bristle_root_shares": [
+          0.0018880443240048821,
+          0.2806132156695341,
+          0.3765485887030593,
+          0.3171037568254789,
+          0.023846394477922812
+        ],
+        "center_three_fifths": 0.9742655611980724,
+        "share_by_process": {
+          "tip": 0.1185504409136623,
+          "flank": 0.8814495590863378,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "scan_clear": {
+        "gross_sampled_donor": 94.66907988041787,
+        "bristle_root_shares": [
+          0.11740725198865438,
+          0.21995444129730507,
+          0.1847271788921624,
+          0.3291598028465015,
+          0.14875132497537685
+        ],
+        "center_three_fifths": 0.7338414230359689,
+        "share_by_process": {
+          "tip": 0.21254879153497905,
+          "flank": 0.7874512084649887,
+          "peeling_sheet": 3.232542053326618e-14,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      }
+    },
+    {
+      "mark": 8,
+      "scale": 2,
+      "width": 0.7845959595959595,
+      "observed_width": 0.40324074074074073,
+      "extra_samples": 696,
+      "missed_samples": 0,
+      "observed_blue": 737,
+      "observed_clear": 1628,
+      "near_error": 0.21964574628158054,
+      "source_error": 0.0655814317533143,
+      "hairs": 270,
+      "events": 20084218,
+      "exit": {
+        "actual_bw": 0.0010435261090146247,
+        "ms": 414.07716,
+        "pressed": 270,
+        "bridge_only": 0,
+        "pressed_center_span_bw": 1.0254778982354207
+      },
+      "scan_blue": {
+        "gross_sampled_donor": 223.67828319159653,
+        "bristle_root_shares": [
+          0.002011398880581356,
+          0.28110040221788174,
+          0.37664917270563125,
+          0.31667104537938096,
+          0.02356798081652467
+        ],
+        "center_three_fifths": 0.9744206203028939,
+        "share_by_process": {
+          "tip": 0.11837498193913013,
+          "flank": 0.8816250180608698,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "scan_clear": {
+        "gross_sampled_donor": 94.87246902642937,
+        "bristle_root_shares": [
+          0.11945553916936409,
+          0.21869871678529357,
+          0.1853227537719432,
+          0.32896863801429743,
+          0.1475543522591018
+        ],
+        "center_three_fifths": 0.7329901085715342,
+        "share_by_process": {
+          "tip": 0.2111162601588507,
+          "flank": 0.788883739838476,
+          "peeling_sheet": 2.673471578396094e-12,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      }
+    },
+    {
+      "mark": 8,
+      "scale": 4,
+      "width": 0.7835016835016836,
+      "observed_width": 0.40324074074074073,
+      "extra_samples": 693,
+      "missed_samples": 0,
+      "observed_blue": 737,
+      "observed_clear": 1628,
+      "near_error": 0.21956237486189117,
+      "source_error": 0.06533629230911267,
+      "hairs": 270,
+      "events": 80194122,
+      "exit": {
+        "actual_bw": 0.0010435261090146247,
+        "ms": 414.07716,
+        "pressed": 270,
+        "bridge_only": 0,
+        "pressed_center_span_bw": 1.0255751030047173
+      },
+      "scan_blue": {
+        "gross_sampled_donor": 223.73122170213117,
+        "bristle_root_shares": [
+          0.0020030790159883275,
+          0.28091508709630175,
+          0.37698689812354097,
+          0.31658919441294897,
+          0.023505741351220036
+        ],
+        "center_three_fifths": 0.9744911796327916,
+        "share_by_process": {
+          "tip": 0.11835757656674138,
+          "flank": 0.8816424234332586,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "scan_clear": {
+        "gross_sampled_donor": 94.82030824259034,
+        "bristle_root_shares": [
+          0.11941861632073623,
+          0.21917656536886196,
+          0.18562959785960106,
+          0.32898526380739834,
+          0.14678995664340244
+        ],
+        "center_three_fifths": 0.7337914270358614,
+        "share_by_process": {
+          "tip": 0.2107249934810966,
+          "flank": 0.7892750065154575,
+          "peeling_sheet": 3.445896939740992e-12,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      }
+    },
+    {
+      "mark": 4,
+      "scale": 1,
+      "width": 0.7877501020824826,
+      "observed_width": 0.7362596978358514,
+      "extra_samples": 124,
+      "missed_samples": 25,
+      "observed_blue": 1381,
+      "observed_clear": 1004,
+      "near_error": 0.09263016106998695,
+      "source_error": 0.10114778968815487,
+      "hairs": 190,
+      "events": 3377631,
+      "exit": {
+        "actual_bw": 0.0023984327223709155,
+        "ms": 379.9833,
+        "pressed": 190,
+        "bridge_only": 0,
+        "pressed_center_span_bw": 1.033905417704959
+      },
+      "scan_blue": {
+        "gross_sampled_donor": 422.1967617504174,
+        "bristle_root_shares": [
+          0.025516101406266926,
+          0.3079196076835745,
+          0.347943507100846,
+          0.2818184375975675,
+          0.03680234621174516
+        ],
+        "center_three_fifths": 0.9376815523819879,
+        "share_by_process": {
+          "tip": 0.11348335317057921,
+          "flank": 0.8865166468294209,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "scan_clear": {
+        "gross_sampled_donor": 10.588213457621112,
+        "bristle_root_shares": [
+          0.7458235368826167,
+          0.001852935716596863,
+          0.0,
+          3.5243132154748036e-05,
+          0.2522882842686316
+        ],
+        "center_three_fifths": 0.001888178848751611,
+        "share_by_process": {
+          "tip": 0.6485307944299329,
+          "flank": 0.351469205570067,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      }
+    },
+    {
+      "mark": 4,
+      "scale": 2,
+      "width": 0.7919967333605553,
+      "observed_width": 0.7362596978358514,
+      "extra_samples": 130,
+      "missed_samples": 23,
+      "observed_blue": 1381,
+      "observed_clear": 1004,
+      "near_error": 0.09130254309583091,
+      "source_error": 0.10298532414958086,
+      "hairs": 190,
+      "events": 13477389,
+      "exit": {
+        "actual_bw": 0.0023984327223709155,
+        "ms": 379.9833,
+        "pressed": 190,
+        "bridge_only": 0,
+        "pressed_center_span_bw": 1.0338049780659184
+      },
+      "scan_blue": {
+        "gross_sampled_donor": 422.614147719627,
+        "bristle_root_shares": [
+          0.025383282080435252,
+          0.30713654360387616,
+          0.3467080082689389,
+          0.2842631052164753,
+          0.036509060830274415
+        ],
+        "center_three_fifths": 0.9381076570892903,
+        "share_by_process": {
+          "tip": 0.11277981762708551,
+          "flank": 0.8872201823729144,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "scan_clear": {
+        "gross_sampled_donor": 10.69876869893995,
+        "bristle_root_shares": [
+          0.7383127983539616,
+          0.0018921613786236529,
+          0.0,
+          3.951573891556705e-05,
+          0.2597555245284993
+        ],
+        "center_three_fifths": 0.00193167711753922,
+        "share_by_process": {
+          "tip": 0.6505935188969922,
+          "flank": 0.3494064811030078,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      }
+    },
+    {
+      "mark": 4,
+      "scale": 4,
+      "width": 0.7909350755410373,
+      "observed_width": 0.7362596978358514,
+      "extra_samples": 128,
+      "missed_samples": 23,
+      "observed_blue": 1380,
+      "observed_clear": 1001,
+      "near_error": 0.09120213843598682,
+      "source_error": 0.10318615306143289,
+      "hairs": 190,
+      "events": 53846335,
+      "exit": {
+        "actual_bw": 0.0023984327223709155,
+        "ms": 379.9833,
+        "pressed": 190,
+        "bridge_only": 0,
+        "pressed_center_span_bw": 1.0337242730706078
+      },
+      "scan_blue": {
+        "gross_sampled_donor": 422.0846379608654,
+        "bristle_root_shares": [
+          0.024686373161142153,
+          0.30763079766719137,
+          0.3468115110157985,
+          0.2844471338554917,
+          0.036424184300376354
+        ],
+        "center_three_fifths": 0.9388894425384815,
+        "share_by_process": {
+          "tip": 0.1121976198722531,
+          "flank": 0.8878023801277469,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      },
+      "scan_clear": {
+        "gross_sampled_donor": 10.644213581553611,
+        "bristle_root_shares": [
+          0.7422650067748888,
+          0.0019269206006133222,
+          0.0,
+          3.878060500742083e-05,
+          0.2557692920194905
+        ],
+        "center_three_fifths": 0.001965701205620743,
+        "share_by_process": {
+          "tip": 0.6509963225514224,
+          "flank": 0.34900367744857774,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "kernel": "963d68edf6290a6c",
+  "algorithm": "96ddef22d9875f7078d04a4c975537ae32ee54fbcc83022cad7c192450615e82",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "marks": {
+    "dry_pull": {
+      "coverage": [
+        {
+          "x": [
+            66,
+            126
+          ],
+          "coverage": 0.995455,
+          "painted_pixels": 2628,
+          "pixels": 2640
+        },
+        {
+          "x": [
+            308,
+            368
+          ],
+          "coverage": 0.820833,
+          "painted_pixels": 2167,
+          "pixels": 2640
+        },
+        {
+          "x": [
+            619,
+            679
+          ],
+          "coverage": 0.145076,
+          "painted_pixels": 383,
+          "pixels": 2640
+        }
+      ],
+      "remaining_internal_fill": 0.008123
+    },
+    "wiped_target": {
+      "wiped_net_deposit": 46.1591,
+      "fresh_net_deposit": 2639.19854,
+      "ratio": 0.01749,
+      "wiped_load_before_target": 406.25268,
+      "fresh_load_before_target": 9706.80293,
+      "wiped_pixels": {
+        "rect_xyxy": [
+          387,
+          23,
+          475,
+          166
+        ],
+        "pixels": 12584,
+        "threshold": 20,
+        "changed": 502,
+        "peak": 119,
+        "mean_change": 2.306
+      },
+      "fresh_pixels": {
+        "rect_xyxy": [
+          387,
+          23,
+          475,
+          166
+        ],
+        "pixels": 12584,
+        "threshold": 20,
+        "changed": 1060,
+        "peak": 194,
+        "mean_change": 14.399
+      },
+      "adjacent_paper_contrast": {
+        "median": 0.2497,
+        "p90": 0.3352
+      }
+    },
+    "edge_turn": {
+      "14": {
+        "turned": {
+          "tip_px": 22,
+          "body_px": 71,
+          "ratio": 0.3099,
+          "span": [
+            35,
+            323
+          ]
+        },
+        "face_fixed": {
+          "tip_px": 73.0,
+          "body_px": 83,
+          "ratio": 0.8795,
+          "span": [
+            48,
+            304
+          ]
+        }
+      },
+      "20": {
+        "turned": {
+          "tip_px": 22,
+          "body_px": 71,
+          "ratio": 0.3099,
+          "span": [
+            35,
+            323
+          ]
+        },
+        "face_fixed": {
+          "tip_px": 73.0,
+          "body_px": 83,
+          "ratio": 0.8795,
+          "span": [
+            48,
+            304
+          ]
+        }
+      },
+      "28": {
+        "turned": {
+          "tip_px": 22,
+          "body_px": 71,
+          "ratio": 0.3099,
+          "span": [
+            35,
+            323
+          ]
+        },
+        "face_fixed": {
+          "tip_px": 73.5,
+          "body_px": 83,
+          "ratio": 0.8855,
+          "span": [
+            49,
+            304
+          ]
+        }
+      }
+    },
+    "wet-crossing": {
+      "wet_vs_dry": {
+        "rect_xyxy": [
+          300,
+          50,
+          415,
+          125
+        ],
+        "pixels": 8625,
+        "threshold": 20,
+        "changed": 2703,
+        "peak": 183,
+        "mean_change": 21.35
+      },
+      "yellow_vs_red": {
+        "rect_xyxy": [
+          300,
+          50,
+          415,
+          125
+        ],
+        "pixels": 8625,
+        "threshold": 20,
+        "changed": 781,
+        "peak": 117,
+        "mean_change": 6.546
+      },
+      "dry_vs_absent": {
+        "rect_xyxy": [
+          300,
+          50,
+          415,
+          125
+        ],
+        "pixels": 8625,
+        "threshold": 1,
+        "changed": 0,
+        "peak": 0,
+        "mean_change": 0
+      },
+      "far_region_started_identical": true,
+      "coat_after_final_stroke": "#a29538"
+    },
+    "lift-and-carry": {
+      "wet_vs_dry": {
+        "rect_xyxy": [
+          320,
+          68,
+          492,
+          139
+        ],
+        "pixels": 12212,
+        "threshold": 20,
+        "changed": 3363,
+        "peak": 171,
+        "mean_change": 18.648
+      },
+      "yellow_vs_red": {
+        "rect_xyxy": [
+          320,
+          68,
+          492,
+          139
+        ],
+        "pixels": 12212,
+        "threshold": 20,
+        "changed": 2055,
+        "peak": 147,
+        "mean_change": 10.515
+      },
+      "dry_vs_absent": {
+        "rect_xyxy": [
+          320,
+          68,
+          492,
+          139
+        ],
+        "pixels": 12212,
+        "threshold": 1,
+        "changed": 0,
+        "peak": 0,
+        "mean_change": 0
+      },
+      "far_region_started_identical": true,
+      "coat_after_final_stroke": "#ece033",
+      "gap_xyxy": [
+        278,
+        53,
+        306,
+        145
+      ],
+      "air_gap_clean": true,
+      "wiped_landing_blank": true,
+      "coat_after_lift": "#ece033"
+    }
+  },
+  "diagonal_landings": [
+    {
+      "seed": 103,
+      "width": 27,
+      "internal_charge": 0.65,
+      "changed_pixels": 1433,
+      "total_pixels": 7104,
+      "dry_equals_absent": true
+    },
+    {
+      "seed": 901,
+      "width": 39,
+      "internal_charge": 0.83,
+      "changed_pixels": 1442,
+      "total_pixels": 7104,
+      "dry_equals_absent": true
+    },
+    {
+      "seed": 2903,
+      "width": 56,
+      "internal_charge": 1.0,
+      "changed_pixels": 946,
+      "total_pixels": 7104,
+      "dry_equals_absent": true
+    }
+  ],
+  "invariants": {
+    "redundant_pose_identical": true,
+    "zero_pressure_blank": true,
+    "observer_passive": true,
+    "invalid_action_atomic": true,
+    "crop_exact": true,
+    "wait_preserves_image": true,
+    "independent_replay": true
+  },
+  "worker": {
+    "retry_idempotent": true,
+    "stale_parent_rejected": true,
+    "conflicting_id_rejected": true,
+    "invalid_action_rejected": true,
+    "two_workers_synced": true,
+    "simultaneous_parent_exclusive": true,
+    "fork_parent_id_preserved": true,
+    "restart_exact_history": true,
+    "historical_image_preserved": true,
+    "fork_diverged": true,
+    "export_exact_png": true,
+    "timing": {
+      "canvas": [
+        720,
+        480
+      ],
+      "strokes": 12,
+      "median_ms": 26.03,
+      "p95_ms": 27.57
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "format": "bristle-paint/1",
+  "canvas": {
+    "width": 1480,
+    "height": 328,
+    "paper": "#f5ecda",
+    "pixels_per_unit": 2
+  },
+  "seed": 242,
+  "open_seconds": 15,
+  "brushes": {
+    "flat": 126
+  },
+  "actions": [
+    {
+      "op": "load",
+      "brush": "flat",
+      "color": "#254c59",
+      "amount": 0.84
+    },
+    {
+      "op": "stroke",
+      "brush": "flat",
+      "points": [
+        [
+          0,
+          60,
+          198,
+          0,
+          86
+        ],
+        [
+          80,
+          84,
+          192,
+          0.83,
+          86
+        ],
+        [
+          200,
+          190,
+          180,
+          0.83,
+          87
+        ],
+        [
+          700,
+          624,
+          152,
+          0.83,
+          88
+        ],
+        [
+          1280,
+          1110,
+          158,
+          0.83,
+          88
+        ],
+        [
+          1600,
+          1390,
+          178,
+          0.83,
+          90
+        ],
+        [
+          1650,
+          1426,
+          180,
+          0,
+          90
+        ]
+      ]
+    }
+  ],
+  "footprint": "cell_integral"
+}

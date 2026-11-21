@@ -1,0 +1,20 @@
+{
+  "swatches": {
+    "loaded-pull": {
+      "approved_color_replay": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+      "using_contact_film": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374"
+    },
+    "dry-tail": {
+      "approved_color_replay": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+      "using_contact_film": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa"
+    },
+    "wet-crossing": {
+      "approved_color_replay": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676",
+      "using_contact_film": "a83bd0801c6db20e3c0a70bc46481a164bc0da85643af8ea44ba1e438bcc30ff"
+    }
+  },
+  "artist_stroke_hash": "114665e29b9bf77d638b73332d67e184381346fab152c763886224e879fbb611",
+  "artist_revision_id": "12f5a689f1b8deefec2af4802ba7ed2b3ab1dedf984fa953b4379249df5f0561",
+  "public_journal_and_bulk_exact": true,
+  "rgb_independent_of_donor_tag": true
+}

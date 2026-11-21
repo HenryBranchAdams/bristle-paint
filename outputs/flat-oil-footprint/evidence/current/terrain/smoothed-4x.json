@@ -1,0 +1,42 @@
+{
+  "kernel": "a43c7d811f96b24f",
+  "contact": "cell_integral",
+  "condition": "smoothed",
+  "native_ground_rms_um": 52.08894027555994,
+  "test_ground_rms_um": 29.710790668149926,
+  "stage_ledgers": [
+    {
+      "paint_on_canvas": 3574.3377094714533,
+      "donor_on_canvas": 3574.3377094714533,
+      "remaining_brush": 20320.75131,
+      "paint_error": 0.0007405285459753941,
+      "donor_error": 0.0007411307442453108,
+      "seconds": 0.53
+    },
+    {
+      "paint_on_canvas": 2753.557108591078,
+      "donor_on_canvas": 2753.557108591078,
+      "remaining_brush": 820.7806,
+      "paint_error": 0.0007414089213853003,
+      "donor_error": 0.000740530522307381,
+      "seconds": 1.14
+    },
+    {
+      "paint_on_canvas": 2880.229799647689,
+      "donor_on_canvas": 2880.229799647689,
+      "remaining_brush": 694.10791,
+      "paint_error": 0.0007403523104585474,
+      "donor_error": 0.0007367694256572577,
+      "seconds": 1.67
+    },
+    {
+      "paint_on_canvas": 2961.1894727305325,
+      "donor_on_canvas": 2961.1894727305325,
+      "remaining_brush": 613.14824,
+      "paint_error": 0.0007372694667537871,
+      "donor_error": 0.0007378961463473388,
+      "seconds": 2.2
+    }
+  ],
+  "filter": "cosine taper from 1 to 2 cycles/mm; reflected boundaries"
+}

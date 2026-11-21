@@ -1,0 +1,178 @@
+{
+  "geometry": {
+    "trajectories": {
+      "corner_pulse_hold_wrap": {
+        "independent_errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "input_poses": 10,
+        "output_poses": 9,
+        "used_original_at_pose_limit": false,
+        "maximum_position_error_material_units": 0.0,
+        "maximum_pressure_error": 0.0,
+        "maximum_angle_error_degrees": 0.0,
+        "maximum_lean_error": 0.0
+      },
+      "multiple_turns": {
+        "independent_errors": [
+          3.552713678800501e-15,
+          0.0,
+          7.275957614183426e-12,
+          0.0
+        ],
+        "input_poses": 8,
+        "output_poses": 5,
+        "used_original_at_pose_limit": false,
+        "maximum_position_error_material_units": 3.552713678800501e-15,
+        "maximum_pressure_error": 0.0,
+        "maximum_angle_error_degrees": 0.0,
+        "maximum_lean_error": 0.0
+      },
+      "smooth_curve": {
+        "independent_errors": [
+          0.00332336332260752,
+          0.0009948065988084065,
+          0.011911282147096358,
+          4.985044983901732e-05
+        ],
+        "input_poses": 1009,
+        "output_poses": 151,
+        "used_original_at_pose_limit": false,
+        "maximum_position_error_material_units": 0.00332336332260752,
+        "maximum_pressure_error": 0.0009948065988084065,
+        "maximum_angle_error_degrees": 0.011911282147096358,
+        "maximum_lean_error": 4.985044983901732e-05
+      }
+    },
+    "pulse_hold_turn_times_preserved": true,
+    "long_hold_and_single_pose_exact": true,
+    "supported_limit_fallback": {
+      "input_poses": 8192,
+      "output_poses": 8192,
+      "used_original_at_pose_limit": true,
+      "maximum_position_error_material_units": 0.0,
+      "maximum_pressure_error": 0.0,
+      "maximum_angle_error_degrees": 0.0,
+      "maximum_lean_error": 0.0
+    }
+  },
+  "public": {
+    "preparation": {
+      "hz": 120,
+      "strokes": [
+        {
+          "revision": 2,
+          "input_poses": 4,
+          "output_poses": 4,
+          "used_original_at_pose_limit": false,
+          "maximum_position_error_material_units": 0.0,
+          "maximum_pressure_error": 0.0,
+          "maximum_angle_error_degrees": 0.0,
+          "maximum_lean_error": 0.0
+        },
+        {
+          "revision": 4,
+          "input_poses": 1153,
+          "output_poses": 152,
+          "used_original_at_pose_limit": false,
+          "maximum_position_error_material_units": 0.0033926017058831803,
+          "maximum_pressure_error": 0.0009872655659485252,
+          "maximum_angle_error_degrees": 0.012148535183371223,
+          "maximum_lean_error": 5.088902558808561e-05
+        }
+      ]
+    },
+    "reopened_journal_and_direct_render_exact": true,
+    "journal_proposal_equals_cli": true,
+    "parent_at_original_revision": true,
+    "exported_measurement_exact": true,
+    "invalid_input_preserved_destination": true,
+    "prepared_render_sha256": "9d0b7571ebb51b2d56cca8f9bb81275798f9a0c5dd36e8ea9d4fa074753a3750"
+  },
+  "standard_gestures": {
+    "ridge-crossing": {
+      "geometry_identical": true,
+      "final_image_exact": true,
+      "final_stats_exact": true,
+      "amount_l1_fraction": 0.0,
+      "maximum_position_error_material_units": 0.0
+    },
+    "pressure-ramp": {
+      "geometry_identical": true,
+      "final_image_exact": true,
+      "final_stats_exact": true,
+      "amount_l1_fraction": 0.0,
+      "maximum_position_error_material_units": 0.0
+    },
+    "turn-and-reversal": {
+      "geometry_identical": true,
+      "final_image_exact": true,
+      "final_stats_exact": true,
+      "amount_l1_fraction": 0.0,
+      "maximum_position_error_material_units": 0.0
+    },
+    "rolling-lift-study": {
+      "geometry_identical": false,
+      "final_image_exact": false,
+      "final_stats_exact": false,
+      "amount_l1_fraction": 0.0045094203051443795,
+      "maximum_position_error_material_units": 0.012724622482950507
+    },
+    "two-clean-landings": {
+      "geometry_identical": true,
+      "final_image_exact": true,
+      "final_stats_exact": true,
+      "amount_l1_fraction": 0.0,
+      "maximum_position_error_material_units": 0.0
+    }
+  },
+  "filmed_lifts": {
+    "slow": {
+      "physical": {
+        "sampled": 29,
+        "dark_rim_rows": 18,
+        "median_rim_contrast_pp": 20.55
+      },
+      "Bizarro": {
+        "sampled": 0,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": null
+      },
+      "ordinary": {
+        "sampled": 29,
+        "dark_rim_rows": 29,
+        "median_rim_contrast_pp": 21.62
+      },
+      "prepared_120hz": {
+        "sampled": 29,
+        "dark_rim_rows": 29,
+        "median_rim_contrast_pp": 21.62
+      }
+    },
+    "quick": {
+      "physical": {
+        "sampled": 29,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": -12.57
+      },
+      "Bizarro": {
+        "sampled": 5,
+        "dark_rim_rows": 1,
+        "median_rim_contrast_pp": null
+      },
+      "ordinary": {
+        "sampled": 24,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": -17.11
+      },
+      "prepared_120hz": {
+        "sampled": 24,
+        "dark_rim_rows": 0,
+        "median_rim_contrast_pp": -17.11
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "mark": 9,
+  "medium": "photo",
+  "scale": 1,
+  "kernel": "146d09ea329b5be5",
+  "sigma_px": [
+    1.2896848566382408,
+    5.158739426552963
+  ],
+  "exclusion_margin_px": 16,
+  "regions": {
+    "crossed": {
+      "pixels": 3253,
+      "rms_before": 0.009722204524948548,
+      "rms_after": 0.009087561187719369,
+      "correlation": -0.030520819738372385,
+      "projection": -0.028528490236969167,
+      "contrast_ratio": 0.9347222807748392
+    },
+    "untouched": {
+      "pixels": 141,
+      "rms_before": 0.01508354858963604,
+      "rms_after": 0.012229490456556939,
+      "correlation": 0.9056802588232777,
+      "projection": 0.7343104983651962,
+      "contrast_ratio": 0.8107833765961324
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "prediction_archive_byte_exact": true,
+  "public_score_exact": true,
+  "measured_capture_protected": true,
+  "rejected_invalid_prediction_preserves_previous_output": true,
+  "active_brush_and_blank_coupon_checks": true,
+  "separate_single_source_donor_density_checked": true,
+  "synthetic": {
+    "evidence": "Manufactured independent offsets against a real native replay. No physical specimens.",
+    "imposed_depth_um": 40.0,
+    "fitted_depth_um": 39.99999821186066,
+    "mass_residual_mg": -0.012000000000002897,
+    "timed_profile_rmse_um": 2.500000000000001,
+    "profile_counts": {
+      "point": 150,
+      "window": 0,
+      "untimed": 75,
+      "outside_model_time": 0,
+      "missing_model_height": 0
+    },
+    "width_mae_mm": 1.4616666666666598,
+    "landing_mass_residuals_mg": [
+      -0.019999999999995133,
+      0.015000000000004565
+    ],
+    "second_landing_mass_preserving_shift_tv": 0.34176552713479413,
+    "analytic": {
+      "analytic_widths_mm": [
+        0,
+        4,
+        4,
+        4,
+        0,
+        0
+      ],
+      "onset_bin_mm": [
+        8,
+        10
+      ],
+      "subpixel_oblique_width_mm": 2.6,
+      "finer_mask_and_missing_cells_checked": true
+    },
+    "partial_measurements_scored": true,
+    "duplicate_specimen_rejected": true,
+    "first_coupon_read_after_second_landing_s": 1.0300000000000002,
+    "swapped_coupon_data_rejected": true,
+    "overlapping_coupons_rejected": true,
+    "inconsistent_scale_bracket_rejected": true
+  }
+}

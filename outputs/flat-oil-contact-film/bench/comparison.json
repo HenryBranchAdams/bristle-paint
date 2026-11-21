@@ -1,0 +1,13 @@
+{
+  "question": "Can an external wet coating print and travel farther on a loaded flat, while the approved optical model stays fixed?",
+  "mechanism": "A loaded hair can split the intercepted mobile bed. Its outside paint can print on the contact-facing side even when its belly still holds another color.",
+  "assumptions": "Equal liquid partition for a wetted interface. Contact length, gap, pressure, real paint identities, timing and scale remain approximate.",
+  "reference": "../../flat-oil-color-texture/bench/loaded-crossings.json",
+  "artist_feedback": "Henry preferred the revised colors and delegated the choice of the next brushwork change. This trial changes wet paint transfer.",
+  "ids": [14,15,16,17,18,20,21,22,23,24,25,26,27],
+  "scales": [1,2],
+  "additional_4x_ids": [14,23,27],
+  "comparison": "Use the earlier calibration and fixed gestures, clean registered regions, donor-free controls, before-donor image, photographed colors and RGB projection. The previously inspected pairs are a regression set.",
+  "measure": "Report independent blue-signal error in the next 0.125–1 and 1–2 brush widths, optical pixel error, transverse variation, physical donor volume fraction, and conservation. Use equal weight per mark. Keep mark 14 for the visual, as in the earlier release.",
+  "visual": "One full crossing at native reference framing, one matched detail at the same physical location, same crop and magnification. Include physical scan, accepted-color baseline and candidate."
+}

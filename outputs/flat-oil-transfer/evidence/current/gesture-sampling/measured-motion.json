@@ -1,0 +1,180 @@
+{
+  "source": "https://github.com/manuelladron/ArtisticStyleRoboticPainting/blob/699b891446fd837d7711ee0fa8389d05fd26d68d/raw_data/Mocap_session_sample_01.csv",
+  "source_sha256": "83874c0f5672f37a6c4e456ca8114b6b6ee9eb5876b054df724f3c5eb6bdfddf",
+  "captured_frames": 7160,
+  "simultaneous_valid_frames": 5993,
+  "frame_ranges_inclusive": [
+    [
+      0,
+      160
+    ],
+    [
+      164,
+      212
+    ],
+    [
+      216,
+      659
+    ],
+    [
+      814,
+      866
+    ],
+    [
+      1045,
+      1419
+    ],
+    [
+      1425,
+      1630
+    ],
+    [
+      1636,
+      1757
+    ],
+    [
+      1932,
+      1971
+    ],
+    [
+      1988,
+      2184
+    ],
+    [
+      2213,
+      3019
+    ],
+    [
+      3247,
+      4012
+    ],
+    [
+      4032,
+      4164
+    ],
+    [
+      4170,
+      4383
+    ],
+    [
+      4579,
+      4833
+    ],
+    [
+      4865,
+      5373
+    ],
+    [
+      5380,
+      5408
+    ],
+    [
+      5416,
+      5595
+    ],
+    [
+      5747,
+      7159
+    ]
+  ],
+  "evaluated_frames": 5953,
+  "capture_hz": 120,
+  "prepared_hz": 120,
+  "coordinates": "Tracked brush rigid-body origin projected into the plane of three paper-holder markers, millimeters.",
+  "assumptions": "One material unit per mm. Constant zero pressure and angle. Segments require 25 contiguous valid frames. No extrapolation over gaps.",
+  "coordinate_invariance_error_mm": 5.115907697472721e-13,
+  "rates": {
+    "120": {
+      "evaluated": "all captured frames",
+      "input_poses": 5953,
+      "output_poses": 5953,
+      "original": {
+        "count": 5953,
+        "median_mm": 0.0,
+        "p95_mm": 0.0,
+        "maximum_mm": 0.0
+      },
+      "prepared": {
+        "count": 5953,
+        "median_mm": 2.1940131880503134e-06,
+        "p95_mm": 2.1188497756796102e-05,
+        "maximum_mm": 0.0005703754034665138
+      },
+      "change_from_input_path": {
+        "count": 5953,
+        "median_mm": 2.1940131880503134e-06,
+        "p95_mm": 2.1188497756796102e-05,
+        "maximum_mm": 0.0005703754034665138
+      }
+    },
+    "60": {
+      "evaluated": "withheld interior frames only",
+      "input_poses": 2989,
+      "output_poses": 4388,
+      "original": {
+        "count": 2964,
+        "median_mm": 0.06531833409215182,
+        "p95_mm": 0.28346364008504976,
+        "maximum_mm": 3.726455932624617
+      },
+      "prepared": {
+        "count": 2964,
+        "median_mm": 0.06531833409215854,
+        "p95_mm": 0.28346364008504976,
+        "maximum_mm": 3.7264559326245643
+      },
+      "change_from_input_path": {
+        "count": 5953,
+        "median_mm": 0.0,
+        "p95_mm": 2.080246956709698e-05,
+        "maximum_mm": 0.0003053103412046818
+      }
+    },
+    "40": {
+      "evaluated": "withheld interior frames only",
+      "input_poses": 2003,
+      "output_poses": 2003,
+      "original": {
+        "count": 3950,
+        "median_mm": 0.1066835319886228,
+        "p95_mm": 0.4206068974084498,
+        "maximum_mm": 3.980425186076258
+      },
+      "prepared": {
+        "count": 3950,
+        "median_mm": 0.10668353198862121,
+        "p95_mm": 0.4206068974084788,
+        "maximum_mm": 3.980425186076258
+      },
+      "change_from_input_path": {
+        "count": 5953,
+        "median_mm": 0.0,
+        "p95_mm": 1.2710574864626038e-13,
+        "maximum_mm": 9.165725883006586e-13
+      }
+    },
+    "30": {
+      "evaluated": "withheld interior frames only",
+      "input_poses": 1507,
+      "output_poses": 2209,
+      "original": {
+        "count": 4446,
+        "median_mm": 0.15428742595867478,
+        "p95_mm": 0.6349618368515257,
+        "maximum_mm": 3.816646442001286
+      },
+      "prepared": {
+        "count": 4446,
+        "median_mm": 0.15428742595866982,
+        "p95_mm": 0.6349618368515257,
+        "maximum_mm": 3.816646442001326
+      },
+      "change_from_input_path": {
+        "count": 5953,
+        "median_mm": 0.0,
+        "p95_mm": 1.71138455132754e-05,
+        "maximum_mm": 0.00021198380042277147
+      }
+    }
+  }
+}

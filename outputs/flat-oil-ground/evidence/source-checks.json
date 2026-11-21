@@ -1,0 +1,72 @@
+{
+  "plain": {
+    "color_distance_rgb_p50_p95": [
+      3.278719186782837,
+      21.511625289916992
+    ],
+    "height_um_per_legend_pixel": 2.617801047120417,
+    "tick_residual_um": 1.3642420526593924e-12,
+    "relief_p05_p50_p95_um": [
+      -91.13189032045582,
+      2.3211088502945927,
+      74.27054536863545
+    ]
+  },
+  "abraded": {
+    "color_distance_rgb_p50_p95": [
+      6.83739709854126,
+      32.935543060302734
+    ],
+    "height_um_per_legend_pixel": 1.9538942509033184,
+    "tick_residual_um": 2.925874343816531,
+    "relief_p05_p50_p95_um": [
+      -99.55636048077004,
+      4.013751102854968,
+      95.45929536365627
+    ]
+  },
+  "published_filtered_abraded": {
+    "color_distance_rgb_p50_p95": [
+      6.383572578430176,
+      24.428466796875
+    ],
+    "height_um_per_legend_pixel": 0.6934692699817252,
+    "tick_residual_um": 0.8338943926133879,
+    "relief_p05_p50_p95_um": [
+      108.95135928000877,
+      189.86419342001204,
+      261.57105358668974
+    ]
+  },
+  "independent_abraded_filter_check": {
+    "central_mm": 13.0,
+    "correlation": 0.9238101001263743,
+    "centered_rmse_um": 23.73876480396586
+  },
+  "stretched_canvas": [
+    {
+      "canvas": 1,
+      "author_threads_per_cm": 9,
+      "strongest_frequency_cycles_per_cm": 9,
+      "trace_observed_fraction": 0.9966307277628033,
+      "relief_p95_minus_p05_um": 168.35466889727942,
+      "plotted_um_per_pixel": 3.5714285714285716
+    },
+    {
+      "canvas": 2,
+      "author_threads_per_cm": 7,
+      "strongest_frequency_cycles_per_cm": 14,
+      "trace_observed_fraction": 0.9731389102072141,
+      "relief_p95_minus_p05_um": 116.03352261129356,
+      "plotted_um_per_pixel": 2.816901408450704
+    },
+    {
+      "canvas": 3,
+      "author_threads_per_cm": 5,
+      "strongest_frequency_cycles_per_cm": 5,
+      "trace_observed_fraction": 1.0,
+      "relief_p95_minus_p05_um": 198.93532761501163,
+      "plotted_um_per_pixel": 4.166666666666667
+    }
+  ]
+}

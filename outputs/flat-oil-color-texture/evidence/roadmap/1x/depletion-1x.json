@@ -1,0 +1,44 @@
+{
+  "kernel": "4c07e9d8889b5a8e",
+  "scale": 1,
+  "settings": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025,
+    "curvature": "graph",
+    "depth_to_length": 0.2,
+    "step_control": "face_mobility"
+  },
+  "no_reload": {
+    "paint_on_canvas": 4622.44549348663,
+    "donor_on_canvas": 4622.44549348663,
+    "remaining_brush": 2844.77027,
+    "paint_error": -0.00034348662939009955,
+    "donor_error": -0.0003406972755328752,
+    "seconds": 7.44,
+    "cell_area_units2": 1.0,
+    "deposit_per_15mm": [
+      978.8688813669542,
+      1284.9430309077518,
+      792.824835321527,
+      442.359735763956,
+      305.392043214911,
+      236.30238911576956,
+      189.89932721185727,
+      156.61216177010192,
+      130.53908736617163,
+      104.70400144762955
+    ],
+    "occupied_fraction_in_central_8mm": [
+      0.8873333333333333,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

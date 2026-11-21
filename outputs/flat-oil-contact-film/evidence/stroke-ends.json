@@ -1,0 +1,1510 @@
+{
+  "evidence": "Optical ground exposure in the central 60% of nominal receiver width at a fixed scanner grid. The real lift timing is unknown.",
+  "equal_mark_means": [
+    {
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.15203605081230573,
+        "after": 0.15154741847311914
+      }
+    },
+    {
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 4.10913872452334e-05,
+        "before": 0.21100032380381667,
+        "after": 0.2029020099233034
+      }
+    },
+    {
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.0007368643502246741,
+        "before": 0.31424787724942005,
+        "after": 0.2828150305034928
+      }
+    },
+    {
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.0017052493165853491,
+        "before": 0.20158413286622776,
+        "after": 0.2080818170656782
+      }
+    },
+    {
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.002839467724757873,
+        "before": 0.27772018577530383,
+        "after": 0.27631036145451066
+      }
+    },
+    {
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.007208246344548639,
+        "before": 0.3992963695573406,
+        "after": 0.37630221421889143
+      }
+    },
+    {
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.09539262064380709,
+        "before": 0.3357714705067296,
+        "after": 0.36190063365297565
+      }
+    },
+    {
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.11563127331232986,
+        "before": 0.4336313239704993,
+        "after": 0.45274944327386024
+      }
+    },
+    {
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "marks": 13,
+      "ground_fraction": {
+        "scan": 0.1568821022790529,
+        "before": 0.55868826034641,
+        "after": 0.5472087127248485
+      }
+    }
+  ],
+  "individual": [
+    {
+      "mark": 14,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 2028,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.01725838264299803,
+        "after": 0.006903353057199211
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 2028,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.03747534516765286,
+        "after": 0.020710059171597635
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 2028,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.08284023668639054,
+        "after": 0.04437869822485207
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 819,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.047619047619047616,
+        "after": 0.02442002442002442
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 819,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.0757020757020757,
+        "after": 0.03663003663003663
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 819,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.1343101343101343,
+        "after": 0.08424908424908426
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1209,
+      "ground_fraction": {
+        "scan": 0.27543424317617865,
+        "before": 0.20843672456575682,
+        "after": 0.19933829611248965
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1209,
+      "ground_fraction": {
+        "scan": 0.31265508684863524,
+        "before": 0.27543424317617865,
+        "after": 0.2547559966914806
+      }
+    },
+    {
+      "mark": 14,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1209,
+      "ground_fraction": {
+        "scan": 0.3738626964433416,
+        "before": 0.3358147229114971,
+        "after": 0.315136476426799
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 2652,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.1504524886877828,
+        "after": 0.10520361990950226
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 2652,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.21757164404223228,
+        "after": 0.15912518853695323
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 2652,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.32541478129713425,
+        "after": 0.248868778280543
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 1053,
+      "ground_fraction": {
+        "scan": 0.017094017094017096,
+        "before": 0.2896486229819563,
+        "after": 0.25925925925925924
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 1053,
+      "ground_fraction": {
+        "scan": 0.023741690408357077,
+        "before": 0.3912630579297246,
+        "after": 0.34947768281101615
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 1053,
+      "ground_fraction": {
+        "scan": 0.03513770180436847,
+        "before": 0.5441595441595442,
+        "after": 0.4710351377018044
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1599,
+      "ground_fraction": {
+        "scan": 0.06441525953721075,
+        "before": 0.34959349593495936,
+        "after": 0.32707942464040024
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1599,
+      "ground_fraction": {
+        "scan": 0.11694809255784866,
+        "before": 0.4140087554721701,
+        "after": 0.38649155722326456
+      }
+    },
+    {
+      "mark": 15,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1599,
+      "ground_fraction": {
+        "scan": 0.2045028142589118,
+        "before": 0.6053783614759225,
+        "after": 0.4884302689180738
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 3198,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.191682301438399,
+        "after": 0.2442151344590369
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 3198,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.2892432770481551,
+        "after": 0.3361475922451532
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 3198,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.4709193245778612,
+        "after": 0.4815509693558474
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 1248,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.24519230769230768,
+        "after": 0.28365384615384615
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 1248,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.33413461538461536,
+        "after": 0.3733974358974359
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 1248,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.4911858974358974,
+        "after": 0.5641025641025641
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1911,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.3783359497645212,
+        "after": 0.44531658817373104
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1911,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.5070643642072213,
+        "after": 0.587650444793302
+      }
+    },
+    {
+      "mark": 16,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1911,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.7074829931972789,
+        "after": 0.771847200418629
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 2964,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.18690958164642374,
+        "after": 0.22604588394062078
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 2964,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.2827260458839406,
+        "after": 0.30431848852901483
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 2964,
+      "ground_fraction": {
+        "scan": 0.0020242914979757085,
+        "before": 0.458502024291498,
+        "after": 0.44871794871794873
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 1209,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.17204301075268819,
+        "after": 0.35153019023986765
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 1209,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.3267162944582299,
+        "after": 0.4772539288668321
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 1209,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.5384615384615384,
+        "after": 0.619520264681555
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1755,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.3584045584045584,
+        "after": 0.4096866096866097
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1755,
+      "ground_fraction": {
+        "scan": 0.002849002849002849,
+        "before": 0.456980056980057,
+        "after": 0.5213675213675214
+      }
+    },
+    {
+      "mark": 17,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1755,
+      "ground_fraction": {
+        "scan": 0.019943019943019943,
+        "before": 0.6752136752136753,
+        "after": 0.7356125356125356
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 2067,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.04450895016932753,
+        "after": 0.029511369134010642
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 2067,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.07498790517658442,
+        "after": 0.04837929366231253
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 2067,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.14610546686018383,
+        "after": 0.09772617319787132
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 819,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.05982905982905983,
+        "after": 0.018315018315018316
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 819,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.10378510378510379,
+        "after": 0.04151404151404151
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 819,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.19047619047619047,
+        "after": 0.0927960927960928
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1248,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.20592948717948717,
+        "after": 0.20432692307692307
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1248,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.27163461538461536,
+        "after": 0.25240384615384615
+      }
+    },
+    {
+      "mark": 18,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1248,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.3317307692307692,
+        "after": 0.31169871794871795
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 2457,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.06796906796906797,
+        "after": 0.037444037444037445
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 2457,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.11396011396011396,
+        "after": 0.06186406186406186
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 2457,
+      "ground_fraction": {
+        "scan": 0.004884004884004884,
+        "before": 0.21611721611721613,
+        "after": 0.11396011396011396
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 975,
+      "ground_fraction": {
+        "scan": 0.0010256410256410256,
+        "before": 0.12102564102564102,
+        "after": 0.05333333333333334
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 975,
+      "ground_fraction": {
+        "scan": 0.0010256410256410256,
+        "before": 0.19794871794871796,
+        "after": 0.10153846153846154
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 975,
+      "ground_fraction": {
+        "scan": 0.015384615384615385,
+        "before": 0.3302564102564103,
+        "after": 0.21025641025641026
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1443,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.34234234234234234,
+        "after": 0.3194733194733195
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1443,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.4047124047124047,
+        "after": 0.3665973665973666
+      }
+    },
+    {
+      "mark": 20,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1443,
+      "ground_fraction": {
+        "scan": 0.05128205128205128,
+        "before": 0.6056826056826057,
+        "after": 0.4726264726264726
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 2301,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.049109083007388095,
+        "after": 0.020860495436766623
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 2301,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.07648848326814428,
+        "after": 0.0434593654932638
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 2301,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.13906996957844414,
+        "after": 0.0847457627118644
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 936,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.04487179487179487,
+        "after": 0.02564102564102564
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 936,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.07585470085470085,
+        "after": 0.041666666666666664
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 936,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.15384615384615385,
+        "after": 0.10363247863247864
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1365,
+      "ground_fraction": {
+        "scan": 0.08131868131868132,
+        "before": 0.32967032967032966,
+        "after": 0.2835164835164835
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1365,
+      "ground_fraction": {
+        "scan": 0.10402930402930403,
+        "before": 0.3831501831501832,
+        "after": 0.35824175824175825
+      }
+    },
+    {
+      "mark": 21,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1365,
+      "ground_fraction": {
+        "scan": 0.2622710622710623,
+        "before": 0.4564102564102564,
+        "after": 0.4073260073260073
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 1833,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.012002182214948172,
+        "after": 0.002182214948172395
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 1833,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.02564102564102564,
+        "after": 0.009274413529732678
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 1833,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.06492089470812876,
+        "after": 0.03273322422258593
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 741,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.020242914979757085,
+        "after": 0.010796221322537112
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 741,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.03508771929824561,
+        "after": 0.020242914979757085
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 741,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.06882591093117409,
+        "after": 0.03643724696356275
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1092,
+      "ground_fraction": {
+        "scan": 0.03388278388278388,
+        "before": 0.17032967032967034,
+        "after": 0.16483516483516483
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1092,
+      "ground_fraction": {
+        "scan": 0.040293040293040296,
+        "before": 0.1987179487179487,
+        "after": 0.19413919413919414
+      }
+    },
+    {
+      "mark": 22,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1092,
+      "ground_fraction": {
+        "scan": 0.05860805860805861,
+        "before": 0.24358974358974358,
+        "after": 0.23443223443223443
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 1872,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.018162393162393164,
+        "after": 0.005876068376068376
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 1872,
+      "ground_fraction": {
+        "scan": 0.0005341880341880342,
+        "before": 0.03311965811965812,
+        "after": 0.013888888888888888
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 1872,
+      "ground_fraction": {
+        "scan": 0.002670940170940171,
+        "before": 0.07211538461538461,
+        "after": 0.03205128205128205
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 741,
+      "ground_fraction": {
+        "scan": 0.004048582995951417,
+        "before": 0.014844804318488529,
+        "after": 0.005398110661268556
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 741,
+      "ground_fraction": {
+        "scan": 0.012145748987854251,
+        "before": 0.029689608636977057,
+        "after": 0.020242914979757085
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 741,
+      "ground_fraction": {
+        "scan": 0.043184885290148446,
+        "before": 0.08502024291497975,
+        "after": 0.03913630229419703
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1131,
+      "ground_fraction": {
+        "scan": 0.3563218390804598,
+        "before": 0.15561450044208666,
+        "after": 0.14942528735632185
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1131,
+      "ground_fraction": {
+        "scan": 0.4358974358974359,
+        "before": 0.1927497789566755,
+        "after": 0.18213969938107868
+      }
+    },
+    {
+      "mark": 23,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1131,
+      "ground_fraction": {
+        "scan": 0.51105216622458,
+        "before": 0.2502210433244916,
+        "after": 0.23784261715296198
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 2223,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.03643724696356275,
+        "after": 0.023391812865497075
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 2223,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.06972559604138552,
+        "after": 0.04588394062078273
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 2223,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.13585245164192533,
+        "after": 0.0935672514619883
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 897,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.11705685618729098,
+        "after": 0.07692307692307693
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 897,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.19620958751393533,
+        "after": 0.13489409141583056
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 897,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.3221850613154961,
+        "after": 0.2408026755852843
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1326,
+      "ground_fraction": {
+        "scan": 0.1779788838612368,
+        "before": 0.2873303167420814,
+        "after": 0.2609351432880845
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1326,
+      "ground_fraction": {
+        "scan": 0.222473604826546,
+        "before": 0.3431372549019608,
+        "after": 0.3167420814479638
+      }
+    },
+    {
+      "mark": 24,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1326,
+      "ground_fraction": {
+        "scan": 0.2616892911010558,
+        "before": 0.41251885369532426,
+        "after": 0.38461538461538464
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 4485,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.36633221850613157,
+        "after": 0.3511705685618729
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 4485,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.4557413600891862,
+        "after": 0.4399108138238573
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 4485,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.5707915273132664,
+        "after": 0.5509476031215161
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 1794,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.560200668896321,
+        "after": 0.5618729096989966
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 1794,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.6560758082497213,
+        "after": 0.6594202898550725
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 1794,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.782608695652174,
+        "after": 0.782051282051282
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 2691,
+      "ground_fraction": {
+        "scan": 0.11965811965811966,
+        "before": 0.38127090301003347,
+        "after": 0.49052396878483834
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 2691,
+      "ground_fraction": {
+        "scan": 0.13154960981047936,
+        "before": 0.5622445187662579,
+        "after": 0.727238944630249
+      }
+    },
+    {
+      "mark": 25,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 2691,
+      "ground_fraction": {
+        "scan": 0.1452991452991453,
+        "before": 0.770345596432553,
+        "after": 0.8691936083240431
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 4563,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.5695814157352619,
+        "after": 0.5954415954415955
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 4563,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.6795967565198334,
+        "after": 0.7315362699978084
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 4563,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.8248959018189788,
+        "after": 0.8582073197457812
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 1833,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.5117294053464266,
+        "after": 0.579923622476814
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 1833,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.6584833606110202,
+        "after": 0.7648663393344245
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 1833,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.8685215493726132,
+        "after": 0.9307146753955264
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 2769,
+      "ground_fraction": {
+        "scan": 0.13109425785482123,
+        "before": 0.7251715420729505,
+        "after": 0.8826291079812206
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 2769,
+      "ground_fraction": {
+        "scan": 0.13651137594799567,
+        "before": 0.8963524738172626,
+        "after": 0.9591910436980859
+      }
+    },
+    {
+      "mark": 26,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 2769,
+      "ground_fraction": {
+        "scan": 0.15095702419646082,
+        "before": 0.9736366919465511,
+        "after": 0.9895269050198627
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.06,
+      "count": 3315,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.2660633484162896,
+        "after": 0.32187028657616895
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.12,
+      "count": 3315,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.3867269984917044,
+        "after": 0.42322775263951734
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.7,
+      "to_fraction": 0.85,
+      "threshold": 0.24,
+      "count": 3315,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.5776772247360482,
+        "after": 0.5891402714932127
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.06,
+      "count": 1326,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.416289592760181,
+        "after": 0.4539969834087481
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.12,
+      "count": 1326,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.5294117647058824,
+        "after": 0.5708898944193062
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.85,
+      "to_fraction": 0.91,
+      "threshold": 0.24,
+      "count": 1326,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.6809954751131222,
+        "after": 0.7171945701357466
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.06,
+      "count": 1989,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.4725992961287079,
+        "after": 0.567621920563097
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.12,
+      "count": 1989,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.7310206133735545,
+        "after": 0.7787833081950729
+      }
+    },
+    {
+      "mark": 27,
+      "from_fraction": 0.91,
+      "to_fraction": 1.0,
+      "threshold": 0.24,
+      "count": 1989,
+      "ground_fraction": {
+        "scan": 0.0,
+        "before": 0.8949220713926597,
+        "after": 0.8954248366013072
+      }
+    }
+  ]
+}

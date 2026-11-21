@@ -1,0 +1,423 @@
+"""Freeze one physical scale and replay a straight pull and a crossing with two landings."""
+import argparse
+import copy
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+import numpy as np
+
+import volume_scale
+from score_landings import identity
+
+DEFAULT_RELEASE = "flat-oil-layers"
+CHARGE_RELEASE = "flat-oil-charge"
+CONTACT_RELEASE = "flat-oil-contact-film"
+
+
+def engine_release(design):
+    name = design.get("engine_release", CHARGE_RELEASE if "reservoir_calibration" in design else DEFAULT_RELEASE)
+    if name not in (DEFAULT_RELEASE, CHARGE_RELEASE, CONTACT_RELEASE):
+        raise ValueError("unknown flat-brush engine release")
+    if "reservoir_calibration" in design and name not in (CHARGE_RELEASE,CONTACT_RELEASE):
+        raise ValueError("use the weighed-charge engine for an independent reservoir calibration")
+    return name
+
+
+if __name__ == "__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("design",type=Path)
+    p.add_argument("output",type=Path)
+    args=p.parse_args()
+    release=engine_release(json.loads(args.design.read_bytes()))
+else:
+    release=DEFAULT_RELEASE
+AGENT = Path(__file__).resolve().parents[2] / release / "agent"
+sys.path.insert(0,str(AGENT))
+from engine import Engine, ENGINE_ID, NATIVE_ID, ROOT as ENGINE_ROOT, config_of, encode
+from measurement import entry, write_measurement
+from paint import revision_id
+
+
+MATERIAL_KEYS = ("brush_id","paint_lot","support_id","formulation","donor_paint_lot","donor_formulation")
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def snapshot(study, depth):
+    result = copy.deepcopy(study)
+    result["canvas"]["ground_map"]["paint_unit_um"] = float(depth)
+    if "paint_unit_um" in result.get("charge_calibration",{}):
+        result["charge_calibration"]["paint_unit_um"] = float(depth)
+    if result.get("leveling",{}).get("curvature") == "graph":
+        result["leveling"].pop("depth_to_length",None)  # Derived from the same physical length and depth.
+    return result
+
+
+def common(study, brush):
+    config = config_of(study)
+    canvas = config["canvas"]
+    g = canvas["ground_map"]
+    result = dict(brush_width_mm=config["brushes"][brush] * g["mm_per_unit"] / canvas.get("pixels_per_unit",1),
+                seed=config["seed"],open_seconds=config["open_seconds"],footprint=config.get("footprint","center"),
+                paper=canvas["paper"],support=canvas.get("support","paper"),mm_per_unit=g["mm_per_unit"],
+                full_indent_um=g["full_indent_um"],paint_unit_um=g["paint_unit_um"],
+                contact_sampling=g.get("contact_sampling","center"),leveling=config.get("leveling"))
+    if "charge_calibration" in config:
+        profile=dict(config["charge_calibration"])
+        if "capacity_mm3" in profile:
+            profile["capacity_mm3"]={brush:profile["capacity_mm3"][brush]}
+        result["charge_calibration"] = profile
+    if "wet_exchange" in config:
+        result["wet_exchange"] = config["wet_exchange"]
+    return result
+
+
+def apply_weighing(studies, row, brush, material, rho, donor_rho):
+    for key in ("brush_id","paint_lot"):
+        if identity(row,key) != material[key]:
+            raise ValueError("the capacity weighing must use the trial brush and base paint lot")
+    tare,charged = (float(row[k]) for k in ("tare_mg","charged_mg"))
+    if not math.isfinite(tare) or tare < 0:
+        raise ValueError("supply a finite brush tare")
+    capacity = volume_scale.positive(charged-tare)/rho
+    densities = dict(base_density_mg_per_mm3=rho,donor_density_mg_per_mm3=donor_rho)
+    for study in studies:
+        config=config_of(study)
+        profile=dict(study.get("charge_calibration",{}))
+        capacities=dict(profile.get("capacity_mm3",{}))
+        if (any(k in profile and not math.isclose(profile[k],v,rel_tol=1e-9) for k,v in densities.items()) or
+            (brush in capacities and not math.isclose(capacities[brush],capacity,rel_tol=1e-9))):
+            raise ValueError("study capacity or densities disagree with the independent weighing")
+        capacities[brush]=capacity
+        study["charge_calibration"] = {**profile,**densities,"capacity_mm3":capacities}
+        configured=config["brushes"]
+        if brush not in configured:
+            raise ValueError("identify the calibrated brush in each native study")
+        default = "flat" if "flat" in configured else next(iter(configured))
+        for action in study["actions"]:
+            if action["op"]=="load" and action.get("brush",default)==brush and "mass_mg" not in action:
+                raise ValueError("identify the active brush's fresh paint dose in milligrams")
+    return dict(**row,capacity_mm3=capacity,net_charge_mg=charged-tare)
+
+
+def checkpoint(study, spec, name, brush):
+    rev = spec[name]
+    if type(rev) is not int or not 1 <= rev <= len(study["actions"]):
+        raise ValueError(f"{name} must index a recorded stroke")
+    action = study["actions"][rev-1]
+    configured = config_of(study)["brushes"]
+    default = "flat" if "flat" in configured else next(iter(configured))
+    if action["op"] != "stroke" or action.get("brush",default) != brush:
+        raise ValueError(f"{name} must end with the stated brush on the specified specimen")
+    return rev
+
+
+def walk(engine, actions):
+    chain = revision_id(ENGINE_ID,encode(engine.config))
+    yield 0,chain
+    for rev,action in enumerate(actions,1):
+        engine.apply(action)
+        chain = revision_id(chain,encode(action))
+        yield rev,chain
+
+
+def last_revision(engine, actions):
+    for _,chain in walk(engine,actions):
+        pass
+    return chain
+
+
+def coupled_fit(study, rev, spec, density, formulation, scratch):
+    before,after = [float(spec[k]) for k in ("mass_before_mg","mass_after_mg")]
+    mass = volume_scale.positive(after-before)
+    length = study["canvas"]["ground_map"]["mm_per_unit"]
+    if "fixed_depth_um" in spec:
+        if "depth_bounds_um" in spec:
+            raise ValueError("choose a measured depth unit or a fit bracket")
+        depth=volume_scale.positive(spec["fixed_depth_um"])
+        mm3=depth*length**2/1000
+        with Engine(snapshot(study,depth)) as brush:
+            chain=last_revision(brush,study["actions"][:rev])
+            amount=brush.canvas_amount()
+            net=brush.weigh()["on_canvas"]["total_mg"] if "charge_calibration" in study else amount*mm3*density
+        scale=dict(format="bristle-wet-volume-scale/1",engine=ENGINE_ID,formulation=formulation,
+                   calibration_revision=chain,calibration_volume_units=amount,calibration_mass_mg=mass,
+                   density_mg_per_mm3=density,mm_per_material_unit=length,mm3_per_volume_unit=mm3,
+                   sample_id=spec["sample_id"],paint_unit_um=depth,development_mass_residual_mg=net-mass,
+                   method="fixed_independent_depth",depth_reference_id=identity(spec,"depth_reference_id"))
+        return scale,[dict(depth_unit_um=depth,predicted_mg=net)]
+    low,high = [volume_scale.positive(v) for v in spec["depth_bounds_um"]]
+    if not 1e-3 <= low < high <= 1e7:
+        raise ValueError("bound the depth calibration within the units accepted by the ground model")
+    trials = []
+    def residual(depth):
+        with Engine(snapshot(study,depth)) as brush:
+            last_revision(brush,study["actions"][:rev])
+            if "charge_calibration" in study:
+                net = brush.weigh()["on_canvas"]["total_mg"]
+            else:
+                field = np.asarray(brush.surface("amount"),dtype=np.float64)
+                net = float(field.sum() * (length / brush.pixels_per_unit)**2 * depth / 1000 * density)
+        trials.append(dict(depth_unit_um=depth,predicted_mg=net))
+        return net-mass
+
+    a,b = residual(low),residual(high)
+    tolerance = mass * 1e-7
+    if "charge_calibration" in study and abs(b-a)<=max(2*tolerance,1e-12):
+        raise ValueError("depth is unidentifiable from this weighed dose; supply an independent depth reference")
+    if min(abs(a),abs(b)) <= tolerance:
+        chosen = low if abs(a)<=abs(b) else high
+    else:
+        if a*b >= 0:
+            raise ValueError(f"development mass {mass:g} mg is not bracketed by {a+mass:g} and {b+mass:g} mg")
+        for _ in range(48):
+            chosen = (low+high)/2
+            error = residual(chosen)
+            if abs(error)<=tolerance:
+                break
+            if (a<0)==(error<0):
+                low,a = chosen,error
+            else:
+                high = chosen
+        else:
+            raise ValueError("the native response did not reach a consistent mass and depth within the stated bracket")
+    used = snapshot(study,chosen)
+    with Engine(used) as brush:
+        chain = last_revision(brush,used["actions"][:rev])
+        if "charge_calibration" in study:
+            net=brush.weigh()["on_canvas"]["total_mg"]
+            return dict(format="bristle-wet-volume-scale/1",engine=ENGINE_ID,formulation=formulation,
+                        calibration_revision=chain,calibration_volume_units=brush.canvas_amount(),calibration_mass_mg=mass,
+                        density_mg_per_mm3=density,mm_per_material_unit=length,mm3_per_volume_unit=chosen*length**2/1000,
+                        sample_id=spec["sample_id"],paint_unit_um=chosen,development_mass_residual_mg=net-mass,
+                        method="coupled_brush_and_coupon"),trials
+        write_measurement(scratch,brush,rev,chain)
+    scale = volume_scale.fit(scratch,mass,density,length,formulation)
+    inferred = 1000 * scale["mm3_per_volume_unit"] / length**2
+    if not math.isclose(inferred,chosen,rel_tol=1.1e-7):
+        raise ValueError("mass-to-depth conversion disagrees with the development replay")
+    # Freeze precisely the depth used by native contact/curvature. Keep its tiny residual visible.
+    scale.update(mm3_per_volume_unit=chosen*length**2/1000, sample_id=spec["sample_id"],
+                 paint_unit_um=chosen, development_mass_residual_mg=mass*(chosen/inferred-1))
+    return scale,trials
+
+
+def profile_times(values):
+    t = np.asarray(values,float)
+    if t.ndim!=1 or len(t)<2 or t[0]!=0 or not np.isfinite(t).all() or not (np.diff(t)>0).all():
+        raise ValueError("record release at zero and at least one later profile time in seconds")
+    return t
+
+
+def ribbon(spec):
+    start,end = [np.asarray(spec[k],float) for k in ("start_xy_mm","end_xy_mm")]
+    if start.shape!=(2,) or end.shape!=(2,) or not np.isfinite([start,end]).all() or np.linalg.norm(end-start)==0:
+        raise ValueError("identify a straight handle axis in millimetres")
+    for key in ("width_mm","threshold_um"):
+        volume_scale.positive(spec[key])
+    if type(spec["bins"]) is not int or not 1<=spec["bins"]<=4096:
+        raise ValueError("use a positive number of longitudinal bins")
+    for key in ("search_from_fraction","depletion_gap_fraction"):
+        if not 0 <= float(spec[key]) <= 1:
+            raise ValueError("supply depletion fractions between zero and one")
+    return spec
+
+
+def straight_fields(study,spec,rev,scale,folder,brush_name):
+    times = profile_times(spec["times_since_release_s"])
+    width = ribbon(spec["width"])
+    with Engine(study) as brush:
+        parent = last_revision(brush,study["actions"][:rev-1])
+        mg_per_volume = scale["mm3_per_volume_unit"] * scale["density_mg_per_mm3"]
+        weighed = "charge_calibration" in study
+        before = brush.weigh()["brushes"][brush_name]["total_mg"] if weighed else brush.stats()["brushes"][brush_name]["load"] * mg_per_volume
+        action = study["actions"][rev-1]
+        brush.apply(action)
+        chain = revision_id(parent,encode(action))
+        stats = brush.stats()
+        if weighed:
+            masses=brush.weigh()
+            after=masses["brushes"][brush_name]["total_mg"]
+            mg=masses["on_canvas"]["total_mg"]
+        else:
+            after=stats["brushes"][brush_name]["load"] * mg_per_volume
+        release = stats["time_seconds"]
+        z = np.empty((len(times),brush.height,brush.width),dtype="<f4")
+        for j,t in enumerate(times):
+            if j:
+                brush.apply(dict(op="wait",seconds=float(t-times[j-1])))
+            z[j] = np.asarray(brush.surface("amount")).reshape(z.shape[1:])*scale["paint_unit_um"]
+        pitch = scale["mm_per_material_unit"] / brush.pixels_per_unit
+    np.savez_compressed(folder/"straight.npz", sample_id=spec["sample_id"],pitch_xy_mm=[pitch,pitch],
+                        model_time_s=times,paint_height_um=z,time_origin="end_of_stroke")
+    if not weighed:
+        mg = float(z[0].sum(dtype=np.float64) * pitch**2 / 1000 * scale["density_mg_per_mm3"])
+    result = dict(sample_id=spec["sample_id"],revision=rev,revision_id=chain,release_clock_s=release,
+                grid_pitch_mm=pitch,predicted_wet_mass_mg=mg,width=width,
+                predicted_on_brush_before_mg=before,predicted_on_brush_after_mg=after)
+    if weighed:
+        result["brush_mass_roles"]={"before":"initial condition from loading history","after":"prediction after the held pull"}
+    return result
+
+
+def rectangles_overlap(a,b):
+    x,y,w,h=a
+    X,Y,W,H=b
+    return min(x+w,X+W)>max(x,X) and min(y+h,Y+H)>max(y,Y)
+
+
+def handle_enters(points,crop):
+    low=np.asarray(crop[:2],float)
+    high=low+crop[2:]
+    poses=points if len(points)>1 else points*2
+    for p,q in zip(poses,poses[1:]):
+        if max(p[3],q[3])<=0:
+            continue
+        start=np.array(p[1:3],float)
+        delta=np.array(q[1:3],float)-start
+        moving=delta!=0
+        if np.any(~moving & ((start<low)|(start>=high))):
+            continue
+        steps=np.vstack(((low[moving]-start[moving])/delta[moving],(high[moving]-start[moving])/delta[moving]))
+        if steps.size==0 or max(0,steps.min(axis=0).max())<=min(1,steps.max(axis=0).min()):
+            return True
+    return False
+
+
+def landing_fields(study,spec,brush_name,scale,folder):
+    crossing = checkpoint(study,spec,"crossing_revision",brush_name)
+    first,second = spec["landings"]
+    revisions = [checkpoint(study,l,"release_revision",brush_name) for l in (first,second)]
+    if not crossing<revisions[0]<revisions[1] or [l["stage"] for l in (first,second)]!=["first","second"]:
+        raise ValueError("select the next two landings after the crossing, in order")
+    segment = study["actions"][crossing:revisions[1]]
+    if any(a["op"] not in ("stroke","wait") for a in segment) or sum(a["op"]=="stroke" for a in segment)!=2:
+        raise ValueError("use two consecutive landings of the brush that made the crossing, carrying the same paint")
+    landings=(first,second)
+    reads=[l.get("read_revision",rev) for l,rev in zip(landings,revisions)]
+    if any(type(view) is not int or not rev<=view<=len(study["actions"]) for rev,view in zip(revisions,reads)):
+        raise ValueError("a receiving-coupon reading must follow its landing on the recorded clock")
+    if any(a["op"]!="wait" for a in study["actions"][revisions[1]:max(reads)]):
+        raise ValueError("after the second landing use the recorded rest to observe these coupons")
+    results = [{},{}]
+    with Engine(study) as brush:
+        pitch=scale["mm_per_material_unit"]/brush.pixels_per_unit
+        def crop(row):
+            bounds = np.asarray(row["coupon_xywh_mm"],float)/pitch
+            if bounds.shape!=(4,) or not np.isfinite(bounds).all() or not np.allclose(bounds,np.rint(bounds),rtol=0,atol=1e-7):
+                raise ValueError("register the complete coupon to native cell edges")
+            return list(brush.rectangle(np.rint(bounds).astype(int).tolist()))
+        crops=[crop(l) for l in (first,second)]
+        if rectangles_overlap(*crops):
+            raise ValueError("the two receiving coupons must have disjoint physical areas")
+        for rev,chain in walk(brush,study["actions"][:max(reads)]):
+            if rev==crossing:
+                crossing_chain=chain
+            if rev in (revisions[0]-1,revisions[1]-1):
+                idx = revisions.index(rev+1)
+                if any(brush.surface("amount",crops[idx])):
+                    raise ValueError("a receiving coupon already carries paint immediately before its landing")
+            if rev in revisions:
+                i=revisions.index(rev)
+                row=landings[i]
+                if not handle_enters(study["actions"][rev-1]["points"],crops[i]) and not any(brush.surface("amount",crops[i])):
+                    raise ValueError("the recorded landing misses its receiving coupon")
+                results[i]=dict(stage=row["stage"],sample_id=row["sample_id"],coupon_xywh_mm=row["coupon_xywh_mm"],
+                                release_revision=rev,release_revision_id=chain,model_release_time_s=brush.stats()["time_seconds"])
+            for i,read_rev in enumerate(reads):
+                if rev!=read_rev:
+                    continue
+                row=landings[i]
+                write_measurement(folder/(row["stage"]+".zip"),brush,rev,chain,crops[i])
+                results[i].update(read_revision=rev,revision_id=chain,model_read_time_s=brush.stats()["time_seconds"])
+    return dict(sample_id=spec["sample_id"],crossing_revision=crossing,revision_id=crossing_chain,landings=results)
+
+
+def prediction(design_path,output):
+    design_bytes = design_path.read_bytes()
+    design = json.loads(design_bytes)
+    expected=AGENT.parents[1]/engine_release(design)/"agent"
+    if ENGINE_ROOT.resolve()!=expected.resolve():
+        if __name__=="__main__":
+            raise RuntimeError("engine selection changed during the trial")
+        subprocess.run([sys.executable,__file__,str(design_path),str(output)],check=True)
+        with zipfile.ZipFile(output) as pack:
+            return json.loads(pack.read("prediction.json"))
+    if design["format"]!="flat-brush-trial/1":
+        raise ValueError("expected flat-brush-trial/1")
+    material = {k:identity(design["material"],k) for k in MATERIAL_KEYS}
+    names=("calibration","straight","crossing")
+    specs=[design[k] for k in names]
+    ids=[identity(r,"sample_id") for r in [*specs,*specs[2]["landings"]]]
+    extra=design.get("other_development_sample_ids",[])
+    if not isinstance(extra,list) or any(not isinstance(i,str) or not i.strip() for i in extra):
+        raise ValueError("identify additional development specimens, if any")
+    if "reservoir_calibration" in design:
+        extra=[*extra,identity(design["reservoir_calibration"],"sample_id")]
+    if "fixed_depth_um" in specs[0]:
+        extra=[*extra,identity(specs[0],"depth_reference_id")]
+    if len(set(ids+extra))!=len(ids+extra):
+        raise ValueError("development, straight, crossing and both receiving specimens must have distinct physical identities")
+    source_paths=[design_path.parent/r["study"] for r in specs]
+    if output.resolve() in {p.resolve() for p in [design_path,*source_paths]}:
+        raise ValueError("write the prediction to a separate file")
+    source_bytes=[path.read_bytes() for path in source_paths]
+    source_hashes={n:digest(data) for n,data in zip(names,source_bytes)}
+    studies=[json.loads(data) for data in source_bytes]
+    del source_bytes
+    brush=identity(design,"brush")
+    for study,spec in zip(studies,specs):
+        cc=config_of(study)["canvas"]
+        if cc.get("ground_map",{}).get("sample_id")!=identity(spec,"ground_scan_id"):
+            raise ValueError("each native replay must identify its registered ground scan")
+    rho=volume_scale.positive(design["density_mg_per_mm3"])
+    donor_rho=volume_scale.positive(design["donor_density_mg_per_mm3"])
+    reservoir=design.get("reservoir_calibration")
+    if reservoir is not None:
+        reservoir=apply_weighing(studies,reservoir,brush,material,rho,donor_rho)
+    elif any("charge_calibration" in s for s in studies):
+        raise ValueError("document the independent reservoir weighing in the joined design")
+    rev=checkpoint(studies[0],specs[0],"release_revision",brush)
+    straight_rev=checkpoint(studies[1],specs[1],"release_revision",brush)
+    for s,r in zip(studies[:2],(rev,straight_rev)):
+        if any(a["op"]=="stroke" for a in s["actions"][:r-1]):
+            raise ValueError("a fresh straight coupon must contain one brush pull")
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        folder=Path(tmp)
+        scale,trials=coupled_fit(studies[0],rev,specs[0],rho,material["formulation"],folder/"fit.zip")
+        effective=[snapshot(s,scale["paint_unit_um"]) for s in studies]
+        controls=[common(s,brush) for s in effective]
+        if not controls[0]==controls[1]==controls[2]:
+            raise ValueError("hold the active brush geometry, material, ground units and native settings fixed across specimens")
+        straight=straight_fields(effective[1],specs[1],straight_rev,scale,folder,brush)
+        crossing=landing_fields(effective[2],specs[2],brush,scale,folder)
+        members=["straight.npz","first.zip","second.zip"]
+        meta=dict(format="flat-brush-prediction/1",engine=ENGINE_ID,kernel=NATIVE_ID,material=material,scale=scale,
+                  development_sample_ids=[ids[0],*extra],donor_density_mg_per_mm3=donor_rho,common_settings=controls[0],
+                  straight=straight,crossing=crossing,fit_trials=trials,design_sha256=digest(design_bytes),
+                  ground_scans={n:s["ground_scan_id"] for n,s in zip(names,specs)},
+                  input_sha256=source_hashes,
+                  member_sha256={name:digest((folder/name).read_bytes()) for name in members})
+        if reservoir is not None:
+            meta["reservoir_calibration"]=reservoir
+        target=folder/"prediction.zip"
+        with zipfile.ZipFile(target,"w") as archive:
+            archive.writestr(entry("prediction.json"),encode(meta))
+            for name in members:
+                archive.writestr(entry(name),(folder/name).read_bytes())
+        os.replace(target,output)
+    return meta
+
+
+if __name__=="__main__":
+    prediction(args.design,args.output)

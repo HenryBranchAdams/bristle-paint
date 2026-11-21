@@ -1,0 +1,30 @@
+{
+  "kernel": "146d09ea329b5be5",
+  "mode": "source_area",
+  "speed": "quick",
+  "readings": {
+    "filmed_oil": {
+      "eligible": 29,
+      "dark_rim": 0,
+      "median_rim_contrast_pp": -12.57
+    },
+    "bizarro": {
+      "eligible": 5,
+      "dark_rim": 1,
+      "median_rim_contrast_pp": null
+    },
+    "after": {
+      "eligible": 19,
+      "dark_rim": 0,
+      "median_rim_contrast_pp": -16.7
+    }
+  },
+  "audit": {
+    "paint_on_canvas": 33771.25802776146,
+    "donor_on_canvas": 0.0,
+    "remaining_brush": 13752.35864,
+    "paint_error": -0.015047761466121301,
+    "donor_error": 0.0,
+    "seconds": 1.447
+  }
+}

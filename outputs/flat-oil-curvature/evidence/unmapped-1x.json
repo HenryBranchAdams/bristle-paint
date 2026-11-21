@@ -1,0 +1,15 @@
+{
+  "native_scale": 1,
+  "kernel": "942567a9914627d4",
+  "preceding_kernel": "b16b109e1451ca3c",
+  "identical_all_checkpoint_fields": true,
+  "identical_section_csv": true,
+  "identical_images": [
+    "flow-cross_60.png",
+    "flow-cross_release.png",
+    "flow-straight_60.png",
+    "flow-straight_release.png"
+  ],
+  "two-landings": "identical to preceding release",
+  "filmed-lifts": "identical to preceding release"
+}

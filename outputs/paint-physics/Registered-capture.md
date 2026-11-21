@@ -1,0 +1,95 @@
+# Measuring a stroke against its own ground
+
+The joined trial accepts a weighed development pull and freezes separate straight and crossing predictions in one file. Record the base and donor paint lots, the actual flat, the ground scan for each specimen, calibrated densities and unique coupon identities. Put the tared brush readings, scan clocks, width threshold and both donor assays with the held measurements. The scorer accepts a partial observation while retaining the corresponding predictions. [Worked numerical example and commands](Flat-brush-trials.md)
+
+For the red and blue calibration, include bare white and black regions immediately beside each measured optical film and keep a second bare patch on the same chart. Record the applicator gap, actual local wet thickness, dry thickness and time of each optical reading separately. Include one measured mixture and one ordered film with the same total masses over the same undercoat. Reserve an intermediate thickness for prediction. The recovered Delft cards establish backing reflectance but lack this thickness series. The cochineal study provides an independent nominal-glaze example. [Layer and chart experiments](../flat-oil-layers/README.md)
+
+The scan-pair tool registers a bare coupon to that same coupon after painting. It returns a signed above-ground height map, transverse profiles and the volume above the prepared surface. A fresh stroke can then be judged against both the scale reading and its relief. This matters on canvas because primer thickness, the exposed weave and absorbed material each affect a different measurement. [Measurement code](bench/capture_pair.py) · [Physical thickness examples](Pigment-and-surface.md)
+
+## One physical comparison
+
+Record the tare and loaded mass of a conditioned brush on a separate capacity trial. Identify its brush, base paint lot, wet density, loading method and drain time. A tare that includes residual paint or solvent measures only the incremental capacity relative to that condition. On held specimens record the actual dose as an input, and use the returned brush weight and coupon gain as outputs. For a partial top-up, weigh immediately before and after the top-up. The joined engine accepts the calibration and fresh doses directly and can use an independently measured depth unit. [Working example](../flat-oil-charge/evidence/joined-trial/design.json) · [Mass accounting](../flat-oil-charge/README.md)
+
+Use a documented flat, one identified oil-paint lot and one preparation of paper or primed canvas per trial group. Record the ferrule width and thickness, exposed hair length, ground recipe, warp direction and mounting. For the paper reference, Ranquet used a 15 mm flat, 60° to the plane, and 20 mm/s. A repeat on primed canvas needs its own bare scan and weighings. [Published fixture and method](https://publikationen.bibliothek.kit.edu/1000162025/151394380)
+
+1. Mark stable fiducials around the coupon and identify exposed areas that will stay stationary. Record the bare topography, bare mass, scale precision and wet paint density. Leave some fiducials out of the registration fit to check error independently.
+2. For the straight pull, record the loaded and returned brush mass, normal force, tangential drag and handle pose against a common clock. Photograph the deposit under fixed lighting and record the wet relief on registered transverse lines near the start, middle and depleted end. Record the actual time when each line is acquired. Repeat after release, around 10 s, 60 s and 600 s as the instrument permits. Repeated independent strokes establish the scatter.
+3. For the crossing, record the donor before the receiving brush arrives. Weigh the donor coupon immediately before and after contact. Follow the receiving brush continuously onto two individually weighed, initially clean coupons. Record the intervening brush inventory by weighing if practical, and account for wipes. An optically distinct donor or separately characterized tracer is needed to identify the donor share of a mixed mass. A video of the contact area through the stripe exit tests whether the center hairs are still touching where the engine lays its flank film.
+4. Freeze the fitted material, height and force parameters on the development coupons. Reserve complete fresh pulls and crossings on the same documented preparation. Evaluate measured mass, width and gap fraction along the pull, registered ridge profiles over time, and donor amount in the next two landings. Derive comparison bands from repeated specimens, scale readings, registration and vertical reference residuals. An artist can still prefer one mark visually when it misses a physical measurement.
+
+## The receiving brush and its two landings
+
+In a published opaque sample of two Winton oils, 26.0% of the paint mass was blue. Our optical score for blue was 0.595. The two quantities can diverge even when the mixture is well characterized. A physical donor-mass comparison needs a calibrated measurement of concentration in each receiving sample, or a single-source control where every new milligram is donor paint. For a thin mixed or layered film, use the actual lots, measured wet thicknesses and backings to set the absolute optical scale. Record which color was applied first and how much intermixing occurred. [Weighed-mixture check](evidence/weighed-oil-mixtures/public-checks.json) · [Sample spectra](https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277)
+
+If using an optical assay, assess the inferred amount on separately weighed mixtures. Even with both tube identities supplied, the frozen calibration missed the mass fraction by an average of 8.3 percentage points using the published daylight color chips and 5.4 using full spectra. For one blue–umber swatch, a predicted color within 0.93 ΔE₀₀ of the measured chip implied 58.7% blue where 75.0% had been weighed. Include this composition uncertainty when scoring a physical receiving coupon. [Twelve weighed tests](evidence/weighed-oil-mixtures/composition-from-color.json)
+
+Use the same red and blue lots to make unmixed drawdowns of each tube paint and several known red/blue mixing proportions. Make each at two or more measured wet thicknesses over black and white. Record the bare backing, elapsed time, binder additions, diffuse color and a separate directional-light view at the same locations. Reserve a fresh mixture and thickness for prediction. Across the actual wet stripe, measure donor concentration with an independent assay of known uncertainty, alongside registered height and diffuse color. This separates how much blue the brush moved from how visible the resulting mix looks. [Loaded-brush experiment](../flat-oil-color-texture/README.md) · [Oil films of equal reported mean thickness](Pigment-and-surface.md)
+
+Record the tuft at the end of the crossing, immediately after lift, and just before the first and second touchdowns. Include a side view with the brush axis and a length scale. A physical robot experiment found a residual tip bend after withdrawal in water-wetted nylon brushes. Mirrored approaches can isolate the part of the first new footprint that depends on the direction of the preceding contact. Repeat at the same paint load with the target oil flat, recording the time in the air. [Published deflection experiment, Appendix A](https://graphics.uni-konstanz.de/publikationen/Guelzow2020RecentDevelopmentsRegarding/paper.pdf) · [Native release control](../flat-oil-footprint/evidence/deflection-model.json)
+
+For each fresh receiving coupon, the paired-landing scorer accepts a before/after weighing, the crop from the corresponding native release, and optionally a registered quantitative donor map. A single-source mark can be weighed directly when the receiving brush and support started clean and all added material came from the donor. With an untagged intervening coat, an independent assay is needed to assign a portion of the total gain to the donor. With only the total weighing, select `total_only`. The scorer then reports the net residual and leaves the observed donor mass empty. Record any applicable blank correction and a standard uncertainty on the net weighing.
+
+From the research directory, pass the specimen manifest, a frozen scale previously fitted with `bench/volume_scale.py`, and one measurement ZIP per receiving coupon. The manifest declares the formulation and densities, brush, paint lot, support, development specimens and two evaluation coupons. Record the source of the densities and volume fit with the physical run. Use a separate wet density for untagged paint if its density differs. Export each native coupon at its own measured time through the headless `measure --crop` command. Rectangles are expressed in millimetres from the study origin. [Working manifest with manufactured readings](../flat-oil-footprint/evidence/paired-coupon-control/synthetic-observations.json)
+
+```sh
+python3 bench/score_landings.py specimens.json frozen-scale.json first.zip second.zip scored.json
+```
+
+Optional donor maps contain `donor_mg_per_mm2`, a boolean `valid` mask, `pitch_xy_mm` and `origin_xy_mm`. Register the axes and bounds before scoring. Supply a calibrated areal quantity and the assay identity. Align the simulated release with the reported acquisition window. The tool sums mass on each complete shared cell and reports the fraction of the coupon that could be compared. It also computes the fraction of donor that would have to move to reproduce the observed distribution after matching totals. A manufactured control keeps the second coupon's total mass fixed while moving its donor map sideways by 0.4 mm. The score exposes the shift, retains a negative blank-corrected weighing and skips a map acquired outside the model time. [Scorer](bench/score_landings.py) · [Mass and spatial results](../flat-oil-footprint/evidence/paired-coupon-control/scored.json) · [Missing-data and timing checks](../flat-oil-footprint/evidence/paired-coupon-control/controls.json)
+
+## Timing and ridge spacing
+
+Run a sealed drawdown of the same paint batch alongside the brush pulls. Use at least two known spacings and record the actual initial cross-sections and mean film height. Apply the same documented filtering to measured and simulated sections. Keep a bare or flat coated control to estimate instrument noise and the residual waviness caused by the ground. Retain the full sections as well as Wa and the height of individual ridges. A plateau or late rise in Wa can otherwise be attributed to several different mechanisms. [Timed and wavelength comparisons](../flat-oil-curvature/evidence/Timed-coatings.png)
+
+For the fastest release, record the start and end of each line scan and the orientation of the scan. Use a fast repeat on one line or a synchronized side view when a complete raster takes longer than the change being measured. Log when the brush leaves each location and when the entire stroke ends. Express captured times and predictions relative to the same recorded event. Measure the rested and recently worked paint independently at low shear, and measure surface tension and wet mass over the same window. Hold back an entire spacing or repeat with its own loading and motion record. [Wang’s spiral-applicator measurements, chapter 7](https://backend.orbit.dtu.dk/ws/portalfiles/portal/163009977/PhD_Thesis_Xueting_Wang_final_version_for_print_fil_fra_trykkeri_1.pdf)
+
+## What the reader accepts
+
+A finite rectangle from the bare scan can now drive a headless replay. Keep its orientation, physical origin, datum and lateral spacing with the handle coordinates. The engine takes a dense measured rectangle. The registration tool retains missing observations for evaluation, so use a fully measured region for the simulation and record the excluded area. The cotton and linen comparisons show why a photographed mark also needs the brush's starting mass, fixed travel and an image of bare ground under the same lighting. [Packing a bare scan and replaying a stroke](../flat-oil-ground/README.md)
+
+Save the following arrays in a NumPy NPZ file. Ground and painted scans can have different dimensions. Coordinates are zero-based pixel centers in each scan.
+
+| Array | Contents |
+| --- | --- |
+| `ground_um`, `painted_um` | Two height rasters in micrometres, with missing observations represented by NaN. |
+| `painted_fiducials_xy`, `ground_fiducials_xy` | Corresponding x,y points for an in-plane affine transformation, with at least three non-collinear pairs. Additional pairs expose residuals. |
+| `stationary_reference` | Boolean mask on the painted raster for independently identified, exposed stationary reference areas. These pixels estimate vertical offset and tilt between scans. |
+| `coupon` | Boolean mask of the area whose volume is being evaluated on the painted raster. For comparison to the weighing, include the entire paint-bearing coupon. |
+| `check_painted_xy`, `check_ground_xy` | Optional independent fiducials for a registration error check. |
+
+Supply a JSON file with `sample_id`, `brush_id`, `paint_lot`, `support_id`, `phase`, `elapsed_since_release_s` and `painted_pitch_xy_mm` as a pair of x and y pixel pitches. Optional fields include `mass_before_mg`, `mass_after_mg`, `wet_density_mg_per_mm3`, selected row numbers in `sections`, and actual per-row acquisition times in `section_times_s` keyed by row number. If per-line times are unavailable, their profile column is left empty. Keep the instrument settings, measured uncertainties, original captures and force/pose log with the specimen. Use a fixed region and coordinate frame for a time series.
+
+```sh
+python3 bench/capture_pair.py measure scans.npz specimen.json measured-relief.zip
+python3 bench/capture_pair.py verify evidence/registered-capture-check.json
+```
+
+The atomic ZIP contains the height and valid-coupon arrays, profile CSV, registration residuals, observed area and signed relief volume. Positive and negative contributions are also reported. Subtracting the ground retains signed residuals, which prevents the positive half of ordinary measurement noise from looking like additional paint. If the scans cover only part of the coupon, the tool reports the observed fraction and local volume. A complete coupon with weighing and wet density also yields the difference between mass-implied volume and above-ground volume. That difference can include absorption, support motion, measurement error and timing differences. It takes separate controls to attribute it.
+
+The numerical fixture recovers an 80 µm patch with volume 0.0800 mm³ after a fractional-pixel affine transformation and vertical tilt. Removing four measured samples gives 0.0792 mm³ of observed relief and correctly marks coverage incomplete. An unpainted control yields zero within roundoff. These tests use manufactured geometry and synthetic weighings. A physical capture from the target flat is still needed. [Verification results](evidence/registered-capture-check.json)
+
+## Score the predicted profile at acquisition time
+
+For known scan windows, add `section_windows_s` keyed by painted row. Each entry has `start` and `end` in seconds, plus an optional `sweep`. Use `uniform_x_increasing` or `uniform_x_decreasing` when the instrument timestamps correspond to the first and last pixel centers and the advance is uniform. Otherwise retain the observed bounds and use `unresolved`. A representative `section_times_s` value can accompany a window and must fall inside it. The reader uses original detector columns, including gaps in the mask. A scan-wide timestamp alone describes the acquisition and supplies no individual pixel time.
+
+```json
+{
+  "time_origin": "end_of_stroke",
+  "sections": [23, 24],
+  "section_windows_s": {
+    "23": {"start": 8, "end": 26, "sweep": "uniform_x_increasing"},
+    "24": {"start": 10, "end": 28, "sweep": "unresolved"}
+  }
+}
+```
+
+Pack and align the simulated study to the painted raster first, including its origin, orientation, ground datum and scale. The exporter samples paint depth above that ground at requested waits after the selected stroke. A supplied paint-unit scale remains an assumption until measured. The scorer checks specimen identity, raster dimensions, pixel pitch and declared timing references. It interpolates the predicted height at each timed pixel. An unresolved window yields the minimum and maximum over that interval and the distance of the observation outside those bounds. Samples with unknown times, missing model heights or times outside the model history are counted separately. Sample the model densely enough to resolve its fastest changes and check the result against a finer sequence.
+
+```sh
+python3 ../flat-oil-curvature/bench/predict_profiles.py stroke.json prediction.npz \
+  --sample-id coupon-01 --release-revision 2 --times-s 0 1 4 8 12 16 20 24 28 60
+python3 bench/score_profile.py compare measured-relief.zip prediction.npz scores.json
+python3 bench/score_profile.py verify timing-control.json
+```
+
+In a manufactured pair of opposing 18-second line sweeps, assigning every pixel the midpoint produced 2.20 µm RMS error. Reading the actual sample times recovered the same synthetic film to roundoff. A second control passed a real headless deposit through the public prediction exporter and a *synthetic* timed scanner. Both sweep directions and an unresolved line recovered the expected comparisons. [Timing and missing-data controls](evidence/scan-timing-check.json) · [Native export through the scanner](../flat-oil-curvature/evidence/journal-controls.json)

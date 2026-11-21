@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+node_modules/
+bin/
+*.dylib
+*.so
+/work/
+/crossing.png
+/crossing-fields.zip
+/painting.sqlite*
+/changed-lift.sqlite*

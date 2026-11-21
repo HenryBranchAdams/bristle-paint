@@ -1,0 +1,786 @@
+{
+  "kernel": "7faaea2e4e0e3778",
+  "marks": 13,
+  "rows": [
+    {
+      "mark": 14,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9908963585434174,
+        "scan": {
+          "blue_signal": 0.39974749088287354,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.07021967321634293
+        },
+        "before": {
+          "blue_signal": 0.25812217593193054,
+          "fraction_above_12pct": 0.7703180212014135,
+          "transverse": 0.16347812116146088,
+          "blue_pixel_mae": 0.22867535054683685,
+          "donor_fraction_of_deposit": 0.20287467539310455,
+          "isolated_receiver_signal": 0.0008312717545777559
+        },
+        "after": {
+          "blue_signal": 0.4080342948436737,
+          "fraction_above_12pct": 0.9703180212014134,
+          "transverse": 0.11836857348680496,
+          "blue_pixel_mae": 0.2093248963356018,
+          "donor_fraction_of_deposit": 0.30227023363113403,
+          "isolated_receiver_signal": 0.0008312717545777559
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.29361671209335327,
+          "fraction_above_12pct": 0.8425245098039216,
+          "transverse": 0.09840833395719528
+        },
+        "before": {
+          "blue_signal": 0.1507474035024643,
+          "fraction_above_12pct": 0.5784313725490197,
+          "transverse": 0.09479189664125443,
+          "blue_pixel_mae": 0.20189474523067474,
+          "donor_fraction_of_deposit": 0.12737630307674408,
+          "isolated_receiver_signal": 0.0004113528993912041
+        },
+        "after": {
+          "blue_signal": 0.2236570417881012,
+          "fraction_above_12pct": 0.8694852941176471,
+          "transverse": 0.07204850018024445,
+          "blue_pixel_mae": 0.19397537410259247,
+          "donor_fraction_of_deposit": 0.1867540329694748,
+          "isolated_receiver_signal": 0.0004113528993912041
+        }
+      }
+    },
+    {
+      "mark": 15,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9698879551820728,
+        "scan": {
+          "blue_signal": 0.25056254863739014,
+          "fraction_above_12pct": 0.6425992779783394,
+          "transverse": 0.07639236003160477
+        },
+        "before": {
+          "blue_signal": 0.2688539922237396,
+          "fraction_above_12pct": 0.8368231046931408,
+          "transverse": 0.14808431267738342,
+          "blue_pixel_mae": 0.14740215241909027,
+          "donor_fraction_of_deposit": 0.19915185868740082,
+          "isolated_receiver_signal": 0.0009108957601711154
+        },
+        "after": {
+          "blue_signal": 0.41954323649406433,
+          "fraction_above_12pct": 0.9898916967509025,
+          "transverse": 0.11343537271022797,
+          "blue_pixel_mae": 0.19151148200035095,
+          "donor_fraction_of_deposit": 0.3024159371852875,
+          "isolated_receiver_signal": 0.0009108957601711154
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.28437671065330505,
+          "fraction_above_12pct": 0.7261029411764706,
+          "transverse": 0.07100781798362732
+        },
+        "before": {
+          "blue_signal": 0.14891502261161804,
+          "fraction_above_12pct": 0.6188725490196079,
+          "transverse": 0.09112364053726196,
+          "blue_pixel_mae": 0.19069291651248932,
+          "donor_fraction_of_deposit": 0.12658877670764923,
+          "isolated_receiver_signal": 0.0006680050282739103
+        },
+        "after": {
+          "blue_signal": 0.2718770205974579,
+          "fraction_above_12pct": 0.9656862745098039,
+          "transverse": 0.08091112971305847,
+          "blue_pixel_mae": 0.16496025025844574,
+          "donor_fraction_of_deposit": 0.20449021458625793,
+          "isolated_receiver_signal": 0.0006680050282739103
+        }
+      }
+    },
+    {
+      "mark": 16,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9565826330532213,
+        "scan": {
+          "blue_signal": 0.6418135166168213,
+          "fraction_above_12pct": 0.9919472913616398,
+          "transverse": 0.06731469184160233
+        },
+        "before": {
+          "blue_signal": 0.3078888952732086,
+          "fraction_above_12pct": 0.8513909224011713,
+          "transverse": 0.19094130396842957,
+          "blue_pixel_mae": 0.34341132640838623,
+          "donor_fraction_of_deposit": 0.2576940655708313,
+          "isolated_receiver_signal": 0.0003601490461733192
+        },
+        "after": {
+          "blue_signal": 0.42486661672592163,
+          "fraction_above_12pct": 0.9875549048316252,
+          "transverse": 0.1352778971195221,
+          "blue_pixel_mae": 0.2579890787601471,
+          "donor_fraction_of_deposit": 0.33004486560821533,
+          "isolated_receiver_signal": 0.0003601490461733192
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.5357342958450317,
+          "fraction_above_12pct": 0.946078431372549,
+          "transverse": 0.08610296994447708
+        },
+        "before": {
+          "blue_signal": 0.19592629373073578,
+          "fraction_above_12pct": 0.6550245098039216,
+          "transverse": 0.15657219290733337,
+          "blue_pixel_mae": 0.3571077883243561,
+          "donor_fraction_of_deposit": 0.19873975217342377,
+          "isolated_receiver_signal": 0.00039138863212428987
+        },
+        "after": {
+          "blue_signal": 0.2730701267719269,
+          "fraction_above_12pct": 0.9240196078431373,
+          "transverse": 0.10816458612680435,
+          "blue_pixel_mae": 0.31256774067878723,
+          "donor_fraction_of_deposit": 0.2475404143333435,
+          "isolated_receiver_signal": 0.00039138863212428987
+        }
+      }
+    },
+    {
+      "mark": 17,
+      "independent_control_max_differences": {
+        "prior": 0.029831409454345703,
+        "pull": 0.008583307266235352,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9936974789915967,
+        "scan": {
+          "blue_signal": 0.42664942145347595,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05089510232210159
+        },
+        "before": {
+          "blue_signal": 0.2684227526187897,
+          "fraction_above_12pct": 0.7610993657505285,
+          "transverse": 0.19058403372764587,
+          "blue_pixel_mae": 0.19694964587688446,
+          "donor_fraction_of_deposit": 0.21284759044647217,
+          "isolated_receiver_signal": 0.0005189341027289629
+        },
+        "after": {
+          "blue_signal": 0.36024731397628784,
+          "fraction_above_12pct": 0.9436222692036645,
+          "transverse": 0.14203378558158875,
+          "blue_pixel_mae": 0.1288231462240219,
+          "donor_fraction_of_deposit": 0.27746954560279846,
+          "isolated_receiver_signal": 0.0005189341027289629
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.4450768828392029,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.04255854710936546
+        },
+        "before": {
+          "blue_signal": 0.14916382730007172,
+          "fraction_above_12pct": 0.5055147058823529,
+          "transverse": 0.12176655977964401,
+          "blue_pixel_mae": 0.2983033061027527,
+          "donor_fraction_of_deposit": 0.1499003767967224,
+          "isolated_receiver_signal": 0.00027447970933280885
+        },
+        "after": {
+          "blue_signal": 0.1948847472667694,
+          "fraction_above_12pct": 0.7438725490196079,
+          "transverse": 0.07808707654476166,
+          "blue_pixel_mae": 0.2513170838356018,
+          "donor_fraction_of_deposit": 0.19145281612873077,
+          "isolated_receiver_signal": 0.00027447970933280885
+        }
+      }
+    },
+    {
+      "mark": 18,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.20401927828788757,
+          "fraction_above_12pct": 0.6911764705882353,
+          "transverse": 0.05175885558128357
+        },
+        "before": {
+          "blue_signal": 0.23474149405956268,
+          "fraction_above_12pct": 0.7654061624649859,
+          "transverse": 0.1734745353460312,
+          "blue_pixel_mae": 0.13389554619789124,
+          "donor_fraction_of_deposit": 0.18825756013393402,
+          "isolated_receiver_signal": 0.0006876842235215008
+        },
+        "after": {
+          "blue_signal": 0.3537222445011139,
+          "fraction_above_12pct": 0.988795518207283,
+          "transverse": 0.13820017874240875,
+          "blue_pixel_mae": 0.1606232076883316,
+          "donor_fraction_of_deposit": 0.2683359384536743,
+          "isolated_receiver_signal": 0.0006876842235215008
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.06454426795244217,
+          "fraction_above_12pct": 0.2493872549019608,
+          "transverse": 0.04072012007236481
+        },
+        "before": {
+          "blue_signal": 0.128625750541687,
+          "fraction_above_12pct": 0.5049019607843137,
+          "transverse": 0.08347927033901215,
+          "blue_pixel_mae": 0.09354884922504425,
+          "donor_fraction_of_deposit": 0.12059427052736282,
+          "isolated_receiver_signal": 0.0005833859904669225
+        },
+        "after": {
+          "blue_signal": 0.20140410959720612,
+          "fraction_above_12pct": 0.9044117647058824,
+          "transverse": 0.07007604837417603,
+          "blue_pixel_mae": 0.14199534058570862,
+          "donor_fraction_of_deposit": 0.1784924864768982,
+          "isolated_receiver_signal": 0.0005833859904669225
+        }
+      }
+    },
+    {
+      "mark": 20,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.8900560224089635,
+        "scan": {
+          "blue_signal": 0.5746064782142639,
+          "fraction_above_12pct": 0.996852871754524,
+          "transverse": 0.07589950412511826
+        },
+        "before": {
+          "blue_signal": 0.36722511053085327,
+          "fraction_above_12pct": 0.9402045633359559,
+          "transverse": 0.1802220642566681,
+          "blue_pixel_mae": 0.2514524459838867,
+          "donor_fraction_of_deposit": 0.2703726291656494,
+          "isolated_receiver_signal": 0.0007795475539751351
+        },
+        "after": {
+          "blue_signal": 0.5285882949829102,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.11966916918754578,
+          "blue_pixel_mae": 0.14597567915916443,
+          "donor_fraction_of_deposit": 0.3867998719215393,
+          "isolated_receiver_signal": 0.0007795475539751351
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.46638360619544983,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05263905227184296
+        },
+        "before": {
+          "blue_signal": 0.1831023246049881,
+          "fraction_above_12pct": 0.7218137254901961,
+          "transverse": 0.11413590610027313,
+          "blue_pixel_mae": 0.2851133346557617,
+          "donor_fraction_of_deposit": 0.1467929184436798,
+          "isolated_receiver_signal": 0.0004960607038810849
+        },
+        "after": {
+          "blue_signal": 0.28464019298553467,
+          "fraction_above_12pct": 0.9712009803921569,
+          "transverse": 0.08864904195070267,
+          "blue_pixel_mae": 0.19830496609210968,
+          "donor_fraction_of_deposit": 0.22030220925807953,
+          "isolated_receiver_signal": 0.0004960607038810849
+        }
+      }
+    },
+    {
+      "mark": 21,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9824929971988795,
+        "scan": {
+          "blue_signal": 0.4730525314807892,
+          "fraction_above_12pct": 0.9900213827512473,
+          "transverse": 0.06867606937885284
+        },
+        "before": {
+          "blue_signal": 0.3091956675052643,
+          "fraction_above_12pct": 0.9215965787598004,
+          "transverse": 0.15422135591506958,
+          "blue_pixel_mae": 0.206272155046463,
+          "donor_fraction_of_deposit": 0.2254207730293274,
+          "isolated_receiver_signal": 0.000510771875269711
+        },
+        "after": {
+          "blue_signal": 0.46585825085639954,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.1243230476975441,
+          "blue_pixel_mae": 0.13475185632705688,
+          "donor_fraction_of_deposit": 0.3373458683490753,
+          "isolated_receiver_signal": 0.000510771875269711
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.34931936860084534,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05235425382852554
+        },
+        "before": {
+          "blue_signal": 0.15269917249679565,
+          "fraction_above_12pct": 0.6617647058823529,
+          "transverse": 0.09187740087509155,
+          "blue_pixel_mae": 0.20124569535255432,
+          "donor_fraction_of_deposit": 0.12625271081924438,
+          "isolated_receiver_signal": 0.0004519453505054116
+        },
+        "after": {
+          "blue_signal": 0.24957267940044403,
+          "fraction_above_12pct": 0.9577205882352942,
+          "transverse": 0.08067119121551514,
+          "blue_pixel_mae": 0.13956011831760406,
+          "donor_fraction_of_deposit": 0.19917957484722137,
+          "isolated_receiver_signal": 0.0004519453505054116
+        }
+      }
+    },
+    {
+      "mark": 22,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.2428518533706665,
+          "fraction_above_12pct": 0.711484593837535,
+          "transverse": 0.08240187913179398
+        },
+        "before": {
+          "blue_signal": 0.2624889612197876,
+          "fraction_above_12pct": 0.8235294117647058,
+          "transverse": 0.15025241672992706,
+          "blue_pixel_mae": 0.1282363086938858,
+          "donor_fraction_of_deposit": 0.19760636985301971,
+          "isolated_receiver_signal": 0.001239041332155466
+        },
+        "after": {
+          "blue_signal": 0.39173221588134766,
+          "fraction_above_12pct": 0.9936974789915967,
+          "transverse": 0.12441056221723557,
+          "blue_pixel_mae": 0.17628979682922363,
+          "donor_fraction_of_deposit": 0.2931472361087799,
+          "isolated_receiver_signal": 0.001239041332155466
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.13101543486118317,
+          "fraction_above_12pct": 0.5238970588235294,
+          "transverse": 0.06801389902830124
+        },
+        "before": {
+          "blue_signal": 0.12595458328723907,
+          "fraction_above_12pct": 0.4540441176470588,
+          "transverse": 0.0774543434381485,
+          "blue_pixel_mae": 0.062323618680238724,
+          "donor_fraction_of_deposit": 0.10148590058088303,
+          "isolated_receiver_signal": 0.0008923414861783385
+        },
+        "after": {
+          "blue_signal": 0.205910325050354,
+          "fraction_above_12pct": 0.90625,
+          "transverse": 0.05899743735790253,
+          "blue_pixel_mae": 0.0880686342716217,
+          "donor_fraction_of_deposit": 0.1636529117822647,
+          "isolated_receiver_signal": 0.0008923414861783385
+        }
+      }
+    },
+    {
+      "mark": 23,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.3093458414077759,
+          "fraction_above_12pct": 0.8487394957983193,
+          "transverse": 0.08063700050115585
+        },
+        "before": {
+          "blue_signal": 0.30554720759391785,
+          "fraction_above_12pct": 0.9124649859943977,
+          "transverse": 0.17088206112384796,
+          "blue_pixel_mae": 0.15265482664108276,
+          "donor_fraction_of_deposit": 0.2112453430891037,
+          "isolated_receiver_signal": 0.0007202236447483301
+        },
+        "after": {
+          "blue_signal": 0.42161041498184204,
+          "fraction_above_12pct": 0.9894957983193278,
+          "transverse": 0.13472916185855865,
+          "blue_pixel_mae": 0.1658712923526764,
+          "donor_fraction_of_deposit": 0.30437207221984863,
+          "isolated_receiver_signal": 0.0007202236447483301
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.1934589147567749,
+          "fraction_above_12pct": 0.8020833333333334,
+          "transverse": 0.04972251504659653
+        },
+        "before": {
+          "blue_signal": 0.14356105029582977,
+          "fraction_above_12pct": 0.5649509803921569,
+          "transverse": 0.09109915047883987,
+          "blue_pixel_mae": 0.10537070035934448,
+          "donor_fraction_of_deposit": 0.11771338433027267,
+          "isolated_receiver_signal": 0.0005068553145974874
+        },
+        "after": {
+          "blue_signal": 0.2199925035238266,
+          "fraction_above_12pct": 0.9430147058823529,
+          "transverse": 0.06859947741031647,
+          "blue_pixel_mae": 0.10221097618341446,
+          "donor_fraction_of_deposit": 0.17629487812519073,
+          "isolated_receiver_signal": 0.0005068553145974874
+        }
+      }
+    },
+    {
+      "mark": 24,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9936974789915967,
+        "scan": {
+          "blue_signal": 0.5710431337356567,
+          "fraction_above_12pct": 0.9943622269203665,
+          "transverse": 0.05993722379207611
+        },
+        "before": {
+          "blue_signal": 0.21521267294883728,
+          "fraction_above_12pct": 0.7773079633544749,
+          "transverse": 0.1394224464893341,
+          "blue_pixel_mae": 0.36094170808792114,
+          "donor_fraction_of_deposit": 0.1631675511598587,
+          "isolated_receiver_signal": 0.0009416855173185468
+        },
+        "after": {
+          "blue_signal": 0.3462490439414978,
+          "fraction_above_12pct": 0.9809725158562368,
+          "transverse": 0.11307276040315628,
+          "blue_pixel_mae": 0.24044403433799744,
+          "donor_fraction_of_deposit": 0.25858405232429504,
+          "isolated_receiver_signal": 0.0009416855173185468
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.47966256737709045,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05644572526216507
+        },
+        "before": {
+          "blue_signal": 0.12039835005998611,
+          "fraction_above_12pct": 0.4675245098039216,
+          "transverse": 0.07954958081245422,
+          "blue_pixel_mae": 0.35926422476768494,
+          "donor_fraction_of_deposit": 0.1083221361041069,
+          "isolated_receiver_signal": 0.0005604123580269516
+        },
+        "after": {
+          "blue_signal": 0.2056257277727127,
+          "fraction_above_12pct": 0.9074754901960784,
+          "transverse": 0.06528661400079727,
+          "blue_pixel_mae": 0.2770611345767975,
+          "donor_fraction_of_deposit": 0.16793879866600037,
+          "isolated_receiver_signal": 0.0005604123580269516
+        }
+      }
+    },
+    {
+      "mark": 25,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9362745098039216,
+        "scan": {
+          "blue_signal": 0.4710015058517456,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.09138371795415878
+        },
+        "before": {
+          "blue_signal": 0.255038857460022,
+          "fraction_above_12pct": 0.8002991772625281,
+          "transverse": 0.16866905987262726,
+          "blue_pixel_mae": 0.2488231658935547,
+          "donor_fraction_of_deposit": 0.2034773975610733,
+          "isolated_receiver_signal": 0.0013265192974358797
+        },
+        "after": {
+          "blue_signal": 0.31666097044944763,
+          "fraction_above_12pct": 0.9274495138369484,
+          "transverse": 0.1356612592935562,
+          "blue_pixel_mae": 0.1957903802394867,
+          "donor_fraction_of_deposit": 0.22712364792823792,
+          "isolated_receiver_signal": 0.0013265192974358797
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.4658913016319275,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.055916156619787216
+        },
+        "before": {
+          "blue_signal": 0.1983335167169571,
+          "fraction_above_12pct": 0.633578431372549,
+          "transverse": 0.1655787229537964,
+          "blue_pixel_mae": 0.29077473282814026,
+          "donor_fraction_of_deposit": 0.19917424023151398,
+          "isolated_receiver_signal": 0.003502800827845931
+        },
+        "after": {
+          "blue_signal": 0.20849721133708954,
+          "fraction_above_12pct": 0.7922794117647058,
+          "transverse": 0.11723686754703522,
+          "blue_pixel_mae": 0.2631424069404602,
+          "donor_fraction_of_deposit": 0.19214625656604767,
+          "isolated_receiver_signal": 0.003502800827845931
+        }
+      }
+    },
+    {
+      "mark": 26,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9733893557422969,
+        "scan": {
+          "blue_signal": 0.4307648837566376,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.0732046365737915
+        },
+        "before": {
+          "blue_signal": 0.2908986508846283,
+          "fraction_above_12pct": 0.7906474820143885,
+          "transverse": 0.15188710391521454,
+          "blue_pixel_mae": 0.20505459606647491,
+          "donor_fraction_of_deposit": 0.23500101268291473,
+          "isolated_receiver_signal": 0.0006720233941450715
+        },
+        "after": {
+          "blue_signal": 0.39728599786758423,
+          "fraction_above_12pct": 0.9381294964028777,
+          "transverse": 0.12595345079898834,
+          "blue_pixel_mae": 0.18877801299095154,
+          "donor_fraction_of_deposit": 0.30019110441207886,
+          "isolated_receiver_signal": 0.0006720233941450715
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.4332113564014435,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.06276154518127441
+        },
+        "before": {
+          "blue_signal": 0.2056882530450821,
+          "fraction_above_12pct": 0.6029411764705882,
+          "transverse": 0.13517452776432037,
+          "blue_pixel_mae": 0.25290447473526,
+          "donor_fraction_of_deposit": 0.17495082318782806,
+          "isolated_receiver_signal": 0.0003774648066610098
+        },
+        "after": {
+          "blue_signal": 0.2718096375465393,
+          "fraction_above_12pct": 0.8272058823529411,
+          "transverse": 0.10810380429029465,
+          "blue_pixel_mae": 0.2050335854291916,
+          "donor_fraction_of_deposit": 0.21542242169380188,
+          "isolated_receiver_signal": 0.0003774648066610098
+        }
+      }
+    },
+    {
+      "mark": 27,
+      "independent_control_max_differences": {
+        "prior": 0.0,
+        "pull": 0.0,
+        "no_donor": 0.0
+      },
+      "near": {
+        "common_area": 0.9971988795518207,
+        "scan": {
+          "blue_signal": 0.2104099839925766,
+          "fraction_above_12pct": 0.8497191011235955,
+          "transverse": 0.06964237242937088
+        },
+        "before": {
+          "blue_signal": 0.3318808376789093,
+          "fraction_above_12pct": 0.9353932584269663,
+          "transverse": 0.20459601283073425,
+          "blue_pixel_mae": 0.17008750140666962,
+          "donor_fraction_of_deposit": 0.26034343242645264,
+          "isolated_receiver_signal": 0.0007178356754593551
+        },
+        "after": {
+          "blue_signal": 0.483193039894104,
+          "fraction_above_12pct": 0.9992977528089888,
+          "transverse": 0.1591130644083023,
+          "blue_pixel_mae": 0.27965831756591797,
+          "donor_fraction_of_deposit": 0.36596667766571045,
+          "isolated_receiver_signal": 0.0007178356754593551
+        }
+      },
+      "far": {
+        "common_area": 1.0,
+        "scan": {
+          "blue_signal": 0.1856069415807724,
+          "fraction_above_12pct": 0.6697303921568627,
+          "transverse": 0.07332897931337357
+        },
+        "before": {
+          "blue_signal": 0.17392584681510925,
+          "fraction_above_12pct": 0.7058823529411765,
+          "transverse": 0.11012609302997589,
+          "blue_pixel_mae": 0.11236681789159775,
+          "donor_fraction_of_deposit": 0.1500752717256546,
+          "isolated_receiver_signal": 0.0004064905224367976
+        },
+        "after": {
+          "blue_signal": 0.2598525285720825,
+          "fraction_above_12pct": 0.9718137254901961,
+          "transverse": 0.0883893370628357,
+          "blue_pixel_mae": 0.13347811996936798,
+          "donor_fraction_of_deposit": 0.21526455879211426,
+          "isolated_receiver_signal": 0.0004064905224367976
+        }
+      }
+    }
+  ],
+  "summary": {
+    "near": {
+      "scan": {
+        "blue_signal": 0.40045142059142774,
+        "fraction_above_12pct": 0.9013002086241386,
+        "transverse": 0.07064331437532718
+      },
+      "before": {
+        "blue_signal": 0.2827320981484193,
+        "fraction_above_12pct": 0.8374216151864969,
+        "transverse": 0.1682088329241826,
+        "blue_pixel_mae": 0.21337359455915597,
+        "donor_fraction_of_deposit": 0.21749694301531866,
+        "isolated_receiver_signal": 0.0007858910136677038
+      },
+      "after": {
+        "blue_signal": 0.40904553349201495,
+        "fraction_above_12pct": 0.9776326897239127,
+        "transverse": 0.1295575602696492,
+        "blue_pixel_mae": 0.1904485523700714,
+        "donor_fraction_of_deposit": 0.30415900395466733,
+        "isolated_receiver_signal": 0.0007858910136677038
+      },
+      "improved_pixel_mae": 8
+    },
+    "far": {
+      "scan": {
+        "blue_signal": 0.3329152585222171,
+        "fraction_above_12pct": 0.8276772247360482,
+        "transverse": 0.062306147355299726
+      },
+      "before": {
+        "blue_signal": 0.15977241500065878,
+        "fraction_above_12pct": 0.5904034690799397,
+        "transverse": 0.10867148351210815,
+        "blue_pixel_mae": 0.2162239388204538,
+        "donor_fraction_of_deposit": 0.14215129728500658,
+        "isolated_receiver_signal": 0.0007325372022863191
+      },
+      "after": {
+        "blue_signal": 0.23621491170846498,
+        "fraction_above_12pct": 0.8988027903469082,
+        "transverse": 0.08347854705957267,
+        "blue_pixel_mae": 0.19012890240320793,
+        "donor_fraction_of_deposit": 0.19684089032503274,
+        "isolated_receiver_signal": 0.0007325372022863191
+      },
+      "improved_pixel_mae": 10
+    }
+  },
+  "ordinary_color_model_fixed": true,
+  "isolated_receiver_donor_material": 0
+}

@@ -1,0 +1,2367 @@
+{
+  "format": "flat-brush-trial-score/1",
+  "prediction_sha256": "3c5c2042641d8a34932fc3ee99ee830e183f78695a999f315c97e5280f91df90",
+  "observations_sha256": "377b0bc610257b1b44e18c3927c37a1998649e808626766f0e15902f336ca48c",
+  "observed_files_sha256": {
+    "ridge.zip": "c158ca22c4e41ea80e37fa71667ce51d520d116e96448b17e09888f4590112b6",
+    "width.npz": "05da79442d835ffe2cea969cf5eb118ad6aa413acbddbf0de537921de17bcc42",
+    "first-donor.npz": "c0f24daf74630b1da7c02045725140f7719cc10a949d777c83ce392c2fa55e37",
+    "second-donor.npz": "0617eee60684270d114693f8a06f8bb59d3c3685f8188360e290d8566db4743a"
+  },
+  "kernel": "14a43529be8d4705",
+  "scale": {
+    "calibration_mass_mg": 1.5999999999999943,
+    "calibration_revision": "d7980dce2e4f60f70b8143547d6aa5ba7f7fbed833d8f20f9231f1862436822b",
+    "calibration_volume_units": 1412.882049852731,
+    "density_mg_per_mm3": 1.25,
+    "depth_reference_id": "manufactured-film-depth-standard",
+    "development_mass_residual_mg": 1.2257640997054677,
+    "engine": "7a6fab0f130c432b5d22c5bc45e3d64af7c9f33c21d98faf7d825ee594286d9e",
+    "format": "bristle-wet-volume-scale/1",
+    "formulation": "manufactured-density-control",
+    "method": "fixed_independent_depth",
+    "mm3_per_volume_unit": 0.0016000000000000003,
+    "mm_per_material_unit": 0.2,
+    "paint_unit_um": 40.0,
+    "sample_id": "synthetic-development"
+  },
+  "material": {
+    "brush_id": "synthetic-flat",
+    "donor_formulation": "manufactured-donor",
+    "donor_paint_lot": "numerical-blue-1",
+    "formulation": "manufactured-density-control",
+    "paint_lot": "numerical-paint-1",
+    "support_id": "analytic-ground"
+  },
+  "straight": {
+    "sample_id": "synthetic-straight",
+    "mass": {
+      "predicted_mg": 1.0794995549699862,
+      "measured_mg": 1.0914995549699853,
+      "residual_mg": -0.011999999999999122
+    },
+    "paint_on_brush": {
+      "before": {
+        "predicted_mg": 13.500000153203013,
+        "measured_mg": 13.5,
+        "residual_mg": 1.5320301294252658e-07,
+        "role": "initial condition from loading history"
+      },
+      "after": {
+        "predicted_mg": 12.4205006556716,
+        "measured_mg": 12.450500655671599,
+        "residual_mg": -0.02999999999999936,
+        "role": "prediction after the held pull"
+      }
+    },
+    "width_and_depletion": {
+      "elapsed_s": 0.25,
+      "threshold_um": 1.0,
+      "cell_xy_mm": [
+        0.2,
+        0.2
+      ],
+      "bins": [
+        {
+          "distance_mm": [
+            0.0,
+            2.0
+          ],
+          "sampled_area_mm2": 15.99999999999999,
+          "scored_area_fraction": 1.0,
+          "measured_effective_width_mm": 0.7399999999999995,
+          "measured_gap_fraction": 0.9075,
+          "predicted_effective_width_mm": 0.7399999999999995,
+          "predicted_gap_fraction": 0.9075
+        },
+        {
+          "distance_mm": [
+            2.0,
+            4.0
+          ],
+          "sampled_area_mm2": 15.99999999999999,
+          "scored_area_fraction": 1.0,
+          "measured_effective_width_mm": 5.719999999999995,
+          "measured_gap_fraction": 0.28500000000000014,
+          "predicted_effective_width_mm": 5.719999999999995,
+          "predicted_gap_fraction": 0.28500000000000014
+        },
+        {
+          "distance_mm": [
+            4.0,
+            6.0
+          ],
+          "sampled_area_mm2": 15.999999999999998,
+          "scored_area_fraction": 1.0,
+          "measured_effective_width_mm": 7.8199999999999985,
+          "measured_gap_fraction": 0.022500000000000075,
+          "predicted_effective_width_mm": 7.8199999999999985,
+          "predicted_gap_fraction": 0.022500000000000075
+        },
+        {
+          "distance_mm": [
+            6.0,
+            8.0
+          ],
+          "sampled_area_mm2": 15.99999999999994,
+          "scored_area_fraction": 1.0,
+          "measured_effective_width_mm": 7.899999999999969,
+          "measured_gap_fraction": 0.012500000000000067,
+          "predicted_effective_width_mm": 7.899999999999969,
+          "predicted_gap_fraction": 0.012500000000000067
+        },
+        {
+          "distance_mm": [
+            8.0,
+            10.0
+          ],
+          "sampled_area_mm2": 15.999999999999927,
+          "scored_area_fraction": 1.0,
+          "measured_effective_width_mm": 5.429999999999974,
+          "measured_gap_fraction": 0.32125000000000015,
+          "predicted_effective_width_mm": 7.739999999999964,
+          "predicted_gap_fraction": 0.032500000000000084
+        },
+        {
+          "distance_mm": [
+            10.0,
+            12.0
+          ],
+          "sampled_area_mm2": 15.999999999999927,
+          "scored_area_fraction": 1.0,
+          "measured_effective_width_mm": 0.0,
+          "measured_gap_fraction": 1.0,
+          "predicted_effective_width_mm": 6.5599999999999685,
+          "predicted_gap_fraction": 0.18000000000000016
+        }
+      ],
+      "fully_scored_bins": 6,
+      "width_mae_mm": 1.4783333333333264,
+      "first_measured_depletion_bin_mm": [
+        10.0,
+        12.0
+      ],
+      "first_predicted_depletion_bin_mm": null
+    },
+    "ridge_profiles": [
+      {
+        "file": "ridge.zip",
+        "sampling": "cell_area_mean",
+        "sample_id": "synthetic-straight",
+        "counts": {
+          "point": 150,
+          "window": 0,
+          "untimed": 75,
+          "outside_model_time": 0,
+          "missing_model_height": 0
+        },
+        "point_rmse_um": 2.5000000000000013,
+        "window_mae_outside_um": null,
+        "model_times_s": [
+          0.0,
+          0.25,
+          1.0,
+          2.0
+        ],
+        "capture_time_origin": "end_of_stroke",
+        "prediction_time_origin": "end_of_stroke",
+        "samples": [
+          {
+            "row": 30,
+            "x_mm": 0.0,
+            "measured_um": 2.5000000000000018,
+            "start_s": 0.0,
+            "end_s": 0.0,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 0.2,
+            "measured_um": 2.500000000000003,
+            "start_s": 0.02702702702702703,
+            "end_s": 0.02702702702702703,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000003
+          },
+          {
+            "row": 30,
+            "x_mm": 0.4,
+            "measured_um": 2.5000000000000013,
+            "start_s": 0.05405405405405406,
+            "end_s": 0.05405405405405406,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000013
+          },
+          {
+            "row": 30,
+            "x_mm": 0.6000000000000001,
+            "measured_um": 2.5000000000000027,
+            "start_s": 0.08108108108108109,
+            "end_s": 0.08108108108108109,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000027
+          },
+          {
+            "row": 30,
+            "x_mm": 0.8,
+            "measured_um": 2.500000000000001,
+            "start_s": 0.10810810810810811,
+            "end_s": 0.10810810810810811,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 30,
+            "x_mm": 1.0,
+            "measured_um": 2.500000000000002,
+            "start_s": 0.13513513513513514,
+            "end_s": 0.13513513513513514,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000002
+          },
+          {
+            "row": 30,
+            "x_mm": 1.2000000000000002,
+            "measured_um": 2.5000000000000004,
+            "start_s": 0.16216216216216217,
+            "end_s": 0.16216216216216217,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000004
+          },
+          {
+            "row": 30,
+            "x_mm": 1.4000000000000001,
+            "measured_um": 2.5000000000000018,
+            "start_s": 0.1891891891891892,
+            "end_s": 0.1891891891891892,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 1.6,
+            "measured_um": 2.5,
+            "start_s": 0.21621621621621623,
+            "end_s": 0.21621621621621623,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 1.8,
+            "measured_um": 2.5021721534430994,
+            "start_s": 0.24324324324324326,
+            "end_s": 0.24324324324324326,
+            "timing": "point",
+            "model_low_um": 0.0021721534430980682,
+            "model_high_um": 0.0021721534430980682,
+            "prediction_minus_measured_um": -2.5000000000000013
+          },
+          {
+            "row": 30,
+            "x_mm": 2.0,
+            "measured_um": 2.730651378631595,
+            "start_s": 0.2702702702702703,
+            "end_s": 0.2702702702702703,
+            "timing": "point",
+            "model_low_um": 0.2306513786315918,
+            "model_high_um": 0.2306513786315918,
+            "prediction_minus_measured_um": -2.500000000000003
+          },
+          {
+            "row": 30,
+            "x_mm": 2.2,
+            "measured_um": 3.4756592512130746,
+            "start_s": 0.2972972972972973,
+            "end_s": 0.2972972972972973,
+            "timing": "point",
+            "model_low_um": 0.9756592512130737,
+            "model_high_um": 0.9756592512130737,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 30,
+            "x_mm": 2.4000000000000004,
+            "measured_um": 3.9439302682876614,
+            "start_s": 0.32432432432432434,
+            "end_s": 0.32432432432432434,
+            "timing": "point",
+            "model_low_um": 1.4439302682876587,
+            "model_high_um": 1.4439302682876587,
+            "prediction_minus_measured_um": -2.5000000000000027
+          },
+          {
+            "row": 30,
+            "x_mm": 2.6,
+            "measured_um": 3.762993931770325,
+            "start_s": 0.35135135135135137,
+            "end_s": 0.35135135135135137,
+            "timing": "point",
+            "model_low_um": 1.2629939317703247,
+            "model_high_um": 1.2629939317703247,
+            "prediction_minus_measured_um": -2.5000000000000004
+          },
+          {
+            "row": 30,
+            "x_mm": 2.8000000000000003,
+            "measured_um": 3.4296571612358115,
+            "start_s": 0.3783783783783784,
+            "end_s": 0.3783783783783784,
+            "timing": "point",
+            "model_low_um": 0.9296571612358093,
+            "model_high_um": 0.9296571612358093,
+            "prediction_minus_measured_um": -2.500000000000002
+          },
+          {
+            "row": 30,
+            "x_mm": 3.0,
+            "measured_um": 3.2324377298355103,
+            "start_s": 0.40540540540540543,
+            "end_s": 0.40540540540540543,
+            "timing": "point",
+            "model_low_um": 0.7324377298355103,
+            "model_high_um": 0.7324377298355103,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 3.2,
+            "measured_um": 3.355575144290926,
+            "start_s": 0.43243243243243246,
+            "end_s": 0.43243243243243246,
+            "timing": "point",
+            "model_low_um": 0.8555751442909241,
+            "model_high_um": 0.8555751442909241,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 3.4000000000000004,
+            "measured_um": 4.051064133644108,
+            "start_s": 0.4594594594594595,
+            "end_s": 0.4594594594594595,
+            "timing": "point",
+            "model_low_um": 1.551064133644104,
+            "model_high_um": 1.551064133644104,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 3.6,
+            "measured_um": 5.648094177246095,
+            "start_s": 0.4864864864864865,
+            "end_s": 0.4864864864864865,
+            "timing": "point",
+            "model_low_um": 3.1480941772460938,
+            "model_high_um": 3.1480941772460938,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 30,
+            "x_mm": 3.8000000000000003,
+            "measured_um": 8.736296228460368,
+            "start_s": 0.5135135135135135,
+            "end_s": 0.5135135135135135,
+            "timing": "point",
+            "model_low_um": 6.236296228460364,
+            "model_high_um": 6.236296228460364,
+            "prediction_minus_measured_um": -2.5000000000000044
+          },
+          {
+            "row": 30,
+            "x_mm": 4.0,
+            "measured_um": 13.926868052095987,
+            "start_s": 0.5405405405405406,
+            "end_s": 0.5405405405405406,
+            "timing": "point",
+            "model_low_um": 11.42686805209598,
+            "model_high_um": 11.42686805209598,
+            "prediction_minus_measured_um": -2.500000000000007
+          },
+          {
+            "row": 30,
+            "x_mm": 4.2,
+            "measured_um": 18.284024178444806,
+            "start_s": 0.5675675675675675,
+            "end_s": 0.5675675675675675,
+            "timing": "point",
+            "model_low_um": 15.784024178444803,
+            "model_high_um": 15.784024178444803,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 4.4,
+            "measured_um": 20.237005800814245,
+            "start_s": 0.5945945945945946,
+            "end_s": 0.5945945945945946,
+            "timing": "point",
+            "model_low_um": 17.73700580081424,
+            "model_high_um": 17.73700580081424,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 4.6000000000000005,
+            "measured_um": 19.448978114772487,
+            "start_s": 0.6216216216216216,
+            "end_s": 0.6216216216216216,
+            "timing": "point",
+            "model_low_um": 16.948978114772487,
+            "model_high_um": 16.948978114772487,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 4.800000000000001,
+            "measured_um": 16.48102451015163,
+            "start_s": 0.6486486486486487,
+            "end_s": 0.6486486486486487,
+            "timing": "point",
+            "model_low_um": 13.98102451015163,
+            "model_high_um": 13.98102451015163,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 5.0,
+            "measured_um": 13.185904889493374,
+            "start_s": 0.6756756756756757,
+            "end_s": 0.6756756756756757,
+            "timing": "point",
+            "model_low_um": 10.685904889493376,
+            "model_high_um": 10.685904889493376,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 30,
+            "x_mm": 5.2,
+            "measured_um": 10.658532219964108,
+            "start_s": 0.7027027027027027,
+            "end_s": 0.7027027027027027,
+            "timing": "point",
+            "model_low_um": 8.158532219964105,
+            "model_high_um": 8.158532219964105,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 5.4,
+            "measured_um": 9.824685835623528,
+            "start_s": 0.7297297297297297,
+            "end_s": 0.7297297297297297,
+            "timing": "point",
+            "model_low_um": 7.3246858356235265,
+            "model_high_um": 7.3246858356235265,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 5.6000000000000005,
+            "measured_um": 10.925813159427133,
+            "start_s": 0.7567567567567568,
+            "end_s": 0.7567567567567568,
+            "timing": "point",
+            "model_low_um": 8.425813159427127,
+            "model_high_um": 8.425813159427127,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 30,
+            "x_mm": 5.800000000000001,
+            "measured_um": 13.629024952381585,
+            "start_s": 0.7837837837837838,
+            "end_s": 0.7837837837837838,
+            "timing": "point",
+            "model_low_um": 11.129024952381581,
+            "model_high_um": 11.129024952381581,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 6.0,
+            "measured_um": 17.828500988247157,
+            "start_s": 0.8108108108108109,
+            "end_s": 0.8108108108108109,
+            "timing": "point",
+            "model_low_um": 15.328500988247159,
+            "model_high_um": 15.328500988247159,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 30,
+            "x_mm": 6.2,
+            "measured_um": 21.368406501976228,
+            "start_s": 0.8378378378378378,
+            "end_s": 0.8378378378378378,
+            "timing": "point",
+            "model_low_um": 18.86840650197622,
+            "model_high_um": 18.86840650197622,
+            "prediction_minus_measured_um": -2.500000000000007
+          },
+          {
+            "row": 30,
+            "x_mm": 6.4,
+            "measured_um": 23.215278264638542,
+            "start_s": 0.8648648648648649,
+            "end_s": 0.8648648648648649,
+            "timing": "point",
+            "model_low_um": 20.71527826463854,
+            "model_high_um": 20.71527826463854,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 6.6000000000000005,
+            "measured_um": 23.685128804799675,
+            "start_s": 0.8918918918918919,
+            "end_s": 0.8918918918918919,
+            "timing": "point",
+            "model_low_um": 21.18512880479967,
+            "model_high_um": 21.18512880479967,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 6.800000000000001,
+            "measured_um": 22.65829699748271,
+            "start_s": 0.918918918918919,
+            "end_s": 0.918918918918919,
+            "timing": "point",
+            "model_low_um": 20.15829699748271,
+            "model_high_um": 20.15829699748271,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 7.0,
+            "measured_um": 20.691806793212894,
+            "start_s": 0.9459459459459459,
+            "end_s": 0.9459459459459459,
+            "timing": "point",
+            "model_low_um": 18.19180679321289,
+            "model_high_um": 18.19180679321289,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 7.2,
+            "measured_um": 17.588787680273654,
+            "start_s": 0.972972972972973,
+            "end_s": 0.972972972972973,
+            "timing": "point",
+            "model_low_um": 15.088787680273658,
+            "model_high_um": 15.088787680273658,
+            "prediction_minus_measured_um": -2.4999999999999964
+          },
+          {
+            "row": 30,
+            "x_mm": 7.4,
+            "measured_um": 14.710596084594725,
+            "start_s": 1.0,
+            "end_s": 1.0,
+            "timing": "point",
+            "model_low_um": 12.210596084594727,
+            "model_high_um": 12.210596084594727,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 30,
+            "x_mm": 7.6000000000000005,
+            "measured_um": 13.620586240613786,
+            "start_s": 1.027027027027027,
+            "end_s": 1.027027027027027,
+            "timing": "point",
+            "model_low_um": 11.120586240613783,
+            "model_high_um": 11.120586240613783,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 7.800000000000001,
+            "measured_um": 14.316775579710269,
+            "start_s": 1.054054054054054,
+            "end_s": 1.054054054054054,
+            "timing": "point",
+            "model_low_um": 11.816775579710264,
+            "model_high_um": 11.816775579710264,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 30,
+            "x_mm": 8.0,
+            "measured_um": 17.31228998545054,
+            "start_s": 1.0810810810810811,
+            "end_s": 1.0810810810810811,
+            "timing": "point",
+            "model_low_um": 14.812289985450539,
+            "model_high_um": 14.812289985450539,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 8.200000000000001,
+            "measured_um": 21.521763466499944,
+            "start_s": 1.1081081081081081,
+            "end_s": 1.1081081081081081,
+            "timing": "point",
+            "model_low_um": 19.021763466499948,
+            "model_high_um": 19.021763466499948,
+            "prediction_minus_measured_um": -2.4999999999999964
+          },
+          {
+            "row": 30,
+            "x_mm": 8.4,
+            "measured_um": 25.146287144841377,
+            "start_s": 1.135135135135135,
+            "end_s": 1.135135135135135,
+            "timing": "point",
+            "model_low_um": 22.646287144841374,
+            "model_high_um": 22.646287144841374,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 8.6,
+            "measured_um": 27.54650296391668,
+            "start_s": 1.162162162162162,
+            "end_s": 1.162162162162162,
+            "timing": "point",
+            "model_low_um": 25.046502963916677,
+            "model_high_um": 25.046502963916677,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 8.8,
+            "measured_um": 28.380419396065378,
+            "start_s": 1.1891891891891893,
+            "end_s": 1.1891891891891893,
+            "timing": "point",
+            "model_low_um": 25.880419396065378,
+            "model_high_um": 25.880419396065378,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 9.0,
+            "measured_um": 28.68142122835727,
+            "start_s": 1.2162162162162162,
+            "end_s": 1.2162162162162162,
+            "timing": "point",
+            "model_low_um": 26.181421228357262,
+            "model_high_um": 26.181421228357262,
+            "prediction_minus_measured_um": -2.500000000000007
+          },
+          {
+            "row": 30,
+            "x_mm": 9.200000000000001,
+            "measured_um": 27.480052071648675,
+            "start_s": 1.2432432432432432,
+            "end_s": 1.2432432432432432,
+            "timing": "point",
+            "model_low_um": 24.980052071648675,
+            "model_high_um": 24.980052071648675,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 9.4,
+            "measured_um": 24.535227492048932,
+            "start_s": 1.2702702702702702,
+            "end_s": 1.2702702702702702,
+            "timing": "point",
+            "model_low_um": 22.035227492048932,
+            "model_high_um": 22.035227492048932,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 9.600000000000001,
+            "measured_um": 21.102748303800013,
+            "start_s": 1.2972972972972974,
+            "end_s": 1.2972972972972974,
+            "timing": "point",
+            "model_low_um": 18.602748303800016,
+            "model_high_um": 18.602748303800016,
+            "prediction_minus_measured_um": -2.4999999999999964
+          },
+          {
+            "row": 30,
+            "x_mm": 9.8,
+            "measured_um": 19.021890176309125,
+            "start_s": 1.3243243243243243,
+            "end_s": 1.3243243243243243,
+            "timing": "point",
+            "model_low_um": 16.52189017630912,
+            "model_high_um": 16.52189017630912,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 10.0,
+            "measured_um": 20.466230753305794,
+            "start_s": 1.3513513513513513,
+            "end_s": 1.3513513513513513,
+            "timing": "point",
+            "model_low_um": 17.966230753305798,
+            "model_high_um": 17.966230753305798,
+            "prediction_minus_measured_um": -2.4999999999999964
+          },
+          {
+            "row": 30,
+            "x_mm": 10.200000000000001,
+            "measured_um": 24.838315912195156,
+            "start_s": 1.3783783783783783,
+            "end_s": 1.3783783783783783,
+            "timing": "point",
+            "model_low_um": 22.338315912195153,
+            "model_high_um": 22.338315912195153,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 10.4,
+            "measured_um": 30.231625995120492,
+            "start_s": 1.4054054054054055,
+            "end_s": 1.4054054054054055,
+            "timing": "point",
+            "model_low_um": 27.73162599512049,
+            "model_high_um": 27.73162599512049,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 10.600000000000001,
+            "measured_um": 34.05416102022738,
+            "start_s": 1.4324324324324325,
+            "end_s": 1.4324324324324325,
+            "timing": "point",
+            "model_low_um": 31.55416102022738,
+            "model_high_um": 31.55416102022738,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 10.8,
+            "measured_um": 35.768876874769056,
+            "start_s": 1.4594594594594594,
+            "end_s": 1.4594594594594594,
+            "timing": "point",
+            "model_low_um": 33.268876874769056,
+            "model_high_um": 33.268876874769056,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 11.0,
+            "measured_um": 36.38299282177074,
+            "start_s": 1.4864864864864864,
+            "end_s": 1.4864864864864864,
+            "timing": "point",
+            "model_low_um": 33.88299282177074,
+            "model_high_um": 33.88299282177074,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 11.200000000000001,
+            "measured_um": 35.383450688542545,
+            "start_s": 1.5135135135135136,
+            "end_s": 1.5135135135135136,
+            "timing": "point",
+            "model_low_um": 32.883450688542545,
+            "model_high_um": 32.883450688542545,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 11.4,
+            "measured_um": 32.86486486486486,
+            "start_s": 1.5405405405405406,
+            "end_s": 1.5405405405405406,
+            "timing": "point",
+            "model_low_um": 30.364864864864863,
+            "model_high_um": 30.364864864864863,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 11.600000000000001,
+            "measured_um": 28.131545144158437,
+            "start_s": 1.5675675675675675,
+            "end_s": 1.5675675675675675,
+            "timing": "point",
+            "model_low_um": 25.63154514415844,
+            "model_high_um": 25.63154514415844,
+            "prediction_minus_measured_um": -2.4999999999999964
+          },
+          {
+            "row": 30,
+            "x_mm": 11.8,
+            "measured_um": 22.45881740466969,
+            "start_s": 1.5945945945945945,
+            "end_s": 1.5945945945945945,
+            "timing": "point",
+            "model_low_um": 19.958817404669684,
+            "model_high_um": 19.958817404669684,
+            "prediction_minus_measured_um": -2.500000000000007
+          },
+          {
+            "row": 30,
+            "x_mm": 12.0,
+            "measured_um": 19.317011240366345,
+            "start_s": 1.6216216216216217,
+            "end_s": 1.6216216216216217,
+            "timing": "point",
+            "model_low_um": 16.817011240366345,
+            "model_high_um": 16.817011240366345,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 12.200000000000001,
+            "measured_um": 18.5844665218044,
+            "start_s": 1.6486486486486487,
+            "end_s": 1.6486486486486487,
+            "timing": "point",
+            "model_low_um": 16.084466521804398,
+            "model_high_um": 16.084466521804398,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 12.4,
+            "measured_um": 18.098573194967734,
+            "start_s": 1.6756756756756757,
+            "end_s": 1.6756756756756757,
+            "timing": "point",
+            "model_low_um": 15.598573194967734,
+            "model_high_um": 15.598573194967734,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 12.600000000000001,
+            "measured_um": 18.955390105376377,
+            "start_s": 1.7027027027027026,
+            "end_s": 1.7027027027027026,
+            "timing": "point",
+            "model_low_um": 16.455390105376374,
+            "model_high_um": 16.455390105376374,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 30,
+            "x_mm": 12.8,
+            "measured_um": 13.017058836447228,
+            "start_s": 1.7297297297297298,
+            "end_s": 1.7297297297297298,
+            "timing": "point",
+            "model_low_um": 10.517058836447227,
+            "model_high_um": 10.517058836447227,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 13.0,
+            "measured_um": 3.735719915982841,
+            "start_s": 1.7567567567567568,
+            "end_s": 1.7567567567567568,
+            "timing": "point",
+            "model_low_um": 1.2357199159828391,
+            "model_high_um": 1.2357199159828391,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 13.200000000000001,
+            "measured_um": 2.501937894150616,
+            "start_s": 1.7837837837837838,
+            "end_s": 1.7837837837837838,
+            "timing": "point",
+            "model_low_um": 0.0019378941506147385,
+            "model_high_um": 0.0019378941506147385,
+            "prediction_minus_measured_um": -2.5000000000000013
+          },
+          {
+            "row": 30,
+            "x_mm": 13.4,
+            "measured_um": 2.500000000000003,
+            "start_s": 1.8108108108108107,
+            "end_s": 1.8108108108108107,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000003
+          },
+          {
+            "row": 30,
+            "x_mm": 13.600000000000001,
+            "measured_um": 2.500000000000001,
+            "start_s": 1.837837837837838,
+            "end_s": 1.837837837837838,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 30,
+            "x_mm": 13.8,
+            "measured_um": 2.5000000000000027,
+            "start_s": 1.864864864864865,
+            "end_s": 1.864864864864865,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000027
+          },
+          {
+            "row": 30,
+            "x_mm": 14.0,
+            "measured_um": 2.5000000000000004,
+            "start_s": 1.8918918918918919,
+            "end_s": 1.8918918918918919,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000004
+          },
+          {
+            "row": 30,
+            "x_mm": 14.200000000000001,
+            "measured_um": 2.500000000000002,
+            "start_s": 1.9189189189189189,
+            "end_s": 1.9189189189189189,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000002
+          },
+          {
+            "row": 30,
+            "x_mm": 14.4,
+            "measured_um": 2.5,
+            "start_s": 1.945945945945946,
+            "end_s": 1.945945945945946,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 30,
+            "x_mm": 14.600000000000001,
+            "measured_um": 2.5000000000000018,
+            "start_s": 1.972972972972973,
+            "end_s": 1.972972972972973,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 30,
+            "x_mm": 14.8,
+            "measured_um": 2.4999999999999996,
+            "start_s": 2.0,
+            "end_s": 2.0,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999996
+          },
+          {
+            "row": 35,
+            "x_mm": 0.0,
+            "measured_um": 2.4999999999999996,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999996
+          },
+          {
+            "row": 35,
+            "x_mm": 0.2,
+            "measured_um": 2.500000000000001,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 35,
+            "x_mm": 0.4,
+            "measured_um": 2.499999999999999,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.499999999999999
+          },
+          {
+            "row": 35,
+            "x_mm": 0.6000000000000001,
+            "measured_um": 2.500000000000001,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 35,
+            "x_mm": 0.8,
+            "measured_um": 2.4999999999999987,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999987
+          },
+          {
+            "row": 35,
+            "x_mm": 1.0,
+            "measured_um": 2.5,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 1.2000000000000002,
+            "measured_um": 2.4999999999999982,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 1.4000000000000001,
+            "measured_um": 2.5,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 1.6,
+            "measured_um": 2.499999999999998,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.499999999999998
+          },
+          {
+            "row": 35,
+            "x_mm": 1.8,
+            "measured_um": 2.499999999999999,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.499999999999999
+          },
+          {
+            "row": 35,
+            "x_mm": 2.0,
+            "measured_um": 2.500000000000001,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 35,
+            "x_mm": 2.2,
+            "measured_um": 2.499999999999999,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.499999999999999
+          },
+          {
+            "row": 35,
+            "x_mm": 2.4000000000000004,
+            "measured_um": 2.5000000000000004,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000004
+          },
+          {
+            "row": 35,
+            "x_mm": 2.6,
+            "measured_um": 2.4999999999999982,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 2.8000000000000003,
+            "measured_um": 2.5000957530428423,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 9.575304284226149e-05,
+            "model_high_um": 9.575304284226149e-05,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 3.0,
+            "measured_um": 2.6566993892192823,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.15669938921928406,
+            "model_high_um": 0.15669938921928406,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 3.2,
+            "measured_um": 3.4817768335342403,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.9817768335342407,
+            "model_high_um": 0.9817768335342407,
+            "prediction_minus_measured_um": -2.4999999999999996
+          },
+          {
+            "row": 35,
+            "x_mm": 3.4000000000000004,
+            "measured_um": 4.265315532684327,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 1.7653155326843262,
+            "model_high_um": 1.7653155326843262,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 35,
+            "x_mm": 3.6,
+            "measured_um": 4.070984363555907,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 1.5709843635559082,
+            "model_high_um": 1.5709843635559082,
+            "prediction_minus_measured_um": -2.499999999999999
+          },
+          {
+            "row": 35,
+            "x_mm": 3.8000000000000003,
+            "measured_um": 3.283141553401948,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.783141553401947,
+            "model_high_um": 0.783141553401947,
+            "prediction_minus_measured_um": -2.500000000000001
+          },
+          {
+            "row": 35,
+            "x_mm": 4.0,
+            "measured_um": 2.805246591567992,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.30524659156799316,
+            "model_high_um": 0.30524659156799316,
+            "prediction_minus_measured_um": -2.4999999999999987
+          },
+          {
+            "row": 35,
+            "x_mm": 4.2,
+            "measured_um": 2.657009720802307,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.15700972080230713,
+            "model_high_um": 0.15700972080230713,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 4.4,
+            "measured_um": 2.721863865852354,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.22186386585235596,
+            "model_high_um": 0.22186386585235596,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 4.6000000000000005,
+            "measured_um": 3.2002930641174316,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.7002930641174316,
+            "model_high_um": 0.7002930641174316,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 4.800000000000001,
+            "measured_um": 5.0053553581237775,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 2.5053553581237793,
+            "model_high_um": 2.5053553581237793,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 5.0,
+            "measured_um": 8.535245895385742,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 6.035245895385742,
+            "model_high_um": 6.035245895385742,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 5.2,
+            "measured_um": 12.220744132995602,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 9.720744132995605,
+            "model_high_um": 9.720744132995605,
+            "prediction_minus_measured_um": -2.4999999999999964
+          },
+          {
+            "row": 35,
+            "x_mm": 5.4,
+            "measured_um": 14.220932006835943,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.720932006835938,
+            "model_high_um": 11.720932006835938,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 35,
+            "x_mm": 5.6000000000000005,
+            "measured_um": 14.173422813415531,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.673422813415527,
+            "model_high_um": 11.673422813415527,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 5.800000000000001,
+            "measured_um": 12.67804527282715,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 10.178045272827148,
+            "model_high_um": 10.178045272827148,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 6.0,
+            "measured_um": 10.219549655914307,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 7.719549655914307,
+            "model_high_um": 7.719549655914307,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 6.2,
+            "measured_um": 8.327070236206053,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 5.827070236206055,
+            "model_high_um": 5.827070236206055,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 6.4,
+            "measured_um": 6.982007026672363,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 4.482007026672363,
+            "model_high_um": 4.482007026672363,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 6.6000000000000005,
+            "measured_um": 6.849046707153318,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 4.34904670715332,
+            "model_high_um": 4.34904670715332,
+            "prediction_minus_measured_um": -2.4999999999999973
+          },
+          {
+            "row": 35,
+            "x_mm": 6.800000000000001,
+            "measured_um": 8.093976020812988,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 5.593976020812988,
+            "model_high_um": 5.593976020812988,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 7.0,
+            "measured_um": 9.875158786773682,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 7.375158786773682,
+            "model_high_um": 7.375158786773682,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 7.2,
+            "measured_um": 12.315447807312013,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 9.815447807312012,
+            "model_high_um": 9.815447807312012,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 7.4,
+            "measured_um": 13.641108512878418,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.141108512878418,
+            "model_high_um": 11.141108512878418,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 7.6000000000000005,
+            "measured_um": 14.274541854858404,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.774541854858398,
+            "model_high_um": 11.774541854858398,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 35,
+            "x_mm": 7.800000000000001,
+            "measured_um": 14.293687820434574,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.79368782043457,
+            "model_high_um": 11.79368782043457,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 8.0,
+            "measured_um": 13.414976119995119,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 10.914976119995117,
+            "model_high_um": 10.914976119995117,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 8.200000000000001,
+            "measured_um": 13.000211715698242,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 10.500211715698242,
+            "model_high_um": 10.500211715698242,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 8.4,
+            "measured_um": 11.4663724899292,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 8.9663724899292,
+            "model_high_um": 8.9663724899292,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 8.6,
+            "measured_um": 10.55415916442871,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 8.054159164428711,
+            "model_high_um": 8.054159164428711,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 8.8,
+            "measured_um": 10.681599617004395,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 8.181599617004395,
+            "model_high_um": 8.181599617004395,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 9.0,
+            "measured_um": 11.244215011596681,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 8.74421501159668,
+            "model_high_um": 8.74421501159668,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 9.200000000000001,
+            "measured_um": 13.15148735046387,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 10.651487350463867,
+            "model_high_um": 10.651487350463867,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 9.4,
+            "measured_um": 14.288114547729494,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.788114547729492,
+            "model_high_um": 11.788114547729492,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 9.600000000000001,
+            "measured_um": 14.905075073242188,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 12.405075073242188,
+            "model_high_um": 12.405075073242188,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 9.8,
+            "measured_um": 15.66957569122315,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 13.169575691223145,
+            "model_high_um": 13.169575691223145,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 35,
+            "x_mm": 10.0,
+            "measured_um": 15.194014549255375,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 12.694014549255371,
+            "model_high_um": 12.694014549255371,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 10.200000000000001,
+            "measured_um": 15.532265663146973,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 13.032265663146973,
+            "model_high_um": 13.032265663146973,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 10.4,
+            "measured_um": 14.786768913269048,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 12.286768913269043,
+            "model_high_um": 12.286768913269043,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 35,
+            "x_mm": 10.600000000000001,
+            "measured_um": 13.985189437866214,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.485189437866211,
+            "model_high_um": 11.485189437866211,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 10.8,
+            "measured_um": 13.79276752471924,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.292767524719238,
+            "model_high_um": 11.292767524719238,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 11.0,
+            "measured_um": 13.33289909362793,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 10.83289909362793,
+            "model_high_um": 10.83289909362793,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 11.200000000000001,
+            "measured_um": 14.453400611877447,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 11.953400611877441,
+            "model_high_um": 11.953400611877441,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 35,
+            "x_mm": 11.4,
+            "measured_um": 15.484233856201175,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 12.984233856201172,
+            "model_high_um": 12.984233856201172,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 11.600000000000001,
+            "measured_um": 15.937034606933596,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 13.437034606933594,
+            "model_high_um": 13.437034606933594,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 11.8,
+            "measured_um": 17.45517539978028,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 14.955175399780273,
+            "model_high_um": 14.955175399780273,
+            "prediction_minus_measured_um": -2.500000000000007
+          },
+          {
+            "row": 35,
+            "x_mm": 12.0,
+            "measured_um": 17.207617759704593,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 14.70761775970459,
+            "model_high_um": 14.70761775970459,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 12.200000000000001,
+            "measured_um": 17.971057891845707,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 15.471057891845703,
+            "model_high_um": 15.471057891845703,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 12.4,
+            "measured_um": 17.552467346191406,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 15.052467346191406,
+            "model_high_um": 15.052467346191406,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 12.600000000000001,
+            "measured_um": 12.700704574584966,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 10.200704574584961,
+            "model_high_um": 10.200704574584961,
+            "prediction_minus_measured_um": -2.5000000000000053
+          },
+          {
+            "row": 35,
+            "x_mm": 12.8,
+            "measured_um": 12.205022811889652,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 9.705022811889648,
+            "model_high_um": 9.705022811889648,
+            "prediction_minus_measured_um": -2.5000000000000036
+          },
+          {
+            "row": 35,
+            "x_mm": 13.0,
+            "measured_um": 11.961067199707033,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 9.461067199707031,
+            "model_high_um": 9.461067199707031,
+            "prediction_minus_measured_um": -2.5000000000000018
+          },
+          {
+            "row": 35,
+            "x_mm": 13.200000000000001,
+            "measured_um": 12.054311752319336,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 9.554311752319336,
+            "model_high_um": 9.554311752319336,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 13.4,
+            "measured_um": 9.104930877685547,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 6.604930877685547,
+            "model_high_um": 6.604930877685547,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 13.600000000000001,
+            "measured_um": 2.5402164123952375,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.040216412395238876,
+            "model_high_um": 0.040216412395238876,
+            "prediction_minus_measured_um": -2.4999999999999987
+          },
+          {
+            "row": 35,
+            "x_mm": 13.8,
+            "measured_um": 2.5000000000000004,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5000000000000004
+          },
+          {
+            "row": 35,
+            "x_mm": 14.0,
+            "measured_um": 2.4999999999999982,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999982
+          },
+          {
+            "row": 35,
+            "x_mm": 14.200000000000001,
+            "measured_um": 2.5,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.5
+          },
+          {
+            "row": 35,
+            "x_mm": 14.4,
+            "measured_um": 2.499999999999998,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.499999999999998
+          },
+          {
+            "row": 35,
+            "x_mm": 14.600000000000001,
+            "measured_um": 2.4999999999999996,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999996
+          },
+          {
+            "row": 35,
+            "x_mm": 14.8,
+            "measured_um": 2.4999999999999973,
+            "start_s": 0.25,
+            "end_s": 0.25,
+            "timing": "point",
+            "model_low_um": 0.0,
+            "model_high_um": 0.0,
+            "prediction_minus_measured_um": -2.4999999999999973
+          },
+          {
+            "row": 40,
+            "x_mm": 0.0,
+            "measured_um": 2.500000000000001,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 0.2,
+            "measured_um": 2.5000000000000027,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 0.4,
+            "measured_um": 2.5000000000000004,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 0.6000000000000001,
+            "measured_um": 2.5000000000000018,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 0.8,
+            "measured_um": 2.5,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 1.0,
+            "measured_um": 2.5000000000000018,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 1.2000000000000002,
+            "measured_um": 2.4999999999999996,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 1.4000000000000001,
+            "measured_um": 2.500000000000001,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 1.6,
+            "measured_um": 2.499999999999999,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 1.8,
+            "measured_um": 2.500855575664901,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 2.0,
+            "measured_um": 2.5264729112386726,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 2.2,
+            "measured_um": 2.5966221690177917,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 2.4000000000000004,
+            "measured_um": 2.674167439341547,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 2.6,
+            "measured_um": 2.727668672800064,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 2.8000000000000003,
+            "measured_um": 2.732538998126985,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 3.0,
+            "measured_um": 2.752040058374404,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 3.2,
+            "measured_um": 2.8221729695796975,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 3.4000000000000004,
+            "measured_um": 2.9991919994354275,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 3.6,
+            "measured_um": 3.394672751426697,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 3.8000000000000003,
+            "measured_um": 3.9888447523117083,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 4.0,
+            "measured_um": 5.129941463470459,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 4.2,
+            "measured_um": 6.617939949035646,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 4.4,
+            "measured_um": 7.643355846405029,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 4.6000000000000005,
+            "measured_um": 8.200038909912111,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 4.800000000000001,
+            "measured_um": 7.738934516906737,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 5.0,
+            "measured_um": 7.152648925781251,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 5.2,
+            "measured_um": 6.577474594116213,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 5.4,
+            "measured_um": 6.237351417541504,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 5.6000000000000005,
+            "measured_um": 6.859278678894045,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 5.800000000000001,
+            "measured_um": 8.118035793304443,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 6.0,
+            "measured_um": 10.24083995819092,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 6.2,
+            "measured_um": 12.556222915649414,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 6.4,
+            "measured_um": 13.731845855712887,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 6.6000000000000005,
+            "measured_um": 14.719981193542475,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 6.800000000000001,
+            "measured_um": 14.227753639221191,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 7.0,
+            "measured_um": 13.3305606842041,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 7.2,
+            "measured_um": 11.908311843872067,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 7.4,
+            "measured_um": 10.174410343170168,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 7.6000000000000005,
+            "measured_um": 9.42023229598999,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 7.800000000000001,
+            "measured_um": 9.595671176910402,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 8.0,
+            "measured_um": 10.971957206726074,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 8.200000000000001,
+            "measured_um": 13.055714607238762,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 8.4,
+            "measured_um": 14.466456413269041,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 8.6,
+            "measured_um": 16.069334030151364,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 8.8,
+            "measured_um": 16.006437301635735,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 9.0,
+            "measured_um": 15.71212387084961,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 9.200000000000001,
+            "measured_um": 14.830512046813963,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 9.4,
+            "measured_um": 12.981358528137203,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 9.600000000000001,
+            "measured_um": 11.553174018859862,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 9.8,
+            "measured_um": 10.384931564331053,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 10.0,
+            "measured_um": 10.657042503356934,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 10.200000000000001,
+            "measured_um": 12.095227241516108,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 10.4,
+            "measured_um": 13.733589172363281,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 10.600000000000001,
+            "measured_um": 15.843459129333494,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 10.8,
+            "measured_um": 16.61820793151855,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 11.0,
+            "measured_um": 17.079050064086907,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 11.200000000000001,
+            "measured_um": 16.936779022216797,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 11.4,
+            "measured_um": 15.558289527893063,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 11.600000000000001,
+            "measured_um": 14.457034111022944,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 11.8,
+            "measured_um": 12.539905548095703,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 12.0,
+            "measured_um": 11.58689308166504,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 12.200000000000001,
+            "measured_um": 11.262250900268555,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 12.4,
+            "measured_um": 7.140007972717287,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 12.600000000000001,
+            "measured_um": 7.731247425079345,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 12.8,
+            "measured_um": 6.011738300323487,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 13.0,
+            "measured_um": 4.533531427383422,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 13.200000000000001,
+            "measured_um": 2.667441993951798,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 13.4,
+            "measured_um": 2.500363383733204,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 13.600000000000001,
+            "measured_um": 2.5,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 13.8,
+            "measured_um": 2.5000000000000018,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 14.0,
+            "measured_um": 2.4999999999999996,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 14.200000000000001,
+            "measured_um": 2.5000000000000013,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 14.4,
+            "measured_um": 2.499999999999999,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 14.600000000000001,
+            "measured_um": 2.500000000000001,
+            "timing": "untimed"
+          },
+          {
+            "row": 40,
+            "x_mm": 14.8,
+            "measured_um": 2.4999999999999987,
+            "timing": "untimed"
+          }
+        ]
+      }
+    ]
+  },
+  "crossing": {
+    "crossing_id": "synthetic-crossing",
+    "brush_id": "synthetic-flat",
+    "paint_lot": "numerical-paint-1",
+    "support_id": "analytic-ground",
+    "formulation": "manufactured-density-control",
+    "calibration_sample_ids": [
+      "synthetic-development",
+      "manufactured-capacity-weighing",
+      "manufactured-film-depth-standard"
+    ],
+    "engine": "7a6fab0f130c432b5d22c5bc45e3d64af7c9f33c21d98faf7d825ee594286d9e",
+    "calibration_revision": "d7980dce2e4f60f70b8143547d6aa5ba7f7fbed833d8f20f9231f1862436822b",
+    "landings": [
+      {
+        "stage": "first",
+        "sample_id": "synthetic-first",
+        "revision_id": "64e31c2d33a6d35759c4344607f7f34c0249acfe731e6e3f092ee096f0dcd1b0",
+        "crop_xywh_mm": [
+          15.0,
+          0.0,
+          15.0,
+          15.0
+        ],
+        "observed_net_mg": 1.1747875925137095,
+        "predicted_net_mg": 1.1547875925137063,
+        "net_residual_mg": -0.020000000000003126,
+        "predicted_donor_mg": 0.3974946631630477,
+        "model_clock_s": 2.7,
+        "donor_basis": "independent_assay",
+        "observed_donor_mg": 0.39749466316304777,
+        "donor_residual_mg": -5.551115123125783e-17,
+        "model_elapsed_since_release_s": 1.0300000000000002,
+        "map_window_since_release_s": [
+          1.0300000000000002,
+          1.0300000000000002
+        ],
+        "spatial_timing": "within_acquisition_window",
+        "spatial": {
+          "common_cell_xy_mm": [
+            0.2,
+            0.2
+          ],
+          "scored_area_fraction": 1.0,
+          "complete_coupon": true,
+          "measured_on_scored_area_mg": 0.39749466316304777,
+          "predicted_on_scored_area_mg": 0.39749466316304777,
+          "absolute_areal_error_mg": 2.760936297319594e-17,
+          "normalized_shape_tv": 3.355165286537515e-17
+        }
+      },
+      {
+        "stage": "second",
+        "sample_id": "synthetic-second",
+        "revision_id": "4436364bff46914d5b56642876e621273ddb628e5cb86716c3a9c7c2fce0d296",
+        "crop_xywh_mm": [
+          30.0,
+          0.0,
+          15.0,
+          15.0
+        ],
+        "observed_net_mg": 0.7205185260003049,
+        "predicted_net_mg": 0.7355185260003001,
+        "net_residual_mg": 0.01499999999999524,
+        "predicted_donor_mg": 0.19472378273765495,
+        "model_clock_s": 2.2,
+        "donor_basis": "independent_assay",
+        "observed_donor_mg": 0.19472378273765498,
+        "donor_residual_mg": -2.7755575615628914e-17,
+        "model_elapsed_since_release_s": 0.0,
+        "map_window_since_release_s": [
+          0.0,
+          0.0
+        ],
+        "spatial_timing": "within_acquisition_window",
+        "spatial": {
+          "common_cell_xy_mm": [
+            0.2,
+            0.2
+          ],
+          "scored_area_fraction": 1.0,
+          "complete_coupon": true,
+          "measured_on_scored_area_mg": 0.19472378273765498,
+          "predicted_on_scored_area_mg": 0.19472378273765498,
+          "absolute_areal_error_mg": 0.12325696426609722,
+          "normalized_shape_tv": 0.3164918083790446
+        }
+      }
+    ],
+    "second_to_first_donor_mass_ratio": {
+      "predicted": 0.489877728642061,
+      "measured": 0.489877728642061
+    }
+  }
+}

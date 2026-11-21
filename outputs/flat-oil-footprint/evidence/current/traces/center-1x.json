@@ -1,0 +1,59 @@
+{
+  "kernel": "a43c7d811f96b24f",
+  "mode": "center",
+  "scale": 1,
+  "kinds": [
+    "pickup",
+    "tip",
+    "flank",
+    "peeling_sheet",
+    "between_hairs",
+    "foot"
+  ],
+  "axis_order": [
+    "transfer kind",
+    "bristle ordinal or shared pair",
+    "cross-coupon 200 \u00b5m row"
+  ],
+  "stages": {
+    "crossing": {
+      "events": 300887,
+      "donor_by_kind": [
+        924.1109965516147,
+        30.565526527494896,
+        85.48528135031493,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_on_brush": 808.0601930305347,
+      "gross_paired_donor": 0.0
+    },
+    "first": {
+      "events": 273072,
+      "donor_by_kind": [
+        0.0,
+        42.60036191409816,
+        81.00396779565078,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_on_brush": 684.4558782601105,
+      "gross_paired_donor": 0.0
+    },
+    "second": {
+      "events": 271027,
+      "donor_by_kind": [
+        0.0,
+        41.2814964555363,
+        39.62297975766235,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_on_brush": 603.5513793091501,
+      "gross_paired_donor": 0.0
+    }
+  }
+}

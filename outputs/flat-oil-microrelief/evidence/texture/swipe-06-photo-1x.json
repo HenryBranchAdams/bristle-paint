@@ -1,0 +1,24 @@
+{
+  "mark": 6,
+  "medium": "photo",
+  "scale": 1,
+  "kernel": "146d09ea329b5be5",
+  "sigma_px": [
+    0.9922194438030176,
+    3.9688777752120705
+  ],
+  "exclusion_margin_px": 12,
+  "regions": {
+    "crossed": {
+      "pixels": 3966,
+      "rms_before": 0.04770227344625814,
+      "rms_after": 0.010021764767291844,
+      "correlation": 0.05161039782848118,
+      "projection": 0.010842822138573785,
+      "contrast_ratio": 0.21008987713305666
+    },
+    "untouched": {
+      "pixels": 0
+    }
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "no_skim": {
+    "2": {
+      "canvas_donor": 11066.435371227904,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 11066.43536841885,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007067400656524114
+    },
+    "7": {
+      "canvas_donor": 10724.780928193803,
+      "held_by_receiver": 341.6544098087179,
+      "picked_during_pass": 1204.9621699504362,
+      "deposited_during_pass": 863.307729159228,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0006735146816936322
+    },
+    "8": {
+      "canvas_donor": 10897.04975941892,
+      "held_by_receiver": 169.38557929187687,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 172.2688293288847,
+      "first_landing_donor": 172.26882934721598,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0006742229579685954
+    },
+    "9": {
+      "canvas_donor": 10944.994738388508,
+      "held_by_receiver": 121.44057721605598,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 47.94497612390553,
+      "first_landing_donor": 172.26882927831588,
+      "second_landing_donor": 47.94497612061596,
+      "tracer_balance_error": -0.0006511167248390848
+    }
+  },
+  "thin": {
+    "2": {
+      "canvas_donor": 11066.435371227904,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 11066.43536841885,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007067400656524114
+    },
+    "5": {
+      "canvas_donor": 8112.5916299629625,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 5348.333195735155,
+      "deposited_during_pass": 2394.4894068378403,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.002238559358374914
+    },
+    "7": {
+      "canvas_donor": 7899.944623108597,
+      "held_by_receiver": 212.64722436662322,
+      "picked_during_pass": 665.4061028311992,
+      "deposited_during_pass": 452.7589065662646,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.002456071615597466
+    },
+    "8": {
+      "canvas_donor": 7985.938124621367,
+      "held_by_receiver": 126.65380880546141,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 85.99340659828782,
+      "first_landing_donor": 85.99340668760419,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.002542023225032608
+    },
+    "9": {
+      "canvas_donor": 8018.193366369697,
+      "held_by_receiver": 94.39868152701702,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 32.255129154511195,
+      "first_landing_donor": 85.9934064767059,
+      "second_landing_donor": 32.25512915709213,
+      "tracer_balance_error": -0.0026564931104076095
+    }
+  },
+  "original": {
+    "2": {
+      "canvas_donor": 11066.435371227904,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 11066.43536841885,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007067400656524114
+    },
+    "5": {
+      "canvas_donor": 7582.73219155032,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 5737.444204532915,
+      "deposited_during_pass": 2253.7410562746322,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0033450115734012797
+    },
+    "7": {
+      "canvas_donor": 7427.721080768543,
+      "held_by_receiver": 155.0130590528297,
+      "picked_during_pass": 540.1848203018377,
+      "deposited_during_pass": 385.1717568293727,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.005293282627462759
+    },
+    "8": {
+      "canvas_donor": 7500.137384433322,
+      "held_by_receiver": 82.59677652436233,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 72.41630466986369,
+      "first_landing_donor": 72.41630506676745,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0053144189369049855
+    },
+    "9": {
+      "canvas_donor": 7521.437008389374,
+      "held_by_receiver": 61.29732685611744,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 21.299445217784285,
+      "first_landing_donor": 72.41630527567307,
+      "second_landing_donor": 21.299445335863886,
+      "tracer_balance_error": -0.005488706743562943
+    }
+  },
+  "set_donor": {
+    "2": {
+      "canvas_donor": 11066.435371227904,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 11066.43536841885,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007067400656524114
+    },
+    "5": {
+      "canvas_donor": 11066.435366686163,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007021983237791574
+    },
+    "7": {
+      "canvas_donor": 11066.435366686163,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007021983237791574
+    },
+    "8": {
+      "canvas_donor": 11066.435366686163,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007021983237791574
+    },
+    "9": {
+      "canvas_donor": 11066.435366686163,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007021983237791574
+    }
+  },
+  "set_top": {
+    "2": {
+      "canvas_donor": 11066.435371227904,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 11066.43536841885,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007067400656524114
+    },
+    "5": {
+      "canvas_donor": 7582.73219155032,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 5737.444204532915,
+      "deposited_during_pass": 2253.7410562746322,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0033450115734012797
+    },
+    "7": {
+      "canvas_donor": 7582.732289087626,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.003442548879320384
+    },
+    "8": {
+      "canvas_donor": 7582.732289087626,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.003442548879320384
+    },
+    "9": {
+      "canvas_donor": 7582.732289087626,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.003442548879320384
+    }
+  },
+  "absent": {
+    "2": {
+      "canvas_donor": 0.0,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": 0.0
+    },
+    "5": {
+      "canvas_donor": 0.0,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": 0.0
+    },
+    "7": {
+      "canvas_donor": 0.0,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": 0.0
+    },
+    "8": {
+      "canvas_donor": 0.0,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": 0.0
+    },
+    "9": {
+      "canvas_donor": 0.0,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": 0.0
+    }
+  },
+  "wipe_again": {
+    "2": {
+      "canvas_donor": 11066.435371227904,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 11066.43536841885,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0007067400656524114
+    },
+    "5": {
+      "canvas_donor": 7582.73219155032,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 5737.444204532915,
+      "deposited_during_pass": 2253.7410562746322,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0033450115734012797
+    },
+    "7": {
+      "canvas_donor": 7427.721080768543,
+      "held_by_receiver": 155.0130590528297,
+      "picked_during_pass": 540.1848203018377,
+      "deposited_during_pass": 385.1717568293727,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.005293282627462759
+    },
+    "8": {
+      "canvas_donor": 7427.7210793665545,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0052918806359230075
+    },
+    "9": {
+      "canvas_donor": 7427.721257777836,
+      "held_by_receiver": 0.0,
+      "picked_during_pass": 0.0,
+      "deposited_during_pass": 0.0,
+      "first_landing_donor": 0.0,
+      "second_landing_donor": 0.0,
+      "tracer_balance_error": -0.0054702919187548105
+    }
+  }
+}

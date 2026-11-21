@@ -1,0 +1,96 @@
+{
+  "crossing_id": "test-crossing",
+  "brush_id": "synthetic-flat",
+  "paint_lot": "manufactured",
+  "support_id": "digitized-cotton",
+  "formulation": "synthetic-blue",
+  "calibration_sample_ids": [
+    "test-development-pull"
+  ],
+  "engine": "f9be902a41d034cde618aa65c41d5ed19f3e5087c4ee768c4af5e91c6b1d0b1a",
+  "calibration_revision": "e6264b7634b5b24fa03220a4515b05bbc63d94b287421c1b872d623d669f2922",
+  "landings": [
+    {
+      "stage": "first",
+      "sample_id": "test-first",
+      "revision_id": "a97d921b9ec14a32ad37cfbe689da6845c9cbc5a1b9e5b83884f029fbe2bb608",
+      "crop_xywh_mm": [
+        15.0,
+        0.0,
+        15.0,
+        15.0
+      ],
+      "observed_net_mg": 0.24515902091488329,
+      "predicted_net_mg": 0.24515902091489028,
+      "net_residual_mg": 6.994405055138486e-15,
+      "predicted_donor_mg": 0.24515902091489028,
+      "model_clock_s": 1.67,
+      "net_residual_in_standard_uncertainties": 6.994405055138486e-12,
+      "donor_basis": "single_source",
+      "observed_donor_mg": 0.24515902091488329,
+      "donor_residual_mg": 6.994405055138486e-15,
+      "model_elapsed_since_release_s": 0.0,
+      "map_window_since_release_s": [
+        0.0,
+        0.0
+      ],
+      "spatial_timing": "within_acquisition_window",
+      "spatial": {
+        "common_cell_xy_mm": [
+          0.2,
+          0.2
+        ],
+        "scored_area_fraction": 1.0,
+        "complete_coupon": true,
+        "measured_on_scored_area_mg": 0.2451590209148903,
+        "predicted_on_scored_area_mg": 0.2451590209148903,
+        "absolute_areal_error_mg": 1.2990987428720242e-17,
+        "normalized_shape_tv": 2.682881594509005e-17
+      }
+    },
+    {
+      "stage": "second",
+      "sample_id": "test-second",
+      "revision_id": "01db58ec5215379d6d8513eb85e1384f162d2df89aa5b4960ab70988832231fb",
+      "crop_xywh_mm": [
+        30.0,
+        0.0,
+        15.0,
+        15.0
+      ],
+      "observed_net_mg": 0.16219263933858485,
+      "predicted_net_mg": 0.1621926393385873,
+      "net_residual_mg": 2.4424906541753444e-15,
+      "predicted_donor_mg": 0.1621926393385873,
+      "model_clock_s": 2.2,
+      "net_residual_in_standard_uncertainties": 2.4424906541753444e-12,
+      "donor_basis": "single_source",
+      "observed_donor_mg": 0.16219263933858485,
+      "donor_residual_mg": 2.4424906541753444e-15,
+      "model_elapsed_since_release_s": 0.0,
+      "map_window_since_release_s": [
+        0.0,
+        0.0
+      ],
+      "spatial_timing": "within_acquisition_window",
+      "spatial": {
+        "common_cell_xy_mm": [
+          0.2,
+          0.2
+        ],
+        "scored_area_fraction": 1.0,
+        "complete_coupon": true,
+        "measured_on_scored_area_mg": 0.16219263933858727,
+        "predicted_on_scored_area_mg": 0.1621926393385873,
+        "absolute_areal_error_mg": 0.0897658876401153,
+        "normalized_shape_tv": 0.27672614492918934
+      }
+    }
+  ],
+  "second_to_first_donor_mass_ratio": {
+    "predicted": 0.6615813635301403,
+    "measured": 0.6615813635301492
+  },
+  "scale_sha256": "2371046521f55312955ca7bbf08106a56a1d2e1c276dda9ab1f6fd08eeb2091a",
+  "capture_manifest_sha256": "43e7a09f887aa0d6ddf352837c9898d9a315ad407a72b80f31907b723efc0e93"
+}

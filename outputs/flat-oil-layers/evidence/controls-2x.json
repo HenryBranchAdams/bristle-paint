@@ -1,0 +1,230 @@
+{
+  "scale": 2,
+  "kernel": "8820bcc5997cb83f",
+  "reference": "4c07e9d8889b5a8e",
+  "stroke_records_and_rest_fields_exact": true,
+  "each_measured_rgb_and_depth_strip_exact": true,
+  "cases": [
+    {
+      "group": "pulls",
+      "entries": 2092,
+      "occupied_cells": 2092,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 7.411684849190081e-09,
+        "tracer": 7.411684849190081e-09,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 2091,
+      "occupied_cells": 2091,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 0.0,
+        "tracer": 0.0,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 1973,
+      "occupied_cells": 1973,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 7.09164932333195e-09,
+        "tracer": 7.09164932333195e-09,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 1995,
+      "occupied_cells": 1995,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 6.278845665619315e-09,
+        "tracer": 6.278845665619315e-09,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 1951,
+      "occupied_cells": 1951,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 3.6775490153129198e-09,
+        "tracer": 3.6775490153129198e-09,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 1938,
+      "occupied_cells": 1938,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 3.7214012427178034e-09,
+        "tracer": 3.7214012427178034e-09,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 1748,
+      "occupied_cells": 1748,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 7.427973930385079e-09,
+        "tracer": 7.427973930385079e-09,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 2096,
+      "occupied_cells": 2096,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 3.6375341072591993e-09,
+        "tracer": 3.6375341072591993e-09,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 2105,
+      "occupied_cells": 2105,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 5.941679881438233e-08,
+        "tracer": 5.941679881438233e-08,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "pulls",
+      "entries": 4908,
+      "occupied_cells": 2192,
+      "max_entries_in_a_cell": 3,
+      "cells_with_multiple_layers": 1607,
+      "maximum_absolute_depth_errors": {
+        "amount": 1.380968537301186e-07,
+        "tracer": 1.380968537301186e-07,
+        "bound": 1.1248266673646867e-07,
+        "bound_tracer": 1.1248266673646867e-07
+      }
+    },
+    {
+      "group": "depletion",
+      "entries": 23540,
+      "occupied_cells": 23540,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 5.937148839230133e-08,
+        "tracer": 5.937148839230133e-08,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "rest",
+      "entries": 2021,
+      "occupied_cells": 2021,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 1.1609062644524215e-07,
+        "tracer": 1.1609062644524215e-07,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "landings",
+      "entries": 6479,
+      "occupied_cells": 5758,
+      "max_entries_in_a_cell": 3,
+      "cells_with_multiple_layers": 379,
+      "maximum_absolute_depth_errors": {
+        "amount": 2.348026928444824e-07,
+        "tracer": 2.348026928444824e-07,
+        "bound": 3.725290298461914e-09,
+        "bound_tracer": 3.725290298461914e-09
+      }
+    },
+    {
+      "group": "landings",
+      "entries": 12024,
+      "occupied_cells": 5904,
+      "max_entries_in_a_cell": 25,
+      "cells_with_multiple_layers": 493,
+      "maximum_absolute_depth_errors": {
+        "amount": 1.0102695693348096e-06,
+        "tracer": 8.76525735549194e-07,
+        "bound": 9.424984455108643e-07,
+        "bound_tracer": 8.204197188277362e-07
+      }
+    },
+    {
+      "group": "landings",
+      "entries": 0,
+      "occupied_cells": 0,
+      "max_entries_in_a_cell": 0,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 0.0,
+        "tracer": 0.0,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    },
+    {
+      "group": "landings",
+      "entries": 2342,
+      "occupied_cells": 1621,
+      "max_entries_in_a_cell": 3,
+      "cells_with_multiple_layers": 379,
+      "maximum_absolute_depth_errors": {
+        "amount": 2.348026928444824e-07,
+        "tracer": 2.348026928444824e-07,
+        "bound": 3.725290298461914e-09,
+        "bound_tracer": 3.725290298461914e-09
+      }
+    },
+    {
+      "group": "landings",
+      "entries": 365,
+      "occupied_cells": 365,
+      "max_entries_in_a_cell": 1,
+      "cells_with_multiple_layers": 0,
+      "maximum_absolute_depth_errors": {
+        "amount": 0.0,
+        "tracer": 0.0,
+        "bound": 0.0,
+        "bound_tracer": 0.0
+      }
+    }
+  ]
+}

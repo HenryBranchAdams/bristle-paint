@@ -1,0 +1,40 @@
+{
+  "kernel": "146d09ea329b5be5",
+  "ground": "flat",
+  "mode": "source_area",
+  "scale": 4,
+  "stage_ledgers": [
+    {
+      "paint_on_canvas": 3617.971598853399,
+      "donor_on_canvas": 3617.971598853399,
+      "remaining_brush": 20277.11774,
+      "paint_error": 0.0004211465984553797,
+      "donor_error": 0.000428419107265654,
+      "seconds": 0.53
+    },
+    {
+      "paint_on_canvas": 2791.171929141131,
+      "donor_on_canvas": 2791.171929141131,
+      "remaining_brush": 826.79967,
+      "paint_error": 0.0004208588666188007,
+      "donor_error": 0.0004271432890163851,
+      "seconds": 1.14
+    },
+    {
+      "paint_on_canvas": 2918.7253737194433,
+      "donor_on_canvas": 2918.7253737194433,
+      "remaining_brush": 699.24623,
+      "paint_error": 0.00041628055441833567,
+      "donor_error": 0.0004209372077639273,
+      "seconds": 1.67
+    },
+    {
+      "paint_on_canvas": 3001.881423255748,
+      "donor_on_canvas": 3001.881423255748,
+      "remaining_brush": 616.09016,
+      "paint_error": 0.0004367442497823504,
+      "donor_error": 0.00044571501757673104,
+      "seconds": 2.2
+    }
+  ]
+}

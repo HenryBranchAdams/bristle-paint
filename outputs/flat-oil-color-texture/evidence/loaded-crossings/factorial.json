@@ -1,0 +1,1013 @@
+{
+  "matched_material_fields_and_ledgers": true,
+  "summary": {
+    "near": {
+      "photo": {
+        "blue_signal": 0.40045142059142774,
+        "fraction_above_12pct": 0.9013002086241386,
+        "transverse": 0.07064331437532718
+      },
+      "before": {
+        "blue_signal": 0.340255183669237,
+        "fraction_above_12pct": 0.954160574627389,
+        "transverse": 0.07602929725096776,
+        "pixel_mae": 0.204369462453402,
+        "wins_vs_before": 0
+      },
+      "color-only": {
+        "blue_signal": 0.26286481206233686,
+        "fraction_above_12pct": 0.8704869556786188,
+        "transverse": 0.0905208673614722,
+        "pixel_mae": 0.22053168885982954,
+        "wins_vs_before": 2
+      },
+      "transfer-only": {
+        "blue_signal": 0.29343386796804577,
+        "fraction_above_12pct": 0.9192714498934116,
+        "transverse": 0.12596446046462426,
+        "pixel_mae": 0.2109538379770059,
+        "wins_vs_before": 5
+      },
+      "after": {
+        "blue_signal": 0.24876066469229186,
+        "fraction_above_12pct": 0.8187128578498891,
+        "transverse": 0.13760432658287194,
+        "pixel_mae": 0.21983323418177092,
+        "wins_vs_before": 4
+      }
+    },
+    "mid": {
+      "photo": {
+        "blue_signal": 0.3329152585222171,
+        "fraction_above_12pct": 0.8276772247360482,
+        "transverse": 0.062306147355299726
+      },
+      "before": {
+        "blue_signal": 0.2943605035543442,
+        "fraction_above_12pct": 0.9356146304675715,
+        "transverse": 0.0677477614237712,
+        "pixel_mae": 0.18146361009432718,
+        "wins_vs_before": 0
+      },
+      "color-only": {
+        "blue_signal": 0.21084937281333482,
+        "fraction_above_12pct": 0.7733785822021115,
+        "transverse": 0.07778995541425851,
+        "pixel_mae": 0.19968123733997345,
+        "wins_vs_before": 4
+      },
+      "transfer-only": {
+        "blue_signal": 0.21014423324511602,
+        "fraction_above_12pct": 0.8156579939668175,
+        "transverse": 0.09858566293349633,
+        "pixel_mae": 0.19598242067373717,
+        "wins_vs_before": 4
+      },
+      "after": {
+        "blue_signal": 0.15468638390302658,
+        "fraction_above_12pct": 0.57447209653092,
+        "transverse": 0.09644918831495139,
+        "pixel_mae": 0.21729729123986685,
+        "wins_vs_before": 4
+      }
+    }
+  },
+  "records": [
+    {
+      "id": 14,
+      "region": "near",
+      "common_area": 0.9908963585434174,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.39974749088287354,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.07021967321634293
+        },
+        "before": {
+          "blue_signal": 0.26587918400764465,
+          "fraction_above_12pct": 0.9229681978798586,
+          "transverse": 0.06893826276063919,
+          "pixel_mae": 0.16958990693092346
+        },
+        "color-only": {
+          "blue_signal": 0.19773593544960022,
+          "fraction_above_12pct": 0.8176678445229681,
+          "transverse": 0.07147669047117233,
+          "pixel_mae": 0.21376776695251465
+        },
+        "transfer-only": {
+          "blue_signal": 0.24102292954921722,
+          "fraction_above_12pct": 0.8749116607773851,
+          "transverse": 0.10738691687583923,
+          "pixel_mae": 0.1957026869058609
+        },
+        "after": {
+          "blue_signal": 0.2081320881843567,
+          "fraction_above_12pct": 0.7243816254416962,
+          "transverse": 0.11950843036174774,
+          "pixel_mae": 0.22481147944927216
+        }
+      }
+    },
+    {
+      "id": 14,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.29361671209335327,
+          "fraction_above_12pct": 0.8425245098039216,
+          "transverse": 0.09840833395719528
+        },
+        "before": {
+          "blue_signal": 0.2240673154592514,
+          "fraction_above_12pct": 0.9068627450980392,
+          "transverse": 0.0505843348801136,
+          "pixel_mae": 0.1676810085773468
+        },
+        "color-only": {
+          "blue_signal": 0.14965204894542694,
+          "fraction_above_12pct": 0.7156862745098039,
+          "transverse": 0.05061257258057594,
+          "pixel_mae": 0.19254887104034424
+        },
+        "transfer-only": {
+          "blue_signal": 0.17232654988765717,
+          "fraction_above_12pct": 0.7432598039215687,
+          "transverse": 0.07470305263996124,
+          "pixel_mae": 0.1838379055261612
+        },
+        "after": {
+          "blue_signal": 0.12918317317962646,
+          "fraction_above_12pct": 0.5220588235294118,
+          "transverse": 0.07377064228057861,
+          "pixel_mae": 0.20335476100444794
+        }
+      }
+    },
+    {
+      "id": 15,
+      "region": "near",
+      "common_area": 0.9698879551820728,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.25056254863739014,
+          "fraction_above_12pct": 0.6425992779783394,
+          "transverse": 0.07639236003160477
+        },
+        "before": {
+          "blue_signal": 0.2971101403236389,
+          "fraction_above_12pct": 0.9617328519855596,
+          "transverse": 0.04825747385621071,
+          "pixel_mae": 0.15818361937999725
+        },
+        "color-only": {
+          "blue_signal": 0.23487187922000885,
+          "fraction_above_12pct": 0.8996389891696751,
+          "transverse": 0.058289699256420135,
+          "pixel_mae": 0.16118404269218445
+        },
+        "transfer-only": {
+          "blue_signal": 0.25409477949142456,
+          "fraction_above_12pct": 0.91985559566787,
+          "transverse": 0.09652582556009293,
+          "pixel_mae": 0.14973916113376617
+        },
+        "after": {
+          "blue_signal": 0.21734949946403503,
+          "fraction_above_12pct": 0.7949458483754512,
+          "transverse": 0.10749464482069016,
+          "pixel_mae": 0.14302761852741241
+        }
+      }
+    },
+    {
+      "id": 15,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.28437671065330505,
+          "fraction_above_12pct": 0.7261029411764706,
+          "transverse": 0.07100781798362732
+        },
+        "before": {
+          "blue_signal": 0.23199772834777832,
+          "fraction_above_12pct": 0.8854166666666666,
+          "transverse": 0.05245107412338257,
+          "pixel_mae": 0.1792352944612503
+        },
+        "color-only": {
+          "blue_signal": 0.16323624551296234,
+          "fraction_above_12pct": 0.7573529411764706,
+          "transverse": 0.05288239195942879,
+          "pixel_mae": 0.2027091532945633
+        },
+        "transfer-only": {
+          "blue_signal": 0.17517949640750885,
+          "fraction_above_12pct": 0.7573529411764706,
+          "transverse": 0.07819761335849762,
+          "pixel_mae": 0.18443134427070618
+        },
+        "after": {
+          "blue_signal": 0.13644391298294067,
+          "fraction_above_12pct": 0.5643382352941176,
+          "transverse": 0.08199027925729752,
+          "pixel_mae": 0.19468557834625244
+        }
+      }
+    },
+    {
+      "id": 16,
+      "region": "near",
+      "common_area": 0.9565826330532213,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.6418135166168213,
+          "fraction_above_12pct": 0.9919472913616398,
+          "transverse": 0.06731469184160233
+        },
+        "before": {
+          "blue_signal": 0.35589566826820374,
+          "fraction_above_12pct": 0.9641288433382138,
+          "transverse": 0.08589676022529602,
+          "pixel_mae": 0.2968086898326874
+        },
+        "color-only": {
+          "blue_signal": 0.2953996956348419,
+          "fraction_above_12pct": 0.9297218155197657,
+          "transverse": 0.09564902633428574,
+          "pixel_mae": 0.352040559053421
+        },
+        "transfer-only": {
+          "blue_signal": 0.28085044026374817,
+          "fraction_above_12pct": 0.9084919472913616,
+          "transverse": 0.13081331551074982,
+          "pixel_mae": 0.36828550696372986
+        },
+        "after": {
+          "blue_signal": 0.2555640637874603,
+          "fraction_above_12pct": 0.822108345534407,
+          "transverse": 0.15332850813865662,
+          "pixel_mae": 0.3930882513523102
+        }
+      }
+    },
+    {
+      "id": 16,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.5357342958450317,
+          "fraction_above_12pct": 0.946078431372549,
+          "transverse": 0.08610296994447708
+        },
+        "before": {
+          "blue_signal": 0.32506194710731506,
+          "fraction_above_12pct": 0.9705882352941176,
+          "transverse": 0.09730327129364014,
+          "pixel_mae": 0.24500760436058044
+        },
+        "color-only": {
+          "blue_signal": 0.2590181231498718,
+          "fraction_above_12pct": 0.8915441176470589,
+          "transverse": 0.10632164031267166,
+          "pixel_mae": 0.29503363370895386
+        },
+        "transfer-only": {
+          "blue_signal": 0.20415586233139038,
+          "fraction_above_12pct": 0.7947303921568627,
+          "transverse": 0.11393675953149796,
+          "pixel_mae": 0.34899085760116577
+        },
+        "after": {
+          "blue_signal": 0.1720326989889145,
+          "fraction_above_12pct": 0.6354166666666666,
+          "transverse": 0.12359779328107834,
+          "pixel_mae": 0.37648582458496094
+        }
+      }
+    },
+    {
+      "id": 17,
+      "region": "near",
+      "common_area": 0.9936974789915967,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.42664942145347595,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05089510232210159
+        },
+        "before": {
+          "blue_signal": 0.29663267731666565,
+          "fraction_above_12pct": 0.9274136715997181,
+          "transverse": 0.07711002975702286,
+          "pixel_mae": 0.14829203486442566
+        },
+        "color-only": {
+          "blue_signal": 0.21922941505908966,
+          "fraction_above_12pct": 0.8231148696264975,
+          "transverse": 0.08005285263061523,
+          "pixel_mae": 0.21040938794612885
+        },
+        "transfer-only": {
+          "blue_signal": 0.2623291313648224,
+          "fraction_above_12pct": 0.8801973220577872,
+          "transverse": 0.12376280128955841,
+          "pixel_mae": 0.18370278179645538
+        },
+        "after": {
+          "blue_signal": 0.238504096865654,
+          "fraction_above_12pct": 0.7596899224806202,
+          "transverse": 0.14375874400138855,
+          "pixel_mae": 0.20537306368350983
+        }
+      }
+    },
+    {
+      "id": 17,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.4450768828392029,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.04255854710936546
+        },
+        "before": {
+          "blue_signal": 0.2561293840408325,
+          "fraction_above_12pct": 0.9497549019607843,
+          "transverse": 0.0903882086277008,
+          "pixel_mae": 0.2033654749393463
+        },
+        "color-only": {
+          "blue_signal": 0.17429819703102112,
+          "fraction_above_12pct": 0.7132352941176471,
+          "transverse": 0.08486004173755646,
+          "pixel_mae": 0.2743333578109741
+        },
+        "transfer-only": {
+          "blue_signal": 0.18340279161930084,
+          "fraction_above_12pct": 0.7855392156862745,
+          "transverse": 0.08474817872047424,
+          "pixel_mae": 0.26553136110305786
+        },
+        "after": {
+          "blue_signal": 0.1363859921693802,
+          "fraction_above_12pct": 0.5079656862745098,
+          "transverse": 0.0902269035577774,
+          "pixel_mae": 0.31060096621513367
+        }
+      }
+    },
+    {
+      "id": 18,
+      "region": "near",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.20401927828788757,
+          "fraction_above_12pct": 0.6911764705882353,
+          "transverse": 0.05175885558128357
+        },
+        "before": {
+          "blue_signal": 0.25212666392326355,
+          "fraction_above_12pct": 0.9390756302521008,
+          "transverse": 0.060550179332494736,
+          "pixel_mae": 0.121796153485775
+        },
+        "color-only": {
+          "blue_signal": 0.17749416828155518,
+          "fraction_above_12pct": 0.8046218487394958,
+          "transverse": 0.0623520165681839,
+          "pixel_mae": 0.12466788291931152
+        },
+        "transfer-only": {
+          "blue_signal": 0.23266035318374634,
+          "fraction_above_12pct": 0.873249299719888,
+          "transverse": 0.11780000478029251,
+          "pixel_mae": 0.12064125388860703
+        },
+        "after": {
+          "blue_signal": 0.19629064202308655,
+          "fraction_above_12pct": 0.7394957983193278,
+          "transverse": 0.1293749362230301,
+          "pixel_mae": 0.1180429756641388
+        }
+      }
+    },
+    {
+      "id": 18,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.06454426795244217,
+          "fraction_above_12pct": 0.2493872549019608,
+          "transverse": 0.04072012007236481
+        },
+        "before": {
+          "blue_signal": 0.19737251102924347,
+          "fraction_above_12pct": 0.8455882352941176,
+          "transverse": 0.06050676107406616,
+          "pixel_mae": 0.14125554263591766
+        },
+        "color-only": {
+          "blue_signal": 0.12160127609968185,
+          "fraction_above_12pct": 0.5747549019607843,
+          "transverse": 0.055292148143053055,
+          "pixel_mae": 0.08645171672105789
+        },
+        "transfer-only": {
+          "blue_signal": 0.16624362766742706,
+          "fraction_above_12pct": 0.7420343137254902,
+          "transverse": 0.07719948142766953,
+          "pixel_mae": 0.11735457926988602
+        },
+        "after": {
+          "blue_signal": 0.1185421571135521,
+          "fraction_above_12pct": 0.45098039215686275,
+          "transverse": 0.07239889353513718,
+          "pixel_mae": 0.08568271994590759
+        }
+      }
+    },
+    {
+      "id": 20,
+      "region": "near",
+      "common_area": 0.8900560224089635,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.5746064782142639,
+          "fraction_above_12pct": 0.996852871754524,
+          "transverse": 0.07589950412511826
+        },
+        "before": {
+          "blue_signal": 0.3378064036369324,
+          "fraction_above_12pct": 0.991345397324941,
+          "transverse": 0.08141210675239563,
+          "pixel_mae": 0.2724674940109253
+        },
+        "color-only": {
+          "blue_signal": 0.2803061306476593,
+          "fraction_above_12pct": 0.9402045633359559,
+          "transverse": 0.09440988302230835,
+          "pixel_mae": 0.32096800208091736
+        },
+        "transfer-only": {
+          "blue_signal": 0.3037933111190796,
+          "fraction_above_12pct": 0.9669551534225019,
+          "transverse": 0.13017074763774872,
+          "pixel_mae": 0.30014118552207947
+        },
+        "after": {
+          "blue_signal": 0.2888735234737396,
+          "fraction_above_12pct": 0.9284028324154209,
+          "transverse": 0.14765623211860657,
+          "pixel_mae": 0.31370899081230164
+        }
+      }
+    },
+    {
+      "id": 20,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.46638360619544983,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05263905227184296
+        },
+        "before": {
+          "blue_signal": 0.269713819026947,
+          "fraction_above_12pct": 0.9638480392156863,
+          "transverse": 0.050830695778131485,
+          "pixel_mae": 0.19921381771564484
+        },
+        "color-only": {
+          "blue_signal": 0.1949613243341446,
+          "fraction_above_12pct": 0.8412990196078431,
+          "transverse": 0.06076571345329285,
+          "pixel_mae": 0.2714601159095764
+        },
+        "transfer-only": {
+          "blue_signal": 0.2083037942647934,
+          "fraction_above_12pct": 0.9105392156862745,
+          "transverse": 0.08302278816699982,
+          "pixel_mae": 0.25833091139793396
+        },
+        "after": {
+          "blue_signal": 0.1637539267539978,
+          "fraction_above_12pct": 0.6899509803921569,
+          "transverse": 0.09164168685674667,
+          "pixel_mae": 0.30316710472106934
+        }
+      }
+    },
+    {
+      "id": 21,
+      "region": "near",
+      "common_area": 0.9824929971988795,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.4730525314807892,
+          "fraction_above_12pct": 0.9900213827512473,
+          "transverse": 0.06867606937885284
+        },
+        "before": {
+          "blue_signal": 0.30544334650039673,
+          "fraction_above_12pct": 0.9800427655024947,
+          "transverse": 0.06500445306301117,
+          "pixel_mae": 0.18791675567626953
+        },
+        "color-only": {
+          "blue_signal": 0.24513091146945953,
+          "fraction_above_12pct": 0.9144689950106913,
+          "transverse": 0.08041756600141525,
+          "pixel_mae": 0.24162906408309937
+        },
+        "transfer-only": {
+          "blue_signal": 0.2729860246181488,
+          "fraction_above_12pct": 0.9558089807555239,
+          "transverse": 0.10971565544605255,
+          "pixel_mae": 0.22128789126873016
+        },
+        "after": {
+          "blue_signal": 0.249339297413826,
+          "fraction_above_12pct": 0.894511760513186,
+          "transverse": 0.12327919900417328,
+          "pixel_mae": 0.2440580576658249
+        }
+      }
+    },
+    {
+      "id": 21,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.34931936860084534,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05235425382852554
+        },
+        "before": {
+          "blue_signal": 0.24623405933380127,
+          "fraction_above_12pct": 0.9546568627450981,
+          "transverse": 0.04734792187809944,
+          "pixel_mae": 0.1126701682806015
+        },
+        "color-only": {
+          "blue_signal": 0.17557711899280548,
+          "fraction_above_12pct": 0.8069852941176471,
+          "transverse": 0.05695927515625954,
+          "pixel_mae": 0.17487990856170654
+        },
+        "transfer-only": {
+          "blue_signal": 0.1894553303718567,
+          "fraction_above_12pct": 0.8700980392156863,
+          "transverse": 0.07649557292461395,
+          "pixel_mae": 0.16535569727420807
+        },
+        "after": {
+          "blue_signal": 0.1440410315990448,
+          "fraction_above_12pct": 0.6299019607843137,
+          "transverse": 0.07993710041046143,
+          "pixel_mae": 0.20867104828357697
+        }
+      }
+    },
+    {
+      "id": 22,
+      "region": "near",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.2428518533706665,
+          "fraction_above_12pct": 0.711484593837535,
+          "transverse": 0.08240187913179398
+        },
+        "before": {
+          "blue_signal": 0.24699440598487854,
+          "fraction_above_12pct": 0.9180672268907563,
+          "transverse": 0.07381656020879745,
+          "pixel_mae": 0.13809697329998016
+        },
+        "color-only": {
+          "blue_signal": 0.189905047416687,
+          "fraction_above_12pct": 0.7633053221288515,
+          "transverse": 0.08541496843099594,
+          "pixel_mae": 0.14090223610401154
+        },
+        "transfer-only": {
+          "blue_signal": 0.23458755016326904,
+          "fraction_above_12pct": 0.8711484593837535,
+          "transverse": 0.1131008118391037,
+          "pixel_mae": 0.12707066535949707
+        },
+        "after": {
+          "blue_signal": 0.21037150919437408,
+          "fraction_above_12pct": 0.7668067226890757,
+          "transverse": 0.12163706123828888,
+          "pixel_mae": 0.13004997372627258
+        }
+      }
+    },
+    {
+      "id": 22,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.13101543486118317,
+          "fraction_above_12pct": 0.5238970588235294,
+          "transverse": 0.06801389902830124
+        },
+        "before": {
+          "blue_signal": 0.20278257131576538,
+          "fraction_above_12pct": 0.9264705882352942,
+          "transverse": 0.041664570569992065,
+          "pixel_mae": 0.08739389479160309
+        },
+        "color-only": {
+          "blue_signal": 0.13662269711494446,
+          "fraction_above_12pct": 0.6770833333333334,
+          "transverse": 0.0474049374461174,
+          "pixel_mae": 0.06873202323913574
+        },
+        "transfer-only": {
+          "blue_signal": 0.16176669299602509,
+          "fraction_above_12pct": 0.7506127450980392,
+          "transverse": 0.0738174170255661,
+          "pixel_mae": 0.06703872978687286
+        },
+        "after": {
+          "blue_signal": 0.1216408982872963,
+          "fraction_above_12pct": 0.4227941176470588,
+          "transverse": 0.07382576167583466,
+          "pixel_mae": 0.059004414826631546
+        }
+      }
+    },
+    {
+      "id": 23,
+      "region": "near",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.3093458414077759,
+          "fraction_above_12pct": 0.8487394957983193,
+          "transverse": 0.08063700050115585
+        },
+        "before": {
+          "blue_signal": 0.26617783308029175,
+          "fraction_above_12pct": 0.9404761904761905,
+          "transverse": 0.07903271168470383,
+          "pixel_mae": 0.1547660380601883
+        },
+        "color-only": {
+          "blue_signal": 0.20472796261310577,
+          "fraction_above_12pct": 0.8515406162464986,
+          "transverse": 0.08891274780035019,
+          "pixel_mae": 0.17907468974590302
+        },
+        "transfer-only": {
+          "blue_signal": 0.250210702419281,
+          "fraction_above_12pct": 0.9362745098039216,
+          "transverse": 0.11220144480466843,
+          "pixel_mae": 0.1532217264175415
+        },
+        "after": {
+          "blue_signal": 0.2321324646472931,
+          "fraction_above_12pct": 0.8690476190476191,
+          "transverse": 0.12339905649423599,
+          "pixel_mae": 0.1551796942949295
+        }
+      }
+    },
+    {
+      "id": 23,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.1934589147567749,
+          "fraction_above_12pct": 0.8020833333333334,
+          "transverse": 0.04972251504659653
+        },
+        "before": {
+          "blue_signal": 0.22372284531593323,
+          "fraction_above_12pct": 0.9656862745098039,
+          "transverse": 0.043124061077833176,
+          "pixel_mae": 0.08546461910009384
+        },
+        "color-only": {
+          "blue_signal": 0.14859317243099213,
+          "fraction_above_12pct": 0.758578431372549,
+          "transverse": 0.044096123427152634,
+          "pixel_mae": 0.09810489416122437
+        },
+        "transfer-only": {
+          "blue_signal": 0.1783493310213089,
+          "fraction_above_12pct": 0.8259803921568627,
+          "transverse": 0.07916398346424103,
+          "pixel_mae": 0.09193394333124161
+        },
+        "after": {
+          "blue_signal": 0.13281476497650146,
+          "fraction_above_12pct": 0.5091911764705882,
+          "transverse": 0.07872779667377472,
+          "pixel_mae": 0.108311727643013
+        }
+      }
+    },
+    {
+      "id": 24,
+      "region": "near",
+      "common_area": 0.9936974789915967,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.5710431337356567,
+          "fraction_above_12pct": 0.9943622269203665,
+          "transverse": 0.05993722379207611
+        },
+        "before": {
+          "blue_signal": 0.23989911377429962,
+          "fraction_above_12pct": 0.9062720225510923,
+          "transverse": 0.06044001132249832,
+          "pixel_mae": 0.3443942070007324
+        },
+        "color-only": {
+          "blue_signal": 0.17329180240631104,
+          "fraction_above_12pct": 0.7582804792107117,
+          "transverse": 0.06504371017217636,
+          "pixel_mae": 0.4026251435279846
+        },
+        "transfer-only": {
+          "blue_signal": 0.2086353451013565,
+          "fraction_above_12pct": 0.8752642706131079,
+          "transverse": 0.09041785448789597,
+          "pixel_mae": 0.3671829104423523
+        },
+        "after": {
+          "blue_signal": 0.1762772798538208,
+          "fraction_above_12pct": 0.7103594080338267,
+          "transverse": 0.09922059625387192,
+          "pixel_mae": 0.39878860116004944
+        }
+      }
+    },
+    {
+      "id": 24,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.47966256737709045,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.05644572526216507
+        },
+        "before": {
+          "blue_signal": 0.20233644545078278,
+          "fraction_above_12pct": 0.8817401960784313,
+          "transverse": 0.04225793853402138,
+          "pixel_mae": 0.2780376970767975
+        },
+        "color-only": {
+          "blue_signal": 0.12991954386234283,
+          "fraction_above_12pct": 0.6256127450980392,
+          "transverse": 0.042968470603227615,
+          "pixel_mae": 0.3497430384159088
+        },
+        "transfer-only": {
+          "blue_signal": 0.15726807713508606,
+          "fraction_above_12pct": 0.7346813725490197,
+          "transverse": 0.06943347305059433,
+          "pixel_mae": 0.3223944902420044
+        },
+        "after": {
+          "blue_signal": 0.11048715561628342,
+          "fraction_above_12pct": 0.41482843137254904,
+          "transverse": 0.06760560721158981,
+          "pixel_mae": 0.36917543411254883
+        }
+      }
+    },
+    {
+      "id": 25,
+      "region": "near",
+      "common_area": 0.9362745098039216,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.4710015058517456,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.09138371795415878
+        },
+        "before": {
+          "blue_signal": 0.8723980784416199,
+          "fraction_above_12pct": 0.994016454749439,
+          "transverse": 0.13529694080352783,
+          "pixel_mae": 0.4228144884109497
+        },
+        "color-only": {
+          "blue_signal": 0.657261848449707,
+          "fraction_above_12pct": 0.9700822737471952,
+          "transverse": 0.22638072073459625,
+          "pixel_mae": 0.2728729248046875
+        },
+        "transfer-only": {
+          "blue_signal": 0.6747360229492188,
+          "fraction_above_12pct": 0.9955123410620793,
+          "transverse": 0.2516634464263916,
+          "pixel_mae": 0.25275832414627075
+        },
+        "after": {
+          "blue_signal": 0.4301467537879944,
+          "fraction_above_12pct": 0.9745699326851159,
+          "transverse": 0.2330780178308487,
+          "pixel_mae": 0.1938483566045761
+        }
+      }
+    },
+    {
+      "id": 25,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.4658913016319275,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.055916156619787216
+        },
+        "before": {
+          "blue_signal": 0.8464924097061157,
+          "fraction_above_12pct": 0.9791666666666666,
+          "transverse": 0.1519065648317337,
+          "pixel_mae": 0.42282983660697937
+        },
+        "color-only": {
+          "blue_signal": 0.651176393032074,
+          "fraction_above_12pct": 0.9479166666666666,
+          "transverse": 0.25233203172683716,
+          "pixel_mae": 0.2987062335014343
+        },
+        "transfer-only": {
+          "blue_signal": 0.5068950057029724,
+          "fraction_above_12pct": 0.9448529411764706,
+          "transverse": 0.2691560685634613,
+          "pixel_mae": 0.21527445316314697
+        },
+        "after": {
+          "blue_signal": 0.3053719401359558,
+          "fraction_above_12pct": 0.8529411764705882,
+          "transverse": 0.21072258055210114,
+          "pixel_mae": 0.23049992322921753
+        }
+      }
+    },
+    {
+      "id": 26,
+      "region": "near",
+      "common_area": 0.9733893557422969,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.4307648837566376,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.0732046365737915
+        },
+        "before": {
+          "blue_signal": 0.3622060716152191,
+          "fraction_above_12pct": 0.9697841726618706,
+          "transverse": 0.08897292613983154,
+          "pixel_mae": 0.11940278857946396
+        },
+        "color-only": {
+          "blue_signal": 0.2883901000022888,
+          "fraction_above_12pct": 0.8942446043165467,
+          "transverse": 0.09590800851583481,
+          "pixel_mae": 0.1704913228750229
+        },
+        "transfer-only": {
+          "blue_signal": 0.29735875129699707,
+          "fraction_above_12pct": 0.9244604316546763,
+          "transverse": 0.12013611197471619,
+          "pixel_mae": 0.1754787117242813
+        },
+        "after": {
+          "blue_signal": 0.2538607716560364,
+          "fraction_above_12pct": 0.7453237410071942,
+          "transverse": 0.12786346673965454,
+          "pixel_mae": 0.21076637506484985
+        }
+      }
+    },
+    {
+      "id": 26,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.4332113564014435,
+          "fraction_above_12pct": 1.0,
+          "transverse": 0.06276154518127441
+        },
+        "before": {
+          "blue_signal": 0.3414337635040283,
+          "fraction_above_12pct": 0.9901960784313726,
+          "transverse": 0.09429553896188736,
+          "pixel_mae": 0.11694753915071487
+        },
+        "color-only": {
+          "blue_signal": 0.25769150257110596,
+          "fraction_above_12pct": 0.9129901960784313,
+          "transverse": 0.09610563516616821,
+          "pixel_mae": 0.18769130110740662
+        },
+        "transfer-only": {
+          "blue_signal": 0.2252260148525238,
+          "fraction_above_12pct": 0.8670343137254902,
+          "transverse": 0.11023931950330734,
+          "pixel_mae": 0.2139521986246109
+        },
+        "after": {
+          "blue_signal": 0.17903047800064087,
+          "fraction_above_12pct": 0.5974264705882353,
+          "transverse": 0.11262132972478867,
+          "pixel_mae": 0.26183462142944336
+        }
+      }
+    },
+    {
+      "id": 27,
+      "region": "near",
+      "common_area": 0.9971988795518207,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.2104099839925766,
+          "fraction_above_12pct": 0.8497191011235955,
+          "transverse": 0.06964237242937088
+        },
+        "before": {
+          "blue_signal": 0.32474780082702637,
+          "fraction_above_12pct": 0.9887640449438202,
+          "transverse": 0.06365244835615158,
+          "pixel_mae": 0.12227386236190796
+        },
+        "color-only": {
+          "blue_signal": 0.2534976601600647,
+          "fraction_above_12pct": 0.949438202247191,
+          "transverse": 0.07246338576078415,
+          "pixel_mae": 0.0762789323925972
+        },
+        "transfer-only": {
+          "blue_signal": 0.3013749420642853,
+          "fraction_above_12pct": 0.9683988764044944,
+          "transverse": 0.1338430494070053,
+          "pixel_mae": 0.1271870881319046
+        },
+        "after": {
+          "blue_signal": 0.27704665064811707,
+          "fraction_above_12pct": 0.913623595505618,
+          "transverse": 0.15925735235214233,
+          "pixel_mae": 0.12708860635757446
+        }
+      }
+    },
+    {
+      "id": 27,
+      "region": "mid",
+      "common_area": 1.0,
+      "metrics": {
+        "photo": {
+          "blue_signal": 0.1856069415807724,
+          "fraction_above_12pct": 0.6697303921568627,
+          "transverse": 0.07332897931337357
+        },
+        "before": {
+          "blue_signal": 0.2593417465686798,
+          "fraction_above_12pct": 0.9430147058823529,
+          "transverse": 0.05805995687842369,
+          "pixel_mae": 0.11992443352937698
+        },
+        "color-only": {
+          "blue_signal": 0.1786942034959793,
+          "fraction_above_12pct": 0.8308823529411765,
+          "transverse": 0.06066843867301941,
+          "pixel_mae": 0.09546183794736862
+        },
+        "transfer-only": {
+          "blue_signal": 0.20330245792865753,
+          "fraction_above_12pct": 0.8768382352941176,
+          "transverse": 0.09149990975856781,
+          "pixel_mae": 0.11334499716758728
+        },
+        "after": {
+          "blue_signal": 0.16119486093521118,
+          "fraction_above_12pct": 0.6703431372549019,
+          "transverse": 0.09677307307720184,
+          "pixel_mae": 0.11339066177606583
+        }
+      }
+    }
+  ]
+}

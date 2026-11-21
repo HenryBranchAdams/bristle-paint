@@ -1,0 +1,27 @@
+{
+  "crop_xywh": [
+    46,
+    61,
+    131,
+    150
+  ],
+  "waits_seconds": [
+    [
+      60
+    ],
+    [
+      10,
+      50
+    ]
+  ],
+  "fixed_fields": [
+    "bound",
+    "bound_tracer",
+    "occupied",
+    "tooth"
+  ],
+  "max_cell_depth_difference": 0.00027167797088623047,
+  "max_cell_change_during_single_wait": 0.3296762704849243,
+  "rms_depth_difference_on_occupied_cells": 4.039055424702664e-05,
+  "relative_canvas_volume_difference": 1.7685142239542984e-10
+}

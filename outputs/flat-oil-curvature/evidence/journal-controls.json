@@ -1,0 +1,43 @@
+{
+  "kernel": "942567a9914627d4",
+  "engine": "e28febb63fe20a076afd3874efe7b506d7238e58c737d2c03f2ebee4a4155549",
+  "bundle_sha256": "5f6c86107df00ab794168339c0423df01cdd387e0b3c7b9cd541241cee01262f",
+  "independent_pressure_max_abs": 4.719825810184375e-07,
+  "read_only": true,
+  "cropped_planes": [
+    "occupied.npy",
+    "amount.npy",
+    "mobile.npy",
+    "tooth.npy",
+    "tracer.npy",
+    "bound.npy",
+    "bound_tracer.npy",
+    "ground_um.npy",
+    "free_surface_um.npy",
+    "firm_surface_um.npy",
+    "ridge_pressure.npy"
+  ],
+  "fork_restart_bytes_equal": true,
+  "invalid_inputs_preserving_output": 8,
+  "ground_derives_physical_slope": true,
+  "unmapped_explicit_ratio": true,
+  "native_to_synthetic_scanner": {
+    "sample_id": "registered-test",
+    "counts": {
+      "point": 138,
+      "window": 69,
+      "untimed": 0,
+      "outside_model_time": 0,
+      "missing_model_height": 0
+    },
+    "point_rmse_um": 1.8195564216079504e-15,
+    "window_mae_outside_um": 0.0,
+    "model_times_s": [
+      0.0,
+      1.0,
+      4.0
+    ],
+    "capture_time_origin": "end_of_stroke",
+    "prediction_time_origin": "end_of_stroke"
+  }
+}

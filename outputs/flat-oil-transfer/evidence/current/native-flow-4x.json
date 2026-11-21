@@ -1,0 +1,272 @@
+{
+  "kernel": "b16b109e1451ca3c",
+  "mode": "flow",
+  "scale": 4,
+  "settings": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025
+  },
+  "checkpoints": {
+    "straight_release": {
+      "canvas_units": 29362.788733047346,
+      "donor_units": 29362.788733047346,
+      "paint_balance_error": -0.0013730473474993232,
+      "tracer_balance_error": -0.0013727367913816124,
+      "brush_units": {
+        "flat": {
+          "hairs": 138,
+          "load": 506.07431,
+          "fill": 0.016943,
+          "tip_color": "#2847a4",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        }
+      },
+      "tracer": {
+        "supplied": 29868.861674308777,
+        "wiped": 0.0,
+        "on_brushes": {
+          "flat": 506.07431399822235
+        },
+        "last_deposited": 29362.788731810055,
+        "last_picked_up": 0.0
+      },
+      "time_seconds": 7.5,
+      "native_flow": {
+        "steps": 2372,
+        "volume_across_faces": 5536.486555726143,
+        "limited_donors": 12707
+      },
+      "last_stroke": {
+        "deposited": 29362.78873,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0
+      },
+      "occupied_cells": 752386,
+      "peak_depth": 1.9051687717437744,
+      "section_peak_depth": 1.5466433763504028,
+      "section_90pct_width_mm": 13.47178826655849,
+      "x_at_50_and_90pct_mass_mm": [
+        36.93310989546337,
+        91.38913421855337
+      ],
+      "mass_fraction_in_last_50mm": 0.06978170596615116
+    },
+    "cross_release": {
+      "canvas_units": 27903.37086404092,
+      "donor_units": 27903.37086404092,
+      "paint_balance_error": -0.001434040922049462,
+      "tracer_balance_error": -0.0014354493214341346,
+      "brush_units": {
+        "flat": {
+          "hairs": 138,
+          "load": 1459.41793,
+          "fill": 0.000101,
+          "tip_color": "#2847a4",
+          "picked_up_coat": 1456.39526,
+          "between_hairs": 885.93262,
+          "coat_color": "#2847a4"
+        }
+      },
+      "tracer": {
+        "supplied": 29868.861674308777,
+        "wiped": 506.07431399822235,
+        "on_brushes": {
+          "flat": 1459.4179317189555
+        },
+        "last_deposited": 1853.6200606578557,
+        "last_picked_up": 3313.03792572542
+      },
+      "time_seconds": 9.3,
+      "native_flow": {
+        "steps": 2872,
+        "volume_across_faces": 6203.3475660874665,
+        "limited_donors": 20387
+      },
+      "last_stroke": {
+        "deposited": 1853.62006,
+        "picked_up": 3313.03792,
+        "pickup_film_deposited": 1597.14387,
+        "lift_film_deposited": 0.0,
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0
+      },
+      "occupied_cells": 818101,
+      "peak_depth": 1.8789016008377075,
+      "section_peak_depth": 0.804320454597473,
+      "section_90pct_width_mm": 19.015254581365166,
+      "x_at_50_and_90pct_mass_mm": [
+        39.06447953744461,
+        92.55931441422372
+      ],
+      "mass_fraction_in_last_50mm": 0.07343160042819265,
+      "printed_on_initially_bare_units": 1100.964683269615
+    },
+    "cross_10": {
+      "canvas_units": 27903.37086100411,
+      "donor_units": 27903.37086100411,
+      "paint_balance_error": -0.0014310041119642847,
+      "tracer_balance_error": -0.0014324125113489572,
+      "brush_units": {
+        "flat": {
+          "hairs": 138,
+          "load": 1459.41793,
+          "fill": 0.000101,
+          "tip_color": "#2847a4",
+          "picked_up_coat": 1456.39526,
+          "between_hairs": 885.93262,
+          "coat_color": "#2847a4"
+        }
+      },
+      "tracer": {
+        "supplied": 29868.861674308777,
+        "wiped": 506.07431399822235,
+        "on_brushes": {
+          "flat": 1459.4179317189555
+        },
+        "last_deposited": 1853.6200606578557,
+        "last_picked_up": 3313.03792572542
+      },
+      "time_seconds": 19.3,
+      "native_flow": {
+        "steps": 3965,
+        "volume_across_faces": 8006.162331995262,
+        "limited_donors": 32003
+      },
+      "last_stroke": {
+        "deposited": 1853.62006,
+        "picked_up": 3313.03792,
+        "pickup_film_deposited": 1597.14387,
+        "lift_film_deposited": 0.0,
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0
+      },
+      "occupied_cells": 818101,
+      "peak_depth": 1.8285304307937622,
+      "section_peak_depth": 0.7437757551670074,
+      "section_90pct_width_mm": 19.002631731217296,
+      "x_at_50_and_90pct_mass_mm": [
+        39.06459857715255,
+        92.55942491951267
+      ],
+      "mass_fraction_in_last_50mm": 0.07343191962963548,
+      "changed_amount_cells": 778733,
+      "max_change_since_release": 0.39109936356544495,
+      "new_wet_cells": 0,
+      "bound_exact": true,
+      "bound_tracer_exact": true
+    },
+    "cross_60": {
+      "canvas_units": 27903.37086360652,
+      "donor_units": 27903.37086360652,
+      "paint_balance_error": -0.0014336065219140437,
+      "tracer_balance_error": -0.0014350149212987162,
+      "brush_units": {
+        "flat": {
+          "hairs": 138,
+          "load": 1459.41793,
+          "fill": 0.000101,
+          "tip_color": "#2847a4",
+          "picked_up_coat": 1456.39526,
+          "between_hairs": 885.93262,
+          "coat_color": "#2847a4"
+        }
+      },
+      "tracer": {
+        "supplied": 29868.861674308777,
+        "wiped": 506.07431399822235,
+        "on_brushes": {
+          "flat": 1459.4179317189555
+        },
+        "last_deposited": 1853.6200606578557,
+        "last_picked_up": 3313.03792572542
+      },
+      "time_seconds": 69.3,
+      "native_flow": {
+        "steps": 5386,
+        "volume_across_faces": 9624.256150542458,
+        "limited_donors": 41732
+      },
+      "last_stroke": {
+        "deposited": 1853.62006,
+        "picked_up": 3313.03792,
+        "pickup_film_deposited": 1597.14387,
+        "lift_film_deposited": 0.0,
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0
+      },
+      "occupied_cells": 818101,
+      "peak_depth": 1.7789223194122314,
+      "section_peak_depth": 0.7127969264984131,
+      "section_90pct_width_mm": 18.993437156828183,
+      "x_at_50_and_90pct_mass_mm": [
+        39.06469543457071,
+        92.5595071165975
+      ],
+      "mass_fraction_in_last_50mm": 0.07343232171086841,
+      "changed_amount_cells": 781060,
+      "max_change_since_release": 0.6612905263900757,
+      "new_wet_cells": 0,
+      "bound_exact": true,
+      "bound_tracer_exact": true
+    },
+    "cross_600": {
+      "canvas_units": 27903.370863317617,
+      "donor_units": 27903.370863317617,
+      "paint_balance_error": -0.0014333176191030361,
+      "tracer_balance_error": -0.0014347260184877086,
+      "brush_units": {
+        "flat": {
+          "hairs": 138,
+          "load": 1459.41793,
+          "fill": 0.000101,
+          "tip_color": "#2847a4",
+          "picked_up_coat": 1456.39526,
+          "between_hairs": 885.93262,
+          "coat_color": "#2847a4"
+        }
+      },
+      "tracer": {
+        "supplied": 29868.861674308777,
+        "wiped": 506.07431399822235,
+        "on_brushes": {
+          "flat": 1459.4179317189555
+        },
+        "last_deposited": 1853.6200606578557,
+        "last_picked_up": 3313.03792572542
+      },
+      "time_seconds": 609.3,
+      "native_flow": {
+        "steps": 5613,
+        "volume_across_faces": 9727.511119215014,
+        "limited_donors": 41989
+      },
+      "last_stroke": {
+        "deposited": 1853.62006,
+        "picked_up": 3313.03792,
+        "pickup_film_deposited": 1597.14387,
+        "lift_film_deposited": 0.0,
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0
+      },
+      "occupied_cells": 818101,
+      "peak_depth": 1.7760266065597534,
+      "section_peak_depth": 0.7114024460315704,
+      "section_90pct_width_mm": 18.992933034225402,
+      "x_at_50_and_90pct_mass_mm": [
+        39.06469962890584,
+        92.55951215912694
+      ],
+      "mass_fraction_in_last_50mm": 0.07343235105900286,
+      "changed_amount_cells": 781089,
+      "max_change_since_release": 0.6748800277709961,
+      "new_wet_cells": 0,
+      "bound_exact": true,
+      "bound_tracer_exact": true
+    }
+  }
+}

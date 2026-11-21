@@ -1,0 +1,36 @@
+{
+  "loaded_window_xyxy_material_units": [
+    116,
+    110,
+    270,
+    160
+  ],
+  "loaded_median_srgb_8bit": [
+    45.0,
+    78.0,
+    167.0
+  ],
+  "dry_window_xyxy_material_units": [
+    401,
+    59,
+    559,
+    98
+  ],
+  "dry_completely_unpainted_fraction": 0.29430379746835444,
+  "dry_median_cross_track_width_material_units": 1.5,
+  "crossing_clean_wake_xyxy_material_units": [
+    280,
+    75,
+    320,
+    128
+  ],
+  "yellow_volume_in_clean_wake": 582.8264821068257,
+  "yellow_mass_fraction_in_painted_wake_median_and_p90": [
+    0.33132423938615363,
+    0.48053768988432893
+  ],
+  "painted_wake_area_majority_yellow_fraction": 0.07920243699806148,
+  "painted_wake_area_below_10pct_yellow_fraction": 0.04070894489061202,
+  "yellow_balance_error": -0.0017609297756280284,
+  "tagged_crossing_reproduces_entire_untagged_image_and_height_field": true
+}

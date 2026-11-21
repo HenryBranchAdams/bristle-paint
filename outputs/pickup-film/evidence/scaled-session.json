@@ -1,0 +1,18 @@
+{
+  "kernel": "28189ada51550673",
+  "pixels_per_unit": 3,
+  "revision": 9,
+  "revision_id": "be85c781e5f50a598412ee2f2dd501a12a242f72fc5cf479ee58b59f4153b5ee",
+  "native_size": [
+    1320,
+    648
+  ],
+  "image_sha256": "3aa4ab0bbc7aab166c43ba1b46d6dff03f949f356c673e184df7a4ad6a433b34",
+  "pickup_film_last_stroke": 1.43698,
+  "hidden_preview": true,
+  "historical_retry_exact": true,
+  "fork_exact": true,
+  "native_crop_exact": true,
+  "restart_exact": true,
+  "export_replay_exact": true
+}

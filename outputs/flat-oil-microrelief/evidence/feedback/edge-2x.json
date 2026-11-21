@@ -1,0 +1,79 @@
+{
+  "kernel": "146d09ea329b5be5",
+  "scale": 2,
+  "shared_parent": "a631a12a073703cb5d8d086c66c96fa3581c79095ddd56ad68eac6ab1b7c4608",
+  "brush_after_load": 20908.20288,
+  "instruction": "Turn onto the edge earlier.",
+  "physical_handle_advance_mm": 7.9600000000000035,
+  "artist_preference": null,
+  "original": {
+    "visible_and_depth": {
+      "above_0.5_um": {
+        "broad_mm": 13.0,
+        "narrowing_mm": 30.75
+      },
+      "above_1_um": {
+        "broad_mm": 12.9,
+        "narrowing_mm": 30.75
+      },
+      "above_2_um": {
+        "broad_mm": 12.700000000000001,
+        "narrowing_mm": 29.950000000000003
+      },
+      "visible_rgb": {
+        "broad_mm": 12.9,
+        "narrowing_mm": 30.75
+      }
+    },
+    "contact_broad_mm": 13.053691482543947,
+    "contact_half_handle_mm": 29.87411347517731,
+    "ledger": {
+      "paint_on_canvas": 8529.949551726779,
+      "donor_on_canvas": 8529.949551726779,
+      "remaining_brush": 12378.25351,
+      "paint_error": -0.00018172677846450824,
+      "donor_error": -0.000183668425961514,
+      "seconds": 0.8
+    },
+    "measurement_sha256": "4c7b7dab96395b700e419dc77ed560ebe3717acbc34d8ca71b0e352c24210a03",
+    "restart_exact": true
+  },
+  "earlier": {
+    "visible_and_depth": {
+      "above_0.5_um": {
+        "broad_mm": 12.9,
+        "narrowing_mm": 22.950000000000003
+      },
+      "above_1_um": {
+        "broad_mm": 12.8,
+        "narrowing_mm": 22.950000000000003
+      },
+      "above_2_um": {
+        "broad_mm": 12.600000000000001,
+        "narrowing_mm": 22.950000000000003
+      },
+      "visible_rgb": {
+        "broad_mm": 12.9,
+        "narrowing_mm": 22.950000000000003
+      }
+    },
+    "contact_broad_mm": 13.061009979248048,
+    "contact_half_handle_mm": 21.914113475177306,
+    "ledger": {
+      "paint_on_canvas": 9183.925363065393,
+      "donor_on_canvas": 9183.925363065393,
+      "remaining_brush": 11724.27861,
+      "paint_error": -0.0010930653916148003,
+      "donor_error": -0.0010910820765275275,
+      "seconds": 0.8
+    },
+    "measurement_sha256": "c0c8fa279501ddc432e8fd3b861e3ba6d41120777e4fbb2a02d3348cf2889391",
+    "restart_exact": true
+  },
+  "narrowing_advance_mm": {
+    "above_0.5_um": 7.799999999999997,
+    "above_1_um": 7.799999999999997,
+    "above_2_um": 7.0,
+    "visible_rgb": 7.799999999999997
+  }
+}

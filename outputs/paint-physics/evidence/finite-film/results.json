@@ -1,0 +1,79 @@
+{
+  "numerical": {
+    "split_error": 1.1102230246251565e-16,
+    "thin_sheet_counts": [
+      64,
+      512,
+      4096
+    ],
+    "thin_sheet_errors": [
+      0.0022198552278282213,
+      0.0002722674109219281,
+      3.395317916313201e-05
+    ],
+    "empty_absorption_scattering_and_opaque_limits_passed": true,
+    "equal_mean_depth": 1,
+    "continuous_reflectance": 0.4395334712044021,
+    "half_covered_reflectance": 0.6185619478136309,
+    "layer_order_reflectances": [
+      0.39826404289338224,
+      0.15369334587503908
+    ]
+  },
+  "physical": {
+    "source_hashes": {
+      "paintouts_reflectance.csv": "bf784d0a36a626024ae4ea1e4b971cea58c396cd8c8f05a564b4238de8f48fb6",
+      "oilpaint.rs": "ba87acc659a603326bb52f1581f66ebeef59fed5ce9c47f158c19b39d2abda3f",
+      "wavelengths.txt": "be14e4461c111c8d95232676ff090dbc0f629ee030414d30a5fbfdd4c2671462"
+    },
+    "measured_bands": [
+      400.2,
+      699.6
+    ],
+    "bands_in_range": 103,
+    "nominal_backing_trials": [
+      {
+        "nominal_backings": [
+          0.0,
+          1.0
+        ],
+        "pure": 10,
+        "tints": 17,
+        "pure_white_only_mean_black_rmse": 0.09431320638013496,
+        "mean_tint_black_rmse": 0.03183822597855266,
+        "mean_tint_opaque_black_rmse": 0.026200995289861077,
+        "tints_improved_on_opaque": 8,
+        "tints_worsened_from_opaque": 1
+      },
+      {
+        "nominal_backings": [
+          0.03,
+          0.9
+        ],
+        "pure": 10,
+        "tints": 17,
+        "pure_white_only_mean_black_rmse": 0.09431320638441894,
+        "mean_tint_black_rmse": 0.03289754105411915,
+        "mean_tint_opaque_black_rmse": 0.026200995289861077,
+        "tints_improved_on_opaque": 8,
+        "tints_worsened_from_opaque": 1
+      }
+    ],
+    "unavailable_pigments": [
+      "Krapplack red"
+    ],
+    "thickness_units": "relative to published coefficients; physical wet thickness and bare backing spectra unknown"
+  },
+  "frozen_native_deposit": {
+    "material_revision": "4eff2f453f939eb3c944d1127099dcd401471cb69de3f3ccca0d8c67c449fcf4",
+    "bundle_sha256": "b6750785313a70b4f8688f906b0be6eef39504e1039464b9f6dcb19385f15145",
+    "pigment_ascribed_to_entire_deposit": "Lapis Lazuli from chile",
+    "wavelength_nm": 548.55,
+    "chosen_depth_scale": 25.0,
+    "occupied": 46945,
+    "measured_cells": 233750,
+    "total_engine_volume": 29389.912344059125,
+    "max_backing_difference_on_paint": 0.9999999864669954,
+    "mean_backing_difference_on_paint": 0.4252703323638294
+  }
+}

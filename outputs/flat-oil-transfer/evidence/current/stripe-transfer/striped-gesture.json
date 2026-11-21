@@ -1,0 +1,259 @@
+{
+  "format": "bristle-paint/1",
+  "seed": 845,
+  "open_seconds": 18,
+  "leveling": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025
+  },
+  "canvas": {
+    "width": 400,
+    "height": 195,
+    "pixels_per_unit": 1,
+    "support": "primed_canvas",
+    "paper": "#eee9da"
+  },
+  "brushes": {
+    "source": 36,
+    "skim": 36,
+    "receiving": 36
+  },
+  "actions": [
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.0,
+        0.125
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 1
+    },
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.125,
+        0.25
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 0
+    },
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.25,
+        0.375
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 1
+    },
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.375,
+        0.5
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 0
+    },
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.5,
+        0.625
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 1
+    },
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.625,
+        0.75
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 0
+    },
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.75,
+        0.875
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 1
+    },
+    {
+      "op": "load",
+      "brush": "source",
+      "range": [
+        0.875,
+        1.0
+      ],
+      "feather": 0,
+      "amount": 0.9,
+      "color": "#2a44a5",
+      "tracer": 0
+    },
+    {
+      "op": "stroke",
+      "brush": "source",
+      "points": [
+        [
+          0,
+          28,
+          95,
+          0,
+          90
+        ],
+        [
+          45,
+          34.4,
+          95,
+          0.85,
+          90
+        ],
+        [
+          310,
+          98.4,
+          95,
+          0.85,
+          90
+        ],
+        [
+          355,
+          108,
+          95,
+          0,
+          90
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "brush": "receiving"
+    },
+    {
+      "op": "stroke",
+      "brush": "receiving",
+      "points": [
+        [
+          0,
+          68,
+          95,
+          0,
+          90
+        ],
+        [
+          45,
+          77.68,
+          95,
+          0.84,
+          90
+        ],
+        [
+          310,
+          174.48000000000002,
+          95,
+          0.84,
+          90
+        ],
+        [
+          355,
+          189,
+          95,
+          0,
+          90
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "brush": "receiving",
+      "points": [
+        [
+          0,
+          212,
+          58,
+          0,
+          90
+        ],
+        [
+          45,
+          224.56,
+          58,
+          0.72,
+          90
+        ],
+        [
+          310,
+          350.15999999999997,
+          58,
+          0.72,
+          90
+        ],
+        [
+          355,
+          369,
+          58,
+          0,
+          90
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "brush": "receiving",
+      "points": [
+        [
+          0,
+          212,
+          156,
+          0,
+          90
+        ],
+        [
+          45,
+          224.56,
+          156,
+          0.72,
+          90
+        ],
+        [
+          310,
+          350.15999999999997,
+          156,
+          0.72,
+          90
+        ],
+        [
+          355,
+          369,
+          156,
+          0,
+          90
+        ]
+      ]
+    }
+  ]
+}

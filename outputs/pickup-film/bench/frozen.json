@@ -1,0 +1,28 @@
+{
+  "files": {
+    "agent/src/bristle.cpp": "28189ada51550673896517248e51523e99116ab8398cedb8c62b5e4c87143291",
+    "agent/engine.py": "a2b88143f6cb3c425ffae8769c60fda3bba13ef055039c8a0b1c09c2d6335192",
+    "agent/paint.py": "a549b4669740828912ab1ec51ccc2f9fcaa3acd52f4c7a8ff73f442f55ef79ab",
+    "bench/smudges.py": "86e84e558029dd523145fb0698e50b9ab7c9bfaf8365b61191129bc0b4b1a192"
+  },
+  "old_development_ids": [
+    0,
+    1,
+    10,
+    11
+  ],
+  "unseen_test_ids": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "nominal_geometry": "Same annotated spines and central widths; fixed 85% loaded blue donor, primed warm ground, empty receiving flat; identical actions per pair.",
+  "decision": "Recommend for pickup-film studies if the near-profile error improves on a majority of fresh marks and median profile and texture error decrease, scale improves and the v4 controls pass. Judge width and distal reach separately and retain v4 for general use if geometry regresses beyond sampling/registration sensitivity. No force or physical thickness is inferred.",
+  "metric": "Absolute error in binned donor-normalized RGB change in the first 0.125 to 1 brush width past donor exit. Average within each of 9 transverse bins and 0.25-width longitudinal bands. Each mark has equal weight; use rows available for short tails.",
+  "sensitivity": "Coverage and reach at 5%, 12%, and 22% of donor contrast; reference shifted +/-0.04 brush widths; optional identical 1.25-width release envelope in both engines."
+}

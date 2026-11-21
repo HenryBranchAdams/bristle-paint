@@ -1,0 +1,52 @@
+{
+  "Cotman synthetic": {
+    "first_absolute_weight_count": 1,
+    "last_absolute_weight_count": 17,
+    "measured_intervals": 16,
+    "development_intervals": 4,
+    "measured_later_loss_mg": 83.0,
+    "exponential_later_loss_mg": 33.00148891091823,
+    "constant_later_loss_mg": 229.74983559628524,
+    "exponential_later_mae_mg": 4.166542590756813,
+    "constant_later_mae_mg": 12.2291529663571,
+    "exponential_mass_retention_per_interval": 0.7366750627250671,
+    "sum_of_deltas_mg": 165.0,
+    "independent_absolute_weight_change_mg": 165.2439024390244,
+    "registration_band_for_absolute_difference_mg": 4.878048780487805,
+    "absolute_weight_endpoints_xy_px": [
+      [
+        78,
+        95.5
+      ],
+      [
+        361,
+        231
+      ]
+    ]
+  },
+  "Artists' Water Colour sable": {
+    "first_absolute_weight_count": 1,
+    "last_absolute_weight_count": 27,
+    "measured_intervals": 26,
+    "development_intervals": 4,
+    "measured_later_loss_mg": 348.0,
+    "exponential_later_loss_mg": 207.14496113671623,
+    "constant_later_loss_mg": 1300.029799130139,
+    "exponential_later_mae_mg": 6.754044836670965,
+    "constant_later_mae_mg": 43.27408177864269,
+    "exponential_mass_retention_per_interval": 0.8258261772160854,
+    "sum_of_deltas_mg": 590.0,
+    "independent_absolute_weight_change_mg": 589.430894308943,
+    "registration_band_for_absolute_difference_mg": 16.260162601626018,
+    "absolute_weight_endpoints_xy_px": [
+      [
+        72,
+        411.5
+      ],
+      [
+        379,
+        556.5
+      ]
+    ]
+  }
+}

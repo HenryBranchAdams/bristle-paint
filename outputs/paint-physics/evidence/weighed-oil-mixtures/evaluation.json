@@ -1,0 +1,1095 @@
+{
+  "source": "https://www.aic-publishing.org/ojs/index.php/JAIC/article/view/277",
+  "registration": {
+    "measured_plot_line_count": 33,
+    "chart_color_max_difference_in_8bit_codes": 0.125,
+    "nearest_alternate_min_8bit_difference": 7.935000000000002,
+    "plotted_reflectance_zero_y": 263.80279999999993,
+    "plotted_reflectance_one_y": 78.77143999999998
+  },
+  "split": {
+    "training": 9,
+    "chromatic_pairs": 12,
+    "three_paint_tints": 12
+  },
+  "digest_of_published_ciede2000_test_data": "44aebb39107128328add54fbef5ac8ee89909e50508f448a1580adea2058a4b8",
+  "max_delta_error_on_34_reference_pairs": 4.9498977271467126e-05,
+  "scores": {
+    "calibration": {
+      "equal_scattering": {
+        "mean_delta_e00": 5.533110584386841,
+        "median_delta_e00": 7.681774428531319e-14,
+        "max_delta_e00": 22.04793196289782,
+        "spectral_rmse": 0.08261029101796673
+      },
+      "measured_tints": {
+        "mean_delta_e00": 0.005520906492782139,
+        "median_delta_e00": 7.681774428531319e-14,
+        "max_delta_e00": 0.03743515090927422,
+        "spectral_rmse": 0.000530670953426071
+      },
+      "native": {
+        "mean_delta_e00": 3.5218749068307926,
+        "median_delta_e00": 1.0553073191172175,
+        "max_delta_e00": 13.271173853509714
+      }
+    },
+    "reserved": {
+      "equal_scattering": {
+        "mean_delta_e00": 10.148849150648589,
+        "median_delta_e00": 9.983028382746054,
+        "max_delta_e00": 27.937719685634622,
+        "spectral_rmse": 0.07600465567732576
+      },
+      "measured_tints": {
+        "mean_delta_e00": 3.3938263316467334,
+        "median_delta_e00": 2.698770646654662,
+        "max_delta_e00": 9.285302827994606,
+        "spectral_rmse": 0.02495283018745614
+      },
+      "native": {
+        "mean_delta_e00": 11.768268211123823,
+        "median_delta_e00": 11.240528276926295,
+        "max_delta_e00": 25.29445493070247
+      }
+    },
+    "chromatic_pairs": {
+      "equal_scattering": {
+        "mean_delta_e00": 6.667960295276081,
+        "median_delta_e00": 4.594423678036696,
+        "max_delta_e00": 24.03973916727867,
+        "spectral_rmse": 0.021729879730911967
+      },
+      "measured_tints": {
+        "mean_delta_e00": 4.290090993066722,
+        "median_delta_e00": 4.136685775544526,
+        "max_delta_e00": 9.285302827994606,
+        "spectral_rmse": 0.023347895722340542
+      },
+      "native": {
+        "mean_delta_e00": 12.115804115071755,
+        "median_delta_e00": 11.53736692059611,
+        "max_delta_e00": 24.431766474950074
+      }
+    },
+    "three_paint_tints": {
+      "equal_scattering": {
+        "mean_delta_e00": 13.629738006021094,
+        "median_delta_e00": 13.37858249287147,
+        "max_delta_e00": 27.937719685634622,
+        "spectral_rmse": 0.10526741041812417
+      },
+      "measured_tints": {
+        "mean_delta_e00": 2.497561670226745,
+        "median_delta_e00": 2.617478002704557,
+        "max_delta_e00": 5.885408236049898,
+        "spectral_rmse": 0.026460597764728536
+      },
+      "native": {
+        "mean_delta_e00": 11.42073230717589,
+        "median_delta_e00": 10.985163169582897,
+        "max_delta_e00": 25.29445493070247
+      }
+    }
+  },
+  "regularization_sensitivity_reserved_mean_delta_e00": {
+    "0.003": 3.4615505287066974,
+    "0.03": 3.1991153539873736
+  },
+  "figure_color_vs_recovered_spectrum_mean_and_max_delta_e00": [
+    0.22502745028771678,
+    1.0553157591314137
+  ],
+  "samples": [
+    {
+      "sample": 1,
+      "recipe": "100 BU",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        70,
+        60,
+        56
+      ],
+      "measured_spectrum_srgb": [
+        70,
+        60,
+        56
+      ],
+      "native_srgb": [
+        70,
+        60,
+        56
+      ],
+      "measured_tints_srgb": [
+        70,
+        60,
+        56
+      ],
+      "delta_e00": {
+        "equal_scattering": 0.0,
+        "measured_tints": 0.0,
+        "native": 0.1792245114698342
+      }
+    },
+    {
+      "sample": 2,
+      "recipe": "77.1 BU 22.9 CR",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        79,
+        59,
+        55
+      ],
+      "measured_spectrum_srgb": [
+        79,
+        59,
+        55
+      ],
+      "native_srgb": [
+        83,
+        54,
+        55
+      ],
+      "measured_tints_srgb": [
+        81,
+        58,
+        56
+      ],
+      "delta_e00": {
+        "equal_scattering": 0.5343735339770126,
+        "measured_tints": 1.8324875846355517,
+        "native": 4.753801666759333
+      }
+    },
+    {
+      "sample": 3,
+      "recipe": "74 BU 26 CY",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        86,
+        74,
+        56
+      ],
+      "measured_spectrum_srgb": [
+        86,
+        74,
+        56
+      ],
+      "native_srgb": [
+        94,
+        79,
+        30
+      ],
+      "measured_tints_srgb": [
+        84,
+        82,
+        58
+      ],
+      "delta_e00": {
+        "equal_scattering": 3.717180693348144,
+        "measured_tints": 7.039065680492616,
+        "native": 9.82813407453812
+      }
+    },
+    {
+      "sample": 4,
+      "recipe": "76.8 BU 23.2 CB",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        62,
+        57,
+        54
+      ],
+      "measured_spectrum_srgb": [
+        62,
+        57,
+        54
+      ],
+      "native_srgb": [
+        65,
+        61,
+        64
+      ],
+      "measured_tints_srgb": [
+        64,
+        60,
+        58
+      ],
+      "delta_e00": {
+        "equal_scattering": 3.5121272104701,
+        "measured_tints": 1.3152649024712746,
+        "native": 4.281635561020191
+      }
+    },
+    {
+      "sample": 5,
+      "recipe": "100 CR",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        169,
+        35,
+        50
+      ],
+      "measured_spectrum_srgb": [
+        169,
+        36,
+        49
+      ],
+      "native_srgb": [
+        169,
+        35,
+        50
+      ],
+      "measured_tints_srgb": [
+        169,
+        36,
+        49
+      ],
+      "delta_e00": {
+        "equal_scattering": 0.0,
+        "measured_tints": 0.0,
+        "native": 0.3783916432557076
+      }
+    },
+    {
+      "sample": 6,
+      "recipe": "25 BU 75 CR",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        114,
+        55,
+        51
+      ],
+      "measured_spectrum_srgb": [
+        114,
+        55,
+        51
+      ],
+      "native_srgb": [
+        131,
+        41,
+        52
+      ],
+      "measured_tints_srgb": [
+        116,
+        52,
+        53
+      ],
+      "delta_e00": {
+        "equal_scattering": 2.1583618627977232,
+        "measured_tints": 2.3401993635798286,
+        "native": 6.341370773925991
+      }
+    },
+    {
+      "sample": 7,
+      "recipe": "77 CR 23 CY",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        177,
+        36,
+        49
+      ],
+      "measured_spectrum_srgb": [
+        177,
+        36,
+        49
+      ],
+      "native_srgb": [
+        186,
+        53,
+        27
+      ],
+      "measured_tints_srgb": [
+        175,
+        51,
+        55
+      ],
+      "delta_e00": {
+        "equal_scattering": 1.2833568446485646,
+        "measured_tints": 2.0163446692343383,
+        "native": 9.51170062861581
+      }
+    },
+    {
+      "sample": 8,
+      "recipe": "74 CR 26 CB",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        87,
+        60,
+        59
+      ],
+      "measured_spectrum_srgb": [
+        87,
+        60,
+        59
+      ],
+      "native_srgb": [
+        125,
+        40,
+        61
+      ],
+      "measured_tints_srgb": [
+        93,
+        53,
+        56
+      ],
+      "delta_e00": {
+        "equal_scattering": 5.9949598848266925,
+        "measured_tints": 4.690548670938021,
+        "native": 13.424844365042562
+      }
+    },
+    {
+      "sample": 9,
+      "recipe": "49 BU 51 TW",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        142,
+        118,
+        104
+      ],
+      "measured_spectrum_srgb": [
+        142,
+        118,
+        104
+      ],
+      "native_srgb": [
+        115,
+        105,
+        101
+      ],
+      "measured_tints_srgb": [
+        142,
+        118,
+        104
+      ],
+      "delta_e00": {
+        "equal_scattering": 15.429621494724602,
+        "measured_tints": 0.0018283800550005951,
+        "native": 8.944388520538977
+      }
+    },
+    {
+      "sample": 10,
+      "recipe": "35.1 BU 10.4 CR 54.5 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        152,
+        113,
+        112
+      ],
+      "measured_spectrum_srgb": [
+        152,
+        113,
+        112
+      ],
+      "native_srgb": [
+        134,
+        106,
+        106
+      ],
+      "measured_tints_srgb": [
+        153,
+        114,
+        111
+      ],
+      "delta_e00": {
+        "equal_scattering": 14.028691035847384,
+        "measured_tints": 0.9536336545668073,
+        "native": 5.174983279235011
+      }
+    },
+    {
+      "sample": 11,
+      "recipe": "38.8 BU 13.6 CY 47.6 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        161,
+        136,
+        105
+      ],
+      "measured_spectrum_srgb": [
+        161,
+        136,
+        105
+      ],
+      "native_srgb": [
+        134,
+        121,
+        67
+      ],
+      "measured_tints_srgb": [
+        151,
+        128,
+        97
+      ],
+      "delta_e00": {
+        "equal_scattering": 19.927029340985175,
+        "measured_tints": 3.115248731374789,
+        "native": 11.184654469089145
+      }
+    },
+    {
+      "sample": 12,
+      "recipe": "40.3 BU 12.2 CB 47.5 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        121,
+        114,
+        107
+      ],
+      "measured_spectrum_srgb": [
+        121,
+        114,
+        107
+      ],
+      "native_srgb": [
+        108,
+        103,
+        106
+      ],
+      "measured_tints_srgb": [
+        122,
+        116,
+        109
+      ],
+      "delta_e00": {
+        "equal_scattering": 13.36245591037251,
+        "measured_tints": 0.9065400687143983,
+        "native": 7.003905490517156
+      }
+    },
+    {
+      "sample": 13,
+      "recipe": "50 CR 50 TW",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        204,
+        83,
+        113
+      ],
+      "measured_spectrum_srgb": [
+        205,
+        83,
+        113
+      ],
+      "native_srgb": [
+        198,
+        83,
+        100
+      ],
+      "measured_tints_srgb": [
+        205,
+        83,
+        113
+      ],
+      "delta_e00": {
+        "equal_scattering": 10.996141118562214,
+        "measured_tints": 0.005367323259980076,
+        "native": 3.85499794276728
+      }
+    },
+    {
+      "sample": 14,
+      "recipe": "12.4 BU 37.1 CR 50.5 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        170,
+        93,
+        109
+      ],
+      "measured_spectrum_srgb": [
+        170,
+        94,
+        109
+      ],
+      "native_srgb": [
+        171,
+        89,
+        100
+      ],
+      "measured_tints_srgb": [
+        175,
+        94,
+        111
+      ],
+      "delta_e00": {
+        "equal_scattering": 10.95502132054965,
+        "measured_tints": 1.1763892458558205,
+        "native": 2.311356010516859
+      }
+    },
+    {
+      "sample": 15,
+      "recipe": "40.4 CR 11.1 CY 48.5 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        206,
+        86,
+        101
+      ],
+      "measured_spectrum_srgb": [
+        206,
+        87,
+        101
+      ],
+      "native_srgb": [
+        207,
+        101,
+        71
+      ],
+      "measured_tints_srgb": [
+        208,
+        93,
+        105
+      ],
+      "delta_e00": {
+        "equal_scattering": 7.701786802695012,
+        "measured_tints": 1.7047632274989006,
+        "native": 13.7011453580303
+      }
+    },
+    {
+      "sample": 16,
+      "recipe": "36.3 CR 12.7 CB 51.0 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        139,
+        93,
+        118
+      ],
+      "measured_spectrum_srgb": [
+        139,
+        93,
+        118
+      ],
+      "native_srgb": [
+        169,
+        93,
+        114
+      ],
+      "measured_tints_srgb": [
+        148,
+        97,
+        126
+      ],
+      "delta_e00": {
+        "equal_scattering": 9.820913777996823,
+        "measured_tints": 2.6200525966931876,
+        "native": 7.963700008294506
+      }
+    },
+    {
+      "sample": 17,
+      "recipe": "100 CY",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        255,
+        200,
+        0
+      ],
+      "measured_spectrum_srgb": [
+        255,
+        200,
+        0
+      ],
+      "native_srgb": [
+        255,
+        200,
+        0
+      ],
+      "measured_tints_srgb": [
+        255,
+        200,
+        0
+      ],
+      "delta_e00": {
+        "equal_scattering": 0.0,
+        "measured_tints": 0.0,
+        "native": 1.0553073191172175
+      }
+    },
+    {
+      "sample": 18,
+      "recipe": "25 BU 75 CY",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        128,
+        112,
+        49
+      ],
+      "measured_spectrum_srgb": [
+        129,
+        112,
+        49
+      ],
+      "native_srgb": [
+        177,
+        142,
+        5
+      ],
+      "measured_tints_srgb": [
+        132,
+        133,
+        52
+      ],
+      "delta_e00": {
+        "equal_scattering": 5.471666662725247,
+        "measured_tints": 9.285302827994606,
+        "native": 15.240008297633828
+      }
+    },
+    {
+      "sample": 19,
+      "recipe": "28 CR 72 CY",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        200,
+        76,
+        53
+      ],
+      "measured_spectrum_srgb": [
+        200,
+        76,
+        53
+      ],
+      "native_srgb": [
+        227,
+        125,
+        5
+      ],
+      "measured_tints_srgb": [
+        196,
+        97,
+        56
+      ],
+      "delta_e00": {
+        "equal_scattering": 2.2695092754138675,
+        "measured_tints": 6.797462792302866,
+        "native": 22.02138186697728
+      }
+    },
+    {
+      "sample": 20,
+      "recipe": "74.7 CY 25.3 CB",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        80,
+        128,
+        57
+      ],
+      "measured_spectrum_srgb": [
+        81,
+        128,
+        57
+      ],
+      "native_srgb": [
+        174,
+        154,
+        5
+      ],
+      "measured_tints_srgb": [
+        81,
+        142,
+        57
+      ],
+      "delta_e00": {
+        "equal_scattering": 13.843847759339704,
+        "measured_tints": 5.19245693977364,
+        "native": 24.431766474950074
+      }
+    },
+    {
+      "sample": 21,
+      "recipe": "100 CB",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        47,
+        63,
+        113
+      ],
+      "measured_spectrum_srgb": [
+        47,
+        63,
+        113
+      ],
+      "native_srgb": [
+        47,
+        63,
+        113
+      ],
+      "measured_tints_srgb": [
+        47,
+        63,
+        113
+      ],
+      "delta_e00": {
+        "equal_scattering": 0.0,
+        "measured_tints": 0.0,
+        "native": 0.12068861212308292
+      }
+    },
+    {
+      "sample": 22,
+      "recipe": "25 BU 75 CB",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        55,
+        58,
+        62
+      ],
+      "measured_spectrum_srgb": [
+        55,
+        58,
+        62
+      ],
+      "native_srgb": [
+        53,
+        62,
+        91
+      ],
+      "measured_tints_srgb": [
+        55,
+        61,
+        71
+      ],
+      "delta_e00": {
+        "equal_scattering": 10.145142987495285,
+        "measured_tints": 3.5828228801510305,
+        "native": 11.778331756428772
+      }
+    },
+    {
+      "sample": 23,
+      "recipe": "26.3 CR 73.7 CB",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        65,
+        62,
+        71
+      ],
+      "measured_spectrum_srgb": [
+        65,
+        62,
+        71
+      ],
+      "native_srgb": [
+        68,
+        53,
+        90
+      ],
+      "measured_tints_srgb": [
+        65,
+        56,
+        72
+      ],
+      "delta_e00": {
+        "equal_scattering": 7.045257660991959,
+        "measured_tints": 5.011566392205468,
+        "native": 12.480271830205645
+      }
+    },
+    {
+      "sample": 24,
+      "recipe": "23.8 CY 76.2 CB",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        45,
+        86,
+        67
+      ],
+      "measured_spectrum_srgb": [
+        45,
+        85,
+        67
+      ],
+      "native_srgb": [
+        74,
+        86,
+        47
+      ],
+      "measured_tints_srgb": [
+        46,
+        89,
+        75
+      ],
+      "delta_e00": {
+        "equal_scattering": 24.03973916727867,
+        "measured_tints": 2.377569213021422,
+        "native": 11.296402084763447
+      }
+    },
+    {
+      "sample": 25,
+      "recipe": "51 CY 49 TW",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        255,
+        215,
+        64
+      ],
+      "measured_spectrum_srgb": [
+        255,
+        215,
+        64
+      ],
+      "native_srgb": [
+        249,
+        217,
+        21
+      ],
+      "measured_tints_srgb": [
+        255,
+        215,
+        64
+      ],
+      "delta_e00": {
+        "equal_scattering": 1.324300683296854,
+        "measured_tints": 0.03743515090927422,
+        "native": 3.7125045458194625
+      }
+    },
+    {
+      "sample": 26,
+      "recipe": "11.5 BU 34.5 CY 54 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        188,
+        160,
+        90
+      ],
+      "measured_spectrum_srgb": [
+        188,
+        160,
+        90
+      ],
+      "native_srgb": [
+        204,
+        182,
+        39
+      ],
+      "measured_tints_srgb": [
+        197,
+        172,
+        92
+      ],
+      "delta_e00": {
+        "equal_scattering": 10.446343804605384,
+        "measured_tints": 3.7585724654783363,
+        "native": 10.785671870076648
+      }
+    },
+    {
+      "sample": 27,
+      "recipe": "14.6 CR 37.5 CY 48 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        221,
+        118,
+        85
+      ],
+      "measured_spectrum_srgb": [
+        221,
+        118,
+        85
+      ],
+      "native_srgb": [
+        233,
+        165,
+        32
+      ],
+      "measured_tints_srgb": [
+        224,
+        135,
+        92
+      ],
+      "delta_e00": {
+        "equal_scattering": 2.4444876681063876,
+        "measured_tints": 5.885408236049898,
+        "native": 25.29445493070247
+      }
+    },
+    {
+      "sample": 28,
+      "recipe": "38.8 CY 14.2 CB 47 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        137,
+        165,
+        92
+      ],
+      "measured_spectrum_srgb": [
+        137,
+        165,
+        93
+      ],
+      "native_srgb": [
+        196,
+        184,
+        34
+      ],
+      "measured_tints_srgb": [
+        141,
+        174,
+        95
+      ],
+      "delta_e00": {
+        "equal_scattering": 15.104155046389328,
+        "measured_tints": 2.7774886966161363,
+        "native": 17.013238628460563
+      }
+    },
+    {
+      "sample": 29,
+      "recipe": "48.5 CB 51.5 TW",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        62,
+        141,
+        202
+      ],
+      "measured_spectrum_srgb": [
+        63,
+        141,
+        202
+      ],
+      "native_srgb": [
+        104,
+        121,
+        162
+      ],
+      "measured_tints_srgb": [
+        63,
+        141,
+        202
+      ],
+      "delta_e00": {
+        "equal_scattering": 22.04793196289782,
+        "measured_tints": 0.005057304210707543,
+        "native": 13.271173853509714
+      }
+    },
+    {
+      "sample": 30,
+      "recipe": "12.1 BU 37.4 CB 50.5 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        92,
+        125,
+        141
+      ],
+      "measured_spectrum_srgb": [
+        92,
+        125,
+        140
+      ],
+      "native_srgb": [
+        106,
+        115,
+        141
+      ],
+      "measured_tints_srgb": [
+        92,
+        130,
+        150
+      ],
+      "delta_e00": {
+        "equal_scattering": 18.433542603700452,
+        "measured_tints": 2.614903408715927,
+        "native": 11.944849451328837
+      }
+    },
+    {
+      "sample": 31,
+      "recipe": "12.9 CR 36.1 CB 51 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        102,
+        115,
+        153
+      ],
+      "measured_spectrum_srgb": [
+        102,
+        115,
+        153
+      ],
+      "native_srgb": [
+        124,
+        109,
+        142
+      ],
+      "measured_tints_srgb": [
+        105,
+        116,
+        158
+      ],
+      "delta_e00": {
+        "equal_scattering": 13.394709075370427,
+        "measured_tints": 1.238834862236232,
+        "native": 9.963768072008278
+      }
+    },
+    {
+      "sample": 32,
+      "recipe": "12.5 CY 40 CB 47.5 TW",
+      "role": "reserved",
+      "measured_chart_srgb": [
+        80,
+        141,
+        125
+      ],
+      "measured_spectrum_srgb": [
+        80,
+        141,
+        125
+      ],
+      "native_srgb": [
+        124,
+        134,
+        96
+      ],
+      "measured_tints_srgb": [
+        83,
+        145,
+        136
+      ],
+      "delta_e00": {
+        "equal_scattering": 27.937719685634622,
+        "measured_tints": 3.218904848920509,
+        "native": 14.707060117850908
+      }
+    },
+    {
+      "sample": 33,
+      "recipe": "100 TW",
+      "role": "calibration",
+      "measured_chart_srgb": [
+        242,
+        243,
+        239
+      ],
+      "measured_spectrum_srgb": [
+        242,
+        243,
+        239
+      ],
+      "native_srgb": [
+        242,
+        243,
+        239
+      ],
+      "measured_tints_srgb": [
+        242,
+        243,
+        239
+      ],
+      "delta_e00": {
+        "equal_scattering": 7.681774428531319e-14,
+        "measured_tints": 7.681774428531319e-14,
+        "native": 0.18019721287585544
+      }
+    }
+  ]
+}

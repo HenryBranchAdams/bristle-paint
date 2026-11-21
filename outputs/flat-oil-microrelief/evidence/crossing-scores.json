@@ -1,0 +1,572 @@
+{
+  "kernel": "146d09ea329b5be5",
+  "comparison": "coarse minus shared 4x at 2.2 seconds",
+  "flat_equals_predecessor_at_all_scales": true,
+  "fine_equals_predecessor_on_all_surfaces": true,
+  "results": {
+    "cotton": {
+      "cell": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 124.61674491470148,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": 0.046453781170718855,
+              "shape_difference_percent": 4.031718101180457
+            },
+            "second": {
+              "coarse_mass": 81.69985972352964,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -2.054897882219786,
+              "shape_difference_percent": 5.551917029306735
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 124.61674491470148,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": 0.046453781170718855,
+              "shape_difference_percent": 4.031718101180457
+            },
+            "second": {
+              "coarse_mass": 81.69985972352964,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -2.054897882219786,
+              "shape_difference_percent": 5.551917029306735
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 122.57951047663279,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -1.5891055587009761,
+              "shape_difference_percent": 3.0824006897373835
+            },
+            "second": {
+              "coarse_mass": 81.09631966929362,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -2.778446153224867,
+              "shape_difference_percent": 3.9428963410223146
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 122.57951047663279,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -1.5891055587009761,
+              "shape_difference_percent": 3.224777261077463
+            },
+            "second": {
+              "coarse_mass": 81.09631966929364,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -2.778446153224856,
+              "shape_difference_percent": 4.12406916417832
+            }
+          }
+        }
+      },
+      "source_tip": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 122.43384118634233,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -1.7060536937879234,
+              "shape_difference_percent": 3.3227505861120763
+            },
+            "second": {
+              "coarse_mass": 78.74111208496676,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -5.601964432645223,
+              "shape_difference_percent": 4.238408104899516
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 122.43384118634233,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -1.7060536937879234,
+              "shape_difference_percent": 3.3227505861120763
+            },
+            "second": {
+              "coarse_mass": 78.74111208496676,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -5.601964432645223,
+              "shape_difference_percent": 4.238408104899516
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 121.28868860714948,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -2.625420145423507,
+              "shape_difference_percent": 2.7156469488037556
+            },
+            "second": {
+              "coarse_mass": 80.21852499839096,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -3.8307819708253366,
+              "shape_difference_percent": 3.373918842524258
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 121.28868860714951,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -2.625420145423485,
+              "shape_difference_percent": 2.7997687138939376
+            },
+            "second": {
+              "coarse_mass": 80.21852499839096,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -3.8307819708253366,
+              "shape_difference_percent": 3.5070205104401717
+            }
+          }
+        }
+      },
+      "source_area": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 120.2357496034198,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -3.4707544818574965,
+              "shape_difference_percent": 3.7225014681638524
+            },
+            "second": {
+              "coarse_mass": 76.3241672234436,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -8.499495861414042,
+              "shape_difference_percent": 4.7528964514759915
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 120.2357496034198,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -3.4707544818574965,
+              "shape_difference_percent": 3.7225014681638524
+            },
+            "second": {
+              "coarse_mass": 76.3241672234436,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -8.499495861414042,
+              "shape_difference_percent": 4.7528964514759915
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 120.53138279418934,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -3.2334103562606575,
+              "shape_difference_percent": 2.873986412283831
+            },
+            "second": {
+              "coarse_mass": 78.81148589769424,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -5.517597454570411,
+              "shape_difference_percent": 3.7004153595339795
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 120.53138279418937,
+              "fine_mass": 124.55888260394795,
+              "mass_bias_percent": -3.2334103562606353,
+              "shape_difference_percent": 2.952682889772355
+            },
+            "second": {
+              "coarse_mass": 78.81148589769424,
+              "fine_mass": 83.41393082145602,
+              "mass_bias_percent": -5.517597454570411,
+              "shape_difference_percent": 3.8457753360522062
+            }
+          }
+        }
+      }
+    },
+    "smoothed": {
+      "cell": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 127.57548028126125,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.7126937031993297,
+              "shape_difference_percent": 1.1779526483069342
+            },
+            "second": {
+              "coarse_mass": 82.21619439296686,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 1.5520347420306058,
+              "shape_difference_percent": 2.106602530040693
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 127.57548028126125,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.7126937031993297,
+              "shape_difference_percent": 1.1779526483069342
+            },
+            "second": {
+              "coarse_mass": 82.21619439296686,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 1.5520347420306058,
+              "shape_difference_percent": 2.106602530040693
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 127.15221143598497,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.3785499831487682,
+              "shape_difference_percent": 0.3833739505791125
+            },
+            "second": {
+              "coarse_mass": 81.83199755064052,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 1.0774813846565312,
+              "shape_difference_percent": 1.1594380342110235
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 127.15221143598497,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.3785499831487682,
+              "shape_difference_percent": 0.41268916619058077
+            },
+            "second": {
+              "coarse_mass": 81.83199755064052,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 1.0774813846565312,
+              "shape_difference_percent": 1.1978370798397235
+            }
+          }
+        }
+      },
+      "source_tip": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 127.41025924121715,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.5822622444064507,
+              "shape_difference_percent": 0.630050041122955
+            },
+            "second": {
+              "coarse_mass": 81.8420982808707,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 1.0899576335856809,
+              "shape_difference_percent": 1.3635998908700053
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 127.41025924121715,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.5822622444064507,
+              "shape_difference_percent": 0.630050041122955
+            },
+            "second": {
+              "coarse_mass": 81.8420982808707,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 1.0899576335856809,
+              "shape_difference_percent": 1.3635998908700053
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 127.12263011712122,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.35519742120273534,
+              "shape_difference_percent": 0.23932677345400213
+            },
+            "second": {
+              "coarse_mass": 81.75407002907738,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 0.9812266451180385,
+              "shape_difference_percent": 1.0395562301231978
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 127.12263011712122,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.35519742120273534,
+              "shape_difference_percent": 0.2694183889387056
+            },
+            "second": {
+              "coarse_mass": 81.75407002907737,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 0.9812266451180385,
+              "shape_difference_percent": 1.072469108683283
+            }
+          }
+        }
+      },
+      "source_area": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 127.02307696781438,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.27660656807622086,
+              "shape_difference_percent": 0.6478552394562433
+            },
+            "second": {
+              "coarse_mass": 81.606159313584,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 0.7985298634267224,
+              "shape_difference_percent": 1.3571335538842508
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 127.02307696781438,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.27660656807622086,
+              "shape_difference_percent": 0.6478552394562433
+            },
+            "second": {
+              "coarse_mass": 81.606159313584,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 0.7985298634267224,
+              "shape_difference_percent": 1.3571335538842508
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 127.04157948799235,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.29121312603950233,
+              "shape_difference_percent": 0.2398543919094538
+            },
+            "second": {
+              "coarse_mass": 81.69054678002212,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 0.9027638161995366,
+              "shape_difference_percent": 1.0363644593766825
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 127.04157948799235,
+              "fine_mass": 126.67269198183365,
+              "mass_bias_percent": 0.29121312603950233,
+              "shape_difference_percent": 0.26862070033743607
+            },
+            "second": {
+              "coarse_mass": 81.69054678002212,
+              "fine_mass": 80.95967215410113,
+              "mass_bias_percent": 0.9027638161995366,
+              "shape_difference_percent": 1.0672084459495417
+            }
+          }
+        }
+      }
+    },
+    "flat": {
+      "cell": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 128.80991253695873,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.9850522761666092,
+              "shape_difference_percent": 0.37995379243605193
+            },
+            "second": {
+              "coarse_mass": 82.93749673181742,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": -0.2628233772231314,
+              "shape_difference_percent": 1.6043508371636692
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 128.80991253695873,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.9850522761666092,
+              "shape_difference_percent": 0.37995379243605193
+            },
+            "second": {
+              "coarse_mass": 82.93749673181742,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": -0.2628233772231314,
+              "shape_difference_percent": 1.6043508371636692
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 128.09267976305085,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.4227524675514571,
+              "shape_difference_percent": 0.1486223186133354
+            },
+            "second": {
+              "coarse_mass": 83.47211942750279,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": 0.3800915928118931,
+              "shape_difference_percent": 0.17510799525266801
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 128.09267976305085,
+              "fine_mass": 127.5534444292792,
+              "mass_bias_percent": 0.4227524675514571,
+              "shape_difference_percent": 0.15935435276571752
+            },
+            "second": {
+              "coarse_mass": 83.47211942750279,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": 0.3800915928118931,
+              "shape_difference_percent": 0.18853944777104426
+            }
+          }
+        }
+      },
+      "source_tip": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 128.80991253695873,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.9850522761666092,
+              "shape_difference_percent": 0.37995379243605193
+            },
+            "second": {
+              "coarse_mass": 82.93749673181742,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": -0.2628233772231314,
+              "shape_difference_percent": 1.6043508371636692
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 128.80991253695873,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.9850522761666092,
+              "shape_difference_percent": 0.37995379243605193
+            },
+            "second": {
+              "coarse_mass": 82.93749673181742,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": -0.2628233772231314,
+              "shape_difference_percent": 1.6043508371636692
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 128.09267976305085,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.4227524675514571,
+              "shape_difference_percent": 0.1486223186133354
+            },
+            "second": {
+              "coarse_mass": 83.47211942750279,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": 0.3800915928118931,
+              "shape_difference_percent": 0.17510799525266801
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 128.09267976305085,
+              "fine_mass": 127.5534444292792,
+              "mass_bias_percent": 0.4227524675514571,
+              "shape_difference_percent": 0.15935435276571752
+            },
+            "second": {
+              "coarse_mass": 83.47211942750279,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": 0.3800915928118931,
+              "shape_difference_percent": 0.18853944777104426
+            }
+          }
+        }
+      },
+      "source_area": {
+        "1": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 128.80991253695873,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.9850522761666092,
+              "shape_difference_percent": 0.37995379243605193
+            },
+            "second": {
+              "coarse_mass": 82.93749673181742,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": -0.2628233772231314,
+              "shape_difference_percent": 1.6043508371636692
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 128.80991253695873,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.9850522761666092,
+              "shape_difference_percent": 0.37995379243605193
+            },
+            "second": {
+              "coarse_mass": 82.93749673181742,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": -0.2628233772231314,
+              "shape_difference_percent": 1.6043508371636692
+            }
+          }
+        },
+        "2": {
+          "common_200um": {
+            "first": {
+              "coarse_mass": 128.09267976305085,
+              "fine_mass": 127.55344442927921,
+              "mass_bias_percent": 0.4227524675514571,
+              "shape_difference_percent": 0.1486223186133354
+            },
+            "second": {
+              "coarse_mass": 83.47211942750279,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": 0.3800915928118931,
+              "shape_difference_percent": 0.17510799525266801
+            }
+          },
+          "at_coarser_native_pitch": {
+            "first": {
+              "coarse_mass": 128.09267976305085,
+              "fine_mass": 127.5534444292792,
+              "mass_bias_percent": 0.4227524675514571,
+              "shape_difference_percent": 0.15935435276571752
+            },
+            "second": {
+              "coarse_mass": 83.47211942750279,
+              "fine_mass": 83.15605027150636,
+              "mass_bias_percent": 0.3800915928118931,
+              "shape_difference_percent": 0.18853944777104426
+            }
+          }
+        }
+      }
+    }
+  }
+}

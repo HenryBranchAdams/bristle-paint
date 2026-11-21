@@ -1,0 +1,148 @@
+{
+  "kernel": "b16b109e1451ca3c",
+  "native_scale": 4,
+  "duration_seconds": 1.2,
+  "comparison": "same second trajectory sampled at 3840 Hz for each replay mode",
+  "results": {
+    "ordinary": [
+      {
+        "receiver_pickup": 869.0605250170744,
+        "relative_pickup_difference": 0.014453652033871542,
+        "downstream_tag": 394.1893254569234,
+        "relative_downstream_material_l1": 0.06181910850496627,
+        "four_count_edge_disagreement": 0.016179540709812108,
+        "mean_absolute_rgb_counts": 0.6447108066971081,
+        "rgb_sha256": "c1f2f2fe1069ccf9394d27a3b0647a4929fed434b2ac0d17dd7d83501aee83e3",
+        "material_balance_error": -0.000591,
+        "nominal_input_hz": 73,
+        "received_poses": 82
+      },
+      {
+        "receiver_pickup": 867.994136584014,
+        "relative_pickup_difference": 0.013208857673451641,
+        "downstream_tag": 393.07181434399166,
+        "relative_downstream_material_l1": 0.06070273976513586,
+        "four_count_edge_disagreement": 0.015143603133159269,
+        "mean_absolute_rgb_counts": 0.6487442922374429,
+        "rgb_sha256": "0e48f554feccbf4d24f10afacacc4f588833f511cdb3ddacba3566fd347a64d8",
+        "material_balance_error": -0.000601,
+        "nominal_input_hz": 137,
+        "received_poses": 151
+      },
+      {
+        "receiver_pickup": 867.1045307454419,
+        "relative_pickup_difference": 0.012170421493425712,
+        "downstream_tag": 392.03714874095016,
+        "relative_downstream_material_l1": 0.05831400008153106,
+        "four_count_edge_disagreement": 0.018769551616266946,
+        "mean_absolute_rgb_counts": 0.6189117199391172,
+        "rgb_sha256": "8d388d99c6eb671622935eb474dcb8c8c42bc567c1784e87bbbca5344be01923",
+        "material_balance_error": -0.000581,
+        "nominal_input_hz": 257,
+        "received_poses": 282
+      },
+      {
+        "receiver_pickup": 865.6650686059044,
+        "relative_pickup_difference": 0.010490138495426597,
+        "downstream_tag": 390.751709195833,
+        "relative_downstream_material_l1": 0.05582597832891111,
+        "four_count_edge_disagreement": 0.017726798748696558,
+        "mean_absolute_rgb_counts": 0.5984398782343988,
+        "rgb_sha256": "ce62f3deec9f49ea544e567280a0f62030fb6d7725cb8589ec611d2e91e498b8",
+        "material_balance_error": -0.000664,
+        "nominal_input_hz": 413,
+        "received_poses": 452
+      }
+    ],
+    "prepared_120hz": [
+      {
+        "receiver_pickup": 868.8744735871126,
+        "relative_pickup_difference": 0.0009358056450453105,
+        "downstream_tag": 393.9135548483315,
+        "relative_downstream_material_l1": 0.004306305658231603,
+        "four_count_edge_disagreement": 0.0010504201680672268,
+        "mean_absolute_rgb_counts": 0.052321156773211565,
+        "rgb_sha256": "656b372542ee717bb95fb83bb6492943c37437256ad1aa376cf75e1a64b8ec6b",
+        "material_balance_error": -0.000618,
+        "nominal_input_hz": 73,
+        "received_poses": 82,
+        "preparation": {
+          "revision": 4,
+          "input_poses": 82,
+          "output_poses": 124,
+          "used_original_at_pose_limit": false,
+          "maximum_position_error_material_units": 0.016355031697624485,
+          "maximum_pressure_error": 0.000990572139387802,
+          "maximum_angle_error_degrees": 0.07491101213268792,
+          "maximum_lean_error": 0.00023791657165983526
+        }
+      },
+      {
+        "receiver_pickup": 868.0835159537705,
+        "relative_pickup_difference": 2.4629358910659643e-05,
+        "downstream_tag": 393.15418842890296,
+        "relative_downstream_material_l1": 0.0012752609961602286,
+        "four_count_edge_disagreement": 0.0005254860746190226,
+        "mean_absolute_rgb_counts": 0.011377473363774733,
+        "rgb_sha256": "3bd18f1e3e786cbfce26cba1556add8a4e0cef3fe7c194e65552e3e700d1e005",
+        "material_balance_error": -0.000612,
+        "nominal_input_hz": 137,
+        "received_poses": 151,
+        "preparation": {
+          "revision": 4,
+          "input_poses": 151,
+          "output_poses": 146,
+          "used_original_at_pose_limit": false,
+          "maximum_position_error_material_units": 0.009408559845871847,
+          "maximum_pressure_error": 0.0009181850996629048,
+          "maximum_angle_error_degrees": 0.037254878977122985,
+          "maximum_lean_error": 0.0001373937348423393
+        }
+      },
+      {
+        "receiver_pickup": 868.0585140790611,
+        "relative_pickup_difference": -4.172582411927553e-06,
+        "downstream_tag": 393.1029810750161,
+        "relative_downstream_material_l1": 0.0006699268339443988,
+        "four_count_edge_disagreement": 0.0,
+        "mean_absolute_rgb_counts": 0.006240487062404871,
+        "rgb_sha256": "21262bd6f2a597f79b4d37c1939cc62f91028fcf18643daddf8461fd69056ba7",
+        "material_balance_error": -0.000603,
+        "nominal_input_hz": 257,
+        "received_poses": 282,
+        "preparation": {
+          "revision": 4,
+          "input_poses": 282,
+          "output_poses": 153,
+          "used_original_at_pose_limit": false,
+          "maximum_position_error_material_units": 0.005734861619342114,
+          "maximum_pressure_error": 0.0009303008628978038,
+          "maximum_angle_error_degrees": 0.024069031988513956,
+          "maximum_lean_error": 8.678697487551901e-05
+        }
+      },
+      {
+        "receiver_pickup": 868.2475000847688,
+        "relative_pickup_difference": 0.00021353764573850488,
+        "downstream_tag": 393.2063001412331,
+        "relative_downstream_material_l1": 0.0004072242961788786,
+        "four_count_edge_disagreement": 0.0005254860746190226,
+        "mean_absolute_rgb_counts": 0.003691019786910198,
+        "rgb_sha256": "cb09bec321c1fd0373d0909304262fec89ccb481a6f218efe0ec590abff55b1c",
+        "material_balance_error": -0.000643,
+        "nominal_input_hz": 413,
+        "received_poses": 452,
+        "preparation": {
+          "revision": 4,
+          "input_poses": 452,
+          "output_poses": 155,
+          "used_original_at_pose_limit": false,
+          "maximum_position_error_material_units": 0.004348815802973681,
+          "maximum_pressure_error": 0.0008355593751584456,
+          "maximum_angle_error_degrees": 0.022993546028651224,
+          "maximum_lean_error": 7.520524569709641e-05
+        }
+      }
+    ]
+  }
+}

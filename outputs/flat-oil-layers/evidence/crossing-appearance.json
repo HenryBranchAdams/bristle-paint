@@ -1,0 +1,438 @@
+{
+  "pigments": [
+    "Lapis Lazuli from chile",
+    "Red lake"
+  ],
+  "backing": "median of the white portions of pure-paint Delft cards",
+  "nominal_passes_per_native_depth_tested": [
+    0.25,
+    1.0,
+    4.0
+  ],
+  "photo_blue_signal": {
+    "near": 0.39974749088287354,
+    "mid": 0.29361671209335327
+  },
+  "crossing": [
+    {
+      "grid": 1,
+      "passes_per_depth": 0.25,
+      "distinct_cells": 975,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "deposited_wake_signal": {
+        "near": 0.05710374548183538,
+        "mid": 0.01510849914945965
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 0.7815803137277364,
+        "p95_delta_e00_distinct": 3.849352940911889,
+        "max_delta_e00_distinct": 6.769614114597234,
+        "pixels_that_change_rgb_code": 551,
+        "wake_signal": {
+          "near": 0.05710374548183538,
+          "mid": 0.01510849914945965
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 1.620899993468551,
+        "p95_delta_e00_distinct": 7.442757492932074,
+        "max_delta_e00_distinct": 13.323429601596663,
+        "pixels_that_change_rgb_code": 726,
+        "wake_signal": {
+          "near": 0.05710374548183538,
+          "mid": 0.01510849914945965
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 1,
+      "passes_per_depth": 1.0,
+      "distinct_cells": 975,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 0.008076639970680933,
+        "mid": 0.005694839806511265
+      },
+      "deposited_wake_signal": {
+        "near": 0.14585630787509718,
+        "mid": 0.08336786186758484
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 3.190297390847182,
+        "p95_delta_e00_distinct": 11.951411824775603,
+        "max_delta_e00_distinct": 15.649571350493563,
+        "pixels_that_change_rgb_code": 848,
+        "wake_signal": {
+          "near": 0.14585630787509718,
+          "mid": 0.08336786186758484
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 8.83081139149202,
+        "p95_delta_e00_distinct": 25.51303357709007,
+        "max_delta_e00_distinct": 26.863478241711153,
+        "pixels_that_change_rgb_code": 952,
+        "wake_signal": {
+          "near": 0.14585630787509718,
+          "mid": 0.08336786186758484
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 1,
+      "passes_per_depth": 4.0,
+      "distinct_cells": 975,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 0.03036472217747262,
+        "mid": 0.02856922858843726
+      },
+      "deposited_wake_signal": {
+        "near": 0.1830897316509665,
+        "mid": 0.13519639379704518
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 3.9021510546445577,
+        "p95_delta_e00_distinct": 13.786924821363716,
+        "max_delta_e00_distinct": 19.511442093592365,
+        "pixels_that_change_rgb_code": 872,
+        "wake_signal": {
+          "near": 0.1830897316509665,
+          "mid": 0.13519639379704518
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 13.926709683152596,
+        "p95_delta_e00_distinct": 27.004841836387534,
+        "max_delta_e00_distinct": 27.205450957357524,
+        "pixels_that_change_rgb_code": 974,
+        "wake_signal": {
+          "near": 0.1830897316509665,
+          "mid": 0.13519639379704518
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 2,
+      "passes_per_depth": 0.25,
+      "distinct_cells": 3621,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 1.3909907068499006e-06,
+        "mid": 0.0
+      },
+      "deposited_wake_signal": {
+        "near": 0.04456493871813025,
+        "mid": 0.015768677964321985
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 0.8327576689627322,
+        "p95_delta_e00_distinct": 4.125902000063653,
+        "max_delta_e00_distinct": 7.864483146955115,
+        "pixels_that_change_rgb_code": 1986,
+        "wake_signal": {
+          "near": 0.04456493871813025,
+          "mid": 0.015768677964321985
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 1.7431740377007716,
+        "p95_delta_e00_distinct": 8.207132772291232,
+        "max_delta_e00_distinct": 15.7429718346929,
+        "pixels_that_change_rgb_code": 2650,
+        "wake_signal": {
+          "near": 0.04456493871813025,
+          "mid": 0.015768677964321985
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 2,
+      "passes_per_depth": 1.0,
+      "distinct_cells": 3621,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 0.00839135023289566,
+        "mid": 0.006446373480223436
+      },
+      "deposited_wake_signal": {
+        "near": 0.11760066056563866,
+        "mid": 0.07265460138692502
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 3.2241271779918406,
+        "p95_delta_e00_distinct": 12.65350283287372,
+        "max_delta_e00_distinct": 17.039827721624953,
+        "pixels_that_change_rgb_code": 3129,
+        "wake_signal": {
+          "near": 0.11760066056563866,
+          "mid": 0.07265460138692502
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 8.807615454709856,
+        "p95_delta_e00_distinct": 25.93808197329395,
+        "max_delta_e00_distinct": 27.033167938873234,
+        "pixels_that_change_rgb_code": 3542,
+        "wake_signal": {
+          "near": 0.11760066056563866,
+          "mid": 0.07265460138692502
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 2,
+      "passes_per_depth": 4.0,
+      "distinct_cells": 3621,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 0.028608026406429853,
+        "mid": 0.02644475405585365
+      },
+      "deposited_wake_signal": {
+        "near": 0.15670817983028548,
+        "mid": 0.11478254472534691
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 4.151008883636777,
+        "p95_delta_e00_distinct": 15.207817510562556,
+        "max_delta_e00_distinct": 21.656674947586662,
+        "pixels_that_change_rgb_code": 3263,
+        "wake_signal": {
+          "near": 0.15670817983028548,
+          "mid": 0.11478254472534691
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 14.139130653534533,
+        "p95_delta_e00_distinct": 27.078226891856122,
+        "max_delta_e00_distinct": 27.21188191896237,
+        "pixels_that_change_rgb_code": 3654,
+        "wake_signal": {
+          "near": 0.15670817983028548,
+          "mid": 0.11478254472534691
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 4,
+      "passes_per_depth": 0.25,
+      "distinct_cells": 13771,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 4.790308240388145e-07,
+        "mid": 7.560209187920772e-07
+      },
+      "deposited_wake_signal": {
+        "near": 0.038603641827069615,
+        "mid": 0.01579530178525636
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 0.8713788857712931,
+        "p95_delta_e00_distinct": 4.324774976269991,
+        "max_delta_e00_distinct": 8.641267054539542,
+        "pixels_that_change_rgb_code": 7438,
+        "wake_signal": {
+          "near": 0.038603641827069615,
+          "mid": 0.01579530178525636
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 1.8329280279417064,
+        "p95_delta_e00_distinct": 8.626884187261089,
+        "max_delta_e00_distinct": 17.90257656044204,
+        "pixels_that_change_rgb_code": 10037,
+        "wake_signal": {
+          "near": 0.038603641827069615,
+          "mid": 0.01579530178525636
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 4,
+      "passes_per_depth": 1.0,
+      "distinct_cells": 13771,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 0.008548437703196228,
+        "mid": 0.006558495682656564
+      },
+      "deposited_wake_signal": {
+        "near": 0.10114720034097208,
+        "mid": 0.06704275781074198
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 3.272787651949258,
+        "p95_delta_e00_distinct": 12.905548782144297,
+        "max_delta_e00_distinct": 17.699500040599837,
+        "pixels_that_change_rgb_code": 11773,
+        "wake_signal": {
+          "near": 0.10114720034097208,
+          "mid": 0.06704275781074198
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 8.93962132342888,
+        "p95_delta_e00_distinct": 26.07663768371826,
+        "max_delta_e00_distinct": 27.072874453366133,
+        "pixels_that_change_rgb_code": 13481,
+        "wake_signal": {
+          "near": 0.10114720034097208,
+          "mid": 0.06704275781074198
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    },
+    {
+      "grid": 4,
+      "passes_per_depth": 4.0,
+      "distinct_cells": 13771,
+      "fraction_of_wake_with_distinct_layers": {
+        "near": 0.0,
+        "mid": 0.0
+      },
+      "same_depth_red_only_wake_signal": {
+        "near": 0.027634185106684382,
+        "mid": 0.025368017658861118
+      },
+      "deposited_wake_signal": {
+        "near": 0.13720831406767678,
+        "mid": 0.10673463040835258
+      },
+      "premixed": {
+        "mean_delta_e00_distinct": 4.2242009023301454,
+        "p95_delta_e00_distinct": 15.709859313674531,
+        "max_delta_e00_distinct": 21.91498626024502,
+        "pixels_that_change_rgb_code": 12243,
+        "wake_signal": {
+          "near": 0.13720831406767678,
+          "mid": 0.10673463040835258
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      },
+      "reversed": {
+        "mean_delta_e00_distinct": 14.284963003906798,
+        "p95_delta_e00_distinct": 27.11700410649746,
+        "max_delta_e00_distinct": 27.21578702221186,
+        "pixels_that_change_rgb_code": 13893,
+        "wake_signal": {
+          "near": 0.13720831406767678,
+          "mid": 0.10673463040835258
+        },
+        "fraction_of_wake_pixels_that_change_rgb": {
+          "near": 0.0,
+          "mid": 0.0
+        }
+      }
+    }
+  ],
+  "pure_lifts": {
+    "original-lift": {
+      "max_xyz_difference": 5.551115123125783e-16,
+      "rgb_identical": true
+    },
+    "softer-lift": {
+      "max_xyz_difference": 6.661338147750939e-16,
+      "rgb_identical": true
+    }
+  },
+  "public_projection_vs_numpy_max_rgb_code_error": {
+    "deposited": 0,
+    "premixed": 0,
+    "reversed": 0
+  }
+}

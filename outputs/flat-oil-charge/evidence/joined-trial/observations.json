@@ -1,0 +1,56 @@
+{
+  "format": "flat-brush-observations/1",
+  "material": {
+    "brush_id": "synthetic-flat",
+    "donor_formulation": "manufactured-donor",
+    "donor_paint_lot": "numerical-blue-1",
+    "formulation": "manufactured-density-control",
+    "paint_lot": "numerical-paint-1",
+    "support_id": "analytic-ground"
+  },
+  "straight": {
+    "sample_id": "synthetic-straight",
+    "mass_before_mg": 100.0,
+    "mass_after_mg": 101.09149955496999,
+    "paint_on_brush_before_mg": 13.5,
+    "registered_coverage": "width.npz",
+    "registered_profiles": [
+      "ridge.zip"
+    ],
+    "profile_sampling": "cell_area_mean",
+    "paint_on_brush_after_mg": 12.450500655671599
+  },
+  "crossing": {
+    "sample_id": "synthetic-crossing",
+    "landings": [
+      {
+        "stage": "first",
+        "sample_id": "synthetic-first",
+        "mass_before_mg": 100.0,
+        "mass_after_mg": 101.17478759251371,
+        "donor_mass_mg": 0.39749466316304777,
+        "donor_basis": "independent_assay",
+        "assay_id": "manufactured-shift",
+        "registered_donor_map": "first-donor.npz",
+        "map_window_since_release_s": [
+          1.0300000000000002,
+          1.0300000000000002
+        ]
+      },
+      {
+        "stage": "second",
+        "sample_id": "synthetic-second",
+        "mass_before_mg": 100.0,
+        "mass_after_mg": 100.7205185260003,
+        "donor_mass_mg": 0.19472378273765498,
+        "donor_basis": "independent_assay",
+        "assay_id": "manufactured-shift",
+        "registered_donor_map": "second-donor.npz",
+        "map_window_since_release_s": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

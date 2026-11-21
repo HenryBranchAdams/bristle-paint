@@ -1,0 +1,308 @@
+"""Compare a frozen flat-brush trial to independent wet weights, film scans and donor assays."""
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import zipfile
+
+import numpy as np
+
+import score_landings
+import score_profile
+from trial_prediction import MATERIAL_KEYS, digest
+
+
+def identities(actual, expected):
+    for key,value in expected.items():
+        if str(actual[key]) != str(value):
+            raise ValueError(f"the observed {key} does not match the frozen trial")
+
+
+def projection_at(history, t):
+    times=history["model_time_s"]
+    if not np.isfinite(t) or t<times[0] or t>times[-1]:
+        raise ValueError("the observed snapshot must fall inside the predicted time interval")
+    j=np.searchsorted(times,t)
+    z=history["paint_height_um"]
+    if times[j]==t:
+        return z[j]
+    w=(t-times[j-1])/(times[j]-times[j-1])
+    return (1-w)*z[j-1]+w*z[j]
+
+
+def block_view(field,shape):
+    if np.any(np.asarray(field.shape)%shape):
+        raise ValueError("width comparison needs nested cell edges along each axis")
+    h,w=shape
+    return field.reshape(h,field.shape[0]//h,w,field.shape[1]//w)
+
+
+def profile_grid(history,scan,shape,sampling):
+    if sampling not in ("native_grid","cell_area_mean"):
+        raise ValueError("identify the ridge instrument sampling as native_grid or cell_area_mean")
+    fields=history["paint_height_um"]
+    if fields.shape[1:]==shape:
+        return history
+    native=np.asarray(fields.shape[1:])
+    target=np.asarray(shape)
+    pitch=np.asarray(scan["painted_pitch_xy_mm"],float)
+    if sampling!="cell_area_mean" or np.any(native%target) or np.any(native<target):
+        raise ValueError("different ridge rasters require nested native cells and an explicit area-mean measurement")
+    if not np.allclose(native[::-1]*history["pitch_xy_mm"],target[::-1]*pitch,rtol=1e-9,atol=1e-10):
+        raise ValueError("ridge rasters must cover the same registered physical area")
+    h,w=shape
+    block=fields.reshape(len(fields),h,native[0]//h,w,native[1]//w)
+    return dict(sample_id=history["sample_id"],time_origin=history["time_origin"],model_time_s=history["model_time_s"],
+                pitch_xy_mm=pitch,paint_height_um=block.mean(axis=(2,4),dtype=np.float64))
+
+
+def clipped_area(vertices,dx,dy):
+    polygon=list(vertices)
+    for axis,bound,sign in ((0,0,1),(0,dx,-1),(1,0,1),(1,dy,-1)):
+        if not polygon:
+            return 0.
+        clipped=[]
+        p=polygon[-1]
+        for q in polygon:
+            dp=(p[axis]-bound)*sign
+            dq=(q[axis]-bound)*sign
+            if (dp>=0)!=(dq>=0):
+                clipped.append(p+(q-p)*(dp/(dp-dq)))
+            if dq>=0:
+                clipped.append(q)
+            p=q
+        polygon=clipped
+    if len(polygon)<3:
+        return 0.
+    x,y=np.asarray(polygon).T
+    return min(dx*dy, .5*abs(np.dot(x,np.roll(y,-1))-np.dot(y,np.roll(x,-1))))
+
+
+def ribbon_cells(start,u,normal,lo,hi,width,pitch,shape):
+    # Integrate partial edge cells as well as whole cells. Four mm of painted
+    # width has the same area even when its edge cuts through a row of centers.
+    a,b=start+u*lo,start+u*hi
+    side=normal*width/2
+    vertices=np.array([a-side,b-side,b+side,a+side])
+    pitch=np.asarray(pitch)
+    lower=np.maximum(0,np.floor(vertices.min(axis=0)/pitch).astype(int))
+    upper=np.minimum(shape[::-1],np.ceil(vertices.max(axis=0)/pitch).astype(int))
+    l,t=lower
+    r,bottom=upper
+    view=np.s_[t:bottom,l:r]
+    dx,dy=pitch
+    x=np.arange(l,r)*dx
+    y=np.arange(t,bottom)*dy
+    if u[0]==0 or u[1]==0:
+        left,top=vertices.min(axis=0)
+        right,base=vertices.max(axis=0)
+        widths=np.maximum(0,np.minimum(x+dx,right)-np.maximum(x,left))
+        heights=np.maximum(0,np.minimum(y+dy,base)-np.maximum(y,top))
+        return view,heights[:,None]*widths
+    cx,cy=x[None,:]+dx/2-a[0],y[:,None]+dy/2-a[1]
+    z=cx*u[0]+cy*u[1]
+    n=cx*normal[0]+cy*normal[1]
+    du=np.dot(abs(u),pitch)/2
+    dn=np.dot(abs(normal),pitch)/2
+    inside=(z-du>=0)&(z+du<=hi-lo)&(abs(n)+dn<=width/2)
+    maybe=(z+du>0)&(z-du<hi-lo)&(abs(n)-dn<width/2)&~inside
+    area=inside.astype(float)*(dx*dy)
+    for iy,ix in np.argwhere(maybe):
+        area[iy,ix]=clipped_area(vertices-[x[ix],y[iy]],dx,dy)
+    return view,area
+
+
+def width_score(history, spec, capture, expected):
+    with np.load(capture,allow_pickle=False) as data:
+        identities(data,dict(**expected,time_origin="end_of_stroke",basis="wet_height_above_threshold"))
+        if not np.isclose(float(data["threshold_um"]),spec["threshold_um"],rtol=1e-10,atol=0):
+            raise ValueError("use the same wet-film detection threshold in prediction and observation")
+        if np.shape(data["origin_xy_mm"])!=(2,) or not np.allclose(data["origin_xy_mm"],[0,0],rtol=0,atol=1e-9):
+            raise ValueError("align the coverage capture to the study edge origin and axes")
+        t=float(data["elapsed_s"])
+        model=projection_at(history,t)>spec["threshold_um"]
+        observed=data["covered_fraction"].astype(float)
+        valid=data["valid"]
+        pitch=data["pitch_xy_mm"]
+    if observed.ndim!=2 or min(observed.shape)<1 or valid.dtype!=bool or valid.shape!=observed.shape or not valid.any():
+        raise ValueError("the measured coverage needs a valid two-dimensional mask")
+    if not np.isfinite(observed[valid]).all() or np.any((observed[valid]<0)|(observed[valid]>1)):
+        raise ValueError("supply a measured area fraction between zero and one")
+    extent=np.array(model.shape[::-1])*history["pitch_xy_mm"]
+    if np.shape(pitch)!=(2,) or np.any(pitch<=0) or not np.allclose(np.array(observed.shape[::-1])*pitch,extent,rtol=1e-9):
+        raise ValueError("the coverage capture and prediction must span the same physical rectangle")
+    shape=np.minimum(model.shape,observed.shape)
+    actual=block_view(np.where(valid,observed,0),shape).mean(axis=(1,3))
+    mask=block_view(valid,shape).all(axis=(1,3))
+    pred=block_view(model,shape).mean(axis=(1,3))
+    dx,dy=extent/shape[::-1]
+    start=np.asarray(spec["start_xy_mm"])
+    end=np.asarray(spec["end_xy_mm"])
+    length=float(np.linalg.norm(end-start))
+    u=(end-start)/length
+    normal=np.array([-u[1],u[0]])
+    corners=np.array([q+d*spec["width_mm"]*normal/2 for q in (start,end) for d in (-1,1)])
+    if np.any(corners< -1e-8) or np.any(corners>extent+1e-8):
+        raise ValueError("the prescribed width corridor extends beyond the registered scan")
+    n=spec["bins"]
+    delta=length/n
+    bins=[]
+    for i in range(n):
+        view,areas=ribbon_cells(start,u,normal,i*delta,(i+1)*delta,spec["width_mm"],(dx,dy),shape)
+        total=float(areas.sum())
+        compared=np.where(mask[view],areas,0)
+        measured_area=float(compared.sum())
+        if not np.isclose(total,delta*spec["width_mm"],rtol=1e-8,atol=1e-10):
+            raise ValueError("coverage cells do not span the physical width bin")
+        fraction=measured_area/total
+        if np.all(mask[view][areas>0]):
+            fraction=1.
+        row=dict(distance_mm=[i*delta,(i+1)*delta],sampled_area_mm2=total,scored_area_fraction=fraction)
+        for name,field in (("measured",actual),("predicted",pred)):
+            covered=float((field[view]*compared).sum())
+            row[name+"_effective_width_mm"]=covered/delta if measured_area else None
+            row[name+"_gap_fraction"]=max(0.,1-covered/measured_area) if measured_area else None
+        bins.append(row)
+    def onset(which):
+        for b in bins:
+            if np.mean(b["distance_mm"]) < length*spec["search_from_fraction"]:
+                continue
+            if b["scored_area_fraction"]!=1:
+                return None
+            if b[which+"_gap_fraction"]>=spec["depletion_gap_fraction"]:
+                return b["distance_mm"]
+        return None
+    residuals=[b["predicted_effective_width_mm"]-b["measured_effective_width_mm"] for b in bins if b["scored_area_fraction"]==1]
+    return dict(elapsed_s=t,threshold_um=spec["threshold_um"],cell_xy_mm=[dx,dy],bins=bins,
+                fully_scored_bins=len(residuals),width_mae_mm=float(np.mean(np.abs(residuals))) if residuals else None,
+                first_measured_depletion_bin_mm=onset("measured"),first_predicted_depletion_bin_mm=onset("predicted"))
+
+
+def net_mass(row,predicted):
+    pair=[k in row for k in ("mass_before_mg","mass_after_mg")]
+    if any(pair) and not all(pair):
+        raise ValueError("the straight specimen needs both balance readings")
+    gain=None
+    if all(pair):
+        gain=score_landings.number(row["mass_after_mg"],"after mass")-score_landings.number(row["mass_before_mg"],"before mass")
+    return dict(predicted_mg=predicted,measured_mg=gain,residual_mg=predicted-gain if gain is not None else None)
+
+
+def on_brush(row,straight):
+    values={}
+    for when in ("before","after"):
+        predicted=straight[f"predicted_on_brush_{when}_mg"]
+        key=f"paint_on_brush_{when}_mg"
+        found=score_landings.number(row[key],key) if key in row else None
+        values[when]=dict(predicted_mg=predicted,measured_mg=found,residual_mg=predicted-found if found is not None else None)
+        if "brush_mass_roles" in straight:
+            values[when]["role"]=straight["brush_mass_roles"][when]
+    return values
+
+
+def score(prediction_path, observations_path):
+    observation_bytes=observations_path.read_bytes()
+    observations=json.loads(observation_bytes)
+    if observations["format"]!="flat-brush-observations/1":
+        raise ValueError("expected flat-brush-observations/1")
+    base=observations_path.parent
+    with prediction_path.open("rb") as source, zipfile.ZipFile(source) as pack:
+        source.seek(0)
+        frozen_hash=hashlib.sha256()
+        for block in iter(lambda:source.read(1024*1024),b""):
+            frozen_hash.update(block)
+        meta=json.loads(pack.read("prediction.json"))
+        if meta["format"]!="flat-brush-prediction/1":
+            raise ValueError("expected a frozen prediction")
+        def member(name):
+            b=pack.read(name)
+            if digest(b)!=meta["member_sha256"][name]:
+                raise ValueError(f"the frozen prediction member {name} changed")
+            return io.BytesIO(b)
+        material=meta["material"]
+        identities(observations["material"],{k:material[k] for k in MATERIAL_KEYS})
+        straight=meta["straight"]
+        recorded=observations.get("straight",{})
+        if recorded:
+            identities(recorded,{"sample_id":straight["sample_id"]})
+        expected={k:material[k] for k in ("brush_id","paint_lot","support_id")}
+        expected.update(sample_id=straight["sample_id"])
+        width=None
+        profiles=[]
+        measured_digests={}
+        def observation_path(name):
+            path=base/name
+            measured_digests[name]=digest(path.read_bytes())
+            return path
+        with np.load(member("straight.npz"),allow_pickle=False) as history:
+            for file in recorded.get("registered_profiles",[]):
+                path=observation_path(file)
+                with zipfile.ZipFile(path) as capture:
+                    scan=json.loads(capture.read("relief.json"))
+                    with capture.open("valid_coupon.npy") as mask:
+                        shape=np.load(mask,allow_pickle=False).shape
+                identities(scan["identity"],expected)
+                if scan.get("time_origin")!="end_of_stroke":
+                    raise ValueError("relate the ridge acquisition times to brush release")
+                sampling=recorded.get("profile_sampling","native_grid")
+                profiles_at_pitch=profile_grid(history,scan,shape,sampling)
+                summary,samples=score_profile.compare(path,profiles_at_pitch)
+                profiles.append(dict(file=file,sampling=sampling,**summary,samples=samples))
+            if "registered_coverage" in recorded:
+                width=width_score(history,straight["width"],observation_path(recorded["registered_coverage"]),expected)
+        cross=meta["crossing"]
+        inputs=observations.get("crossing",{})
+        if inputs:
+            identities(inputs,{"sample_id":cross["sample_id"]})
+        observed_rows=inputs.get("landings",[])
+        if not isinstance(observed_rows,list):
+            raise ValueError("observed landings must be identified by stage")
+        observed_by_stage={r["stage"]:r for r in observed_rows}
+        if len(observed_by_stage)!=len(observed_rows) or set(observed_by_stage)-{"first","second"}:
+            raise ValueError("supply at most one observation for each receiving stage")
+        rows=[]
+        members=[]
+        for row in cross["landings"]:
+            stage=row["stage"]
+            observed=observed_by_stage.get(stage,{})
+            if observed:
+                identities(observed,{"sample_id":row["sample_id"]})
+            for owned in ("release_revision","read_revision","revision_id","model_release_time_s","model_read_time_s","coupon_xywh_mm"):
+                if owned in observed and observed[owned]!=row[owned]:
+                    raise ValueError("an observed landing contradicts the frozen replay or coupon geometry")
+            if "registered_donor_map" in observed:
+                observation_path(observed["registered_donor_map"])
+            rows.append({"donor_basis":"total_only",**observed,**row})
+            buf=member(stage+".zip")
+            with zipfile.ZipFile(buf) as z:
+                native=json.loads(z.read("metadata.json"))
+            expected_read=(row["revision_id"],row.get("read_revision",row["release_revision"]),row.get("model_read_time_s",row["model_release_time_s"]))
+            if (native["revision_id"],native["revision"],native["time_seconds"])!=expected_read:
+                raise ValueError("the coupon bundle comes from a different stroke or release time")
+            buf.seek(0)
+            members.append(buf)
+        manifest=dict(**material,calibration_sample_ids=meta["development_sample_ids"],crossing_id=cross["sample_id"],
+                      donor_density_mg_per_mm3=meta["donor_density_mg_per_mm3"],landings=rows)
+        landings=score_landings.score(manifest,meta["scale"],*members,base,allow_missing_mass=True)
+    if any(digest((base/name).read_bytes())!=value for name,value in measured_digests.items()):
+        raise ValueError("a measurement changed during scoring. Retry with the finalized capture")
+    return dict(format="flat-brush-trial-score/1",prediction_sha256=frozen_hash.hexdigest(),
+                observations_sha256=digest(observation_bytes),observed_files_sha256=measured_digests,
+                kernel=meta["kernel"],scale=meta["scale"],material=material,straight=dict(sample_id=straight["sample_id"],
+                    mass=net_mass(recorded,straight["predicted_wet_mass_mg"]),paint_on_brush=on_brush(recorded,straight),
+                    width_and_depletion=width,ridge_profiles=profiles),
+                crossing=landings)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ("prediction","observations","output"):
+        p.add_argument(name,type=Path)
+    a=p.parse_args()
+    if a.output.resolve() in (a.prediction.resolve(),a.observations.resolve()):
+        p.error("write the score to a separate file")
+    result=score(a.prediction,a.observations)
+    if a.output.resolve() in {(a.observations.parent/name).resolve() for name in result["observed_files_sha256"]}:
+        p.error("write the score separately from the measured captures")
+    score_profile.store(a.output,result)

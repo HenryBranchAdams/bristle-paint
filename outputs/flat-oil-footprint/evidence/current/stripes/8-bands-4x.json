@@ -1,0 +1,81 @@
+{
+  "kernel": "a43c7d811f96b24f",
+  "scale": 4,
+  "bands": 8,
+  "skim_load": 0,
+  "nominal_band_fraction_of_brush_width": 0.125,
+  "windows_xy_material": {
+    "source": [
+      70,
+      91,
+      95
+    ],
+    "crossing": [
+      123,
+      147,
+      95
+    ],
+    "first": [
+      230,
+      258,
+      58
+    ],
+    "second": [
+      230,
+      258,
+      156
+    ]
+  },
+  "stages": {
+    "source": {
+      "rms_modulation": 0.4181269093097768,
+      "fraction_of_source_modulation": 1.0,
+      "correlation_to_source": 1.0,
+      "common_rows": 26,
+      "all_donor_in_window": 881.2478742739352,
+      "striped_donor_in_window": 438.66890571563437,
+      "max_complement_error": 3.7519151322579214e-07,
+      "paint_balance_error": -6.21211574980407e-05,
+      "tagged_material_on_receiver": 0.0,
+      "tag_balance_error": 6.036636659700889e-05
+    },
+    "crossing": {
+      "rms_modulation": 0.25715884157129576,
+      "fraction_of_source_modulation": 0.6150258111724999,
+      "correlation_to_source": 0.8671197634082373,
+      "common_rows": 26,
+      "all_donor_in_window": 136.78073539194062,
+      "striped_donor_in_window": 69.78971968184933,
+      "max_complement_error": 2.1350570023059845e-07,
+      "paint_balance_error": -6.635402769461507e-05,
+      "tagged_material_on_receiver": 84.56569745665335,
+      "tag_balance_error": 6.962847919567139e-05
+    },
+    "first": {
+      "rms_modulation": 0.33101941809306706,
+      "fraction_of_source_modulation": 0.7916721232783068,
+      "correlation_to_source": 0.9567154036954186,
+      "common_rows": 26,
+      "all_donor_in_window": 24.103787316134937,
+      "striped_donor_in_window": 12.382184443124336,
+      "max_complement_error": 1.6926787793636322e-07,
+      "paint_balance_error": -5.677899389411323e-05,
+      "tagged_material_on_receiver": 41.1528179311946,
+      "tag_balance_error": 8.136160067806486e-05
+    },
+    "second": {
+      "rms_modulation": 0.31557432185792034,
+      "fraction_of_source_modulation": 0.7547333472960513,
+      "correlation_to_source": 0.9521461307968462,
+      "common_rows": 26,
+      "all_donor_in_window": 9.516048186312048,
+      "striped_donor_in_window": 4.856167950311833,
+      "max_complement_error": 9.074574336409569e-08,
+      "paint_balance_error": -4.311216798669193e-05,
+      "tagged_material_on_receiver": 26.694483279923734,
+      "tag_balance_error": 8.064991834544344e-05
+    }
+  },
+  "appearance_and_amount_identical": true,
+  "max_complement_error": 3.7519151322579214e-07
+}

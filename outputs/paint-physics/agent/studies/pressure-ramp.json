@@ -1,0 +1,49 @@
+{
+  "format": "bristle-paint/1",
+  "canvas": {
+    "width": 850,
+    "height": 275,
+    "paper": "#eee8dc",
+    "support": "paper"
+  },
+  "seed": 2026,
+  "open_seconds": 60,
+  "brushes": {
+    "flat": 75
+  },
+  "actions": [
+    {
+      "op": "load",
+      "brush": "flat",
+      "color": "#2847a4",
+      "amount": 1
+    },
+    {
+      "op": "stroke",
+      "brush": "flat",
+      "points": [
+        [
+          0,
+          50,
+          136,
+          0,
+          90
+        ],
+        [
+          1500,
+          200,
+          136,
+          0.84,
+          90
+        ],
+        [
+          3000,
+          350,
+          136,
+          0,
+          90
+        ]
+      ]
+    }
+  ]
+}

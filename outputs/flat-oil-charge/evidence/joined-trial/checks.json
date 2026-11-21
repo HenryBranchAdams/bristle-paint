@@ -1,0 +1,101 @@
+{
+  "evidence": "Manufactured tared charge, synthetic ground, independently imposed fixed depth and residuals. Numerical replay and scoring checks.",
+  "capacity_weighing": {
+    "brush_id": "synthetic-flat",
+    "capacity_mm3": 40.0,
+    "charged_mg": 2050,
+    "net_charge_mg": 50.0,
+    "paint_lot": "numerical-paint-1",
+    "sample_id": "manufactured-capacity-weighing",
+    "tare_mg": 2000
+  },
+  "depth_um": 40.0,
+  "development_coupon_residual_mg": 1.2257640997054677,
+  "independent_reference_guards": 6,
+  "records": [
+    {
+      "resolution": 1,
+      "prediction_sha256": "3c5c2042641d8a34932fc3ee99ee830e183f78695a999f315c97e5280f91df90",
+      "on_brush_before_mg": 13.500000153203013,
+      "on_brush_after_mg": 12.4205006556716,
+      "straight_deposit_mg": 1.0794995549699862,
+      "timed_profile_rmse_against_fixture_um": 2.5000000000000013,
+      "width_mm": [
+        0.7399999999999995,
+        5.719999999999995,
+        7.8199999999999985,
+        7.899999999999969,
+        7.739999999999964,
+        6.5599999999999685
+      ],
+      "landing_net_mg": [
+        1.1547875925137063,
+        0.7355185260003001
+      ],
+      "landing_donor_mg": [
+        0.3974946631630477,
+        0.19472378273765495
+      ],
+      "donor_shape_tv_vs_1x": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "resolution": 2,
+      "prediction_sha256": "1be1b348d221826f097e40adc66347639d0f7342992dc2898458e6fc3d3da747",
+      "on_brush_before_mg": 13.500000153203013,
+      "on_brush_after_mg": 12.433261620800021,
+      "straight_deposit_mg": 1.0667384474729753,
+      "timed_profile_rmse_against_fixture_um": 2.5840886922422523,
+      "width_mm": [
+        0.7099999999999995,
+        5.327499999999995,
+        7.344999999999998,
+        7.6349999999999705,
+        7.504999999999964,
+        6.29499999999997
+      ],
+      "landing_net_mg": [
+        1.1433441612589825,
+        0.7307910499899022
+      ],
+      "landing_donor_mg": [
+        0.3780337059948782,
+        0.18597450960496353
+      ],
+      "donor_shape_tv_vs_1x": [
+        0.03258727406422669,
+        0.02218481483598116
+      ]
+    },
+    {
+      "resolution": 4,
+      "prediction_sha256": "7831c9ef60926d36d55a429b9e43156ccfe4f0bace2826fcf9aee7b9c7cac4a7",
+      "on_brush_before_mg": 13.500000153203013,
+      "on_brush_after_mg": 12.435872864799979,
+      "straight_deposit_mg": 1.0641271494276225,
+      "timed_profile_rmse_against_fixture_um": 2.6613573043821095,
+      "width_mm": [
+        0.7074999999999995,
+        4.987499999999995,
+        6.983749999999998,
+        7.447499999999971,
+        7.402499999999964,
+        6.034999999999972
+      ],
+      "landing_net_mg": [
+        1.1401904125062534,
+        0.7293552492682907
+      ],
+      "landing_donor_mg": [
+        0.37183528860124365,
+        0.18287421317094693
+      ],
+      "donor_shape_tv_vs_1x": [
+        0.03987827116932531,
+        0.028001220972905864
+      ]
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "controls": {
+    "newtonian_modes": [
+      {
+        "cells": 40,
+        "dx": 0.15707963267948966,
+        "wave": [
+          5,
+          0
+        ],
+        "wavenumber": 5.0,
+        "solver_time": 0.0016,
+        "initial_yield_fraction": 0,
+        "steps": 121,
+        "remaining_amplitude": 0.4044552373286142,
+        "analytical_newtonian": 0.36787944117144233,
+        "unchanged": false,
+        "relative_volume_error": 1.1102230246251565e-16
+      },
+      {
+        "cells": 40,
+        "dx": 0.15707963267948966,
+        "wave": [
+          0,
+          5
+        ],
+        "wavenumber": 5.0,
+        "solver_time": 0.0016,
+        "initial_yield_fraction": 0,
+        "steps": 121,
+        "remaining_amplitude": 0.40445523732870176,
+        "analytical_newtonian": 0.36787944117144233,
+        "unchanged": false,
+        "relative_volume_error": 3.3306690738754696e-16
+      },
+      {
+        "cells": 40,
+        "dx": 0.15707963267948966,
+        "wave": [
+          3,
+          4
+        ],
+        "wavenumber": 5.0,
+        "solver_time": 0.0016,
+        "initial_yield_fraction": 0,
+        "steps": 121,
+        "remaining_amplitude": 0.38685715120649644,
+        "analytical_newtonian": 0.36787944117144233,
+        "unchanged": false,
+        "relative_volume_error": 0.0
+      },
+      {
+        "cells": 80,
+        "dx": 0.07853981633974483,
+        "wave": [
+          5,
+          0
+        ],
+        "wavenumber": 5.0,
+        "solver_time": 0.0016,
+        "initial_yield_fraction": 0,
+        "steps": 1923,
+        "remaining_amplitude": 0.37725424553732706,
+        "analytical_newtonian": 0.36787944117144233,
+        "unchanged": false,
+        "relative_volume_error": 1.4432899320127035e-15
+      },
+      {
+        "cells": 80,
+        "dx": 0.07853981633974483,
+        "wave": [
+          0,
+          5
+        ],
+        "wavenumber": 5.0,
+        "solver_time": 0.0016,
+        "initial_yield_fraction": 0,
+        "steps": 1923,
+        "remaining_amplitude": 0.37725424553729187,
+        "analytical_newtonian": 0.36787944117144233,
+        "unchanged": false,
+        "relative_volume_error": 1.1102230246251565e-15
+      },
+      {
+        "cells": 80,
+        "dx": 0.07853981633974483,
+        "wave": [
+          3,
+          4
+        ],
+        "wavenumber": 5.0,
+        "solver_time": 0.0016,
+        "initial_yield_fraction": 0,
+        "steps": 1923,
+        "remaining_amplitude": 0.372887504873599,
+        "analytical_newtonian": 0.36787944117144233,
+        "unchanged": false,
+        "relative_volume_error": 0.0
+      }
+    ],
+    "partial_yield": {
+      "cells": 80,
+      "dx": 0.07853981633974483,
+      "wave": [
+        5,
+        0
+      ],
+      "wavenumber": 5.0,
+      "solver_time": 0.0016,
+      "initial_yield_fraction": 0.5,
+      "steps": 1928,
+      "remaining_amplitude": 0.8710184231407702,
+      "analytical_newtonian": 0.36787944117144233,
+      "unchanged": false,
+      "relative_volume_error": 0.0
+    },
+    "arrested": {
+      "cells": 40,
+      "dx": 0.15707963267948966,
+      "wave": [
+        3,
+        4
+      ],
+      "wavenumber": 5.0,
+      "solver_time": 0.0016,
+      "initial_yield_fraction": 1.1,
+      "steps": 0,
+      "remaining_amplitude": 1.0,
+      "analytical_newtonian": 0.36787944117144233,
+      "unchanged": true,
+      "relative_volume_error": 0.0
+    },
+    "closed_film": {
+      "volume_error": 0.0,
+      "tracer_error": 1.1102230246251565e-16,
+      "min_film": 0.0,
+      "min_tracer": 0.0,
+      "max_tracer_excess": 0.0,
+      "tracer_redistribution": 1.2963647796097848,
+      "new_wet_cells": 0,
+      "max_split_wait_difference": 2.212989814287525e-06,
+      "max_split_tracer_difference": 2.365365352141602e-06,
+      "coarse_to_fine": 0.00011953179237433886,
+      "fine_to_finer": 5.9596332390832174e-05,
+      "flat_stationary": true
+    }
+  },
+  "release_fields": {
+    "release_kernel": "d8b5aad6c5a0f5d1",
+    "solver_time": 0.24,
+    "yield_threshold": 0.025,
+    "motion": "Offline evolution of the frozen release field on a sealed window",
+    "aging": "Immobile bed held fixed for this diagnostic",
+    "strokes": {
+      "straight": {
+        "crop_xywh": [
+          55,
+          60,
+          155,
+          155
+        ],
+        "steps": 46,
+        "maximum_depth_change": 1.0381060055714686,
+        "initial_peak": 2.323695659637451,
+        "final_peak": 1.6918603812447848,
+        "relative_volume_error": 0.0,
+        "section_maximum_change": 0.8938950267481709
+      },
+      "crossing": {
+        "crop_xywh": [
+          55,
+          60,
+          155,
+          155
+        ],
+        "steps": 42,
+        "maximum_depth_change": 1.01336202689231,
+        "initial_peak": 2.305055856704712,
+        "final_peak": 1.6893101151710577,
+        "relative_volume_error": 0.0,
+        "section_maximum_change": 0.0435903582138194
+      }
+    }
+  }
+}
