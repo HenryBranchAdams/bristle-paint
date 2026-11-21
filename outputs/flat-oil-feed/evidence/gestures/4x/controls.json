@@ -1,0 +1,48 @@
+{
+  "kernel": "3aa198dd624c9b5c",
+  "scale": 4,
+  "feed": {
+    "wet_length_widths": 1.0,
+    "recharge_seconds": 0.16
+  },
+  "rows": [
+    {
+      "gesture": "E-absent",
+      "before": 0.0,
+      "paint_on_canvas": 0.0,
+      "donor_on_canvas": 0.0,
+      "remaining_brush": 0.0,
+      "paint_error": 0.0,
+      "donor_error": 0.0,
+      "seconds": 2.2,
+      "starting_load": 0.0,
+      "donor_two_landings": [
+        0.0,
+        0.0
+      ],
+      "before_two_landings": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "gesture": "E-set",
+      "before": 3478.5806910634283,
+      "paint_on_canvas": 497.6441525198928,
+      "donor_on_canvas": 497.6441525198928,
+      "remaining_brush": 0.0,
+      "paint_error": 6.748010548562888e-05,
+      "donor_error": 7.298010370959673e-05,
+      "seconds": 902.2,
+      "starting_load": 23895.08976,
+      "donor_two_landings": [
+        0.0,
+        0.0
+      ],
+      "before_two_landings": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

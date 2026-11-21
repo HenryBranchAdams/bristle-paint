@@ -33,11 +33,11 @@ def plane(e, name, rect, scale):
     return native.reshape(h, scale, w, scale).mean(axis=(1, 3), dtype=float)
 
 
-def run(engine, z, index, scale, version, fit):
+def run(engine, z, index, scale, version, fit, *, study=None, output=None, color_reference=None):
     p = Pair(z, index, fit["source_widths"])
-    doc = gesture(p.size, p.paths, fit, scale)
+    doc = gesture(p.size, p.paths, fit, scale) if study is None else study
     rect = [PAD, PAD, *p.size]
-    folder = OUT / version / f"{scale}x"
+    folder = (OUT if output is None else output) / version / f"{scale}x"
     folder.mkdir(parents=True, exist_ok=True)
     with engine.Engine(doc) as e:
         bare = smudges.raster(e, rect, scale)
@@ -64,6 +64,8 @@ def run(engine, z, index, scale, version, fit):
         assert np.max(e.surface("tracer")) == 0
     paper = np.median(bare.reshape(-1, 3), axis=0)
     blue, red = p.colors(isolated, donor, np.asarray(fit["palette_srgb"][1], float))
+    if color_reference is not None:
+        paper, blue, red = (np.asarray(color_reference[key], float) for key in ("paper","donor","receiver"))
     signal = optical_blue(final, paper, red, blue)
     negative = optical_blue(isolated, paper, red, blue)
     pre_contrast = pull_contrast(donor, paper, blue)
@@ -88,6 +90,7 @@ def run(engine, z, index, scale, version, fit):
         if scale == 2:
             Image.fromarray(final.astype("uint8")).save(folder / f"{index:02d}-crossing.png")
             Image.fromarray(donor.astype("uint8")).save(folder / f"{index:02d}-donor.png")
+    return final, donor
 
 
 def main():

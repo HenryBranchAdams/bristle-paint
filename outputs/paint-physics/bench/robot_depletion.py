@@ -40,7 +40,7 @@ def paper_tracks(ink,registration,limits,span,offset=0,inset=0):
     return normalize(np.array(result))
 
 
-def proxy(protocol):
+def proxy(protocol, *, study_settings=None, relative=True):
     settings=protocol["native_proxy"]
     motion=protocol["observed_motion"]
     centers=[52+i*motion["width_mm"] for i in range(4)]
@@ -55,6 +55,8 @@ def proxy(protocol):
     study=dict(format="bristle-paint/1",canvas=dict(width=296,height=810,paper="#ffffff",support="paper"),
                footprint="cell_integral",seed=settings["seed"],open_seconds=settings["open_seconds"],
                brushes={"flat":motion["width_mm"]},actions=actions)
+    if study_settings:
+        study.update(study_settings)
     masses=[]
     with Engine(study) as e:
         def luma():
@@ -71,7 +73,8 @@ def proxy(protocol):
         band=abs(centers_x-c)<settings["half_width_mm"]
         row=profile(dark[:,band].mean(axis=1),y0,y1)
         bins.append(row if i%2==0 else row[::-1])
-    return study,normalize(np.array(bins)),[v/masses[0] for v in masses]
+    values = np.asarray(bins)
+    return study,(normalize(values) if relative else values),[v/masses[0] for v in masses]
 
 
 def run(pdf):

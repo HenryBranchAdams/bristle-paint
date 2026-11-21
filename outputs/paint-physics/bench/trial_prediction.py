@@ -19,13 +19,14 @@ from score_landings import identity
 DEFAULT_RELEASE = "flat-oil-layers"
 CHARGE_RELEASE = "flat-oil-charge"
 CONTACT_RELEASE = "flat-oil-contact-film"
+FEED_RELEASE = "flat-oil-feed"
 
 
 def engine_release(design):
     name = design.get("engine_release", CHARGE_RELEASE if "reservoir_calibration" in design else DEFAULT_RELEASE)
-    if name not in (DEFAULT_RELEASE, CHARGE_RELEASE, CONTACT_RELEASE):
+    if name not in (DEFAULT_RELEASE, CHARGE_RELEASE, CONTACT_RELEASE, FEED_RELEASE):
         raise ValueError("unknown flat-brush engine release")
-    if "reservoir_calibration" in design and name not in (CHARGE_RELEASE,CONTACT_RELEASE):
+    if "reservoir_calibration" in design and name not in (CHARGE_RELEASE,CONTACT_RELEASE,FEED_RELEASE):
         raise ValueError("use the weighed-charge engine for an independent reservoir calibration")
     return name
 
@@ -78,6 +79,8 @@ def common(study, brush):
         result["charge_calibration"] = profile
     if "wet_exchange" in config:
         result["wet_exchange"] = config["wet_exchange"]
+    if "brush_feed" in config:
+        result["brush_feed"] = config["brush_feed"]
     return result
 
 

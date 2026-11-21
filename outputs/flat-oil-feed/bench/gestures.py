@@ -1,0 +1,82 @@
+"""Replay A–F on the same measured cotton and audit the new brush and the wet surface."""
+import argparse
+import json
+import sys
+
+import numpy as np
+
+from experiment import OUT, PREVIOUS, engine, save, selected
+sys.path.insert(1, str(PREVIOUS / "bench"))
+from optical_gestures import controls, roadmap
+
+
+def run(scale, group):
+    folder = OUT / f"gestures/{scale}x"
+    folder.mkdir(parents=True, exist_ok=True)
+    inputs = selected()
+    rows = []
+    coupons = roadmap.coupons
+    base_path = PREVIOUS / f"evidence/roadmap/{scale}x"
+    with np.load(roadmap.GROUND / "evidence/cotton-grounds.npz") as g:
+        bare = g["plain_relief_um"]
+        def trials():
+            yield from controls(scale, bare)
+            if group == "controls":
+                old = json.loads((base_path / f"landings-{scale}x.json").read_text())["cases"]
+                for case in ("absent", "set"):
+                    yield "E-" + case, coupons.landing_study(bare, scale, case), old[case][-1]
+        for label, doc, reference in trials():
+            expected_group = "rest" if label == "F-60s" else "controls" if label in ("E-absent","E-set") else "strokes"
+            if expected_group != group:
+                continue
+            doc.update(brush_feed=inputs, wet_exchange="film_split", footprint="cell_integral")
+            doc["canvas"]["ground_map"]["contact_sampling"] = "source_area"
+            row = dict(gesture=label, before=reference["paint_on_canvas"])
+            with engine.Engine(doc) as brush:
+                history = []
+                heights = {}
+                first_mass = None
+                for a in doc["actions"]:
+                    brush.apply(a)
+                    if a["op"] == "load" and first_mass is None:
+                        first_mass = brush.stats()["supplied"]
+                    if group == "rest" and a["op"] in ("stroke", "wait"):
+                        elapsed = (0, 10, 60)[len(history)]
+                        height = coupons.plane(brush, "amount")
+                        with np.load(base_path / f"rest-{scale}x.npz") as base:
+                            old_height = base[f"amount_{elapsed}"]
+                        heights[f"amount_{elapsed}"] = height.astype("f4")
+                        history.append(dict(seconds=elapsed, mass=float(height.sum()/scale**2),
+                          relative_l1_height_difference=float(abs(height-old_height).sum()/old_height.sum()),
+                          peak=float(height.max()), transverse_at_midpoint=height[:,height.shape[1]//2].tolist()))
+                row.update(coupons.audit(brush))
+                amount = coupons.plane(brush, "amount")
+                row["starting_load"] = first_mass
+                if label.startswith("E-"):
+                    donor = coupons.plane(brush, "tracer")
+                    landings = [float(donor[:,i*75*scale:(i+1)*75*scale].sum()/scale**2) for i in (1,2)]
+                    row["donor_two_landings"] = landings
+                    row["before_two_landings"] = [reference["first_landing"],reference["second_landing"]]
+                    if label in ("E-wet","E-skim"):
+                        assert min(landings) > 0
+                    else:
+                        assert max(landings) < 1e-7
+                if label == "D-depletion":
+                    row["deposit_per_15mm"] = amount.reshape(75*scale,10,75*scale).sum(axis=(0,2)).tolist()
+                    row["deposit_per_15mm"] = [x/scale**2 for x in row["deposit_per_15mm"]]
+                    row["before_per_15mm"] = reference["deposit_per_15mm"]
+                if history:
+                    row["wet_relief"] = history
+                    np.testing.assert_allclose([h["mass"] for h in history],history[0]["mass"],rtol=2e-6)
+                    np.savez_compressed(folder / "rest-fields.npz", **heights)
+            rows.append(row)
+            print(scale, label, flush=True)
+    save(folder / (group + ".json"), dict(kernel=engine.NATIVE_ID, scale=scale, feed=inputs, rows=rows))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("scale", type=int, choices=(1, 2, 4))
+    p.add_argument("group", choices=("strokes","rest","controls"))
+    a = p.parse_args()
+    run(a.scale, a.group)

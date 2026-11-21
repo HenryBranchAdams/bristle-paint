@@ -1,0 +1,641 @@
+"""Headless bristle paint bindings and the version-one gesture format. Python 3.9+."""
+import ctypes as ct
+from array import array
+import base64
+import binascii
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import zlib
+
+ROOT = Path(__file__).resolve().parent
+FORMAT = "bristle-paint/1"
+SOURCE = ROOT / "src" / "bristle.cpp"
+_KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
+                                                SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
+                                                SOURCE.parent / "layers.hpp", SOURCE.parent / "feed.hpp"))
+NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
+ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
+_BINDING = None
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def native_name():
+    extension = ".dylib" if sys.platform == "darwin" else ".so"
+    return f"bristle-{sys.platform}-{platform.machine()}-{NATIVE_ID}{extension}"
+
+
+def compile_native(destination):
+    compiler = os.environ.get("CXX") or shutil.which("c++")
+    if not compiler:
+        raise RuntimeError("this platform needs a C++17 compiler to build the painting kernel")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=".bristle-", dir=destination.parent)
+    os.close(fd)
+    try:
+        linker = ["-shared"]
+        if sys.platform == "darwin":
+            linker = ["-dynamiclib", "-mmacosx-version-min=11.0", "-Wl,-install_name,@rpath/"+destination.name]
+        subprocess.run([compiler, "-std=c++17", "-O3", "-fno-fast-math", "-ffp-contract=off",
+                        "-fPIC", *linker, str(SOURCE), "-o", name], check=True)
+        os.replace(name, destination)
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+class Pose(ct.Structure):
+    _fields_ = [(key, ct.c_double) for key in ("ms", "x", "y", "pressure", "angle", "lean")]
+
+
+Observer = ct.CFUNCTYPE(None,ct.c_double)
+TransferSink = ct.CFUNCTYPE(None, ct.c_void_p, ct.c_int)
+TRANSFER_FLOATS = ("ms", "volume", "donor")
+TRANSFER_INTS = ("x", "y", "first_hair", "second_hair", "kind", "contact")
+TRANSFER_BYTES = struct.calcsize("=3d6i")
+TRANSFER_KINDS = ("pickup", "tip", "flank", "peeling_sheet", "between_hairs", "foot")
+HAIR_FIELDS = ("root_across", "root_front", "x_px", "y_px", "contact", "radius_px",
+               "tip", "tip_donor", "belly", "belly_donor", "skin", "skin_donor", "pocket", "pocket_donor")
+
+
+def binding():
+    global _BINDING
+    if _BINDING is not None:
+        return _BINDING
+    path = ROOT / "bin" / native_name()
+    if not path.is_file():
+        path = Path(tempfile.gettempdir()) / f"bristle-paint-{os.getuid()}" / native_name()
+        if not path.is_file():
+            compile_native(path)
+    lib = ct.CDLL(str(path))
+    ptr, number, integer, u32 = ct.c_void_p, ct.c_float, ct.c_int, ct.c_uint32
+    declarations = {
+        "bp_create": (ptr, [integer, integer, u32, u32, number, integer, integer]),
+        "bp_record_layers": (integer, [ptr, integer, integer, integer, integer]),
+        "bp_read_layers": (ct.c_int64, [ptr, integer, integer, integer, integer, ct.POINTER(ct.c_uint64),
+                                        ct.POINTER(ct.c_double), ct.POINTER(ct.c_double),
+                                        ct.POINTER(ct.c_uint8), ct.c_uint64]),
+        "bp_set_ground": (integer, [ptr, ct.POINTER(number), integer, integer, ct.c_double,
+                                   ct.c_double, ct.c_double, u32, integer]),
+        "bp_destroy": (None, [ptr]),
+        "bp_enable_leveling": (integer, [ptr, ct.c_double, ct.c_double]),
+        "bp_integrate_footprint": (None, [ptr, integer]),
+        "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
+        "bp_add_brush": (integer, [ptr, number, u32]),
+        "bp_load": (None, [ptr, integer, u32, number, number, number, integer, number, number]),
+        "bp_split_wet_film": (None, [ptr, integer]),
+        "bp_set_brush_feed": (None, [ptr, ct.c_double, ct.c_double]),
+        "bp_charge_capacity": (integer, [ptr, integer, ct.c_double]),
+        "bp_load_volume": (integer, [ptr, integer, u32, ct.c_double, number, number, integer, number, number,
+                                     ct.POINTER(ct.c_double)]),
+        "bp_canvas_donor": (ct.c_double, [ptr]),
+        "bp_wipe": (None, [ptr, integer, number]),
+        "bp_wait": (None, [ptr, ct.c_double]),
+        "bp_observe_wait": (None, [ptr, ct.c_double, Observer, ct.c_double]),
+        "bp_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer]),
+        "bp_observe_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
+        "bp_trace_stroke": (integer, [ptr, integer, ct.POINTER(Pose), integer, TransferSink,
+                                      integer, integer, integer, integer, Observer, ct.c_double]),
+        "bp_hair_states": (integer, [ptr, integer, ct.POINTER(number), integer]),
+        "bp_image": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
+        "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
+        "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
+        "bp_canvas_amount": (ct.c_double, [ptr]),
+        "bp_release_bead": (ct.c_double, [ptr]),
+        "bp_pickup_film": (ct.c_double, [ptr]),
+        "bp_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
+        "bp_transport_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
+    }
+    for key, (result, args) in declarations.items():
+        function = getattr(lib, key)
+        function.restype, function.argtypes = result, args
+    _BINDING = lib
+    return lib
+
+
+def number(v, name, lo, hi, integer=False):
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi:
+        raise ValueError(f"{name} must be between {lo} and {hi}")
+    if integer and not isinstance(v, int):
+        raise ValueError(f"{name} must be an integer")
+    return v
+
+
+def color(value):
+    if not isinstance(value, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+        raise ValueError("color must be #rrggbb")
+    return int(value[1:], 16)
+
+
+def fields(value, allowed, where):
+    if not isinstance(value, dict):
+        raise ValueError(f"{where} must be an object")
+    extra = value.keys() - set(allowed)
+    if extra:
+        raise ValueError(f"unknown {where} fields: {', '.join(sorted(extra))}")
+
+
+def ground_values(data):
+    values = array("f")
+    values.frombytes(base64.b64decode(data, validate=True))
+    if sys.byteorder != "little":
+        values.byteswap()
+    return values
+
+
+def ground_config(ground, canvas_width, canvas_height, scale):
+    fields(ground, ("sample_id", "width", "height", "pitch_mm", "mm_per_unit", "datum_um",
+                    "full_indent_um", "paint_unit_um", "height_um_f32le", "contact_sampling"), "ground_map")
+    if ground.get("contact_sampling", "cell") not in ("cell", "source_tip", "source_area"):
+        raise ValueError("ground_map.contact_sampling must be cell, source_tip or source_area")
+    sample = ground["sample_id"]
+    if not isinstance(sample, str) or not sample.strip() or len(sample) > 256:
+        raise ValueError("ground_map.sample_id must identify the surface")
+    width = number(ground["width"], "ground_map.width", 1, 8192, True)
+    height = number(ground["height"], "ground_map.height", 1, 8192, True)
+    count = width * height
+    if count > 8388608:
+        raise ValueError("ground_map exceeds 8,388,608 samples")
+    mm = number(ground["mm_per_unit"], "ground_map.mm_per_unit", 1e-6, 1e6)
+    pitch = ground["pitch_mm"]
+    if not isinstance(pitch, (list, tuple)) or len(pitch) != 2:
+        raise ValueError("ground_map.pitch_mm must contain x and y sample spacing in mm")
+    for step, cells, target in zip(pitch, (width, height), (canvas_width, canvas_height)):
+        number(step, "ground_map sample pitch in mm", 1e-9, 1e6)
+        if not math.isclose(step * cells, target / scale * mm, rel_tol=1e-6):
+            raise ValueError("the ground scan and canvas must cover the same physical area")
+    number(ground["full_indent_um"], "ground_map.full_indent_um", 1e-3, 1e7)
+    number(ground["paint_unit_um"], "ground_map.paint_unit_um", 1e-3, 1e7)
+    number(ground["datum_um"], "ground_map.datum_um", -1e7, 1e7)
+    data = ground["height_um_f32le"]
+    if not isinstance(data, str) or len(data) != 4 * ((4 * count + 2) // 3):
+        raise ValueError("ground_map must contain one little-endian float32 per sample")
+    try:
+        heights = ground_values(data)
+    except (binascii.Error, ValueError) as exc:
+        raise ValueError("invalid encoded ground heights") from exc
+    if len(heights) != count or any(not -1e7 <= z <= 1e7 for z in heights):
+        raise ValueError("ground_map requires finite, supported heights throughout the coupon")
+    return dict(ground, pitch_mm=list(pitch))
+
+
+def charge_config(profile, ground, brushes):
+    fields(profile, ("mm_per_unit", "paint_unit_um", "base_density_mg_per_mm3", "donor_density_mg_per_mm3",
+                     "capacity_mm3"), "charge_calibration")
+    result = {}
+    for key, lo, hi in (("mm_per_unit", 1e-6, 1e6), ("paint_unit_um", 1e-3, 1e7)):
+        value = number(profile.get(key, ground.get(key)), key, lo, hi)
+        if key in ground and not math.isclose(value, ground[key], rel_tol=1e-9):
+            raise ValueError("charge units and ground units must agree")
+        result[key] = value
+    base = number(profile["base_density_mg_per_mm3"], "wet base density", 1e-6, 1e4)
+    result["base_density_mg_per_mm3"] = base
+    result["donor_density_mg_per_mm3"] = number(profile.get("donor_density_mg_per_mm3", base), "wet donor density", 1e-6, 1e4)
+    capacities = profile.get("capacity_mm3", {})
+    if not isinstance(capacities, dict) or set(capacities)-set(brushes):
+        raise ValueError("capacity_mm3 must name configured brushes")
+    if capacities:
+        result["capacity_mm3"] = {k:number(v,"full brush charge in mm³",1e-12,1e12) for k,v in capacities.items()}
+    return result
+
+
+def config_of(document):
+    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
+                      "charge_calibration", "wet_exchange", "brush_feed"), "study")
+    if document.get("format") != FORMAT:
+        raise ValueError(f"expected format {FORMAT}")
+    canvas = document["canvas"]
+    fields(canvas, ("width", "height", "paper", "support", "pixels_per_unit", "ground_map"), "canvas")
+    w = number(canvas["width"], "width", 1, 4096, True)
+    h = number(canvas["height"], "height", 1, 4096, True)
+    if w*h > 8388608:
+        raise ValueError("canvas exceeds 8,388,608 pixels")
+    paper = canvas.get("paper", "#f5efe2")
+    color(paper)
+    support = canvas.get("support", "paper")
+    if support not in ("paper", "primed_canvas"):
+        raise ValueError("canvas.support must be paper or primed_canvas")
+    seed = number(document.get("seed", 1), "seed", 0, 0xffffffff, True)
+    drying = number(document.get("open_seconds", 12), "open_seconds", .05, 86400)
+    scale = number(canvas.get("pixels_per_unit", 1), "canvas.pixels_per_unit", 1, 4, True)
+    brushes = document.get("brushes", {"flat": 48 * scale})
+    if not isinstance(brushes, dict) or not 1 <= len(brushes) <= 64:
+        raise ValueError("provide one to 64 named flat brushes")
+    for name, width in brushes.items():
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
+            raise ValueError("brush names accept letters, digits, dash and underscore")
+        number(width, "brush width in pixels", 2 * scale, 256 * scale)
+    surface = dict(width=w, height=h, paper=paper.lower())
+    if "ground_map" in canvas:
+        surface["ground_map"] = ground_config(canvas["ground_map"], w, h, scale)
+    if support == "primed_canvas":
+        surface["support"] = support
+    if scale != 1:
+        surface["pixels_per_unit"] = scale
+    config = dict(format=FORMAT, canvas=surface, seed=seed, open_seconds=drying, brushes=dict(sorted(brushes.items())))
+    if "charge_calibration" in document:
+        config["charge_calibration"] = charge_config(document["charge_calibration"],surface.get("ground_map",{}),brushes)
+    if "brush_feed" in document:
+        spec = document["brush_feed"]
+        keys = ("wet_length_widths", "recharge_seconds")
+        fields(spec, keys, "brush_feed")
+        config["brush_feed"] = {k: number(spec.get(k), k, 1e-9, 1e9) for k in keys}
+    if "wet_exchange" in document:
+        if document["wet_exchange"] != "film_split":
+            raise ValueError("wet_exchange must be film_split")
+        config["wet_exchange"] = "film_split"
+    footprint = document.get("footprint", "center")
+    if footprint not in ("center", "cell_integral"):
+        raise ValueError("footprint must be center or cell_integral")
+    if footprint == "cell_integral":
+        config["footprint"] = footprint
+    if "leveling" in document:
+        parameters = document["leveling"]
+        fields(parameters, ("capillary_rate", "yield_threshold", "curvature", "depth_to_length",
+                            "step_control", "timestep_fraction"), "leveling")
+        settings = dict(capillary_rate=number(parameters["capillary_rate"], "capillary_rate", 1e-12, 100),
+                        yield_threshold=number(parameters["yield_threshold"], "yield_threshold", 0, 1e12))
+        geometry = parameters.get("curvature", "small_slope")
+        if geometry not in ("small_slope", "graph"):
+            raise ValueError("leveling.curvature must be small_slope or graph")
+        if geometry == "graph":
+            ratio = parameters.get("depth_to_length")
+            if "ground_map" in surface or "charge_calibration" in config:
+                g = surface["ground_map"] if "ground_map" in surface else config["charge_calibration"]
+                measured = g["paint_unit_um"] / (1000 * g["mm_per_unit"])
+                if "depth_to_length" in parameters and not math.isclose(
+                        number(ratio, "depth_to_length", 1e-12, 1e10), measured, rel_tol=1e-9):
+                    raise ValueError("the slope scale must agree with the physical length and depth units")
+                ratio = measured
+            if ratio is None:
+                raise ValueError("graph curvature needs the physical depth_to_length ratio or a mapped ground")
+            settings.update(curvature=geometry, depth_to_length=number(ratio, "depth_to_length", 1e-12, 1e10))
+        elif "depth_to_length" in parameters:
+            raise ValueError("depth_to_length is used with graph curvature")
+        control = parameters.get("step_control", "global_peak")
+        if control not in ("global_peak", "face_mobility"):
+            raise ValueError("leveling.step_control must be global_peak or face_mobility")
+        if control == "face_mobility":
+            settings["step_control"] = control
+        fraction = number(parameters.get("timestep_fraction", 1.), "timestep_fraction", 1e-6, 1.)
+        if fraction < 1:
+            settings["timestep_fraction"] = fraction
+        config["leveling"] = settings
+    return config
+
+
+class Engine:
+    def __init__(self, document):
+        self.config = config_of(document)
+        c = self.config
+        self.width, self.height = c["canvas"]["width"], c["canvas"]["height"]
+        self.lib = binding()
+        self.pixels_per_unit = c["canvas"].get("pixels_per_unit", 1)
+        self.handle = self.lib.bp_create(self.width, self.height, c["seed"], color(c["canvas"]["paper"]),
+                                         c["open_seconds"], c["canvas"].get("support") == "primed_canvas",
+                                         self.pixels_per_unit)
+        if not self.handle:
+            raise MemoryError("could not allocate the canvas")
+        if "footprint" in c:
+            self.lib.bp_integrate_footprint(self.handle, 1)
+        if "wet_exchange" in c:
+            self.lib.bp_split_wet_film(self.handle, 1)
+        if "brush_feed" in c:
+            feed = c["brush_feed"]
+            self.lib.bp_set_brush_feed(self.handle, feed["wet_length_widths"], feed["recharge_seconds"])
+        if "ground_map" in c["canvas"]:
+            g = c["canvas"]["ground_map"]
+            try:
+                values = ground_values(g["height_um_f32le"])
+                buffer = (ct.c_float * len(values)).from_buffer(values)
+                if not self.lib.bp_set_ground(self.handle, buffer, g["width"], g["height"], g["datum_um"],
+                                              g["full_indent_um"], g["paint_unit_um"], color(c["canvas"]["paper"]),
+                                              ("cell", "source_tip", "source_area").index(g.get("contact_sampling", "cell"))):
+                    raise ValueError("could not set the measured ground")
+            except BaseException:
+                self.close()
+                raise
+        self.tracer_in_use = False
+        if "leveling" in c:
+            settings = c["leveling"]
+            if not self.lib.bp_enable_leveling(self.handle, settings["capillary_rate"], settings["yield_threshold"]):
+                self.close()
+                raise MemoryError("could not allocate the wet-surface grid")
+            self.lib.bp_ridge_options(self.handle, settings.get("depth_to_length", 0.),
+                                      settings.get("step_control") == "face_mobility",
+                                      settings.get("timestep_fraction", 1.))
+        self.brushes = {}
+        self.charge = c.get("charge_calibration")
+        if self.charge:
+            self.volume_unit_mm3 = self.charge["paint_unit_um"] / 1000 * self.charge["mm_per_unit"]**2
+        for name, width in c["brushes"].items():
+            seed = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], "little")
+            index = self.lib.bp_add_brush(self.handle, width / self.pixels_per_unit, seed)
+            if index < 0:
+                self.close()
+                raise MemoryError("could not allocate brush")
+            self.brushes[name] = index
+            if self.charge and name in self.charge.get("capacity_mm3",{}):
+                target = self.charge["capacity_mm3"][name] / self.volume_unit_mm3
+                if not self.lib.bp_charge_capacity(self.handle,index,target):
+                    self.close()
+                    raise ValueError("the declared brush capacity exceeds the native reservoir precision")
+        self.default_brush = "flat" if "flat" in self.brushes else next(iter(self.brushes))
+
+    def close(self):
+        if getattr(self, "handle", None):
+            self.lib.bp_destroy(self.handle)
+            self.handle = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+    def apply(self, action, observer=None, interval_ms=40, transfer_sink=None, transfer_crop=None):
+        if not isinstance(action, dict):
+            raise ValueError("action must be an object")
+        op = action.get("op")
+        if transfer_sink is not None and op != "stroke":
+            raise ValueError("transfer events require a stroke")
+        if transfer_crop is not None and transfer_sink is None:
+            raise ValueError("a transfer crop requires an event sink")
+        if op == "wait":
+            fields(action, ("op", "seconds"), "wait")
+            seconds = number(action["seconds"], "seconds", 0, 86400)
+            if observer is None:
+                self.lib.bp_wait(self.handle, seconds)
+            else:
+                self.call_observed(self.lib.bp_observe_wait, (self.handle, seconds), observer, interval_ms)
+            return
+        name = action.get("brush", self.default_brush)
+        if not isinstance(name, str) or name not in self.brushes:
+            raise ValueError("unknown brush")
+        tool = self.brushes[name]
+        if op == "load":
+            fields(action, ("op", "brush", "color", "amount", "mass_mg", "range", "mode", "feather", "tracer"), "load")
+            tint = color(action["color"])
+            interval = action.get("range", [0, 1])
+            if not isinstance(interval, (list, tuple)) or len(interval) != 2:
+                raise ValueError("range must have two ends")
+            lo, hi = (number(x, "range end", 0, 1) for x in interval)
+            mode = action.get("mode", "replace")
+            if hi <= lo or mode not in ("replace", "topup"):
+                raise ValueError("provide an increasing range and replace or topup mode")
+            feather = number(action.get("feather", 0), "feather", 0, .5)
+            tracer = number(action.get("tracer", 0), "tracer", 0, 1)
+            if "mass_mg" in action:
+                if not self.charge or "amount" in action:
+                    raise ValueError("mass_mg needs a charge calibration and a single dose")
+                mass = number(action["mass_mg"],"fresh paint mass in mg",0,1e15)
+                # Use the same passive volume fraction that will actually be stored by the native brush.
+                fraction = ct.c_float(tracer).value
+                density = (1-fraction)*self.charge["base_density_mg_per_mm3"] + fraction*self.charge["donor_density_mg_per_mm3"]
+                mg_per_unit = self.volume_unit_mm3*density
+                available = ct.c_double()
+                if not self.lib.bp_load_volume(self.handle,tool,tint,mass/mg_per_unit,lo,hi,
+                                               mode=="replace",feather,fraction,ct.byref(available)):
+                    raise ValueError(f"cannot add {mass:g} mg within the available capacity and dosing precision "
+                                     f"({available.value*mg_per_unit:.9g} mg available)")
+            else:
+                amount = number(action.get("amount", 1), "amount", 0, 1)
+                self.lib.bp_load(self.handle, tool, tint, amount, lo, hi, int(mode == "replace"), feather, tracer)
+            self.tracer_in_use = self.tracer_in_use or tracer > 0
+        elif op == "wipe":
+            fields(action, ("op", "brush", "fraction"), "wipe")
+            self.lib.bp_wipe(self.handle, tool, number(action.get("fraction", 1), "fraction", 0, 1))
+        elif op == "stroke":
+            fields(action, ("op", "brush", "points"), "stroke")
+            points = action["points"]
+            if not isinstance(points, list) or not 1 <= len(points) <= 8192:
+                raise ValueError("a stroke needs one to 8192 timed poses")
+            vertices = []
+            previous = -1
+            for i, row in enumerate(points):
+                if not isinstance(row, (list, tuple)) or len(row) not in (5, 6):
+                    raise ValueError("pose is [ms,x,y,pressure,angle_degrees,optional_lean]")
+                ms = number(row[0], "time in ms", 0, 3600000)
+                if (i == 0 and ms != 0) or ms <= previous:
+                    raise ValueError("pose times start at zero and increase strictly")
+                previous = ms
+                x = number(row[1], "x", -4096, self.width+4096)
+                y = number(row[2], "y", -4096, self.height+4096)
+                pressure = number(row[3], "pressure", 0, 1)
+                angle = number(row[4], "angle", -36000, 36000)
+                lean = number(row[5], "lean", -1, 1) if len(row) == 6 else 0
+                vertices.append((ms, x / self.pixels_per_unit, y / self.pixels_per_unit, pressure, angle, lean))
+                while len(vertices)>=3 and redundant_pose(*vertices[-3:]):
+                    vertices.pop(-2)
+            poses=(Pose*len(vertices))(*(Pose(*row) for row in vertices))
+            if transfer_sink is not None:
+                self.trace_pose_samples(tool, poses, transfer_sink, transfer_crop, observer, interval_ms)
+            elif observer is None:
+                self.lib.bp_stroke(self.handle, tool, poses, len(poses))
+            else:
+                self.call_observed(self.lib.bp_observe_stroke, (self.handle, tool, poses, len(poses)), observer, interval_ms)
+        else:
+            raise ValueError("use load, wipe, stroke or wait")
+
+    @staticmethod
+    def call_observed(function, args, observer, interval_ms):
+        number(interval_ms, "capture interval in ms", .1, 3600000)
+        errors = []
+        @Observer
+        def capture(ms):
+            if not errors:
+                try:
+                    observer(ms)
+                except BaseException as exc:
+                    errors.append(exc)
+        result = function(*args, capture, interval_ms)
+        if errors:
+            raise errors[0]
+        return result
+
+    def trace_pose_samples(self, tool, poses, sink, crop, observer, interval_ms):
+        rect = self.rectangle(crop)
+        errors = []
+        @TransferSink
+        def receive(address, count):
+            if not errors:
+                try:
+                    sink(ct.string_at(address, count * TRANSFER_BYTES))
+                except BaseException as exc:
+                    errors.append(exc)
+        args = (self.handle, tool, poses, len(poses), receive, *rect)
+        if observer is None:
+            ok = self.lib.bp_trace_stroke(*args, Observer(), 0)
+        else:
+            ok = self.call_observed(self.lib.bp_trace_stroke, args, observer, interval_ms)
+        if errors:
+            raise errors[0]
+        if not ok:
+            raise RuntimeError("could not record the stroke transfers")
+
+    def hair_states(self, name):
+        """One row in ferrule order per bristle, including its contact and four paint stores."""
+        tool = self.brushes[name]
+        count = self.lib.bp_hair_states(self.handle, tool, None, 0)
+        output = array("f", [0]) * (count * len(HAIR_FIELDS))
+        buffer = (ct.c_float * len(output)).from_buffer(output)
+        self.lib.bp_hair_states(self.handle, tool, buffer, count)
+        return output
+
+    def rectangle(self, crop=None):
+        if crop is None:
+            x, y, w, h = 0, 0, self.width, self.height
+        else:
+            if not isinstance(crop, (tuple, list)) or len(crop) != 4:
+                raise ValueError("crop is [x,y,width,height]")
+            x, y, w, h = [number(v, "crop coordinate", 0, 4096, True) for v in crop]
+            if w*h == 0 or x+w > self.width or y+h > self.height:
+                raise ValueError("crop must lie inside the canvas")
+        return x, y, w, h
+
+    def pixels(self, crop=None):
+        x, y, w, h = self.rectangle(crop)
+        buf = (ct.c_uint8 * (w*h*3))()
+        self.lib.bp_image(self.handle, buf, x, y, w, h)
+        return w, h, bytes(buf)
+
+    def record_layers(self, crop=None):
+        rect = self.rectangle(crop)
+        if not self.lib.bp_record_layers(self.handle, *rect):
+            raise ValueError("layer recording requires a fresh canvas and an allocatable region")
+
+    def layers(self, crop=None):
+        rect = self.rectangle(crop)
+        count = self.lib.bp_read_layers(self.handle, *rect, None, None, None, None, 0)
+        if count < 0:
+            raise ValueError("the layer history is incomplete or the crop was not recorded")
+        arrays = [array(code,[0]) * length for code,length in
+                  (("Q",rect[2]*rect[3]+1),("d",count),("d",count),("B",count))]
+        pointers = [(ctype*len(values)).from_buffer(values) for ctype,values in
+                    zip((ct.c_uint64,ct.c_double,ct.c_double,ct.c_uint8), arrays)]
+        if self.lib.bp_read_layers(self.handle,*rect,*pointers,count) != count:
+            raise RuntimeError("layer history changed during export")
+        return dict(zip(("layer_offsets","layer_amount","layer_donor","layer_kind"),arrays))
+
+    def surface(self, name, crop=None):
+        """Return a row-major float32 plane, in the same pixel coordinates as pixels()."""
+        planes = {"amount": 0, "mobile": 1, "tooth": 2, "tracer": 3, "bound": 4, "bound_tracer": 5}
+        if "ground_map" in self.config["canvas"]:
+            planes.update(ground_um=6, free_surface_um=7, firm_surface_um=8)
+        if "leveling" in self.config:
+            planes["ridge_pressure"] = 9
+        if name not in planes:
+            raise ValueError("unknown surface plane")
+        x, y, w, h = self.rectangle(crop)
+        values = array("f", [0]) * (w * h)
+        buffer = (ct.c_float * (w * h)).from_buffer(values)
+        self.lib.bp_surface(self.handle, buffer, planes[name], x, y, w, h)
+        return values
+
+    def contact(self, brush):
+        """Return counts and unweighted pressed-tip geometry in output pixel coordinates."""
+        values = (ct.c_double * 9)()
+        self.lib.bp_contact(self.handle, self.brushes[brush], values)
+        positions = [v * self.pixels_per_unit if values[0] else None for v in values[2:8]]
+        regular = (int(values[0]), int(values[1]), *positions)
+        return (*regular, int(values[8])) if "ground_map" in self.config["canvas"] else regular
+
+    def canvas_amount(self):
+        return self.lib.bp_canvas_amount(self.handle)
+
+    def weigh(self):
+        if not self.charge:
+            raise ValueError("weigh needs physical length, depth and wet density in charge_calibration")
+        def mass(total, donor):
+            v = self.volume_unit_mm3
+            donor_mg = donor * v * self.charge["donor_density_mg_per_mm3"]
+            base_mg = (total-donor) * v * self.charge["base_density_mg_per_mm3"]
+            return dict(volume_mm3=total*v,total_mg=base_mg+donor_mg,donor_mg=donor_mg,base_mg=base_mg)
+        values = (ct.c_double*20)()
+        tracer = (ct.c_double*8)()
+        held = {}
+        for name,idx in self.brushes.items():
+            self.lib.bp_stats(self.handle,idx,values)
+            self.lib.bp_transport_stats(self.handle,idx,tracer)
+            held[name] = dict(**mass(values[0],tracer[2]),internal_capacity_mm3=values[1]*self.volume_unit_mm3)
+        paper = mass(self.canvas_amount(),self.lib.bp_canvas_donor(self.handle))
+        supplied,wiped = mass(values[8],tracer[0]),mass(values[9],tracer[1])
+        balance = {k:supplied[k]-wiped[k]-paper[k]-sum(b[k] for b in held.values())
+                   for k in ("total_mg","donor_mg","base_mg")}
+        return dict(brushes=held,on_canvas=paper,supplied=supplied,wiped=wiped,balance_error=balance,
+                    unit_volume_mm3=self.volume_unit_mm3,base_density_mg_per_mm3=self.charge["base_density_mg_per_mm3"],
+                    donor_density_mg_per_mm3=self.charge["donor_density_mg_per_mm3"])
+
+    def stats(self):
+        brushes, total = {}, 0
+        for name, idx in self.brushes.items():
+            v = (ct.c_double * 20)()
+            self.lib.bp_stats(self.handle, idx, v)
+            total += v[0]
+            tip = ("#%02x%02x%02x" % (int(v[3]), int(v[4]), int(v[5]))) if v[2] > .00001 else None
+            skin = ("#%02x%02x%02x" % (int(v[14]), int(v[15]), int(v[16]))) if v[13]>.00001 else None
+            brushes[name] = dict(hairs=int(v[6]), load=round(v[0], 5), fill=round((v[0]-v[13])/v[1], 6), tip_color=tip,
+                                 picked_up_coat=round(v[13], 5), between_hairs=round(v[17], 5), coat_color=skin)
+        result = dict(brushes=brushes, time_seconds=round(v[7], 6), supplied=round(v[8], 5),
+                    wiped=round(v[9], 5), on_paper=round(v[10], 5),
+                    balance_error=round(v[8]-v[9]-v[10]-total, 6),
+                    last_stroke=dict(deposited=round(v[11], 5), picked_up=round(v[12], 5),
+                                     pickup_film_deposited=round(self.lib.bp_pickup_film(self.handle), 5),
+                                     lift_film_deposited=round(v[18], 5),
+                                     interhair_film_deposited=round(v[19], 5),
+                                     release_bead_deposited=round(self.lib.bp_release_bead(self.handle), 5)))
+        if self.tracer_in_use or "leveling" in self.config:
+            held = {}
+            details = (ct.c_double * 8)()
+            for name, idx in self.brushes.items():
+                self.lib.bp_transport_stats(self.handle, idx, details)
+                held[name] = details[2]
+            result["tracer"] = dict(supplied=details[0], wiped=details[1], on_brushes=held,
+                                    last_deposited=details[3], last_picked_up=details[4])
+            if "leveling" in self.config:
+                result["leveling"] = dict(steps=int(details[5]), volume_across_faces=details[6],
+                                          limited_donors=int(details[7]))
+        return result
+
+
+def redundant_pose(a,b,c):
+    fraction=(b[0]-a[0])/(c[0]-a[0])
+    turn=math.remainder(c[4]-a[4],360)
+    first=math.remainder(b[4]-a[4],360)
+    second=math.remainder(c[4]-b[4],360)
+    if abs(first+second-turn)>1e-8 or abs(first-fraction*turn)>1e-8:
+        return False
+    return all(abs(b[i]-(a[i]+fraction*(c[i]-a[i])))<=1e-8 for i in (1,2,3,5))
+
+
+def png(pixels):
+    w, h, raw = pixels
+    def chunk(kind, data):
+        return struct.pack(">I", len(data))+kind+data+struct.pack(">I", zlib.crc32(kind+data))
+    stride = w*3
+    scanlines = b"".join(b"\0"+raw[i:i+stride] for i in range(0, len(raw), stride))
+    return (b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR", struct.pack(">2I5B", w,h,8,2,0,0,0))+
+            chunk(b"IDAT", zlib.compress(scanlines, 4))+chunk(b"IEND", b""))
+
+
+def atomic_write(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix="."+path.name+".")
+    try:
+        with os.fdopen(fd, "wb") as out:
+            out.write(data)
+        os.replace(tmp, path)
+    finally:
+        Path(tmp).unlink(missing_ok=True)

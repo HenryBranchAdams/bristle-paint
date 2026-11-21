@@ -46,7 +46,7 @@ def flat_table(protocol):
     return dict(rows=rows, three_held_heads_mae_g=errors), measured
 
 
-def retrace(held, widths, pressure, spec):
+def retrace(held, widths, pressure, spec, *, study_settings=None):
     width = held["width_mm"]
     pitch = spec["mm_per_unit"]
     travel = width * widths
@@ -60,6 +60,8 @@ def retrace(held, widths, pressure, spec):
                  charge_calibration=dict(mm_per_unit=pitch, paint_unit_um=spec["paint_unit_um"],
                         base_density_mg_per_mm3=density, capacity_mm3=dict(flat=start_mg/density)),
                  actions=[dict(op="load", color="#314d87", mass_mg=start_mg)])
+    if study_settings:
+        study.update(study_settings)
     on_brush, on_paper, errors = [], [], []
     for i in range(spec["directional_traversals"]):
         x0,x1 = (right,left) if i%2 else (left,right)

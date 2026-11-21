@@ -1,0 +1,12 @@
+{
+  "mechanism": "Only paint on the working tip or exterior can print. Interstitial volume in the belly relaxes toward the tip by a difference in fractional fill over elapsed time. Sliding exposes a finite length of the working film. The entrained fraction of the filled cross section is 4/pi^2 in Taylor's ideal semicircular groove; treating a tuft as effective channels is a hypothesis.",
+  "fit": "Use only eight existing development blue strokes. Exclude the red paint mask and its interpolation neighborhood. Fit the absolute red-channel intensity of blue on paper, aggregated in ten consecutive distance bins and three transverse bands across the nominal brush. Average squared error equally over populated bins then over strokes. Report the existing renderer alongside every candidate.",
+  "wet_length_widths": [0.125, 0.375, 1.0],
+  "recharge_seconds": [0.04, 0.16, 0.64, 2.56],
+  "development_ids": [2, 3, 4, 5, 8, 9, 10, 12],
+  "crossing_ids": [14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27],
+  "scale_examples": [14, 23, 27],
+  "decision": "Freeze the lowest development error on the listed grid. Score all thirteen red-over-blue crossings and separately photographed donors at 2x, and the three scale examples at 1x and 4x. Compare registered pale fractions, downstream donor signal and pixel error, retained charge, and entry color of the loaded and dry artist controls. Compare the independent four-pull robot photographs and eight-traversal weighed emulsion proxy without fitting to either. Keep failures and distinguish optical signals from actual paint amounts.",
+  "physical_control": "Taylor 1960, pp. 219–220. Five semicircular grooves, radius 0.1 cm, average glycerine volume laid 0.0347 cm3 per cm of travel. Six weighed runs, mass range 0.0422–0.0467 g/cm, mean 0.0437. This tests shear delivery in rigid replenished channels only.",
+  "source": "https://doi.org/10.1017/S0022112060001055"
+}
