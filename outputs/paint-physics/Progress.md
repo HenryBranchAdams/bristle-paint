@@ -1,6 +1,8 @@
 # Flat oil brush engineering progress
 
-The artist flat now pairs stronger film color with a three-width pressure release. Eight smooth and prepared coupons separate actual gaps, visible backing and covered relief. The photographed sparse blue still breaks into islands that the engine joins into a pale ribbon. [Artist setup, matched oil details and surface controls](Loaded-body.md)
+A steadily supplied bristle revealed a numerical ripple that was nearly invisible in the paint ledger. Finer spacing removed most of it but left the loaded oil crossing too uniform. A brush charged unevenly at the same total volume changed both its tracks and its later deposits. [Single-bristle control, scanned oils and replay](Contact-sampling.md)
+
+The artist flat now pairs stronger film color with a three-width pressure release. Eight smooth and prepared coupons separate actual gaps, visible backing and covered relief. The separate oil-on-sponge image supplies a color-estimation control. [Artist setup, matched oil details and surface controls](Loaded-body.md)
 
 A flooded gap twice as deep as its neighbor now receives the predicted 88.5% of a short squeeze. At the fine brush crossing, most of the forward pile disappears when the same rule extends into the exposed film. Both clean prints carry less donor. The artist flat retains its current pressure routing. [Matched prepared and smooth strokes, physical limits and real oil comparisons](Channel-flow.md)
 

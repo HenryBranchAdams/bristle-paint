@@ -1,0 +1,1776 @@
+{
+  "crossing_loads": {
+    "uniform": [
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.7704194656765551,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0
+      }
+    ],
+    "half": [
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.38520973283827753,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0
+      }
+    ],
+    "left band": [
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.8835186487740089,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0,
+        "range": [
+          0,
+          0.25
+        ],
+        "mode": "topup"
+      },
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.38520973283827753,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0,
+        "range": [
+          0.25,
+          0.45
+        ],
+        "mode": "topup"
+      },
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.8835186487740089,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0,
+        "range": [
+          0.45,
+          1
+        ],
+        "mode": "topup"
+      }
+    ],
+    "right band": [
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.857357454396577,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0,
+        "range": [
+          0,
+          0.55
+        ],
+        "mode": "topup"
+      },
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.38520973283827753,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0,
+        "range": [
+          0.55,
+          0.75
+        ],
+        "mode": "topup"
+      },
+      {
+        "op": "load",
+        "brush": "receiver",
+        "amount": 0.857357454396577,
+        "color": "#ff492f",
+        "tracer": 0,
+        "coat_fraction": 0,
+        "range": [
+          0.75,
+          1
+        ],
+        "mode": "topup"
+      }
+    ]
+  },
+  "rows": {
+    "uniform": {
+      "charge": 5825.52207,
+      "red_entry": {
+        "pale": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "strong": {
+          "fraction": 0.9992062919402555,
+          "along": {
+            "runs": 136,
+            "mean_px": 101.82352941176471,
+            "p90_px": 200.0
+          },
+          "across": {
+            "runs": 226,
+            "mean_px": 61.27433628318584,
+            "p90_px": 75.0
+          }
+        },
+        "dark_red": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "along_rgb_change_1px": 1.896827264924986,
+        "along_rgb_change_3px": 2.5687185576624274,
+        "along_rgb_change_7px": 3.270413847029497
+      },
+      "rgb_mae": 26.202619143030425,
+      "crossing": {
+        "brushes": {
+          "donor": {
+            "hairs": 53,
+            "load": 4759.57891,
+            "fill": 0.622272,
+            "tip_color": "#1a52ef",
+            "picked_up_coat": 152.80463,
+            "between_hairs": 18.14057,
+            "coat_color": "#1a52ef"
+          },
+          "receiver": {
+            "hairs": 58,
+            "load": 4371.68729,
+            "fill": 0.575708,
+            "tip_color": "#e44933",
+            "picked_up_coat": 18.47576,
+            "between_hairs": 4.13588,
+            "coat_color": "#1a52ef"
+          }
+        },
+        "time_seconds": 1.071915,
+        "supplied": 13228.67465,
+        "wiped": 0.0,
+        "on_paper": 4097.40826,
+        "balance_error": 0.000194,
+        "last_stroke": {
+          "deposited": 2089.82287,
+          "picked_up": 635.98833,
+          "pickup_film_deposited": 24.76797,
+          "lift_film_deposited": 99.48222,
+          "interhair_film_deposited": 19.11223,
+          "release_bead_deposited": 19.64368,
+          "displaced_volume": 1479.6060875381731,
+          "displaced_donor": 478.0281389882002
+        },
+        "tracer": {
+          "supplied": 7403.152583122253,
+          "wiped": 0.0,
+          "on_brushes": {
+            "donor": 4759.578910905603,
+            "receiver": 21.30193471680912
+          },
+          "last_deposited": 614.6863864863778,
+          "last_picked_up": 635.9883323906577
+        }
+      },
+      "clean_pulls": [
+        {
+          "across_depth_um": [
+            14.456829071044922,
+            13.618117332458496
+          ],
+          "deposit": 643.8062,
+          "retained": 1679.95085,
+          "balance": -1.7e-05
+        },
+        {
+          "across_depth_um": [
+            7.7301812171936035,
+            7.403803825378418
+          ],
+          "deposit": 338.85624,
+          "retained": 1341.09456,
+          "balance": 3e-05
+        },
+        {
+          "across_depth_um": [
+            4.612338066101074,
+            4.729712963104248
+          ],
+          "deposit": 218.23414,
+          "retained": 1122.86044,
+          "balance": 8e-06
+        },
+        {
+          "across_depth_um": [
+            2.750060558319092,
+            2.84220027923584
+          ],
+          "deposit": 143.56655,
+          "retained": 979.29389,
+          "balance": 8e-06
+        }
+      ],
+      "artist": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.29497,
+            "brush_paint": 2140.64596,
+            "deposit": 426.29497,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.007625272331154684,
+            "mean_entry_depth": 0.00043225177796557546,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": -7e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 750.04843,
+            "brush_paint": 2000.00363,
+            "deposit": 397.0582,
+            "pickup": 73.30474,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.6440101265907288,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.00011
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 878.67889,
+            "brush_paint": 1871.37311,
+            "deposit": 128.63046,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.643190324306488,
+            "donor_in_prints": [
+              15.095757484436035,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -5.3e-05
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 992.74409,
+            "brush_paint": 1757.30786,
+            "deposit": 114.06521,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6427537798881531,
+            "donor_in_prints": [
+              15.095305442810059,
+              5.482416152954102
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -1.1e-05
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 1236.65052,
+            "brush_paint": 1513.40157,
+            "deposit": 243.90656,
+            "pickup": 0.00014,
+            "contrast_fraction_in_entry": 0.9967320261437909,
+            "mean_entry_depth": 0.642389714717865,
+            "donor_in_prints": [
+              15.096235275268555,
+              5.483344078063965
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000146
+          }
+        ],
+        "decoded_sha256": "b423ad86ebca77afab6c19babfd349a8ae3a56d2dbaadefc0626bf7eb41d972e"
+      }
+    },
+    "half": {
+      "charge": 2912.76104,
+      "red_entry": {
+        "pale": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "strong": {
+          "fraction": 0.9831156649108882,
+          "along": {
+            "runs": 217,
+            "mean_px": 62.78801843317972,
+            "p90_px": 195.4
+          },
+          "across": {
+            "runs": 364,
+            "mean_px": 37.43131868131868,
+            "p90_px": 72.0
+          }
+        },
+        "dark_red": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "along_rgb_change_1px": 5.903359659512786,
+        "along_rgb_change_3px": 9.04505750647475,
+        "along_rgb_change_7px": 12.146836868923039
+      },
+      "rgb_mae": 37.14986640902598,
+      "crossing": {
+        "brushes": {
+          "donor": {
+            "hairs": 53,
+            "load": 4759.57891,
+            "fill": 0.622272,
+            "tip_color": "#1a52ef",
+            "picked_up_coat": 152.80463,
+            "between_hairs": 18.14057,
+            "coat_color": "#1a52ef"
+          },
+          "receiver": {
+            "hairs": 58,
+            "load": 2275.68541,
+            "fill": 0.294443,
+            "tip_color": "#9e4b44",
+            "picked_up_coat": 49.25899,
+            "between_hairs": 3.73285,
+            "coat_color": "#1a52ef"
+          }
+        },
+        "time_seconds": 1.071915,
+        "supplied": 10315.91362,
+        "wiped": 0.0,
+        "on_paper": 3280.64955,
+        "balance_error": -0.000246,
+        "last_stroke": {
+          "deposited": 1273.34212,
+          "picked_up": 636.26629,
+          "pickup_film_deposited": 36.89597,
+          "lift_film_deposited": 102.4188,
+          "interhair_film_deposited": 22.88398,
+          "release_bead_deposited": 16.10249,
+          "displaced_volume": 1231.4381612543477,
+          "displaced_donor": 592.9348275749956
+        },
+        "tracer": {
+          "supplied": 7403.152583122253,
+          "wiped": 0.0,
+          "on_brushes": {
+            "donor": 4759.578910905603,
+            "receiver": 53.72483212493505
+          },
+          "last_deposited": 582.5414714234739,
+          "last_picked_up": 636.266296083974
+        }
+      },
+      "clean_pulls": [
+        {
+          "across_depth_um": [
+            5.253794193267822,
+            4.570016860961914
+          ],
+          "deposit": 298.45098,
+          "retained": 863.42757,
+          "balance": -2.8e-05
+        },
+        {
+          "across_depth_um": [
+            1.5996415615081787,
+            1.597563624382019
+          ],
+          "deposit": 91.98593,
+          "retained": 771.44161,
+          "balance": 4e-06
+        },
+        {
+          "across_depth_um": [
+            0.8304452300071716,
+            0.89409339427948
+          ],
+          "deposit": 51.93541,
+          "retained": 719.50619,
+          "balance": 1.2e-05
+        },
+        {
+          "across_depth_um": [
+            0.5327660441398621,
+            0.5874477028846741
+          ],
+          "deposit": 36.65569,
+          "retained": 682.85047,
+          "balance": 4.7e-05
+        }
+      ],
+      "artist": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.29497,
+            "brush_paint": 2140.64596,
+            "deposit": 426.29497,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.007625272331154684,
+            "mean_entry_depth": 0.00043225177796557546,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": -7e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 617.99113,
+            "brush_paint": 970.18239,
+            "deposit": 297.25093,
+            "pickup": 105.55477,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.42144423723220825,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 3728.81938,
+            "balance_error": -9.6e-05
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 686.60503,
+            "brush_paint": 901.5685,
+            "deposit": 68.6139,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.4209407866001129,
+            "donor_in_prints": [
+              14.353838920593262,
+              0.0
+            ],
+            "supplied": 3728.81938,
+            "balance_error": -0.000116
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 740.12139,
+            "brush_paint": 848.05214,
+            "deposit": 53.51636,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.4205414056777954,
+            "donor_in_prints": [
+              14.352765083312988,
+              8.409280776977539
+            ],
+            "supplied": 3728.81938,
+            "balance_error": -0.000109
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 815.90843,
+            "brush_paint": 772.26503,
+            "deposit": 75.78721,
+            "pickup": 0.00017,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.4197996258735657,
+            "donor_in_prints": [
+              14.363934516906738,
+              8.414422988891602
+            ],
+            "supplied": 3728.81938,
+            "balance_error": -3.9e-05
+          }
+        ],
+        "decoded_sha256": "380684a66b5a8e899293228d9a813ff5c2d2a04cda5bae1e2f09e93047774b66"
+      }
+    },
+    "left band": {
+      "charge": 5825.52203,
+      "red_entry": {
+        "pale": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "strong": {
+          "fraction": 0.9949491305288982,
+          "along": {
+            "runs": 161,
+            "mean_px": 85.64596273291926,
+            "p90_px": 198.0
+          },
+          "across": {
+            "runs": 264,
+            "mean_px": 52.23106060606061,
+            "p90_px": 74.0
+          }
+        },
+        "dark_red": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "along_rgb_change_1px": 2.814242942445881,
+        "along_rgb_change_3px": 3.988887183872883,
+        "along_rgb_change_7px": 5.372526697807992
+      },
+      "rgb_mae": 27.36113832478096,
+      "crossing": {
+        "brushes": {
+          "donor": {
+            "hairs": 53,
+            "load": 4759.57891,
+            "fill": 0.622272,
+            "tip_color": "#1a52ef",
+            "picked_up_coat": 152.80463,
+            "between_hairs": 18.14057,
+            "coat_color": "#1a52ef"
+          },
+          "receiver": {
+            "hairs": 58,
+            "load": 4370.61717,
+            "fill": 0.575099,
+            "tip_color": "#e14934",
+            "picked_up_coat": 22.00703,
+            "between_hairs": 4.11005,
+            "coat_color": "#1a52ef"
+          }
+        },
+        "time_seconds": 1.071915,
+        "supplied": 13228.67461,
+        "wiped": 0.0,
+        "on_paper": 4098.47914,
+        "balance_error": -0.000615,
+        "last_stroke": {
+          "deposited": 2089.01229,
+          "picked_up": 634.10687,
+          "pickup_film_deposited": 25.85611,
+          "lift_film_deposited": 99.35163,
+          "interhair_film_deposited": 19.2347,
+          "release_bead_deposited": 19.35104,
+          "displaced_volume": 1439.177058625854,
+          "displaced_donor": 477.443099516865
+        },
+        "tracer": {
+          "supplied": 7403.152583122253,
+          "wiped": 0.0,
+          "on_brushes": {
+            "donor": 4759.578910905603,
+            "receiver": 24.87950876621834
+          },
+          "last_deposited": 609.2273737648948,
+          "last_picked_up": 634.1068676335974
+        }
+      },
+      "clean_pulls": [
+        {
+          "across_depth_um": [
+            8.449274063110352,
+            15.257741928100586
+          ],
+          "deposit": 621.21014,
+          "retained": 1702.54686,
+          "balance": 0.00011
+        },
+        {
+          "across_depth_um": [
+            3.5987565517425537,
+            8.652405738830566
+          ],
+          "deposit": 322.37554,
+          "retained": 1380.17132,
+          "balance": 0.000107
+        },
+        {
+          "across_depth_um": [
+            2.390911340713501,
+            5.977370738983154
+          ],
+          "deposit": 219.28394,
+          "retained": 1160.8873,
+          "balance": 0.000187
+        },
+        {
+          "across_depth_um": [
+            1.6749026775360107,
+            3.7709619998931885
+          ],
+          "deposit": 151.85451,
+          "retained": 1009.0327,
+          "balance": 0.000279
+        }
+      ],
+      "artist": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.29497,
+            "brush_paint": 2140.64596,
+            "deposit": 426.29497,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.007625272331154684,
+            "mean_entry_depth": 0.00043225177796557546,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": -7e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 744.07541,
+            "brush_paint": 2005.97676,
+            "deposit": 390.07953,
+            "pickup": 72.29909,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.5811007022857666,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 4890.69796,
+            "balance_error": -0.000172
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 868.56173,
+            "brush_paint": 1881.49045,
+            "deposit": 124.48631,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.5804356336593628,
+            "donor_in_prints": [
+              14.464776992797852,
+              0.0
+            ],
+            "supplied": 4890.69796,
+            "balance_error": -0.000175
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 978.61186,
+            "brush_paint": 1771.44032,
+            "deposit": 110.05014,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.5801491141319275,
+            "donor_in_prints": [
+              14.46453857421875,
+              5.398135662078857
+            ],
+            "supplied": 4890.69796,
+            "balance_error": -0.000183
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 1211.29004,
+            "brush_paint": 1538.76206,
+            "deposit": 232.67831,
+            "pickup": 0.00013,
+            "contrast_fraction_in_entry": 0.9967320261437909,
+            "mean_entry_depth": 0.580195426940918,
+            "donor_in_prints": [
+              14.465707778930664,
+              5.39897346496582
+            ],
+            "supplied": 4890.69796,
+            "balance_error": -8.6e-05
+          }
+        ],
+        "decoded_sha256": "f683d763046eeccee629601d2293011bc7487954033383363ad5ae2d9a9bc3ac"
+      }
+    },
+    "right band": {
+      "charge": 5825.52201,
+      "red_entry": {
+        "pale": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "strong": {
+          "fraction": 0.9968973230391803,
+          "along": {
+            "runs": 154,
+            "mean_px": 89.71428571428571,
+            "p90_px": 200.0
+          },
+          "across": {
+            "runs": 255,
+            "mean_px": 54.180392156862744,
+            "p90_px": 74.0
+          }
+        },
+        "dark_red": {
+          "fraction": 0.0,
+          "along": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          },
+          "across": {
+            "runs": 0,
+            "mean_px": null,
+            "p90_px": null
+          }
+        },
+        "along_rgb_change_1px": 2.892032195976562,
+        "along_rgb_change_3px": 4.304911994690478,
+        "along_rgb_change_7px": 5.572988396864869
+      },
+      "rgb_mae": 31.290157557854986,
+      "crossing": {
+        "brushes": {
+          "donor": {
+            "hairs": 53,
+            "load": 4759.57891,
+            "fill": 0.622272,
+            "tip_color": "#1a52ef",
+            "picked_up_coat": 152.80463,
+            "between_hairs": 18.14057,
+            "coat_color": "#1a52ef"
+          },
+          "receiver": {
+            "hairs": 58,
+            "load": 4393.93316,
+            "fill": 0.57826,
+            "tip_color": "#e14934",
+            "picked_up_coat": 21.424,
+            "between_hairs": 4.29378,
+            "coat_color": "#1a52ef"
+          }
+        },
+        "time_seconds": 1.071915,
+        "supplied": 13228.67459,
+        "wiped": 0.0,
+        "on_paper": 4075.16246,
+        "balance_error": 6.1e-05,
+        "last_stroke": {
+          "deposited": 2067.85786,
+          "picked_up": 636.26911,
+          "pickup_film_deposited": 28.68929,
+          "lift_film_deposited": 99.56384,
+          "interhair_film_deposited": 19.35602,
+          "release_bead_deposited": 18.27348,
+          "displaced_volume": 1463.3044514321555,
+          "displaced_donor": 484.56672120370774
+        },
+        "tracer": {
+          "supplied": 7403.152583122253,
+          "wiped": 0.0,
+          "on_brushes": {
+            "donor": 4759.578910905603,
+            "receiver": 24.432480919648945
+          },
+          "last_deposited": 611.8366346396683,
+          "last_picked_up": 636.2691075952679
+        }
+      },
+      "clean_pulls": [
+        {
+          "across_depth_um": [
+            16.25446128845215,
+            7.086383819580078
+          ],
+          "deposit": 630.49358,
+          "retained": 1693.26341,
+          "balance": 4.9e-05
+        },
+        {
+          "across_depth_um": [
+            9.052495002746582,
+            2.977088451385498
+          ],
+          "deposit": 325.91644,
+          "retained": 1367.3471,
+          "balance": -7.5e-05
+        },
+        {
+          "across_depth_um": [
+            5.998233795166016,
+            1.9812464714050293
+          ],
+          "deposit": 217.99634,
+          "retained": 1149.3507,
+          "balance": -2.2e-05
+        },
+        {
+          "across_depth_um": [
+            3.6310815811157227,
+            1.3790080547332764
+          ],
+          "deposit": 147.89844,
+          "retained": 1001.45226,
+          "balance": -2.5e-05
+        }
+      ],
+      "artist": {
+        "strokes": [
+          {
+            "stroke": 1,
+            "paint_on_canvas": 426.29497,
+            "brush_paint": 2140.64596,
+            "deposit": 426.29497,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.007625272331154684,
+            "mean_entry_depth": 0.00043225177796557546,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 2566.94086,
+            "balance_error": -7e-05
+          },
+          {
+            "stroke": 2,
+            "paint_on_canvas": 749.44401,
+            "brush_paint": 2000.60801,
+            "deposit": 395.67808,
+            "pickup": 72.52904,
+            "contrast_fraction_in_entry": 1.0,
+            "mean_entry_depth": 0.6303809285163879,
+            "donor_in_prints": [
+              0.0,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -7.5e-05
+          },
+          {
+            "stroke": 3,
+            "paint_on_canvas": 874.78268,
+            "brush_paint": 1875.26941,
+            "deposit": 125.33867,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9989106753812637,
+            "mean_entry_depth": 0.629978358745575,
+            "donor_in_prints": [
+              14.467547416687012,
+              0.0
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000151
+          },
+          {
+            "stroke": 4,
+            "paint_on_canvas": 984.65994,
+            "brush_paint": 1765.39224,
+            "deposit": 109.87726,
+            "pickup": 0.0,
+            "contrast_fraction_in_entry": 0.9978213507625272,
+            "mean_entry_depth": 0.6298345327377319,
+            "donor_in_prints": [
+              14.466638565063477,
+              5.556824684143066
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000239
+          },
+          {
+            "stroke": 5,
+            "paint_on_canvas": 1219.52063,
+            "brush_paint": 1530.53166,
+            "deposit": 234.86081,
+            "pickup": 0.00013,
+            "contrast_fraction_in_entry": 0.9967320261437909,
+            "mean_entry_depth": 0.6299082040786743,
+            "donor_in_prints": [
+              14.466629028320312,
+              5.55757999420166
+            ],
+            "supplied": 4890.6979,
+            "balance_error": -0.000347
+          }
+        ],
+        "decoded_sha256": "2425d0ec104ef5aa7be0631d312f884a064924d97868f03093aa2a62ca1f1c92"
+      }
+    }
+  },
+  "reference": {
+    "pale": {
+      "fraction": 0.010678981167472401,
+      "along": {
+        "runs": 38,
+        "mean_px": 3.8947368421052633,
+        "p90_px": 10.200000000000017
+      },
+      "across": {
+        "runs": 53,
+        "mean_px": 2.792452830188679,
+        "p90_px": 5.800000000000004
+      }
+    },
+    "strong": {
+      "fraction": 0.9613969261851505,
+      "along": {
+        "runs": 234,
+        "mean_px": 56.94017094017094,
+        "p90_px": 188.00000000000034
+      },
+      "across": {
+        "runs": 385,
+        "mean_px": 34.60779220779221,
+        "p90_px": 74.0
+      }
+    },
+    "dark_red": {
+      "fraction": 0.0,
+      "along": {
+        "runs": 0,
+        "mean_px": null,
+        "p90_px": null
+      },
+      "across": {
+        "runs": 0,
+        "mean_px": null,
+        "p90_px": null
+      }
+    },
+    "along_rgb_change_1px": 7.142592184262699,
+    "along_rgb_change_3px": 15.784887480837746,
+    "along_rgb_change_7px": 21.59259753345519
+  },
+  "four_pull_tracks": {
+    "uniform": [
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6671139569142807,
+          "lateral_rms": 0.02760258375654772,
+          "lateral_corr": 0.7144361624316521
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6800339555241515,
+          "lateral_rms": 0.02081045886784431,
+          "lateral_corr": 0.717619434959748
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6829276119076443,
+          "lateral_rms": 0.02356052893233563,
+          "lateral_corr": 0.6644432808479811
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6807022708983493,
+          "lateral_rms": 0.028125524091011277,
+          "lateral_corr": 0.6608554069746325
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6698531234958649,
+          "lateral_rms": 0.052160809882876864,
+          "lateral_corr": 0.6998845539686197
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6697903786139079,
+          "lateral_rms": 0.0548084972861354,
+          "lateral_corr": 0.7105241011739686
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6564033002241313,
+          "lateral_rms": 0.0659232052864938,
+          "lateral_corr": 0.7221350278106591
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6509450627097685,
+          "lateral_rms": 0.07192618757054443,
+          "lateral_corr": 0.6028219320578846
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6239485032793181,
+          "lateral_rms": 0.0964312397314312,
+          "lateral_corr": 0.749585689378028
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6144379673791438,
+          "lateral_rms": 0.0917867647981659,
+          "lateral_corr": 0.6485570472399154
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5888226056601663,
+          "lateral_rms": 0.11026817791631881,
+          "lateral_corr": 0.6353756818983158
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5842332528607038,
+          "lateral_rms": 0.1217245769383124,
+          "lateral_corr": 0.6864675400685333
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5450931773651687,
+          "lateral_rms": 0.12962924116563304,
+          "lateral_corr": 0.6910101242230734
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5181544289387426,
+          "lateral_rms": 0.12332298201628134,
+          "lateral_corr": 0.471575334064796
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.49085631773165506,
+          "lateral_rms": 0.1408805511789598,
+          "lateral_corr": 0.5267823999281748
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5018920881665979,
+          "lateral_rms": 0.15418552327758206,
+          "lateral_corr": 0.6577478429422178
+        }
+      ]
+    ],
+    "half": [
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6341068537506745,
+          "lateral_rms": 0.10331731669790829,
+          "lateral_corr": 0.7628866024010282
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5955278808219984,
+          "lateral_rms": 0.11261539136634449,
+          "lateral_corr": 0.6478332522698192
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.555667702240827,
+          "lateral_rms": 0.12915981615252264,
+          "lateral_corr": 0.5495707968416808
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5187658246481774,
+          "lateral_rms": 0.1519566969706201,
+          "lateral_corr": 0.6298250792423452
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.4368421308518448,
+          "lateral_rms": 0.15162118865019789,
+          "lateral_corr": 0.5912760694457887
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.3961726432314667,
+          "lateral_rms": 0.13701495441662026,
+          "lateral_corr": 0.39735862266959043
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.36979137799429224,
+          "lateral_rms": 0.14279700796580275,
+          "lateral_corr": 0.3408536067986916
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.37272174134919234,
+          "lateral_rms": 0.16774082667385284,
+          "lateral_corr": 0.5379269886558482
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.3158287267299679,
+          "lateral_rms": 0.14122092616083956,
+          "lateral_corr": 0.3887770925967831
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.2908349525996585,
+          "lateral_rms": 0.13019555895107504,
+          "lateral_corr": 0.2998771040651412
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.27120666267994925,
+          "lateral_rms": 0.12786534539740788,
+          "lateral_corr": 0.2576103250491328
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.29290074388113607,
+          "lateral_rms": 0.15675440250426684,
+          "lateral_corr": 0.41508772899839397
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.24794173558339777,
+          "lateral_rms": 0.12785923655223094,
+          "lateral_corr": 0.3082517194965744
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.23424208522247736,
+          "lateral_rms": 0.11850339470837847,
+          "lateral_corr": 0.2644187311729189
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.21736653004866713,
+          "lateral_rms": 0.11167587587838498,
+          "lateral_corr": 0.23049645761543364
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.24375944572023006,
+          "lateral_rms": 0.14395379507802705,
+          "lateral_corr": 0.30677806782803646
+        }
+      ]
+    ],
+    "left band": [
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6592805433604138,
+          "lateral_rms": 0.0500429072595178,
+          "lateral_corr": 0.6094876334612479
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6555948104967714,
+          "lateral_rms": 0.07171242207990515,
+          "lateral_corr": 0.6720361033615608
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6516241011653855,
+          "lateral_rms": 0.0883970782702544,
+          "lateral_corr": 0.768310802794122
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6537007595831125,
+          "lateral_rms": 0.09344143863898001,
+          "lateral_corr": 0.7554177951168237
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6267139238536971,
+          "lateral_rms": 0.11523810938032715,
+          "lateral_corr": 0.8160377476807311
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6122504857798975,
+          "lateral_rms": 0.13100640132542793,
+          "lateral_corr": 0.8078870362146222
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5944370706378261,
+          "lateral_rms": 0.14539408811572635,
+          "lateral_corr": 0.7854908518884606
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.607144399301262,
+          "lateral_rms": 0.13457493435895487,
+          "lateral_corr": 0.7905893531894356
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5757607580597327,
+          "lateral_rms": 0.1491200725085221,
+          "lateral_corr": 0.8541098303945911
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5613113113113113,
+          "lateral_rms": 0.15602275515786204,
+          "lateral_corr": 0.8359391221545126
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.530928662067356,
+          "lateral_rms": 0.1764768098342679,
+          "lateral_corr": 0.7755703223414533
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5500618265324148,
+          "lateral_rms": 0.16093488955345384,
+          "lateral_corr": 0.7730501406090434
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5176130258699064,
+          "lateral_rms": 0.16623761819939556,
+          "lateral_corr": 0.8446846469110638
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.49514121965102353,
+          "lateral_rms": 0.16094323322527168,
+          "lateral_corr": 0.7812259100084009
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.4609209317250332,
+          "lateral_rms": 0.18365168519691386,
+          "lateral_corr": 0.7291953414773171
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.4785609138550314,
+          "lateral_rms": 0.17658156348593285,
+          "lateral_corr": 0.7366866926720418
+        }
+      ]
+    ],
+    "right band": [
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6496181016418469,
+          "lateral_rms": 0.07178882461414872,
+          "lateral_corr": 0.9045132242025016
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6570001373922941,
+          "lateral_rms": 0.07013957275962096,
+          "lateral_corr": 0.8498115464486765
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.660954964678656,
+          "lateral_rms": 0.06713758688730352,
+          "lateral_corr": 0.7021456844551641
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6587136155763607,
+          "lateral_rms": 0.07051174691820652,
+          "lateral_corr": 0.8320144490344747
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.613991433419388,
+          "lateral_rms": 0.12934538959635067,
+          "lateral_corr": 0.910853859991443
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6134114506663526,
+          "lateral_rms": 0.13014450437137334,
+          "lateral_corr": 0.8543358538395677
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6053344223878492,
+          "lateral_rms": 0.12623091389894775,
+          "lateral_corr": 0.807748735690436
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.6068912049304206,
+          "lateral_rms": 0.13070988285935248,
+          "lateral_corr": 0.8570595429599523
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5644219502827166,
+          "lateral_rms": 0.1619034515167183,
+          "lateral_corr": 0.8438061893454127
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5570904237570904,
+          "lateral_rms": 0.1661691259095152,
+          "lateral_corr": 0.8340094268751832
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.5375718946145281,
+          "lateral_rms": 0.16216593148246197,
+          "lateral_corr": 0.8246835602943062
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.541839879094781,
+          "lateral_rms": 0.16693751942648638,
+          "lateral_corr": 0.7979270282549861
+        }
+      ],
+      [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.4996115381436482,
+          "lateral_rms": 0.17525890504395944,
+          "lateral_corr": 0.7954847796016995
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.48508802920567623,
+          "lateral_rms": 0.17578203177276827,
+          "lateral_corr": 0.7414769779090888
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.45712966069145233,
+          "lateral_rms": 0.17233064047281507,
+          "lateral_corr": 0.7654284197234179
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 15,
+          "mean_signal": 0.4751359202339594,
+          "lateral_rms": 0.18089167515648608,
+          "lateral_corr": 0.7358040444433909
+        }
+      ]
+    ],
+    "Werner upper": {
+      "initial_width_px": 55.72,
+      "samples": [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 14,
+          "mean_signal": 0.9762271205599757,
+          "lateral_rms": 0.017892332787175984,
+          "lateral_corr": 0.17286986123862516
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 14,
+          "mean_signal": 0.9684901084129628,
+          "lateral_rms": 0.028346488043402823,
+          "lateral_corr": 0.14428247920111903
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 14,
+          "mean_signal": 0.9789680641904459,
+          "lateral_rms": 0.015933567794028342,
+          "lateral_corr": 0.01770272132431553
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 14,
+          "mean_signal": 0.9805033254748625,
+          "lateral_rms": 0.02629706092734654,
+          "lateral_corr": 0.43872822639377834
+        }
+      ]
+    },
+    "Werner lower": {
+      "initial_width_px": 47.08,
+      "samples": [
+        {
+          "interval": [
+            0.2,
+            0.4
+          ],
+          "lag_px": 12,
+          "mean_signal": 0.6285937551956905,
+          "lateral_rms": 0.12364354054568036,
+          "lateral_corr": 0.22334499252448073
+        },
+        {
+          "interval": [
+            0.4,
+            0.6
+          ],
+          "lag_px": 12,
+          "mean_signal": 0.7517021498815394,
+          "lateral_rms": 0.23484144616138874,
+          "lateral_corr": 0.8398888864283942
+        },
+        {
+          "interval": [
+            0.6,
+            0.8
+          ],
+          "lag_px": 12,
+          "mean_signal": 0.6693168844700118,
+          "lateral_rms": 0.2702190666226677,
+          "lateral_corr": 0.9167503598581412
+        },
+        {
+          "interval": [
+            0.8,
+            0.9
+          ],
+          "lag_px": 12,
+          "mean_signal": 0.3655216035246134,
+          "lateral_rms": 0.1594236331078726,
+          "lateral_corr": 0.7002305383972687
+        }
+      ]
+    }
+  }
+}
