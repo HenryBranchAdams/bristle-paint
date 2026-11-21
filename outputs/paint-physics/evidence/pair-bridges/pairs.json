@@ -1,0 +1,1977 @@
+{
+  "kernel": "6c59ffba620c2f28",
+  "radius": 0.5,
+  "tip_per_hair": 2,
+  "rows": [
+    {
+      "mode": "starter",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 1.3821882698557602,
+      "blue": 0.0,
+      "tip_left": 2.6178131103515625,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 1.3821882698557602,
+      "blue": 0.0,
+      "tip_left": 2.6178131103515625,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 1.3821882698557602,
+      "blue": 0.007354620051466165,
+      "tip_left": 2.625166177749634,
+      "coat_left": 0.042645376175642014
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 1.3821882698557602,
+      "blue": 0.007354620051466165,
+      "tip_left": 2.625166177749634,
+      "coat_left": 0.042645376175642014
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 1.3821882678766997,
+      "blue": 0.07354623377350425,
+      "tip_left": 2.6913580894470215,
+      "coat_left": 0.42645376920700073
+    },
+    {
+      "mode": "starter",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 1.3821882678766997,
+      "blue": 0.07354623377350425,
+      "tip_left": 2.6913580894470215,
+      "coat_left": 0.42645376920700073
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 2.490876018864583,
+      "blue": 0.0,
+      "tip_left": 1.5091233253479004,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 2.490876018864583,
+      "blue": 0.0,
+      "tip_left": 1.5091233253479004,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 2.490876018864583,
+      "blue": 0.012472427803104218,
+      "tip_left": 1.5215972661972046,
+      "coat_left": 0.037527598440647125
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 2.490876018864583,
+      "blue": 0.012472427803104218,
+      "tip_left": 1.5215972661972046,
+      "coat_left": 0.037527598440647125
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 2.4908760182825063,
+      "blue": 0.12472428090713099,
+      "tip_left": 1.6338492631912231,
+      "coat_left": 0.37527576088905334
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 2.4908760182825063,
+      "blue": 0.12472428090713099,
+      "tip_left": 1.6338492631912231,
+      "coat_left": 0.37527576088905334
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 3.4834236750052696,
+      "blue": 0.0,
+      "tip_left": 0.5165761113166809,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 3.4834236750052696,
+      "blue": 0.0,
+      "tip_left": 0.5165761113166809,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 3.4834236750052696,
+      "blue": 0.01653645160865917,
+      "tip_left": 0.5331128239631653,
+      "coat_left": 0.03346354141831398
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 3.4834236750052696,
+      "blue": 0.01653645160865917,
+      "tip_left": 0.5331128239631653,
+      "coat_left": 0.03346354141831398
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 3.4834236720948866,
+      "blue": 0.16536460858291516,
+      "tip_left": 0.6819410920143127,
+      "coat_left": 0.3346354365348816
+    },
+    {
+      "mode": "starter",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 3.4834236720948866,
+      "blue": 0.16536460858291516,
+      "tip_left": 0.6819410920143127,
+      "coat_left": 0.3346354365348816
+    },
+    {
+      "mode": "starter",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 3.9999995332550498,
+      "blue": 0.0,
+      "tip_left": 0.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 3.9999995332550498,
+      "blue": 0.0,
+      "tip_left": 0.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 4.020911729312399,
+      "blue": 0.020911346537284863,
+      "tip_left": 0.0,
+      "coat_left": 0.02908865362405777
+    },
+    {
+      "mode": "starter",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 4.020911729312399,
+      "blue": 0.020911346537284863,
+      "tip_left": 0.0,
+      "coat_left": 0.02908865362405777
+    },
+    {
+      "mode": "starter",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 4.207057835316618,
+      "blue": 0.20705798313114035,
+      "tip_left": 0.0,
+      "coat_left": 0.29294201731681824
+    },
+    {
+      "mode": "starter",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 4.207057835316618,
+      "blue": 0.20705798313114035,
+      "tip_left": 0.0,
+      "coat_left": 0.29294201731681824
+    },
+    {
+      "mode": "starter",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 1.3166949894733193,
+      "blue": 0.0,
+      "tip_left": 2.683305025100708,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 1.3166949894733193,
+      "blue": 0.0,
+      "tip_left": 2.683305025100708,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 1.3166949894733193,
+      "blue": 0.007031606645467794,
+      "tip_left": 2.6903371810913086,
+      "coat_left": 0.04296838119626045
+    },
+    {
+      "mode": "starter",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 1.3166949894733193,
+      "blue": 0.007031606645467794,
+      "tip_left": 2.6903371810913086,
+      "coat_left": 0.04296838119626045
+    },
+    {
+      "mode": "starter",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 1.3166949894733193,
+      "blue": 0.07031607443354747,
+      "tip_left": 2.753619909286499,
+      "coat_left": 0.4296838939189911
+    },
+    {
+      "mode": "starter",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 1.3166949894733193,
+      "blue": 0.07031607443354747,
+      "tip_left": 2.753619909286499,
+      "coat_left": 0.4296838939189911
+    },
+    {
+      "mode": "starter",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "starter",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "starter",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "starter",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "starter",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 1.3821882698557602,
+      "blue": 0.0,
+      "tip_left": 2.6178131103515625,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 1.3821882698557602,
+      "blue": 0.007354620051466165,
+      "tip_left": 2.625166177749634,
+      "coat_left": 0.042645376175642014
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 1.3821882678766997,
+      "blue": 0.07354623377350425,
+      "tip_left": 2.6913580894470215,
+      "coat_left": 0.42645376920700073
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 2.490876018864583,
+      "blue": 0.0,
+      "tip_left": 1.5091233253479004,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 2.490876018864583,
+      "blue": 0.012472427803104218,
+      "tip_left": 1.5215972661972046,
+      "coat_left": 0.037527598440647125
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 2.4908760182825063,
+      "blue": 0.12472428090713099,
+      "tip_left": 1.6338492631912231,
+      "coat_left": 0.37527576088905334
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 3.4834236750052696,
+      "blue": 0.0,
+      "tip_left": 0.5165761113166809,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 3.4834236750052696,
+      "blue": 0.01653645160865917,
+      "tip_left": 0.5331128239631653,
+      "coat_left": 0.03346354141831398
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 3.4834236720948866,
+      "blue": 0.16536460858291516,
+      "tip_left": 0.6819410920143127,
+      "coat_left": 0.3346354365348816
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 3.9999995332550498,
+      "blue": 0.0,
+      "tip_left": 0.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 4.020911729312399,
+      "blue": 0.020911346537284863,
+      "tip_left": 0.0,
+      "coat_left": 0.02908865362405777
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 4.207057835316618,
+      "blue": 0.20705798313114035,
+      "tip_left": 0.0,
+      "coat_left": 0.29294201731681824
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 1.3166949894733193,
+      "blue": 0.0,
+      "tip_left": 2.683305025100708,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 1.3166949894733193,
+      "blue": 0.007031606645467794,
+      "tip_left": 2.6903371810913086,
+      "coat_left": 0.04296838119626045
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 1.3166949894733193,
+      "blue": 0.07031607443354747,
+      "tip_left": 2.753619909286499,
+      "coat_left": 0.4296838939189911
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped pairs",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.049999999765532266,
+      "blue": 0.049999999765532266,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.049999999765532266,
+      "blue": 0.049999999765532266,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.49999996040514816,
+      "blue": 0.49999996040514816,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.49999996040514816,
+      "blue": 0.49999996040514816,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.04999998430008645,
+      "blue": 0.04999998430008645,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.04999998430008645,
+      "blue": 0.04999998430008645,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.4999999976316758,
+      "blue": 0.4999999976316758,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.4999999976316758,
+      "blue": 0.4999999976316758,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.04999999459744231,
+      "blue": 0.04999999459744231,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.04999999459744231,
+      "blue": 0.04999999459744231,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.4999999775574224,
+      "blue": 0.4999999775574224,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.4999999775574224,
+      "blue": 0.4999999775574224,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0500000069653197,
+      "blue": 0.0500000069653197,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0500000069653197,
+      "blue": 0.0500000069653197,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.4999999405717972,
+      "blue": 0.4999999405717972,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.4999999405717972,
+      "blue": 0.4999999405717972,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.049999995090219684,
+      "blue": 0.049999995090219684,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.049999995090219684,
+      "blue": 0.049999995090219684,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.5000000217637997,
+      "blue": 0.5000000217637997,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.5000000217637997,
+      "blue": 0.5000000217637997,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "exterior stock",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.049999999765532266,
+      "blue": 0.049999999765532266,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 0.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.49999996040514816,
+      "blue": 0.49999996040514816,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.04999998430008645,
+      "blue": 0.04999998430008645,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.4999999976316758,
+      "blue": 0.4999999976316758,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.04999999459744231,
+      "blue": 0.04999999459744231,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 1.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.4999999775574224,
+      "blue": 0.4999999775574224,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0500000069653197,
+      "blue": 0.0500000069653197,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 2.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.4999999405717972,
+      "blue": 0.4999999405717972,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.049999995090219684,
+      "blue": 0.049999995090219684,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 3.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.5000000217637997,
+      "blue": 0.5000000217637997,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.0
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.025,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.05000000074505806
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": false,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    },
+    {
+      "mode": "grouped exterior",
+      "center_separation": 4.5,
+      "exterior_per_hair": 0.25,
+      "grouped": true,
+      "laid": 0.0,
+      "blue": 0.0,
+      "tip_left": 4.0,
+      "coat_left": 0.5
+    }
+  ],
+  "sampling": [
+    {
+      "mode": "starter",
+      "grid": 2,
+      "max_step": 0.78,
+      "center_separation": 0.5,
+      "forward": 1.4692042088863673,
+      "reverse": 1.4692041604284896
+    },
+    {
+      "mode": "starter",
+      "grid": 2,
+      "max_step": 0.78,
+      "center_separation": 2.5,
+      "forward": 4.226910291217848,
+      "reverse": 4.22691024049567
+    },
+    {
+      "mode": "starter",
+      "grid": 2,
+      "max_step": 0.195,
+      "center_separation": 0.5,
+      "forward": 1.3876979989581741,
+      "reverse": 1.3876980030763661
+    },
+    {
+      "mode": "starter",
+      "grid": 2,
+      "max_step": 0.195,
+      "center_separation": 2.5,
+      "forward": 4.207440088960084,
+      "reverse": 4.2074403785788945
+    },
+    {
+      "mode": "starter",
+      "grid": 2,
+      "max_step": 0.04875,
+      "center_separation": 0.5,
+      "forward": 1.3693820185872028,
+      "reverse": 1.3693820520857116
+    },
+    {
+      "mode": "starter",
+      "grid": 2,
+      "max_step": 0.04875,
+      "center_separation": 2.5,
+      "forward": 4.202983911355659,
+      "reverse": 4.202984036880935
+    },
+    {
+      "mode": "starter",
+      "grid": 4,
+      "max_step": 0.78,
+      "center_separation": 0.5,
+      "forward": 1.4691617199860048,
+      "reverse": 1.4691616734853596
+    },
+    {
+      "mode": "starter",
+      "grid": 4,
+      "max_step": 0.78,
+      "center_separation": 2.5,
+      "forward": 4.227446727014637,
+      "reverse": 4.227446930347753
+    },
+    {
+      "mode": "starter",
+      "grid": 4,
+      "max_step": 0.195,
+      "center_separation": 0.5,
+      "forward": 1.3821882678766997,
+      "reverse": 1.3821883092341523
+    },
+    {
+      "mode": "starter",
+      "grid": 4,
+      "max_step": 0.195,
+      "center_separation": 2.5,
+      "forward": 4.207057835316618,
+      "reverse": 4.207058470697405
+    },
+    {
+      "mode": "starter",
+      "grid": 4,
+      "max_step": 0.04875,
+      "center_separation": 0.5,
+      "forward": 1.362666947492471,
+      "reverse": 1.3626669685963861
+    },
+    {
+      "mode": "starter",
+      "grid": 4,
+      "max_step": 0.04875,
+      "center_separation": 2.5,
+      "forward": 4.2023773271047276,
+      "reverse": 4.202379825753042
+    },
+    {
+      "mode": "starter",
+      "grid": 8,
+      "max_step": 0.78,
+      "center_separation": 0.5,
+      "forward": 1.4686387468882458,
+      "reverse": 1.468638695705522
+    },
+    {
+      "mode": "starter",
+      "grid": 8,
+      "max_step": 0.78,
+      "center_separation": 2.5,
+      "forward": 4.227575052908648,
+      "reverse": 4.2275754454773775
+    },
+    {
+      "mode": "starter",
+      "grid": 8,
+      "max_step": 0.195,
+      "center_separation": 0.5,
+      "forward": 1.379988355128475,
+      "reverse": 1.3799883952806482
+    },
+    {
+      "mode": "starter",
+      "grid": 8,
+      "max_step": 0.195,
+      "center_separation": 2.5,
+      "forward": 4.206939147712774,
+      "reverse": 4.206938167552313
+    },
+    {
+      "mode": "starter",
+      "grid": 8,
+      "max_step": 0.04875,
+      "center_separation": 0.5,
+      "forward": 1.3600927176556183,
+      "reverse": 1.3600927429360468
+    },
+    {
+      "mode": "starter",
+      "grid": 8,
+      "max_step": 0.04875,
+      "center_separation": 2.5,
+      "forward": 4.202193752600708,
+      "reverse": 4.202194388598281
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 2,
+      "max_step": 0.78,
+      "center_separation": 0.5,
+      "forward": 0.5000000138352334,
+      "reverse": 0.49999997793293005
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 2,
+      "max_step": 0.78,
+      "center_separation": 2.5,
+      "forward": 0.49999995905091055,
+      "reverse": 0.4999999673327693
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 2,
+      "max_step": 0.195,
+      "center_separation": 0.5,
+      "forward": 0.5000000068894224,
+      "reverse": 0.500000009528776
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 2,
+      "max_step": 0.195,
+      "center_separation": 2.5,
+      "forward": 0.49999999444844434,
+      "reverse": 0.49999998960356606
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 2,
+      "max_step": 0.04875,
+      "center_separation": 0.5,
+      "forward": 0.5000000235668267,
+      "reverse": 0.4999999814244802
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 2,
+      "max_step": 0.04875,
+      "center_separation": 2.5,
+      "forward": 0.49999992116568137,
+      "reverse": 0.5000000423103756
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 4,
+      "max_step": 0.78,
+      "center_separation": 0.5,
+      "forward": 0.5000000203626769,
+      "reverse": 0.5000000092413757
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 4,
+      "max_step": 0.78,
+      "center_separation": 2.5,
+      "forward": 0.499999980427674,
+      "reverse": 0.5000001371772669
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 4,
+      "max_step": 0.195,
+      "center_separation": 0.5,
+      "forward": 0.49999996040514816,
+      "reverse": 0.49999996936912794
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 4,
+      "max_step": 0.195,
+      "center_separation": 2.5,
+      "forward": 0.4999999405717972,
+      "reverse": 0.4999999368947101
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 4,
+      "max_step": 0.04875,
+      "center_separation": 0.5,
+      "forward": 0.4999999447624077,
+      "reverse": 0.4999999420579684
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 4,
+      "max_step": 0.04875,
+      "center_separation": 2.5,
+      "forward": 0.4999999974676257,
+      "reverse": 0.5000000166838845
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 8,
+      "max_step": 0.78,
+      "center_separation": 0.5,
+      "forward": 0.5000000419045136,
+      "reverse": 0.5000000985664599
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 8,
+      "max_step": 0.78,
+      "center_separation": 2.5,
+      "forward": 0.5000001314897382,
+      "reverse": 0.5000000632042223
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 8,
+      "max_step": 0.195,
+      "center_separation": 0.5,
+      "forward": 0.500000002563155,
+      "reverse": 0.5000001240174612
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 8,
+      "max_step": 0.195,
+      "center_separation": 2.5,
+      "forward": 0.5000001574352846,
+      "reverse": 0.4999999781288422
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 8,
+      "max_step": 0.04875,
+      "center_separation": 0.5,
+      "forward": 0.4999999344262136,
+      "reverse": 0.49999997313749134
+    },
+    {
+      "mode": "grouped exterior",
+      "grid": 8,
+      "max_step": 0.04875,
+      "center_separation": 2.5,
+      "forward": 0.49999993759431693,
+      "reverse": 0.5000000588981908
+    }
+  ]
+}

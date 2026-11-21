@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+Requiring neighboring hairs to share a mechanical group removed 94% of their shared deposit on the light prepared pull. The rounded ending persisted on both supports and the trial missed more dark tracks in scanned oils. [Pair spacing, two clean prints and oil endings](Pair-bridges.md)
+
 On the prepared light pull, 21.02 of the 23.85 units in the peeling film came from the tips. An earlier pressure release moved that deposit 4.49 mm upstream and left a faint end. Restricting tip supply also weakened dark endings on real oil scans. [Artist forks, two prints and six scanned endings](Lift-supply.md)
 
 A leveled undercoat now reaches its original drying deadline. The red crossing picked up 329.9 native units over fresh blue on prepared ground and zero after the simulated film set. Both the smooth and prepared light pulls still show a dense end at lift. [Matched supports, timed pickup and two clean prints](Leveling-age.md)

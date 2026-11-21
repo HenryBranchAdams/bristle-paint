@@ -16,7 +16,7 @@ from terminal_turn import registered_end
 from track_ground import GROUND, OLD, fit, gesture, on_ground, prepare_mark, rgb_samples, smudges
 
 
-def main(archive):
+def main(archive, *, factory=trial_kernel, modes=MODES, out=OUT):
     starter=json.loads((ROOT/"studies/artist-oil.json").read_text())
     protocol=json.loads(OLD.read_text())
     scale=protocol["scale"]*protocol["native_units_per_source_pixel"]
@@ -31,7 +31,7 @@ def main(archive):
         thumb.thumbnail((218,153),Image.Resampling.LANCZOS)
         ImageDraw.Draw(whole).text((x,y),f"{series}-{mark:02d} / {label}",fill="black")
         whole.paste(thumb,(x,y+21))
-    with ZipFile(archive) as z, np.load(GROUND) as cotton, trial_kernel() as lib:
+    with ZipFile(archive) as z, np.load(GROUND) as cotton, factory() as lib:
         lib.lift_settings.argtypes=[ct.c_int,ct.c_float,ct.c_double]
         relief=prepare(cotton["plain_relief_um"])
         for j,(series,mark) in enumerate((("oil0",7),("oil0",21),("oil0",36),("oil2",4),("oil2",9),("oil2",14))):
@@ -70,7 +70,7 @@ def main(archive):
                         s=brush.stats()
                         assert abs(s["balance_error"])<4e-6*s["supplied"]
                     dark=target>=.65
-                    rows.append(dict(series=series,mark=mark,mode=MODES[mode],load=amount,sites=len(target),
+                    rows.append(dict(series=series,mark=mark,mode=modes[mode],load=amount,sites=len(target),
                              mean_abs_contrast_error=float(np.abs(pred-target).mean()),
                              observed_dark=int(dark.sum()),predicted_dark=int((pred>=.65).sum()),
                              matching_dark=int(((pred>=.65)&dark).sum()),observed_mean=float(target.mean()),
@@ -80,15 +80,15 @@ def main(archive):
                             affine=scale*np.column_stack([inv[:2,:2],inv[:2,2]-low])
                             mapped=frame.transform(scan.size,Image.Transform.AFFINE,affine.ravel(),
                                                    Image.Resampling.BILINEAR,fillcolor=tuple(params["paper"]))
-                            overview(mapped,series,mark,1 if mode==0 else 2,MODES[mode])
+                            overview(mapped,series,mark,1 if mode==0 else 2,modes[mode])
                         x=152 if mode==0 else 300
                         plate.paste(frame.transform((128,128),Image.Transform.AFFINE,matrix.ravel(),
                                     Image.Resampling.BILINEAR,fillcolor=tuple(params["paper"])),(x,24+j*158))
-                        draw.text((x,4+j*158),MODES[mode],fill="black")
-    OUT.mkdir(parents=True,exist_ok=True)
-    whole.save(OUT/"Oil-pulls.png")
-    plate.save(OUT/"Oil-endings.png")
-    save(OUT/"oils.json",dict(kernel=NATIVE_ID,source="RealBrush oil0 and oil2 original individual scans",
+                        draw.text((x,4+j*158),modes[mode],fill="black")
+    out.mkdir(parents=True,exist_ok=True)
+    whole.save(out/"Oil-pulls.png")
+    plate.save(out/"Oil-endings.png")
+    save(out/"oils.json",dict(kernel=NATIVE_ID,source="RealBrush oil0 and oil2 original individual scans",
                               source_pixel_scale=scale,rows=rows))
 
 
