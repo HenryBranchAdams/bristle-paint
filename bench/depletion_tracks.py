@@ -1,6 +1,7 @@
 """Replay one finite red load on four clean lanes; isolate relief, tuft and tip transfer."""
 import argparse
 import base64
+from copy import deepcopy
 from contextlib import contextmanager
 import ctypes
 import hashlib
@@ -22,8 +23,8 @@ COUNT = 4
 TARGET = 1  # Fork the second landing after a shared loaded pull.
 
 
-def document(case):
-    doc = json.loads((ROOT / "studies/oil-flat.json").read_text())
+def document(case,starter=None):
+    doc = deepcopy(starter) if starter is not None else json.loads((ROOT / "studies/oil-flat.json").read_text())
     if case != "leveling":
         doc.pop("leveling")
     canvas = doc["canvas"]

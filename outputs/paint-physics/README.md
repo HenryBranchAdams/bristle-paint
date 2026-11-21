@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The first paint to reach a dry gap can come from pressure-driven flow before a tip arrives there. A new trace follows that material back to its sources. Four no-reload pulls connect the result to the visible blue mark and the paint still in the tuft. [Film reach, two measured photographs and the replayable flat](First-wetting.md)
+
 A 25 µm pressure step reduced the loaded flick’s thickness-gradient change under fourfold handle refinement from 56% to 1.4%. It weakened the visible grooves and spread trace paint into previously dry sites on both supports. Finer pressure steps alone filled the gaps while finer tip stamps alone preserved them. The oil starter keeps its previous displacement rule. Next trace where pressure first moves paint beyond a wetted track and test that reach on the matched smooth and primed surfaces. [Swept pressure, two-tip piles, photographed crossings and support controls](Swept-pressure.md)
 
 The registered oil flick already shows variation across its grooves in the first clear film frame. Giving individual bristles different bend limits improved the texture slightly once their mean path was matched. It also weakened the next clean print. A separate test isolated pressure-driven displacement as the main source of sampling-dependent texture in the loaded mark. The bend trial stays experimental. [Filmed release, paired bristles, wet crossings and replay](Pair-motion.md)

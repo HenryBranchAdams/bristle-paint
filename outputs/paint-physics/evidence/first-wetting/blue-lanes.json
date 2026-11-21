@@ -1,0 +1,1507 @@
+{
+  "kernel": "bfed830dc197ce86",
+  "blue_rgb": [
+    158.0,
+    201.0,
+    250.0
+  ],
+  "path_brush_widths": 4,
+  "sample_fraction": [
+    0.2,
+    0.75
+  ],
+  "window_y_relative_to_center": [
+    -10,
+    10
+  ],
+  "rows": [
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.3582251082251082,
+      "blue_rich": 0.046536796536796536,
+      "quarter_ground_like": [
+        0.03463203463203463,
+        0.2886002886002886,
+        0.5281385281385281,
+        0.5815295815295816
+      ],
+      "net_on_canvas": 93.74381,
+      "remaining": 446.66483,
+      "balance_error": -3.8e-05,
+      "stores": {
+        "tip": 65.37605023384094,
+        "belly": 341.1841516494751,
+        "skin": 18.861681133508682,
+        "pocket": 21.242949157196563
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.8286435786435786,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.8643578643578643,
+        0.8412698412698413,
+        0.8210678210678211,
+        0.7878787878787878
+      ],
+      "net_on_canvas": 109.83741,
+      "remaining": 430.57124,
+      "balance_error": -3.7e-05,
+      "stores": {
+        "tip": 55.175973415374756,
+        "belly": 343.8445167541504,
+        "skin": 14.781623542308807,
+        "pocket": 16.769121663522697
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.8932178932178932,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9148629148629148,
+        0.8961038961038961,
+        0.8874458874458875,
+        0.8744588744588745
+      ],
+      "net_on_canvas": 121.10754,
+      "remaining": 419.30107,
+      "balance_error": -9e-06,
+      "stores": {
+        "tip": 54.10266029834747,
+        "belly": 338.8413128852844,
+        "skin": 11.942624866962433,
+        "pocket": 14.414473488926895
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9246031746031746,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9206349206349206,
+        0.9206349206349206,
+        0.9307359307359307,
+        0.9264069264069265
+      ],
+      "net_on_canvas": 130.46608,
+      "remaining": 409.94253,
+      "balance_error": -1.1e-05,
+      "stores": {
+        "tip": 53.41823351383209,
+        "belly": 334.13079738616943,
+        "skin": 10.26545962691307,
+        "pocket": 12.128044088503604
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.7893217893217893,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 367.7442,
+      "remaining": 1956.01291,
+      "balance_error": -7e-05,
+      "stores": {
+        "tip": 227.60254859924316,
+        "belly": 1607.652904510498,
+        "skin": 28.16959697008133,
+        "pocket": 92.5878576040268
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.5627705627705628,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 599.5584,
+      "remaining": 1724.19875,
+      "balance_error": -0.000109,
+      "stores": {
+        "tip": 195.09825229644775,
+        "belly": 1484.6420860290527,
+        "skin": 8.887852057814598,
+        "pocket": 35.57056286931038
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.33080808080808083,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 778.71857,
+      "remaining": 1545.03851,
+      "balance_error": -4e-05,
+      "stores": {
+        "tip": 172.74788737297058,
+        "belly": 1357.1273212432861,
+        "skin": 3.110432306304574,
+        "pocket": 12.052868470685809
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.21103896103896103,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 925.53169,
+      "remaining": 1398.22547,
+      "balance_error": -0.00012,
+      "stores": {
+        "tip": 155.24941992759705,
+        "belly": 1237.9457597732544,
+        "skin": 1.0593829703720985,
+        "pocket": 3.970910449083637
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.25865800865800864,
+      "blue_rich": 0.03391053391053391,
+      "quarter_ground_like": [
+        0.0,
+        0.05483405483405483,
+        0.3968253968253968,
+        0.5829725829725829
+      ],
+      "net_on_canvas": 93.69144,
+      "remaining": 446.71719,
+      "balance_error": -2.3e-05,
+      "stores": {
+        "tip": 65.32746267318726,
+        "belly": 341.0852680206299,
+        "skin": 18.968043744564056,
+        "pocket": 21.33641528530279
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.933982683982684,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9422799422799423,
+        0.9523809523809523,
+        0.948051948051948,
+        0.8932178932178932
+      ],
+      "net_on_canvas": 109.86182,
+      "remaining": 430.54679,
+      "balance_error": -4e-06,
+      "stores": {
+        "tip": 55.132112979888916,
+        "belly": 343.6946954727173,
+        "skin": 14.868235886096954,
+        "pocket": 16.85175065907096
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9733044733044733,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9783549783549783,
+        0.9942279942279942,
+        0.9855699855699855,
+        0.935064935064935
+      ],
+      "net_on_canvas": 121.19074,
+      "remaining": 419.2179,
+      "balance_error": -2.6e-05,
+      "stores": {
+        "tip": 54.05814838409424,
+        "belly": 338.6560649871826,
+        "skin": 12.013710707426071,
+        "pocket": 14.489972457289703
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9917027417027418,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        1.0,
+        1.0,
+        1.0,
+        0.9668109668109668
+      ],
+      "net_on_canvas": 130.59569,
+      "remaining": 409.81295,
+      "balance_error": -4e-05,
+      "stores": {
+        "tip": 53.373825669288635,
+        "belly": 333.9170651435852,
+        "skin": 10.327754899859428,
+        "pocket": 12.19430928440903
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.7954545454545454,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 366.73548,
+      "remaining": 1957.02163,
+      "balance_error": -6.2e-05,
+      "stores": {
+        "tip": 227.36712741851807,
+        "belly": 1607.2556705474854,
+        "skin": 28.764482855796814,
+        "pocket": 93.6343457698822
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.5375180375180375,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 599.36786,
+      "remaining": 1724.3893,
+      "balance_error": -0.000113,
+      "stores": {
+        "tip": 194.88404417037964,
+        "belly": 1483.9861507415771,
+        "skin": 9.206172674894333,
+        "pocket": 36.312928944826126
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.3484848484848485,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 779.21299,
+      "remaining": 1544.54419,
+      "balance_error": -0.000138,
+      "stores": {
+        "tip": 172.53915452957153,
+        "belly": 1356.311222076416,
+        "skin": 3.2594507820904255,
+        "pocket": 12.434362977646174
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.18398268398268397,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 926.35295,
+      "remaining": 1397.40427,
+      "balance_error": -0.000179,
+      "stores": {
+        "tip": 155.08280515670776,
+        "belly": 1237.0594472885132,
+        "skin": 1.1245069449287257,
+        "pocket": 4.1375112847046855
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.2601010101010101,
+      "blue_rich": 0.03427128427128427,
+      "quarter_ground_like": [
+        0.0,
+        0.05483405483405483,
+        0.39826839826839827,
+        0.5873015873015873
+      ],
+      "net_on_canvas": 93.69086,
+      "remaining": 446.71777,
+      "balance_error": -2.9e-05,
+      "stores": {
+        "tip": 65.32870697975159,
+        "belly": 341.0849623680115,
+        "skin": 18.967810064554214,
+        "pocket": 21.336294436536264
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.8975468975468975,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.8585858585858586,
+        0.8946608946608947,
+        0.9278499278499278,
+        0.9090909090909091
+      ],
+      "net_on_canvas": 109.86099,
+      "remaining": 430.54762,
+      "balance_error": -2e-06,
+      "stores": {
+        "tip": 55.132755398750305,
+        "belly": 343.6953477859497,
+        "skin": 14.867958217859268,
+        "pocket": 16.85155599030089
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9877344877344877,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        1.0,
+        1.0,
+        0.9942279942279942,
+        0.9567099567099567
+      ],
+      "net_on_canvas": 121.18942,
+      "remaining": 419.21918,
+      "balance_error": 4e-06,
+      "stores": {
+        "tip": 54.058892011642456,
+        "belly": 338.65709114074707,
+        "skin": 12.01345145702362,
+        "pocket": 14.489746600389488
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 1.0,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "net_on_canvas": 130.59393,
+      "remaining": 409.81468,
+      "balance_error": -9e-06,
+      "stores": {
+        "tip": 53.37454795837402,
+        "belly": 333.9185400009155,
+        "skin": 10.327517107129097,
+        "pocket": 12.194078510125447
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.7961760461760462,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 366.73709,
+      "remaining": 1957.02002,
+      "balance_error": -6.8e-05,
+      "stores": {
+        "tip": 227.3671178817749,
+        "belly": 1607.2550430297852,
+        "skin": 28.764143884181976,
+        "pocket": 93.63371765613556
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.5371572871572872,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 599.3691,
+      "remaining": 1724.38804,
+      "balance_error": -0.000107,
+      "stores": {
+        "tip": 194.88401412963867,
+        "belly": 1483.9853172302246,
+        "skin": 9.206077858805656,
+        "pocket": 36.31263509392738
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.34884559884559885,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 779.21361,
+      "remaining": 1544.54358,
+      "balance_error": -0.000148,
+      "stores": {
+        "tip": 172.53959107398987,
+        "belly": 1356.3103370666504,
+        "skin": 3.2594179082661867,
+        "pocket": 12.434234641417703
+      }
+    },
+    {
+      "support": "smooth",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.18362193362193363,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 926.35297,
+      "remaining": 1397.40416,
+      "balance_error": -8.4e-05,
+      "stores": {
+        "tip": 155.08362984657288,
+        "belly": 1237.0585842132568,
+        "skin": 1.1244844468383235,
+        "pocket": 4.137456716654518
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.32395382395382394,
+      "blue_rich": 0.050865800865800864,
+      "quarter_ground_like": [
+        0.044733044733044736,
+        0.2597402597402597,
+        0.45454545454545453,
+        0.5367965367965368
+      ],
+      "net_on_canvas": 94.05771,
+      "remaining": 446.35089,
+      "balance_error": 7e-06,
+      "stores": {
+        "tip": 65.02626979351044,
+        "belly": 341.53278160095215,
+        "skin": 18.8825660943985,
+        "pocket": 20.909268861811142
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.8268398268398268,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.8513708513708513,
+        0.8513708513708513,
+        0.8253968253968254,
+        0.7792207792207793
+      ],
+      "net_on_canvas": 110.96928,
+      "remaining": 429.43933,
+      "balance_error": 3e-06,
+      "stores": {
+        "tip": 54.966615438461304,
+        "belly": 343.5862617492676,
+        "skin": 14.664908736944199,
+        "pocket": 16.221539177249145
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.8885281385281385,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9177489177489178,
+        0.8917748917748918,
+        0.8961038961038961,
+        0.8484848484848485
+      ],
+      "net_on_canvas": 122.71367,
+      "remaining": 417.69496,
+      "balance_error": -2e-05,
+      "stores": {
+        "tip": 53.86965882778168,
+        "belly": 338.2416639328003,
+        "skin": 11.995655357837677,
+        "pocket": 13.587981835007676
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.911976911976912,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9105339105339105,
+        0.9321789321789322,
+        0.9206349206349206,
+        0.8845598845598845
+      ],
+      "net_on_canvas": 132.96596,
+      "remaining": 407.44269,
+      "balance_error": -3.7e-05,
+      "stores": {
+        "tip": 53.09280860424042,
+        "belly": 333.17380809783936,
+        "skin": 10.282271057367325,
+        "pocket": 10.893800158603668
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.773088023088023,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 364.76088,
+      "remaining": 1958.99627,
+      "balance_error": -0.000116,
+      "stores": {
+        "tip": 228.56537246704102,
+        "belly": 1609.0679302215576,
+        "skin": 28.543638110160828,
+        "pocket": 92.81933343410492
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.5562770562770563,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 594.04161,
+      "remaining": 1729.71555,
+      "balance_error": -0.000119,
+      "stores": {
+        "tip": 196.43749713897705,
+        "belly": 1488.0148105621338,
+        "skin": 9.136927098035812,
+        "pocket": 36.12631946802139
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.3282828282828283,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 770.91037,
+      "remaining": 1552.84671,
+      "balance_error": -3.4e-05,
+      "stores": {
+        "tip": 174.64944195747375,
+        "belly": 1362.5092239379883,
+        "skin": 3.3312312439084053,
+        "pocket": 12.356809555217836
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "recommended",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.20382395382395382,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 914.23698,
+      "remaining": 1409.52003,
+      "balance_error": 3e-05,
+      "stores": {
+        "tip": 158.04064273834229,
+        "belly": 1246.131983757019,
+        "skin": 1.099390869610943,
+        "pocket": 4.2480175571964045
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.193001443001443,
+      "blue_rich": 0.03499278499278499,
+      "quarter_ground_like": [
+        0.0,
+        0.03607503607503607,
+        0.2943722943722944,
+        0.44155844155844154
+      ],
+      "net_on_canvas": 93.77849,
+      "remaining": 446.63013,
+      "balance_error": -1.2e-05,
+      "stores": {
+        "tip": 65.0336389541626,
+        "belly": 341.53111124038696,
+        "skin": 19.03687784075737,
+        "pocket": 21.028498501167633
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9191919191919192,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9163059163059163,
+        0.9466089466089466,
+        0.9307359307359307,
+        0.8831168831168831
+      ],
+      "net_on_canvas": 110.75433,
+      "remaining": 429.65428,
+      "balance_error": -1e-06,
+      "stores": {
+        "tip": 54.96363091468811,
+        "belly": 343.571581363678,
+        "skin": 14.78893131017685,
+        "pocket": 16.330135830406775
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9722222222222222,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9855699855699855,
+        0.9956709956709957,
+        0.9812409812409812,
+        0.9264069264069265
+      ],
+      "net_on_canvas": 122.55453,
+      "remaining": 417.85407,
+      "balance_error": 1.4e-05,
+      "stores": {
+        "tip": 53.862871408462524,
+        "belly": 338.2072615623474,
+        "skin": 12.098781138658524,
+        "pocket": 13.685153365135202
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9866522366522367,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9956709956709957,
+        1.0,
+        0.9942279942279942,
+        0.9567099567099567
+      ],
+      "net_on_canvas": 132.57211,
+      "remaining": 407.8365,
+      "balance_error": -1.1e-05,
+      "stores": {
+        "tip": 53.10982286930084,
+        "belly": 333.1607050895691,
+        "skin": 10.289661660790443,
+        "pocket": 11.276314695821142
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.7907647907647908,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 363.06139,
+      "remaining": 1960.69585,
+      "balance_error": -0.000192,
+      "stores": {
+        "tip": 228.5334153175354,
+        "belly": 1608.8761138916016,
+        "skin": 29.249300599098206,
+        "pocket": 94.03701639175415
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.5404040404040404,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 592.78185,
+      "remaining": 1730.97532,
+      "balance_error": -0.000125,
+      "stores": {
+        "tip": 196.5125970840454,
+        "belly": 1487.925085067749,
+        "skin": 9.518952131271362,
+        "pocket": 37.01868650317192
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.33405483405483405,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 770.06424,
+      "remaining": 1553.69294,
+      "balance_error": -0.000132,
+      "stores": {
+        "tip": 174.76308250427246,
+        "belly": 1362.599687576294,
+        "skin": 3.5088670551776886,
+        "pocket": 12.821298920871158
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "swept",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.16017316017316016,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 913.5535,
+      "remaining": 1410.2037,
+      "balance_error": -0.000154,
+      "stores": {
+        "tip": 158.182448387146,
+        "belly": 1246.3871488571167,
+        "skin": 1.1751936991131515,
+        "pocket": 4.4589041720694755
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.19083694083694083,
+      "blue_rich": 0.03463203463203463,
+      "quarter_ground_like": [
+        0.0,
+        0.03607503607503607,
+        0.2943722943722944,
+        0.4329004329004329
+      ],
+      "net_on_canvas": 93.77786,
+      "remaining": 446.63078,
+      "balance_error": -4.1e-05,
+      "stores": {
+        "tip": 65.0346018075943,
+        "belly": 341.5309543609619,
+        "skin": 19.036833882331848,
+        "pocket": 21.028394356719218
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.8939393939393939,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.8643578643578643,
+        0.9163059163059163,
+        0.911976911976912,
+        0.8831168831168831
+      ],
+      "net_on_canvas": 110.75255,
+      "remaining": 429.65611,
+      "balance_error": -5.6e-05,
+      "stores": {
+        "tip": 54.96441149711609,
+        "belly": 343.5725417137146,
+        "skin": 14.789041340351105,
+        "pocket": 16.330116846327357
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9841269841269841,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9956709956709957,
+        0.9985569985569985,
+        0.98989898989899,
+        0.9523809523809523
+      ],
+      "net_on_canvas": 122.55248,
+      "remaining": 417.85619,
+      "balance_error": -6.4e-05,
+      "stores": {
+        "tip": 53.86318373680115,
+        "belly": 338.2089247703552,
+        "skin": 12.098910629749298,
+        "pocket": 13.685171827673921
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.2,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        357.5369825363159,
+        101.81033384799957,
+        81.06129121780396,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.9906204906204906,
+      "blue_rich": 0.0,
+      "quarter_ground_like": [
+        0.9971139971139971,
+        1.0,
+        0.9956709956709957,
+        0.9696969696969697
+      ],
+      "net_on_canvas": 132.56955,
+      "remaining": 407.83915,
+      "balance_error": -9.2e-05,
+      "stores": {
+        "tip": 53.110437870025635,
+        "belly": 333.16255950927734,
+        "skin": 10.289790198206902,
+        "pocket": 11.276360352978223
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 1,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.7907647907647908,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 363.06374,
+      "remaining": 1960.69337,
+      "balance_error": -7.2e-05,
+      "stores": {
+        "tip": 228.5332236289978,
+        "belly": 1608.8752574920654,
+        "skin": 29.24891448020935,
+        "pocket": 94.03597807884216
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 2,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.54004329004329,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 592.7833,
+      "remaining": 1730.97392,
+      "balance_error": -0.000175,
+      "stores": {
+        "tip": 196.51273822784424,
+        "belly": 1487.9240989685059,
+        "skin": 9.518866911530495,
+        "pocket": 37.018213748931885
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 3,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.3336940836940837,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 770.06532,
+      "remaining": 1553.69194,
+      "balance_error": -0.000215,
+      "stores": {
+        "tip": 174.7634310722351,
+        "belly": 1362.598575592041,
+        "skin": 3.508810641244054,
+        "pocket": 12.821123049910511
+      }
+    },
+    {
+      "support": "prepared",
+      "model": "receiving film",
+      "charge": 0.86,
+      "placement": "uniform",
+      "pull": 4,
+      "initial_stores": [
+        391.26834297180176,
+        1583.9251441955566,
+        348.5635542869568,
+        0.0
+      ],
+      "exact_gaps": 0.0,
+      "ground_like": 0.0,
+      "blue_rich": 0.16017316017316016,
+      "quarter_ground_like": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_on_canvas": 913.55521,
+      "remaining": 1410.20213,
+      "balance_error": -0.000306,
+      "stores": {
+        "tip": 158.18192195892334,
+        "belly": 1246.3862085342407,
+        "skin": 1.175170781374618,
+        "pocket": 4.458832788056535
+      }
+    }
+  ]
+}

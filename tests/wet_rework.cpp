@@ -766,7 +766,39 @@ static void suspended_coat_control() {
     }
 }
 
+// A deliberately thin receiving film can collect blue at the first open
+// site. Increasing its mobile depth reopens transport beyond that site.
+static void receiving_film() {
+    auto press=[](float film,double threshold_um) {
+        Engine e(20,1,13,0xffffff,60,false,1);
+        e.paint_unit_um=40;
+        bp_rework_depth(&e,1);
+        bp_pressure_rim(&e,1);
+        bp_min_conducting_film(&e,threshold_um);
+        ++e.stroke_number;
+        for (auto &c:e.canvas) c.exposed.add(film,{1,0,0,0});
+        e.canvas[4].exposed.add(1,{0,0,1,1});
+        double mass=bp_canvas_amount(&e),blue=bp_canvas_donor(&e);
+        e.squeeze({{4.5,.5,1.25,.5}},0,0,8);
+        close_to(bp_canvas_amount(&e),mass,1e-6);
+        close_to(bp_canvas_donor(&e),blue,1e-6);
+        auto donor=[&](int x) {
+            const Cell &c=e.canvas[x];
+            return c.exposed.color.tracer*RidgeFlow::lower(c);
+        };
+        assert(donor(6)>0);
+        return donor(7);
+    };
+    double thin=press(.001f,0);
+    assert(thin>0);
+    close_to(press(.001f,.02),thin);
+    assert(press(.001f,.1)==0);
+    close_to(press(.1f,.1),press(.1f,0));
+    assert(press(.1f,.1)>0);
+}
+
 int main() {
+    receiving_film();
     suspended_coat_control();
     bundle_pair_control();
     idle_coat_observation();

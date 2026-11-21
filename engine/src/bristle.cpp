@@ -396,6 +396,7 @@ struct Engine {
     bool split_at_lift = false;
     float squeeze_depth = -1;
     bool pressure_rim = false;
+    double min_conducting_film_um=0;
     double gap_pixel_um=0;
     bool sliding_contact=false,layered_sliding=false,layered_pressure=false;
     static constexpr bool limit_sliding_to_film=true;
@@ -1251,6 +1252,10 @@ struct Engine {
             // Outside the tuft a dry cell can accept a new bead, but pressure
             // cannot conduct through a region containing no mobile paint.
             field.dry_edge[k]=wet<=0 && current_patch.at(x,y)==0;
+            // A thin film outside the compressed footprint can receive a
+            // parcel but cannot relay it until enough mobile paint accumulates.
+            if (min_conducting_film_um>0 && wet*paint_unit_um<=min_conducting_film_um &&
+                current_patch.at(x,y)==0) field.dry_edge[k]=true;
             double closing=double(current_patch.at(x,y))-previous_patch.at(x,y);
             if (closing>0 && wet>0) {
                 field.source[k]=closing;
@@ -2625,6 +2630,7 @@ void bp_gap_stats(Engine *e,double *out) {
 void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0; e->layered_sliding=enabled>=2; e->layered_pressure=enabled==3;}
 void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
 void bp_swept_pressure(Engine *e,double step_px) { e->swept_pressure_px=step_px; }
+void bp_min_conducting_film(Engine *e,double depth_um) { e->min_conducting_film_um=depth_um; }
 void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
 void bp_squeeze_stats(const Engine *e,double *out) {

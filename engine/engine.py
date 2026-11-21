@@ -113,6 +113,7 @@ def binding():
         "bp_pickup_undercoat": (None, [ptr, integer]),
         "bp_rework_depth": (None, [ptr, number]),
         "bp_swept_pressure": (None, [ptr, ct.c_double]),
+        "bp_min_conducting_film": (None, [ptr, ct.c_double]),
         "bp_pressure_rim": (None, [ptr, integer]),
         "bp_gap_stats": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_sliding_contact": (None, [ptr, ct.c_int]),
@@ -340,7 +341,7 @@ def config_of(document):
         config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_rework" in document:
         option=document["wet_rework"]
-        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","swept_pressure_um","pickup_layers","drying_clock","contact_boundary"),"wet_rework")
+        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","swept_pressure_um","min_conducting_film_um","pickup_layers","drying_clock","contact_boundary"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
         if "contact_boundary" in option:
             if option["contact_boundary"] != "lift_off":
@@ -360,9 +361,12 @@ def config_of(document):
             if option["squeeze_routing"] in GAP_ROUTING and "ground_map" not in surface:
                 raise ValueError("gap routing needs a ground_map with physical pitch and height")
             config["wet_rework"]["squeeze_routing"]=option["squeeze_routing"]
+        for name in ("swept_pressure_um","min_conducting_film_um"):
+            if name in option and (option.get("squeeze_routing")!="pressure" or "ground_map" not in surface):
+                raise ValueError(f"{name} requires pressure routing and a physically scaled ground")
+        if "min_conducting_film_um" in option:
+            config["wet_rework"]["min_conducting_film_um"]=number(option["min_conducting_film_um"],"minimum conducting film in µm",0,1e6)
         if "swept_pressure_um" in option:
-            if option.get("squeeze_routing")!="pressure" or "ground_map" not in surface:
-                raise ValueError("swept_pressure_um requires pressure routing and a physically scaled ground")
             cell_um=1000*surface["ground_map"]["mm_per_unit"]/surface.get("pixels_per_unit",1)
             config["wet_rework"]["swept_pressure_um"]=number(option["swept_pressure_um"],"swept pressure step in µm",max(.1,cell_um/64),1e6)
         if "squeeze_depth" in option:
@@ -470,6 +474,8 @@ class Engine:
                 self.lib.bp_gap_pitch(self.handle,1000*mm/self.pixels_per_unit)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
                 self.lib.bp_pressure_rim(self.handle,1)
+                if "min_conducting_film_um" in c["wet_rework"]:
+                    self.lib.bp_min_conducting_film(self.handle,c["wet_rework"]["min_conducting_film_um"])
                 if "swept_pressure_um" in c["wet_rework"]:
                     pitch_um=1000*c["canvas"]["ground_map"]["mm_per_unit"]/self.pixels_per_unit
                     self.lib.bp_swept_pressure(self.handle,c["wet_rework"]["swept_pressure_um"]/pitch_um)

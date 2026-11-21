@@ -193,7 +193,7 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None,swept_pressure_um=None):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None,swept_pressure_um=None,min_conducting_film_um=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
@@ -202,6 +202,8 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
         doc["wet_rework"]["drying_clock"] = drying_clock
     if routing:
         doc["wet_rework"]["squeeze_routing"] = routing
+    if min_conducting_film_um is not None:
+        doc["wet_rework"]["min_conducting_film_um"]=min_conducting_film_um
     if swept_pressure_um is not None:
         doc["wet_rework"]["swept_pressure_um"] = swept_pressure_um
         for overrides in ({"swept_pressure_um":0},{"squeeze_routing":"gap"}):
@@ -1199,6 +1201,7 @@ def run(strict_reference=False,performance=False):
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
         receipt["swept_pressure_journal"] = squeeze_journal(folder/"swept-pressure","pressure-rim/pressure/enabled.json",swept_pressure_um=25)
+        receipt["conducting_film_journal"] = squeeze_journal(folder/"conducting-film","pressure-rim/pressure/enabled.json",swept_pressure_um=25,min_conducting_film_um=.1)
         receipt["gap_journal"] = squeeze_journal(folder/"gap", "pressure-rim/pressure/enabled.json", routing="gap")
         receipt["sliding_journal"] = squeeze_journal(folder/"slide", "pressure-rim/pressure/enabled.json", routing="sliding-gap")
         receipt["layered_slide_journal"] = squeeze_journal(folder/"layer-slide","pressure-rim/pressure/enabled.json",routing="layered-slide")
