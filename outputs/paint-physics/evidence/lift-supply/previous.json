@@ -1,0 +1,17 @@
+{
+  "engine": "c5053d9d6ca79fdf0f70e089341a3fda9564191216f51085ce868fa43b32fc98",
+  "previous_commit": "b3635e5db1cb5bdcbb35e860b58e9429ea6fa3c9",
+  "journal": {
+    "revision": 8,
+    "history_id": "696971f57a104a0dc635573143978a06e0b8bb419df169c8fcc0a6c60be1cc46",
+    "decoded": {
+      "width": 600,
+      "height": 300,
+      "different_pixels": 0,
+      "different_channels": 0,
+      "max_channel_delta": 0,
+      "mean_absolute_channel_delta": 0.0,
+      "examples": []
+    }
+  }
+}

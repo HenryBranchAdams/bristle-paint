@@ -645,7 +645,33 @@ static void displaced_age() {
     close_to(bp_canvas_donor(&e),2.,2e-6);
 }
 
+// Each store alone supplies a peeling sheet. Check the public observer's
+// ordering independently of the passive trace's combined sheet quantity.
+static void peeling_sources() {
+    for (int supply=0;supply<3;++supply) {
+        Engine e(48,32,3,0xffffff,60,false,2);
+        Hair a{};
+        a.radius=.6f;
+        a.skin_share=.8f;
+        a.tip_capacity=a.skin_capacity=a.belly_capacity=8;
+        Paint *stores[]={&a.skin,&a.tip,&a.belly};
+        Color blue=pigment(rgb(0x22499b));
+        blue.tracer=1;
+        stores[supply]->add(4,blue);
+        e.touch(a,12,8,1,1,.7,1,15,0,0,.8,.5,1,0,0,1);
+        double amounts[3];
+        bp_peeling_supply(&e,amounts);
+        assert(amounts[supply]>0);
+        for (int i=0;i<3;++i) if (i!=supply) assert(amounts[i]==0);
+        close_to(amounts[supply],e.lift_film);
+        double held=0;
+        for (Paint *paint : stores) held+=paint->amount*paint->color.tracer;
+        close_to(bp_canvas_donor(&e)+held,4,2e-6);
+    }
+}
+
 int main() {
+    peeling_sources();
     displaced_age();
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);

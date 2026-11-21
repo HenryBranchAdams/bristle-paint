@@ -368,6 +368,7 @@ struct Engine {
     double time = 0, supplied = 0, waste = 0, paper_paint = 0, transferred_out = 0, transferred_in = 0;
     float open_seconds;
     float last_sample_time = 0;
+    std::array<double,3> peeling_supply{}; // Exterior coat, tip and belly, in ledger volume units.
     double lift_film = 0, interhair_print = 0, edge_bead = 0, pickup_film = 0;
     std::vector<Cell> canvas;
     std::vector<FilmPixel> film_pixels;
@@ -1575,6 +1576,9 @@ struct Engine {
                     qt += film_tip;
                     from_shank += qb;
                     c.pass_film += (surface + film_tip + qb) / cell_area;
+                    peeling_supply[0] += surface;
+                    peeling_supply[1] += film_tip;
+                    peeling_supply[2] += qb;
                     lift_film += surface + film_tip + qb;
                 }
                 // A swept hair can accumulate an external coat even with a fully loaded belly.
@@ -2260,6 +2264,7 @@ struct Engine {
         transferred_out = 0;
         transferred_in = 0;
         picked_tracer = deposited_tracer = 0;
+        peeling_supply.fill(0);
         lift_film = 0;
         pickup_film = 0;
         interhair_print = 0;
@@ -2772,6 +2777,9 @@ void bp_stats(const Engine *e, int tool, double *v) {
 }
 double bp_release_bead(const Engine *e) {
     return e->edge_bead;
+}
+void bp_peeling_supply(const Engine *e, double *out) {
+    std::copy(e->peeling_supply.begin(), e->peeling_supply.end(), out);
 }
 double bp_pickup_film(const Engine *e) {
     return e->pickup_film;

@@ -136,6 +136,7 @@ def binding():
         "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_canvas_amount": (ct.c_double, [ptr]),
         "bp_release_bead": (ct.c_double, [ptr]),
+        "bp_peeling_supply": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_pickup_film": (ct.c_double, [ptr]),
         "bp_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_transport_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
@@ -785,12 +786,15 @@ class Engine:
             skin = ("#%02x%02x%02x" % (int(v[14]), int(v[15]), int(v[16]))) if v[13]>.00001 else None
             brushes[name] = dict(hairs=int(v[6]), load=round(v[0], 5), fill=round((v[0]-v[13])/v[1], 6), tip_color=tip,
                                  picked_up_coat=round(v[13], 5), between_hairs=round(v[17], 5), coat_color=skin)
+        peeling = (ct.c_double * 3)()
+        self.lib.bp_peeling_supply(self.handle, peeling)
         result = dict(brushes=brushes, time_seconds=round(v[7], 6), supplied=round(v[8], 5),
                     wiped=round(v[9], 5), on_paper=round(v[10], 5),
                     balance_error=round(v[8]-v[9]-v[10]-total, 6),
                     last_stroke=dict(deposited=round(v[11], 5), picked_up=round(v[12], 5),
                                      pickup_film_deposited=round(self.lib.bp_pickup_film(self.handle), 5),
                                      lift_film_deposited=round(v[18], 5),
+                                     peeling_sheet_sources=dict(zip(("exterior","tip","belly"),peeling)),
                                      interhair_film_deposited=round(v[19], 5),
                                      release_bead_deposited=round(self.lib.bp_release_bead(self.handle), 5)))
         if self.tracer_in_use or "leveling" in self.config:

@@ -1,0 +1,41 @@
+[
+  {
+    "edit": "original",
+    "fork_revision": 1,
+    "stroke_revision": 2,
+    "final_revision": 4,
+    "final_revision_id": "4062a2b4e804e3e38999c67c648b6048184d01520aa1b33e30e72fb0c1a2c86c",
+    "image_sha256": "9bb02a76e16f6ccd9d7d0b24b532baa24b4aac2985d265cdbe6fd7e2a28c79c8",
+    "sources": {
+      "belly": 0.0,
+      "exterior": 2.835606818807062,
+      "tip": 21.017178330527614
+    }
+  },
+  {
+    "edit": "earlier pressure",
+    "fork_revision": 1,
+    "stroke_revision": 2,
+    "final_revision": 4,
+    "final_revision_id": "46ba01c63768be4f0474effae3ca13e6236971594e3c5c6c685aa2d7bec4946c",
+    "image_sha256": "0be0ff82b5dd778c99d6f68fe9d8b164172e1e5954def61dde2110d32cacef6c",
+    "sources": {
+      "belly": 0.0,
+      "exterior": 11.065629222996181,
+      "tip": 61.361572333595674
+    }
+  },
+  {
+    "edit": "turn onto edge",
+    "fork_revision": 1,
+    "stroke_revision": 2,
+    "final_revision": 4,
+    "final_revision_id": "937fadb4a766c8701cfaf803cc94bd311180f48d8aefb4a53552bcc7abf34091",
+    "image_sha256": "ada51a2490155b2a33b218b947ba64906d0ffe521482b9977693bd974c346a37",
+    "sources": {
+      "belly": 0.0,
+      "exterior": 2.529458849219753,
+      "tip": 17.87630140580078
+    }
+  }
+]
