@@ -1,0 +1,71 @@
+{
+  "kernel": "eee3ed6ea09f2c63",
+  "rows": [
+    {
+      "mark": "loaded-pull",
+      "original_hash": "b5f354af052ea576b9d30ef10477742bc3d9d99ed52dcc88c48139ec4f0e3c8d",
+      "modes": {
+        "before": {
+          "paint_on_canvas": 6744.43272,
+          "supplied": 29868.86168,
+          "balance_error": 6.2e-05,
+          "bare_in_detail": 0.009268707482993197,
+          "below_005_in_detail": 0.050595238095238096,
+          "image_sha256": "abbd138a2fb59dc5c0f85cfeaab1d51ce5a92c9c8ad044edb8ac62112ad52deb"
+        },
+        "after": {
+          "paint_on_canvas": 6746.81982,
+          "supplied": 29868.86168,
+          "balance_error": -0.001419,
+          "bare_in_detail": 0.009268707482993197,
+          "below_005_in_detail": 0.050595238095238096,
+          "image_sha256": "9ff368bf62aa54262156611751d8da5b38530002fb868b1fb048ed6e0325b0f1"
+        }
+      }
+    },
+    {
+      "mark": "dry-tail",
+      "original_hash": "f77f18a51a0e75b8dfa1d3a1938423be75ef7444ac1a226f958f42e0b00f5364",
+      "modes": {
+        "before": {
+          "paint_on_canvas": 7662.53261,
+          "supplied": 18985.30112,
+          "balance_error": 0.00187,
+          "bare_in_detail": 0.008372093023255815,
+          "below_005_in_detail": 0.19410852713178295,
+          "image_sha256": "6ebe65b6f4370390f1268960e1419fa59c5648e2e410a5eff666d9add4dce3cb"
+        },
+        "after": {
+          "paint_on_canvas": 7665.63204,
+          "supplied": 18985.30112,
+          "balance_error": 0.001453,
+          "bare_in_detail": 0.0,
+          "below_005_in_detail": 0.19410852713178295,
+          "image_sha256": "c0645840104e31e8b7f5312cfdc0f42fe13e1547937d68dc3881023ffe4011fd"
+        }
+      }
+    },
+    {
+      "mark": "wet-crossing",
+      "original_hash": "9faa877460af5a2f77e3ce22668a46b97ccb41374315a6512cc9fd489b118955",
+      "modes": {
+        "before": {
+          "paint_on_canvas": 21501.55918,
+          "supplied": 86014.28458,
+          "balance_error": 0.000459,
+          "bare_in_detail": 0.016074709124311085,
+          "below_005_in_detail": 0.08205756276791182,
+          "image_sha256": "1cf6504b52e724a1c8ef12fd97a17d03a72467fdf055012c5b49a6231d33d07e"
+        },
+        "after": {
+          "paint_on_canvas": 21554.9997,
+          "supplied": 86014.28458,
+          "balance_error": 0.000358,
+          "bare_in_detail": 0.015998162890385793,
+          "below_005_in_detail": 0.0822872014696877,
+          "image_sha256": "742444e6b813916a007c82593bac025913e5e69bb9cc09eb23027d8a57fb3b92"
+        }
+      }
+    }
+  ]
+}

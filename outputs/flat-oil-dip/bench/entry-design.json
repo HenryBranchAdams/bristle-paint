@@ -1,0 +1,7 @@
+{
+  "question": "Does the red entry visible before encountering blue distinguish receiver preparation well enough to predict downstream pickup?",
+  "options": [0, 0.025, 0.075, 0.15, 0.30],
+  "rule": "Freeze the donor-only fit, brush feed and coated contact. Choose a receiver exterior fraction on each mark from the red entry alone. Use equally weighted entry thirds crossed with five fixed width bands, the absolute green-channel deficit from paper and the previously frozen development red tube chip. Exclude donor pixels. Select lowest MSE, breaking ties toward a smaller fraction. Score on the downstream portion only after saving all choices. Also report the spread in entry fit between options. These are conditional estimates on previously studied photographs.",
+  "reserved_red_marks": [3, 5, 9, 12],
+  "regression_marks": [14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27]
+}

@@ -53,13 +53,14 @@ def draw_corners(draw, position, size, view, detail):
         draw.line(line, fill="#343b38", width=2)
 
 
-def main():
+def main(evidence=EVIDENCE, output=None, title="Color and bristle texture", columns=None):
     y = 215
     height = y + sum(row[-1] + 70 for row in ROWS) + 61
     sheet = Image.new("RGB", (WIDTH, height), "#f8f7f3")
     draw = ImageDraw.Draw(sheet)
-    draw.text((MARGIN, 30), "Color and bristle texture", font=typeface(62, "serif"), fill=INK, anchor="lt")
-    columns = (("baseline", "Before"), ("revised", "After"))
+    draw.text((MARGIN, 30), title, font=typeface(62, "serif"), fill=INK, anchor="lt")
+    if columns is None:
+        columns = (("baseline", "Before"), ("revised", "After"))
     for i, (_, label) in enumerate(columns):
         x = MARGIN + i * (COLUMN + GUTTER)
         draw.text((x, 119), label, font=typeface(37, "bold"), fill=INK, anchor="lt")
@@ -76,7 +77,7 @@ def main():
         top = y + 54
         for i, (version, _) in enumerate(columns):
             x = MARGIN + i * (COLUMN + GUTTER)
-            with Image.open(EVIDENCE / version / (name + ".png")) as im:
+            with Image.open(evidence / version / (name + ".png")) as im:
                 whole = fit(actual_crop(im, view), FULL, image_height)
                 close = fit(actual_crop(im, detail), DETAIL, image_height)
             whole_xy = (x + (FULL - whole.width) // 2, top + (image_height - whole.height) // 2)
@@ -90,7 +91,7 @@ def main():
     draw.line((MARGIN, y, WIDTH - MARGIN, y), fill=RULE)
     draw.text((MARGIN, y + 18), "Corner marks locate each detail. Both versions use the same gesture, paint load, ground, light and render scale.",
               font=typeface(22), fill=SECONDARY, anchor="lt")
-    sheet.save(ROOT / "oil-paint-swatch-sheet.png", optimize=True)
+    sheet.save(output or ROOT / "oil-paint-swatch-sheet.png", optimize=True)
 
 
 if __name__ == "__main__":

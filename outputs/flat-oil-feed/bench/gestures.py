@@ -10,7 +10,8 @@ sys.path.insert(1, str(PREVIOUS / "bench"))
 from optical_gestures import controls, roadmap
 
 
-def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None, tip_fraction=None):
+def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None, tip_fraction=None, coat_fraction=None,
+        wet_exchange="film_split"):
     folder = destination / f"gestures/{scale}x"
     folder.mkdir(parents=True, exist_ok=True)
     inputs = selected() if brush_feed is None else brush_feed
@@ -29,12 +30,14 @@ def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None
             expected_group = "rest" if label == "F-60s" else "controls" if label in ("E-absent","E-set") else "strokes"
             if expected_group != group:
                 continue
-            doc.update(brush_feed=inputs, wet_exchange="film_split", footprint="cell_integral")
+            doc.update(brush_feed=inputs, wet_exchange=wet_exchange, footprint="cell_integral")
             doc["canvas"]["ground_map"]["contact_sampling"] = "source_area"
-            if tip_fraction is not None:
-                for action in doc["actions"]:
-                    if action["op"] == "load":
+            for action in doc["actions"]:
+                if action["op"] == "load":
+                    if tip_fraction is not None:
                         action["tip_fraction"] = tip_fraction
+                    if coat_fraction is not None:
+                        action["coat_fraction"] = coat_fraction
             row = dict(gesture=label, before=reference["paint_on_canvas"])
             with implementation.Engine(doc) as brush:
                 history = []
@@ -78,6 +81,9 @@ def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None
     record = dict(kernel=implementation.NATIVE_ID, scale=scale, feed=inputs, rows=rows)
     if tip_fraction is not None:
         record["load_tip_fraction"] = tip_fraction
+    if coat_fraction is not None:
+        record["load_coat_fraction"] = coat_fraction
+        record["wet_exchange"] = wet_exchange
     save(folder / (group + ".json"), record)
 
 

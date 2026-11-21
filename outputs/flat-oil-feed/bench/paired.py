@@ -34,7 +34,7 @@ def images(doc, pair, isolated=False):
     return donor, final, bare, red
 
 
-def trial(source,i,fit,lengths):
+def trial(source,i,fit,lengths, *, candidate=None):
     p=Pair(source,i,fit["source_widths"])
     old_donor,old_final,bare,red=images(study(p,fit,2),p,True)
     fallback=np.asarray(fit["palette_srgb"][1], dtype=float)
@@ -64,7 +64,8 @@ def trial(source,i,fit,lengths):
         return dict(donor_mse=left,wake_mse=right,joint=(left+right)/2)
     outputs={}
     for length in lengths:
-        donor,full=images(study(p,fit,2,pair_feed(length)),p)
+        document = study(p,fit,2,pair_feed(length)) if candidate is None else candidate(p,fit,length)
+        donor,full=images(document,p)
         outputs[str(length)]=score(donor,full)
     return dict(mark=i,downstream_bins=len(regions),before=score(old_donor,old_final),lengths=outputs)
 

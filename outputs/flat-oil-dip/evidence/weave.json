@@ -1,0 +1,829 @@
+{
+  "instrumented_kernel": "930be5aa4a900458",
+  "rows": [
+    {
+      "mark": 14,
+      "interior_samples": 2968,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.004460710835306744,
+          "texture_rms": 0.027067734567583743,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.08416981916788764,
+          "texture_rms": 0.2058479645465666,
+          "pale": 0.042789757412398925,
+          "donor_profile_rms": 0.13438950232506353,
+          "empty_in_donor_mask": 0.01752021563342318,
+          "deposited": 2515.0199
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.026679139803156917,
+          "texture_rms": 0.11760435756972913,
+          "pale": 0.004043126684636119,
+          "donor_profile_rms": 0.11819659455342262,
+          "empty_in_donor_mask": 0.00033692722371967657,
+          "deposited": 2558.53823
+        },
+        "filled_bed": {
+          "mesh_rms": 0.08371505177986842,
+          "texture_rms": 0.20661489541693903,
+          "pale": 0.04413746630727763,
+          "donor_profile_rms": 0.13459837525611917,
+          "empty_in_donor_mask": 0.01853099730458221,
+          "deposited": 2544.18993
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.028794079846395624,
+          "texture_rms": 0.10211894133265832,
+          "pale": 0.0,
+          "donor_profile_rms": 0.11823945795143513,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2672.98402
+        },
+        "paper": {
+          "mesh_rms": 0.01970190927119088,
+          "texture_rms": 0.16450722995069889,
+          "pale": 0.020889487870619946,
+          "donor_profile_rms": 0.12341632972240918,
+          "empty_in_donor_mask": 0.006401617250673854,
+          "deposited": 2558.61129
+        },
+        "inside": {
+          "mesh_rms": 0.1233528689325658,
+          "texture_rms": 0.22385593397358636,
+          "pale": 0.06165768194070081,
+          "donor_profile_rms": 0.14621562221501266,
+          "empty_in_donor_mask": 0.03571428571428571,
+          "deposited": 2169.36438
+        }
+      }
+    },
+    {
+      "mark": 15,
+      "interior_samples": 2901,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.001971096418331334,
+          "texture_rms": 0.02032621132858585,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.07775339258536411,
+          "texture_rms": 0.21489581569855945,
+          "pale": 0.04688038607376767,
+          "donor_profile_rms": 0.09508457235950125,
+          "empty_in_donor_mask": 0.016546018614270942,
+          "deposited": 2437.9052
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.019758766000840835,
+          "texture_rms": 0.1441452897691607,
+          "pale": 0.016201309893140295,
+          "donor_profile_rms": 0.0743284966672611,
+          "empty_in_donor_mask": 0.007238883143743537,
+          "deposited": 2480.20681
+        },
+        "filled_bed": {
+          "mesh_rms": 0.07610640603421942,
+          "texture_rms": 0.21651959467978538,
+          "pale": 0.04894863840055153,
+          "donor_profile_rms": 0.09674971695408198,
+          "empty_in_donor_mask": 0.017924853498793518,
+          "deposited": 2468.88447
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.019358419572221695,
+          "texture_rms": 0.13883032249623783,
+          "pale": 0.016201309893140295,
+          "donor_profile_rms": 0.07593096346328261,
+          "empty_in_donor_mask": 0.007238883143743537,
+          "deposited": 2581.0983
+        },
+        "paper": {
+          "mesh_rms": 0.025096165138967758,
+          "texture_rms": 0.18086991920835305,
+          "pale": 0.03447087211306446,
+          "donor_profile_rms": 0.0783667932175331,
+          "empty_in_donor_mask": 0.012409513960703205,
+          "deposited": 2489.18384
+        },
+        "inside": {
+          "mesh_rms": 0.11408203141855132,
+          "texture_rms": 0.22991397360951488,
+          "pale": 0.06756290934160634,
+          "donor_profile_rms": 0.11486570675098784,
+          "empty_in_donor_mask": 0.03136849362288866,
+          "deposited": 2086.41014
+        }
+      }
+    },
+    {
+      "mark": 16,
+      "interior_samples": 3017,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.0019481115853904947,
+          "texture_rms": 0.04033531401329602,
+          "pale": 0.0009943652635067948
+        },
+        "normal": {
+          "mesh_rms": 0.10089036931251681,
+          "texture_rms": 0.20294983411472908,
+          "pale": 0.043752071594298975,
+          "donor_profile_rms": 0.1500438158258631,
+          "empty_in_donor_mask": 0.017898574743122307,
+          "deposited": 2763.15532
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.032727062702730444,
+          "texture_rms": 0.11610172769396217,
+          "pale": 0.006297646668876367,
+          "donor_profile_rms": 0.15280223674208826,
+          "empty_in_donor_mask": 0.003977461054027179,
+          "deposited": 2787.84047
+        },
+        "filled_bed": {
+          "mesh_rms": 0.09793752820495218,
+          "texture_rms": 0.20303236244391465,
+          "pale": 0.04408352668213457,
+          "donor_profile_rms": 0.1505448284662785,
+          "empty_in_donor_mask": 0.018230029830957905,
+          "deposited": 2779.37562
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.0030999962217492876,
+          "texture_rms": 0.09750481973487482,
+          "pale": 0.006297646668876367,
+          "donor_profile_rms": 0.1578437437296484,
+          "empty_in_donor_mask": 0.003977461054027179,
+          "deposited": 2858.52399
+        },
+        "paper": {
+          "mesh_rms": 0.006551002014919048,
+          "texture_rms": 0.1581472893746452,
+          "pale": 0.02883659264169705,
+          "donor_profile_rms": 0.1493368736914356,
+          "empty_in_donor_mask": 0.01358965860125953,
+          "deposited": 2725.08955
+        },
+        "inside": {
+          "mesh_rms": 0.13396602610640387,
+          "texture_rms": 0.23320689595684388,
+          "pale": 0.06330792177659927,
+          "donor_profile_rms": 0.1533451959623599,
+          "empty_in_donor_mask": 0.03115677825654624,
+          "deposited": 2364.93282
+        }
+      }
+    },
+    {
+      "mark": 17,
+      "interior_samples": 3804,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.0008646588896124012,
+          "texture_rms": 0.026040540208921853,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.11545889716308694,
+          "texture_rms": 0.2382130508793619,
+          "pale": 0.13459516298633017,
+          "donor_profile_rms": 0.15252943423707982,
+          "empty_in_donor_mask": 0.083596214511041,
+          "deposited": 2529.31575
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.030276152867580754,
+          "texture_rms": 0.1495698117884391,
+          "pale": 0.07965299684542587,
+          "donor_profile_rms": 0.08554176223605359,
+          "empty_in_donor_mask": 0.055205047318611984,
+          "deposited": 2575.65212
+        },
+        "filled_bed": {
+          "mesh_rms": 0.11341611528145351,
+          "texture_rms": 0.23833229219869367,
+          "pale": 0.13459516298633017,
+          "donor_profile_rms": 0.1533579509562339,
+          "empty_in_donor_mask": 0.083596214511041,
+          "deposited": 2558.76414
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.0026370477941850884,
+          "texture_rms": 0.14075252099614993,
+          "pale": 0.07860147213459516,
+          "donor_profile_rms": 0.07522300591819761,
+          "empty_in_donor_mask": 0.055467928496319666,
+          "deposited": 2699.36946
+        },
+        "paper": {
+          "mesh_rms": 0.0065072159964941634,
+          "texture_rms": 0.20233437000765736,
+          "pale": 0.120136698212408,
+          "donor_profile_rms": 0.12455209727349197,
+          "empty_in_donor_mask": 0.07334384858044164,
+          "deposited": 2538.69015
+        },
+        "inside": {
+          "mesh_rms": 0.14398201409635883,
+          "texture_rms": 0.25700342806137605,
+          "pale": 0.15825446898002102,
+          "donor_profile_rms": 0.17799595915915736,
+          "empty_in_donor_mask": 0.10383806519453208,
+          "deposited": 2165.18916
+        }
+      }
+    },
+    {
+      "mark": 18,
+      "interior_samples": 2996,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.004060367723838368,
+          "texture_rms": 0.02626312754295688,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.06152663312348102,
+          "texture_rms": 0.20155766418580764,
+          "pale": 0.05106809078771696,
+          "donor_profile_rms": 0.09887060281906383,
+          "empty_in_donor_mask": 0.02703604806408545,
+          "deposited": 2251.83076
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.02390908242737824,
+          "texture_rms": 0.148704100741601,
+          "pale": 0.028037383177570093,
+          "donor_profile_rms": 0.07941005290110922,
+          "empty_in_donor_mask": 0.018024032042723633,
+          "deposited": 2297.48873
+        },
+        "filled_bed": {
+          "mesh_rms": 0.06120512087285489,
+          "texture_rms": 0.20218168974216283,
+          "pale": 0.0520694259012016,
+          "donor_profile_rms": 0.09931583811141971,
+          "empty_in_donor_mask": 0.028037383177570093,
+          "deposited": 2285.80475
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.027876075352548293,
+          "texture_rms": 0.1459450436343681,
+          "pale": 0.027369826435246995,
+          "donor_profile_rms": 0.07991632221660183,
+          "empty_in_donor_mask": 0.019025367156208277,
+          "deposited": 2403.20312
+        },
+        "paper": {
+          "mesh_rms": 0.02510246332285158,
+          "texture_rms": 0.1634175777758997,
+          "pale": 0.04672897196261682,
+          "donor_profile_rms": 0.07713369611875052,
+          "empty_in_donor_mask": 0.03237650200267023,
+          "deposited": 2307.07593
+        },
+        "inside": {
+          "mesh_rms": 0.1115562457123111,
+          "texture_rms": 0.22646414087994274,
+          "pale": 0.08644859813084112,
+          "donor_profile_rms": 0.11894809102170208,
+          "empty_in_donor_mask": 0.04305740987983979,
+          "deposited": 1931.95796
+        }
+      }
+    },
+    {
+      "mark": 20,
+      "interior_samples": 2465,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.000839544545069093,
+          "texture_rms": 0.028445498281522655,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.09224613734557374,
+          "texture_rms": 0.2173721025196303,
+          "pale": 0.04949290060851927,
+          "donor_profile_rms": 0.17232342803614523,
+          "empty_in_donor_mask": 0.019878296146044624,
+          "deposited": 2740.05391
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.027735304286767144,
+          "texture_rms": 0.1319273416185092,
+          "pale": 0.0036511156186612576,
+          "donor_profile_rms": 0.1823191064268793,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2774.33929
+        },
+        "filled_bed": {
+          "mesh_rms": 0.09179482118097251,
+          "texture_rms": 0.2178820376010966,
+          "pale": 0.04989858012170385,
+          "donor_profile_rms": 0.17261490427984916,
+          "empty_in_donor_mask": 0.021095334685598377,
+          "deposited": 2763.48762
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.02651861126420397,
+          "texture_rms": 0.1185396376093854,
+          "pale": 0.0036511156186612576,
+          "donor_profile_rms": 0.19024462831540698,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2873.81049
+        },
+        "paper": {
+          "mesh_rms": 0.0080844354126896,
+          "texture_rms": 0.17966516926031767,
+          "pale": 0.04178498985801217,
+          "donor_profile_rms": 0.1733195876006846,
+          "empty_in_donor_mask": 0.016227180527383367,
+          "deposited": 2703.47493
+        },
+        "inside": {
+          "mesh_rms": 0.13390945141990215,
+          "texture_rms": 0.2297249123906555,
+          "pale": 0.06288032454361055,
+          "donor_profile_rms": 0.17317234296151304,
+          "empty_in_donor_mask": 0.03488843813387424,
+          "deposited": 2358.14394
+        }
+      }
+    },
+    {
+      "mark": 21,
+      "interior_samples": 1972,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.0036906608018815097,
+          "texture_rms": 0.028009964895842183,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.07107855353139025,
+          "texture_rms": 0.1830670855955599,
+          "pale": 0.03144016227180527,
+          "donor_profile_rms": 0.14509837815622642,
+          "empty_in_donor_mask": 0.009127789046653144,
+          "deposited": 2348.79399
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.019391860083782506,
+          "texture_rms": 0.09921895986192633,
+          "pale": 0.004563894523326572,
+          "donor_profile_rms": 0.15406583858267683,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2380.18422
+        },
+        "filled_bed": {
+          "mesh_rms": 0.06979520112458616,
+          "texture_rms": 0.1845142047440682,
+          "pale": 0.033468559837728194,
+          "donor_profile_rms": 0.14555191464938744,
+          "empty_in_donor_mask": 0.010649087221095335,
+          "deposited": 2370.75731
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.02112576520631958,
+          "texture_rms": 0.09432751713753901,
+          "pale": 0.004563894523326572,
+          "donor_profile_rms": 0.15833753271355286,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2459.51571
+        },
+        "paper": {
+          "mesh_rms": 0.008471295453789293,
+          "texture_rms": 0.15135052276278804,
+          "pale": 0.02129817444219067,
+          "donor_profile_rms": 0.14849271408463777,
+          "empty_in_donor_mask": 0.0030425963488843813,
+          "deposited": 2358.83786
+        },
+        "inside": {
+          "mesh_rms": 0.10982691929874089,
+          "texture_rms": 0.20014745818037882,
+          "pale": 0.04208924949290061,
+          "donor_profile_rms": 0.15300410611835927,
+          "empty_in_donor_mask": 0.02281947261663286,
+          "deposited": 2010.86138
+        }
+      }
+    },
+    {
+      "mark": 22,
+      "interior_samples": 1649,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.00494560761657361,
+          "texture_rms": 0.03395350249561563,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.04332315859044937,
+          "texture_rms": 0.1675784131848776,
+          "pale": 0.015160703456640388,
+          "donor_profile_rms": 0.16112557356526336,
+          "empty_in_donor_mask": 0.0036385688295936932,
+          "deposited": 2108.43444
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.027512135502789834,
+          "texture_rms": 0.12039489089617202,
+          "pale": 0.005457853244390539,
+          "donor_profile_rms": 0.18792092426988652,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2142.25795
+        },
+        "filled_bed": {
+          "mesh_rms": 0.04280121733068361,
+          "texture_rms": 0.1671011865240103,
+          "pale": 0.015160703456640388,
+          "donor_profile_rms": 0.16133207698098356,
+          "empty_in_donor_mask": 0.0036385688295936932,
+          "deposited": 2138.19158
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.03059027961515014,
+          "texture_rms": 0.11382874920320728,
+          "pale": 0.005457853244390539,
+          "donor_profile_rms": 0.19133153356792168,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2221.37579
+        },
+        "paper": {
+          "mesh_rms": 0.019781946449646044,
+          "texture_rms": 0.11823186898127948,
+          "pale": 0.0072771376591873865,
+          "donor_profile_rms": 0.17486626827686744,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2114.83971
+        },
+        "inside": {
+          "mesh_rms": 0.09236156046890033,
+          "texture_rms": 0.18355740871797305,
+          "pale": 0.03456640388114009,
+          "donor_profile_rms": 0.14754291584410661,
+          "empty_in_donor_mask": 0.013947847180109158,
+          "deposited": 1813.08019
+        }
+      }
+    },
+    {
+      "mark": 23,
+      "interior_samples": 1755,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.006767740150827584,
+          "texture_rms": 0.03859238957664253,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.028056556192299183,
+          "texture_rms": 0.12313034078528984,
+          "pale": 0.0062678062678062675,
+          "donor_profile_rms": 0.09559312019355967,
+          "empty_in_donor_mask": 0.0017094017094017094,
+          "deposited": 2071.81226
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.01171878406222007,
+          "texture_rms": 0.08847966097887866,
+          "pale": 0.0005698005698005698,
+          "donor_profile_rms": 0.09830820107815569,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2100.1239
+        },
+        "filled_bed": {
+          "mesh_rms": 0.026658270573072577,
+          "texture_rms": 0.12126696614357076,
+          "pale": 0.005128205128205128,
+          "donor_profile_rms": 0.09604732933513441,
+          "empty_in_donor_mask": 0.0017094017094017094,
+          "deposited": 2096.59572
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.012870809064345056,
+          "texture_rms": 0.08424504716659922,
+          "pale": 0.0,
+          "donor_profile_rms": 0.09997155033041176,
+          "empty_in_donor_mask": 0.0,
+          "deposited": 2166.92792
+        },
+        "paper": {
+          "mesh_rms": 0.00958879843135842,
+          "texture_rms": 0.11541518058065604,
+          "pale": 0.006837606837606838,
+          "donor_profile_rms": 0.10243769551104055,
+          "empty_in_donor_mask": 0.002279202279202279,
+          "deposited": 2066.76543
+        },
+        "inside": {
+          "mesh_rms": 0.06875102765312958,
+          "texture_rms": 0.15173653110920604,
+          "pale": 0.018803418803418803,
+          "donor_profile_rms": 0.10794768949461013,
+          "empty_in_donor_mask": 0.008547008547008548,
+          "deposited": 1773.37122
+        }
+      }
+    },
+    {
+      "mark": 24,
+      "interior_samples": 2385,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.005224369121718593,
+          "texture_rms": 0.04217271134348052,
+          "pale": 0.0012578616352201257
+        },
+        "normal": {
+          "mesh_rms": 0.03607689800374752,
+          "texture_rms": 0.1724013178491895,
+          "pale": 0.031446540880503145,
+          "donor_profile_rms": 0.09948835409393308,
+          "empty_in_donor_mask": 0.018448637316561847,
+          "deposited": 2071.11022
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.025761101025356073,
+          "texture_rms": 0.1284062170122753,
+          "pale": 0.017190775681341718,
+          "donor_profile_rms": 0.10134152765649135,
+          "empty_in_donor_mask": 0.014675052410901468,
+          "deposited": 2101.91468
+        },
+        "filled_bed": {
+          "mesh_rms": 0.03442668991363945,
+          "texture_rms": 0.17164882867596465,
+          "pale": 0.0310272536687631,
+          "donor_profile_rms": 0.09973177588313388,
+          "empty_in_donor_mask": 0.018448637316561847,
+          "deposited": 2096.52127
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.02931323740221357,
+          "texture_rms": 0.12517441099083884,
+          "pale": 0.017190775681341718,
+          "donor_profile_rms": 0.10433847597506678,
+          "empty_in_donor_mask": 0.014675052410901468,
+          "deposited": 2175.07407
+        },
+        "paper": {
+          "mesh_rms": 0.017867582671398614,
+          "texture_rms": 0.15310615270144767,
+          "pale": 0.04109014675052411,
+          "donor_profile_rms": 0.10341601308103608,
+          "empty_in_donor_mask": 0.034381551362683435,
+          "deposited": 2070.13526
+        },
+        "inside": {
+          "mesh_rms": 0.0814146505760553,
+          "texture_rms": 0.2005147518486433,
+          "pale": 0.0649895178197065,
+          "donor_profile_rms": 0.12036495139313812,
+          "empty_in_donor_mask": 0.04150943396226415,
+          "deposited": 1774.99537
+        }
+      }
+    },
+    {
+      "mark": 25,
+      "interior_samples": 11408,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.0009300399523217343,
+          "texture_rms": 0.05418511323409128,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.14355496297054202,
+          "texture_rms": 0.2776695357490232,
+          "pale": 0.17627980364656382,
+          "donor_profile_rms": 0.16435702982574468,
+          "empty_in_donor_mask": 0.12272089761570827,
+          "deposited": 4351.62645
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.08306385533899424,
+          "texture_rms": 0.2202320454990121,
+          "pale": 0.09195301542776999,
+          "donor_profile_rms": 0.13034048020338262,
+          "empty_in_donor_mask": 0.037605189340813465,
+          "deposited": 4377.48311
+        },
+        "filled_bed": {
+          "mesh_rms": 0.14261121550892727,
+          "texture_rms": 0.2782222967076098,
+          "pale": 0.17847124824684432,
+          "donor_profile_rms": 0.1664673026787965,
+          "empty_in_donor_mask": 0.12649018232819073,
+          "deposited": 4375.19887
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.016293898944404094,
+          "texture_rms": 0.1735268590015017,
+          "pale": 0.055838008415147265,
+          "donor_profile_rms": 0.08621716548365382,
+          "empty_in_donor_mask": 0.04014726507713885,
+          "deposited": 4551.84158
+        },
+        "paper": {
+          "mesh_rms": 0.009540598243275324,
+          "texture_rms": 0.2624799270063375,
+          "pale": 0.19039270687237025,
+          "donor_profile_rms": 0.17722906332922544,
+          "empty_in_donor_mask": 0.11334151472650772,
+          "deposited": 4311.5829
+        },
+        "inside": {
+          "mesh_rms": 0.16050960727427066,
+          "texture_rms": 0.28134903005262407,
+          "pale": 0.17163394109396915,
+          "donor_profile_rms": 0.14360677014161458,
+          "empty_in_donor_mask": 0.11351683029453015,
+          "deposited": 4032.42776
+        }
+      }
+    },
+    {
+      "mark": 26,
+      "interior_samples": 6898,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.0012264984370324108,
+          "texture_rms": 0.03130646899012964,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.11894501769534492,
+          "texture_rms": 0.25427676714720326,
+          "pale": 0.18338648883734415,
+          "donor_profile_rms": 0.15426515223118864,
+          "empty_in_donor_mask": 0.1383009567990722,
+          "deposited": 3367.25669
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.04784615142618092,
+          "texture_rms": 0.17797628773255492,
+          "pale": 0.10800231951290229,
+          "donor_profile_rms": 0.09773607202915834,
+          "empty_in_donor_mask": 0.08930124673818499,
+          "deposited": 3405.41222
+        },
+        "filled_bed": {
+          "mesh_rms": 0.11759927021594625,
+          "texture_rms": 0.2547216555536133,
+          "pale": 0.1849811539576689,
+          "donor_profile_rms": 0.1562697547344092,
+          "empty_in_donor_mask": 0.1400405914757901,
+          "deposited": 3395.82244
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.015918976043771942,
+          "texture_rms": 0.15720881234240133,
+          "pale": 0.10365323282110757,
+          "donor_profile_rms": 0.0682292297212809,
+          "empty_in_donor_mask": 0.09002609452015077,
+          "deposited": 3549.21026
+        },
+        "paper": {
+          "mesh_rms": 0.006165069503487493,
+          "texture_rms": 0.22777044075403988,
+          "pale": 0.17657291968686575,
+          "donor_profile_rms": 0.15208422587978587,
+          "empty_in_donor_mask": 0.12684836184401277,
+          "deposited": 3361.72659
+        },
+        "inside": {
+          "mesh_rms": 0.1378559726811848,
+          "texture_rms": 0.2575716403686238,
+          "pale": 0.18556103218324152,
+          "donor_profile_rms": 0.15380520862734978,
+          "empty_in_donor_mask": 0.13902580458103797,
+          "deposited": 2980.80867
+        }
+      }
+    },
+    {
+      "mark": 27,
+      "interior_samples": 2366,
+      "modes": {
+        "oil_scan": {
+          "mesh_rms": 0.0008202133780173684,
+          "texture_rms": 0.013829620642326143,
+          "pale": 0.0
+        },
+        "normal": {
+          "mesh_rms": 0.09095741060757535,
+          "texture_rms": 0.19771654740529107,
+          "pale": 0.052409129332206254,
+          "donor_profile_rms": 0.1322101342785101,
+          "empty_in_donor_mask": 0.026204564666103127,
+          "deposited": 2251.54158
+        },
+        "film_on_hair": {
+          "mesh_rms": 0.02524495910025143,
+          "texture_rms": 0.11804753976481469,
+          "pale": 0.017328825021132713,
+          "donor_profile_rms": 0.12357839711724466,
+          "empty_in_donor_mask": 0.011411665257819104,
+          "deposited": 2292.29161
+        },
+        "filled_bed": {
+          "mesh_rms": 0.08820097772419719,
+          "texture_rms": 0.19717883679987225,
+          "pale": 0.05283178360101437,
+          "donor_profile_rms": 0.13288871166859692,
+          "empty_in_donor_mask": 0.026627218934911243,
+          "deposited": 2282.13378
+        },
+        "unrestricted_tip": {
+          "mesh_rms": 0.008617805823639593,
+          "texture_rms": 0.11000080922589407,
+          "pale": 0.0169061707523246,
+          "donor_profile_rms": 0.1266595952234648,
+          "empty_in_donor_mask": 0.011834319526627219,
+          "deposited": 2397.39424
+        },
+        "paper": {
+          "mesh_rms": 0.004786305932390435,
+          "texture_rms": 0.14604558243955007,
+          "pale": 0.027049873203719356,
+          "donor_profile_rms": 0.12441924559147886,
+          "empty_in_donor_mask": 0.011834319526627219,
+          "deposited": 2286.27633
+        },
+        "inside": {
+          "mesh_rms": 0.13600791672582233,
+          "texture_rms": 0.23531741937905148,
+          "pale": 0.07819103972950127,
+          "donor_profile_rms": 0.14749926429904583,
+          "empty_in_donor_mask": 0.0452240067624683,
+          "deposited": 1915.07775
+        }
+      }
+    }
+  ],
+  "means": {
+    "oil_scan": {
+      "mesh_rms": 0.002903816881224711,
+      "texture_rms": 0.03157909208623037,
+      "pale": 0.0001732482229789939
+    },
+    "normal": {
+      "mesh_rms": 0.08184906202225067,
+      "texture_rms": 0.20435972612777611,
+      "pale": 0.06653607724276164,
+      "donor_profile_rms": 0.1350291613805494,
+      "empty_in_donor_mask": 0.03866355259192934,
+      "deposited": 2600.6043438461534
+    },
+    "film_on_hair": {
+      "mesh_rms": 0.030894181125233032,
+      "texture_rms": 0.13544678699438734,
+      "pale": 0.029457697143767263,
+      "donor_profile_rms": 0.1219915146510623,
+      "empty_in_donor_mask": 0.01829042342542654,
+      "deposited": 2636.441026153846
+    },
+    "filled_bed": {
+      "mesh_rms": 0.08048214505733643,
+      "texture_rms": 0.20455514209471545,
+      "pale": 0.0672924390996972,
+      "donor_profile_rms": 0.13580542153495573,
+      "empty_in_donor_mask": 0.03961680775569906,
+      "deposited": 2627.3636538461537
+    },
+    "unrestricted_tip": {
+      "mesh_rms": 0.018693461703934454,
+      "texture_rms": 0.12323103775935816,
+      "pale": 0.025825485091396795,
+      "donor_profile_rms": 0.11788332343153271,
+      "empty_in_donor_mask": 0.018645567029624385,
+      "deposited": 2739.2560730769233
+    },
+    "paper": {
+      "mesh_rms": 0.01286498368018913,
+      "texture_rms": 0.17102624852335926,
+      "pale": 0.05872047523929868,
+      "donor_profile_rms": 0.13146696949064438,
+      "empty_in_donor_mask": 0.0343135282316192,
+      "deposited": 2607.099213076923
+    },
+    "inside": {
+      "mesh_rms": 0.11904433018186132,
+      "texture_rms": 0.22387411727141693,
+      "pale": 0.0843035775167121,
+      "donor_profile_rms": 0.1429472172299198,
+      "empty_in_donor_mask": 0.05112414421123214,
+      "deposited": 2259.7400569230767
+    }
+  },
+  "measurement": "RMS in normalized red code explained by four phase regressors at the engine's built-in grid periods, 5.9 and 5.2 registered pixels. All samples inside the same eroded photographed donor. A phase-locked signal at those two frequencies does not measure all real canvas texture.",
+  "modes": "Inside uses the previous zero exterior charge. Normal has the 15 percent blue preparation. Film_on_hair lets the wet exterior ease the tooth gate. Filled_bed counts the current stroke's wet deposit instead. Unrestricted_tip bypasses the gate. Paper replaces the whole procedural support. Public coated_contact reproduces the film_on_hair donor pixels and material depth on all marks."
+}

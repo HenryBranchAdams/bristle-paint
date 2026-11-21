@@ -1,0 +1,126 @@
+{
+  "kernel": "eee3ed6ea09f2c63",
+  "rows": [
+    {
+      "scale": 1,
+      "requested": 0,
+      "actual": 0.0,
+      "mass_mg": 13.500000133750918
+    },
+    {
+      "scale": 1,
+      "requested": 0.025,
+      "actual": 0.024999999988685274,
+      "mass_mg": 13.500000156819107
+    },
+    {
+      "scale": 1,
+      "requested": 0.15,
+      "actual": 0.14999999924630059,
+      "mass_mg": 13.500000153701786
+    },
+    {
+      "scale": 1,
+      "requested": 1,
+      "actual": 0.6816369463497733,
+      "mass_mg": 13.500000182381156
+    },
+    {
+      "scale": 2,
+      "requested": 0,
+      "actual": 0.0,
+      "mass_mg": 13.500000133750918
+    },
+    {
+      "scale": 2,
+      "requested": 0.025,
+      "actual": 0.024999999988685274,
+      "mass_mg": 13.500000156819107
+    },
+    {
+      "scale": 2,
+      "requested": 0.15,
+      "actual": 0.14999999924630059,
+      "mass_mg": 13.500000153701786
+    },
+    {
+      "scale": 2,
+      "requested": 1,
+      "actual": 0.6816369463497733,
+      "mass_mg": 13.500000182381156
+    },
+    {
+      "scale": 4,
+      "requested": 0,
+      "actual": 0.0,
+      "mass_mg": 13.500000133750918
+    },
+    {
+      "scale": 4,
+      "requested": 0.025,
+      "actual": 0.024999999988685274,
+      "mass_mg": 13.500000156819107
+    },
+    {
+      "scale": 4,
+      "requested": 0.15,
+      "actual": 0.14999999924630059,
+      "mass_mg": 13.500000153701786
+    },
+    {
+      "scale": 4,
+      "requested": 1,
+      "actual": 0.6816369463497733,
+      "mass_mg": 13.500000182381156
+    }
+  ],
+  "legacy_journal": "7473724f35f68c5705b69bad5e2151b3b9ed5772420e22e63fe30997150ab9b0",
+  "accepted_swatches": {
+    "loaded-pull": "3d1b1abedea934bba0af5d018aec5370987e5e4bf02b7ec271668c264e3a5374",
+    "dry-tail": "4c55e536a432c9d8f46ad397d1eca630108549514292ebf6110d7237624a89aa",
+    "wet-crossing": "9021fa74ceee7da23f8324e43a47ee675920de7da8097210a289a92bee48d676"
+  },
+  "coated_replay": "c0f17b4190cbaba24a39fc89432a90dd9c9005856aa1e45ea64456dee280c461",
+  "coated_revision": "fdb7530a5bbc2c419a0231b4dbdec2e1cc2a0293e01cb1ef9a100c9914ad5fe2",
+  "initial_inventory": {
+    "brush": "flat",
+    "revision": 1,
+    "revision_id": "be5dca9a2cb6d5105e00400994f9694fa11ccb1f0f4ffc7cdf6f59354afc6a2c",
+    "stores": {
+      "belly": {
+        "base_mg": 6.170829422950746,
+        "donor_mg": 2.435420678924561,
+        "native_donor_volume": 1028.4715704917908,
+        "native_volume": 4113.886281967163,
+        "total_mg": 8.606250101875307,
+        "volume_mm3": 6.582218051147462
+      },
+      "pocket": {
+        "base_mg": 0.0,
+        "donor_mg": 0.0,
+        "native_donor_volume": 0.0,
+        "native_volume": 0.0,
+        "total_mg": 0.0,
+        "volume_mm3": 0.0
+      },
+      "skin": {
+        "base_mg": 1.451959856271744,
+        "donor_mg": 0.5730401566085817,
+        "native_donor_volume": 241.99330937862396,
+        "native_volume": 967.9732375144958,
+        "total_mg": 2.0250000128803256,
+        "volume_mm3": 1.5487571800231936
+      },
+      "tip": {
+        "base_mg": 2.0569431445598605,
+        "donor_mg": 0.8118068943862917,
+        "native_donor_volume": 342.8238574266434,
+        "native_volume": 1371.2954297065735,
+        "total_mg": 2.8687500389461524,
+        "volume_mm3": 2.194072687530518
+      }
+    },
+    "tip_fraction_of_internal_volume": 0.25000000032599456
+  },
+  "checks": "Three tracer top-ups, feathered replacement, five rejected edits, fork/export, duplicate request and replay."
+}

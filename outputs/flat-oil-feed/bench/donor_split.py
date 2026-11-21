@@ -13,9 +13,12 @@ from experiment import (COLOR, DESIGN, OUT, PAD, PREVIOUS, Pair, archive, arrays
 EVENT = np.dtype([(k,"=f8") for k in engine.TRANSFER_FLOATS] + [(k,"=i4") for k in engine.TRANSFER_INTS])
 
 
-def crossed(pair, fit, donor_feed, receiver_feed, colors):
-    params = {k:selected() for k, active in (("donor",donor_feed),("receiver",receiver_feed)) if active}
-    doc = study(pair,fit,2,dict(by_brush=params) if params else None)
+def crossed(pair, fit, donor_feed, receiver_feed, colors, *, document=None):
+    if document is None:
+        params = {k:selected() for k, active in (("donor",donor_feed),("receiver",receiver_feed)) if active}
+        doc = study(pair,fit,2,dict(by_brush=params) if params else None)
+    else:
+        doc = document
     strip = [PAD,PAD,*pair.size]
     active = doc["actions"][3]
     pts = np.array(active["points"])
@@ -30,8 +33,11 @@ def crossed(pair, fit, donor_feed, receiver_feed, colors):
         for c, field in enumerate(("volume","donor")):
             totals[:,:,c] += np.bincount(slots,weights=rows[field],minlength=totals.shape[0]*totals.shape[1]).reshape(totals.shape[:2])
     with engine.Engine(doc) as b:
+        charge = {}
         for a in doc["actions"][:3]:
             b.apply(a)
+            if document is not None and a["op"] == "load":
+                charge[a["brush"]] = b.brush_inventory(a["brush"])["stores"]
         material = hashlib.sha256()
         for field in ("amount","tracer","bound","bound_tracer","mobile"):
             material.update(np.asarray(b.surface(field),dtype="<f4").tobytes())
@@ -51,7 +57,11 @@ def crossed(pair, fit, donor_feed, receiver_feed, colors):
         return smudges.sample(optical_blue(rgb.astype(float),*colors),pair.wake_xy)
     held = np.cumsum(totals[:,0,1]-totals[:,1:,1].sum(axis=1))
     np.testing.assert_allclose(held[-1],receipt["tracer"]["on_brushes"]["receiver"],atol=.002,rtol=4e-6)
-    return dict(donor_bed_sha256=material.hexdigest(), charged_receiver_sha256=state,
+    detail = {}
+    if document is not None:
+        detail = dict(initial_stores=charge, interval_transfers=[dict(zip(engine.TRANSFER_KINDS, window[:,1].tolist()))
+                      for window in totals])
+    return dict(**detail, donor_bed_sha256=material.hexdigest(), charged_receiver_sha256=state,
                 donor_on_receiver_at_exit_1w_2w_finish=held.tolist(), sample_times_ms=stops.tolist(),
                 picked=float(totals[:,0,1].sum()), reprinted=float(totals[:,1:,1].sum()),
                 reprinted_by_channel=dict(zip(engine.TRANSFER_KINDS[1:],totals[:,1:,1].sum(axis=0).tolist()))), dict(

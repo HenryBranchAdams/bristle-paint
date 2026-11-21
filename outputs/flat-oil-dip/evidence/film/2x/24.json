@@ -1,0 +1,69 @@
+{
+  "id": 24,
+  "kernel": "eee3ed6ea09f2c63",
+  "fit_sha256": "2c5fdd7c33db346f72a41efe8ab8165036d39d9a113b8c7b8b8ddc98bd2921f6",
+  "study_sha256": "7c6772e96feff8130be9fb069308045e38f403e9dd4e26acc1f9f242aa855282",
+  "scale": 2,
+  "receiver": [
+    254.68417998126824,
+    74.78699627611203,
+    47.63208190863625
+  ],
+  "donor": [
+    27.0,
+    87.0,
+    246.0
+  ],
+  "paper": [
+    255.0,
+    255.0,
+    255.0
+  ],
+  "ledger": {
+    "brushes": {
+      "donor": {
+        "hairs": 53,
+        "load": 5301.23755,
+        "fill": 0.681302,
+        "tip_color": "#1a52ef",
+        "picked_up_coat": 257.45432,
+        "between_hairs": 98.21985,
+        "coat_color": "#1a52ef"
+      },
+      "receiver": {
+        "hairs": 49,
+        "load": 4168.271,
+        "fill": 0.714519,
+        "tip_color": "#f54931",
+        "picked_up_coat": 5.82447,
+        "between_hairs": 1.54465,
+        "coat_color": "#1a52ef"
+      }
+    },
+    "time_seconds": 1.038407,
+    "supplied": 13228.67458,
+    "wiped": 0.0,
+    "on_paper": 3759.16517,
+    "balance_error": 0.000858,
+    "last_stroke": {
+      "deposited": 2282.95561,
+      "picked_up": 625.70512,
+      "pickup_film_deposited": 34.2807,
+      "lift_film_deposited": 83.20501,
+      "interhair_film_deposited": 15.01744,
+      "release_bead_deposited": 16.96011
+    },
+    "tracer": {
+      "supplied": 7403.152583122253,
+      "wiped": 0.0,
+      "on_brushes": {
+        "donor": 5301.237553814076,
+        "receiver": 7.493495070051852
+      },
+      "last_deposited": 618.2115916857332,
+      "last_picked_up": 625.7051254445182
+    }
+  },
+  "donor_balance_error": 0.0003950467475988262,
+  "donor_free_control_tracer": 0
+}

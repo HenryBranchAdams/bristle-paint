@@ -1,0 +1,51 @@
+{
+  "kernel": "eee3ed6ea09f2c63",
+  "scale": 4,
+  "feed": {
+    "wet_length_widths": 1.0,
+    "recharge_seconds": 0.16
+  },
+  "rows": [
+    {
+      "gesture": "E-absent",
+      "before": 0.0,
+      "paint_on_canvas": 0.0,
+      "donor_on_canvas": 0.0,
+      "remaining_brush": 0.0,
+      "paint_error": 0.0,
+      "donor_error": 0.0,
+      "seconds": 2.2,
+      "starting_load": 0.0,
+      "donor_two_landings": [
+        0.0,
+        0.0
+      ],
+      "before_two_landings": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "gesture": "E-set",
+      "before": 3478.5806910634283,
+      "paint_on_canvas": 1644.8511606750199,
+      "donor_on_canvas": 1644.8511606750199,
+      "remaining_brush": 0.0,
+      "paint_error": -0.0008406750221183756,
+      "donor_error": -0.0008353290268132696,
+      "seconds": 902.2,
+      "starting_load": 23895.08977,
+      "donor_two_landings": [
+        0.0,
+        0.0
+      ],
+      "before_two_landings": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "load_tip_fraction": 1,
+  "load_coat_fraction": 0.15,
+  "wet_exchange": "coated_contact"
+}

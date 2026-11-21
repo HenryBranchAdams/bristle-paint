@@ -14,32 +14,39 @@ sys.path.insert(1, str(PREVIOUS / "bench"))
 from lift_inventory import run_mark
 
 
-def compare(z, i, fit, scale, tmp, feed, version):
+def compare(z, i, fit, scale, tmp, feed, version, *, studies=None, baseline=None, output=OUT):
     pair = Pair(z, i, fit["source_widths"])
     doc = study(pair, fit, scale)
     revised = dict(doc, brush_feed=feed)
     old_dir = PREVIOUS / f"evidence/contact/{scale}x"
+    if studies is not None:
+        doc, revised = studies(pair,fit,scale)
+    baseline_dir = old_dir if baseline is None else baseline / f"{scale}x"
     real_dir = COLOR / "evidence/loaded-crossings/photographs"
     chips = json.loads((old_dir / f"{i:02d}.json").read_text())
     ref = json.loads((real_dir / f"{i:02d}.json").read_text())
     real = arrays(real_dir / f"{i:02d}.npz")
-    old = arrays(old_dir / f"{i:02d}.npz")
-    before, old_donor = loaded_replay.run(engine, z, i, scale, "before", fit, study=doc, output=tmp)
+    baseline_receipt = json.loads((baseline_dir / f"{i:02d}.json").read_text())
+    old = arrays(baseline_dir / f"{i:02d}.npz")
+    before, old_donor = loaded_replay.run(engine, z, i, scale, "before", fit, study=doc, output=tmp, color_reference=chips)
     audit = arrays(tmp / f"before/{scale}x/{i:02d}.npz")
     for key in old:
         np.testing.assert_array_equal(audit[key], old[key])
-    after, new_donor = loaded_replay.run(engine, z, i, scale, version, fit, study=revised, output=OUT, color_reference=chips)
-    destination = OUT / version / f"{scale}x"
+    after, new_donor = loaded_replay.run(engine, z, i, scale, version, fit, study=revised, output=output, color_reference=chips)
+    destination = output / version / f"{scale}x"
     new = arrays(destination / f"{i:02d}.npz")
     receipt = json.loads((destination / f"{i:02d}.json").read_text())
-    assert chips["ledger"]["supplied"] == receipt["ledger"]["supplied"]
+    if studies is None:
+        assert baseline_receipt["ledger"]["supplied"] == receipt["ledger"]["supplied"]
+    else:
+        np.testing.assert_allclose(baseline_receipt["ledger"]["supplied"], receipt["ledger"]["supplied"], rtol=3e-7)
     # Both feeding modes carry the same two tube colors and start with the same charged brushes.
     photographed_donor = read(z, pair.name + "_before.png", "RGB", pair.size)
     profile, target = donor_profile(pair, photographed_donor, mask_red=False)
     scores = dict(donor_rms={k:float(np.sqrt(((profile(im)-target)**2).mean())) for k,im in
                              (("before",old_donor),("after",new_donor))},
-                  paper_volume={k:r["ledger"]["on_paper"] for k,r in (("before",chips),("after",receipt))},
-                  balance={k:r["ledger"]["balance_error"] for k,r in (("before",chips),("after",receipt))})
+                  paper_volume={k:r["ledger"]["on_paper"] for k,r in (("before",baseline_receipt),("after",receipt))},
+                  balance={k:r["ledger"]["balance_error"] for k,r in (("before",baseline_receipt),("after",receipt))})
     for name, lo, hi in (("near",.125,1.),("far",1.,2.)):
         mask, fraction = clean_window(real, dict(before=old,after=new), lo, hi, .04)
         values = {k:np.clip(fields["wake"][mask],0,1) for k,fields in (("scan",real),("before",old),("after",new))}
@@ -47,6 +54,9 @@ def compare(z, i, fit, scale, tmp, feed, version):
             mae={k:float(abs(v-values["scan"]).mean()) for k,v in values.items() if k!="scan"},
             donor_volume_fraction={k:float(f["tracer"][mask].sum()/f["amount"][mask].sum())
                                    for k,f in (("before",old),("after",new))})
+        if studies is not None:
+            for field in ("amount", "tracer"):
+                scores[name][field] = {k:float(f[field][mask].mean()) for k,f in (("before",old),("after",new))}
     t, xy = locations(pair.paths[1], ACROSS)
     progress = t * pair.paths[1][2] / pair.paths[1][1][-1]
     clean = (real["foundation"]<.01) & (real["before"]<.04) & (old["prior"]==0) & (new["prior"]==0) & (abs(ACROSS)<.3)
@@ -66,7 +76,7 @@ def compare(z, i, fit, scale, tmp, feed, version):
         scores["inventory"] = run_mark(revised,pair,1.)
         if i in (14,27):
             prefix = "" if version == "feed" else version + "-"
-            save(OUT / f"{prefix}crossing-{i}.json", revised)
+            save(output / f"{prefix}crossing-{i}.json", revised)
     return dict(mark=i, **scores)
 
 

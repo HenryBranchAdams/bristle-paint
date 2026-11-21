@@ -40,7 +40,7 @@ def paper_tracks(ink,registration,limits,span,offset=0,inset=0):
     return normalize(np.array(result))
 
 
-def proxy(protocol, *, study_settings=None, relative=True, tip_fraction=None):
+def proxy(protocol, *, study_settings=None, relative=True, tip_fraction=None, coat_fraction=None):
     settings=protocol["native_proxy"]
     motion=protocol["observed_motion"]
     centers=[52+i*motion["width_mm"] for i in range(4)]
@@ -49,6 +49,8 @@ def proxy(protocol, *, study_settings=None, relative=True, tip_fraction=None):
     actions=[dict(op="load",brush="flat",color="#202020",amount=settings["initial_load"])]
     if tip_fraction is not None:
         actions[0]["tip_fraction"]=tip_fraction
+    if coat_fraction is not None:
+        actions[0]["coat_fraction"]=coat_fraction
     for i,c in enumerate(centers):
         ya,yb=(y0,y1) if i%2==0 else (y1,y0)
         actions.append(dict(op="stroke",brush="flat",points=[

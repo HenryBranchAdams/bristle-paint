@@ -1,0 +1,1774 @@
+{
+  "kernel": "eee3ed6ea09f2c63",
+  "fraction": 0.15,
+  "rows": [
+    {
+      "mark": 14,
+      "modes": {
+        "before": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 1135.3280906677246,
+                "native_donor_volume": 1135.3280906677246
+              },
+              "belly": {
+                "native_volume": 6267.824481964111,
+                "native_donor_volume": 6267.824481964111
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 360.25086682893004,
+              "tip": 147.80653167999893,
+              "flank": 5.040130798172843,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 4.984622505984725,
+              "tip": 85.29702227724556,
+              "flank": 1.5207559579211252,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 49.04551233114861,
+              "flank": 0.011385653211255141,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 66.95497803666531,
+              "flank": 0.0,
+              "peeling_sheet": 1.509430703544489,
+              "between_hairs": 0.07506605305112879,
+              "foot": 0.06214373361698395
+            }
+          ],
+          "donor_bed_sha256": "8d113a37873162ba5611ac7ebc1b052411033012172071795ed9aacc76cec67c",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            207.40420435075828,
+            125.57104862157632,
+            76.51415063721646,
+            7.912532110338546
+          ],
+          "sample_times_ms": [
+            288.0785946352167,
+            355.0494638461846,
+            422.03505085592013
+          ],
+          "picked": 365.23548933491475,
+          "reprinted": 357.3229572245762,
+          "reprinted_by_channel": {
+            "tip": 349.1040443250584,
+            "flank": 6.572272409305223,
+            "peeling_sheet": 1.509430703544489,
+            "between_hairs": 0.07506605305112879,
+            "foot": 0.06214373361698395
+          },
+          "near": {
+            "samples": 1415,
+            "eligible_share": 0.9908963585434174,
+            "actual_scan": 0.39974749088287354,
+            "material_depth": 0.29623532889250614,
+            "donor_depth": 0.11210173244438508,
+            "volume_fraction": 0.378421212836039,
+            "wake": 0.3001036381476011,
+            "red": 2.167821547001462e-05,
+            "blue": 0.8516253151914767
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.29361671209335327,
+            "material_depth": 0.25363096441344496,
+            "donor_depth": 0.06652949275868936,
+            "volume_fraction": 0.2623082434455413,
+            "wake": 0.1580341108657305,
+            "red": 9.17623764316087e-06,
+            "blue": 0.8283969555387674
+          }
+        },
+        "donor": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 494.6821585033024,
+              "tip": 185.094828521854,
+              "flank": 11.849801382322442,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 7.746588751227684,
+              "tip": 111.68161253821955,
+              "flank": 6.475861088975598,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 70.26183792365502,
+              "flank": 0.1534788254588455,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 102.27679313525424,
+              "flank": 0.0,
+              "peeling_sheet": 2.2486230237058242,
+              "between_hairs": 0.1200154485821843,
+              "foot": 0.09547104519010696
+            }
+          ],
+          "donor_bed_sha256": "219e0cd1027d5b43aedd996a3881bb817e7f9a3f2fc515b229caf2473a8ad74b",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            297.73752859912594,
+            187.32664372315847,
+            116.9113269740446,
+            12.170424321312254
+          ],
+          "sample_times_ms": [
+            288.0785946352167,
+            355.0494638461846,
+            422.03505085592013
+          ],
+          "picked": 502.4287472545301,
+          "reprinted": 490.2583229332178,
+          "reprinted_by_channel": {
+            "tip": 469.31507211898287,
+            "flank": 18.479141296756882,
+            "peeling_sheet": 2.2486230237058242,
+            "between_hairs": 0.1200154485821843,
+            "foot": 0.09547104519010696
+          },
+          "near": {
+            "samples": 1415,
+            "eligible_share": 0.9908963585434174,
+            "actual_scan": 0.39974749088287354,
+            "material_depth": 0.33791751877478093,
+            "donor_depth": 0.15562302138921397,
+            "volume_fraction": 0.46053552344214316,
+            "wake": 0.41210455601921014,
+            "red": 1.3302097271711611e-05,
+            "blue": 0.8705572526086166
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.29361671209335327,
+            "material_depth": 0.2788064206233916,
+            "donor_depth": 0.09281368582736939,
+            "volume_fraction": 0.33289651515142477,
+            "wake": 0.24516046536396202,
+            "red": 3.764413671196157e-06,
+            "blue": 0.8428309381749298
+          }
+        },
+        "receiver": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 1135.3280906677246,
+                "native_donor_volume": 1135.3280906677246
+              },
+              "belly": {
+                "native_volume": 6267.824481964111,
+                "native_donor_volume": 6267.824481964111
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 783.7984852790833,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4197.96445274353,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 843.7590441703796,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 364.2544467880574,
+              "tip": 162.55493377255334,
+              "flank": 19.88600306700447,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 4.954920699959992,
+              "tip": 92.80102729152006,
+              "flank": 7.40812198069991,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 40.90713024247138,
+              "flank": 0.2510557740258022,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 39.345838049646645,
+              "flank": 0.0002717269642804011,
+              "peeling_sheet": 0.8803548397556803,
+              "between_hairs": 0.0966043256152037,
+              "foot": 0.07520693901713581
+            }
+          ],
+          "donor_bed_sha256": "8d113a37873162ba5611ac7ebc1b052411033012172071795ed9aacc76cec67c",
+          "charged_receiver_sha256": "5fc33e360f033b7b2ca0f282b8cca32c189811f9f82c38937cf0b8041661fc86",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            181.8135099484996,
+            86.5592813762396,
+            45.40109535974241,
+            5.0028194787434686
+          ],
+          "sample_times_ms": [
+            288.0785946352167,
+            355.0494638461846,
+            422.03505085592013
+          ],
+          "picked": 369.2093674880174,
+          "reprinted": 364.20654800927394,
+          "reprinted_by_channel": {
+            "tip": 335.6089293561914,
+            "flank": 27.54545254869446,
+            "peeling_sheet": 0.8803548397556803,
+            "between_hairs": 0.0966043256152037,
+            "foot": 0.07520693901713581
+          },
+          "near": {
+            "samples": 1415,
+            "eligible_share": 0.9908963585434174,
+            "actual_scan": 0.39974749088287354,
+            "material_depth": 0.32440769480428744,
+            "donor_depth": 0.12579651082356194,
+            "volume_fraction": 0.38777289453461933,
+            "wake": 0.32176550687081684
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.29361671209335327,
+            "material_depth": 0.2681292524063849,
+            "donor_depth": 0.05131216254414891,
+            "volume_fraction": 0.19137099769471858,
+            "wake": 0.10079276230300883
+          }
+        },
+        "both": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 783.7984852790833,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4197.96445274353,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 843.7590441703796,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 502.59599561452524,
+              "tip": 197.55495157804842,
+              "flank": 33.243094672330464,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 6.880882525386722,
+              "tip": 116.7954607220873,
+              "flank": 19.052345986320066,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 59.028909341886084,
+              "flank": 1.4119848004073583,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 71.12386746482876,
+              "flank": 0.020225303931053595,
+              "peeling_sheet": 1.5970271549938932,
+              "between_hairs": 0.15559654064456624,
+              "foot": 0.1189965449473958
+            }
+          ],
+          "donor_bed_sha256": "219e0cd1027d5b43aedd996a3881bb817e7f9a3f2fc515b229caf2473a8ad74b",
+          "charged_receiver_sha256": "5fc33e360f033b7b2ca0f282b8cca32c189811f9f82c38937cf0b8041661fc86",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            271.79794936414635,
+            142.83102518112568,
+            82.39013103883224,
+            9.374418029486563
+          ],
+          "sample_times_ms": [
+            288.0785946352167,
+            355.0494638461846,
+            422.03505085592013
+          ],
+          "picked": 509.47687813991195,
+          "reprinted": 500.1024601104254,
+          "reprinted_by_channel": {
+            "tip": 444.5031891068506,
+            "flank": 53.72765076298895,
+            "peeling_sheet": 1.5970271549938932,
+            "between_hairs": 0.15559654064456624,
+            "foot": 0.1189965449473958
+          },
+          "near": {
+            "samples": 1415,
+            "eligible_share": 0.9908963585434174,
+            "actual_scan": 0.39974749088287354,
+            "material_depth": 0.36846860620550853,
+            "donor_depth": 0.17478994257823707,
+            "volume_fraction": 0.47436861549271386,
+            "wake": 0.43053959176274
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.29361671209335327,
+            "material_depth": 0.29320304438350275,
+            "donor_depth": 0.07528815328587107,
+            "volume_fraction": 0.25677821130464085,
+            "wake": 0.17029432366985744
+          }
+        },
+        "film": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 510.8901221183196,
+              "tip": 191.17348080871406,
+              "flank": 12.665082542377803,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 7.816386988910594,
+              "tip": 115.78202453663656,
+              "flank": 6.900207968294505,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 72.8637704927129,
+              "flank": 0.17125400759493098,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 104.31561772488658,
+              "flank": 0.0,
+              "peeling_sheet": 2.288673945754053,
+              "between_hairs": 0.12162882921540945,
+              "foot": 0.09709588453067398
+            }
+          ],
+          "donor_bed_sha256": "18a504daaaa4b90279bed4b1f1b563ca972eae3c1bf49540e6ba2707f2d041d4",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            307.05155876722773,
+            192.18571325120726,
+            119.15068875089943,
+            12.327672366512715
+          ],
+          "sample_times_ms": [
+            288.0785946352167,
+            355.0494638461846,
+            422.03505085592013
+          ],
+          "picked": 518.7065091072302,
+          "reprinted": 506.3788367407175,
+          "reprinted_by_channel": {
+            "tip": 484.1348935629501,
+            "flank": 19.73654451826724,
+            "peeling_sheet": 2.288673945754053,
+            "between_hairs": 0.12162882921540945,
+            "foot": 0.09709588453067398
+          },
+          "near": {
+            "samples": 1415,
+            "eligible_share": 0.9908963585434174,
+            "actual_scan": 0.39974749088287354,
+            "material_depth": 0.34475471786233014,
+            "donor_depth": 0.16094657436223575,
+            "volume_fraction": 0.46684371822434656,
+            "wake": 0.4262437246947711,
+            "red": 0.0,
+            "blue": 0.8824194998767969
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.29361671209335327,
+            "material_depth": 0.2815246733737375,
+            "donor_depth": 0.09533154439273221,
+            "volume_fraction": 0.3386258946695411,
+            "wake": 0.2536255064717127,
+            "red": 3.7958874266438243e-07,
+            "blue": 0.8480119702833507
+          }
+        }
+      }
+    },
+    {
+      "mark": 23,
+      "modes": {
+        "before": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 1135.3280906677246,
+                "native_donor_volume": 1135.3280906677246
+              },
+              "belly": {
+                "native_volume": 6267.824481964111,
+                "native_donor_volume": 6267.824481964111
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 415.73058085948145,
+              "tip": 150.34849308023388,
+              "flank": 4.840005562039104,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 8.967134943136411,
+              "tip": 112.63410090245286,
+              "flank": 4.166297134011154,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 63.007941506942245,
+              "flank": 0.045803578235205984,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 81.20957302203075,
+              "flank": 0.0,
+              "peeling_sheet": 1.2094864349774863,
+              "between_hairs": 0.057584013341718684,
+              "foot": 0.054151294175104114
+            }
+          ],
+          "donor_bed_sha256": "64fe75ed79be9bf1bb6fd219689de1899f9f97abb592cb29dc55525885729204",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            260.5420822172085,
+            152.70881912388086,
+            89.6550740387034,
+            7.124279274178335
+          ],
+          "sample_times_ms": [
+            203.8421292521583,
+            270.85132817122985,
+            337.7468340815574
+          ],
+          "picked": 424.69771580261784,
+          "reprinted": 417.5734365284395,
+          "reprinted_by_channel": {
+            "tip": 407.2001085116598,
+            "flank": 9.052106274285466,
+            "peeling_sheet": 1.2094864349774863,
+            "between_hairs": 0.057584013341718684,
+            "foot": 0.054151294175104114
+          },
+          "near": {
+            "samples": 1428,
+            "eligible_share": 1.0,
+            "actual_scan": 0.3093458414077759,
+            "material_depth": 0.3347148273541064,
+            "donor_depth": 0.13874182843980257,
+            "volume_fraction": 0.41450756614681666,
+            "wake": 0.35878001269548576,
+            "red": 0.0,
+            "blue": 0.8444576724680318
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1934589147567749,
+            "material_depth": 0.2731718881336206,
+            "donor_depth": 0.07999123338706209,
+            "volume_fraction": 0.2928238111673292,
+            "wake": 0.19618790137613348,
+            "red": 0.0,
+            "blue": 0.8584339517510862
+          }
+        },
+        "donor": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 557.906227323311,
+              "tip": 185.37696113911628,
+              "flank": 11.787336172850623,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 17.551184586529665,
+              "tip": 142.61253432990688,
+              "flank": 13.65031137497386,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 88.40446664458962,
+              "flank": 0.40854423156370623,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 120.42151180487018,
+              "flank": 6.723624273397454e-05,
+              "peeling_sheet": 1.7936921145702744,
+              "between_hairs": 0.08801399554247893,
+              "foot": 0.08089442461566712
+            }
+          ],
+          "donor_bed_sha256": "1e21140da276885e4c6c9c3eeb6f1dee212edc8596d5ac07e8d0d5e0a13a9546",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            360.7419300113441,
+            222.03026889299304,
+            133.2172580168397,
+            10.833078440998378
+          ],
+          "sample_times_ms": [
+            203.8421292521583,
+            270.85132817122985,
+            337.7468340815574
+          ],
+          "picked": 575.4574119098406,
+          "reprinted": 564.6243334688423,
+          "reprinted_by_channel": {
+            "tip": 536.8154739184829,
+            "flank": 25.846259015630924,
+            "peeling_sheet": 1.7936921145702744,
+            "between_hairs": 0.08801399554247893,
+            "foot": 0.08089442461566712
+          },
+          "near": {
+            "samples": 1428,
+            "eligible_share": 1.0,
+            "actual_scan": 0.3093458414077759,
+            "material_depth": 0.3654570155241936,
+            "donor_depth": 0.18137476673072803,
+            "volume_fraction": 0.4962957585328413,
+            "wake": 0.4643894949022845,
+            "red": 1.0658663442398676e-06,
+            "blue": 0.8408256536154538
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1934589147567749,
+            "material_depth": 0.2977195937835529,
+            "donor_depth": 0.1082077101798975,
+            "volume_fraction": 0.36345511830358845,
+            "wake": 0.29114744300608153,
+            "red": 6.947001895237507e-07,
+            "blue": 0.8727796412723776
+          }
+        },
+        "receiver": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 1135.3280906677246,
+                "native_donor_volume": 1135.3280906677246
+              },
+              "belly": {
+                "native_volume": 6267.824481964111,
+                "native_donor_volume": 6267.824481964111
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 783.7984852790833,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4197.96445274353,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 843.7590441703796,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 410.443570484574,
+              "tip": 160.42275477285202,
+              "flank": 28.410795569785467,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 9.538364244508971,
+              "tip": 116.35408663501674,
+              "flank": 21.727937113030585,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 45.153656653394684,
+              "flank": 1.016117426564281,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 42.02671392017868,
+              "flank": 0.007246816505680997,
+              "peeling_sheet": 0.6446223841451855,
+              "between_hairs": 0.08584084528163344,
+              "foot": 0.0649795605399832
+            }
+          ],
+          "donor_bed_sha256": "64fe75ed79be9bf1bb6fd219689de1899f9f97abb592cb29dc55525885729204",
+          "charged_receiver_sha256": "5fc33e360f033b7b2ca0f282b8cca32c189811f9f82c38937cf0b8041661fc86",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            221.61002014193653,
+            93.06636063839818,
+            46.89658655843922,
+            4.067183031788062
+          ],
+          "sample_times_ms": [
+            203.8421292521583,
+            270.85132817122985,
+            337.7468340815574
+          ],
+          "picked": 419.981934729083,
+          "reprinted": 415.91475169729495,
+          "reprinted_by_channel": {
+            "tip": 363.95721198144213,
+            "flank": 51.16209692588601,
+            "peeling_sheet": 0.6446223841451855,
+            "between_hairs": 0.08584084528163344,
+            "foot": 0.0649795605399832
+          },
+          "near": {
+            "samples": 1428,
+            "eligible_share": 1.0,
+            "actual_scan": 0.3093458414077759,
+            "material_depth": 0.37865468209489367,
+            "donor_depth": 0.14828365792625595,
+            "volume_fraction": 0.3916065611704095,
+            "wake": 0.3443605299307312
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1934589147567749,
+            "material_depth": 0.29886778931669045,
+            "donor_depth": 0.0476871016195756,
+            "volume_fraction": 0.15955918745410444,
+            "wake": 0.07577525540478
+          }
+        },
+        "both": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 783.7984852790833,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4197.96445274353,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 843.7590441703796,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 555.5859226193847,
+              "tip": 197.55642717005705,
+              "flank": 42.60493919366634,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 18.250573267184436,
+              "tip": 142.671558071888,
+              "flank": 41.58133349944908,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 62.14537932872569,
+              "flank": 3.7459243660548545,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 74.2312497672412,
+              "flank": 0.11642792486912817,
+              "peeling_sheet": 1.1768448737371748,
+              "between_hairs": 0.12912386151968566,
+              "foot": 0.10018622278721317
+            }
+          ],
+          "donor_bed_sha256": "1e21140da276885e4c6c9c3eeb6f1dee212edc8596d5ac07e8d0d5e0a13a9546",
+          "charged_receiver_sha256": "5fc33e360f033b7b2ca0f282b8cca32c189811f9f82c38937cf0b8041661fc86",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            315.42455625566134,
+            149.4222379515087,
+            83.53093425672814,
+            7.777101606573737
+          ],
+          "sample_times_ms": [
+            203.8421292521583,
+            270.85132817122985,
+            337.7468340815574
+          ],
+          "picked": 573.8364958865692,
+          "reprinted": 566.0593942799954,
+          "reprinted_by_channel": {
+            "tip": 476.6046143379119,
+            "flank": 88.0486249840394,
+            "peeling_sheet": 1.1768448737371748,
+            "between_hairs": 0.12912386151968566,
+            "foot": 0.10018622278721317
+          },
+          "near": {
+            "samples": 1428,
+            "eligible_share": 1.0,
+            "actual_scan": 0.3093458414077759,
+            "material_depth": 0.4190791590544705,
+            "donor_depth": 0.2005089679292856,
+            "volume_fraction": 0.4784512987514707,
+            "wake": 0.4477296641499999
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1934589147567749,
+            "material_depth": 0.3194338196234459,
+            "donor_depth": 0.0686829758962518,
+            "volume_fraction": 0.21501472817504566,
+            "wake": 0.13269223751971154
+          }
+        },
+        "film": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 567.299549018589,
+              "tip": 187.71086523704886,
+              "flank": 12.619905019336194,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 17.908690424559417,
+              "tip": 144.00052819090743,
+              "flank": 14.518812736429279,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 89.81773776804422,
+              "flank": 0.4590570272216637,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 123.11435153282434,
+              "flank": 8.677024681764024e-05,
+              "peeling_sheet": 1.8191765805064009,
+              "between_hairs": 0.08966260148616703,
+              "foot": 0.08232243540962644
+            }
+          ],
+          "donor_bed_sha256": "94685ed49b0f07f61b62e9dfccb0dffa4cecc27b06b636afea0c19571d626114",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            366.96877876220395,
+            226.35812825942665,
+            136.08133346416076,
+            10.975733543687397
+          ],
+          "sample_times_ms": [
+            203.8421292521583,
+            270.85132817122985,
+            337.7468340815574
+          ],
+          "picked": 585.2082394431484,
+          "reprinted": 574.232505899461,
+          "reprinted_by_channel": {
+            "tip": 544.6434827288249,
+            "flank": 27.597861553233955,
+            "peeling_sheet": 1.8191765805064009,
+            "between_hairs": 0.08966260148616703,
+            "foot": 0.08232243540962644
+          },
+          "near": {
+            "samples": 1428,
+            "eligible_share": 1.0,
+            "actual_scan": 0.3093458414077759,
+            "material_depth": 0.3673079261759909,
+            "donor_depth": 0.18395788362527504,
+            "volume_fraction": 0.5008274271139305,
+            "wake": 0.4706070551124036,
+            "red": 8.99021255363981e-07,
+            "blue": 0.8394747296057785
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1934589147567749,
+            "material_depth": 0.2997443786838197,
+            "donor_depth": 0.11025874993530478,
+            "volume_fraction": 0.3678425944781749,
+            "wake": 0.2977904225363063,
+            "red": 1.0820857052739517e-06,
+            "blue": 0.8735820916237848
+          }
+        }
+      }
+    },
+    {
+      "mark": 27,
+      "modes": {
+        "before": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 1135.3280906677246,
+                "native_donor_volume": 1135.3280906677246
+              },
+              "belly": {
+                "native_volume": 6267.824481964111,
+                "native_donor_volume": 6267.824481964111
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 426.2027058588396,
+              "tip": 190.6483916015173,
+              "flank": 5.830732203622982,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 6.455685436227727,
+              "tip": 100.13881778982417,
+              "flank": 0.5648759324097731,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 53.80715876093075,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 1.3956562451420692e-05,
+              "tip": 80.87630542171152,
+              "flank": 0.0,
+              "peeling_sheet": 0.22759005316995803,
+              "between_hairs": 0.026584094337806775,
+              "foot": 0.012191839469246995
+            }
+          ],
+          "donor_bed_sha256": "223faaf27e0a2792ae33e06b17890a733e02070a14e397fc1d4ccd678c7b3150",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            229.72358205369932,
+            135.4755737676931,
+            81.66841500676236,
+            0.5257575546362716
+          ],
+          "sample_times_ms": [
+            292.09470182488405,
+            358.7638836156512,
+            425.4202377287169
+          ],
+          "picked": 432.65840525162974,
+          "reprinted": 432.1326476969935,
+          "reprinted_by_channel": {
+            "tip": 425.47067357398373,
+            "flank": 6.395608136032755,
+            "peeling_sheet": 0.22759005316995803,
+            "between_hairs": 0.026584094337806775,
+            "foot": 0.012191839469246995
+          },
+          "near": {
+            "samples": 1427,
+            "eligible_share": 0.9992997198879552,
+            "actual_scan": 0.21067535877227783,
+            "material_depth": 0.30234979432742914,
+            "donor_depth": 0.12021605875909337,
+            "volume_fraction": 0.3976058889886514,
+            "wake": 0.3283502306917126,
+            "red": 1.1770910088425842e-06,
+            "blue": 0.8528988912954115
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1856069415807724,
+            "material_depth": 0.2494291132776921,
+            "donor_depth": 0.07019317070781808,
+            "volume_fraction": 0.28141530788216884,
+            "wake": 0.1717457400350326,
+            "red": 0.0,
+            "blue": 0.8295852652541454
+          }
+        },
+        "donor": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 584.9608989851625,
+              "tip": 235.99779180154437,
+              "flank": 18.663633533740516,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 11.547191541136122,
+              "tip": 133.82241271603806,
+              "flank": 4.0919602028181306,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 79.2587459123751,
+              "flank": 0.005743749853807015,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 2.1704556721974765e-05,
+              "tip": 123.46020405421604,
+              "flank": 0.0,
+              "peeling_sheet": 0.34060477224060126,
+              "between_hairs": 0.04365423757192438,
+              "foot": 0.018886244116989435
+            }
+          ],
+          "donor_bed_sha256": "ba50545937a333699a87e94a364db5238f1a4f5d66eb18db4349dc779d0624b7",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            330.29947364987765,
+            203.93229227215758,
+            124.66780260992867,
+            0.8044750063398425
+          ],
+          "sample_times_ms": [
+            292.09470182488405,
+            358.7638836156512,
+            425.4202377287169
+          ],
+          "picked": 596.5081122308554,
+          "reprinted": 595.7036372245155,
+          "reprinted_by_channel": {
+            "tip": 572.5391544841735,
+            "flank": 22.76133748641245,
+            "peeling_sheet": 0.34060477224060126,
+            "between_hairs": 0.04365423757192438,
+            "foot": 0.018886244116989435
+          },
+          "near": {
+            "samples": 1427,
+            "eligible_share": 0.9992997198879552,
+            "actual_scan": 0.21067535877227783,
+            "material_depth": 0.3363673850194815,
+            "donor_depth": 0.1634752505573033,
+            "volume_fraction": 0.4860020853324862,
+            "wake": 0.4592838527886818,
+            "red": 0.0,
+            "blue": 0.8949915668007291
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1856069415807724,
+            "material_depth": 0.2772697715069728,
+            "donor_depth": 0.09981961113161107,
+            "volume_fraction": 0.36000899264671843,
+            "wake": 0.27869457427610067,
+            "red": 0.0,
+            "blue": 0.8596588467795806
+          }
+        },
+        "receiver": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 1135.3280906677246,
+                "native_donor_volume": 1135.3280906677246
+              },
+              "belly": {
+                "native_volume": 6267.824481964111,
+                "native_donor_volume": 6267.824481964111
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 783.7984852790833,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4197.96445274353,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 843.7590441703796,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 429.74175010664203,
+              "tip": 212.19197456121384,
+              "flank": 29.456597338241135,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 6.805778463545356,
+              "tip": 106.66635140396316,
+              "flank": 4.277618486524441,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 42.19700596768207,
+              "flank": 0.04279155542060395,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 2.2354687125444288e-05,
+              "tip": 41.059507584579606,
+              "flank": 0.0001460872677661819,
+              "peeling_sheet": 0.18601563508599891,
+              "between_hairs": 0.04084301913970854,
+              "foot": 0.015252300919270784
+            }
+          ],
+          "donor_bed_sha256": "223faaf27e0a2792ae33e06b17890a733e02070a14e397fc1d4ccd678c7b3150",
+          "charged_receiver_sha256": "5fc33e360f033b7b2ca0f282b8cca32c189811f9f82c38937cf0b8041661fc86",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            188.09317820718707,
+            83.95498678024481,
+            41.715189257142136,
+            0.41344698483690934
+          ],
+          "sample_times_ms": [
+            292.09470182488405,
+            358.7638836156512,
+            425.4202377287169
+          ],
+          "picked": 436.54755092487454,
+          "reprinted": 436.1341039400375,
+          "reprinted_by_channel": {
+            "tip": 402.11483951743867,
+            "flank": 33.77715346745395,
+            "peeling_sheet": 0.18601563508599891,
+            "between_hairs": 0.04084301913970854,
+            "foot": 0.015252300919270784
+          },
+          "near": {
+            "samples": 1427,
+            "eligible_share": 0.9992997198879552,
+            "actual_scan": 0.21067535877227783,
+            "material_depth": 0.3204562027980148,
+            "donor_depth": 0.12053716510848306,
+            "volume_fraction": 0.3761423996665724,
+            "wake": 0.30711880517174406
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1856069415807724,
+            "material_depth": 0.26083252294021314,
+            "donor_depth": 0.04474905477573106,
+            "volume_fraction": 0.1715624043784917,
+            "wake": 0.07459658524202173
+          }
+        },
+        "both": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 783.7984852790833,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4197.96445274353,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 843.7590441703796,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 591.127668690981,
+              "tip": 254.81723533142724,
+              "flank": 54.51681642413783,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 11.880565300701715,
+              "tip": 134.56853907966538,
+              "flank": 15.324128679129428,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 62.008235372010716,
+              "flank": 0.6607697535017459,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 3.434471857827063e-05,
+              "tip": 79.92273615734871,
+              "flank": 0.02885646032850707,
+              "peeling_sheet": 0.3270587718688443,
+              "between_hairs": 0.067698969348875,
+              "foot": 0.024543824210765553
+            }
+          ],
+          "donor_bed_sha256": "ba50545937a333699a87e94a364db5238f1a4f5d66eb18db4349dc779d0624b7",
+          "charged_receiver_sha256": "5fc33e360f033b7b2ca0f282b8cca32c189811f9f82c38937cf0b8041661fc86",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            281.7936169354159,
+            143.78151447732282,
+            81.11250935181036,
+            0.7416495134232122
+          ],
+          "sample_times_ms": [
+            292.09470182488405,
+            358.7638836156512,
+            425.4202377287169
+          ],
+          "picked": 603.0082683364012,
+          "reprinted": 602.2666188229779,
+          "reprinted_by_channel": {
+            "tip": 531.316745940452,
+            "flank": 70.53057131709751,
+            "peeling_sheet": 0.3270587718688443,
+            "between_hairs": 0.067698969348875,
+            "foot": 0.024543824210765553
+          },
+          "near": {
+            "samples": 1427,
+            "eligible_share": 0.9992997198879552,
+            "actual_scan": 0.21067535877227783,
+            "material_depth": 0.35623787599783613,
+            "donor_depth": 0.16623559999339912,
+            "volume_fraction": 0.4666421264941768,
+            "wake": 0.4240758861991112
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1856069415807724,
+            "material_depth": 0.282654752394953,
+            "donor_depth": 0.06723893867301271,
+            "volume_fraction": 0.23788363048309855,
+            "wake": 0.1411495100339476
+          }
+        },
+        "film": {
+          "initial_stores": {
+            "donor": {
+              "tip": {
+                "native_volume": 968.473352432251,
+                "native_donor_volume": 968.473352432251
+              },
+              "belly": {
+                "native_volume": 5347.894634246826,
+                "native_donor_volume": 5347.894634246826
+              },
+              "skin": {
+                "native_volume": 1086.7845964431763,
+                "native_donor_volume": 1086.7845964431763
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            },
+            "receiver": {
+              "tip": {
+                "native_volume": 916.8509225845337,
+                "native_donor_volume": 0.0
+              },
+              "belly": {
+                "native_volume": 4908.671072006226,
+                "native_donor_volume": 0.0
+              },
+              "skin": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 0.0,
+                "native_donor_volume": 0.0
+              }
+            }
+          },
+          "interval_transfers": [
+            {
+              "pickup": 601.3018971317537,
+              "tip": 240.3603167458381,
+              "flank": 20.688893377458935,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 12.510250270826402,
+              "tip": 137.4349420948351,
+              "flank": 4.857951660861124,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 0.0,
+              "tip": 82.53312557982171,
+              "flank": 0.014093510275263907,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            {
+              "pickup": 2.0923467267738143e-05,
+              "tip": 126.6891742869035,
+              "flank": 0.0,
+              "peeling_sheet": 0.3471721552366536,
+              "between_hairs": 0.04477327245790668,
+              "foot": 0.01938101780712549
+            }
+          ],
+          "donor_bed_sha256": "f2791522eb5ebab4a0bb435f54b9878078f2f5200c225d825dcf74d20ea8d559",
+          "charged_receiver_sha256": "77dccbceac724c252e13f3f8564f1f7675954b7aaf69c6f0732323cf33f1b335",
+          "donor_on_receiver_at_exit_1w_2w_finish": [
+            340.25268700845663,
+            210.4700435235868,
+            127.92282443348984,
+            0.8223446245519312
+          ],
+          "sample_times_ms": [
+            292.09470182488405,
+            358.7638836156512,
+            425.4202377287169
+          ],
+          "picked": 613.8121683260473,
+          "reprinted": 612.9898237014954,
+          "reprinted_by_channel": {
+            "tip": 587.0175587073984,
+            "flank": 25.56093854859532,
+            "peeling_sheet": 0.3471721552366536,
+            "between_hairs": 0.04477327245790668,
+            "foot": 0.01938101780712549
+          },
+          "near": {
+            "samples": 1427,
+            "eligible_share": 0.9992997198879552,
+            "actual_scan": 0.21067535877227783,
+            "material_depth": 0.34087306903781894,
+            "donor_depth": 0.16712551873763168,
+            "volume_fraction": 0.4902866606897876,
+            "wake": 0.4672190655119886,
+            "red": 0.0,
+            "blue": 0.8987010380981298
+          },
+          "far": {
+            "samples": 1632,
+            "eligible_share": 1.0,
+            "actual_scan": 0.1856069415807724,
+            "material_depth": 0.2813796784379009,
+            "donor_depth": 0.10320627923080812,
+            "volume_fraction": 0.3667865419555707,
+            "wake": 0.2888249609825902,
+            "red": 0.0,
+            "blue": 0.8632073056091386
+          }
+        }
+      }
+    }
+  ],
+  "color_controls": "Pure-red and pure-blue tubes at identical total and donor deposits, passive tags, bristle charge, hand path and transfer events. Clipped camera projection is dimensionless. The source images give no pigment assay.",
+  "intervals": [
+    "before geometric stripe exit",
+    "exit to one width",
+    "one to two widths",
+    "two widths to release"
+  ]
+}

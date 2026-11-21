@@ -13,7 +13,7 @@ from trial_resolution import donor_maps
 from trial_score import score
 
 
-def run(scale, *, release=ROOT, source=None, brush_feed=None, tip_fraction=None):
+def run(scale, *, release=ROOT, source=None, brush_feed=None, tip_fraction=None, coat_fraction=None, wet_exchange=None):
     prior = source if source is not None else PREVIOUS/f"evidence/receivers/{scale}x"
     folder = release/f"evidence/joined/{scale}x"
     folder.mkdir(parents=True,exist_ok=True)
@@ -24,10 +24,14 @@ def run(scale, *, release=ROOT, source=None, brush_feed=None, tip_fraction=None)
         file = design[stage]["study"]
         doc = json.loads((prior/file).read_text())
         doc["brush_feed"] = inputs
-        if tip_fraction is not None:
-            for action in doc["actions"]:
-                if action["op"]=="load":
+        if wet_exchange is not None:
+            doc["wet_exchange"]=wet_exchange
+        for action in doc["actions"]:
+            if action["op"]=="load":
+                if tip_fraction is not None:
                     action["tip_fraction"] = tip_fraction
+                if coat_fraction is not None:
+                    action["coat_fraction"] = coat_fraction
         save(folder/file,doc)
     save(folder/"design.json",design)
     new = folder/"prediction.zip"
@@ -46,7 +50,7 @@ def run(scale, *, release=ROOT, source=None, brush_feed=None, tip_fraction=None)
             receiving_donor_mg=[x["predicted_donor_mg"] for x in r["crossing"]["landings"]],
             receiving_net_mg=[x["predicted_net_mg"] for x in r["crossing"]["landings"]])
     initial=[modes[key]["initial_brush_mg"] for key in ("before","after")]
-    if tip_fraction is None:
+    if tip_fraction is None and coat_fraction is None:
         assert initial[0] == initial[1]
     else:
         # Different float32 compartments round independently when the dose is redistributed.

@@ -21,13 +21,15 @@ CHARGE_RELEASE = "flat-oil-charge"
 CONTACT_RELEASE = "flat-oil-contact-film"
 FEED_RELEASE = "flat-oil-feed"
 TIP_RELEASE = "flat-oil-tip-load"
+DIP_RELEASE = "flat-oil-dip"
 
 
 def engine_release(design):
     name = design.get("engine_release", CHARGE_RELEASE if "reservoir_calibration" in design else DEFAULT_RELEASE)
-    if name not in (DEFAULT_RELEASE, CHARGE_RELEASE, CONTACT_RELEASE, FEED_RELEASE, TIP_RELEASE):
+    weighed_releases = (CHARGE_RELEASE, CONTACT_RELEASE, FEED_RELEASE, TIP_RELEASE, DIP_RELEASE)
+    if name not in (DEFAULT_RELEASE, *weighed_releases):
         raise ValueError("unknown flat-brush engine release")
-    if "reservoir_calibration" in design and name not in (CHARGE_RELEASE,CONTACT_RELEASE,FEED_RELEASE,TIP_RELEASE):
+    if "reservoir_calibration" in design and name not in weighed_releases:
         raise ValueError("use the weighed-charge engine for an independent reservoir calibration")
     return name
 

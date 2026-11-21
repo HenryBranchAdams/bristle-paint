@@ -2,21 +2,21 @@
 
 Bristle Paint is a headless oil-brush engine for an artist or agent to paint one stroke at a time. A stroke records handle position, elapsed time, pressure and brush rotation. Individual bristles carry paint, pick up wet color and leave it on the surface or on the next stroke. A journal can replay the mark and fork from the instant before it was made.
 
-![Scanned oil paint and two matched engine replays](outputs/flat-oil-contact-film/Wet-blue-crossing.png)
+![Scanned oil, two matched Bristle Paint replays and Bizarro's brush](outputs/flat-oil-dip/Wet-blue-carry.png)
 
 ## Render a saved stroke
 
-The current engine is in `outputs/flat-oil-tip-load/agent`. The renderer uses Python 3 and compiles its bundled C++17 kernel on first use. Run from the repository root. The example below uses the previously accepted color and wet-contact settings.
+The current engine is in `outputs/flat-oil-dip/agent`. The renderer uses Python 3 and compiles its bundled C++17 kernel on first use. Run from the repository root. The example below paints a blue stripe with a freshly dipped flat, then picks up that blue with a second, red brush.
 
 ```sh
-PAINT=outputs/flat-oil-tip-load/agent/paint.py
-STUDY=outputs/flat-oil-contact-film/evidence/wet-crossing-14.json
+PAINT=outputs/flat-oil-dip/agent/paint.py
+STUDY=outputs/flat-oil-dip/evidence/film-crossing-14.json
 python3 "$PAINT" render "$STUDY" crossing.png
 python3 "$PAINT" measure "$STUDY" crossing-fields.zip --layers
 python3 "$PAINT" backings "$STUDY" crossing-backings.zip --at 4
 ```
 
-For the experimental pair, render `outputs/flat-oil-feed/evidence/discharge-crossing-14.json` with the same command. In this study each brush meters paint from its belly to its tips at a finite rate. A matched scan and two details show where the lift improves and where the brush loses too much blue. [Swatch sheet and physical comparisons](outputs/flat-oil-feed/README.md)
+A fresh `load` can direct part of its dose to the outside of the bristles. With `coated_contact`, that film can reach the ground between thread crowns. On thirteen blue stripes, it reduces the square pattern visible through the paint. A matched red stroke shows how far the brush carries that blue. [Oil scans, Bizarro, matched crops and known failures](outputs/flat-oil-dip/README.md)
 
 For a partial load, the agent can direct the fresh paint toward the tips and inspect how much reached them. A recorded 13.5 mg charge includes the paint densities and reservoir calibration needed to read all four stores in milligrams. [Tip placement and replayable example](outputs/flat-oil-tip-load/README.md)
 
@@ -52,6 +52,7 @@ python3 "$PAINT" weigh outputs/flat-oil-charge/evidence/flat-E-eight-traversals.
 
 ## Physics and evidence
 
+- [Current wet-bristle contact, thirteen oil crossings, single-fibre coating data and three-scale replay](outputs/flat-oil-dip/README.md)
 - [Matched oil lifts, two-backing measurements and an experimental finite-film rendering](outputs/flat-oil-contact-film/Optical-lift.md)
 - [Current wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)
 - [Weighed loads, transfer and brush discharge experiments](outputs/flat-oil-charge/README.md)
