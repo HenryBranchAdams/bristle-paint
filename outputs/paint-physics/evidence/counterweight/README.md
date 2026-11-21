@@ -34,11 +34,21 @@ A 0.25-second probe then timed collection and ordered aging together inside tran
 
 A scratch build then reused the same per-channel paint and transmission calculations across the black, white and current backing colors when folding a fixed coat. It preserved the original floating-point blends and matched the 0.25-second wait's full-crop RGB, six field digests and statistics. The two trial waits took 1.969–2.239 s and the two baseline waits took 2.093–2.481 s. The ranges overlap, so the change remains experimental. [Optics reuse trial](profile/aging-optics-reuse.json)
 
+The 0.25-second wait repeatedly used the previous solver step's deposition timestamp. Precomputing only that decay factor, separately for the solver's double and float clocks, preserved all six fields, RGB and statistics. Preparation fell from 0.59 to 0.46 s in a one-second modeled wait. That trial's total was 7.62 s against 8.01–8.04 s. A separate cell index plus reuse took 7.15 s in one run. The shorter runs overlap enough to keep the production solver as it is. The useful next test is on a second paint geometry. [Exact decay reuse and cell-index trial](profile/reuse-decay.json)
+
 ## Journal authoring, reopen and fork
 
 The same crop completed all 487 actions through the JSON journal session. Authoring the first 465 actions took 151.56 s. The closing seven strokes and their loads and wait took 0.504 s, followed by 0.052 s for a cropped preview with the paint summary. Peak resident memory reached 256.4 MiB during authoring and 264.3 MiB over the complete benchmark process.
 
 Reopening revision 487 and reconstructing its state took 142.40 s. Copying the first 465 revisions into a fork took 0.112 s. Opening that fork took 155.85 s, then replaying the final 22 actions took 0.530 s. Reopen and fork replay matched the original journal revision ID, crop RGB, four material planes, and complete paint and brush statistics. The live checkpoint and final state also matched the native fast benchmark's RGB and material fields. [Journal receipt](journal.json)
+
+## Reopen a saved preview
+
+After authoring the same 487 actions with the updated journal, the live renderer saved its verified full and cropped views. Seven fresh sessions returned the exact same full preview and paint statistics in a median 9.1 ms, with native allocation disabled during the read. The crop also matched. Three fresh public `serve` processes returned the same startup response in a median 70.3 ms, including interpreter startup. [Cached reopen receipt](cached-reopen.json)
+
+The shortcut checks the action hash chain, revision ID, local native binary, and saved PNG. It returns the statistics computed when the verified preview was rendered. A changed, missing or older preview is rendered again on the normal path. The first edit, inventory query, or material measurement still reconstructs native state from the journal. The saved action log remains portable, and the preview receipts are local. The process that compiles the engine for the first time may need one later ordinary observation before it has a locally verified preview to reuse.
+
+The focused checks exercised a changed PNG, an outdated receipt, a concurrent append, retry and stale revision guards, a native material read, and an archived journal. The three archived loaded, dry-tail and wet-crossing image fixtures still matched decoded pixels exactly. [Focused journal and archival checks](preview-checks.json)
 
 ## Reproduce
 
@@ -54,4 +64,5 @@ Run again with `--first 467` in a second output directory to time the strokes af
 
 ```sh
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip"
+python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip" --cached-preview
 ```

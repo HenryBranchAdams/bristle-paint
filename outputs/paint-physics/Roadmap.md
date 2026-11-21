@@ -4,7 +4,7 @@
 
 **Fix paint delivery as one load runs down.** The light flat fades even while the touching bristles still have paint. It releases about 1.5% of its first straight wipe deposit during lift. Feeding the exterior from between the bristles strengthened the first firmer pull but weakened the next two. Keep the recommended 3 mm flat and its saved 50 µm prepared ground as the baseline. [Successive pulls and release timing](Wipe-delivery.md) · [Operating guide](../../README.md#start-with-the-oil-flat)
 
-Turning the ferrule changes which hairs feed a loaded band and changes the outline of a rounded lift. Spending more time in a late segment helped the firmer edge wipe without increasing total paint. The light wipe stayed pale under both controls. Next compare a short stationary contact with spending the same extra time travelling just before a late segment. Track the brush stores and the following deposit to separate replenishment from release during travel. [Turning, speed, lift and receiver prints](Track-takeover.md) · [Matched release and fresh oil comparison](Contact-delivery.md)
+Turning the ferrule changes which hairs feed a loaded band and changes the outline of a rounded lift. A stationary hold refilled the tips at firm pressure without adding more paint just after the restart than slower travel did. Pressure-assisted feed strengthened later landings at the same first dose and shifted some tagged color away from the second wet print. Switching the feed rule after the crossing showed that both the crossing and reprinting reduced the second print. Next isolate which exchanges between the belly, tip and exterior change that timing. The light wipe remained pale at stronger hiding on a fixed deposit. [Turning, speed and lift](Track-takeover.md) · [Hold, feed and fixed-film tests](Dwell-and-feed.md)
 
 Judge the whole stroke and native detail against real oil. Look for substantial interrupted tracks as the brush depletes and an ending the artist can vary with lift. Check the loaded body for groove variation and coverage. A gain should survive finer sampling and preserve pressure-pushed ridges and wet carry.
 
@@ -15,7 +15,7 @@ Judge the whole stroke and native detail against real oil. Look for substantial 
 
 ## Next painting checkpoint
 
-On Counterweight's accumulated underpaint, the native crop took 58.53 seconds for six strokes with resting flow and 0.44 seconds without. The short phase probe attributes 87% of solver time to transport. Use `--oil-fast` for ordinary painting. In fast mode the public journal reopened and forked exactly, but reconstructing the crop took 142–156 seconds. Target transport for resting flow and repeated reconstruction for journal work. Verify unchanged material and pixels for speed-only changes. The whole-canvas comparison remains open. [Counterweight timings, journal and paint fields](evidence/counterweight/README.md)
+On Counterweight's accumulated underpaint, the native crop took 58.53 seconds for six strokes with resting flow and 0.44 seconds without. Use `--oil-fast` for ordinary painting. Reopening a verified preview now takes about 70 ms through the CLI. The first edit still pays the native reconstruction cost, which took 142–156 seconds on the crop. Test the strongest exact transport shortcut on another paint geometry before adopting it. Extend the timing to the whole canvas. [Counterweight timings, journal and paint fields](evidence/counterweight/README.md)
 
 <a id="the-prepared-canvas-is-part-of-the-contact-model"></a>
 

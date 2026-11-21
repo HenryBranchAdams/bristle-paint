@@ -11,6 +11,7 @@ import tempfile
 import uuid
 from contextlib import contextmanager
 
+import engine as runtime
 from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
 from material_grid import regrid
 from measurement import paint_summary, brush_inventory, trace_csv, weigh, write_measurement
@@ -249,13 +250,49 @@ def export_study(db, through):
     return config
 
 
+def existing_native_path():
+    preferred = runtime.ROOT / "bin" / native_name()
+    if preferred.is_file():
+        return preferred
+    return Path(tempfile.gettempdir()) / f"bristle-paint-{os.getuid()}" / native_name()
+
+
+def native_observation_key(path):
+    try:
+        with path.open("rb") as stream:
+            st = os.fstat(stream.fileno())
+            binary = hashlib.sha256(stream.read()).hexdigest()
+    except OSError:
+        return None
+    identity = (ENGINE_ID, str(path), os.uname(), st.st_dev, st.st_ino, st.st_mtime_ns, binary)
+    return hashlib.sha256(encode(identity).encode()).hexdigest()
+
+
+def session_engine(document):
+    # Bind a cache identity only when the library on disk was checked before
+    # this process loaded it. An already-loaded handle may outlive that file.
+    key = native_observation_key(existing_native_path()) if runtime._BINDING is None else None
+    engine = Engine(document)
+    if key is not None and native_observation_key(Path(engine.lib._name)) == key:
+        engine.lib._observation_key = key
+    return engine
+
+
+def local_observation_key():
+    lib = runtime._BINDING
+    if lib is None:
+        return native_observation_key(existing_native_path())
+    key = getattr(lib, "_observation_key", None)
+    return key if key is not None and native_observation_key(Path(lib._name)) == key else None
+
+
 def new_session(path, document):
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
     with new_database(path) as db:
         setup(db, document)
-        with Engine(document) as engine:
+        with session_engine(document) as engine:
             digest=revision_id(ENGINE_ID,encode(engine.config))
             for rev, action in enumerate(actions, 1):
                 engine.apply(action)
@@ -289,27 +326,41 @@ class Session:
         self.config,self.history_engine = load_meta(self.db)
         identity = self.db.execute("SELECT identity FROM meta").fetchone()[0]
         self.previews = self.path.with_name(self.path.name+".images")/identity/NATIVE_ID
-        self.engine = Engine(self.config)
+        self._engine = None
         self.revision = 0
         self.digest=revision_id(self.history_engine,encode(self.config))
 
-    def sync(self):
+    @property
+    def engine(self):
+        if self._engine is None:
+            self._engine = session_engine(self.config)
+        return self._engine
+
+    def pending_events(self):
+        digest = self.digest
         for r in self.db.execute("SELECT rev,action,digest FROM events WHERE rev>? ORDER BY rev", (self.revision,)):
-            digest=revision_id(self.digest,r["action"])
+            digest=revision_id(digest,r["action"])
             if digest!=r["digest"]:
                 raise ValueError("stored gesture history failed its revision check")
+            yield r
+
+    def sync(self):
+        for r in self.pending_events():
             self.engine.apply(json.loads(r["action"]))
             self.revision = r["rev"]
-            self.digest=digest
+            self.digest=r["digest"]
 
     def reset(self):
-        self.engine.close()
-        self.engine = Engine(self.config)
+        if self._engine is not None:
+            self._engine.close()
+            self._engine = None
         self.revision = 0
         self.digest=revision_id(self.history_engine,encode(self.config))
 
     def close(self):
-        self.engine.close()
+        if self._engine is not None:
+            self._engine.close()
+            self._engine = None
         self.db.close()
 
     def validate_crop(self, crop):
@@ -317,9 +368,11 @@ class Session:
             if not isinstance(crop, list) or len(crop)!=4:
                 raise ValueError("crop is [x,y,width,height]")
             x,y,w,h=[number(v,"crop coordinate",0,4096,True) for v in crop]
-            if not w or not h or x+w>self.engine.width or y+h>self.engine.height:
+            canvas = self.config["canvas"]
+            if not w or not h or x+w>canvas["width"] or y+h>canvas["height"]:
                 raise ValueError("crop must lie inside the canvas")
-    def image(self, revision, crop=None, view_divisor=1, light=None):
+
+    def preview_path(self, revision, crop, view_divisor, light):
         self.validate_crop(crop)
         suffix = "" if crop is None else "-"+"-".join(map(str,crop))
         number(view_divisor, "view divisor", 1, 4096, True)
@@ -328,8 +381,12 @@ class Session:
         if light is not None:
             light = light_config(light, self.config["canvas"])
             suffix += "-light-" + hashlib.sha256(encode(light).encode()).hexdigest()[:16]
-        target = self.previews/f"{revision:06d}{suffix}.png"
-        if not target.is_file():
+        return self.previews/f"{revision:06d}{suffix}.png", light
+
+    def image(self, revision, crop=None, view_divisor=1, light=None, *, observation_stats=None):
+        target, light = self.preview_path(revision, crop, view_divisor, light)
+        key = local_observation_key() if observation_stats is not None and revision == self.revision else None
+        if not target.is_file() or (key is not None and self.read_observation(target, self.digest, key) is None):
             if revision == self.revision:
                 data = png(reduce_view(self.engine.pixels(crop, light=light), view_divisor))
             else:
@@ -339,7 +396,49 @@ class Session:
                         e.apply(action)
                     data = png(reduce_view(e.pixels(crop, light=light), view_divisor))
             atomic_write(target, data)
+            if key is not None:
+                receipt = dict(preview=str(target), revision_id=self.digest, native=key,
+                               png_sha256=hashlib.sha256(data).hexdigest(), stats=observation_stats)
+                try:
+                    atomic_write(self.observation_path(target), encode(receipt).encode())
+                except OSError:
+                    # A preview remains usable if its optional receipt cannot be saved.
+                    pass
         return str(target)
+
+    def observation_path(self, target):
+        # Keep one receipt per view, regardless of the number of revisions.
+        variant = target.stem.partition("-")[2] or "full"
+        return self.previews / f"observe-{variant}.json"
+
+    def read_observation(self, target, digest, key):
+        try:
+            receipt = read(self.observation_path(target))
+            if receipt["revision_id"] != digest or receipt["preview"] != str(target) or receipt["native"] != key:
+                return None
+            if receipt["png_sha256"] != hashlib.sha256(target.read_bytes()).hexdigest():
+                return None
+            stats = receipt["stats"]
+            return stats if isinstance(stats, dict) else None
+        except (OSError, ValueError, TypeError, KeyError):
+            return None
+
+    def cached_observation(self, crop, view_divisor, light):
+        if self._engine is not None:
+            return None
+        row = self.db.execute("SELECT rev,digest FROM events ORDER BY rev DESC LIMIT 1").fetchone()
+        if row is None:
+            return None
+        target, _ = self.preview_path(row["rev"], crop, view_divisor, light)
+        key = local_observation_key()
+        stats = self.read_observation(target, row["digest"], key) if key is not None else None
+        if stats is None:
+            return None
+        # The read transaction pins the journal head while we verify its chain.
+        # Leave the engine's revision cursor at zero until it actually replays.
+        for _ in self.pending_events():
+            pass
+        return dict(revision=row["rev"], revision_id=row["digest"], image=str(target), **stats)
 
     def handle(self, message):
         if not isinstance(message, dict):
@@ -430,8 +529,19 @@ class Session:
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
             try:
-                self.sync()
                 crop = message.get("crop")
+                if op == "observe":
+                    summary = message.get("paint_summary",False)
+                    if not isinstance(summary,bool):
+                        raise ValueError("paint_summary must be a boolean")
+                    view_divisor = message.get("view_divisor",1)
+                    light = message.get("light")
+                    if not summary:
+                        cached = self.cached_observation(crop, view_divisor, light)
+                        if cached is not None:
+                            self.db.commit()
+                            return cached
+                self.sync()
                 if op == "measure":
                     rect = self.engine.rectangle(crop)
                     suffix = "-".join(map(str, rect))
@@ -458,10 +568,9 @@ class Session:
                                               message.get("tip_profile", False))
                     result = dict(revision=self.revision,revision_id=self.digest,**reading)
                 else:
-                    summary=message.get("paint_summary",False)
-                    if not isinstance(summary,bool):
-                        raise ValueError("paint_summary must be a boolean")
-                    result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop,message.get("view_divisor",1),message.get("light")), **self.engine.stats())
+                    stats = self.engine.stats()
+                    image = self.image(self.revision,crop,view_divisor,light,observation_stats=stats)
+                    result = dict(revision=self.revision, revision_id=self.digest, image=image, **stats)
                     if summary:
                         result["paint_summary"]=paint_summary(self.engine,crop)
                 self.db.commit()
@@ -519,7 +628,7 @@ class Session:
             raise
         if op == "stroke" and preview is not False:
             crop = preview if isinstance(preview, list) else None
-            result["image"] = self.image(result["revision"], crop, view_divisor)
+            result["image"] = self.image(result["revision"], crop, view_divisor, observation_stats=stats if changed else None)
         return result
 
 

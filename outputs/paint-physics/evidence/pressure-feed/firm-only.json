@@ -1,0 +1,476 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "crossing": [
+    {
+      "compression": 0.0,
+      "tip_gain": 1.0,
+      "firm_only": false,
+      "stroke": 0,
+      "donor_picked": 73.54900489366585,
+      "donor_printed": 39.870099510531304,
+      "gross": 399.00145,
+      "balance": 3.7657998049667185e-05,
+      "displaced": 97.07428111218572,
+      "donor_before": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "donor_after": {
+        "tip": 0.7566833845339715,
+        "belly": 0.0016430454133100625,
+        "skin": 29.416829615831375,
+        "pocket": 3.5037527135671764
+      },
+      "donor_by_route": {
+        "pickup": 73.54900489366585,
+        "tip": 15.93154230990961,
+        "flank": 3.0272427634076524,
+        "peeling_sheet": 20.717745197724227,
+        "between_hairs": 0.10950356918099914,
+        "foot": 0.08406567066540845
+      }
+    },
+    {
+      "compression": 0.0,
+      "tip_gain": 1.0,
+      "firm_only": false,
+      "stroke": 1,
+      "donor_picked": 0.0,
+      "donor_printed": 20.69524594459229,
+      "gross": 128.08176,
+      "balance": 6.6e-05,
+      "displaced": 25.296793823605775,
+      "donor_before": {
+        "tip": 0.7566833845339715,
+        "belly": 0.0016430454133100625,
+        "skin": 29.416829615831375,
+        "pocket": 3.5037527135671764
+      },
+      "donor_after": {
+        "tip": 0.8120528250001371,
+        "belly": 0.0016055427533692157,
+        "skin": 9.122507818043232,
+        "pocket": 3.0475005246773557
+      },
+      "donor_by_route": {
+        "pickup": 0.0,
+        "tip": 19.904762146040394,
+        "flank": 0.10660245878031202,
+        "peeling_sheet": 0.6631296710821012,
+        "between_hairs": 0.006648061449995868,
+        "foot": 0.01410360993001474
+      }
+    },
+    {
+      "compression": 0.0,
+      "tip_gain": 1.0,
+      "firm_only": false,
+      "stroke": 2,
+      "donor_picked": 0.0,
+      "donor_printed": 7.433001213716181,
+      "gross": 113.56891,
+      "balance": 0.000106,
+      "displaced": 24.89070278442984,
+      "donor_before": {
+        "tip": 0.8120528250001371,
+        "belly": 0.0016055427533692157,
+        "skin": 9.122507818043232,
+        "pocket": 3.0475005246773557
+      },
+      "donor_after": {
+        "tip": 0.6678546452894807,
+        "belly": 0.0015579927537149318,
+        "skin": 2.7688869684934616,
+        "pocket": 2.1123652514120423
+      },
+      "donor_by_route": {
+        "pickup": 0.0,
+        "tip": 7.16835765526327,
+        "flank": 0.0,
+        "peeling_sheet": 0.25036038428177015,
+        "between_hairs": 0.00521212542768102,
+        "foot": 0.009071049215583462
+      }
+    },
+    {
+      "compression": 0.75,
+      "tip_gain": 0.552734375,
+      "firm_only": false,
+      "stroke": 0,
+      "donor_picked": 74.59864399628168,
+      "donor_printed": 42.531313756606906,
+      "gross": 388.25952,
+      "balance": 4.2e-05,
+      "displaced": 96.67277965799467,
+      "donor_before": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "donor_after": {
+        "tip": 0.7292269477620721,
+        "belly": 0.09151988560915925,
+        "skin": 27.23613879084587,
+        "pocket": 4.010444387800126
+      },
+      "donor_by_route": {
+        "pickup": 74.59864399628168,
+        "tip": 18.510010256631187,
+        "flank": 2.8076485412288914,
+        "peeling_sheet": 21.068701976202764,
+        "between_hairs": 0.09419331071100821,
+        "foot": 0.050759663739285206
+      }
+    },
+    {
+      "compression": 0.75,
+      "tip_gain": 0.552734375,
+      "firm_only": false,
+      "stroke": 1,
+      "donor_picked": 0.0,
+      "donor_printed": 21.53135899533748,
+      "gross": 125.85005,
+      "balance": 4.50294091116632e-05,
+      "displaced": 24.93890595609164,
+      "donor_before": {
+        "tip": 0.7292269477620721,
+        "belly": 0.09151988560915925,
+        "skin": 27.23613879084587,
+        "pocket": 4.010444387800126
+      },
+      "donor_after": {
+        "tip": 0.8028136473149061,
+        "belly": 0.1329577668220736,
+        "skin": 6.702871605753899,
+        "pocket": 2.8973249383319346
+      },
+      "donor_by_route": {
+        "pickup": 0.0,
+        "tip": 20.94528669803469,
+        "flank": 0.0277920781476168,
+        "peeling_sheet": 0.5458392310773792,
+        "between_hairs": 0.0043930359818574365,
+        "foot": 0.00804795290089478
+      }
+    },
+    {
+      "compression": 0.75,
+      "tip_gain": 0.552734375,
+      "firm_only": false,
+      "stroke": 2,
+      "donor_picked": 0.0,
+      "donor_printed": 6.241148556057439,
+      "gross": 113.79381,
+      "balance": 5.4e-05,
+      "displaced": 24.29633110505807,
+      "donor_before": {
+        "tip": 0.8028136473149061,
+        "belly": 0.1329577668220736,
+        "skin": 6.702871605753899,
+        "pocket": 2.8973249383319346
+      },
+      "donor_after": {
+        "tip": 0.6779708042740822,
+        "belly": 0.17886487755458802,
+        "skin": 1.5403062503319234,
+        "pocket": 1.8976792003990244
+      },
+      "donor_by_route": {
+        "pickup": 0.0,
+        "tip": 6.076919619024315,
+        "flank": 0.0,
+        "peeling_sheet": 0.15582901469637986,
+        "between_hairs": 0.003112611720573668,
+        "foot": 0.005287310929337936
+      }
+    },
+    {
+      "compression": 0.75,
+      "tip_gain": 0.552734375,
+      "firm_only": true,
+      "stroke": 0,
+      "donor_picked": 74.59866762312375,
+      "donor_printed": 42.512079675961864,
+      "gross": 388.17928,
+      "balance": 0.000113,
+      "displaced": 96.67250214222551,
+      "donor_before": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "donor_after": {
+        "tip": 0.731664742808789,
+        "belly": 0.08775263032293878,
+        "skin": 27.25602024793625,
+        "pocket": 4.011144671595721
+      },
+      "donor_by_route": {
+        "pickup": 74.59866762312375,
+        "tip": 18.49038184484187,
+        "flank": 2.8076557461272516,
+        "peeling_sheet": 21.06820760041897,
+        "between_hairs": 0.0944899182624676,
+        "foot": 0.051344568285349536
+      }
+    },
+    {
+      "compression": 0.75,
+      "tip_gain": 0.552734375,
+      "firm_only": true,
+      "stroke": 1,
+      "donor_picked": 0.0,
+      "donor_printed": 21.51853225507593,
+      "gross": 125.38334,
+      "balance": 0.000133,
+      "displaced": 24.92696015155136,
+      "donor_before": {
+        "tip": 0.731664742808789,
+        "belly": 0.08775263032293878,
+        "skin": 27.25602024793625,
+        "pocket": 4.011144671595721
+      },
+      "donor_after": {
+        "tip": 0.8049143780954182,
+        "belly": 0.12962737277848646,
+        "skin": 6.734033718705177,
+        "pocket": 2.899475395684337
+      },
+      "donor_by_route": {
+        "pickup": 0.0,
+        "tip": 20.92962696332072,
+        "flank": 0.028584356154620724,
+        "peeling_sheet": 0.5477702234203558,
+        "between_hairs": 0.004426623176518225,
+        "foot": 0.008124092210876333
+      }
+    },
+    {
+      "compression": 0.75,
+      "tip_gain": 0.552734375,
+      "firm_only": true,
+      "stroke": 2,
+      "donor_picked": 0.0,
+      "donor_printed": 6.261727362745608,
+      "gross": 113.42278,
+      "balance": 8e-05,
+      "displaced": 24.288152581880368,
+      "donor_before": {
+        "tip": 0.8049143780954182,
+        "belly": 0.12962737277848646,
+        "skin": 6.734033718705177,
+        "pocket": 2.899475395684337
+      },
+      "donor_after": {
+        "tip": 0.6797874080948532,
+        "belly": 0.17571192409377545,
+        "skin": 1.5505323226097971,
+        "pocket": 1.9002926349670768
+      },
+      "donor_by_route": {
+        "pickup": 0.0,
+        "tip": 6.096440149640994,
+        "flank": 0.0,
+        "peeling_sheet": 0.15681409960754636,
+        "between_hairs": 0.0031374729736289445,
+        "foot": 0.005335640297592971
+      }
+    }
+  ],
+  "staged_crossing": {
+    "stock_cross_trial_prints": [
+      {
+        "compression": 0.0,
+        "tip_gain": 1.0,
+        "firm_only": false,
+        "stroke": 0,
+        "donor_picked": 73.54900489366585,
+        "donor_printed": 39.870099510531304,
+        "gross": 399.00145,
+        "balance": 3.7657998049667185e-05,
+        "displaced": 97.07428111218572,
+        "donor_before": {
+          "tip": 0.0,
+          "belly": 0.0,
+          "skin": 0.0,
+          "pocket": 0.0
+        },
+        "donor_after": {
+          "tip": 0.7566833845339715,
+          "belly": 0.0016430454133100625,
+          "skin": 29.416829615831375,
+          "pocket": 3.5037527135671764
+        },
+        "donor_by_route": {
+          "pickup": 73.54900489366585,
+          "tip": 15.93154230990961,
+          "flank": 3.0272427634076524,
+          "peeling_sheet": 20.717745197724227,
+          "between_hairs": 0.10950356918099914,
+          "foot": 0.08406567066540845
+        }
+      },
+      {
+        "compression": 0.75,
+        "tip_gain": 0.552734375,
+        "firm_only": false,
+        "stroke": 1,
+        "donor_picked": 0.0,
+        "donor_printed": 21.710033379148012,
+        "gross": 122.64856,
+        "balance": 0.000104,
+        "displaced": 24.859454336500797,
+        "donor_before": {
+          "tip": 0.7566833845339715,
+          "belly": 0.0016430454133100625,
+          "skin": 29.416829615831375,
+          "pocket": 3.5037527135671764
+        },
+        "donor_after": {
+          "tip": 0.8424813128076494,
+          "belly": 0.0471545813488774,
+          "skin": 7.411569390445948,
+          "pocket": 3.667673803873279
+        },
+        "donor_by_route": {
+          "pickup": 0.0,
+          "tip": 21.005611551440566,
+          "flank": 0.09903212301229807,
+          "peeling_sheet": 0.5918940016776508,
+          "between_hairs": 0.004770147043390264,
+          "foot": 0.008725560591968131
+        }
+      },
+      {
+        "compression": 0.75,
+        "tip_gain": 0.552734375,
+        "firm_only": false,
+        "stroke": 2,
+        "donor_picked": 0.0,
+        "donor_printed": 6.928162480088759,
+        "gross": 112.86792,
+        "balance": 0.000206,
+        "displaced": 24.28653502087751,
+        "donor_before": {
+          "tip": 0.8424813128076494,
+          "belly": 0.0471545813488774,
+          "skin": 7.411569390445948,
+          "pocket": 3.667673803873279
+        },
+        "donor_after": {
+          "tip": 0.7138434546068311,
+          "belly": 0.10043821617728099,
+          "skin": 1.7835347820073366,
+          "pocket": 2.442900497471068
+        },
+        "donor_by_route": {
+          "pickup": 0.0,
+          "tip": 6.740651164482678,
+          "flank": 0.0,
+          "peeling_sheet": 0.17867781107911138,
+          "between_hairs": 0.003268438506208557,
+          "foot": 0.005565068042139223
+        }
+      }
+    ],
+    "trial_cross_stock_prints": [
+      {
+        "compression": 0.75,
+        "tip_gain": 0.552734375,
+        "firm_only": false,
+        "stroke": 0,
+        "donor_picked": 74.59864399628168,
+        "donor_printed": 42.531313756606906,
+        "gross": 388.25952,
+        "balance": 4.2e-05,
+        "displaced": 96.67277965799467,
+        "donor_before": {
+          "tip": 0.0,
+          "belly": 0.0,
+          "skin": 0.0,
+          "pocket": 0.0
+        },
+        "donor_after": {
+          "tip": 0.7292269477620721,
+          "belly": 0.09151988560915925,
+          "skin": 27.23613879084587,
+          "pocket": 4.010444387800126
+        },
+        "donor_by_route": {
+          "pickup": 74.59864399628168,
+          "tip": 18.510010256631187,
+          "flank": 2.8076485412288914,
+          "peeling_sheet": 21.068701976202764,
+          "between_hairs": 0.09419331071100821,
+          "foot": 0.050759663739285206
+        }
+      },
+      {
+        "compression": 0.0,
+        "tip_gain": 1.0,
+        "firm_only": false,
+        "stroke": 1,
+        "donor_picked": 0.0,
+        "donor_printed": 20.557897745998957,
+        "gross": 134.2482,
+        "balance": 0.00013,
+        "displaced": 25.397791832003726,
+        "donor_before": {
+          "tip": 0.7292269477620721,
+          "belly": 0.09151988560915925,
+          "skin": 27.23613879084587,
+          "pocket": 4.010444387800126
+        },
+        "donor_after": {
+          "tip": 0.7481515444815159,
+          "belly": 0.11996927493601106,
+          "skin": 8.227022301405668,
+          "pocket": 2.4142876677264433
+        },
+        "donor_by_route": {
+          "pickup": 0.0,
+          "tip": 19.897497202203166,
+          "flank": 0.03275778280478056,
+          "peeling_sheet": 0.6094380016308849,
+          "between_hairs": 0.005890022957129891,
+          "foot": 0.0123147445490441
+        }
+      },
+      {
+        "compression": 0.0,
+        "tip_gain": 1.0,
+        "firm_only": false,
+        "stroke": 2,
+        "donor_picked": 0.0,
+        "donor_printed": 6.735994918906823,
+        "gross": 114.64079,
+        "balance": 0.000165,
+        "displaced": 24.83293093794787,
+        "donor_before": {
+          "tip": 0.7481515444815159,
+          "belly": 0.11996927493601106,
+          "skin": 8.227022301405668,
+          "pocket": 2.4142876677264433
+        },
+        "donor_after": {
+          "tip": 0.612393882824108,
+          "belly": 0.11587648143176921,
+          "skin": 2.39691859530285,
+          "pocket": 1.6482467558267566
+        },
+        "donor_by_route": {
+          "pickup": 0.0,
+          "tip": 6.506354483546574,
+          "flank": 0.0,
+          "peeling_sheet": 0.21662548049024818,
+          "between_hairs": 0.004804965315644448,
+          "foot": 0.008209991487997401
+        }
+      }
+    ]
+  }
+}

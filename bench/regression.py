@@ -305,6 +305,84 @@ def wipe_range_control():
     return dict(max_store_error=max(errors),feathers=[0,.08])
 
 
+def cached_preview_journal(folder):
+    from contextlib import closing
+    from unittest.mock import patch
+    from paint import Session, new_session
+
+    from engine import binding
+    binding()
+    with patch("engine._BINDING",None):
+        path=folder/"cached-preview.sqlite"
+        doc=dict(format="bristle-paint/2", canvas=dict(width=48,height=24), brushes={"flat":8})
+        new_session(path,doc)
+        load=dict(op="load",brush="flat",color="#204d88",amount=.75,id="load",if_revision=0)
+        stroke=dict(op="stroke",brush="flat",points=[[0,5,12,.5,90],[75,35,12,.5,90],[100,39,12,0,90]],
+                    id="pull",if_revision=1)
+        view=dict(op="observe",crop=[5,7,35,10],view_divisor=2)
+        with closing(Session(path)) as writer, closing(Session(path)) as reader:
+            writer.handle(load)
+            writer.handle(stroke)
+            first=writer.handle(view)
+            with patch("paint.Engine",side_effect=AssertionError("a cached preview must not create a native engine")):
+                assert reader.handle(view)==first
+                # A second client appends a wait. The next cached read must see its new revision.
+                writer.handle(dict(op="wait",seconds=.5,id="wait",if_revision=2))
+                last=writer.handle(view)
+                assert reader.handle(view)==last and last["revision"]==3
+                original_stats=writer.db.execute("SELECT stats FROM events WHERE rev=3").fetchone()["stats"]
+                writer.db.execute("UPDATE events SET stats=? WHERE rev=3", ('{}',))
+                try:
+                    assert reader.handle(view)==last
+                finally:
+                    writer.db.execute("UPDATE events SET stats=? WHERE rev=3", (original_stats,))
+                old=writer.db.execute("SELECT action FROM events WHERE rev=1").fetchone()["action"]
+                writer.db.execute("UPDATE events SET action=? WHERE rev=1", ('{}',))
+                try:
+                    try:
+                        reader.handle(view)
+                    except ValueError as error:
+                        assert "stored gesture history" in str(error)
+                    else:
+                        raise AssertionError("cached observation accepted a broken gesture chain")
+                finally:
+                    writer.db.execute("UPDATE events SET action=? WHERE rev=1", (old,))
+            observed=reader.handle(dict(view,paint_summary=True))
+            assert observed.pop("paint_summary")["positive_cells"]>0 and observed==last
+            original=reader.handle(dict(stroke,preview=False))
+            assert original["repeated"] and original["revision"]==2
+            try:
+                reader.handle(dict(op="wait",seconds=1,id="stale",if_revision=2))
+            except ValueError as error:
+                assert "current revision is 3" in str(error)
+            else:
+                raise AssertionError("an observation bypassed the edit revision guard")
+        preview=Path(last["image"])
+        saved_png=preview.read_bytes()
+        sidecar=writer.observation_path(preview)
+        receipt=json.loads(sidecar.read_text())
+        receipt["native"]="foreign renderer"
+        sidecar.write_text(json.dumps(receipt))
+        preview.write_bytes(b"foreign preview")
+        with closing(Session(path)) as moved:
+            assert moved.handle(view)==last
+            assert moved.revision==3
+        assert json.loads(sidecar.read_text())["native"]!="foreign renderer"
+        assert preview.read_bytes()==saved_png
+        sidecar.unlink()
+        with closing(Session(path)) as old_cache:
+            assert old_cache.handle(view)==last
+            assert old_cache.revision==3 and sidecar.is_file()
+        with closing(Session(path)) as unavailable, patch("paint.local_observation_key",return_value=None):
+            assert unavailable.handle(view)==last
+            assert unavailable.revision==3
+        with closing(Session(path)) as missing:
+            result=missing.handle(dict(view,view_divisor=3))
+            assert result["revision_id"]==last["revision_id"] and result["image"]!=last["image"]
+            assert missing.revision==3
+        return dict(first_revision=first["revision"],last_revision=last["revision"],revision_id=last["revision_id"])
+
+
 def oil_journal(folder):
     # A blank oil journal freezes the same support and model as the artist
     # example. Opening it again must preserve the strokes already authored.
@@ -1315,6 +1393,7 @@ def run(strict_reference=False,performance=False):
         assert receipt["optical_depth_journal"]["balance_error"]==receipt["pressure_journal"]["balance_error"]
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)
+        receipt["cached_preview_journal"] = cached_preview_journal(folder)
         receipt["oil_journal"] = oil_journal(folder)
         receipt["contact_clock"] = contact_clock_control(folder)
         receipt["lift_off"] = lift_off_control()

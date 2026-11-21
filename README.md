@@ -141,6 +141,8 @@ python3 "$PAINT" serve changed-lift.sqlite
 
 The live process reads one JSON object per line. An edit has a stable request ID. The five numbers in each point below are milliseconds, canvas x, canvas y, pressure and ferrule angle in degrees. The coordinates in this illustrative edit are pixels of the saved 2× study.
 
+A saved painting can reopen directly to a verified local preview. The first edit or material inspection reconstructs the brush and canvas from the action log. Keep the live process open while painting through several strokes. [Reopen benchmark and cache checks](outputs/paint-physics/evidence/counterweight/README.md#reopen-a-saved-preview)
+
 ```json
 {"op":"stroke","id":"my-lift","brush":"receiver","if_revision":3,"points":[[0,393,110,0,30],[100,355,175,0.8,30],[500,220,390,0.8,30],[750,145,530,0.22,30],[820,135,550,0,30]]}
 {"op":"observe"}

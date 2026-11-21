@@ -1,0 +1,352 @@
+{
+  "native": "483ec97cdc9bbf94",
+  "starting_revision": 465,
+  "region": [
+    1240,
+    420,
+    580,
+    600
+  ],
+  "comparison": "Counterweight rested after an identical common fast prefix",
+  "method": "Reuse the previous step timestamp decay, a direct ordered-aging cell index, or both. Ordered-aging float time and native double time have separate factors with ordinary evaluation for other deposit timestamps.",
+  "all_stats_identical": true,
+  "digests": {
+    "0.25": {
+      "rgb": "22891b5eddf2b28067cf1024dd5dc366c2b474317c388f2554c9b533d7830f74",
+      "fields": {
+        "amount": "e181b68ca299584b672e248fd523e793daa94b911e3a0b3a3b2cc955ddfad63e",
+        "mobile": "d54e659613fa1526811c0b27f1c0a41e95cf8fab4196e88b51c5b1258899dd31",
+        "bound": "447282acf419b67b71455d0619dac9a9414b04cd8839219f321b794a6593a842",
+        "tracer": "a10784ec58105f6e1f6551b89ee811937e6de461eb46fdf2d8570acc70ccbdd4",
+        "mobile_tracer": "a10784ec58105f6e1f6551b89ee811937e6de461eb46fdf2d8570acc70ccbdd4",
+        "free_surface_um": "ba5f81c701b2fd9d73224b4664bb9e9b3a85397c213935677e5bb0dfcb56f76b"
+      }
+    },
+    "1.0": {
+      "rgb": "0d6e0d124a3f193388d3ce1dba47bded2a6e27354e95f2bc0c66f96ad58e86e8",
+      "fields": {
+        "amount": "bdb66f482d1ff63d44639fdfb3510fe031dfb1e4ca58005de5054bb132be77e7",
+        "mobile": "7c158eb880c0645edcfb0bc9d16b5f96f223df966ea9aaefb678ba2bc6688a9a",
+        "bound": "6d911685c3ed68156db8f55e5d62210d2134546c23dda529c8c03cec9258fd46",
+        "tracer": "a10784ec58105f6e1f6551b89ee811937e6de461eb46fdf2d8570acc70ccbdd4",
+        "mobile_tracer": "a10784ec58105f6e1f6551b89ee811937e6de461eb46fdf2d8570acc70ccbdd4",
+        "free_surface_um": "b4d1f8b675d38db1a82a50b3bf710a3c185caa7dddbee25ce44b70d2d3717e24"
+      }
+    }
+  },
+  "harness_sha256": "5acc4bf666b57e658e70e41a25438c4336919a238f702c2965e181670ba4acc7",
+  "samples": [
+    {
+      "name": "base-a",
+      "mode": 0,
+      "modeled_s": 0.25,
+      "elapsed": 2.4688471249537542,
+      "peak_mib": 220.0625,
+      "phases": {
+        "prepare_s": 0.1822729993145913,
+        "faces_s": 0.13192775077186525,
+        "limit_s": 0.014146709232591093,
+        "transport_s": 2.0591290799202397,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "decay-a",
+      "mode": 2,
+      "modeled_s": 0.25,
+      "elapsed": 2.237479457980953,
+      "peak_mib": 225.03125,
+      "phases": {
+        "prepare_s": 0.13271478877868503,
+        "faces_s": 0.1279093341436237,
+        "limit_s": 0.013195335981436074,
+        "transport_s": 1.883598287939094,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "index-a",
+      "mode": 4,
+      "modeled_s": 0.25,
+      "elapsed": 2.631163209094666,
+      "peak_mib": 223.9375,
+      "phases": {
+        "prepare_s": 0.18568158114794642,
+        "faces_s": 0.1472908757859841,
+        "limit_s": 0.015245914924889803,
+        "transport_s": 2.207711711176671,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        348000.0
+      ]
+    },
+    {
+      "name": "both-a",
+      "mode": 6,
+      "modeled_s": 0.25,
+      "elapsed": 2.4047022090526298,
+      "peak_mib": 224.0,
+      "phases": {
+        "prepare_s": 0.15949675103183836,
+        "faces_s": 0.15094220696482807,
+        "limit_s": 0.01630454300902784,
+        "transport_s": 2.0059677048120648,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        348000.0
+      ]
+    },
+    {
+      "name": "base-b",
+      "mode": 0,
+      "modeled_s": 0.25,
+      "elapsed": 2.630655916989781,
+      "peak_mib": 224.59375,
+      "phases": {
+        "prepare_s": 0.18365941604133695,
+        "faces_s": 0.13486316544003785,
+        "limit_s": 0.01504391839262098,
+        "transport_s": 2.2063189998734742,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "decay-b",
+      "mode": 2,
+      "modeled_s": 0.25,
+      "elapsed": 2.799646500032395,
+      "peak_mib": 221.40625,
+      "phases": {
+        "prepare_s": 0.15615354187320918,
+        "faces_s": 0.14240150118712336,
+        "limit_s": 0.01595541590359062,
+        "transport_s": 2.402929875883274,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "both-b",
+      "mode": 6,
+      "modeled_s": 0.25,
+      "elapsed": 2.087887833942659,
+      "peak_mib": 226.421875,
+      "phases": {
+        "prepare_s": 0.1350644585909322,
+        "faces_s": 0.13122121198102832,
+        "limit_s": 0.014060748158954084,
+        "transport_s": 1.740289417328313,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        348000.0
+      ]
+    },
+    {
+      "name": "sample",
+      "mode": 10,
+      "modeled_s": 0.25,
+      "elapsed": 2.248353625065647,
+      "peak_mib": 224.84375,
+      "phases": {
+        "prepare_s": 0.13699016522150487,
+        "faces_s": 0.12829258665442467,
+        "limit_s": 0.013704831013455987,
+        "transport_s": 1.8890816272469237,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        16071542.0,
+        5100280.0,
+        16069901.0,
+        1717750.0,
+        0.0
+      ]
+    },
+    {
+      "name": "base-c",
+      "mode": 0,
+      "modeled_s": 0.25,
+      "elapsed": 2.3415005420101807,
+      "peak_mib": 224.171875,
+      "phases": {
+        "prepare_s": 0.16550762485712767,
+        "faces_s": 0.12834154081065208,
+        "limit_s": 0.013925585080869496,
+        "transport_s": 1.9534023761516437,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "long-base-a",
+      "mode": 0,
+      "modeled_s": 1.0,
+      "elapsed": 8.037769999937154,
+      "peak_mib": 220.890625,
+      "phases": {
+        "prepare_s": 0.59277157636825,
+        "faces_s": 0.4586544167250395,
+        "limit_s": 0.08408791525289416,
+        "transport_s": 6.820876588230021,
+        "prepare_box_cells": 27492000.0,
+        "transport_box_cells": 27492000.0,
+        "flowing_cells": 21518366.0,
+        "steps": 79.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "long-decay",
+      "mode": 2,
+      "modeled_s": 1.0,
+      "elapsed": 7.623134292080067,
+      "peak_mib": 224.3125,
+      "phases": {
+        "prepare_s": 0.46312333387322724,
+        "faces_s": 0.4573045033030212,
+        "limit_s": 0.08296891604550183,
+        "transport_s": 6.5407052509253845,
+        "prepare_box_cells": 27492000.0,
+        "transport_box_cells": 27492000.0,
+        "flowing_cells": 21518366.0,
+        "steps": 79.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "long-both",
+      "mode": 6,
+      "modeled_s": 1.0,
+      "elapsed": 7.151359874987975,
+      "peak_mib": 224.90625,
+      "phases": {
+        "prepare_s": 0.47275183524470776,
+        "faces_s": 0.46390932833310217,
+        "limit_s": 0.09004438028205186,
+        "transport_s": 6.054997993283905,
+        "prepare_box_cells": 27492000.0,
+        "transport_box_cells": 27492000.0,
+        "flowing_cells": 21518366.0,
+        "steps": 79.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        348000.0
+      ]
+    },
+    {
+      "name": "long-base-b",
+      "mode": 0,
+      "modeled_s": 1.0,
+      "elapsed": 8.010317250038497,
+      "peak_mib": 220.6875,
+      "phases": {
+        "prepare_s": 0.5857077976688743,
+        "faces_s": 0.4599129594862461,
+        "limit_s": 0.08455724432133138,
+        "transport_s": 6.800474002957344,
+        "prepare_box_cells": 27492000.0,
+        "transport_box_cells": 27492000.0,
+        "flowing_cells": 21518366.0,
+        "steps": 79.0
+      },
+      "counts": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
