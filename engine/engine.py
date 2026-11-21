@@ -92,6 +92,7 @@ def binding():
                                         ct.POINTER(ct.c_uint8), ct.c_uint64]),
         "bp_set_ground": (integer, [ptr, ct.POINTER(number), integer, integer, ct.c_double,
                                    ct.c_double, ct.c_double, u32, integer]),
+        "bp_firm_tuft_bed": (None, [ptr, integer]),
         "bp_destroy": (None, [ptr]),
         "bp_enable_leveling": (integer, [ptr, ct.c_double, ct.c_double]),
         "bp_integrate_footprint": (None, [ptr, integer]),
@@ -174,7 +175,9 @@ def ground_values(data):
 
 def ground_config(ground, canvas_width, canvas_height, scale):
     fields(ground, ("sample_id", "width", "height", "pitch_mm", "mm_per_unit", "datum_um",
-                    "full_indent_um", "paint_unit_um", "height_um_f32le", "contact_sampling"), "ground_map")
+                    "full_indent_um", "paint_unit_um", "height_um_f32le", "contact_sampling", "tuft_surface"), "ground_map")
+    if ground.get("tuft_surface", "bare") not in ("bare", "firm_at_touchdown"):
+        raise ValueError("ground_map.tuft_surface must be bare or firm_at_touchdown")
     if ground.get("contact_sampling", "cell") not in ("cell", "source_tip", "source_area"):
         raise ValueError("ground_map.contact_sampling must be cell, source_tip or source_area")
     sample = ground["sample_id"]
@@ -420,6 +423,8 @@ class Engine:
                                               g["full_indent_um"], g["paint_unit_um"], color(c["canvas"]["paper"]),
                                               ("cell", "source_tip", "source_area").index(g.get("contact_sampling", "cell"))):
                     raise ValueError("could not set the measured ground")
+                if g.get("tuft_surface") == "firm_at_touchdown":
+                    self.lib.bp_firm_tuft_bed(self.handle, 1)
             except BaseException:
                 self.close()
                 raise

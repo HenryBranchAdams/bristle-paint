@@ -1,0 +1,41 @@
+{
+  "kernel": "b0c07669f722a6a6",
+  "rows": [
+    {
+      "leveling": false,
+      "steps": 1,
+      "open_times": 13,
+      "wet": 0.0,
+      "max_wet": 0.0,
+      "bound": 426.29553345748104,
+      "gross_blue_pickup": 0.0
+    },
+    {
+      "leveling": true,
+      "steps": 1,
+      "open_times": 13,
+      "wet": 0.0009590084226553737,
+      "max_wet": 3.735945483640535e-06,
+      "bound": 426.29401373091383,
+      "gross_blue_pickup": 0.00033459874274658713
+    },
+    {
+      "leveling": true,
+      "steps": 13,
+      "open_times": 13,
+      "wet": 0.0009590077793731546,
+      "max_wet": 3.735944119398482e-06,
+      "bound": 426.29401367655515,
+      "gross_blue_pickup": 0.0003345987381070338
+    },
+    {
+      "leveling": true,
+      "steps": 1,
+      "open_times": 26,
+      "wet": 0.0,
+      "max_wet": 0.0,
+      "bound": 426.2949726702101,
+      "gross_blue_pickup": 0.0
+    }
+  ]
+}

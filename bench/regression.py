@@ -193,12 +193,14 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
     if routing:
         doc["wet_rework"]["squeeze_routing"] = routing
+    if tuft_surface is not None:
+        doc["canvas"]["ground_map"]["tuft_surface"] = tuft_surface
     if wet_exchange is not None:
         doc["wet_exchange"] = wet_exchange
     if footprint is not None:
@@ -573,6 +575,7 @@ def run(strict_reference=False,performance=False):
         receipt["layered_slide_journal"] = squeeze_journal(folder/"layer-slide","pressure-rim/pressure/enabled.json",routing="layered-slide")
         receipt["layered_flow_journal"] = squeeze_journal(folder/"layer-flow","pressure-rim/pressure/enabled.json",routing="layered-flow")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
+        receipt["firm_tuft_journal"] = squeeze_journal(folder/"firm-tuft", "pressure-rim/pressure/enabled.json", tuft_surface="firm_at_touchdown")
         receipt["swept_footprint_journal"] = squeeze_journal(folder/"swept-footprint", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral")
         assert receipt["swept_footprint_journal"]["image_sha256"] != receipt["pressure_journal"]["image_sha256"]
         receipt["integrated_pickup_journal"] = squeeze_journal(folder/"integrated-pickup", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral", wet_exchange="integrated_coated_contact")

@@ -324,6 +324,7 @@ struct Engine {
     float pitch, cell_area;
     bool integrate_footprint = false;
     bool sweep_footprint = false;
+    bool firm_tuft_bed = false;
     bool split_wet_film = false;
     bool coated_contact = false;
     bool integrate_pickup = false;
@@ -390,18 +391,24 @@ struct Engine {
         average_bed(woven ? 1.7f : 1.f);
     }
     // A tuft rides over several fibers. Average the contact relief for lateral drag.
-    void average_bed(float relief_scale) {
+    void average_bed(float relief_scale, bool from_firm = false) {
         std::vector<float> bed(canvas.size());
+        std::vector<float> firm_row(from_firm ? w : 0);
         int reach = 4 * pixels_per_unit;
         float taps = float(2 * reach + 1);
         for (int y = 0; y < h; ++y) {
+            const Cell *cells = &canvas[size_t(y) * w];
+            if (from_firm) {
+                for (int x = 0; x < w; ++x)
+                    firm_row[x] = unit(float(.5 + firm_surface_um(cells[x], float(time)) / full_indent_um));
+            }
+            auto tooth = [&](int x) { return from_firm ? firm_row[x] : cells[x].tooth; };
             float row = 0;
             for (int k = -reach; k <= reach; ++k)
-                row += canvas[size_t(y) * w + std::clamp(k, 0, w - 1)].tooth;
+                row += tooth(std::clamp(k, 0, w - 1));
             for (int x = 0; x < w; ++x) {
                 bed[size_t(y) * w + x] = row / taps;
-                row += canvas[size_t(y) * w + std::min(x + reach + 1, w - 1)].tooth -
-                       canvas[size_t(y) * w + std::max(x - reach, 0)].tooth;
+                row += tooth(std::min(x + reach + 1, w - 1)) - tooth(std::max(x - reach, 0));
             }
         }
         for (int x = 0; x < w; ++x) {
@@ -2216,6 +2223,10 @@ struct Engine {
     }
     void stroke(int tool, const Pose *poses, int count, Observer observe = nullptr, double interval = 0) {
         Brush &b = brushes[tool];
+        // Bundle drag and lift adhesion use a tuft-wide average. Local tip
+        // overlap and wet paint exchange still follow each contact within the stroke.
+        if (firm_tuft_bed && (stroke_number > 0 || paper_paint > 0))
+            average_bed(1.f, true);
         contact_feed = b.feed;
         ++stroke_number;
         previous_patch = {};
@@ -2363,6 +2374,9 @@ int bp_enable_leveling(Engine *e, double rate, double threshold) {
     } catch (...) {
         return 0;
     }
+}
+void bp_firm_tuft_bed(Engine *e, int enabled) {
+    e->firm_tuft_bed = enabled && e->full_indent_um > 0;
 }
 void bp_split_wet_film(Engine *e, int enabled) {
     e->split_wet_film = enabled != 0;

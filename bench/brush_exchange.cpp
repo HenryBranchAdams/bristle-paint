@@ -121,3 +121,19 @@ extern "C" void trial_unmeter_active_tip(Engine *e) {
     if (e->contact_feed.active())
         e->contact_feed.wet_length_widths = 1e-8;
 }
+
+// Set untagged underpaint with a prescribed firm interface. At fill=0 the
+// coat conforms to the ground. At fill=1 its upper surface is level.
+extern "C" int trial_level_undercoat(Engine *e, double top_um, double fill) {
+    if (e->stroke_number || e->ridge.enabled() || e->full_indent_um <= 0 || fill < 0 || fill > 1) return 0;
+    for (const Cell &cell : e->canvas)
+        if (fill*cell.ground_um > top_um || cell.bound > 0) return 0;
+    double added = 0;
+    for (Cell &cell : e->canvas) {
+        cell.bound = float((top_um - fill*cell.ground_um) / e->paint_unit_um);
+        added += cell.bound * e->cell_area;
+    }
+    e->paper_paint += added;
+    e->supplied += added;
+    return 1;
+}

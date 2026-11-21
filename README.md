@@ -18,6 +18,10 @@ To leave a lighter passage and keep paint for the next one, ease pressure before
 
 For a lighter streak within a loaded passage, use a partial-width charge. The example keeps the total amount of paint fixed and moves the lightly loaded fifth of the flat from one side to the other. The difference remains visible on the next pull without reloading. [Matched strokes and how to export the artist fork](outputs/paint-physics/Contact-sampling.md#reproduce)
 
+After a wet pickup, use a light first landing to save color for the following stroke. On the same loaded-blue pickup, changing the first peak pressure from 0.31 to 0.93 moved most of the visible blue into that first print. Both paths and the second pressure curve stayed fixed. [Matched pressure edits and two clean prints](outputs/paint-physics/Support-handoff.md#directing-the-next-print)
+
+For overpainting a prepared support, an experimental `canvas.ground_map.tuft_surface` value of `"firm_at_touchdown"` lets set paint shape tuft drag and adhesion on the next stroke. [Buried-ground comparison and two clean prints](outputs/paint-physics/Support-handoff.md)
+
 Two experimental options improve numerical sampling of a moving bristle and wet pickup. The strongest visible discrepancy on the reference crossing is still the continuous red entry where the oil breaks into fine tracks. [Matched oil details, lift on two supports and replay settings](outputs/paint-physics/Swept-transfer.md)
 
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)

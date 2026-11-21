@@ -496,7 +496,40 @@ static void sliding_footprint_control() {
     }
 }
 
+// A level set coat hides a corrugated ground. A fresh wedge on it becomes
+// part of the firm interface as it ages. Compare the native separable filter
+// with a direct box average, including its boundary convention.
+static void firm_bed_control(int scale) {
+    int width = 17*scale, height = 9*scale;
+    Engine e(width,height,11,0xffffff,60,false,scale);
+    e.full_indent_um = 500;
+    e.paint_unit_um = 40;
+    e.full_rework_depth = 1;
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            Cell &c = e.canvas[y*width+x];
+            c.ground_um = x % 2 ? -25 : 25;
+            c.bound = (50-c.ground_um)/40;
+            c.pass.amount = x < width/2 ? .5f : 0.f;
+        }
+    }
+    for (double time : {0.,60.}) {
+        e.time = time;
+        e.average_bed(1, true);
+        int reach = 4*scale;
+        for (int x = 0; x < width; ++x) {
+            double expected = 0;
+            for (int i = x-reach; i <= x+reach; ++i) {
+                double depth = std::clamp(i,0,width-1) < width/2 ? .5 : 0.;
+                expected += .5 + (50+40*depth*(-std::expm1(-time/60)))/500;
+            }
+            close_to(e.canvas[x].bed, expected/(2*reach+1), 2e-6);
+        }
+    }
+}
+
 int main() {
+    for (int scale : {1,2,4}) firm_bed_control(scale);
     sliding_footprint_control();
     independent_optical_depths();
     pressure_pigment_control();
