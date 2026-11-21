@@ -1,0 +1,1788 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "pair_switch": "passed",
+  "rows": [
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "mode": "Stock",
+      "first": {
+        "deposited": 21.41466,
+        "balance": 1.6132324276441068e-05,
+        "remaining": 518.99395,
+        "displaced": 9.38062623131634,
+        "center_travel_mm": 0.24939815898164996,
+        "depth_p95_um": 1.2092616558074951,
+        "substantial_fraction": 4.0716612377850165e-05,
+        "post_exchange_surface_difference": 0.363919698362676,
+        "as_laid": {
+          "paired_sites": 9911,
+          "source_overlap": 0.956118341095877,
+          "same_dominant_hair": 0.9436077637569291,
+          "depth_correlation": 0.8427883154675218
+        },
+        "centered": {
+          "paired_sites": 10604,
+          "source_overlap": 0.7628377163651086,
+          "same_dominant_hair": 0.7303368018844921,
+          "depth_correlation": 0.6569594096074816
+        },
+        "rgb_sha256": "8ac211a3cbb0ab9ddecaceb26976e9771a21e3893b907baba06ae903def5f93b",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 38,
+            "pairs_beyond_root_neighbors": 21,
+            "entrances": 212,
+            "exits": 217
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 52,
+            "pairs_beyond_root_neighbors": 33,
+            "entrances": 319,
+            "exits": 327
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 63,
+            "pairs_beyond_root_neighbors": 44,
+            "entrances": 405,
+            "exits": 416
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 4.3851,
+          "balance": 4.3052853925473755e-05,
+          "remaining": 514.6088,
+          "displaced": 2.292744681763046,
+          "center_travel_mm": 0.24978400668985368,
+          "depth_p95_um": 0.8412835597991943,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.38517322371690527,
+          "as_laid": {
+            "paired_sites": 1839,
+            "source_overlap": 0.9422727984366215,
+            "same_dominant_hair": 0.9130889063544595,
+            "depth_correlation": 0.7658129190421424
+          },
+          "centered": {
+            "paired_sites": 1949,
+            "source_overlap": 0.7627379878391438,
+            "same_dominant_hair": 0.714063060917121,
+            "depth_correlation": 0.6140133128803191
+          },
+          "rgb_sha256": "5d84e1cc13226704a760a9561965c9e160f4637a86da28269988da8717cfbf28"
+        },
+        {
+          "deposited": 3.7968,
+          "balance": 8.623511916994175e-05,
+          "remaining": 510.81196,
+          "displaced": 2.083644561045838,
+          "center_travel_mm": 0.26629012511381306,
+          "depth_p95_um": 0.7349335551261902,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.39773015400449985,
+          "as_laid": {
+            "paired_sites": 1822,
+            "source_overlap": 0.9412288307908786,
+            "same_dominant_hair": 0.9118038984487224,
+            "depth_correlation": 0.740770266162273
+          },
+          "centered": {
+            "paired_sites": 1894,
+            "source_overlap": 0.7507013167207209,
+            "same_dominant_hair": 0.7052091514962199,
+            "depth_correlation": 0.5839115327498678
+          },
+          "rgb_sha256": "cb8fecc24daee51df3381031b7e304dde45060d9570c2bfd1f8be885aed8c592"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "mode": "Ferrule neighbors",
+      "first": {
+        "deposited": 21.41008,
+        "balance": 3e-05,
+        "remaining": 518.99849,
+        "displaced": 9.390971876522581,
+        "center_travel_mm": 0.24527423290018327,
+        "depth_p95_um": 1.207595944404602,
+        "substantial_fraction": 4.0716612377850165e-05,
+        "post_exchange_surface_difference": 0.3628699127734376,
+        "as_laid": {
+          "paired_sites": 9932,
+          "source_overlap": 0.9568387093902654,
+          "same_dominant_hair": 0.9487874767797593,
+          "depth_correlation": 0.8431768551734528
+        },
+        "centered": {
+          "paired_sites": 10626,
+          "source_overlap": 0.762356041315771,
+          "same_dominant_hair": 0.7335469223200585,
+          "depth_correlation": 0.6588996066965273
+        },
+        "rgb_sha256": "15108ea87a4ef26f7328551db8ea35392ad8e5472acd9c90255263ee4a179d78",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 38,
+            "pairs_beyond_root_neighbors": 21,
+            "entrances": 212,
+            "exits": 217
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 52,
+            "pairs_beyond_root_neighbors": 33,
+            "entrances": 315,
+            "exits": 323
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 63,
+            "pairs_beyond_root_neighbors": 44,
+            "entrances": 405,
+            "exits": 416
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 4.38424,
+          "balance": 9.7e-05,
+          "remaining": 514.61419,
+          "displaced": 2.2929579850827526,
+          "center_travel_mm": 0.2492182581301311,
+          "depth_p95_um": 0.8345627188682556,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.3861418715270531,
+          "as_laid": {
+            "paired_sites": 1870,
+            "source_overlap": 0.9426542753924283,
+            "same_dominant_hair": 0.9143322195089234,
+            "depth_correlation": 0.7654717059882321
+          },
+          "centered": {
+            "paired_sites": 1929,
+            "source_overlap": 0.7610606928570505,
+            "same_dominant_hair": 0.7124703377259614,
+            "depth_correlation": 0.6141794537468651
+          },
+          "rgb_sha256": "794e08972eb6ebd2b07d1f80763d2a53aef00808de05056aa8d929f1487f3f8d"
+        },
+        {
+          "deposited": 3.79628,
+          "balance": 0.000149,
+          "remaining": 510.81786,
+          "displaced": 2.0791038288087558,
+          "center_travel_mm": 0.26574425164078547,
+          "depth_p95_um": 0.7225233912467957,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.39804159679887,
+          "as_laid": {
+            "paired_sites": 1860,
+            "source_overlap": 0.9418221596235425,
+            "same_dominant_hair": 0.9143464959870882,
+            "depth_correlation": 0.7403721830280473
+          },
+          "centered": {
+            "paired_sites": 1889,
+            "source_overlap": 0.7486289153213324,
+            "same_dominant_hair": 0.7035831405972293,
+            "depth_correlation": 0.5841129990434034
+          },
+          "rgb_sha256": "85174c508785443dc9de99cac797ff49220134f74e57e7d29c595e8097910c04"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "mode": "Moving neighbors",
+      "first": {
+        "deposited": 21.47411,
+        "balance": 1.1e-05,
+        "remaining": 518.93447,
+        "displaced": 9.279218437743765,
+        "center_travel_mm": 0.25908484286861083,
+        "depth_p95_um": 1.2157225608825684,
+        "substantial_fraction": 6.107491856677525e-05,
+        "post_exchange_surface_difference": 0.356851092662262,
+        "as_laid": {
+          "paired_sites": 10168,
+          "source_overlap": 0.9573246805627762,
+          "same_dominant_hair": 0.9367284592470161,
+          "depth_correlation": 0.8509621766444592
+        },
+        "centered": {
+          "paired_sites": 10671,
+          "source_overlap": 0.7693643667527712,
+          "same_dominant_hair": 0.7378327164545725,
+          "depth_correlation": 0.6650156225647201
+        },
+        "rgb_sha256": "32dde57501897e00088525402aebf5c44ac659c4dced2ab322cf3d3a083da344",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 38,
+            "pairs_beyond_root_neighbors": 21,
+            "entrances": 215,
+            "exits": 220
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 52,
+            "pairs_beyond_root_neighbors": 33,
+            "entrances": 317,
+            "exits": 325
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 62,
+            "pairs_beyond_root_neighbors": 43,
+            "entrances": 404,
+            "exits": 414
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 4.42012,
+          "balance": 7.013225945229351e-05,
+          "remaining": 514.51429,
+          "displaced": 2.2883022141290352,
+          "center_travel_mm": 0.2529349003491184,
+          "depth_p95_um": 0.8559605479240417,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.3811889176159914,
+          "as_laid": {
+            "paired_sites": 1864,
+            "source_overlap": 0.9444101241802106,
+            "same_dominant_hair": 0.9030633180268055,
+            "depth_correlation": 0.7833759776458658
+          },
+          "centered": {
+            "paired_sites": 2005,
+            "source_overlap": 0.762211835216329,
+            "same_dominant_hair": 0.7085659245124482,
+            "depth_correlation": 0.616145976639113
+          },
+          "rgb_sha256": "d49a7630f110f6d368d3408baf80dda2e1c32796e9fd2d9aeb585c4d86b289ee"
+        },
+        {
+          "deposited": 3.82494,
+          "balance": 9e-05,
+          "remaining": 510.68934,
+          "displaced": 2.0852755622435852,
+          "center_travel_mm": 0.2685323385469154,
+          "depth_p95_um": 0.7334592342376709,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.39391130861373663,
+          "as_laid": {
+            "paired_sites": 1853,
+            "source_overlap": 0.9434621144930982,
+            "same_dominant_hair": 0.9120065141167971,
+            "depth_correlation": 0.7588481181534489
+          },
+          "centered": {
+            "paired_sites": 1926,
+            "source_overlap": 0.7484465273582007,
+            "same_dominant_hair": 0.6959756325509416,
+            "depth_correlation": 0.5854537623027605
+          },
+          "rgb_sha256": "bf5007ee01b828d3c59761b3d007e547ad627956f119683005122952db62239f"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "mode": "Stock",
+      "first": {
+        "deposited": 134.39506,
+        "balance": 1.0409599326521857e-05,
+        "remaining": 406.01355,
+        "displaced": 63.944261302243824,
+        "center_travel_mm": 0.1686928438854526,
+        "depth_p95_um": 7.034326553344727,
+        "substantial_fraction": 0.0875,
+        "post_exchange_surface_difference": 0.2548016326394338,
+        "as_laid": {
+          "paired_sites": 17849,
+          "source_overlap": 0.9079639740784538,
+          "same_dominant_hair": 0.8909633940891732,
+          "depth_correlation": 0.8658975961525124
+        },
+        "centered": {
+          "paired_sites": 18582,
+          "source_overlap": 0.8076669506115077,
+          "same_dominant_hair": 0.7369778184352707,
+          "depth_correlation": 0.8280198787427743
+        },
+        "rgb_sha256": "531871413460219137dac8188db8c5a24e7d864050fa14aa2001246d2c110b82",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 49,
+            "pairs_beyond_root_neighbors": 27,
+            "entrances": 60,
+            "exits": 60
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 73,
+            "pairs_beyond_root_neighbors": 47,
+            "entrances": 87,
+            "exits": 93
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 94,
+            "pairs_beyond_root_neighbors": 68,
+            "entrances": 66,
+            "exits": 75
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 16.47848,
+          "balance": 1.663669229401421e-05,
+          "remaining": 389.53506,
+          "displaced": 13.265144062430444,
+          "center_travel_mm": 0.170845489702187,
+          "depth_p95_um": 2.5873794555664062,
+          "substantial_fraction": 0.010321969696969698,
+          "post_exchange_surface_difference": 0.360444360025092,
+          "as_laid": {
+            "paired_sites": 3019,
+            "source_overlap": 0.9164194849402236,
+            "same_dominant_hair": 0.8873598043706836,
+            "depth_correlation": 0.693392052133397
+          },
+          "centered": {
+            "paired_sites": 3155,
+            "source_overlap": 0.7101075192809807,
+            "same_dominant_hair": 0.5968370159458743,
+            "depth_correlation": 0.5913648693647046
+          },
+          "rgb_sha256": "77770788f05798d5a6af9ff16edbcc1d2ebd8d2d230e68ad1c53e63d38ca3506"
+        },
+        {
+          "deposited": 12.86851,
+          "balance": 7e-06,
+          "remaining": 376.66657,
+          "displaced": 11.173095775860283,
+          "center_travel_mm": 0.19674873738527163,
+          "depth_p95_um": 1.9627816677093506,
+          "substantial_fraction": 0.006060606060606061,
+          "post_exchange_surface_difference": 0.38975999052941956,
+          "as_laid": {
+            "paired_sites": 2792,
+            "source_overlap": 0.9133438043057497,
+            "same_dominant_hair": 0.8874187145356757,
+            "depth_correlation": 0.6323338423839019
+          },
+          "centered": {
+            "paired_sites": 2947,
+            "source_overlap": 0.661190599654926,
+            "same_dominant_hair": 0.5446187021932934,
+            "depth_correlation": 0.5139973536976588
+          },
+          "rgb_sha256": "403c1de8fb3ae988c56563ec0167a854efdbf8f5c565b4a150a34c8945e0de90"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "mode": "Ferrule neighbors",
+      "first": {
+        "deposited": 134.29518,
+        "balance": 5.9e-05,
+        "remaining": 406.11338,
+        "displaced": 62.50924443664295,
+        "center_travel_mm": 0.16797459455502628,
+        "depth_p95_um": 6.961560249328613,
+        "substantial_fraction": 0.08813110749185668,
+        "post_exchange_surface_difference": 0.2438083945500945,
+        "as_laid": {
+          "paired_sites": 18006,
+          "source_overlap": 0.9097462208207161,
+          "same_dominant_hair": 0.8931336206687523,
+          "depth_correlation": 0.8662705425397459
+        },
+        "centered": {
+          "paired_sites": 18664,
+          "source_overlap": 0.8049491250561885,
+          "same_dominant_hair": 0.7454829882566232,
+          "depth_correlation": 0.8309200956973831
+        },
+        "rgb_sha256": "7bd845ee7a735a858a40b30a5d7bbf975a2b615ccb13fa6e36ae4fb9229a95fe",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 51,
+            "pairs_beyond_root_neighbors": 29,
+            "entrances": 53,
+            "exits": 55
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 74,
+            "pairs_beyond_root_neighbors": 48,
+            "entrances": 88,
+            "exits": 95
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 95,
+            "pairs_beyond_root_neighbors": 69,
+            "entrances": 74,
+            "exits": 86
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 16.47534,
+          "balance": 5.5036710477907036e-05,
+          "remaining": 389.63804,
+          "displaced": 13.041883734938033,
+          "center_travel_mm": 0.17077599154213488,
+          "depth_p95_um": 2.5727429389953613,
+          "substantial_fraction": 0.010511363636363636,
+          "post_exchange_surface_difference": 0.341836249344053,
+          "as_laid": {
+            "paired_sites": 3064,
+            "source_overlap": 0.9177041279623482,
+            "same_dominant_hair": 0.89517985606211,
+            "depth_correlation": 0.6920192634878115
+          },
+          "centered": {
+            "paired_sites": 3189,
+            "source_overlap": 0.7050991133021492,
+            "same_dominant_hair": 0.5987800801010092,
+            "depth_correlation": 0.5953462962814438
+          },
+          "rgb_sha256": "fab041306d3cc101440a552a36141cd7f593dd4fa6f147e6ee8804373190f516"
+        },
+        {
+          "deposited": 12.8693,
+          "balance": 0.000104,
+          "remaining": 376.76869,
+          "displaced": 11.017322426456698,
+          "center_travel_mm": 0.1964603625813638,
+          "depth_p95_um": 1.9642467498779297,
+          "substantial_fraction": 0.005871212121212121,
+          "post_exchange_surface_difference": 0.37155953829458466,
+          "as_laid": {
+            "paired_sites": 2827,
+            "source_overlap": 0.9147650825457107,
+            "same_dominant_hair": 0.8948668193940271,
+            "depth_correlation": 0.6312851781116289
+          },
+          "centered": {
+            "paired_sites": 2989,
+            "source_overlap": 0.6563529873240666,
+            "same_dominant_hair": 0.5463638697296699,
+            "depth_correlation": 0.5179048881951254
+          },
+          "rgb_sha256": "93c1d66a04009f5d3b36b9f750ec34afca0d20bbcfa0c927d0e1e8a42448bf16"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "mode": "Moving neighbors",
+      "first": {
+        "deposited": 134.3124,
+        "balance": 7e-06,
+        "remaining": 406.09622,
+        "displaced": 61.84036604766053,
+        "center_travel_mm": 0.15917817848171545,
+        "depth_p95_um": 6.926198482513428,
+        "substantial_fraction": 0.0875814332247557,
+        "post_exchange_surface_difference": 0.23858218821932498,
+        "as_laid": {
+          "paired_sites": 17782,
+          "source_overlap": 0.9164043906472699,
+          "same_dominant_hair": 0.898048442783642,
+          "depth_correlation": 0.8701828423646261
+        },
+        "centered": {
+          "paired_sites": 18424,
+          "source_overlap": 0.8080591359910303,
+          "same_dominant_hair": 0.7617244460300995,
+          "depth_correlation": 0.8375963373186626
+        },
+        "rgb_sha256": "67bb14144eead82b05e67aa09f050e288bdb095409d6a525aa69ccb94753a4a9",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 52,
+            "pairs_beyond_root_neighbors": 30,
+            "entrances": 67,
+            "exits": 71
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 74,
+            "pairs_beyond_root_neighbors": 48,
+            "entrances": 88,
+            "exits": 96
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 96,
+            "pairs_beyond_root_neighbors": 70,
+            "entrances": 65,
+            "exits": 78
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 16.38106,
+          "balance": 3.0188661526153737e-05,
+          "remaining": 389.71518,
+          "displaced": 12.95445614106955,
+          "center_travel_mm": 0.16275306097233833,
+          "depth_p95_um": 2.5234005451202393,
+          "substantial_fraction": 0.00975378787878788,
+          "post_exchange_surface_difference": 0.3310447657237999,
+          "as_laid": {
+            "paired_sites": 3007,
+            "source_overlap": 0.9217383048903567,
+            "same_dominant_hair": 0.9058230633973973,
+            "depth_correlation": 0.697617170285014
+          },
+          "centered": {
+            "paired_sites": 3189,
+            "source_overlap": 0.7084787442798771,
+            "same_dominant_hair": 0.60839352776029,
+            "depth_correlation": 0.6038323259331249
+          },
+          "rgb_sha256": "9b10b6b7187039253375e37c4236451607561b4b93e5da0d5d8ed422456f9e05"
+        },
+        {
+          "deposited": 12.81112,
+          "balance": 2e-05,
+          "remaining": 376.90405,
+          "displaced": 10.95636996713132,
+          "center_travel_mm": 0.19028191747871617,
+          "depth_p95_um": 1.9414401054382324,
+          "substantial_fraction": 0.005965909090909091,
+          "post_exchange_surface_difference": 0.358776157554296,
+          "as_laid": {
+            "paired_sites": 2769,
+            "source_overlap": 0.9178113893230208,
+            "same_dominant_hair": 0.9008580085658532,
+            "depth_correlation": 0.6360788366605592
+          },
+          "centered": {
+            "paired_sites": 2962,
+            "source_overlap": 0.6599706580211441,
+            "same_dominant_hair": 0.5512418754554557,
+            "depth_correlation": 0.5242878139110766
+          },
+          "rgb_sha256": "0f6c8cbde81618c688ead800bac9eb44db1fcf8c567e4fe632d20498ccf1aa43"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "mode": "Stock",
+      "first": {
+        "deposited": 787.41152,
+        "balance": 0.00014552454240401858,
+        "remaining": 1536.34566,
+        "displaced": 162.95204705716907,
+        "center_travel_mm": 0.09345155483738737,
+        "depth_p95_um": 20.571508407592773,
+        "substantial_fraction": 0.6501017915309446,
+        "post_exchange_surface_difference": 0.12813005159460436,
+        "as_laid": {
+          "paired_sites": 36144,
+          "source_overlap": 0.928820146252646,
+          "same_dominant_hair": 0.8660423339015617,
+          "depth_correlation": 0.9782490319691909
+        },
+        "centered": {
+          "paired_sites": 36497,
+          "source_overlap": 0.9269430272111955,
+          "same_dominant_hair": 0.8624712227709082,
+          "depth_correlation": 0.9801232715205044
+        },
+        "rgb_sha256": "f458d8f93f48f51f9b367caa406d4e6a8e9f7b2544d401fbce5a9a2c34e70099",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 53,
+            "pairs_beyond_root_neighbors": 31,
+            "entrances": 62,
+            "exits": 65
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 74,
+            "pairs_beyond_root_neighbors": 48,
+            "entrances": 69,
+            "exits": 77
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 92,
+            "pairs_beyond_root_neighbors": 66,
+            "entrances": 64,
+            "exits": 77
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 141.08773,
+          "balance": 0.0002302691571003379,
+          "remaining": 1395.25802,
+          "displaced": 48.78831150008094,
+          "center_travel_mm": 0.03213336513828651,
+          "depth_p95_um": 12.288663864135742,
+          "substantial_fraction": 0.4817234848484849,
+          "post_exchange_surface_difference": 0.17784898318328382,
+          "as_laid": {
+            "paired_sites": 6781,
+            "source_overlap": 0.9254764392366825,
+            "same_dominant_hair": 0.8814345779495921,
+            "depth_correlation": 0.9567965788592578
+          },
+          "centered": {
+            "paired_sites": 6803,
+            "source_overlap": 0.9158851470047248,
+            "same_dominant_hair": 0.8571234901483618,
+            "depth_correlation": 0.9570902811558416
+          },
+          "rgb_sha256": "e702c2415a33d3d2871f19da2e13dcd856439f55fa97ca212592f346e836d754"
+        },
+        {
+          "deposited": 115.70007,
+          "balance": 0.00014155667645354697,
+          "remaining": 1279.55785,
+          "displaced": 46.71166846285884,
+          "center_travel_mm": 0.044047308784729115,
+          "depth_p95_um": 10.718421936035156,
+          "substantial_fraction": 0.3528409090909091,
+          "post_exchange_surface_difference": 0.20483195628846157,
+          "as_laid": {
+            "paired_sites": 6749,
+            "source_overlap": 0.9216988508432049,
+            "same_dominant_hair": 0.8884259351377427,
+            "depth_correlation": 0.9341728271716642
+          },
+          "centered": {
+            "paired_sites": 6785,
+            "source_overlap": 0.9098047225622615,
+            "same_dominant_hair": 0.8694547363850855,
+            "depth_correlation": 0.9332647852936672
+          },
+          "rgb_sha256": "c2dc58991b81652aada1d367c00dad8edd1b9192a5ef65b20e21e8191bd641c9"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "mode": "Ferrule neighbors",
+      "first": {
+        "deposited": 787.40421,
+        "balance": 4.613235000761051e-05,
+        "remaining": 1536.35278,
+        "displaced": 157.39110609411202,
+        "center_travel_mm": 0.09326712692607267,
+        "depth_p95_um": 20.5223331451416,
+        "substantial_fraction": 0.6498982084690553,
+        "post_exchange_surface_difference": 0.12364578242512429,
+        "as_laid": {
+          "paired_sites": 36083,
+          "source_overlap": 0.930290922167291,
+          "same_dominant_hair": 0.8717607867871071,
+          "depth_correlation": 0.979250496955198
+        },
+        "centered": {
+          "paired_sites": 36425,
+          "source_overlap": 0.9281502602863204,
+          "same_dominant_hair": 0.8676834587048309,
+          "depth_correlation": 0.9810080298423417
+        },
+        "rgb_sha256": "d5c74ce82c8fc5e7b3269da25b8c79a83b557677404ce950308ebe62d262c53d",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 54,
+            "pairs_beyond_root_neighbors": 31,
+            "entrances": 79,
+            "exits": 87
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 76,
+            "pairs_beyond_root_neighbors": 50,
+            "entrances": 80,
+            "exits": 92
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 96,
+            "pairs_beyond_root_neighbors": 70,
+            "entrances": 82,
+            "exits": 97
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 141.06988,
+          "balance": 1.2021990414723405e-05,
+          "remaining": 1395.28293,
+          "displaced": 48.22229207879154,
+          "center_travel_mm": 0.030168903153127147,
+          "depth_p95_um": 12.2824068069458,
+          "substantial_fraction": 0.48200757575757575,
+          "post_exchange_surface_difference": 0.1747730604856554,
+          "as_laid": {
+            "paired_sites": 6771,
+            "source_overlap": 0.9259079632665196,
+            "same_dominant_hair": 0.8819558352082879,
+            "depth_correlation": 0.9572832016707656
+          },
+          "centered": {
+            "paired_sites": 6801,
+            "source_overlap": 0.9163734646624879,
+            "same_dominant_hair": 0.8599876451131339,
+            "depth_correlation": 0.9578390479790823
+          },
+          "rgb_sha256": "a65cb0a7d29317ea39e48667a4830aefd9b6d619e3fa7c12cd581337e9f94512"
+        },
+        {
+          "deposited": 115.69008,
+          "balance": 5e-06,
+          "remaining": 1279.59286,
+          "displaced": 46.356668901786016,
+          "center_travel_mm": 0.04186786193885013,
+          "depth_p95_um": 10.640925407409668,
+          "substantial_fraction": 0.35331439393939396,
+          "post_exchange_surface_difference": 0.20265163796524693,
+          "as_laid": {
+            "paired_sites": 6745,
+            "source_overlap": 0.9219629839056857,
+            "same_dominant_hair": 0.8880739916712224,
+            "depth_correlation": 0.934400384516979
+          },
+          "centered": {
+            "paired_sites": 6781,
+            "source_overlap": 0.9101298790800963,
+            "same_dominant_hair": 0.8701313294717409,
+            "depth_correlation": 0.9339407301625327
+          },
+          "rgb_sha256": "d5ddb98613efc236dae4734d3b26cda04af849536beb3c9470448c761e14d00a"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "mode": "Moving neighbors",
+      "first": {
+        "deposited": 787.43815,
+        "balance": 0.00016949825794654316,
+        "remaining": 1536.31906,
+        "displaced": 152.90135141478743,
+        "center_travel_mm": 0.09426184875860849,
+        "depth_p95_um": 20.66592025756836,
+        "substantial_fraction": 0.6413273615635179,
+        "post_exchange_surface_difference": 0.12039475057939222,
+        "as_laid": {
+          "paired_sites": 35519,
+          "source_overlap": 0.9348033551374423,
+          "same_dominant_hair": 0.8781627179206788,
+          "depth_correlation": 0.9827288749998216
+        },
+        "centered": {
+          "paired_sites": 35932,
+          "source_overlap": 0.9325528345743859,
+          "same_dominant_hair": 0.874441505928912,
+          "depth_correlation": 0.9838275326403745
+        },
+        "rgb_sha256": "f8d27150c08532e0f902f8b49db52708ab42cd5a7507632c3ecb0ecbf16a7527",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 56,
+            "pairs_beyond_root_neighbors": 32,
+            "entrances": 77,
+            "exits": 83
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 74,
+            "pairs_beyond_root_neighbors": 48,
+            "entrances": 72,
+            "exits": 86
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 96,
+            "pairs_beyond_root_neighbors": 70,
+            "entrances": 67,
+            "exits": 85
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 141.02531,
+          "balance": 3e-06,
+          "remaining": 1395.29359,
+          "displaced": 47.82760589080372,
+          "center_travel_mm": 0.030359090662671662,
+          "depth_p95_um": 12.233343124389648,
+          "substantial_fraction": 0.48134469696969695,
+          "post_exchange_surface_difference": 0.17222815474916084,
+          "as_laid": {
+            "paired_sites": 6736,
+            "source_overlap": 0.9274184556706448,
+            "same_dominant_hair": 0.8851546226907521,
+            "depth_correlation": 0.9587039725042575
+          },
+          "centered": {
+            "paired_sites": 6762,
+            "source_overlap": 0.9174163733171731,
+            "same_dominant_hair": 0.8566384456767464,
+            "depth_correlation": 0.9593692236666657
+          },
+          "rgb_sha256": "376ec9a9ae8b16bd0e8e646180bddfe840925099d23db337751361a34384b0b8"
+        },
+        {
+          "deposited": 115.65011,
+          "balance": 0.0001,
+          "remaining": 1279.64337,
+          "displaced": 46.096827014747944,
+          "center_travel_mm": 0.0421462653582271,
+          "depth_p95_um": 10.67352294921875,
+          "substantial_fraction": 0.3546401515151515,
+          "post_exchange_surface_difference": 0.20027114424302317,
+          "as_laid": {
+            "paired_sites": 6721,
+            "source_overlap": 0.9227374710506713,
+            "same_dominant_hair": 0.8888924892293572,
+            "depth_correlation": 0.9351983376299599
+          },
+          "centered": {
+            "paired_sites": 6762,
+            "source_overlap": 0.9105714993831265,
+            "same_dominant_hair": 0.8713608228495822,
+            "depth_correlation": 0.9346419080680748
+          },
+          "rgb_sha256": "7114718621389cb8188ed29a06608510cdfaf21a71ed6b74e1c178529373e998"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Even",
+      "mode": "Stock",
+      "first": {
+        "deposited": 23.67665,
+        "balance": 3.616482149482181e-05,
+        "remaining": 516.73198,
+        "displaced": 10.275449607149946,
+        "center_travel_mm": 0.027312182231082362,
+        "depth_p95_um": 1.3724089860916138,
+        "substantial_fraction": 0.0,
+        "post_exchange_surface_difference": 0.32921795871283416,
+        "as_laid": {
+          "paired_sites": 11119,
+          "source_overlap": 0.9725123382896461,
+          "same_dominant_hair": 0.9602810340026475,
+          "depth_correlation": 0.9791402661650107
+        },
+        "centered": {
+          "paired_sites": 11980,
+          "source_overlap": 0.9686289453669035,
+          "same_dominant_hair": 0.9511854496975284,
+          "depth_correlation": 0.9837531858973244
+        },
+        "rgb_sha256": "bc3ca260d1fcf4d783ce871194762163d50b807a6bbc0f9b9375e099826bb680",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 12,
+            "pairs_beyond_root_neighbors": 7,
+            "entrances": 9,
+            "exits": 11
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 17,
+            "pairs_beyond_root_neighbors": 12,
+            "entrances": 6,
+            "exits": 6
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 20,
+            "pairs_beyond_root_neighbors": 15,
+            "entrances": 4,
+            "exits": 5
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 4.71871,
+          "balance": 0.000127,
+          "remaining": 512.01311,
+          "displaced": 2.549215325643854,
+          "center_travel_mm": 0.015622616417767788,
+          "depth_p95_um": 0.8902366757392883,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.358156335700147,
+          "as_laid": {
+            "paired_sites": 1982,
+            "source_overlap": 0.9598099979861795,
+            "same_dominant_hair": 0.9352202647173041,
+            "depth_correlation": 0.9781234571890324
+          },
+          "centered": {
+            "paired_sites": 2052,
+            "source_overlap": 0.9634054510837644,
+            "same_dominant_hair": 0.9252682879821594,
+            "depth_correlation": 0.9820868768634428
+          },
+          "rgb_sha256": "d588a1f8e470d721fcd2514f23fb970ef7a8010e9098b0ca0db6ce3a7ac4b032"
+        },
+        {
+          "deposited": 3.94654,
+          "balance": 0.000196,
+          "remaining": 508.0665,
+          "displaced": 2.2927980960895202,
+          "center_travel_mm": 0.01569890336876334,
+          "depth_p95_um": 0.7300370335578918,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.373045562299,
+          "as_laid": {
+            "paired_sites": 1975,
+            "source_overlap": 0.9596252279444581,
+            "same_dominant_hair": 0.9342472436132105,
+            "depth_correlation": 0.9794605328031017
+          },
+          "centered": {
+            "paired_sites": 2041,
+            "source_overlap": 0.9634130565642052,
+            "same_dominant_hair": 0.921931537350007,
+            "depth_correlation": 0.9832466690970083
+          },
+          "rgb_sha256": "f09a7f1cf40c084e376eb3a86582d5de6152ba0ea6731147d2664bc591878765"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Even",
+      "mode": "Ferrule neighbors",
+      "first": {
+        "deposited": 23.66308,
+        "balance": 2.812017953601753e-05,
+        "remaining": 516.74554,
+        "displaced": 10.295339584465925,
+        "center_travel_mm": 0.02868644816336783,
+        "depth_p95_um": 1.3638437986373901,
+        "substantial_fraction": 0.0,
+        "post_exchange_surface_difference": 0.330315580048902,
+        "as_laid": {
+          "paired_sites": 11171,
+          "source_overlap": 0.9730365956654894,
+          "same_dominant_hair": 0.9626539508329326,
+          "depth_correlation": 0.9793244410865491
+        },
+        "centered": {
+          "paired_sites": 12149,
+          "source_overlap": 0.9684448539590088,
+          "same_dominant_hair": 0.95316037746348,
+          "depth_correlation": 0.9837903652789853
+        },
+        "rgb_sha256": "5281fa7b392a5440ced0706941d1ed87db86d7a8ce31a2dd2bdcd89f71f28df2",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 12,
+            "pairs_beyond_root_neighbors": 7,
+            "entrances": 8,
+            "exits": 9
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 17,
+            "pairs_beyond_root_neighbors": 12,
+            "entrances": 5,
+            "exits": 6
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 20,
+            "pairs_beyond_root_neighbors": 15,
+            "entrances": 4,
+            "exits": 5
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 4.71897,
+          "balance": 0.00012134432427046704,
+          "remaining": 512.02643,
+          "displaced": 2.5530580616012646,
+          "center_travel_mm": 0.015512448293648264,
+          "depth_p95_um": 0.882470965385437,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.35998016934627586,
+          "as_laid": {
+            "paired_sites": 2017,
+            "source_overlap": 0.9597843063254051,
+            "same_dominant_hair": 0.9335977832815123,
+            "depth_correlation": 0.9782266287843807
+          },
+          "centered": {
+            "paired_sites": 2108,
+            "source_overlap": 0.9632859016456948,
+            "same_dominant_hair": 0.9214510736676428,
+            "depth_correlation": 0.9820908545457662
+          },
+          "rgb_sha256": "30c4171bfb36f535a49e820470739f81add2b01e77dcd46eca8e1d5648ed1497"
+        },
+        {
+          "deposited": 3.94729,
+          "balance": 0.00017,
+          "remaining": 508.07909,
+          "displaced": 2.296156390826924,
+          "center_travel_mm": 0.015750771337058468,
+          "depth_p95_um": 0.7280500531196594,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.3749764118783186,
+          "as_laid": {
+            "paired_sites": 2011,
+            "source_overlap": 0.9593336017466244,
+            "same_dominant_hair": 0.9346927828612606,
+            "depth_correlation": 0.9795953848156292
+          },
+          "centered": {
+            "paired_sites": 2091,
+            "source_overlap": 0.9632070827036708,
+            "same_dominant_hair": 0.9223762099881638,
+            "depth_correlation": 0.9832511646531275
+          },
+          "rgb_sha256": "7f802a3c976785e70d6e6c2ac0c2ab80418dba35213cb7ce44a7ec4029b08bb9"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Even",
+      "mode": "Moving neighbors",
+      "first": {
+        "deposited": 23.67423,
+        "balance": 5.031202886129904e-05,
+        "remaining": 516.73442,
+        "displaced": 10.129206069875973,
+        "center_travel_mm": 0.027265241714136936,
+        "depth_p95_um": 1.411725640296936,
+        "substantial_fraction": 0.0,
+        "post_exchange_surface_difference": 0.32055339984639974,
+        "as_laid": {
+          "paired_sites": 11418,
+          "source_overlap": 0.9736537053348071,
+          "same_dominant_hair": 0.9615656032731468,
+          "depth_correlation": 0.9852829049462758
+        },
+        "centered": {
+          "paired_sites": 12108,
+          "source_overlap": 0.9704912456647968,
+          "same_dominant_hair": 0.9497490532039666,
+          "depth_correlation": 0.988548609493764
+        },
+        "rgb_sha256": "23e4a14f085a630a4fcd4e2be9eaba7b49dbe7e6200b9b1a7f0c9e7c4f09646c",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 13,
+            "pairs_beyond_root_neighbors": 8,
+            "entrances": 7,
+            "exits": 7
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 17,
+            "pairs_beyond_root_neighbors": 12,
+            "entrances": 3,
+            "exits": 4
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 20,
+            "pairs_beyond_root_neighbors": 15,
+            "entrances": 3,
+            "exits": 3
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 4.71711,
+          "balance": 9.7e-05,
+          "remaining": 512.01716,
+          "displaced": 2.5343010525308833,
+          "center_travel_mm": 0.01541755960665654,
+          "depth_p95_um": 0.9107651114463806,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.35637160207925267,
+          "as_laid": {
+            "paired_sites": 2062,
+            "source_overlap": 0.9607043362910328,
+            "same_dominant_hair": 0.9630722495047931,
+            "depth_correlation": 0.9829901057355592
+          },
+          "centered": {
+            "paired_sites": 2165,
+            "source_overlap": 0.9645886937984516,
+            "same_dominant_hair": 0.9662315351125387,
+            "depth_correlation": 0.986229838509008
+          },
+          "rgb_sha256": "cbe3de09b46cb3b9df8e3baf11d0ac2fa7f48727d4c4fa31969e29244a31df73"
+        },
+        {
+          "deposited": 3.94519,
+          "balance": 0.000167,
+          "remaining": 508.07191,
+          "displaced": 2.28000056593616,
+          "center_travel_mm": 0.01592701571466968,
+          "depth_p95_um": 0.7466673851013184,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.36721061058281973,
+          "as_laid": {
+            "paired_sites": 2051,
+            "source_overlap": 0.9603790000097581,
+            "same_dominant_hair": 0.9742937887956012,
+            "depth_correlation": 0.9837552492662106
+          },
+          "centered": {
+            "paired_sites": 2135,
+            "source_overlap": 0.9645348726955666,
+            "same_dominant_hair": 0.9663150883712733,
+            "depth_correlation": 0.9869110669763553
+          },
+          "rgb_sha256": "13a514f07a0eddaca4f427d9035acd1cca097eda8d5565ec2ecce8abc7d32a9c"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "mode": "Stock",
+      "first": {
+        "deposited": 138.44293,
+        "balance": 6.0201016367500415e-06,
+        "remaining": 401.96568,
+        "displaced": 64.82648853900436,
+        "center_travel_mm": 0.062399995719912484,
+        "depth_p95_um": 6.919994354248047,
+        "substantial_fraction": 0.08473127035830619,
+        "post_exchange_surface_difference": 0.24407132066311213,
+        "as_laid": {
+          "paired_sites": 17883,
+          "source_overlap": 0.9128674039467067,
+          "same_dominant_hair": 0.8830740444508202,
+          "depth_correlation": 0.9631504096271133
+        },
+        "centered": {
+          "paired_sites": 18913,
+          "source_overlap": 0.914338397952422,
+          "same_dominant_hair": 0.8840637271189783,
+          "depth_correlation": 0.9725737591674424
+        },
+        "rgb_sha256": "e74b0044631cc9eea342eaaf64ac29d32ef14c9db1fffaa20552c81aa8dde7f1",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 48,
+            "pairs_beyond_root_neighbors": 28,
+            "entrances": 40,
+            "exits": 40
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 71,
+            "pairs_beyond_root_neighbors": 45,
+            "entrances": 53,
+            "exits": 56
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 93,
+            "pairs_beyond_root_neighbors": 67,
+            "entrances": 46,
+            "exits": 56
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 15.30097,
+          "balance": 4.099497232346039e-06,
+          "remaining": 386.66472,
+          "displaced": 13.139385319448868,
+          "center_travel_mm": 0.009332762976779919,
+          "depth_p95_um": 2.1743109226226807,
+          "substantial_fraction": 0.0017992424242424243,
+          "post_exchange_surface_difference": 0.36152528192650396,
+          "as_laid": {
+            "paired_sites": 3001,
+            "source_overlap": 0.9285894121329958,
+            "same_dominant_hair": 0.9204158771643217,
+            "depth_correlation": 0.96686460238697
+          },
+          "centered": {
+            "paired_sites": 3065,
+            "source_overlap": 0.9259076941770581,
+            "same_dominant_hair": 0.9055532627286245,
+            "depth_correlation": 0.96895715928193
+          },
+          "rgb_sha256": "cb55d43ded91e4072b142133e79e84b20d6ed4425a7caef255f4d1e7034a85eb"
+        },
+        {
+          "deposited": 11.47565,
+          "balance": 2e-05,
+          "remaining": 375.18909,
+          "displaced": 10.876911525365264,
+          "center_travel_mm": 0.0071694873187869495,
+          "depth_p95_um": 1.5988789796829224,
+          "substantial_fraction": 0.0,
+          "post_exchange_surface_difference": 0.39031561904891104,
+          "as_laid": {
+            "paired_sites": 2904,
+            "source_overlap": 0.9290113692859514,
+            "same_dominant_hair": 0.9164416059612104,
+            "depth_correlation": 0.9676654631176803
+          },
+          "centered": {
+            "paired_sites": 2935,
+            "source_overlap": 0.9273993081087075,
+            "same_dominant_hair": 0.9065191733850666,
+            "depth_correlation": 0.9693139804809056
+          },
+          "rgb_sha256": "573a4b685e4c930f96aacd7607f80341500322459566c36be3294b8b97802833"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "mode": "Ferrule neighbors",
+      "first": {
+        "deposited": 138.40038,
+        "balance": 3.3065160948808625e-05,
+        "remaining": 402.00826,
+        "displaced": 63.31217665771635,
+        "center_travel_mm": 0.061863667546498746,
+        "depth_p95_um": 6.8569512367248535,
+        "substantial_fraction": 0.0857899022801303,
+        "post_exchange_surface_difference": 0.23263058105204537,
+        "as_laid": {
+          "paired_sites": 18115,
+          "source_overlap": 0.914525703496394,
+          "same_dominant_hair": 0.8798448530339692,
+          "depth_correlation": 0.9650774807434501
+        },
+        "centered": {
+          "paired_sites": 18998,
+          "source_overlap": 0.9152663173671205,
+          "same_dominant_hair": 0.8899331473671996,
+          "depth_correlation": 0.9741695418019718
+        },
+        "rgb_sha256": "d5794550dd8665e21305c08e02565dba4c4679ddd929ca6451ed8aa5502fdcf9",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 48,
+            "pairs_beyond_root_neighbors": 28,
+            "entrances": 38,
+            "exits": 40
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 72,
+            "pairs_beyond_root_neighbors": 46,
+            "entrances": 50,
+            "exits": 57
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 94,
+            "pairs_beyond_root_neighbors": 68,
+            "entrances": 46,
+            "exits": 58
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 15.30277,
+          "balance": 4.8e-05,
+          "remaining": 386.7055,
+          "displaced": 12.912884282341318,
+          "center_travel_mm": 0.009837399588366581,
+          "depth_p95_um": 2.1720292568206787,
+          "substantial_fraction": 0.0017045454545454545,
+          "post_exchange_surface_difference": 0.3439997390477053,
+          "as_laid": {
+            "paired_sites": 3042,
+            "source_overlap": 0.9301331508443152,
+            "same_dominant_hair": 0.9231000526675771,
+            "depth_correlation": 0.9673779380717473
+          },
+          "centered": {
+            "paired_sites": 3113,
+            "source_overlap": 0.9271130634900293,
+            "same_dominant_hair": 0.908019756840072,
+            "depth_correlation": 0.969519887687018
+          },
+          "rgb_sha256": "78d8f961984a9b04d2ab49cd570ee60d17a45f683578ec963b8c24bedb76d4b9"
+        },
+        {
+          "deposited": 11.47865,
+          "balance": 2.9e-05,
+          "remaining": 375.22683,
+          "displaced": 10.728175803739349,
+          "center_travel_mm": 0.007576803636479213,
+          "depth_p95_um": 1.6013243198394775,
+          "substantial_fraction": 9.46969696969697e-05,
+          "post_exchange_surface_difference": 0.3731165057827048,
+          "as_laid": {
+            "paired_sites": 2929,
+            "source_overlap": 0.9304722420741115,
+            "same_dominant_hair": 0.9172706393128647,
+            "depth_correlation": 0.9681427211977695
+          },
+          "centered": {
+            "paired_sites": 2972,
+            "source_overlap": 0.9285472750065759,
+            "same_dominant_hair": 0.9067599315796652,
+            "depth_correlation": 0.9698048539666022
+          },
+          "rgb_sha256": "ce0c660258eed1b70e18950f976a3f9500d8f829b808c16aebd172368c6d7e7f"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "mode": "Moving neighbors",
+      "first": {
+        "deposited": 138.3481,
+        "balance": 4.6146329282237275e-06,
+        "remaining": 402.06052,
+        "displaced": 62.5906519733325,
+        "center_travel_mm": 0.061690822837486795,
+        "depth_p95_um": 6.822228908538818,
+        "substantial_fraction": 0.08652280130293159,
+        "post_exchange_surface_difference": 0.22891965133304745,
+        "as_laid": {
+          "paired_sites": 17851,
+          "source_overlap": 0.9216246287276796,
+          "same_dominant_hair": 0.9009772085187606,
+          "depth_correlation": 0.9707869861862711
+        },
+        "centered": {
+          "paired_sites": 18752,
+          "source_overlap": 0.9209708426074638,
+          "same_dominant_hair": 0.8904605023100153,
+          "depth_correlation": 0.978505565286465
+        },
+        "rgb_sha256": "bbdd9648001762357fae66e615b6eb9f50129f6ad8b4560b39141f1db19f8b5d",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 51,
+            "pairs_beyond_root_neighbors": 30,
+            "entrances": 41,
+            "exits": 45
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 72,
+            "pairs_beyond_root_neighbors": 46,
+            "entrances": 49,
+            "exits": 55
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 96,
+            "pairs_beyond_root_neighbors": 70,
+            "entrances": 44,
+            "exits": 57
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 15.30925,
+          "balance": 1.3e-05,
+          "remaining": 386.75125,
+          "displaced": 12.820381457152315,
+          "center_travel_mm": 0.010200608530660916,
+          "depth_p95_um": 2.1756927967071533,
+          "substantial_fraction": 0.0016098484848484848,
+          "post_exchange_surface_difference": 0.338462851638667,
+          "as_laid": {
+            "paired_sites": 3035,
+            "source_overlap": 0.9362645874814225,
+            "same_dominant_hair": 0.9300468090821299,
+            "depth_correlation": 0.9687076959707736
+          },
+          "centered": {
+            "paired_sites": 3070,
+            "source_overlap": 0.9326181952202565,
+            "same_dominant_hair": 0.9124042894143797,
+            "depth_correlation": 0.9708534339386519
+          },
+          "rgb_sha256": "8e3e79311eefff53eb985df4db900a3f6cddb966bdd5c27386c7bf97aac072c4"
+        },
+        {
+          "deposited": 11.48659,
+          "balance": 4e-05,
+          "remaining": 375.26464,
+          "displaced": 10.671443909545031,
+          "center_travel_mm": 0.007724096873686293,
+          "depth_p95_um": 1.5961341857910156,
+          "substantial_fraction": 9.46969696969697e-05,
+          "post_exchange_surface_difference": 0.36570308227193227,
+          "as_laid": {
+            "paired_sites": 2918,
+            "source_overlap": 0.9353846310719955,
+            "same_dominant_hair": 0.9236817472361599,
+            "depth_correlation": 0.9693592093456209
+          },
+          "centered": {
+            "paired_sites": 2968,
+            "source_overlap": 0.9328169909670272,
+            "same_dominant_hair": 0.9078697769383637,
+            "depth_correlation": 0.970989015555768
+          },
+          "rgb_sha256": "59321a30640ed30f8eacd0f4a345f24e94dfaaf4a2866ef28205ed11d0ece353"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Loaded",
+      "mode": "Stock",
+      "first": {
+        "deposited": 796.04091,
+        "balance": 0.000125760147057008,
+        "remaining": 1527.71626,
+        "displaced": 161.6595369403455,
+        "center_travel_mm": 0.09020083504506574,
+        "depth_p95_um": 20.662683486938477,
+        "substantial_fraction": 0.6539291530944625,
+        "post_exchange_surface_difference": 0.10577849860562766,
+        "as_laid": {
+          "paired_sites": 36075,
+          "source_overlap": 0.9311023134014954,
+          "same_dominant_hair": 0.8751294217057376,
+          "depth_correlation": 0.980716724445624
+        },
+        "centered": {
+          "paired_sites": 36424,
+          "source_overlap": 0.9307859020668556,
+          "same_dominant_hair": 0.8734983426028944,
+          "depth_correlation": 0.9831070821947331
+        },
+        "rgb_sha256": "196492d87598f32a6b82bcf14a39ba3f61bdd484829625e038af129171c36e27",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 49,
+            "pairs_beyond_root_neighbors": 29,
+            "entrances": 43,
+            "exits": 45
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 73,
+            "pairs_beyond_root_neighbors": 47,
+            "entrances": 48,
+            "exits": 54
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 90,
+            "pairs_beyond_root_neighbors": 64,
+            "entrances": 42,
+            "exits": 55
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 144.62444,
+          "balance": 0.00010025757774201338,
+          "remaining": 1383.09179,
+          "displaced": 48.92986825424138,
+          "center_travel_mm": 0.017475518054425977,
+          "depth_p95_um": 12.423523902893066,
+          "substantial_fraction": 0.49517045454545455,
+          "post_exchange_surface_difference": 0.17253823552656142,
+          "as_laid": {
+            "paired_sites": 6771,
+            "source_overlap": 0.9274296722136729,
+            "same_dominant_hair": 0.8875439801709176,
+            "depth_correlation": 0.9625656059879296
+          },
+          "centered": {
+            "paired_sites": 6782,
+            "source_overlap": 0.9239125004169705,
+            "same_dominant_hair": 0.8702776707625788,
+            "depth_correlation": 0.9653535985553531
+          },
+          "rgb_sha256": "eb74737af244e621b6cf2480280ae133b9a5c7b5f540246df0a98dea5e97bb57"
+        },
+        {
+          "deposited": 119.72511,
+          "balance": 0.00020462218708416913,
+          "remaining": 1263.36678,
+          "displaced": 46.93286217237232,
+          "center_travel_mm": 0.011649675926519621,
+          "depth_p95_um": 11.005258560180664,
+          "substantial_fraction": 0.3794507575757576,
+          "post_exchange_surface_difference": 0.19721473886959773,
+          "as_laid": {
+            "paired_sites": 6738,
+            "source_overlap": 0.9260205665466613,
+            "same_dominant_hair": 0.9014622486645926,
+            "depth_correlation": 0.9542752574706163
+          },
+          "centered": {
+            "paired_sites": 6758,
+            "source_overlap": 0.9272957081968689,
+            "same_dominant_hair": 0.9030253611918485,
+            "depth_correlation": 0.9603074312099006
+          },
+          "rgb_sha256": "d9d499aff686d88401b289198af76aafca968504e7a6de0390602e98df1d8a72"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Loaded",
+      "mode": "Ferrule neighbors",
+      "first": {
+        "deposited": 796.04936,
+        "balance": 0.000204,
+        "remaining": 1527.70748,
+        "displaced": 156.22690860127895,
+        "center_travel_mm": 0.09015838992669495,
+        "depth_p95_um": 20.572492599487305,
+        "substantial_fraction": 0.6535830618892509,
+        "post_exchange_surface_difference": 0.10079255210613405,
+        "as_laid": {
+          "paired_sites": 36015,
+          "source_overlap": 0.9326541149477517,
+          "same_dominant_hair": 0.877657757165589,
+          "depth_correlation": 0.981706141555784
+        },
+        "centered": {
+          "paired_sites": 36372,
+          "source_overlap": 0.9320908374427622,
+          "same_dominant_hair": 0.8772226309221135,
+          "depth_correlation": 0.9839795143599951
+        },
+        "rgb_sha256": "6f4c681c0380b5d1d849110726e7bcf02661b7c8bdc25c8a2adba4a96ed98596",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 54,
+            "pairs_beyond_root_neighbors": 30,
+            "entrances": 41,
+            "exits": 49
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 75,
+            "pairs_beyond_root_neighbors": 49,
+            "entrances": 48,
+            "exits": 59
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 95,
+            "pairs_beyond_root_neighbors": 69,
+            "entrances": 41,
+            "exits": 56
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 144.62372,
+          "balance": 0.000277,
+          "remaining": 1383.08369,
+          "displaced": 48.356939897968054,
+          "center_travel_mm": 0.01754530473284781,
+          "depth_p95_um": 12.385616302490234,
+          "substantial_fraction": 0.4953598484848485,
+          "post_exchange_surface_difference": 0.1700817617422898,
+          "as_laid": {
+            "paired_sites": 6765,
+            "source_overlap": 0.9278414785422797,
+            "same_dominant_hair": 0.8936208958960712,
+            "depth_correlation": 0.9631459606600928
+          },
+          "centered": {
+            "paired_sites": 6778,
+            "source_overlap": 0.9243157711108686,
+            "same_dominant_hair": 0.8775040474331652,
+            "depth_correlation": 0.965913841641399
+          },
+          "rgb_sha256": "64b4eba7495556e50ccd95694755e9a5df515147c9a2a620ebaaf0313de476f7"
+        },
+        {
+          "deposited": 119.7185,
+          "balance": 0.000218,
+          "remaining": 1263.36524,
+          "displaced": 46.592580774613225,
+          "center_travel_mm": 0.011492548548372028,
+          "depth_p95_um": 10.974276542663574,
+          "substantial_fraction": 0.3803030303030303,
+          "post_exchange_surface_difference": 0.19516080287559978,
+          "as_laid": {
+            "paired_sites": 6734,
+            "source_overlap": 0.9262134026605066,
+            "same_dominant_hair": 0.9008965489106417,
+            "depth_correlation": 0.9546309196116868
+          },
+          "centered": {
+            "paired_sites": 6756,
+            "source_overlap": 0.9274747948284877,
+            "same_dominant_hair": 0.9020220072814916,
+            "depth_correlation": 0.9605873604181312
+          },
+          "rgb_sha256": "90fb80ad344501a8dfad7cf26b0b7f8f2879e69335b5f5ddbf5eff71e761a38e"
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Loaded",
+      "mode": "Moving neighbors",
+      "first": {
+        "deposited": 796.07396,
+        "balance": 8.435035852016881e-06,
+        "remaining": 1527.68309,
+        "displaced": 151.84055875366664,
+        "center_travel_mm": 0.09238948318475373,
+        "depth_p95_um": 20.92630386352539,
+        "substantial_fraction": 0.6424267100977199,
+        "post_exchange_surface_difference": 0.09794920194888272,
+        "as_laid": {
+          "paired_sites": 35461,
+          "source_overlap": 0.9372959239261566,
+          "same_dominant_hair": 0.8804113167781915,
+          "depth_correlation": 0.9853220988371459
+        },
+        "centered": {
+          "paired_sites": 35808,
+          "source_overlap": 0.9365253301253792,
+          "same_dominant_hair": 0.8781514817920266,
+          "depth_correlation": 0.9867494816121364
+        },
+        "rgb_sha256": "2661040a76b577bc15016d51934133d9b572c65063c8326aeb89fffadde9bc13",
+        "close_pairs": [
+          {
+            "reach_in_radius_sums": 0.75,
+            "distinct_pairs": 55,
+            "pairs_beyond_root_neighbors": 32,
+            "entrances": 41,
+            "exits": 50
+          },
+          {
+            "reach_in_radius_sums": 1.0,
+            "distinct_pairs": 75,
+            "pairs_beyond_root_neighbors": 49,
+            "entrances": 33,
+            "exits": 43
+          },
+          {
+            "reach_in_radius_sums": 1.25,
+            "distinct_pairs": 96,
+            "pairs_beyond_root_neighbors": 70,
+            "entrances": 38,
+            "exits": 54
+          }
+        ]
+      },
+      "prints": [
+        {
+          "deposited": 144.63063,
+          "balance": 7.3e-05,
+          "remaining": 1383.05238,
+          "displaced": 47.85784329682756,
+          "center_travel_mm": 0.017923063704354193,
+          "depth_p95_um": 12.381184577941895,
+          "substantial_fraction": 0.496780303030303,
+          "post_exchange_surface_difference": 0.16821195910252726,
+          "as_laid": {
+            "paired_sites": 6720,
+            "source_overlap": 0.929510489705175,
+            "same_dominant_hair": 0.8879332097643707,
+            "depth_correlation": 0.9658584404393815
+          },
+          "centered": {
+            "paired_sites": 6742,
+            "source_overlap": 0.9257598622692178,
+            "same_dominant_hair": 0.8775132986195985,
+            "depth_correlation": 0.9684205861265646
+          },
+          "rgb_sha256": "cfa3fb8f83176efed43a1abb44cf7f598beebf0ca5e9b23476ed780dfc9f4d96"
+        },
+        {
+          "deposited": 119.71333,
+          "balance": 7.8e-05,
+          "remaining": 1263.33905,
+          "displaced": 46.31718050496994,
+          "center_travel_mm": 0.01128433527806756,
+          "depth_p95_um": 11.01352596282959,
+          "substantial_fraction": 0.38058712121212124,
+          "post_exchange_surface_difference": 0.1934507239368231,
+          "as_laid": {
+            "paired_sites": 6712,
+            "source_overlap": 0.9268492327124063,
+            "same_dominant_hair": 0.90141669201133,
+            "depth_correlation": 0.9563277141930397
+          },
+          "centered": {
+            "paired_sites": 6740,
+            "source_overlap": 0.9280561197314644,
+            "same_dominant_hair": 0.9022306505112093,
+            "depth_correlation": 0.9620093644171721
+          },
+          "rgb_sha256": "6d0e973107dc36b0f4071ea4a7a0001fef456ad84603e37967e6f9e1daa3cfb4"
+        }
+      ]
+    }
+  ]
+}

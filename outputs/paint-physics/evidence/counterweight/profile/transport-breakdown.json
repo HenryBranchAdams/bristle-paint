@@ -1,0 +1,143 @@
+{
+  "native": "483ec97cdc9bbf94",
+  "modeled_wait_s": 0.25,
+  "revision": 465,
+  "shape": [
+    580,
+    600
+  ],
+  "rgb": "22891b5eddf2b28067cf1024dd5dc366c2b474317c388f2554c9b533d7830f74",
+  "fields": {
+    "amount": "e181b68ca299584b672e248fd523e793daa94b911e3a0b3a3b2cc955ddfad63e",
+    "mobile": "d54e659613fa1526811c0b27f1c0a41e95cf8fab4196e88b51c5b1258899dd31",
+    "bound": "447282acf419b67b71455d0619dac9a9414b04cd8839219f321b794a6593a842",
+    "tracer": "a10784ec58105f6e1f6551b89ee811937e6de461eb46fdf2d8570acc70ccbdd4",
+    "mobile_tracer": "a10784ec58105f6e1f6551b89ee811937e6de461eb46fdf2d8570acc70ccbdd4",
+    "free_surface_um": "ba5f81c701b2fd9d73224b4664bb9e9b3a85397c213935677e5bb0dfcb56f76b"
+  },
+  "all_stats_identical": true,
+  "balance_error": 0.002173,
+  "scratch_sha256": "250cfc45d431c981791b767a1f6c6cd410211f988a8342a5b11327f066cb4ee5",
+  "arms": [
+    {
+      "name": "base-a",
+      "elapsed": 2.2964049170259386,
+      "phases": {
+        "prepare_s": 0.1621131228748709,
+        "faces_s": 0.12792129314038903,
+        "limit_s": 0.0132414581021294,
+        "transport_s": 1.9170350417261943,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "inner": {
+        "collect_and_age_s": 0.0,
+        "mix_sample_s": 0.0,
+        "rotation_sample_s": 0.0,
+        "stores_sample_s": 0.0,
+        "sampled_cells": 0.0,
+        "sampled_rotations": 0.0,
+        "sampled_stores": 0.0,
+        "sampled_full_mobile_stores": 0.0
+      }
+    },
+    {
+      "name": "short-a",
+      "elapsed": 2.3205391670344397,
+      "phases": {
+        "prepare_s": 0.16552821081131697,
+        "faces_s": 0.12673795770388097,
+        "limit_s": 0.013654288952238858,
+        "transport_s": 1.9411711664870381,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "inner": {
+        "collect_and_age_s": 0.0,
+        "mix_sample_s": 0.0,
+        "rotation_sample_s": 0.0,
+        "stores_sample_s": 0.0,
+        "sampled_cells": 0.0,
+        "sampled_rotations": 0.0,
+        "sampled_stores": 0.0,
+        "sampled_full_mobile_stores": 0.0
+      }
+    },
+    {
+      "name": "sample",
+      "elapsed": 2.238444999908097,
+      "phases": {
+        "prepare_s": 0.15918391884770244,
+        "faces_s": 0.1270874603651464,
+        "limit_s": 0.012418080703355372,
+        "transport_s": 1.8711924601811916,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "inner": {
+        "collect_and_age_s": 1.4578558328794315,
+        "mix_sample_s": 0.0010804866906255484,
+        "rotation_sample_s": 0.0005724703660234809,
+        "stores_sample_s": 0.0007438311586156487,
+        "sampled_cells": 23445.0,
+        "sampled_rotations": 31.0,
+        "sampled_stores": 65833.0,
+        "sampled_full_mobile_stores": 24047.0
+      }
+    },
+    {
+      "name": "short-b",
+      "elapsed": 2.1690047919983044,
+      "phases": {
+        "prepare_s": 0.15723391401115805,
+        "faces_s": 0.12654433376155794,
+        "limit_s": 0.012249040068127215,
+        "transport_s": 1.79218883626163,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "inner": {
+        "collect_and_age_s": 0.0,
+        "mix_sample_s": 0.0,
+        "rotation_sample_s": 0.0,
+        "stores_sample_s": 0.0,
+        "sampled_cells": 0.0,
+        "sampled_rotations": 0.0,
+        "sampled_stores": 0.0,
+        "sampled_full_mobile_stores": 0.0
+      }
+    },
+    {
+      "name": "base-b",
+      "elapsed": 2.280919500044547,
+      "phases": {
+        "prepare_s": 0.16045637393835932,
+        "faces_s": 0.12729862390551716,
+        "limit_s": 0.012891253223642707,
+        "transport_s": 1.9016017090762034,
+        "prepare_box_cells": 7656000.0,
+        "transport_box_cells": 7656000.0,
+        "flowing_cells": 5994946.0,
+        "steps": 22.0
+      },
+      "inner": {
+        "collect_and_age_s": 0.0,
+        "mix_sample_s": 0.0,
+        "rotation_sample_s": 0.0,
+        "stores_sample_s": 0.0,
+        "sampled_cells": 0.0,
+        "sampled_rotations": 0.0,
+        "sampled_stores": 0.0,
+        "sampled_full_mobile_stores": 0.0
+      }
+    }
+  ]
+}

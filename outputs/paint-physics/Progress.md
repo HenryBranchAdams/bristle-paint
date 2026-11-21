@@ -1,5 +1,9 @@
 # Flat oil brush engineering progress
 
+Angle changes during a loaded pull changed which hairs fed the tracks while keeping the band close to the centerline. The light wipe stayed pale. A trial force between neighboring wet tips made the tracks slightly more persistent. [Body, lift and wet receiver comparisons](Track-takeover.md)
+
+The Counterweight crop reopened and replayed its fork with identical pixels, four material digests and the full paint ledger. Reopen took 142 seconds. Transport occupied 87% of the sampled resting solver run on that underpaint. [Journal and resting phase receipts](evidence/counterweight/README.md)
+
 Weighting direct transfer toward deeply pressed bristles at matched gross release slightly strengthened some tracks. A fresh oil sheet still broke up much more, including when the replays used comparable pull lengths. The trial remains experimental. [Three pulls, finer movement and the independent swatch](Contact-delivery.md)
 
 Running the final Counterweight passage on its replayed underpaint isolates resting flow as a painting-scale bottleneck. In the native crop the standalone wait exceeded a 75-second wall deadline. After a common fast wait the first six strokes took 58.53 seconds with resting flow and 0.439 seconds without it. [Painting context and timing receipts](evidence/counterweight/README.md)

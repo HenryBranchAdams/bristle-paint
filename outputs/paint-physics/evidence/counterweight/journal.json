@@ -1,0 +1,588 @@
+{
+  "engine": "22cbcd10bc4b7c2fe8b6290b979950cd0a4c9ec7e51c383e891ff6c88871e0e4",
+  "native": "483ec97cdc9bbf94",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "crop": [
+    1240,
+    420,
+    580,
+    600
+  ],
+  "roi": [
+    70,
+    115,
+    450,
+    260
+  ],
+  "authoring_prefix_s": {
+    "load": 0.228366210591048,
+    "stroke": 150.4729061720427,
+    "wait": 0.8594150810968131
+  },
+  "authoring_passage_s": {
+    "load": 0.012457667151466012,
+    "stroke": 0.4192105832044035,
+    "wait": 0.07215441600419581
+  },
+  "authoring_peak_mib": 256.375,
+  "live_inspection_s": 0.05163050000555813,
+  "reopen_s": 142.40021387499291,
+  "reopen_cumulative_peak_mib": 264.3125,
+  "fork_create_s": 0.11242291599046439,
+  "fork_passage_s": 0.5298086249968037,
+  "fork_open_s": 155.8467481249245,
+  "fork_cumulative_peak_mib": 264.3125,
+  "final": {
+    "revision_id": "21f0447210e50f30952df5ecc8e75fa40809cc7f8f0d2326b504a136150b02a7",
+    "rgb_sha256": "9766bd9b8a5d2d4c2be0861d76f600d8aa3e8b64a9141305249912968caa060c",
+    "fields": {
+      "amount": "5178cc4b00cae5e5cb5beb6de2f5e37949936b7869acd56e07408dc4228e6cbf",
+      "mobile": "6769c28598b5bc6de8027c3996556557eceb3f2649601450b0fb0109f4ebdaab",
+      "bound": "037514c74cb573c508e567bfc31ce1db268590f7329a1a9b30426465cd61143f",
+      "free_surface_um": "9c4d892979fcd7b3c6d07f4185adb3173cba868266740efaa8c6f93d86ebcfad"
+    },
+    "all_stats": {
+      "brushes": {
+        "flat104": {
+          "hairs": 191,
+          "load": 34838.93034,
+          "fill": 0.76,
+          "tip_color": "#263346",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat11": {
+          "hairs": 21,
+          "load": 1275.42101,
+          "fill": 0.84,
+          "tip_color": "#365770",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat122": {
+          "hairs": 224,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat13": {
+          "hairs": 24,
+          "load": 1298.70557,
+          "fill": 0.75188,
+          "tip_color": "#f27e47",
+          "picked_up_coat": 62.91967,
+          "between_hairs": 34.01445,
+          "coat_color": "#ec693c"
+        },
+        "flat144": {
+          "hairs": 264,
+          "load": 73744.48961,
+          "fill": 0.99,
+          "tip_color": "#233647",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat15": {
+          "hairs": 28,
+          "load": 2047.9939,
+          "fill": 0.85,
+          "tip_color": "#2d3e4e",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat18": {
+          "hairs": 33,
+          "load": 2626.99656,
+          "fill": 0.84,
+          "tip_color": "#2c4b64",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat2": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat21": {
+          "hairs": 39,
+          "load": 2800.04884,
+          "fill": 0.772056,
+          "tip_color": "#ec5f37",
+          "picked_up_coat": 92.10894,
+          "between_hairs": 48.2864,
+          "coat_color": "#ee6935"
+        },
+        "flat25": {
+          "hairs": 46,
+          "load": 4504.29306,
+          "fill": 0.830586,
+          "tip_color": "#f06b35",
+          "picked_up_coat": 45.02636,
+          "between_hairs": 21.71373,
+          "coat_color": "#e65834"
+        },
+        "flat2p5": {
+          "hairs": 14,
+          "load": 794.72263,
+          "fill": 0.848767,
+          "tip_color": "#fee0a6",
+          "picked_up_coat": 11.74665,
+          "between_hairs": 3.29923,
+          "coat_color": "#f8b87a"
+        },
+        "flat3": {
+          "hairs": 14,
+          "load": 734.62593,
+          "fill": 0.841764,
+          "tip_color": "#e7af7f",
+          "picked_up_coat": 0.26045,
+          "between_hairs": 0.08814,
+          "coat_color": "#bf5446"
+        },
+        "flat30": {
+          "hairs": 55,
+          "load": 6972.59199,
+          "fill": 0.9,
+          "tip_color": "#eb683a",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat36": {
+          "hairs": 66,
+          "load": 7632.16816,
+          "fill": 0.883049,
+          "tip_color": "#e55533",
+          "picked_up_coat": 6.09459,
+          "between_hairs": 1.8711,
+          "coat_color": "#da4932"
+        },
+        "flat3p75": {
+          "hairs": 14,
+          "load": 704.48947,
+          "fill": 0.791973,
+          "tip_color": "#f8ba7c",
+          "picked_up_coat": 6.92812,
+          "between_hairs": 2.65593,
+          "coat_color": "#f1a168"
+        },
+        "flat42": {
+          "hairs": 77,
+          "load": 9418.60431,
+          "fill": 0.82211,
+          "tip_color": "#97313d",
+          "picked_up_coat": 247.86182,
+          "between_hairs": 132.80566,
+          "coat_color": "#7d3441"
+        },
+        "flat4p5": {
+          "hairs": 14,
+          "load": 732.28117,
+          "fill": 0.734777,
+          "tip_color": "#f59452",
+          "picked_up_coat": 8.81438,
+          "between_hairs": 4.50235,
+          "coat_color": "#eb7244"
+        },
+        "flat50": {
+          "hairs": 92,
+          "load": 14543.26733,
+          "fill": 0.936696,
+          "tip_color": "#9e3337",
+          "picked_up_coat": 86.79468,
+          "between_hairs": 32.70799,
+          "coat_color": "#552a3a"
+        },
+        "flat5p5": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat60": {
+          "hairs": 110,
+          "load": 17717.09463,
+          "fill": 0.862523,
+          "tip_color": "#d64c34",
+          "picked_up_coat": 815.03235,
+          "between_hairs": 472.20403,
+          "coat_color": "#ba4335"
+        },
+        "flat6p5": {
+          "hairs": 14,
+          "load": 773.59037,
+          "fill": 0.783238,
+          "tip_color": "#e05536",
+          "picked_up_coat": 10.36989,
+          "between_hairs": 3.24057,
+          "coat_color": "#e76d41"
+        },
+        "flat72": {
+          "hairs": 132,
+          "load": 22322.77016,
+          "fill": 0.88997,
+          "tip_color": "#ba3b33",
+          "picked_up_coat": 396.29858,
+          "between_hairs": 209.04586,
+          "coat_color": "#6c2f3a"
+        },
+        "flat8": {
+          "hairs": 15,
+          "load": 623.01116,
+          "fill": 0.736315,
+          "tip_color": "#ab3e3b",
+          "picked_up_coat": 9.87749,
+          "between_hairs": 4.52665,
+          "coat_color": "#f47641"
+        },
+        "flat86": {
+          "hairs": 158,
+          "load": 26227.2485,
+          "fill": 0.76,
+          "tip_color": "#2a4e6b",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat9p5": {
+          "hairs": 18,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        }
+      },
+      "time_seconds": 456.24804,
+      "supplied": 2813953.25921,
+      "wiped": 2558585.59727,
+      "on_paper": 23034.31505,
+      "balance_error": 0.002185,
+      "last_stroke": {
+        "deposited": 34.38723,
+        "picked_up": 17.32148,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 1.18757,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 1.1778457681357137,
+            "mean_ms": 152.60635000915354,
+            "last_ms": 165.04,
+            "mean_center_clearance_um": -283.3771565713675,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 2.285400964119333e-05,
+            "mean_ms": 164.8359279286625,
+            "last_ms": 165.04,
+            "mean_center_clearance_um": -215.49668818322664,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.2427869086432382,
+          "tip": 0.9350588594924756,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.00973,
+        "release_bead_deposited": 2e-05,
+        "displaced_volume": 5.881906109120919,
+        "displaced_donor": 0.0
+      }
+    }
+  },
+  "branch": {
+    "revision_id": "2137f3bad5f2f48359323537156e418728a654057ab61955bfd1ec1cf0b97998",
+    "rgb_sha256": "430f4bdc44e82ead3b6d02c437cb4f21ed87a1b45de2ee2ddeb10616a41f0e67",
+    "fields": {
+      "amount": "0976f831ca1f5b188f627b882b5f4fc4abed27a9c7b9c775179ecf109ba0aa48",
+      "mobile": "c41e282e2262412fb1920507b3145ac52ccbffaea238dcff13439790a858b8c6",
+      "bound": "7c702bfdb98787b4452d158a6732b28afd8390ad6daa87509c5e60ccbd4f4b96",
+      "free_surface_um": "3ab59fc080296953ad32892d8893302cf1e3c3fea6a3b99e259d310c355d6b04"
+    },
+    "all_stats": {
+      "brushes": {
+        "flat104": {
+          "hairs": 191,
+          "load": 34838.93034,
+          "fill": 0.76,
+          "tip_color": "#263346",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat11": {
+          "hairs": 21,
+          "load": 1275.42101,
+          "fill": 0.84,
+          "tip_color": "#365770",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat122": {
+          "hairs": 224,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat13": {
+          "hairs": 24,
+          "load": 1298.70557,
+          "fill": 0.75188,
+          "tip_color": "#f27e47",
+          "picked_up_coat": 62.91967,
+          "between_hairs": 34.01445,
+          "coat_color": "#ec693c"
+        },
+        "flat144": {
+          "hairs": 264,
+          "load": 73744.48961,
+          "fill": 0.99,
+          "tip_color": "#233647",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat15": {
+          "hairs": 28,
+          "load": 2047.9939,
+          "fill": 0.85,
+          "tip_color": "#2d3e4e",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat18": {
+          "hairs": 33,
+          "load": 2626.99656,
+          "fill": 0.84,
+          "tip_color": "#2c4b64",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat2": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat21": {
+          "hairs": 39,
+          "load": 2800.04884,
+          "fill": 0.772056,
+          "tip_color": "#ec5f37",
+          "picked_up_coat": 92.10894,
+          "between_hairs": 48.2864,
+          "coat_color": "#ee6935"
+        },
+        "flat25": {
+          "hairs": 46,
+          "load": 4504.29306,
+          "fill": 0.830586,
+          "tip_color": "#f06b35",
+          "picked_up_coat": 45.02636,
+          "between_hairs": 21.71373,
+          "coat_color": "#e65834"
+        },
+        "flat2p5": {
+          "hairs": 14,
+          "load": 774.88886,
+          "fill": 0.84,
+          "tip_color": "#f6c286",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat3": {
+          "hairs": 14,
+          "load": 802.6194,
+          "fill": 0.92,
+          "tip_color": "#bd9e7a",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat30": {
+          "hairs": 55,
+          "load": 6972.59199,
+          "fill": 0.9,
+          "tip_color": "#eb683a",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat36": {
+          "hairs": 66,
+          "load": 7632.16816,
+          "fill": 0.883049,
+          "tip_color": "#e55533",
+          "picked_up_coat": 6.09459,
+          "between_hairs": 1.8711,
+          "coat_color": "#da4932"
+        },
+        "flat3p75": {
+          "hairs": 14,
+          "load": 739.86286,
+          "fill": 0.84,
+          "tip_color": "#df6a50",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat42": {
+          "hairs": 77,
+          "load": 9418.60431,
+          "fill": 0.82211,
+          "tip_color": "#97313d",
+          "picked_up_coat": 247.86182,
+          "between_hairs": 132.80566,
+          "coat_color": "#7d3441"
+        },
+        "flat4p5": {
+          "hairs": 14,
+          "load": 827.07029,
+          "fill": 0.84,
+          "tip_color": "#cf5d48",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat50": {
+          "hairs": 92,
+          "load": 14543.26733,
+          "fill": 0.936696,
+          "tip_color": "#9e3337",
+          "picked_up_coat": 86.79468,
+          "between_hairs": 32.70799,
+          "coat_color": "#552a3a"
+        },
+        "flat5p5": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat60": {
+          "hairs": 110,
+          "load": 17717.09463,
+          "fill": 0.862523,
+          "tip_color": "#d64c34",
+          "picked_up_coat": 815.03235,
+          "between_hairs": 472.20403,
+          "coat_color": "#ba4335"
+        },
+        "flat6p5": {
+          "hairs": 14,
+          "load": 818.53201,
+          "fill": 0.84,
+          "tip_color": "#274158",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat72": {
+          "hairs": 132,
+          "load": 22322.77016,
+          "fill": 0.88997,
+          "tip_color": "#ba3b33",
+          "picked_up_coat": 396.29858,
+          "between_hairs": 209.04586,
+          "coat_color": "#6c2f3a"
+        },
+        "flat8": {
+          "hairs": 15,
+          "load": 707.79995,
+          "fill": 0.85,
+          "tip_color": "#b59068",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat86": {
+          "hairs": 158,
+          "load": 26227.2485,
+          "fill": 0.76,
+          "tip_color": "#2a4e6b",
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat9p5": {
+          "hairs": 18,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        }
+      },
+      "time_seconds": 441.47034,
+      "supplied": 2806530.79866,
+      "wiped": 2551338.44111,
+      "on_paper": 22550.95802,
+      "balance_error": 0.002172,
+      "last_stroke": {
+        "deposited": 0.0,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    }
+  },
+  "identical": true
+}

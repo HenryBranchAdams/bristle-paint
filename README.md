@@ -50,6 +50,8 @@ For an edge-led lift, ease pressure and lean the flat toward one corner. The las
 
 To shift the weight partway across a straight mark, vary the sixth pose coordinate (lean) and return it to zero before lifting. On a lightly wiped 3 mm flat, sweeping between −0.45 and +0.45 moves the painted band about 1.25 mm. Reversing the sweep steers it the other way. [Wiped pull and level return from one charge](outputs/paint-physics/Accepted-feed.md#an-artist-can-move-the-weight-across-a-straight-pull)
 
+To vary the tracks within a loaded stroke, turn the ferrule partway from broadside and back through the body. The band narrows and opens again, and different hairs supply some of the same tracks. The replay example holds the charge for two more landings. [Angle changes, wet crossing and replay](outputs/paint-physics/Track-takeover.md)
+
 To inspect whether a texture comes from paint relief, send `{"op":"observe","light":{"azimuth_deg":180,"elevation_deg":25,"ambient":0.4}}` on a mapped ground. Set azimuth to 0 to light the same stroke from the other side. Set ambient to 1 to inspect the pigment color alone. Save the lamp in `canvas.light` to use it for replay. [Prepared-canvas examples and photographed comparisons](outputs/paint-physics/Surface-light.md)
 
 To leave a lighter passage and keep paint for the next one, ease pressure before reloading. In the earlier raw-cotton study, lowering the second pull from 0.58 to 0.20 let the third pull deposit 294 native volume units, up from 210 at steady pressure. [Four pulls from one load](outputs/paint-physics/Depletion-tracks.md)

@@ -14,7 +14,31 @@ An independent engine build without the benchmark hook produced the same cropped
 
 A second replay put the original pause into the common fast prefix and enabled resting flow only for actions 467–487. With flow enabled, the first six strokes took 58.53 s of direct native execution, and the arm hit its 75-second limit during the seventh stroke. The same six strokes took 0.439 s with flow off, and all seven took 0.461 s. The resting arm peaked at 223.8 MiB across the six completed strokes and their loads. The fast result matched the RGB and material field digests of the first comparison. Resting flow can therefore stall work during the strokes themselves as well as during a wait on this accumulated paint. [After-wait prefix](after-wait/prefix.json) · [Fast strokes](after-wait/fast.json) · [Resting strokes](after-wait/resting.json)
 
-A small prototype reused the lookup for each cell's ordered history while aging its three coats. On the earlier dense fixture the six-second waits were about 5.1 wall seconds in both builds, with exact paint and RGB agreement. The change stayed experimental. Profile a step of the resting solver on developed paint before choosing the next optimization. [Earlier dense and separated-paint timing](../../Field-checkpoint.md#where-resting-leveling-spends-time)
+A small prototype reused the lookup for each cell's ordered history while aging its three coats. On the earlier dense fixture the six-second waits were about 5.1 wall seconds in both builds, with exact paint and RGB agreement. The change stayed experimental. [Earlier dense and separated-paint timing](../../Field-checkpoint.md#where-resting-leveling-spends-time)
+
+
+## Where resting flow spends time
+
+The profiler replaced the original pause with a 0.05-second modeled wait on the same 465-action prefix. The instrumented prefix matched the prior RGB and four material plane digests. The fast wait took 0.118 s and the resting wait took 0.615 s. Five solver steps examined 1.74 million cell visits. Paint moved through 1.36 million of those visits, or 78%. No donor hit the outflow limiter. Both runs reported the same paint ledger residual. [Profile prefix](profile/prefix.json) · [Fast wait](profile/fast.json) · [Resting wait](profile/resting.json)
+
+| Solver phase | Wall time | Share of timed solver work |
+| --- | ---: | ---: |
+| Prepare pressure and mobile depths | 0.0374 s | 6.9% |
+| Compute face fluxes | 0.0289 s | 5.4% |
+| Limit outflow | 0.0031 s | 0.6% |
+| Move paint between cells | 0.4707 s | 87.2% |
+
+Transport accounted for 77% of the full measured wait, which also includes settling after the solver finishes. This short probe samples the start of the pause. It identifies transport on flowing cells as the next profiling target in this dense case.
+
+A 0.25-second probe then timed collection and ordered aging together inside transport. That pass took 1.458 of 1.871 s across 22 solver steps. A shifting sample taken about once per 256 flowing cells caught fixed-pass rotation in 31 of 23,445 sampled cells. Skipping the logarithm for mixtures with entirely workable paint gave exact RGB, six field digests and statistics in this fixture. Its two timing samples overlapped the baseline range. Keep the shortcut experimental and look inside the aging pass for the next gain. The per-cell timings include the cost of reading the clock. [Transport breakdown](profile/transport-breakdown.json)
+
+A scratch build then reused the same per-channel paint and transmission calculations across the black, white and current backing colors when folding a fixed coat. It preserved the original floating-point blends and matched the 0.25-second wait's full-crop RGB, six field digests and statistics. The two trial waits took 1.969–2.239 s and the two baseline waits took 2.093–2.481 s. The ranges overlap, so the change remains experimental. [Optics reuse trial](profile/aging-optics-reuse.json)
+
+## Journal authoring, reopen and fork
+
+The same crop completed all 487 actions through the JSON journal session. Authoring the first 465 actions took 151.56 s. The closing seven strokes and their loads and wait took 0.504 s, followed by 0.052 s for a cropped preview with the paint summary. Peak resident memory reached 256.4 MiB during authoring and 264.3 MiB over the complete benchmark process.
+
+Reopening revision 487 and reconstructing its state took 142.40 s. Copying the first 465 revisions into a fork took 0.112 s. Opening that fork took 155.85 s, then replaying the final 22 actions took 0.530 s. Reopen and fork replay matched the original journal revision ID, crop RGB, four material planes, and complete paint and brush statistics. The live checkpoint and final state also matched the native fast benchmark's RGB and material fields. [Journal receipt](journal.json)
 
 ## Reproduce
 
@@ -26,4 +50,8 @@ python3 bench/counterweight.py "/path/to/Counterweight - Stroke Record.zip" \
   --output /path/to/counterweight-results
 ```
 
-Run again with `--first 467` in a second output directory to time the strokes after the shared wait. Use `--whole` to keep the original 2400 × 2400 painting boundary. `--deadline` bounds each arm after the common prefix. The timer reports direct native action costs. Cropped inspection records RGB and material planes separately. The benchmark uses a temporary native build with one additional entry point. Journal I/O and reopen costs are outside these measurements.
+Run again with `--first 467` in a second output directory to time the strokes after the shared wait. In a separate output directory, add `--profile-wait 0.05` to time the four solver phases during a short wait instead of replaying the final passage. Use `--whole` to keep the original 2400 × 2400 painting boundary. `--deadline` bounds each arm after the common prefix. The timer reports direct native action costs. Cropped inspection records RGB and material planes separately. The paired benchmark uses a temporary native build and measures native action costs. Run the journal benchmark separately to include session authoring and reconstruction.
+
+```sh
+python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip"
+```

@@ -1,7 +1,7 @@
 """Time the final Counterweight passage on identical accumulated paint."""
 import argparse
 import base64
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import ctypes as ct
 import hashlib
 import json
@@ -53,17 +53,24 @@ extern "C" size_t bp_level_existing(Engine *engine) {
 
 
 @contextmanager
-def benchmark_kernel():
-    """Append one benchmark entry point to the production source in a temporary build."""
+def benchmark_kernel(timed=False):
+    """Use a temporary production build with the requested benchmark entry points."""
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
         source = root / "bristle.cpp"
         source.write_text(engine.SOURCE.read_text() + ACTIVATE)
         for header in engine.SOURCE.parent.glob("*.hpp"):
             (root / header.name).symlink_to(header)
-        with patch.object(engine, "SOURCE", source), patch.object(engine, "ROOT", root), patch.object(engine, "_BINDING", None):
-            engine.compile_native(root / "bin" / engine.native_name())
-            lib = engine.binding()
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(engine, "SOURCE", source))
+            if timed:
+                from leveling_cost import profile
+                lib = stack.enter_context(profile((root / "ridge.hpp").read_text()))
+            else:
+                stack.enter_context(patch.object(engine, "ROOT", root))
+                stack.enter_context(patch.object(engine, "_BINDING", None))
+                engine.compile_native(root / "bin" / engine.native_name())
+                lib = engine.binding()
             lib.bp_level_existing.argtypes = [ct.c_void_p]
             lib.bp_level_existing.restype = ct.c_size_t
             yield
@@ -139,7 +146,7 @@ def apply_stroke_range(paint, actions, first, last, report=None, output=None):
     return totals
 
 
-def run_arm(paint, actions, first, last, roi, settings, timeout, output):
+def run_arm(paint, actions, first, last, roi, settings, timeout, output, timed=False):
     name = "resting" if settings is not None else "fast"
     receipt = output / (name + ".json")
     image = output / (name + ".png")
@@ -161,6 +168,11 @@ def run_arm(paint, actions, first, last, roi, settings, timeout, output):
                 record["activation_s"] = time.perf_counter() - begin
                 paint.config["leveling"] = settings
             record["totals_s"] = apply_stroke_range(paint, actions, first, last, record, receipt)
+            if timed and settings is not None:
+                from leveling_cost import FIELDS
+                values = np.zeros(len(FIELDS))
+                paint.lib.profile_ridge(paint.handle, values)
+                record["resting_phases"] = dict(zip(FIELDS, values.tolist()))
             record.pop("in_progress", None)
             record["end"] = snapshot(paint, roi, image)
             record["stats"] = paint.stats()
@@ -221,30 +233,40 @@ def make_plate(source, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Counterweight - Stroke Record.zip")
-    parser.add_argument("--output", type=Path, default=EVIDENCE)
+    parser.add_argument("--output", type=Path, help="folder for images and receipts")
     parser.add_argument("--whole", action="store_true", help="replay the full 2400 × 2400 canvas")
     parser.add_argument("--first", type=int, default=PASSAGE[0])
     parser.add_argument("--last", type=int, default=PASSAGE[1])
     parser.add_argument("--deadline", type=float, default=75., help="wall seconds allowed in each arm after the prefix")
+    parser.add_argument("--profile-wait", type=float, metavar="SECONDS",
+                        help="profile a short wait from the chosen branch boundary instead of playing the passage")
     parser.add_argument("--source-image", type=Path, help="original Counterweight PNG for the context plate")
     args = parser.parse_args()
     if not PASSAGE[0] <= args.first <= args.last <= PASSAGE[1] or not math.isfinite(args.deadline) or args.deadline <= 0:
         parser.error("select a valid action range in the final passage and a positive deadline")
-    output = args.output
+    timed = args.profile_wait is not None
+    if timed and (not math.isfinite(args.profile_wait) or args.profile_wait <= 0):
+        parser.error("the profiled wait duration must be positive")
+    output = args.output or (EVIDENCE / "profile" if timed else EVIDENCE)
     output.mkdir(parents=True, exist_ok=True)
     crop = None if args.whole else CROP
     spec, actions, settings, roi = document(args.archive, crop)
+    last = args.last
+    if timed:
+        actions[args.first - 1] = {"op": "wait", "seconds": args.profile_wait}
+        last = args.first
     print(f"Replaying {args.first - 1} actions on a {spec['canvas']['width']} × {spec['canvas']['height']} canvas", flush=True)
-    with benchmark_kernel(), engine.Engine(spec) as paint:
+    with benchmark_kernel(timed), engine.Engine(spec) as paint:
         prefix = apply_stroke_range(paint, actions, 1, args.first - 1)
         start = snapshot(paint, roi, output / "prefix.png")
         write_report(output / "prefix.json", dict(gesture_sha256=GESTURE_SHA, native_id=engine.NATIVE_ID,
-                     platform=platform.platform(), revision=args.first - 1, last_action=args.last,
+                     platform=platform.platform(), revision=args.first - 1, last_action=last,
+                     profile_wait_seconds=args.profile_wait,
                      settings=settings, crop=crop, roi=ROI, prefix_s=prefix, start=start))
         print(f"Completed common prefix through action {args.first - 1}", flush=True)
-        run_arm(paint, actions, args.first, args.last, roi, None, args.deadline, output)
-        run_arm(paint, actions, args.first, args.last, roi, settings, args.deadline, output)
-    if args.source_image and (output / "fast.png").is_file():
+        run_arm(paint, actions, args.first, last, roi, None, args.deadline, output)
+        run_arm(paint, actions, args.first, last, roi, settings, args.deadline, output, timed=timed)
+    if args.source_image and not timed and (output / "fast.png").is_file():
         make_plate(args.source_image, output)
 
 
