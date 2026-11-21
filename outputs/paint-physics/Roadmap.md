@@ -1,6 +1,21 @@
 # Engineering roadmap for a flat oil brush
 
-## Engineering priority
+## Current status
+
+- **Recommended flat.** Start a blank journal with `python3 paint.py serve my-oil.sqlite --oil`. It saves the 3 mm flat, effective prepared-cotton ground at 50 µm material pitch, resolved wet contact, pressure displacement and film optics together. Continue from the same charge through several strokes. The primer response and paint settings are engineering assumptions. [Operating guide](../../README.md#start-with-the-oil-flat) · [Persistent handling trial](Second-pull.md#recommended-journal)
+- **Main visible defect.** Loaded grooves remain too parallel. A lightly charged flat rapidly fades across its width. It should be possible to leave intermittent substantial tracks beside a much lighter ground. The two photographed grounds are development references for visible texture. Their pressure, paint thickness, charge and uptake are unknown. [Whole marks and native details](First-wetting.md)
+- **Pressure decision.** Keep swept displacement and the exterior minimum-film rule experimental. Smaller movement steps reduce sampling error. The finite-film rule preserves some dry sites and loaded piling, but the loaded grooves lose contrast and wet-crossing carry remains weak. Coarse sampling can create artificial detail. Keep the individual bend variants experimental pending a stable displacement comparison at matched tip motion. [Pressure subdivision](Swept-pressure.md) · [Relay on the returning brush](Second-pull.md#pressure-on-a-previously-painted-tail)
+- **Active hypothesis and next comparison.** The first pull moves substantial paint from tips into the belly. Matching second-pull volume while concentrating delivery in fewer hairs barely restores strong streaks. Compare rates of exchange between internal stores while keeping the initial load, stroke and contact settings fixed. Follow the first deposit, second touchdown, transverse film and paint remaining after subsequent pulls. Include a loaded control and a wet crossing with two clean prints before changing the operating setup. [Source-resolved deposits and thickness check](Second-pull.md)
+- **What would change the decision.** Adopt a change when its effect persists under finer movement steps, preserves loaded coverage and displaced ridges, and improves the sequence of depletion and release at whole-stroke and native scale. A better isolated color score or a higher exact-empty count is insufficient. The physical sequence below provides the independent test.
+
+## Prioritized physical validation
+
+1. **Document one setup and its variability.** Use one identified flat, two oil paint lots, one prepared canvas and a smooth control. Record preparation, conditioned charge, motion, force and elapsed time. Register the bare relief. Repeat the same loaded, light and overpainted pulls, weighing brush and support between pulls. Pair color on black and white with measured wet thickness. This separates brush supply, ground exposure, film transparency and relief.
+2. **Follow one charge.** Capture the footprint at steady pressure, turning and lifting. Track paint carried away, displaced ridges ahead and beside the brush, ridge relaxation at rest, and donor in the next two clean prints. Use measured repeat variation to decide which mismatches matter. Measure uptake or support deflection if residual differences across supports warrant them.
+3. **Freeze and predict.** Fit on development coupons, reserve complete fresh sequences and predict them with one configuration. Compare width, volume, ridge profile, streak structure and both prints. Until physical measurements are available, use conservative numerical controls and report the remaining uncertainty. [Capture methods](#establish-a-repeatable-brush-paint-and-ground) · [Integrated release criteria](#how-to-decide-that-the-pieces-work-together)
+
+<details>
+<summary>Earlier engineering checkpoints and decisions in their original order</summary>
 
 The 25 µm swept solver advanced trace paint almost a millimetre ahead of the tuft in a lightly loaded tail. Allowing very thin exterior film to collect displaced paint before relaying it restored 282 empty sites out of 720 and preserved the loaded side piles. The experimental rule did little for the loaded grooves. Four clean pulls from one charge exposed a separate problem in the steady body. The flat fades while a substantial belly inventory remains, and grouping the initial load did not sustain blue-rich tracks on the second pull. Next test concentrated delivery from the remaining stock at matched total release and contact area. Keep the current flat recommended while comparing the result at whole-stroke size and native detail. [First wetting, measured blue interruptions and four persistent pulls](First-wetting.md)
 
@@ -84,6 +99,8 @@ The active goal tracks the evidence gathered and the next experiment for each it
 | Integrate on canvas | Fit prepared-surface behavior and pigment optics, then replay all six gestures with one parameter set. | This needs registered surface heights, timed wet profiles and color samples of known thickness. |
 | Expand | Add a second paint, brush or ground one at a time. Evaluate higher-detail simulation and artist feedback on reproducible strokes. | Use the error on a reserved physical trial to decide what to expand first. |
 
+</details>
+
 ## Ridge leveling milestone
 
 The matching wet-crossing controls now retain the full donor fields at both landings. After matching the analysis grid, the second landing’s 1× and 4× distributions differ by 5.61% of normalized donor mass even though their central 90% lengths agree within 0.06 mm. Keep spatial distribution and fine streak contrast in the acceptance criteria for the physical crossing. [Two landing maps and the grid comparison](../flat-oil-curvature/evidence/Donor-after-crossing.png)
@@ -96,7 +113,7 @@ In the baseline native engine, `wait` advanced time while the straight stroke’
 2. Exercise it through the public stroke, wait, measure and replay paths. Advance the same simulated clock during strokes and pauses. Test a flat film, a ripple along each grid axis and diagonally, and a fully arrested ridge. Check nonnegative film depth, closed-boundary volume and tracer conservation, convergence with cell size and timestep, and agreement between one long wait and several shorter waits. Exercise an isolated stroke on bare ground separately to expose any artificial wet fringe at the edge. [Native engine](../flat-oil-engine/agent/src/ridge.hpp) · [Public commands](../flat-oil-engine/agent/paint.py)
 3. Deliver before/after height profiles and images for the same straight pull and wet crossing, immediately after release and at specified elapsed times. Rerun the existing dry, lift, pickup and replay checks. Numerical verification earns an experimental solver. Assigning it a leveling time in seconds for a particular paint requires time-stamped measurements of that paint’s initial film, rheology and surface tension. [Stroke suite](bench/coupons.py) · [Viscoplastic spreading model](https://doi.org/10.1017/jfm.2020.886)
 
-## Physical measurements that can start alongside the solver
+## Physical methods for the validation sequence
 
 ### Establish a repeatable brush, paint and ground
 

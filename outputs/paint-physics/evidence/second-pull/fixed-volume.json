@@ -1,0 +1,108 @@
+{
+  "kernel": "bfed830dc197ce86",
+  "rows": [
+    {
+      "period": 1,
+      "active": 1,
+      "offset": 0,
+      "fallback_tip_volume_fraction": 0.0,
+      "max_weight": 1.0,
+      "ground_like": 0.7795815295815296,
+      "blue_rich": 0.0,
+      "empty": 0.11327561327561328,
+      "mean_um": 0.6850333475115994,
+      "chroma_percentiles": [
+        0.0,
+        0.1225426871653575,
+        0.3253631583319275,
+        0.5063920979382713
+      ]
+    },
+    {
+      "period": 6,
+      "active": 3,
+      "offset": 0,
+      "fallback_tip_volume_fraction": 0.0002872975737784547,
+      "max_weight": 584723.226434724,
+      "ground_like": 0.7582972582972582,
+      "blue_rich": 0.0,
+      "empty": 0.3870851370851371,
+      "mean_um": 0.6850333475115994,
+      "chroma_percentiles": [
+        0.0,
+        0.028513055781152426,
+        0.4277727663813721,
+        0.5502221430436163
+      ]
+    },
+    {
+      "period": 6,
+      "active": 3,
+      "offset": 3,
+      "fallback_tip_volume_fraction": 0.0036362863628579037,
+      "max_weight": 9250147465.58512,
+      "ground_like": 0.7377344877344877,
+      "blue_rich": 0.0,
+      "empty": 0.29978354978354976,
+      "mean_um": 0.6850333475115994,
+      "chroma_percentiles": [
+        0.0,
+        0.02372624296658091,
+        0.3876804035237341,
+        0.5723934406614852
+      ]
+    },
+    {
+      "period": 4,
+      "active": 1,
+      "offset": 0,
+      "fallback_tip_volume_fraction": 0.003800708765812454,
+      "max_weight": 67431.88078426164,
+      "ground_like": 0.8156565656565656,
+      "blue_rich": 0.00036075036075036075,
+      "empty": 0.5436507936507936,
+      "mean_um": 0.6850333475115994,
+      "chroma_percentiles": [
+        0.0,
+        0.0,
+        0.487342087171157,
+        0.6599173294219383
+      ]
+    },
+    {
+      "period": 8,
+      "active": 1,
+      "offset": 0,
+      "fallback_tip_volume_fraction": 0.0331357187573404,
+      "max_weight": 1401854.892117161,
+      "ground_like": 0.8726551226551227,
+      "blue_rich": 0.001443001443001443,
+      "empty": 0.6688311688311688,
+      "mean_um": 0.6850333475115994,
+      "chroma_percentiles": [
+        0.0,
+        0.0,
+        0.5057754368509025,
+        0.6984194821358454
+      ]
+    },
+    {
+      "period": 8,
+      "active": 1,
+      "offset": 4,
+      "fallback_tip_volume_fraction": 0.10694191959158987,
+      "max_weight": 23187458.27786606,
+      "ground_like": 0.9065656565656566,
+      "blue_rich": 0.0036075036075036075,
+      "empty": 0.1764069264069264,
+      "mean_um": 0.6850333475115994,
+      "chroma_percentiles": [
+        0.0,
+        0.038128732474552285,
+        0.22127788904447276,
+        0.7302478883772677
+      ]
+    }
+  ],
+  "tip_fraction": 0.93844710556206
+}

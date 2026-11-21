@@ -54,7 +54,7 @@ def clump_load(doc,mode):
     return loads,plan
 
 
-def sequence(starter,support,model,charge,paint,placement="uniform"):
+def lane_study(starter,support,model,charge,paint):
     doc=document("leveling",geometry(starter,support,True))
     if model!="recommended":
         doc["wet_rework"]["swept_pressure_um"]=25
@@ -68,6 +68,12 @@ def sequence(starter,support,model,charge,paint,placement="uniform"):
         for p in a["points"]:
             p[0]*=travel/542
             p[1]=28+(p[1]-28)*travel/542
+    return doc
+
+
+def sequence(starter,support,model,charge,paint,placement="uniform"):
+    doc=lane_study(starter,support,model,charge,paint)
+    travel=4*doc["brushes"]["flat"]
     left=int(np.ceil(28+.2*travel));right=int(np.ceil(28+.75*travel))
     ys=slice(40,61);xs=slice(left,right)
     rows=[]; images=[]

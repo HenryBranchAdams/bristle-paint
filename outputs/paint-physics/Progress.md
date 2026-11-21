@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+A lightly loaded flat moved 239.72 native units from tips into the belly on the first pull. Concentrating the next deposit among fewer hairs opened gaps but left little strong color. Selectively closing pre-existing traces in a returning wet pass barely changed its two clean prints. The recommended setup completed a 13-stroke journal with a reproducible fork. [Per-hair supply, return through trace films and journal costs](Second-pull.md) · [Current decision and next comparison](Roadmap.md#current-status)
+
 An exterior film-depth control restored gaps on both smooth and prepared ground while allowing a loaded flat to push a ridge. The recommended flat still gives stronger loaded grooves. Four successive pulls exposed a second limitation. As the flat runs dry the central band fades faster than it separates into rich tracks and exposed ground. [Film reach, two measured photographs and the replayable flat](First-wetting.md)
 
 A 25 µm pressure step reduced the loaded flick’s thickness-gradient change under fourfold handle refinement from 56% to 1.4%. It weakened the visible grooves and spread trace paint into previously dry sites on both supports. Finer pressure steps alone filled the gaps while finer tip stamps alone preserved them. The oil starter keeps its previous displacement rule. Next trace where pressure first moves paint beyond a wetted track and test that reach on the matched smooth and primed surfaces. [Swept pressure, two-tip piles, photographed crossings and support controls](Swept-pressure.md)
