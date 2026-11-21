@@ -30,6 +30,23 @@ def region_mass(engine, crop):
     return dict(crop=list(rectangle),**engine.material_mass(total,donor))
 
 
+def paint_summary(engine, crop=None):
+    """Summarize the current material cells in a preview without recording layer history."""
+    rect=engine.rectangle(crop)
+    amount=engine.surface("amount",rect)
+    total=math.fsum(amount)
+    mobile=math.fsum(engine.surface("mobile",rect))
+    cells=len(amount)
+    scale=engine.pixels_per_unit**2
+    result=dict(crop=list(rect),cells=cells,positive_cells=sum(v>0 for v in amount),
+                native_volume=total/scale,native_mobile_volume=mobile/scale)
+    ground=engine.config["canvas"].get("ground_map")
+    if ground:
+        unit=ground["paint_unit_um"]
+        result.update(mean_thickness_um=total/cells*unit,peak_thickness_um=max(amount)*unit)
+    return result
+
+
 def weigh(engine, crop=None):
     reading = engine.weigh()
     if crop is not None:

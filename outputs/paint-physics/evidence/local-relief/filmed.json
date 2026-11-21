@@ -1,0 +1,1745 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "rows": [
+    {
+      "rule": "recommended",
+      "sweep_um": 0,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "5c726729b0527e409a211e612e62afb567f2a07c43fde1f1a6ca5c8ee494570d",
+      "image_sha256": "3419cdaf5f9c4437f1cb4c346fc85744389a89f8a7db06d7790981799a52cbb2",
+      "ledger_error": 0.000101,
+      "held": 1512.93429,
+      "tagged_held": 1512.934291958809,
+      "prints": [
+        {
+          "net": 91.01714,
+          "tagged": 91.017142594857
+        },
+        {
+          "net": 84.98847,
+          "tagged": 84.98846941132773
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6355.2505847756465,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          0.9148712158203125,
+          -0.02054595947265625,
+          0.5806961059570312,
+          0.0011444091796875,
+          -0.377044677734375,
+          -0.0196380615234375,
+          0.2837066650390625,
+          0.298828125,
+          0.123016357421875,
+          -1.4879226684570312,
+          -1.6252670288085938,
+          1.9648361206054688,
+          -0.6934890747070312,
+          0.81207275390625,
+          -0.5945587158203125,
+          -0.5937652587890625,
+          0.16220855712890625,
+          -0.29894256591796875,
+          1.852325439453125,
+          -0.00481414794921875,
+          -0.51007080078125,
+          -1.3599014282226562
+        ],
+        "spacing_rms_px": 0.897492446362449,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.085332124129586,
+        "common_tip_supply": 0.9548130829376461
+      },
+      "whole_rms": 0.3307486625224772,
+      "tail_rows": 27,
+      "redistribution_rms_um": 2.485303270259842,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.878477224083646,
+          "off_axis_fraction": 0.005150555610300287,
+          "gradient_rms": 3.8355660372643605
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.865106858135306,
+          "off_axis_fraction": 0.006606889900224694,
+          "gradient_rms": 3.8970196515382507
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.727273401783734,
+          "off_axis_fraction": 0.015867944548585002,
+          "gradient_rms": 3.0276464228844633
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.163893989045874,
+          "off_axis_fraction": 0.019151481061531923,
+          "gradient_rms": 0.05029982330709248
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.14367736973039,
+          "off_axis_fraction": 0.020383348738009816,
+          "gradient_rms": 0.05064189067659318
+        }
+      }
+    },
+    {
+      "rule": "recommended",
+      "sweep_um": 25,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "75c67bfc8ecefa99f6f38048d9099b194c25b1e634db3c34ea21126cc6cbda84",
+      "image_sha256": "a40bc1d2493e88d6223b957e7a18cfe45dedfd292e6eac7d91e465cb1812805c",
+      "ledger_error": 9.7e-05,
+      "held": 1513.55814,
+      "tagged_held": 1513.5581364631653,
+      "prints": [
+        {
+          "net": 91.33022,
+          "tagged": 91.33021600501324
+        },
+        {
+          "net": 85.34343,
+          "tagged": 85.34342705810246
+        }
+      ],
+      "firm_pair_ms": 7433.586063301284,
+      "overlapping_firm_pair_ms": 6350.558866025646,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          0.9149932861328125,
+          -0.0205078125,
+          0.580657958984375,
+          0.0035400390625,
+          -0.37764739990234375,
+          -0.02011871337890625,
+          0.28357696533203125,
+          0.305389404296875,
+          0.11992645263671875,
+          -1.4885177612304688,
+          -1.6261138916015625,
+          1.9676666259765625,
+          -0.694244384765625,
+          0.8097610473632812,
+          -0.5945892333984375,
+          -0.5958709716796875,
+          0.16211700439453125,
+          -0.299102783203125,
+          1.852294921875,
+          -0.00574493408203125,
+          -0.5100631713867188,
+          -1.3596420288085938
+        ],
+        "spacing_rms_px": 0.8979620300035825,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.083434395168137,
+        "common_tip_supply": 0.9577445379865265
+      },
+      "whole_rms": 0.3219970299474436,
+      "tail_rows": 21,
+      "redistribution_rms_um": 3.559540811284588,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.669848988910914,
+          "off_axis_fraction": 0.001177893901220268,
+          "gradient_rms": 3.809794715793697
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.70177724410359,
+          "off_axis_fraction": 0.0022626231333379852,
+          "gradient_rms": 3.853109443262966
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.27195680718273,
+          "off_axis_fraction": 0.002600873017194203,
+          "gradient_rms": 2.6455192249354385
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -41.49053347490017,
+          "off_axis_fraction": 0.004046157832519866,
+          "gradient_rms": 0.04487320708176944
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -41.632898691315404,
+          "off_axis_fraction": 0.005034686513427286,
+          "gradient_rms": 0.04296414445835572
+        }
+      }
+    },
+    {
+      "rule": "recommended",
+      "sweep_um": 12.5,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "55b23612aede63af04dfc518240697b10bf058925e72d81444fb035b023b7496",
+      "image_sha256": "82040848757133150d28d214d6bf68b67c19d349ef5df9afcbcfbc3073e49b3d",
+      "ledger_error": 0.000205,
+      "held": 1513.64914,
+      "tagged_held": 1513.6491367816925,
+      "prints": [
+        {
+          "net": 91.38057,
+          "tagged": 91.38056650624083
+        },
+        {
+          "net": 85.39871,
+          "tagged": 85.39871329163836
+        }
+      ],
+      "firm_pair_ms": 7433.586063301284,
+      "overlapping_firm_pair_ms": 6350.558866025646,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          0.9149856567382812,
+          -0.02050018310546875,
+          0.5806427001953125,
+          0.00382232666015625,
+          -0.3777008056640625,
+          -0.02016448974609375,
+          0.2835693359375,
+          0.305877685546875,
+          0.119659423828125,
+          -1.4885482788085938,
+          -1.6261520385742188,
+          1.9680404663085938,
+          -0.6943206787109375,
+          0.8094940185546875,
+          -0.5945968627929688,
+          -0.596160888671875,
+          0.1621246337890625,
+          -0.2991180419921875,
+          1.8523025512695312,
+          -0.00582122802734375,
+          -0.5100631713867188,
+          -1.3596420288085938
+        ],
+        "spacing_rms_px": 0.8980125885293847,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.083213806152344,
+        "common_tip_supply": 0.9577037696607967
+      },
+      "whole_rms": 0.3218918334482979,
+      "tail_rows": 21,
+      "redistribution_rms_um": 3.6236751961853058,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.663530660438845,
+          "off_axis_fraction": 0.0011905904120964757,
+          "gradient_rms": 3.8123949124353116
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.70366293486079,
+          "off_axis_fraction": 0.002245582594366246,
+          "gradient_rms": 3.8533255643919375
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.269712534993054,
+          "off_axis_fraction": 0.002435681529244109,
+          "gradient_rms": 2.675275049361843
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -41.48256671982559,
+          "off_axis_fraction": 0.0037817937693807205,
+          "gradient_rms": 0.04568194274625228
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -41.65517447730111,
+          "off_axis_fraction": 0.00426752465519663,
+          "gradient_rms": 0.043590240717094615
+        }
+      }
+    },
+    {
+      "rule": "shared firm slope",
+      "sweep_um": 0,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "6c0762462183374eb2c3bbca19f6e0c6959dff058c60da39484e7aca04f40129",
+      "image_sha256": "eb16b9efa6ba87ffedc385a77223e3d99e7b7157c6133d42cb526afceebc4c7c",
+      "ledger_error": 0.00010063667059512227,
+      "held": 1512.12224,
+      "tagged_held": 1512.1222352981567,
+      "prints": [
+        {
+          "net": 90.57016,
+          "tagged": 90.5701609633738
+        },
+        {
+          "net": 84.62038,
+          "tagged": 84.62038060989109
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6299.605373237181,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          1.674530029296875,
+          -0.04166412353515625,
+          -0.35394287109375,
+          -0.4806365966796875,
+          -0.7843704223632812,
+          -0.026885986328125,
+          0.26454925537109375,
+          1.8308029174804688,
+          0.115692138671875,
+          -1.4774093627929688,
+          -1.657928466796875,
+          3.7454910278320312,
+          -1.0427398681640625,
+          0.7657089233398438,
+          -0.6095504760742188,
+          -3.1959152221679688,
+          0.04346466064453125,
+          -0.227569580078125,
+          1.6697540283203125,
+          1.0805130004882812,
+          -0.42649078369140625,
+          -1.3217926025390625
+        ],
+        "spacing_rms_px": 1.4201592211729437,
+        "reversed_order": 4,
+        "centroid_travel_px": -26.513724617336106,
+        "common_tip_supply": 0.948111792255857
+      },
+      "whole_rms": 0.33107053721320695,
+      "tail_rows": 28,
+      "redistribution_rms_um": 2.4740323881352637,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -42.077066043157814,
+          "off_axis_fraction": 0.011314076431698275,
+          "gradient_rms": 3.3514819372816964
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.99024611031402,
+          "off_axis_fraction": 0.013360174714095402,
+          "gradient_rms": 3.4112175266750024
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -42.53008400761755,
+          "off_axis_fraction": 0.02550414501627081,
+          "gradient_rms": 2.670127115064483
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.93695800082301,
+          "off_axis_fraction": 0.03357998430786558,
+          "gradient_rms": 0.049918762803270296
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -43.34792806110196,
+          "off_axis_fraction": 0.035398839136591115,
+          "gradient_rms": 0.04997763252361934
+        }
+      }
+    },
+    {
+      "rule": "shared firm slope",
+      "sweep_um": 25,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "ccc4eab87a15f31469a39c190bc75c1d47139a5b2aa9c6582c9abf0c26c6db00",
+      "image_sha256": "54d493676169c909514759e97fcb5fcc09759e65912c4f3e3f4e61fad2b9453c",
+      "ledger_error": 0.000122,
+      "held": 1512.78935,
+      "tagged_held": 1512.7893459796906,
+      "prints": [
+        {
+          "net": 90.80758,
+          "tagged": 90.80757845416404
+        },
+        {
+          "net": 84.87449,
+          "tagged": 84.87449077426263
+        }
+      ],
+      "firm_pair_ms": 7443.370399839745,
+      "overlapping_firm_pair_ms": 6303.134084775643,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          1.6744613647460938,
+          -0.0416717529296875,
+          -0.35382080078125,
+          -0.47937774658203125,
+          -0.7879180908203125,
+          -0.028778076171875,
+          0.26477813720703125,
+          1.8414154052734375,
+          0.11313629150390625,
+          -1.478179931640625,
+          -1.6587142944335938,
+          3.7593536376953125,
+          -1.044281005859375,
+          0.7653274536132812,
+          -0.6097259521484375,
+          -3.2114791870117188,
+          0.04288482666015625,
+          -0.22754669189453125,
+          1.66912841796875,
+          1.0820465087890625,
+          -0.4266357421875,
+          -1.3212051391601562
+        ],
+        "spacing_rms_px": 1.4242166058294838,
+        "reversed_order": 4,
+        "centroid_travel_px": -26.511168770168137,
+        "common_tip_supply": 0.9562968865011128
+      },
+      "whole_rms": 0.32250412345384455,
+      "tail_rows": 22,
+      "redistribution_rms_um": 3.4014886680486143,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.819653367911904,
+          "off_axis_fraction": 0.003305719106115079,
+          "gradient_rms": 3.336216471590376
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.864921833227484,
+          "off_axis_fraction": 0.005312751366328553,
+          "gradient_rms": 3.3708405829636283
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.912449782346904,
+          "off_axis_fraction": 0.0050017511291422945,
+          "gradient_rms": 2.5420881578033305
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.18817509411384,
+          "off_axis_fraction": 0.0061632481620534415,
+          "gradient_rms": 0.048043991188068895
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.65454991993879,
+          "off_axis_fraction": 0.0073381387124195185,
+          "gradient_rms": 0.04613939755409251
+        }
+      }
+    },
+    {
+      "rule": "shared firm slope",
+      "sweep_um": 12.5,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "6605664d256c5b7ce86487f673fb9d154e5953deca27751242e4aaa870d5d4e5",
+      "image_sha256": "8b35c0a9f0cb635efb191f64b1500419fbe8cb87d4c6c6424626834a233aa6fa",
+      "ledger_error": 0.00015827460492801038,
+      "held": 1512.88804,
+      "tagged_held": 1512.8880437612534,
+      "prints": [
+        {
+          "net": 90.85095,
+          "tagged": 90.85095424316907
+        },
+        {
+          "net": 84.92906,
+          "tagged": 84.92905689113931
+        }
+      ],
+      "firm_pair_ms": 7443.370399839745,
+      "overlapping_firm_pair_ms": 6303.134084775643,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          1.6744537353515625,
+          -0.04168701171875,
+          -0.35382843017578125,
+          -0.47930908203125,
+          -0.7883453369140625,
+          -0.0289764404296875,
+          0.2648162841796875,
+          1.8425521850585938,
+          0.1128997802734375,
+          -1.478271484375,
+          -1.6587677001953125,
+          3.7612991333007812,
+          -1.0445404052734375,
+          0.7653274536132812,
+          -0.6097564697265625,
+          -3.2135772705078125,
+          0.04282379150390625,
+          -0.22754669189453125,
+          1.6690444946289062,
+          1.082366943359375,
+          -0.42667388916015625,
+          -1.3211669921875
+        ],
+        "spacing_rms_px": 1.4247627875149387,
+        "reversed_order": 4,
+        "centroid_travel_px": -26.5108526478643,
+        "common_tip_supply": 0.9558959356957737
+      },
+      "whole_rms": 0.32230156413547617,
+      "tail_rows": 22,
+      "redistribution_rms_um": 3.4733284518848087,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.8344225769805,
+          "off_axis_fraction": 0.003281238236765416,
+          "gradient_rms": 3.3394019788687883
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.89002584209259,
+          "off_axis_fraction": 0.0051885177240881195,
+          "gradient_rms": 3.372006517062162
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.94452115736467,
+          "off_axis_fraction": 0.004569233635357687,
+          "gradient_rms": 2.584957857945309
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.19483999105885,
+          "off_axis_fraction": 0.005597314058589092,
+          "gradient_rms": 0.04896777695723233
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.632196912453914,
+          "off_axis_fraction": 0.006400268265868783,
+          "gradient_rms": 0.04668291230682976
+        }
+      }
+    },
+    {
+      "rule": "individual firm slope",
+      "sweep_um": 0,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "3ea5d2f499e12bad5403e969b83805da94fb54b351aabba92e973c06c28b6532",
+      "image_sha256": "7d692147d60c9ae91b619a9f82ab2f0f7e857a446bfd992cd2c33e1295c49d6c",
+      "ledger_error": 3.6358880606712773e-05,
+      "held": 1512.04298,
+      "tagged_held": 1512.0429801642895,
+      "prints": [
+        {
+          "net": 90.50935,
+          "tagged": 90.50934905758844
+        },
+        {
+          "net": 84.55062,
+          "tagged": 84.55061732782028
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6029.197373237187,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.2948379516601562,
+          2.1384658813476562,
+          1.6980438232421875,
+          -3.3650283813476562,
+          -0.6777496337890625,
+          0.5457839965820312,
+          2.0162429809570312,
+          -1.5286026000976562,
+          2.2430953979492188,
+          -1.3673248291015625,
+          -2.1791458129882812,
+          4.411018371582031,
+          -2.2757034301757812,
+          0.7206649780273438,
+          -4.031959533691406,
+          0.6939468383789062,
+          -0.568939208984375,
+          -0.11635589599609375,
+          3.0201263427734375,
+          0.263763427734375,
+          -0.223876953125,
+          -0.5455093383789062
+        ],
+        "spacing_rms_px": 2.0341898176415807,
+        "reversed_order": 2,
+        "centroid_travel_px": -26.61495076055112,
+        "common_tip_supply": 0.9556011548247826
+      },
+      "whole_rms": 0.3316242863956034,
+      "tail_rows": 27,
+      "redistribution_rms_um": 2.515461019857218,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.34396000937609,
+          "off_axis_fraction": 0.03080283258543686,
+          "gradient_rms": 3.8768287346484875
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -40.968391148472875,
+          "off_axis_fraction": 0.03424195233087555,
+          "gradient_rms": 4.015500990552139
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.36982422035833,
+          "off_axis_fraction": 0.04961344363484371,
+          "gradient_rms": 3.195997091628019
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.242936171288456,
+          "off_axis_fraction": 0.05793114650472863,
+          "gradient_rms": 0.061767947458216475
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.75305037238722,
+          "off_axis_fraction": 0.0594332779370263,
+          "gradient_rms": 0.060798678470207125
+        }
+      }
+    },
+    {
+      "rule": "individual firm slope",
+      "sweep_um": 25,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "232fcd9d886b36341aa61dfa403201fffc67629d7e9bfc2fb30c6c9e5352bbf3",
+      "image_sha256": "bde24e0a15983d7b3315398a31f6a8bea5dbe294c14c6fae5d568ddd6a178f17",
+      "ledger_error": 0.000118,
+      "held": 1512.65015,
+      "tagged_held": 1512.6501499414444,
+      "prints": [
+        {
+          "net": 90.64245,
+          "tagged": 90.64244635624577
+        },
+        {
+          "net": 84.69151,
+          "tagged": 84.69150785709739
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6029.197373237187,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.2945632934570312,
+          2.1385040283203125,
+          1.69781494140625,
+          -3.3710250854492188,
+          -0.6722793579101562,
+          0.5440673828125,
+          2.0215835571289062,
+          -1.5154647827148438,
+          2.2480621337890625,
+          -1.3868560791015625,
+          -2.1859588623046875,
+          4.443443298339844,
+          -2.2946014404296875,
+          0.7359695434570312,
+          -4.0633697509765625,
+          0.6974945068359375,
+          -0.5673294067382812,
+          -0.11650848388671875,
+          3.0232467651367188,
+          0.262908935546875,
+          -0.22541046142578125,
+          -0.5445175170898438
+        ],
+        "spacing_rms_px": 2.042979629129323,
+        "reversed_order": 2,
+        "centroid_travel_px": -26.611690355383832,
+        "common_tip_supply": 0.9562451050897696
+      },
+      "whole_rms": 0.32324518398903385,
+      "tail_rows": 22,
+      "redistribution_rms_um": 3.442084087915853,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.258072451802526,
+          "off_axis_fraction": 0.0076424912750466,
+          "gradient_rms": 3.881586894576198
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.1464025776439,
+          "off_axis_fraction": 0.010567237864201044,
+          "gradient_rms": 3.9876780781500956
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.44283445458342,
+          "off_axis_fraction": 0.010441098512583376,
+          "gradient_rms": 2.845540392156428
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.22180947473598,
+          "off_axis_fraction": 0.010612569318162275,
+          "gradient_rms": 0.05345087022071864
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.659903786417416,
+          "off_axis_fraction": 0.011280764194908977,
+          "gradient_rms": 0.05212239174673582
+        }
+      }
+    },
+    {
+      "rule": "individual firm slope",
+      "sweep_um": 12.5,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "47d9e69a01fd7963d989ab704eebf1ba165552a5e0169019a7685d3367725569",
+      "image_sha256": "061dd77bee03a143d1489bf2d25b766546d3042033e1eb4bc6a44f58551d2f0a",
+      "ledger_error": 0.000116,
+      "held": 1512.73946,
+      "tagged_held": 1512.7394593954086,
+      "prints": [
+        {
+          "net": 90.6703,
+          "tagged": 90.67029586686459
+        },
+        {
+          "net": 84.73704,
+          "tagged": 84.73703883203747
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6029.197373237187,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.2946624755859375,
+          2.1386260986328125,
+          1.697784423828125,
+          -3.372161865234375,
+          -0.6714401245117188,
+          0.5439682006835938,
+          2.0222320556640625,
+          -1.5136795043945312,
+          2.2479324340820312,
+          -1.3887557983398438,
+          -2.18695068359375,
+          4.447845458984375,
+          -2.2991180419921875,
+          0.7401123046875,
+          -4.0676422119140625,
+          0.6977386474609375,
+          -0.5668106079101562,
+          -0.1165313720703125,
+          3.023681640625,
+          0.2628173828125,
+          -0.225494384765625,
+          -0.5444488525390625
+        ],
+        "spacing_rms_px": 2.044274032230635,
+        "reversed_order": 2,
+        "centroid_travel_px": -26.611432614533797,
+        "common_tip_supply": 0.956037368741578
+      },
+      "whole_rms": 0.32302643022080774,
+      "tail_rows": 22,
+      "redistribution_rms_um": 3.5469711328249844,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.24978918282995,
+          "off_axis_fraction": 0.007640192941183233,
+          "gradient_rms": 3.8884885522975607
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.167453231863185,
+          "off_axis_fraction": 0.01044704232520528,
+          "gradient_rms": 3.9892278522936038
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.413635624895626,
+          "off_axis_fraction": 0.01006988719338929,
+          "gradient_rms": 2.8755227283338183
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.15147370572503,
+          "off_axis_fraction": 0.010090983874824997,
+          "gradient_rms": 0.054053185986751635
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.63789265805601,
+          "off_axis_fraction": 0.010363788265465487,
+          "gradient_rms": 0.052439811533243515
+        }
+      }
+    },
+    {
+      "rule": "individual wet slope",
+      "sweep_um": 0,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "60715089d3835a11700896fc796dbc65305e8e700ffbdab701c8664310b40882",
+      "image_sha256": "bd3edc81b7710096f9efe703bf71b3220f0d2238149a3a1639a5bb473af369b8",
+      "ledger_error": 8.8e-05,
+      "held": 1510.6833,
+      "tagged_held": 1510.6832987070084,
+      "prints": [
+        {
+          "net": 90.48973,
+          "tagged": 90.48972750171319
+        },
+        {
+          "net": 84.4575,
+          "tagged": 84.45749615535635
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6064.925384775647,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.5454864501953125,
+          2.376922607421875,
+          1.2313766479492188,
+          -1.6137542724609375,
+          -1.21173095703125,
+          -2.3189544677734375,
+          3.1112060546875,
+          -0.9769973754882812,
+          1.1007919311523438,
+          -0.5453643798828125,
+          -1.0399856567382812,
+          1.6967697143554688,
+          -1.0290603637695312,
+          0.41590118408203125,
+          -1.987579345703125,
+          -0.28272247314453125,
+          -1.6600341796875,
+          -0.00930023193359375,
+          2.8238067626953125,
+          0.15155029296875,
+          -1.0329971313476562,
+          -0.25627899169921875
+        ],
+        "spacing_rms_px": 1.5411959502551924,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.443014061969258,
+        "common_tip_supply": 0.9419403137402115
+      },
+      "whole_rms": 0.3259667196154857,
+      "tail_rows": 26,
+      "redistribution_rms_um": 2.8987572335582037,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.6347277153525,
+          "off_axis_fraction": 0.03814624474623562,
+          "gradient_rms": 3.971584458152368
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.00316089210767,
+          "off_axis_fraction": 0.041313677989567296,
+          "gradient_rms": 4.134833104379497
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.25930941659546,
+          "off_axis_fraction": 0.07208514822774939,
+          "gradient_rms": 2.9712520905491075
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.4207418095568,
+          "off_axis_fraction": 0.05235526223402657,
+          "gradient_rms": 0.05816591819430289
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.654627861503165,
+          "off_axis_fraction": 0.05364072853992058,
+          "gradient_rms": 0.059129597673199266
+        }
+      }
+    },
+    {
+      "rule": "individual wet slope",
+      "sweep_um": 25,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "225215d9b9dc159068c66b81004fca4b1394abedb19a77113aae596c1cb0180b",
+      "image_sha256": "4e9eaa65b2246cb1fb5496e8a3b6c8da15f589a6d41f4e6e1bf46e8d68e73d45",
+      "ledger_error": 4.3e-05,
+      "held": 1511.36617,
+      "tagged_held": 1511.3661658763885,
+      "prints": [
+        {
+          "net": 90.60779,
+          "tagged": 90.60778862740544
+        },
+        {
+          "net": 84.6096,
+          "tagged": 84.60959852855262
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6071.785659134622,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.7828369140625,
+          2.4179229736328125,
+          1.64385986328125,
+          -0.9690170288085938,
+          -1.7705001831054688,
+          -0.5166778564453125,
+          0.7225799560546875,
+          -0.29241180419921875,
+          1.8643646240234375,
+          -0.6068267822265625,
+          -1.1391143798828125,
+          2.1041030883789062,
+          -2.2734222412109375,
+          0.7694931030273438,
+          -0.5936279296875,
+          -1.1693572998046875,
+          -2.5764999389648438,
+          -0.3527679443359375,
+          3.3570098876953125,
+          0.8042221069335938,
+          -1.7357864379882812,
+          -0.8228988647460938
+        ],
+        "spacing_rms_px": 1.5967846802504206,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.255578414253566,
+        "common_tip_supply": 0.9438429245718866
+      },
+      "whole_rms": 0.3182576148429172,
+      "tail_rows": 26,
+      "redistribution_rms_um": 4.1539150581462945,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.63830996786125,
+          "off_axis_fraction": 0.011238374724767769,
+          "gradient_rms": 4.206784516755341
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.430950816087176,
+          "off_axis_fraction": 0.014883411708854532,
+          "gradient_rms": 4.308445184270274
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.543012468998874,
+          "off_axis_fraction": 0.025449272356762278,
+          "gradient_rms": 2.418677948931636
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.39200652998659,
+          "off_axis_fraction": 0.019320689601502027,
+          "gradient_rms": 0.04521017420554897
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.50466708579211,
+          "off_axis_fraction": 0.020417713717225252,
+          "gradient_rms": 0.04558862159944264
+        }
+      }
+    },
+    {
+      "rule": "individual wet slope",
+      "sweep_um": 12.5,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "85d3274a1500bb32c470b7382f941d072375277a8caa33a54d396ec62f559bba",
+      "image_sha256": "eb94a6c1a5933031dbb39fea3884005038ea982e423819dfd49e2d7d17c16177",
+      "ledger_error": 7.810001443431247e-05,
+      "held": 1511.43855,
+      "tagged_held": 1511.4385495185852,
+      "prints": [
+        {
+          "net": 90.63694,
+          "tagged": 90.63694246139522
+        },
+        {
+          "net": 84.65477,
+          "tagged": 84.65477266561562
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6075.492659134622,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.6933975219726562,
+          2.394317626953125,
+          1.5935821533203125,
+          -0.9257736206054688,
+          -1.7924957275390625,
+          -0.5326766967773438,
+          0.6098098754882812,
+          -0.17132568359375,
+          1.9062042236328125,
+          -0.5863876342773438,
+          -1.1759796142578125,
+          2.0941009521484375,
+          -2.3281402587890625,
+          0.9481964111328125,
+          -0.6632232666015625,
+          -1.170501708984375,
+          -2.673492431640625,
+          -0.3715362548828125,
+          3.4250030517578125,
+          0.84625244140625,
+          -1.8035736083984375,
+          -0.8388824462890625
+        ],
+        "spacing_rms_px": 1.616095395527653,
+        "reversed_order": 3,
+        "centroid_travel_px": -26.24605129076087,
+        "common_tip_supply": 0.9446753575325175
+      },
+      "whole_rms": 0.31825021478459303,
+      "tail_rows": 21,
+      "redistribution_rms_um": 4.2548154480033,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.67671999945959,
+          "off_axis_fraction": 0.011326920342023023,
+          "gradient_rms": 4.1955033001063535
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.5064431436419,
+          "off_axis_fraction": 0.014937822558107666,
+          "gradient_rms": 4.286077643427912
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.715139367555544,
+          "off_axis_fraction": 0.024817475458723818,
+          "gradient_rms": 2.4049654408739864
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.55214086837424,
+          "off_axis_fraction": 0.018280893999495555,
+          "gradient_rms": 0.04517155895018128
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.5551598028668,
+          "off_axis_fraction": 0.019625168000172628,
+          "gradient_rms": 0.04582147711800762
+        }
+      }
+    },
+    {
+      "rule": "film-screened firm slope",
+      "sweep_um": 0,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "ed42bf8e76d72dc515f5b6823080eccba2aa73150f43e769810b2c4bd0695747",
+      "image_sha256": "fece5a039d26cb0034d7a9dd8742b99c37ccbcfbafb53ecd4acc5ceda7970f05",
+      "ledger_error": 8.211387421397376e-05,
+      "held": 1512.1749,
+      "tagged_held": 1512.1748992204666,
+      "prints": [
+        {
+          "net": 90.48737,
+          "tagged": 90.48737061536818
+        },
+        {
+          "net": 84.48544,
+          "tagged": 84.48543642600731
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6059.9518399038525,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.1599349975585938,
+          2.011688232421875,
+          1.6598129272460938,
+          -3.4333648681640625,
+          -0.33553314208984375,
+          0.6043014526367188,
+          1.617218017578125,
+          -1.374053955078125,
+          2.10162353515625,
+          -1.2098464965820312,
+          -2.0857315063476562,
+          4.1813812255859375,
+          -2.6829071044921875,
+          1.1871337890625,
+          -3.86871337890625,
+          0.8114471435546875,
+          -0.6537017822265625,
+          -0.1219482421875,
+          2.8541336059570312,
+          0.29366302490234375,
+          -0.18741607666015625,
+          -0.42034149169921875
+        ],
+        "spacing_rms_px": 1.9742692622606273,
+        "reversed_order": 2,
+        "centroid_travel_px": -26.60873777970024,
+        "common_tip_supply": 0.9519874362025093
+      },
+      "whole_rms": 0.33194968070634745,
+      "tail_rows": 27,
+      "redistribution_rms_um": 2.4935516376146905,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.41315535329594,
+          "off_axis_fraction": 0.029973385762342347,
+          "gradient_rms": 3.860660105742378
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.0598820333294,
+          "off_axis_fraction": 0.03274556363303085,
+          "gradient_rms": 3.999351287650357
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.58373818946786,
+          "off_axis_fraction": 0.04774214362411315,
+          "gradient_rms": 3.169002767137325
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.544514674437785,
+          "off_axis_fraction": 0.05335407652789508,
+          "gradient_rms": 0.06072432790740741
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -43.05573818666757,
+          "off_axis_fraction": 0.05614205153852915,
+          "gradient_rms": 0.05938898393079162
+        }
+      }
+    },
+    {
+      "rule": "film-screened firm slope",
+      "sweep_um": 25,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "ebd785278af432fe080ae54c39b09f3b51ba846234028f70992c8e639e98e0d5",
+      "image_sha256": "975bb454675d5419109d8005541ff4f16f1c24514a3975479df67feda5f6a8b4",
+      "ledger_error": 5.2479831992968684e-05,
+      "held": 1512.71931,
+      "tagged_held": 1512.719313621521,
+      "prints": [
+        {
+          "net": 90.64824,
+          "tagged": 90.64824153978718
+        },
+        {
+          "net": 84.70533,
+          "tagged": 84.70533298189021
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6061.342089903853,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.2205276489257812,
+          2.0588302612304688,
+          1.6714019775390625,
+          -3.4768829345703125,
+          -0.3510894775390625,
+          0.6194915771484375,
+          1.6616058349609375,
+          -1.3891143798828125,
+          2.1432418823242188,
+          -1.282958984375,
+          -2.1039505004882812,
+          4.277946472167969,
+          -2.700042724609375,
+          1.2050704956054688,
+          -3.9793548583984375,
+          0.8561553955078125,
+          -0.6857376098632812,
+          -0.11209869384765625,
+          2.8834762573242188,
+          0.28676605224609375,
+          -0.19841766357421875,
+          -0.4195709228515625
+        ],
+        "spacing_rms_px": 2.013374070695456,
+        "reversed_order": 2,
+        "centroid_travel_px": -26.608234239661176,
+        "common_tip_supply": 0.9563104644778297
+      },
+      "whole_rms": 0.32329360108678556,
+      "tail_rows": 22,
+      "redistribution_rms_um": 3.3991994403198915,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.22308816000907,
+          "off_axis_fraction": 0.007147363207305029,
+          "gradient_rms": 3.9005809491435732
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.11042634568893,
+          "off_axis_fraction": 0.010019286631086534,
+          "gradient_rms": 4.007432753204036
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.42941463845717,
+          "off_axis_fraction": 0.009812851609792122,
+          "gradient_rms": 2.8661074851453106
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.12755057017991,
+          "off_axis_fraction": 0.010080701729021894,
+          "gradient_rms": 0.054151636145497756
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.60083174362079,
+          "off_axis_fraction": 0.01114313939362276,
+          "gradient_rms": 0.052361735491416525
+        }
+      }
+    },
+    {
+      "rule": "film-screened firm slope",
+      "sweep_um": 12.5,
+      "mark": 4,
+      "mode": "starter",
+      "refinement": 1,
+      "tip_track_steps": 1,
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "disable_bend_on_prints": false,
+      "matched_path_rms": null,
+      "initial": "8f2583de2c55cbc50e4f6b58122a7de93a9729ab6b0f4235204ca3f029a2c79c",
+      "post_stroke": "fec0aaaf726c10b6fe7617021e80e3581dc6a57af47355686b173d6c6e46dac0",
+      "image_sha256": "d89bb1d3fb7a7d0557f81d8e55e222b7cae9e4045eef9b65a3a91f0523229449",
+      "ledger_error": 8.7e-05,
+      "held": 1512.80833,
+      "tagged_held": 1512.8083318471909,
+      "prints": [
+        {
+          "net": 90.67341,
+          "tagged": 90.67340735097049
+        },
+        {
+          "net": 84.75097,
+          "tagged": 84.75096751469707
+        }
+      ],
+      "firm_pair_ms": 7439.841688301284,
+      "overlapping_firm_pair_ms": 6050.221089903854,
+      "pair_motion": {
+        "pairs": 22,
+        "pair_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "spacing_change_px": [
+          -1.2263336181640625,
+          2.0634765625,
+          1.6741714477539062,
+          -3.4816818237304688,
+          -0.35433197021484375,
+          0.61834716796875,
+          1.6709518432617188,
+          -1.3931884765625,
+          2.1472091674804688,
+          -1.2901153564453125,
+          -2.10546875,
+          4.287933349609375,
+          -2.7014999389648438,
+          1.2060012817382812,
+          -3.98992919921875,
+          0.85858154296875,
+          -0.6874618530273438,
+          -0.11151885986328125,
+          2.8878173828125,
+          0.28612518310546875,
+          -0.2003631591796875,
+          -0.41898345947265625
+        ],
+        "spacing_rms_px": 2.017574493765506,
+        "reversed_order": 2,
+        "centroid_travel_px": -26.607873336128566,
+        "common_tip_supply": 0.9559737186904059
+      },
+      "whole_rms": 0.32309317201870225,
+      "tail_rows": 22,
+      "redistribution_rms_um": 3.4850739338819903,
+      "stages": {
+        "direct_tip_um": {
+          "tangent_deg_from_down": -41.21643109357019,
+          "off_axis_fraction": 0.007168320824778066,
+          "gradient_rms": 3.9125835396084785
+        },
+        "net_contact_um": {
+          "tangent_deg_from_down": -41.13033714531338,
+          "off_axis_fraction": 0.009951658708109526,
+          "gradient_rms": 4.013774099616508
+        },
+        "final_depth_um": {
+          "tangent_deg_from_down": -41.42303726763227,
+          "off_axis_fraction": 0.009488656466931198,
+          "gradient_rms": 2.901976414016598
+        },
+        "albedo_contrast": {
+          "tangent_deg_from_down": -42.0636621780254,
+          "off_axis_fraction": 0.009964345496857879,
+          "gradient_rms": 0.054858114244216306
+        },
+        "visible_contrast": {
+          "tangent_deg_from_down": -42.49843041343228,
+          "off_axis_fraction": 0.01037703450074599,
+          "gradient_rms": 0.05303246284315438
+        }
+      }
+    }
+  ]
+}

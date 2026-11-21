@@ -1,0 +1,117 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "rows": [
+    {
+      "crop": [
+        118,
+        133,
+        48,
+        24
+      ],
+      "read": "current preview + paint summary",
+      "elapsed_s": 0.0014024999691173434,
+      "file_bytes": 1529,
+      "reply_bytes": 2349,
+      "revision": 18,
+      "paint_summary": {
+        "crop": [
+          118,
+          133,
+          48,
+          24
+        ],
+        "cells": 1152,
+        "positive_cells": 844,
+        "native_volume": 24.829652533140575,
+        "native_mobile_volume": 23.792404610063954,
+        "mean_thickness_um": 13.794251407300319,
+        "peak_thickness_um": 66.29841804504395
+      }
+    },
+    {
+      "crop": [
+        118,
+        133,
+        48,
+        24
+      ],
+      "read": "current fields",
+      "elapsed_s": 0.002481292001903057,
+      "file_bytes": 38935,
+      "reply_bytes": 291,
+      "revision": 18
+    },
+    {
+      "crop": [
+        118,
+        133,
+        48,
+        24
+      ],
+      "read": "ordered history",
+      "elapsed_s": 1.4637967500602826,
+      "file_bytes": 93135,
+      "reply_bytes": 298,
+      "revision": 18,
+      "entries": 6680,
+      "max_per_cell": 11
+    },
+    {
+      "crop": [
+        40,
+        103,
+        200,
+        100
+      ],
+      "read": "current preview + paint summary",
+      "elapsed_s": 0.0038122909609228373,
+      "file_bytes": 9775,
+      "reply_bytes": 2353,
+      "revision": 18,
+      "paint_summary": {
+        "crop": [
+          40,
+          103,
+          200,
+          100
+        ],
+        "cells": 20000,
+        "positive_cells": 6012,
+        "native_volume": 145.89396345010783,
+        "native_mobile_volume": 140.63259817492406,
+        "mean_thickness_um": 4.6686068304034505,
+        "peak_thickness_um": 84.71704483032227
+      }
+    },
+    {
+      "crop": [
+        40,
+        103,
+        200,
+        100
+      ],
+      "read": "current fields",
+      "elapsed_s": 0.019648000015877187,
+      "file_bytes": 467839,
+      "reply_bytes": 292,
+      "revision": 18
+    },
+    {
+      "crop": [
+        40,
+        103,
+        200,
+        100
+      ],
+      "read": "ordered history",
+      "elapsed_s": 1.4930177089991048,
+      "file_bytes": 820156,
+      "reply_bytes": 299,
+      "revision": 18,
+      "entries": 44063,
+      "max_per_cell": 11
+    }
+  ],
+  "revision_id": "3e576ca857e1a3121a1b22484c3acd9ff42fd614e867b6dcd4da062d97476130",
+  "rgb_sha256": "a0b444c8cf9c2c22f20b2bd4b7ced54500ad1f0f96f0749cc3d36b0089f1a363"
+}

@@ -326,6 +326,24 @@ def oil_journal(folder):
     assert config_of(exported)==config_of(study) and exported["actions"]==study["actions"][:2]
     assert exported["wet_tip_shape"]=="exterior_fraction"
     assert exported["bundle_contact"]=={"drive":"previous_contact"}
+    fast=folder/"oil-fast.sqlite"
+    fast_doc=folder/"oil-fast.json"
+    crop=[35,40,80,32]
+    responses=cli("serve",fast,"--oil-fast",requests=[
+        load,stroke,dict(op="observe",crop=crop,view_divisor=2,paint_summary=True),dict(op="quit")])
+    report=responses[-2]["paint_summary"]
+    assert responses[-2]["revision"]==len(exported["actions"])
+    cli("export",fast,fast_doc)
+    recipe=json.loads(fast_doc.read_text())
+    assert recipe=={k:v for k,v in exported.items() if k!="leveling"}
+    with Engine(recipe) as fast_brush:
+        for action in recipe["actions"]: fast_brush.apply(action)
+        cell_heights=fast_brush.surface("amount",crop)
+        assert report["positive_cells"]==sum(h>0 for h in cell_heights)
+        assert report["native_volume"]==math.fsum(cell_heights)/fast_brush.pixels_per_unit**2
+        assert report["native_mobile_volume"]==math.fsum(fast_brush.surface("mobile",crop))/fast_brush.pixels_per_unit**2
+    reopened=cli("serve",fast,requests=[dict(op="observe",crop=crop,paint_summary=True),dict(op="quit")])[-2]
+    assert reopened["paint_summary"]==report and reopened["revision_id"]==responses[-2]["revision_id"]
     # Reopening a prior starter with --oil must retain its saved setup.
     previous=dict(exported)
     previous.pop("bundle_contact")

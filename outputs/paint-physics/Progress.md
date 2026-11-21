@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Resting ridge flow now skips copies of cells with no paint crossing a face. The dense wait and a six-gesture wave passage replayed with matching pixels and material statistics. Individual tip steering broke up some loaded tracks but weakened coverage and failed to sustain the wiped stroke. [Film, painting passage, timing and next delivery test](Field-checkpoint.md)
+
 More interior tip paint strengthened the light pull and made its tracks more persistent. On prepared ground the same hair dominated 90% of paired direct deposits by weight at 1 mm separation. The recommended flat can move the center of a wiped band about 1.25 mm either way by shifting its lean during the stroke. [Filmed lift, 56 oil scans and a replayable weight shift](Accepted-feed.md)
 
 The wiped flat deposited 9.17 units at light pressure, including 7.25 directly from the exterior at the tips. Restricting grain transfer weakened the light mark and left the loaded grooves equally parallel. A new replay query follows paint in one brush store into subsequent strokes. [Source isolation, four filmed lifts and the next supply test](Coat-access.md)

@@ -59,6 +59,9 @@ struct RidgeFlow {
     uint64_t steps = 0, limited_donors = 0;
     std::vector<Node> nodes;
     std::vector<Cell> rows[2];
+    // Cells incident to a nonzero flux, in the original row-major reduction order.
+    std::vector<int> flowing_columns;
+    std::vector<size_t> row_start;
     std::function<void(Cell&,float)> settle_before_mix;
     std::function<void(size_t)> demote_fixed_pass;
 
@@ -72,6 +75,7 @@ struct RidgeFlow {
         x0 = w;
         y0 = h;
         nodes.resize(size_t(w) * h);
+        row_start.resize(size_t(h) + 1);
         for (auto &row : rows)
             row.resize(w);
     }
@@ -272,23 +276,34 @@ struct RidgeFlow {
     }
     void transport(std::vector<Cell> &canvas, double dt, double lifetime) {
         const double factor = dt / dx;
-        const int width = x1 - x0 + 1;
         // An incoming pigment must never inherit the wet fraction of settled paint,
         // or reactivate its tracer. Split off the stationary share before advection.
-        if (settle_before_mix) {
-            for (int y=y0; y<=y1; ++y)
-                for (int x=x0; x<=x1; ++x) {
-                    size_t i=index(x,y);
-                    if (nodes[i].east || nodes[i].south || (x>x0 && nodes[i-1].east) ||
-                        (y>y0 && nodes[i-w].south))
-                        settle_before_mix(canvas[i],float(time));
-                }
-        }
+        flowing_columns.clear();
         for (int y = y0; y <= y1; ++y) {
-            Cell *row = rows[y % 2].data();
-            std::copy_n(&canvas[index(x0, y)], width, row + x0);
+            row_start[y] = flowing_columns.size();
             for (int x = x0; x <= x1; ++x) {
                 size_t i = index(x, y);
+                if (nodes[i].east || nodes[i].south || (x>x0 && nodes[i-1].east) ||
+                    (y>y0 && nodes[i-w].south)) {
+                    flowing_columns.push_back(x);
+                    if (settle_before_mix)
+                        settle_before_mix(canvas[i],float(time));
+                }
+            }
+        }
+        row_start[y1+1] = flowing_columns.size();
+        auto commit_row = [&](int y) {
+            for (size_t pos=row_start[y]; pos<row_start[y+1]; ++pos) {
+                int x=flowing_columns[pos];
+                canvas[index(x,y)] = rows[y % 2][x];
+            }
+        };
+        for (int y = y0; y <= y1; ++y) {
+            Cell *row = rows[y % 2].data();
+            for (size_t pos=row_start[y]; pos<row_start[y+1]; ++pos) {
+                int x=flowing_columns[pos];
+                size_t i = index(x, y);
+                row[x] = canvas[i];
                 const Node &n = nodes[i];
                 if (n.wet() <= 0)
                     continue;
@@ -346,9 +361,9 @@ struct RidgeFlow {
                 }
             }
             if (y > y0)
-                std::copy_n(rows[(y - 1) % 2].data() + x0, width, &canvas[index(x0, y - 1)]);
+                commit_row(y-1);
         }
-        std::copy_n(rows[y1 % 2].data() + x0, width, &canvas[index(x0, y1)]);
+        commit_row(y1);
     }
     void advance(std::vector<Cell> &canvas, double target, double lifetime,
                  void (*observe_ms)(double) = nullptr, double interval_ms = 0) {

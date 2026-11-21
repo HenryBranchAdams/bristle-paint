@@ -13,7 +13,7 @@ from contextlib import contextmanager
 
 from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
 from material_grid import regrid
-from measurement import brush_inventory, trace_csv, weigh, write_measurement
+from measurement import paint_summary, brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
 from orientation import orient_stroke, turn_lift_stroke
@@ -24,6 +24,7 @@ from film_view import FilmView
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
+STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
 RANGE_WIPE_ENGINE = "26c9da4eeb3eef0eacfe4acc500aa06ddf8557027df26dcef1066bc7263cf4b0"
 PRE_RANGE_WIPE_ENGINE = "4f7fbfa07b3878cdf9b75fc39ea3f086ebe59e13ac472c37f71f33e22ff3581c"
 SWEPT_PRESSURE_ENGINE = "82235d80319d1cc2fb0195d1e92822943a7719b451bc0facc5431e944d2fad43"
@@ -229,7 +230,7 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
-    if row["engine"] not in (ENGINE_ID,RANGE_WIPE_ENGINE,PRE_RANGE_WIPE_ENGINE,SWEPT_PRESSURE_ENGINE,RESOLVED_CONTACT_ENGINE,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
+    if row["engine"] not in (ENGINE_ID,STORE_ORIGIN_ENGINE,RANGE_WIPE_ENGINE,PRE_RANGE_WIPE_ENGINE,SWEPT_PRESSURE_ENGINE,RESOLVED_CONTACT_ENGINE,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
                              REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
                              MATERIAL_GRID_REFERENCE_ENGINE,TIP_PROFILE_REFERENCE_ENGINE,BEND_REFERENCE_ENGINE):
@@ -424,7 +425,7 @@ class Session:
             dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh", "inventory"):
-            allowed = {"observe":("op","crop","view_divisor","light"), "measure":("op","crop","opaque_pair","layers"),
+            allowed = {"observe":("op","crop","view_divisor","light","paint_summary"), "measure":("op","crop","opaque_pair","layers"),
                        "weigh":("op","crop"), "inventory":("op","brush","bins","tip_profile")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
@@ -457,7 +458,12 @@ class Session:
                                               message.get("tip_profile", False))
                     result = dict(revision=self.revision,revision_id=self.digest,**reading)
                 else:
+                    summary=message.get("paint_summary",False)
+                    if not isinstance(summary,bool):
+                        raise ValueError("paint_summary must be a boolean")
                     result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop,message.get("view_divisor",1),message.get("light")), **self.engine.stats())
+                    if summary:
+                        result["paint_summary"]=paint_summary(self.engine,crop)
                 self.db.commit()
                 return result
             except BaseException:
@@ -517,10 +523,12 @@ class Session:
         return result
 
 
-def serve(path, initial, oil=False):
-    if oil:
+def serve(path, initial, oil=False, oil_fast=False):
+    if oil or oil_fast:
         document = read(ROOT.parent/"studies"/"artist-flat.json")
         document["actions"] = []
+        if oil_fast:
+            document.pop("leveling")
     else:
         document = read(initial) if initial is not None else None
     if not path.exists():
@@ -667,6 +675,7 @@ def main():
     start=s.add_mutually_exclusive_group()
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
+    start.add_argument("--oil-fast",action="store_true",help="start with the oil flat and pressure displacement, with resting leveling off")
     f=sub.add_parser("fork",help="branch a saved painting at a revision");f.add_argument("session",type=Path);f.add_argument("revision",type=int);f.add_argument("destination",type=Path)
     x=sub.add_parser("export",help="export a replayable document");x.add_argument("session",type=Path);x.add_argument("study",type=Path);x.add_argument("--at",type=int)
     sub.add_parser("build",help="compile the bundled C++ kernel for this computer")
@@ -745,7 +754,7 @@ def main():
             raise ValueError("use a separate destination for the transfer trace")
         print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
-        serve(a.session,a.study,a.oil)
+        serve(a.session,a.study,a.oil,a.oil_fast)
     elif a.op=="fork":
         print(encode(fork(a.session,a.revision,a.destination)))
     elif a.op=="export":
