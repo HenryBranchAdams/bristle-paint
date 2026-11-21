@@ -1,0 +1,181 @@
+{
+  "kernel": "bfed830dc197ce86",
+  "rows": [
+    {
+      "bed": "bare",
+      "peak": 0.05,
+      "no_new_pigment": 0.10694652673663169,
+      "prepared_prefix": "a5bd406223b64b11231df735ed5b185b30cc2d6dce0a911795e333030d749466",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 0.61473,
+      "remaining": 539.79386,
+      "no_brush_deposit": 0.8790604697651174,
+      "no_added_height": 0.10694652673663169,
+      "mean_added_um": 0.06844682991504669,
+      "above_1um": 0.019490254872563718,
+      "above_10um": 0.0,
+      "low_visible_change": 0.9105447276361819,
+      "balance": 7.503528422603267e-06
+    },
+    {
+      "bed": "bare",
+      "peak": 0.1,
+      "no_new_pigment": 0.013993003498250875,
+      "prepared_prefix": "a5bd406223b64b11231df735ed5b185b30cc2d6dce0a911795e333030d749466",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 1.80312,
+      "remaining": 538.60546,
+      "no_brush_deposit": 0.7321339330334833,
+      "no_added_height": 0.013993003498250875,
+      "mean_added_um": 0.20461539924144745,
+      "above_1um": 0.06196901549225387,
+      "above_10um": 0.0,
+      "low_visible_change": 0.7566216891554223,
+      "balance": 1.8e-05
+    },
+    {
+      "bed": "bare",
+      "peak": 0.2,
+      "no_new_pigment": 0.0,
+      "prepared_prefix": "a5bd406223b64b11231df735ed5b185b30cc2d6dce0a911795e333030d749466",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 6.48185,
+      "remaining": 533.92673,
+      "no_brush_deposit": 0.31784107946026985,
+      "no_added_height": 0.0,
+      "mean_added_um": 0.6769629120826721,
+      "above_1um": 0.2783608195902049,
+      "above_10um": 0.0,
+      "low_visible_change": 0.3843078460769615,
+      "balance": 1.9e-05
+    },
+    {
+      "bed": "bare",
+      "peak": 0.4,
+      "no_new_pigment": 0.0,
+      "prepared_prefix": "a5bd406223b64b11231df735ed5b185b30cc2d6dce0a911795e333030d749466",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 27.81887,
+      "remaining": 512.58974,
+      "no_brush_deposit": 0.005997001499250375,
+      "no_added_height": 0.0,
+      "mean_added_um": 1.8361793756484985,
+      "above_1um": 0.7251374312843578,
+      "above_10um": 0.0,
+      "low_visible_change": 0.0029985007496251873,
+      "balance": 1.8e-05
+    },
+    {
+      "bed": "set",
+      "peak": 0.05,
+      "no_new_pigment": 0.041979010494752625,
+      "prepared_prefix": "77582db7204360c3febbf5fcb49088df5961dd5ee0231a9e1956670147489334",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 1.82926,
+      "remaining": 538.57934,
+      "no_brush_deposit": 0.7861069465267366,
+      "no_added_height": 0.041979010494752625,
+      "mean_added_um": 0.15618164837360382,
+      "above_1um": 0.04997501249375312,
+      "above_10um": 0.0,
+      "low_visible_change": 0.88055972013993,
+      "balance": 4.3e-05
+    },
+    {
+      "bed": "set",
+      "peak": 0.1,
+      "no_new_pigment": 0.0004997501249375312,
+      "prepared_prefix": "77582db7204360c3febbf5fcb49088df5961dd5ee0231a9e1956670147489334",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 4.09105,
+      "remaining": 536.31755,
+      "no_brush_deposit": 0.617191404297851,
+      "no_added_height": 0.0004997501249375312,
+      "mean_added_um": 0.32811057567596436,
+      "above_1um": 0.10644677661169415,
+      "above_10um": 0.0,
+      "low_visible_change": 0.7461269365317341,
+      "balance": 4.4e-05
+    },
+    {
+      "bed": "set",
+      "peak": 0.2,
+      "no_new_pigment": 0.0,
+      "prepared_prefix": "77582db7204360c3febbf5fcb49088df5961dd5ee0231a9e1956670147489334",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 11.61784,
+      "remaining": 528.79073,
+      "no_brush_deposit": 0.15592203898050974,
+      "no_added_height": 0.0,
+      "mean_added_um": 0.9537390470504761,
+      "above_1um": 0.4192903548225887,
+      "above_10um": 0.0,
+      "low_visible_change": 0.37181409295352325,
+      "balance": 2.6933290087072237e-05
+    },
+    {
+      "bed": "set",
+      "peak": 0.4,
+      "no_new_pigment": 0.0,
+      "prepared_prefix": "77582db7204360c3febbf5fcb49088df5961dd5ee0231a9e1956670147489334",
+      "entry_stores": [
+        90.99263525009155,
+        368.35467529296875,
+        81.06128787994385,
+        0.0
+      ],
+      "entry_volume": 540.4085984230042,
+      "deposit": 34.28921,
+      "remaining": 506.11938,
+      "no_brush_deposit": 0.0009995002498750624,
+      "no_added_height": 0.0,
+      "mean_added_um": 1.8902547359466553,
+      "above_1um": 0.7361319340329835,
+      "above_10um": 0.0,
+      "low_visible_change": 0.07846076961519241,
+      "balance": 2.8e-05
+    }
+  ]
+}

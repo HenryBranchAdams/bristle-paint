@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Slowing tip-to-belly flow strengthened the first light pull. Quick outward flow sustained the heavily loaded fourth pull. At equal remaining volume, a wiped flat deposited about half as much as a fresh light load. A fixed-film test located the lavender cast of buff over set brown in the optics. [Handling, native details and physical scattering evidence](Feed-retention.md)
+
 A lightly loaded flat moved 239.72 native units from tips into the belly on the first pull. Concentrating the next deposit among fewer hairs opened gaps but left little strong color. Selectively closing pre-existing traces in a returning wet pass barely changed its two clean prints. The recommended setup completed a 13-stroke journal with a reproducible fork. [Per-hair supply, return through trace films and journal costs](Second-pull.md) · [Current decision and next comparison](Roadmap.md#current-status)
 
 An exterior film-depth control restored gaps on both smooth and prepared ground while allowing a loaded flat to push a ridge. The recommended flat still gives stronger loaded grooves. Four successive pulls exposed a second limitation. As the flat runs dry the central band fades faster than it separates into rich tracks and exposed ground. [Film reach, two measured photographs and the replayable flat](First-wetting.md)

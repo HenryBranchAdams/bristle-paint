@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+Slowing tip-to-belly flow strengthened the first light pull. Quick outward flow sustained the heavily loaded fourth pull. At equal remaining volume, a wiped flat deposited about half as much as a fresh light load. A fixed-film test located the lavender cast of buff over set brown in the optics. [Handling, native details and physical scattering evidence](Feed-retention.md)
+
 A lightly loaded flat moved 239.72 native units from tips into the belly on the first pull. Concentrating the next deposit among fewer hairs opened gaps but left little strong color. Selectively closing pre-existing traces in a returning wet pass barely changed its two clean prints. The recommended setup completed a 13-stroke journal with a reproducible fork. [Per-hair supply, return through trace films and journal costs](Second-pull.md) · [Current decision and next comparison](Roadmap.md#current-status)
 
 The first paint to reach a dry gap can come from pressure-driven flow before a tip arrives there. A new trace follows that material back to its sources. Four no-reload pulls connect the result to the visible blue mark and the paint still in the tuft. [Film reach, two measured photographs and the replayable flat](First-wetting.md)
