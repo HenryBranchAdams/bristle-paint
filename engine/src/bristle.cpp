@@ -5,6 +5,7 @@
 #include <functional>
 #include <limits>
 #include <vector>
+#include <unordered_map>
 
 namespace {
 constexpr float pi = 3.14159265358979323846f;
@@ -123,6 +124,7 @@ struct Cell {
     double buried_roundoff = 0;
 };
 #include "ridge.hpp"
+#include "aging.hpp"
 #include "layers.hpp"
 // A wet contact line can remain attached to a point on the support while the
 // hair rises. Capacity is a limit on transferable volume, not extra paint.
@@ -495,6 +497,13 @@ struct Engine {
             feed_until(b, now);
         time = now;
     }
+    void finish_wait(double now) {
+        finish_time(now);
+        if (ordered_aging && full_rework_depth>0)
+            for (Cell &cell : canvas)
+                if (cell.pass.amount>0 || cell.exposed.amount>0 || cell.buried.amount>0)
+                    settle_workable(cell,float(now));
+    }
     void discard(Paint &paint, float fraction) {
         float removed = paint.remove(paint.amount * fraction);
         waste += removed;
@@ -655,6 +664,40 @@ struct Engine {
             c.pass_at = t;
         }
     }
+    bool ordered_aging = true;
+    CuringMap curing;
+    void seal(Cell &c, size_t i, const FixedCoat &coat) {
+        c.base=coat.render(c.base);
+        for (const auto &slice : coat.history)
+            layers.bind(i,w,slice.amount,slice.donor);
+    }
+    void age_coat(Cell &c, int slot, Paint &paint, double &remainder, float &film, float &at, float t) {
+        if (paint.amount<=0 || t<=at) return;
+        size_t i=size_t(&c-canvas.data());
+        auto entry=curing.try_emplace(i);
+        auto &cell=entry.first->second;
+        if (entry.second) {
+            cell.bound=c.bound;
+            cell.donor=c.bound_tracer;
+        }
+        auto &coat=cell.strata[slot];
+        double initial=double(paint.amount)+remainder;
+        if (initial!=coat.last_wet || at!=coat.last_at)
+            coat.expires=at+12.f*open_seconds;
+        double wet=t>=coat.expires ? 0 : RidgeFlow::mobile(initial,at,t,open_seconds);
+        double fixed=initial-wet, thin=film*(fixed/initial);
+        coat.add(fixed,thin,paint.color,layers.contains(int(i%w),int(i/w),1,1));
+        coat.last_wet=wet;
+        coat.last_at=t;
+        cell.bound+=fixed;
+        cell.donor+=fixed*paint.color.tracer;
+        c.bound=float(cell.bound);
+        c.bound_tracer=float(cell.donor);
+        film=float(film-thin);
+        paint.amount=float(wet);
+        remainder=wet-paint.amount;
+        at=t;
+    }
     void settle_stratum(Cell &c, Paint &p, double &correction, float &film, float &at, float t) {
         if (p.amount<=0 || t<=at)
             return;
@@ -672,6 +715,20 @@ struct Engine {
         at=t;
     }
     void settle_workable(Cell &c,float t) {
+        if (ordered_aging) {
+            age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
+            age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
+            age_coat(c,2,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t);
+            if (c.buried.amount==0 && c.exposed.amount==0 && c.pass.amount==0 && !curing.empty()) {
+                size_t i=size_t(&c-canvas.data());
+                auto found=curing.find(i);
+                if (found!=curing.end()) {
+                    for (auto &coat : found->second.strata) seal(c,i,coat);
+                    curing.erase(found);
+                }
+            }
+            return;
+        }
         settle_stratum(c,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
         settle_stratum(c,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
         settle_stratum(c,c.pass,c.pass_roundoff,c.pass_film,c.pass_at,t);
@@ -826,7 +883,16 @@ struct Engine {
             c.contact != stroke_number || distance - c.last_touch > std::max(8.f, width * .45f);
         if (full_rework_depth>0) settle_workable(c,t);
         if (new_contact) {
-            if (c.pass.amount > 0) {
+            size_t i=size_t(&c-canvas.data());
+            auto fixed=curing.find(i);
+            if (c.pass.amount > 0 || (fixed!=curing.end() && fixed->second.strata[2].amount>0)) {
+                if (fixed!=curing.end()) {
+                    auto &bands=fixed->second.strata;
+                    seal(c,i,bands[0]);
+                    bands[0]=std::move(bands[1]);
+                    bands[1]=std::move(bands[2]);
+                    bands[2]={};
+                }
                 if (full_rework_depth>0) {
                     bury_exposed(c,t);
                 } else {
@@ -1835,6 +1901,20 @@ struct Engine {
             a.foot = {};
         }
     }
+    Color surface_color(const Cell &c,size_t i) const {
+        if (!curing.empty()) {
+            auto found=curing.find(i);
+            if (found!=curing.end()) {
+                const auto &coats=found->second.strata;
+                Color under=coats[0].render(c.base,c.buried,c.buried_film);
+                under=coats[1].render(under,c.exposed,c.exposed_film);
+                return coats[2].render(under,c.pass,c.pass_film);
+            }
+        }
+        Color under=optics.coat(c.base,c.buried.color,c.buried.amount,c.buried_film);
+        under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film);
+        return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film);
+    }
     void image(uint8_t *out, int x, int y, int width, int height) const {
         auto relief = [&](int ix, int iy) {
             const Cell &c = canvas[size_t(std::clamp(iy, 0, h - 1)) * w + std::clamp(ix, 0, w - 1)];
@@ -1843,10 +1923,7 @@ struct Engine {
         for (int row = y; row < y + height; ++row)
             for (int col = x; col < x + width; ++col) {
                 const Cell &c = canvas[size_t(row) * w + col];
-                Color bottom=optics.coat(c.base,c.buried.color,c.buried.amount,c.buried_film);
-                Color color =
-                    optics.coat(optics.coat(bottom, c.exposed.color, c.exposed.amount, c.exposed_film),
-                                c.pass.color, c.pass.amount, c.pass_film);
+                Color color=surface_color(c,size_t(row)*w+col);
                 if (c.bound + c.exposed.amount + c.pass.amount + c.buried.amount > 0) {
                     float light = .031f * (relief(col + pixels_per_unit, row + pixels_per_unit) -
                                             relief(col - pixels_per_unit, row - pixels_per_unit));
@@ -1869,7 +1946,7 @@ int64_t bp_read_layers(const Engine *e, int x, int y, int w, int h,
                        uint64_t *offsets, double *amount, double *donor, uint8_t *kind, uint64_t capacity) {
     if (!e || x<0 || y<0 || w<1 || h<1 || w>e->w-x || h>e->h-y ||
         (offsets && capacity && (!amount || !donor || !kind))) return -1;
-    return e->layers.read(e->canvas,e->w,x,y,w,h,offsets,amount,donor,kind,capacity);
+    return e->layers.read(e->canvas,e->curing,e->w,x,y,w,h,offsets,amount,donor,kind,capacity);
 }
 int bp_set_ground(Engine *e, const float *z, int nx, int ny, double datum, double indentation,
                   double thickness, uint32_t paper, int contact_sampling) {
@@ -1911,8 +1988,17 @@ void bp_split_wet_film(Engine *e, int enabled) {
 void bp_coated_contact(Engine *e, int enabled) {
     e->coated_contact = enabled != 0;
 }
+void bp_legacy_aging(Engine *e) { e->ordered_aging=false; }
 void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
+    e->ridge.demote_fixed_pass = [e](size_t i) {
+        auto found=e->curing.find(i);
+        if (found!=e->curing.end()) {
+            auto &bands=found->second.strata;
+            bands[1].over(std::move(bands[2]));
+            bands[2]={};
+        }
+    };
     e->ridge.settle_before_mix = [e](Cell &c,float t){ e->settle_workable(c,t); };
 }
 void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled != 0; }
@@ -1998,12 +2084,12 @@ void bp_wipe(Engine *e, int tool, float fraction) {
 }
 void bp_wait(Engine *e, double seconds) {
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds);
-    e->finish_time(e->time + seconds);
+    if (seconds>0) e->finish_wait(e->time + seconds);
 }
 void bp_observe_wait(Engine *e, double seconds, Observer observer, double interval_ms) {
     observer(0);
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds, observer, interval_ms);
-    e->finish_time(e->time + seconds);
+    if (seconds>0) e->finish_wait(e->time + seconds);
     if (seconds > 0)
         observer(seconds * 1000);
 }

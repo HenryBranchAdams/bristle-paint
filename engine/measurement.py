@@ -154,6 +154,10 @@ def write_measurement(path, engine, revision, digest, crop=None, trace=None, opa
             bound_history="Chronological immobilization. Adjacent bound strata of identical tracer fraction are combined.")
         if "wet_rework" in engine.config:
             metadata["layers"]["kinds"].append("buried coat")
+            if engine.config["format"]=="bristle-paint/2":
+                metadata["layers"]["bound_history"]="Fixed paint stays at its deposition depth. A bound entry may occur between workable coats."
+                metadata["fields"]["bound"]="Total immobilized paint at all depths per unit area"
+                metadata["fields"]["bound_tracer"]="Total immobilized donor at all depths per unit area"
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=path.parent, prefix="." + path.name + ".")

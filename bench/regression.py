@@ -82,11 +82,13 @@ def public_reworking():
     return cases
 
 
-def exported_layers(folder):
+def exported_layers(folder,ordered_aging=False):
     from paint import measure
     from measurement import npy_header
 
     doc, labels = study(1, "deep", True)
+    if ordered_aging:
+        doc["format"]="bristle-paint/2"
     stop = labels.index("rework underpaint")
     # Observe the painted coupon just after the second cover, while the blue is buried.
     crop = [0, 0, 75, 75]
@@ -107,20 +109,56 @@ def exported_layers(folder):
         for action in doc["actions"][:stop]:
             brush.apply(action)
         fields = {name: brush.surface(name, crop) for name in (*columns, "mobile", "mobile_tracer")}
+        unobserved_image=png(brush.pixels(crop))
     with zipfile.ZipFile(bundle) as archive:
+        assert archive.read("appearance.png")==unobserved_image
         for name, samples in fields.items():
             expected = npy_header("<f4", (h, w)) + struct.pack(f"<{w*h}f", *samples)
             assert archive.read(name+".npy") == expected, name
     errors = dict.fromkeys(columns, 0.0)
+    interleaved=0
     for pixel, (begin, end) in enumerate(zip(offsets, offsets[1:])):
         indexes = range(begin, end)
-        if any(ordered[kind[j]] > ordered[kind[j+1]] for j in range(begin, end - 1)):
+        sequence=list(kind[begin:end])
+        if ordered_aging:
+            if any(a!=0 and b==0 for a,b in zip(sequence,sequence[1:])): interleaved+=1
+            sequence=[k for k in sequence if k!=0]
+        if any(ordered[k]>ordered[n] for k,n in zip(sequence,sequence[1:])):
             raise AssertionError("layers are out of ground-to-air order")
         for name, (values, required_kind) in columns.items():
             total = math.fsum(values[j] for j in indexes if required_kind is None or kind[j] == required_kind)
             errors[name] = max(errors[name], abs(total - fields[name][pixel]))
     assert max(errors.values()) < 2e-5 and max(fields["buried_tracer"]) > 0
-    return dict(revision=stop, cells=w*h, entries=len(amounts), max_depth_errors=errors)
+    if ordered_aging: assert interleaved>0
+    return dict(revision=stop, cells=w*h, entries=len(amounts), interleaved=interleaved, max_depth_errors=errors)
+
+
+def ordered_wait_control():
+    doc=dict(format="bristle-paint/2",canvas=dict(width=48,height=32),brushes={"flat":10},
+             open_seconds=60,wet_rework={"full_contact_depth":.75},footprint="cell_integral")
+    stroke={"op":"stroke","points":[[0,9,16,.7,90],[320,38,16,.7,90]]}
+    states=[]
+    for count in (1,60):
+        with Engine(doc) as brush:
+            brush.record_layers()
+            for color,tag in (("#2249ac",1),("#bd4025",0)):
+                brush.apply(dict(op="load",color=color,tracer=tag,amount=.85))
+                brush.apply(stroke)
+            for _ in range(count):
+                brush.apply(dict(op="wait",seconds=300/count))
+            states.append((brush.pixels(),brush.layers(),{name:brush.surface(name) for name in
+                ("amount","tracer","mobile","bound","bound_tracer","mobile_tracer")}))
+    first,second=states
+    assert first[1]["layer_offsets"]==second[1]["layer_offsets"]
+    assert first[1]["layer_kind"]==second[1]["layer_kind"]
+    errors={}
+    for group,fields in ((1,("layer_amount","layer_donor")),(2,first[2].keys())):
+        for key in fields:
+            errors[key]=max(abs(a-b) for a,b in zip(first[group][key],second[group][key]))
+    assert max(errors.values())<2e-6
+    pixels=differences(first[0],second[0])
+    assert pixels["different_pixels"]==0
+    return dict(cells=48*32,entries=len(first[1]["layer_kind"]),decoded=pixels,maximum_errors=errors)
 
 
 def previous_journal(folder, archived_program, path):
@@ -531,6 +569,8 @@ def run(strict_reference=False,performance=False):
         receipt["bend_memory"] = bend_replay(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
+        receipt["ordered_layer_export"] = exported_layers(folder,ordered_aging=True)
+        receipt["ordered_wait"] = ordered_wait_control()
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
     receipt["two_clean_prints_donor_mg"]=public_reworking()
     receipt["passed"]=all(r["current_vs_archived_on_this_host"]["different_pixels"]==0 and

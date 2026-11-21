@@ -1,0 +1,35 @@
+{
+  "kernel": "2719f1c6da4d2ae5",
+  "run": {
+    "bristle-paint/1": {
+      "render": {
+        "seconds": 12.565427875029854,
+        "peak_rss_mib": 68.09375,
+        "pixel_file_sha256": "468b3efd730a65e6c48ab4c77628e1c52f17253844d8a180526c2ac47429b0cb"
+      }
+    },
+    "bristle-paint/2": {
+      "render": {
+        "seconds": 17.80009016697295,
+        "peak_rss_mib": 101.15625,
+        "pixel_file_sha256": "d4084aed5590adbd6ba2b1cebc52174016a5cb37b6867b95ce01acee50399b2d"
+      },
+      "journal": {
+        "seconds": 17.346423082984984,
+        "peak_rss_mib": 102.890625,
+        "journal_bytes": 983040
+      },
+      "fork": {
+        "seconds": 0.014229292050004005,
+        "peak_rss_mib": 31.25,
+        "copied_revisions": 6
+      },
+      "replay": {
+        "seconds": 17.70272279100027,
+        "peak_rss_mib": 105.75,
+        "revision": 8,
+        "pixel_file_sha256": "d4084aed5590adbd6ba2b1cebc52174016a5cb37b6867b95ce01acee50399b2d"
+      }
+    }
+  }
+}

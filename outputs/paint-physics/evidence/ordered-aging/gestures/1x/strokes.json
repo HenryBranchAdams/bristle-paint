@@ -1,0 +1,168 @@
+{
+  "kernel": "2719f1c6da4d2ae5",
+  "scale": 1,
+  "feed": {
+    "wet_length_widths": 1.0,
+    "recharge_seconds": 0.16
+  },
+  "rows": [
+    {
+      "gesture": "A-straight",
+      "before": 51.17275180062629,
+      "paint_on_canvas": 25.350310455636908,
+      "donor_on_canvas": 25.350310455636908,
+      "remaining_brush": 4156.29029,
+      "paint_error": 7.954436360790851e-05,
+      "donor_error": 7.45987269610282e-05,
+      "seconds": 0.57,
+      "starting_load": 4181.64068
+    },
+    {
+      "gesture": "B-lift",
+      "before": 2430.410485899457,
+      "paint_on_canvas": 1936.312825695445,
+      "donor_on_canvas": 1936.312825695445,
+      "remaining_brush": 14491.56137,
+      "paint_error": 9.430455520487158e-05,
+      "donor_error": 9.686405155662214e-05,
+      "seconds": 0.63,
+      "starting_load": 16427.87429
+    },
+    {
+      "gesture": "C-turn",
+      "before": 2467.648876787257,
+      "paint_on_canvas": 1324.4490204407302,
+      "donor_on_canvas": 1324.4490204407302,
+      "remaining_brush": 15103.4246,
+      "paint_error": 0.0006695592692267383,
+      "donor_error": 0.0006715701492794324,
+      "seconds": 0.91,
+      "starting_load": 16427.87429
+    },
+    {
+      "gesture": "D-depletion",
+      "before": 4622.44549348663,
+      "paint_on_canvas": 1070.6042470265918,
+      "donor_on_canvas": 1070.6042470265918,
+      "remaining_brush": 6396.6106,
+      "paint_error": 0.0005629734080230264,
+      "donor_error": 0.000563744387591214,
+      "seconds": 7.44,
+      "starting_load": 7467.21541,
+      "deposit_per_15mm": [
+        385.4706471727143,
+        161.70268293906156,
+        116.95449508786623,
+        91.33563870064427,
+        74.01361050060041,
+        63.172477248239375,
+        53.41006706338703,
+        48.50325888534553,
+        41.29833024895197,
+        34.743039179781135
+      ],
+      "before_per_15mm": [
+        978.8688813669542,
+        1284.9430309077518,
+        792.824835321527,
+        442.359735763956,
+        305.392043214911,
+        236.30238911576956,
+        189.89932721185727,
+        156.61216177010192,
+        130.53908736617163,
+        104.70400144762955
+      ]
+    },
+    {
+      "gesture": "E-wet",
+      "before": 2863.989748793726,
+      "coupon_starts_px": [
+        100,
+        200
+      ],
+      "donor_before_prints": [
+        0.0,
+        0.0
+      ],
+      "paint_on_canvas": 1241.3032425612905,
+      "donor_on_canvas": 1241.3032425612905,
+      "remaining_brush": 394.9995,
+      "paint_error": 0.00011743870936697931,
+      "donor_error": 0.00011929628135476378,
+      "seconds": 2.2,
+      "starting_load": 23895.08977,
+      "donor_two_landings": [
+        23.442041925291818,
+        11.293780937785547
+      ],
+      "before_two_landings": [
+        120.15237957414175,
+        76.23675485727628
+      ]
+    },
+    {
+      "gesture": "E-skim",
+      "before": 1571.9181157103358,
+      "coupon_starts_px": [
+        100,
+        200
+      ],
+      "donor_before_prints": [
+        0.0,
+        0.0
+      ],
+      "paint_on_canvas": 566.537986278433,
+      "donor_on_canvas": 517.3938719352857,
+      "remaining_brush": 326.59453,
+      "paint_error": 0.00010372156725679815,
+      "donor_error": 0.00012548169547699217,
+      "seconds": 2.71,
+      "starting_load": 23895.08977,
+      "donor_two_landings": [
+        9.734065091838971,
+        5.0813504895382176
+      ],
+      "before_two_landings": [
+        34.341900219257965,
+        21.55708536297147
+      ]
+    },
+    {
+      "gesture": "E-wipe",
+      "before": 2667.6006143623076,
+      "coupon_starts_px": [
+        100,
+        200
+      ],
+      "donor_before_prints": [
+        0.0,
+        0.0
+      ],
+      "paint_on_canvas": 1206.567416495658,
+      "donor_on_canvas": 1206.567416495658,
+      "remaining_brush": 0.0,
+      "paint_error": 9.350433902000077e-05,
+      "donor_error": 9.899779979605228e-05,
+      "seconds": 2.2,
+      "starting_load": 23895.08977,
+      "donor_two_landings": [
+        0.0,
+        0.0
+      ],
+      "before_two_landings": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "load_tip_fraction": 1,
+  "load_coat_fraction": 0.15,
+  "wet_exchange": "coated_contact",
+  "wet_rework": {
+    "full_contact_depth": 0.75,
+    "pickup_layers": "workable",
+    "squeeze_depth": 0.25,
+    "squeeze_routing": "pressure"
+  }
+}

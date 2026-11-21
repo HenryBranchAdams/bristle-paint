@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Version two keeps fixed pigment at its original depth as oil loses workability. One update and sixty now give identical RGB and layer order for an unmoved blue-under-red stack. The recommended oil flat carries one red load through a wet crossing and three further strokes. [Aging, setup and operating checks](Ordered-aging.md)
+
 A flat can retain a directional bend through lift and the next print. The model reduced offset error on a water-wetted nylon test. On real oil scans, matching the simulated tip path still missed 199 of 200 dark endpoint samples in three thick marks. Bend remains experimental. [Mirrored contacts, wet prints and oil marks at two scales](Retained-bend.md)
 
 Replaying the hand traces of twelve scanned oil marks reduced average endpoint center error in both oil groups. The six thick-oil replays still matched only 2 of 141 dark endpoint samples. The comparisons preserve the path uncertainty and the remaining paint-delivery error. [Native scan details and four matched gestures](Lift-path.md)

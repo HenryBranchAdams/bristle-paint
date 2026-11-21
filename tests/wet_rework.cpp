@@ -175,7 +175,90 @@ static void disconnected_pressure() {
     }
 }
 
+// Compare optical order as well as the material ledger on an undisturbed stack.
+static void aging_order(bool reversed,bool deep,int n,float through) {
+    Engine e(3,3,1,0xffffff,60,false,1);
+    bp_rework_depth(&e,1);
+    assert(bp_record_layers(&e,1,1,1,1));
+    Cell &c=e.canvas[4];
+    Color blue=pigment(rgb(0x0000ff)), red=pigment(rgb(0xff0000));
+    blue.tracer=1;
+    Paint &lower=deep ? c.buried : c.exposed;
+    Paint &upper=deep ? c.exposed : c.pass;
+    lower.add(2,reversed ? red : blue);
+    upper.add(3,reversed ? blue : red);
+    unsigned char original[3],aged[3];
+    e.image(original,1,1,1,1);
+    for (int i=0;i<n;++i) bp_wait(&e,double(through)/n);
+    e.image(aged,1,1,1,1);
+    assert(std::equal(aged,aged+3,original));
+    double wet=through>=720 ? 0 : std::exp(-through/60.);
+    close_to(RidgeFlow::height(c),5);
+    close_to(bp_canvas_donor(&e),reversed ? 3 : 2);
+    close_to(e.mobile_depth(c,through),5*wet);
+    close_to(c.bound,5*(1-wet));
+    uint64_t offset[2]; double amount[4],donor[4]; uint8_t kind[4];
+    int count=bp_read_layers(&e,1,1,1,1,offset,amount,donor,kind,4);
+    assert(count==(wet>0 ? 4 : 2));
+    for (int i=0;i<count;++i) {
+        bool bottom=i<count/2;
+        close_to(donor[i],(bottom!=reversed) ? amount[i] : 0);
+        bool mobile=wet>0 && i%2==1;
+        close_to(amount[i],(bottom?2:3)*(mobile?wet:1-wet));
+        assert(kind[i]==(mobile ? (bottom ? (deep?3:1) : (deep?1:2)) : 0));
+    }
+    if (!reversed && !deep && through==300)
+        std::cout<<"Stationary blue under red at 300 s, "<<n<<" updates: RGB "
+                 <<int(aged[0])<<" "<<int(aged[1])<<" "<<int(aged[2])
+                 <<", layers "<<count<<", remaining wet "<<e.mobile_depth(c,through)<<"\n";
+}
+
+// After aging, the wet fraction can still move. Its fixed red portion must
+// stay over the older blue. A later green pass must appear above both.
+static void rework_aged_stack() {
+    Engine e(3,3,1,0xffffff,60,false,1);
+    bp_rework_depth(&e,8);
+    assert(bp_record_layers(&e,1,1,1,1));
+    Cell &c=e.canvas[4];
+    Color blue=pigment(rgb(0x0000ff)), red=pigment(rgb(0xff0000)), green=pigment(rgb(0x00ff00));
+    blue.tracer=1;
+    c.exposed.add(2,blue); c.pass.add(3,red);
+    c.exposed_film=.25f; c.pass_film=.5f;
+    for (int i=0;i<6;++i) bp_wait(&e,5);
+    ++e.stroke_number;
+    e.expose(c,30,0,8);
+    double accessible=3*std::exp(-.5);
+    close_to(e.reachable(c,1).first,accessible);
+    RidgeFlow::Mixture removed;
+    double budget=accessible;
+    e.lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,removed);
+    close_to(removed.tag,0);
+    close_to(removed.amount,accessible);
+    c.pass.add(1,green); c.pass_at=30;
+    bp_wait(&e,30);
+    uint64_t offsets[2]; double amount[8],donor[8]; uint8_t kind[8];
+    int n=bp_read_layers(&e,1,1,1,1,offsets,amount,donor,kind,8);
+    double traced=0,untagged=0;
+    bool above_blue=false;
+    for (int i=0;i<n;++i) {
+        if (donor[i]==0) above_blue=true;
+        else assert(!above_blue);
+        traced+=donor[i]; untagged+=amount[i]-donor[i];
+    }
+    close_to(traced,2); close_to(untagged,4-removed.amount);
+    Color expected=optics.coat(c.base,blue,2,.25f);
+    expected=optics.coat(expected,red,float(3-accessible),float(.5*(1-std::exp(-.5))));
+    expected=optics.coat(expected,green,1);
+    auto actual=e.surface_color(c,4);
+    close_to(actual.r,expected.r,2e-6); close_to(actual.g,expected.g,2e-6); close_to(actual.b,expected.b,2e-6);
+}
+
 int main() {
+    rework_aged_stack();
+    for (bool reversed : {false,true})
+        for (bool deep : {false,true})
+            for (int updates : {1,60})
+                for (float t : {300.f,780.f}) aging_order(reversed,deep,updates,t);
     disconnected_pressure();
     double reference = empty_brush_pickup(false, true);
     assert(reference > 0);

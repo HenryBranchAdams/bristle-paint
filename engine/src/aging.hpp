@@ -1,0 +1,63 @@
+// A coat can lose mobility while staying above a differently colored wet coat.
+// For repeated deposits within one stratum, fold older fixed colors into an
+// affine RGB coating. Keep the last color explicit so repeated aging of an
+// unmoved film evaluates its combined optical thickness just once.
+struct FixedCoat {
+    struct Slice { double amount; float donor; };
+    Color additive{}, transmission{1,1,1}, last{};
+    double amount=0, film=0, last_wet=-1;
+    float last_at=0, expires=0;
+    std::vector<Slice> history;  // Only populated in a requested observation crop.
+
+    static bool same(Color a,Color b) {
+        return a.r==b.r && a.g==b.g && a.b==b.b;
+    }
+    Color prefix(Color ground) const {
+        return {additive.r+ground.r*transmission.r,additive.g+ground.g*transmission.g,
+                additive.b+ground.b*transmission.b};
+    }
+    Color render(Color ground,const Paint &wet={},float wet_film=0) const {
+        Color under=prefix(ground);
+        if (amount && same(last,wet.color))
+            return optics.coat(under,last,float(amount+wet.amount),float(film+wet_film));
+        return optics.coat(optics.coat(under,last,float(amount),float(film)),wet.color,wet.amount,wet_film);
+    }
+    void fold_last() {
+        if (!amount) return;
+        auto white=optics.coat({1,1,1},last,float(amount),float(film));
+        auto black=optics.coat({},last,float(amount),float(film));
+        additive=optics.coat(additive,last,float(amount),float(film));
+        transmission={transmission.r*(white.r-black.r),transmission.g*(white.g-black.g),
+                      transmission.b*(white.b-black.b)};
+        amount=film=0;
+    }
+    void add(double q,double thin,Color color,bool record) {
+        if (q<=0) return;
+        if (amount && !same(color,last)) fold_last();
+        last=color;
+        amount+=q;
+        film+=thin;
+        if (record) {
+            if (!history.empty() && history.back().donor==color.tracer) history.back().amount+=q;
+            else history.push_back({q,color.tracer});
+        }
+    }
+    void over(FixedCoat &&top) {
+        // A moving film from a newer pass demotes the old current pass.
+        fold_last();
+        top.additive=top.prefix(additive);
+        top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
+                          transmission.b*top.transmission.b};
+        history.insert(history.end(),top.history.begin(),top.history.end());
+        top.history=std::move(history);
+        *this=std::move(top);
+        last_wet=-1; // The transport kernel will also mix the mobile stores.
+    }
+};
+
+struct CuringCell {
+    FixedCoat strata[3]; // Buried, exposed, current pass, in deposition order.
+    double bound=0,donor=0;
+};
+
+using CuringMap = std::unordered_map<size_t,CuringCell>;

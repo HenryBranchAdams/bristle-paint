@@ -19,7 +19,7 @@ struct LayerHistory {
     bool contains(int x0, int y0, int w, int h) const {
         return x0>=x && y0>=y && x0+w<=x+width && y0+h<=y+height;
     }
-    void bind(size_t cell, int canvas_width, float amount, float fraction) {
+    void bind(size_t cell, int canvas_width, double amount, float fraction) {
         if (width==0 || amount<=0 || failed) return;
         int col=int(cell % canvas_width), row=int(cell / canvas_width);
         if (!contains(col,row,1,1)) return;
@@ -38,7 +38,7 @@ struct LayerHistory {
         }
     }
 
-    int64_t read(const std::vector<Cell> &canvas, int stride, int x0, int y0, int w, int h,
+    int64_t read(const std::vector<Cell> &canvas, const CuringMap &curing, int stride, int x0, int y0, int w, int h,
                  uint64_t *offsets, double *amount, double *donor, uint8_t *kind, uint64_t capacity) const {
         if (!contains(x0,y0,w,h) || failed) return -1;
         uint64_t entries=0, pixel=0;
@@ -50,6 +50,9 @@ struct LayerHistory {
                 double lower=RidgeFlow::lower(cell), upper=RidgeFlow::upper(cell);
                 double buried=RidgeFlow::undercoat(cell);
                 uint64_t end=entries+bound_count+(buried>0)+(lower>0)+(upper>0);
+                auto fixed=curing.find(size_t(row)*stride+col);
+                if (fixed!=curing.end())
+                    for (const auto &coat : fixed->second.strata) end+=coat.history.size();
                 if (offsets) {
                     if (end>capacity) return -1;
                     offsets[pixel]=entries;
@@ -62,12 +65,23 @@ struct LayerHistory {
                         kind[at]=0;
                     }
                     at=entries+bound_count;
+                    auto fixed_coat=[&](int slot) {
+                        if (fixed==curing.end()) return;
+                        for (const auto &slice : fixed->second.strata[slot].history) {
+                            amount[at]=slice.amount;
+                            donor[at]=slice.amount*slice.donor;
+                            kind[at++]=0;
+                        }
+                    };
+                    fixed_coat(0);
                     if (buried>0) {
                         amount[at]=buried; donor[at]=buried*cell.buried.color.tracer; kind[at++]=3;
                     }
+                    fixed_coat(1);
                     if (lower>0) {
                         amount[at]=lower; donor[at]=lower*cell.exposed.color.tracer; kind[at++]=1;
                     }
+                    fixed_coat(2);
                     if (upper>0) {
                         amount[at]=upper; donor[at]=upper*cell.pass.color.tracer; kind[at]=2;
                     }

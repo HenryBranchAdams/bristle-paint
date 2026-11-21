@@ -2,6 +2,28 @@
 
 Bristle Paint is a headless oil-brush engine for an artist or agent to paint one stroke at a time. A stroke records handle position, elapsed time, pressure and brush rotation. Individual bristles carry paint, pick up wet color and leave it on the surface or on the next stroke. A journal can replay the mark and fork from the instant before it was made.
 
+## Start with the oil flat
+
+Use the [recommended oil study](studies/oil-flat.json) from the repository root. It includes a 3 mm flat, a 30 × 15 mm working surface sampled at 50 µm, wet pickup, pressure-driven displacement, ridge leveling and ordered aging. The bundled C++17 renderer builds on first use.
+
+```sh
+python3 paint.py render studies/oil-flat.json oil-flat.png
+```
+
+![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/ordered-aging/Oil-flat.png)
+
+Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero while moving to lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. [Operating checks, physical limits and version history](outputs/paint-physics/Ordered-aging.md)
+
+To start with these settings on a blank canvas, create the example journal once and fork its initial revision. The new journal accepts one JSON action per line.
+
+```sh
+printf '%s\n' '{"op":"quit"}' | python3 paint.py serve oil-example.sqlite --study studies/oil-flat.json
+python3 paint.py fork oil-example.sqlite 0 my-oil.sqlite
+python3 paint.py serve my-oil.sqlite
+```
+
+## Comparison with physical oil
+
 ![Whole real oil stroke alongside its replay, with native details of the crossing and lift](outputs/paint-physics/evidence/pressure-rim/Real-oil-crossing.png)
 
 The real flat leaves a dark streak and a broken edge at lift. The engine carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. The two lower rows show the original scan pixels beside the registered render. [Oil comparisons, three isolated thick-oil lifts and replay](outputs/paint-physics/Pressure-rim.md)
@@ -71,7 +93,7 @@ python3 "$PAINT" weigh outputs/flat-oil-charge/evidence/flat-E-eight-traversals.
 
 ## Physics and evidence
 
-The regression command reports the kernel, compiler and platform, checks the wet-paint and journal behavior, and compares decoded RGB on the three accepted swatches. Use `--strict-reference` to require exact agreement with the stored pixels. Add `--performance` to also time 1,024 strokes and a journal fork and replay at 1080 × 1920 and 2160 × 3840.
+The regression command reports the kernel, compiler and platform, checks the wet-paint and journal behavior, and checks decoded RGB on three version-one archive fixtures. Use `--strict-reference` for exact historical replay on the reference host. Current oil appearance is evaluated separately against physical marks. Add `--performance` to also time 1,024 strokes and a journal fork and replay at 1080 × 1920 and 2160 × 3840.
 
 ```sh
 python3 paint.py regress --strict-reference --output regression.json
@@ -86,7 +108,7 @@ python3 paint.py regress --strict-reference --output regression.json
 - [Earlier wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)
 - [Weighed loads, transfer and brush discharge experiments](outputs/flat-oil-charge/README.md)
 - [Research roadmap](outputs/paint-physics/Roadmap.md) and [engineering progress](outputs/paint-physics/Progress.md)
-- [Earlier accepted color and texture swatches](outputs/flat-oil-color-texture/README.md) and [stroke-specific lift replay](outputs/flat-oil-microrelief/evidence/artist-lift-01/Replay.md)
+- [Historical color and texture studies](outputs/flat-oil-color-texture/README.md) and [stroke-specific lift replay](outputs/flat-oil-microrelief/evidence/artist-lift-01/Replay.md)
 
 The versioned directories keep earlier engine sources, their gestures and their recorded evidence together. The default render needs the bundled source and the chosen study. The image-analysis tools for the current comparisons additionally use Python 3.11 or newer, NumPy, Pillow and Matplotlib. The published comparison scores can be recomputed from the included sampled fields.
 

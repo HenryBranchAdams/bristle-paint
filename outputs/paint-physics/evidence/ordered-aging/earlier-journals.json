@@ -1,0 +1,32 @@
+{
+  "native": "2719f1c6da4d2ae5",
+  "previous_commit": "512c1043617d943b521fa52741f48e4a3f16f269",
+  "cases": {
+    "press-lift-stamp": {
+      "revision": 3,
+      "history_id": "6b140bb563557d15a8ad54283057d90833942cf7142d62f316b03f1c4fea1d93",
+      "decoded": {
+        "width": 704,
+        "height": 256,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      }
+    },
+    "corrected-09": {
+      "revision": 2,
+      "history_id": "e02b61ee5f42af413a1ab18b11d30966d30717f300bd9e2bdf792b360cb80a46",
+      "decoded": {
+        "width": 344,
+        "height": 384,
+        "different_pixels": 0,
+        "different_channels": 0,
+        "max_channel_delta": 0,
+        "mean_absolute_channel_delta": 0.0,
+        "examples": []
+      }
+    }
+  }
+}

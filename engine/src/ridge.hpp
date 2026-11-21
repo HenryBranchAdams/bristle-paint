@@ -56,6 +56,7 @@ struct RidgeFlow {
     std::vector<Node> nodes;
     std::vector<Cell> rows[2];
     std::function<void(Cell&,float)> settle_before_mix;
+    std::function<void(size_t)> demote_fixed_pass;
 
     bool enabled() const { return coefficient > 0; }
     void configure(int width, int height, double pitch, double rate, double threshold) {
@@ -323,6 +324,7 @@ struct RidgeFlow {
                     exposed.add(source.exposed, source.exposed_film, lower, lower);
                     (source.contact == epoch ? pass : exposed).add(source.pass, source.pass_film, upper, upper);
                 }
+                if (epoch!=c.contact && demote_fixed_pass) demote_fixed_pass(i);
                 Cell &dst = row[x];
                 buried.store(dst.buried,dst.buried_roundoff,dst.buried_film,dst.buried_at,time,lifetime);
                 exposed.store(dst.exposed, dst.exposed_roundoff, dst.exposed_film, dst.exposed_at, time, lifetime);
