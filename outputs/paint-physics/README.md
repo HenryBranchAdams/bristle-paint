@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+[Reworking a pressed return](Pressed-return.md) follows original trail paint onto two clean prints. A replayable split load exposes a visible difference between the two contact rules at a registered location in the first print.
+
 [Return through fresh paint](Return-contact.md) compares an uninterrupted turn, a full lift inside one action and the same lift between two actions. The full lifts now agree on smooth and prepared ground. A passive footprint probe follows the wet sites that remain shielded on the pressed return.
 
 On the lifting flat, 94% of the extra blue in the travel-recovery trial came from larger transfers per visit at shared sites. Restoring both original pickup terms retained the longer filmed tail and removed the 17-fold increase on the prepared crossing. Subsequent deposits still weakened on the long pressure pulse. The public `retime` edit now changes how fast an agent executes any interval of a recorded stroke. [Pickup, persistent strokes and timed forks](Pickup-on-lift.md)

@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+A pressed return can now be tested with a tag applied only to paint already on the canvas. Displaced paint arriving at a site hid re-entry of the brush. Tracking bristle contact recovered 15.50 units and put 9.67 and 3.13 on the next two prints. The fixed time and clearance thresholds still require a physical comparison. [Pressed return, split-load prints and filmed control](Pressed-return.md)
+
 The recommended flat now recognizes a full lift within one recorded gesture. Splitting a lifted return into two actions gives the same transfers, wet paint maps, rendered image and two prints. The pressed short return still collects zero paint on both supports. [Short and long returns, overlapping hairs and movement sampling](Return-contact.md)
 
 On the lifting flat, 94% of the extra blue in the travel-recovery trial came from larger transfers per visit at shared sites. Restoring both original pickup terms retained the longer filmed tail and removed the 17-fold increase on the prepared crossing. Subsequent deposits still weakened on the long pressure pulse. The public `retime` edit now changes how fast an agent executes any interval of a recorded stroke. [Pickup, persistent strokes and timed forks](Pickup-on-lift.md)

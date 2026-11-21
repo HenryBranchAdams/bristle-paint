@@ -1,0 +1,11 @@
+{
+  "kernel": "9477eb805bd93a02",
+  "engine": "b1882faa7b4ef1836ed1efba20215fb7c6b5a602d607ce9124846ceaaf4b5cdf",
+  "revision": 5,
+  "revision_id": "589d88fb7d11e292a39665ea5008b03793d22b42563beb6f139a4178323ea59a",
+  "fractions_at_release": [
+    0.00529301946418725,
+    0.005180176760044224
+  ],
+  "decoded_sha256": "eea3bf13a1c1470ed6dab45ad121924a79142ad68bf3121712d5e80afa366ef9"
+}
