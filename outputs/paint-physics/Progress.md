@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Alternating lean at steady pressure interrupted thick wiped tracks and preserved the next two prints. On Counterweight's accumulated paint, switching to the local relief rule barely changed the glints but weakened three pulls from one wiped load. The suggested brush settings stay the same. [Lean gesture and track measurements](Thick-tracks.md#shift-weight-between-the-edges-at-steady-pressure) · [Closing passage and three diagnostic pulls](evidence/counterweight/README.md#local-relief-on-accumulated-paint)
+
 The contact bed now keeps a narrow buffer of rows. The isolated calculation used 336 kB of scratch instead of 9.6 MB at 2400 × 1000 and preserved every tested contact value, layer order and rendered pixel. [Buffer measurements and exactness](evidence/counterweight/README.md#bound-the-contact-bed-buffer)
 
 A relative grain rule kept delivery on bare primer and a raised conforming coat within 0.08% at both tested material pitches. Wet carry stayed close to the recommended brush, and the breakup of long tracks depended on movement sampling. Ordered curing history now allocates only for the requested measurement area. That saved stored payload in the native Counterweight opening with identical pixels and fields. [Coated surface comparisons](Coated-surfaces.md) · [Curing memory and replay](evidence/counterweight/README.md#keep-ordered-paint-history-local-to-the-measured-crop)

@@ -37,6 +37,14 @@ The native contact bed keeps only the horizontal averages needed by the next ver
 
 All seven boundary shapes matched the previous bed bit for bit. Two three-color replays also matched at each stage in decoded RGB, ten material fields, ordered layers and paint statistics. One recomputed the bed from firm paint at touchdown, as the saved oil setup does. The full strict suite passed with zero decoded pixel differences for the three archived marks. [Paired contact-bed measurements](native-scaling/rolling-bed.json) · [Strict regression](native-scaling/rolling-bed-regression.json)
 
+## Local relief on accumulated paint
+
+Both versions started at revision 465 on the same replayed underpaint. The current rule matched the previous prefix and closing passage in decoded RGB and four native fields. Switching to the local relief rule for the final seven glints left total delivery within 0.6% and pressure displacement within 0.03%. Of the 117,000 pixels in the crop, 29 changed by five RGB codes or more. Release during lift fell from 44.95 to 42.25 native units across the passage.
+
+Three matched 3 mm pulls over the same underpaint started from one wiped load of tagged blue. The local rule deposited 54.61 / 31.25 / 18.58 units against 66.26 / 37.49 / 21.38 with the current rule. The area with at least 5 µm of blue fell from 3,190 to 2,510 native pixels. The brush ended with 19.05 additional units, mostly in the belly. The thinner body and broken edges let more red through. This variant removes an artificial dependence on surface elevation in coated coupons and weakens depleted delivery on accumulated paint. The recommended oil settings stay as they are. [Per-stroke transport, brush inventory and image deltas](tooth/comparison.json)
+
+![Native Counterweight closing glints and three diagnostic pulls from one wiped load, current oil and local relief side by side](tooth/comparison.png)
+
 ## Cost while painting
 
 A second replay put the original pause into the common fast prefix and enabled resting flow only for actions 467–487. With flow enabled, the first six strokes took 58.53 s of direct native execution, and the arm hit its 75-second limit during the seventh stroke. The same six strokes took 0.439 s with flow off, and all seven took 0.461 s. The resting arm peaked at 223.8 MiB across the six completed strokes and their loads. The fast result matched the RGB and material field digests of the first comparison. Resting flow can therefore stall work during the strokes themselves as well as during a wait on this accumulated paint. [After-wait prefix](after-wait/prefix.json) · [Fast strokes](after-wait/fast.json) · [Resting strokes](after-wait/resting.json)
@@ -110,4 +118,5 @@ python3 bench/pressure_receivers.py "/path/to/Counterweight - Stroke Record.zip"
   --output /path/to/pressure-comparison
 python3 bench/counterweight_native_scaling.py "/path/to/Counterweight - Stroke Record.zip" \
   --output /path/to/native-scaling
+python3 bench/counterweight_tooth.py "/path/to/Counterweight - Stroke Record.zip"
 ```

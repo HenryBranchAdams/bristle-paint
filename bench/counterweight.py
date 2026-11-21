@@ -129,7 +129,7 @@ def write_report(output, values):
     temp.replace(output)
 
 
-def apply_stroke_range(paint, actions, first, last, report=None, output=None):
+def apply_stroke_range(paint, actions, first, last, report=None, output=None, *, progress=False):
     totals = {op: 0. for op in ("stroke", "wait", "load")}
     for revision in range(first, last + 1):
         action = actions[revision - 1]
@@ -143,6 +143,8 @@ def apply_stroke_range(paint, actions, first, last, report=None, output=None):
         totals[op] += elapsed
         if report is not None:
             report["actions"].append(dict(revision=revision, op=op, wall_s=elapsed, peak_mib=peak_mib()))
+        if progress and revision % 50 == 0:
+            print(f"Replayed through action {revision} of {last}, peak {peak_mib():.1f} MiB", flush=True)
     return totals
 
 
@@ -257,7 +259,7 @@ def main():
         last = args.first
     print(f"Replaying {args.first - 1} actions on a {spec['canvas']['width']} × {spec['canvas']['height']} canvas", flush=True)
     with benchmark_kernel(timed), engine.Engine(spec) as paint:
-        prefix = apply_stroke_range(paint, actions, 1, args.first - 1)
+        prefix = apply_stroke_range(paint, actions, 1, args.first - 1, progress=args.whole)
         start = snapshot(paint, roi, output / "prefix.png")
         write_report(output / "prefix.json", dict(gesture_sha256=GESTURE_SHA, native_id=engine.NATIVE_ID,
                      platform=platform.platform(), revision=args.first - 1, last_action=last,

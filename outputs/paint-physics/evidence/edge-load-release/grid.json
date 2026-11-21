@@ -1,0 +1,427 @@
+{
+  "kernel": "c2cfb528207c1a13",
+  "pitch_um": 25.0,
+  "finer_movement": false,
+  "rows": [
+    {
+      "ground": "prepared",
+      "pressure_offset": 0.0,
+      "lean": 0.0,
+      "input_stock": 972.7355279922485,
+      "gross": 332.17201,
+      "support": [
+        28,
+        28
+      ],
+      "balance": -3e-05,
+      "pressure_moved": 89.08681225437076,
+      "rgb_sha256": "86845b1b24b77629f4a37d5f6d597d18bd025b480b1bef4df8883f814f2f32e2",
+      "late_footprint": [
+        59.587004601630156,
+        61.260825828575925,
+        64.0297143636476
+      ],
+      "late_mean_um": 1.9021427631378174,
+      "strong_color": {
+        "level": 0.75,
+        "coverage": 0.319,
+        "along": {
+          "runs": 65,
+          "median": 1.075,
+          "above_half": 0.768,
+          "above_one": 0.658,
+          "edge_censored": 0.615
+        },
+        "along_raw": {
+          "runs": 114,
+          "median": 1.05,
+          "above_half": 0.65,
+          "above_one": 0.52,
+          "edge_censored": 0.567
+        },
+        "across": {
+          "runs": 324,
+          "median": 0.1,
+          "above_half": 0.0,
+          "above_one": 0.0,
+          "edge_censored": 0.0
+        }
+      },
+      "final": {
+        "mean_um": 5.163466930389404,
+        "peak_um": 37.225975036621094,
+        "substantial_fraction": 0.4568840579710145,
+        "runs": {
+          "runs": 64,
+          "median": 1.875,
+          "above_half": 0.834,
+          "above_one": 0.708,
+          "edge_censored": 0.687
+        }
+      },
+      "as_laid": {
+        "mean_um": 5.210104184651824,
+        "peak_um": 21.462998484240643,
+        "substantial_fraction": 0.4782608695652174,
+        "runs": {
+          "runs": 49,
+          "median": 2.875,
+          "above_half": 0.881,
+          "above_one": 0.781,
+          "edge_censored": 0.698
+        }
+      },
+      "late_transfer": {
+        "pickup": 0.0,
+        "tip": 51.40797593886637,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 52.61871,
+          "donor": 52.618707728018585,
+          "pickup": 0.0,
+          "inventory": [
+            73.06665670871735,
+            511.27326107025146,
+            1.1970045394045883,
+            2.4078982588748614
+          ],
+          "balance": 1.6577239534854016e-05,
+          "rgb_sha256": "9f2b0b9545efc760d6b25029e2eb6228fb1d6a320cc046dc8f89e68d84defca6"
+        },
+        {
+          "deposit": 41.35373,
+          "donor": 41.35372853645592,
+          "pickup": 0.0,
+          "inventory": [
+            69.20016348361969,
+            475.1807565689087,
+            0.8278825649564396,
+            1.3823065087199473
+          ],
+          "balance": 3.359677612024825e-05,
+          "rgb_sha256": "b561ab8ede00dcbd6275f4039472b957324cd1986130c9ded350063249d5e799"
+        }
+      ]
+    },
+    {
+      "ground": "prepared",
+      "pressure_offset": 0.0,
+      "lean": 0.45,
+      "input_stock": 972.7355279922485,
+      "gross": 333.06332,
+      "support": [
+        27,
+        28
+      ],
+      "balance": -1.9e-05,
+      "pressure_moved": 91.73133045190279,
+      "rgb_sha256": "5d1b4914ea6de502c2324ff2ada8ea36a59c9d02965a095da480d73ed71b91a0",
+      "late_footprint": [
+        59.280301678699516,
+        61.043376185035484,
+        64.69951673543736
+      ],
+      "late_mean_um": 1.9393892288208008,
+      "strong_color": {
+        "level": 0.75,
+        "coverage": 0.32,
+        "along": {
+          "runs": 68,
+          "median": 1.0,
+          "above_half": 0.749,
+          "above_one": 0.521,
+          "edge_censored": 0.607
+        },
+        "along_raw": {
+          "runs": 92,
+          "median": 0.85,
+          "above_half": 0.676,
+          "above_one": 0.415,
+          "edge_censored": 0.542
+        },
+        "across": {
+          "runs": 355,
+          "median": 0.075,
+          "above_half": 0.0,
+          "above_one": 0.0,
+          "edge_censored": 0.0
+        }
+      },
+      "final": {
+        "mean_um": 5.259436130523682,
+        "peak_um": 39.21158218383789,
+        "substantial_fraction": 0.4579710144927536,
+        "runs": {
+          "runs": 79,
+          "median": 1.175,
+          "above_half": 0.837,
+          "above_one": 0.671,
+          "edge_censored": 0.668
+        }
+      },
+      "as_laid": {
+        "mean_um": 5.31224116962279,
+        "peak_um": 23.205044398200698,
+        "substantial_fraction": 0.48297101449275365,
+        "runs": {
+          "runs": 53,
+          "median": 1.275,
+          "above_half": 0.874,
+          "above_one": 0.724,
+          "edge_censored": 0.663
+        }
+      },
+      "late_transfer": {
+        "pickup": 0.0,
+        "tip": 52.4187720221985,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 52.33647,
+          "donor": 52.33646793339009,
+          "pickup": 0.0,
+          "inventory": [
+            73.00179362297058,
+            510.794810295105,
+            1.1817269955718075,
+            2.3574123760214034
+          ],
+          "balance": 1.7065748693312344e-05,
+          "rgb_sha256": "51ea5c702db66659a44962d8de87daf69d5ffb5fc9788f7aaef31d52589b6af0"
+        },
+        {
+          "deposit": 41.20227,
+          "donor": 41.20227159856632,
+          "pickup": 0.0,
+          "inventory": [
+            69.15435361862183,
+            474.8004961013794,
+            0.8193873377826435,
+            1.3592407070100558
+          ],
+          "balance": 2.312892206646211e-05,
+          "rgb_sha256": "3de763e089a9612e1f9d5099356aef66b08d2f5ea1b3bffb7baa4afeb2fd5fcf"
+        }
+      ]
+    },
+    {
+      "ground": "prepared",
+      "pressure_offset": 0.0,
+      "lean": 0.7,
+      "input_stock": 972.7355279922485,
+      "gross": 333.19719,
+      "support": [
+        25,
+        28
+      ],
+      "balance": 3.2e-05,
+      "pressure_moved": 93.61435538813933,
+      "rgb_sha256": "91bbfbc0301a420357aa9b8467ce6e592087042b7393a337d1fd6d7e4d1a077b",
+      "late_footprint": [
+        58.80541259668787,
+        61.053008499563674,
+        64.89071535996345
+      ],
+      "late_mean_um": 1.944904088973999,
+      "strong_color": {
+        "level": 0.75,
+        "coverage": 0.31,
+        "along": {
+          "runs": 73,
+          "median": 0.725,
+          "above_half": 0.675,
+          "above_one": 0.417,
+          "edge_censored": 0.472
+        },
+        "along_raw": {
+          "runs": 94,
+          "median": 0.7,
+          "above_half": 0.66,
+          "above_one": 0.368,
+          "edge_censored": 0.445
+        },
+        "across": {
+          "runs": 357,
+          "median": 0.1,
+          "above_half": 0.0,
+          "above_one": 0.0,
+          "edge_censored": 0.0
+        }
+      },
+      "final": {
+        "mean_um": 5.272092819213867,
+        "peak_um": 38.178314208984375,
+        "substantial_fraction": 0.4579710144927536,
+        "runs": {
+          "runs": 89,
+          "median": 1.05,
+          "above_half": 0.769,
+          "above_one": 0.54,
+          "edge_censored": 0.577
+        }
+      },
+      "as_laid": {
+        "mean_um": 5.327072940622544,
+        "peak_um": 24.580036793777253,
+        "substantial_fraction": 0.463768115942029,
+        "runs": {
+          "runs": 59,
+          "median": 1.1,
+          "above_half": 0.865,
+          "above_one": 0.615,
+          "edge_censored": 0.621
+        }
+      },
+      "late_transfer": {
+        "pickup": 0.0,
+        "tip": 52.584470655601294,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 52.28026,
+          "donor": 52.280258679830176,
+          "pickup": 0.0,
+          "inventory": [
+            72.99326348304749,
+            510.74493980407715,
+            1.1772321361058857,
+            2.3426413009021765
+          ],
+          "balance": 1.180881838536152e-05,
+          "rgb_sha256": "e95c93ce3a2cb5df98dbb8037001dcd5834334a54d2fc36d3f2a038b6072efc7"
+        },
+        {
+          "deposit": 41.17575,
+          "donor": 41.175749754727335,
+          "pickup": 0.0,
+          "inventory": [
+            69.14854955673218,
+            474.7637310028076,
+            0.8169916641535337,
+            1.3530159648508082
+          ],
+          "balance": 3.2e-05,
+          "rgb_sha256": "b6c0b569e22d47d9b4c0be7c13a275810cd6219aefc0ecc997c94a2bf789fc54"
+        }
+      ]
+    },
+    {
+      "ground": "prepared",
+      "pressure_offset": 0.0,
+      "lean": 0.98,
+      "input_stock": 972.7355279922485,
+      "gross": 333.14237,
+      "support": [
+        22,
+        28
+      ],
+      "balance": 0.000117,
+      "pressure_moved": 95.60507399614536,
+      "rgb_sha256": "e446638bd7a52b63779ac91d789f2d2dcd9cbf83584be67e30502908153c5d08",
+      "late_footprint": [
+        57.955877966233324,
+        61.20454504790327,
+        65.0430802155633
+      ],
+      "late_mean_um": 1.94403874874115,
+      "strong_color": {
+        "level": 0.75,
+        "coverage": 0.299,
+        "along": {
+          "runs": 76,
+          "median": 0.9,
+          "above_half": 0.733,
+          "above_one": 0.42,
+          "edge_censored": 0.507
+        },
+        "along_raw": {
+          "runs": 103,
+          "median": 0.65,
+          "above_half": 0.59,
+          "above_one": 0.254,
+          "edge_censored": 0.434
+        },
+        "across": {
+          "runs": 345,
+          "median": 0.075,
+          "above_half": 0.0,
+          "above_one": 0.0,
+          "edge_censored": 0.0
+        }
+      },
+      "final": {
+        "mean_um": 5.268584251403809,
+        "peak_um": 40.23463821411133,
+        "substantial_fraction": 0.4514492753623188,
+        "runs": {
+          "runs": 93,
+          "median": 0.975,
+          "above_half": 0.692,
+          "above_one": 0.496,
+          "edge_censored": 0.556
+        }
+      },
+      "as_laid": {
+        "mean_um": 5.322978759928842,
+        "peak_um": 25.55266654017032,
+        "substantial_fraction": 0.45543478260869563,
+        "runs": {
+          "runs": 63,
+          "median": 1.1,
+          "above_half": 0.819,
+          "above_one": 0.607,
+          "edge_censored": 0.617
+        }
+      },
+      "late_transfer": {
+        "pickup": 0.0,
+        "tip": 52.55572690035447,
+        "flank": 0.0,
+        "peeling_sheet": 0.0,
+        "between_hairs": 0.0,
+        "foot": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 52.28235,
+          "donor": 52.28235262633227,
+          "pickup": 0.0,
+          "inventory": [
+            72.99603724479675,
+            510.8063678741455,
+            1.174299229416647,
+            2.333986439286285
+          ],
+          "balance": 0.000104,
+          "rgb_sha256": "3e6f06fbebaa3bbfafe8678c7fb0b1c4407a590ef652c02111389a443f485503"
+        },
+        {
+          "deposit": 41.17359,
+          "donor": 41.173588045668104,
+          "pickup": 0.0,
+          "inventory": [
+            69.15083014965057,
+            474.82103633880615,
+            0.8153747055641247,
+            1.349848633632089
+          ],
+          "balance": 0.000117,
+          "rgb_sha256": "a80851b3ab31788dea2ee59d82c3a42de0ff4126dce64a01a47e7dc1f1e19586"
+        }
+      ]
+    }
+  ]
+}

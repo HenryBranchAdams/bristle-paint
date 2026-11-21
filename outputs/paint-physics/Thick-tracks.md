@@ -31,6 +31,12 @@ The releases create visible interruptions where the broad face pulls away and re
 
 ![The standard turn and two matched-volume partial releases on prepared ground](evidence/rolling-withdrawal/prepared.png)
 
+## Shift weight between the edges at steady pressure
+
+The same medium edge wipe turned at pressure 0.58. During the late body, three brief lean pulses ran across roughly half a brush width each, with their centers about three quarters of a width apart. Each pulse uses three poses, moving from level to peak lean and back. The path, turn, load and final lift stayed fixed. With peak lean ±0.45 the median aligned run of paint at least 5 µm thick fell from 2.08 to 1.18 brush widths, and at least 27 of 28 hairs stayed in contact. The next two clean prints stayed within 1% of the level brush. At ±0.70 the median stayed near 1.05 widths when the movement step or material pitch was halved. The same lean on a smooth control reduced the median from 2.40 to 1.35 widths.
+
+Lowering pressure alone gave a broader thin blue patch and longer thick runs. At steady pressure all the paint in the sampled late band came from the tips. The effect comes from the weight shift during contact, and a separate pressure release can still shape the lift. These controls show a gesture the artist can use with the current oil setting. The level stroke still has persistent tracks. [Native comparisons](evidence/edge-load-release/prepared.png) · [Transfer and follow-on prints](evidence/edge-load-release/comparison.json) · [Finer movement](evidence/edge-load-release/fine.json) · [Finer material pitch](evidence/edge-load-release/grid.json)
+
 ## Let relief change transfer while the hairs stay down
 
 The prepared ground uses an assumed full-pressure indentation of 500 µm. Lowering that value to 180 µm makes the same modeled relief a larger part of the effective contact and transfer calculation. At the same unadjusted .36 charge, late paint volume fell by 5.3%. Raising the charge to .374 matched the original late mean thickness across the full strip to within 0.1%. All 28 hairs remained mechanically supported at every sampled pose. The median thick run shortened from 2.08 to 0.88 widths. Strong aligned color was 34.2% and 33.8%, and the next deposits were 52.59 / 41.33 and 51.91 / 42.04 units. The smooth control stayed near the original run length at fixed charge. At 80 µm the prepared stroke showed a repeating ground texture and weaker following prints. The contact setting is a sensitivity test without a measured force equivalent. [Indentation sweep and un-reloaded pulls](evidence/indent-sensitivity/dry.json)
@@ -46,6 +52,9 @@ python3 bench/thick_track_sources.py
 python3 bench/rolling_withdrawal.py
 python3 bench/rolling_withdrawal.py --fine
 python3 bench/rolling_withdrawal.py --fast
+python3 bench/edge_load_release.py
+python3 bench/edge_load_release.py --fine
+python3 bench/edge_load_release.py --grid
 python3 bench/rolling_withdrawal.py --fast --export /path/to/rolling-pulls.json
 python3 bench/indent_sensitivity.py
 python3 bench/indent_tooth_split.py
