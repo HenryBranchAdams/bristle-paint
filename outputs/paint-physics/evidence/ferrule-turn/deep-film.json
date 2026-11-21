@@ -1,0 +1,66 @@
+{
+  "format": "bristle-finite-paint/1",
+  "basis": "linear-sRGB",
+  "coefficient_unit": "per native paint depth unit",
+  "native_pair": [
+    "thick oil blue",
+    "thick oil blue (untagged)"
+  ],
+  "spectrum_to_linear_srgb": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "backings": {
+    "white": [
+      1,
+      1,
+      1
+    ],
+    "black": [
+      0,
+      0,
+      0
+    ]
+  },
+  "paints": {
+    "thick oil blue": {
+      "load_color": "#0e48f6",
+      "absorption": [
+        8.698138442456463,
+        5.267871164660417,
+        0.014955143994786254
+      ],
+      "scattering": [
+        0.183471337128878,
+        0.45166595900581163,
+        0.056691838829144144
+      ]
+    },
+    "thick oil blue (untagged)": {
+      "load_color": "#0e48f6",
+      "absorption": [
+        8.698138442456463,
+        5.267871164660417,
+        0.014955143994786254
+      ],
+      "scattering": [
+        0.183471337128878,
+        0.45166595900581163,
+        0.056691838829144144
+      ]
+    }
+  }
+}

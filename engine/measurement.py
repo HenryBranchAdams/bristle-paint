@@ -1,6 +1,7 @@
 """Portable material measurements. Writing a bundle requires only Python's standard library."""
 import csv
 import io
+import math
 import os
 import struct
 import sys
@@ -8,7 +9,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from engine import ENGINE_ID, NATIVE_ID, encode, png
+from engine import ENGINE_ID, HAIR_FIELDS, NATIVE_ID, encode, number, png
 import oil_mixture
 
 
@@ -16,6 +17,58 @@ CONTACT_COLUMNS = (
     "revision", "brush", "stroke_ms", "pressed_tips", "bridge_only_tips",
     "centroid_x_px", "centroid_y_px", "min_x_px", "min_y_px", "max_x_px", "max_y_px",
 )
+
+
+def region_mass(engine, crop):
+    """Integrate stored depths over the selected canvas cells, in calibrated units."""
+    if not engine.charge:
+        raise ValueError("regional mass needs a charge calibration")
+    rectangle = engine.rectangle(crop)
+    area = 1 / engine.pixels_per_unit**2
+    total = math.fsum(engine.surface("amount",rectangle))*area
+    donor = math.fsum(engine.surface("tracer",rectangle))*area
+    return dict(crop=list(rectangle),**engine.material_mass(total,donor))
+
+
+def weigh(engine, crop=None):
+    reading = engine.weigh()
+    if crop is not None:
+        reading["region"] = region_mass(engine,crop)
+    return reading
+
+
+def brush_inventory(engine, name, bins=None):
+    """Measure paint by the hair's fixed root position across the ferrule."""
+    result = engine.brush_inventory(name)
+    if bins is None:
+        return result
+    number(bins, "inventory bins", 1, 128, True)
+    groups = [[] for _ in range(bins)]
+    hairs = engine.hair_states(name)
+    stride = len(HAIR_FIELDS)
+    for start in range(0, len(hairs), stride):
+        across = .5 * (hairs[start] + 1)
+        index = min(bins-1, max(0, int(across*bins)))
+        groups[index].append(start)
+
+    def reading(volume, donor):
+        values = dict(native_volume=volume, native_donor_volume=donor)
+        if engine.charge:
+            values.update(engine.material_mass(volume, donor))
+        return values
+
+    bands = []
+    for i, group in enumerate(groups):
+        stores = {}
+        for store in result["stores"]:
+            offset = HAIR_FIELDS.index(store)
+            volume = math.fsum(hairs[start+offset] for start in group)
+            donor = math.fsum(hairs[start+offset+1] for start in group)
+            stores[store] = reading(volume, donor)
+        totals = reading(math.fsum(s["native_volume"] for s in stores.values()),
+                         math.fsum(s["native_donor_volume"] for s in stores.values()))
+        bands.append(dict(range=[i/bins,(i+1)/bins], hairs=len(group), stores=stores, total=totals))
+    return dict(result, across=bands)
 
 
 def entry(name):

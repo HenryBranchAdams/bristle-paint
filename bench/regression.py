@@ -184,6 +184,7 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json"):
 
 
 def taper_control(folder):
+    from measurement import region_mass
     from pose_clock import taper_stroke
 
     config = {"canvas": {"width": 100, "height": 100}, "brushes": {"flat": 10}}
@@ -238,12 +239,79 @@ def taper_control(folder):
         with Engine(trial) as brush:
             for action in trial["actions"]:
                 brush.apply(action)
-            factor = brush.volume_unit_mm3 * brush.charge["donor_density_mg_per_mm3"]
-            landings[label] = [sum(brush.surface("tracer",[left,0,150,150]))*factor for left in (200,400)]
+            landings[label] = [region_mass(brush,[left,0,150,150])["donor_mg"] for left in (200,400)]
+            whole = region_mass(brush,None)
+            assert abs(whole["donor_mg"]-brush.weigh()["on_canvas"]["donor_mg"]) < .00001
     assert min(landings["tapered"]) > 0 and landings["original"] != landings["tapered"]
     return dict(fork_revision=edit_at-1, edited_revision=edit_at, final_revision=restarted["revision"],
                 image_sha256=direct["image_sha256"], balance_mg=weight["balance_error"],
                 two_clean_prints_donor_mg=landings, geometry_scales=[1,2,4])
+
+
+def orientation_control(folder):
+    from orientation import orient_stroke
+
+    # Cross the angle wrap, reverse, then accumulate a full revolution.
+    angles = [170,-170,150,-100,10,120,-130]
+    source = dict(op="stroke",points=[[i*20,i+1,10,.6,a,.3] for i,a in enumerate(angles)])
+    cfg = dict(canvas=dict(width=32,height=32),brushes=dict(flat=10))
+    expected = [170,180,160,215,270,325,380]
+    revised,receipt = orient_stroke(source,cfg,.5)
+    assert [r[4] for r in revised["points"]]==expected
+    assert all(r[:4]+r[5:]==o[:4]+o[5:] for r,o in zip(revised["points"],source["points"]))
+    assert orient_stroke(source,cfg,1)[0]==source
+    assert [p[4] for p in orient_stroke(source,cfg,0)[0]["points"]]==[170]*len(angles)
+    for bad in (-.01,1.1,True,float("nan")):
+        try:
+            orient_stroke(source,cfg,bad)
+        except ValueError:
+            continue
+        raise AssertionError("invalid rotation fraction accepted")
+    doc = dict(format="bristle-paint/1", **cfg, actions=[dict(op="load",brush="flat",color="#1645af"),source])
+    study,output = folder/"turn.json",folder/"edited-turn.json"
+    study.write_text(json.dumps(doc))
+    cli("orient",study,output,"--rotation-fraction",.5)
+    assert json.loads(output.read_text())==dict(doc, actions=[doc["actions"][0],revised])
+    before,edit,after,_ = cli("serve",folder/"turn.sqlite","--study",study,
+        requests=[dict(op="orient",stroke=source,rotation_fraction=.5),dict(op="observe"),dict(op="quit")])
+    assert edit["stroke"]==revised and before["revision_id"]==after["revision_id"]
+    return receipt
+
+
+def transverse_inventory(folder):
+    source = ROOT/"outputs/paint-physics/evidence/pressure-rim/pressure/enabled.json"
+    doc = json.loads(source.read_bytes())
+    # Begin with one side of a clean tuft carrying tagged paint and a
+    # different mass density for each paint. Exercise empty bins and idle feed.
+    doc["charge_calibration"]["base_density_mg_per_mm3"] = 1.1
+    doc["charge_calibration"]["donor_density_mg_per_mm3"] = 1.8
+    base = dict(op="load",brush="receiver",mass_mg=.4,tip_fraction=.8,coat_fraction=.1)
+    doc["actions"] = [dict(base,range=[0,.45],tracer=1,color="#1338ba"),
+                      dict(base,range=[.55,1],tracer=0,color="#e3684b"),
+                      dict(op="wait",seconds=.2)]
+    study = folder/"banded.json"
+    study.write_text(json.dumps(doc))
+    brush = "receiver"
+    public = cli("inventory",study,"--brush",brush,"--bins",2)[0]
+    halves = public["across"]
+    assert abs(halves[0]["total"]["donor_mg"]-.4)<1e-5 and halves[1]["total"]["donor_mg"]==0
+    assert abs(halves[1]["total"]["base_mg"]-.4)<1e-5 and abs(halves[0]["total"]["base_mg"])<1e-7
+    session = folder/"bands.sqlite"
+    rows = cli("serve",session,"--study",study,requests=[
+        dict(op="inventory",brush=brush,bins=2),dict(op="inventory",brush=brush,bins=128),
+        dict(op="inventory",brush=brush),dict(op="observe"),dict(op="quit")])
+    assert dict(ok=True,**public)==rows[1]
+    assert all(row["revision_id"]==public["revision_id"] for row in rows[:5])
+    assert "across" not in rows[3]
+    assert rows[1]["stores"]==rows[2]["stores"]==rows[3]["stores"]
+    for count,bands in ((2,halves),(128,rows[2]["across"])):
+        assert len(bands)==count
+        for name,store in public["stores"].items():
+            for key,value in store.items():
+                assert math.isclose(math.fsum(b["stores"][name][key] for b in bands),value,abs_tol=1e-10)
+    assert any(b["hairs"]==0 for b in rows[2]["across"])
+    return dict(brush=brush, fractions=[b["range"] for b in halves],
+                total_mg=[b["total"]["total_mg"] for b in halves], donor_mg=[b["total"]["donor_mg"] for b in halves])
 
 
 def run(strict_reference=False,performance=False):
@@ -281,6 +349,8 @@ def run(strict_reference=False,performance=False):
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
         receipt["taper"] = taper_control(folder)
+        receipt["orientation"] = orientation_control(folder)
+        receipt["transverse_inventory"] = transverse_inventory(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
     receipt["two_clean_prints_donor_mg"]=public_reworking()

@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+On three additional oil turns, holding the flat’s in-plane angle cut mean width error from 17.0 to 8.1 source pixels. Moving three quarters of the same charge to one side gave 15.6 pixels. A darker edge load moved the colored band to the selected side and still missed the physical dark area. The agent can now edit rotation, read the load across the ferrule and weigh individual receiver prints. [Rotation, loading and two clean landings](Ferrule-turn.md)
+
 On three further thick-oil marks, measured cotton relief narrowed simulated strong tracks from 21.5 to 7.8 source pixels against 8.3 observed. Their length fell to 6.7 pixels against 11.4 observed. A color profile fitted on four other marks reduced midtone green error from 53.5 to 7.5 RGB levels on the same deposits. The loaded flat still misses the dark band around the outside of a real turn. [Full stroke, bristle tracks and replay](Tracks-on-cotton.md)
 
 Starting the lift two brush widths from the endpoint increased the pale fraction on three reserved thick-oil endings from 20.0% to 47.6%. The physical marks averaged 72.5%. All 29 simulated hairs were still pressing at 95% of the original pull. The edited gestures had 6, 15 and 9 pressed hairs at that stage. Middle-of-stroke gaps and dark surviving tracks are the next contact and coverage targets. [Native oil details, lift command and replay](Lift-inputs.md)

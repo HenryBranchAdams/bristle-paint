@@ -12,9 +12,10 @@ import uuid
 from contextlib import contextmanager
 
 from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, native_name, number, png, ROOT
-from measurement import trace_csv, write_measurement
+from measurement import brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
+from orientation import orient_stroke
 from pose_clock import prepare_study, taper_stroke
 import finite_film
 import backings
@@ -118,7 +119,7 @@ def revision_id(parent, content):
     return hashlib.sha256((parent+"\n"+content).encode()).hexdigest()
 
 
-def weigh_study(document, at=None, inventory_brush=None):
+def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None):
     actions = document.get("actions",[])
     if not isinstance(actions,list):
         raise ValueError("study actions must be an array")
@@ -128,7 +129,7 @@ def weigh_study(document, at=None, inventory_brush=None):
         for action in actions[:stop]:
             engine.apply(action)
             chain = revision_id(chain,encode(action))
-        reading = engine.weigh() if inventory_brush is None else engine.brush_inventory(inventory_brush)
+        reading = weigh(engine,crop) if inventory_brush is None else brush_inventory(engine,inventory_brush,bins)
         return dict(revision=stop,revision_id=chain,**reading)
 
 
@@ -292,6 +293,10 @@ class Session:
         if not isinstance(message, dict):
             raise ValueError("send one JSON object per line")
         op = message.get("op")
+        if op == "orient":
+            fields(message,("op","stroke","rotation_fraction"),op)
+            prepared, receipt = orient_stroke(message.get("stroke"),self.engine.config,message.get("rotation_fraction"))
+            return dict(stroke=prepared,**receipt)
         if op == "taper":
             fields(message,("op","stroke","widths","from_pressure"),op)
             prepared,receipt=taper_stroke(message.get("stroke"),self.engine.config,message.get("widths"),message.get("from_pressure",1.))
@@ -331,7 +336,7 @@ class Session:
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh", "inventory"):
             allowed = {"observe":("op","crop"), "measure":("op","crop","opaque_pair","layers"),
-                       "weigh":("op",), "inventory":("op","brush")}
+                       "weigh":("op","crop"), "inventory":("op","brush","bins")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
             try:
@@ -357,9 +362,9 @@ class Session:
                             write_measurement(target, self.engine, self.revision, self.digest, rect, opaque_pair=pair)
                     result = dict(revision=self.revision, revision_id=self.digest, measurement=str(target))
                 elif op == "weigh":
-                    result = dict(revision=self.revision,revision_id=self.digest,**self.engine.weigh())
+                    result = dict(revision=self.revision,revision_id=self.digest,**weigh(self.engine,crop))
                 elif op == "inventory":
-                    reading = self.engine.brush_inventory(message.get("brush",self.engine.default_brush))
+                    reading = brush_inventory(self.engine, message.get("brush",self.engine.default_brush), message.get("bins"))
                     result = dict(revision=self.revision,revision_id=self.digest,**reading)
                 else:
                     result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop), **self.engine.stats())
@@ -452,10 +457,12 @@ def main():
     w = sub.add_parser("weigh",help="read the calibrated wet brush and canvas masses at a revision")
     w.add_argument("study",type=Path)
     w.add_argument("--at",type=int)
+    w.add_argument("--crop",nargs=4,type=int,metavar=("X","Y","W","H"),help="also weigh paint on this rectangle")
     inv=sub.add_parser("inventory",help="read paint in the tip, belly, outer coat and between hairs")
     inv.add_argument("study",type=Path)
     inv.add_argument("--brush",required=True)
     inv.add_argument("--at",type=int)
+    inv.add_argument("--bins",type=int,help="group stores into equal intervals across the ferrule (1–128)")
     r=sub.add_parser("render",help="paint a study from its first stroke");r.add_argument("study",type=Path);r.add_argument("png",type=Path)
     r.add_argument("--frames",type=Path,help="save the initial canvas and each completed stroke");r.add_argument("--at",type=int)
     r.add_argument("--motion",type=Path,help="record the actual mark within each stroke");r.add_argument("--fps",type=int,default=24)
@@ -490,6 +497,11 @@ def main():
     t.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
     t.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
     t.add_argument("--sample-ms", type=float, default=20, help="bristle-state sampling interval")
+    orient=sub.add_parser("orient",help="retain a fraction of the stroke’s original in-plane brush rotation")
+    orient.add_argument("study",type=Path)
+    orient.add_argument("output",type=Path)
+    orient.add_argument("--rotation-fraction",type=float,required=True,help="0 holds the initial angle, 1 follows every recorded turn")
+    orient.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
     taper=sub.add_parser("taper",help="ease the final contact pressure over a distance in brush widths")
     taper.add_argument("study",type=Path)
     taper.add_argument("output",type=Path)
@@ -518,13 +530,16 @@ def main():
         print(encode(result))
         if not result["passed"]:
             sys.exit(1)
-    elif a.op=="taper":
+    elif a.op in ("taper","orient"):
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
         doc=read(a.study)
         actions=doc.get("actions",[])
         at=select_stroke(actions,a.at)
-        actions[at-1],receipt=taper_stroke(actions[at-1],config_of(doc),a.widths,a.from_pressure)
+        if a.op=="orient":
+            actions[at-1],receipt=orient_stroke(actions[at-1],config_of(doc),a.rotation_fraction)
+        else:
+            actions[at-1],receipt=taper_stroke(actions[at-1],config_of(doc),a.widths,a.from_pressure)
         atomic_write(a.output,(encode(doc)+"\n").encode())
         print(encode(dict(study=str(a.output.resolve()),revision=at,**receipt)))
     elif a.op=="resample":
@@ -534,9 +549,9 @@ def main():
         atomic_write(a.output,(encode(doc)+"\n").encode())
         print(encode(dict(study=str(a.output.resolve()),**receipt)))
     elif a.op=="weigh":
-        print(encode(weigh_study(read(a.study),a.at)))
+        print(encode(weigh_study(read(a.study),a.at,crop=a.crop)))
     elif a.op=="inventory":
-        print(encode(weigh_study(read(a.study),a.at,a.brush)))
+        print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins)))
     elif a.op=="render":
         if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")

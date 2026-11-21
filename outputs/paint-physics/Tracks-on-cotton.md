@@ -43,3 +43,5 @@ python3 paint.py render "$D/cotton-lift.json" fitted-blue.png --film-palette "$D
 ```
 
 To reproduce the whole comparison, run `bench/track_ground.py`, `bench/track_color.py` and `bench/track_registration.py` in that order, each with the RealBrush archive path as its single argument. The ordinary renderer and artist-selected swatches retain their existing settings. [Strict regression](evidence/track-ground/regression.json)
+
+Across the middle 80% of this turn, dark samples occupy 26.2% of the outer half and 27.2% of the inner half of the observation strip. Those measurements refine the initial visual description of a dark outer band. [Ferrule rotation and transverse loading](Ferrule-turn.md)
