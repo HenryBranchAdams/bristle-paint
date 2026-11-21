@@ -18,7 +18,8 @@ DONOR = {"op": "stroke", "brush": "flat", "points": [
     [290, 165, 91, .78, 90], [360, 188, 91, 0, 90]]}
 
 
-def compare(starter, support, case, *, stroke=None, receivers=False, height_bands=False, map_offset=(0, 0)):
+def compare(starter, support, case, *, stroke=None, receivers=False, height_bands=False, map_offset=(0, 0),
+            crop=CROP, patches=PATCHES, paint_color=None):
     doc = geometry(starter, support, large=True)
     if map_offset != (0, 0):
         # Preserve the patch's symmetric boundary extension after translating
@@ -38,6 +39,8 @@ def compare(starter, support, case, *, stroke=None, receivers=False, height_band
     if case == "set":
         prepare.append({"op": "wait", "seconds": 13 * doc["open_seconds"]})
     charge = dict(red, amount=.2 if case == "light" else .86)
+    if paint_color is not None:
+        charge["color"] = paint_color
     stroke = stroke or gesture(doc, False)
     doc["actions"] = [*prepare, charge, stroke]
     with Engine(doc) as brush:
@@ -45,20 +48,20 @@ def compare(starter, support, case, *, stroke=None, receivers=False, height_band
             brush.apply(action)
         start = brush.stats()["brushes"]["flat"]["load"]
         def plane(name):
-            return np.array(brush.surface(name, CROP)).reshape(160, 200)
+            return np.array(brush.surface(name, crop)).reshape(crop[3], crop[2])
         before = plane("free_surface_um")
         ground = plane("ground_um")
         direct = np.zeros(before.shape)
         def record(chunk):
             e = np.frombuffer(chunk, dtype=EVENT)
             deposits = e[e["kind"] != 0]
-            np.add.at(direct, (deposits["y"], deposits["x"]), deposits["volume"])
-        brush.apply(stroke, transfer_crop=CROP, transfer_sink=record)
+            np.add.at(direct, (deposits["y"]-crop[1], deposits["x"]-crop[0]), deposits["volume"])
+        brush.apply(stroke, transfer_crop=crop, transfer_sink=record)
         end = brush.stats()
         film = plane("amount")
         donor = plane("tracer")
         after = plane("free_surface_um")
-        rgb = Image.frombytes("RGB", CROP[2:], brush.pixels(CROP)[2])
+        rgb = Image.frombytes("RGB", crop[2:], brush.pixels(crop)[2])
         tracer = end.get("tracer")
         blue_held = tracer["on_brushes"]["flat"] if tracer else 0.
         supplied = tracer["supplied"] - tracer["wiped"] if tracer else 0.
@@ -85,11 +88,11 @@ def compare(starter, support, case, *, stroke=None, receivers=False, height_band
                 continuations.append(dict(net=state["last_stroke"]["deposited"]-state["last_stroke"]["picked_up"],
                                           donor=received, remaining=state["brushes"]["flat"]["load"]))
                 held = tag
-    pair = observe(doc, crop=CROP)
+    pair = observe(doc, crop=crop)
     assert np.array_equal(film.ravel(), pair["amount"])
     backing = np.array(response(pair)[1]).reshape(film.shape)
     regions = {}
-    for name, (x, y, w, h) in PATCHES.items():
+    for name, (x, y, w, h) in patches.items():
         k = np.s_[y:y+h, x:x+w]
         obscured = (film[k] > 1e-8) & (backing[k] <= .05)
         z, free = ground[k][obscured], after[k][obscured]

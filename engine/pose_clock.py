@@ -255,7 +255,7 @@ def taper_stroke(stroke, config, widths, from_pressure=1.):
         input_poses=len(original),output_poses=len(output))
 
 
-def shape_lift(stroke, config, last_ms, exponent):
+def shape_lift(stroke, config, last_ms, exponent=1., hold_fraction=0.):
     """Bend the pressure curve in the final timed release, including a stationary lift."""
     if not isinstance(stroke,dict) or stroke.get("op")!="stroke":
         raise ValueError("provide a stroke with a final pressure release")
@@ -264,6 +264,9 @@ def shape_lift(stroke, config, last_ms, exponent):
         raise ValueError("unknown brush")
     last_ms=number(last_ms,"release duration in ms",0,3600000)
     exponent=number(exponent,"release exponent",0,1e6)
+    hold_fraction=number(hold_fraction,"fraction of the release to hold",0,1)
+    if hold_fraction==1:
+        raise ValueError("leave part of the interval for pressure to fall to zero")
     if last_ms==0 or exponent==0:
         raise ValueError("release duration and exponent must be positive")
     original=stroke.get("points")
@@ -282,19 +285,33 @@ def shape_lift(stroke, config, last_ms, exponent):
     peak=sample(path,times,start)[3]
     if peak<=0: raise ValueError("no resolvable pressure in the release interval")
     receipt=dict(start_ms=start,lift_off_ms=stop,start_pressure=peak,exponent=exponent)
-    if exponent==1:
+    if exponent==1 and hold_fraction==0:
         return stroke,receipt
 
     # Four linear chords in pressure space. Add their crossings to the
     # authored polyline so redundant input keyframes describe the same edit.
     knots={start}
-    for i in range(max(1,bisect_right(times,start)),last+2):
-        a,b=path[i-1],path[i]
-        for q in (.25,.5,.75):
-            level=peak*q
-            if b[3]<level<a[3]:
-                t=a[0]+(b[0]-a[0])*(a[3]-level)/(a[3]-b[3])
-                if start<t<stop: knots.add(t)
+    if exponent!=1:
+        for i in range(max(1,bisect_right(times,start)),last+2):
+            a,b=path[i-1],path[i]
+            for q in (.25,.5,.75):
+                level=peak*q
+                if b[3]<level<a[3]:
+                    t=a[0]+(b[0]-a[0])*(a[3]-level)/(a[3]-b[3])
+                    if start<t<stop: knots.add(t)
+    if hold_fraction:
+        # Each original pressure breakpoint moves to a later time. Keep the
+        # original timed knots too, so position, rotation and lean follow their
+        # authored clocks even through corners and moving rolls.
+        release=start+(stop-start)*hold_fraction
+        if not start<release<stop:
+            raise ValueError("the held release is below the time resolution of the stroke")
+        source_times=sorted(knots | {t for t in times if start<t<stop})
+        mapped=[release+(t-start)*(1-hold_fraction) for t in source_times]
+        if mapped[-1]>=stop or any(b<=a for a,b in zip(mapped,mapped[1:])):
+            raise ValueError("the held release cannot resolve its pressure breakpoints")
+        knots={start,*mapped}
+        receipt.update(hold_fraction=hold_fraction, release_start_ms=release)
     levels=[(q/4)**exponent for q in range(5)]
     edited=[]
     for t in sorted(set(times)|knots):
@@ -306,9 +323,13 @@ def shape_lift(stroke, config, last_ms, exponent):
             row[4]=math.remainder(row[4],360.)
             if not extended: row.pop()
         if start<t<stop:
-            u=min(4.,max(0.,4*row[3]/peak))
-            j=min(3,int(u))
-            row[3]=peak*(levels[j]+(u-j)*(levels[j+1]-levels[j]))
+            if hold_fraction:
+                source_t=start if t<=release else min(stop,start+(t-release)/(1-hold_fraction))
+                row[3]=sample(path,times,source_t)[3]
+            if exponent!=1:
+                u=min(4.,max(0.,4*row[3]/peak))
+                j=min(3,int(u))
+                row[3]=peak*(levels[j]+(u-j)*(levels[j+1]-levels[j]))
         edited.append(row)
     if len(edited)>MAX_POSES: raise ValueError("the shaped lift exceeds the stroke pose limit")
     return dict(stroke,points=edited),receipt

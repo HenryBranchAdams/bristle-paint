@@ -1,0 +1,17 @@
+{
+  "mark": 4,
+  "hold_fraction": 0.5,
+  "revision": 2,
+  "native_crop_sha256": "ec8665327a96c344867ba5a5e276c46ed492c66c69186ad49ee48ea05570342d",
+  "revision_4_sha256": "11b7ed6ebf361c3a59c623fdf285c05dcba4399fd46a59dc8e941041640fb580",
+  "clean_prints": [
+    {
+      "volume": 91.84087135823782,
+      "tag": 91.8408716480245
+    },
+    {
+      "volume": 85.9166760800251,
+      "tag": 85.91667631435166
+    }
+  ]
+}

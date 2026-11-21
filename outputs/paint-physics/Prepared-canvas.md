@@ -1,5 +1,7 @@
 # What the flat encounters on prepared canvas
 
+On the delayed fourth lift, the loaded tail on smooth and prepared ground held paint throughout. The simulated free-surface span was 3.3 and 54.7 µm, respectively. Both registered sections still transmitted about 40% of backing contrast. [Loaded, light and overpainted panels with brush inventories](Pressed-flank.md#what-the-delayed-lift-encounters-on-the-canvas)
+
 With the frame-tracked flick, the loaded tail patch on prepared ground was 0.7% bare and transmitted 99.6% of backing contrast. Its loaded body patch transmitted 15.8% with 49.2 µm of simulated relief. Fresh blue traveled to both receiver prints. Set blue stayed on the coupon. [Matched smooth and prepared flicks, brush inventories and height fields](Filmed-paths.md#the-same-registered-gesture-on-two-grounds)
 
 The prepared-ground study uses a rigid, warm, prepared-cotton proxy. Here the loaded red body looks more continuous than on the raw cotton relief, while the lighter stroke still exposes fine tracks. The repeated parallel bands and the rounded patch of color at lift occur on the smooth control too. Changing the ground alone cannot explain either feature. [Replay this surface study](../../studies/prepared-oil-flat.json)

@@ -344,8 +344,9 @@ class Session:
                                              message.get("end_ms"), message.get("speed"))
             return dict(stroke=stroke, **receipt)
         if op == "shape-lift":
-            fields(message,("op","stroke","last_ms","exponent"),op)
-            prepared,receipt=shape_lift(message.get("stroke"),self.config,message.get("last_ms"),message.get("exponent"))
+            fields(message,("op","stroke","last_ms","exponent","hold_fraction"),op)
+            prepared,receipt=shape_lift(message.get("stroke"),self.config,message.get("last_ms"),
+                                        message.get("exponent",1.),message.get("hold_fraction",0.))
             return dict(stroke=prepared,**receipt)
         if op == "taper":
             fields(message,("op","stroke","widths","from_pressure"),op)
@@ -590,7 +591,8 @@ def main():
     shape.add_argument("study",type=Path)
     shape.add_argument("output",type=Path)
     shape.add_argument("--last-ms",type=float,required=True,help="duration ending at the last commanded lift-off")
-    shape.add_argument("--exponent",type=float,required=True,help="below 1 holds pressure longer, above 1 releases earlier")
+    shape.add_argument("--hold-fraction",type=float,default=0.,help="hold starting pressure for this fraction of the interval, then complete the release")
+    shape.add_argument("--exponent",type=float,default=1.,help="below 1 holds pressure longer, above 1 releases earlier")
     shape.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
     taper=sub.add_parser("taper",help="ease the final contact pressure over a distance in brush widths")
     taper.add_argument("study",type=Path)
@@ -635,7 +637,7 @@ def main():
         elif a.op=="retime":
             actions[at-1],receipt=retime_stroke(actions[at-1],config_of(doc),a.start_ms,a.end_ms,a.speed)
         elif a.op=="shape-lift":
-            actions[at-1],receipt=shape_lift(actions[at-1],config_of(doc),a.last_ms,a.exponent)
+            actions[at-1],receipt=shape_lift(actions[at-1],config_of(doc),a.last_ms,a.exponent,a.hold_fraction)
         elif a.op=="turn-lift":
             actions[at-1],receipt=turn_lift_stroke(actions[at-1],config_of(doc),a.widths,a.degrees)
         elif a.op=="orient":

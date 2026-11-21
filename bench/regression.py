@@ -398,6 +398,31 @@ def shaped_release_control(folder):
         p1=sample(shaped,[p[0] for p in shaped],t)
         p2=sample(again,[p[0] for p in again],t)
         assert all(math.isclose(x,y,abs_tol=1e-10) for x,y in zip(p1,p2))
+    # Compress the original pressure timeline only. Check both a moving
+    # corner and a stationary roll, including a wrapped angle and a hover.
+    travel=dict(act,points=[*pts[:4],[54,46,36,.51,-172,.12],*pts[4:]])
+    for gesture in (act,travel):
+        orig_path=read_path(gesture["points"],doc["canvas"])[1]
+        orig_times=[p[0] for p in orig_path]
+        for exponent in (1.,.5):
+            base,_=shape_lift(gesture,doc,33,exponent)
+            base_path=read_path(base["points"],doc["canvas"])[1]
+            base_times=[p[0] for p in base_path]
+            shifted,receipt=shape_lift(gesture,doc,33,exponent,.5)
+            assert receipt["release_start_ms"]==58.5
+            delayed=read_path(shifted["points"],doc["canvas"])[1]
+            delayed_times=[p[0] for p in delayed]
+            for t in [j/4 for j in range(341)]:
+                geometry=sample(orig_path,orig_times,t)
+                current=sample(delayed,delayed_times,t)
+                ref=t if t<=42 or t>=75 else max(42,75-2*(75-t))
+                expected=sample(base_path,base_times,ref)[3]
+                assert math.isclose(current[3],expected,abs_tol=1e-10)
+                assert all(math.isclose(current[k],geometry[k],abs_tol=1e-10) for k in (0,1,2,4,5))
+    for fraction in (1.,-.1,float("nan"),True):
+        try: shape_lift(act,doc,33,1,fraction)
+        except ValueError: continue
+        raise AssertionError("accepted an invalid pressure hold")
     for path,duration,power in ((pts[:4],33,.5),(pts,0,1),(pts,10,0),(pts[-1:],33,.5)):
         try: shape_lift(dict(act,points=path),doc,duration,power)
         except ValueError: continue
@@ -405,12 +430,12 @@ def shaped_release_control(folder):
     source=ROOT/"studies/artist-oil.json"
     after=folder/"shaped-lift.json"
     revision=5
-    cli("shape-lift",source,after,"--at",revision,"--last-ms",75,"--exponent",.5)
+    cli("shape-lift",source,after,"--at",revision, "--last-ms",75,"--exponent",.5,"--hold-fraction",.5)
     edited=json.loads(after.read_bytes())
-    wanted,receipt=shape_lift(doc["actions"][revision-1],doc,75,.5)
+    wanted,receipt=shape_lift(doc["actions"][revision-1],doc,75,.5,.5)
     assert edited==dict(doc,actions=[*doc["actions"][:revision-1],wanted,*doc["actions"][revision:]])
     parent,branch=folder/"shape-parent.sqlite",folder/"shape-branch.sqlite"
-    args=dict(op="shape-lift",stroke=doc["actions"][revision-1],last_ms=75,exponent=.5)
+    args=dict(op="shape-lift",stroke=doc["actions"][revision-1],last_ms=75,exponent=.5,hold_fraction=.5)
     orig,suggestion,observed,_=cli("serve",parent,"--study",source,requests=[args,dict(op="observe"),dict(op="quit")])
     assert orig["revision_id"]==observed["revision_id"] and suggestion["stroke"]==wanted
     cli("fork",parent,revision-1,branch)

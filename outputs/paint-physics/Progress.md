@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Holding pressure for half of the release interval raised fourth-mark body contrast from .429 to .693, against 1.025 filmed. Earlier release fit two of the other three gestures better. Agents can now replay either timing. The paired smooth and prepared panels distinguish a continuous thin tail from relief that survives underneath a loaded passage. [Four flicks, matched supports and receiver prints](Pressed-flank.md)
+
 The frozen quarter-width placement rule improved whole-mark contrast error from .468 to .402 on a subsequent filmed flick. Transferring 57.06 units of paint from the brush belly to its exterior increased the next print more than it improved local coverage. The artist can now move a recorded gesture and replay the resulting wet crossing and prints. [Four filmed marks, material accounting and agent replay](Flick-registration.md)
 
 Three separately tracked oil flicks exposed a tradeoff. Travel-dependent bristle recovery improved tail lengths but made each whole-mark contrast error larger. A conditional film budget and two clean prints traced the weak loaded body to a spatial shortfall that faster tip feed barely changed. [Filmed paths, prepared-canvas controls and replay](Filmed-paths.md)

@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+[Pressure during a moving lift](Pressed-flank.md) follows the same charge through four filmed gestures, smooth and prepared ground, wet and set overpainting, and two clean receiver prints.
+
 [Placing the loaded flat](Flick-registration.md) compares four filmed marks, follows the deposited film during withdrawal and tests where the brush stores paint before its next two landings.
 
 [Three filmed flicks and their paint budgets](Filmed-paths.md) follows the visible tuft through withdrawal and compares loaded, lightly loaded and overpainted marks on smooth and prepared ground.
