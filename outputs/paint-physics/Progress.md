@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+On the turning brush, changing only the clean printing grid changed the first blue print by at most 0.0071 µg. Replaying the entire gesture changed it by 1.182 µg. The two red covers removed less blue at finer resolution, and the crossing brush also loaded differently on the same wet bed. [Three-stage exchange and mass by pass](Brush-exchange.md)
+
 On three additional oil turns, holding the flat’s in-plane angle cut mean width error from 17.0 to 8.1 source pixels. Moving three quarters of the same charge to one side gave 15.6 pixels. A darker edge load moved the colored band to the selected side and still missed the physical dark area. The agent can now edit rotation, read the load across the ferrule and weigh individual receiver prints. [Rotation, loading and two clean landings](Ferrule-turn.md)
 
 On three further thick-oil marks, measured cotton relief narrowed simulated strong tracks from 21.5 to 7.8 source pixels against 8.3 observed. Their length fell to 6.7 pixels against 11.4 observed. A color profile fitted on four other marks reduced midtone green error from 53.5 to 7.5 RGB levels on the same deposits. The loaded flat still misses the dark band around the outside of a real turn. [Full stroke, bristle tracks and replay](Tracks-on-cotton.md)
