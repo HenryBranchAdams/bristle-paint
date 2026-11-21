@@ -127,6 +127,20 @@ def crossing_datums(doc, upper, uniform):
     return results
 
 
+def registered_end(z,group,mark,sheet,scan,center,lengths,params):
+    pts = ribs(z,group,mark)
+    src = pts[:,:3].reshape(-1,2)*[sheet.shape[1],sheet.shape[0]]
+    dst = pts[:,3:].reshape(-1,2)*scan.size
+    transform = np.linalg.lstsq(np.c_[src,np.ones(len(src))],dst,rcond=None)[0]
+    xy = transects(center,lengths,params["width_px"])
+    mapped = xy@transform[:2]+transform[-1]
+    valid = ((mapped[...,0]>=0)&(mapped[...,0]<scan.width-1)
+            &(mapped[...,1]>=0)&(mapped[...,1]<scan.height-1))
+    ref = rgb_samples(np.asarray(scan,dtype=float),mapped)
+    valid &= np.isfinite(ref).all(axis=2)
+    return xy,ref,valid,transform
+
+
 def main(archive, series):
     protocol = json.loads(OLD.read_text())
     protocol["group"] = f"Dataset/shape/{series}/{series}"
@@ -155,16 +169,7 @@ def main(archive, series):
             doc = on_ground(gesture(base,1,2),relief,"cotton")
             scale = protocol["scale"]*protocol["native_units_per_source_pixel"]
             scan = source_image(z,group,mark)
-            pts = ribs(z,group,mark)
-            src = pts[:,:3].reshape(-1,2)*[sheet.shape[1],sheet.shape[0]]
-            dst = pts[:,3:].reshape(-1,2)*scan.size
-            transform = np.linalg.lstsq(np.c_[src,np.ones(len(src))],dst,rcond=None)[0]
-            xy = transects(center,lengths,params["width_px"])
-            mapped = xy@transform[:2]+transform[-1]
-            valid = ((mapped[...,0]>=0)&(mapped[...,0]<scan.width-1)
-                    &(mapped[...,1]>=0)&(mapped[...,1]<scan.height-1))
-            ref = rgb_samples(np.asarray(scan,dtype=float),mapped)
-            valid &= np.isfinite(ref).all(axis=2)
+            xy,ref,valid,transform = registered_end(z,group,mark,sheet,scan,center,lengths,params)
             left,top = np.floor(center[-1]@transform[:2]+transform[-1]-60).astype(int)
             tile = Image.new("RGB",(120,120),tuple(params["paper"]))
             tile.paste(scan,(-left,-top))

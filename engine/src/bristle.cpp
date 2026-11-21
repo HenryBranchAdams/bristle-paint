@@ -138,6 +138,7 @@ struct Hair {
     int ordinal = 0;
     float u, v, radius, reach, grip, wick, flex, tip_capacity, belly_capacity, skin_capacity, skin_share,
         phase;
+    float recess = 0; // Free tip height in units of the full normal indentation.
     float x = 0, y = 0;
     float sweep_from_x = 0, sweep_from_y = 0, peel_contact = 0;
     float bridge_threshold = 0, film = 0, outer = 0, compression = 0, deflection = 0;
@@ -430,6 +431,7 @@ struct Engine {
             a.v = rnd(3) * 2.f - 1.f;
             a.radius = (.52f + .68f * rnd(4)) * std::clamp(width / 17.f, .70f, 1.0f);
             a.reach = .025f + .23f * rnd(5) + .21f * std::pow(std::abs(u), 3.f);
+            a.recess = a.reach;
             // Adjacent hairs share some stiffness and capillarity, forming small tufts.
             float affinity = ease((.75f * tuft + .25f * rnd(6) - .27f) / .50f);
             a.grip = .035f + 2.7f * affinity;
@@ -1602,7 +1604,7 @@ struct Engine {
         for (Hair &a : b.hairs) {
             a.peel_contact = 0;
             a.foot.demand = 0;
-            float force = unit((pressure + float(p.lean) * a.u * .56f - a.reach) / (1.f - a.reach));
+            float force = unit((pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
             a.mechanical_contact = pressure > 0 && force > 0;
             float wet = unit(a.film + .40f * std::sqrt(unit(a.belly.amount / a.belly_capacity)));
             float peel = unloading * sheet_contact * ease((wet + .30f * surface_wet) / .62f) * (1.f - skim);
@@ -1640,7 +1642,7 @@ struct Engine {
             }
             // A previously touching wet hair can stretch its paint bridge a
             // little past mechanical contact. At zero pressure the bridge is gone.
-            float gap = a.reach - pressure - float(p.lean) * a.u * .56f;
+            float gap = a.recess - pressure - float(p.lean) * a.u * .56f;
             float transfer_force = force;
             a.immersed_only = false;
             if (full_indent_um > 0) {
@@ -1892,6 +1894,24 @@ void bp_ridge_options(Engine *e, double depth_to_length, int use_face_mobility, 
     e->ridge.depth_to_length = depth_to_length;
     e->ridge.face_mobility_step = use_face_mobility != 0;
     e->ridge.timestep_fraction = timestep_fraction;
+}
+// One free-tip profile sets normal geometry independently of reservoir size
+// and the stiffness assigned to the fibers. Knot positions span the ferrule.
+void bp_set_tip_profile(Engine *e, int tool, const double *knots, int count) {
+    int right = 1;
+    for (Hair &hair : e->brushes[tool].hairs) {
+        double across = (double(hair.u) + 1.) * .5;
+        while (right+1 < count && knots[2*right] < across) ++right;
+        const double *left = knots + 2*(right-1);
+        double f = (across-left[0]) / (left[2]-left[0]);
+        hair.recess = float(((1.-f)*left[1]+f*left[3])/e->full_indent_um);
+    }
+}
+void bp_tip_profile(const Engine *e, int tool, double *samples) {
+    for (const Hair &hair : e->brushes[tool].hairs) {
+        *samples++ = (double(hair.u)+1.)*.5;
+        *samples++ = double(hair.recess)*e->full_indent_um;
+    }
 }
 int bp_add_brush(Engine *e, float width, uint32_t seed) {
     try {

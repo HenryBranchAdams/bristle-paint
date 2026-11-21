@@ -106,6 +106,8 @@ Werner and colleagues scanned artists’ straight, curved and crossed brush path
 
 Gülzow and colleagues measured tip offset after bending and retracting water-wetted nylon brushes. Their robot moved diagonally at 45°, traveled three quarters of a bristle length after initial contact, held for 10 seconds and reversed. Appendix A reports residual offsets of roughly 1–2 mm. A paired next-touchdown test can use this procedure to distinguish stored bend from paint carried on the tip. The engine retains each hair’s lateral deflection and compression between strokes, while reinitializing contact history and placing a newly contacting foot at its target. Oil-loaded tests on the chosen flat are still needed to measure the size and direction of its residual bend. [Gülzow et al., Appendix A](https://graphics.uni-konstanz.de/publikationen/Guelzow2020RecentDevelopmentsRegarding/paper.pdf)
 
+Gülzow, Grayver and Deussen (2018), Figure 7, give painted width against robot normal travel for Junior brushes in gouache and College brushes in acrylic. A transverse contact-height fit on each size-12 curve predicts width at three reserved travel values. The resulting geometry is effective and still needs a measured tuft silhouette. [Original article](https://www.mdpi.com/2076-0752/7/4/84) · [Digitization and engine comparison](Last-bristles.md)
+
 ## Source files included
 
 | Local file | Origin and derivative |

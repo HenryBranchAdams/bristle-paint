@@ -31,6 +31,7 @@ CONTACT_REFERENCE_ENGINE = "c7766b97e636a0ff52c819fb6be9dead3a4d00362c084ad38708
 FEED_REFERENCE_ENGINE = "43c9cfbf1dfe64cd2458729905e241ebbeddb9d61730ccfb7e2a63b94fadbeb9"
 TIP_REFERENCE_ENGINE = "d1d8e232ea6c89663e91e109769de397239f677e17d0368d211609e60d4cdc7e"
 DIP_REFERENCE_ENGINE = "50106ccacf9cf44341e1c976d797bc230a423aba7ce3c5e83fd908e84fce97c4"
+MATERIAL_GRID_REFERENCE_ENGINE = "e0d6bfc09b4c6127d1dac9f46e9b97b67d55b242dc34a26c972c1c600df22a1d"
 WORKABLE_REFERENCE_ENGINE = "11eaad93bb9859da313e52a64b09996735eec612cfc062ecfe9071b140293256"
 PRESSURE_REFERENCE_ENGINE = "6fcfc30be082e9dbe85e3b6612dfbf50eae4fe5161e24b2bff38e0403099db4a"
 SQUEEZE_REFERENCE_ENGINE = "45a924c47c7b1f8040745742ebd5623b06ff5ebdac39e1163f6dfa5e9e69a5a6"
@@ -128,7 +129,7 @@ def revision_id(parent, content):
     return hashlib.sha256((parent+"\n"+content).encode()).hexdigest()
 
 
-def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None):
+def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, tip_profile=False):
     actions = document.get("actions",[])
     if not isinstance(actions,list):
         raise ValueError("study actions must be an array")
@@ -138,7 +139,7 @@ def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None):
         for action in actions[:stop]:
             engine.apply(action)
             chain = revision_id(chain,encode(action))
-        reading = weigh(engine,crop) if inventory_brush is None else brush_inventory(engine,inventory_brush,bins)
+        reading = weigh(engine,crop) if inventory_brush is None else brush_inventory(engine,inventory_brush,bins,tip_profile)
         return dict(revision=stop,revision_id=chain,**reading)
 
 
@@ -196,7 +197,8 @@ def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
     if row["engine"] not in (ENGINE_ID,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
-                             REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE):
+                             REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
+                             MATERIAL_GRID_REFERENCE_ENGINE):
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
     return json.loads(row["config"]), row["engine"]
 
@@ -353,7 +355,7 @@ class Session:
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh", "inventory"):
             allowed = {"observe":("op","crop","view_divisor"), "measure":("op","crop","opaque_pair","layers"),
-                       "weigh":("op","crop"), "inventory":("op","brush","bins")}
+                       "weigh":("op","crop"), "inventory":("op","brush","bins","tip_profile")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
             try:
@@ -381,7 +383,8 @@ class Session:
                 elif op == "weigh":
                     result = dict(revision=self.revision,revision_id=self.digest,**weigh(self.engine,crop))
                 elif op == "inventory":
-                    reading = brush_inventory(self.engine, message.get("brush",self.engine.default_brush), message.get("bins"))
+                    reading = brush_inventory(self.engine, message.get("brush",self.engine.default_brush), message.get("bins"),
+                                              message.get("tip_profile", False))
                     result = dict(revision=self.revision,revision_id=self.digest,**reading)
                 else:
                     result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop,message.get("view_divisor",1)), **self.engine.stats())
@@ -486,6 +489,7 @@ def main():
     inv.add_argument("study",type=Path)
     inv.add_argument("--brush",required=True)
     inv.add_argument("--at",type=int)
+    inv.add_argument("--tip-profile",action="store_true",help="include free-tip recession in micrometers across the ferrule")
     inv.add_argument("--bins",type=int,help="group stores into equal intervals across the ferrule (1–128)")
     r=sub.add_parser("render",help="paint a study from its first stroke");r.add_argument("study",type=Path);r.add_argument("png",type=Path)
     r.add_argument("--frames",type=Path,help="save the initial canvas and each completed stroke");r.add_argument("--at",type=int)
@@ -591,7 +595,7 @@ def main():
     elif a.op=="weigh":
         print(encode(weigh_study(read(a.study),a.at,crop=a.crop)))
     elif a.op=="inventory":
-        print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins)))
+        print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins,tip_profile=a.tip_profile)))
     elif a.op=="render":
         if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")

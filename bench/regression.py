@@ -316,6 +316,52 @@ def turn_lift_control(folder):
     return receipt
 
 
+def tip_profile_control(folder):
+    from engine import HAIR_FIELDS, config_of
+    from material_grid import regrid
+
+    ground = dict(sample_id="level plane",width=1,height=1,pitch_mm=[6.4,6.4],
+                  mm_per_unit=.2,full_indent_um=500,paint_unit_um=40,datum_um=0,
+                  height_um_f32le="AAAAAA==")
+    cfg = dict(format="bristle-paint/1",canvas=dict(width=32,height=32,ground_map=ground),
+               brushes=dict(flat=10,other=9),seed=3)
+    knots=[[0,-50],[.5,50],[1,150]]
+    probe = dict(op="stroke", points=[[0,16,16,.1,0],[10,17,16,.1,0]])
+    doc = dict(cfg,tip_recession_um={"flat":knots},actions=[probe])
+    counts = []
+    for scale in (1,2,4):
+        scaled=regrid(doc,scale)
+        with Engine(scaled) as brush, Engine(regrid(cfg,scale)) as plain:
+            assert brush.tip_profile("other")==plain.tip_profile("other")
+            profile=brush.tip_profile("flat")
+            expected=[i for i,(u,h) in enumerate(profile) if -50+200*u < 50.]
+            assert all(abs(h-(-50+200*u))<1e-5 for u,h in profile)
+            seen = []
+            def sample(ms):
+                contacts = brush.hair_states("flat")[4::len(HAIR_FIELDS)]
+                seen.append([i for i,contact in enumerate(contacts) if contact==1])
+            brush.apply(scaled["actions"][0],observer=sample,interval_ms=1)
+            assert seen and all(row==expected for row in seen)
+            counts.append(len(expected))
+    assert len(set(counts))==1
+    for invalid in ([[.1,0],[1,2]], [[0,0],[0,2],[1,0]], [[0,0],[1,float("nan")]]):
+        try:
+            config_of(dict(doc,tip_recession_um={"flat":invalid}))
+        except ValueError:
+            continue
+        raise AssertionError("invalid tip profile accepted")
+    saved=folder/"tip-profile.json"
+    saved.write_text(json.dumps(doc))
+    listed=cli("inventory",saved,"--brush","flat","--tip-profile")[0]["tip_recession_um"]
+    state,reading,_=cli("serve",folder/"tip-profile.sqlite","--study",saved,
+        requests=[dict(op="inventory",brush="flat",tip_profile=True),dict(op="quit")])
+    assert reading["tip_recession_um"]==listed
+    assert state["revision_id"]==reading["revision_id"]
+    with Engine(dict(doc,tip_recession_um=listed)) as restored, Engine(doc) as original:
+        assert restored.tip_profile("flat")==original.tip_profile("flat")
+    return dict(pressing_by_scale=counts, sampled_hairs=len(profile),profile_roundtrip=True)
+
+
 def transverse_inventory(folder):
     source = ROOT/"outputs/paint-physics/evidence/pressure-rim/pressure/enabled.json"
     doc = json.loads(source.read_bytes())
@@ -454,6 +500,7 @@ def run(strict_reference=False,performance=False):
         receipt["taper"] = taper_control(folder)
         receipt["orientation"] = orientation_control(folder)
         receipt["turn_lift"] = turn_lift_control(folder)
+        receipt["tip_profile"] = tip_profile_control(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")

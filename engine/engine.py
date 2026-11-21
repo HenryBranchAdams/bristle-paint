@@ -93,6 +93,8 @@ def binding():
         "bp_enable_leveling": (integer, [ptr, ct.c_double, ct.c_double]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
+        "bp_set_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double), integer]),
+        "bp_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_add_brush": (integer, [ptr, number, u32]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
@@ -234,7 +236,7 @@ def feed_config(spec, brushes):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um"), "study")
     if document.get("format") != FORMAT:
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -266,6 +268,27 @@ def config_of(document):
     if scale != 1:
         surface["pixels_per_unit"] = scale
     config = dict(format=FORMAT, canvas=surface, seed=seed, open_seconds=drying, brushes=dict(sorted(brushes.items())))
+    if "tip_recession_um" in document:
+        profiles = document["tip_recession_um"]
+        if "ground_map" not in surface or not isinstance(profiles, dict) or not profiles or set(profiles)-set(brushes):
+            raise ValueError("tip_recession_um requires a mapped ground and named brushes")
+        canonical = {}
+        for name, knots in profiles.items():
+            if not isinstance(knots, list) or not 2 <= len(knots) <= 8192:
+                raise ValueError("tip_recession_um needs two to 8192 transverse samples")
+            samples = []
+            for knot in knots:
+                if not isinstance(knot, (list,tuple)) or len(knot)!=2:
+                    raise ValueError("each tip_recession_um sample needs position and height")
+                position = number(knot[0], "position across ferrule", 0, 1)
+                height = number(knot[1], "tip recession in micrometers", -1e7, 1e7)
+                if samples and position <= samples[-1][0]:
+                    raise ValueError("tip profile positions must increase strictly")
+                samples.append([position,height])
+            if samples[0][0]!=0 or samples[-1][0]!=1:
+                raise ValueError("tip profile positions must span zero to one")
+            canonical[name] = samples
+        config["tip_recession_um"] = canonical
     if "charge_calibration" in document:
         config["charge_calibration"] = charge_config(document["charge_calibration"],surface.get("ground_map",{}),brushes)
     if "brush_feed" in document:
@@ -392,6 +415,10 @@ class Engine:
                 self.close()
                 raise MemoryError("could not allocate brush")
             self.brushes[name] = index
+            if name in c.get("tip_recession_um", {}):
+                knots = c["tip_recession_um"][name]
+                data = (ct.c_double * (2*len(knots)))(*(v for pair in knots for v in pair))
+                self.lib.bp_set_tip_profile(self.handle, index, data, len(knots))
             feed = c.get("brush_feed", {})
             profile = feed["by_brush"].get(name) if "by_brush" in feed else feed
             if profile:
@@ -620,6 +647,16 @@ class Engine:
         donor_mg = donor * v * self.charge["donor_density_mg_per_mm3"]
         base_mg = (total-donor) * v * self.charge["base_density_mg_per_mm3"]
         return dict(volume_mm3=total*v,total_mg=base_mg+donor_mg,donor_mg=donor_mg,base_mg=base_mg)
+
+    def tip_profile(self, name):
+        """Free-tip recession in micrometers at each root position on a mapped ground."""
+        if "ground_map" not in self.config["canvas"] or name not in self.brushes:
+            raise ValueError("a tip profile requires a named brush on a mapped ground")
+        tool = self.brushes[name]
+        count = self.lib.bp_hair_states(self.handle, tool, None, 0)
+        samples = (ct.c_double * (2*count))()
+        self.lib.bp_tip_profile(self.handle, tool, samples)
+        return list(zip(samples[::2], samples[1::2]))
 
     def brush_inventory(self, name):
         if not isinstance(name,str) or name not in self.brushes:

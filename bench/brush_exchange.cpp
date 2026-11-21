@@ -114,3 +114,10 @@ extern "C" int trial_seed_wet_blue(Engine *e, const float *depth, size_t count, 
     e->supplied = e->supplied_tracer = e->paper_paint = volume;
     return 1;
 }
+
+// Change only the active swept-tip release law inside an observed stroke.
+// The next stroke obtains its normal feed settings from its brush again.
+extern "C" void trial_unmeter_active_tip(Engine *e) {
+    if (e->contact_feed.active())
+        e->contact_feed.wet_length_widths = 1e-8;
+}

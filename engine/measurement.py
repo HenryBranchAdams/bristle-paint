@@ -37,9 +37,14 @@ def weigh(engine, crop=None):
     return reading
 
 
-def brush_inventory(engine, name, bins=None):
+def brush_inventory(engine, name, bins=None, tip_profile=False):
     """Measure paint by the hair's fixed root position across the ferrule."""
     result = engine.brush_inventory(name)
+    if not isinstance(tip_profile, bool):
+        raise ValueError("tip_profile must be true or false")
+    if tip_profile:
+        hairs = engine.tip_profile(name)
+        result["tip_recession_um"] = {name: [(0.,hairs[0][1]), *hairs, (1.,hairs[-1][1])]}
     if bins is None:
         return result
     number(bins, "inventory bins", 1, 128, True)

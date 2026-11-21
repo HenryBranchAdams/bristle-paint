@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+Free tip heights can now be supplied in micrometers. At three reserved displacements per published robot-brush curve, fitting the contact profile reduced mean width error to 0.13 mm on gouache and 0.42 mm on acrylic. Faster release helped the regular-oil endings but misplaced nearly all dark samples on three thick oils. [Brush calibration, oil tracks and two receiving prints](Last-bristles.md)
+
 A signed turn during lift now replays through the public stroke editor. On three additional regular-oil scans a quarter turn reduced mean ending-span error from 11.3 to 8.6 source pixels. The thick-oil point on mark 09 remained much too wide. [Six registered endings, level-ground controls and the next touchdown](Terminal-turn.md)
 
 The agent can now inspect one wet canvas at several image sizes. On the 25 µm crossing, peak process memory fell from 1,406 to 318 MiB with identical print masses and pixels. Halving the material pitch from 50 to 25 µm still reduced the first clean print’s blue by 5.5%. Three real oil endings retain narrower dark tracks than their replays. [Material sampling, physical oil details and both landings](Material-pitch.md)

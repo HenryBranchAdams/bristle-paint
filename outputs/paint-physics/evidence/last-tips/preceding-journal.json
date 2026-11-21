@@ -1,0 +1,13 @@
+{
+  "revision": 3,
+  "history_id": "0a72d36d960d837532628492c80f070695772c7cd269e37e427cdbcd39e749d7",
+  "decoded": {
+    "width": 344,
+    "height": 384,
+    "different_pixels": 0,
+    "different_channels": 0,
+    "max_channel_delta": 0,
+    "mean_absolute_channel_delta": 0.0,
+    "examples": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kernel": "e2eca204627921b1",
+  "reference": "material-pitch/gestures/1x",
+  "strokes": [
+    "A-straight",
+    "B-lift",
+    "C-turn",
+    "D-depletion",
+    "E-wet",
+    "E-skim",
+    "E-wipe"
+  ],
+  "controls": [
+    "E-absent",
+    "E-set"
+  ],
+  "rest": [
+    "F-60s"
+  ],
+  "identical_rest_fields": [
+    "amount_0",
+    "amount_10",
+    "amount_60"
+  ]
+}
