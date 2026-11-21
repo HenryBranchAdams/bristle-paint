@@ -32,7 +32,7 @@ For a partial load, the agent can direct the fresh paint toward the tips and ins
 python3 "$PAINT" inventory outputs/flat-oil-tip-load/evidence/joined/2x/straight.json --brush flat --at 1
 ```
 
-For wet overpainting, a study can set `wet_rework.full_contact_depth` in native paint-depth units. Each bristle can reach farther into a fresh coat as contact increases. The saved deep and shallow studies share a tagged blue stroke and two fresh red passes through revision 9. Each makes a different pressure edit, then prints twice on clean ground. [Blue on the two receiving strokes and comparison to real oils](outputs/paint-physics/Wet-reworking.md)
+For wet overpainting, a study can set `wet_rework.full_contact_depth` in native paint-depth units. Each bristle can reach farther into a fresh coat as contact increases. Set `wet_rework.pickup_layers` to `"workable"` to recover a lower wet film after its cover has been removed. [Single-cover measurements](outputs/paint-physics/Single-cover.md) The saved deep and shallow studies share a tagged blue stroke and two fresh red passes through revision 9. Each makes a different pressure edit, then prints twice on clean ground. [Blue on the two receiving strokes and comparison to real oils](outputs/paint-physics/Wet-reworking.md)
 
 ```sh
 python3 paint.py render outputs/paint-physics/evidence/wet-rework/deep.json deep.png

@@ -58,3 +58,59 @@ extern "C" int trial_import_bed(Engine *dst, const Engine *src) {
     dst->wiped_tracer = src->wiped_tracer;
     return 1;
 }
+
+// Known-thickness blue drawdown, including the limiting case after removal of
+// the last covering coat. Layer depths are per unit area, not per pixel.
+extern "C" int trial_blue_stripe(Engine *e, double depth, int layer, int period) {
+    if ((period != 0 && period != 1 && period != 4) || e->supplied || depth <= 0 || layer < 0 || layer > 3 ||
+        e->w < 70 * e->pixels_per_unit || e->h < 50 * e->pixels_per_unit)
+        return 0;
+    Color blue = pigment(rgb(0x204cb8));
+    blue.tracer = 1;
+    const int scale = e->pixels_per_unit;
+    auto ridge_integral = [period](double x) {
+        double cycles = std::floor(x / period);
+        return cycles * period + 2 * std::min(x - cycles * period, .5 * period);
+    };
+    for (int y = 24 * scale; y < 50 * scale; ++y) {
+        for (int x = 5 * scale; x < 70 * scale; ++x) {
+            Cell &c = e->canvas[size_t(y) * e->w + x];
+            double height = depth;
+            if (period && x < 69 * scale) {
+                double left = double(x) / scale - 5;
+                height *= scale * (ridge_integral(left + 1. / scale) - ridge_integral(left));
+            }
+            if (layer == 2) {
+                c.bound = c.bound_tracer = float(height);
+                c.base = optics.coat(c.base, blue, height, 0);
+            } else if (layer == 3) {
+                c.buried.add(float(height * .5), blue);
+                c.exposed.add(float(height * .5), blue);
+            } else {
+                Paint &paint = layer == 0 ? c.exposed : c.buried;
+                paint.add(float(height), blue);
+            }
+        }
+    }
+    e->supplied = e->paper_paint = e->supplied_tracer = 65 * 26 * double(float(depth));
+    return 1;
+}
+
+// Recreate only the measured mobile donor-depth field as fresh blue. All variants
+// share the same age and coat order for the receiving brush.
+extern "C" int trial_seed_wet_blue(Engine *e, const float *depth, size_t count, uint32_t color) {
+    if (e->supplied || e->stroke_number || count != e->canvas.size())
+        return 0;
+    for (size_t i = 0; i < count; ++i)
+        if (!std::isfinite(depth[i]) || depth[i] < 0)
+            return 0;
+    Color blue = pigment(rgb(color));
+    blue.tracer = 1;
+    double volume = 0;
+    for (size_t i = 0; i < count; ++i) {
+        e->canvas[i].exposed.add(depth[i], blue);
+        volume += depth[i] * e->cell_area;
+    }
+    e->supplied = e->supplied_tracer = e->paper_paint = volume;
+    return 1;
+}

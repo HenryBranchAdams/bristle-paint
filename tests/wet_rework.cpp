@@ -129,7 +129,28 @@ static void squeeze_controls(int scale,bool pressure=false,double offset=0) {
     close_to(brush.squeezed_volume,first);
 }
 
+// An uncovered wet stratum can occupy either store after a covering pass.
+static double empty_brush_pickup(bool lower, bool workable) {
+    Engine engine(64, 36, 7, 0xffffff, 60, false, 1);
+    bp_rework_depth(&engine, .75f);
+    bp_pickup_undercoat(&engine, workable);
+    int flat = bp_add_brush(&engine, 16, 17);
+    assert(flat >= 0);
+    for (Cell &c : engine.canvas) {
+        Paint &bed = lower ? c.buried : c.exposed;
+        bed.add(.4f, {0, 0, 1, 1});
+    }
+    Pose path[] = {{0, 8, 18, .7, 90, 0}, {480, 56, 18, .7, 90, 0}};
+    double initial = bp_canvas_donor(&engine);
+    bp_stroke(&engine, flat, path, 2);
+    return initial - bp_canvas_donor(&engine);
+}
+
 int main() {
+    double reference = empty_brush_pickup(false, true);
+    assert(reference > 0);
+    close_to(empty_brush_pickup(true, true), reference);
+    close_to(empty_brush_pickup(true, false), 0);
     for (int scale : {1,2,4}) {
         strip_pressure(scale);
         squeeze_controls(scale);

@@ -1,4 +1,5 @@
 """Exchange complete wet tufts between independent pickup and printing grids."""
+from contextlib import contextmanager
 import ctypes as ct
 import json
 import os
@@ -117,8 +118,8 @@ def bed_experiment(lib, exchange):
     return rows, preparations
 
 
-def main():
-    prior = json.loads((ROOT/"outputs/paint-physics/evidence/ferrule-turn/prints.json").read_text())["rows"]
+@contextmanager
+def trial_library():
     with tempfile.TemporaryDirectory() as folder:
         temp = Path(folder)
         library = temp/"bin"/engine.native_name()
@@ -127,9 +128,14 @@ def main():
                         "-fPIC","-dynamiclib" if sys.platform=="darwin" else "-shared",
                         str(ROOT/"bench/brush_exchange.cpp"),"-o",str(library)],check=True)
         with patch.object(engine,"ROOT",temp),patch.object(engine,"_BINDING",None):
-            lib = engine.binding()
-            rows = experiment(lib,prior)
-            beds, preparations = bed_experiment(lib,rows)
+            yield engine.binding()
+
+
+def main():
+    prior = json.loads((ROOT/"outputs/paint-physics/evidence/ferrule-turn/prints.json").read_text())["rows"]
+    with trial_library() as lib:
+        rows = experiment(lib,prior)
+        beds, preparations = bed_experiment(lib,rows)
     save(OUT/"exchange.json",dict(kernel=engine.NATIVE_ID,rows=rows,prepared_beds=beds, preparations=preparations))
 
 

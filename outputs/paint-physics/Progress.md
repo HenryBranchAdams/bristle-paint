@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+A clean brush can now pick up a wet film after its covering coat is removed. At 4× it carried 0.232 mg from a prescribed 16 µm film, with the same pickup map in either wet layer. At the same initial blue mass, averaging the fine stripe over 0.2 mm squares raises pickup from 1.330 to 1.426 mg, close to the coarse stripe’s 1.428 mg. The two remote prints still overshoot at 2×. [Single-cover maps and whole-stroke replay](Single-cover.md)
+
 On the turning brush, changing only the clean printing grid changed the first blue print by at most 0.0071 µg. Replaying the entire gesture changed it by 1.182 µg. The two red covers removed less blue at finer resolution, and the crossing brush also loaded differently on the same wet bed. [Three-stage exchange and mass by pass](Brush-exchange.md)
 
 On three additional oil turns, holding the flat’s in-plane angle cut mean width error from 17.0 to 8.1 source pixels. Moving three quarters of the same charge to one side gave 15.6 pixels. A darker edge load moved the colored band to the selected side and still missed the physical dark area. The agent can now edit rotation, read the load across the ferrule and weigh individual receiver prints. [Rotation, loading and two clean landings](Ferrule-turn.md)

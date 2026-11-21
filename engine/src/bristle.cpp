@@ -293,6 +293,7 @@ struct Engine {
     bool split_wet_film = false;
     bool coated_contact = false;
     float full_rework_depth = 0;
+    bool pickup_undercoat = false;
     float squeeze_depth = -1;
     bool pressure_rim = false;
     SqueezePatch previous_patch, current_patch;
@@ -933,7 +934,7 @@ struct Engine {
                                                    : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
                 Cell &c = canvas[size_t(iy) * w + ix];
                 float pickup_shape = 0;
-                if (c.exposed.amount > 0 || c.pass.amount > 0) {
+                if (c.exposed.amount > 0 || c.pass.amount > 0 || (pickup_undercoat && c.buried.amount > 0)) {
                     pickup_shape = stripe == 0 ? shape : pickup_norm *
                         (integrate_footprint ? pickup_area.mean<false>(rx, ry, pitch)
                                              : std::max(0.f, 1.f - (rx * rx + ry * ry) / (radius * radius)));
@@ -1005,7 +1006,10 @@ struct Engine {
                 float contact_grain = ease(.5f + (exposed_tooth - threshold) / tooth_range);
                 contact_grain = blend(contact_grain, .16f + .63f * exposed_tooth, skim);
                 // A wet bed can support the hair over a valley in the bare ground.
-                contact_grain = blend(contact_grain, 1.f, ease(c.exposed.amount / .45f) * (1.f - skim));
+                // Both previous wet strata support the brush. reachable() below limits
+                // which pigment it can actually draw through the current coat.
+                float wet_face = c.exposed.amount + (pickup_undercoat ? c.buried.amount : 0.f);
+                contact_grain = blend(contact_grain, 1.f, ease(wet_face / .45f) * (1.f - skim));
                 // The wet outside touches between yarn crowns before the solid tip.
                 // The measured surface overlap and the finite dose still bound the transfer.
                 if (coated_contact)
@@ -1866,6 +1870,7 @@ void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
     e->ridge.settle_before_mix = [e](Cell &c,float t){ e->settle_workable(c,t); };
 }
+void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled != 0; }
 void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
 void bp_squeeze_stats(const Engine *e,double *out) {

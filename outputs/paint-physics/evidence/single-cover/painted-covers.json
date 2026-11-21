@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "cover": 1,
+      "bed_scale": 1,
+      "brush_scale": 1,
+      "before_mg": 2.9836143049754775,
+      "remaining_mg": 1.540939470188566,
+      "removed_mg": 1.4426748381342611
+    },
+    {
+      "cover": 1,
+      "bed_scale": 1,
+      "brush_scale": 2,
+      "before_mg": 2.9836143049754775,
+      "remaining_mg": 1.5460631338174171,
+      "removed_mg": 1.4375511314822222
+    },
+    {
+      "cover": 1,
+      "bed_scale": 1,
+      "brush_scale": 4,
+      "before_mg": 2.9836143049754775,
+      "remaining_mg": 1.5525566426474495,
+      "removed_mg": 1.4310576573276825
+    },
+    {
+      "cover": 1,
+      "bed_scale": 2,
+      "brush_scale": 2,
+      "before_mg": 2.9621281906962595,
+      "remaining_mg": 1.6066503011341025,
+      "removed_mg": 1.3554779147460694
+    },
+    {
+      "cover": 1,
+      "bed_scale": 2,
+      "brush_scale": 4,
+      "before_mg": 2.9621281906962595,
+      "remaining_mg": 1.6016957505799585,
+      "removed_mg": 1.3604324344899563
+    },
+    {
+      "cover": 1,
+      "bed_scale": 4,
+      "brush_scale": 4,
+      "before_mg": 2.9526528705260144,
+      "remaining_mg": 1.627838041208847,
+      "removed_mg": 1.3248148202971748
+    },
+    {
+      "cover": 2,
+      "bed_scale": 1,
+      "brush_scale": 1,
+      "before_mg": 1.540939472751786,
+      "remaining_mg": 0.4424346608189556,
+      "removed_mg": 1.0985048074179848
+    },
+    {
+      "cover": 2,
+      "bed_scale": 1,
+      "brush_scale": 2,
+      "before_mg": 1.540939472751786,
+      "remaining_mg": 0.45060324494060017,
+      "removed_mg": 1.0903362499338356
+    },
+    {
+      "cover": 2,
+      "bed_scale": 1,
+      "brush_scale": 4,
+      "before_mg": 1.540939472751786,
+      "remaining_mg": 0.46125075387847897,
+      "removed_mg": 1.0796887763567997
+    },
+    {
+      "cover": 2,
+      "bed_scale": 2,
+      "brush_scale": 2,
+      "before_mg": 1.6066503015795006,
+      "remaining_mg": 0.6418931967827832,
+      "removed_mg": 0.9647570796169652
+    },
+    {
+      "cover": 2,
+      "bed_scale": 2,
+      "brush_scale": 4,
+      "before_mg": 1.6066503015795006,
+      "remaining_mg": 0.6148277228535413,
+      "removed_mg": 0.9918226004628222
+    },
+    {
+      "cover": 2,
+      "bed_scale": 4,
+      "brush_scale": 4,
+      "before_mg": 1.6278380413650337,
+      "remaining_mg": 0.6983915859217632,
+      "removed_mg": 0.9294464661304418
+    }
+  ]
+}

@@ -96,6 +96,7 @@ def binding():
         "bp_add_brush": (integer, [ptr, number, u32]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
+        "bp_pickup_undercoat": (None, [ptr, integer]),
         "bp_rework_depth": (None, [ptr, number]),
         "bp_pressure_rim": (None, [ptr, integer]),
         "bp_squeeze_depth": (None, [ptr, number]),
@@ -270,8 +271,12 @@ def config_of(document):
         config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_rework" in document:
         option=document["wet_rework"]
-        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing"),"wet_rework")
+        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","pickup_layers"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
+        if "pickup_layers" in option:
+            if option["pickup_layers"] != "workable":
+                raise ValueError("wet_rework.pickup_layers must be workable")
+            config["wet_rework"]["pickup_layers"] = "workable"
         if "squeeze_routing" in option:
             if option["squeeze_routing"]!="pressure" or "squeeze_depth" not in option:
                 raise ValueError("pressure routing requires a squeeze_depth")
@@ -346,6 +351,8 @@ class Engine:
             self.lib.bp_integrate_footprint(self.handle, 1)
         if "wet_rework" in c:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
+            if "pickup_layers" in c["wet_rework"]:
+                self.lib.bp_pickup_undercoat(self.handle, 1)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
                 self.lib.bp_pressure_rim(self.handle,1)
         if "wet_exchange" in c:

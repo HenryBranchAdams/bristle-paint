@@ -155,10 +155,12 @@ def cli(*args, requests=()):
     return rows
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json"):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
+    if workable:
+        doc["wet_rework"]["pickup_layers"] = "workable"
     edits = doc["actions"]
     fork_at = next(i for i, action in enumerate(edits) if action.get("brush")=="receiver")
     study = folder/"squeeze.json"
@@ -348,6 +350,7 @@ def run(strict_reference=False,performance=False):
                 current_decoded_sha256=digest(current[2]))
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
+        receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
         receipt["taper"] = taper_control(folder)
         receipt["orientation"] = orientation_control(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
