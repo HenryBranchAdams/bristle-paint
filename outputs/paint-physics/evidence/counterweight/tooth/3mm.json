@@ -1,0 +1,464 @@
+{
+  "gesture_sha256": "f86187f0de8b5e43a84f837368a7f41363273cb408b777ee8b1420effa13ad1f",
+  "native_id": "c2cfb528207c1a13",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "crop": [
+    1240,
+    420,
+    580,
+    600
+  ],
+  "roi": [
+    1310,
+    535,
+    450,
+    260
+  ],
+  "prefix": {
+    "revision": 465,
+    "seconds": 120.70284024998546,
+    "peak_mib": 241.21875,
+    "rgb": "430f4bdc44e82ead3b6d02c437cb4f21ed87a1b45de2ee2ddeb10616a41f0e67",
+    "fields": {
+      "amount": "0976f831ca1f5b188f627b882b5f4fc4abed27a9c7b9c775179ecf109ba0aa48",
+      "mobile": "c41e282e2262412fb1920507b3145ac52ccbffaea238dcff13439790a858b8c6",
+      "bound": "7c702bfdb98787b4452d158a6732b28afd8390ad6daa87509c5e60ccbd4f4b96",
+      "free_surface_um": "3ab59fc080296953ad32892d8893302cf1e3c3fea6a3b99e259d310c355d6b04"
+    }
+  },
+  "modes": {
+    "stock": 0.0,
+    "relative": 180.0
+  },
+  "diagnostic_brush": {
+    "name": "flat15",
+    "width_px": 60,
+    "width_mm": 3.0
+  },
+  "comparisons": {
+    "passage": {
+      "stock": {
+        "strokes": [
+          {
+            "revision": 469,
+            "wall_s": 0.11755091696977615,
+            "deposit": 139.38046,
+            "picked_up": 29.61054,
+            "displaced": 51.57108858924496,
+            "lift": 16.26502,
+            "held": 623.01117,
+            "rgb": "62c8f3107d3314b416c6c3114c857ce848d7b1290aea7a1594b87bbb85ed39e9"
+          },
+          {
+            "revision": 472,
+            "wall_s": 0.07975754095241427,
+            "deposit": 111.70646,
+            "picked_up": 27.78705,
+            "displaced": 38.92356188799022,
+            "lift": 10.38389,
+            "held": 773.59036,
+            "rgb": "4597eff14c266ffd094237796c0bf1e8cfb3d39e475cd13cdd0a8f417f4082b3"
+          },
+          {
+            "revision": 475,
+            "wall_s": 0.07020629197359085,
+            "deposit": 158.35815,
+            "picked_up": 24.18473,
+            "displaced": 27.232102713829914,
+            "lift": 8.57614,
+            "held": 732.28117,
+            "rgb": "50068022639b41a6fcb8b82ec86ea1620e37f59206c735e1111fd46a1384e899"
+          },
+          {
+            "revision": 478,
+            "wall_s": 0.04318766703363508,
+            "deposit": 84.34042,
+            "picked_up": 13.73546,
+            "displaced": 17.09881404407544,
+            "lift": 5.46206,
+            "held": 704.48948,
+            "rgb": "d0658f17ae9e3cd8220d08b8d1de8e11edc2b2fc6ed9bd58a8731799cd45d491"
+          },
+          {
+            "revision": 481,
+            "wall_s": 0.0227507499512285,
+            "deposit": 33.61652,
+            "picked_up": 0.51958,
+            "displaced": 3.956134772398981,
+            "lift": 1.36065,
+            "held": 734.62594,
+            "rgb": "26b6a6a0ddb02495455b482cebe88984986dcdf228842df693a6426d3573bd10"
+          },
+          {
+            "revision": 484,
+            "wall_s": 0.02335529203992337,
+            "deposit": 37.32264,
+            "picked_up": 2.59599,
+            "displaced": 4.894763587733518,
+            "lift": 1.71119,
+            "held": 777.06171,
+            "rgb": "903a003c28c369def1c9a6fa86b581494eef2efc23899e79247711e0b4a695b7"
+          },
+          {
+            "revision": 487,
+            "wall_s": 0.021176750073209405,
+            "deposit": 34.38723,
+            "picked_up": 17.32148,
+            "displaced": 5.881906109120919,
+            "lift": 1.18757,
+            "held": 794.72263,
+            "rgb": "9766bd9b8a5d2d4c2be0861d76f600d8aa3e8b64a9141305249912968caa060c"
+          }
+        ],
+        "initial_stock": null,
+        "rgb": "9766bd9b8a5d2d4c2be0861d76f600d8aa3e8b64a9141305249912968caa060c",
+        "fields": {
+          "amount": "5178cc4b00cae5e5cb5beb6de2f5e37949936b7869acd56e07408dc4228e6cbf",
+          "mobile": "6769c28598b5bc6de8027c3996556557eceb3f2649601450b0fb0109f4ebdaab",
+          "bound": "037514c74cb573c508e567bfc31ce1db268590f7329a1a9b30426465cd61143f",
+          "free_surface_um": "9c4d892979fcd7b3c6d07f4185adb3173cba868266740efaa8c6f93d86ebcfad",
+          "tracer": "c1602ed588f21a88ea60b7ab0900880d8e2833ddaa378980f974789c5af82868"
+        },
+        "native_volume_balance": {
+          "paint": 0.002185
+        }
+      },
+      "relative": {
+        "strokes": [
+          {
+            "revision": 469,
+            "wall_s": 0.11864645802415907,
+            "deposit": 138.21511,
+            "picked_up": 29.58554,
+            "displaced": 51.56367174660189,
+            "lift": 15.36868,
+            "held": 624.15155,
+            "rgb": "c6afedb1a53d97dbec1a917b3e02fab1242da5d1df09aea60634285473e5def5"
+          },
+          {
+            "revision": 472,
+            "wall_s": 0.08127804205287248,
+            "deposit": 110.79761,
+            "picked_up": 27.59225,
+            "displaced": 38.9121541273886,
+            "lift": 9.79639,
+            "held": 774.30444,
+            "rgb": "b578d27d231701f8b63895461a840ca6fed367e503c599642520d008e3fc0ca1"
+          },
+          {
+            "revision": 475,
+            "wall_s": 0.07259466696996242,
+            "deposit": 157.61766,
+            "picked_up": 23.91793,
+            "displaced": 27.225403969485193,
+            "lift": 7.99183,
+            "held": 732.75491,
+            "rgb": "457e87ae7cf7c6b1cd10d33471bb77604d618fa7ef014a1c766a33a84194e98f"
+          },
+          {
+            "revision": 478,
+            "wall_s": 0.04504495905712247,
+            "deposit": 83.91587,
+            "picked_up": 13.69043,
+            "displaced": 17.0960384604849,
+            "lift": 5.05881,
+            "held": 704.86899,
+            "rgb": "5ce25b4807748868145775a6b538298589b6cd85c4ec9d00473b49f00de8370c"
+          },
+          {
+            "revision": 481,
+            "wall_s": 0.023298165993764997,
+            "deposit": 33.55863,
+            "picked_up": 0.51941,
+            "displaced": 3.955482745470284,
+            "lift": 1.303,
+            "held": 734.68365,
+            "rgb": "35e306d5e1e5e88a85ab9967756665514e8a1be8c4fd33aa89a239ecda99c2f1"
+          },
+          {
+            "revision": 484,
+            "wall_s": 0.024066957994364202,
+            "deposit": 37.25048,
+            "picked_up": 2.58409,
+            "displaced": 4.8909747086917115,
+            "lift": 1.64049,
+            "held": 777.12198,
+            "rgb": "313cb0f6e635fcd03cdf933e7b64031b247c9d18b9190e805c12aaa0af528a7c"
+          },
+          {
+            "revision": 487,
+            "wall_s": 0.02170458296313882,
+            "deposit": 34.28711,
+            "picked_up": 17.21945,
+            "displaced": 5.879539336995521,
+            "lift": 1.08959,
+            "held": 794.72068,
+            "rgb": "fd193640ed657c26627a2082e774141a5c7a20cf8559b4a5607c58e8a34a8f40"
+          }
+        ],
+        "initial_stock": null,
+        "rgb": "fd193640ed657c26627a2082e774141a5c7a20cf8559b4a5607c58e8a34a8f40",
+        "fields": {
+          "amount": "c1f42fcd3b0753d75f5470a8be4f34f5e7944a3b417ec5b1fb3e1e574958a7e4",
+          "mobile": "b288ab60a7aa1720121337fb2b04a3dddb978a545d99884b2f6bdcc6eaf787de",
+          "bound": "375e10f058b932edfc84a4d8d1b617620a5a074ce6f3f107052d714c193df144",
+          "free_surface_um": "18a78917cd2fffcc0fb95bb8c47c288eb6b120c9a2cd9448d579fd4689e033c0",
+          "tracer": "c1602ed588f21a88ea60b7ab0900880d8e2833ddaa378980f974789c5af82868"
+        },
+        "native_volume_balance": {
+          "paint": 0.002125
+        }
+      },
+      "image_difference": {
+        "rgb_mae": 0.01307977207977208,
+        "rgb_max": 25,
+        "pixels_changed": 3299,
+        "pixels_changed_by_5_or_more": 29
+      }
+    },
+    "three-pulls": {
+      "stock": {
+        "strokes": [
+          {
+            "wall_s": 0.45689854107331485,
+            "deposit": 109.09953,
+            "picked_up": 37.80058,
+            "displaced": 82.0955778215985,
+            "lift": 6.47828,
+            "held": 505.466,
+            "rgb": "0a1763dfe092ee9bc348f5ac6a293dafe3d026edeafb9046b8104efe787fcbe1",
+            "stores": {
+              "tip": {
+                "native_volume": 67.01822549078497,
+                "native_donor_volume": 66.91138215363026
+              },
+              "belly": {
+                "native_volume": 414.5090526440181,
+                "native_donor_volume": 414.0902820825577
+              },
+              "skin": {
+                "native_volume": 22.387436581775546,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 1.551286773988977,
+                "native_donor_volume": 0.0
+              }
+            },
+            "tagged_coverage_5um_px": 5370
+          },
+          {
+            "wall_s": 0.4747652920195833,
+            "deposit": 115.36416,
+            "picked_up": 61.8681,
+            "displaced": 103.21674320019835,
+            "lift": 6.6836,
+            "held": 451.96999,
+            "rgb": "4c2b896037cf9c062d0a575c32eb725dc4353511c302a56406ece28e0a1558ef",
+            "stores": {
+              "tip": {
+                "native_volume": 54.707236569491215,
+                "native_donor_volume": 54.41837728023529
+              },
+              "belly": {
+                "native_volume": 352.33977472316474,
+                "native_donor_volume": 351.3068617582321
+              },
+              "skin": {
+                "native_volume": 39.30358668323606,
+                "native_donor_volume": 1.8050422228111502e-06
+              },
+              "pocket": {
+                "native_volume": 5.619390465794522,
+                "native_donor_volume": 9.159218059234571e-08
+              }
+            },
+            "tagged_coverage_5um_px": 9671
+          },
+          {
+            "wall_s": 0.4698998749954626,
+            "deposit": 92.92759,
+            "picked_up": 55.47681,
+            "displaced": 77.7103737842077,
+            "lift": 6.5481,
+            "held": 414.51919,
+            "rgb": "f826c21614824a564583c1ec2b4782478aa94b9d600f6dc117ef937614e18b3d",
+            "stores": {
+              "tip": {
+                "native_volume": 45.07602686691098,
+                "native_donor_volume": 44.706858322024345
+              },
+              "belly": {
+                "native_volume": 300.8014092911035,
+                "native_donor_volume": 299.24686431884766
+              },
+              "skin": {
+                "native_volume": 60.65975545346737,
+                "native_donor_volume": 3.303833886854921e-07
+              },
+              "pocket": {
+                "native_volume": 7.982001208234578,
+                "native_donor_volume": 2.0909417782379863e-07
+              }
+            },
+            "tagged_coverage_5um_px": 13013
+          }
+        ],
+        "initial_stock": {
+          "tip": {
+            "native_volume": 92.60279148817062,
+            "native_donor_volume": 92.60279148817062
+          },
+          "belly": {
+            "native_volume": 484.1621448993683,
+            "native_donor_volume": 484.1621448993683
+          },
+          "skin": {
+            "native_volume": 0.0,
+            "native_donor_volume": 0.0
+          },
+          "pocket": {
+            "native_volume": 0.0,
+            "native_donor_volume": 0.0
+          }
+        },
+        "rgb": "f826c21614824a564583c1ec2b4782478aa94b9d600f6dc117ef937614e18b3d",
+        "fields": {
+          "amount": "ae9727c240491cd46a8aa2478944874b962adb4a4c447093bf27e754171395d5",
+          "mobile": "0e59d2eb08f0eb86e22403a805fb7be41a9c135498f3c298b8378c2bbb09c5ea",
+          "bound": "a222c31b3826bceb34efeb4605058d22cb7fab0a0d098880390947ef963fd90a",
+          "free_surface_um": "39982eb5214dc12b360669850441f833e344d29bc6e41cc03dda31063bc382b1",
+          "tracer": "d577e464ded7f3a82626ecde571a438b12e88774b0cd58c43a2b59256637412c"
+        },
+        "native_volume_balance": {
+          "paint": 0.002127,
+          "tagged_paint": -5.926797865640765e-05
+        }
+      },
+      "relative": {
+        "strokes": [
+          {
+            "wall_s": 0.4611378749832511,
+            "deposit": 103.51175,
+            "picked_up": 37.63655,
+            "displaced": 80.3422141487518,
+            "lift": 6.55483,
+            "held": 510.88979,
+            "rgb": "2f30cf1c5331f29ee29b4a22612a58f32b51e4a94f241aeade4bde03ad24ffdc",
+            "stores": {
+              "tip": {
+                "native_volume": 68.64144760704949,
+                "native_donor_volume": 68.52282233536243
+              },
+              "belly": {
+                "native_volume": 417.69440765772015,
+                "native_donor_volume": 417.2652522325516
+              },
+              "skin": {
+                "native_volume": 22.946878660470247,
+                "native_donor_volume": 0.0
+              },
+              "pocket": {
+                "native_volume": 1.6070570319425315,
+                "native_donor_volume": 0.0
+              }
+            },
+            "tagged_coverage_5um_px": 5129
+          },
+          {
+            "wall_s": 0.47267308295704424,
+            "deposit": 101.84916,
+            "picked_up": 60.44682,
+            "displaced": 99.78175486746245,
+            "lift": 7.08949,
+            "held": 469.4875,
+            "rgb": "906301b98fdc93b2e4b1991c0d49f589133aefed414a7ca532dc1a2d270380a7",
+            "stores": {
+              "tip": {
+                "native_volume": 57.83880506322021,
+                "native_donor_volume": 57.5003367215395
+              },
+              "belly": {
+                "native_volume": 361.5218133823946,
+                "native_donor_volume": 360.42161524295807
+              },
+              "skin": {
+                "native_volume": 44.02945917844772,
+                "native_donor_volume": 1.6225436591317534e-06
+              },
+              "pocket": {
+                "native_volume": 6.09742560750852,
+                "native_donor_volume": 7.4710235894415e-08
+              }
+            },
+            "tagged_coverage_5um_px": 8875
+          },
+          {
+            "wall_s": 0.47848499997053295,
+            "deposit": 79.08144,
+            "picked_up": 53.7804,
+            "displaced": 74.83953332375367,
+            "lift": 7.27479,
+            "held": 444.18641,
+            "rgb": "e86a44f4b94fcf3cf6227c98f7d7e1654fa85c99b904b53e5740dfe43087111d",
+            "stores": {
+              "tip": {
+                "native_volume": 50.00552807049826,
+                "native_donor_volume": 49.54453854262829
+              },
+              "belly": {
+                "native_volume": 318.1472334917635,
+                "native_donor_volume": 316.42421758174896
+              },
+              "skin": {
+                "native_volume": 67.36122499406338,
+                "native_donor_volume": 3.3081213795486845e-07
+              },
+              "pocket": {
+                "native_volume": 8.67242115503177,
+                "native_donor_volume": 1.9134123705512337e-07
+              }
+            },
+            "tagged_coverage_5um_px": 11323
+          }
+        ],
+        "initial_stock": {
+          "tip": {
+            "native_volume": 92.60279148817062,
+            "native_donor_volume": 92.60279148817062
+          },
+          "belly": {
+            "native_volume": 484.1621448993683,
+            "native_donor_volume": 484.1621448993683
+          },
+          "skin": {
+            "native_volume": 0.0,
+            "native_donor_volume": 0.0
+          },
+          "pocket": {
+            "native_volume": 0.0,
+            "native_donor_volume": 0.0
+          }
+        },
+        "rgb": "e86a44f4b94fcf3cf6227c98f7d7e1654fa85c99b904b53e5740dfe43087111d",
+        "fields": {
+          "amount": "4891749085249e1e60b2628570c7051d0ff4c9e2159cec9370d00bb3742f85cb",
+          "mobile": "3ffb1ef2b9185569840932e81519440e316a139c592a7574e49ca8dda1f0d88d",
+          "bound": "f00c2ee17be85bf8ec6b6de1644a0e981faa4309f28e5c24c18153c30c34cf53",
+          "free_surface_um": "7e5bbab7da323ff088c0d67c721c63b7b8fcccfec368d8684e06ceda766cf4c8",
+          "tracer": "39cee88e7e8e6896b85a53044b86800b5121ebbe65711ed30d1638b61328682b"
+        },
+        "native_volume_balance": {
+          "paint": 0.002125,
+          "tagged_paint": -5.346127466054895e-05
+        }
+      },
+      "image_difference": {
+        "rgb_mae": 0.9731766381766381,
+        "rgb_max": 110,
+        "pixels_changed": 42226,
+        "pixels_changed_by_5_or_more": 11096
+      }
+    }
+  }
+}

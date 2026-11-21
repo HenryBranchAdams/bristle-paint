@@ -34,4 +34,4 @@ On prepared ground the loaded brush still delivered 790 units with the relative 
 
 Reproduce the controls with `python3 bench/tooth_origin.py` and the coated surfaces with `python3 bench/painted_surfaces.py`. Add `--frozen`, `--fine` or `--controls` to the second command for the corresponding comparisons.
 
-On Counterweight's accumulated paint, the local rule left the loaded glints nearly identical but cut delivery by 17% across three pulls from one wiped load. Most of the additional unreleased paint remained in the belly. This variant stays experimental. [Matched passage on replayed underpaint](evidence/counterweight/README.md#local-relief-on-accumulated-paint)
+On Counterweight's accumulated paint, the local rule left the loaded glints nearly identical. Delivery over three pulls from one wiped load fell 10% on the 3 mm flat and 17% on the 0.60 mm flat. Much of the additional unreleased paint remained in the belly. This variant stays experimental. [Matched passage on replayed underpaint](evidence/counterweight/README.md#local-relief-on-accumulated-paint)

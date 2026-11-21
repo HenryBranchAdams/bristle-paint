@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import platform
 import time
@@ -15,13 +16,11 @@ from relief_displacement import kernel
 from second_pull import image_at
 import engine
 
-MODES = {"stock": 0., "relative": 180.}
 
-
-def gradual_pulls(roi):
+def gradual_pulls(roi, brush):
     x, y, _, _ = roi
     for dy in (184, 128, 72):
-        yield dict(op="stroke", brush="flat3", points=[
+        yield dict(op="stroke", brush=brush, points=[
             [0, x+87, y+dy, 0., 102, 0.],
             [85, x+107, y+dy, .56, 102, 0.],
             [750, x+267, y+dy-7, .56, 126, .15],
@@ -53,19 +52,19 @@ def observe(paint, action, roi):
     )
 
 
-def arm(lib, paint, mode, actions, roi, output, diagnostic):
-    lib.test_relative_tooth(paint.handle, MODES[mode])
+def arm(lib, paint, mode, scale, actions, roi, output, diagnostic_brush):
+    lib.test_relative_tooth(paint.handle, scale)
     paint.apply(actions[PASSAGE[0]-1])
     rows = []
-    if diagnostic:
-        brush = "flat3"
+    if diagnostic_brush:
+        brush = diagnostic_brush
         paint.apply(dict(op="wipe", brush=brush))
         paint.apply(dict(op="load", brush=brush, color="#315d97", amount=.76, tracer=1.))
         paint.apply(dict(op="wipe", brush=brush, range=[0., .58], feather=.08))
         paint.apply(dict(op="wipe", brush=brush, fraction=.28))
         initial_stock = paint.brush_inventory(brush)["stores"]
         unit_um = paint.config["canvas"]["ground_map"]["paint_unit_um"]
-        for action in gradual_pulls(roi):
+        for action in gradual_pulls(roi, brush):
             row = observe(paint, action, roi)
             row["stores"] = paint.brush_inventory(brush)["stores"]
             depth = surface(paint, "tracer", roi)*unit_um
@@ -87,7 +86,7 @@ def arm(lib, paint, mode, actions, roi, output, diagnostic):
     if max(map(abs, balance.values())) > .01:
         raise AssertionError(f"paint balance drift in native volume: {balance}")
     rgb = image_at(paint, roi)
-    run_type = "three-pulls" if diagnostic else "passage"
+    run_type = "three-pulls" if diagnostic_brush else "passage"
     Image.fromarray(rgb).save(output / f"{run_type}-{mode}.png")
     fields = {name: sha(surface(paint, name, roi)) for name in
               ("amount", "mobile", "bound", "free_surface_um", "tracer")}
@@ -125,6 +124,13 @@ def main(args):
     from os import fork, waitpid, _exit
     args.output.mkdir(parents=True, exist_ok=True)
     doc, actions, _, roi = document(args.archive, CROP)
+    if args.brush not in doc["brushes"]:
+        raise ValueError(f"Counterweight does not record a {args.brush} brush")
+    canvas = doc["canvas"]
+    pitch_mm = canvas["ground_map"]["mm_per_unit"] / canvas["pixels_per_unit"]
+    brush_info = dict(name=args.brush, width_px=doc["brushes"][args.brush],
+                      width_mm=doc["brushes"][args.brush]*pitch_mm)
+    modes = {"stock": 0., "relative": args.relative_scale}
     with kernel(ABI, HOOKS) as lib, engine.Engine(doc) as paint:
         bind(lib)
         started = time.perf_counter()
@@ -138,14 +144,14 @@ def main(args):
                               ("amount", "mobile", "bound", "free_surface_um")})
         print(f"Common underpaint through {prefix['revision']}", flush=True)
         comparisons = {}
-        for name, diagnostic in (("passage", False), ("three-pulls", True)):
+        for name, diagnostic_brush in (("passage", None), ("three-pulls", args.brush)):
             comparisons[name] = {}
-            for mode in MODES:
+            for mode, scale in modes.items():
                 receipt = args.output / f"{name}-{mode}.json"
                 pid = fork()
                 if pid == 0:
                     try:
-                        write_report(receipt, arm(lib, paint, mode, actions, roi, args.output, diagnostic))
+                        write_report(receipt, arm(lib, paint, mode, scale, actions, roi, args.output, diagnostic_brush))
                     except BaseException:
                         import traceback
                         traceback.print_exc()
@@ -161,11 +167,16 @@ def main(args):
         comparisons[name]["image_difference"] = metrics
     write_report(args.output / "comparison.json", dict(
         gesture_sha256=GESTURE_SHA, native_id=engine.NATIVE_ID, platform=platform.platform(),
-        crop=CROP, roi=ROI, prefix=prefix, modes=MODES, comparisons=comparisons))
+        crop=CROP, roi=ROI, prefix=prefix, modes=modes, diagnostic_brush=brush_info, comparisons=comparisons))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("--output", type=Path, default=EVIDENCE / "tooth")
-    main(parser.parse_args())
+    parser.add_argument("--brush", default="flat3", help="archived brush for the three diagnostic pulls")
+    parser.add_argument("--relative-scale", type=float, default=180., help="relief scale in micrometers")
+    args = parser.parse_args()
+    if not math.isfinite(args.relative_scale) or args.relative_scale <= 0:
+        parser.error("the relief scale must be finite and positive")
+    main(args)

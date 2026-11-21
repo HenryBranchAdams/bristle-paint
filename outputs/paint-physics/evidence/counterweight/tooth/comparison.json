@@ -30,6 +30,11 @@
     "stock": 0.0,
     "relative": 180.0
   },
+  "diagnostic_brush": {
+    "name": "flat3",
+    "width_px": 12,
+    "width_mm": 0.6000000000000001
+  },
   "comparisons": {
     "passage": {
       "stock": {

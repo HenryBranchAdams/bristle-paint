@@ -41,9 +41,13 @@ All seven boundary shapes matched the previous bed bit for bit. Two three-color 
 
 Both versions started at revision 465 on the same replayed underpaint. The current rule matched the previous prefix and closing passage in decoded RGB and four native fields. Switching to the local relief rule for the final seven glints left total delivery within 0.6% and pressure displacement within 0.03%. Of the 117,000 pixels in the crop, 29 changed by five RGB codes or more. Release during lift fell from 44.95 to 42.25 native units across the passage.
 
-Three matched 3 mm pulls over the same underpaint started from one wiped load of tagged blue. The local rule deposited 54.61 / 31.25 / 18.58 units against 66.26 / 37.49 / 21.38 with the current rule. The area with at least 5 µm of blue fell from 3,190 to 2,510 native pixels. The brush ended with 19.05 additional units, mostly in the belly. The thinner body and broken edges let more red through. This variant removes an artificial dependence on surface elevation in coated coupons and weakens depleted delivery on accumulated paint. The recommended oil settings stay as they are. [Per-stroke transport, brush inventory and image deltas](tooth/comparison.json)
+Three matched 0.60 mm pulls over the same underpaint started from one wiped load of tagged blue. The local rule deposited 54.61 / 31.25 / 18.58 units against 66.26 / 37.49 / 21.38 with the current rule. The area with at least 5 µm of blue fell from 3,190 to 2,510 native pixels. The brush ended with 19.05 additional units, mostly in the belly. The thinner body and broken edges let more red through. This variant removes an artificial dependence on surface elevation in coated coupons and weakens depleted delivery on accumulated paint. The recommended oil settings stay as they are. [Per-stroke transport, brush inventory and image deltas](tooth/comparison.json)
 
-![Native Counterweight closing glints and three diagnostic pulls from one wiped load, current oil and local relief side by side](tooth/comparison.png)
+Using the current 500 µm response scale inside the local rule gave 57.14 / 30.23 / 16.57 units from the same brush load. The total was within 0.5% of the 180 µm version. The stock branches matched across replays. Changing the scale alone did little to restore delivery over the coated surface. [Matched 500 µm comparison](tooth/500um.json)
+
+The 3 mm flat on the same three paths showed the same tradeoff. The local rule broke up the blue tracks and reduced gross delivery from 317.39 to 284.44 units. The area with at least 5 µm of tagged paint fell from 13,013 to 11,323 pixels. Lift release rose from 19.71 to 20.92 units across the three pulls, and the brush finished with 29.67 extra units. The next test needs to distinguish acceptance during the body from the paint available at lift. [3 mm brush and paint ledger](tooth/3mm.json) · [0.60 mm marks at native size](tooth/comparison.png)
+
+![Native Counterweight closing glints and three 3 mm pulls from one wiped load, current oil and local relief side by side](tooth/3mm.png)
 
 ## Cost while painting
 
@@ -119,4 +123,6 @@ python3 bench/pressure_receivers.py "/path/to/Counterweight - Stroke Record.zip"
 python3 bench/counterweight_native_scaling.py "/path/to/Counterweight - Stroke Record.zip" \
   --output /path/to/native-scaling
 python3 bench/counterweight_tooth.py "/path/to/Counterweight - Stroke Record.zip"
+python3 bench/counterweight_tooth.py "/path/to/Counterweight - Stroke Record.zip" \
+  --brush flat15 --output /path/to/3mm
 ```
