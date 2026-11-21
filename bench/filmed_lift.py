@@ -21,8 +21,8 @@ POINTS=[[0,129,24,0,0],[100,129,25,.76,0],[430,129,28,.76,0],
         [463,128,42,.70,0],[496,124,73,.55,0],[529,101,99,.23,0],[562,80,129,0,0]]
 
 
-def frame(video,t):
-    x,y,w,h=CROP
+def frame(video,t,crop=CROP):
+    x,y,w,h=crop
     data=subprocess.check_output(["ffmpeg","-loglevel","error","-ss",str(t),"-i",str(video),
                   "-frames:v","1","-vf",f"crop={w}:{h}:{x}:{y}","-f","rawvideo","-pix_fmt","rgb24","-"])
     return np.frombuffer(data,np.uint8).reshape(h,w,3)

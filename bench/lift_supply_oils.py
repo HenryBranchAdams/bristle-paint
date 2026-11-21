@@ -16,7 +16,7 @@ from terminal_turn import registered_end
 from track_ground import GROUND, OLD, fit, gesture, on_ground, prepare_mark, rgb_samples, smudges
 
 
-def main(archive, *, factory=trial_kernel, modes=MODES, out=OUT):
+def main(archive, *, factory=trial_kernel, modes=MODES, out=OUT, active_mode=3):
     starter=json.loads((ROOT/"studies/artist-oil.json").read_text())
     protocol=json.loads(OLD.read_text())
     scale=protocol["scale"]*protocol["native_units_per_source_pixel"]
@@ -60,7 +60,7 @@ def main(archive, *, factory=trial_kernel, modes=MODES, out=OUT):
                     doc[name]=starter[name]
                 load=doc["actions"][0]
                 load.update(tip_fraction=1,coat_fraction=.15)
-                for mode in (0,3):
+                for mode in (0,active_mode):
                     lib.lift_settings(mode,.78,.72)
                     with Engine(doc) as brush:
                         for action in doc["actions"]: brush.apply(action)
