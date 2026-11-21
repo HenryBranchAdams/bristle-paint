@@ -46,7 +46,7 @@ def flat_table(protocol):
     return dict(rows=rows, three_held_heads_mae_g=errors), measured
 
 
-def retrace(held, widths, pressure, spec, *, study_settings=None):
+def retrace(held, widths, pressure, spec, *, study_settings=None, tip_fraction=None):
     width = held["width_mm"]
     pitch = spec["mm_per_unit"]
     travel = width * widths
@@ -62,6 +62,8 @@ def retrace(held, widths, pressure, spec, *, study_settings=None):
                  actions=[dict(op="load", color="#314d87", mass_mg=start_mg)])
     if study_settings:
         study.update(study_settings)
+    if tip_fraction is not None:
+        study["actions"][0]["tip_fraction"]=tip_fraction
     on_brush, on_paper, errors = [], [], []
     for i in range(spec["directional_traversals"]):
         x0,x1 = (right,left) if i%2 else (left,right)

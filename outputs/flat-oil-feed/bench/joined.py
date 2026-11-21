@@ -13,22 +13,27 @@ from trial_resolution import donor_maps
 from trial_score import score
 
 
-def run(scale):
-    prior = PREVIOUS/f"evidence/receivers/{scale}x"
-    folder = OUT/f"joined/{scale}x"
+def run(scale, *, release=ROOT, source=None, brush_feed=None, tip_fraction=None):
+    prior = source if source is not None else PREVIOUS/f"evidence/receivers/{scale}x"
+    folder = release/f"evidence/joined/{scale}x"
     folder.mkdir(parents=True,exist_ok=True)
     design = json.loads((prior/"design.json").read_text())
-    design["engine_release"] = ROOT.name
+    design["engine_release"] = release.name
+    inputs = selected() if brush_feed is None else brush_feed
     for stage in ("calibration","straight","crossing"):
         file = design[stage]["study"]
         doc = json.loads((prior/file).read_text())
-        doc["brush_feed"] = selected()
+        doc["brush_feed"] = inputs
+        if tip_fraction is not None:
+            for action in doc["actions"]:
+                if action["op"]=="load":
+                    action["tip_fraction"] = tip_fraction
         save(folder/file,doc)
     save(folder/"design.json",design)
     new = folder/"prediction.zip"
     old = prior/"prediction.zip"
     meta = prediction(folder/"design.json",new)
-    assert meta["common_settings"]["brush_feed"]==selected() and meta["kernel"]==engine.NATIVE_ID
+    assert meta["common_settings"]["brush_feed"]==inputs and meta["kernel"]==engine.NATIVE_ID
     with zipfile.ZipFile(old) as z:
         baseline=json.loads(z.read("prediction.json"))
     assert baseline["reservoir_calibration"]==meta["reservoir_calibration"]
@@ -40,9 +45,14 @@ def run(scale):
             straight_mg=r["straight"]["mass"]["predicted_mg"],
             receiving_donor_mg=[x["predicted_donor_mg"] for x in r["crossing"]["landings"]],
             receiving_net_mg=[x["predicted_net_mg"] for x in r["crossing"]["landings"]])
-    assert modes["before"]["initial_brush_mg"]==modes["after"]["initial_brush_mg"]
+    initial=[modes[key]["initial_brush_mg"] for key in ("before","after")]
+    if tip_fraction is None:
+        assert initial[0] == initial[1]
+    else:
+        # Different float32 compartments round independently when the dose is redistributed.
+        np.testing.assert_allclose(initial[1],initial[0],rtol=3e-7,atol=1e-8)
     shapes=[float(abs(a-b).sum()/2) for a,b in zip(donor_maps(old,scale),donor_maps(new,scale))]
-    save(folder/"result.json",dict(scale=scale,kernel=engine.NATIVE_ID,feed=selected(),modes=modes,
+    save(folder/"result.json",dict(scale=scale,kernel=engine.NATIVE_ID,feed=inputs,modes=modes,
          donor_shape_total_variation=shapes,
          evidence="Numerical measured-charge fixture. The physical paint lot, timed profile and two donor assays remain to be captured."))
     print(scale,modes["after"],flush=True)

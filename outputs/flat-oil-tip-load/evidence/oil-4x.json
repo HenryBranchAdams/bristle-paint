@@ -1,0 +1,19 @@
+{
+  "kernel": "4ba85ca29a4d9ce1",
+  "marks": [
+    14,
+    23,
+    27
+  ],
+  "scale": 4,
+  "exact_fields": [
+    "wake",
+    "no_donor",
+    "prior",
+    "amount",
+    "tracer",
+    "pull"
+  ],
+  "tip_fraction": 1,
+  "source": "https://gfx.cs.princeton.edu/pubs/Lu_2013_RPW/index.php"
+}

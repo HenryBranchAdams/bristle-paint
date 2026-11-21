@@ -10,10 +10,10 @@ sys.path.insert(1, str(PREVIOUS / "bench"))
 from optical_gestures import controls, roadmap
 
 
-def run(scale, group):
-    folder = OUT / f"gestures/{scale}x"
+def run(scale, group, *, implementation=engine, destination=OUT, brush_feed=None, tip_fraction=None):
+    folder = destination / f"gestures/{scale}x"
     folder.mkdir(parents=True, exist_ok=True)
-    inputs = selected()
+    inputs = selected() if brush_feed is None else brush_feed
     rows = []
     coupons = roadmap.coupons
     base_path = PREVIOUS / f"evidence/roadmap/{scale}x"
@@ -31,8 +31,12 @@ def run(scale, group):
                 continue
             doc.update(brush_feed=inputs, wet_exchange="film_split", footprint="cell_integral")
             doc["canvas"]["ground_map"]["contact_sampling"] = "source_area"
+            if tip_fraction is not None:
+                for action in doc["actions"]:
+                    if action["op"] == "load":
+                        action["tip_fraction"] = tip_fraction
             row = dict(gesture=label, before=reference["paint_on_canvas"])
-            with engine.Engine(doc) as brush:
+            with implementation.Engine(doc) as brush:
                 history = []
                 heights = {}
                 first_mass = None
@@ -71,7 +75,10 @@ def run(scale, group):
                     np.savez_compressed(folder / "rest-fields.npz", **heights)
             rows.append(row)
             print(scale, label, flush=True)
-    save(folder / (group + ".json"), dict(kernel=engine.NATIVE_ID, scale=scale, feed=inputs, rows=rows))
+    record = dict(kernel=implementation.NATIVE_ID, scale=scale, feed=inputs, rows=rows)
+    if tip_fraction is not None:
+        record["load_tip_fraction"] = tip_fraction
+    save(folder / (group + ".json"), record)
 
 
 if __name__ == "__main__":
