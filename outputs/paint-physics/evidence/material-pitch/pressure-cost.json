@@ -1,0 +1,46 @@
+{
+  "kernel": "3697a415dbb72716",
+  "parent": "ea43ac7037294829d85de3d29cc5f5a32bd73895",
+  "comparison": [
+    {
+      "scale": 1,
+      "previous_kernel": "92fd854efcc3c64d",
+      "previous_seconds": 0.7730230829911307,
+      "current_seconds": 0.6035537079442292,
+      "previous_mib": 28.359375,
+      "current_mib": 28.796875,
+      "all_views_identical": true,
+      "ledger_and_prints_identical": true
+    },
+    {
+      "scale": 2,
+      "previous_kernel": "92fd854efcc3c64d",
+      "previous_seconds": 2.332109917071648,
+      "current_seconds": 1.9016034579835832,
+      "previous_mib": 43.390625,
+      "current_mib": 42.421875,
+      "all_views_identical": true,
+      "ledger_and_prints_identical": true
+    },
+    {
+      "scale": 4,
+      "previous_kernel": "92fd854efcc3c64d",
+      "previous_seconds": 9.432309707975946,
+      "current_seconds": 7.323998374980874,
+      "previous_mib": 430.46875,
+      "current_mib": 101.0,
+      "all_views_identical": true,
+      "ledger_and_prints_identical": true
+    },
+    {
+      "scale": 8,
+      "previous_kernel": "92fd854efcc3c64d",
+      "previous_seconds": 60.14521379198413,
+      "current_seconds": 43.747436166973785,
+      "previous_mib": 1406.171875,
+      "current_mib": 317.734375,
+      "all_views_identical": true,
+      "ledger_and_prints_identical": true
+    }
+  ]
+}

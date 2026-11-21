@@ -11,7 +11,8 @@ import tempfile
 import uuid
 from contextlib import contextmanager
 
-from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, native_name, number, png, ROOT
+from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, native_name, number, png, reduce_view, ROOT
+from material_grid import regrid
 from measurement import brush_inventory, trace_csv, weigh, write_measurement
 from oil_mixture import calibration, named_pair
 from stroke_trace import select_stroke, write_trace
@@ -30,6 +31,7 @@ CONTACT_REFERENCE_ENGINE = "c7766b97e636a0ff52c819fb6be9dead3a4d00362c084ad38708
 FEED_REFERENCE_ENGINE = "43c9cfbf1dfe64cd2458729905e241ebbeddb9d61730ccfb7e2a63b94fadbeb9"
 TIP_REFERENCE_ENGINE = "d1d8e232ea6c89663e91e109769de397239f677e17d0368d211609e60d4cdc7e"
 DIP_REFERENCE_ENGINE = "50106ccacf9cf44341e1c976d797bc230a423aba7ce3c5e83fd908e84fce97c4"
+WORKABLE_REFERENCE_ENGINE = "11eaad93bb9859da313e52a64b09996735eec612cfc062ecfe9071b140293256"
 PRESSURE_REFERENCE_ENGINE = "6fcfc30be082e9dbe85e3b6612dfbf50eae4fe5161e24b2bff38e0403099db4a"
 SQUEEZE_REFERENCE_ENGINE = "45a924c47c7b1f8040745742ebd5623b06ff5ebdac39e1163f6dfa5e9e69a5a6"
 REWORK_REFERENCE_ENGINE = "4d148523de1227b19ad12348389ea8f1fa08069834b97ab2e736dde68e267586"
@@ -40,14 +42,17 @@ def read(path):
         return json.load(stream)
 
 
-def render(document, destination, frames=None, through=None, motion=None, fps=24, film_palette=None):
+def render(document, destination, frames=None, through=None, motion=None, fps=24, film_palette=None, view_divisor=1):
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
     stop = len(actions) if through is None else number(through, "revision", 0, len(actions), True)
     with Engine(document) as engine:
         view = FilmView(engine, film_palette, actions[:stop]) if film_palette is not None else None
-        pixels = view.pixels if view is not None else engine.pixels
+        number(view_divisor, "view divisor", 1, 4096, True)
+        native_pixels = view.pixels if view is not None else engine.pixels
+        def pixels():
+            return reduce_view(native_pixels(), view_divisor)
         timeline = []
         clock_ms = 0.0
         if motion:
@@ -81,6 +86,9 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
             atomic_write(motion/"timeline.json",(json.dumps(timeline,indent=2)+"\n").encode())
         result = dict(image=str(Path(destination).resolve()), revision=stop, strokes=strokes,
                       image_sha256=hashlib.sha256(data).hexdigest(), **engine.stats())
+        if view_divisor != 1:
+            result["view"] = dict(divisor=view_divisor, width=(engine.width+view_divisor-1)//view_divisor,
+                                  height=(engine.height+view_divisor-1)//view_divisor)
         if view is not None:
             result["film_palette_sha256"] = view.palette_sha256
         return result
@@ -188,7 +196,7 @@ def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
     if row["engine"] not in (ENGINE_ID,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
-                             REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE):
+                             REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE):
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
     return json.loads(row["config"]), row["engine"]
 
@@ -274,19 +282,22 @@ class Session:
             x,y,w,h=[number(v,"crop coordinate",0,4096,True) for v in crop]
             if not w or not h or x+w>self.engine.width or y+h>self.engine.height:
                 raise ValueError("crop must lie inside the canvas")
-    def image(self, revision, crop=None):
+    def image(self, revision, crop=None, view_divisor=1):
         self.validate_crop(crop)
         suffix = "" if crop is None else "-"+"-".join(map(str,crop))
+        number(view_divisor, "view divisor", 1, 4096, True)
+        if view_divisor != 1:
+            suffix += f"-view{view_divisor}"
         target = self.previews/f"{revision:06d}{suffix}.png"
         if not target.is_file():
             if revision == self.revision:
-                data = png(self.engine.pixels(crop))
+                data = png(reduce_view(self.engine.pixels(crop), view_divisor))
             else:
                 doc = export_study(self.db, revision)
                 with Engine(doc) as e:
                     for action in doc["actions"]:
                         e.apply(action)
-                    data = png(e.pixels(crop))
+                    data = png(reduce_view(e.pixels(crop), view_divisor))
             atomic_write(target, data)
         return str(target)
 
@@ -336,7 +347,7 @@ class Session:
             dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh", "inventory"):
-            allowed = {"observe":("op","crop"), "measure":("op","crop","opaque_pair","layers"),
+            allowed = {"observe":("op","crop","view_divisor"), "measure":("op","crop","opaque_pair","layers"),
                        "weigh":("op","crop"), "inventory":("op","brush","bins")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
@@ -368,7 +379,7 @@ class Session:
                     reading = brush_inventory(self.engine, message.get("brush",self.engine.default_brush), message.get("bins"))
                     result = dict(revision=self.revision,revision_id=self.digest,**reading)
                 else:
-                    result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop), **self.engine.stats())
+                    result = dict(revision=self.revision, revision_id=self.digest, image=self.image(self.revision,crop,message.get("view_divisor",1)), **self.engine.stats())
                 self.db.commit()
                 return result
             except BaseException:
@@ -383,6 +394,9 @@ class Session:
         parent_guard=message.get("if_revision_id")
         action = {key:value for key,value in message.items() if key not in ("id","if_revision","if_revision_id")}
         preview = True
+        view_divisor = 1
+        if op == "stroke":
+            view_divisor = number(action.pop("view_divisor",1), "view divisor", 1, 4096, True)
         if op == "stroke" and "preview" in action:
             preview = action.pop("preview")
             if isinstance(preview, list):
@@ -421,7 +435,7 @@ class Session:
             raise
         if op == "stroke" and preview is not False:
             crop = preview if isinstance(preview, list) else None
-            result["image"] = self.image(result["revision"], crop)
+            result["image"] = self.image(result["revision"], crop, view_divisor)
         return result
 
 
@@ -455,6 +469,10 @@ def serve(path, initial):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="op",required=True)
+    g = sub.add_parser("regrid", help="set the material sampling density of a replayable study")
+    g.add_argument("study", type=Path)
+    g.add_argument("output", type=Path)
+    g.add_argument("--pixels-per-unit", type=int, required=True)
     w = sub.add_parser("weigh",help="read the calibrated wet brush and canvas masses at a revision")
     w.add_argument("study",type=Path)
     w.add_argument("--at",type=int)
@@ -467,6 +485,7 @@ def main():
     r=sub.add_parser("render",help="paint a study from its first stroke");r.add_argument("study",type=Path);r.add_argument("png",type=Path)
     r.add_argument("--frames",type=Path,help="save the initial canvas and each completed stroke");r.add_argument("--at",type=int)
     r.add_argument("--motion",type=Path,help="record the actual mark within each stroke");r.add_argument("--fps",type=int,default=24)
+    r.add_argument("--view-divisor", type=int, default=1, help="resolve each block of material pixels to one output pixel")
     r.add_argument("--film-palette", type=Path, help="render each deposited layer using a fitted two-paint linear RGB calibration")
     m = sub.add_parser("measure", help="export paint amount, mobility, occupancy, support and appearance")
     m.add_argument("study", type=Path)
@@ -543,6 +562,13 @@ def main():
             actions[at-1],receipt=taper_stroke(actions[at-1],config_of(doc),a.widths,a.from_pressure)
         atomic_write(a.output,(encode(doc)+"\n").encode())
         print(encode(dict(study=str(a.output.resolve()),revision=at,**receipt)))
+    elif a.op=="regrid":
+        if a.study.resolve()==a.output.resolve():
+            raise ValueError("use a separate destination for the regridded study")
+        doc = regrid(read(a.study), a.pixels_per_unit)
+        atomic_write(a.output, (encode(doc)+"\n").encode())
+        print(encode(dict(study=str(a.output.resolve()), pixels_per_unit=a.pixels_per_unit,
+                          width=doc["canvas"]["width"], height=doc["canvas"]["height"])))
     elif a.op=="resample":
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the prepared study")
@@ -556,7 +582,7 @@ def main():
     elif a.op=="render":
         if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")
-        print(encode(render(read(a.study),a.png,a.frames,a.at,a.motion,a.fps,a.film_palette)))
+        print(encode(render(read(a.study),a.png,a.frames,a.at,a.motion,a.fps,a.film_palette,a.view_divisor)))
     elif a.op == "measure":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the measurement")

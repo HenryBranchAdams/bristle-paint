@@ -32,6 +32,8 @@ For a partial load, the agent can direct the fresh paint toward the tips and ins
 python3 "$PAINT" inventory outputs/flat-oil-tip-load/evidence/joined/2x/straight.json --brush flat --at 1
 ```
 
+Use `regrid study.json fine.json --pixels-per-unit 8` with the same CLI to replay the canvas on a finer material grid. Then `render fine.json preview.png --view-divisor 4` produces a quarter-size view of the same wet paint. Crops and stroke edits stay in the fine study’s material coordinates. [Real oil endings, two clean prints and memory cost](outputs/paint-physics/Material-pitch.md)
+
 For wet overpainting, a study can set `wet_rework.full_contact_depth` in native paint-depth units. Each bristle can reach farther into a fresh coat as contact increases. Set `wet_rework.pickup_layers` to `"workable"` to recover a lower wet film after its cover has been removed. [Single-cover measurements](outputs/paint-physics/Single-cover.md) The saved deep and shallow studies share a tagged blue stroke and two fresh red passes through revision 9. Each makes a different pressure edit, then prints twice on clean ground. [Blue on the two receiving strokes and comparison to real oils](outputs/paint-physics/Wet-reworking.md)
 
 ```sh

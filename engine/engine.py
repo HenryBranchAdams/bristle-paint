@@ -114,6 +114,7 @@ def binding():
         "bp_trace_stroke": (integer, [ptr, integer, ct.POINTER(Pose), integer, TransferSink,
                                       integer, integer, integer, integer, Observer, ct.c_double]),
         "bp_hair_states": (integer, [ptr, integer, ct.POINTER(number), integer]),
+        "bp_reduce_rgb": (None, [ct.c_char_p, integer, integer, integer, ct.POINTER(ct.c_uint8)]),
         "bp_image": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
         "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
@@ -249,7 +250,7 @@ def config_of(document):
         raise ValueError("canvas.support must be paper or primed_canvas")
     seed = number(document.get("seed", 1), "seed", 0, 0xffffffff, True)
     drying = number(document.get("open_seconds", 12), "open_seconds", .05, 86400)
-    scale = number(canvas.get("pixels_per_unit", 1), "canvas.pixels_per_unit", 1, 4, True)
+    scale = number(canvas.get("pixels_per_unit", 1), "canvas.pixels_per_unit", 1, 8, True)
     brushes = document.get("brushes", {"flat": 48 * scale})
     if not isinstance(brushes, dict) or not 1 <= len(brushes) <= 64:
         raise ValueError("provide one to 64 named flat brushes")
@@ -701,6 +702,20 @@ def redundant_pose(a,b,c):
     if abs(first+second-turn)>1e-8 or abs(first-fraction*turn)>1e-8:
         return False
     return all(abs(b[i]-(a[i]+fraction*(c[i]-a[i])))<=1e-8 for i in (1,2,3,5))
+
+
+def reduce_view(pixels, divisor):
+    width, height, raw = pixels
+    divisor = number(divisor, "view divisor", 1, 4096, True)
+    if divisor == 1:
+        return pixels
+    w = (width + divisor - 1) // divisor
+    h = (height + divisor - 1) // divisor
+    if len(raw) != width * height * 3:
+        raise ValueError("view must contain one RGB8 triplet per pixel")
+    destination = (ct.c_uint8 * (w*h*3))()
+    binding().bp_reduce_rgb(bytes(raw), width, height, divisor, destination)
+    return w, h, bytes(destination)
 
 
 def png(pixels):

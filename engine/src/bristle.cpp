@@ -297,6 +297,9 @@ struct Engine {
     float squeeze_depth = -1;
     bool pressure_rim = false;
     SqueezePatch previous_patch, current_patch;
+    struct DisplacedPaint { RidgeFlow::Mixture older, fresh; };
+    RimPressure rim_field;
+    std::vector<DisplacedPaint> displacement_parcels;
     double squeezed_volume=0, squeezed_donor=0;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
     GroundContact contact_ground;
@@ -694,7 +697,8 @@ struct Engine {
         int x0=std::max(0,current_patch.left-margin), y0=std::max(0,current_patch.top-margin);
         int nx=std::min(w,current_patch.right+margin)-x0, ny=std::min(h,current_patch.bottom+margin)-y0;
         if (nx<=0 || ny<=0) return;
-        RimPressure field(nx,ny);
+        RimPressure &field=rim_field;
+        field.reset(nx,ny);
         bool outlet=false,loaded=false;
         for (int j=0;j<ny;++j) for (int i=0;i<nx;++i) {
             int k=j*nx+i,x=i+x0,y=j+y0;
@@ -711,8 +715,9 @@ struct Engine {
             }
         }
         if (!outlet || !loaded) return;
-        struct Parcel { RidgeFlow::Mixture older,fresh; };
-        std::vector<Parcel> batches(nx*ny);
+        auto &batches=displacement_parcels;
+        batches.clear();
+        batches.resize(size_t(nx)*ny);
         for (int i=0;i<nx*ny;++i) if (field.source[i]>0) {
             auto &p=batches[i];
             take_displacement(x0+i%nx,y0+i/nx,field.source[i],t,p.older,p.fresh);
@@ -1841,7 +1846,7 @@ int bp_set_ground(Engine *e, const float *z, int nx, int ny, double datum, doubl
     }
 }
 void *bp_create(int w, int h, uint32_t seed, uint32_t paper, float open_seconds, int woven, int scale) {
-    if (scale < 1 || scale > 4)
+    if (scale < 1 || scale > 8)
         return nullptr;
     try {
         return new Engine(w, h, seed, paper, open_seconds, woven != 0, scale);
@@ -1992,6 +1997,39 @@ int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
         }
     }
     return n;
+}
+// Resolve an RGB8 view after all optical layers have been evaluated at material
+// resolution. A partial block at the edge has only its actual source samples.
+void bp_reduce_rgb(const uint8_t *src, int width, int height, int divisor, uint8_t *dst) {
+    struct TransferCurve {
+        double decoded[256], boundaries[255];
+        static double linear(double encoded) {
+            return encoded <= .04045 ? encoded / 12.92 : std::pow((encoded + .055) / 1.055, 2.4);
+        }
+        TransferCurve() {
+            for (int i = 0; i < 256; ++i) decoded[i] = linear(i / 255.);
+            for (int i = 0; i < 255; ++i) boundaries[i] = linear((i + .5) / 255.);
+        }
+        uint8_t encode(double value) const {
+            return uint8_t(std::upper_bound(boundaries, boundaries + 255, value) - boundaries);
+        }
+    };
+    static const TransferCurve curve;
+    for (int y = 0; y < height; y += divisor) {
+        int bottom = std::min(y + divisor, height);
+        for (int x = 0; x < width; x += divisor) {
+            int right = std::min(x + divisor, width);
+            double sum[3] = {};
+            for (int row = y; row < bottom; ++row) {
+                const uint8_t *pixel = src + 3 * (size_t(row) * width + x);
+                for (int col = x; col < right; ++col) {
+                    for (double &channel : sum) channel += curve.decoded[*pixel++];
+                }
+            }
+            double count = (bottom - y) * (right - x);
+            for (double channel : sum) *dst++ = curve.encode(channel / count);
+        }
+    }
 }
 void bp_image(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
     e->image(out, x, y, w, h);

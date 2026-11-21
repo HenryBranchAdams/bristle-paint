@@ -1,0 +1,39 @@
+"""Change material sampling while preserving the physical canvas and timed poses."""
+from copy import deepcopy
+
+from engine import config_of, fields, number
+from pose_clock import read_path
+
+
+def regrid(document, pixels_per_unit):
+    config = config_of(document)
+    old = config["canvas"].get("pixels_per_unit", 1)
+    new = number(pixels_per_unit, "material pixels per unit", 1, 8, True)
+    result = deepcopy(document)
+    if old == new:
+        return result
+    canvas = result["canvas"]
+    for key in ("width", "height"):
+        size, remainder = divmod(canvas[key] * new, old)
+        if remainder:
+            raise ValueError("the physical canvas must contain whole cells at the requested material pitch")
+        canvas[key] = size
+    canvas["pixels_per_unit"] = new
+    if "brushes" in result:
+        result["brushes"] = {name: width * new / old for name, width in result["brushes"].items()}
+    config_of(result)
+    actions = result.get("actions", [])
+    if not isinstance(actions, list):
+        raise ValueError("study actions must be an array")
+    for action in actions:
+        if not isinstance(action, dict):
+            raise ValueError("expected a stroke action object")
+        if action.get("op") == "stroke":
+            fields(action, ("op", "brush", "points"), "stroke")
+            read_path(action["points"], config["canvas"])
+            action["points"] = [
+                [pose[0], pose[1] * new / old, pose[2] * new / old, *pose[3:]]
+                for pose in action["points"]
+            ]
+            read_path(action["points"], canvas)
+    return result

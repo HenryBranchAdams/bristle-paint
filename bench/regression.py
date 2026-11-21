@@ -316,6 +316,69 @@ def transverse_inventory(folder):
                 total_mg=[b["total"]["total_mg"] for b in halves], donor_mg=[b["total"]["donor_mg"] for b in halves])
 
 
+def material_views(folder):
+    from engine import config_of, reduce_view
+    from material_grid import regrid
+    # Equal amounts of black and white mix to 188 in sRGB. The partial block
+    # at the right contains just the blue material pixel.
+    mixed = reduce_view((3, 1, bytearray([0,0,0,255,255,255,0,0,255])), 2)
+    assert mixed == (2, 1, bytes([188,188,188,0,0,255]))
+    base = dict(format="bristle-paint/1", canvas=dict(width=37,height=21),
+                seed=19, brushes={"flat":5}, actions=[
+                    dict(op="load", brush="flat", color="#0e48f6", tracer=1, amount=.7),
+                    dict(op="stroke", brush="flat", points=[[0,-1,8,.7,60,.2],[120,28,12,.1,41,-.2]])])
+    assert json.dumps(regrid(base,1)) == json.dumps(base)
+    source, fine = folder/"coarse.json", folder/"fine.json"
+    source.write_text(json.dumps(base))
+    cli("regrid", source, fine, "--pixels-per-unit", 8)
+    study = json.loads(fine.read_text())
+    assert study["actions"][0] == base["actions"][0]
+    assert regrid(study,1)["actions"] == base["actions"]
+    assert study["canvas"]["width"]==296 and study["brushes"]["flat"]==40
+    frame, motion = folder/"reduced-frames", folder/"reduced-motion"
+    rendered = cli("render",fine,folder/"reduced.png","--view-divisor",8,"--frames",frame,
+                   "--motion",motion,"--fps",12)[0]
+    cli("render",fine,folder/"native.png")
+    native = decode_engine_png((folder/"native.png").read_bytes())
+    reduced = decode_engine_png((folder/"reduced.png").read_bytes())
+    assert reduce_view(native,8)==reduced and reduced[:2]==(37,21)
+    for path in [*frame.glob("*.png"), *motion.glob("*.png")]:
+        assert decode_engine_png(path.read_bytes())[:2]==(37,21)
+    assert (frame/"00002.png").read_bytes()==(folder/"reduced.png").read_bytes()
+    # A retry may request a different image of the same committed stroke.
+    parent, branch = folder/"grid.sqlite", folder/"grid-branch.sqlite"
+    quit_request = dict(op="quit")
+    cli("serve",parent,"--study",fine,requests=[quit_request])
+    cli("fork",parent,1,branch)
+    action = dict(study["actions"][1],id="wet-line",view_divisor=8)
+    crop = [5, 3, 33, 17]
+    responses = cli("serve",branch,requests=[action,dict(action,view_divisor=1),
+        dict(op="observe",crop=crop,view_divisor=4), dict(op="observe",crop=crop),quit_request])
+    _, small, full, cropped, native_crop, _ = responses
+    assert full["repeated"] and small["revision_id"] == full["revision_id"] == cropped["revision_id"]
+    assert decode_engine_png(Path(small["image"]).read_bytes()) == reduced
+    assert decode_engine_png(Path(full["image"]).read_bytes()) == native
+    assert reduce_view(decode_engine_png(Path(native_crop["image"]).read_bytes()),4) == decode_engine_png(
+        Path(cropped["image"]).read_bytes())
+    exported = folder/"view-export.json"
+    cli("export", branch, exported)
+    assert json.loads(exported.read_text()) == dict(config_of(study), actions=study["actions"])
+    palette = ROOT/"outputs/paint-physics/evidence/track-ground/blue-film.json"
+    cli("render", fine, folder/"film-full.png", "--film-palette", palette)
+    cli("render", fine, folder/"film-small.png", "--film-palette", palette, "--view-divisor", 8)
+    assert reduce_view(decode_engine_png((folder/"film-full.png").read_bytes()), 8) == decode_engine_png(
+        (folder/"film-small.png").read_bytes())
+    odd_grid = dict(base, canvas=dict(base["canvas"], pixels_per_unit=2))
+    try:
+        regrid(odd_grid,1)
+    except ValueError as exc:
+        assert "whole cells" in str(exc)
+    else:
+        raise AssertionError("regridding changed the physical extent")
+    return dict(material_size=list(native[:2]), view_size=list(reduced[:2]), crop=crop,
+                reduced_sha256=rendered["image_sha256"], revision_id=small["revision_id"])
+
+
 def run(strict_reference=False,performance=False):
     compiler=os.environ.get("CXX") or shutil.which("c++")
     if not compiler: raise ValueError("C++17 compiler required")
@@ -351,6 +414,7 @@ def run(strict_reference=False,performance=False):
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
+        receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)
         receipt["orientation"] = orientation_control(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)

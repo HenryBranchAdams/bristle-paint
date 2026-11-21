@@ -146,7 +146,37 @@ static double empty_brush_pickup(bool lower, bool workable) {
     return initial - bp_canvas_donor(&engine);
 }
 
+static void disconnected_pressure() {
+    // A column of dry ground splits two wet islands. The forced dry cell is
+    // an independent identity row. Reset to a differently shaped window too.
+    RimPressure field;
+    for (int width : {11, 8}) {
+        field.reset(width, 7);
+        for (int i=0;i<width*7;++i) {
+            int x=i%width;
+            field.dry_edge[i]=x==width/2;
+            field.release[i]=(x==0 || x+1==width) ? .35 : 0;
+        }
+        field.source[width*3+1]=.07;
+        field.source[width*2+width/2]=.012;
+        field.solve();
+        for (int i=0;i<width*7;++i) {
+            if (field.dry_edge[i]) {
+                close_to(field.pressure[i],field.source[i],1e-8);
+                continue;
+            }
+            double residual=field.release[i]*field.pressure[i]-field.source[i];
+            field.neighbors(i,[&](int j){
+                residual+=field.pressure[i]-(field.dry_edge[j] ? 0. : field.pressure[j]);
+            });
+            close_to(residual,0,1e-8);
+            if (i%width>width/2) close_to(field.pressure[i],0);
+        }
+    }
+}
+
 int main() {
+    disconnected_pressure();
     double reference = empty_brush_pickup(false, true);
     assert(reference > 0);
     close_to(empty_brush_pickup(true, true), reference);

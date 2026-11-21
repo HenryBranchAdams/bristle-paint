@@ -1,0 +1,484 @@
+{
+  "kernel": "3697a415dbb72716",
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "rows": [
+    {
+      "kernel": "3697a415dbb72716",
+      "scale": 1,
+      "pitch_um": 200.0,
+      "solve_seconds": 0.6035537079442292,
+      "peak_rss_mib": 28.796875,
+      "setup_rss_mib": 27.3125,
+      "steps": [
+        {
+          "revision": 2,
+          "cumulative_seconds": 0.04482983297202736,
+          "peak_rss_mib": 27.359375,
+          "canvas_blue_mg": 2.983614301087292,
+          "brush_blue_mg": 35.01638897853089
+        },
+        {
+          "revision": 5,
+          "cumulative_seconds": 0.08664637501351535,
+          "peak_rss_mib": 27.359375,
+          "canvas_blue_mg": 1.540939470188566,
+          "brush_blue_mg": 1.4426748381342611
+        },
+        {
+          "revision": 8,
+          "cumulative_seconds": 0.1251230000052601,
+          "peak_rss_mib": 27.359375,
+          "canvas_blue_mg": 0.4424346608189556,
+          "brush_blue_mg": 1.0985048074179848
+        },
+        {
+          "revision": 10,
+          "cumulative_seconds": 0.3684275000123307,
+          "peak_rss_mib": 28.78125,
+          "canvas_blue_mg": 0.13052842758152336,
+          "brush_blue_mg": 0.3119062668827424
+        },
+        {
+          "revision": 11,
+          "cumulative_seconds": 0.48258454096503556,
+          "peak_rss_mib": 28.78125,
+          "canvas_blue_mg": 0.13421596655411097,
+          "brush_blue_mg": 0.30821873900405894
+        },
+        {
+          "revision": 12,
+          "cumulative_seconds": 0.60352504090406,
+          "peak_rss_mib": 28.796875,
+          "canvas_blue_mg": 0.13732963938947176,
+          "brush_blue_mg": 0.305105070308768
+        }
+      ],
+      "prints_mg": [
+        0.003687538137942797,
+        0.0031136720190827064
+      ],
+      "ledger": {
+        "brushes": {
+          "flat": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.99999993133546
+          },
+          "receiver": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.999999949646
+          }
+        },
+        "on_canvas": {
+          "volume_mm3": 0.14271505902734005,
+          "total_mg": 0.19973559206767405,
+          "donor_mg": 0.13732963938947176,
+          "base_mg": 0.06240595267820227
+        },
+        "supplied": {
+          "volume_mm3": 34.47567813491822,
+          "total_mg": 49.000003649681105,
+          "donor_mg": 38.00000370404054,
+          "base_mg": 10.999999945640566
+        },
+        "wiped": {
+          "volume_mm3": 34.33296298827087,
+          "total_mg": 48.80026789054814,
+          "donor_mg": 37.86267369439189,
+          "base_mg": 10.937594196156251
+        },
+        "balance_error": {
+          "total_mg": 1.6706528910281904e-07,
+          "donor_mg": 3.702591785115228e-07,
+          "base_mg": -2.0319388761846913e-07
+        },
+        "unit_volume_mm3": 0.0016000000000000003,
+        "base_density_mg_per_mm3": 1.25,
+        "donor_density_mg_per_mm3": 1.48
+      },
+      "views": [
+        {
+          "divisor": 1,
+          "width": 275,
+          "height": 75,
+          "rgb_sha256": "08991ab7c5b2d88ed2d1188fa4ef1572a57d255ea26069fe80925bfcf6d07260",
+          "resolve_seconds": 3.8541038520634174e-05
+        }
+      ]
+    },
+    {
+      "kernel": "3697a415dbb72716",
+      "scale": 2,
+      "pitch_um": 100.0,
+      "solve_seconds": 1.9016034579835832,
+      "peak_rss_mib": 42.421875,
+      "setup_rss_mib": 36.921875,
+      "steps": [
+        {
+          "revision": 2,
+          "cumulative_seconds": 0.09636937500908971,
+          "peak_rss_mib": 36.96875,
+          "canvas_blue_mg": 2.9621281861919075,
+          "brush_blue_mg": 35.03787480220032
+        },
+        {
+          "revision": 5,
+          "cumulative_seconds": 0.18732058291789144,
+          "peak_rss_mib": 36.96875,
+          "canvas_blue_mg": 1.6066503011341025,
+          "brush_blue_mg": 1.3554779147460694
+        },
+        {
+          "revision": 8,
+          "cumulative_seconds": 0.27284708293154836,
+          "peak_rss_mib": 36.96875,
+          "canvas_blue_mg": 0.6418931967827832,
+          "brush_blue_mg": 0.9647570796169652
+        },
+        {
+          "revision": 10,
+          "cumulative_seconds": 1.1570150000043213,
+          "peak_rss_mib": 42.359375,
+          "canvas_blue_mg": 0.2933550533410479,
+          "brush_blue_mg": 0.34853817206744525
+        },
+        {
+          "revision": 11,
+          "cumulative_seconds": 1.5134539579739794,
+          "peak_rss_mib": 42.359375,
+          "canvas_blue_mg": 0.2976082506918241,
+          "brush_blue_mg": 0.34428497671633046
+        },
+        {
+          "revision": 12,
+          "cumulative_seconds": 1.9015784999355674,
+          "peak_rss_mib": 42.390625,
+          "canvas_blue_mg": 0.3012043583037768,
+          "brush_blue_mg": 0.3406888889668817
+        }
+      ],
+      "prints_mg": [
+        0.004253197350516401,
+        0.003596107611971594
+      ],
+      "ledger": {
+        "brushes": {
+          "flat": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.99999993133546
+          },
+          "receiver": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.999999949646
+          }
+        },
+        "on_canvas": {
+          "volume_mm3": 0.2792234781230457,
+          "total_mg": 0.39583813306588056,
+          "donor_mg": 0.3012043583037768,
+          "base_mg": 0.09463377476210375
+        },
+        "supplied": {
+          "volume_mm3": 34.47567813491822,
+          "total_mg": 49.000003649681105,
+          "donor_mg": 38.00000370404054,
+          "base_mg": 10.999999945640566
+        },
+        "wiped": {
+          "volume_mm3": 34.196454234487206,
+          "total_mg": 48.60416488613059,
+          "donor_mg": 37.69879868553018,
+          "base_mg": 10.905366200600415
+        },
+        "balance_error": {
+          "total_mg": 6.30484634167594e-07,
+          "donor_mg": 6.602065821814662e-07,
+          "base_mg": -2.9721953315187122e-08
+        },
+        "unit_volume_mm3": 0.0016000000000000003,
+        "base_density_mg_per_mm3": 1.25,
+        "donor_density_mg_per_mm3": 1.48
+      },
+      "views": [
+        {
+          "divisor": 1,
+          "width": 550,
+          "height": 150,
+          "rgb_sha256": "4e9fe9e8ff055b01f91aa650ab4c00bcc75243c95afdbd95773fe7feb786f5c4",
+          "resolve_seconds": 0.0001442920183762908
+        },
+        {
+          "divisor": 2,
+          "width": 275,
+          "height": 75,
+          "rgb_sha256": "8e9323e60239ece8b39a42cc23944907bde8b8d206b72c6c954273b40d771707",
+          "resolve_seconds": 0.0007786250207573175
+        }
+      ]
+    },
+    {
+      "kernel": "3697a415dbb72716",
+      "scale": 4,
+      "pitch_um": 50.0,
+      "solve_seconds": 7.323998374980874,
+      "peak_rss_mib": 101.0,
+      "setup_rss_mib": 75.453125,
+      "steps": [
+        {
+          "revision": 2,
+          "cumulative_seconds": 0.2598199580097571,
+          "peak_rss_mib": 75.5,
+          "canvas_blue_mg": 2.952652869527625,
+          "brush_blue_mg": 35.047349907363895
+        },
+        {
+          "revision": 5,
+          "cumulative_seconds": 0.4881991669535637,
+          "peak_rss_mib": 75.5,
+          "canvas_blue_mg": 1.627838041208847,
+          "brush_blue_mg": 1.3248148202971748
+        },
+        {
+          "revision": 8,
+          "cumulative_seconds": 0.6979481249582022,
+          "peak_rss_mib": 75.5,
+          "canvas_blue_mg": 0.6983915859217632,
+          "brush_blue_mg": 0.9294464661304418
+        },
+        {
+          "revision": 10,
+          "cumulative_seconds": 4.599550292012282,
+          "peak_rss_mib": 99.75,
+          "canvas_blue_mg": 0.36447025541720424,
+          "brush_blue_mg": 0.33392136754900786
+        },
+        {
+          "revision": 11,
+          "cumulative_seconds": 5.979971499997191,
+          "peak_rss_mib": 99.765625,
+          "canvas_blue_mg": 0.3681239195271193,
+          "brush_blue_mg": 0.33026769127261796
+        },
+        {
+          "revision": 12,
+          "cumulative_seconds": 7.323960541980341,
+          "peak_rss_mib": 99.78125,
+          "canvas_blue_mg": 0.37135249585222985,
+          "brush_blue_mg": 0.3270391236438542
+        }
+      ],
+      "prints_mg": [
+        0.0036536641112655086,
+        0.003228576325746331
+      ],
+      "ledger": {
+        "brushes": {
+          "flat": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.99999993133546
+          },
+          "receiver": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.999999949646
+          }
+        },
+        "on_canvas": {
+          "volume_mm3": 0.3380094174613022,
+          "total_mg": 0.4802219569928527,
+          "donor_mg": 0.37135249585222985,
+          "base_mg": 0.10886946114062285
+        },
+        "supplied": {
+          "volume_mm3": 34.47567813491822,
+          "total_mg": 49.000003649681105,
+          "donor_mg": 38.00000370404054,
+          "base_mg": 10.999999945640566
+        },
+        "wiped": {
+          "volume_mm3": 34.13766813074075,
+          "total_mg": 48.51978082086522,
+          "donor_mg": 37.62865031743544,
+          "base_mg": 10.891130503429789
+        },
+        "balance_error": {
+          "total_mg": 8.718230302684482e-07,
+          "donor_mg": 8.907528710189183e-07,
+          "base_mg": -1.8929846079540624e-08
+        },
+        "unit_volume_mm3": 0.0016000000000000003,
+        "base_density_mg_per_mm3": 1.25,
+        "donor_density_mg_per_mm3": 1.48
+      },
+      "views": [
+        {
+          "divisor": 1,
+          "width": 1100,
+          "height": 300,
+          "rgb_sha256": "306721f522ea45e0c54aacdaa21c87a81a47787194158e1f151382de203dfc9c",
+          "resolve_seconds": 0.0004403749480843544
+        },
+        {
+          "divisor": 2,
+          "width": 550,
+          "height": 150,
+          "rgb_sha256": "6978c77307f98e570692ea5ed624e99ab093d8d5bd8325ccd9c753dc4e2b388b",
+          "resolve_seconds": 0.0030160840833559632
+        },
+        {
+          "divisor": 4,
+          "width": 275,
+          "height": 75,
+          "rgb_sha256": "6d240cd497def5e3dff2f722ce669e9be50c41df39fbd71aa608ad8e6ed98a80",
+          "resolve_seconds": 0.0009449159260839224
+        }
+      ]
+    },
+    {
+      "kernel": "3697a415dbb72716",
+      "scale": 8,
+      "pitch_um": 25.0,
+      "solve_seconds": 43.747436166973785,
+      "peak_rss_mib": 317.734375,
+      "setup_rss_mib": 230.609375,
+      "steps": [
+        {
+          "revision": 2,
+          "cumulative_seconds": 0.7147368330042809,
+          "peak_rss_mib": 230.65625,
+          "canvas_blue_mg": 2.9494028347768455,
+          "brush_blue_mg": 35.050601937835694
+        },
+        {
+          "revision": 5,
+          "cumulative_seconds": 1.342646999983117,
+          "peak_rss_mib": 230.65625,
+          "canvas_blue_mg": 1.6272374859070315,
+          "brush_blue_mg": 1.3221653999460636
+        },
+        {
+          "revision": 8,
+          "cumulative_seconds": 1.9077250419650227,
+          "peak_rss_mib": 230.65625,
+          "canvas_blue_mg": 0.7100390545941778,
+          "brush_blue_mg": 0.91719844161777
+        },
+        {
+          "revision": 10,
+          "cumulative_seconds": 25.271288666990586,
+          "peak_rss_mib": 317.734375,
+          "canvas_blue_mg": 0.3799584348817715,
+          "brush_blue_mg": 0.3300806504086429
+        },
+        {
+          "revision": 11,
+          "cumulative_seconds": 34.216803750023246,
+          "peak_rss_mib": 317.734375,
+          "canvas_blue_mg": 0.38341054818275483,
+          "brush_blue_mg": 0.3266285166202694
+        },
+        {
+          "revision": 12,
+          "cumulative_seconds": 43.74730633303989,
+          "peak_rss_mib": 317.734375,
+          "canvas_blue_mg": 0.38653098615942266,
+          "brush_blue_mg": 0.3235080685365402
+        }
+      ],
+      "prints_mg": [
+        0.0034521133012565776,
+        0.0031204379768440703
+      ],
+      "ledger": {
+        "brushes": {
+          "flat": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.99999993133546
+          },
+          "receiver": {
+            "volume_mm3": 0.0,
+            "total_mg": 0.0,
+            "donor_mg": 0.0,
+            "base_mg": 0.0,
+            "internal_capacity_mm3": 39.999999949646
+          }
+        },
+        "on_canvas": {
+          "volume_mm3": 0.3523983848200395,
+          "total_mg": 0.5005669856309056,
+          "donor_mg": 0.38653098615942266,
+          "base_mg": 0.11403599947148292
+        },
+        "supplied": {
+          "volume_mm3": 34.47567813491822,
+          "total_mg": 49.000003649681105,
+          "donor_mg": 38.00000370404054,
+          "base_mg": 10.999999945640566
+        },
+        "wiped": {
+          "volume_mm3": 34.12328069742067,
+          "total_mg": 48.49943802381996,
+          "donor_mg": 37.61347384793613,
+          "base_mg": 10.885964175883835
+        },
+        "balance_error": {
+          "total_mg": -1.3597697632317107e-06,
+          "donor_mg": -1.130055012732445e-06,
+          "base_mg": -2.297147522339893e-07
+        },
+        "unit_volume_mm3": 0.0016000000000000003,
+        "base_density_mg_per_mm3": 1.25,
+        "donor_density_mg_per_mm3": 1.48
+      },
+      "views": [
+        {
+          "divisor": 1,
+          "width": 2200,
+          "height": 600,
+          "rgb_sha256": "0c25b12064667fdefa746d87ecd8f9526beeeb8b0877d5d497b0e1962909b887",
+          "resolve_seconds": 0.0018291249871253967
+        },
+        {
+          "divisor": 2,
+          "width": 1100,
+          "height": 300,
+          "rgb_sha256": "c6392dbd4abaf3dd4e584e865e0141929fccc182d4c6c28fd0e9e4dc213e28e4",
+          "resolve_seconds": 0.012462957995012403
+        },
+        {
+          "divisor": 4,
+          "width": 550,
+          "height": 150,
+          "rgb_sha256": "a9239ef9ddac10964780c5e16b83a31e4caa01374ae6c36c134177a445776e22",
+          "resolve_seconds": 0.004323749919421971
+        },
+        {
+          "divisor": 8,
+          "width": 275,
+          "height": 75,
+          "rgb_sha256": "b58360fc8d19a4b768a2a6ec15bc9a468b25c71cb8e14d57e8faaa44d6294f1e",
+          "resolve_seconds": 0.0021133340196684003
+        }
+      ]
+    }
+  ]
+}

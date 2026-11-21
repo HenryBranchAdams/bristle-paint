@@ -1,0 +1,73 @@
+{
+  "kernel": "3697a415dbb72716",
+  "scale": 1,
+  "feed": {
+    "wet_length_widths": 1.0,
+    "recharge_seconds": 0.16
+  },
+  "rows": [
+    {
+      "gesture": "E-absent",
+      "before": 0.0,
+      "coupon_starts_px": [
+        100,
+        200
+      ],
+      "donor_before_prints": [
+        0.0,
+        0.0
+      ],
+      "paint_on_canvas": 0.0,
+      "donor_on_canvas": 0.0,
+      "remaining_brush": 0.0,
+      "paint_error": 0.0,
+      "donor_error": 0.0,
+      "seconds": 2.2,
+      "starting_load": 0.0,
+      "donor_two_landings": [
+        0.0,
+        0.0
+      ],
+      "before_two_landings": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "gesture": "E-set",
+      "before": 3456.763622471576,
+      "coupon_starts_px": [
+        100,
+        200
+      ],
+      "donor_before_prints": [
+        0.0,
+        0.0
+      ],
+      "paint_on_canvas": 1636.3024204652638,
+      "donor_on_canvas": 1636.3024204652638,
+      "remaining_brush": 0.00031,
+      "paint_error": 9.95347331809171e-05,
+      "donor_error": 0.00010652242394826317,
+      "seconds": 902.2,
+      "starting_load": 23895.08977,
+      "donor_two_landings": [
+        4.696399432658002e-10,
+        4.3799230597761497e-10
+      ],
+      "before_two_landings": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "load_tip_fraction": 1,
+  "load_coat_fraction": 0.15,
+  "wet_exchange": "coated_contact",
+  "wet_rework": {
+    "full_contact_depth": 0.75,
+    "pickup_layers": "workable",
+    "squeeze_depth": 0.25,
+    "squeeze_routing": "pressure"
+  }
+}

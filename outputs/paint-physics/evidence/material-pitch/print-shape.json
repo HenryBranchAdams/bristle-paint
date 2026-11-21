@@ -1,0 +1,84 @@
+{
+  "kernel": "3697a415dbb72716",
+  "pitch_mm": 0.2,
+  "rows": [
+    {
+      "coarse_scale": 1,
+      "fine_scale": 2,
+      "landing": 1,
+      "coarse_donor_ug": 3.687538137942798,
+      "fine_donor_ug": 4.253197350516401,
+      "relative_mass_change": 0.15339752198174494,
+      "normalized_spatial_difference": 0.15631863424725262,
+      "centroid_shift_mm_xy": [
+        -0.10074038867513563,
+        -0.04155472618246295
+      ]
+    },
+    {
+      "coarse_scale": 1,
+      "fine_scale": 2,
+      "landing": 2,
+      "coarse_donor_ug": 3.1136720190827067,
+      "fine_donor_ug": 3.5961076119715947,
+      "relative_mass_change": 0.15494104386466945,
+      "normalized_spatial_difference": 0.1297622787306323,
+      "centroid_shift_mm_xy": [
+        -0.12163096129439438,
+        -0.16649259624639218
+      ]
+    },
+    {
+      "coarse_scale": 2,
+      "fine_scale": 4,
+      "landing": 1,
+      "coarse_donor_ug": 4.253197350516401,
+      "fine_donor_ug": 3.653664111265509,
+      "relative_mass_change": -0.1409605973675545,
+      "normalized_spatial_difference": 0.06317132459889663,
+      "centroid_shift_mm_xy": [
+        0.03584724054429536,
+        -0.15972920296282944
+      ]
+    },
+    {
+      "coarse_scale": 2,
+      "fine_scale": 4,
+      "landing": 2,
+      "coarse_donor_ug": 3.5961076119715947,
+      "fine_donor_ug": 3.228576325746331,
+      "relative_mass_change": -0.10220252725522905,
+      "normalized_spatial_difference": 0.062417599482808804,
+      "centroid_shift_mm_xy": [
+        -0.009294969543065829,
+        -0.16936908147227175
+      ]
+    },
+    {
+      "coarse_scale": 4,
+      "fine_scale": 8,
+      "landing": 1,
+      "coarse_donor_ug": 3.653664111265509,
+      "fine_donor_ug": 3.4521133012565786,
+      "relative_mass_change": -0.05516402271010057,
+      "normalized_spatial_difference": 0.045118718549348624,
+      "centroid_shift_mm_xy": [
+        0.02016556721850052,
+        0.08667141540927015
+      ]
+    },
+    {
+      "coarse_scale": 4,
+      "fine_scale": 8,
+      "landing": 2,
+      "coarse_donor_ug": 3.228576325746331,
+      "fine_donor_ug": 3.1204379768440704,
+      "relative_mass_change": -0.03349412805883201,
+      "normalized_spatial_difference": 0.044230030037766266,
+      "centroid_shift_mm_xy": [
+        -0.010090731988881996,
+        0.07033878844615113
+      ]
+    }
+  ]
+}

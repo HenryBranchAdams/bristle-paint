@@ -1,0 +1,68 @@
+{
+  "kernel": "3697a415dbb72716",
+  "engine": "e0d6bfc09b4c6127d1dac9f46e9b97b67d55b242dc34a26c972c1c600df22a1d",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.0",
+  "input_sha256": "b81f6cc7529f902cfb65e724d5e7e15e3ed3a0bed948492d45d654f76e905d28",
+  "runs": [
+    {
+      "width": 1080,
+      "height": 1920,
+      "actions": 2054,
+      "strokes": 1024,
+      "stages": {
+        "render": {
+          "seconds": 7.383347416995093,
+          "peak_rss_mib": 365.5,
+          "pixel_file_sha256": "6b17096218400244c88dbcfe4f0dae78f175c34562daca16cf63597a20b77021"
+        },
+        "journal": {
+          "seconds": 7.297284291940741,
+          "peak_rss_mib": 353.578125,
+          "journal_bytes": 3903488
+        },
+        "fork": {
+          "seconds": 0.028710084035992622,
+          "peak_rss_mib": 33.890625,
+          "copied_revisions": 2052
+        },
+        "replay": {
+          "seconds": 7.523852000012994,
+          "peak_rss_mib": 367.59375,
+          "revision": 2054,
+          "pixel_file_sha256": "6b17096218400244c88dbcfe4f0dae78f175c34562daca16cf63597a20b77021"
+        }
+      }
+    },
+    {
+      "width": 2160,
+      "height": 3840,
+      "actions": 2054,
+      "strokes": 1024,
+      "stages": {
+        "render": {
+          "seconds": 34.564611417008564,
+          "peak_rss_mib": 1240.234375,
+          "pixel_file_sha256": "6a4efa198955524970d6745472edbbb8f704a7aa4450342f3b0b23671d5cb38a"
+        },
+        "journal": {
+          "seconds": 29.098054999951273,
+          "peak_rss_mib": 1326.609375,
+          "journal_bytes": 3907584
+        },
+        "fork": {
+          "seconds": 0.044365208013914526,
+          "peak_rss_mib": 33.640625,
+          "copied_revisions": 2052
+        },
+        "replay": {
+          "seconds": 29.21716054098215,
+          "peak_rss_mib": 1384.1875,
+          "revision": 2054,
+          "pixel_file_sha256": "6a4efa198955524970d6745472edbbb8f704a7aa4450342f3b0b23671d5cb38a"
+        }
+      }
+    }
+  ],
+  "conditions": "One fresh process per timed phase, compiled kernel already present. Fork copies all but the final two actions. Replay reconstructs the branch and submits those actions through the real journal, including previews. Peak RSS covers Python and the kernel. These sessions use wet contact and buried layers, without idle ridge leveling."
+}
