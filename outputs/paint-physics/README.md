@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+A flat can retain a directional bend through lift and the next print. The model reduced offset error on a water-wetted nylon test. On real oil scans, matching the simulated tip path still missed 199 of 200 dark endpoint samples in three thick marks. Bend remains experimental. [Mirrored contacts, wet prints and oil marks at two scales](Retained-bend.md)
+
 Replaying the hand traces of twelve scanned oil marks reduced average endpoint center error in both oil groups. The six thick-oil replays still matched only 2 of 141 dark endpoint samples. The comparisons preserve the path uncertainty and the remaining paint-delivery error. [Native scan details and four matched gestures](Lift-path.md)
 
 Free tip heights can now be supplied in micrometers. At three reserved displacements per published robot-brush curve, fitting the contact profile reduced mean width error to 0.13 mm on gouache and 0.42 mm on acrylic. Faster release helped the regular-oil endings but misplaced nearly all dark samples on three thick oils. [Brush calibration, oil tracks and two receiving prints](Last-bristles.md)

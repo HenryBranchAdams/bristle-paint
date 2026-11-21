@@ -362,6 +362,33 @@ def tip_profile_control(folder):
     return dict(pressing_by_scale=counts, sampled_hairs=len(profile),profile_roundtrip=True)
 
 
+def bend_replay(folder):
+    from bend_memory import controls, study
+    from engine import config_of
+    doc = study(3,10.5,1,1.25,scale=2)
+    for value in ({"unknown":1}, {"flat":-1}, {"flat":float("nan")}, {}):
+        try:
+            config_of(dict(doc,retained_bend_mm=value))
+        except ValueError:
+            continue
+        raise AssertionError("invalid residual bend accepted")
+    checks = controls()
+    saved = folder/"bent.json"
+    saved.write_text(json.dumps(doc))
+    parent, fork = folder/"bend.sqlite", folder/"bend-fork.sqlite"
+    quit_request = {"op":"quit"}
+    original = cli("serve",parent,"--study",saved,requests=[{"op":"observe"},quit_request])[1]
+    cli("fork",parent,1,fork)
+    remaining = [dict(action,id=f"stamp-{i}",if_revision=i) for i,action in enumerate(doc["actions"][1:],1)]
+    restored = cli("serve",fork,requests=[*remaining, {"op":"observe"},quit_request])[-2]
+    assert original["revision_id"]==restored["revision_id"]
+    assert Path(original["image"]).read_bytes()==Path(restored["image"]).read_bytes()
+    expected = cli("render",saved,folder/"bent-print.png")[0]
+    assert expected["image_sha256"]==digest(Path(restored["image"]).read_bytes())
+    return dict(print_half_offsets_mm={k:r["print_mm"] for k,r in checks.items()},
+                fork_after_conditioning=1, revision_id=restored["revision_id"], image_sha256=expected["image_sha256"])
+
+
 def transverse_inventory(folder):
     source = ROOT/"outputs/paint-physics/evidence/pressure-rim/pressure/enabled.json"
     doc = json.loads(source.read_bytes())
@@ -501,6 +528,7 @@ def run(strict_reference=False,performance=False):
         receipt["orientation"] = orientation_control(folder)
         receipt["turn_lift"] = turn_lift_control(folder)
         receipt["tip_profile"] = tip_profile_control(folder)
+        receipt["bend_memory"] = bend_replay(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")

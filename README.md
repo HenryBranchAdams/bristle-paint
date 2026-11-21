@@ -8,6 +8,8 @@ The real flat leaves a dark streak and a broken edge at lift. The engine carries
 
 An agent can edit the lift on one stroke and replay both versions. Across three thick-oil endings, releasing pressure two brush widths earlier raised the pale fraction from 20% to 48%. The scans averaged 73% and retained darker broken tracks. [Matched endings and replay command](outputs/paint-physics/Lift-inputs.md) An agent can also turn the flat during the last brush width using `turn-lift`. [Six real oil endings and the next touchdown](outputs/paint-physics/Terminal-turn.md) A measured tip-height profile can also drive the simulated flat. [Brush calibration and six oil endings](outputs/paint-physics/Last-bristles.md)
 
+An optional directional bend carries from lift to the next print. A quarter-turn in the air rotates the tip offset. [Experiment and measurements](outputs/paint-physics/Retained-bend.md)
+
 A whole curved oil stroke now has a registered replay on measured cotton relief. The weave breaks the broad tracks and a fitted blue profile improves thin-film color. The darkest blue on both sides of the bend still exceeds the model’s color range. [Whole stroke, close-ups and headless replay](outputs/paint-physics/Tracks-on-cotton.md)
 
 The agent can hold the ferrule angle through a curve, inspect the charge across the tuft and weigh the blue on the next two prints. [Headless controls and whole-stroke comparisons](outputs/paint-physics/Ferrule-turn.md)

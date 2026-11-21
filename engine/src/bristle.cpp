@@ -138,6 +138,9 @@ struct Hair {
     int ordinal = 0;
     float u, v, radius, reach, grip, wick, flex, tip_capacity, belly_capacity, skin_capacity, skin_share,
         phase;
+    // Residual displacement in ferrule coordinates. Store root history only for
+    // the optional contact model. A new touchdown can occur anywhere.
+    float bend_across = 0, bend_front = 0, root_x = 0, root_y = 0, solid_approach = 0;
     float recess = 0; // Free tip height in units of the full normal indentation.
     float x = 0, y = 0;
     float sweep_from_x = 0, sweep_from_y = 0, peel_contact = 0;
@@ -153,6 +156,28 @@ struct Hair {
     bool mechanical_contact = false; // Distinguishes a pressed tip from a stretched liquid bridge.
     bool immersed_only = false;
     float nominal_approach = 0, tip_overlap = 0;
+    void update_bend(float x, float y, float cs, float sn, float approach, bool pressed,
+                     float indentation, float limit) {
+        if (down && mechanical_contact && pressed) {
+            float dx = x-root_x, dy = y-root_y;
+            float travel = std::hypot(dx,dy);
+            // A 45-degree withdrawal accommodates one unit of tangential
+            // travel per unit of normal clearance. Only excess slip drives set.
+            float clearance = std::max(0.f, nominal_approach-approach)*indentation;
+            if (travel > clearance) {
+                float fraction = (1.f-clearance/travel)*solid_approach;
+                bend_across -= fraction*(cs*dx+sn*dy);
+                bend_front -= fraction*(-sn*dx+cs*dy);
+                float magnitude = std::hypot(bend_across,bend_front);
+                if (magnitude > limit) {
+                    bend_across *= limit/magnitude;
+                    bend_front *= limit/magnitude;
+                }
+            }
+        }
+        root_x = x;
+        root_y = y;
+    }
     int contact_kind() const { return mechanical_contact ? 1 : (immersed_only ? 3 : 2); }
     static constexpr float belly_mobility = .75f, skin_mobility = .038f, pocket_mobility = .012f;
     void draw_bridge(Paint &pool, float demand, bool tip_fed) {
@@ -208,6 +233,7 @@ struct Brush {
     float exterior_fill = 0;
     double feed_time = 0;
     BrushFeed feed;
+    float bend_limit = 0, bend_indent = 0;
 };
 struct Pose {
     double ms, x, y, pressure, angle, lean;
@@ -1605,6 +1631,12 @@ struct Engine {
             a.peel_contact = 0;
             a.foot.demand = 0;
             float force = unit((pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
+            if (b.bend_limit > 0) {
+                float across = .5f*b.width*a.u, front = .041f*b.width*a.v;
+                a.update_bend(float(p.x)+cs*across-sn*front, float(p.y)+sn*across+cs*front,
+                              cs,sn,pressure+float(p.lean)*a.u*.56f-a.recess,pressure>0,
+                              b.bend_indent,b.bend_limit);
+            }
             a.mechanical_contact = pressure > 0 && force > 0;
             float wet = unit(a.film + .40f * std::sqrt(unit(a.belly.amount / a.belly_capacity)));
             float peel = unloading * sheet_contact * ease((wet + .30f * surface_wet) / .62f) * (1.f - skim);
@@ -1640,6 +1672,10 @@ struct Engine {
                 target_x += peel * (fan * fan_x / length - cross * cs - trail * history.sweep_x);
                 target_y += peel * (fan * fan_y / length - cross * sn - trail * history.sweep_y);
             }
+            if (b.bend_limit > 0) {
+                target_x += cs*a.bend_across-sn*a.bend_front;
+                target_y += sn*a.bend_across+cs*a.bend_front;
+            }
             // A previously touching wet hair can stretch its paint bridge a
             // little past mechanical contact. At zero pressure the bridge is gone.
             float gap = a.recess - pressure - float(p.lean) * a.u * .56f;
@@ -1654,6 +1690,8 @@ struct Engine {
                 auto surfaces = interfaces_at(px, py, t);
                 a.nominal_approach = -gap;
                 force = unit(float((-gap + surfaces.first / full_indent_um) / (1.f - a.reach)));
+                if (b.bend_limit > 0)
+                    a.solid_approach = unit(float(-gap + surfaces.first / full_indent_um));
                 gap -= float(surfaces.second / full_indent_um);
                 a.tip_overlap = std::max(0.f, -gap);
                 transfer_force = unit(a.tip_overlap / (1.f - a.reach));
@@ -1894,6 +1932,11 @@ void bp_ridge_options(Engine *e, double depth_to_length, int use_face_mobility, 
     e->ridge.depth_to_length = depth_to_length;
     e->ridge.face_mobility_step = use_face_mobility != 0;
     e->ridge.timestep_fraction = timestep_fraction;
+}
+void bp_set_retained_bend(Engine *e, int tool, float limit, float indentation) {
+    auto &brush = e->brushes[tool];
+    brush.bend_limit = limit;
+    brush.bend_indent = indentation;
 }
 // One free-tip profile sets normal geometry independently of reservoir size
 // and the stiffness assigned to the fibers. Knot positions span the ferrule.

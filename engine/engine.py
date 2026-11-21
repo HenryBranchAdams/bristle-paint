@@ -93,6 +93,7 @@ def binding():
         "bp_enable_leveling": (integer, [ptr, ct.c_double, ct.c_double]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
+        "bp_set_retained_bend": (None, [ptr, integer, number, number]),
         "bp_set_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double), integer]),
         "bp_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_add_brush": (integer, [ptr, number, u32]),
@@ -236,7 +237,7 @@ def feed_config(spec, brushes):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm"), "study")
     if document.get("format") != FORMAT:
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -268,6 +269,12 @@ def config_of(document):
     if scale != 1:
         surface["pixels_per_unit"] = scale
     config = dict(format=FORMAT, canvas=surface, seed=seed, open_seconds=drying, brushes=dict(sorted(brushes.items())))
+    if "retained_bend_mm" in document:
+        limits = document["retained_bend_mm"]
+        if "ground_map" not in surface or not isinstance(limits, dict) or not limits or set(limits)-set(brushes):
+            raise ValueError("retained_bend_mm requires a mapped ground and named brushes")
+        config["retained_bend_mm"] = {name:number(value, "retained bend in mm", 0, 1e4)
+                                      for name,value in limits.items()}
     if "tip_recession_um" in document:
         profiles = document["tip_recession_um"]
         if "ground_map" not in surface or not isinstance(profiles, dict) or not profiles or set(profiles)-set(brushes):
@@ -415,6 +422,11 @@ class Engine:
                 self.close()
                 raise MemoryError("could not allocate brush")
             self.brushes[name] = index
+            if name in c.get("retained_bend_mm", {}):
+                ground = c["canvas"]["ground_map"]
+                mm = ground["mm_per_unit"]
+                self.lib.bp_set_retained_bend(self.handle, index, c["retained_bend_mm"][name]/mm,
+                                              ground["full_indent_um"]/(1000*mm))
             if name in c.get("tip_recession_um", {}):
                 knots = c["tip_recession_um"][name]
                 data = (ct.c_double * (2*len(knots)))(*(v for pair in knots for v in pair))
