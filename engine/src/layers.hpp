@@ -52,7 +52,7 @@ struct LayerHistory {
                 uint64_t end=entries+bound_count+(buried>0)+(lower>0)+(upper>0);
                 auto fixed=curing.find(size_t(row)*stride+col);
                 if (fixed!=curing.end())
-                    for (const auto &coat : fixed->second.strata) end+=coat.history.size();
+                    for (const auto &coat : fixed->second.strata) end+=coat.recorded_slices().size();
                 if (offsets) {
                     if (end>capacity) return -1;
                     offsets[pixel]=entries;
@@ -67,7 +67,7 @@ struct LayerHistory {
                     at=entries+bound_count;
                     auto fixed_coat=[&](int slot) {
                         if (fixed==curing.end()) return;
-                        for (const auto &slice : fixed->second.strata[slot].history) {
+                        for (const auto &slice : fixed->second.strata[slot].recorded_slices()) {
                             amount[at]=slice.amount;
                             donor[at]=slice.amount*slice.donor;
                             kind[at++]=0;

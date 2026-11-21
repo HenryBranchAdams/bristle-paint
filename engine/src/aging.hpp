@@ -7,7 +7,12 @@ struct FixedCoat {
     Color additive{}, transmission{1,1,1}, last{};
     double amount=0, film=0, last_wet=-1;
     float last_at=0, expires=0;
-    std::vector<Slice> history;  // Only populated in a requested observation crop.
+    std::unique_ptr<std::vector<Slice>> history;
+
+    const std::vector<Slice> &recorded_slices() const {
+        static const std::vector<Slice> empty;
+        return history ? *history : empty;
+    }
 
     static bool same(Color a,Color b) {
         return a.r==b.r && a.g==b.g && a.b==b.b;
@@ -38,8 +43,9 @@ struct FixedCoat {
         amount+=q;
         film+=thin;
         if (record) {
-            if (!history.empty() && history.back().donor==color.tracer) history.back().amount+=q;
-            else history.push_back({q,color.tracer});
+            if (!history) history=std::make_unique<std::vector<Slice>>();
+            if (!history->empty() && history->back().donor==color.tracer) history->back().amount+=q;
+            else history->push_back({q,color.tracer});
         }
     }
     void over(float scale,FixedCoat &&top) {
@@ -48,8 +54,10 @@ struct FixedCoat {
         top.additive=top.prefix(additive);
         top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
                           transmission.b*top.transmission.b};
-        history.insert(history.end(),top.history.begin(),top.history.end());
-        top.history=std::move(history);
+        if (history) {
+            if (top.history) history->insert(history->end(),top.history->begin(),top.history->end());
+            top.history=std::move(history);
+        }
         *this=std::move(top);
         last_wet=-1; // The transport kernel will also mix the mobile stores.
     }

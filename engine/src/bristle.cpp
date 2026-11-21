@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <functional>
 #include <limits>
+#include <memory>
 #include <vector>
 #include <unordered_map>
 
@@ -778,7 +779,7 @@ struct Engine {
     CuringMap curing;
     void seal(Cell &c, size_t i, const FixedCoat &coat) {
         c.base=coat.render(optical_depth_scale,c.base);
-        for (const auto &slice : coat.history)
+        for (const auto &slice : coat.recorded_slices())
             layers.bind(i,w,slice.amount,slice.donor);
     }
     void age_coat(Cell &c, int slot, Paint &paint, double &remainder, float &film, float &at, float t) {
