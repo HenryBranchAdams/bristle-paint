@@ -1,5 +1,9 @@
 # Flat oil brush engineering progress
 
+Weighting direct transfer toward deeply pressed bristles at matched gross release slightly strengthened some tracks. A fresh oil sheet still broke up much more, including when the replays used comparable pull lengths. The trial remains experimental. [Three pulls, finer movement and the independent swatch](Contact-delivery.md)
+
+Running the final Counterweight passage on its replayed underpaint isolates resting flow as a painting-scale bottleneck. In the native crop the standalone wait exceeded a 75-second wall deadline. After a common fast wait the first six strokes took 58.53 seconds with resting flow and 0.439 seconds without it. [Painting context and timing receipts](evidence/counterweight/README.md)
+
 Three equal-load wiped pulls faded while the bristles touching the ground still held paint. Letting the pocket between hairs supply the exterior strengthened the first firmer pull and weakened the next two. The recommended flat keeps its existing delivery rule. [Body, lift and brush inventory](Wipe-delivery.md)
 
 Resting ridge flow now skips copies of cells with no paint crossing a face. The dense wait and a six-gesture wave passage replayed with matching pixels and material statistics. Individual tip steering broke up some loaded tracks but weakened coverage and failed to sustain the wiped stroke. [Film, painting passage, timing and next delivery test](Field-checkpoint.md)

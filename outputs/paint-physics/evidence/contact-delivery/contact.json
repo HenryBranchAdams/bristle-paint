@@ -1,0 +1,5789 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "rows": [
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "peak": 0.2,
+      "gain": 4.125,
+      "recommended": [
+        {
+          "gross": 9.1678,
+          "balance": 1.1413088373046776e-05,
+          "entry_stores": {
+            "tip": 90.99263525009155,
+            "belly": 368.35467529296875,
+            "skin": 81.06128787994385,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 67.13469088077545,
+            "belly": 390.7990641593933,
+            "skin": 50.53477919101715,
+            "pocket": 22.772257059812546
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.23921742267072962,
+              "flank": 0.00016772676239895645,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 8.789447120306656,
+              "flank": 0.004175042491240788,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.13478841767389876,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 2,
+              "supported_count": 2,
+              "all": {
+                "tip": 90.99296152591705,
+                "belly": 368.35467529296875,
+                "skin": 81.05808758735657,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 4.9468947649002075,
+                "belly": 39.28355026245117,
+                "skin": 7.8021156787872314,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 10,
+              "supported_count": 10,
+              "all": {
+                "tip": 79.55834305286407,
+                "belly": 379.5115957260132,
+                "skin": 64.01636928319931,
+                "pocket": 15.138422504067421
+              },
+              "supported": {
+                "tip": 26.782097339630127,
+                "belly": 133.3852024078369,
+                "skin": 14.661857903003693,
+                "pocket": 12.411072313785553
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 16,
+              "supported_count": 16,
+              "all": {
+                "tip": 71.25937294960022,
+                "belly": 387.31157207489014,
+                "skin": 56.090929448604584,
+                "pocket": 20.426155641674995
+              },
+              "supported": {
+                "tip": 35.81055200099945,
+                "belly": 204.12883949279785,
+                "skin": 22.653614461421967,
+                "pocket": 17.74978145956993
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 11,
+              "supported_count": 11,
+              "all": {
+                "tip": 67.30264389514923,
+                "belly": 390.6487579345703,
+                "skin": 50.45554766058922,
+                "pocket": 22.968632608652115
+              },
+              "supported": {
+                "tip": 23.656964421272278,
+                "belly": 132.55630111694336,
+                "skin": 9.403819888830185,
+                "pocket": 14.35819685459137
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 6,
+              "supported_count": 6,
+              "all": {
+                "tip": 67.20722234249115,
+                "belly": 390.7273955345154,
+                "skin": 50.38683080673218,
+                "pocket": 22.93304392695427
+              },
+              "supported": {
+                "tip": 12.653067469596863,
+                "belly": 80.16523599624634,
+                "skin": 4.998144686222076,
+                "pocket": 7.815640985965729
+              }
+            }
+          },
+          "rgb_sha256": "4b11fb5f450d1a77efed821d1aec03697383c54bfc1b8b2aa601128159c2f78d",
+          "body_window": {
+            "ground_like": 0.6919191919191919,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.8525710105895996,
+            "chroma_percentiles": [
+              0.02372624296658091,
+              0.14797780179020883,
+              0.3876804035237341,
+              0.5125789937161549
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.25285235047340393,
+              "covered_above_5um_fraction": 7.575757575757576e-05,
+              "p95_depth_um": 1.5326588153839111,
+              "peak_height_um": 6.6442975997924805,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.07320410758256912,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.4636554419994354,
+              "peak_height_um": 3.3059115409851074,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.7959955334663391
+        },
+        {
+          "gross": 6.29666,
+          "balance": 1.3e-05,
+          "entry_stores": {
+            "tip": 67.13469088077545,
+            "belly": 390.7990641593933,
+            "skin": 50.53477919101715,
+            "pocket": 22.772257059812546
+          },
+          "end_stores": {
+            "tip": 65.88159847259521,
+            "belly": 390.9099907875061,
+            "skin": 45.29555803537369,
+            "pocket": 22.85698190331459
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.0850525158958963,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 6.106385029814708,
+              "flank": 0.00010821402611327358,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.1051152381598697,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 2,
+              "supported_count": 2,
+              "all": {
+                "tip": 67.13473701477051,
+                "belly": 390.7990641593933,
+                "skin": 50.53412538766861,
+                "pocket": 22.772257059812546
+              },
+              "supported": {
+                "tip": 3.541782021522522,
+                "belly": 40.27411079406738,
+                "skin": 2.2768953442573547,
+                "pocket": 3.604525327682495
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 10,
+              "supported_count": 10,
+              "all": {
+                "tip": 66.59731686115265,
+                "belly": 391.149854183197,
+                "skin": 49.34661662578583,
+                "pocket": 23.061193376779556
+              },
+              "supported": {
+                "tip": 22.19826078414917,
+                "belly": 136.67408752441406,
+                "skin": 9.805924415588379,
+                "pocket": 14.114264726638794
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 16,
+              "supported_count": 16,
+              "all": {
+                "tip": 66.12996888160706,
+                "belly": 391.23154497146606,
+                "skin": 47.3221061527729,
+                "pocket": 23.315745055675507
+              },
+              "supported": {
+                "tip": 33.13607609272003,
+                "belly": 205.5992603302002,
+                "skin": 18.925825625658035,
+                "pocket": 19.304786324501038
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 11,
+              "supported_count": 11,
+              "all": {
+                "tip": 65.8529611825943,
+                "belly": 390.9552512168884,
+                "skin": 45.30493241548538,
+                "pocket": 22.936104089021683
+              },
+              "supported": {
+                "tip": 23.057157039642334,
+                "belly": 132.0558671951294,
+                "skin": 8.016676366329193,
+                "pocket": 12.809530258178711
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 6,
+              "supported_count": 6,
+              "all": {
+                "tip": 65.8604838848114,
+                "belly": 390.9320321083069,
+                "skin": 45.28285124897957,
+                "pocket": 22.878959625959396
+              },
+              "supported": {
+                "tip": 12.321474194526672,
+                "belly": 79.63013648986816,
+                "skin": 4.005937844514847,
+                "pocket": 6.3700249791145325
+              }
+            }
+          },
+          "rgb_sha256": "1915d57a45ad43bb374b5858dec9104f5bafcf0a9303f1b7e5355e0b916ba8f0",
+          "body_window": {
+            "ground_like": 0.8051948051948052,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.6207642555236816,
+            "chroma_percentiles": [
+              0.018953365560494338,
+              0.1070482687149893,
+              0.30850003261757825,
+              0.4473592395009106
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.18587197363376617,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 1.123986840248108,
+              "peak_height_um": 4.704968452453613,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.05935287103056908,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.37030288577079773,
+              "peak_height_um": 2.6438591480255127,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.7849283218383789
+        },
+        {
+          "gross": 5.30513,
+          "balance": 1e-05,
+          "entry_stores": {
+            "tip": 65.88159847259521,
+            "belly": 390.9099907875061,
+            "skin": 45.29555803537369,
+            "pocket": 22.85698190331459
+          },
+          "end_stores": {
+            "tip": 65.67997074127197,
+            "belly": 390.0229558944702,
+            "skin": 42.09015488624573,
+            "pocket": 21.845924079418182
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.06592403703665986,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 5.152611760598027,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.0865903864939562,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 2,
+              "supported_count": 2,
+              "all": {
+                "tip": 65.88162934780121,
+                "belly": 390.9099907875061,
+                "skin": 45.29507774114609,
+                "pocket": 22.85698190331459
+              },
+              "supported": {
+                "tip": 3.4665685892105103,
+                "belly": 40.031585693359375,
+                "skin": 1.809271514415741,
+                "pocket": 2.8925207257270813
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 10,
+              "supported_count": 10,
+              "all": {
+                "tip": 65.84875082969666,
+                "belly": 390.7673225402832,
+                "skin": 44.73312225937843,
+                "pocket": 22.69604954123497
+              },
+              "supported": {
+                "tip": 21.856316089630127,
+                "belly": 135.91358518600464,
+                "skin": 8.218573302030563,
+                "pocket": 12.47350960969925
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 16,
+              "supported_count": 16,
+              "all": {
+                "tip": 65.74652242660522,
+                "belly": 390.5025420188904,
+                "skin": 43.46183240413666,
+                "pocket": 22.528325498104095
+              },
+              "supported": {
+                "tip": 32.87142848968506,
+                "belly": 204.7578296661377,
+                "skin": 17.52953851222992,
+                "pocket": 17.9925479888916
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 11,
+              "supported_count": 11,
+              "all": {
+                "tip": 65.64373135566711,
+                "belly": 390.07525873184204,
+                "skin": 42.094153076410294,
+                "pocket": 21.912453174591064
+              },
+              "supported": {
+                "tip": 22.89527118206024,
+                "belly": 131.17230606079102,
+                "skin": 6.993071585893631,
+                "pocket": 11.272938311100006
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 6,
+              "supported_count": 6,
+              "all": {
+                "tip": 65.65552890300751,
+                "belly": 390.04835748672485,
+                "skin": 42.08115419745445,
+                "pocket": 21.8621888756752
+              },
+              "supported": {
+                "tip": 12.207242608070374,
+                "belly": 78.93102836608887,
+                "skin": 3.315903753042221,
+                "pocket": 5.218036413192749
+              }
+            }
+          },
+          "rgb_sha256": "37ecbea8ddc5b2a2a90c7827968209cae1715ab9bc484d93bcfa66e67bb893ed",
+          "body_window": {
+            "ground_like": 0.8676046176046176,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.5210919380187988,
+            "chroma_percentiles": [
+              0.014194362798030095,
+              0.08706438280871952,
+              0.27524584380607764,
+              0.4052225589260069
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.1570303738117218,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.9412132501602173,
+              "peak_height_um": 3.7816290855407715,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.05013743042945862,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.2987096905708313,
+              "peak_height_um": 2.432675361633301,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.7770279049873352
+        }
+      ],
+      "weighted": [
+        {
+          "gross": 9.16539,
+          "balance": 6e-06,
+          "entry_stores": {
+            "tip": 90.99263525009155,
+            "belly": 368.35467529296875,
+            "skin": 81.06128787994385,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 67.11135387420654,
+            "belly": 390.7104368209839,
+            "skin": 50.62080979347229,
+            "pocket": 22.80059877038002
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.24379485108049484,
+              "flank": 0.00017026218067428545,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 8.80321112684469,
+              "flank": 0.004056152556188408,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.1141613102736585,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 2,
+              "supported_count": 2,
+              "all": {
+                "tip": 90.99300742149353,
+                "belly": 368.35467529296875,
+                "skin": 81.05896949768066,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 4.946940660476685,
+                "belly": 39.28355026245117,
+                "skin": 7.802997589111328,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 10,
+              "supported_count": 10,
+              "all": {
+                "tip": 79.51497089862823,
+                "belly": 379.5059928894043,
+                "skin": 63.97456067800522,
+                "pocket": 15.130217969417572
+              },
+              "supported": {
+                "tip": 26.736971259117126,
+                "belly": 133.3793601989746,
+                "skin": 14.594020187854767,
+                "pocket": 12.397687494754791
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 16,
+              "supported_count": 16,
+              "all": {
+                "tip": 71.20594429969788,
+                "belly": 387.2658123970032,
+                "skin": 56.072854697704315,
+                "pocket": 20.40561804175377
+              },
+              "supported": {
+                "tip": 35.76244604587555,
+                "belly": 204.0836353302002,
+                "skin": 22.654639780521393,
+                "pocket": 17.738227754831314
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 11,
+              "supported_count": 11,
+              "all": {
+                "tip": 67.27419900894165,
+                "belly": 390.5630760192871,
+                "skin": 50.52940681576729,
+                "pocket": 22.990676254034042
+              },
+              "supported": {
+                "tip": 23.62276327610016,
+                "belly": 132.4618935585022,
+                "skin": 9.385805159807205,
+                "pocket": 14.31704968214035
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 6,
+              "supported_count": 6,
+              "all": {
+                "tip": 67.18209612369537,
+                "belly": 390.64013290405273,
+                "skin": 50.47538086771965,
+                "pocket": 22.95604881644249
+              },
+              "supported": {
+                "tip": 12.594576239585876,
+                "belly": 80.03577661514282,
+                "skin": 4.8760726749897,
+                "pocket": 7.669956266880035
+              }
+            }
+          },
+          "rgb_sha256": "b17dae420df9c99ed757123fd4c327721e749ab207fa99b11fcfbf5c11fcac69",
+          "body_window": {
+            "ground_like": 0.7233044733044733,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.8278590440750122,
+            "chroma_percentiles": [
+              0.02372624296658091,
+              0.1505443314559744,
+              0.3818703222820457,
+              0.48795272228654
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.2500503957271576,
+              "covered_above_5um_fraction": 0.00030303030303030303,
+              "p95_depth_um": 1.5392576456069946,
+              "peak_height_um": 7.871024131774902,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.06812667101621628,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.43705111742019653,
+              "peak_height_um": 3.0066962242126465,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.7997370362281799
+        },
+        {
+          "gross": 6.1162,
+          "balance": 2.2e-05,
+          "entry_stores": {
+            "tip": 67.11135387420654,
+            "belly": 390.7104368209839,
+            "skin": 50.62080979347229,
+            "pocket": 22.80059877038002
+          },
+          "end_stores": {
+            "tip": 65.86449813842773,
+            "belly": 390.76200914382935,
+            "skin": 45.548888087272644,
+            "pocket": 22.95158639550209
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.0815172042237409,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 5.946896783724647,
+              "flank": 0.00015662744044675492,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.08763080960311084,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 2,
+              "supported_count": 2,
+              "all": {
+                "tip": 67.11141765117645,
+                "belly": 390.7104368209839,
+                "skin": 50.62036848068237,
+                "pocket": 22.80059877038002
+              },
+              "supported": {
+                "tip": 3.504485845565796,
+                "belly": 40.186561584472656,
+                "skin": 2.1742764115333557,
+                "pocket": 3.480998396873474
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 10,
+              "supported_count": 10,
+              "all": {
+                "tip": 66.5590329170227,
+                "belly": 391.05228900909424,
+                "skin": 49.44763797521591,
+                "pocket": 23.08986124396324
+              },
+              "supported": {
+                "tip": 22.156829833984375,
+                "belly": 136.57268285751343,
+                "skin": 9.77659809589386,
+                "pocket": 14.098591685295105
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 16,
+              "supported_count": 16,
+              "all": {
+                "tip": 66.08946084976196,
+                "belly": 391.1081132888794,
+                "skin": 47.470633804798126,
+                "pocket": 23.35872569680214
+              },
+              "supported": {
+                "tip": 33.10260236263275,
+                "belly": 205.48018741607666,
+                "skin": 19.039166510105133,
+                "pocket": 19.377653062343597
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 11,
+              "supported_count": 11,
+              "all": {
+                "tip": 65.83222448825836,
+                "belly": 390.80871772766113,
+                "skin": 45.54614236950874,
+                "pocket": 23.02753260731697
+              },
+              "supported": {
+                "tip": 23.03005063533783,
+                "belly": 131.8888750076294,
+                "skin": 8.042512983083725,
+                "pocket": 12.805511474609375
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 6,
+              "supported_count": 6,
+              "all": {
+                "tip": 65.84235417842865,
+                "belly": 390.78469133377075,
+                "skin": 45.534686386585236,
+                "pocket": 22.97290149331093
+              },
+              "supported": {
+                "tip": 12.262460112571716,
+                "belly": 79.38334608078003,
+                "skin": 3.893438994884491,
+                "pocket": 6.202418923377991
+              }
+            }
+          },
+          "rgb_sha256": "be405678b39b77f283da3f42fb4c820a41a2a447d70486c8058fcd2b2c80b2b6",
+          "body_window": {
+            "ground_like": 0.8243145743145743,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.5901185870170593,
+            "chroma_percentiles": [
+              0.014670263074276628,
+              0.10746329778062419,
+              0.29734591503500396,
+              0.4170114899853979
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.17974525690078735,
+              "covered_above_5um_fraction": 7.575757575757576e-05,
+              "p95_depth_um": 1.0992311239242554,
+              "peak_height_um": 5.483541488647461,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.05471256375312805,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.3489437401294708,
+              "peak_height_um": 2.7043631076812744,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.7899079918861389
+        },
+        {
+          "gross": 5.11467,
+          "balance": 1.622004788259801e-05,
+          "entry_stores": {
+            "tip": 65.86449813842773,
+            "belly": 390.76200914382935,
+            "skin": 45.548888087272644,
+            "pocket": 22.95158639550209
+          },
+          "end_stores": {
+            "tip": 65.66579020023346,
+            "belly": 389.83385133743286,
+            "skin": 42.47886389493942,
+            "pocket": 22.033848226070404
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.06239003683703378,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 4.980724958866297,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.07155087898355937,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 2,
+              "supported_count": 2,
+              "all": {
+                "tip": 65.86454427242279,
+                "belly": 390.76200914382935,
+                "skin": 45.54857060313225,
+                "pocket": 22.95158639550209
+              },
+              "supported": {
+                "tip": 3.428575038909912,
+                "belly": 39.86435127258301,
+                "skin": 1.6972199380397797,
+                "pocket": 2.7437538504600525
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 10,
+              "supported_count": 10,
+              "all": {
+                "tip": 65.8162430524826,
+                "belly": 390.61473274230957,
+                "skin": 44.99828499555588,
+                "pocket": 22.803319722414017
+              },
+              "supported": {
+                "tip": 21.820276975631714,
+                "belly": 135.75345039367676,
+                "skin": 8.253905653953552,
+                "pocket": 12.502831220626831
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 16,
+              "supported_count": 16,
+              "all": {
+                "tip": 65.71099603176117,
+                "belly": 390.3304681777954,
+                "skin": 43.76476711034775,
+                "pocket": 22.66061767935753
+              },
+              "supported": {
+                "tip": 32.84466326236725,
+                "belly": 204.59395790100098,
+                "skin": 17.74103707075119,
+                "pocket": 18.161996126174927
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 11,
+              "supported_count": 11,
+              "all": {
+                "tip": 65.62657237052917,
+                "belly": 389.88694286346436,
+                "skin": 42.47363418340683,
+                "pocket": 22.09675008058548
+              },
+              "supported": {
+                "tip": 22.871005415916443,
+                "belly": 130.951744556427,
+                "skin": 7.055843412876129,
+                "pocket": 11.320506036281586
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 6,
+              "supported_count": 6,
+              "all": {
+                "tip": 65.64065778255463,
+                "belly": 389.8595857620239,
+                "skin": 42.46897080540657,
+                "pocket": 22.049219399690628
+              },
+              "supported": {
+                "tip": 12.144349098205566,
+                "belly": 78.58829879760742,
+                "skin": 3.220857709646225,
+                "pocket": 5.068179696798325
+              }
+            }
+          },
+          "rgb_sha256": "4ed9a7a49dfda1cfda064f2189ba7a709e7e9aa02be79ad08d65309a1537c880",
+          "body_window": {
+            "ground_like": 0.8791486291486291,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.4957174062728882,
+            "chroma_percentiles": [
+              0.014194362798030095,
+              0.08756564196526603,
+              0.25885039622641365,
+              0.3760787444838022
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.1508941799402237,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.8991504311561584,
+              "peak_height_um": 4.385781288146973,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.046117573976516724,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.2864639163017273,
+              "peak_height_um": 2.5153145790100098,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.786455512046814
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "peak": 0.58,
+      "gain": 1.6640625,
+      "recommended": [
+        {
+          "gross": 74.75606,
+          "balance": 3.2e-05,
+          "entry_stores": {
+            "tip": 96.14394092559814,
+            "belly": 363.2033791542053,
+            "skin": 81.0612918138504,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 58.933759570121765,
+            "belly": 370.31649684906006,
+            "skin": 12.727022409439087,
+            "pocket": 23.675238251686096
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 2.4999521886378395,
+              "flank": 0.204165836467607,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 70.29530658688554,
+              "flank": 0.12546036900960506,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.9498856153750121,
+              "flank": 0.0,
+              "peeling_sheet": 0.35069685150029994,
+              "between_hairs": 0.13515817628867097,
+              "foot": 0.19543894794832098
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 96.1429648399353,
+                "belly": 363.2033791542053,
+                "skin": 81.04832923412323,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 5.706702470779419,
+                "belly": 27.750006675720215,
+                "skin": 5.8913352489471436,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 80.2635349035263,
+                "belly": 374.45355558395386,
+                "skin": 27.854615211486816,
+                "pocket": 37.09533202648163
+              },
+              "supported": {
+                "tip": 80.2635349035263,
+                "belly": 374.45355558395386,
+                "skin": 27.854615211486816,
+                "pocket": 37.09533202648163
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 65.56079864501953,
+                "belly": 377.69965267181396,
+                "skin": 14.021920442581177,
+                "pocket": 34.88857185840607
+              },
+              "supported": {
+                "tip": 65.56079864501953,
+                "belly": 377.69965267181396,
+                "skin": 14.021920442581177,
+                "pocket": 34.88857185840607
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.95167112350464,
+                "belly": 371.3832812309265,
+                "skin": 9.747796654701233,
+                "pocket": 27.200929164886475
+              },
+              "supported": {
+                "tip": 58.95167112350464,
+                "belly": 371.3832812309265,
+                "skin": 9.747796654701233,
+                "pocket": 27.200929164886475
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 25,
+              "supported_count": 25,
+              "all": {
+                "tip": 58.71298837661743,
+                "belly": 370.9105792045593,
+                "skin": 11.371670067310333,
+                "pocket": 25.113670974969864
+              },
+              "supported": {
+                "tip": 53.005873680114746,
+                "belly": 351.0147452354431,
+                "skin": 10.762147426605225,
+                "pocket": 23.400036484003067
+              }
+            }
+          },
+          "rgb_sha256": "f8a847dc7414a03e025a254527c054a856e3379db67094c07398575a2c4867f8",
+          "body_window": {
+            "ground_like": 0.5086580086580087,
+            "blue_rich": 0.03535353535353535,
+            "empty": 0.0,
+            "mean_um": 2.824909210205078,
+            "chroma_percentiles": [
+              0.014194362798030095,
+              0.23722522126492862,
+              0.7035444483545397,
+              0.7758906651558818
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 1.9596627950668335,
+              "covered_above_5um_fraction": 0.16204545454545455,
+              "p95_depth_um": 10.435542106628418,
+              "peak_height_um": 23.797027587890625,
+              "strong_chroma_fraction": 0.048863636363636366
+            },
+            "ending": {
+              "mean_depth_um": 0.5442193150520325,
+              "covered_above_5um_fraction": 0.02435897435897436,
+              "p95_depth_um": 3.594625473022461,
+              "peak_height_um": 13.30021858215332,
+              "strong_chroma_fraction": 0.002564102564102564
+            }
+          },
+          "depth_correlation_1mm": 0.9275305867195129
+        },
+        {
+          "gross": 37.06271,
+          "balance": 3.3e-05,
+          "entry_stores": {
+            "tip": 58.933759570121765,
+            "belly": 370.31649684906006,
+            "skin": 12.727022409439087,
+            "pocket": 23.675238251686096
+          },
+          "end_stores": {
+            "tip": 56.17018675804138,
+            "belly": 352.6074872016907,
+            "skin": 6.811805970966816,
+            "pocket": 13.000388927695539
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.6281654222355989,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 35.2631445609807,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.5845770175973597,
+              "flank": 0.0,
+              "peeling_sheet": 0.2957809041892832,
+              "between_hairs": 0.13003568956851072,
+              "foot": 0.16100896915836638
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 58.93303728103638,
+                "belly": 370.31649684906006,
+                "skin": 12.724366843700409,
+                "pocket": 23.675238251686096
+              },
+              "supported": {
+                "tip": 3.4752637147903442,
+                "belly": 28.21299457550049,
+                "skin": 1.3050636053085327,
+                "pocket": 1.525899589061737
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.804941177368164,
+                "belly": 366.95690298080444,
+                "skin": 12.18978962302208,
+                "pocket": 19.850408462807536
+              },
+              "supported": {
+                "tip": 58.804941177368164,
+                "belly": 366.95690298080444,
+                "skin": 12.18978962302208,
+                "pocket": 19.850408462807536
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 57.51276743412018,
+                "belly": 361.46046924591064,
+                "skin": 8.97609469294548,
+                "pocket": 16.98186158685712
+              },
+              "supported": {
+                "tip": 57.51276743412018,
+                "belly": 361.46046924591064,
+                "skin": 8.97609469294548,
+                "pocket": 16.98186158685712
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 56.10827016830444,
+                "belly": 353.58393383026123,
+                "skin": 6.306697405874729,
+                "pocket": 13.762353847464311
+              },
+              "supported": {
+                "tip": 56.10827016830444,
+                "belly": 353.58393383026123,
+                "skin": 6.306697405874729,
+                "pocket": 13.762353847464311
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 25,
+              "supported_count": 25,
+              "all": {
+                "tip": 55.94193613529205,
+                "belly": 353.15011262893677,
+                "skin": 6.364640578627586,
+                "pocket": 13.490246611328217
+              },
+              "supported": {
+                "tip": 50.52958023548126,
+                "belly": 334.32224321365356,
+                "skin": 5.938047870993614,
+                "pocket": 12.373635726661774
+              }
+            }
+          },
+          "rgb_sha256": "97d3467060c5e889cad04eae2eb15579edf90eb5ff428e8d2abc1ac23e065dd7",
+          "body_window": {
+            "ground_like": 0.5934343434343434,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 1.4265713691711426,
+            "chroma_percentiles": [
+              0.009449174267096946,
+              0.15311086112173994,
+              0.5421192659946341,
+              0.6760997043063042
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 1.0247660875320435,
+              "covered_above_5um_fraction": 0.0578030303030303,
+              "p95_depth_um": 5.342495918273926,
+              "peak_height_um": 16.98826026916504,
+              "strong_chroma_fraction": 0.005151515151515152
+            },
+            "ending": {
+              "mean_depth_um": 0.36950573325157166,
+              "covered_above_5um_fraction": 0.008974358974358974,
+              "p95_depth_um": 2.3883936405181885,
+              "peak_height_um": 11.246947288513184,
+              "strong_chroma_fraction": 0.0002564102564102564
+            }
+          },
+          "depth_correlation_1mm": 0.8299857974052429
+        },
+        {
+          "gross": 22.31454,
+          "balance": 1.7e-05,
+          "entry_stores": {
+            "tip": 56.17018675804138,
+            "belly": 352.6074872016907,
+            "skin": 6.811805970966816,
+            "pocket": 13.000388927695539
+          },
+          "end_stores": {
+            "tip": 54.68238282203674,
+            "belly": 338.1331739425659,
+            "skin": 4.7167810699902475,
+            "pocket": 8.742973208427603
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.3283440243692666,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 21.021049686130315,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.438890206278926,
+              "flank": 0.0,
+              "peeling_sheet": 0.26219400686456923,
+              "between_hairs": 0.12127018487355828,
+              "foot": 0.14279387244165043
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 56.16941523551941,
+                "belly": 352.6074872016907,
+                "skin": 6.8101818934082985,
+                "pocket": 13.000388927695539
+              },
+              "supported": {
+                "tip": 3.327901005744934,
+                "belly": 27.227707862854004,
+                "skin": 0.8876347839832306,
+                "pocket": 0.8884122371673584
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 56.43161928653717,
+                "belly": 349.6169981956482,
+                "skin": 6.011713545769453,
+                "pocket": 12.41925159838214
+              },
+              "supported": {
+                "tip": 56.43161928653717,
+                "belly": 349.6169981956482,
+                "skin": 6.011713545769453,
+                "pocket": 12.41925159838214
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.922271847724915,
+                "belly": 345.151216506958,
+                "skin": 5.161748008802533,
+                "pocket": 11.009951979264455
+              },
+              "supported": {
+                "tip": 55.922271847724915,
+                "belly": 345.151216506958,
+                "skin": 5.161748008802533,
+                "pocket": 11.009951979264455
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 54.71099078655243,
+                "belly": 338.92225551605225,
+                "skin": 4.3224819684401155,
+                "pocket": 9.284722745418982
+              },
+              "supported": {
+                "tip": 54.71099078655243,
+                "belly": 338.92225551605225,
+                "skin": 4.3224819684401155,
+                "pocket": 9.284722745418982
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 25,
+              "supported_count": 25,
+              "all": {
+                "tip": 54.523024797439575,
+                "belly": 338.57368183135986,
+                "skin": 4.352771489880979,
+                "pocket": 9.134480774402839
+              },
+              "supported": {
+                "tip": 49.274272203445435,
+                "belly": 320.59286403656006,
+                "skin": 4.036981522105634,
+                "pocket": 8.350497841835242
+              }
+            }
+          },
+          "rgb_sha256": "e8ad55fcb24ac102dd5d86e88ee12e49069d77c80ec65aff24ee7f8b87f00713",
+          "body_window": {
+            "ground_like": 0.702020202020202,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.9698755145072937,
+            "chroma_percentiles": [
+              0.009449174267096946,
+              0.1225426871653575,
+              0.445622588520611,
+              0.621105994698573
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.616555392742157,
+              "covered_above_5um_fraction": 0.0175,
+              "p95_depth_um": 3.117485523223877,
+              "peak_height_um": 14.165550231933594,
+              "strong_chroma_fraction": 0.0013636363636363637
+            },
+            "ending": {
+              "mean_depth_um": 0.284566193819046,
+              "covered_above_5um_fraction": 0.004358974358974359,
+              "p95_depth_um": 1.7255897521972656,
+              "peak_height_um": 9.724455833435059,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.7348353266716003
+        }
+      ],
+      "weighted": [
+        {
+          "gross": 74.68222,
+          "balance": 5.622682141392943e-05,
+          "entry_stores": {
+            "tip": 96.14394092559814,
+            "belly": 363.2033791542053,
+            "skin": 81.0612918138504,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 58.89317810535431,
+            "belly": 370.17035961151123,
+            "skin": 12.894033312797546,
+            "pocket": 23.768768399953842
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 1.8927307315725197,
+              "flank": 0.21857393509668466,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 71.0925741153724,
+              "flank": 0.13762531116361884,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.6483443729330465,
+              "flank": 0.0,
+              "peeling_sheet": 0.34926110267556343,
+              "between_hairs": 0.1435579194479959,
+              "foot": 0.1995500631268085
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 96.14425075054169,
+                "belly": 363.2033791542053,
+                "skin": 81.05537545681,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 5.707988381385803,
+                "belly": 27.750006675720215,
+                "skin": 5.898381471633911,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 80.24328076839447,
+                "belly": 374.4710388183594,
+                "skin": 27.922859728336334,
+                "pocket": 37.372273325920105
+              },
+              "supported": {
+                "tip": 80.24328076839447,
+                "belly": 374.4710388183594,
+                "skin": 27.922859728336334,
+                "pocket": 37.372273325920105
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 65.50661754608154,
+                "belly": 377.68914270401,
+                "skin": 13.972590625286102,
+                "pocket": 35.254154324531555
+              },
+              "supported": {
+                "tip": 65.50661754608154,
+                "belly": 377.68914270401,
+                "skin": 13.972590625286102,
+                "pocket": 35.254154324531555
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.772541999816895,
+                "belly": 371.2447304725647,
+                "skin": 9.688598930835724,
+                "pocket": 27.361173152923584
+              },
+              "supported": {
+                "tip": 58.772541999816895,
+                "belly": 371.2447304725647,
+                "skin": 9.688598930835724,
+                "pocket": 27.361173152923584
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 25,
+              "supported_count": 25,
+              "all": {
+                "tip": 58.65846347808838,
+                "belly": 370.76581048965454,
+                "skin": 11.497922718524933,
+                "pocket": 25.216959357261658
+              },
+              "supported": {
+                "tip": 52.87929344177246,
+                "belly": 350.768940448761,
+                "skin": 10.84779292345047,
+                "pocket": 23.4298757314682
+              }
+            }
+          },
+          "rgb_sha256": "9853fe2950f3301e68fa72a4135f204135d949575fd06576d5a82327aa6a1297",
+          "body_window": {
+            "ground_like": 0.5003607503607503,
+            "blue_rich": 0.051587301587301584,
+            "empty": 0.0,
+            "mean_um": 2.9481201171875,
+            "chroma_percentiles": [
+              0.014194362798030095,
+              0.24800443656208862,
+              0.7141093846033225,
+              0.7826885255271648
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 1.9774318933486938,
+              "covered_above_5um_fraction": 0.1628030303030303,
+              "p95_depth_um": 10.620413780212402,
+              "peak_height_um": 23.963302612304688,
+              "strong_chroma_fraction": 0.05098484848484849
+            },
+            "ending": {
+              "mean_depth_um": 0.5035325884819031,
+              "covered_above_5um_fraction": 0.022307692307692306,
+              "p95_depth_um": 3.2688217163085938,
+              "peak_height_um": 15.670357704162598,
+              "strong_chroma_fraction": 0.002564102564102564
+            }
+          },
+          "depth_correlation_1mm": 0.916305661201477
+        },
+        {
+          "gross": 37.34546,
+          "balance": 2.2e-05,
+          "entry_stores": {
+            "tip": 58.89317810535431,
+            "belly": 370.17035961151123,
+            "skin": 12.894033312797546,
+            "pocket": 23.768768399953842
+          },
+          "end_stores": {
+            "tip": 56.13043797016144,
+            "belly": 352.3843631744385,
+            "skin": 6.855010509490967,
+            "pocket": 13.011103512012909
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.5089288147069678,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 35.84817247856166,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.3976643189255183,
+              "flank": 0.0,
+              "peeling_sheet": 0.29428572465752706,
+              "between_hairs": 0.13380022743848133,
+              "foot": 0.16260731636682518
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 58.893075704574585,
+                "belly": 370.17035961151123,
+                "skin": 12.892866909503937,
+                "pocket": 23.768768399953842
+              },
+              "supported": {
+                "tip": 3.3872551918029785,
+                "belly": 28.051233291625977,
+                "skin": 1.2464136481285095,
+                "pocket": 1.4535618722438812
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.77230978012085,
+                "belly": 366.8255500793457,
+                "skin": 12.352364838123322,
+                "pocket": 19.892626294866204
+              },
+              "supported": {
+                "tip": 58.77230978012085,
+                "belly": 366.8255500793457,
+                "skin": 12.352364838123322,
+                "pocket": 19.892626294866204
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 57.46509778499603,
+                "belly": 361.3199133872986,
+                "skin": 9.11161145567894,
+                "pocket": 17.004663256564527
+              },
+              "supported": {
+                "tip": 57.46509778499603,
+                "belly": 361.3199133872986,
+                "skin": 9.11161145567894,
+                "pocket": 17.004663256564527
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.95474445819855,
+                "belly": 353.365195274353,
+                "skin": 6.288751222193241,
+                "pocket": 13.760558791715795
+              },
+              "supported": {
+                "tip": 55.95474445819855,
+                "belly": 353.365195274353,
+                "skin": 6.288751222193241,
+                "pocket": 13.760558791715795
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 25,
+              "supported_count": 25,
+              "all": {
+                "tip": 55.888751745224,
+                "belly": 352.92702627182007,
+                "skin": 6.405205115675926,
+                "pocket": 13.488364444947663
+              },
+              "supported": {
+                "tip": 50.408578634262085,
+                "belly": 333.9377875328064,
+                "skin": 5.948214992880821,
+                "pocket": 12.307068096375886
+              }
+            }
+          },
+          "rgb_sha256": "bc57546f5de9c7e688ef887eb777f020eb8a9b516520c6775f2093d818c947c5",
+          "body_window": {
+            "ground_like": 0.5912698412698413,
+            "blue_rich": 0.0018037518037518038,
+            "empty": 0.0,
+            "mean_um": 1.4691346883773804,
+            "chroma_percentiles": [
+              0.009923693120190369,
+              0.15311086112173994,
+              0.5545180109065808,
+              0.692794480300971
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 1.0396249294281006,
+              "covered_above_5um_fraction": 0.060227272727272727,
+              "p95_depth_um": 5.444493770599365,
+              "peak_height_um": 18.20469093322754,
+              "strong_chroma_fraction": 0.006287878787878788
+            },
+            "ending": {
+              "mean_depth_um": 0.3446236252784729,
+              "covered_above_5um_fraction": 0.008974358974358974,
+              "p95_depth_um": 2.1608569622039795,
+              "peak_height_um": 13.369880676269531,
+              "strong_chroma_fraction": 0.0005128205128205128
+            }
+          },
+          "depth_correlation_1mm": 0.8106759190559387
+        },
+        {
+          "gross": 22.45734,
+          "balance": 3e-05,
+          "entry_stores": {
+            "tip": 56.13043797016144,
+            "belly": 352.3843631744385,
+            "skin": 6.855010509490967,
+            "pocket": 13.011103512012909
+          },
+          "end_stores": {
+            "tip": 54.62828278541565,
+            "belly": 337.8258566856384,
+            "skin": 4.933505287393928,
+            "pocket": 8.535926669836222
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.26054576874965885,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 21.374867379179914,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.2947791799363924,
+              "flank": 0.0,
+              "peeling_sheet": 0.2606344391180046,
+              "between_hairs": 0.12322881243971857,
+              "foot": 0.14327987651561813
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 56.13025891780853,
+                "belly": 352.3843631744385,
+                "skin": 6.854279890656471,
+                "pocket": 13.011103512012909
+              },
+              "supported": {
+                "tip": 3.2466059923171997,
+                "belly": 26.948569297790527,
+                "skin": 0.836738258600235,
+                "pocket": 0.8215712010860443
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 56.37889921665192,
+                "belly": 349.4083847999573,
+                "skin": 6.028621416538954,
+                "pocket": 12.444144317305035
+              },
+              "supported": {
+                "tip": 56.37889921665192,
+                "belly": 349.4083847999573,
+                "skin": 6.028621416538954,
+                "pocket": 12.444144317305035
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.84456980228424,
+                "belly": 344.9226117134094,
+                "skin": 5.1536302249878645,
+                "pocket": 11.025380462762808
+              },
+              "supported": {
+                "tip": 55.84456980228424,
+                "belly": 344.9226117134094,
+                "skin": 5.1536302249878645,
+                "pocket": 11.025380462762808
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 54.55227744579315,
+                "belly": 338.6189684867859,
+                "skin": 4.288768706843257,
+                "pocket": 9.28545731306121
+              },
+              "supported": {
+                "tip": 54.55227744579315,
+                "belly": 338.6189684867859,
+                "skin": 4.288768706843257,
+                "pocket": 9.28545731306121
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 25,
+              "supported_count": 25,
+              "all": {
+                "tip": 54.45433986186981,
+                "belly": 338.26632928848267,
+                "skin": 4.353111134376377,
+                "pocket": 9.134793579578627
+              },
+              "supported": {
+                "tip": 49.13811004161835,
+                "belly": 320.09629678726196,
+                "skin": 4.013854788150638,
+                "pocket": 8.299007058143843
+              }
+            }
+          },
+          "rgb_sha256": "8f4fd5ccb7a8594a21ca313c9e5927ebc16572e1eeda5b239c476adafff1d40f",
+          "body_window": {
+            "ground_like": 0.7045454545454546,
+            "blue_rich": 0.0007215007215007215,
+            "empty": 0.0,
+            "mean_um": 0.9940401911735535,
+            "chroma_percentiles": [
+              0.009449174267096946,
+              0.1225426871653575,
+              0.44681873044806264,
+              0.6484094816434329
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.6254926919937134,
+              "covered_above_5um_fraction": 0.019696969696969695,
+              "p95_depth_um": 3.171523332595825,
+              "peak_height_um": 15.09153938293457,
+              "strong_chroma_fraction": 0.0016666666666666668
+            },
+            "ending": {
+              "mean_depth_um": 0.26502278447151184,
+              "covered_above_5um_fraction": 0.0038461538461538464,
+              "p95_depth_um": 1.5651124715805054,
+              "peak_height_um": 11.641364097595215,
+              "strong_chroma_fraction": 0.0005128205128205128
+            }
+          },
+          "depth_correlation_1mm": 0.698145866394043
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "peak": 0.58,
+      "gain": 1.64453125,
+      "recommended": [
+        {
+          "gross": 364.76088,
+          "balance": 0.000116,
+          "entry_stores": {
+            "tip": 391.26834297180176,
+            "belly": 1583.9251441955566,
+            "skin": 348.5635542869568,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 228.56537246704102,
+            "belly": 1609.0679302215576,
+            "skin": 28.543638110160828,
+            "pocket": 92.81933343410492
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 7.46678950765283,
+              "flank": 9.15067269405542,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 308.69561016526995,
+              "flank": 30.059117698738326,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 8.115646943335763,
+              "flank": 0.0,
+              "peeling_sheet": 0.8344310039074793,
+              "between_hairs": 0.08951161373825758,
+              "foot": 0.3491033997526243
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 391.2635498046875,
+                "belly": 1583.9251441955566,
+                "skin": 348.46118783950806,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 45.881629943847656,
+                "belly": 258.2372398376465,
+                "skin": 53.56651592254639,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 334.2154607772827,
+                "belly": 1630.8399810791016,
+                "skin": 103.5806577205658,
+                "pocket": 160.6329002380371
+              },
+              "supported": {
+                "tip": 334.2154607772827,
+                "belly": 1630.8399810791016,
+                "skin": 103.5806577205658,
+                "pocket": 160.6329002380371
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 268.30409955978394,
+                "belly": 1648.0178871154785,
+                "skin": 50.07910478115082,
+                "pocket": 140.49421048164368
+              },
+              "supported": {
+                "tip": 268.30409955978394,
+                "belly": 1648.0178871154785,
+                "skin": 50.07910478115082,
+                "pocket": 140.49421048164368
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 227.6774549484253,
+                "belly": 1615.1326427459717,
+                "skin": 27.186100840568542,
+                "pocket": 98.38874447345734
+              },
+              "supported": {
+                "tip": 227.6774549484253,
+                "belly": 1615.1326427459717,
+                "skin": 27.186100840568542,
+                "pocket": 98.38874447345734
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 24,
+              "supported_count": 26,
+              "all": {
+                "tip": 226.26125192642212,
+                "belly": 1612.412633895874,
+                "skin": 27.44729834794998,
+                "pocket": 94.59904491901398
+              },
+              "supported": {
+                "tip": 213.76993608474731,
+                "belly": 1451.9609279632568,
+                "skin": 24.46546345949173,
+                "pocket": 84.58544886112213
+              }
+            }
+          },
+          "rgb_sha256": "aee9aa8aa8a798d64d23c21e367028f0f0640b57679057d12aef2885f0ecf72b",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.773088023088023,
+            "empty": 0.0,
+            "mean_um": 16.335329055786133,
+            "chroma_percentiles": [
+              0.6735776905322578,
+              0.8170246569943592,
+              0.884166830028546,
+              0.911901552742405
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 9.473613739013672,
+              "covered_above_5um_fraction": 0.5771212121212121,
+              "p95_depth_um": 24.514785766601562,
+              "peak_height_um": 37.378379821777344,
+              "strong_chroma_fraction": 0.45696969696969697
+            },
+            "ending": {
+              "mean_depth_um": 3.1646318435668945,
+              "covered_above_5um_fraction": 0.24666666666666667,
+              "p95_depth_um": 16.665903091430664,
+              "peak_height_um": 28.448020935058594,
+              "strong_chroma_fraction": 0.1317948717948718
+            }
+          },
+          "depth_correlation_1mm": 0.9047418236732483
+        },
+        {
+          "gross": 229.28072,
+          "balance": 0.000119,
+          "entry_stores": {
+            "tip": 228.56537246704102,
+            "belly": 1609.0679302215576,
+            "skin": 28.543638110160828,
+            "pocket": 92.81933343410492
+          },
+          "end_stores": {
+            "tip": 196.43749713897705,
+            "belly": 1488.0148105621338,
+            "skin": 9.136927098035812,
+            "pocket": 36.12631946802139
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 4.942491665563033,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 217.3337979188131,
+              "flank": 2.3656572961439082e-05,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 5.6071266215529505,
+              "flank": 0.0,
+              "peeling_sheet": 0.823574360389004,
+              "between_hairs": 0.13724464005733447,
+              "foot": 0.4364641138791981
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 228.550217628479,
+                "belly": 1609.0679302215576,
+                "skin": 28.51206535100937,
+                "pocket": 92.81933343410492
+              },
+              "supported": {
+                "tip": 25.83333969116211,
+                "belly": 258.1433296203613,
+                "skin": 3.865752160549164,
+                "pocket": 10.614236235618591
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 224.05172538757324,
+                "belly": 1589.3293437957764,
+                "skin": 23.474495828151703,
+                "pocket": 79.60672235488892
+              },
+              "supported": {
+                "tip": 224.05172538757324,
+                "belly": 1589.3293437957764,
+                "skin": 23.474495828151703,
+                "pocket": 79.60672235488892
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 208.86683654785156,
+                "belly": 1553.145118713379,
+                "skin": 14.358280181884766,
+                "pocket": 59.914431393146515
+              },
+              "supported": {
+                "tip": 208.86683654785156,
+                "belly": 1553.145118713379,
+                "skin": 14.358280181884766,
+                "pocket": 59.914431393146515
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 194.3815541267395,
+                "belly": 1495.403507232666,
+                "skin": 8.387164577841759,
+                "pocket": 38.54772561788559
+              },
+              "supported": {
+                "tip": 194.3815541267395,
+                "belly": 1495.403507232666,
+                "skin": 8.387164577841759,
+                "pocket": 38.54772561788559
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 24,
+              "supported_count": 25,
+              "all": {
+                "tip": 193.56341457366943,
+                "belly": 1492.072072982788,
+                "skin": 8.66610398888588,
+                "pocket": 36.86042070388794
+              },
+              "supported": {
+                "tip": 173.14520502090454,
+                "belly": 1295.2001857757568,
+                "skin": 7.190841972827911,
+                "pocket": 30.691935300827026
+              }
+            }
+          },
+          "rgb_sha256": "0d81eb21a7635ac0930419bc6c9dc3ff1207c45e1e7ee1c6b3238fcc1b7b1a07",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.5562770562770563,
+            "empty": 0.0,
+            "mean_um": 11.459010124206543,
+            "chroma_percentiles": [
+              0.5864957578261312,
+              0.7573140236804404,
+              0.8388014762029649,
+              0.8667754734557681
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 6.502275466918945,
+              "covered_above_5um_fraction": 0.5193181818181818,
+              "p95_depth_um": 17.65725326538086,
+              "peak_height_um": 26.429292678833008,
+              "strong_chroma_fraction": 0.3104545454545454
+            },
+            "ending": {
+              "mean_depth_um": 2.350020170211792,
+              "covered_above_5um_fraction": 0.20333333333333334,
+              "p95_depth_um": 12.319506645202637,
+              "peak_height_um": 23.934507369995117,
+              "strong_chroma_fraction": 0.07487179487179488
+            }
+          },
+          "depth_correlation_1mm": 0.9234695434570312
+        },
+        {
+          "gross": 176.86876,
+          "balance": 3.4e-05,
+          "entry_stores": {
+            "tip": 196.43749713897705,
+            "belly": 1488.0148105621338,
+            "skin": 9.136927098035812,
+            "pocket": 36.12631946802139
+          },
+          "end_stores": {
+            "tip": 174.64944195747375,
+            "belly": 1362.5092239379883,
+            "skin": 3.3312312439084053,
+            "pocket": 12.356809555217836
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 3.5853797897322224,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 167.75362796019158,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 4.055262338883234,
+              "flank": 0.0,
+              "peeling_sheet": 0.809953989914001,
+              "between_hairs": 0.18252687337905588,
+              "foot": 0.4820118510128807
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 196.42197942733765,
+                "belly": 1488.0148105621338,
+                "skin": 9.125358268618584,
+                "pocket": 36.12631946802139
+              },
+              "supported": {
+                "tip": 22.440629482269287,
+                "belly": 240.81043243408203,
+                "skin": 1.0519121885299683,
+                "pocket": 3.4847739338874817
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 195.43599271774292,
+                "belly": 1464.8847560882568,
+                "skin": 8.254167392849922,
+                "pocket": 29.069594502449036
+              },
+              "supported": {
+                "tip": 195.43599271774292,
+                "belly": 1464.8847560882568,
+                "skin": 8.254167392849922,
+                "pocket": 29.069594502449036
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 183.70692586898804,
+                "belly": 1426.6049346923828,
+                "skin": 4.7054082453250885,
+                "pocket": 21.276019481942058
+              },
+              "supported": {
+                "tip": 183.70692586898804,
+                "belly": 1426.6049346923828,
+                "skin": 4.7054082453250885,
+                "pocket": 21.276019481942058
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 172.54180812835693,
+                "belly": 1369.5997982025146,
+                "skin": 2.777934255078435,
+                "pocket": 13.456932872945458
+              },
+              "supported": {
+                "tip": 172.54180812835693,
+                "belly": 1369.5997982025146,
+                "skin": 2.777934255078435,
+                "pocket": 13.456932872945458
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 24,
+              "supported_count": 25,
+              "all": {
+                "tip": 171.96271395683289,
+                "belly": 1366.4009609222412,
+                "skin": 2.912886157631874,
+                "pocket": 12.857989252179436
+              },
+              "supported": {
+                "tip": 153.50423216819763,
+                "belly": 1185.686450958252,
+                "skin": 2.4168029576539993,
+                "pocket": 10.614912152856164
+              }
+            }
+          },
+          "rgb_sha256": "3618694540e2a80da557a7414f507b864e5d3eeda911a9cfa895cad8def9c3fb",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.3282828282828283,
+            "empty": 0.0,
+            "mean_um": 8.931391716003418,
+            "chroma_percentiles": [
+              0.5234130600783309,
+              0.7168512886347731,
+              0.8077230005484723,
+              0.8365261991726074
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 5.021346569061279,
+              "covered_above_5um_fraction": 0.46136363636363636,
+              "p95_depth_um": 13.99026107788086,
+              "peak_height_um": 21.811542510986328,
+              "strong_chroma_fraction": 0.1553030303030303
+            },
+            "ending": {
+              "mean_depth_um": 1.865998387336731,
+              "covered_above_5um_fraction": 0.15435897435897436,
+              "p95_depth_um": 9.572307586669922,
+              "peak_height_um": 21.342437744140625,
+              "strong_chroma_fraction": 0.03666666666666667
+            }
+          },
+          "depth_correlation_1mm": 0.902038037776947
+        }
+      ],
+      "weighted": [
+        {
+          "gross": 364.76865,
+          "balance": 0.000108,
+          "entry_stores": {
+            "tip": 391.26834297180176,
+            "belly": 1583.9251441955566,
+            "skin": 348.5635542869568,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 228.7456135749817,
+            "belly": 1607.4002990722656,
+            "skin": 29.642363965511322,
+            "pocket": 93.200226187706
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 5.876765058274319,
+              "flank": 9.55114488154802,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 313.2532436925087,
+              "flank": 29.16088067011566,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 5.528502594291405,
+              "flank": 0.0,
+              "peeling_sheet": 0.8218487801467407,
+              "between_hairs": 0.1440967216424795,
+              "foot": 0.4321643260816118
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 391.26834297180176,
+                "belly": 1583.9251441955566,
+                "skin": 348.52265977859497,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 45.886423110961914,
+                "belly": 258.2372398376465,
+                "skin": 53.6279878616333,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 333.45002365112305,
+                "belly": 1630.7509841918945,
+                "skin": 103.46350169181824,
+                "pocket": 161.09133052825928
+              },
+              "supported": {
+                "tip": 333.45002365112305,
+                "belly": 1630.7509841918945,
+                "skin": 103.46350169181824,
+                "pocket": 161.09133052825928
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 267.35283613204956,
+                "belly": 1647.1430435180664,
+                "skin": 50.07311004400253,
+                "pocket": 141.04647159576416
+              },
+              "supported": {
+                "tip": 267.35283613204956,
+                "belly": 1647.1430435180664,
+                "skin": 50.07311004400253,
+                "pocket": 141.04647159576416
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 226.79545879364014,
+                "belly": 1613.458152770996,
+                "skin": 26.984065920114517,
+                "pocket": 98.67743933200836
+              },
+              "supported": {
+                "tip": 226.79545879364014,
+                "belly": 1613.458152770996,
+                "skin": 26.984065920114517,
+                "pocket": 98.67743933200836
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 24,
+              "supported_count": 25,
+              "all": {
+                "tip": 226.36325979232788,
+                "belly": 1610.718105316162,
+                "skin": 28.266025245189667,
+                "pocket": 94.91107952594757
+              },
+              "supported": {
+                "tip": 202.05060243606567,
+                "belly": 1403.4233322143555,
+                "skin": 22.97423666715622,
+                "pocket": 79.54223072528839
+              }
+            }
+          },
+          "rgb_sha256": "fcca907346c0c85ad7fbd10cea63c23907c376013a5b1bcfacbd2666937594ac",
+          "body_window": {
+            "ground_like": 0.00036075036075036075,
+            "blue_rich": 0.7907647907647908,
+            "empty": 0.0,
+            "mean_um": 17.075414657592773,
+            "chroma_percentiles": [
+              0.688636743074263,
+              0.8185646407151628,
+              0.8945096183645145,
+              0.9222671444740755
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 9.550419807434082,
+              "covered_above_5um_fraction": 0.571060606060606,
+              "p95_depth_um": 25.57772445678711,
+              "peak_height_um": 41.15077209472656,
+              "strong_chroma_fraction": 0.4489393939393939
+            },
+            "ending": {
+              "mean_depth_um": 2.7846574783325195,
+              "covered_above_5um_fraction": 0.21512820512820513,
+              "p95_depth_um": 15.225787162780762,
+              "peak_height_um": 26.60407066345215,
+              "strong_chroma_fraction": 0.1064102564102564
+            }
+          },
+          "depth_correlation_1mm": 0.900408923625946
+        },
+        {
+          "gross": 227.71398,
+          "balance": 7.3e-05,
+          "entry_stores": {
+            "tip": 228.7456135749817,
+            "belly": 1607.4002990722656,
+            "skin": 29.642363965511322,
+            "pocket": 93.200226187706
+          },
+          "end_stores": {
+            "tip": 197.24784398078918,
+            "belly": 1486.6267127990723,
+            "skin": 10.33705872297287,
+            "pocket": 37.062867164611816
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 3.9556344621793595,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 218.39933163725988,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 3.8703280065603596,
+              "flank": 0.0,
+              "peeling_sheet": 0.8129001320479481,
+              "between_hairs": 0.18956690996585954,
+              "foot": 0.48622402408826493
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 228.74034357070923,
+                "belly": 1607.4002990722656,
+                "skin": 29.631081879138947,
+                "pocket": 93.200226187706
+              },
+              "supported": {
+                "tip": 24.78824758529663,
+                "belly": 256.0097541809082,
+                "skin": 3.4832115173339844,
+                "pocket": 9.860727310180664
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 224.17740678787231,
+                "belly": 1587.945592880249,
+                "skin": 24.130813628435135,
+                "pocket": 80.47877061367035
+              },
+              "supported": {
+                "tip": 224.17740678787231,
+                "belly": 1587.945592880249,
+                "skin": 24.130813628435135,
+                "pocket": 80.47877061367035
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 208.75794649124146,
+                "belly": 1551.7860069274902,
+                "skin": 14.921395689249039,
+                "pocket": 60.954308450222015
+              },
+              "supported": {
+                "tip": 208.75794649124146,
+                "belly": 1551.7860069274902,
+                "skin": 14.921395689249039,
+                "pocket": 60.954308450222015
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 194.1811227798462,
+                "belly": 1493.9362506866455,
+                "skin": 8.862120881676674,
+                "pocket": 39.65399742126465
+              },
+              "supported": {
+                "tip": 194.1811227798462,
+                "belly": 1493.9362506866455,
+                "skin": 8.862120881676674,
+                "pocket": 39.65399742126465
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 24,
+              "supported_count": 24,
+              "all": {
+                "tip": 194.30351305007935,
+                "belly": 1490.6181640625,
+                "skin": 9.546091064810753,
+                "pocket": 37.98003062605858
+              },
+              "supported": {
+                "tip": 163.1196117401123,
+                "belly": 1253.7978591918945,
+                "skin": 6.966604068875313,
+                "pocket": 28.889490336179733
+              }
+            }
+          },
+          "rgb_sha256": "52f2615bab66e640ee9221d7f638864fe78c90121709cf071a1c61b8be9e9e45",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.5537518037518038,
+            "empty": 0.0,
+            "mean_um": 11.749731063842773,
+            "chroma_percentiles": [
+              0.59736914057689,
+              0.7573140236804404,
+              0.8460725343694443,
+              0.8702649741899804
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 6.511870384216309,
+              "covered_above_5um_fraction": 0.5136363636363637,
+              "p95_depth_um": 17.973669052124023,
+              "peak_height_um": 28.769302368164062,
+              "strong_chroma_fraction": 0.30022727272727273
+            },
+            "ending": {
+              "mean_depth_um": 2.099182367324829,
+              "covered_above_5um_fraction": 0.17435897435897435,
+              "p95_depth_um": 11.309765815734863,
+              "peak_height_um": 22.203479766845703,
+              "strong_chroma_fraction": 0.059743589743589745
+            }
+          },
+          "depth_correlation_1mm": 0.9196102023124695
+        },
+        {
+          "gross": 176.2194,
+          "balance": 5.4e-05,
+          "entry_stores": {
+            "tip": 197.24784398078918,
+            "belly": 1486.6267127990723,
+            "skin": 10.33705872297287,
+            "pocket": 37.062867164611816
+          },
+          "end_stores": {
+            "tip": 175.73244214057922,
+            "belly": 1362.1989631652832,
+            "skin": 3.8021205607801676,
+            "pocket": 13.321534240039654
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 2.908782182767789,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 168.90618095112512,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 2.85832090319133,
+              "flank": 0.0,
+              "peeling_sheet": 0.8034933329756943,
+              "between_hairs": 0.22783988505271802,
+              "foot": 0.5147867397743289
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 197.24242496490479,
+                "belly": 1486.6267127990723,
+                "skin": 10.333328783512115,
+                "pocket": 37.062867164611816
+              },
+              "supported": {
+                "tip": 21.332058668136597,
+                "belly": 236.46854400634766,
+                "skin": 0.9205819368362427,
+                "pocket": 3.0154693126678467
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 196.0717704296112,
+                "belly": 1463.9794158935547,
+                "skin": 8.893791653215885,
+                "pocket": 30.38772363960743
+              },
+              "supported": {
+                "tip": 196.0717704296112,
+                "belly": 1463.9794158935547,
+                "skin": 8.893791653215885,
+                "pocket": 30.38772363960743
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 184.13280510902405,
+                "belly": 1425.995662689209,
+                "skin": 5.159778147935867,
+                "pocket": 22.49141667416552
+              },
+              "supported": {
+                "tip": 184.13280510902405,
+                "belly": 1425.995662689209,
+                "skin": 5.159778147935867,
+                "pocket": 22.49141667416552
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 172.76326823234558,
+                "belly": 1369.1945781707764,
+                "skin": 3.0707731638103724,
+                "pocket": 14.430898694963844
+              },
+              "supported": {
+                "tip": 172.76326823234558,
+                "belly": 1369.1945781707764,
+                "skin": 3.0707731638103724,
+                "pocket": 14.430898694963844
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 24,
+              "supported_count": 24,
+              "all": {
+                "tip": 172.99021220207214,
+                "belly": 1366.019546508789,
+                "skin": 3.348890542984009,
+                "pocket": 13.81527928126755
+              },
+              "supported": {
+                "tip": 144.70190024375916,
+                "belly": 1142.3343353271484,
+                "skin": 2.306176334619522,
+                "pocket": 9.775479650625613
+              }
+            }
+          },
+          "rgb_sha256": "e6b6abfd877d1f01be62d6f91c731718482f7d5dd88cce43bf60a282e0681559",
+          "body_window": {
+            "ground_like": 0.0010822510822510823,
+            "blue_rich": 0.3351370851370851,
+            "empty": 0.0,
+            "mean_um": 9.108966827392578,
+            "chroma_percentiles": [
+              0.5360301312293015,
+              0.7153748941121558,
+              0.8138926271589422,
+              0.8493245029346401
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 5.041371822357178,
+              "covered_above_5um_fraction": 0.46060606060606063,
+              "p95_depth_um": 14.126142501831055,
+              "peak_height_um": 22.259273529052734,
+              "strong_chroma_fraction": 0.16227272727272726
+            },
+            "ending": {
+              "mean_depth_um": 1.6971311569213867,
+              "covered_above_5um_fraction": 0.14051282051282052,
+              "p95_depth_um": 8.840335845947266,
+              "peak_height_um": 20.383939743041992,
+              "strong_chroma_fraction": 0.028974358974358974
+            }
+          },
+          "depth_correlation_1mm": 0.8957958221435547
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Even",
+      "peak": 0.2,
+      "gain": 4.265625,
+      "recommended": [
+        {
+          "gross": 9.9173,
+          "balance": 9.204868092638208e-06,
+          "entry_stores": {
+            "tip": 90.99263525009155,
+            "belly": 368.35467529296875,
+            "skin": 81.06128787994385,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 67.1107085943222,
+            "belly": 390.73960876464844,
+            "skin": 59.638092428445816,
+            "pocket": 13.002875208854675
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.2600519062794391,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 9.525258818203715,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.13199350053444936,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 1,
+              "supported_count": 1,
+              "all": {
+                "tip": 90.9926872253418,
+                "belly": 368.35467529296875,
+                "skin": 81.06068444252014,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 1.9831366539001465,
+                "belly": 16.208805084228516,
+                "skin": 3.209730386734009,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 79.54638838768005,
+                "belly": 379.50817012786865,
+                "skin": 67.23826557397842,
+                "pocket": 11.761857032775879
+              },
+              "supported": {
+                "tip": 23.231809735298157,
+                "belly": 121.47059965133667,
+                "skin": 12.172511279582977,
+                "pocket": 11.761857032775879
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 71.22828233242035,
+                "belly": 387.28859281539917,
+                "skin": 62.615611016750336,
+                "pocket": 13.504543662071228
+              },
+              "supported": {
+                "tip": 20.60734760761261,
+                "belly": 123.55739402770996,
+                "skin": 9.646975576877594,
+                "pocket": 13.504543662071228
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 67.27261781692505,
+                "belly": 390.59362602233887,
+                "skin": 59.6955349445343,
+                "pocket": 13.061501204967499
+              },
+              "supported": {
+                "tip": 19.357614874839783,
+                "belly": 124.15649127960205,
+                "skin": 8.861589074134827,
+                "pocket": 13.061501204967499
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 3,
+              "supported_count": 3,
+              "all": {
+                "tip": 67.1805225610733,
+                "belly": 390.6699323654175,
+                "skin": 59.63127502799034,
+                "pocket": 13.016435146331787
+              },
+              "supported": {
+                "tip": 5.496600389480591,
+                "belly": 38.57577896118164,
+                "skin": 2.2025546729564667,
+                "pocket": 3.008531630039215
+              }
+            }
+          },
+          "rgb_sha256": "80a0b5e8763bf7710000638c17a24c790324e1a7e8a25732f5f0caa956bc6864",
+          "body_window": {
+            "ground_like": 0.6179653679653679,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.9933379292488098,
+            "chroma_percentiles": [
+              0.028513055781152426,
+              0.1842373578901111,
+              0.4052225589260069,
+              0.5546933050708246
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.26926130056381226,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 1.7192494869232178,
+              "peak_height_um": 4.736689567565918,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.07748587429523468,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.5174699425697327,
+              "peak_height_um": 3.2302193641662598,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.9176314473152161
+        },
+        {
+          "gross": 6.99431,
+          "balance": 9.343807846562413e-06,
+          "entry_stores": {
+            "tip": 67.1107085943222,
+            "belly": 390.73960876464844,
+            "skin": 59.638092428445816,
+            "pocket": 13.002875208854675
+          },
+          "end_stores": {
+            "tip": 65.8544727563858,
+            "belly": 390.7724175453186,
+            "skin": 55.559976905584335,
+            "pocket": 11.31010752916336
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.09522787340774017,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 6.795251253068865,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.10383101071668116,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 1,
+              "supported_count": 1,
+              "all": {
+                "tip": 67.11071979999542,
+                "belly": 390.73960876464844,
+                "skin": 59.637947112321854,
+                "pocket": 13.002875208854675
+              },
+              "supported": {
+                "tip": 1.4281055927276611,
+                "belly": 16.621601104736328,
+                "skin": 0.7906649708747864,
+                "pocket": 1.0472848415374756
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 66.57413876056671,
+                "belly": 391.07683801651,
+                "skin": 58.84508949518204,
+                "pocket": 12.790945827960968
+              },
+              "supported": {
+                "tip": 19.184221386909485,
+                "belly": 124.11461639404297,
+                "skin": 8.704689919948578,
+                "pocket": 12.790945827960968
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 66.09630751609802,
+                "belly": 391.13381242752075,
+                "skin": 57.34418109059334,
+                "pocket": 12.260765433311462
+              },
+              "supported": {
+                "tip": 18.977580189704895,
+                "belly": 123.90040349960327,
+                "skin": 8.110810190439224,
+                "pocket": 12.260765433311462
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.81987929344177,
+                "belly": 390.82230520248413,
+                "skin": 55.58402007818222,
+                "pocket": 11.374601364135742
+              },
+              "supported": {
+                "tip": 18.830036640167236,
+                "belly": 123.46000480651855,
+                "skin": 7.38481479883194,
+                "pocket": 11.374601364135742
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 3,
+              "supported_count": 3,
+              "all": {
+                "tip": 65.83048021793365,
+                "belly": 390.7966046333313,
+                "skin": 55.5548240840435,
+                "pocket": 11.319876849651337
+              },
+              "supported": {
+                "tip": 5.342856287956238,
+                "belly": 38.24953746795654,
+                "skin": 1.7160116136074066,
+                "pocket": 2.3305574655532837
+              }
+            }
+          },
+          "rgb_sha256": "e3caa1761581f5207992fa81660f638d2d36c8d6ffaaabf91f412b1e58950894",
+          "body_window": {
+            "ground_like": 0.7290764790764791,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.7411934733390808,
+            "chroma_percentiles": [
+              0.028513055781152426,
+              0.13267097268913638,
+              0.33101972024874715,
+              0.48795272228654
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.20398332178592682,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 1.2841768264770508,
+              "peak_height_um": 3.760962963104248,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.06307096779346466,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.3844793438911438,
+              "peak_height_um": 2.623945713043213,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.9215121865272522
+        },
+        {
+          "gross": 5.82839,
+          "balance": 2.6e-05,
+          "entry_stores": {
+            "tip": 65.8544727563858,
+            "belly": 390.7724175453186,
+            "skin": 55.559976905584335,
+            "pocket": 11.31010752916336
+          },
+          "end_stores": {
+            "tip": 65.64931726455688,
+            "belly": 389.8025484085083,
+            "skin": 52.73663702607155,
+            "pocket": 9.480114877223969
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.07574784213126695,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 5.6666591212133115,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.08598515347010507,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 1,
+              "supported_count": 1,
+              "all": {
+                "tip": 65.8544807434082,
+                "belly": 390.7724175453186,
+                "skin": 55.55987498164177,
+                "pocket": 11.31010752916336
+              },
+              "supported": {
+                "tip": 1.3996727466583252,
+                "belly": 16.54376220703125,
+                "skin": 0.5925597548484802,
+                "pocket": 0.7694605588912964
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.82234120368958,
+                "belly": 390.6151661872864,
+                "skin": 55.048171520233154,
+                "pocket": 11.01641309261322
+              },
+              "supported": {
+                "tip": 18.857507586479187,
+                "belly": 123.22785806655884,
+                "skin": 7.223381280899048,
+                "pocket": 11.01641309261322
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.70925557613373,
+                "belly": 390.32401037216187,
+                "skin": 54.014086812734604,
+                "pocket": 10.412747979164124
+              },
+              "supported": {
+                "tip": 18.757338762283325,
+                "belly": 122.92377948760986,
+                "skin": 6.713454931974411,
+                "pocket": 10.412747979164124
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.60717165470123,
+                "belly": 389.8596558570862,
+                "skin": 52.75383681058884,
+                "pocket": 9.53393930196762
+              },
+              "supported": {
+                "tip": 18.661394476890564,
+                "belly": 122.45328140258789,
+                "skin": 6.099384546279907,
+                "pocket": 9.53393930196762
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 3,
+              "supported_count": 3,
+              "all": {
+                "tip": 65.62189531326294,
+                "belly": 389.83019399642944,
+                "skin": 52.73449584841728,
+                "pocket": 9.486057817935944
+              },
+              "supported": {
+                "tip": 5.283416152000427,
+                "belly": 37.859174728393555,
+                "skin": 1.4201637208461761,
+                "pocket": 1.8744577169418335
+              }
+            }
+          },
+          "rgb_sha256": "4c6d12408e0eb62421132a1b46b9718a0d0b9f2f850a4a784d64ae8921b9141c",
+          "body_window": {
+            "ground_like": 0.825036075036075,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.6177549362182617,
+            "chroma_percentiles": [
+              0.028513055781152426,
+              0.11247477890252512,
+              0.291794998706801,
+              0.42887660153628737
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.17026393115520477,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 1.0482571125030518,
+              "peak_height_um": 3.062683582305908,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.05265450105071068,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.3233463764190674,
+              "peak_height_um": 2.184952735900879,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.9272162318229675
+        }
+      ],
+      "weighted": [
+        {
+          "gross": 9.9244,
+          "balance": 1.255161919289094e-06,
+          "entry_stores": {
+            "tip": 90.99263525009155,
+            "belly": 368.35467529296875,
+            "skin": 81.06128787994385,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 67.09557688236237,
+            "belly": 390.687331199646,
+            "skin": 59.66189908981323,
+            "pocket": 13.039388120174408
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.2586200283741812,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 9.554703109264542,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.11108123769494702,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 1,
+              "supported_count": 1,
+              "all": {
+                "tip": 90.99268925189972,
+                "belly": 368.35467529296875,
+                "skin": 81.060879945755,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 1.9831386804580688,
+                "belly": 16.208805084228516,
+                "skin": 3.209925889968872,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 79.5289659500122,
+                "belly": 379.50429010391235,
+                "skin": 67.22419744729996,
+                "pocket": 11.759256064891815
+              },
+              "supported": {
+                "tip": 23.21438729763031,
+                "belly": 121.46671962738037,
+                "skin": 12.16209226846695,
+                "pocket": 11.759256064891815
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 71.20427942276001,
+                "belly": 387.2658681869507,
+                "skin": 62.592347741127014,
+                "pocket": 13.521227240562439
+              },
+              "supported": {
+                "tip": 20.58334469795227,
+                "belly": 123.53466939926147,
+                "skin": 9.636629104614258,
+                "pocket": 13.521227240562439
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 67.2522782087326,
+                "belly": 390.54395627975464,
+                "skin": 59.700917303562164,
+                "pocket": 13.098124086856842
+              },
+              "supported": {
+                "tip": 19.33727526664734,
+                "belly": 124.10682153701782,
+                "skin": 8.881853997707367,
+                "pocket": 13.098124086856842
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 3,
+              "supported_count": 3,
+              "all": {
+                "tip": 67.16399848461151,
+                "belly": 390.6188406944275,
+                "skin": 59.65306332707405,
+                "pocket": 13.052911341190338
+              },
+              "supported": {
+                "tip": 5.438478708267212,
+                "belly": 38.47544288635254,
+                "skin": 2.112176328897476,
+                "pocket": 2.906605064868927
+              }
+            }
+          },
+          "rgb_sha256": "aa87c067a386c9cf03c9638b8bc3c0618a58c2ed37c4fa9c1a470b1d8a093476",
+          "body_window": {
+            "ground_like": 0.6345598845598845,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.9752609729766846,
+            "chroma_percentiles": [
+              0.028513055781152426,
+              0.2000147794171983,
+              0.3876804035237341,
+              0.5610116033130894
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.26925715804100037,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 1.6325668096542358,
+              "peak_height_um": 4.865625381469727,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.07311785221099854,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.4843481183052063,
+              "peak_height_um": 3.266598701477051,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.9088923335075378
+        },
+        {
+          "gross": 6.88246,
+          "balance": 6.275313126025139e-06,
+          "entry_stores": {
+            "tip": 67.09557688236237,
+            "belly": 390.687331199646,
+            "skin": 59.66189908981323,
+            "pocket": 13.039388120174408
+          },
+          "end_stores": {
+            "tip": 65.8471907377243,
+            "belly": 390.6826329231262,
+            "skin": 55.66743579506874,
+            "pocket": 11.404469728469849
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.09144777479056349,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 6.704723825261189,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.08628698177471084,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 1,
+              "supported_count": 1,
+              "all": {
+                "tip": 67.09558856487274,
+                "belly": 390.687331199646,
+                "skin": 59.66180729866028,
+                "pocket": 13.039388120174408
+              },
+              "supported": {
+                "tip": 1.4087332487106323,
+                "belly": 16.578466415405273,
+                "skin": 0.7523877620697021,
+                "pocket": 1.0018463134765625
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 66.55931949615479,
+                "belly": 391.01700592041016,
+                "skin": 58.87390288710594,
+                "pocket": 12.840323746204376
+              },
+              "supported": {
+                "tip": 19.16940212249756,
+                "belly": 124.05478429794312,
+                "skin": 8.74429640173912,
+                "pocket": 12.840323746204376
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 66.08214819431305,
+                "belly": 391.06166648864746,
+                "skin": 57.39971476793289,
+                "pocket": 12.326309859752655
+              },
+              "supported": {
+                "tip": 18.963420867919922,
+                "belly": 123.82825756072998,
+                "skin": 8.167603433132172,
+                "pocket": 12.326309859752655
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.80856943130493,
+                "belly": 390.7340326309204,
+                "skin": 55.67791360616684,
+                "pocket": 11.467504501342773
+              },
+              "supported": {
+                "tip": 18.818726778030396,
+                "belly": 123.37173223495483,
+                "skin": 7.464690744876862,
+                "pocket": 11.467504501342773
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 3,
+              "supported_count": 3,
+              "all": {
+                "tip": 65.82235300540924,
+                "belly": 390.7074828147888,
+                "skin": 55.66136345267296,
+                "pocket": 11.41371488571167
+              },
+              "supported": {
+                "tip": 5.278305292129517,
+                "belly": 38.047823905944824,
+                "skin": 1.6374185383319855,
+                "pocket": 2.2262004613876343
+              }
+            }
+          },
+          "rgb_sha256": "f818c05906175fe84ea7e1e276866065682708ae0806aba312174328a06a318c",
+          "body_window": {
+            "ground_like": 0.7756132756132756,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.7175474762916565,
+            "chroma_percentiles": [
+              0.028513055781152426,
+              0.1428601802311034,
+              0.31972441235815297,
+              0.4940790614965261
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.20107826590538025,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 1.2174180746078491,
+              "peak_height_um": 3.8203039169311523,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.05909819155931473,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.38286644220352173,
+              "peak_height_um": 2.6304759979248047,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.9140286445617676
+        },
+        {
+          "gross": 5.71609,
+          "balance": 2.427182414521667e-05,
+          "entry_stores": {
+            "tip": 65.8471907377243,
+            "belly": 390.6826329231262,
+            "skin": 55.66743579506874,
+            "pocket": 11.404469728469849
+          },
+          "end_stores": {
+            "tip": 65.64786088466644,
+            "belly": 389.6887717247009,
+            "skin": 52.9123637676239,
+            "pocket": 9.636627703905106
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.07195629470130918,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 5.573723213214661,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.07040759760761472,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 1,
+              "supported_count": 1,
+              "all": {
+                "tip": 65.84719920158386,
+                "belly": 390.6826329231262,
+                "skin": 55.667372077703476,
+                "pocket": 11.404469728469849
+              },
+              "supported": {
+                "tip": 1.3800239562988281,
+                "belly": 16.459745407104492,
+                "skin": 0.5603905320167542,
+                "pocket": 0.7259873747825623
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.81462800502777,
+                "belly": 390.5210065841675,
+                "skin": 55.16228300333023,
+                "pocket": 11.123571634292603
+              },
+              "supported": {
+                "tip": 18.849794387817383,
+                "belly": 123.13369846343994,
+                "skin": 7.314766347408295,
+                "pocket": 11.123571634292603
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.70200037956238,
+                "belly": 390.2219696044922,
+                "skin": 54.149606853723526,
+                "pocket": 10.53958922624588
+              },
+              "supported": {
+                "tip": 18.750083565711975,
+                "belly": 122.82173871994019,
+                "skin": 6.815654665231705,
+                "pocket": 10.53958922624588
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 9,
+              "supported_count": 9,
+              "all": {
+                "tip": 65.60229516029358,
+                "belly": 389.7468295097351,
+                "skin": 52.91741222143173,
+                "pocket": 9.689499080181122
+              },
+              "supported": {
+                "tip": 18.65651798248291,
+                "belly": 122.34045505523682,
+                "skin": 6.220257878303528,
+                "pocket": 9.689499080181122
+              }
+            },
+            "during lift": {
+              "ms": 473.80073800738006,
+              "firm_count": 3,
+              "supported_count": 3,
+              "all": {
+                "tip": 65.6198741197586,
+                "belly": 389.7168092727661,
+                "skin": 52.90902578830719,
+                "pocket": 9.642456352710724
+              },
+              "supported": {
+                "tip": 5.211204528808594,
+                "belly": 37.57222366333008,
+                "skin": 1.3379620909690857,
+                "pocket": 1.774568259716034
+              }
+            }
+          },
+          "rgb_sha256": "c4d0780e04b1f10153f099a902f1349ea52d8415d63c1e518165bf4774968910",
+          "body_window": {
+            "ground_like": 0.8445165945165946,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.598006546497345,
+            "chroma_percentiles": [
+              0.028513055781152426,
+              0.1225426871653575,
+              0.2807450437730885,
+              0.42887660153628737
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.16731807589530945,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 1.0121541023254395,
+              "peak_height_um": 3.0839788913726807,
+              "strong_chroma_fraction": 0.0
+            },
+            "ending": {
+              "mean_depth_um": 0.04928078502416611,
+              "covered_above_5um_fraction": 0.0,
+              "p95_depth_um": 0.3183375597000122,
+              "peak_height_um": 2.1737921237945557,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.9221650958061218
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Wipe left",
+      "peak": 0.58,
+      "gain": 1.671875,
+      "recommended": [
+        {
+          "gross": 77.782,
+          "balance": 2.6e-05,
+          "entry_stores": {
+            "tip": 96.14394092559814,
+            "belly": 363.2033791542053,
+            "skin": 81.0612918138504,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 58.30182635784149,
+            "belly": 368.9991717338562,
+            "skin": 12.163884490728378,
+            "pocket": 23.161704927682877
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 2.999800698526709,
+              "flank": 0.23458425743243008,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 72.73672630207156,
+              "flank": 0.10657854429725444,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.9515603134301089,
+              "flank": 0.0,
+              "peeling_sheet": 0.3630203820176819,
+              "between_hairs": 0.1474971659557594,
+              "foot": 0.24223227114343
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 96.14284241199493,
+                "belly": 363.2033791542053,
+                "skin": 81.0471431016922,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 5.70658004283905,
+                "belly": 27.750006675720215,
+                "skin": 5.890149116516113,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 79.82543468475342,
+                "belly": 374.3682589530945,
+                "skin": 27.11111319065094,
+                "pocket": 37.26379609107971
+              },
+              "supported": {
+                "tip": 79.82543468475342,
+                "belly": 374.3682589530945,
+                "skin": 27.11111319065094,
+                "pocket": 37.26379609107971
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 64.50589144229889,
+                "belly": 377.06455659866333,
+                "skin": 13.542900264263153,
+                "pocket": 34.028437823057175
+              },
+              "supported": {
+                "tip": 64.50589144229889,
+                "belly": 377.06455659866333,
+                "skin": 13.542900264263153,
+                "pocket": 34.028437823057175
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.34772980213165,
+                "belly": 370.10630559921265,
+                "skin": 9.42400348186493,
+                "pocket": 26.452848196029663
+              },
+              "supported": {
+                "tip": 58.34772980213165,
+                "belly": 370.10630559921265,
+                "skin": 9.42400348186493,
+                "pocket": 26.452848196029663
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 58.11783993244171,
+                "belly": 369.61596965789795,
+                "skin": 11.008333444595337,
+                "pocket": 24.410720825195312
+              },
+              "supported": {
+                "tip": 58.11783993244171,
+                "belly": 369.61596965789795,
+                "skin": 11.008333444595337,
+                "pocket": 24.410720825195312
+              }
+            }
+          },
+          "rgb_sha256": "6178e99cfa50ed7182322d21946d33330b305d050d554353935f28e5be80fc7a",
+          "body_window": {
+            "ground_like": 0.5155122655122655,
+            "blue_rich": 0.03535353535353535,
+            "empty": 0.0,
+            "mean_um": 2.831313371658325,
+            "chroma_percentiles": [
+              0.014194362798030095,
+              0.21586457443752904,
+              0.7019606527975373,
+              0.7865371101023113
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 2.043295383453369,
+              "covered_above_5um_fraction": 0.1662121212121212,
+              "p95_depth_um": 10.935463905334473,
+              "peak_height_um": 22.837570190429688,
+              "strong_chroma_fraction": 0.05537878787878788
+            },
+            "ending": {
+              "mean_depth_um": 0.5556467771530151,
+              "covered_above_5um_fraction": 0.027435897435897437,
+              "p95_depth_um": 3.632889986038208,
+              "peak_height_um": 14.173295974731445,
+              "strong_chroma_fraction": 0.0033333333333333335
+            }
+          },
+          "depth_correlation_1mm": 0.953368067741394
+        },
+        {
+          "gross": 37.50806,
+          "balance": 5.2e-05,
+          "entry_stores": {
+            "tip": 58.30182635784149,
+            "belly": 368.9991717338562,
+            "skin": 12.163884490728378,
+            "pocket": 23.161704927682877
+          },
+          "end_stores": {
+            "tip": 55.721949100494385,
+            "belly": 350.5519332885742,
+            "skin": 6.625776879489422,
+            "pocket": 12.218842813652849
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.7936426194484345,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 35.50283057598525,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.5775262654255608,
+              "flank": 0.0,
+              "peeling_sheet": 0.3045749617640202,
+              "between_hairs": 0.13975745538765943,
+              "foot": 0.18972821875319035
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 58.30093026161194,
+                "belly": 368.9991717338562,
+                "skin": 12.160867840051651,
+                "pocket": 23.161704927682877
+              },
+              "supported": {
+                "tip": 3.5493019819259644,
+                "belly": 28.29911518096924,
+                "skin": 1.3765805959701538,
+                "pocket": 1.5469736456871033
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.063647389411926,
+                "belly": 365.43322372436523,
+                "skin": 11.766742676496506,
+                "pocket": 19.066234294325113
+              },
+              "supported": {
+                "tip": 58.063647389411926,
+                "belly": 365.43322372436523,
+                "skin": 11.766742676496506,
+                "pocket": 19.066234294325113
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 56.579334139823914,
+                "belly": 359.57964277267456,
+                "skin": 8.269414454698563,
+                "pocket": 16.19070444109093
+              },
+              "supported": {
+                "tip": 56.579334139823914,
+                "belly": 359.57964277267456,
+                "skin": 8.269414454698563,
+                "pocket": 16.19070444109093
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.706528544425964,
+                "belly": 351.515851020813,
+                "skin": 6.098498918116093,
+                "pocket": 13.009221745552878
+              },
+              "supported": {
+                "tip": 55.706528544425964,
+                "belly": 351.515851020813,
+                "skin": 6.098498918116093,
+                "pocket": 13.009221745552878
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 55.54312288761139,
+                "belly": 351.08864736557007,
+                "skin": 6.158996567130089,
+                "pocket": 12.741718042454835
+              },
+              "supported": {
+                "tip": 55.54312288761139,
+                "belly": 351.08864736557007,
+                "skin": 6.158996567130089,
+                "pocket": 12.741718042454835
+              }
+            }
+          },
+          "rgb_sha256": "7e113169cac9ec91a959948a4081414a34439870e6794e84e997fb4f8d3e0838",
+          "body_window": {
+            "ground_like": 0.6089466089466089,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 1.3840527534484863,
+            "chroma_percentiles": [
+              0.009449174267096946,
+              0.15311086112173994,
+              0.5404340222183905,
+              0.6449222362922347
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 1.0328305959701538,
+              "covered_above_5um_fraction": 0.06181818181818182,
+              "p95_depth_um": 5.447051525115967,
+              "peak_height_um": 14.467353820800781,
+              "strong_chroma_fraction": 0.004015151515151515
+            },
+            "ending": {
+              "mean_depth_um": 0.3675207793712616,
+              "covered_above_5um_fraction": 0.009230769230769232,
+              "p95_depth_um": 2.2690463066101074,
+              "peak_height_um": 10.366021156311035,
+              "strong_chroma_fraction": 0.0002564102564102564
+            }
+          },
+          "depth_correlation_1mm": 0.9237951636314392
+        },
+        {
+          "gross": 21.86937,
+          "balance": 3.8e-05,
+          "entry_stores": {
+            "tip": 55.721949100494385,
+            "belly": 350.5519332885742,
+            "skin": 6.625776879489422,
+            "pocket": 12.218842813652849
+          },
+          "end_stores": {
+            "tip": 54.46829867362976,
+            "belly": 336.1048655509949,
+            "skin": 4.62771831266582,
+            "pocket": 8.048263758421122
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.410894318801075,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 20.46032722867854,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.4274386196090787,
+              "flank": 0.0,
+              "peeling_sheet": 0.26935216581127785,
+              "between_hairs": 0.1295439193657326,
+              "foot": 0.17181351087487848
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 55.721001386642456,
+                "belly": 350.5519332885742,
+                "skin": 6.623842321336269,
+                "pocket": 12.218842813652849
+              },
+              "supported": {
+                "tip": 3.448801875114441,
+                "belly": 27.43661880493164,
+                "skin": 0.9769079089164734,
+                "pocket": 0.949887603521347
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.967384576797485,
+                "belly": 347.532919883728,
+                "skin": 5.81268148124218,
+                "pocket": 11.633851593710814
+              },
+              "supported": {
+                "tip": 55.967384576797485,
+                "belly": 347.532919883728,
+                "skin": 5.81268148124218,
+                "pocket": 11.633851593710814
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.17979311943054,
+                "belly": 342.95878744125366,
+                "skin": 4.890781003981829,
+                "pocket": 10.293603837819056
+              },
+              "supported": {
+                "tip": 55.17979311943054,
+                "belly": 342.95878744125366,
+                "skin": 4.890781003981829,
+                "pocket": 10.293603837819056
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 54.5739244222641,
+                "belly": 336.84455251693726,
+                "skin": 4.1616449970752,
+                "pocket": 8.667171508074222
+              },
+              "supported": {
+                "tip": 54.5739244222641,
+                "belly": 336.84455251693726,
+                "skin": 4.1616449970752,
+                "pocket": 8.667171508074222
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 54.37782168388367,
+                "belly": 336.5198311805725,
+                "skin": 4.187535386532545,
+                "pocket": 8.526878267526836
+              },
+              "supported": {
+                "tip": 54.37782168388367,
+                "belly": 336.5198311805725,
+                "skin": 4.187535386532545,
+                "pocket": 8.526878267526838
+              }
+            }
+          },
+          "rgb_sha256": "c93b552c5e84b25b87c1ca903ea1d140c2f27f330a03bcafeb7e69186916f675",
+          "body_window": {
+            "ground_like": 0.6962481962481962,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.9212232828140259,
+            "chroma_percentiles": [
+              0.009449174267096946,
+              0.1225426871653575,
+              0.43483795612617604,
+              0.5534487165046924
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.6072131395339966,
+              "covered_above_5um_fraction": 0.010227272727272727,
+              "p95_depth_um": 2.9492602348327637,
+              "peak_height_um": 10.740761756896973,
+              "strong_chroma_fraction": 0.00015151515151515152
+            },
+            "ending": {
+              "mean_depth_um": 0.2763102352619171,
+              "covered_above_5um_fraction": 0.0017948717948717949,
+              "p95_depth_um": 1.7433924674987793,
+              "peak_height_um": 8.033188819885254,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.867924690246582
+        }
+      ],
+      "weighted": [
+        {
+          "gross": 77.8061,
+          "balance": 4e-05,
+          "entry_stores": {
+            "tip": 96.14394092559814,
+            "belly": 363.2033791542053,
+            "skin": 81.0612918138504,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 58.31165146827698,
+            "belly": 368.78435468673706,
+            "skin": 11.922546982765198,
+            "pocket": 23.583920061588287
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 2.297521195284189,
+              "flank": 0.25559911653774725,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 73.72769271144934,
+              "flank": 0.11910710145164397,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.6443405494338972,
+              "flank": 0.0,
+              "peeling_sheet": 0.3611558021603748,
+              "between_hairs": 0.15565531799378124,
+              "foot": 0.24502852202419112
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 96.14419794082642,
+                "belly": 363.2033791542053,
+                "skin": 81.05508053302765,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 5.707935571670532,
+                "belly": 27.750006675720215,
+                "skin": 5.8980865478515625,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 79.73645830154419,
+                "belly": 374.36716508865356,
+                "skin": 27.209576427936554,
+                "pocket": 37.487076342105865
+              },
+              "supported": {
+                "tip": 79.73645830154419,
+                "belly": 374.36716508865356,
+                "skin": 27.209576427936554,
+                "pocket": 37.487076342105865
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 64.33573639392853,
+                "belly": 376.9586272239685,
+                "skin": 13.32425969839096,
+                "pocket": 34.31929308176041
+              },
+              "supported": {
+                "tip": 64.33573639392853,
+                "belly": 376.9586272239685,
+                "skin": 13.32425969839096,
+                "pocket": 34.31929308176041
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.229129910469055,
+                "belly": 369.8880195617676,
+                "skin": 9.371947199106216,
+                "pocket": 26.51956069469452
+              },
+              "supported": {
+                "tip": 58.229129910469055,
+                "belly": 369.8880195617676,
+                "skin": 9.371947199106216,
+                "pocket": 26.51956069469452
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 58.117873549461365,
+                "belly": 369.3965153694153,
+                "skin": 10.641262978315353,
+                "pocket": 24.921271830797195
+              },
+              "supported": {
+                "tip": 58.117873549461365,
+                "belly": 369.3965153694153,
+                "skin": 10.641262978315353,
+                "pocket": 24.921271830797195
+              }
+            }
+          },
+          "rgb_sha256": "60fbbc45aadd2a72c8d57b8eb417e2dd7f271c779e8af49481ff11727cb1bb6d",
+          "body_window": {
+            "ground_like": 0.5111832611832612,
+            "blue_rich": 0.04076479076479077,
+            "empty": 0.0,
+            "mean_um": 2.9259097576141357,
+            "chroma_percentiles": [
+              0.014194362798030095,
+              0.22127788904447276,
+              0.7086564246889289,
+              0.7933414495722055
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 2.064621686935425,
+              "covered_above_5um_fraction": 0.16833333333333333,
+              "p95_depth_um": 11.029508590698242,
+              "peak_height_um": 23.03391456604004,
+              "strong_chroma_fraction": 0.05712121212121212
+            },
+            "ending": {
+              "mean_depth_um": 0.5079942941665649,
+              "covered_above_5um_fraction": 0.023333333333333334,
+              "p95_depth_um": 3.29866361618042,
+              "peak_height_um": 13.465457916259766,
+              "strong_chroma_fraction": 0.002307692307692308
+            }
+          },
+          "depth_correlation_1mm": 0.9534240961074829
+        },
+        {
+          "gross": 37.61562,
+          "balance": 5.5e-05,
+          "entry_stores": {
+            "tip": 58.31165146827698,
+            "belly": 368.78435468673706,
+            "skin": 11.922546982765198,
+            "pocket": 23.583920061588287
+          },
+          "end_stores": {
+            "tip": 55.760390639305115,
+            "belly": 350.3863682746887,
+            "skin": 6.696509048342705,
+            "pocket": 12.143566394900773
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.646861896454402,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 35.939545612548194,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.38979245871204715,
+              "flank": 0.0,
+              "peeling_sheet": 0.30342139800160595,
+              "between_hairs": 0.1432981550856619,
+              "foot": 0.19270519059078184
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 58.31148934364319,
+                "belly": 368.78435468673706,
+                "skin": 11.92124456167221,
+                "pocket": 23.583920061588287
+              },
+              "supported": {
+                "tip": 3.4953643083572388,
+                "belly": 28.174915313720703,
+                "skin": 1.336856722831726,
+                "pocket": 1.4845309555530548
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 58.07107961177826,
+                "belly": 365.2597932815552,
+                "skin": 11.988817036151886,
+                "pocket": 19.02352542243898
+              },
+              "supported": {
+                "tip": 58.07107961177826,
+                "belly": 365.2597932815552,
+                "skin": 11.988817036151886,
+                "pocket": 19.02352542243898
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 56.53366672992706,
+                "belly": 359.42120265960693,
+                "skin": 8.368750542402267,
+                "pocket": 16.116420450882288
+              },
+              "supported": {
+                "tip": 56.53366672992706,
+                "belly": 359.42120265960693,
+                "skin": 8.368750542402267,
+                "pocket": 16.116420450882288
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.64478588104248,
+                "belly": 351.342999458313,
+                "skin": 6.104488551616669,
+                "pocket": 12.923772662969583
+              },
+              "supported": {
+                "tip": 55.64478588104248,
+                "belly": 351.342999458313,
+                "skin": 6.104488551616669,
+                "pocket": 12.923772662969583
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 55.57297503948212,
+                "belly": 350.9167504310608,
+                "skin": 6.2161645740270615,
+                "pocket": 12.657405644095263
+              },
+              "supported": {
+                "tip": 55.57297503948212,
+                "belly": 350.9167504310608,
+                "skin": 6.2161645740270615,
+                "pocket": 12.657405644095263
+              }
+            }
+          },
+          "rgb_sha256": "da0e1a9a5f27079237611b258f8f0930a1a8304cc44ee7e7313d07a41443b85a",
+          "body_window": {
+            "ground_like": 0.6103896103896104,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 1.4016650915145874,
+            "chroma_percentiles": [
+              0.009449174267096946,
+              0.15825942818539046,
+              0.5421192659946341,
+              0.6514551722575733
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 1.0458141565322876,
+              "covered_above_5um_fraction": 0.06424242424242424,
+              "p95_depth_um": 5.517413139343262,
+              "peak_height_um": 14.508662223815918,
+              "strong_chroma_fraction": 0.004166666666666667
+            },
+            "ending": {
+              "mean_depth_um": 0.3386676013469696,
+              "covered_above_5um_fraction": 0.007692307692307693,
+              "p95_depth_um": 2.10707950592041,
+              "peak_height_um": 9.801897048950195,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.9269165992736816
+        },
+        {
+          "gross": 21.81951,
+          "balance": 3.4e-05,
+          "entry_stores": {
+            "tip": 55.760390639305115,
+            "belly": 350.3863682746887,
+            "skin": 6.696509048342705,
+            "pocket": 12.143566394900773
+          },
+          "end_stores": {
+            "tip": 54.52119600772858,
+            "belly": 336.0058650970459,
+            "skin": 4.635560929775238,
+            "pocket": 8.00472399592421
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 0.3374041691940193,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 20.626437495557607,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 0.28056800312963304,
+              "flank": 0.0,
+              "peeling_sheet": 0.26844773999870575,
+              "between_hairs": 0.13177309360463438,
+              "foot": 0.1748786037108619
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 55.760157227516174,
+                "belly": 350.3863682746887,
+                "skin": 6.695659503340721,
+                "pocket": 12.143566394900773
+              },
+              "supported": {
+                "tip": 3.4049991369247437,
+                "belly": 27.245527267456055,
+                "skin": 0.9444589018821716,
+                "pocket": 0.8988781869411469
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.98493134975433,
+                "belly": 347.4107632637024,
+                "skin": 5.850134998559952,
+                "pocket": 11.581089896913594
+              },
+              "supported": {
+                "tip": 55.98493134975433,
+                "belly": 347.4107632637024,
+                "skin": 5.850134998559952,
+                "pocket": 11.581089896913594
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 55.15278494358063,
+                "belly": 342.8543367385864,
+                "skin": 4.883016236126423,
+                "pocket": 10.243313253318655
+              },
+              "supported": {
+                "tip": 55.15278494358063,
+                "belly": 342.8543367385864,
+                "skin": 4.883016236126423,
+                "pocket": 10.243313253318655
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 54.537086963653564,
+                "belly": 336.7378749847412,
+                "skin": 4.134739147499204,
+                "pocket": 8.613307356834909
+              },
+              "supported": {
+                "tip": 54.537086963653564,
+                "belly": 336.7378749847412,
+                "skin": 4.134739147499204,
+                "pocket": 8.613307356834909
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 54.421425580978394,
+                "belly": 336.414409160614,
+                "skin": 4.189427904784679,
+                "pocket": 8.47370243072535
+              },
+              "supported": {
+                "tip": 54.421425580978394,
+                "belly": 336.414409160614,
+                "skin": 4.189427904784679,
+                "pocket": 8.47370243072535
+              }
+            }
+          },
+          "rgb_sha256": "6e5b077ff1a8ae1735953875655f212f43b489767cd58b2116ff24817ffafb57",
+          "body_window": {
+            "ground_like": 0.6940836940836941,
+            "blue_rich": 0.0,
+            "empty": 0.0,
+            "mean_um": 0.928665041923523,
+            "chroma_percentiles": [
+              0.009449174267096946,
+              0.1225426871653575,
+              0.43483795612617604,
+              0.556007348794102
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 0.6113515496253967,
+              "covered_above_5um_fraction": 0.010378787878787878,
+              "p95_depth_um": 2.978100538253784,
+              "peak_height_um": 10.78102970123291,
+              "strong_chroma_fraction": 0.00015151515151515152
+            },
+            "ending": {
+              "mean_depth_um": 0.25343599915504456,
+              "covered_above_5um_fraction": 0.001282051282051282,
+              "p95_depth_um": 1.5833885669708252,
+              "peak_height_um": 7.594885349273682,
+              "strong_chroma_fraction": 0.0
+            }
+          },
+          "depth_correlation_1mm": 0.8598804473876953
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "wipe": "Loaded",
+      "peak": 0.58,
+      "gain": 1.640625,
+      "recommended": [
+        {
+          "gross": 367.7442,
+          "balance": 7e-05,
+          "entry_stores": {
+            "tip": 391.26834297180176,
+            "belly": 1583.9251441955566,
+            "skin": 348.5635542869568,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 227.60254859924316,
+            "belly": 1607.652904510498,
+            "skin": 28.16959697008133,
+            "pocket": 92.5878576040268
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 8.223809503229676,
+              "flank": 9.150947430116172,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 312.73315866168593,
+              "flank": 28.168738083023577,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 8.273127662252499,
+              "flank": 0.0,
+              "peeling_sheet": 0.8336538201545831,
+              "between_hairs": 0.09493469416793447,
+              "foot": 0.26583386467679676
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 391.26270389556885,
+                "belly": 1583.9251441955566,
+                "skin": 348.46662950515747,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 45.880784034729004,
+                "belly": 258.2372398376465,
+                "skin": 53.5719575881958,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 333.92223834991455,
+                "belly": 1630.7989807128906,
+                "skin": 102.58971810340881,
+                "pocket": 161.52520418167114
+              },
+              "supported": {
+                "tip": 333.92223834991455,
+                "belly": 1630.7989807128906,
+                "skin": 102.58971810340881,
+                "pocket": 161.52520418167114
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 267.50546169281006,
+                "belly": 1647.575325012207,
+                "skin": 49.82449668645859,
+                "pocket": 140.70865845680237
+              },
+              "supported": {
+                "tip": 267.50546169281006,
+                "belly": 1647.575325012207,
+                "skin": 49.82449668645859,
+                "pocket": 140.70865845680237
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 226.59981441497803,
+                "belly": 1613.8276805877686,
+                "skin": 26.829512655735016,
+                "pocket": 98.22338938713074
+              },
+              "supported": {
+                "tip": 226.59981441497803,
+                "belly": 1613.8276805877686,
+                "skin": 26.829512655735016,
+                "pocket": 98.22338938713074
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 225.1162338256836,
+                "belly": 1611.0563144683838,
+                "skin": 27.07188230752945,
+                "pocket": 94.35523104667664
+              },
+              "supported": {
+                "tip": 208.11244821548462,
+                "belly": 1469.607385635376,
+                "skin": 24.389295995235443,
+                "pocket": 85.07479739189148
+              }
+            }
+          },
+          "rgb_sha256": "708cff74bf098f27a145319c695153d1d305e6680ebf0ca3c87d1283501048a1",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.7893217893217893,
+            "empty": 0.0,
+            "mean_um": 16.480493545532227,
+            "chroma_percentiles": [
+              0.6778072512273707,
+              0.8170246569943592,
+              0.884166830028546,
+              0.9083421188757789
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 9.566596031188965,
+              "covered_above_5um_fraction": 0.5781060606060606,
+              "p95_depth_um": 24.68031883239746,
+              "peak_height_um": 34.26017761230469,
+              "strong_chroma_fraction": 0.46295454545454545
+            },
+            "ending": {
+              "mean_depth_um": 3.1992485523223877,
+              "covered_above_5um_fraction": 0.24871794871794872,
+              "p95_depth_um": 16.847448348999023,
+              "peak_height_um": 28.690067291259766,
+              "strong_chroma_fraction": 0.13230769230769232
+            }
+          },
+          "depth_correlation_1mm": 0.9418665766716003
+        },
+        {
+          "gross": 231.81419,
+          "balance": 0.000109,
+          "entry_stores": {
+            "tip": 227.60254859924316,
+            "belly": 1607.652904510498,
+            "skin": 28.16959697008133,
+            "pocket": 92.5878576040268
+          },
+          "end_stores": {
+            "tip": 195.09825229644775,
+            "belly": 1484.6420860290527,
+            "skin": 8.887852057814598,
+            "pocket": 35.57056286931038
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 5.360942204503637,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 219.38611697196052,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 5.736472677123237,
+              "flank": 0.0,
+              "peeling_sheet": 0.8228148438382955,
+              "between_hairs": 0.14548366789540917,
+              "foot": 0.36236282568268574
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 227.5879364013672,
+                "belly": 1607.652904510498,
+                "skin": 28.13891714811325,
+                "pocket": 92.5878576040268
+              },
+              "supported": {
+                "tip": 25.858052253723145,
+                "belly": 258.23936462402344,
+                "skin": 3.883652627468109,
+                "pocket": 10.685519933700562
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 222.96033000946045,
+                "belly": 1587.5279121398926,
+                "skin": 23.08365109562874,
+                "pocket": 79.05474078655243
+              },
+              "supported": {
+                "tip": 222.96033000946045,
+                "belly": 1587.5279121398926,
+                "skin": 23.08365109562874,
+                "pocket": 79.05474078655243
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 207.61622047424316,
+                "belly": 1550.7650756835938,
+                "skin": 14.041819602251053,
+                "pocket": 59.33641570806503
+              },
+              "supported": {
+                "tip": 207.61622047424316,
+                "belly": 1550.7650756835938,
+                "skin": 14.041819602251053,
+                "pocket": 59.33641570806503
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 192.95957708358765,
+                "belly": 1492.140480041504,
+                "skin": 8.148976236581802,
+                "pocket": 38.016852140426636
+              },
+              "supported": {
+                "tip": 192.95957708358765,
+                "belly": 1492.140480041504,
+                "skin": 8.148976236581802,
+                "pocket": 38.016852140426636
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 192.04110097885132,
+                "belly": 1488.7584953308105,
+                "skin": 8.399216026067734,
+                "pocket": 36.312284141778946
+              },
+              "supported": {
+                "tip": 177.36561155319214,
+                "belly": 1354.7681770324707,
+                "skin": 7.477496147155762,
+                "pocket": 32.362699061632156
+              }
+            }
+          },
+          "rgb_sha256": "06883b80460ce3f4008dc199dbcf8577da5ac242334d75dc206980346bcb876e",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.5627705627705628,
+            "empty": 0.0,
+            "mean_um": 11.566569328308105,
+            "chroma_percentiles": [
+              0.5953922532079362,
+              0.7584398807395581,
+              0.8388014762029649,
+              0.8669192993408651
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 6.561932563781738,
+              "covered_above_5um_fraction": 0.5200757575757575,
+              "p95_depth_um": 17.728872299194336,
+              "peak_height_um": 24.097043991088867,
+              "strong_chroma_fraction": 0.31916666666666665
+            },
+            "ending": {
+              "mean_depth_um": 2.374423027038574,
+              "covered_above_5um_fraction": 0.19948717948717948,
+              "p95_depth_um": 12.46796989440918,
+              "peak_height_um": 24.252613067626953,
+              "strong_chroma_fraction": 0.07538461538461538
+            }
+          },
+          "depth_correlation_1mm": 0.9365695714950562
+        },
+        {
+          "gross": 179.16017,
+          "balance": 4e-05,
+          "entry_stores": {
+            "tip": 195.09825229644775,
+            "belly": 1484.6420860290527,
+            "skin": 8.887852057814598,
+            "pocket": 35.57056286931038
+          },
+          "end_stores": {
+            "tip": 172.74788737297058,
+            "belly": 1357.1273212432861,
+            "skin": 3.110432306304574,
+            "pocket": 12.052868470685809
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 3.8896425409383144,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 169.66522669426791,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 4.175772897228205,
+              "flank": 0.0,
+              "peeling_sheet": 0.8166564437358292,
+              "between_hairs": 0.1948177366216156,
+              "foot": 0.4180581875787509
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 195.08387327194214,
+                "belly": 1484.6420860290527,
+                "skin": 8.876962706446648,
+                "pocket": 35.57056286931038
+              },
+              "supported": {
+                "tip": 22.444231033325195,
+                "belly": 240.94928741455078,
+                "skin": 1.049353078007698,
+                "pocket": 3.490693360567093
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 193.9901418685913,
+                "belly": 1461.1222953796387,
+                "skin": 8.003864251077175,
+                "pocket": 28.464165225625038
+              },
+              "supported": {
+                "tip": 193.9901418685913,
+                "belly": 1461.1222953796387,
+                "skin": 8.003864251077175,
+                "pocket": 28.464165225625038
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 182.1454086303711,
+                "belly": 1422.2891883850098,
+                "skin": 4.532845042645931,
+                "pocket": 20.773208439350128
+              },
+              "supported": {
+                "tip": 182.1454086303711,
+                "belly": 1422.2891883850098,
+                "skin": 4.532845042645931,
+                "pocket": 20.773208439350128
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 170.57338070869446,
+                "belly": 1364.3513355255127,
+                "skin": 2.6454982049763203,
+                "pocket": 13.073628754603533
+              },
+              "supported": {
+                "tip": 170.57338070869446,
+                "belly": 1364.3513355255127,
+                "skin": 2.6454982049763203,
+                "pocket": 13.073628754603533
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 169.8570475578308,
+                "belly": 1361.0911026000977,
+                "skin": 2.7612472996115685,
+                "pocket": 12.474081129681451
+              },
+              "supported": {
+                "tip": 156.7079610824585,
+                "belly": 1235.3728828430176,
+                "skin": 2.431952975690365,
+                "pocket": 10.942005247723444
+              }
+            }
+          },
+          "rgb_sha256": "9012834890518c98d0000010d9b72e35eb15a2f15154af68ac2cb3831e67d043",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.33080808080808083,
+            "empty": 0.0,
+            "mean_um": 9.003705024719238,
+            "chroma_percentiles": [
+              0.5250140416657623,
+              0.7168512886347731,
+              0.8077230005484723,
+              0.8460725343694443
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 5.074626922607422,
+              "covered_above_5um_fraction": 0.4628030303030303,
+              "p95_depth_um": 14.01893138885498,
+              "peak_height_um": 20.848766326904297,
+              "strong_chroma_fraction": 0.1596969696969697
+            },
+            "ending": {
+              "mean_depth_um": 1.8927842378616333,
+              "covered_above_5um_fraction": 0.1523076923076923,
+              "p95_depth_um": 9.783406257629395,
+              "peak_height_um": 22.332679748535156,
+              "strong_chroma_fraction": 0.040256410256410254
+            }
+          },
+          "depth_correlation_1mm": 0.9065237641334534
+        }
+      ],
+      "weighted": [
+        {
+          "gross": 367.43624,
+          "balance": 6.877087457723974e-05,
+          "entry_stores": {
+            "tip": 391.26834297180176,
+            "belly": 1583.9251441955566,
+            "skin": 348.5635542869568,
+            "pocket": 0.0
+          },
+          "end_stores": {
+            "tip": 227.9081130027771,
+            "belly": 1606.2516078948975,
+            "skin": 29.264749228954315,
+            "pocket": 92.89640164375305
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 6.363737490018118,
+              "flank": 9.598395921797938,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 317.0598735639395,
+              "flank": 27.43226223199737,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 5.632036123962,
+              "flank": 0.0,
+              "peeling_sheet": 0.818714592037548,
+              "between_hairs": 0.15557370609248133,
+              "foot": 0.3756450941924269
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 391.26834297180176,
+                "belly": 1583.9251441955566,
+                "skin": 348.5271363258362,
+                "pocket": 0.0
+              },
+              "supported": {
+                "tip": 45.886423110961914,
+                "belly": 258.2372398376465,
+                "skin": 53.63246440887451,
+                "pocket": 0.0
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 333.2809462547302,
+                "belly": 1630.7213973999023,
+                "skin": 102.74913215637207,
+                "pocket": 162.05632162094116
+              },
+              "supported": {
+                "tip": 333.2809462547302,
+                "belly": 1630.7213973999023,
+                "skin": 102.74913215637207,
+                "pocket": 162.05632162094116
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 266.63217639923096,
+                "belly": 1646.8423233032227,
+                "skin": 49.613922357559204,
+                "pocket": 141.21782064437866
+              },
+              "supported": {
+                "tip": 266.63217639923096,
+                "belly": 1646.8423233032227,
+                "skin": 49.613922357559204,
+                "pocket": 141.21782064437866
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 225.86501121520996,
+                "belly": 1612.3990421295166,
+                "skin": 26.618812531232834,
+                "pocket": 98.41996419429779
+              },
+              "supported": {
+                "tip": 225.86501121520996,
+                "belly": 1612.3990421295166,
+                "skin": 26.618812531232834,
+                "pocket": 98.41996419429779
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 225.38494205474854,
+                "belly": 1609.616054534912,
+                "skin": 27.893697559833527,
+                "pocket": 94.57879137992859
+              },
+              "supported": {
+                "tip": 207.63690376281738,
+                "belly": 1467.3662872314453,
+                "skin": 24.516189634799957,
+                "pocket": 84.45896172523499
+              }
+            }
+          },
+          "rgb_sha256": "bfd100c603aebc15428cab63f025fb108d2576c4e797974986bd948b09ad4527",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.8041125541125541,
+            "empty": 0.0,
+            "mean_um": 17.35317611694336,
+            "chroma_percentiles": [
+              0.688636743074263,
+              0.8245288311811085,
+              0.8945096183645145,
+              0.9150924521059609
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 9.651116371154785,
+              "covered_above_5um_fraction": 0.5742424242424242,
+              "p95_depth_um": 25.431217193603516,
+              "peak_height_um": 35.98427963256836,
+              "strong_chroma_fraction": 0.458030303030303
+            },
+            "ending": {
+              "mean_depth_um": 2.792792558670044,
+              "covered_above_5um_fraction": 0.21461538461538462,
+              "p95_depth_um": 15.250417709350586,
+              "peak_height_um": 28.03600311279297,
+              "strong_chroma_fraction": 0.10717948717948718
+            }
+          },
+          "depth_correlation_1mm": 0.9434645771980286
+        },
+        {
+          "gross": 230.24857,
+          "balance": 6.70211468332127e-05,
+          "entry_stores": {
+            "tip": 227.9081130027771,
+            "belly": 1606.2516078948975,
+            "skin": 29.264749228954315,
+            "pocket": 92.89640164375305
+          },
+          "end_stores": {
+            "tip": 196.01107358932495,
+            "belly": 1483.7794303894043,
+            "skin": 9.984649866819382,
+            "pocket": 36.29714295268059
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 4.249515796511229,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 220.59901145879135,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 3.945889231888265,
+              "flank": 0.0,
+              "peeling_sheet": 0.8136204871186211,
+              "between_hairs": 0.2030910846100609,
+              "foot": 0.43744532694826466
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 227.90327501296997,
+                "belly": 1606.2516078948975,
+                "skin": 29.254092276096344,
+                "pocket": 92.89640164375305
+              },
+              "supported": {
+                "tip": 24.94472312927246,
+                "belly": 256.4926872253418,
+                "skin": 3.623578190803528,
+                "pocket": 10.093148589134216
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 223.36284494400024,
+                "belly": 1586.4833965301514,
+                "skin": 23.8393537402153,
+                "pocket": 79.88078308105469
+              },
+              "supported": {
+                "tip": 223.36284494400024,
+                "belly": 1586.4833965301514,
+                "skin": 23.8393537402153,
+                "pocket": 79.88078308105469
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 207.5576639175415,
+                "belly": 1549.8733253479004,
+                "skin": 14.461550757288933,
+                "pocket": 60.28983420133591
+              },
+              "supported": {
+                "tip": 207.5576639175415,
+                "belly": 1549.8733253479004,
+                "skin": 14.461550757288933,
+                "pocket": 60.28983420133591
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 192.86049795150757,
+                "belly": 1491.1858654022217,
+                "skin": 8.49253086000681,
+                "pocket": 38.93348175287247
+              },
+              "supported": {
+                "tip": 192.86049795150757,
+                "belly": 1491.1858654022217,
+                "skin": 8.49253086000681,
+                "pocket": 38.93348175287247
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 192.92649340629578,
+                "belly": 1487.8219928741455,
+                "skin": 9.16393829882145,
+                "pocket": 37.234594494104385
+              },
+              "supported": {
+                "tip": 177.30414652824402,
+                "belly": 1351.6509609222412,
+                "skin": 7.8254136592149734,
+                "pocket": 32.4362567961216
+              }
+            }
+          },
+          "rgb_sha256": "2e0a528170e883d998c25ede17758f2d618a72d45d334cbe9b95e3c9d989f98c",
+          "body_window": {
+            "ground_like": 0.0,
+            "blue_rich": 0.5728715728715729,
+            "empty": 0.0,
+            "mean_um": 11.915325164794922,
+            "chroma_percentiles": [
+              0.59736914057689,
+              0.7652083131438657,
+              0.8460725343694443,
+              0.873789565731458
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 6.587587356567383,
+              "covered_above_5um_fraction": 0.5146969696969697,
+              "p95_depth_um": 17.95626449584961,
+              "peak_height_um": 25.37620735168457,
+              "strong_chroma_fraction": 0.31537878787878787
+            },
+            "ending": {
+              "mean_depth_um": 2.103283643722534,
+              "covered_above_5um_fraction": 0.16948717948717948,
+              "p95_depth_um": 11.425305366516113,
+              "peak_height_um": 22.79022979736328,
+              "strong_chroma_fraction": 0.06076923076923077
+            }
+          },
+          "depth_correlation_1mm": 0.9370231628417969
+        },
+        {
+          "gross": 178.37832,
+          "balance": 0.00016117427117023908,
+          "entry_stores": {
+            "tip": 196.01107358932495,
+            "belly": 1483.7794303894043,
+            "skin": 9.984649866819382,
+            "pocket": 36.29714295268059
+          },
+          "end_stores": {
+            "tip": 173.966388463974,
+            "belly": 1357.4709243774414,
+            "skin": 3.489896347746253,
+            "pocket": 12.766860748449858
+          },
+          "phases": {
+            "entry": {
+              "pickup": 0.0,
+              "tip": 3.1209482651627956,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "body": {
+              "pickup": 0.0,
+              "tip": 170.79750750969265,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "lift": {
+              "pickup": 0.0,
+              "tip": 2.9467068289539884,
+              "flank": 0.0,
+              "peeling_sheet": 0.8103795840117316,
+              "between_hairs": 0.24222195719408166,
+              "foot": 0.4605572608527583
+            }
+          },
+          "snapshots": {
+            "first contact": {
+              "ms": 0.0,
+              "firm_count": 4,
+              "supported_count": 4,
+              "all": {
+                "tip": 196.00643610954285,
+                "belly": 1483.7794303894043,
+                "skin": 9.981259196996689,
+                "pocket": 36.29714295268059
+              },
+              "supported": {
+                "tip": 21.458014488220215,
+                "belly": 237.324951171875,
+                "skin": 0.9670931249856949,
+                "pocket": 3.1373641192913055
+              }
+            },
+            "early body": {
+              "ms": 97.85977859778598,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 194.8680341243744,
+                "belly": 1460.7958431243896,
+                "skin": 8.672010868787766,
+                "pocket": 29.50335520505905
+              },
+              "supported": {
+                "tip": 194.8680341243744,
+                "belly": 1460.7958431243896,
+                "skin": 8.672010868787766,
+                "pocket": 29.50335520505905
+              }
+            },
+            "middle body": {
+              "ms": 247.52767527675277,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 182.57349300384521,
+                "belly": 1422.331356048584,
+                "skin": 4.881509631872177,
+                "pocket": 21.71868468442699
+              },
+              "supported": {
+                "tip": 182.57349300384521,
+                "belly": 1422.331356048584,
+                "skin": 4.881509631872177,
+                "pocket": 21.71868468442699
+              }
+            },
+            "before lift": {
+              "ms": 460.51660516605165,
+              "firm_count": 28,
+              "supported_count": 28,
+              "all": {
+                "tip": 170.9197235107422,
+                "belly": 1364.5878410339355,
+                "skin": 2.849006876349449,
+                "pocket": 13.797345637679086
+              },
+              "supported": {
+                "tip": 170.9197235107422,
+                "belly": 1364.5878410339355,
+                "skin": 2.849006876349449,
+                "pocket": 13.797345637679086
+              }
+            },
+            "during lift": {
+              "ms": 472.32472324723244,
+              "firm_count": 26,
+              "supported_count": 26,
+              "all": {
+                "tip": 171.06205654144287,
+                "belly": 1361.3559436798096,
+                "skin": 3.110242834314704,
+                "pocket": 13.182053516780002
+              },
+              "supported": {
+                "tip": 156.87001657485962,
+                "belly": 1232.2182216644287,
+                "skin": 2.595253547653556,
+                "pocket": 11.143827210341556
+              }
+            }
+          },
+          "rgb_sha256": "ccf9fc22dc9d31c9cfc4981678625b52cae82057cd146f6b0fec9d00c2b2f7e8",
+          "body_window": {
+            "ground_like": 0.00036075036075036075,
+            "blue_rich": 0.34559884559884557,
+            "empty": 0.0,
+            "mean_um": 9.23505687713623,
+            "chroma_percentiles": [
+              0.5358633190407468,
+              0.7194703925666188,
+              0.8138926271589422,
+              0.8493245029346401
+            ]
+          },
+          "regions": {
+            "body": {
+              "mean_depth_um": 5.103729724884033,
+              "covered_above_5um_fraction": 0.46310606060606063,
+              "p95_depth_um": 14.171233177185059,
+              "peak_height_um": 21.985380172729492,
+              "strong_chroma_fraction": 0.16295454545454546
+            },
+            "ending": {
+              "mean_depth_um": 1.7063684463500977,
+              "covered_above_5um_fraction": 0.13641025641025642,
+              "p95_depth_um": 9.108989715576172,
+              "peak_height_um": 19.608341217041016,
+              "strong_chroma_fraction": 0.03128205128205128
+            }
+          },
+          "depth_correlation_1mm": 0.9065746068954468
+        }
+      ]
+    }
+  ]
+}

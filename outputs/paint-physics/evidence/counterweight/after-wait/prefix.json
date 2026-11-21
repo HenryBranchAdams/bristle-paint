@@ -1,0 +1,56 @@
+{
+  "gesture_sha256": "f86187f0de8b5e43a84f837368a7f41363273cb408b777ee8b1420effa13ad1f",
+  "native_id": "483ec97cdc9bbf94",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "revision": 466,
+  "last_action": 487,
+  "settings": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025,
+    "curvature": "graph",
+    "depth_to_length": 0.2,
+    "step_control": "face_mobility"
+  },
+  "crop": [
+    1240,
+    420,
+    580,
+    600
+  ],
+  "roi": [
+    1310,
+    535,
+    450,
+    260
+  ],
+  "prefix_s": {
+    "stroke": 134.02300266642123,
+    "wait": 0.8791949559235945,
+    "load": 0.006460117758251727
+  },
+  "start": {
+    "rgb_sha256": "430f4bdc44e82ead3b6d02c437cb4f21ed87a1b45de2ee2ddeb10616a41f0e67",
+    "fields": {
+      "amount": "728895a4c649f03b2e36ca7f9ccc0cfa0fc540b199fb23ff7be0df4357395773",
+      "mobile": "822a20119577cec30e4d21fce424eef14540f4b7368e8b15ea48d7c97388234a",
+      "bound": "3d281c0f7e6d4d7bc07613152d2c8b8942ca2a3e1576dff9830c4489399dc9d0",
+      "free_surface_um": "ba06e8bfe7e4a770ff7f0a08ebf149f52026c8db90180af531167c80d77b1636"
+    },
+    "paint_summary": {
+      "crop": [
+        70,
+        115,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 10241.475042489357,
+      "native_mobile_volume": 448.051229789024,
+      "mean_thickness_um": 56.021743822164005,
+      "peak_thickness_um": 173.70954513549805
+    },
+    "inspection_s": 0.04235975001938641,
+    "peak_mib": 271.328125
+  }
+}

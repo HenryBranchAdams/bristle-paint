@@ -1,0 +1,133 @@
+{
+  "mode": "resting",
+  "result": "timed out",
+  "actions": [
+    {
+      "revision": 467,
+      "op": "load",
+      "wall_s": 0.00019462499767541885,
+      "peak_mib": 83.203125
+    },
+    {
+      "revision": 468,
+      "op": "load",
+      "wall_s": 1.0292045772075653e-05,
+      "peak_mib": 83.3125
+    },
+    {
+      "revision": 469,
+      "op": "stroke",
+      "wall_s": 6.1434801670257,
+      "peak_mib": 222.359375
+    },
+    {
+      "revision": 470,
+      "op": "load",
+      "wall_s": 7.270893547683954e-05,
+      "peak_mib": 222.359375
+    },
+    {
+      "revision": 471,
+      "op": "load",
+      "wall_s": 9.167008101940155e-06,
+      "peak_mib": 222.359375
+    },
+    {
+      "revision": 472,
+      "op": "stroke",
+      "wall_s": 7.281128333997913,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 473,
+      "op": "load",
+      "wall_s": 0.0001962080132216215,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 474,
+      "op": "load",
+      "wall_s": 1.425005029886961e-05,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 475,
+      "op": "stroke",
+      "wall_s": 16.58355429104995,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 476,
+      "op": "load",
+      "wall_s": 7.041706703603268e-05,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 477,
+      "op": "load",
+      "wall_s": 9.790994226932526e-06,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 478,
+      "op": "stroke",
+      "wall_s": 12.730051249964163,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 479,
+      "op": "load",
+      "wall_s": 7.829198148101568e-05,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 480,
+      "op": "load",
+      "wall_s": 8.500064723193645e-06,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 481,
+      "op": "stroke",
+      "wall_s": 6.573139209067449,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 482,
+      "op": "load",
+      "wall_s": 3.741693217307329e-05,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 483,
+      "op": "load",
+      "wall_s": 8.124974556267262e-06,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 484,
+      "op": "stroke",
+      "wall_s": 9.22113487496972,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 485,
+      "op": "load",
+      "wall_s": 4.2750034481287e-05,
+      "peak_mib": 223.78125
+    },
+    {
+      "revision": 486,
+      "op": "load",
+      "wall_s": 8.125090971589088e-06,
+      "peak_mib": 223.78125
+    }
+  ],
+  "initial_wet_sites": 348000,
+  "activation_s": 0.007568832952529192,
+  "in_progress": {
+    "revision": 487,
+    "op": "stroke"
+  },
+  "deadline_wall_s": 75.0
+}

@@ -1,0 +1,294 @@
+{
+  "kernel": "483ec97cdc9bbf94",
+  "travel_widths": 12,
+  "rows": [
+    {
+      "wipe": "Even",
+      "pressure": 0.2,
+      "arm": "Recommended",
+      "gain": 0,
+      "deposit": 21.41466,
+      "balance": -1.6e-05,
+      "color_tracks": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.073,
+          "ground_like": 0.8186,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.8273,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8399,
+            "pairs": 155,
+            "separation_px": 13
+          }
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0554,
+          "ground_like": 0.9072,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.7054,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.7742,
+            "pairs": 102,
+            "separation_px": 13
+          }
+        }
+      }
+    },
+    {
+      "wipe": "Even",
+      "pressure": 0.2,
+      "arm": "Overlap-weighted",
+      "gain": 4.125,
+      "deposit": 21.03871,
+      "balance": -2.6e-05,
+      "color_tracks": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.0727,
+          "ground_like": 0.8362,
+          "strong_color": 0.0,
+          "native": {
+            "r": 0.8237,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8374,
+            "pairs": 155,
+            "separation_px": 13
+          }
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.0551,
+          "ground_like": 0.9319,
+          "strong_color": 0.0002,
+          "native": {
+            "r": 0.7531,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8219,
+            "pairs": 102,
+            "separation_px": 13
+          }
+        }
+      }
+    },
+    {
+      "wipe": "Wipe left",
+      "pressure": 0.58,
+      "arm": "Recommended",
+      "gain": 0,
+      "deposit": 134.39506,
+      "balance": 1e-05,
+      "color_tracks": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2317,
+          "ground_like": 0.5115,
+          "strong_color": 0.0935,
+          "native": {
+            "r": 0.907,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9209,
+            "pairs": 155,
+            "separation_px": 13
+          }
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.1303,
+          "ground_like": 0.6421,
+          "strong_color": 0.0328,
+          "native": {
+            "r": 0.8406,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8776,
+            "pairs": 102,
+            "separation_px": 13
+          }
+        }
+      }
+    },
+    {
+      "wipe": "Wipe left",
+      "pressure": 0.58,
+      "arm": "Overlap-weighted",
+      "gain": 1.6640625,
+      "deposit": 134.88997,
+      "balance": 5.8e-05,
+      "color_tracks": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.2307,
+          "ground_like": 0.5164,
+          "strong_color": 0.0979,
+          "native": {
+            "r": 0.8911,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.9091,
+            "pairs": 155,
+            "separation_px": 13
+          }
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.1297,
+          "ground_like": 0.6568,
+          "strong_color": 0.0334,
+          "native": {
+            "r": 0.8294,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8683,
+            "pairs": 102,
+            "separation_px": 13
+          }
+        }
+      }
+    },
+    {
+      "wipe": "Loaded",
+      "pressure": 0.58,
+      "arm": "Recommended",
+      "gain": 0,
+      "deposit": 787.41152,
+      "balance": -0.000145,
+      "color_tracks": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9065,
+          "ground_like": 0.0,
+          "strong_color": 0.9176,
+          "native": {
+            "r": 0.8462,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8718,
+            "pairs": 155,
+            "separation_px": 13
+          }
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8178,
+          "ground_like": 0.0,
+          "strong_color": 0.6754,
+          "native": {
+            "r": 0.8958,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8846,
+            "pairs": 102,
+            "separation_px": 13
+          }
+        }
+      }
+    },
+    {
+      "wipe": "Loaded",
+      "pressure": 0.58,
+      "arm": "Overlap-weighted",
+      "gain": 1.64453125,
+      "deposit": 787.37498,
+      "balance": 7e-06,
+      "color_tracks": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "median": 0.9028,
+          "ground_like": 0.0,
+          "strong_color": 0.9189,
+          "native": {
+            "r": 0.8378,
+            "pairs": 232,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8629,
+            "pairs": 155,
+            "separation_px": 13
+          }
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "median": 0.8145,
+          "ground_like": 0.0011,
+          "strong_color": 0.6654,
+          "native": {
+            "r": 0.8803,
+            "pairs": 153,
+            "separation_px": 20
+          },
+          "common": {
+            "r": 0.8721,
+            "pairs": 102,
+            "separation_px": 13
+          }
+        }
+      }
+    }
+  ]
+}
