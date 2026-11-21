@@ -11,7 +11,8 @@ from matched_receiver import (COLOR, NATIVE_ID, OUT as PRIOR, Pair, experiment, 
                               optical_blue, pair_docs, read, render, save, smudges, wider)
 
 
-def compare(raw,pressure=False,gap=False):
+def compare(raw,pressure=False,gap=False,sliding=False):
+    gap=gap or sliding
     destination=OUT.parent/"pressure-rim" if pressure else OUT
     modes=(("previous",None),("zero",0),("squeeze",.25))
     if pressure:
@@ -20,9 +21,9 @@ def compare(raw,pressure=False,gap=False):
         from ground_coupon import GROUND, on_ground
         with np.load(GROUND) as data:
             relief=data["plain_relief_um"]
-        destination=OUT.parent/"moving-gap"
+        destination=OUT.parent/("sliding-gap" if sliding else "moving-gap")
         destination.mkdir(exist_ok=True,parents=True)
-        modes=(("pressure",.25),("gap",.25))
+        modes=(("gap" if sliding else "pressure",.25),("sliding-gap" if sliding else "gap",.25))
     smudges.ARCHIVE = raw
     protocol = json.loads((PRIOR / "matched-receiver.json").read_text())
     registrations = json.loads((PRIOR / "scan-flanks.json").read_text())["rows"]
@@ -50,7 +51,7 @@ def compare(raw,pressure=False,gap=False):
             for name,depth in modes:
                 if depth is not None:
                     doc["wet_rework"] = dict(doc["wet_rework"], squeeze_depth={"by_brush":{"receiver":depth}})
-                if name in ("pressure","gap"):
+                if name in ("pressure","gap","sliding-gap"):
                     doc["wet_rework"]["squeeze_routing"]=name
                 base, frame, load = render(doc, pair)
                 if name == modes[0][0]:
@@ -86,5 +87,6 @@ if __name__ == "__main__":
     p.add_argument("archive",type=Path)
     p.add_argument("--pressure",action="store_true")
     p.add_argument("--gap",action="store_true")
+    p.add_argument("--sliding",action="store_true")
     args=p.parse_args()
-    compare(args.archive,args.pressure,args.gap)
+    compare(args.archive,args.pressure,args.gap,args.sliding)

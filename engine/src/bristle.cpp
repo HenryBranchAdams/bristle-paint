@@ -313,6 +313,7 @@ struct FilmPixel {
 #include "squeeze.hpp"
 #include "pressure_rim.hpp"
 #include "contact_gap.hpp"
+#include "sliding_contact.hpp"
 #include "ground_contact.hpp"
 struct Engine {
     int w, h;
@@ -328,6 +329,8 @@ struct Engine {
     float squeeze_depth = -1;
     bool pressure_rim = false;
     double gap_pixel_um=0;
+    bool sliding_contact=false;
+    static constexpr bool limit_sliding_to_film=true;
     bool gap_wet_film=true;
     ContactGap contact_gap;
     std::array<unsigned,4> gap_status{};
@@ -829,6 +832,117 @@ struct Engine {
             if (parcels[i].older.amount+parcels[i].fresh.amount>0) receive(i,1.);
     }
 
+    template<class F> void under_tip(const SqueezePatch::Tip &tip,double cx,double cy,float t,const F &visit) const {
+        int x0=std::max(0,int(std::floor(cx-tip.r))),x1=std::min(w,int(std::ceil(cx+tip.r)));
+        int y0=std::max(0,int(std::floor(cy-tip.r))),y1=std::min(h,int(std::ceil(cy+tip.r)));
+        for (int y=y0;y<y1;++y) for (int x=x0;x<x1;++x) {
+            double dx=x+.5-cx,dy=y+.5-cy,r2=tip.r*tip.r-dx*dx-dy*dy;
+            if (r2<=0) continue;
+            double sag=std::max(0.,(tip.r-std::sqrt(r2))*gap_pixel_um/paint_unit_um-tip.depth);
+            double firm=firm_surface_um(canvas[size_t(y)*w+x],t)/paint_unit_um;
+            visit(x,y,sag-firm);
+        }
+    }
+
+    double seated_plane(const SqueezePatch::Tip &tip,double x,double y,float t) const {
+        double plane=tip.plane_um/paint_unit_um;
+        under_tip(tip,x,y,t,[&](int,int,double delta){plane=std::max(plane,-delta);});
+        return plane;
+    }
+
+    void slide_under_tips(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
+        double travel=0;
+        for (const auto &tip:tips) if (tip.sustained)
+            travel=std::max({travel,std::abs(tip.dx),std::abs(tip.dy)});
+        if (travel==0) return;
+        // Four faces could drain one pixel. At most 0.4 cell of wall travel
+        // per axis per substep bounds their total outgoing film fraction at 0.8.
+        int steps=int(std::ceil(travel/.4));
+        for (int step=0;step<steps;++step) {
+            double back=1.-(step+.5)/steps;
+            int left=w,top=h,right=0,bottom=0;
+            for (const auto &tip:tips) if (tip.sustained) {
+                double x=tip.x-back*tip.dx,y=tip.y-back*tip.dy;
+                left=std::min(left,std::clamp(int(std::floor(x-tip.r))-1,0,w));
+                right=std::max(right,std::clamp(int(std::ceil(x+tip.r))+1,0,w));
+                top=std::min(top,std::clamp(int(std::floor(y-tip.r))-1,0,h));
+                bottom=std::max(bottom,std::clamp(int(std::ceil(y+tip.r))+1,0,h));
+            }
+            if (left>=right || top>=bottom) continue;
+            int nx=right-left,ny=bottom-top;
+            size_t size=size_t(nx)*ny;
+            std::vector<SlidingFace> east(size),south(size);
+            auto cover_faces=[&](const auto &tip,bool horizontal,double plane) {
+                double x=tip.x-tip.dx*back,y=tip.y-tip.dy*back;
+                double normal=horizontal ? x : y,along=horizontal ? y : x;
+                int low=horizontal ? left : top,high=horizontal ? right : bottom;
+                int start=horizontal ? top : left,end=horizontal ? bottom : right;
+                for (int face=std::max(low+1,int(std::ceil(normal-tip.r)));
+                     face<std::min(high,int(std::ceil(normal+tip.r)));++face) {
+                    double offset=face-normal;
+                    double span=std::sqrt(std::max(0.,tip.r*tip.r-offset*offset));
+                    for (int row=std::max(start,int(std::floor(along-span)));
+                         row<std::min(end,int(std::ceil(along+span)));++row) {
+                        size_t i=horizontal ? size_t(row-top)*nx+face-left-1 : size_t(face-top-1)*nx+row-left;
+                        auto &segment=horizontal ? east[i] : south[i];
+                        // Interpolate the free surface at the face. Invert the
+                        // same spherical cap as the gap solve to find the wet
+                        // chord. A tip above the film cannot drive this face.
+                        double wet_span=span;
+                        if (limit_sliding_to_film) {
+                            int gx=horizontal ? face-1 : row,gy=horizontal ? row : face-1;
+                            size_t ci=size_t(gy)*w+gx;
+                            double surface=.5*(free_surface_um(canvas[ci])+free_surface_um(canvas[ci+(horizontal?1:w)]))/paint_unit_um;
+                            if (surface<plane) continue;
+                            double depth=std::min(tip.r,(surface-plane+tip.depth)*paint_unit_um/gap_pixel_um);
+                            wet_span=std::sqrt(std::max(0.,depth*(2*tip.r-depth)-offset*offset));
+                        }
+                        segment.cover(std::max(0.,along-wet_span-row),std::min(1.,along+wet_span-row),
+                                      (horizontal ? tip.dx : tip.dy)/steps);
+                    }
+                }
+            };
+            for (const auto &tip:tips) if (tip.sustained) {
+                double plane=limit_sliding_to_film ? seated_plane(tip,tip.x-tip.dx*back,tip.y-tip.dy*back,t) : 0.;
+                cover_faces(tip,true,plane);
+                cover_faces(tip,false,plane);
+            }
+            // The upwind film belongs to the start of the substep. Withdraw
+            // it from all source cells before applying any incoming parcels.
+            std::vector<double> outgoing(size),ex(size),sy(size);
+            for (size_t i=0;i<size;++i) {
+                ex[i]=east[i].mean_film_travel();
+                sy[i]=south[i].mean_film_travel();
+                if (ex[i]>0) outgoing[i]+=ex[i];
+                if (ex[i]<0) outgoing[i+1]-=ex[i];
+                if (sy[i]>0) outgoing[i]+=sy[i];
+                if (sy[i]<0) outgoing[i+nx]-=sy[i];
+            }
+            std::vector<DisplacedPaint> drawn(size),arriving(size);
+            for (size_t i=0;i<size;++i) if (outgoing[i]>0) {
+                int x=left+i%nx,y=top+i/nx;
+                double amount=mobile_depth(canvas[size_t(y)*w+x],t)*outgoing[i];
+                if (amount>0) take_displacement(x,y,amount,t,drawn[i].older,drawn[i].fresh);
+            }
+            auto move=[&](size_t i,size_t j,double v) {
+                if (v==0) return;
+                if (v<0) std::swap(i,j);
+                double share=std::abs(v)/outgoing[i];
+                arriving[j].older.add_fraction(drawn[i].older,share);
+                arriving[j].fresh.add_fraction(drawn[i].fresh,share);
+            };
+            for (size_t i=0;i<size;++i) {
+                move(i,i+1,ex[i]);
+                move(i,i+nx,sy[i]);
+            }
+            for (size_t i=0;i<size;++i) {
+                int x=left+i%nx,y=top+i/nx;
+                receive_displacement(x,y,arriving[i].older,1.,false,t,distance,width);
+                receive_displacement(x,y,arriving[i].fresh,1.,true,t,distance,width);
+            }
+        }
+    }
+
     void squeeze_under_tips(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
         if (tips.empty()) return;
         int left=w,top=h,right=0,bottom=0;
@@ -854,20 +968,11 @@ struct Engine {
         // nominal plane limits immersion after release. Pressure flattens the
         // spherical cap by the specified squeeze depth at full transfer force.
         for (const auto &tip:tips) {
-            double plane=tip.plane_um/paint_unit_um;
-            int x0=std::max(left,int(std::floor(tip.x-tip.r))),x1=std::min(right,int(std::ceil(tip.x+tip.r)));
-            int y0=std::max(top,int(std::floor(tip.y-tip.r))),y1=std::min(bottom,int(std::ceil(tip.y+tip.r)));
-            auto footprint=[&](const auto &visit) {
-                for (int y=y0;y<y1;++y) for (int x=x0;x<x1;++x) {
-                    double dx=x+.5-tip.x,dy=y+.5-tip.y,r2=tip.r*tip.r-dx*dx-dy*dy;
-                    if (r2<=0) continue;
-                    double sag=std::max(0.,(tip.r-std::sqrt(r2))*gap_pixel_um/paint_unit_um-tip.depth);
-                    double firm=firm_surface_um(canvas[size_t(y)*w+x],t)/paint_unit_um;
-                    visit(size_t(y-top)*field.nx+x-left,sag-firm);
-                }
-            };
-            footprint([&](size_t,double delta){plane=std::max(plane,-delta);});
-            footprint([&](size_t i,double delta){field.gap[i]=std::min(field.gap[i],std::max(0.,plane+delta));});
+            double plane=seated_plane(tip,tip.x,tip.y,t);
+            under_tip(tip,tip.x,tip.y,t,[&](int x,int y,double delta){
+                size_t i=size_t(y-top)*field.nx+x-left;
+                field.gap[i]=std::min(field.gap[i],std::max(0.,plane+delta));
+            });
         }
         if (gap_wet_film && radius>0 && excluded>0) {
             for (int i=0;i<field.nx*field.ny;++i) {
@@ -924,6 +1029,7 @@ struct Engine {
     }
     void squeeze(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
         if (gap_pixel_um>0) {
+            if (sliding_contact) slide_under_tips(tips,t,distance,width);
             squeeze_under_tips(tips,t,distance,width);
             return;
         }
@@ -1802,6 +1908,7 @@ struct Engine {
             }
         };
         for (Hair &a : b.hairs) {
+            bool prior_solid=a.down && (a.mechanical_contact || a.immersed_only);
             a.peel_contact = 0;
             a.foot.demand = 0;
             float force = unit((pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
@@ -1926,7 +2033,8 @@ struct Engine {
                 sweeps.push_back(sweep);
                 if (squeeze_depth>0 && transfer_force>0 && (a.mechanical_contact || a.immersed_only))
                     solids.push_back({a.x*pixels_per_unit,a.y*pixels_per_unit,a.radius*pixels_per_unit,
-                                      squeeze_depth*transfer_force,-a.nominal_approach*full_indent_um});
+                                      squeeze_depth*transfer_force,-a.nominal_approach*full_indent_um,
+                                      (a.x-old_x)*pixels_per_unit,(a.y-old_y)*pixels_per_unit,prior_solid});
             }
         }
         if (squeeze_depth>0) squeeze(solids,t,distance,b.width);
@@ -2114,6 +2222,7 @@ void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled
 void bp_gap_stats(Engine *e,double *out) {
     for (size_t i=0;i<e->gap_status.size();++i) out[i]=e->gap_status[i];
 }
+void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0;}
 void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
 void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }

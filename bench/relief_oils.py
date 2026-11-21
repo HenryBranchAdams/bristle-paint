@@ -14,8 +14,9 @@ from terminal_turn import registered_end
 from track_ground import GROUND, OLD, experiment, fit, gesture, on_ground, prepare_mark, rgb_samples, save, smudges
 
 
-def main(archive,gap=False):
-    output=OUT.parent/"moving-gap" if gap else OUT
+def main(archive,gap=False,sliding=False):
+    gap=gap or sliding
+    output=OUT.parent/("sliding-gap" if sliding else "moving-gap") if gap else OUT
     with np.load(GROUND) as bed:
         relief=bed["plain_relief_um"]
     plate=Image.new("RGB",(900,540),"white")
@@ -37,10 +38,11 @@ def main(archive,gap=False):
                 sites=(xy-low)*scale
                 entry=dict(series=series,mark=mark,cases={})
                 frames=[("Real oil",scan)]
-                for mode in ((0,"gap") if gap else range(6)):
+                modes=("gap","sliding-gap") if sliding else ((0,"gap") if gap else range(6))
+                for mode in modes:
                     lib.trial_route(0 if gap else mode)
-                    if mode=="gap":
-                        doc["wet_rework"]["squeeze_routing"]="gap"
+                    if mode in ("gap","sliding-gap"):
+                        doc["wet_rework"]["squeeze_routing"]=mode
                     frame,_,error=render(doc)
                     signal=image_contrast(rgb_samples(np.asarray(frame,dtype=float),sites),params)
                     metrics={}
@@ -51,10 +53,12 @@ def main(archive,gap=False):
                         metrics[label]=dict(valid=int(mask.sum()),dark=int(dark.sum()),predicted=int(predicted.sum()),
                                             coincident=int((dark&predicted).sum()),contrast_mae=float(np.mean(abs(signal[mask]-ref[mask]))))
                     entry["cases"][mode]=dict(regions=metrics,balance=error)
-                    if mode in (0,3,"gap"):
+                    if mode in (0,3,"gap","sliding-gap"):
                         inv=np.linalg.inv(np.vstack([transform.T,[0,0,1]]))[:2]
                         inv[:,2]-=low
-                        frames.append(("Current pressure" if mode==0 else ("Moving bristle gap" if gap else "Receiving film eases the rise"),
+                        label={0:"Current pressure",3:"Receiving film eases the rise","gap":"Moving bristle gap",
+                               "sliding-gap":"Moving gap with sliding" }[mode]
+                        frames.append((label,
                                        frame.transform(scan.size,Image.Transform.AFFINE,(inv*scale).ravel(),Image.Resampling.BILINEAR,
                                                        fillcolor=tuple(params["paper"]))))
                 rows.append(entry)
@@ -81,5 +85,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path)
     p.add_argument("--gap",action="store_true")
+    p.add_argument("--sliding",action="store_true")
     args=p.parse_args()
-    main(args.archive,args.gap)
+    main(args.archive,args.gap,args.sliding)

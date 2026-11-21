@@ -8,6 +8,7 @@ extern "C" void trial_moving_ridge(int scale,int steps_per_unit,int mode,int mir
     e.stroke_number=1; e.full_indent_um=500; e.paint_unit_um=40;
     e.pressure_rim=true;
     if (mode) bp_gap_pitch(&e,200./scale);
+    bp_sliding_contact(&e,mode==2);
     double center0=0;
     for (int y=0;y<h;++y) for (int col=0;col<w;++col) {
         double x=((mirror ? w-1-col : col)+.5)/scale;
@@ -25,9 +26,12 @@ extern "C" void trial_moving_ridge(int scale,int steps_per_unit,int mode,int mir
         double x=6.+double(k)/steps_per_unit;
         if (mirror) x=44.-x;
         SqueezePatch::Tip left{x*scale,9.2*scale,1.75*scale,.25,-100};
+        left.dx=(mirror ? -scale : scale)/double(steps_per_unit);
+        left.sustained=k>0;
         auto right=left;
         right.y=10.8*scale;
-        e.squeeze({left,right},0,0,5);
+        if (mode==3) e.slide_under_tips({left,right},0,0,5);
+        else e.squeeze({left,right},0,0,5);
     }
     double far=0,over=0,center=0;
     for (int y=0;y<h;++y) for (int col=0;col<w;++col) {

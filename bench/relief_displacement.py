@@ -24,6 +24,7 @@ def kernel(extra_source=""):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder)
         source = engine.SOURCE.read_text()
+        source = source.replace("static constexpr bool limit_sliding_to_film=true;", "bool limit_sliding_to_film=!trial_flooded;")
         source = source.replace("bool gap_wet_film=true;", "bool gap_wet_film=trial_spread!=0;")
         source = source.replace("double film=std::min(1.,wet/excluded);",
                                 "double film=trial_spread==2 ? 1. : std::min(1.,wet/excluded);")
@@ -50,7 +51,8 @@ def kernel(extra_source=""):
         assert source.count(include) == 1
         source = source.replace(include,include+'\n#include "relief_displacement.hpp"')
         trial = path/"bristle.cpp"
-        trial.write_text('static int trial_spread=1;\nextern "C" void trial_gap_open(int on){trial_spread=on;}\n'
+        trial.write_text('static bool trial_flooded=false;\nextern "C" void trial_flooded_disk(int on){trial_flooded=on!=0;}\n'
+                         'static int trial_spread=1;\nextern "C" void trial_gap_open(int on){trial_spread=on;}\n'
                          'static int relief_trial=0;\nextern "C" void trial_route(int on){relief_trial=on;}\n'+
                          source+'\n'+(BENCH/"relief_coupon.cpp").read_text()+extra_source)
         for header in engine.SOURCE.parent.glob("*.hpp"):
@@ -152,10 +154,11 @@ def fourth_pull(lib,load,mode,split=False,scale=4,aligned=False):
         for action in doc["actions"][:-1]:
             brush.apply(action)
         result["incoming"]=brush.brush_inventory("flat")
-        lib.trial_route({"still":0,"stock":0,"relief":1,"front":2,"coated":3,"film":4,"both":5,"gap":0}[mode])
-        if mode=="gap":
+        lib.trial_route({"still":0,"stock":0,"relief":1,"front":2,"coated":3,"film":4,"both":5,"gap":0,"sliding-gap":0}[mode])
+        if mode in ("gap","sliding-gap"):
+            brush.lib.bp_sliding_contact(brush.handle,mode=="sliding-gap")
             brush.lib.bp_gap_pitch(brush.handle,200/scale)
-            brush.config["wet_rework"]["squeeze_routing"]="gap"
+            brush.config["wet_rework"]["squeeze_routing"]=mode
         if mode=="still":
             brush.config["wet_rework"]["squeeze_depth"]=0
         action=doc["actions"][-1]

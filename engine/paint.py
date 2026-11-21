@@ -24,6 +24,7 @@ from film_view import FilmView
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
+GAP_REFERENCE_ENGINE = "cbf4f0416b3b62ec4861642fefa240aa0931f1bb589edf91b16e7a5757195376"
 ORDERED_REFERENCE_ENGINE = "f7b8392b64c0f24ff9634c7e0a0f6830b537c164ced146d57a111d067c585cfd"
 COLOR_REFERENCE_ENGINE = "4d09d94b3c6cff0bb8c190d91672605f5f42cd03cf111e192dbd8ffb556af3c1"
 LAYER_REFERENCE_ENGINE = "20421a1f7cb2bec18b037b530feb8c25e5a7c22a3ed70f3ceabe827ea8d3c255"
@@ -198,7 +199,7 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
-    if row["engine"] not in (ENGINE_ID,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
+    if row["engine"] not in (ENGINE_ID,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
                              REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
                              MATERIAL_GRID_REFERENCE_ENGINE,TIP_PROFILE_REFERENCE_ENGINE,BEND_REFERENCE_ENGINE):

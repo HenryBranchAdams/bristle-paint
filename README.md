@@ -18,6 +18,8 @@ To leave a lighter passage and keep paint for the next one, ease pressure before
 
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)
 
+Sliding contact can also be tested on the same gesture. It moves a thick wet film forward and exposes an error in how the model distributes that motion between colors at different depths. [Whole strokes, native oil details and the two-color test](outputs/paint-physics/Sliding-gap.md)
+
 To start with these settings on a blank canvas, create the example journal once and fork its initial revision. The new journal accepts one JSON action per line.
 
 ```sh

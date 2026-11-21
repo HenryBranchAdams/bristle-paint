@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+Sliding the wetted part of the tip carried a thick film 0.077 mm forward across a test ridge and kept 255 of 423 skipped sites bare on a depleted stroke. A two-color shear test then exposed excess movement in the upper coat and zero movement in the lower one, despite correct total travel. The recommended flat keeps pressure routing. [Tagged films, real oil endings and replay](Sliding-gap.md)
+
 At 50 µm, computing the space under moving bristles kept 343 of 423 skipped sites bare on a depleted pull. In a wet crossing it reduced the forward pile from 0.926 to 0.031 nL and increased the blue on both subsequent prints. The optional solver improves dry openings, while the recommended flat retains pressure routing. A sliding two-tip test isolates the lack of forward film motion. [Moving bristles, native oil details and a replay](Moving-gap.md)
 
 A finite wet puddle exposed a pressure-routing error. Squeezing a 20 µm film down to 16 µm sent 21.1% of the paint outside a plate wider than the expected wet footprint. A gap-limited reference solver kept it inside and predicted the 99%-mass radius within 0.012 mm at the finest pitch. Five simpler routing changes traded shallow dry tracks against the size of the wet bead and missed the dark endpoints on six scanned oils. The recommended flat keeps its settings. Next connect the available gap under moving bristles to the advancing liquid edge. [Finite puddle, wet crossings and real oil scans](Confined-paint.md)

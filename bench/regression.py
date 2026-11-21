@@ -563,6 +563,7 @@ def run(strict_reference=False,performance=False):
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
         receipt["gap_journal"] = squeeze_journal(folder/"gap", "pressure-rim/pressure/enabled.json", routing="gap")
+        receipt["sliding_journal"] = squeeze_journal(folder/"slide", "pressure-rim/pressure/enabled.json", routing="sliding-gap")
         receipt["workable_layer_journal"] = squeeze_journal(folder/"workable", "ferrule-turn/turned-crossing.json", workable=True)
         receipt["material_views"] = material_views(folder)
         receipt["taper"] = taper_control(folder)

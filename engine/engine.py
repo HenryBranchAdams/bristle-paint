@@ -24,7 +24,8 @@ SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
                                                 SOURCE.parent / "layers.hpp", SOURCE.parent / "aging.hpp", SOURCE.parent / "feed.hpp",
-                                                SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp"))
+                                                SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp",
+                                                SOURCE.parent / "sliding_contact.hpp"))
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
 _BINDING = None
@@ -105,6 +106,7 @@ def binding():
         "bp_rework_depth": (None, [ptr, number]),
         "bp_pressure_rim": (None, [ptr, integer]),
         "bp_gap_stats": (None, [ptr, ct.POINTER(ct.c_double)]),
+        "bp_sliding_contact": (None, [ptr, ct.c_int]),
         "bp_gap_pitch": (None, [ptr, ct.c_double]),
         "bp_squeeze_depth": (None, [ptr, number]),
         "bp_squeeze_stats": (None, [ptr, ct.POINTER(ct.c_double)]),
@@ -313,9 +315,9 @@ def config_of(document):
                 raise ValueError("wet_rework.pickup_layers must be workable")
             config["wet_rework"]["pickup_layers"] = "workable"
         if "squeeze_routing" in option:
-            if option["squeeze_routing"] not in ("pressure","gap") or "squeeze_depth" not in option:
-                raise ValueError("squeeze_routing must select pressure or gap and requires a squeeze_depth")
-            if option["squeeze_routing"]=="gap" and "ground_map" not in surface:
+            if option["squeeze_routing"] not in ("pressure","gap","sliding-gap") or "squeeze_depth" not in option:
+                raise ValueError("squeeze_routing must select pressure, gap or sliding-gap and requires a squeeze_depth")
+            if option["squeeze_routing"] in ("gap","sliding-gap") and "ground_map" not in surface:
                 raise ValueError("gap routing needs a ground_map with physical pitch and height")
             config["wet_rework"]["squeeze_routing"]=option["squeeze_routing"]
         if "squeeze_depth" in option:
@@ -392,8 +394,9 @@ class Engine:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
             if "pickup_layers" in c["wet_rework"]:
                 self.lib.bp_pickup_undercoat(self.handle, 1)
-            if c["wet_rework"].get("squeeze_routing")=="gap":
+            if c["wet_rework"].get("squeeze_routing") in ("gap","sliding-gap"):
                 mm=c["canvas"]["ground_map"]["mm_per_unit"]
+                self.lib.bp_sliding_contact(self.handle,c["wet_rework"]["squeeze_routing"]=="sliding-gap")
                 self.lib.bp_gap_pitch(self.handle,1000*mm/self.pixels_per_unit)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
                 self.lib.bp_pressure_rim(self.handle,1)
@@ -751,7 +754,7 @@ class Engine:
             self.lib.bp_squeeze_stats(self.handle,displacement)
             result["last_stroke"]["displaced_volume"]=displacement[0]
             result["last_stroke"]["displaced_donor"]=displacement[1]
-        if self.config.get("wet_rework",{}).get("squeeze_routing")=="gap":
+        if self.config.get("wet_rework",{}).get("squeeze_routing") in ("gap","sliding-gap"):
             statuses=(ct.c_double*4)()
             self.lib.bp_gap_stats(self.handle,statuses)
             result["last_stroke"]["gap_steps"]=dict(zip(("idle","projected","sealed","unconverged"),map(int,statuses)))

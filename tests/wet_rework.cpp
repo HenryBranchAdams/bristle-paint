@@ -318,7 +318,51 @@ static void gap_tip_controls() {
     }
 }
 
+// The two-wall, no-slip solution moves the center of a compact patch by half
+// the wall travel. Include diagonal, subdivided and opposing wall motions.
+static void sliding_controls() {
+    SlidingFace partial;
+    partial.cover(.1,.5,.3);
+    partial.cover(.3,.7,-.1);
+    close_to(partial.mean_film_travel(),.5*(.2*.3+.2*.1-.2*.1));
+    for (int kind=0;kind<7;++kind) {
+        Engine e(24,18,13,0xffffff,60,false,1);
+        bp_rework_depth(&e,2);
+        e.stroke_number=1;
+        Cell &source=e.canvas[9*e.w+12];
+        source.exposed.add(1,{0,0,1,1});
+        source.bound=2;
+        e.paint_unit_um=40; e.gap_pixel_um=50;
+        // A flat platen over a uniform-depth wet film, with a compact donor.
+        for (Cell &c:e.canvas) {
+            c.exposed.add(&c==&source ? 2 : 3,{1,0,0,0});
+            c.bound=2;
+        }
+        SqueezePatch::Tip tip{12,9,60,100,200,1.2,-.6,true};
+        if (kind==1) {tip.dx=-1.2; tip.dy=.6;}
+        if (kind==3) tip.sustained=false;
+        if (kind==6) tip.plane_um=280; // Entire wall above even the blue patch.
+        auto second=tip;
+        if (kind==4) {second.dx=-tip.dx; second.dy=-tip.dy;}
+        std::vector<SqueezePatch::Tip> tips={tip};
+        if (kind==2 || kind==4) tips.push_back(second);
+        e.slide_under_tips(tips,kind==5 ? 780 : 0,0,5);
+        double xshift=0,yshift=0;
+        for (int y=0;y<e.h;++y) for (int x=0;x<e.w;++x) {
+            const Cell &c=e.canvas[y*e.w+x];
+            double film=c.exposed.amount*c.exposed.color.tracer+c.pass.amount*c.pass.color.tracer+c.buried.amount*c.buried.color.tracer;
+            xshift+=(x-12)*film; yshift+=(y-9)*film;
+            assert(film>=-1e-12);
+        }
+        close_to(xshift,kind<3 ? .5*tip.dx : 0);
+        close_to(yshift,kind<3 ? .5*tip.dy : 0);
+        close_to(bp_canvas_donor(&e),1);
+        close_to(bp_canvas_amount(&e),24*18*5,1e-5);
+    }
+}
+
 int main() {
+    sliding_controls();
     confined_charge();
     gap_tip_controls();
     rework_aged_stack();
