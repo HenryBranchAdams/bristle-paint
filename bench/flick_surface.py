@@ -17,7 +17,7 @@ DONOR = {"op": "stroke", "brush": "flat", "points": [
     [290, 165, 91, .78, 90], [360, 188, 91, 0, 90]]}
 
 
-def compare(starter, support, case):
+def compare(starter, support, case, *, stroke=None, receivers=False):
     doc = geometry(starter, support, large=True)
     doc["brushes"]["flat"] = 50
     # Keep the same donor relief for the wet and set comparison.
@@ -27,7 +27,7 @@ def compare(starter, support, case):
     if case == "set":
         prepare.append({"op": "wait", "seconds": 13 * doc["open_seconds"]})
     charge = dict(red, amount=.2 if case == "light" else .86)
-    stroke = gesture(doc, False)
+    stroke = stroke or gesture(doc, False)
     doc["actions"] = [*prepare, charge, stroke]
     with Engine(doc) as brush:
         for action in [*prepare, charge]:
@@ -53,6 +53,27 @@ def compare(starter, support, case):
         supplied = tracer["supplied"] - tracer["wiped"] if tracer else 0.
         tag_error = supplied - blue_held - brush.lib.bp_canvas_donor(brush.handle)
         assert max(abs(end["balance_error"]), abs(tag_error)) < .003
+        continuations = []
+        if receivers:
+            from lift_gesture_replay import receiver_actions
+            held = blue_held
+            for next_stroke in receiver_actions(starter):
+                bed = np.asarray(brush.surface("amount")).reshape(brush.height, brush.width)
+                def clean(block):
+                    events = np.frombuffer(block, dtype=EVENT)
+                    assert not bed[events["y"], events["x"]].any()
+                brush.apply(next_stroke, transfer_sink=clean)
+                state = brush.stats()
+                tracker = state.get("tracer")
+                assert tracker or not prepare
+                tag = tracker["on_brushes"]["flat"] if tracker else 0.
+                received = tracker["last_deposited"] - tracker["last_picked_up"] if tracker else 0.
+                available = tracker["supplied"] - tracker["wiped"] if tracker else 0.
+                error = available - tag - brush.lib.bp_canvas_donor(brush.handle)
+                assert max(abs(held-tag-received), abs(error), abs(state["balance_error"])) < .003
+                continuations.append(dict(net=state["last_stroke"]["deposited"]-state["last_stroke"]["picked_up"],
+                                          donor=received, remaining=state["brushes"]["flat"]["load"]))
+                held = tag
     pair = observe(doc, crop=CROP)
     assert np.array_equal(film.ravel(), pair["amount"])
     backing = np.array(response(pair)[1]).reshape(film.shape)
@@ -68,7 +89,8 @@ def compare(starter, support, case):
             relief_before_um=float(np.ptp(np.percentile(before[k], [5, 95]))),
             relief_after_um=float(np.ptp(np.percentile(after[k], [5, 95]))),
             ground_correlation_at_obscuring_sites=corr)
-    return dict(support=support, sample=doc["canvas"]["ground_map"]["sample_id"], case=case,
+    continuation = dict(clean_prints=continuations, initial_surface_um=before) if receivers else {}
+    return dict(**continuation, support=support, sample=doc["canvas"]["ground_map"]["sample_id"], case=case,
                 load=start, remaining=end["brushes"]["flat"]["load"], donor_held=blue_held,
                 exchange=end["last_stroke"], mass_error=end["balance_error"], tag_error=tag_error,
                 material=pair["state"], patches=regions), rgb

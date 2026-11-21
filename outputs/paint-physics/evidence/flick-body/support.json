@@ -1,0 +1,725 @@
+{
+  "kernel": "ca34e45412654acb",
+  "patches": {
+    "body": [
+      115,
+      42,
+      18,
+      18
+    ],
+    "crossing": [
+      96,
+      85,
+      28,
+      15
+    ],
+    "tail": [
+      71,
+      113,
+      36,
+      20
+    ]
+  },
+  "max_initial_height_delta_um": {
+    "smooth": 3.814697265625e-06,
+    "prepared": 7.62939453125e-06
+  },
+  "rows": [
+    {
+      "clean_prints": [
+        {
+          "net": 19.82378,
+          "donor": 0.0,
+          "remaining": 330.25034
+        },
+        {
+          "net": 16.70471,
+          "donor": 0.0,
+          "remaining": 313.54563
+        }
+      ],
+      "support": "smooth",
+      "sample": "Smooth / uniform zero-height control",
+      "case": "light",
+      "load": 386.58214,
+      "remaining": 350.07413,
+      "donor_held": 0.0,
+      "exchange": {
+        "deposited": 36.50799,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.11517,
+        "lift_film_deposited": 22.77809,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 16.040365328495067,
+            "mean_ms": 494.10108985128153,
+            "last_ms": 557.2857142857143,
+            "mean_center_clearance_um": -155.04314613906087,
+            "volume_above_surface": 0.1169723660416544
+          },
+          "pinned_foot": {
+            "volume": 1.5780026970423933,
+            "mean_ms": 524.0921321735639,
+            "last_ms": 547.8571428571429,
+            "mean_center_clearance_um": -42.49376002673234,
+            "volume_above_surface": 0.25275524744938593,
+            "volume_at_break": 0.10555029532406479
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 3.717518394915282,
+          "tip": 12.322846933579745,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 6.73773,
+        "release_bead_deposited": 1.578,
+        "displaced_volume": 15.689099848604362,
+        "displaced_donor": 0.0
+      },
+      "mass_error": 1.4e-05,
+      "tag_error": 0.0,
+      "material": "47532099f5e5b979217cf1e6425ee94afd72c11ee5b229b9028f19cb56248503",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.2722683250904083,
+          "mean_red_um": 6.01809024810791,
+          "relief_before_um": 0.0,
+          "relief_after_um": 2.021753239631651,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.3733140826225281,
+          "mean_red_um": 4.404767036437988,
+          "relief_before_um": 0.0,
+          "relief_after_um": 5.356789302825927,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "tail": {
+          "bare": 0.28194444444444444,
+          "direct_deposit": 0.6763888888888889,
+          "obscuring": 0.0,
+          "backing_visible": 0.9879041910171509,
+          "mean_red_um": 0.03847057744860649,
+          "relief_before_um": 0.0,
+          "relief_after_um": 0.1854294165968893,
+          "ground_correlation_at_obscuring_sites": null
+        }
+      }
+    },
+    {
+      "clean_prints": [
+        {
+          "net": 100.26407,
+          "donor": 0.0,
+          "remaining": 1483.71959
+        },
+        {
+          "net": 91.93182,
+          "donor": 0.0,
+          "remaining": 1391.78771
+        }
+      ],
+      "support": "smooth",
+      "sample": "Smooth / uniform zero-height control",
+      "case": "loaded",
+      "load": 1662.30321,
+      "remaining": 1583.98361,
+      "donor_held": 0.0,
+      "exchange": {
+        "deposited": 78.31951,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 18.93304,
+        "lift_film_deposited": 40.83498,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 29.24808718022153,
+            "mean_ms": 495.6329860940174,
+            "last_ms": 559.6428571428571,
+            "mean_center_clearance_um": -151.3866265962784,
+            "volume_above_surface": 0.266938656398716
+          },
+          "pinned_foot": {
+            "volume": 3.2519541706728887,
+            "mean_ms": 524.941308230478,
+            "last_ms": 550.2142857142857,
+            "mean_center_clearance_um": -40.642361127560754,
+            "volume_above_surface": 0.6041809961898252,
+            "volume_at_break": 0.052102180663496256
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 10.974305132461073,
+          "tip": 18.273782047760328,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 11.58689,
+        "release_bead_deposited": 3.25195,
+        "displaced_volume": 20.949944963490356,
+        "displaced_donor": 0.0
+      },
+      "mass_error": 8.6e-05,
+      "tag_error": 0.0,
+      "material": "67bd4dc9ae5d1631f0dd942a1fd7d74e79934da5930b28eb7dcc7b21ae749f2b",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.20923618972301483,
+          "mean_red_um": 8.176864624023438,
+          "relief_before_um": 0.0,
+          "relief_after_um": 1.953237295150756,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.2494543492794037,
+          "mean_red_um": 6.95530366897583,
+          "relief_before_um": 0.0,
+          "relief_after_um": 4.981357812881469,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "tail": {
+          "bare": 0.009722222222222222,
+          "direct_deposit": 0.9791666666666666,
+          "obscuring": 0.0,
+          "backing_visible": 0.9705836176872253,
+          "mean_red_um": 0.09553736448287964,
+          "relief_before_um": 0.0,
+          "relief_after_um": 0.39970886362498265,
+          "ground_correlation_at_obscuring_sites": null
+        }
+      }
+    },
+    {
+      "clean_prints": [
+        {
+          "net": 100.35276,
+          "donor": 0.5029980813026907,
+          "remaining": 1484.53265
+        },
+        {
+          "net": 91.9833,
+          "donor": 0.19658680238866608,
+          "remaining": 1392.54941
+        }
+      ],
+      "support": "smooth",
+      "sample": "Smooth / uniform zero-height control",
+      "case": "wet",
+      "load": 1662.30321,
+      "remaining": 1584.88547,
+      "donor_held": 0.7968336487032798,
+      "exchange": {
+        "deposited": 78.25286,
+        "picked_up": 0.83512,
+        "pickup_film_deposited": 18.9286,
+        "lift_film_deposited": 43.14394,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 30.653044457675207,
+            "mean_ms": 496.9604259172858,
+            "last_ms": 559.6428571428571,
+            "mean_center_clearance_um": -152.49765086161227,
+            "volume_above_surface": 0.3337030609212914
+          },
+          "pinned_foot": {
+            "volume": 0.7701225062877022,
+            "mean_ms": 535.5587276683535,
+            "last_ms": 562.0,
+            "mean_center_clearance_um": -19.29268574885007,
+            "volume_above_surface": 0.32786744610457674,
+            "volume_at_break": 0.016210621848586015
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 11.478568134466578,
+          "tip": 19.174476323208506,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 12.49089,
+        "release_bead_deposited": 0.77012,
+        "displaced_volume": 22.503496511388025,
+        "displaced_donor": 0.749301121963159
+      },
+      "mass_error": -5.5e-05,
+      "tag_error": -5.982886736433102e-05,
+      "material": "ea7fff4d8dff309aaaf63f92495f4c9e3e41b16b8d1867f8b9148d6c7dee7ede",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.20611125230789185,
+          "mean_red_um": 8.198841094970703,
+          "relief_before_um": 0.017916686553508,
+          "relief_after_um": 1.9369075536727909,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.9976190476190476,
+          "backing_visible": 0.008326680399477482,
+          "mean_red_um": 5.697361946105957,
+          "relief_before_um": 30.069228672981257,
+          "relief_after_um": 29.922700262069704,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "tail": {
+          "bare": 0.0,
+          "direct_deposit": 0.9805555555555555,
+          "obscuring": 0.12638888888888888,
+          "backing_visible": 0.679174542427063,
+          "mean_red_um": 0.2251998335123062,
+          "relief_before_um": 14.162614297866817,
+          "relief_after_um": 14.75130058164941,
+          "ground_correlation_at_obscuring_sites": null
+        }
+      }
+    },
+    {
+      "clean_prints": [
+        {
+          "net": 99.94567,
+          "donor": 0.0,
+          "remaining": 1481.60483
+        },
+        {
+          "net": 91.80427,
+          "donor": 0.0,
+          "remaining": 1389.80052
+        }
+      ],
+      "support": "smooth",
+      "sample": "Smooth / uniform zero-height control",
+      "case": "set",
+      "load": 1662.30321,
+      "remaining": 1581.55046,
+      "donor_held": 0.0,
+      "exchange": {
+        "deposited": 80.7528,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 18.9286,
+        "lift_film_deposited": 42.99146,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 30.66101288489103,
+            "mean_ms": 496.96888351640064,
+            "last_ms": 559.6428571428571,
+            "mean_center_clearance_um": -152.48425867611758,
+            "volume_above_surface": 0.36846848063418974
+          },
+          "pinned_foot": {
+            "volume": 3.4285040372596995,
+            "mean_ms": 526.6266437684617,
+            "last_ms": 552.5714285714286,
+            "mean_center_clearance_um": -47.87146831420923,
+            "volume_above_surface": 0.5806411207195197,
+            "volume_at_break": 0.007980526075698435
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 11.475870736898917,
+          "tip": 19.185142147991957,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 12.33045,
+        "release_bead_deposited": 3.4285,
+        "displaced_volume": 21.790426988627868,
+        "displaced_donor": 0.0
+      },
+      "mass_error": -0.000111,
+      "tag_error": -5.9755312349807355e-05,
+      "material": "644e79300e53261950f5aed35ccac8c49711862415336058d188e041891de65a",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.2086176723241806,
+          "mean_red_um": 8.193949699401855,
+          "relief_before_um": 0.017916684970259625,
+          "relief_after_um": 1.9453587055206292,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 1.0,
+          "backing_visible": 0.006899747531861067,
+          "mean_red_um": 7.433709621429443,
+          "relief_before_um": 30.069228696823117,
+          "relief_after_um": 33.20962743759155,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "tail": {
+          "bare": 0.005555555555555556,
+          "direct_deposit": 0.9805555555555555,
+          "obscuring": 0.08888888888888889,
+          "backing_visible": 0.6855990290641785,
+          "mean_red_um": 0.12978866696357727,
+          "relief_before_um": 14.162614297866817,
+          "relief_after_um": 14.340597036847608,
+          "ground_correlation_at_obscuring_sites": null
+        }
+      }
+    },
+    {
+      "clean_prints": [
+        {
+          "net": 19.74907,
+          "donor": 0.0,
+          "remaining": 330.63762
+        },
+        {
+          "net": 16.5371,
+          "donor": 0.0,
+          "remaining": 314.10051
+        }
+      ],
+      "support": "prepared",
+      "sample": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+      "case": "light",
+      "load": 386.58214,
+      "remaining": 350.3867,
+      "donor_held": 0.0,
+      "exchange": {
+        "deposited": 36.19546,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.11615,
+        "lift_film_deposited": 22.44433,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 15.829423389195393,
+            "mean_ms": 493.67818069419167,
+            "last_ms": 559.6428571428571,
+            "mean_center_clearance_um": -158.98082426868478,
+            "volume_above_surface": 0.1826018284525348
+          },
+          "pinned_foot": {
+            "volume": 1.5481490300717269,
+            "mean_ms": 524.6162681745974,
+            "last_ms": 554.9285714285714,
+            "mean_center_clearance_um": -35.43524628923469,
+            "volume_above_surface": 0.3898994075389055,
+            "volume_at_break": 0.12933703238377348
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 3.6507196023080497,
+          "tip": 12.178703786887318,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 6.61491,
+        "release_bead_deposited": 1.54815,
+        "displaced_volume": 15.750844045556276,
+        "displaced_donor": 0.0
+      },
+      "mass_error": -1e-05,
+      "tag_error": 0.0,
+      "material": "775781d4d383b9760e807da6006839fd624cf3760f46577fbf05fbb5539c0e02",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.27074694633483887,
+          "mean_red_um": 6.0634331703186035,
+          "relief_before_um": 45.05923147201538,
+          "relief_after_um": 45.741138172149654,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.3840065598487854,
+          "mean_red_um": 4.1160664558410645,
+          "relief_before_um": 50.90221424102781,
+          "relief_after_um": 51.71545648574828,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "tail": {
+          "bare": 0.25972222222222224,
+          "direct_deposit": 0.6097222222222223,
+          "obscuring": 0.0,
+          "backing_visible": 0.9854661822319031,
+          "mean_red_um": 0.046462271362543106,
+          "relief_before_um": 56.54735708236691,
+          "relief_after_um": 56.65896768569944,
+          "ground_correlation_at_obscuring_sites": null
+        }
+      }
+    },
+    {
+      "clean_prints": [
+        {
+          "net": 98.64622,
+          "donor": 0.0,
+          "remaining": 1485.74276
+        },
+        {
+          "net": 90.38747,
+          "donor": 0.0,
+          "remaining": 1395.35534
+        }
+      ],
+      "support": "prepared",
+      "sample": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+      "case": "loaded",
+      "load": 1662.30321,
+      "remaining": 1584.38897,
+      "donor_held": 0.0,
+      "exchange": {
+        "deposited": 77.91433,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 19.23345,
+        "lift_film_deposited": 40.36393,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 29.00244597881905,
+            "mean_ms": 495.4477031644092,
+            "last_ms": 559.6428571428571,
+            "mean_center_clearance_um": -152.89447812782768,
+            "volume_above_surface": 0.39507306974394524
+          },
+          "pinned_foot": {
+            "volume": 3.1622109624094037,
+            "mean_ms": 525.7821599973088,
+            "last_ms": 557.2857142857143,
+            "mean_center_clearance_um": -34.711289092111095,
+            "volume_above_surface": 0.7240318701733486,
+            "volume_at_break": 0.0820045885629952
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 10.867388246584717,
+          "tip": 18.135057732234245,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 11.36148,
+        "release_bead_deposited": 3.16221,
+        "displaced_volume": 21.08080734473053,
+        "displaced_donor": 0.0
+      },
+      "mass_error": -9.1e-05,
+      "tag_error": 0.0,
+      "material": "a17896e42dbb0a1c69c892df101da2bc993547ab3ee868934881c23dae2f8097",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.20842912793159485,
+          "mean_red_um": 8.210927963256836,
+          "relief_before_um": 45.05923147201538,
+          "relief_after_um": 45.77172851562496,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.26230135560035706,
+          "mean_red_um": 6.551781177520752,
+          "relief_before_um": 50.90221424102781,
+          "relief_after_um": 53.99200019836424,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "tail": {
+          "bare": 0.002777777777777778,
+          "direct_deposit": 0.9888888888888889,
+          "obscuring": 0.0,
+          "backing_visible": 0.9671735167503357,
+          "mean_red_um": 0.10964417457580566,
+          "relief_before_um": 56.54735708236691,
+          "relief_after_um": 56.676228141784634,
+          "ground_correlation_at_obscuring_sites": null
+        }
+      }
+    },
+    {
+      "clean_prints": [
+        {
+          "net": 98.68291,
+          "donor": 0.4828557158452542,
+          "remaining": 1486.14971
+        },
+        {
+          "net": 90.41496,
+          "donor": 0.19044078497300765,
+          "remaining": 1395.73475
+        }
+      ],
+      "support": "prepared",
+      "sample": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+      "case": "wet",
+      "load": 1662.30321,
+      "remaining": 1584.83258,
+      "donor_held": 0.7701265396327821,
+      "exchange": {
+        "deposited": 78.27724,
+        "picked_up": 0.80639,
+        "pickup_film_deposited": 19.22757,
+        "lift_film_deposited": 42.90356,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 30.44872317338828,
+            "mean_ms": 496.8161486668781,
+            "last_ms": 559.6428571428571,
+            "mean_center_clearance_um": -153.6487229467565,
+            "volume_above_surface": 0.4114292018509735
+          },
+          "pinned_foot": {
+            "volume": 0.8452515631417157,
+            "mean_ms": 533.4704013079653,
+            "last_ms": 562.0,
+            "mean_center_clearance_um": -26.14362360791438,
+            "volume_above_surface": 0.25975809864044663,
+            "volume_at_break": 0.02462094319386665
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 11.389118920117745,
+          "tip": 19.059604253270532,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 12.45484,
+        "release_bead_deposited": 0.84525,
+        "displaced_volume": 22.644490083726772,
+        "displaced_donor": 0.7381901050841936
+      },
+      "mass_error": -0.000217,
+      "tag_error": -7.764761221551453e-06,
+      "material": "b47b6a3fe7a75fc6699a5e53de5eefd62614fc551ff17be8874f2e9ecb9ee3ed",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.20476673543453217,
+          "mean_red_um": 8.231225967407227,
+          "relief_before_um": 45.05923147201538,
+          "relief_after_um": 45.75968904495235,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.9904761904761905,
+          "backing_visible": 0.009284534491598606,
+          "mean_red_um": 5.600125789642334,
+          "relief_before_um": 54.218723726272565,
+          "relief_after_um": 54.02488288879394,
+          "ground_correlation_at_obscuring_sites": 0.8353025164784411
+        },
+        "tail": {
+          "bare": 0.0,
+          "direct_deposit": 0.9958333333333333,
+          "obscuring": 0.12361111111111112,
+          "backing_visible": 0.6901192665100098,
+          "mean_red_um": 0.21728156507015228,
+          "relief_before_um": 60.1509434700012,
+          "relief_after_um": 61.036636638641326,
+          "ground_correlation_at_obscuring_sites": 0.9863685790008084
+        }
+      }
+    },
+    {
+      "clean_prints": [
+        {
+          "net": 98.29275,
+          "donor": 0.0,
+          "remaining": 1483.32757
+        },
+        {
+          "net": 90.24478,
+          "donor": 0.0,
+          "remaining": 1393.08289
+        }
+      ],
+      "support": "prepared",
+      "sample": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+      "case": "set",
+      "load": 1662.30321,
+      "remaining": 1581.62032,
+      "donor_held": 0.0,
+      "exchange": {
+        "deposited": 80.68307,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 19.22757,
+        "lift_film_deposited": 42.75364,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 30.461156774759463,
+            "mean_ms": 496.8293462655398,
+            "last_ms": 559.6428571428571,
+            "mean_center_clearance_um": -153.6019094423183,
+            "volume_above_surface": 0.4155429870935281
+          },
+          "pinned_foot": {
+            "volume": 3.407401207052658,
+            "mean_ms": 526.5119086374109,
+            "last_ms": 557.2857142857143,
+            "mean_center_clearance_um": -47.56547830397146,
+            "volume_above_surface": 0.4422944222314982,
+            "volume_at_break": 0.03514335729414597
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 11.388426167686651,
+          "tip": 19.07273060707233,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 12.29249,
+        "release_bead_deposited": 3.4074,
+        "displaced_volume": 21.935989300221948,
+        "displaced_donor": 0.0
+      },
+      "mass_error": -0.000184,
+      "tag_error": -7.525290470766777e-06,
+      "material": "081546210577d1e9ccd4e9b61662bf991e2bc6cb09676c0a63188846bd768184",
+      "patches": {
+        "body": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.0,
+          "backing_visible": 0.20795977115631104,
+          "mean_red_um": 8.22597885131836,
+          "relief_before_um": 45.05923147201538,
+          "relief_after_um": 45.77176375389095,
+          "ground_correlation_at_obscuring_sites": null
+        },
+        "crossing": {
+          "bare": 0.0,
+          "direct_deposit": 1.0,
+          "obscuring": 0.9880952380952381,
+          "backing_visible": 0.007835889235138893,
+          "mean_red_um": 7.115540504455566,
+          "relief_before_um": 54.218723726272565,
+          "relief_after_um": 55.563096690177865,
+          "ground_correlation_at_obscuring_sites": 0.8125799664333858
+        },
+        "tail": {
+          "bare": 0.0,
+          "direct_deposit": 0.9944444444444445,
+          "obscuring": 0.10277777777777777,
+          "backing_visible": 0.6941030025482178,
+          "mean_red_um": 0.14765623211860657,
+          "relief_before_um": 60.1509434700012,
+          "relief_after_um": 60.517515087127634,
+          "ground_correlation_at_obscuring_sites": 0.9872838477278811
+        }
+      }
+    }
+  ]
+}
