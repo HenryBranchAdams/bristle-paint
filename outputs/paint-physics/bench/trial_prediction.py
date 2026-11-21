@@ -80,7 +80,10 @@ def common(study, brush):
     if "wet_exchange" in config:
         result["wet_exchange"] = config["wet_exchange"]
     if "brush_feed" in config:
-        result["brush_feed"] = config["brush_feed"]
+        feed = config["brush_feed"]
+        effective_feed = feed["by_brush"].get(brush) if "by_brush" in feed else feed
+        if effective_feed is not None:
+            result["brush_feed"] = effective_feed
     return result
 
 

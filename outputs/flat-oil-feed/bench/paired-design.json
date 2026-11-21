@@ -1,0 +1,10 @@
+{
+  "question": "Can the blue brush's working length be inferred from both a blue mark and what a loaded red flat can carry out of it?",
+  "fit_red_ids": [2, 4, 8, 10],
+  "reserve_red_ids": [3, 5, 9, 12],
+  "additional_regression_ids": [14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27],
+  "donor_wet_length_widths": [0.125, 0.375, 1.0],
+  "freeze": "Keep the common brush recharge time and the red brush's full settings from the eight-donor development. Only the effective wet length on the blue brush may change. Obtain a single choice from four development crossings before scoring the other four. The thirteen earlier comparisons were already inspected.",
+  "loss": "On each mark, give equal weight to the mean squared error of the registered red-channel blue-donor profile and the mean squared error of the visible-blue signal in distance-by-width bins downstream on bare paper. Each training mark votes equally. Clip blue projection to [0,1] before averaging. Hold the optical references, path, coat, and camera fixed. Report leave-one-whole-training-mark-out choices.",
+  "limits": "This is an effective calibration for the archived donor/receiver pair. The paints, applied force, actual wetted length and initial charges are unknown."
+}

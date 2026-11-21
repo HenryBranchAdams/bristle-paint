@@ -1,0 +1,407 @@
+{
+  "kernel": "d1747efb56bebebf",
+  "design_sha256": "7333502507a7793ec24169d51069b0d87dfad326651adfead8d359148be0db22",
+  "selected": {
+    "by_brush": {
+      "donor": {
+        "wet_length_widths": 0.125,
+        "recharge_seconds": 0.16
+      },
+      "receiver": {
+        "wet_length_widths": 1.0,
+        "recharge_seconds": 0.16
+      }
+    }
+  },
+  "leave_one_out": {
+    "D": 0.125,
+    "E": 0.125,
+    "F": 0.125
+  },
+  "measurements": {
+    "0.125": {
+      "D": {
+        "charge_g": 8.0,
+        "observed_release_g": 5.1,
+        "interval_g": [
+          0.3945157998943934,
+          5.092100647485761
+        ],
+        "outside_fraction": 0.000987419064279793,
+        "absolute_fraction": 0.3821294689858881,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.3945157998943934
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.8845119123539262
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 1.080177836909638
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.931321125383662
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.8751581666499815
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 5.092100647485761
+          }
+        ]
+      },
+      "E": {
+        "charge_g": 10.0,
+        "observed_release_g": 6.3,
+        "interval_g": [
+          0.3986655552348949,
+          5.562525375712499
+        ],
+        "outside_fraction": 0.07374746242875005,
+        "absolute_fraction": 0.41380053870459177,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.3986655552348949
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.8853996882636388
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 1.1147840916831615
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 3.0046942687911997
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 2.005898698039095
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 5.562525375712499
+          }
+        ]
+      },
+      "F": {
+        "charge_g": 9.1,
+        "observed_release_g": 6.4,
+        "interval_g": [
+          0.39700440455704494,
+          5.375811690386147
+        ],
+        "outside_fraction": 0.11254816589163223,
+        "absolute_fraction": 0.47081877589930665,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.39700440455704494
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.8850592715665554
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 1.1012075139691564
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.97805464992271
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.9561573054962502
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 5.375811690386147
+          }
+        ]
+      }
+    },
+    "0.375": {
+      "D": {
+        "charge_g": 8.0,
+        "observed_release_g": 5.1,
+        "interval_g": [
+          0.3850526221257283,
+          4.801000058634651
+        ],
+        "outside_fraction": 0.03737499267066857,
+        "absolute_fraction": 0.39405559974949217,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.3850526221257283
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.884070021378482
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 1.0429990813579186
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.815701392355923
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.756508036171672
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 4.801000058634651
+          }
+        ]
+      },
+      "E": {
+        "charge_g": 10.0,
+        "observed_release_g": 6.3,
+        "interval_g": [
+          0.39463279018102476,
+          5.367476262353459
+        ],
+        "outside_fraction": 0.09325237376465409,
+        "absolute_fraction": 0.41906692625357084,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.39463279018102476
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.8853996882636388
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 1.1014123985816688
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.9577764127331414
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.9492868726728132
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 5.367476262353459
+          }
+        ]
+      },
+      "F": {
+        "charge_g": 9.1,
+        "observed_release_g": 6.4,
+        "interval_g": [
+          0.39115780847319015,
+          5.1497806975722105
+        ],
+        "outside_fraction": 0.13738673653052635,
+        "absolute_fraction": 0.4782562624131879,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.39115780847319015
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.8850592715665554
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 1.0805782190985274
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.9073477415923845
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.873284333937074
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 5.1497806975722105
+          }
+        ]
+      }
+    },
+    "1.0": {
+      "D": {
+        "charge_g": 8.0,
+        "observed_release_g": 5.1,
+        "interval_g": [
+          0.2761522157327261,
+          3.649612852252902
+        ],
+        "outside_fraction": 0.18129839346838722,
+        "absolute_fraction": 0.4535212238478858,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.2761522157327261
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.7288825208479589
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 0.7506045896880656
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.1471793926142055
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.278549684165623
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 3.649612852252902
+          }
+        ]
+      },
+      "E": {
+        "charge_g": 10.0,
+        "observed_release_g": 6.3,
+        "interval_g": [
+          0.31473105131625156,
+          4.3860783215155585
+        ],
+        "outside_fraction": 0.19139216784844412,
+        "absolute_fraction": 0.45635609357482965,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.31473105131625156
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.8056923552545467
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 0.8728391561301516
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.5035729051842495
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.5357205961094647
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 4.3860783215155585
+          }
+        ]
+      },
+      "F": {
+        "charge_g": 9.1,
+        "observed_release_g": 6.4,
+        "interval_g": [
+          0.29892216131861166,
+          4.068805656459879
+        ],
+        "outside_fraction": 0.2561752025868266,
+        "absolute_fraction": 0.5246610011986137,
+        "scenarios": [
+          {
+            "travel_widths": 1,
+            "pressure": 0.2,
+            "released_g": 0.29892216131861166
+          },
+          {
+            "travel_widths": 1,
+            "pressure": 0.5,
+            "released_g": 0.7750382556464038
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.2,
+            "released_g": 0.8232596385109523
+          },
+          {
+            "travel_widths": 3,
+            "pressure": 0.5,
+            "released_g": 2.361069230827418
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.2,
+            "released_g": 1.426414391792433
+          },
+          {
+            "travel_widths": 6,
+            "pressure": 0.5,
+            "released_g": 4.068805656459879
+          }
+        ]
+      }
+    }
+  }
+}

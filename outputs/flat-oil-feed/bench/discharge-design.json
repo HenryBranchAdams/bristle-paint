@@ -1,0 +1,7 @@
+{
+  "purpose": "Choose the blue depositor's effective working length using independently weighed discharge envelopes. Apply that choice to the oil comparison with the previously fitted receiver. The numerical charge in the oil scans is already fixed.",
+  "candidate_lengths_widths": [0.125, 0.375, 1.0],
+  "criterion": "For each of Grobert's three flats D, E, F, calculate the observed deposited fraction of the measured charge and the range of predicted fractions over the six existing motion assumptions. Minimize the mean squared distance of the observation outside that range, averaging equally over the three flats. Break ties using the smallest mean absolute difference across all individual scenarios and brushes. Report the entire range and the leave-one-head-out choices.",
+  "freeze": "Work only with the three original wet lengths, fixed recharge from the development fit, all previously specified pressure and travel assumptions, and four complete cycles. Do not inspect another oil replay under a new length until this choice is saved. Compare to the earlier fitted pair and to the exact fixed-blue-bed control.",
+  "limits": "These measurements concern emulsion in flat resin-bound bristle heads. The fitted pressure and travel of the scanned oil strokes and the true saturation along either tuft are unknown. The thirteen oil marks are regression cases already used in this work. Further blind evidence must use other documented strokes."
+}

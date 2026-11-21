@@ -95,7 +95,7 @@ def binding():
         "bp_add_brush": (integer, [ptr, number, u32]),
         "bp_load": (None, [ptr, integer, u32, number, number, number, integer, number, number]),
         "bp_split_wet_film": (None, [ptr, integer]),
-        "bp_set_brush_feed": (None, [ptr, ct.c_double, ct.c_double]),
+        "bp_set_brush_feed": (None, [ptr, integer, ct.c_double, ct.c_double]),
         "bp_charge_capacity": (integer, [ptr, integer, ct.c_double]),
         "bp_load_volume": (integer, [ptr, integer, u32, ct.c_double, number, number, integer, number, number,
                                      ct.POINTER(ct.c_double)]),
@@ -210,6 +210,21 @@ def charge_config(profile, ground, brushes):
     return result
 
 
+def feed_config(spec, brushes):
+    keys = ("wet_length_widths", "recharge_seconds")
+    def parameters(value):
+        fields(value, keys, "brush_feed")
+        return {k: number(value.get(k), k, 1e-9, 1e9) for k in keys}
+    if isinstance(spec, dict) and "by_brush" in spec:
+        fields(spec, ("by_brush",), "brush_feed")
+        named = spec["by_brush"]
+        fields(named, brushes, "brush_feed.by_brush")
+        if not named:
+            raise ValueError("supply at least one named brush feed")
+        return {"by_brush": {name: parameters(value) for name,value in named.items()}}
+    return parameters(spec)
+
+
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed"), "study")
@@ -247,10 +262,7 @@ def config_of(document):
     if "charge_calibration" in document:
         config["charge_calibration"] = charge_config(document["charge_calibration"],surface.get("ground_map",{}),brushes)
     if "brush_feed" in document:
-        spec = document["brush_feed"]
-        keys = ("wet_length_widths", "recharge_seconds")
-        fields(spec, keys, "brush_feed")
-        config["brush_feed"] = {k: number(spec.get(k), k, 1e-9, 1e9) for k in keys}
+        config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_exchange" in document:
         if document["wet_exchange"] != "film_split":
             raise ValueError("wet_exchange must be film_split")
@@ -311,9 +323,6 @@ class Engine:
             self.lib.bp_integrate_footprint(self.handle, 1)
         if "wet_exchange" in c:
             self.lib.bp_split_wet_film(self.handle, 1)
-        if "brush_feed" in c:
-            feed = c["brush_feed"]
-            self.lib.bp_set_brush_feed(self.handle, feed["wet_length_widths"], feed["recharge_seconds"])
         if "ground_map" in c["canvas"]:
             g = c["canvas"]["ground_map"]
             try:
@@ -346,6 +355,10 @@ class Engine:
                 self.close()
                 raise MemoryError("could not allocate brush")
             self.brushes[name] = index
+            feed = c.get("brush_feed", {})
+            profile = feed["by_brush"].get(name) if "by_brush" in feed else feed
+            if profile:
+                self.lib.bp_set_brush_feed(self.handle, index, profile["wet_length_widths"], profile["recharge_seconds"])
             if self.charge and name in self.charge.get("capacity_mm3",{}):
                 target = self.charge["capacity_mm3"][name] / self.volume_unit_mm3
                 if not self.lib.bp_charge_capacity(self.handle,index,target):

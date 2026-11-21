@@ -1,0 +1,167 @@
+{
+  "source_commit": "ac1949d",
+  "kernel": "3aa198dd624c9b5c",
+  "equal_mark_means": {
+    "near": {
+      "blue": {
+        "scan": 0.4005631563755182,
+        "before": 0.3891260463457841,
+        "after": 0.0003425283621954105
+      },
+      "mae": {
+        "before": 0.1836021920809379,
+        "after": 0.40022282417003924
+      },
+      "donor_volume_fraction": {
+        "before": 0.28227819960850936,
+        "after": 0.018140524625778198
+      }
+    },
+    "far": {
+      "blue": {
+        "scan": 0.3329152585222171,
+        "before": 0.226326306278889,
+        "after": 0.00011029786653055523
+      },
+      "mae": {
+        "before": 0.186411368732269,
+        "after": 0.3328086120577959
+      },
+      "donor_volume_fraction": {
+        "before": 0.1890849471092224,
+        "after": 0.008347158033687335
+      }
+    },
+    "donor_rms": {
+      "before": 0.14729202257719007,
+      "after": 0.10735048953762319
+    },
+    "path": [
+      {
+        "interval": [
+          0,
+          0.25
+        ],
+        "marks": 13,
+        "pale": {
+          "scan": 0.02739681151188173,
+          "before": 0.037383022201434864,
+          "after": 0.05156362494899764
+        },
+        "rgb_mae": {
+          "before": 22.268047727168263,
+          "after": 30.785476353831214
+        }
+      },
+      {
+        "interval": [
+          0.25,
+          0.5
+        ],
+        "marks": 13,
+        "pale": {
+          "scan": 0.0002897787144362487,
+          "before": 0.006895082141494628,
+          "after": 0.0017601750655361409
+        },
+        "rgb_mae": {
+          "before": 44.84769216941236,
+          "after": 74.74088428045253
+        }
+      },
+      {
+        "interval": [
+          0.5,
+          0.75
+        ],
+        "marks": 13,
+        "pale": {
+          "scan": 0.0,
+          "before": 0.08373238503744382,
+          "after": 0.006600693416690797
+        },
+        "rgb_mae": {
+          "before": 61.45942290961046,
+          "after": 68.37751717164669
+        }
+      },
+      {
+        "interval": [
+          0.75,
+          0.91
+        ],
+        "marks": 13,
+        "pale": {
+          "scan": 0.0010916559328038164,
+          "before": 0.24743606509500282,
+          "after": 0.012037344828266561
+        },
+        "rgb_mae": {
+          "before": 81.61488486468596,
+          "after": 61.8197744427027
+        }
+      },
+      {
+        "interval": [
+          0.91,
+          1.0
+        ],
+        "marks": 13,
+        "pale": {
+          "scan": 0.11563127331232986,
+          "before": 0.45274944327386024,
+          "after": 0.1590984748932523
+        },
+        "rgb_mae": {
+          "before": 73.82661778092586,
+          "after": 42.75425795752887
+        }
+      }
+    ]
+  },
+  "study14": {
+    "brushes": {
+      "donor": {
+        "hairs": 53,
+        "load": 6274.76031,
+        "fill": 0.847579,
+        "tip_color": "#1a52ef",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "receiver": {
+        "hairs": 49,
+        "load": 4195.85233,
+        "fill": 0.720253,
+        "tip_color": "#ff492f",
+        "picked_up_coat": 0.00538,
+        "between_hairs": 0.00478,
+        "coat_color": "#1a52ef"
+      }
+    },
+    "time_seconds": 1.071915,
+    "supplied": 13228.67457,
+    "wiped": 0.0,
+    "on_paper": 2758.06222,
+    "balance_error": -0.000291,
+    "last_stroke": {
+      "deposited": 1862.83756,
+      "picked_up": 233.16734,
+      "pickup_film_deposited": 0.0,
+      "lift_film_deposited": 78.454,
+      "interhair_film_deposited": 13.39363,
+      "release_bead_deposited": 16.36324
+    },
+    "tracer": {
+      "supplied": 7403.152572631836,
+      "wiped": 0.0,
+      "on_brushes": {
+        "donor": 6274.760307312012,
+        "receiver": 0.020993844832750057
+      },
+      "last_deposited": 233.14634205282078,
+      "last_picked_up": 233.16733672108634
+    }
+  }
+}

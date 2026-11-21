@@ -1,0 +1,39 @@
+{
+  "scale": 1,
+  "kernel": "d1747efb56bebebf",
+  "feed": {
+    "wet_length_widths": 1.0,
+    "recharge_seconds": 0.16
+  },
+  "modes": {
+    "before": {
+      "initial_brush_mg": 13.500000153203013,
+      "straight_mg": 1.0794995549699862,
+      "receiving_donor_mg": [
+        1.1348082494025802,
+        0.49209718086991494
+      ],
+      "receiving_net_mg": [
+        2.0090562161125725,
+        0.9796795891212129
+      ]
+    },
+    "after": {
+      "initial_brush_mg": 13.500000153203013,
+      "straight_mg": 8.483185415499863e-10,
+      "receiving_donor_mg": [
+        0.041654929991264224,
+        0.03604143368860454
+      ],
+      "receiving_net_mg": [
+        0.06347249202373383,
+        0.05817833525136062
+      ]
+    }
+  },
+  "donor_shape_total_variation": [
+    0.19302005964578692,
+    0.14743388842756003
+  ],
+  "evidence": "Numerical measured-charge fixture. The physical paint lot, timed profile and two donor assays remain to be captured."
+}

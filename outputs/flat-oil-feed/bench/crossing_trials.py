@@ -9,15 +9,15 @@ import numpy as np
 
 from experiment import (ACROSS, COLOR, DESIGN, OUT, PREVIOUS, Pair, archive, arrays, clean_window,
                         donor_profile, engine, fitted, loaded_replay, locations, read, rgb_samples,
-                        save, selected, smudges, study)
+                        save, selected, sha, smudges, study)
 sys.path.insert(1, str(PREVIOUS / "bench"))
 from lift_inventory import run_mark
 
 
-def compare(z, i, fit, scale, tmp):
+def compare(z, i, fit, scale, tmp, feed, version):
     pair = Pair(z, i, fit["source_widths"])
     doc = study(pair, fit, scale)
-    revised = dict(doc, brush_feed=selected())
+    revised = dict(doc, brush_feed=feed)
     old_dir = PREVIOUS / f"evidence/contact/{scale}x"
     real_dir = COLOR / "evidence/loaded-crossings/photographs"
     chips = json.loads((old_dir / f"{i:02d}.json").read_text())
@@ -28,9 +28,10 @@ def compare(z, i, fit, scale, tmp):
     audit = arrays(tmp / f"before/{scale}x/{i:02d}.npz")
     for key in old:
         np.testing.assert_array_equal(audit[key], old[key])
-    after, new_donor = loaded_replay.run(engine, z, i, scale, "feed", fit, study=revised, output=OUT, color_reference=chips)
-    new = arrays(OUT / f"feed/{scale}x/{i:02d}.npz")
-    receipt = json.loads((OUT / f"feed/{scale}x/{i:02d}.json").read_text())
+    after, new_donor = loaded_replay.run(engine, z, i, scale, version, fit, study=revised, output=OUT, color_reference=chips)
+    destination = OUT / version / f"{scale}x"
+    new = arrays(destination / f"{i:02d}.npz")
+    receipt = json.loads((destination / f"{i:02d}.json").read_text())
     assert chips["ledger"]["supplied"] == receipt["ledger"]["supplied"]
     # Both feeding modes carry the same two tube colors and start with the same charged brushes.
     photographed_donor = read(z, pair.name + "_before.png", "RGB", pair.size)
@@ -64,17 +65,28 @@ def compare(z, i, fit, scale, tmp):
     if scale == 2:
         scores["inventory"] = run_mark(revised,pair,1.)
         if i in (14,27):
-            save(OUT / f"crossing-{i}.json", revised)
+            prefix = "" if version == "feed" else version + "-"
+            save(OUT / f"{prefix}crossing-{i}.json", revised)
     return dict(mark=i, **scores)
 
 
-def run(scale, raw):
+def run(scale, raw, version):
     if raw:
         smudges.ARCHIVE = raw
     fit = fitted()
+    feed = selected()
+    if version in ("paired","discharge"):
+        calibration = json.loads((OUT / f"{version}-fit.json").read_text())
+        if calibration["kernel"] != engine.NATIVE_ID or calibration["design_sha256"] != sha(Path(__file__).with_name(f"{version}-design.json")):
+            raise ValueError(f"repeat the {version} fit for the current design and native build")
+        feed = calibration["selected"]
+    elif version == "receiver":
+        # Independent factor swap. Every surface field before the red mark
+        # must reproduce the previous study; only the red tuft meters paint.
+        feed = {"by_brush": {"receiver": feed}}
     ids = DESIGN["crossing_ids"] if scale == 2 else DESIGN["scale_examples"]
     with archive() as z, tempfile.TemporaryDirectory() as directory:
-        rows = [compare(z,i,fit,scale,Path(directory)) for i in ids]
+        rows = [compare(z,i,fit,scale,Path(directory),feed,version) for i in ids]
     summary = {}
     for name in ("near","far"):
         summary[name] = {field:{key:float(np.mean([r[name][field][key] for r in rows]))
@@ -85,7 +97,8 @@ def run(scale, raw):
         pool = [r["path"][i] for r in rows if r["path"][i]["samples"]]
         summary["path"].append(dict(interval=pool[0]["interval"], marks=len(pool),
              **{f:{k:float(np.mean([v[f][k] for v in pool])) for k in pool[0][f]} for f in ("pale","rgb_mae")}))
-    save(OUT/f"crossings-{scale}x.json",dict(feed=selected(),kernel=engine.NATIVE_ID,scale=scale,ids=ids,
+    prefix = "" if version == "feed" else version + "-"
+    save(OUT/f"{prefix}crossings-{scale}x.json",dict(feed=feed,kernel=engine.NATIVE_ID,scale=scale,ids=ids,
          equal_mark_means=summary, rows=rows, baseline_material_and_rgb_projections_exact=True))
     print(scale,summary["path"][-1]["pale"],summary["far"]["blue"],flush=True)
 
@@ -94,5 +107,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("scale",type=int,choices=(1,2,4))
     p.add_argument("--archive",type=Path)
+    p.add_argument("--version", choices=("feed","paired","receiver","discharge"), default="feed")
     args = p.parse_args()
-    run(args.scale,args.archive)
+    run(args.scale,args.archive,args.version)

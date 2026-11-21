@@ -202,6 +202,7 @@ struct Brush {
     std::vector<Hair> hairs;
     float exterior_fill = 0;
     double feed_time = 0;
+    BrushFeed feed;
 };
 struct Pose {
     double ms, x, y, pressure, angle, lean;
@@ -284,7 +285,7 @@ struct Engine {
     float pitch, cell_area;
     bool integrate_footprint = false;
     bool split_wet_film = false;
-    BrushFeed feed;
+    BrushFeed contact_feed; // Selected from the brush performing this stroke.
     GroundContact contact_ground;
     double full_indent_um = 0, paint_unit_um = 0;
     uint32_t seed, stroke_number = 0;
@@ -436,17 +437,18 @@ struct Engine {
         return int(brushes.size() - 1);
     }
     void feed_until(Brush &b, double now) {
-        if (!feed.active() || now <= b.feed_time)
+        if (now <= b.feed_time)
             return;
-        double fraction = feed.relaxation(now - b.feed_time);
-        for (auto &a : b.hairs)
-            feed.exchange(a.belly, a.tip, a.belly_capacity, a.tip_capacity, fraction);
+        if (b.feed.active()) {
+            double fraction = b.feed.relaxation(now - b.feed_time);
+            for (auto &a : b.hairs)
+                BrushFeed::exchange(a.belly, a.tip, a.belly_capacity, a.tip_capacity, fraction);
+        }
         b.feed_time = now;
     }
     void finish_time(double now) {
-        if (feed.active())
-            for (Brush &b : brushes)
-                feed_until(b, now);
+        for (Brush &b : brushes)
+            feed_until(b, now);
         time = now;
     }
     void discard(Paint &paint, float fraction) {
@@ -631,8 +633,8 @@ struct Engine {
         float draw = contact > 0 ? a.radius * (.27f + .84f * contact) * travel : 0.f;
         float wanted = draw * (.40f + .49f * fullness) * release * (1.f - .92f * skim);
         float tip_budget = a.tip.amount, tip_share = 1.f, swept_tip = 0;
-        if (feed.active() && wanted > 0) {
-            tip_budget = float(feed.swept_volume(a.tip.amount, travel * contact, width * feed.wet_length_widths));
+        if (contact_feed.active() && wanted > 0) {
+            tip_budget = float(BrushFeed::swept_volume(a.tip.amount, travel * contact, width * contact_feed.wet_length_widths));
             tip_share = std::min(1.f, tip_budget / wanted);
         }
         float picked = 0, from_tip = 0, from_skin = 0, from_shank = 0;
@@ -749,7 +751,7 @@ struct Engine {
                         coating *= contact_ground.elliptical<true>(ix,iy,x,y,zero-depth,depth,flank_area);
                     }
                     if (sheet > 0) {
-                        double depth = (a.tip.amount + a.skin.amount + (feed.active() ? 0.f : a.belly.amount))
+                        double depth = (a.tip.amount + a.skin.amount + (contact_feed.active() ? 0.f : a.belly.amount))
                                        * paint_unit_um / (pi * sheet_x * sheet_y);
                         sheet *= contact_ground.elliptical<true>(ix,iy,x,y,zero-depth,depth,sheet_area);
                     }
@@ -767,7 +769,7 @@ struct Engine {
                     if (local < 0) {
                         double gap_um = -local * full_indent_um;
                         double coat_um = outside * paint_unit_um / (pi * flank_length * flank_width);
-                        double sheet_um = (a.tip.amount + a.skin.amount + (feed.active() ? 0.f : a.belly.amount)) * paint_unit_um /
+                        double sheet_um = (a.tip.amount + a.skin.amount + (contact_feed.active() ? 0.f : a.belly.amount)) * paint_unit_um /
                                           (pi * sheet_x * sheet_y);
                         coating *= coat_um > 0 ? unit(float(1.-gap_um/coat_um)) : 0.f;
                         sheet *= sheet_um > 0 ? unit(float(1.-gap_um/sheet_um)) : 0.f;
@@ -799,11 +801,14 @@ struct Engine {
                     coat_share += (1.f-coat_share) * .5f * covered_flank;
                 float qs = std::min(skin_left, demand * coat_share);
                 float qt = std::min(tip_left, demand - qs);
-                if (feed.active()) {
+                // Exterior paint touches only the part left open by the actual
+                // tip stock. Throttling the core cannot uncover another area.
+                float uncovered = std::max(0.f, demand - qs - qt);
+                if (contact_feed.active()) {
                     qt = std::min({tip_left, (demand - qs) * tip_share, std::max(0.f, tip_budget - swept_tip)});
                     swept_tip += qt;
                 }
-                qs += std::min(skin_left - qs, std::max(0.f, demand - qs - qt));
+                qs += std::min(skin_left - qs, uncovered);
                 qs *= 1.f - flank;
                 if (trace && qt + qs > 0)
                     trace->record(TransferKind::tip, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
@@ -830,8 +835,8 @@ struct Engine {
                     if (split_wet_film)
                         surface_demand = std::max(surface_demand, sheet * .5f * covered_flank);
                     float surface = std::min(skin_left - qs, surface_demand);
-                    float film_tip = std::min(tip_left - qt, (sheet - surface) * (feed.active() ? 1.f : .58f + .37f * tip_fill));
-                    qb = feed.active() ? 0.f : std::min(shank, sheet - surface - film_tip);
+                    float film_tip = std::min(tip_left - qt, (sheet - surface) * (contact_feed.active() ? 1.f : .58f + .37f * tip_fill));
+                    qb = contact_feed.active() ? 0.f : std::min(shank, sheet - surface - film_tip);
                     if (trace)
                         trace->record(TransferKind::peeling_sheet, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
                                       double(surface) + film_tip + qb, double(surface) * a.skin.color.tracer +
@@ -898,7 +903,7 @@ struct Engine {
             std::min({a.skin.amount, std::max(0.f, cap - a.tip.amount), .025f * travel * skin_fill});
         a.tip.add(seep, a.skin.color);
         a.skin.remove(seep);
-        if (!feed.active()) {
+        if (!contact_feed.active()) {
             float refill = std::min({a.belly.amount, std::max(0.f, cap - a.tip.amount),
                                      a.wick * travel * (.25f + 1.55f * belly_fill)});
             a.tip.add(refill, a.belly.color);
@@ -964,7 +969,7 @@ struct Engine {
         }
         // The wetted flank charges over a finite time. An arbitrarily long
         // hold cannot deliver more than this neck can contain and the hair owns.
-        float stock = (feed.active() ? 0.f : a.belly.amount) + a.tip.amount + a.skin.amount;
+        float stock = (contact_feed.active() ? 0.f : a.belly.amount) + a.tip.amount + a.skin.amount;
         float tuft_depth = std::sqrt(1.f - .92f * a.u * a.u);
         float capacity = a.radius * std::clamp(.36f * width, 1.f, 28.f) * wet * tuft_depth *
                          swept_fraction * swept_fraction;
@@ -1024,7 +1029,7 @@ struct Engine {
             float dx = other.x - x, dy = other.y - y;
             float weight = std::max(0.f, 1.f - (dx * dx + dy * dy) / (reach * reach));
             links[j - begin] = weight;
-            supply += weight * other_hair.edge_supply(feed.active());
+            supply += weight * other_hair.edge_supply(contact_feed.active());
             sum_x += weight * dx;
             sum_y += weight * dy;
             sum += weight;
@@ -1082,7 +1087,7 @@ struct Engine {
         float flux = foot.demand * accepted / (total * supply);
         for (size_t j = begin; j < end; ++j)
             if (links[j - begin] > 0)
-                brush.hairs[j].wick_to_foot(oil, flux * links[j - begin], feed.active());
+                brush.hairs[j].wick_to_foot(oil, flux * links[j - begin], contact_feed.active());
         if (oil.amount <= 0)
             return;
         for (FilmPixel pixel : film_pixels) {
@@ -1180,8 +1185,8 @@ struct Engine {
         if (total <= .00001f)
             return;
         Paint pool;
-        a.draw_bridge(pool, total * .5f, feed.active());
-        b.draw_bridge(pool, total * .5f, feed.active());
+        a.draw_bridge(pool, total * .5f, contact_feed.active());
+        b.draw_bridge(pool, total * .5f, contact_feed.active());
         float delivered = pool.amount;
         for (FilmPixel tap : film_pixels) {
             float q = delivered * (tap.weight / total) / cell_area;
@@ -1446,6 +1451,7 @@ struct Engine {
     }
     void stroke(int tool, const Pose *poses, int count, Observer observe = nullptr, double interval = 0) {
         Brush &b = brushes[tool];
+        contact_feed = b.feed;
         ++stroke_number;
         transferred_out = 0;
         transferred_in = 0;
@@ -1581,8 +1587,8 @@ int bp_enable_leveling(Engine *e, double rate, double threshold) {
 void bp_split_wet_film(Engine *e, int enabled) {
     e->split_wet_film = enabled != 0;
 }
-void bp_set_brush_feed(Engine *e, double length_widths, double seconds) {
-    e->feed = {length_widths, seconds};
+void bp_set_brush_feed(Engine *e, int tool, double length_widths, double seconds) {
+    e->brushes[tool].feed = {length_widths, seconds};
 }
 void bp_integrate_footprint(Engine *e, int enabled) {
     e->integrate_footprint = enabled != 0;
@@ -1657,13 +1663,13 @@ int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
     if (!out || capacity < n)
         return n;
     double relaxation = 0;
-    if (e->feed.active()) {
+    if (b.feed.active()) {
         // An idle brush can be observed partway through another brush's
         // stroke or a timed rest. Reading it never subdivides its evolution.
         double now = std::max(e->time, e->ridge.time);
         for (const auto &brush : e->brushes)
             now = std::max(now, brush.feed_time);
-        relaxation = e->feed.relaxation(now - b.feed_time);
+        relaxation = b.feed.relaxation(now - b.feed_time);
     }
     for (const Hair &a : b.hairs) {
         *out++ = a.u;

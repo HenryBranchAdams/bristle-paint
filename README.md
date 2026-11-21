@@ -6,15 +6,17 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 ## Render a saved stroke
 
-The current engine is in `outputs/flat-oil-contact-film/agent`. The renderer uses Python 3 and compiles its bundled C++17 kernel on first use. Run from the repository root.
+The current engine is in `outputs/flat-oil-feed/agent`. The renderer uses Python 3 and compiles its bundled C++17 kernel on first use. Run from the repository root. The example below uses the previously accepted color and wet-contact settings.
 
 ```sh
-PAINT=outputs/flat-oil-contact-film/agent/paint.py
+PAINT=outputs/flat-oil-feed/agent/paint.py
 STUDY=outputs/flat-oil-contact-film/evidence/wet-crossing-14.json
 python3 "$PAINT" render "$STUDY" crossing.png
 python3 "$PAINT" measure "$STUDY" crossing-fields.zip --layers
 python3 "$PAINT" backings "$STUDY" crossing-backings.zip --at 4
 ```
+
+For the experimental pair, render `outputs/flat-oil-feed/evidence/discharge-crossing-14.json` with the same command. In this study each brush meters paint from its belly to its tips at a finite rate. A matched scan and two details show where the lift improves and where the brush loses too much blue. [Swatch sheet and physical comparisons](outputs/flat-oil-feed/README.md)
 
 ## Edit a stroke
 

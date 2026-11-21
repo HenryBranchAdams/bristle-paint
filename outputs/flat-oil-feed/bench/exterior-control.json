@@ -1,0 +1,7 @@
+{
+  "baseline": "ac1949d, core feed with unrestricted substitution from the exterior",
+  "trigger": "In crossing 14 the core-limited brush picked up 233 units of blue and printed back 233. The flank channel contributed no film. Inspecting the withdrawal showed that every unit refused by the interior feed created an equal extra demand on the exterior paint.",
+  "change": "Compute any uncovered exterior demand from the actual inventory of the tip before imposing its internal flow limit. Refused core flux then stays on the brush and does not create a new contact area on the outside. Leave the area, palette, load and optical laws alone.",
+  "frozen_feed": {"wet_length_widths": 1.0, "recharge_seconds": 0.16},
+  "checks": "Replay the same thirteen crossings and the independent four-pull and weighed-flat controls. At 2x compare the four combinations of old/new feeding on the donor and receiving brush in three designated examples. Within each donor mode verify the entire pre-cross deposit and its tracer byte-for-byte. Distinguish a weak donor bed from a receiving brush that spends its picked coat too quickly."
+}
