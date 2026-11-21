@@ -381,7 +381,7 @@ class Session:
 def serve(path, initial):
     if not path.exists():
         if not initial:
-            raise ValueError("to start a session, add --study studies/blank.json")
+            raise ValueError("to start a session, pass --study with the path to a stroke study JSON")
         try:
             new_session(path, read(initial))
         except FileExistsError:

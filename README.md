@@ -33,6 +33,8 @@ The live process reads one JSON object per line. An edit has a stable request ID
 {"op":"quit"}
 ```
 
+To paint from a clean canvas with the same brushes and wet-paint settings, run `python3 "$PAINT" fork painting.sqlite 0 blank.sqlite`, then `python3 "$PAINT" serve blank.sqlite`. Revision zero contains the ground and two empty brushes.
+
 For a study with a physical charge calibration, `weigh` returns base and donor masses on each brush, on the canvas, supplied and wiped. The measured-load example includes a complete eight-traversal gesture.
 
 ```sh
@@ -49,8 +51,9 @@ python3 "$PAINT" weigh outputs/flat-oil-charge/evidence/flat-E-eight-traversals.
 The versioned directories keep earlier engine sources, their gestures and their recorded evidence together. The default render needs the bundled source and the chosen study. The image-analysis tools for the current comparisons additionally use Python 3.11 or newer, NumPy and Pillow. The published comparison scores can be recomputed from the included sampled fields.
 
 ```sh
-python3 -m pip install numpy pillow
-python3 outputs/flat-oil-contact-film/bench/crossings.py 2 --score-saved
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy pillow
+.venv/bin/python outputs/flat-oil-contact-film/bench/crossings.py 2 --score-saved
 ```
 
 To replay all thirteen source-image comparisons from the authors’ data, place Princeton’s original archive at `work/overnight/RealBrush.zip`. Its SHA-256 is `24e582caf45d391982776c7ba761139fb8cd532a5166964fec0a11ffc1f16928`. Other historical studies identify their raw experimental inputs in their individual methods and source records. The checkpoint includes engine source, stroke documents, evaluation code, numerical results and comparison evidence. Large source downloads, local runtimes, machine binaries and the rendered art-video gallery stay with the working project. [Dataset download](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/Dataset.zip) · [RealBrush authors and project](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/index.php)

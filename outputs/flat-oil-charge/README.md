@@ -53,6 +53,8 @@ One agent action can supply `{"op":"load","brush":"flat","color":"#2847a4","mass
 
 The joined trial can freeze both a separately tared capacity and an independently established depth unit. It reports development-coupon mass error even when the depth comes from another measurement. The starting charge becomes a known input. Remaining brush paint, net deposited paint, the timed relief, width, depletion and donor paint on two consecutive landings remain predictions. The example uses a 50 mg manufactured capacity and a 13.5 mg two-paint dose on the straight pull. All three resolutions use the same development weighing and physical depth. [Example design](evidence/joined-trial/design.json) · [Public trial runner](../paint-physics/bench/trial_prediction.py) · [Three-grid checks](evidence/joined-trial/checks.json)
 
+When a separate depth standard is unavailable, the development coupon can instead identify a native height scale if its predicted mass depends on that scale. A manufactured 40 µm case recovered 39.999999 µm in 25 trials. A fully unpressed brush gave no such information. The predictor detected the flat response and preserved the previous prediction. [Weighed-dose fit and negative control](evidence/depth-controls.json)
+
 To test oil on primed canvas, the missing measurements are the charge of the conditioned artist's brush, its actual stroke poses and contact force, tared receiving masses, wet profiles with acquisition times and an independent donor measurement on both subsequent landings, all tied to the same batches and support. A wet density and a picture alone cannot identify this transfer. [Capture protocol](../paint-physics/Registered-capture.md)
 
 ## Reproduce the controls

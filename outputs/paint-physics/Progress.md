@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The engine, replayable strokes and the evidence below are versioned on the private repository’s `main` branch. [Bristle Paint on GitHub](https://github.com/HenryBranchAdams/bristle-paint)
+
 A loaded bristle can now collect mobile paint with its swept wet surface and print its outside coating alongside its tip. Across thirteen registered red-over-blue oil scans, near blue signal rose from 0.249 to 0.389 against 0.400 observed. Farther on it rose from 0.155 to 0.226 against 0.333. In the final 9% of the path, visible ground increased from 43% to 45% against 12% observed. Only 4.3% of the revised sampled area was actually empty. The same fixed physical trial follows donor mass onto two subsequent clean coupons. [Stroke comparison and replay](../flat-oil-contact-film/README.md) · [Matched full view and details](../flat-oil-contact-film/Wet-blue-crossing.png)
 
 The brush now accepts tared wet charges in milligrams and follows both paint components across the brush, support and cloth. Three larger flats in a published emulsion test picked up 8.0, 10.0 and 9.1 g. Under one declared scale, the previous width-only brush could hold 1.38 g. Starting the new brush at the measured charge removes that inventory error. Missing travel and force still leave several plausible release histories. The three artist-selected swatches retain their exact PNGs. [Weighed loads, before and after, and the joined trial](../flat-oil-charge/README.md) · [Original flat-brush measurements](https://patents.google.com/patent/US3344457A/en)

@@ -43,10 +43,17 @@ def run():
         with np.load(new/f"{scale}x"/f"rest-{scale}x.npz") as a,np.load(base/f"{scale}x"/f"rest-{scale}x.npz") as b:
             assert set(a.files)==set(b.files)
             rests_equal=all(np.array_equal(a[n],b[n]) for n in a.files)
+        same_straight = group["pulls"]["pulls"] == old["pulls"]["pulls"]
+        same_depletion = group["depletion"]["no_reload"] == old["depletion"]["no_reload"]
+        same_contact = {
+            name: case["samples"] == old["pulls"]["contacts"][name]["samples"]
+            for name, case in group["pulls"]["contacts"].items()
+        }
+        assert same_straight and same_depletion and rests_equal, f"Single-color or resting paint changed at {scale}×"
+        assert same_contact["pressure_and_lift"], f"Pressure and lift contact changed at {scale}×"
         result.append(dict(scale=scale,peak_relative_paint_or_donor_balance_error=worst,
-            same_fresh_straight_deposits=group["pulls"]["pulls"]==old["pulls"]["pulls"],
-            same_pressure_lift_and_reversal_geometry=group["pulls"]["contacts"]==old["pulls"]["contacts"],
-            same_depletion_series=group["depletion"]["no_reload"]==old["depletion"]["no_reload"],
+            same_fresh_straight_deposits=same_straight, identical_contact_samples=same_contact,
+            same_depletion_series=same_depletion,
             rest_arrays_at_all_sample_times_identical=rests_equal,both_donor_landings=transfer,
             no_donor_controls=["absent","wipe","set"]))
     (ROOT/"evidence/gesture-checks.json").write_text(json.dumps(dict(kernel=NATIVE_ID,records=result),indent=2)+"\n")

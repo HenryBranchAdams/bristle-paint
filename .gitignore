@@ -11,3 +11,4 @@ bin/
 /crossing-fields.zip
 /painting.sqlite*
 /changed-lift.sqlite*
+/blank.sqlite*
