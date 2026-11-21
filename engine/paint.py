@@ -163,9 +163,9 @@ def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, t
         return dict(revision=stop,revision_id=chain,**reading)
 
 
-def carry_study(document, after, at=None, source=None, receiver=None, history_engine=ENGINE_ID):
+def carry_study(document, after, at=None, source=None, receiver=None, history_engine=ENGINE_ID, *, routes=False):
     from carry import follow
-    result = follow(document, after, at, source, receiver)
+    result = follow(document, after, at, source, receiver, routes=routes)
     chain = revision_id(history_engine,encode(config_of(document)))
     for action in document.get("actions",[])[:result["revision"]]:
         chain = revision_id(chain,encode(action))
@@ -378,7 +378,7 @@ class Session:
             allowed = {
                 "trace": ("op", "at", "crop", "sample_ms"),
                 "backings": ("op", "at", "crop", "dark", "light", "film_palette"),
-                "carry": ("op", "at", "after", "source", "receiver"),
+                "carry": ("op", "at", "after", "source", "receiver", "routes"),
             }
             fields(message, allowed[op], op)
             self.db.execute("BEGIN")
@@ -391,7 +391,7 @@ class Session:
                 raise
             if op == "carry":
                 return carry_study(doc, message.get("after"), message.get("at"), message.get("source"),
-                                   message.get("receiver"), self.history_engine)
+                                   message.get("receiver"), self.history_engine, routes=message.get("routes", False))
             rect = self.engine.rectangle(message.get("crop"))
             suffix = "-".join(map(str, rect))
             if op == "backings":
@@ -552,6 +552,7 @@ def main():
     w.add_argument("--crop",nargs=4,type=int,metavar=("X","Y","W","H"),help="also weigh paint on this rectangle")
     carry = sub.add_parser("carry",help="follow paint present on the canvas at one revision through later strokes")
     carry.add_argument("study",type=Path)
+    carry.add_argument("--routes",action="store_true",help="break down source paint exchanged over the whole stroke by transfer mechanism")
     carry.add_argument("--after",type=int,required=True,help="mark the canvas immediately after this revision")
     carry.add_argument("--at",type=int,help="stop after this revision")
     carry.add_argument("--source",nargs=4,type=int,metavar=("X","Y","W","H"),help="source rectangle, default whole canvas")
@@ -697,7 +698,7 @@ def main():
     elif a.op=="weigh":
         print(encode(weigh_study(read(a.study),a.at,crop=a.crop)))
     elif a.op=="carry":
-        print(encode(carry_study(read(a.study),a.after,a.at,a.source,a.receiver)))
+        print(encode(carry_study(read(a.study),a.after,a.at,a.source,a.receiver,routes=a.routes)))
     elif a.op=="inventory":
         print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins,tip_profile=a.tip_profile)))
     elif a.op=="render":

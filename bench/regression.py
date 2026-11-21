@@ -902,8 +902,17 @@ def canvas_origin_control(folder):
     assert follow(doc, 0, len(actions), None, None)["stages"][-1]["on_canvas"]["native_volume"] == 0
     source, journal, fork = (folder/n for n in ("origin.json", "origin.sqlite", "origin-fork.sqlite"))
     source.write_text(json.dumps(doc))
-    query = dict(op="carry", after=after, source=list(parts[0]), at=8)
-    expected = cli("carry", source, "--after", after, "--at", 8, "--source", *parts[0])[0]
+    query = dict(op="carry", after=after, source=list(parts[0]), at=8, routes=True)
+    expected = cli("carry", source, "--after", after, "--at", 8, "--source", *parts[0], "--routes")[0]
+    regular = follow(doc, after, 8, parts[0])
+    for ordinary, observed in zip(regular["stages"], expected["stages"]):
+        assert ordinary == {k: v for k, v in observed.items() if k != "routes"}
+        if observed["op"] == "stroke":
+            routes = observed["routes"]
+            for unit in observed["deposited"]:
+                outgoing = sum(q[unit] for k, q in routes.items() if k != "pickup")
+                assert math.isclose(outgoing, observed["deposited"][unit], rel_tol=3e-6, abs_tol=1e-7)
+                assert math.isclose(routes["pickup"][unit], observed["picked_up"][unit], rel_tol=3e-6, abs_tol=1e-7)
     _, before, actual, later, _ = cli("serve", journal, "--study", source,
                                    requests=[dict(op="observe"), query, dict(op="observe"), dict(op="quit")])
     assert before == later

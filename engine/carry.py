@@ -1,8 +1,14 @@
 """Follow material present in a canvas region at one revision through later actions."""
 import ctypes
 import math
+import struct
 
-from engine import ENGINE_ID, NATIVE_ID, Engine, number
+from engine import ENGINE_ID, NATIVE_ID, TRANSFER_FLOATS, TRANSFER_INTS, TRANSFER_KINDS, Engine, number
+
+
+TRANSFER = struct.Struct(f"={len(TRANSFER_FLOATS)}d{len(TRANSFER_INTS)}i")
+FIELDS = TRANSFER_FLOATS + TRANSFER_INTS
+TAG, KIND = FIELDS.index("donor"), FIELDS.index("kind")
 
 
 def balances(brush, receiver, stroke):
@@ -25,8 +31,20 @@ def balances(brush, receiver, stroke):
     return values, held, stores
 
 
-def follow(document, after, at=None, source=None, receiver=None):
+def apply_with_routes(brush, action):
+    totals = [0.] * len(TRANSFER_KINDS)
+
+    def collect(block):
+        for event in TRANSFER.iter_unpack(block):
+            totals[event[KIND]] += event[TAG]
+    brush.apply(action, transfer_sink=collect)
+    return dict(zip(TRANSFER_KINDS, totals))
+
+
+def follow(document, after, at=None, source=None, receiver=None, *, routes=False):
     """Use one passive label for all marked paint and a second for its tagged pigment."""
+    if not isinstance(routes, bool):
+        raise ValueError("routes must be a boolean")
     actions = document.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
@@ -41,10 +59,15 @@ def follow(document, after, at=None, source=None, receiver=None):
                 brush.apply(action)
             if not brush.lib.bp_begin_origin(brush.handle, *rect, pigment_only):
                 raise ValueError("cannot start canvas-origin measurement")
-            steps = [balances(brush, target, False)]
+            steps = [(*balances(brush, target, False), {})]
             for action in actions[after:stop]:
-                brush.apply(action)
-                steps.append(balances(brush, target, action["op"] == "stroke"))
+                stroke = isinstance(action, dict) and action.get("op") == "stroke"
+                exchanges = {}
+                if routes and stroke:
+                    exchanges = apply_with_routes(brush, action)
+                else:
+                    brush.apply(action)
+                steps.append((*balances(brush, target, stroke), exchanges))
             series.append(steps)
 
     charge = brush.charge
@@ -65,7 +88,9 @@ def follow(document, after, at=None, source=None, receiver=None):
         return record
 
     stages = []
-    for revision, ((values, held, stores), (tags, pigments, store_pigments)) in enumerate(zip(*series), after):
+    for revision, (volume_reading, pigment_reading) in enumerate(zip(*series), after):
+        values, held, stores, exchanges = volume_reading
+        tags, pigments, store_pigments, channels = pigment_reading
         stage = dict(revision=revision, op="mark" if revision == after else actions[revision-1]["op"])
         stage.update({key: quantity(value, tags[key]) for key, value in values.items()})
         stage["on_brushes"] = {name: quantity(value, pigments[name]) for name, value in held.items()}
@@ -73,6 +98,8 @@ def follow(document, after, at=None, source=None, receiver=None):
             name: {key: quantity(value, store_pigments[name][key]) for key, value in stock.items()}
             for name, stock in stores.items()
         }
+        if exchanges:
+            stage["routes"] = {key: quantity(value, channels[key]) for key, value in exchanges.items()}
         stages.append(stage)
     return dict(engine=ENGINE_ID, kernel=NATIVE_ID, after=after, revision=stop,
                 source_xywh=rect, receiver_xywh=target, stages=stages)
