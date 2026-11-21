@@ -62,7 +62,7 @@ extern "C" void lift_settings(int mode,float tip,double pose) {
     return kernel(api+Path(__file__).with_name("lift_supply_control.cpp").read_text(),subs)
 
 
-def measure(lib, doc, amount, mode, refined=False, lift_duration=1, stroke=GESTURE, common_print=False, transfer_observer=None):
+def measure(lib, doc, amount, mode, refined=False, lift_duration=1, stroke=GESTURE, common_print=False, transfer_observer=None, after_stroke=None):
     lib.lift_settings(mode, .195 if refined else .78, .18 if refined else .72)
     gesture=dict(stroke,points=[p.copy() for p in stroke["points"]])
     for p in gesture["points"]:
@@ -93,6 +93,8 @@ def measure(lib, doc, amount, mode, refined=False, lift_duration=1, stroke=GESTU
                 h=np.asarray(b.hair_states("flat")).reshape(-1,len(HAIR_FIELDS))
                 inventory.append([ms,int((h[:,4]==1).sum()),float(h[:,6].sum()),float(h[:,10].sum())])
         b.apply(gesture, transfer_sink=collect, observer=observe,interval_ms=15)
+        if after_stroke is not None:
+            after_stroke(b)
         state=b.stats()
         sources=state["last_stroke"]["peeling_sheet_sources"].values()
         np.testing.assert_allclose(sum(sources),accum[0,3],atol=2e-6,rtol=3e-6)

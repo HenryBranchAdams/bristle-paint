@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+A stopped flat now has an experimental two-sided lift comparison. On prepared ground the same light red brush carried blue from a fresh 8 µm film onto both clean prints and took zero blue from an equal-height set film. Refining only the withdrawal reversed the net transfer on a stopped pull, so the split remains experimental. The working-surface roadmap connects this result to the matched smooth and primed-canvas capture. [Withdrawal controls and measurements](Normal-split.md) · [Prepared-canvas roadmap](Roadmap.md#the-prepared-canvas-is-part-of-the-contact-model)
+
 The moving film printed almost entirely while the light flat still overlapped the prepared surface. Stopping forward motion suppressed both release routes. A filmed natural-bristle flick left faint tracks 39 pixels beyond its stronger color, compared with 12–13 in the starter replay. [Release timing, filmed mark and two clean prints](Lift-width.md)
 
 Requiring neighboring hairs to share a mechanical group removed 94% of their shared deposit on the light prepared pull. The rounded ending persisted on both supports and the trial missed more dark tracks in scanned oils. [Pair spacing, two clean prints and oil endings](Pair-bridges.md)
