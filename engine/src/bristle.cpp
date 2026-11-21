@@ -753,11 +753,13 @@ struct Engine {
         load(tool, color, fraction, lo, hi, replace, feather, true, tip_fraction, coat_fraction);
         return true;
     }
-    void wipe(int tool, float fraction) {
+    void wipe(int tool, float fraction, float lo=0, float hi=1, float feather=0) {
         for (Hair &a : brushes[tool].hairs) {
-            if (resolved_bundles && fraction>=1) brushes[tool].clear_links(a.ordinal);
+            float removed = fraction * load_coverage(a, lo, hi, feather);
+            if (removed <= 0) continue;
+            if (resolved_bundles && removed>=1) brushes[tool].clear_links(a.ordinal);
             for (Paint *p : {&a.tip, &a.belly, &a.skin, &a.pocket})
-                discard(*p, fraction);
+                discard(*p, removed);
         }
     }
     bool deposition_clock = false;
@@ -2724,6 +2726,9 @@ int bp_load_volume(Engine *e, int tool, uint32_t color, double target, float lo,
 }
 void bp_wipe(Engine *e, int tool, float fraction) {
     e->wipe(tool, fraction);
+}
+void bp_wipe_range(Engine *e, int tool, float fraction, float lo, float hi, float feather) {
+    e->wipe(tool, fraction, lo, hi, feather);
 }
 void bp_wait(Engine *e, double seconds) {
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds);

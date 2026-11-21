@@ -258,6 +258,53 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
                 image_sha256=direct["image_sha256"],balance_error=weight["balance_error"])
 
 
+def wipe_range_control():
+    # The spatial mask for a full wipe is the complement of a load into the
+    # same empty band. Use a two-color fill to check the donor ledger as well.
+    from engine import HAIR_FIELDS
+    doc=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    load=dict(doc["actions"][0], tracer=.4, donor_color="#c46146", tip_fraction=.6)
+    stride=len(HAIR_FIELDS)
+    errors=[]
+    for feather in (0.,.08):
+        band=dict(range=[.18,.64],feather=feather)
+        with Engine(doc) as all_paint, Engine(doc) as wiped:
+            # Use a full tip/belly load with fixed store shares: partial
+            # loading can otherwise hit a single store's capacity early.
+            uniform=dict(load,amount=.01,coat_fraction=.15)
+            all_paint.apply(uniform)
+            wiped.apply(uniform)
+            before=all_paint.hair_states("flat")
+            wiped.apply(dict(op="wipe",fraction=0.,**band))
+            assert before==wiped.hair_states("flat")
+            wiped.apply(dict(op="wipe",fraction=.75,**band))
+            after=wiped.hair_states("flat")
+            assert before!=after
+            receipt=wiped.stats()
+            for name in ("tip","belly","skin"):
+                offset=HAIR_FIELDS.index(name)
+                # Sufficiently small band loads stay in the linear regime.
+                with Engine(doc) as selected:
+                    selected.apply(dict(uniform,**band))
+                    landed=selected.hair_states("flat")[offset::stride]
+                expected=[a-.75*b for a,b in zip(before[offset::stride],landed)]
+                errors.extend(abs(a-b) for a,b in zip(after[offset::stride],expected))
+            assert abs(receipt["tracer"]["wiped"]-.4*receipt["wiped"])<2e-5
+            assert abs(receipt["balance_error"])<2e-5
+            for invalid in ([.6,.2], [True,.8], [0,1,1], [-.1,.5]):
+                try:
+                    wiped.apply(dict(op="wipe",range=invalid))
+                except ValueError:
+                    assert wiped.hair_states("flat")==after
+                else:
+                    raise AssertionError("invalid wipe interval accepted")
+            all_paint.apply(dict(op="wipe"))
+            wiped.apply(dict(op="wipe",range=[0,1]))
+            assert wiped.hair_states("flat")==all_paint.hair_states("flat")
+    assert max(errors)<2e-5
+    return dict(max_store_error=max(errors),feathers=[0,.08])
+
+
 def oil_journal(folder):
     # A blank oil journal freezes the same support and model as the artist
     # example. Opening it again must preserve the strokes already authored.
@@ -1174,6 +1221,7 @@ def run(strict_reference=False,performance=False):
     archived_program = ROOT / "outputs/flat-oil-dip/agent/paint.py"
     receipt=dict(kernel=NATIVE_ID,engine=ENGINE_ID,platform=platform.platform(),architecture=platform.machine(),
                  python=platform.python_version(),compiler=version,images={})
+    receipt["ranged_wipe"]=wipe_range_control()
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
         exe=folder/"wet-layers"

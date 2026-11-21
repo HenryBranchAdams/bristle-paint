@@ -22,6 +22,8 @@ Load the flat once and keep using it across strokes. In the example, `amount: 0.
 
 To leave a lighter scumble over a set coat, try the saved partially wiped flat. It starts with the same total paint as a direct light load, carries less at the tips, and deposits about half as much through the same gesture. [Replay and settings](outputs/paint-physics/Feed-retention.md#wiping-to-the-same-load)
 
+To keep one edge charged, wipe the other half of the flat. In a live journal send `{"op":"wipe","id":"wipe-left","brush":"flat","range":[0,0.5],"feather":0.08,"fraction":1}`. The range follows the ferrule as the brush turns. The fraction applies to the paint in those hairs. A second pull can use the charge that remains. [Two matched pulls and wet pickup](outputs/paint-physics/Selective-wipe.md)
+
 For a longer operating example, follow the same flat through 13 strokes, two charges, two timed waits and a fork after wet pickup. The saved journal example distinguishes the material grid from the preview size. [Handling sequence and replay costs](outputs/paint-physics/Second-pull.md#recommended-journal)
 
 To explore dry gaps with the experimental swept-pressure flat, open the [saved light pull and two prints](outputs/paint-physics/evidence/first-wetting/light-flat.json). Its receiving film can collect oil before transmitting pressure into the next thin area. [Measured behavior and limits](outputs/paint-physics/First-wetting.md)

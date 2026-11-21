@@ -1,0 +1,96 @@
+{
+  "source": "https://assets.ctfassets.net/f1fikihmjtrp/4p4xA85bIBALdQeJVTwRdZ/523a72a8bc2461d3f19048604ab5f686/SC_Managing_absorbent_grounds.pdf",
+  "pdf_sha256": "89cff65e073f3e6a13b6293581aaa595a8cfeb8f2589cc4b21f089e217a9fd05",
+  "strip_width_over_exposed_length": 0.0875,
+  "lag_over_exposed_length": [
+    0.041666666666666664,
+    0.08333333333333333,
+    0.16666666666666666
+  ],
+  "rows": [
+    {
+      "condition": "absorbent ground",
+      "path_offset_fraction": -0.02,
+      "crop_shape": [
+        37,
+        227
+      ],
+      "median_transverse_chroma_sd": 0.057183357621720776,
+      "correlations": [
+        0.21119461833611647,
+        0.3111592386607727,
+        0.27771803433622466
+      ]
+    },
+    {
+      "condition": "absorbent ground",
+      "path_offset_fraction": 0,
+      "crop_shape": [
+        37,
+        227
+      ],
+      "median_transverse_chroma_sd": 0.04620903236129851,
+      "correlations": [
+        0.15232110428912918,
+        0.36354252591123215,
+        0.29392008545838266
+      ]
+    },
+    {
+      "condition": "absorbent ground",
+      "path_offset_fraction": 0.02,
+      "crop_shape": [
+        37,
+        227
+      ],
+      "median_transverse_chroma_sd": 0.04080066179361962,
+      "correlations": [
+        0.17795954470810205,
+        0.4017596889859499,
+        0.3046129474787817
+      ]
+    },
+    {
+      "condition": "oiled ground",
+      "path_offset_fraction": -0.02,
+      "crop_shape": [
+        47,
+        290
+      ],
+      "median_transverse_chroma_sd": 0.004969423883551075,
+      "correlations": [
+        0.29817125759297775,
+        0.17757513701326422,
+        0.16832509464685963
+      ]
+    },
+    {
+      "condition": "oiled ground",
+      "path_offset_fraction": 0,
+      "crop_shape": [
+        47,
+        290
+      ],
+      "median_transverse_chroma_sd": 0.005758617407795576,
+      "correlations": [
+        0.17250413174229148,
+        0.09741802146625424,
+        0.0761980120073064
+      ]
+    },
+    {
+      "condition": "oiled ground",
+      "path_offset_fraction": 0.02,
+      "crop_shape": [
+        47,
+        290
+      ],
+      "median_transverse_chroma_sd": 0.0075876696882629675,
+      "correlations": [
+        0.21204064396547542,
+        0.13514764911775454,
+        0.13253434841862136
+      ]
+    }
+  ]
+}

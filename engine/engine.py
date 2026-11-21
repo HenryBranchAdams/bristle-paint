@@ -129,6 +129,7 @@ def binding():
         "bp_begin_origin": (integer, [ptr, integer, integer, integer, integer, integer]),
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
+        "bp_wipe_range": (None, [ptr, integer, number, number, number, number]),
         "bp_wait": (None, [ptr, ct.c_double]),
         "bp_observe_wait": (None, [ptr, ct.c_double, Observer, ct.c_double]),
         "bp_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer]),
@@ -164,6 +165,16 @@ def number(v, name, lo, hi, integer=False):
     if integer and not isinstance(v, int):
         raise ValueError(f"{name} must be an integer")
     return v
+
+
+def ferrule_range(action):
+    interval = action.get("range", [0, 1])
+    if not isinstance(interval, (list, tuple)) or len(interval) != 2:
+        raise ValueError("range must have two ends")
+    lo, hi = (number(x, "range end", 0, 1) for x in interval)
+    if hi <= lo:
+        raise ValueError("provide an increasing range across the ferrule")
+    return lo, hi, number(action.get("feather", 0), "feather", 0, .5)
 
 
 def color(value):
@@ -579,14 +590,10 @@ class Engine:
             donor_tint = color(action["donor_color"]) if "donor_color" in action else tint
             if "donor_color" in action and "tracer" not in action:
                 raise ValueError("a two-color load needs tracer, the donor volume fraction")
-            interval = action.get("range", [0, 1])
-            if not isinstance(interval, (list, tuple)) or len(interval) != 2:
-                raise ValueError("range must have two ends")
-            lo, hi = (number(x, "range end", 0, 1) for x in interval)
+            lo, hi, feather = ferrule_range(action)
             mode = action.get("mode", "replace")
-            if hi <= lo or mode not in ("replace", "topup"):
-                raise ValueError("provide an increasing range and replace or topup mode")
-            feather = number(action.get("feather", 0), "feather", 0, .5)
+            if mode not in ("replace", "topup"):
+                raise ValueError("load mode must be replace or topup")
             tracer = number(action.get("tracer", 0), "tracer", 0, 1)
             tip_fraction = number(action["tip_fraction"], "tip_fraction", 0, 1) if "tip_fraction" in action else -1
             coat_fraction = number(action.get("coat_fraction", 0), "coat_fraction", 0, 1)
@@ -609,8 +616,10 @@ class Engine:
                                  f"({available.value*mg_per_unit:.9g} mg available)")
             self.tracer_in_use = self.tracer_in_use or tracer > 0
         elif op == "wipe":
-            fields(action, ("op", "brush", "fraction"), "wipe")
-            self.lib.bp_wipe(self.handle, tool, number(action.get("fraction", 1), "fraction", 0, 1))
+            fields(action, ("op", "brush", "fraction", "range", "feather"), "wipe")
+            lo, hi, feather = ferrule_range(action)
+            fraction = number(action.get("fraction", 1), "fraction", 0, 1)
+            self.lib.bp_wipe_range(self.handle, tool, fraction, lo, hi, feather)
         elif op == "stroke":
             fields(action, ("op", "brush", "points"), "stroke")
             points = action["points"]

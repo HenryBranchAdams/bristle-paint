@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+An artist can wipe one edge of the flat and carry the other edge through subsequent pulls. The matched experiment isolated an exterior-paint dependency in a light contact and tracked recovered blue through both clean prints. [Edge wipe, store controls and journal replay](Selective-wipe.md)
+
 Pressure moved 17% of a very light wiped stroke’s central paint volume onto sites the bristles skipped. Finer movement steps raised that share while leaving nearly the same paint for the next two prints. A separate ochre opacity card exposed a 43-code red error on a dark backing. [Wiped stroke, two prints and measured optical controls](Scumble-reference.md)
 
 Slowing tip-to-belly flow strengthened the first light pull. Quick outward flow sustained the heavily loaded fourth pull. At equal remaining volume, a wiped flat deposited about half as much as a fresh light load. A fixed-film test located the lavender cast of buff over set brown in the optics. [Handling, native details and physical scattering evidence](Feed-retention.md)
