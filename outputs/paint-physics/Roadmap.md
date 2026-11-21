@@ -2,9 +2,9 @@
 
 ## Current status
 
-**Fix paint delivery as one load runs down.** The flat can leave a faint body and a dark, rounded end with substantial paint still in the belly. Steering bristles independently broke up loaded grooves, but strong blue fell from 77% of the sampled body to 60% and the wiped stroke still faded. Keep the recommended 3 mm flat and its saved 50 µm prepared ground as the baseline. [Matched oil flick and pulls](Field-checkpoint.md) · [Operating guide](../../README.md#start-with-the-oil-flat)
+**Fix paint delivery as one load runs down.** The light flat fades even while the touching bristles still have paint. It releases about 1.5% of its first straight wipe deposit during lift. Feeding the exterior from between the bristles strengthened the first firmer pull but weakened the next two. Keep the recommended 3 mm flat and its saved 50 µm prepared ground as the baseline. [Successive pulls and release timing](Wipe-delivery.md) · [Operating guide](../../README.md#start-with-the-oil-flat)
 
-Reuse the edge wipe and even wipe that leave equal paint on the brush. The first two pulls already show where each wipe places it. Track paint in the belly, at the tips and on their exterior through the **body and lift**. Compare those inventories with the thickness and contrast of the mark, then follow the remaining charge onto a fresh lane with the same gesture. If contacting tips run short, test replenishment. If supplied tips hold paint until lift, test release timing. [Existing wipe replays](Selective-wipe.md) · [Inventory through depletion](Second-pull.md)
+In the body, test which contacts leave enough paint to make a visible track. Compare the tip footprint, accepted deposit and final thickness through three pulls from one charge. Match the first pull's gross release to see whether an apparent gain comes from placing paint more effectively. Use the longer rounded-lift gesture to test changes at the ending. [Matched wipe replays](Selective-wipe.md) · [Lift and receiver prints](Lift-width.md)
 
 Judge the whole stroke and native detail against real oil. Look for substantial interrupted tracks as the brush depletes and an ending the artist can vary with lift. Check the loaded body for groove variation and coverage. A gain should survive finer sampling and preserve pressure-pushed ridges and wet carry.
 

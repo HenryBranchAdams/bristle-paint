@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Three equal-load wiped pulls faded while the bristles touching the ground still held paint. Letting the pocket between hairs supply the exterior strengthened the first firmer pull and weakened the next two. The recommended flat keeps its existing delivery rule. [Body, lift and brush inventory](Wipe-delivery.md)
+
 Resting ridge flow now skips copies of cells with no paint crossing a face. The dense wait and a six-gesture wave passage replayed with matching pixels and material statistics. Individual tip steering broke up some loaded tracks but weakened coverage and failed to sustain the wiped stroke. [Film, painting passage, timing and next delivery test](Field-checkpoint.md)
 
 More interior tip paint strengthened the light pull and made its tracks more persistent. On prepared ground the same hair dominated 90% of paired direct deposits by weight at 1 mm separation. The recommended flat can move the center of a wiped band about 1.25 mm either way by shifting its lean during the stroke. [Filmed lift, 56 oil scans and a replayable weight shift](Accepted-feed.md)
