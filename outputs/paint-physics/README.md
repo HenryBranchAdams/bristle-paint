@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The sliding flat now carries the right share from each depth in a two-color shear test. On the finest wet crossing, blue on the first clean print changed from 6.35 to 6.10 µg. A 0.4 mm streak still spreads on reversal, and a stationary squeeze still expels only the top color. [Depth-dependent travel, four-pitch ribbon test and receiver prints](Layered-slide.md)
+
 Sliding the wetted part of the tip carried a thick film 0.077 mm forward across a test ridge and kept 255 of 423 skipped sites bare on a depleted stroke. A two-color shear test then exposed excess movement in the upper coat and zero movement in the lower one, despite correct total travel. The recommended flat keeps pressure routing. [Tagged films, real oil endings and replay](Sliding-gap.md)
 
 At 50 µm, computing the space under moving bristles kept 343 of 423 skipped sites bare on a depleted pull. In a wet crossing it reduced the forward pile from 0.926 to 0.031 nL and increased the blue on both subsequent prints. The optional solver improves dry openings, while the recommended flat retains pressure routing. A sliding two-tip test isolates the lack of forward film motion. [Moving bristles, native oil details and a replay](Moving-gap.md)

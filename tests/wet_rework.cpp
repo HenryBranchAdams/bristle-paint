@@ -361,7 +361,44 @@ static void sliding_controls() {
     }
 }
 
+// Uniform wet film under a translating plane. Tag a single column in each
+// stratum in turn, then measure motion and migration across stratum boundaries.
+static void layered_slide_control() {
+    for (int tag=0;tag<3;++tag) for (int mirror:{-1,1}) for (int repeats:{1,24}) {
+        const int w=64,h=5;
+        Engine e(w,h,19,0xffffff,60,false,1);
+        e.stroke_number=1; e.paint_unit_um=40; e.gap_pixel_um=50;
+        bp_rework_depth(&e,2);
+        bp_sliding_contact(&e,2);
+        const double depth[]={2.,2.,1.},speed[]={.2,.6,.9};
+        for (int y=0;y<h;++y) for (int x=0;x<w;++x) {
+            Cell &c=e.canvas[size_t(y)*w+x];
+            c.contact=1;
+            auto slots=e.wet_slots(c);
+            for (int k=0;k<3;++k)
+                slots[k].paint.add(depth[k],{float(k==2),float(k==1),float(k==0),float(k==tag && x==32)});
+        }
+        double amount=bp_canvas_amount(&e), donor=bp_canvas_donor(&e);
+        SqueezePatch::Tip tip{32,2,120,200,190,mirror*.2,0,true};
+        for (int k=0;k<repeats;++k) e.slide_under_tips({tip,tip},0,0,8);
+        double centroid=0,misplaced=0;
+        for (int y=0;y<h;++y) for (int x=0;x<w;++x) {
+            auto slots=e.wet_slots(e.canvas[size_t(y)*w+x]);
+            for (int k=0;k<3;++k) {
+                double q=slots[k].depth()*slots[k].paint.color.tracer;
+                centroid+=(x-32)*q;
+                if (k!=tag) misplaced+=q;
+            }
+        }
+        close_to(centroid/donor,tip.dx*repeats*speed[tag],2e-5);
+        close_to(misplaced,0);
+        close_to(bp_canvas_amount(&e),amount,1e-5);
+        close_to(bp_canvas_donor(&e),donor,1e-5);
+    }
+}
+
 int main() {
+    layered_slide_control();
     sliding_controls();
     confined_charge();
     gap_tip_controls();

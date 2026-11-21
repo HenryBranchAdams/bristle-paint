@@ -329,7 +329,7 @@ struct Engine {
     float squeeze_depth = -1;
     bool pressure_rim = false;
     double gap_pixel_um=0;
-    bool sliding_contact=false;
+    bool sliding_contact=false,layered_sliding=false;
     static constexpr bool limit_sliding_to_film=true;
     bool gap_wet_film=true;
     ContactGap contact_gap;
@@ -850,6 +850,76 @@ struct Engine {
         return plane;
     }
 
+    struct WetSlot {
+        Paint &paint;
+        double &remainder;
+        float &film,&at;
+        double depth() const {return paint.amount+remainder;}
+    };
+    static std::array<WetSlot,3> wet_slots(Cell &c) {
+        return {{{c.buried,c.buried_roundoff,c.buried_film,c.buried_at},
+                 {c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at},
+                 {c.pass,c.pass_roundoff,c.pass_film,c.pass_at}}};
+    }
+    void slide_layers(int left,int top,int nx,const std::vector<double> &outgoing,
+                     const std::vector<double> &ex,const std::vector<double> &sy,float t,float distance,float width) {
+        using Layers=std::array<RidgeFlow::Mixture,3>;
+        std::vector<Layers> arriving(outgoing.size());
+        for (size_t i=0;i<outgoing.size();++i) {
+            if (outgoing[i]==0) continue;
+            int x=left+i%nx,y=top+i/nx;
+            Cell &c=canvas[size_t(y)*w+x];
+            if (mobile_depth(c,t)<=0) continue;
+            // Bring neighbors to the same pass before assigning depths.
+            expose(c,t,distance,width);
+            auto slots=wet_slots(c);
+            double wet=slots[0].depth()+slots[1].depth()+slots[2].depth();
+            if (wet<=0) continue;
+            double floor=0,moved=0,tag=0,height=RidgeFlow::height(c);
+            for (size_t k=0;k<slots.size();++k) {
+                auto &slot=slots[k];
+                double depth=slot.depth();
+                if (depth<=0) continue;
+                // Integral of the linear velocity profile over [floor,floor+depth].
+                // outgoing already includes the one-half depth-average factor.
+                double amount=outgoing[i]*depth*(2*floor+depth)/wet;
+                floor+=depth;
+                RidgeFlow::Mixture parcel;
+                lift_wet(slot.paint,slot.remainder,slot.film,amount,parcel);
+                moved+=parcel.amount;
+                tag+=parcel.tag;
+                auto send=[&](size_t to,double flow){
+                    if (flow>0) arriving[to][k].add_fraction(parcel,flow/outgoing[i]);
+                };
+                send(i+1,ex[i]);
+                send(i+nx,sy[i]);
+                if (i%nx>0) send(i-1,-ex[i-1]);
+                if (i>=size_t(nx)) send(i-nx,-sy[i-nx]);
+            }
+            c.rubbed*=float(std::max(0.,1.-moved/height));
+            squeezed_volume+=moved*cell_area;
+            squeezed_donor+=tag*cell_area;
+            ridge.mark(x,y);
+        }
+        // Upwind fluxes use the original column. Each arriving stratum joins
+        // its own band only after all source columns have been sampled.
+        for (size_t i=0;i<arriving.size();++i) {
+            auto &bands=arriving[i];
+            if (bands[0].amount+bands[1].amount+bands[2].amount==0) continue;
+            int x=left+i%nx,y=top+i/nx;
+            Cell &c=canvas[size_t(y)*w+x];
+            expose(c,t,distance,width);
+            auto slots=wet_slots(c);
+            for (size_t k=0;k<slots.size();++k) {
+                if (bands[k].amount==0) continue;
+                auto &slot=slots[k];
+                bands[k].add(slot.paint,slot.film,slot.depth(),slot.depth());
+                bands[k].store(slot.paint,slot.remainder,slot.film,slot.at,t,open_seconds);
+            }
+            ridge.mark(x,y);
+        }
+    }
+
     void slide_under_tips(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
         double travel=0;
         for (const auto &tip:tips) if (tip.sustained)
@@ -857,7 +927,8 @@ struct Engine {
         if (travel==0) return;
         // Four faces could drain one pixel. At most 0.4 cell of wall travel
         // per axis per substep bounds their total outgoing film fraction at 0.8.
-        int steps=int(std::ceil(travel/.4));
+        // The fastest upper stratum can travel at the wall speed.
+        int steps=int(std::ceil(travel/(layered_sliding ? .25 : .4)));
         for (int step=0;step<steps;++step) {
             double back=1.-(step+.5)/steps;
             int left=w,top=h,right=0,bottom=0;
@@ -917,6 +988,10 @@ struct Engine {
                 if (ex[i]<0) outgoing[i+1]-=ex[i];
                 if (sy[i]>0) outgoing[i]+=sy[i];
                 if (sy[i]<0) outgoing[i+nx]-=sy[i];
+            }
+            if (layered_sliding) {
+                slide_layers(left,top,nx,outgoing,ex,sy,t,distance,width);
+                continue;
             }
             std::vector<DisplacedPaint> drawn(size),arriving(size);
             for (size_t i=0;i<size;++i) if (outgoing[i]>0) {
@@ -2222,7 +2297,7 @@ void bp_pickup_undercoat(Engine *e, int enabled) { e->pickup_undercoat = enabled
 void bp_gap_stats(Engine *e,double *out) {
     for (size_t i=0;i<e->gap_status.size();++i) out[i]=e->gap_status[i];
 }
-void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0;}
+void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0; e->layered_sliding=enabled==2;}
 void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
 void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
