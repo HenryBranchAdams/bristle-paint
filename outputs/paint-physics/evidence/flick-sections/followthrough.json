@@ -1,0 +1,1581 @@
+{
+  "kernel": "87ccc38c863ee6ed",
+  "filmed": [
+    {
+      "mark": 1,
+      "law": "starter",
+      "body": 0.7322992284656312,
+      "rms": 0.19459398836609912,
+      "tail": 21,
+      "ledger": 6.76918577937613e-05
+    },
+    {
+      "mark": 1,
+      "law": "round wet tips",
+      "body": 0.7409751369005386,
+      "rms": 0.19434913196984357,
+      "tail": 21,
+      "ledger": 0.00015044658880469797
+    },
+    {
+      "mark": 1,
+      "law": "exterior share",
+      "body": 0.7410775495854451,
+      "rms": 0.1943520174592675,
+      "tail": 21,
+      "ledger": 0.000114
+    },
+    {
+      "mark": 2,
+      "law": "starter",
+      "body": 0.49417775911729317,
+      "rms": 0.2200702224434466,
+      "tail": 38,
+      "ledger": 1.9474235159577802e-05
+    },
+    {
+      "mark": 2,
+      "law": "round wet tips",
+      "body": 0.5003140042141513,
+      "rms": 0.2195598936891794,
+      "tail": 37,
+      "ledger": 2.1041661739218398e-05
+    },
+    {
+      "mark": 2,
+      "law": "exterior share",
+      "body": 0.5005453420880221,
+      "rms": 0.2193819493981832,
+      "tail": 37,
+      "ledger": 2.1093628674861975e-06
+    },
+    {
+      "mark": 3,
+      "law": "starter",
+      "body": 0.6433065438086816,
+      "rms": 0.212680968934478,
+      "tail": 64,
+      "ledger": 2.3975227577466285e-05
+    },
+    {
+      "mark": 3,
+      "law": "round wet tips",
+      "body": 0.6534481906742974,
+      "rms": 0.21214697544413533,
+      "tail": 64,
+      "ledger": 1.2604276889760513e-05
+    },
+    {
+      "mark": 3,
+      "law": "exterior share",
+      "body": 0.6532154289847797,
+      "rms": 0.21212444264754635,
+      "tail": 64,
+      "ledger": 1.3433768799586687e-05
+    },
+    {
+      "mark": 4,
+      "law": "starter",
+      "body": 0.6926719712099462,
+      "rms": 0.33430241330964316,
+      "tail": 27,
+      "ledger": 1e-05
+    },
+    {
+      "mark": 4,
+      "law": "round wet tips",
+      "body": 0.7110259022931508,
+      "rms": 0.33061419134238795,
+      "tail": 27,
+      "ledger": 5.2e-05
+    },
+    {
+      "mark": 4,
+      "law": "exterior share",
+      "body": 0.7100655595659151,
+      "rms": 0.3307350105647616,
+      "tail": 27,
+      "ledger": 9.5e-05
+    }
+  ],
+  "transfers": [
+    {
+      "support": "smooth",
+      "bed": "bare",
+      "charge": 0.86,
+      "law": "starter",
+      "prefix": "7f388e00a8f47dd240d425c7917cd13869a1e47077aff4e8841da3ed3c426ac7",
+      "stages": [
+        {
+          "net": 147.9752991360443,
+          "held": 1514.32789,
+          "tag_held": 1514.3278855085373,
+          "tag_net": 147.97530020905998,
+          "error": 2.5e-05
+        },
+        {
+          "net": 94.11345125766215,
+          "held": 1420.2145,
+          "tag_held": 1420.214500784874,
+          "tag_net": 94.11345165260771,
+          "error": 4.32309625466587e-05
+        },
+        {
+          "net": 87.17627009301373,
+          "held": 1333.03819,
+          "tag_held": 1333.0381932742894,
+          "tag_net": 87.17627023136951,
+          "error": 5.807365596410818e-06
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "bare",
+      "charge": 0.86,
+      "law": "round wet tips",
+      "prefix": "7f388e00a8f47dd240d425c7917cd13869a1e47077aff4e8841da3ed3c426ac7",
+      "stages": [
+        {
+          "net": 149.1005450678426,
+          "held": 1513.20267,
+          "tag_held": 1513.2026672363281,
+          "tag_net": 149.10054655664445,
+          "error": 4.410380824992899e-06
+        },
+        {
+          "net": 93.58270274510133,
+          "held": 1419.61992,
+          "tag_held": 1419.6199187636375,
+          "tag_net": 93.5827031759411,
+          "error": 4.2e-05
+        },
+        {
+          "net": 86.6982334087686,
+          "held": 1332.92171,
+          "tag_held": 1332.9217085819691,
+          "tag_net": 86.69823339560308,
+          "error": 1.9e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "bare",
+      "charge": 0.86,
+      "law": "exterior share",
+      "prefix": "7f388e00a8f47dd240d425c7917cd13869a1e47077aff4e8841da3ed3c426ac7",
+      "stages": [
+        {
+          "net": 149.49559567318875,
+          "held": 1512.80755,
+          "tag_held": 1512.8075476884842,
+          "tag_net": 149.4955966312243,
+          "error": 6.6e-05
+        },
+        {
+          "net": 93.72284080275128,
+          "held": 1419.08474,
+          "tag_held": 1419.08473777771,
+          "tag_net": 93.72284119866514,
+          "error": 3.5e-05
+        },
+        {
+          "net": 86.67980997941285,
+          "held": 1332.40501,
+          "tag_held": 1332.4050094783306,
+          "tag_net": 86.67981023835837,
+          "error": 4.8021542625065194e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "bare",
+      "charge": 0.2,
+      "law": "starter",
+      "prefix": "a5987bde1616693b2e5fcf253e19c020046eecf924a78079fb17d175762b1a53",
+      "stages": [
+        {
+          "net": 45.17447390009106,
+          "held": 341.40767,
+          "tag_held": 341.40767092006354,
+          "tag_net": 45.174473930692805,
+          "error": 3e-06
+        },
+        {
+          "net": 18.95600797641569,
+          "held": 322.45168,
+          "tag_held": 322.45168000956534,
+          "tag_net": 18.956008027562465,
+          "error": 1.9890064436367538e-05
+        },
+        {
+          "net": 15.24221338302533,
+          "held": 307.20947,
+          "tag_held": 307.20947187787414,
+          "tag_net": 15.24221342128605,
+          "error": 2.5131005770617776e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "bare",
+      "charge": 0.2,
+      "law": "round wet tips",
+      "prefix": "a5987bde1616693b2e5fcf253e19c020046eecf924a78079fb17d175762b1a53",
+      "stages": [
+        {
+          "net": 45.18421815914845,
+          "held": 341.39792,
+          "tag_held": 341.3979243711401,
+          "tag_net": 45.18421829055353,
+          "error": 5.210302447267168e-07
+        },
+        {
+          "net": 18.954652493696464,
+          "held": 322.44328,
+          "tag_held": 322.44328243032834,
+          "tag_net": 18.954652662217722,
+          "error": 1.1076775990659371e-05
+        },
+        {
+          "net": 15.241211707997977,
+          "held": 307.20208,
+          "tag_held": 307.2020761447262,
+          "tag_net": 15.241211785492204,
+          "error": 1.64942429137227e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "bare",
+      "charge": 0.2,
+      "law": "exterior share",
+      "prefix": "a5987bde1616693b2e5fcf253e19c020046eecf924a78079fb17d175762b1a53",
+      "stages": [
+        {
+          "net": 45.1845912335091,
+          "held": 341.39755,
+          "tag_held": 341.39754904686197,
+          "tag_net": 45.18459126395699,
+          "error": 2e-06
+        },
+        {
+          "net": 18.954577339224123,
+          "held": 322.44299,
+          "tag_held": 322.4429851074574,
+          "tag_net": 18.95457737604139,
+          "error": 1.1679128988362208e-05
+        },
+        {
+          "net": 15.241156818707026,
+          "held": 307.20183,
+          "tag_held": 307.2018291989576,
+          "tag_net": 15.241156889404415,
+          "error": 1.2591804591011169e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "wet",
+      "charge": 0.86,
+      "law": "starter",
+      "prefix": "dc1f23559ffe995823c7cdc6ae6ebc1f2017c13dcb603dc3537dcada8003bc83",
+      "stages": [
+        {
+          "net": 79.41593289849996,
+          "held": 1582.88732,
+          "tag_held": 47.48393166214443,
+          "tag_net": -47.48392789973883,
+          "error": 0.000104
+        },
+        {
+          "net": 99.85479503610577,
+          "held": 1483.03249,
+          "tag_held": 21.789038820030633,
+          "tag_net": 25.69489671446847,
+          "error": 6.676220748857986e-05
+        },
+        {
+          "net": 92.0836978996752,
+          "held": 1390.94888,
+          "tag_held": 10.16448039001284,
+          "tag_net": 11.624561159122987,
+          "error": 0.000157
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "wet",
+      "charge": 0.86,
+      "law": "round wet tips",
+      "prefix": "dc1f23559ffe995823c7cdc6ae6ebc1f2017c13dcb603dc3537dcada8003bc83",
+      "stages": [
+        {
+          "net": 83.43587630780755,
+          "held": 1578.86718,
+          "tag_held": 45.75331853088834,
+          "tag_net": -45.75331723111747,
+          "error": 8.8e-05
+        },
+        {
+          "net": 99.99997719119011,
+          "held": 1478.86724,
+          "tag_held": 20.62340004022277,
+          "tag_net": 25.12991733432189,
+          "error": 5.986781629729876e-05
+        },
+        {
+          "net": 91.31978932885949,
+          "held": 1387.54749,
+          "tag_held": 9.467462906606436,
+          "tag_net": 11.155939083901796,
+          "error": 6.178707439374875e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "wet",
+      "charge": 0.86,
+      "law": "exterior share",
+      "prefix": "dc1f23559ffe995823c7cdc6ae6ebc1f2017c13dcb603dc3537dcada8003bc83",
+      "stages": [
+        {
+          "net": 83.4592258198613,
+          "held": 1578.84406,
+          "tag_held": 46.01993280229444,
+          "tag_net": -46.019933755529834,
+          "error": 0.000134
+        },
+        {
+          "net": 100.31204905932412,
+          "held": 1478.53201,
+          "tag_held": 20.71510845639983,
+          "tag_net": 25.304822136628605,
+          "error": 0.000136
+        },
+        {
+          "net": 91.43047361453716,
+          "held": 1387.10155,
+          "tag_held": 9.514536295104568,
+          "tag_net": 11.200574765626236,
+          "error": 0.000147
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "wet",
+      "charge": 0.2,
+      "law": "starter",
+      "prefix": "8ebcb81341ba15de07e346b5f2563bb2a7d25c5c6b9390a119966f4f38eaec93",
+      "stages": [
+        {
+          "net": -4.635881993042602,
+          "held": 391.21803,
+          "tag_held": 50.62716287873209,
+          "tag_net": -50.62716114875431,
+          "error": 6.5e-05
+        },
+        {
+          "net": 27.18332556496358,
+          "held": 364.03472,
+          "tag_held": 42.38639483140266,
+          "tag_net": 8.240773726549248,
+          "error": 8.2e-05
+        },
+        {
+          "net": 22.946768887472956,
+          "held": 341.08798,
+          "tag_held": 35.9703299882445,
+          "tag_net": 6.416070579885442,
+          "error": 0.000105
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "wet",
+      "charge": 0.2,
+      "law": "round wet tips",
+      "prefix": "8ebcb81341ba15de07e346b5f2563bb2a7d25c5c6b9390a119966f4f38eaec93",
+      "stages": [
+        {
+          "net": -4.624556658278351,
+          "held": 391.20671,
+          "tag_held": 50.627027992998684,
+          "tag_net": -50.627025594130366,
+          "error": 6.5e-05
+        },
+        {
+          "net": 27.171786695614998,
+          "held": 364.03493,
+          "tag_held": 42.375369887997614,
+          "tag_net": 8.251659357076301,
+          "error": 7.8e-05
+        },
+        {
+          "net": 22.945801559723094,
+          "held": 341.08913,
+          "tag_held": 35.95042193639516,
+          "tag_net": 6.424954206900471,
+          "error": 8.1e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "wet",
+      "charge": 0.2,
+      "law": "exterior share",
+      "prefix": "8ebcb81341ba15de07e346b5f2563bb2a7d25c5c6b9390a119966f4f38eaec93",
+      "stages": [
+        {
+          "net": -4.624136905115762,
+          "held": 391.20629,
+          "tag_held": 50.627039081909246,
+          "tag_net": -50.627034010356994,
+          "error": 6.7e-05
+        },
+        {
+          "net": 27.17172605639493,
+          "held": 364.03457,
+          "tag_held": 42.375384945078515,
+          "tag_net": 8.251652896466442,
+          "error": 8e-05
+        },
+        {
+          "net": 22.945757997408435,
+          "held": 341.08882,
+          "tag_held": 35.950441887242825,
+          "tag_net": 6.4249508304831195,
+          "error": 8.4e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "set",
+      "charge": 0.2,
+      "law": "starter",
+      "prefix": "b4ae27b8032135c590cd3e42cbf9d367b300990d30f3462a5c0b809dd32d3949",
+      "stages": [
+        {
+          "net": 52.54938256797186,
+          "held": 334.03276,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 6.1e-05
+        },
+        {
+          "net": 17.664181807852685,
+          "held": 316.3686,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 7.7e-05
+        },
+        {
+          "net": 14.443911947164167,
+          "held": 301.92469,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 7.9e-05
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "set",
+      "charge": 0.2,
+      "law": "round wet tips",
+      "prefix": "b4ae27b8032135c590cd3e42cbf9d367b300990d30f3462a5c0b809dd32d3949",
+      "stages": [
+        {
+          "net": 52.559820596533086,
+          "held": 334.02237,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 0.000109
+        },
+        {
+          "net": 17.662731100730753,
+          "held": 316.35965,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 0.000122
+        },
+        {
+          "net": 14.442857993734378,
+          "held": 301.91681,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 0.000137
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "bed": "set",
+      "charge": 0.2,
+      "law": "exterior share",
+      "prefix": "b4ae27b8032135c590cd3e42cbf9d367b300990d30f3462a5c0b809dd32d3949",
+      "stages": [
+        {
+          "net": 52.560202020307486,
+          "held": 334.02196,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 7.5e-05
+        },
+        {
+          "net": 17.662652912011197,
+          "held": 316.35931,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 8.4e-05
+        },
+        {
+          "net": 14.44280057122893,
+          "held": 301.91652,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 8.9e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "law": "starter",
+      "prefix": "7f388e00a8f47dd240d425c7917cd13869a1e47077aff4e8841da3ed3c426ac7",
+      "stages": [
+        {
+          "net": 146.94405274654494,
+          "held": 1515.35913,
+          "tag_held": 1515.359132885933,
+          "tag_net": 146.944053707992,
+          "error": 2.2301040417005424e-05
+        },
+        {
+          "net": 91.8407322078867,
+          "held": 1423.51845,
+          "tag_held": 1423.518448650837,
+          "tag_net": 91.84073250828753,
+          "error": 2.567554406596173e-05
+        },
+        {
+          "net": 85.91651838818035,
+          "held": 1337.60194,
+          "tag_held": 1337.601939626038,
+          "tag_net": 85.91651861840768,
+          "error": 3.503226434986573e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "law": "round wet tips",
+      "prefix": "7f388e00a8f47dd240d425c7917cd13869a1e47077aff4e8841da3ed3c426ac7",
+      "stages": [
+        {
+          "net": 148.0557355996207,
+          "held": 1514.24754,
+          "tag_held": 1514.2475446462631,
+          "tag_net": 148.05573659433298,
+          "error": 7.3e-05
+        },
+        {
+          "net": 91.28054651801412,
+          "held": 1422.96709,
+          "tag_held": 1422.9670934677124,
+          "tag_net": 91.28054667592875,
+          "error": 0.000168
+        },
+        {
+          "net": 85.40857883694167,
+          "held": 1337.55854,
+          "tag_held": 1337.5585361272097,
+          "tag_net": 85.40857892098848,
+          "error": 0.0001891618665013084
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.86,
+      "law": "exterior share",
+      "prefix": "7f388e00a8f47dd240d425c7917cd13869a1e47077aff4e8841da3ed3c426ac7",
+      "stages": [
+        {
+          "net": 148.4483294821295,
+          "held": 1513.8549,
+          "tag_held": 1513.854902625084,
+          "tag_net": 148.4483305554541,
+          "error": 2.430105882922362e-05
+        },
+        {
+          "net": 91.42916632862861,
+          "held": 1422.4258,
+          "tag_held": 1422.4257987737656,
+          "tag_net": 91.42916651973867,
+          "error": 8.68318402353907e-05
+        },
+        {
+          "net": 85.39558465510467,
+          "held": 1337.03021,
+          "tag_held": 1337.0302076116204,
+          "tag_net": 85.39558481513643,
+          "error": 8.031082415982382e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.2,
+      "law": "starter",
+      "prefix": "a5987bde1616693b2e5fcf253e19c020046eecf924a78079fb17d175762b1a53",
+      "stages": [
+        {
+          "net": 45.20156537038368,
+          "held": 341.38059,
+          "tag_held": 341.3805898779501,
+          "tag_net": 45.20156542111766,
+          "error": 1.3265852771837672e-05
+        },
+        {
+          "net": 18.898861594051034,
+          "held": 322.48174,
+          "tag_held": 322.481741188588,
+          "tag_net": 18.89886166090683,
+          "error": 2.6188056722276087e-05
+        },
+        {
+          "net": 15.04772549743194,
+          "held": 307.43402,
+          "tag_held": 307.4340173492133,
+          "tag_net": 15.047725533676566,
+          "error": 2.785304764074681e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.2,
+      "law": "round wet tips",
+      "prefix": "a5987bde1616693b2e5fcf253e19c020046eecf924a78079fb17d175762b1a53",
+      "stages": [
+        {
+          "net": 45.21511855449918,
+          "held": 341.36701,
+          "tag_held": 341.3670077293027,
+          "tag_net": 45.215118750207374,
+          "error": 1.6e-05
+        },
+        {
+          "net": 18.896805212992824,
+          "held": 322.47022,
+          "tag_held": 322.47022002031537,
+          "tag_net": 18.896805367301265,
+          "error": 2e-06
+        },
+        {
+          "net": 15.046240538357424,
+          "held": 307.42397,
+          "tag_held": 307.4239660577773,
+          "tag_net": 15.046240646748156,
+          "error": 1.2e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "bare",
+      "charge": 0.2,
+      "law": "exterior share",
+      "prefix": "a5987bde1616693b2e5fcf253e19c020046eecf924a78079fb17d175762b1a53",
+      "stages": [
+        {
+          "net": 45.215142641580016,
+          "held": 341.36698,
+          "tag_held": 341.36698470066403,
+          "tag_net": 45.215142839685235,
+          "error": 1.5e-05
+        },
+        {
+          "net": 18.89680071928005,
+          "held": 322.4702,
+          "tag_held": 322.4701959027864,
+          "tag_net": 18.896800917793563,
+          "error": 3e-06
+        },
+        {
+          "net": 15.046236782969387,
+          "held": 307.42394,
+          "tag_held": 307.4239434080123,
+          "tag_net": 15.046236902006164,
+          "error": 1.8441517795508844e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "wet",
+      "charge": 0.86,
+      "law": "starter",
+      "prefix": "09bb89e3bbb8b2b8e9325ca2fbd10daf8a44cdff2f156869143c786555961dd8",
+      "stages": [
+        {
+          "net": 79.54719681872703,
+          "held": 1582.75597,
+          "tag_held": 46.74664021023224,
+          "tag_net": -46.746635379947065,
+          "error": 2.9e-05
+        },
+        {
+          "net": 98.0732774378514,
+          "held": 1484.68274,
+          "tag_held": 21.712896983014645,
+          "tag_net": 25.033742426767002,
+          "error": 1.5e-05
+        },
+        {
+          "net": 90.51557196535106,
+          "held": 1394.16724,
+          "tag_held": 10.237018706466174,
+          "tag_net": 11.475878001931013,
+          "error": 8.9e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "wet",
+      "charge": 0.86,
+      "law": "round wet tips",
+      "prefix": "09bb89e3bbb8b2b8e9325ca2fbd10daf8a44cdff2f156869143c786555961dd8",
+      "stages": [
+        {
+          "net": 83.5631820406505,
+          "held": 1578.74013,
+          "tag_held": 45.01239250917424,
+          "tag_net": -45.01239815211772,
+          "error": 0.000108
+        },
+        {
+          "net": 98.10862390159087,
+          "held": 1480.63143,
+          "tag_held": 20.548915661777468,
+          "tag_net": 24.463482015143555,
+          "error": 3e-05
+        },
+        {
+          "net": 89.74767245793907,
+          "held": 1390.88376,
+          "tag_held": 9.538301214982095,
+          "tag_net": 11.01061397437476,
+          "error": 3.2e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "wet",
+      "charge": 0.86,
+      "law": "exterior share",
+      "prefix": "09bb89e3bbb8b2b8e9325ca2fbd10daf8a44cdff2f156869143c786555961dd8",
+      "stages": [
+        {
+          "net": 83.58105861669017,
+          "held": 1578.72216,
+          "tag_held": 45.27969697917346,
+          "tag_net": -45.279707227259834,
+          "error": 2.3e-05
+        },
+        {
+          "net": 98.42092931484001,
+          "held": 1480.30123,
+          "tag_held": 20.641071111052657,
+          "tag_net": 24.638624644562714,
+          "error": 1.8e-05
+        },
+        {
+          "net": 89.86343079948062,
+          "held": 1390.4378,
+          "tag_held": 9.58486415806195,
+          "tag_net": 11.056206900080104,
+          "error": 1.2e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "wet",
+      "charge": 0.2,
+      "law": "starter",
+      "prefix": "56fa6b6214be666f80edf61d77871bc293b5367a1f70363c6cc528b198b2dd9c",
+      "stages": [
+        {
+          "net": -4.549899482063978,
+          "held": 391.13205,
+          "tag_held": 49.95432730079409,
+          "tag_net": -49.95433065303085,
+          "error": 1.1e-05
+        },
+        {
+          "net": 27.016833872598824,
+          "held": 364.11521,
+          "tag_held": 41.78620880847827,
+          "tag_net": 8.168120803950588,
+          "error": 1.1e-05
+        },
+        {
+          "net": 22.804273163086094,
+          "held": 341.31097,
+          "tag_held": 35.385706427522,
+          "tag_net": 6.4005084256276135,
+          "error": 4.1e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "wet",
+      "charge": 0.2,
+      "law": "round wet tips",
+      "prefix": "56fa6b6214be666f80edf61d77871bc293b5367a1f70363c6cc528b198b2dd9c",
+      "stages": [
+        {
+          "net": -4.536173568012373,
+          "held": 391.11833,
+          "tag_held": 49.95424629891916,
+          "tag_net": -49.95424027334724,
+          "error": 2.2e-05
+        },
+        {
+          "net": 27.015249480343158,
+          "held": 364.10307,
+          "tag_held": 41.78648185112191,
+          "tag_net": 8.167762966073656,
+          "error": 1.5e-05
+        },
+        {
+          "net": 22.80288458070669,
+          "held": 341.3002,
+          "tag_held": 35.38622164537031,
+          "tag_net": 6.400263823199715,
+          "error": 2.1e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "wet",
+      "charge": 0.2,
+      "law": "exterior share",
+      "prefix": "56fa6b6214be666f80edf61d77871bc293b5367a1f70363c6cc528b198b2dd9c",
+      "stages": [
+        {
+          "net": -4.536157570495078,
+          "held": 391.11833,
+          "tag_held": 49.954238838605434,
+          "tag_net": -49.95423522773559,
+          "error": 3.9e-05
+        },
+        {
+          "net": 27.015246055024107,
+          "held": 364.10308,
+          "tag_held": 41.78647177567676,
+          "tag_net": 8.16776613224214,
+          "error": 3.1e-05
+        },
+        {
+          "net": 22.80288570428351,
+          "held": 341.30021,
+          "tag_held": 35.38621054996564,
+          "tag_net": 6.400266935101584,
+          "error": 4.5e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "set",
+      "charge": 0.2,
+      "law": "starter",
+      "prefix": "b969d1d09f723271b70939e4d2b175fa3ccc041f6dadc3f541be2914d30e6a28",
+      "stages": [
+        {
+          "net": 50.94236544578064,
+          "held": 335.63977,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 7.525290470766777e-06
+        },
+        {
+          "net": 17.863163538506285,
+          "held": 317.77663,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 2.2e-05
+        },
+        {
+          "net": 14.441309023895826,
+          "held": 303.33532,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 2.7e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "set",
+      "charge": 0.2,
+      "law": "round wet tips",
+      "prefix": "b969d1d09f723271b70939e4d2b175fa3ccc041f6dadc3f541be2914d30e6a28",
+      "stages": [
+        {
+          "net": 50.955804127545264,
+          "held": 335.62631,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 2.3e-05
+        },
+        {
+          "net": 17.8610732732771,
+          "held": 317.76524,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 1.3e-05
+        },
+        {
+          "net": 14.440225108475374,
+          "held": 303.32501,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 2.6e-05
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "bed": "set",
+      "charge": 0.2,
+      "law": "exterior share",
+      "prefix": "b969d1d09f723271b70939e4d2b175fa3ccc041f6dadc3f541be2914d30e6a28",
+      "stages": [
+        {
+          "net": 50.95581608680038,
+          "held": 335.6263,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 2e-05
+        },
+        {
+          "net": 17.861073085334453,
+          "held": 317.76524,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 7.525290470766777e-06
+        },
+        {
+          "net": 14.440225373957787,
+          "held": 303.325,
+          "tag_held": 0.0,
+          "tag_net": 0.0,
+          "error": 1.7e-05
+        }
+      ]
+    }
+  ],
+  "overlapping_contacts": [
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.54656018001657,
+      "downstream_blue": 0.4406577110734867,
+      "held_blue": 0.012279900256544352,
+      "tag_error": 2.137607069130354e-08,
+      "volume_error": 6.16798599750723e-07
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.5465600648407758,
+      "downstream_blue": 0.4406575946206356,
+      "held_blue": 0.012279895599931479,
+      "tag_error": 8.140041529713926e-09,
+      "volume_error": 7.062246822897578e-07
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.5488019310924838,
+      "downstream_blue": 0.4341291418902112,
+      "held_blue": 0.012152819195762277,
+      "tag_error": -8.425866804273596e-08,
+      "volume_error": 1.9599549627713486e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.5488018212794646,
+      "downstream_blue": 0.4341290227598977,
+      "held_blue": 0.012152812560088933,
+      "tag_error": -1.3724817637950082e-07,
+      "volume_error": 2.1032319299507662e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.5321242130299595,
+      "downstream_blue": 0.4140637021833214,
+      "held_blue": 0.015608786139637232,
+      "tag_error": -6.769497140624026e-08,
+      "volume_error": 7.884946029435014e-07
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.5321240502702835,
+      "downstream_blue": 0.4140636823754572,
+      "held_blue": 0.015608784044161439,
+      "tag_error": 2.6937980734942357e-08,
+      "volume_error": 8.296529401263797e-07
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.5333998414711052,
+      "downstream_blue": 0.4059049872118673,
+      "held_blue": 0.015827569644898176,
+      "tag_error": -1.67967186381901e-07,
+      "volume_error": -2.1102660028304854e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.5333997760357696,
+      "downstream_blue": 0.40590509767432054,
+      "held_blue": 0.015827571973204613,
+      "tag_error": -4.191062830116721e-08,
+      "volume_error": -2.430388274632378e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.5258990484531257,
+      "downstream_blue": 0.40029232451378877,
+      "held_blue": 0.016541212797164917,
+      "tag_error": 6.598273927238552e-08,
+      "volume_error": -7.213209674006293e-07
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.5258989451095254,
+      "downstream_blue": 0.40029223042046025,
+      "held_blue": 0.016541205812245607,
+      "tag_error": 8.09477107566181e-09,
+      "volume_error": -1.674212560587307e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.5268094426408843,
+      "downstream_blue": 0.3913668300237144,
+      "held_blue": 0.016935815569013357,
+      "tag_error": 1.0466081334925548e-08,
+      "volume_error": -2.4787830525951904e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.5268093560840641,
+      "downstream_blue": 0.3913667681682355,
+      "held_blue": 0.01693581324070692,
+      "tag_error": -1.1872874683405144e-08,
+      "volume_error": -1.9605827166202516e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.9525401910691169,
+      "downstream_blue": 0.7508332654350225,
+      "held_blue": 0.022797742625698447,
+      "tag_error": 3.3728339232652615e-08,
+      "volume_error": 1.4854871253078272e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.9525399716837608,
+      "downstream_blue": 0.7508330791530101,
+      "held_blue": 0.022797732846811414,
+      "tag_error": -2.3004941063220485e-08,
+      "volume_error": 1.1908253014780712e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.9514416096216145,
+      "downstream_blue": 0.7322979403634514,
+      "held_blue": 0.02203043905319646,
+      "tag_error": 5.637641553590811e-08,
+      "volume_error": 1.8355581126172638e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.9514414449099178,
+      "downstream_blue": 0.7322977409346256,
+      "held_blue": 0.022030435036867857,
+      "tag_error": -2.1270653371985304e-07,
+      "volume_error": 1.3466966954922555e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.9189872696094596,
+      "downstream_blue": 0.6951468939836024,
+      "held_blue": 0.02650068618822843,
+      "tag_error": -5.7667813635475795e-08,
+      "volume_error": 3.177281701738366e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.9189871201450615,
+      "downstream_blue": 0.6951469297817486,
+      "held_blue": 0.02650068257935345,
+      "tag_error": 6.722682410753578e-08,
+      "volume_error": 3.613157954163171e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.9172875067861666,
+      "downstream_blue": 0.6739944541451387,
+      "held_blue": 0.02627277816645801,
+      "tag_error": -1.9136591422608262e-08,
+      "volume_error": -4.355443984138674e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.9172874046703324,
+      "downstream_blue": 0.6739944986837483,
+      "held_blue": 0.026272781542502344,
+      "tag_error": -1.6649388534517584e-08,
+      "volume_error": -3.6971591939050086e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.9043777844230831,
+      "downstream_blue": 0.6659819410464946,
+      "held_blue": 0.027896653045900166,
+      "tag_error": -1.2556826067822158e-07,
+      "volume_error": -2.7382939400411033e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.9043776617269261,
+      "downstream_blue": 0.6659819743423291,
+      "held_blue": 0.027896652463823557,
+      "tag_error": -5.814100356715812e-08,
+      "volume_error": -2.220172902411832e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.9026538253982677,
+      "downstream_blue": 0.6439575327370223,
+      "held_blue": 0.02793542738072574,
+      "tag_error": -6.2608149775655875e-09,
+      "volume_error": 3.912095657199188e-06
+    },
+    {
+      "law": "starter",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.9026536925075086,
+      "downstream_blue": 0.6439574890772831,
+      "held_blue": 0.02793542994186282,
+      "tag_error": 5.317619145017716e-08,
+      "volume_error": 4.0467057189630395e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.5308631691805203,
+      "downstream_blue": 0.4119618988280311,
+      "held_blue": 0.010615790262818336,
+      "tag_error": -1.2572002994204468e-07,
+      "volume_error": -4.412178142843004e-07
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.5308630673807784,
+      "downstream_blue": 0.41196196996285056,
+      "held_blue": 0.010615791368763894,
+      "tag_error": -4.365862782407248e-09,
+      "volume_error": -3.041920972890466e-07
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.5326295025465644,
+      "downstream_blue": 0.4040654946498699,
+      "held_blue": 0.01052191259805113,
+      "tag_error": -4.266210051895314e-08,
+      "volume_error": 7.690816401506595e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.5326294273390833,
+      "downstream_blue": 0.4040655560650769,
+      "held_blue": 0.010521913878619671,
+      "tag_error": 1.2229828527665632e-07,
+      "volume_error": 8.215083765250597e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.5229293272842359,
+      "downstream_blue": 0.39253502373729343,
+      "held_blue": 0.014809019165113568,
+      "tag_error": 4.5328294895341514e-08,
+      "volume_error": -6.218209378516804e-07
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.522929203034628,
+      "downstream_blue": 0.3925349372088994,
+      "held_blue": 0.014809014741331339,
+      "tag_error": 5.8361858457089966e-08,
+      "volume_error": -4.779009774580345e-07
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.5244157084552946,
+      "downstream_blue": 0.3839614917085073,
+      "held_blue": 0.015078854747116566,
+      "tag_error": 1.136805112267325e-07,
+      "volume_error": -3.441805525028485e-07
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.5244156167420372,
+      "downstream_blue": 0.3839614883108986,
+      "held_blue": 0.015078851487487555,
+      "tag_error": 1.4368329459557572e-07,
+      "volume_error": -7.943617390537838e-07
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.5214486285709441,
+      "downstream_blue": 0.3905773708776987,
+      "held_blue": 0.01582822995260358,
+      "tag_error": -1.377535596702728e-08,
+      "volume_error": -1.0429689289992439e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.5214485211259008,
+      "downstream_blue": 0.390577337045222,
+      "held_blue": 0.01582822808995843,
+      "tag_error": -1.8489516584452304e-09,
+      "volume_error": -3.0493842473333643e-07
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.5230576740563322,
+      "downstream_blue": 0.3821011488872607,
+      "held_blue": 0.01628835964947939,
+      "tag_error": -1.4239470935706322e-08,
+      "volume_error": -2.7786222993597676e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 1,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.523057589051455,
+      "downstream_blue": 0.3821011783389166,
+      "held_blue": 0.016288362443447113,
+      "tag_error": 7.350970321340355e-08,
+      "volume_error": -2.6395854799687868e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.9217794490093851,
+      "downstream_blue": 0.6907784592185311,
+      "held_blue": 0.02028945373604074,
+      "tag_error": -1.079303224571504e-08,
+      "volume_error": 2.6715507743801936e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.9217792836383865,
+      "downstream_blue": 0.6907783660543406,
+      "held_blue": 0.02028945169877261,
+      "tag_error": -5.6949569504638475e-08,
+      "volume_error": 3.915518561825593e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.9216911094782512,
+      "downstream_blue": 0.6698378443194428,
+      "held_blue": 0.01975320908240974,
+      "tag_error": 2.11876951539125e-07,
+      "volume_error": -5.424562324662929e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 2,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.9216909186797753,
+      "downstream_blue": 0.6698376778223967,
+      "held_blue": 0.019753203028813004,
+      "tag_error": 1.0355122803673567e-07,
+      "volume_error": -5.747253197796454e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.9030815745489158,
+      "downstream_blue": 0.6561150328603185,
+      "held_blue": 0.02527552715037018,
+      "tag_error": -7.070991170365915e-08,
+      "volume_error": 2.855097829268516e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.9030814098126236,
+      "downstream_blue": 0.6561149766883593,
+      "held_blue": 0.02527552074752748,
+      "tag_error": -1.4857445940208436e-08,
+      "volume_error": 3.623404737140845e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.90281166727832,
+      "downstream_blue": 0.634808420795716,
+      "held_blue": 0.025253407075069845,
+      "tag_error": 7.945503810447008e-09,
+      "volume_error": -1.1004768786904151e-05
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 4,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.9028115701412807,
+      "downstream_blue": 0.634808457305328,
+      "held_blue": 0.025253406376577914,
+      "tag_error": 2.6421357546269064e-08,
+      "volume_error": -9.891913798298901e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 0,
+      "pickup": 0.8981258967599508,
+      "downstream_blue": 0.6518224283745231,
+      "held_blue": 0.02699328598100692,
+      "tag_error": 4.786707208381813e-08,
+      "volume_error": 3.5570385001904015e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.4,
+      "mirror": 1,
+      "pickup": 0.8981257069512159,
+      "downstream_blue": 0.6518223271004008,
+      "held_blue": 0.02699328144080937,
+      "tag_error": 6.718493850144114e-08,
+      "volume_error": 4.705078836764187e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 0,
+      "pickup": 0.8981434340501393,
+      "downstream_blue": 0.6306943981551129,
+      "held_blue": 0.027209294261410832,
+      "tag_error": 9.41809528143267e-08,
+      "volume_error": 4.195262029327296e-06
+    },
+    {
+      "law": "exterior share",
+      "hairs": 2,
+      "scale": 8,
+      "step": 0.1,
+      "mirror": 1,
+      "pickup": 0.8981432808900689,
+      "downstream_blue": 0.630694212020861,
+      "held_blue": 0.02720928261987865,
+      "tag_error": -1.0469285882663826e-08,
+      "volume_error": 3.2566531942279653e-06
+    }
+  ]
+}

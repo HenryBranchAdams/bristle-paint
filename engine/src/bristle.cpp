@@ -361,6 +361,7 @@ struct Engine {
     bool firm_tuft_bed = false;
     bool split_wet_film = false;
     bool coated_contact = false;
+    bool inventory_tip_shape = false;
     bool integrate_pickup = false;
     float full_rework_depth = 0;
     bool pickup_undercoat = false;
@@ -1364,7 +1365,10 @@ struct Engine {
         // ribbon. The wider peeling film has its own contact patch below.
         float dry = ease((.66f - fullness) / .52f) * (1.f - skim) * (1.f - peel);
         float wet_coat = ease(skin_fill / .12f) * ease((tip_fill + .4f * belly_fill) / .30f) * (1.f - peel);
-        float stripe = std::max(dry, .85f * wet_coat);
+        // A bundle fed mostly from its interior can print across its tip.
+        // Narrow the wet ribbon in proportion to the fraction on the outside.
+        float ribbon_share = inventory_tip_shape ? std::sqrt(a.exterior_share) : 1.f;
+        float stripe = std::max(dry, ribbon_share * .85f * wet_coat);
         float tip_along = radius * (1.f + 1.05f * stripe);
         float tip_across = radius * (1.f - .67f * stripe);
         float threshold = .94f - .80f * fullness - .23f * contact - .045f * dry;
@@ -2495,6 +2499,7 @@ void bp_firm_tuft_bed(Engine *e, int enabled) {
 void bp_split_wet_film(Engine *e, int enabled) {
     e->split_wet_film = enabled != 0;
 }
+void bp_inventory_tip_shape(Engine *e, int enabled) { e->inventory_tip_shape = enabled != 0; }
 void bp_coated_contact(Engine *e, int mode) {
     e->coated_contact = mode != 0;
     e->integrate_pickup = mode == 2;

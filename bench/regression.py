@@ -267,14 +267,22 @@ def oil_journal(folder):
     cli("export",branch,path)
     exported=json.loads(path.read_text())
     assert config_of(exported)==config_of(study) and exported["actions"]==study["actions"][:2]
+    assert exported["wet_tip_shape"]=="exterior_fraction"
+    earlier=dict(exported)
+    earlier.pop("wet_tip_shape")
+    with Engine(earlier) as control:
+        for action in earlier["actions"]: control.apply(action)
+        original=control.pixels()[2]
     with Engine(exported) as brush:
         for action in exported["actions"]: brush.apply(action)
         pixels=brush.pixels()
+        assert original!=pixels[2]
         assert png(pixels)==Path(last["image"]).read_bytes()
         assert png(reduce_view(pixels,4))==Path(replay[2]["image"]).read_bytes()
     return dict(empty_revision=empty["revision"],replayed_revision_id=last["revision_id"],
                 support=exported["canvas"]["ground_map"]["sample_id"],
-                tuft_surface=exported["canvas"]["ground_map"]["tuft_surface"])
+                tuft_surface=exported["canvas"]["ground_map"]["tuft_surface"],
+                wet_tip_shape=exported["wet_tip_shape"],earlier_rgb=digest(original),current_rgb=digest(pixels[2]))
 
 
 def lift_off_control():

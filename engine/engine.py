@@ -106,6 +106,7 @@ def binding():
         "bp_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_add_brush": (integer, [ptr, number, u32]),
         "bp_split_wet_film": (None, [ptr, integer]),
+        "bp_inventory_tip_shape": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
         "bp_split_at_lift": (None, [ptr, integer]),
         "bp_pickup_undercoat": (None, [ptr, integer]),
@@ -265,7 +266,7 @@ def light_config(light, canvas):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling", "wet_tip_shape"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -364,6 +365,10 @@ def config_of(document):
             else:
                 depth=number(depth,"squeeze_depth",0,1e6)
             config["wet_rework"]["squeeze_depth"]=depth
+    if "wet_tip_shape" in document:
+        if document["wet_tip_shape"] != "exterior_fraction":
+            raise ValueError("wet_tip_shape must be exterior_fraction")
+        config["wet_tip_shape"] = document["wet_tip_shape"]
     if "wet_exchange" in document:
         if document["wet_exchange"] not in ("film_split", "coated_contact", "integrated_coated_contact"):
             raise ValueError("wet_exchange must be film_split, coated_contact or integrated_coated_contact")
@@ -447,6 +452,8 @@ class Engine:
                 self.lib.bp_gap_pitch(self.handle,1000*mm/self.pixels_per_unit)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
                 self.lib.bp_pressure_rim(self.handle,1)
+        if "wet_tip_shape" in c:
+            self.lib.bp_inventory_tip_shape(self.handle, 1)
         if "wet_exchange" in c:
             self.lib.bp_split_wet_film(self.handle, 1)
             if c["wet_exchange"] != "film_split":

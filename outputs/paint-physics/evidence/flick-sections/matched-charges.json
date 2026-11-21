@@ -1,0 +1,1917 @@
+{
+  "kernel": "87ccc38c863ee6ed",
+  "nominal_speed_mm_s": 20.0,
+  "entry_pressure": 0.65,
+  "charge_mg": 2.0,
+  "assumed_density_mg_mm3": 1.25,
+  "rows": [
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.0000002009868627,
+      "initial_stores_mg": {
+        "tip": 0.3799457049369813,
+        "belly": 1.5200544872283939,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.048789500819261485,
+          "body_mean_um": 9.370905876159668,
+          "transverse_fine_um": 3.5381899759426116
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03861456552286397,
+          "body_mean_um": 5.687586307525635,
+          "transverse_fine_um": 3.3631488116626715
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03644121940628354,
+          "body_mean_um": 4.542652130126953,
+          "transverse_fine_um": 3.081857554394893
+        }
+      },
+      "post_stroke_mg": 1.7755697200000005,
+      "clean_prints_mg": [
+        0.07802456421808016,
+        0.06521308959844022
+      ],
+      "ledger_error": 5e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000002009868627,
+      "initial_stores_mg": {
+        "tip": 0.3799457049369813,
+        "belly": 1.5200544872283939,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.048792932615642916,
+          "body_mean_um": 9.364362716674805,
+          "transverse_fine_um": 3.5326959658207655
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03861489483545853,
+          "body_mean_um": 5.687657833099365,
+          "transverse_fine_um": 3.363192776923158
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03644145601323897,
+          "body_mean_um": 4.542687892913818,
+          "transverse_fine_um": 3.0818614585913298
+        }
+      },
+      "post_stroke_mg": 1.7755725200000003,
+      "clean_prints_mg": [
+        0.07802515909847903,
+        0.06521340482194997
+      ],
+      "ledger_error": 6.4e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.0000002005100255,
+      "initial_stores_mg": {
+        "tip": 0.313688801765442,
+        "belly": 1.586311389923096,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.044012040852814904,
+          "body_mean_um": 8.695629119873047,
+          "transverse_fine_um": 3.2699482599861787
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.037912824038440845,
+          "body_mean_um": 5.506342887878418,
+          "transverse_fine_um": 3.3240709444337004
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03634755804378609,
+          "body_mean_um": 4.546801567077637,
+          "transverse_fine_um": 3.088431742200231
+        }
+      },
+      "post_stroke_mg": 1.7844657200000003,
+      "clean_prints_mg": [
+        0.07850604832033203,
+        0.0657084725596608
+      ],
+      "ledger_error": 4.9e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000002005100255,
+      "initial_stores_mg": {
+        "tip": 0.313688801765442,
+        "belly": 1.586311389923096,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04401215125291237,
+          "body_mean_um": 8.693624496459961,
+          "transverse_fine_um": 3.2655416610326227
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03791280068586215,
+          "body_mean_um": 5.506332874298096,
+          "transverse_fine_um": 3.324079084154462
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03634755558161795,
+          "body_mean_um": 4.546794414520264,
+          "transverse_fine_um": 3.088420961309992
+        }
+      },
+      "post_stroke_mg": 1.7844655200000004,
+      "clean_prints_mg": [
+        0.07850596543003766,
+        0.06570841826675453
+      ],
+      "ledger_error": 7.9e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.0000001873970037,
+      "initial_stores_mg": {
+        "tip": 0.2400000233650208,
+        "belly": 0.9600000934600832,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03587426849043528,
+          "body_mean_um": 25.983821868896484,
+          "transverse_fine_um": 3.6587888600629253
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.0342993920731082,
+          "body_mean_um": 8.37209701538086,
+          "transverse_fine_um": 4.490517643433178
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.033403486084617344,
+          "body_mean_um": 7.205650806427002,
+          "transverse_fine_um": 3.915414006087204
+        }
+      },
+      "post_stroke_mg": 1.5595723800000005,
+      "clean_prints_mg": [
+        0.11936763687692044,
+        0.1031947230364391
+      ],
+      "ledger_error": 2.2387032572623866e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001873970037,
+      "initial_stores_mg": {
+        "tip": 0.2400000233650208,
+        "belly": 0.9600000934600832,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04747815681008961,
+          "body_mean_um": 26.080129623413086,
+          "transverse_fine_um": 3.4637850871681874
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03527606088109945,
+          "body_mean_um": 8.35219955444336,
+          "transverse_fine_um": 4.466499612326317
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03354182789986091,
+          "body_mean_um": 7.169461727142334,
+          "transverse_fine_um": 3.905301567381678
+        }
+      },
+      "post_stroke_mg": 1.5587080600000003,
+      "clean_prints_mg": [
+        0.11919582672602397,
+        0.10310496887665127
+      ],
+      "ledger_error": 5.120116611578851e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.0000001840591435,
+      "initial_stores_mg": {
+        "tip": 0.19813186550140385,
+        "belly": 1.00186824798584,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03580100891992904,
+          "body_mean_um": 25.90557861328125,
+          "transverse_fine_um": 3.6077402580369062
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03381590137695309,
+          "body_mean_um": 8.242902755737305,
+          "transverse_fine_um": 4.4510603860851505
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03323983379591943,
+          "body_mean_um": 7.074979305267334,
+          "transverse_fine_um": 3.9154137002368254
+        }
+      },
+      "post_stroke_mg": 1.5631251600000005,
+      "clean_prints_mg": [
+        0.1198414804110179,
+        0.09786349631617977
+      ],
+      "ledger_error": 6.2e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001840591435,
+      "initial_stores_mg": {
+        "tip": 0.19813186550140385,
+        "belly": 1.00186824798584,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.043991876915662934,
+          "body_mean_um": 25.961759567260742,
+          "transverse_fine_um": 3.450644767541254
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03450906748235859,
+          "body_mean_um": 8.224824905395508,
+          "transverse_fine_um": 4.430027568378544
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03333536181293668,
+          "body_mean_um": 7.066562175750732,
+          "transverse_fine_um": 3.91014162021161
+        }
+      },
+      "post_stroke_mg": 1.5624813800000004,
+      "clean_prints_mg": [
+        0.119724484737874,
+        0.09780011340046453
+      ],
+      "ledger_error": 2.8599331017176155e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.0000001852512366,
+      "initial_stores_mg": {
+        "tip": 0.7825366859436036,
+        "belly": 1.1174634904861453,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.057167406747221816,
+          "body_mean_um": 12.623324394226074,
+          "transverse_fine_um": 3.5963958381459062
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.040098071335787466,
+          "body_mean_um": 6.740713119506836,
+          "transverse_fine_um": 3.886088671561202
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03642892539561801,
+          "body_mean_um": 4.483893394470215,
+          "transverse_fine_um": 3.0469756432440467
+        }
+      },
+      "post_stroke_mg": 1.7279190600000003,
+      "clean_prints_mg": [
+        0.073230986910352,
+        0.06115778368708375
+      ],
+      "ledger_error": 1.7e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001852512366,
+      "initial_stores_mg": {
+        "tip": 0.7825366859436036,
+        "belly": 1.1174634904861453,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.057181295200217135,
+          "body_mean_um": 12.610145568847656,
+          "transverse_fine_um": 3.590383730659221
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.04009947173214011,
+          "body_mean_um": 6.741639137268066,
+          "transverse_fine_um": 3.886416679115362
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.036429546299368065,
+          "body_mean_um": 4.484464168548584,
+          "transverse_fine_um": 3.047379324528888
+        }
+      },
+      "post_stroke_mg": 1.7279504800000003,
+      "clean_prints_mg": [
+        0.07323597245889098,
+        0.061161214416042255
+      ],
+      "ledger_error": 8.194980864573154e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.0000001919269565,
+      "initial_stores_mg": {
+        "tip": 0.46179374504089366,
+        "belly": 1.4382064380645754,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04705727617790201,
+          "body_mean_um": 10.122028350830078,
+          "transverse_fine_um": 3.580367180145539
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03830721751643587,
+          "body_mean_um": 5.847996711730957,
+          "transverse_fine_um": 3.4979042963252587
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.036327376838718964,
+          "body_mean_um": 4.4974565505981445,
+          "transverse_fine_um": 3.055898780869866
+        }
+      },
+      "post_stroke_mg": 1.7654326400000004,
+      "clean_prints_mg": [
+        0.07647184088432497,
+        0.06399730814526187
+      ],
+      "ledger_error": 0.000108
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001919269565,
+      "initial_stores_mg": {
+        "tip": 0.46179374504089366,
+        "belly": 1.4382064380645754,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.047057251791043274,
+          "body_mean_um": 10.119377136230469,
+          "transverse_fine_um": 3.575576817044804
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.038307180862063396,
+          "body_mean_um": 5.84796142578125,
+          "transverse_fine_um": 3.497890092455612
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.036327367678033066,
+          "body_mean_um": 4.497432708740234,
+          "transverse_fine_um": 3.055870383851235
+        }
+      },
+      "post_stroke_mg": 1.7654314600000005,
+      "clean_prints_mg": [
+        0.07647167644696239,
+        0.06399718116133603
+      ],
+      "ledger_error": 6.442281744512002e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03728170797092994,
+          "body_mean_um": 27.237380981445312,
+          "transverse_fine_um": 4.645572365289604
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.037405332780942505,
+          "body_mean_um": 10.025979042053223,
+          "transverse_fine_um": 5.256210818948168
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03399805867806199,
+          "body_mean_um": 7.291261672973633,
+          "transverse_fine_um": 4.024243969917116
+        }
+      },
+      "post_stroke_mg": 1.5180720000000003,
+      "clean_prints_mg": [
+        0.11425460991063968,
+        0.09955957034399866
+      ],
+      "ledger_error": 6.252072432744171e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.06015508237982972,
+          "body_mean_um": 27.631471633911133,
+          "transverse_fine_um": 3.689796606058411
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03917116561091141,
+          "body_mean_um": 9.965529441833496,
+          "transverse_fine_um": 5.186990943672687
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03408670733035417,
+          "body_mean_um": 7.270974159240723,
+          "transverse_fine_um": 4.011789125041348
+        }
+      },
+      "post_stroke_mg": 1.5160881400000004,
+      "clean_prints_mg": [
+        0.11386463755701524,
+        0.09935449273364114
+      ],
+      "ledger_error": 0.00010083225652124383
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.000000194549561,
+      "initial_stores_mg": {
+        "tip": 0.38945550060272227,
+        "belly": 0.8105446233749392,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03632476626178752,
+          "body_mean_um": 26.548900604248047,
+          "transverse_fine_um": 3.900557708851604
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03483538751411974,
+          "body_mean_um": 8.772452354431152,
+          "transverse_fine_um": 4.75272998023097
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03346024728752025,
+          "body_mean_um": 7.298243045806885,
+          "transverse_fine_um": 3.9533307960213206
+        }
+      },
+      "post_stroke_mg": 1.5472510400000006,
+      "clean_prints_mg": [
+        0.11740491106065823,
+        0.10220264090807885
+      ],
+      "ledger_error": 3.61653567324538e-05
+    },
+    {
+      "support": "smooth",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.000000194549561,
+      "initial_stores_mg": {
+        "tip": 0.38945550060272227,
+        "belly": 0.8105446233749392,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04981729093667847,
+          "body_mean_um": 26.705432891845703,
+          "transverse_fine_um": 3.4811407287298657
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03575674267419644,
+          "body_mean_um": 8.741479873657227,
+          "transverse_fine_um": 4.720460653005302
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03361843930788625,
+          "body_mean_um": 7.285626411437988,
+          "transverse_fine_um": 3.9459104707201424
+        }
+      },
+      "post_stroke_mg": 1.5462555400000004,
+      "clean_prints_mg": [
+        0.11723134716055207,
+        0.10209803642030751
+      ],
+      "ledger_error": 4.9e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.0000002009868627,
+      "initial_stores_mg": {
+        "tip": 0.3799457049369813,
+        "belly": 1.5200544872283939,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04903745449483609,
+          "body_mean_um": 9.215940475463867,
+          "transverse_fine_um": 3.528382786940874
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03888423903465599,
+          "body_mean_um": 5.56850004196167,
+          "transverse_fine_um": 3.482218209004038
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.037142699283818324,
+          "body_mean_um": 4.376450061798096,
+          "transverse_fine_um": 3.1864958674177046
+        }
+      },
+      "post_stroke_mg": 1.7861236000000003,
+      "clean_prints_mg": [
+        0.08010027646957445,
+        0.06809190927008435
+      ],
+      "ledger_error": 7.4e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000002009868627,
+      "initial_stores_mg": {
+        "tip": 0.3799457049369813,
+        "belly": 1.5200544872283939,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04904070033561589,
+          "body_mean_um": 9.212878227233887,
+          "transverse_fine_um": 3.526788208804842
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03888445852322213,
+          "body_mean_um": 5.568490982055664,
+          "transverse_fine_um": 3.4822088788429837
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03714289943564742,
+          "body_mean_um": 4.376438617706299,
+          "transverse_fine_um": 3.1864806185250623
+        }
+      },
+      "post_stroke_mg": 1.7861239600000003,
+      "clean_prints_mg": [
+        0.0801004394878152,
+        0.06809193750079477
+      ],
+      "ledger_error": 0.000102
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.0000002005100255,
+      "initial_stores_mg": {
+        "tip": 0.313688801765442,
+        "belly": 1.586311389923096,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04424855681989539,
+          "body_mean_um": 8.561563491821289,
+          "transverse_fine_um": 3.2821526772095324
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.038053184262394686,
+          "body_mean_um": 5.410374641418457,
+          "transverse_fine_um": 3.470052399031838
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.037096139811304316,
+          "body_mean_um": 4.382816314697266,
+          "transverse_fine_um": 3.1920472950965277
+        }
+      },
+      "post_stroke_mg": 1.7953663000000004,
+      "clean_prints_mg": [
+        0.08061729784302735,
+        0.06851662550825854
+      ],
+      "ledger_error": 0.000112
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000002005100255,
+      "initial_stores_mg": {
+        "tip": 0.313688801765442,
+        "belly": 1.586311389923096,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04424840314267264,
+          "body_mean_um": 8.56236743927002,
+          "transverse_fine_um": 3.2816893279081647
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03805314300859748,
+          "body_mean_um": 5.4103498458862305,
+          "transverse_fine_um": 3.470040108388004
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03709612179195295,
+          "body_mean_um": 4.38279914855957,
+          "transverse_fine_um": 3.192036077471626
+        }
+      },
+      "post_stroke_mg": 1.7953656800000006,
+      "clean_prints_mg": [
+        0.08061714820673958,
+        0.06851652149495512
+      ],
+      "ledger_error": 0.00012
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.0000001873970037,
+      "initial_stores_mg": {
+        "tip": 0.2400000233650208,
+        "belly": 0.9600000934600832,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03593858357676125,
+          "body_mean_um": 26.248838424682617,
+          "transverse_fine_um": 4.219649705932254
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03443738289307315,
+          "body_mean_um": 8.642557144165039,
+          "transverse_fine_um": 4.62329756352178
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03343600322003603,
+          "body_mean_um": 7.46984338760376,
+          "transverse_fine_um": 4.1700681577837235
+        }
+      },
+      "post_stroke_mg": 1.5615855200000004,
+      "clean_prints_mg": [
+        0.12366224534325349,
+        0.10004803008901447
+      ],
+      "ledger_error": 5.6e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001873970037,
+      "initial_stores_mg": {
+        "tip": 0.2400000233650208,
+        "belly": 0.9600000934600832,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04742310448492127,
+          "body_mean_um": 26.350378036499023,
+          "transverse_fine_um": 4.123754794420254
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03532612302001787,
+          "body_mean_um": 8.626867294311523,
+          "transverse_fine_um": 4.605255175782553
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03360673864037692,
+          "body_mean_um": 7.463766098022461,
+          "transverse_fine_um": 4.169824460620892
+        }
+      },
+      "post_stroke_mg": 1.5607798200000003,
+      "clean_prints_mg": [
+        0.12351954813373768,
+        0.09997170516092253
+      ],
+      "ledger_error": 2.3e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.0000001840591435,
+      "initial_stores_mg": {
+        "tip": 0.19813186550140385,
+        "belly": 1.00186824798584,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.0358717798379871,
+          "body_mean_um": 26.19603729248047,
+          "transverse_fine_um": 4.193532470965909
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03395379133734332,
+          "body_mean_um": 8.535562515258789,
+          "transverse_fine_um": 4.6003835149344425
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03330886010153383,
+          "body_mean_um": 7.420497417449951,
+          "transverse_fine_um": 4.187904617583369
+        }
+      },
+      "post_stroke_mg": 1.5648126600000005,
+      "clean_prints_mg": [
+        0.12392436510790619,
+        0.1003792806433569
+      ],
+      "ledger_error": 3.772119634959381e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 0.2,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001840591435,
+      "initial_stores_mg": {
+        "tip": 0.19813186550140385,
+        "belly": 1.00186824798584,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04396194846351617,
+          "body_mean_um": 26.263080596923828,
+          "transverse_fine_um": 4.1227667777526715
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.034576220780447066,
+          "body_mean_um": 8.522623062133789,
+          "transverse_fine_um": 4.585781130291467
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03346811002497887,
+          "body_mean_um": 7.413894176483154,
+          "transverse_fine_um": 4.187107668476461
+        }
+      },
+      "post_stroke_mg": 1.5641570400000004,
+      "clean_prints_mg": [
+        0.12381046459659771,
+        0.10032071779541425
+      ],
+      "ledger_error": 4.4102334982198954e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.0000001852512366,
+      "initial_stores_mg": {
+        "tip": 0.7825366859436036,
+        "belly": 1.1174634904861453,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.0572471409825929,
+          "body_mean_um": 12.558364868164062,
+          "transverse_fine_um": 3.6663009022005184
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.040463001785667876,
+          "body_mean_um": 6.457073211669922,
+          "transverse_fine_um": 3.8376837072255485
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03714113799072982,
+          "body_mean_um": 4.314484596252441,
+          "transverse_fine_um": 3.1671340736850744
+        }
+      },
+      "post_stroke_mg": 1.7380559800000006,
+      "clean_prints_mg": [
+        0.07612221872435887,
+        0.06432693901709026
+      ],
+      "ledger_error": 4.2e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001852512366,
+      "initial_stores_mg": {
+        "tip": 0.7825366859436036,
+        "belly": 1.1174634904861453,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.057262025477835723,
+          "body_mean_um": 12.548784255981445,
+          "transverse_fine_um": 3.6623392867150577
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.040464231632312206,
+          "body_mean_um": 6.457900524139404,
+          "transverse_fine_um": 3.8379902501358583
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03714173668617687,
+          "body_mean_um": 4.314938068389893,
+          "transverse_fine_um": 3.1673726235825908
+        }
+      },
+      "post_stroke_mg": 1.7380853600000004,
+      "clean_prints_mg": [
+        0.07612641074322865,
+        0.06432997520091704
+      ],
+      "ledger_error": 7.2e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.0000001919269565,
+      "initial_stores_mg": {
+        "tip": 0.46179374504089366,
+        "belly": 1.4382064380645754,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.047280064195598555,
+          "body_mean_um": 9.944960594177246,
+          "transverse_fine_um": 3.56853071884891
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.038597381790250684,
+          "body_mean_um": 5.709693908691406,
+          "transverse_fine_um": 3.5918077719134023
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.037078334969972475,
+          "body_mean_um": 4.339624881744385,
+          "transverse_fine_um": 3.1689336580718757
+        }
+      },
+      "post_stroke_mg": 1.7763793600000004,
+      "clean_prints_mg": [
+        0.07890455778048105,
+        0.06707199816621166
+      ],
+      "ledger_error": 9e-06
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.05,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.0000001919269565,
+      "initial_stores_mg": {
+        "tip": 0.46179374504089366,
+        "belly": 1.4382064380645754,
+        "skin": 0.10000000882148745,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04727985641873803,
+          "body_mean_um": 9.945737838745117,
+          "transverse_fine_um": 3.567586763891963
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03859729853422656,
+          "body_mean_um": 5.709644794464111,
+          "transverse_fine_um": 3.5917883905428503
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.037078290794370465,
+          "body_mean_um": 4.339591979980469,
+          "transverse_fine_um": 3.1689096999160995
+        }
+      },
+      "post_stroke_mg": 1.7763774800000005,
+      "clean_prints_mg": [
+        0.07891078621441129,
+        0.0670719010407059
+      ],
+      "ledger_error": 7.984929823123821e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "earlier",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03733189474138048,
+          "body_mean_um": 27.4730167388916,
+          "transverse_fine_um": 5.061931772824136
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03754699230005079,
+          "body_mean_um": 10.046162605285645,
+          "transverse_fine_um": 5.22675385530987
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.0340342903205075,
+          "body_mean_um": 7.1729841232299805,
+          "transverse_fine_um": 4.244565332099717
+        }
+      },
+      "post_stroke_mg": 1.5225547000000004,
+      "clean_prints_mg": [
+        0.11917913306302282,
+        0.10234567199161736
+      ],
+      "ledger_error": 1.2e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0,
+      "model": "exterior fraction",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.06026154625517295,
+          "body_mean_um": 27.87288475036621,
+          "transverse_fine_um": 4.366593502667647
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.039249236761084785,
+          "body_mean_um": 9.998795509338379,
+          "transverse_fine_um": 5.168704486424917
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03404747920910119,
+          "body_mean_um": 7.160315990447998,
+          "transverse_fine_um": 4.234022099224569
+        }
+      },
+      "post_stroke_mg": 1.5205821000000004,
+      "clean_prints_mg": [
+        0.11884742596338801,
+        0.10213171745689388
+      ],
+      "ledger_error": 8.848100821978733e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "earlier",
+      "initial_mg": 2.000000194549561,
+      "initial_stores_mg": {
+        "tip": 0.38945550060272227,
+        "belly": 0.8105446233749392,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03640396705881493,
+          "body_mean_um": 26.796489715576172,
+          "transverse_fine_um": 4.442321834103099
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.034987921958174094,
+          "body_mean_um": 8.992148399353027,
+          "transverse_fine_um": 4.856522667887753
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03346220737924138,
+          "body_mean_um": 7.422332286834717,
+          "transverse_fine_um": 4.182362627659965
+        }
+      },
+      "post_stroke_mg": 1.5506476000000005,
+      "clean_prints_mg": [
+        0.12237072797961454,
+        0.09934892524176908
+      ],
+      "ledger_error": 6.9e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 50.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.16,
+      "model": "exterior fraction",
+      "initial_mg": 2.000000194549561,
+      "initial_stores_mg": {
+        "tip": 0.38945550060272227,
+        "belly": 0.8105446233749392,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.04992129758316583,
+          "body_mean_um": 26.953947067260742,
+          "transverse_fine_um": 4.172330258696509
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 840,
+          "tip_rms_radius_mm": 0.03584174849635178,
+          "body_mean_um": 8.969619750976562,
+          "transverse_fine_um": 4.831638052915765
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 560,
+          "tip_rms_radius_mm": 0.03357362109934972,
+          "body_mean_um": 7.412014961242676,
+          "transverse_fine_um": 4.181554033168298
+        }
+      },
+      "post_stroke_mg": 1.5495342200000004,
+      "clean_prints_mg": [
+        0.12217123730496601,
+        0.09924150006349751
+      ],
+      "ledger_error": 2.3780999981681816e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 100.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.0,
+      "model": "earlier",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 280,
+          "tip_rms_radius_mm": 0.04494425523011669,
+          "body_mean_um": 27.20835304260254,
+          "transverse_fine_um": 4.551967768223995
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 420,
+          "tip_rms_radius_mm": 0.04683332928055093,
+          "body_mean_um": 10.075236320495605,
+          "transverse_fine_um": 4.071886080358626
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 280,
+          "tip_rms_radius_mm": 0.04418662262361314,
+          "body_mean_um": 7.296628475189209,
+          "transverse_fine_um": 3.513971593066182
+        }
+      },
+      "post_stroke_mg": 1.5215143400000004,
+      "clean_prints_mg": [
+        0.11970677385633931,
+        0.1031045080843842
+      ],
+      "ledger_error": 4.523367329056782e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 100.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.0,
+      "model": "exterior fraction",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 280,
+          "tip_rms_radius_mm": 0.0651526467473118,
+          "body_mean_um": 27.663068771362305,
+          "transverse_fine_um": 3.584164125643511
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 420,
+          "tip_rms_radius_mm": 0.048503536377388246,
+          "body_mean_um": 10.037877082824707,
+          "transverse_fine_um": 4.013099010810699
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 280,
+          "tip_rms_radius_mm": 0.044192484441387236,
+          "body_mean_um": 7.2805986404418945,
+          "transverse_fine_um": 3.503219003907724
+        }
+      },
+      "post_stroke_mg": 1.5189534400000004,
+      "clean_prints_mg": [
+        0.11914083749741164,
+        0.10285349037026915
+      ],
+      "ledger_error": 5.208273171319888e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 25.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.0,
+      "model": "earlier",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 1120,
+          "tip_rms_radius_mm": 0.03522418851647655,
+          "body_mean_um": 27.592174530029297,
+          "transverse_fine_um": 5.385508517946346
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 1680,
+          "tip_rms_radius_mm": 0.03529480353036551,
+          "body_mean_um": 9.993220329284668,
+          "transverse_fine_um": 5.539655962578727
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 1120,
+          "tip_rms_radius_mm": 0.03167263982701335,
+          "body_mean_um": 7.100794315338135,
+          "transverse_fine_um": 4.431639747673797
+        }
+      },
+      "post_stroke_mg": 1.5230104000000002,
+      "clean_prints_mg": [
+        0.11888255859486552,
+        0.10199263575067644
+      ],
+      "ledger_error": 3.1e-05
+    },
+    {
+      "support": "prepared",
+      "pitch_um": 25.0,
+      "tip_fraction": 1.0,
+      "coat_fraction": 0.4,
+      "delay_s": 0.0,
+      "model": "exterior fraction",
+      "initial_mg": 2.000000186443329,
+      "initial_stores_mg": {
+        "tip": 0.7600715808868409,
+        "belly": 0.4399285349845887,
+        "skin": 0.8000000705718996,
+        "pocket": 0.0
+      },
+      "sections": {
+        "early": {
+          "y_range": [
+            48,
+            68
+          ],
+          "hair_row_bins": 1120,
+          "tip_rms_radius_mm": 0.05893832973387519,
+          "body_mean_um": 27.95994758605957,
+          "transverse_fine_um": 4.806928076158642
+        },
+        "middle": {
+          "y_range": [
+            110,
+            140
+          ],
+          "hair_row_bins": 1680,
+          "tip_rms_radius_mm": 0.03715218055768287,
+          "body_mean_um": 9.951224327087402,
+          "transverse_fine_um": 5.4613833197641055
+        },
+        "late": {
+          "y_range": [
+            175,
+            195
+          ],
+          "hair_row_bins": 1120,
+          "tip_rms_radius_mm": 0.03168867330256826,
+          "body_mean_um": 7.087830066680908,
+          "transverse_fine_um": 4.424420369690169
+        }
+      },
+      "post_stroke_mg": 1.5211947600000004,
+      "clean_prints_mg": [
+        0.11858070785544843,
+        0.10183266108957857
+      ],
+      "ledger_error": 1.461885096887272e-05
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+[The width of the loaded tip](Wet-tip-width.md) connects each hair’s trajectory and paint delivery to the visible band. It compares the revised artist setup with a registered close-up, thirteen loaded oil crossings and twelve clean smudges.
+
 [Pressure during a moving lift](Pressed-flank.md) follows the same charge through four filmed gestures, smooth and prepared ground, wet and set overpainting, and two clean receiver prints.
 
 [Placing the loaded flat](Flick-registration.md) compares four filmed marks, follows the deposited film during withdrawal and tests where the brush stores paint before its next two landings.

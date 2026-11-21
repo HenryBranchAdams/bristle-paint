@@ -1,6 +1,8 @@
 # What the flat encounters on prepared canvas
 
-On the delayed fourth lift, the loaded tail on smooth and prepared ground held paint throughout. The simulated free-surface span was 3.3 and 54.7 µm, respectively. Both registered sections still transmitted about 40% of backing contrast. [Loaded, light and overpainted panels with brush inventories](Pressed-flank.md#what-the-delayed-lift-encounters-on-the-canvas)
+Using the current artist tip, a loaded tail spanning smooth and prepared coupons retained 39.8% and 41.9% of backing contrast. Their simulated painted relief spanned 3.27 and 54.64 µm. Both regions were fully covered. The prepared body transmitted 3.9% at heavy load and 39.1% at light load. [Current oil flat and the eight matched receiving surfaces](Wet-tip-width.md)
+
+With the earlier tip on the delayed fourth lift, the loaded tail on smooth and prepared ground held paint throughout. The simulated free-surface span was 3.3 and 54.7 µm, respectively. Both registered sections still transmitted about 40% of backing contrast. [Loaded, light and overpainted panels with brush inventories](Pressed-flank.md#what-the-delayed-lift-encounters-on-the-canvas)
 
 With the frame-tracked flick, the loaded tail patch on prepared ground was 0.7% bare and transmitted 99.6% of backing contrast. Its loaded body patch transmitted 15.8% with 49.2 µm of simulated relief. Fresh blue traveled to both receiver prints. Set blue stayed on the coupon. [Matched smooth and prepared flicks, brush inventories and height fields](Filmed-paths.md#the-same-registered-gesture-on-two-grounds)
 

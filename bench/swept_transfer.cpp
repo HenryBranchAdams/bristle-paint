@@ -1,6 +1,7 @@
 // Two differently charged tips traverse the same wet stripe. Reverse the
 // path and mirror the stripe to detect a directional bias from cell order.
-extern "C" void trial_wet_line_rate(int scale,int hairs,double max_step,int mode,int mirror,int rate,double *out) {
+static void wet_line_rate(int scale,int hairs,double max_step,int mode,int mirror,int rate,
+                          bool charged_exterior,double *out) {
     int w=40*scale, h=8*scale;
     Engine e(w,h,17,0xffffff,60,false,scale);
     bp_integrate_footprint(&e,mode);
@@ -27,12 +28,22 @@ extern "C" void trial_wet_line_rate(int scale,int hairs,double max_step,int mode
         a.tip={float(8+4*j),red};
         a.grip=1;
         a.skin_share=.6f;
-        start+=a.tip.amount;
+        if (charged_exterior) a.skin={2.f,red};
+        start+=a.tip.amount+a.skin.amount;
     }
     int count=int(std::ceil(30/max_step));
     float dx=float(30./count), dir=mirror ? -1.f : 1.f;
     for (int i=0;i<count;++i) {
         float x=5+(i+1)*dx;
+        if (charged_exterior) {
+            float outside=0,core=0;
+            for (int j=0;j<hairs;++j) {
+                outside+=tips[j].skin.amount+tips[j].pocket.amount;
+                core+=tips[j].tip.amount+tips[j].belly.amount;
+            }
+            float fraction=(outside+.0001f)/(outside+core+.0001f);
+            for (int j=0;j<hairs;++j) tips[j].exterior_share=fraction*fraction;
+        }
         for (int j=0;j<hairs;++j)
             e.touch(tips[j],mirror ? 40-x : x,4,dx,dx,1,(i+1)*dx,15,0,0,0,1,dir,0,0,1,dir*dx,0);
     }
@@ -53,6 +64,14 @@ extern "C" void trial_wet_line_rate(int scale,int hairs,double max_step,int mode
     out[3]=bp_canvas_donor(&e)+held_blue-4;
     out[4]=bp_canvas_amount(&e)+held-start;
     out[5]=count*hairs;
+}
+
+extern "C" void trial_wet_line_rate(int scale,int hairs,double step,int mode,int mirror,int rate,double *out) {
+    wet_line_rate(scale,hairs,step,mode,mirror,rate,false,out);
+}
+
+extern "C" void trial_coated_pair(int scale,int hairs,double step,int mirror,double *out) {
+    wet_line_rate(scale,hairs,step,1,mirror,1,true,out);
 }
 
 extern "C" void trial_wet_line(int scale,int hairs,double step,int mode,int mirror,double *out) {

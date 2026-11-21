@@ -16,9 +16,11 @@ To see the same flat load, wipe, cross wet blue and continue from the red charge
 python3 paint.py render studies/artist-flat.json oil-flat.png
 ```
 
-![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/firm-touchdown/Artist-flat.png)
+![A single flat lays down blue, wipes, crosses it with red and continues from the same load](outputs/paint-physics/evidence/flick-sections/Artist-flat.png)
 
 Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero over the last three brush widths while moving for the example lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The journal and its forks save the effective primer relief, physical pitch, contact settings and optical response. The cotton geometry comes from a published reconstruction. Primer fill and fine tooth are assumptions for this support. The starter doubles film attenuation to give a loaded band more body. Change the load when the next stroke needs a different amount of paint. [Matched marks, prepared-surface controls and limits](outputs/paint-physics/Loaded-body.md) [Prepared support, operating checks and physical limits](outputs/paint-physics/Prepared-canvas.md)
+
+The oil flat prints a broader band while the tips and belly supply most of the paint. A thin exterior coat can leave narrower tracks after pickup. New journals save `wet_tip_shape: "exterior_fraction"` with the brush setup. [Registered oil close-up and contact profiles](outputs/paint-physics/Wet-tip-width.md)
 
 To rework fresh paint, bring pressure to zero and press down again over the trail. Keep the paint on the flat. The oil starter saves `wet_rework.contact_boundary` as `lift_off`, so the lift can sit inside one stroke or between two strokes. [Matched returns through wet paint](outputs/paint-physics/Return-contact.md)
 
