@@ -1,4 +1,4 @@
-"""Plot a prespecified crossing and registered wake profiles from all 13 reserved pairs."""
+"""Historical comparison plate. Plot a prespecified crossing and registered wake profiles from all 13 reserved pairs."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

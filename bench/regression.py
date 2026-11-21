@@ -146,6 +146,40 @@ def previous_journal(folder, archived_program, path):
     return dict(revision=replay["revision"], history_id=replay["revision_id"], decoded=drift)
 
 
+def squeeze_journal(folder):
+    from engine import config_of
+    doc = json.loads((ROOT/"outputs/paint-physics/evidence/live-squeeze/enabled.json").read_text())
+    edits = doc["actions"]
+    fork_at = next(i for i, action in enumerate(edits) if action.get("brush")=="receiver")
+    def cli(*args, requests=()):
+        reply = subprocess.run([sys.executable, str(ROOT/"paint.py"), *map(str,args)],
+                               input="".join(json.dumps(r)+"\n" for r in requests), text=True,
+                               check=True, capture_output=True)
+        rows = [json.loads(line) for line in reply.stdout.splitlines()]
+        if any(row.get("ok") is False for row in rows): raise AssertionError(rows)
+        return rows
+    study = folder/"squeeze.json"
+    study.write_text(json.dumps(doc))
+    parent, branch = folder/"squeeze.sqlite", folder/"print.sqlite"
+    quit_request = {"op":"quit"}
+    original = cli("serve",parent,"--study",study,requests=[{"op":"weigh"},quit_request])
+    cli("fork",parent,fork_at,branch)
+    requests = [dict(a,id=f"edit-{i}",if_revision=i) for i,a in enumerate(edits[fork_at:],fork_at)]
+    responses = cli("serve",branch,requests=[*requests,requests[-1],{"op":"weigh"},{"op":"observe"},quit_request])
+    assert responses[-4]["repeated"]
+    assert responses[1]["last_stroke"]["displaced_volume"]>0
+    weight, observed = responses[-3:-1]
+    assert original[1]==weight
+    assert original[0]["revision_id"]==observed["revision_id"]
+    exported = folder/"squeeze-export.json"
+    cli("export",branch,exported)
+    assert json.loads(exported.read_text())==dict(config_of(doc),actions=edits)
+    direct = cli("render",exported,folder/"squeeze-replay.png")[0]
+    assert direct["image_sha256"]==digest(Path(observed["image"]).read_bytes())
+    return dict(fork_at=fork_at,end_revision=observed["revision"],revision_id=observed["revision_id"],
+                image_sha256=direct["image_sha256"],balance_error=weight["balance_error"])
+
+
 def run(strict_reference=False,performance=False):
     compiler=os.environ.get("CXX") or shutil.which("c++")
     if not compiler: raise ValueError("C++17 compiler required")
@@ -178,6 +212,7 @@ def run(strict_reference=False,performance=False):
                 stored_vs_current=differences(stored,current),stored_png_sha256=digest(source),
                 archived_png_sha256=digest(legacy.read_bytes()),current_png_sha256=digest(png(current)),
                 current_decoded_sha256=digest(current[2]))
+        receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
     receipt["two_clean_prints_donor_mg"]=public_reworking()

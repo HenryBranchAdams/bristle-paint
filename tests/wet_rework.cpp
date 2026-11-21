@@ -19,20 +19,54 @@ static void squeeze_controls(int scale) {
     }
     double mass=bp_canvas_amount(&brush), donor=bp_canvas_donor(&brush);
     SqueezePatch::Tip tip{n*.5,n*.5,4.*scale,.75};
-    brush.squeeze({tip},0);
+    brush.squeeze({tip},0,0,8);
     double expected=pi*16*.75/2;
     close_to(brush.squeezed_volume,expected,.002);
     assert(brush.squeezed_donor>0 && brush.squeezed_donor<brush.squeezed_volume);
+    // A rotationally symmetric press on a uniform surface has zero angular
+    // harmonics. Measure the rim alone, excluding the depressed footprint.
+    double rim=0, mode4=0, mode8=0;
+    for (int y=0;y<n;++y) for (int x=0;x<n;++x) {
+        double gain=std::max(0.,RidgeFlow::height(brush.canvas[n*y+x])-1.875)*brush.cell_area;
+        double angle=std::atan2(y+.5-tip.y,x+.5-tip.x);
+        rim+=gain;
+        mode4+=gain*std::cos(4*angle);
+        mode8+=gain*std::cos(8*angle);
+    }
+    close_to(rim,expected,.002);
+    std::cout<<"Disk at "<<scale<<"x: moved "<<rim<<", cos(4a) "<<mode4/rim
+             <<", cos(8a) "<<mode8/rim<<"\n";
     double centre=RidgeFlow::height(brush.canvas[n*(n/2)+n/2]);
     assert(centre<1.3);
+    // A current-pass deposit expelled onto clean ground must remain in the
+    // new coat there. An approaching hair can recover it on its next stroke.
+    Engine print(n,n,13,0xffffff,60,false,scale);
+    bp_rework_depth(&print,2);
+    ++print.stroke_number;
+    Cell &source=print.canvas[n*(n/2)+n/2];
+    source.contact=print.stroke_number;
+    source.pass.add(1,{0,0,1,1});
+    print.squeeze({tip},0,0,8);
+    assert(print.squeezed_donor>0);
+    for (Cell &c : print.canvas) {
+        if (c.pass.amount<=0 || &c==&source) continue;
+        print.expose(c,0,0,8);
+        assert(c.pass.amount>0 && print.reachable(c,1).first==0);
+    }
+    ++print.stroke_number;
+    for (Cell &c : print.canvas) {
+        if (c.pass.amount<=0) continue;
+        print.expose(c,0,0,8);
+        assert(print.reachable(c,1).first>0);
+    }
     double first=brush.squeezed_volume;
     // Identical pose and overlapping identical hairs cannot expel the film twice.
-    brush.squeeze({tip,tip},0);
-    brush.squeeze({},0);
+    brush.squeeze({tip,tip},0,0,8);
+    brush.squeeze({},0,0,8);
     close_to(brush.squeezed_volume,first);
     // Follow a displaced source to an edge where some routes are closed.
     tip.x=.2;
-    brush.squeeze({tip},0);
+    brush.squeeze({tip},0,0,8);
     assert(brush.squeezed_volume>first);
     close_to(bp_canvas_amount(&brush),mass,1e-5);
     close_to(bp_canvas_donor(&brush),donor,1e-5);
@@ -41,8 +75,8 @@ static void squeeze_controls(int scale) {
         assert(c.exposed.amount>=0 && c.buried.amount>=0 && c.pass.amount>=0);
     }
     first=brush.squeezed_volume;
-    brush.squeeze({},780);
-    brush.squeeze({tip},780);
+    brush.squeeze({},780,0,8);
+    brush.squeeze({tip},780,0,8);
     close_to(brush.squeezed_volume,first);
 }
 
@@ -101,5 +135,5 @@ int main() {
     assert(ridge.ridge.moved>0 && RidgeFlow::height(ridge.canvas[53])<peak);
     close_to(bp_canvas_amount(&ridge),mass,1e-5);
     close_to(bp_canvas_donor(&ridge),tag,1e-5);
-    std::cout<<"Fresh five-unit promotion, depth-dependent access, set donor and buried ridge passed.\n";
+    std::cout<<"Fresh five-unit promotion, depth-dependent access, set donor, buried ridge, displacement and fresh parcel identity passed.\n";
 }

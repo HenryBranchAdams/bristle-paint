@@ -2,7 +2,9 @@
 
 Bristle Paint is a headless oil-brush engine for an artist or agent to paint one stroke at a time. A stroke records handle position, elapsed time, pressure and brush rotation. Individual bristles carry paint, pick up wet color and leave it on the surface or on the next stroke. A journal can replay the mark and fork from the instant before it was made.
 
-![Scanned oil, two matched Bristle Paint replays and Bizarro's brush](outputs/flat-oil-dip/Wet-blue-carry.png)
+![Whole real oil stroke alongside its replay, with native details of the crossing and lift](outputs/paint-physics/evidence/live-squeeze/Real-oil-crossing.png)
+
+The real flat leaves a dark streak and a broken edge at lift. The engine carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. The two lower rows show the original scan pixels beside the registered render. [Oil reference, measurements and replay](outputs/paint-physics/Live-squeeze.md)
 
 ## Render a saved stroke
 
@@ -10,13 +12,13 @@ Run `python3 paint.py` from the repository root. The active renderer lives in `e
 
 ```sh
 PAINT=paint.py
-STUDY=outputs/flat-oil-dip/evidence/film-crossing-14.json
+STUDY=outputs/paint-physics/evidence/live-squeeze/native-crossing-14.json
 python3 "$PAINT" render "$STUDY" crossing.png
 python3 "$PAINT" measure "$STUDY" crossing-fields.zip --layers
 python3 "$PAINT" backings "$STUDY" crossing-backings.zip --at 4
 ```
 
-A fresh `load` can direct part of its dose to the outside of the bristles. With `coated_contact`, that film can reach the ground between thread crowns. On thirteen blue stripes, it reduces the square pattern visible through the paint. A matched red stroke shows how far the brush carries that blue. [Oil scans, Bizarro, matched crops and known failures](outputs/flat-oil-dip/README.md)
+A fresh `load` can direct part of its dose to the outside of the bristles. With `coated_contact`, that film can reach the ground between thread crowns. On thirteen blue stripes, it reduces the square pattern visible through the paint. A matched red stroke shows how far the brush carries that blue. [Matched oil scans and what the displacement trial changes](outputs/paint-physics/Live-squeeze.md)
 
 For a partial load, the agent can direct the fresh paint toward the tips and inspect how much reached them. A recorded 13.5 mg charge includes the paint densities and reservoir calibration needed to read all four stores in milligrams. [Tip placement and replayable example](outputs/flat-oil-tip-load/README.md)
 
@@ -65,21 +67,22 @@ The regression command reports the kernel, compiler and platform, checks the wet
 python3 paint.py regress --strict-reference --output regression.json
 ```
 
+- [Current physical reference, native oil detail and displacement under live bristles](outputs/paint-physics/Live-squeeze.md)
 - [Wet-layer reworking, loading delay, displacement and replay cost](outputs/paint-physics/Wet-reworking.md)
 - [Wider flat at fixed paint load, photographed oil edges, sliding and squeeze-flow checks](outputs/paint-physics/Brush-displacement.md)
-- [Current wet-bristle contact, thirteen oil crossings, single-fibre coating data and three-scale replay](outputs/flat-oil-dip/README.md)
+- [Earlier comparison of wet-bristle contact, thirteen oil crossings, single-fibre coating data and three-scale replay](outputs/flat-oil-dip/README.md)
 - [Matched oil lifts, two-backing measurements and an experimental finite-film rendering](outputs/flat-oil-contact-film/Optical-lift.md)
-- [Current wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)
+- [Earlier wet-contact model, real oil comparisons and remaining errors](outputs/flat-oil-contact-film/README.md)
 - [Weighed loads, transfer and brush discharge experiments](outputs/flat-oil-charge/README.md)
 - [Research roadmap](outputs/paint-physics/Roadmap.md) and [engineering progress](outputs/paint-physics/Progress.md)
 - [Earlier accepted color and texture swatches](outputs/flat-oil-color-texture/README.md) and [stroke-specific lift replay](outputs/flat-oil-microrelief/evidence/artist-lift-01/Replay.md)
 
-The versioned directories keep earlier engine sources, their gestures and their recorded evidence together. The default render needs the bundled source and the chosen study. The image-analysis tools for the current comparisons additionally use Python 3.11 or newer, NumPy and Pillow. The published comparison scores can be recomputed from the included sampled fields.
+The versioned directories keep earlier engine sources, their gestures and their recorded evidence together. The default render needs the bundled source and the chosen study. The image-analysis tools for the current comparisons additionally use Python 3.11 or newer, NumPy, Pillow and Matplotlib. The published comparison scores can be recomputed from the included sampled fields.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install numpy pillow
-.venv/bin/python outputs/flat-oil-contact-film/bench/crossings.py 2 --score-saved
+.venv/bin/python -m pip install numpy pillow matplotlib
+.venv/bin/python bench/oil_reference.py work/overnight/RealBrush.zip
 ```
 
 To replay all thirteen source-image comparisons from the authors’ data, place Princeton’s original archive at `work/overnight/RealBrush.zip`. Its SHA-256 is `24e582caf45d391982776c7ba761139fb8cd532a5166964fec0a11ffc1f16928`. Other historical studies identify their raw experimental inputs in their individual methods and source records. The checkpoint includes engine source, stroke documents, evaluation code, numerical results and comparison evidence. Large source downloads, local runtimes, machine binaries and the rendered art-video gallery stay with the working project. [Dataset download](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/Dataset.zip) · [RealBrush authors and project](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/index.php)

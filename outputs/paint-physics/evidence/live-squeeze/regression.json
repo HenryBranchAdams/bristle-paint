@@ -1,6 +1,6 @@
 {
-  "kernel": "3291d53afaa86a61",
-  "engine": "f77627326a714d993702c4fa464af3eb4de2676c17ca32dee1536df99bc7bdd8",
+  "kernel": "9bc345db1420460e",
+  "engine": "45a924c47c7b1f8040745742ebd5623b06ff5ebdac39e1163f6dfa5e9e69a5a6",
   "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
   "architecture": "arm64",
   "python": "3.15.0",
@@ -106,7 +106,18 @@
       "current_decoded_sha256": "1ecb2fa1ef018b511dfd7a39322c93ecaa9dfe730eba2deb4edde9156dbc310d"
     }
   },
-  "kernel_control": "Fresh five-unit promotion, depth-dependent access, set donor and buried ridge passed.",
+  "kernel_control": "Disk at 1x: moved 18.8496, cos(4a) 0.15163, cos(8a) 0.130517\nDisk at 2x: moved 18.8496, cos(4a) 0.0868407, cos(8a) 0.125503\nDisk at 4x: moved 18.8496, cos(4a) 0.0410861, cos(8a) 0.130261\nFresh five-unit promotion, depth-dependent access, set donor, buried ridge, displacement and fresh parcel identity passed.",
+  "squeeze_journal": {
+    "fork_at": 9,
+    "end_revision": 13,
+    "revision_id": "81f65ff0af9af51e9210fb70245140e7839b2bcb2a7059a9bcae16b6c006be95",
+    "image_sha256": "0381e233ba82726d3d7af3c7c0e22005825176a5180dd6bad6981d2e51cfdeb7",
+    "balance_error": {
+      "base_mg": -2.877103877363396e-08,
+      "donor_mg": 6.526056202660335e-07,
+      "total_mg": 6.238345797160427e-07
+    }
+  },
   "covered_layer_export": {
     "revision": 9,
     "cells": 5625,

@@ -1,5 +1,8 @@
 # Wet bristle contact on a prepared surface
 
+This archived study preserves its original comparisons. The active oil reference shows the whole physical stroke and native scan detail. [Current engine comparison](../paint-physics/Live-squeeze.md)
+
+
 A loaded flat can carry some of its fresh paint on the outside of its hairs. A wet coat can reach between thread crowns while a drier tip skips them. Both effects are available in the headless engine. The two settings are independent. The renderer debits every deposit from the brush. The comparison keeps the tube colors, total charge on each brush, paths, pressure, seed, ground, lighting and 2× raster fixed. The published oil scans supply the donor stripe before the crossing and the finished mark. The handle motions in the replay were reconstructed from recorded paths and estimated pressures. [Replay of stroke 14](evidence/film-crossing-14.json) · [RealBrush authors and data](https://gfx.cs.princeton.edu/pubs/Lu_2013_RPW/index.php)
 
 ![Scanned wet oil, earlier and revised Bristle Paint, and Bizarro with matched details on two strokes](Wet-blue-carry.png)

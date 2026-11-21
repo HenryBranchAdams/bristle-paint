@@ -1,5 +1,8 @@
 # A loaded brush crossing wet oil paint
 
+This archived study preserves its original comparisons. The active oil reference shows the whole physical stroke and native scan detail. [Current engine comparison](../paint-physics/Live-squeeze.md)
+
+
 Henry preferred the colors in the revised swatch sheet. That version is the color reference for the loaded pull, dry tail and wet crossing. His texture preferences are open. Both engine snapshots and the matched gestures are saved. [Artist feedback](evidence/artist-feedback.json) · [Matched swatches](oil-paint-swatch-sheet.png) · [Stroke files](studies/manifest.json)
 
 ## Inspect the color of the paint the brush carried

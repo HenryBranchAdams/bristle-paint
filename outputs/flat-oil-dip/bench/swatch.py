@@ -1,4 +1,4 @@
-"""Make a matched-size comparison of real oil, the two brush preparations and Bizarro."""
+"""Historical comparison plate. Make a matched-size comparison of real oil, the two brush preparations and Bizarro."""
 import sys
 from PIL import Image, ImageDraw
 from preparation import FEED, OUT, ROOT, experiment

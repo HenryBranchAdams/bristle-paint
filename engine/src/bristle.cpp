@@ -652,24 +652,33 @@ struct Engine {
         roundoff=(total-take)-p.amount;
         budget-=take;
     }
-    void receive_displacement(int x,int y,const Paint &pigment,float thin,double depth,float t) {
+    void receive_displacement(int x,int y,const RidgeFlow::Mixture &parcel,double share,
+                              bool fresh,float t,float distance,float width) {
+        if (parcel.amount==0) return;
         Cell &c=canvas[size_t(y)*w+x];
-        settle_workable(c,t);
-        // Displaced surface paint remains available to the approaching tips.
-        // A current-pass deposit at this site still lies above this underpaint.
-        bool current=c.contact==stroke_number;
-        Paint &store=current ? c.exposed : c.pass;
-        double &correction=current ? c.exposed_roundoff : c.pass_roundoff;
-        float &film=current ? c.exposed_film : c.pass_film;
-        float &at=current ? c.exposed_at : c.pass_at;
+        if (fresh) expose(c,t,distance,width);
+        else settle_workable(c,t);
+        // A transported deposit from this pass is still this brush's new paint.
+        // An older parcel joins the upper available undercoat, even at an untouched site.
+        bool top=fresh || (c.contact!=stroke_number && c.pass.amount>0);
+        Paint &store=top ? c.pass : c.exposed;
+        double &correction=top ? c.pass_roundoff : c.exposed_roundoff;
+        float &film=top ? c.pass_film : c.exposed_film;
+        float &at=top ? c.pass_at : c.exposed_at;
         RidgeFlow::Mixture result;
         double prior=double(store.amount)+correction;
         result.add(store,film,prior,prior);
-        result.add(pigment,thin,depth,depth);
+        result.amount+=share*parcel.amount;
+        result.wet+=share*parcel.wet;
+        result.film+=share*parcel.film;
+        result.tag+=share*parcel.tag;
+        result.red+=share*parcel.red;
+        result.green+=share*parcel.green;
+        result.blue+=share*parcel.blue;
         result.store(store,correction,film,at,t,open_seconds);
         ridge.mark(x,y);
     }
-    void squeeze(const std::vector<SqueezePatch::Tip> &tips,float t) {
+    void squeeze(const std::vector<SqueezePatch::Tip> &tips,float t,float distance,float width) {
         current_patch.raster(tips,w,h);
         double radius=0;
         for (const auto &tip : tips) radius+=tip.r;
@@ -686,21 +695,16 @@ struct Engine {
                 if (count==0) continue;
                 settle_workable(c,t);
                 double height=RidgeFlow::height(c);
-                RidgeFlow::Mixture parcel;
-                lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,parcel);
-                lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,parcel);
-                lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
-                if (parcel.amount<=0) continue;
-                c.rubbed*=float(std::max(0.,1.-parcel.amount/height));
-                squeezed_volume+=parcel.amount*cell_area;
-                squeezed_donor+=parcel.tag*cell_area;
+                RidgeFlow::Mixture older,fresh;
+                lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,c.contact==stroke_number ? fresh : older);
+                lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,older);
+                lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,older);
+                double displaced=fresh.amount+older.amount;
+                if (displaced<=0) continue;
+                c.rubbed*=float(std::max(0.,1.-displaced/height));
+                squeezed_volume+=displaced*cell_area;
+                squeezed_donor+=(fresh.tag+older.tag)*cell_area;
                 ridge.mark(x,y);
-                // Each extensive transfer carries the parcel's pigment and
-                // its thin-film fraction.
-                Paint pigment;
-                double correction=0;
-                float thin=0,at=t;
-                parcel.store(pigment,correction,thin,at,t,open_seconds);
                 for (int i=0;i<count;++i) {
                     const auto &r=rays[i];
                     double ray_length=std::hypot(r.dx,r.dy);
@@ -713,9 +717,10 @@ struct Engine {
                     }
                     double span=std::min(extent,double(available));
                     for (int k=0;k<available;++k) {
-                        double share=std::min(1.,span-k)/span;
-                        receive_displacement(r.x+k*r.dx,r.y+k*r.dy,pigment,thin,
-                                             parcel.amount*r.weight/weight*share,t);
+                        double share=r.weight/weight*std::min(1.,span-k)/span;
+                        int xx=r.x+k*r.dx, yy=r.y+k*r.dy;
+                        receive_displacement(xx,yy,older,share,false,t,distance,width);
+                        receive_displacement(xx,yy,fresh,share,true,t,distance,width);
                     }
                 }
             }
@@ -1656,7 +1661,7 @@ struct Engine {
                                       squeeze_depth*transfer_force});
             }
         }
-        if (squeeze_depth>0) squeeze(solids,t);
+        if (squeeze_depth>0) squeeze(solids,t,distance,b.width);
         for (const auto &s : sweeps) exchange(s);
         if (unloading > 0 && pressure > 0)
             for (size_t i = 1; i < b.hairs.size(); ++i)
