@@ -10,6 +10,7 @@ import zipfile
 
 from engine import ENGINE_ID, NATIVE_ID, Engine, config_of, encode, number, png
 from measurement import entry, write_plane
+from finite_film import FILM_ID
 
 
 def linear(code):
@@ -28,7 +29,7 @@ def luminance(rgb):
     return array("f", (red[r] + green[g] + blue[b] for r, g, b in zip(rgb[::3], rgb[1::3], rgb[2::3])))
 
 
-def observe(document, at=None, crop=None, dark=0.053, light=0.75):
+def observe(document, at=None, crop=None, dark=0.053, light=0.75, film_palette=None):
     """Change only the backing color. Validate the material and brush state in both replays."""
     codes = (neutral(dark), neutral(light))
     if codes[1] <= codes[0]:
@@ -43,11 +44,18 @@ def observe(document, at=None, crop=None, dark=0.053, light=0.75):
         canvas = dict(config["canvas"], paper="#" + f"{code:02x}" * 3)
         with Engine(dict(config, canvas=canvas)) as engine:
             rect = engine.rectangle(crop)
-            diffuse = "light" in canvas
+            view = None
+            if film_palette is not None:
+                from film_view import FilmView
+                view = FilmView(engine, film_palette, actions[:stop], diffuse_crop=rect)
+            diffuse = view is not None or "light" in canvas
             bare = engine.pixels(rect, albedo=diffuse)[2]
             for action in actions[:stop]:
                 engine.apply(action)
-            coated = engine.pixels(rect, albedo=diffuse)[2]
+            if view:
+                (_,_,coated), signal = view.diffuse_reading()
+            else:
+                coated = engine.pixels(rect, albedo=diffuse)[2]
             amount = engine.surface("amount", rect)
             donor = engine.surface("tracer", rect)
             # Include the hidden bound and mobile stocks, the bristles and the whole-canvas ledger.
@@ -58,6 +66,11 @@ def observe(document, at=None, crop=None, dark=0.053, light=0.75):
                     values = values[:]
                     values.byteswap()
                 state.update(values)
+            if view:
+                for plane in engine.layers(rect).values():
+                    if sys.byteorder != "little":
+                        plane.byteswap()
+                    state.update(plane)
             state.update(encode(engine.stats()).encode())
             state_id = state.hexdigest()
             if label == "dark":
@@ -65,13 +78,16 @@ def observe(document, at=None, crop=None, dark=0.053, light=0.75):
             elif state_id != first_state:
                 raise RuntimeError("changing the backing changed paint or brush state")
             arms[label] = dict(bare=bare, coated=coated, code=code)
-    return dict(config=config, revision=stop, crop=rect, arms=arms, amount=amount, donor=donor, state=state_id)
+            if view:
+                arms[label]["coated_luminance"] = signal
+    return dict(config=config, revision=stop, crop=rect, arms=arms, amount=amount, donor=donor, state=state_id, film_palette=film_palette)
 
 
 def response(observations):
     """Photometric contrast ratio and remaining coated-versus-bare difference in linear light."""
     arms = observations["arms"]
-    dark, light = (luminance(arms[key]["coated"]) for key in ("dark", "light"))
+    dark, light = (arm["coated_luminance"] if "coated_luminance" in arm else luminance(arm["coated"])
+                   for arm in (arms["dark"], arms["light"]))
     bare_dark, bare_light = (luminance(arms[key]["bare"]) for key in ("dark", "light"))
     ratio = array("f", (b / w if w > 0 else math.nan for b, w in zip(dark, light)))
     remaining = array("f", ((w - b) / (w0 - b0) if w0 > b0 else math.nan
@@ -95,17 +111,37 @@ def write(path, observations, revision_id, dark, light):
                     contrast_ratio="Linear sRGB luminance over dark backing divided by luminance over light backing",
                     backing_difference="Coated light-minus-dark luminance divided by the locally bare difference"),
                 undefined="A zero denominator is recorded as NaN.")
-    if "light" in config["canvas"]:
+    palette = observations.get("film_palette")
+    if palette is not None:
+        meta["film_palette_sha256"] = hashlib.sha256(palette).hexdigest()
+        meta["film_model_sha256"] = FILM_ID
+        meta["photometry"] = "Linear diffuse luminance of the film before RGB8 preview quantization"
+    if palette is not None or "light" in config["canvas"]:
         meta["illumination"] = "Uniform diffuse fill for backing measurements"
     for source in (config.get("charge_calibration", {}), config["canvas"].get("ground_map", {})):
         if "paint_unit_um" in source:
             meta["paint_unit_um"] = source["paint_unit_um"]
+    details = {}
+    if palette is not None:
+        amount = observations["amount"]
+        valid = sum(math.isfinite(value) for value in ratio)
+        below = sum(value < .98 for value in ratio)
+        defined_differences = sum(math.isfinite(v) for v in remaining)
+        window = dict(sites=len(amount), bare_fraction=sum(v == 0 for v in amount)/len(amount),
+                      defined_ratios=valid, fraction_below_ratio_098=below/valid if valid else None,
+                      mean_backing_difference=(math.fsum(v for v in remaining if math.isfinite(v)) /
+                                               defined_differences if defined_differences else None))
+        if "paint_unit_um" in meta:
+            window["mean_thickness_um"] = math.fsum(amount)*meta["paint_unit_um"]/len(amount)
+        details["window"] = meta["window"] = window
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix="." + path.name + ".", dir=path.parent)
     try:
         with os.fdopen(fd, "wb") as dest, zipfile.ZipFile(dest, "w") as pack:
             pack.writestr(entry("metadata.json"), (encode(meta) + "\n").encode())
+            if palette is not None:
+                pack.writestr(entry("film-palette.json"), palette)
             for arm, data in arms.items():
                 for kind in ("coated", "bare"):
                     pack.writestr(entry(f"{arm}-{kind}.png"), png((width, height, data[kind])))
@@ -118,4 +154,4 @@ def write(path, observations, revision_id, dark, light):
         os.replace(tmp, path)
     finally:
         Path(tmp).unlink(missing_ok=True)
-    return dict(measurement=str(path.resolve()), revision=meta["revision"], revision_id=revision_id)
+    return dict(measurement=str(path.resolve()), revision=meta["revision"], revision_id=revision_id, **details)

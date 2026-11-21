@@ -850,6 +850,119 @@ def two_paint_load(folder):
     return dict(weighed_mix=held, native_rgb_sha256=digest(premixed[0]), film_rgb_sha256=digest(premixed[1]))
 
 
+def check_physical_backings(folder, path, palette, bundle):
+    from backings import linear
+    from finite_film import Material
+
+    data = json.loads(palette.read_text())
+    scale = json.loads(path.read_text())["charge_calibration"]["paint_unit_um"]
+    material = Material(data,*data["native_pair"])
+    w,_,offsets,amounts,tags = read_stack(bundle)
+    crop = (7,8,19,11)
+    backed = folder/"physical-backing.zip"
+    observation = cli("backings",path,backed,"--crop",*crop,"--film-palette",palette)[0]
+    session = folder/"um-session.sqlite"
+    query = dict(op="backings",crop=crop,film_palette=data)
+    replies = cli("serve",session,"--study",path,requests=[query,dict(op="backings",crop=crop),query,dict(op="quit")])
+    assert Path(replies[1]["measurement"]).read_bytes()==backed.read_bytes()
+    assert replies[1]["measurement"]!=replies[2]["measurement"]
+    assert replies[3]==replies[1]
+    with zipfile.ZipFile(backed) as bundle_file:
+        meta=json.loads(bundle_file.read("metadata.json"))
+        assert replies[1]["window"]==observation["window"]==meta["window"]
+        window=meta["window"]
+        assert window["sites"]==window["defined_ratios"]==crop[2]*crop[3]
+        cells=[y*w+x for y in range(crop[1],crop[1]+crop[3]) for x in range(crop[0],crop[0]+crop[2])]
+        mean_um=scale*sum(sum(amounts[offsets[i]:offsets[i+1]]) for i in cells)/len(cells)
+        assert abs(mean_um-window["mean_thickness_um"])<1e-4
+        assert meta["film_palette_sha256"]==digest(bundle_file.read("film-palette.json"))
+        assert json.loads(bundle_file.read("film-palette.json"))==data and meta["paint_unit_um"]==scale
+        signals = {}
+        for arm in ("dark","light"):
+            signals[arm] = []
+            _,_,bare_rgb=decode_engine_png(bundle_file.read(arm+"-bare.png"))
+            pixels=bytearray()
+            for index, cell in enumerate(cells):
+                rgb = [linear(v) for v in bare_rgb[3*index:3*index+3]]
+                for j in range(offsets[cell],offsets[cell+1]):
+                    rgb = material.coat(rgb,min(1,tags[j]/amounts[j]),scale*amounts[j])
+                pixels.extend(material.rgb(rgb))
+                signals[arm].append(sum(wt*v for wt,v in zip((.2126,.7152,.0722),rgb)))
+            assert pixels==decode_engine_png(bundle_file.read(arm+"-coated.png"))[2]
+        count=crop[2]*crop[3]
+        ratios=struct.unpack(f"<{count}f",bundle_file.read("contrast_ratio.npy")[-4*count:])
+        expected=[b/w for b,w in zip(signals["dark"],signals["light"])]
+        assert max(abs(a-b) for a,b in zip(ratios,expected))<2e-7
+        assert window["fraction_below_ratio_098"]==sum(v<.98 for v in ratios)/count
+
+
+def physical_paint_depth(folder):
+    from backings import linear
+    from film_view import FilmView
+    from finite_film import Material, project
+    from measurement import npy_header
+    from paint import measure
+
+    palette = ROOT/"outputs/paint-physics/evidence/brush-hiding/dry-neutral.json"
+    data = json.loads(palette.read_text())
+    names = data["native_pair"]
+    donor, base = [data["paints"][k]["load_color"] for k in names]
+    material = Material(data,*names)
+    doc = dict(format="bristle-paint/2",canvas=dict(width=48,height=32),brushes={"flat":8},
+               actions=[dict(op="load",brush="flat",color=base,donor_color=donor,tracer=.35,amount=.8),
+                        dict(op="stroke",brush="flat",points=[[0,4,12,.8,90],[100,40,15,.6,85]])])
+    with Engine(doc) as e:
+        try:
+            FilmView(e,palette,doc["actions"])
+        except ValueError as exc:
+            assert "paint_unit_um" in str(exc)
+        else:
+            raise AssertionError("accepted unscaled physical paint")
+    hashes = {}
+    for scale in (20,80):
+        d = dict(doc,charge_calibration=dict(mm_per_unit=.1,paint_unit_um=scale,base_density_mg_per_mm3=1.))
+        path,bundle = folder/"um.json",folder/"um.zip"
+        path.write_text(json.dumps(d))
+        with Engine(d) as e:
+            bare = e.pixels(albedo=True)[2]
+        measure(d,bundle,layers=True)
+        w,h,offsets,amounts,tags = read_stack(bundle)
+        live, card = folder/"live-um.png",folder/"card-um.png"
+        cli("render",path,live,"--film-palette",palette)
+        reply = cli("film",bundle,palette,card,"--pair",*names)[0]
+        assert reply["paint_unit_um"]==scale
+        for result,stock in ((live,True),(card,False)):
+            pixels = bytearray()
+            for cell,(start,end) in enumerate(zip(offsets,offsets[1:])):
+                rgb = [linear(v) for v in bare[3*cell:3*cell+3]] if stock else data["backings"]["white"]
+                for j in range(start,end):
+                    rgb = material.coat(rgb,min(1,tags[j]/amounts[j]),scale*amounts[j])
+                pixels.extend(material.rgb(rgb))
+            assert (w,h,pixels)==decode_engine_png(result.read_bytes())
+        # The same physical stack can be recorded at half the micrometres per unit.
+        scaled = folder/"um-rescaled.zip"
+        with zipfile.ZipFile(bundle) as src, zipfile.ZipFile(scaled,"w") as dest:
+            for key in ("layer_offsets","layer_amount","layer_donor"):
+                raw = src.read(key+".npy")
+                if key != "layer_offsets":
+                    vals = [2*v for v in (amounts if key=="layer_amount" else tags)]
+                    raw = npy_header("<f8",(len(vals),)) + struct.pack(f"<{len(vals)}d",*vals)
+                dest.writestr(key+".npy",raw)
+            meta = json.loads(src.read("metadata.json"))
+            del meta["charge_calibration"]
+            meta["ground_map"] = dict(paint_unit_um=scale/2)
+            dest.writestr("metadata.json",json.dumps(meta))
+        for order in ("deposited","reversed","premixed"):
+            a,b = folder/"scaled-a.png",folder/"scaled-b.png"
+            project(bundle,palette,a,names,order=order)
+            project(scaled,palette,b,names,order=order)
+            assert a.read_bytes()==b.read_bytes()
+        hashes[scale] = digest(live.read_bytes())
+    assert hashes[20]!=hashes[80]
+    check_physical_backings(folder,path,palette,bundle)
+    return hashes
+
+
 def material_views(folder):
     from engine import config_of, reduce_view
     from material_grid import regrid
@@ -980,6 +1093,7 @@ def run(strict_reference=False,performance=False):
         receipt["bend_memory"] = bend_replay(folder)
         receipt["transverse_inventory"] = transverse_inventory(folder)
         receipt["two_paint_load"] = two_paint_load(folder)
+        receipt["physical_paint_depth"] = physical_paint_depth(folder)
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["ordered_layer_export"] = exported_layers(folder,ordered_aging=True)
         receipt["ordered_wait"] = ordered_wait_control()

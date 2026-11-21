@@ -4,26 +4,31 @@ import json
 import math
 from pathlib import Path
 
-from backings import linear
+from backings import linear, luminance
 from engine import color, number
-from finite_film import Material
+from finite_film import Material, PHYSICAL_UNIT, depth_in_micrometres
 
 
 class FilmView:
-    def __init__(self, engine, palette_path, actions):
-        raw = Path(palette_path).read_bytes()
+    def __init__(self, engine, palette_path, actions, *, diffuse_crop=None):
+        raw = palette_path if isinstance(palette_path, bytes) else Path(palette_path).read_bytes()
         self.palette_sha256 = hashlib.sha256(raw).hexdigest()
         palette = json.loads(raw)
         if not isinstance(palette, dict):
             raise ValueError("the film palette must be a JSON object")
-        if (palette.get("basis") != "linear-sRGB" or palette.get("coefficient_unit") != "per native paint depth unit"
+        if (palette.get("basis") != "linear-sRGB" or palette.get("coefficient_unit") not in ("per native paint depth unit", PHYSICAL_UNIT)
                 or palette.get("spectrum_to_linear_srgb") != [[1, 0, 0], [0, 1, 0], [0, 0, 1]]):
-            raise ValueError("this render needs three linear RGB bands calibrated per native paint depth unit")
+            raise ValueError("this render needs three linear RGB bands calibrated per native paint depth unit or per micrometre")
         pair = palette.get("native_pair")
         if (not isinstance(pair, list) or len(pair) != 2
                 or any(not isinstance(name, str) for name in pair) or pair[0] == pair[1]):
             raise ValueError("the palette must name its tagged and untagged paints")
-        self.paint = Material(palette, *pair)
+        scale = 1.
+        if palette["coefficient_unit"] == PHYSICAL_UNIT:
+            scale = depth_in_micrometres(engine.config["canvas"].get("ground_map", {}),
+                                         engine.config.get("charge_calibration", {}))
+        self.paint_unit_um = scale if palette["coefficient_unit"] == PHYSICAL_UNIT else None
+        self.paint = Material(palette, *pair, depth_scale=scale)
         if len(self.paint.ground) != 3:
             raise ValueError("the optical calibration needs exactly three bands")
         colors = [color(palette["paints"][name].get("load_color")) for name in reversed(pair)]
@@ -40,18 +45,30 @@ class FilmView:
                 if not matches:
                     raise ValueError("the optical palette and donor tags must match the two loaded colors")
         self.engine = engine
-        self.surface_light = "light" in engine.config["canvas"]
-        self.width, self.height, self.bare = engine.pixels(albedo=self.surface_light)
+        self.crop = diffuse_crop
+        self.surface_light = diffuse_crop is None and "light" in engine.config["canvas"]
+        self.diffuse = diffuse_crop is not None or self.surface_light or palette["coefficient_unit"] == PHYSICAL_UNIT
+        self.width, self.height, self.bare = engine.pixels(diffuse_crop, albedo=self.diffuse)
         self.srgb_linear = tuple(linear(code) for code in range(256))
-        engine.record_layers()
+        engine.record_layers(diffuse_crop)
 
     def pixels(self):
+        return self._pixels(None)
+
+    def diffuse_reading(self):
+        """Return the diffuse RGB preview and unquantized linear luminance of its film."""
+        if self.crop is None:
+            raise ValueError("select a diffuse measurement region")
+        signal = luminance(self.bare)
+        return self._pixels(signal), signal
+
+    def _pixels(self, signal_plane):
         engine = self.engine
         w, h = self.width, self.height
         step = engine.pixels_per_unit
-        stack = engine.layers()
+        stack = engine.layers(self.crop)
         offsets, amount, donor = (stack[key] for key in ("layer_offsets", "layer_amount", "layer_donor"))
-        depth = None if self.surface_light else engine.surface("amount")
+        depth = None if self.diffuse else engine.surface("amount")
         output = bytearray(self.bare)
         for pixel in range(w * h):
             start, end = offsets[pixel], offsets[pixel + 1]
@@ -61,6 +78,8 @@ class FilmView:
             rgb = [self.srgb_linear[v] for v in self.bare[pos:pos + 3]]
             for i in range(start, end):
                 rgb = self.paint.coat(rgb, min(1., donor[i] / amount[i]), amount[i])
+            if signal_plane is not None:
+                signal_plane[pixel] = .2126*rgb[0] + .7152*rgb[1] + .0722*rgb[2]
             # The native light samples paint height one material unit away on each side.
             # Neighbor coordinates clamp at the actual canvas boundary.
             shade = 0.

@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+A repeated pull now has a pigment-specific measurement of where the backing still shows through. Small transverse offsets filled the thin tracks on both smooth and prepared surfaces. Wet returns from one load picked up enough paint to limit the gain. [Whole pulls, native hiding maps and the physical wedge comparison](Brush-hiding.md)
+
 A single mixed brush can now distinguish blue loaded at the tips from blue acquired on the canvas. Follow that paint through the flick and two clean prints, then compare the same gesture on smooth and prepared ground over fresh and set stripes. [Mixed loads and the surface under the flat](Mixed-load.md)
 
 The same oil flick can reveal the brush, the support or the light. The latest comparison traces the change in handle direction, matches two regions of bare ground, and separates each hair’s footprint from its share of the delivered paint. [Loaded grooves and paired physical photographs](Groove-direction.md)

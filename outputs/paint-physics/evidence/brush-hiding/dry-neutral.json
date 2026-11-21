@@ -1,0 +1,68 @@
+{
+  "format": "bristle-finite-paint/1",
+  "coefficient_unit": "per micrometre",
+  "basis": "linear-sRGB",
+  "native_pair": [
+    "5B",
+    "2D"
+  ],
+  "paints": {
+    "5B": {
+      "absorption": [
+        0.009251504884783612,
+        0.009251504884783612,
+        0.009251504884783612
+      ],
+      "scattering": [
+        0.025730782063705226,
+        0.025730782063705226,
+        0.025730782063705226
+      ],
+      "load_color": "#b1b1b1"
+    },
+    "2D": {
+      "absorption": [
+        0.0028666381528039625,
+        0.0028666381528039625,
+        0.0028666381528039625
+      ],
+      "scattering": [
+        0.05967368556148318,
+        0.05967368556148318,
+        0.05967368556148318
+      ],
+      "load_color": "#dfdfdf"
+    }
+  },
+  "spectrum_to_linear_srgb": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "backings": {
+    "white": [
+      0.75,
+      0.75,
+      0.75
+    ],
+    "black": [
+      0.053,
+      0.053,
+      0.053
+    ]
+  },
+  "source": "https://nvlpubs.nist.gov/nistpubs/nbstechnologic/nbstechnologicpaperT306.pdf",
+  "description": "Neutral luminance equivalents of two dried coatings. Hue and wet optics unmeasured."
+}

@@ -1,6 +1,7 @@
 """Read the ordered paint in a measurement as finite, diffuse optical layers."""
 from array import array
 import ast
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -55,8 +56,23 @@ def read_stack(path):
     return w,h,offsets,amount,donor
 
 
+PHYSICAL_UNIT = "per micrometre"
+FILM_ID = hashlib.sha256(b"\0".join(Path(__file__).with_name(name).read_bytes()
+                                    for name in ("finite_film.py", "film_view.py", "backings.py"))).hexdigest()
+
+
+def depth_in_micrometres(ground, charge):
+    """Read the physical depth mapped to one stored paint unit."""
+    value = ground.get("paint_unit_um", charge.get("paint_unit_um"))
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+        raise ValueError("a per-micrometre palette needs paint_unit_um from the ground map or charge calibration")
+    if "paint_unit_um" in charge and not math.isclose(value, charge["paint_unit_um"], rel_tol=1e-9):
+        raise ValueError("charge and ground disagree on paint_unit_um")
+    return value
+
+
 class Material:
-    def __init__(self, description, tagged, untagged, ground="white"):
+    def __init__(self, description, tagged, untagged, ground="white", depth_scale=1.):
         if description.get("format")!="bristle-finite-paint/1":
             raise ValueError("unexpected finite paint calibration format")
         if ground not in description["backings"]:
@@ -74,9 +90,11 @@ class Material:
                 or any(not math.isfinite(v) or v<0 for row in (kd,sd,k,s) for v in row)
                 or any(not math.isfinite(v) for row in self.weights for v in row)):
             raise ValueError("invalid optical spectra or color weights")
+        self.depth_scale = depth_scale
         self.bands = list(zip(k,s,[a-b for a,b in zip(kd,k)],[a-b for a,b in zip(sd,s)]))
 
     def coat(self, backing, fraction, depth):
+        depth *= self.depth_scale
         out = []
         for g,(k,s,dk,ds) in zip(backing,self.bands):
             absorption = max(0.,k+dk*fraction)
@@ -99,14 +117,30 @@ class Material:
         return bytes(result)
 
 
-def project(bundle, palette, output, pair, passes_per_depth, order="deposited", ground="white"):
-    if not math.isfinite(passes_per_depth) or passes_per_depth<=0:
-        raise ValueError("passes per unit of engine depth must be positive and finite")
+def project(bundle, palette, output, pair, passes_per_depth=None, order="deposited", ground="white"):
     if order not in ("deposited","premixed","reversed"):
         raise ValueError("unknown layer order")
     if Path(output).resolve() in (Path(bundle).resolve(),Path(palette).resolve()):
         raise ValueError("use a separate destination for the optical proof")
-    paint = Material(json.loads(Path(palette).read_text()),*pair,ground=ground)
+    raw = Path(palette).read_bytes()
+    description = json.loads(raw)
+    if not isinstance(description,dict):
+        raise ValueError("the film palette must be a JSON object")
+    if description.get("coefficient_unit") == PHYSICAL_UNIT:
+        if passes_per_depth is not None:
+            raise ValueError("the measurement sets physical depth for a per-micrometre palette")
+        with zipfile.ZipFile(bundle) as archive:
+            meta = json.loads(archive.read("metadata.json"))
+        scale = depth_in_micrometres(meta.get("ground_map", {}), meta.get("charge_calibration", {}))
+        units = dict(paint_unit_um=scale, film_model_sha256=FILM_ID, film_palette_sha256=hashlib.sha256(raw).hexdigest())
+    else:
+        if passes_per_depth is None and description.get("coefficient_unit") == "per native paint depth unit":
+            passes_per_depth = 1.
+        if passes_per_depth is None or not math.isfinite(passes_per_depth) or passes_per_depth <= 0:
+            raise ValueError("provide positive finite --passes-per-depth for a nominal application palette")
+        scale = passes_per_depth
+        units = dict(nominal_passes_per_unit_of_engine_depth=scale)
+    paint = Material(description,*pair,ground=ground,depth_scale=scale)
     w,h,offsets,amount,donor = read_stack(bundle)
     pixels = bytearray(paint.rgb(paint.ground)*(w*h))
     for cell in range(w*h):
@@ -117,13 +151,13 @@ def project(bundle, palette, output, pair, passes_per_depth, order="deposited", 
         if order=="premixed":
             depth = sum(amount[start:end])
             fraction = min(1.,sum(donor[start:end])/depth)
-            spectrum = paint.coat(spectrum,fraction,depth*passes_per_depth)
+            spectrum = paint.coat(spectrum,fraction,depth)
         else:
             layers = range(start,end) if order=="deposited" else range(end-1,start-1,-1)
             for i in layers:
                 fraction=min(1.,donor[i]/amount[i])
-                spectrum=paint.coat(spectrum,fraction,amount[i]*passes_per_depth)
+                spectrum=paint.coat(spectrum,fraction,amount[i])
         pixels[cell*3:cell*3+3] = paint.rgb(spectrum)
     atomic_write(output,png((w,h,pixels)))
     return dict(image=str(Path(output).resolve()),pair=list(pair),backing=ground,order=order,
-                nominal_passes_per_unit_of_engine_depth=passes_per_depth)
+                **units)

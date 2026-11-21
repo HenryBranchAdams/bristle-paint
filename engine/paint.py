@@ -109,6 +109,8 @@ def render(document, destination, frames=None, through=None, motion=None, fps=24
                                   height=(engine.height+view_divisor-1)//view_divisor)
         if view is not None:
             result["film_palette_sha256"] = view.palette_sha256
+            if view.paint_unit_um is not None:
+                result.update(paint_unit_um=view.paint_unit_um, film_model_sha256=finite_film.FILM_ID)
         return result
 
 
@@ -174,8 +176,8 @@ def trace_study(document, path, at=None, crop=None, sample_ms=20, history_engine
         return write_trace(path, engine, stroke, stop, revision_id(digest, encode(stroke)), crop, sample_ms)
 
 
-def backing_study(document, path, at=None, crop=None, dark=0.053, light=0.75, history_engine=ENGINE_ID):
-    pair = backings.observe(document, at, crop, dark, light)
+def backing_study(document, path, at=None, crop=None, dark=0.053, light=0.75, history_engine=ENGINE_ID, film_palette=None):
+    pair = backings.observe(document, at, crop, dark, light, film_palette)
     digest = revision_id(history_engine, encode(pair["config"]))
     for action in document.get("actions", [])[:pair["revision"]]:
         digest = revision_id(digest, encode(action))
@@ -363,7 +365,7 @@ class Session:
             return dict(stroke=prepared["actions"][0], hz=receipt["hz"],
                         geometry={k:v for k,v in receipt["strokes"][0].items() if k != "revision"})
         if op in ("trace", "backings"):
-            allowed = ("op", "at", "crop", "sample_ms") if op == "trace" else ("op", "at", "crop", "dark", "light")
+            allowed = ("op", "at", "crop", "sample_ms") if op == "trace" else ("op", "at", "crop", "dark", "light", "film_palette")
             fields(message, allowed, op)
             self.db.execute("BEGIN")
             try:
@@ -381,8 +383,15 @@ class Session:
                 # Include the requested reflectances as well as the rounded display codes in the record.
                 backings.neutral(dark)
                 backings.neutral(light)
-                dest = self.previews / f"{stop:06d}-{suffix}-{float(dark):.17g}-{float(light):.17g}.backings.zip"
-                return backing_study(doc, dest, stop, rect, dark, light, self.history_engine)
+                palette = None
+                palette_suffix = ""
+                if "film_palette" in message:
+                    if not isinstance(message["film_palette"], dict):
+                        raise ValueError("film_palette must contain the two-paint palette object")
+                    palette = encode(message["film_palette"]).encode()
+                    palette_suffix = "-" + finite_film.FILM_ID[:16] + "-" + hashlib.sha256(palette).hexdigest()
+                dest = self.previews / f"{stop:06d}-{suffix}-{float(dark):.17g}-{float(light):.17g}{palette_suffix}.backings.zip"
+                return backing_study(doc, dest, stop, rect, dark, light, self.history_engine, palette)
             stop = select_stroke(doc["actions"], message.get("at"))
             sample_ms = float(number(message.get("sample_ms", 20), "bristle sample interval in ms", .1, 3600000))
             dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
@@ -549,6 +558,7 @@ def main():
     cards.add_argument("bundle", type=Path)
     cards.add_argument("--at", type=int, help="stop after this revision")
     cards.add_argument("--crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
+    cards.add_argument("--film-palette",type=Path,help="measure ordered pigment layers under diffuse light")
     cards.add_argument("--dark", type=float, default=0.053, help="dark backing diffuse reflectance, 0–1")
     cards.add_argument("--light", type=float, default=0.75, help="light backing diffuse reflectance, 0–1")
     proof = sub.add_parser("film", help="project ordered deposited paint under D65 light")
@@ -556,7 +566,7 @@ def main():
     proof.add_argument("palette",type=Path)
     proof.add_argument("png",type=Path)
     proof.add_argument("--pair",nargs=2,metavar=("TAGGED","UNTAGGED"),required=True)
-    proof.add_argument("--passes-per-depth",type=float,required=True,help="assumed nominal applications per engine depth unit")
+    proof.add_argument("--passes-per-depth",type=float,help="nominal applications per engine depth unit for a drawdown-based palette")
     proof.add_argument("--order",choices=("deposited","premixed","reversed"),default="deposited")
     proof.add_argument("--ground",default="white",help="backing spectrum from this palette")
     t = sub.add_parser("trace", help="follow individual bristles and material transfers on one saved stroke")
@@ -676,9 +686,10 @@ def main():
     elif a.op == "film":
         print(encode(finite_film.project(a.bundle,a.palette,a.png,a.pair,a.passes_per_depth,a.order,a.ground)))
     elif a.op == "backings":
-        if a.study.resolve() == a.bundle.resolve():
+        if a.study.resolve() == a.bundle.resolve() or (a.film_palette and a.film_palette.resolve()==a.bundle.resolve()):
             raise ValueError("use a separate destination for the optical measurement")
-        print(encode(backing_study(read(a.study), a.bundle, a.at, a.crop, a.dark, a.light)))
+        palette = encode(read(a.film_palette)).encode() if a.film_palette else None
+        print(encode(backing_study(read(a.study), a.bundle, a.at, a.crop, a.dark, a.light, film_palette=palette)))
     elif a.op == "trace":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the transfer trace")

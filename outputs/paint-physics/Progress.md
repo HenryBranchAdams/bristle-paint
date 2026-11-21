@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+A repeated pull now has a pigment-specific measurement of where the backing still shows through. Small transverse offsets filled the thin tracks on both smooth and prepared surfaces. Wet returns from one load picked up enough paint to limit the gain. [Whole pulls, native hiding maps and the physical wedge comparison](Brush-hiding.md)
+
 A matched two-color load now replays through a fork, the measured-pigment renderer and two clean prints. Changing the initial pigment placement at fixed material height changed both streak color and the order of release. On smooth and prepared grounds, separate tagging measured paint acquired from a wet stripe even when the brush already held that pigment. [Eight surface comparisons and five load placements](Mixed-load.md)
 
 Changing the projected handle direction during withdrawal brought the fourth film closer at whole size (.331 to .316 contrast error). The prepared model still drew very regular loaded grooves. A light chosen on the bare ground and a redistribution of recorded per-hair supply isolated a stronger source of directional variation in the lightly loaded case. [Oil motion, direct deposits and paired lighting](Groove-direction.md)
