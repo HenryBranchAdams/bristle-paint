@@ -31,6 +31,12 @@ In four interleaved runs of the same broad wet coupon, with no recording crop, l
 
 Public render and ordered material export matched between builds through wet overlap, active resting flow and fully set paint. The full strict regression passed with exact decoded pixels for the archived loaded pull, dry tail and wet crossing. [Public material verification](native-scaling/curing-public.json) · [Strict regression](native-scaling/curing-regression.json)
 
+## Bound the contact-bed buffer
+
+The native contact bed keeps only the horizontal averages needed by the next vertical filter row. It visits each value in the same arithmetic order as before. On the 2400 × 1000 prepared-ground size at 50 µm, the temporary buffers used 336 kB instead of 9.6 MB. Median time for this calculation was 19.08 ms instead of 30.92 ms over six interleaved calls per build. The timing isolates the bed calculation.
+
+All seven boundary shapes matched the previous bed bit for bit. Two three-color replays also matched at each stage in decoded RGB, ten material fields, ordered layers and paint statistics. One recomputed the bed from firm paint at touchdown, as the saved oil setup does. The full strict suite passed with zero decoded pixel differences for the three archived marks. [Paired contact-bed measurements](native-scaling/rolling-bed.json) · [Strict regression](native-scaling/rolling-bed-regression.json)
+
 ## Cost while painting
 
 A second replay put the original pause into the common fast prefix and enabled resting flow only for actions 467–487. With flow enabled, the first six strokes took 58.53 s of direct native execution, and the arm hit its 75-second limit during the seventh stroke. The same six strokes took 0.439 s with flow off, and all seven took 0.461 s. The resting arm peaked at 223.8 MiB across the six completed strokes and their loads. The fast result matched the RGB and material field digests of the first comparison. Resting flow can therefore stall work during the strokes themselves as well as during a wait on this accumulated paint. [After-wait prefix](after-wait/prefix.json) · [Fast strokes](after-wait/fast.json) · [Resting strokes](after-wait/resting.json)

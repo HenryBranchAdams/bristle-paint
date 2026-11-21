@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The contact bed now keeps a narrow buffer of rows. The isolated calculation used 336 kB of scratch instead of 9.6 MB at 2400 × 1000 and preserved every tested contact value, layer order and rendered pixel. [Buffer measurements and exactness](evidence/counterweight/README.md#bound-the-contact-bed-buffer)
+
 A relative grain rule kept delivery on bare primer and a raised conforming coat within 0.08% at both tested material pitches. Wet carry stayed close to the recommended brush, and the breakup of long tracks depended on movement sampling. Ordered curing history now allocates only for the requested measurement area. That saved stored payload in the native Counterweight opening with identical pixels and fields. [Coated surface comparisons](Coated-surfaces.md) · [Curing memory and replay](evidence/counterweight/README.md#keep-ordered-paint-history-local-to-the-measured-crop)
 
 Thick medium-wipe tracks were already long in the transfer tape. Partial releases shortened them at matched late volume and sustained the next two marks. A stronger modeled response to prepared-ground relief shortened tracks without changing sampled hair support, with tradeoffs in loaded delivery and wet displacement. The full-size Counterweight opening now has a paired time and memory measurement. [Thick-track results](Thick-tracks.md) · [Native canvas scaling](evidence/counterweight/README.md#native-opening-and-canvas-memory)

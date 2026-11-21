@@ -465,11 +465,17 @@ struct Engine {
     }
     // A tuft rides over several fibers. Average the contact relief for lateral drag.
     void average_bed(float relief_scale, bool from_firm = false) {
-        std::vector<float> bed(canvas.size());
-        std::vector<float> firm_row(from_firm ? w : 0);
         int reach = 4 * pixels_per_unit;
         float taps = float(2 * reach + 1);
-        for (int y = 0; y < h; ++y) {
+        int retained_rows = std::min(h, 2 * reach + 2);
+        std::vector<float> bed_rows(size_t(w) * retained_rows);
+        std::vector<float> columns(w);
+        std::vector<float> firm_row(from_firm ? w : 0);
+        int newest_row = -1;
+        auto horizontal = [&](int y) {
+            float *row_average = bed_rows.data() + size_t(y % retained_rows) * w;
+            if (y <= newest_row) return row_average;
+            newest_row = y;
             const Cell *cells = &canvas[size_t(y) * w];
             if (from_firm) {
                 for (int x = 0; x < w; ++x)
@@ -480,20 +486,25 @@ struct Engine {
             for (int k = -reach; k <= reach; ++k)
                 row += tooth(std::clamp(k, 0, w - 1));
             for (int x = 0; x < w; ++x) {
-                bed[size_t(y) * w + x] = row / taps;
+                row_average[x] = row / taps;
                 row += tooth(std::min(x + reach + 1, w - 1)) - tooth(std::max(x - reach, 0));
             }
+            return row_average;
+        };
+        for (int k = -reach; k <= reach; ++k) {
+            const float *row_average = horizontal(std::clamp(k, 0, h - 1));
+            for (int x = 0; x < w; ++x) columns[x] += row_average[x];
         }
-        for (int x = 0; x < w; ++x) {
-            float column = 0;
-            for (int k = -reach; k <= reach; ++k)
-                column += bed[size_t(std::clamp(k, 0, h - 1)) * w + x];
-            for (int y = 0; y < h; ++y) {
+        for (int y = 0; y < h; ++y) {
+            // Keep one extra row so fetching the next average cannot overwrite the departing one.
+            const float *incoming = horizontal(std::min(y + reach + 1, h - 1));
+            const float *departing = horizontal(std::max(y - reach, 0));
+            Cell *cells = &canvas[size_t(y) * w];
+            for (int x = 0; x < w; ++x) {
                 // Contact heights are normalized on each support. Yarn crowns stand
                 // farther above the primed valleys than fibers on the paper setting.
-                canvas[size_t(y) * w + x].bed = (column / taps) * relief_scale;
-                column +=
-                    bed[size_t(std::min(y + reach + 1, h - 1)) * w + x] - bed[size_t(std::max(y - reach, 0)) * w + x];
+                cells[x].bed = (columns[x] / taps) * relief_scale;
+                columns[x] += incoming[x] - departing[x];
             }
         }
     }
