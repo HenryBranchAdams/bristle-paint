@@ -1,5 +1,7 @@
 # What the flat encounters on prepared canvas
 
+Two independent bare patches in the fourth film favored a mostly diffuse light on the proxy. A much stronger side light exaggerated the untouched ground. The lightly loaded brush already varies delivery as individual tips travel over the weave. At high load the same comparison left a nearly uniform set of long grooves. [Prepared and smooth surfaces under matched lights and loads](Groove-direction.md)
+
 Using the current artist tip, a loaded tail spanning smooth and prepared coupons retained 39.8% and 41.9% of backing contrast. Their simulated painted relief spanned 3.27 and 54.64 µm. Both regions were fully covered. The prepared body transmitted 3.9% at heavy load and 39.1% at light load. [Current oil flat and the eight matched receiving surfaces](Wet-tip-width.md)
 
 At light load, which tips supplied the stroke changed more over the prepared weave than over the smooth control. Across two body sections the common share supplied by matching tips was 79% and 92%, respectively. At heavy load it was about 96% on both supports. Wet and set underlayers at matching heights also produced different direct deposits later in the lift. [Per-hair transfer across the surface](Wet-tip-width.md#which-tips-keep-supplying-the-bands)

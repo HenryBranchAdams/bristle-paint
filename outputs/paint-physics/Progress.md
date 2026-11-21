@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Changing the projected handle direction during withdrawal brought the fourth film closer at whole size (.331 to .316 contrast error). The prepared model still drew very regular loaded grooves. A light chosen on the bare ground and a redistribution of recorded per-hair supply isolated a stronger source of directional variation in the lightly loaded case. [Oil motion, direct deposits and paired lighting](Groove-direction.md)
+
 New oil journals start with a broader contact footprint for an internally loaded tuft. Fine visible contrast in the middle of the fourth filmed flick fell from .213 to .131, against .069 in a registered close-up sampled at the same pitch. Far-wake error improved in nine of thirteen loaded oil crossings. The resulting film is still too regularly striped. [Surface profiles, photographed marks and physical comparison](Wet-tip-width.md)
 
 Holding pressure for half of the release interval raised fourth-mark body contrast from .429 to .693, against 1.025 filmed. Earlier release fit two of the other three gestures better. Agents can now replay either timing. The paired smooth and prepared panels distinguish a continuous thin tail from relief that survives underneath a loaded passage. [Four flicks, matched supports and receiver prints](Pressed-flank.md)

@@ -25,7 +25,7 @@ def contributions(events, crossings):
         strip = tip[np.abs(tip["y"] - y) <= 1]
         volume = np.bincount(strip["first_hair"], weights=strip["volume"], minlength=crossings.shape[1])
         total = volume.sum()
-        share = volume / total if total else np.zeros(hairs)
+        share = volume / total if total else np.zeros_like(volume)
         shares.append(share)
         sections.append(dict(y=y, volume=float(total), per_hair=volume.tolist(),
                              effective_hairs=float(1 / (share @ share)) if total else 0.))
@@ -45,6 +45,34 @@ def contributions(events, crossings):
                                 relative_travel_rms_px=float(np.average((dx[matched]-mean)**2, weights=weight)**.5))
                 overlap.append(pair)
     return dict(sections=sections, overlap=overlap)
+
+
+def traced_deposits(brush, stroke):
+    chunks = []
+    previous = None
+    hairs = len(brush.hair_states("flat")) // len(HAIR_FIELDS)
+    crossings = np.full((len(STRIPS), hairs), np.nan)
+
+    def observe(ms):
+        nonlocal previous
+        states = np.asarray(brush.hair_states("flat")).reshape(hairs, len(HAIR_FIELDS))
+        current = states[:, 2:5].copy()  # x, y and contact
+        if previous is not None:
+            touching = (previous[:, 2] == 1) & (current[:, 2] == 1)
+            for k, y in enumerate(STRIPS):
+                at = y + .5
+                hit = (previous[:, 1] < at) & (at <= current[:, 1]) & touching & np.isnan(crossings[k])
+                fraction = (at - previous[hit, 1]) / (current[hit, 1] - previous[hit, 1])
+                crossings[k, hit] = previous[hit, 0] + fraction * (current[hit, 0] - previous[hit, 0])
+        previous = current
+
+    brush.apply(stroke, transfer_sink=lambda b: chunks.append(bytes(b)),
+                observer=observe, interval_ms=.1)
+    events = np.frombuffer(b"".join(chunks), dtype=EVENT)
+    deposited = events[events["kind"] != 0]
+    np.testing.assert_allclose(deposited["volume"].sum(),
+                               brush.stats()["last_stroke"]["deposited"], atol=.003)
+    return events, crossings
 
 
 def main():
@@ -75,30 +103,7 @@ def main():
                         np.testing.assert_allclose(height, fresh, rtol=0, atol=.001)
                     brush.apply(dict(doc["actions"][3], amount=.2 if case == "light" else .86,
                                      color="#dfc2b3", tracer=int(case in ("loaded", "light"))))
-                    chunks = []
-                    previous = None
-                    hairs = len(brush.hair_states("flat")) // len(HAIR_FIELDS)
-                    crossings = np.full((len(STRIPS), hairs), np.nan)
-
-                    def observe(ms):
-                        nonlocal previous
-                        states = np.asarray(brush.hair_states("flat")).reshape(hairs, len(HAIR_FIELDS))
-                        current = states[:, 2:5].copy()  # x, y and contact
-                        if previous is not None:
-                            touching = (previous[:, 2] == 1) & (current[:, 2] == 1)
-                            for k, y in enumerate(STRIPS):
-                                at = y + .5
-                                hit = (previous[:, 1] < at) & (at <= current[:, 1]) & touching & np.isnan(crossings[k])
-                                fraction = (at - previous[hit, 1]) / (current[hit, 1] - previous[hit, 1])
-                                crossings[k, hit] = previous[hit, 0] + fraction * (current[hit, 0] - previous[hit, 0])
-                        previous = current
-
-                    brush.apply(stroke, transfer_sink=lambda b: chunks.append(bytes(b)),
-                                observer=observe, interval_ms=.1)
-                    events = np.frombuffer(b"".join(chunks), dtype=EVENT)
-                    deposited = events[events["kind"] != 0]
-                    np.testing.assert_allclose(deposited["volume"].sum(),
-                                               brush.stats()["last_stroke"]["deposited"], atol=.003)
+                    events, crossings = traced_deposits(brush, stroke)
                     rows.append(dict(support=support, law=law, case=case, bed=bed,
                                      ledger_error=check_ledger(brush)[1],
                                      **contributions(events, crossings)))

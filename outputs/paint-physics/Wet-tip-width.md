@@ -53,6 +53,20 @@ On thirteen previously studied Princeton red-over-blue oil pairs, we fixed the d
 
 The original and revised configurations ran the same straight pull, pressure ramp, turn, depletion, overpainting and 60-second rest with the A–F physical-scale fixtures. On the 1× run the revised no-reload pull left 386.1 native units in the first 15 mm and 34.7 in the last 15 mm. Fresh donor reached both receiving prints, including through a thin intervening coat. Wiped, absent and set donors gave zero on both. In the prepared artist sequence the same two-print donor totals changed from 15.096 / 5.483 to 15.100 / 5.485. The resting field conserved total material to within .000002 native units in the revised 1× case. The stored absolute profiles and resolution spread are simulation results. [1× suite and artist sequence](evidence/flick-sections/suite-1x.json) · [2×](evidence/flick-sections/suite-2x.json) · [Strict replay regression](evidence/flick-sections/regression.json)
 
+### Resolution of the standard gestures
+
+Both tip rules completed all ten A–F cases on the raw-cotton fixture at all three material pitches. The table shows the revised tip. The two receiver footprints began free of donor. The wiped, absent and genuinely set controls left zero donor on both prints at every pitch. The strict version/replay report also reproduced exactly on this host. [Full 4× runs](evidence/flick-sections/suite-4x.json) · [All scales with the preceding tip](evidence/flick-sections/scale-comparison.json)
+
+| Material pitch | Straight deposit | Final 15 mm of the no-reload pull | Blue on two clean prints | Resting top-surface span at the midpoint, 0 → 60 s |
+| --- | ---: | ---: | ---: | ---: |
+| 200 µm | 24.67 | 34.69 | 24.21 / 11.64 | 151.9 → 143.6 µm |
+| 100 µm | 25.19 | 39.25 | 25.47 / 12.31 | 164.9 → 161.4 µm |
+| 50 µm | 25.50 | 41.90 | 25.95 / 12.65 | 186.0 → 173.9 µm |
+
+Paint amounts are in native volume units. The fine grid leaves 21% more paint in the depletion tail than the coarse grid, and 9% more blue on the second print. The preceding tip showed a similar tail difference. The material pitch is part of the configuration a painting must save.
+
+Resting relief is the 5th-to-95th percentile span over a full transverse section of the *top* of the paint, obtained by adding thickness to the sampled ground at each site. The section lies at x = 7.500, 7.550 or 7.525 mm on these grids. At 50 µm pitch the local film-thickness span rose from 26.9 to 40.9 µm while the top became flatter, consistent with paint accumulating in valleys. The whole field lost less than one millionth of a native unit during that wait. The bare-ground span itself rose from 144.5 to 184.5 µm across the three grids. Even after averaging the fine top profile into 200 µm row intervals its final span was 156.8 µm. These numerical results leave the physical time course on a particular primed specimen open.
+
 ## Where to measure a real pull
 
 A matched-charge simulation gives a specific place to look. The 3 mm flat starts with 2 mg at an assumed density of 1.25 mg/mm³, presses at command .65 and travels at 20 mm/s. The trials vary the amount offered to the outside (5% or 40%), internal tip loading, support, and a 0 or .16-second delay. Every comparison begins with the same realized inventory for both laws. Each tip width below is the RMS lateral distance of direct tip deposits from that hair’s centroid on each sampled row, weighted by deposited volume. The logged physical units depend on the assumed material scale. [Matched charges, stores and prints](evidence/flick-sections/matched-charges.json)
@@ -83,5 +97,6 @@ python3 paint.py render /tmp/early-band.json /tmp/early-band.png
 python3 bench/flick_section_suite.py 1
 python3 bench/flick_section_suite.py 2
 python3 bench/flick_section_suite.py 4
+python3 bench/flick_scale_summary.py
 python3 paint.py regress --strict-reference
 ```

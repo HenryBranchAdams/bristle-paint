@@ -1,5 +1,7 @@
 # Measuring oil paint in the headless brush engine
 
+The same oil flick can reveal the brush, the support or the light. The latest comparison traces the change in handle direction, matches two regions of bare ground, and separates each hair’s footprint from its share of the delivered paint. [Loaded grooves and paired physical photographs](Groove-direction.md)
+
 [The width of the loaded tip](Wet-tip-width.md) connects each hair’s trajectory and paint delivery to the visible band. It compares the revised artist setup with a registered close-up, thirteen loaded oil crossings and twelve clean smudges.
 
 [Pressure during a moving lift](Pressed-flank.md) follows the same charge through four filmed gestures, smooth and prepared ground, wet and set overpainting, and two clean receiver prints.

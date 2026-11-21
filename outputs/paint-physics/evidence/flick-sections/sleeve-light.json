@@ -1,0 +1,306 @@
+{
+  "doi": "https://doi.org/10.1038/s40494-025-01874-w",
+  "figure": 2,
+  "pdf_sha256": "c7e3277a2683e911a1f9dd2e1f0340d69232d628e5947dd75885a737056dc874",
+  "jpeg_sha256": "bc1d7a1c43c084386f086bef9e7d5d8465dca3d569fbdfaf3e1902ca6d905ca9",
+  "rows": [
+    {
+      "sleeve": "right",
+      "visible_box": [
+        3,
+        5,
+        332,
+        536
+      ],
+      "raking_box": [
+        335,
+        5,
+        666,
+        536
+      ],
+      "registration_dxdy": [
+        -4,
+        0
+      ],
+      "excluded_patch_registration_correlation": 0.9737366803198767,
+      "patch_size": 48,
+      "patches": [
+        {
+          "center": [
+            252,
+            150
+          ],
+          "measurements": [
+            {
+              "sigma": 0.75,
+              "visible": {
+                "tangent_deg_from_down": -52.124402221307754,
+                "off_axis_fraction": 0.21614549525775242,
+                "gradient_rms": 10.311080551409553
+              },
+              "raking": {
+                "tangent_deg_from_down": -72.47198383123465,
+                "off_axis_fraction": 0.32749438962533883,
+                "gradient_rms": 20.7978773189858
+              },
+              "raking_off_axis_range": [
+                0.3172227913762529,
+                0.33374205446092853
+              ]
+            },
+            {
+              "sigma": 1.5,
+              "visible": {
+                "tangent_deg_from_down": -54.25715858222517,
+                "off_axis_fraction": 0.16882891450580312,
+                "gradient_rms": 4.540487378768905
+              },
+              "raking": {
+                "tangent_deg_from_down": -70.90887264864377,
+                "off_axis_fraction": 0.3343548286426258,
+                "gradient_rms": 8.654073574916293
+              },
+              "raking_off_axis_range": [
+                0.31447751007725083,
+                0.3407882736311834
+              ]
+            }
+          ]
+        },
+        {
+          "center": [
+            205,
+            295
+          ],
+          "measurements": [
+            {
+              "sigma": 0.75,
+              "visible": {
+                "tangent_deg_from_down": -64.79142889422577,
+                "off_axis_fraction": 0.3575721850264732,
+                "gradient_rms": 8.179402181414451
+              },
+              "raking": {
+                "tangent_deg_from_down": -86.28337679100507,
+                "off_axis_fraction": 0.3185880211913345,
+                "gradient_rms": 18.102340002126983
+              },
+              "raking_off_axis_range": [
+                0.31468155270105175,
+                0.33653442112389836
+              ]
+            },
+            {
+              "sigma": 1.5,
+              "visible": {
+                "tangent_deg_from_down": -67.71468891690621,
+                "off_axis_fraction": 0.2545388053164034,
+                "gradient_rms": 4.0124275152231625
+              },
+              "raking": {
+                "tangent_deg_from_down": -81.42336663621961,
+                "off_axis_fraction": 0.2546620803475175,
+                "gradient_rms": 7.852579774236921
+              },
+              "raking_off_axis_range": [
+                0.2441566860023821,
+                0.27296101377580173
+              ]
+            }
+          ]
+        },
+        {
+          "center": [
+            218,
+            412
+          ],
+          "measurements": [
+            {
+              "sigma": 0.75,
+              "visible": {
+                "tangent_deg_from_down": -76.22909947031668,
+                "off_axis_fraction": 0.4219186141175628,
+                "gradient_rms": 9.635489956815578
+              },
+              "raking": {
+                "tangent_deg_from_down": 89.49060316173481,
+                "off_axis_fraction": 0.3695934150875439,
+                "gradient_rms": 12.594807608751537
+              },
+              "raking_off_axis_range": [
+                0.3444462708412352,
+                0.38379268266882416
+              ]
+            },
+            {
+              "sigma": 1.5,
+              "visible": {
+                "tangent_deg_from_down": -78.41219709569387,
+                "off_axis_fraction": 0.3625175058213693,
+                "gradient_rms": 4.620351350864796
+              },
+              "raking": {
+                "tangent_deg_from_down": -88.39365161597586,
+                "off_axis_fraction": 0.3934324985533554,
+                "gradient_rms": 5.271544760714353
+              },
+              "raking_off_axis_range": [
+                0.3482485687555119,
+                0.40294971447701866
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sleeve": "left",
+      "visible_box": [
+        3,
+        546,
+        202,
+        955
+      ],
+      "raking_box": [
+        205,
+        546,
+        400,
+        955
+      ],
+      "registration_dxdy": [
+        0,
+        1
+      ],
+      "excluded_patch_registration_correlation": 0.9808076995267558,
+      "patch_size": 32,
+      "patches": [
+        {
+          "center": [
+            61,
+            66
+          ],
+          "measurements": [
+            {
+              "sigma": 0.75,
+              "visible": {
+                "tangent_deg_from_down": 2.959054086132789,
+                "off_axis_fraction": 0.3481633030835305,
+                "gradient_rms": 13.180899999955496
+              },
+              "raking": {
+                "tangent_deg_from_down": -73.69002765922833,
+                "off_axis_fraction": 0.434469960720191,
+                "gradient_rms": 11.957597757117075
+              },
+              "raking_off_axis_range": [
+                0.39651953902002557,
+                0.4729681805098128
+              ]
+            },
+            {
+              "sigma": 1.5,
+              "visible": {
+                "tangent_deg_from_down": 7.079648472405104,
+                "off_axis_fraction": 0.3142810661154882,
+                "gradient_rms": 6.796804763570581
+              },
+              "raking": {
+                "tangent_deg_from_down": 42.76415382417864,
+                "off_axis_fraction": 0.4321145190922925,
+                "gradient_rms": 4.840544462201952
+              },
+              "raking_off_axis_range": [
+                0.40625904714858996,
+                0.4417751043005579
+              ]
+            }
+          ]
+        },
+        {
+          "center": [
+            101,
+            245
+          ],
+          "measurements": [
+            {
+              "sigma": 0.75,
+              "visible": {
+                "tangent_deg_from_down": 3.401744886225432,
+                "off_axis_fraction": 0.16336206433469583,
+                "gradient_rms": 8.608763510907059
+              },
+              "raking": {
+                "tangent_deg_from_down": -80.3487200730467,
+                "off_axis_fraction": 0.3556102252419979,
+                "gradient_rms": 14.71894167095298
+              },
+              "raking_off_axis_range": [
+                0.30949091785098415,
+                0.369024355068791
+              ]
+            },
+            {
+              "sigma": 1.5,
+              "visible": {
+                "tangent_deg_from_down": 3.2917463461728484,
+                "off_axis_fraction": 0.16281484043479597,
+                "gradient_rms": 3.780695964134134
+              },
+              "raking": {
+                "tangent_deg_from_down": -84.14544058608008,
+                "off_axis_fraction": 0.4019011823151949,
+                "gradient_rms": 5.012016213367801
+              },
+              "raking_off_axis_range": [
+                0.33507495285463706,
+                0.42098777859933256
+              ]
+            }
+          ]
+        },
+        {
+          "center": [
+            100,
+            316
+          ],
+          "measurements": [
+            {
+              "sigma": 0.75,
+              "visible": {
+                "tangent_deg_from_down": -5.297679672340359,
+                "off_axis_fraction": 0.23899110129752504,
+                "gradient_rms": 6.673106381555972
+              },
+              "raking": {
+                "tangent_deg_from_down": 84.48109934220423,
+                "off_axis_fraction": 0.37865768881415357,
+                "gradient_rms": 11.116401732538865
+              },
+              "raking_off_axis_range": [
+                0.3315481694170477,
+                0.39877715607610825
+              ]
+            },
+            {
+              "sigma": 1.5,
+              "visible": {
+                "tangent_deg_from_down": -5.294372724683532,
+                "off_axis_fraction": 0.2697343253476556,
+                "gradient_rms": 2.595498741150461
+              },
+              "raking": {
+                "tangent_deg_from_down": 76.63607264114086,
+                "off_axis_fraction": 0.31366009835870334,
+                "gradient_rms": 3.86083634158795
+              },
+              "raking_off_axis_range": [
+                0.25436224839498905,
+                0.38842260515419225
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
