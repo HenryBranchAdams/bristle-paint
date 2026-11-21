@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+After a common wet crossing, the compressed brush printed extra blue from its exterior during the next stroke's body. The lower tip transfer limit mostly reduced red, and the firmer controlled wipe became more uniform. [Source separation and native details](Dwell-and-feed.md#separate-compression-from-the-tip-limit)
+
 A brief hold refilled the tips at firm pressure. Slower travel gave more paint immediately after the paths rejoined. Pressure-assisted feed improved later clean marks at matched first release. In a separate wet crossing, the switched-rule replay traced weaker second-print carry to both the crossing and reprinting. Four times the optical depth still left the light prepared wipe mostly transparent. [Hold, pressure feed and fixed-film measurements](Dwell-and-feed.md)
 
 Angle changes during a loaded pull changed which hairs fed the tracks while keeping the band close to the centerline. The light wipe stayed pale. A trial force between neighboring wet tips made the tracks slightly more persistent. [Body, lift and wet receiver comparisons](Track-takeover.md)

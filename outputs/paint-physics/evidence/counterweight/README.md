@@ -34,7 +34,9 @@ A 0.25-second probe then timed collection and ordered aging together inside tran
 
 A scratch build then reused the same per-channel paint and transmission calculations across the black, white and current backing colors when folding a fixed coat. It preserved the original floating-point blends and matched the 0.25-second wait's full-crop RGB, six field digests and statistics. The two trial waits took 1.969–2.239 s and the two baseline waits took 2.093–2.481 s. The ranges overlap, so the change remains experimental. [Optics reuse trial](profile/aging-optics-reuse.json)
 
-The 0.25-second wait repeatedly used the previous solver step's deposition timestamp. Precomputing only that decay factor, separately for the solver's double and float clocks, preserved all six fields, RGB and statistics. Preparation fell from 0.59 to 0.46 s in a one-second modeled wait. That trial's total was 7.62 s against 8.01–8.04 s. A separate cell index plus reuse took 7.15 s in one run. The shorter runs overlap enough to keep the production solver as it is. The useful next test is on a second paint geometry. [Exact decay reuse and cell-index trial](profile/reuse-decay.json)
+The 0.25-second wait repeatedly used the previous solver step's deposition timestamp. Precomputing only that decay factor, separately for the solver's double and float clocks, preserved all six fields, RGB and statistics. Preparation fell from 0.59 to 0.46 s in a one-second modeled wait. That trial's total was 7.62 s against 8.01–8.04 s. A separate cell index plus reuse took 7.15 s in one run. The ranges of the shorter runs overlap. [Exact decay reuse and cell-index trial](profile/reuse-decay.json)
+
+Decay reuse alone also matched the shipping solver on dense overlaps and separated pulls. The latter used an experimental 0.08-second open time so all paint reached the solver's set threshold during the test. RGB, nine material fields, ordered layer crops and full statistics matched at each wait. The factor was reused in 84% of preparation calls on the overlaps and 19% on the separated pulls. The measured time saving on Counterweight is small enough to keep the shortcut experimental. [Separate geometries and ordered-layer checks](profile/reuse-decay-geometries.json)
 
 ## Journal authoring, reopen and fork
 
@@ -48,7 +50,7 @@ After authoring the same 487 actions with the updated journal, the live renderer
 
 The shortcut checks the action hash chain, revision ID, local native binary, and saved PNG. It returns the statistics computed when the verified preview was rendered. A changed, missing or older preview is rendered again on the normal path. The first edit, inventory query, or material measurement still reconstructs native state from the journal. The saved action log remains portable, and the preview receipts are local. The process that compiles the engine for the first time may need one later ordinary observation before it has a locally verified preview to reuse.
 
-The focused checks exercised a changed PNG, an outdated receipt, a concurrent append, retry and stale revision guards, a native material read, and an archived journal. The three archived loaded, dry-tail and wet-crossing image fixtures still matched decoded pixels exactly. [Focused journal and archival checks](preview-checks.json)
+The focused checks exercised a changed PNG, an outdated receipt, a concurrent append, retry and stale revision guards, a native material read, and an archived journal. The full strict regression suite passed, with exact decoded pixels for the archived loaded pull, dry tail and wet crossing. [Focused journal and archival checks](preview-checks.json) · [Strict engine regression](preview-strict-regression.json)
 
 ## Reproduce
 

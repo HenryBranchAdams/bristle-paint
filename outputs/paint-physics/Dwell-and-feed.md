@@ -25,9 +25,26 @@ At peak pressure 0.58, the first edge-wipe pull rose from 134.40 to 212.28 units
 
 Matching the first stroke's gross volume removes most of the immediate benefit. On the prepared edge wipe, first-pull volume was 134.40 versus 134.51. The 95th-percentile body height fell from 7.17 to 6.25 µm. With that first-pull setting held fixed, the next two marks received 19.29 and 15.76 units, up from 16.48 and 12.87. With its first amount matched, the light wipe still had no sampled body area at or above 5 µm. The trial kept more paint available for later marks but gave little evidence of better placement in the current mark. [Matched first release and follow-on landings](evidence/pressure-feed/matched.json) · [Whole marks at matched volume](evidence/pressure-feed/prepared-matched.png)
 
+The prepared edge wipe looked more uniform at matched volume. In its late window, strong color fell from 3.3% to 1.5% and transverse color-pattern correlation rose from 0.878 to 0.946 at a separation of one-third of a brush width. The two photographed oil marks scored 0.40 and 0.42. The calculation uses the same 60-pixel brush width and central band as the turning study, with both virtual marks normalized to the recommended loaded body's 95th-percentile blue contrast. The actual gestures and loads of the photographed marks are unknown. [Color pattern method and oil references](Track-takeover.md#hold-the-handle-path-and-charge-fixed)
+
 Using the loaded fit at a wet crossing, pressure displacement was 96.67 native units against the original 97.07. The next two clean prints received 21.53 and 6.24 units of tagged blue, against 20.70 and 7.43. Driving the extra feed only from the underlying firm surface barely changed those prints, to 21.52 and 6.26. The pressure rule remains experimental while it changes the order of visible delivery and leaves the light wipe pale. [Crossing and tagged print ledgers](evidence/pressure-feed/matched.json) · [Firm-contact control](evidence/pressure-feed/firm-only.json)
 
 Switching the rule at the end of the crossing isolated two effects. On the donor stripe, the trial picked up slightly more blue (74.60 versus 73.55) and redeposited more before leaving it (42.53 versus 39.87). Most of that extra release came through the direct tip footprint, which includes the paint on the outside of the bristle. The exterior carried 27.24 units out of the crossing against 29.42 under the standard rule. Standard crossing with trial prints yielded 21.71 then 6.93 units. Trial crossing with standard prints yielded 20.56 then 6.74. Both phases contributed to the weaker second print. [Switched-rule inventories and route balances](evidence/pressure-feed/firm-only.json)
+
+## Separate compression from the tip limit
+
+Four replays started with the same blue stripe, crossing, brush inventory and paint fields. Only the two subsequent prints changed. The lower tip limit is the value from the matched loaded pull above. Each arm reused it or the standard limit without refitting.
+
+| Receiver rule | Blue on first / second print | Total paint on first / second print |
+| --- | ---: | ---: |
+| Standard | 20.70 / 7.43 | 128.08 / 113.57 |
+| Compression alone | 21.66 / 7.01 | 151.70 / 147.02 |
+| Lower tip limit alone | 20.72 / 7.38 | 107.47 / 92.52 |
+| Both | 21.71 / 6.93 | 122.65 / 112.87 |
+
+Compression explains most of the tagged shift. On the first print, blue from the exterior in the direct tip footprint increased from 19.73 to 20.78 units. Blue from the interior there stayed near 0.17 units, and there was less than 0.0002 unit of blue delivered from belly to tip. The moving body accounted for most of the extra exterior release. Lowering the tip limit alone reduced the red body visibly, with little change in blue. These prints compare native paint volumes before matching their doses. The test locates the paint source and the timing. Footprint, receiving surface and release demand still interact. [Shared starting state and per-store ledger](evidence/receiver-feed/comparison.json)
+
+![Normal and enlarged views of each clean print with standard and lower tip limit](evidence/receiver-feed/Receiver-details.png)
 
 ## Read the same film on black and white
 
@@ -40,5 +57,6 @@ python3 bench/dwell_delivery.py
 python3 bench/pressure_feed.py
 python3 bench/pressure_feed.py --matched
 python3 bench/pressure_feed.py --firm-only
+python3 bench/receiver_feed.py
 python3 bench/delivery_backings.py
 ```
