@@ -429,6 +429,7 @@ class Session:
         self.checkpoint_budget = checkpoint_budget
         self.checkpoint_status = None
         self.progress = progress
+        self.on_commit = None
         self._engine = None
         self.revision = 0
         self.root_digest = revision_id(self.history_engine, encode(self.config))
@@ -835,6 +836,8 @@ class Session:
             if changed:
                 self.reset()
             raise
+        if changed and self.on_commit is not None:
+            self.on_commit(self)
         if op == "stroke" and preview is not False:
             crop = preview if isinstance(preview, list) else None
             result["image"] = self.image(result["revision"], crop, view_divisor, observation_stats=stats if changed else None)
@@ -1013,7 +1016,8 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
     return report
 
 
-def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False):
+def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False, *,
+          live_assets=None, live_port=0, live_crop=None, live_metrics=False):
     budget = None if checkpoint_mib is None else MIB * number(checkpoint_mib, "checkpoint budget in MiB", 1, 16384, True)
     if oil or oil_fast:
         document = read(ROOT.parent/"studies"/"artist-flat.json")
@@ -1034,6 +1038,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         except FileExistsError:
             pass
     session = Session(path, checkpoint_budget=budget, progress=progress)
+    bridge = None
     try:
         if document is not None:
             requested=config_of(document)
@@ -1051,6 +1056,12 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 requested.pop("bundle_contact",None)
             if requested!=session.config:
                 raise ValueError("requested canvas and brushes differ from the existing session")
+        if live_assets is not None:
+            sys.path.insert(0, str(ROOT.parent / "integrations/web-viewer/live"))
+            from publication import LiveSurface
+            bridge = LiveSurface(session, live_assets, live_port, live_crop, metrics=live_metrics)
+            session.on_commit = bridge.committed
+            print(f"Live surface viewer: {bridge.url}", file=sys.stderr, flush=True)
         if context:
             ready = session.context()
         else:
@@ -1073,7 +1084,11 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 response = dict(ok=False, error=str(exc))
             send(response)
     finally:
-        session.close()
+        try:
+            if bridge is not None:
+                bridge.close()
+        finally:
+            session.close()
 
 
 def main():
@@ -1207,6 +1222,10 @@ def main():
     s.add_argument("--checkpoint-mib", nargs="?", const=2048, type=int,
                    help="enable one local restart checkpoint with this disk budget (default 2048 MiB if supplied)")
     s.add_argument("--progress", action="store_true", help="report cold replay and checkpoint work on stderr")
+    s.add_argument("--live-assets", type=Path, help="publish a read-only live surface with this viewer asset directory")
+    s.add_argument("--live-port", type=int, default=0, help="localhost viewer port (default: choose a free port)")
+    s.add_argument("--live-crop", type=int, nargs=4, metavar=("X", "Y", "W", "H"))
+    s.add_argument("--live-metrics", action="store_true", help="report live extraction, encoding and delivery on stderr")
     c = sub.add_parser("context", help="read saved setup, recent actions and one exact action without rendering")
     c.add_argument("session", type=Path)
     c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
@@ -1308,7 +1327,8 @@ def main():
             raise ValueError("use a separate destination for the transfer trace")
         print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
-        serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress)
+        serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
+              live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics)
     elif a.op=="context":
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))
