@@ -57,7 +57,7 @@ def panel():
         ("undercoat", pull(18, 94, 69)), ("clean-before-set", wipe()),
         ("set", dict(op="wait", seconds=20)),
         ("load-face", load("#bf7356")), ("face", pull(18, 21, 64)), ("clean-face", wipe()),
-        ("load-light-edge", load("#bf7356")), ("light-edge", pull(96, 21, 142, .14, .72)),
+        ("load-light-edge", load("#bf7356")), ("light-edge", pull(96, 21, 142, .42, .72)),
         ("clean-light-edge", wipe()),
         ("load-crossing-blue", load("#317b91", 1)), ("crossing-blue", pull(18, 57, 52)),
         ("clean-crossing-blue", wipe()), ("load-crossing-red", load("#bb6147")),
