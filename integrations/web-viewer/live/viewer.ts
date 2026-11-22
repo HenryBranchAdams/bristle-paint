@@ -1,6 +1,5 @@
 import { createViewer } from "../src/index";
 import { connectLiveSurface } from "../src/live-client";
-import { decodeFrame } from "../src/surface";
 
 const host = document.querySelector<HTMLElement>("#surface")!;
 const status = document.querySelector<HTMLOutputElement>("#status")!;
@@ -17,14 +16,11 @@ function start(): () => void {
   const close = connectLiveSurface({
     apply(bytes) {
       const start = performance.now();
-      const frame = decodeFrame(bytes);
-      const stamp = frame.base === undefined
-        ? viewer.loadSnapshot(bytes, { replaceEpoch: true })
-        : viewer.applyUpdate(bytes);
+      const stamp = viewer.applyUpdate(bytes, { replaceEpoch: true });
       if (measure) console.info("live-surface apply", JSON.stringify({
         revision: stamp.revision, bytes: bytes.byteLength, ms: performance.now() - start,
       }));
-      return { epoch: frame.layout.source[3], sequence: stamp.sequence, revision: stamp.revision };
+      return stamp;
     },
     status({ state, displayed, error }) {
       const label = state[0].toUpperCase() + state.slice(1);

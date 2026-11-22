@@ -112,10 +112,12 @@ try {
   assert.notEqual(receipt.images[0].hash, receipt.images[1].hash);
   assert.notEqual(receipt.images[1].hash, receipt.images[2].hash);
   assert.notEqual(receipt.images[2].hash, receipt.images[3].hash);
+  assert.notEqual(receipt.images[3].hash, receipt.images[4].hash);
 
   const before = await command({ op: "inventory" });
   await page.getByRole("button", { name: "Grazing close-up" }).click();
   const grazing = await snapshot("rest-grazing");
+  assert.notEqual(receipt.images[4].hash, grazing);
   await page.locator("#light").evaluate((el) => {
     el.value = "110";
     el.dispatchEvent(new Event("input"));
