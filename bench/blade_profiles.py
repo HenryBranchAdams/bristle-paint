@@ -20,6 +20,10 @@ THIN = (31, 69, 15, 20)
 THICK = (62, 69, 15, 20)
 FRONT = (80, 69, 5, 20)
 RECEIVER = (104, 63, 50, 32)
+SIDE_TOP = (20, 60, 63, 7)
+SIDE_BOTTOM = (20, 91, 63, 7)
+REGIONS = dict(bank=WET, front=FRONT, side_top=SIDE_TOP, side_bottom=SIDE_BOTTOM)
+MECHANISMS = ("published", "no-push", "no-scrape", "leading-entry")
 
 
 def stroke(tool, points):
@@ -103,7 +107,9 @@ def balance(engine):
                   canvas=engine.lib.bp_canvas_donor(engine.handle), discarded=tracer["wiped"])
     for quantity in (total, tagged):
         quantity["error"] = quantity["supplied"] - sum(quantity[k] for k in ("retained", "canvas", "discarded"))
-    return dict(total=total, tagged=tagged, blade=stats["tools"]["blade"], stroke=stats["last_stroke"])
+    return dict(total=total, tagged=tagged, blade=stats["tools"]["blade"],
+                stroke=stats["last_stroke"], picked_donor=tracer["last_picked_up"],
+                released_donor=tracer["last_deposited"])
 
 
 def digest(engine, crop):
@@ -115,63 +121,110 @@ def mean(samples):
     return sum(samples) / len(samples)
 
 
-def run(out):
+def scale_panel(doc, scale):
+    """Increase raster resolution at fixed physical dimensions and timing."""
+    canvas = doc["canvas"]
+    for name in ("width", "height", "pixels_per_unit"):
+        canvas[name] *= scale
+    for name in doc["brushes"]:
+        doc["brushes"][name] *= scale
+    for tool in doc["tools"].values():
+        for name in ("width", "depth"):
+            tool[name] *= scale
+    for action in doc["actions"]:
+        for point in action.get("points", ()):
+            point[1] *= scale
+            point[2] *= scale
+
+
+def signed_relief(engine, crop, before, scale):
+    field = heights(engine, crop)
+    delta = [new - old for new, old in zip(field, before, strict=True)]
+    pitch_mm = engine.config["canvas"]["ground_map"]["mm_per_unit"] / engine.pixels_per_unit
+    cell_volume = pitch_mm**2 / 1000
+
+    def extremum(select):
+        index = select(range(len(delta)), key=delta.__getitem__)
+        y, x = divmod(index, crop[2])
+        return dict(um=delta[index],
+                    xy=[(crop[0] + x + .5) / scale, (crop[1] + y + .5) / scale])
+
+    return dict(gained_mm3=fsum(z for z in delta if z > 0) * cell_volume,
+                lost_mm3=fsum(z for z in delta if z < 0) * cell_volume,
+                net_mm3=fsum(delta) * cell_volume,
+                gain_peak=extremum(max), loss_peak=extremum(min))
+
+
+def run(out, scale=1, only=None):
     out.mkdir(parents=True, exist_ok=True)
     results, controls = {}, {}
+    regions = {name: tuple(v * scale for v in crop) for name, crop in REGIONS.items()}
+    slope, wet, front, thin, thick, receiver = (
+        tuple(v * scale for v in crop) for crop in (SLOPE, WET, FRONT, THIN, THICK, RECEIVER)
+    )
 
-    def wet_measurement(engine, before, front_before):
-        field = heights(engine, WET)
-        rises = [a - b for a, b in zip(field, before, strict=True)]
-        front = heights(engine, FRONT)
-        front_gain = [a - b for a, b in zip(front, front_before, strict=True)]
-        pitch_mm = engine.config["canvas"]["ground_map"]["mm_per_unit"] / engine.pixels_per_unit
-        column_volume = pitch_mm**2 / 1000
-        peak_index = max(range(len(rises)), key=rises.__getitem__)
-        peak_y, peak_x = divmod(peak_index, WET[2])
+    def wet_measurement(engine, prepared):
+        field = heights(engine, wet)
+        rises = [a - b for a, b in zip(field, prepared["bank"], strict=True)]
+        front_field = heights(engine, front)
+        front_gain = [a - b for a, b in zip(front_field, prepared["front"], strict=True)]
+        signed = {name: signed_relief(engine, crop, prepared[name], scale)
+                  for name, crop in regions.items()}
         return dict(**balance(engine), film_um=mean(field),
                     peak_gain_um=max(rises), gained_sites=sum(z > .5 for z in rises),
-                    gain_peak_xy=[WET[0] + peak_x, WET[1] + peak_y],
-                    gained_mm3=fsum(value for value in rises if value > 0) * column_volume,
-                    lost_mm3=fsum(value for value in rises if value < 0) * column_volume,
-                    front_net_mm3=fsum(front_gain) * column_volume,
-                    thin_film_um=mean(heights(engine, THIN)),
-                    thick_film_um=mean(heights(engine, THICK)),
-                    front_um=mean(front), front_gain_um=mean(front_gain),
-                    front_peak_gain_um=max(front_gain))
-    for profile in PROFILES:
+                    gain_peak_xy=[int(v) for v in signed["bank"]["gain_peak"]["xy"]],
+                    gained_mm3=signed["bank"]["gained_mm3"], lost_mm3=signed["bank"]["lost_mm3"],
+                    front_net_mm3=signed["front"]["net_mm3"],
+                    thin_film_um=mean(heights(engine, thin)),
+                    thick_film_um=mean(heights(engine, thick)),
+                    front_um=mean(front_field), front_gain_um=mean(front_gain),
+                    front_peak_gain_um=max(front_gain), signed_relief=signed)
+
+    for profile in (only,) if only else PROFILES:
         doc, labels = panel(profile)
+        scale_panel(doc, scale)
         (out / f"{profile}.json").write_text(json.dumps(doc, indent=2) + "\n")
         rows = {}
         with Engine(doc) as engine:
             for label, action in zip(labels, doc["actions"], strict=True):
                 if label == "return":
+                    forward = {}
+
                     def observe(ms):
                         if ms == 385:
-                            rows["wet"] = wet_measurement(engine, wet_height, front_before)
+                            rows["wet"] = wet_measurement(engine, prepared)
+                            forward.update((name, heights(engine, crop)) for name, crop in regions.items())
+                            (out / f"{profile}-front-relief.png").write_bytes(
+                                png(engine.pixels(wet, light=RAKE)))
                     engine.apply(action, observer=observe, interval_ms=385)
-                    rows["return"] = wet_measurement(engine, wet_height, front_before)
+                    (out / f"{profile}-turn-relief.png").write_bytes(png(engine.pixels(wet, light=RAKE)))
+                    rows["return"] = wet_measurement(engine, prepared)
+                    rows["return"]["reversal_only"] = {
+                        name: signed_relief(engine, crop, forward[name], scale)
+                        for name, crop in regions.items()
+                    }
                     continue
                 engine.apply(action)
                 if label == "set":
-                    set_height = heights(engine, SLOPE)
-                    rows[label] = dict(**balance(engine), **digest(engine, SLOPE), means_um=[
-                        mean(set_height[i:i+SLOPE[2]*2]) for i in range(0, len(set_height), SLOPE[2]*2)])
+                    set_height = heights(engine, slope)
+                    rows[label] = dict(**balance(engine), **digest(engine, slope), means_um=[
+                        mean(set_height[i:i+slope[2]]) for i in range(0, len(set_height), slope[2])])
                 if label == "set-probe":
-                    rows[label] = dict(**balance(engine), **digest(engine, SLOPE))
+                    rows[label] = dict(**balance(engine), **digest(engine, slope))
                 if label == "slope":
-                    diff = [new - old for old, new in zip(set_height, heights(engine, SLOPE), strict=True)]
+                    diff = [new - old for old, new in zip(set_height, heights(engine, slope), strict=True)]
                     rows[label] = dict(**balance(engine), coated_sites=sum(z > 1 for z in diff),
                                        mean_um=mean(diff), row_means_um=[
-                                           mean(diff[i:i+SLOPE[2]*2]) for i in range(0, len(diff), SLOPE[2]*2)])
+                                           mean(diff[i:i+slope[2]]) for i in range(0, len(diff), slope[2])])
                 if label == "bed-clean":
-                    wet_height = heights(engine, WET)
-                    front_before = heights(engine, FRONT)
-                    rows[label] = dict(**balance(engine), **digest(engine, WET), peak_um=max(wet_height),
-                                       thin_film_um=mean(heights(engine, THIN)),
-                                       thick_film_um=mean(heights(engine, THICK)))
+                    prepared = {name: heights(engine, crop) for name, crop in regions.items()}
+                    wet_height = prepared["bank"]
+                    rows[label] = dict(**balance(engine), **digest(engine, wet), peak_um=max(wet_height),
+                                       thin_film_um=mean(heights(engine, thin)),
+                                       thick_film_um=mean(heights(engine, thick)))
                 if label == "receiver":
                     rows[label] = dict(**balance(engine), receiver_donor=
-                                       sum(engine.surface("tracer", RECEIVER)) / engine.pixels_per_unit**2)
+                                       sum(engine.surface("tracer", receiver)) / engine.pixels_per_unit**2)
                 if label == "discard":
                     rows[label] = balance(engine)
             (out / f"{profile}-rgb.png").write_bytes(png(engine.pixels(albedo=True)))
@@ -185,16 +238,23 @@ def run(out):
             with Engine(doc) as engine:
                 for action in doc["actions"][:labels.index("slope")]:
                     engine.apply(action)
-                before = heights(engine, SLOPE)
+                before = heights(engine, slope)
                 engine.apply(pull("blade", 30, 102, 30, force, lean))
-                diff = [new - old for old, new in zip(before, heights(engine, SLOPE), strict=True)]
+                diff = [new - old for old, new in zip(before, heights(engine, slope), strict=True)]
                 controls[profile][name] = dict(mean_um=mean(diff), coated_sites=sum(z > 1 for z in diff),
                                                **balance(engine))
     (out / "measurements.json").write_text(json.dumps(dict(engine=ENGINE_ID, kernel=NATIVE_ID,
-                                                         profiles=results, controls=controls), indent=2) + "\n")
+                                                         pitch_um=100 / scale, profiles=results, controls=controls), indent=2) + "\n")
 
 
-def refine(out, step):
+def replace_once(path, source, replacement):
+    current = path.read_text()
+    if current.count(source) != 1:
+        raise RuntimeError(f"Expected one occurrence of {source!r} in {path}")
+    path.write_text(current.replace(source, replacement))
+
+
+def refine(out, step, mechanism="published", scale=1, only=None):
     with TemporaryDirectory(prefix="bristle-blade-refine-") as path:
         trial = Path(path)
         shutil.copytree(ROOT / "engine", trial / "engine", ignore=shutil.ignore_patterns("bin", "__pycache__"))
@@ -202,17 +262,32 @@ def refine(out, step):
         for name in ("blade_profiles.py", "painting_knife.py"):
             shutil.copyfile(ROOT / "bench" / name, trial / "bench" / name)
         sampler = trial / "engine" / "src" / "wet_tool_engine.inc"
-        content = sampler.read_text()
-        source = "std::ceil(sweep/.72)"
-        if content.count(source) != 1:
-            raise RuntimeError("could not locate the blade movement step")
         doc, _ = panel("knife")
-        # Refine the experimental blade only. The narrower preparation tool
-        # must paint the same wet bank and set slope in each run.
+        # Only the measured tool changes sampling. The card prepares the bank
+        # and set slope with the published schedule in every same-pitch run.
         probe_width = doc["tools"]["blade"]["width"] / doc["canvas"]["pixels_per_unit"]
-        sampler.write_text(content.replace(source, f"std::ceil(sweep/(tool.width == {probe_width} ? {step} : .72))"))
-        subprocess.run([sys.executable, str(trial / "bench" / Path(__file__).name),
-                        str(out.resolve())], check=True)
+        if step != .72:
+            replace_once(sampler, "std::ceil(sweep/.72)",
+                         f"std::ceil(sweep/(tool.width == {probe_width} ? {step} : .72))")
+        contact = trial / "engine" / "src" / "knife_contact.inc"
+        probe = f"(compliant && tool.width == {probe_width})"
+        if mechanism == "no-push":
+            replace_once(contact, "if (site.push > 0.)", f"if (!{probe} && site.push > 0.)")
+        if mechanism == "no-scrape":
+            replace_once(contact, "if (site.scrape > 0.)", f"if (!{probe} && site.scrape > 0.)")
+        if mechanism == "leading-entry":
+            replace_once(contact, "const double push = pressure",
+                         f"""// Integrate newly covered area at the moving edge.
+            const double entered = std::max(0., coverage(a, b) - coverage(a + sweep_a, b + sweep_b));
+            const double advancing = {probe} ? entered : push_rate * front;
+            const double push = pressure""")
+            replace_once(contact, "push_rate * front *", "advancing *")
+        command = [sys.executable, str(trial / "bench" / Path(__file__).name),
+                   str(out.resolve()), "--pitch-scale", str(scale)]
+        if only:
+            command.extend(("--profile", only))
+        subprocess.run(command, check=True)
+
 
 
 if __name__ == "__main__":
@@ -220,10 +295,16 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--refine", action="store_true")
     parser.add_argument("--movement-step", type=float, metavar="STEP")
+    parser.add_argument("--mechanism", choices=MECHANISMS, default="published")
+    parser.add_argument("--pitch-scale", choices=(1, 2), type=int, default=1)
+    parser.add_argument("--profile", choices=PROFILES)
     args = parser.parse_args()
-    if args.movement_step is not None and (not args.refine or not 0 < args.movement_step < .72):
-        parser.error("--movement-step needs --refine and a positive step below .72")
+    if args.movement_step is not None and (not args.refine or not 0 < args.movement_step <= .72):
+        parser.error("--movement-step needs --refine and a positive step at most .72")
+    if args.mechanism != "published" and not args.refine:
+        parser.error("mechanism trials require --refine to isolate the native build")
     if args.refine:
-        refine(args.output, args.movement_step if args.movement_step is not None else .54)
+        refine(args.output, args.movement_step or .54, args.mechanism,
+               args.pitch_scale, args.profile)
     else:
-        run(args.output)
+        run(args.output, args.pitch_scale, args.profile)
