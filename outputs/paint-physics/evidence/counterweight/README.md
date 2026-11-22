@@ -81,8 +81,11 @@ On a separate public-journal replay, encoding all 487 actions of Counterweight i
 
 An additional trial encoded changes from reproducible ground fields and relationships between native records. It reduced the dense regional file from 74.52 MB to 58.02 MB and preserved its five follow-up actions after file restore. A separate wet crossing went from 9.13 to 6.88 MB with the same exactness. The native bed changes with past painting and needs state even when the ground height and tooth can be reconstructed. The smaller encoding remains experimental. [Regional file restores and field checks](whole-current/restart-predictive-regions.json)
 
+The predictive scoring probe also checks whether a candidate file would fit within the free space after a configurable reserve. It emits no checkpoint. On the 11-action active-leveling control, all 17 blocks decoded exactly. The predictive score fell from 1.66 to 1.18 MB, and a deliberately oversized reserve correctly failed admission. Full-canvas predictive scoring stopped during replay, so the verified 1.02 GiB compact measurement above remains the full-canvas result. [Exact predictive smoke and capacity check](whole-current/restart-predictive-score-smoke.json)
+
 ```sh
 python3 bench/restart_restore.py Counterweight.sqlite Counterweight-glint-edit.sqlite receipt.json restore.json --backing memory
+python3 bench/restart_predictive_score.py Counterweight.sqlite receipt.json score.json --reserve-mib 256
 ```
 
 The benchmark verifies one source journal and the known next edit. Normal editing continues to use the journal. The memory measurement applies to a verified checkpoint already available in RAM.
