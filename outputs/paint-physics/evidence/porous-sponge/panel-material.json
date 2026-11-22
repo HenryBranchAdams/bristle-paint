@@ -1,0 +1,3448 @@
+{
+  "engine": "fab4dce03fb9a8cddd49080e9ef76d299279d9776ce046ca78b54b376eea5cdc",
+  "kernel": "352c130966f82d5e",
+  "marks": {
+    "set_source": {
+      "revision": 4,
+      "op": "wait",
+      "total": {
+        "supplied": 1275.0,
+        "retained": 0.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97394,
+        "error": -0.0
+      },
+      "tagged": {
+        "supplied": 1275.0,
+        "retained": 0.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97393981679716,
+        "error": -2.0588686311384663e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "before": {
+      "revision": 7,
+      "op": "wipe",
+      "total": {
+        "supplied": 2550.0,
+        "retained": 0.0,
+        "canvas": 1916.0521203668193,
+        "discarded": 633.94788,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2550.0,
+        "retained": 0.0,
+        "canvas": 1916.0521203668193,
+        "discarded": 633.9478796335943,
+        "error": -4.135927156312391e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "light": {
+      "revision": 10,
+      "op": "wipe",
+      "total": {
+        "supplied": 2677.1,
+        "retained": 0.0,
+        "canvas": 1926.8737903653857,
+        "discarded": 750.22621,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2632.6149969697,
+        "retained": 0.0,
+        "canvas": 1923.0862056078788,
+        "discarded": 709.5287913622345,
+        "error": -4.134790287935175e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "compressed": {
+      "revision": 13,
+      "op": "wipe",
+      "total": {
+        "supplied": 2804.2,
+        "retained": 0.0,
+        "canvas": 2005.950455832328,
+        "discarded": 798.24954,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2715.2299939393997,
+        "retained": 0.0,
+        "canvas": 1974.4860362760553,
+        "discarded": 740.7439576637566,
+        "error": -4.122284735785797e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "rotated": {
+      "revision": 16,
+      "op": "wipe",
+      "total": {
+        "supplied": 2931.3,
+        "retained": 0.0,
+        "canvas": 2085.027121112416,
+        "discarded": 846.27288,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2797.8449909090996,
+        "retained": 0.0,
+        "canvas": 2025.8858668227788,
+        "discarded": 771.9591240867347,
+        "error": -4.1393377614440396e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "drag": {
+      "revision": 19,
+      "op": "wipe",
+      "total": {
+        "supplied": 3058.4,
+        "retained": 0.0,
+        "canvas": 2197.8705660724877,
+        "discarded": 860.52943,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2880.4599878787994,
+        "retained": 0.0,
+        "canvas": 2099.2341033562852,
+        "discarded": 781.2258845231506,
+        "error": -6.364189175656065e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 117.22662,
+        "picked_up": 4.38318,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "flat_ground": {
+      "revision": 22,
+      "op": "wipe",
+      "total": {
+        "supplied": 3185.5,
+        "retained": 0.0,
+        "canvas": 2208.6922360710646,
+        "discarded": 976.80776,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2963.0749848484993,
+        "retained": 0.0,
+        "canvas": 2106.268188597348,
+        "discarded": 856.8067962517908,
+        "error": -6.394884621840902e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "raised_ground": {
+      "revision": 25,
+      "op": "wipe",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2221.3212380211244,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2114.4770395637843,
+        "discarded": 931.2129422550579,
+        "error": -6.430127541534603e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 12.629,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "set_contact": {
+      "revision": 26,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2221.3212385560364,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2114.477040098696,
+        "discarded": 931.2129422550579,
+        "error": -5.355545908969361e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 0.0,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "pickup": {
+      "revision": 27,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 98.60650764886059,
+        "canvas": 2122.7147309127186,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 98.60650764886059,
+        "canvas": 2015.870532455376,
+        "discarded": 931.2129422550579,
+        "error": -5.410954599938123e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 98.60650764886059,
+        "donor": 98.60650764886059,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 98.60650764886059,
+          "donor": 98.60650764886059,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 0.0,
+        "picked_up": 98.60651,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "carry": {
+      "revision": 28,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 41.976996197081114,
+        "canvas": 2179.3442423640595,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 41.976996197081114,
+        "canvas": 2072.5000439067226,
+        "discarded": 931.2129422550579,
+        "error": -5.406623131420929e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 41.976996197081114,
+        "donor": 41.976996197081114,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 41.976996197081114,
+          "donor": 41.976996197081114,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 56.83307,
+        "picked_up": 0.20356,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "clean": {
+      "revision": 29,
+      "op": "wipe",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2179.3442423640595,
+        "discarded": 1133.25576,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2072.5000439067226,
+        "discarded": 973.189938452139,
+        "error": -5.406624268289306e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 56.83307,
+        "picked_up": 0.20356,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    "clean_receiver": {
+      "revision": 30,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2179.3442423640595,
+        "discarded": 1133.25576,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2072.5000439067226,
+        "discarded": 973.189938452139,
+        "error": -5.406624268289306e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 0.0,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    }
+  },
+  "entries": [
+    {
+      "revision": 1,
+      "op": "load",
+      "total": {
+        "supplied": 1275.0,
+        "retained": 1275.0,
+        "canvas": 0.0,
+        "discarded": 0.0,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 1275.0,
+        "retained": 1275.0,
+        "canvas": 0.0,
+        "discarded": 0.0,
+        "error": 0.0
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 1275.0,
+          "donor": 1275.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 0.0,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 2,
+      "op": "stroke",
+      "total": {
+        "supplied": 1275.0,
+        "retained": 316.97393981679716,
+        "canvas": 958.0260601834087,
+        "discarded": 0.0,
+        "error": -0.0
+      },
+      "tagged": {
+        "supplied": 1275.0,
+        "retained": 316.97393981679716,
+        "canvas": 958.0260601834087,
+        "discarded": 0.0,
+        "error": -2.0588686311384663e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 316.97393981679716,
+          "donor": 316.97393981679716,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 3,
+      "op": "wipe",
+      "total": {
+        "supplied": 1275.0,
+        "retained": 0.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97394,
+        "error": -0.0
+      },
+      "tagged": {
+        "supplied": 1275.0,
+        "retained": 0.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97393981679716,
+        "error": -2.0588686311384663e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 4,
+      "op": "wait",
+      "total": {
+        "supplied": 1275.0,
+        "retained": 0.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97394,
+        "error": -0.0
+      },
+      "tagged": {
+        "supplied": 1275.0,
+        "retained": 0.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97393981679716,
+        "error": -2.0588686311384663e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 5,
+      "op": "load",
+      "total": {
+        "supplied": 2550.0,
+        "retained": 1275.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97394,
+        "error": -0.0
+      },
+      "tagged": {
+        "supplied": 2550.0,
+        "retained": 1275.0,
+        "canvas": 958.0260601834087,
+        "discarded": 316.97393981679716,
+        "error": -2.0588686311384663e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 1275.0,
+          "donor": 1275.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 6,
+      "op": "stroke",
+      "total": {
+        "supplied": 2550.0,
+        "retained": 316.97393981679716,
+        "canvas": 1916.0521203668193,
+        "discarded": 316.97394,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2550.0,
+        "retained": 316.97393981679716,
+        "canvas": 1916.0521203668193,
+        "discarded": 316.97393981679716,
+        "error": -4.135927156312391e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 316.97393981679716,
+          "donor": 316.97393981679716,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 7,
+      "op": "wipe",
+      "total": {
+        "supplied": 2550.0,
+        "retained": 0.0,
+        "canvas": 1916.0521203668193,
+        "discarded": 633.94788,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2550.0,
+        "retained": 0.0,
+        "canvas": 1916.0521203668193,
+        "discarded": 633.9478796335943,
+        "error": -4.135927156312391e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 8,
+      "op": "load",
+      "total": {
+        "supplied": 2677.1,
+        "retained": 127.1,
+        "canvas": 1916.0521203668193,
+        "discarded": 633.94788,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2632.6149969697,
+        "retained": 82.61499696969986,
+        "canvas": 1916.0521203668193,
+        "discarded": 633.9478796335943,
+        "error": -4.135927156312391e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 127.1,
+        "donor": 82.61499696969986,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 127.1,
+          "donor": 82.61499696969986,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 958.02606,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 9,
+      "op": "stroke",
+      "total": {
+        "supplied": 2677.1,
+        "retained": 116.27833000143357,
+        "canvas": 1926.8737903653857,
+        "discarded": 633.94788,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2632.6149969697,
+        "retained": 75.5809117286402,
+        "canvas": 1923.0862056078788,
+        "discarded": 633.9478796335943,
+        "error": -4.135927156312391e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 116.27833000143357,
+        "donor": 75.5809117286402,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 116.27833000143357,
+          "donor": 75.5809117286402,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 10,
+      "op": "wipe",
+      "total": {
+        "supplied": 2677.1,
+        "retained": 0.0,
+        "canvas": 1926.8737903653857,
+        "discarded": 750.22621,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2632.6149969697,
+        "retained": 0.0,
+        "canvas": 1923.0862056078788,
+        "discarded": 709.5287913622345,
+        "error": -4.134790287935175e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 11,
+      "op": "load",
+      "total": {
+        "supplied": 2804.2,
+        "retained": 127.1,
+        "canvas": 1926.8737903653857,
+        "discarded": 750.22621,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2715.2299939393997,
+        "retained": 82.61499696969986,
+        "canvas": 1923.0862056078788,
+        "discarded": 709.5287913622345,
+        "error": -4.134790287935175e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 127.1,
+        "donor": 82.61499696969986,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 127.1,
+          "donor": 82.61499696969986,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 12,
+      "op": "stroke",
+      "total": {
+        "supplied": 2804.2,
+        "retained": 48.023334533057955,
+        "canvas": 2005.950455832328,
+        "discarded": 750.22621,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2715.2299939393997,
+        "retained": 31.21516630152211,
+        "canvas": 1974.4860362760553,
+        "discarded": 709.5287913622345,
+        "error": -4.121147867408581e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 48.023334533057955,
+        "donor": 31.21516630152211,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 48.023334533057955,
+          "donor": 31.21516630152211,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 13,
+      "op": "wipe",
+      "total": {
+        "supplied": 2804.2,
+        "retained": 0.0,
+        "canvas": 2005.950455832328,
+        "discarded": 798.24954,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2715.2299939393997,
+        "retained": 0.0,
+        "canvas": 1974.4860362760553,
+        "discarded": 740.7439576637566,
+        "error": -4.122284735785797e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 14,
+      "op": "load",
+      "total": {
+        "supplied": 2931.3,
+        "retained": 127.1,
+        "canvas": 2005.950455832328,
+        "discarded": 798.24954,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2797.8449909090996,
+        "retained": 82.61499696969986,
+        "canvas": 1974.4860362760553,
+        "discarded": 740.7439576637566,
+        "error": -4.122284735785797e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 127.1,
+        "donor": 82.61499696969986,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 127.1,
+          "donor": 82.61499696969986,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 15,
+      "op": "stroke",
+      "total": {
+        "supplied": 2931.3,
+        "retained": 48.02333471991343,
+        "canvas": 2085.027121112416,
+        "discarded": 798.24954,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2797.8449909090996,
+        "retained": 31.215166422978086,
+        "canvas": 2025.8858668227788,
+        "discarded": 740.7439576637566,
+        "error": -4.140474629821256e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 48.02333471991343,
+        "donor": 31.215166422978086,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 48.02333471991343,
+          "donor": 31.215166422978086,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 16,
+      "op": "wipe",
+      "total": {
+        "supplied": 2931.3,
+        "retained": 0.0,
+        "canvas": 2085.027121112416,
+        "discarded": 846.27288,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2797.8449909090996,
+        "retained": 0.0,
+        "canvas": 2025.8858668227788,
+        "discarded": 771.9591240867347,
+        "error": -4.1393377614440396e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 17,
+      "op": "load",
+      "total": {
+        "supplied": 3058.4,
+        "retained": 127.1,
+        "canvas": 2085.027121112416,
+        "discarded": 846.27288,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2880.4599878787994,
+        "retained": 82.61499696969986,
+        "canvas": 2025.8858668227788,
+        "discarded": 771.9591240867347,
+        "error": -4.1393377614440396e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 127.1,
+        "donor": 82.61499696969986,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 127.1,
+          "donor": 82.61499696969986,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 79.07667,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 18,
+      "op": "stroke",
+      "total": {
+        "supplied": 3058.4,
+        "retained": 14.256555040490136,
+        "canvas": 2197.8705660724877,
+        "discarded": 846.27288,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2880.4599878787994,
+        "retained": 9.26676043641594,
+        "canvas": 2099.2341033562852,
+        "discarded": 771.9591240867347,
+        "error": -6.365326044033282e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 14.256555040490136,
+        "donor": 9.26676043641594,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 14.256555040490136,
+          "donor": 9.26676043641594,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 117.22662,
+        "picked_up": 4.38318,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 19,
+      "op": "wipe",
+      "total": {
+        "supplied": 3058.4,
+        "retained": 0.0,
+        "canvas": 2197.8705660724877,
+        "discarded": 860.52943,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2880.4599878787994,
+        "retained": 0.0,
+        "canvas": 2099.2341033562852,
+        "discarded": 781.2258845231506,
+        "error": -6.364189175656065e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 117.22662,
+        "picked_up": 4.38318,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 20,
+      "op": "load",
+      "total": {
+        "supplied": 3185.5,
+        "retained": 127.1,
+        "canvas": 2197.8705660724877,
+        "discarded": 860.52943,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2963.0749848484993,
+        "retained": 82.61499696969986,
+        "canvas": 2099.2341033562852,
+        "discarded": 781.2258845231506,
+        "error": -6.364189175656065e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 127.1,
+        "donor": 82.61499696969986,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 127.1,
+          "donor": 82.61499696969986,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 117.22662,
+        "picked_up": 4.38318,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 21,
+      "op": "stroke",
+      "total": {
+        "supplied": 3185.5,
+        "retained": 116.27833000143357,
+        "canvas": 2208.6922360710646,
+        "discarded": 860.52943,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2963.0749848484993,
+        "retained": 75.5809117286402,
+        "canvas": 2106.268188597348,
+        "discarded": 781.2258845231506,
+        "error": -6.396021490218118e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 116.27833000143357,
+        "donor": 75.5809117286402,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 116.27833000143357,
+          "donor": 75.5809117286402,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 22,
+      "op": "wipe",
+      "total": {
+        "supplied": 3185.5,
+        "retained": 0.0,
+        "canvas": 2208.6922360710646,
+        "discarded": 976.80776,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 2963.0749848484993,
+        "retained": 0.0,
+        "canvas": 2106.268188597348,
+        "discarded": 856.8067962517908,
+        "error": -6.394884621840902e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 23,
+      "op": "load",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 127.1,
+        "canvas": 2208.6922360710646,
+        "discarded": 976.80776,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 82.61499696969986,
+        "canvas": 2106.268188597348,
+        "discarded": 856.8067962517908,
+        "error": -6.394884621840902e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 127.1,
+        "donor": 82.61499696969986,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 127.1,
+          "donor": 82.61499696969986,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 10.82167,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 24,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 114.47099804995156,
+        "canvas": 2221.3212380211244,
+        "discarded": 976.80776,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 74.40614600326711,
+        "canvas": 2114.4770395637843,
+        "discarded": 856.8067962517908,
+        "error": -6.431264409911819e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 114.47099804995156,
+        "donor": 74.40614600326711,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 114.47099804995156,
+          "donor": 74.40614600326711,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 12.629,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 25,
+      "op": "wipe",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2221.3212380211244,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2114.4770395637843,
+        "discarded": 931.2129422550579,
+        "error": -6.430127541534603e-10
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 12.629,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 26,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2221.3212385560364,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2114.477040098696,
+        "discarded": 931.2129422550579,
+        "error": -5.355545908969361e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 0.0,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 27,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 98.60650764886059,
+        "canvas": 2122.7147309127186,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 98.60650764886059,
+        "canvas": 2015.870532455376,
+        "discarded": 931.2129422550579,
+        "error": -5.410954599938123e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 98.60650764886059,
+        "donor": 98.60650764886059,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 98.60650764886059,
+          "donor": 98.60650764886059,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 0.0,
+        "picked_up": 98.60651,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 28,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 41.976996197081114,
+        "canvas": 2179.3442423640595,
+        "discarded": 1091.27876,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 41.976996197081114,
+        "canvas": 2072.5000439067226,
+        "discarded": 931.2129422550579,
+        "error": -5.406623131420929e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 41.976996197081114,
+        "donor": 41.976996197081114,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 41.976996197081114,
+          "donor": 41.976996197081114,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 56.83307,
+        "picked_up": 0.20356,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 29,
+      "op": "wipe",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2179.3442423640595,
+        "discarded": 1133.25576,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2072.5000439067226,
+        "discarded": 973.189938452139,
+        "error": -5.406624268289306e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 56.83307,
+        "picked_up": 0.20356,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    },
+    {
+      "revision": 30,
+      "op": "stroke",
+      "total": {
+        "supplied": 3312.6,
+        "retained": 0.0,
+        "canvas": 2179.3442423640595,
+        "discarded": 1133.25576,
+        "error": 0.0
+      },
+      "tagged": {
+        "supplied": 3045.689981818199,
+        "retained": 0.0,
+        "canvas": 2072.5000439067226,
+        "discarded": 973.189938452139,
+        "error": -5.406624268289306e-07
+      },
+      "sponge": {
+        "tool": "sponge",
+        "kind": "sponge",
+        "load": 0.0,
+        "donor": 0.0,
+        "capacity": 155.0
+      },
+      "tools": {
+        "pad": {
+          "tool": "pad",
+          "kind": "pad",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        },
+        "palette": {
+          "tool": "palette",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1500.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 155.0
+        }
+      },
+      "transfer": {
+        "deposited": 0.0,
+        "picked_up": 0.0,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 0.0,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.0,
+          "tip": 0.0,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.0,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      }
+    }
+  ]
+}
