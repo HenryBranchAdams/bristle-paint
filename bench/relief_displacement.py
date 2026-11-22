@@ -20,7 +20,7 @@ BENCH = Path(__file__).resolve().parent
 
 
 @contextmanager
-def kernel(extra_source="", substitutions=()):
+def kernel(extra_source="", substitutions=(), *, header_overrides=None):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder)
         source = engine.SOURCE.read_text()
@@ -58,8 +58,13 @@ def kernel(extra_source="", substitutions=()):
                          'static int trial_spread=1;\nextern "C" void trial_gap_open(int on){trial_spread=on;}\n'
                          'static int relief_trial=0;\nextern "C" void trial_route(int on){relief_trial=on;}\n'+
                          source+'\n'+(BENCH/"relief_coupon.cpp").read_text()+extra_source)
+        overrides = header_overrides or {}
         for header in engine.SOURCE.parent.glob("*.hpp"):
-            (path/header.name).symlink_to(header)
+            destination = path / header.name
+            if header.name in overrides:
+                destination.write_text(overrides[header.name])
+            else:
+                destination.symlink_to(header)
         (path/"relief_displacement.hpp").symlink_to(BENCH/"relief_displacement.hpp")
         with patch.object(engine,"SOURCE",trial),patch.object(engine,"ROOT",path),patch.object(engine,"_BINDING",None):
             engine.compile_native(path/"bin"/engine.native_name())

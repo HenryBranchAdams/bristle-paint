@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Pressure left its first film in 791 traced sites that got no direct deposits from a bristle. Most were outside active compression. A delayed-relay trial opened some loaded tracks and preserved both wet prints, but weakened a dry-start forward ridge and made no change to the two later Counterweight pulls. Recommended settings are unchanged. [Source trace, scanned oils and native passage](Track-takeover.md#trace-the-pressure-front-into-an-open-lane)
+
 On the same S curve, changing ferrule orientation almost tripled direct source turnover at matched delivery. Strong visible breaks remained scarce. Pressure alone put paint into six sampled lanes where no brush route deposited directly. A large lateral shear control left the loaded tracks continuous, while lean changed which hairs touched. In a separate Counterweight curve, holding the ferrule angle made a narrower wake and reduced the old paint carried onto both later pulls. [Matched native curves and persistent load](Track-takeover.md#hold-the-path-fixed-through-a-change-of-direction)
 
 Public `texture-replay` exports native pigment, evolving height and directional PNGs from a bounded passage in a study or verified journal. Recomputing the light on 78 Counterweight glint frames, including seven touchdowns, matched the original RGB exactly using each frame’s saved height. A fixed final height produced incorrect shading during the approach. [Replay format and native passage](Surface-light.md#export-a-textured-passage)

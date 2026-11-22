@@ -1,0 +1,3304 @@
+{
+  "kernel": "2134bdc0f99346eb",
+  "resistance_um": [
+    0.0,
+    50.0,
+    200.0
+  ],
+  "cases": {
+    "50um": {
+      "Loaded": {
+        "0.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 41,
+              "bare": 0,
+              "mean_um": 1.8628456592559814,
+              "pressure_first": 41,
+              "first_film_um": 1.2966659313983184
+            }
+          ],
+          "full": {
+            "pressure_first": 52464,
+            "direct_first": 5107,
+            "pressure_first_depth_um": 432644.8226195177
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.49177158055646736,
+              "pale_fraction": 0.397334455667789,
+              "strong_fraction": {
+                "0.4": 0.5634399551066218,
+                "0.65": 0.5052188552188552
+              },
+              "strong_sites": {
+                "0.4": 20081,
+                "0.65": 18006
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8570,
+                  "pale_sites_between_strong": 1
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 7180,
+                  "pale_sites_between_strong": 1
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.40133557987883023,
+              "pale_fraction": 0.4351851851851852,
+              "strong_fraction": {
+                "0.4": 0.5045454545454545,
+                "0.65": 0.4003367003367003
+              },
+              "strong_sites": {
+                "0.4": 2997,
+                "0.65": 2378
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 1004,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 7,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 782,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.2063346188359923,
+              "pale_fraction": 0.6666666666666666,
+              "strong_fraction": {
+                "0.4": 0.24983164983164982,
+                "0.65": 0.1393939393939394
+              },
+              "strong_sites": {
+                "0.4": 371,
+                "0.65": 207
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1540.68807,
+                "fill": 0.564652,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 14.97305,
+                "between_hairs": 11.52571,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 783.0689,
+            "balance_error": 6.9e-05,
+            "last_stroke": {
+              "deposited": 783.0689,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 37.24836,
+              "lift_film_deposited": 0.99877,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.8147865971020698,
+                  "mean_ms": 1436.2316062645675,
+                  "last_ms": 1447.0958042913762,
+                  "mean_center_clearance_um": -63.03529443206195,
+                  "volume_above_surface": 0.019926284427234483
+                },
+                "pinned_foot": {
+                  "volume": 0.45725228247738414,
+                  "mean_ms": 1442.5327723147532,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -10.168955669716544,
+                  "volume_above_surface": 0.1893304208642803,
+                  "volume_at_break": 0.1254487048718147
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.028632553449255263,
+                "tip": 0.7861540436528149,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.18399,
+              "release_bead_deposited": 0.45725,
+              "displaced_volume": 192.93095716726808,
+              "displaced_donor": 192.93095716726808
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1540.6880707666278
+              },
+              "last_deposited": 783.0689034096306,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "86f65cb0a890603e5e7963efc72f5f12508a04e6fdd5870a534729486199454a"
+        },
+        "50.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 41,
+              "bare": 0,
+              "mean_um": 1.7943693399429321,
+              "pressure_first": 41,
+              "first_film_um": 1.1646004059137114
+            }
+          ],
+          "full": {
+            "pressure_first": 52465,
+            "direct_first": 5106,
+            "pressure_first_depth_um": 432163.05450189713
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.49350811764623675,
+              "pale_fraction": 0.3945566778900112,
+              "strong_fraction": {
+                "0.4": 0.5665824915824916,
+                "0.65": 0.5061728395061729
+              },
+              "strong_sites": {
+                "0.4": 20193,
+                "0.65": 18040
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8689,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 7116,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.402332455871162,
+              "pale_fraction": 0.43367003367003365,
+              "strong_fraction": {
+                "0.4": 0.5067340067340067,
+                "0.65": 0.39865319865319865
+              },
+              "strong_sites": {
+                "0.4": 3010,
+                "0.65": 2368
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 1000,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 8,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 772,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.20586779596537935,
+              "pale_fraction": 0.6666666666666666,
+              "strong_fraction": {
+                "0.4": 0.2505050505050505,
+                "0.65": 0.14074074074074075
+              },
+              "strong_sites": {
+                "0.4": 372,
+                "0.65": 209
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1540.69369,
+                "fill": 0.564656,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 14.97009,
+                "between_hairs": 11.52379,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 783.0634,
+            "balance_error": -4.3e-05,
+            "last_stroke": {
+              "deposited": 783.0634,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 37.26177,
+              "lift_film_deposited": 1.00116,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.8145595833846129,
+                  "mean_ms": 1436.2314231397277,
+                  "last_ms": 1447.0958042913762,
+                  "mean_center_clearance_um": -62.97923189465799,
+                  "volume_above_surface": 0.019925680998485962
+                },
+                "pinned_foot": {
+                  "volume": 0.46400949219787435,
+                  "mean_ms": 1442.5344853958761,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -9.88925154592934,
+                  "volume_above_surface": 0.19412657010252587,
+                  "volume_at_break": 0.1280323411046993
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.028620603467471424,
+                "tip": 0.7859389799171412,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.1866,
+              "release_bead_deposited": 0.46401,
+              "displaced_volume": 197.04018903271242,
+              "displaced_donor": 197.04018903271242
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1540.6936869360507
+              },
+              "last_deposited": 783.0634016503144,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "34d19e50edee30a772bdd11d4d21ecae9f5ee46f21d3ea323d66debba82689dd"
+        },
+        "200.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 41,
+              "bare": 0,
+              "mean_um": 1.662253737449646,
+              "pressure_first": 41,
+              "first_film_um": 0.8230857737976927
+            }
+          ],
+          "full": {
+            "pressure_first": 52468,
+            "direct_first": 5103,
+            "pressure_first_depth_um": 431237.79981185746
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.4954019557820633,
+              "pale_fraction": 0.3929573512906846,
+              "strong_fraction": {
+                "0.4": 0.5691638608305275,
+                "0.65": 0.5064814814814815
+              },
+              "strong_sites": {
+                "0.4": 20285,
+                "0.65": 18051
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8761,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 7067,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.40258447875546577,
+              "pale_fraction": 0.43434343434343436,
+              "strong_fraction": {
+                "0.4": 0.5094276094276095,
+                "0.65": 0.3974747474747475
+              },
+              "strong_sites": {
+                "0.4": 3026,
+                "0.65": 2361
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 1007,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 771,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.20350137011910108,
+              "pale_fraction": 0.6707070707070707,
+              "strong_fraction": {
+                "0.4": 0.24781144781144782,
+                "0.65": 0.13535353535353536
+              },
+              "strong_sites": {
+                "0.4": 368,
+                "0.65": 201
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1540.7786,
+                "fill": 0.564687,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 14.97109,
+                "between_hairs": 11.52515,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 782.97857,
+            "balance_error": -0.000126,
+            "last_stroke": {
+              "deposited": 782.97857,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 37.31054,
+              "lift_film_deposited": 1.00777,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.8138061966339185,
+                  "mean_ms": 1436.2297334326527,
+                  "last_ms": 1447.0958042913762,
+                  "mean_center_clearance_um": -62.85709563027016,
+                  "volume_above_surface": 0.01981568946064166
+                },
+                "pinned_foot": {
+                  "volume": 0.47026580871170154,
+                  "mean_ms": 1442.5186227412398,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -9.935237420452616,
+                  "volume_above_surface": 0.19555786752607673,
+                  "volume_at_break": 0.12945186079014093
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.028599718565449007,
+                "tip": 0.7852064780684693,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.19397,
+              "release_bead_deposited": 0.47027,
+              "displaced_volume": 201.08142502377416,
+              "displaced_donor": 201.08142502377416
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1540.7786020450294
+              },
+              "last_deposited": 782.9785677178832,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "400388990d77c2313ee133fdeaa80fc995ce327700c8f5a5c79551ecdb28b243"
+        }
+      },
+      "Wipe left": {
+        "0.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 9,
+              "bare": 0,
+              "mean_um": 0.3737587332725525,
+              "pressure_first": 9,
+              "first_film_um": 0.12602940864801512
+            },
+            {
+              "hair": 27,
+              "sites": 84,
+              "bare": 0,
+              "mean_um": 0.5093088746070862,
+              "pressure_first": 84,
+              "first_film_um": 0.17357188351640426
+            }
+          ],
+          "full": {
+            "pressure_first": 52176,
+            "direct_first": 3160,
+            "pressure_first_depth_um": 144910.4385824582
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.23640796983022733,
+              "pale_fraction": 0.704040404040404,
+              "strong_fraction": {
+                "0.4": 0.2441358024691358,
+                "0.65": 0.20881032547699213
+              },
+              "strong_sites": {
+                "0.4": 8701,
+                "0.65": 7442
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8429,
+                  "pale_sites_between_strong": 2
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 7445,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.18123008515753847,
+              "pale_fraction": 0.7441077441077442,
+              "strong_fraction": {
+                "0.4": 0.20774410774410773,
+                "0.65": 0.15757575757575756
+              },
+              "strong_sites": {
+                "0.4": 1234,
+                "0.65": 936
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 944,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 818,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.058853413495124914,
+              "pale_fraction": 0.9037037037037037,
+              "strong_fraction": {
+                "0.4": 0.057912457912457915,
+                "0.65": 0.020875420875420877
+              },
+              "strong_sites": {
+                "0.4": 86,
+                "0.65": 31
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.78157,
+                "fill": 0.258256,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 11.96228,
+                "between_hairs": 9.03187,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 262.95413,
+            "balance_error": -0.000177,
+            "last_stroke": {
+              "deposited": 262.95413,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.21328,
+              "lift_film_deposited": 0.00057,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.0004977192764673491,
+                  "mean_ms": 1435.2234866555655,
+                  "last_ms": 1443.4057673910072,
+                  "mean_center_clearance_um": -41.627633003939344,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.00020353993386379443,
+                  "mean_ms": 1442.9173820894591,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -17.239443882260655,
+                  "volume_above_surface": 6.33082154308795e-05,
+                  "volume_at_break": 6.33082154308795e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.2553124540327315e-05,
+                "tip": 0.0004651661519270218,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 7e-05,
+              "release_bead_deposited": 0.0002,
+              "displaced_volume": 57.99892070133191,
+              "displaced_donor": 57.99892070133191
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.7815653700382
+              },
+              "last_deposited": 262.954133784194,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "2f2ed9efb96f24ad698a5a2d96cee880cc67a6a22aa5a3f7f7c01d24d6715e67"
+        },
+        "50.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 9,
+              "bare": 0,
+              "mean_um": 0.3964148461818695,
+              "pressure_first": 9,
+              "first_film_um": 0.1222617839016079
+            },
+            {
+              "hair": 27,
+              "sites": 84,
+              "bare": 0,
+              "mean_um": 0.530410647392273,
+              "pressure_first": 84,
+              "first_film_um": 0.1555012756861305
+            }
+          ],
+          "full": {
+            "pressure_first": 52176,
+            "direct_first": 3160,
+            "pressure_first_depth_um": 144760.6193836921
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.23712880898748387,
+              "pale_fraction": 0.7035634118967452,
+              "strong_fraction": {
+                "0.4": 0.2441358024691358,
+                "0.65": 0.20909090909090908
+              },
+              "strong_sites": {
+                "0.4": 8701,
+                "0.65": 7452
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8390,
+                  "pale_sites_between_strong": 2
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 7403,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.18130181706804976,
+              "pale_fraction": 0.7447811447811448,
+              "strong_fraction": {
+                "0.4": 0.20707070707070707,
+                "0.65": 0.15841750841750843
+              },
+              "strong_sites": {
+                "0.4": 1230,
+                "0.65": 941
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 944,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 821,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.05763574923949868,
+              "pale_fraction": 0.9043771043771044,
+              "strong_fraction": {
+                "0.4": 0.05723905723905724,
+                "0.65": 0.020202020202020204
+              },
+              "strong_sites": {
+                "0.4": 85,
+                "0.65": 30
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.79812,
+                "fill": 0.258263,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 11.96145,
+                "between_hairs": 9.0314,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 262.93738,
+            "balance_error": 1.8e-05,
+            "last_stroke": {
+              "deposited": 262.93738,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.21622,
+              "lift_film_deposited": 0.00057,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.000497628264899842,
+                  "mean_ms": 1435.223663083361,
+                  "last_ms": 1443.4057673910072,
+                  "mean_center_clearance_um": -41.59893223552162,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.00020552457363010035,
+                  "mean_ms": 1442.893376509932,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -16.98709287972297,
+                  "volume_above_surface": 6.498483298855717e-05,
+                  "volume_at_break": 6.498483298855717e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.255034228987874e-05,
+                "tip": 0.0004650779226099632,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 7e-05,
+              "release_bead_deposited": 0.00021,
+              "displaced_volume": 58.53043795183555,
+              "displaced_donor": 58.53043795183555
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.7981245685369
+              },
+              "last_deposited": 262.93738012268255,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "562c23de362f66485e786a9ee3f65f29fba54043af290b97c453ed2a40624635"
+        },
+        "200.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 9,
+              "bare": 0,
+              "mean_um": 0.43356263637542725,
+              "pressure_first": 9,
+              "first_film_um": 0.0997485706091964
+            },
+            {
+              "hair": 27,
+              "sites": 84,
+              "bare": 0,
+              "mean_um": 0.5683775544166565,
+              "pressure_first": 84,
+              "first_film_um": 0.11648995408756377
+            }
+          ],
+          "full": {
+            "pressure_first": 52176,
+            "direct_first": 3160,
+            "pressure_first_depth_um": 144481.2205419571
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.2380620475049014,
+              "pale_fraction": 0.7017115600448933,
+              "strong_fraction": {
+                "0.4": 0.24396745230078565,
+                "0.65": 0.20934343434343433
+              },
+              "strong_sites": {
+                "0.4": 8695,
+                "0.65": 7461
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8279,
+                  "pale_sites_between_strong": 2
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 7309,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.1807270317845021,
+              "pale_fraction": 0.7459595959595959,
+              "strong_fraction": {
+                "0.4": 0.20555555555555555,
+                "0.65": 0.1589225589225589
+              },
+              "strong_sites": {
+                "0.4": 1221,
+                "0.65": 944
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 945,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 822,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.05472672351308588,
+              "pale_fraction": 0.9084175084175085,
+              "strong_fraction": {
+                "0.4": 0.05454545454545454,
+                "0.65": 0.020202020202020204
+              },
+              "strong_sites": {
+                "0.4": 81,
+                "0.65": 30
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.84368,
+                "fill": 0.25828,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 11.96132,
+                "between_hairs": 9.03156,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 262.89184,
+            "balance_error": 6e-06,
+            "last_stroke": {
+              "deposited": 262.89184,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.22276,
+              "lift_film_deposited": 0.00057,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.0004974490186651953,
+                  "mean_ms": 1435.2240153241444,
+                  "last_ms": 1443.4057673910072,
+                  "mean_center_clearance_um": -41.542220981624624,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.00020796252920263214,
+                  "mean_ms": 1442.8636766339923,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -16.493622397608085,
+                  "volume_above_surface": 6.698453307762975e-05,
+                  "volume_at_break": 6.698453307762975e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.2545530497632294e-05,
+                "tip": 0.00046490348816756303,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 7e-05,
+              "release_bead_deposited": 0.00021,
+              "displaced_volume": 57.90889697112694,
+              "displaced_donor": 57.90889697112694
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.843680460006
+              },
+              "last_deposited": 262.89183639934475,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "7238a1ecbebeeda9b6cb72ed58861dbd11cbfd918991f706cb1b0c270b141b33"
+        }
+      }
+    },
+    "half-movement": {
+      "Loaded": {
+        "0.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 55,
+              "bare": 0,
+              "mean_um": 2.3724477291107178,
+              "pressure_first": 55,
+              "first_film_um": 0.1405479723361056
+            }
+          ],
+          "full": {
+            "pressure_first": 68587,
+            "direct_first": 722,
+            "pressure_first_depth_um": 492125.43828852894
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.5156249311289945,
+              "pale_fraction": 0.3606341189674523,
+              "strong_fraction": {
+                "0.4": 0.5881032547699214,
+                "0.65": 0.5127384960718294
+              },
+              "strong_sites": {
+                "0.4": 20960,
+                "0.65": 18274
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8335,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 5996,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.4091780308730066,
+              "pale_fraction": 0.42003367003367004,
+              "strong_fraction": {
+                "0.4": 0.5175084175084175,
+                "0.65": 0.4015151515151515
+              },
+              "strong_sites": {
+                "0.4": 3074,
+                "0.65": 2385
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 4,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 954,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 670,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.20517602431369272,
+              "pale_fraction": 0.6653198653198653,
+              "strong_fraction": {
+                "0.4": 0.24444444444444444,
+                "0.65": 0.13468013468013468
+              },
+              "strong_sites": {
+                "0.4": 363,
+                "0.65": 200
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1540.07679,
+                "fill": 0.564265,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 15.4095,
+                "between_hairs": 12.08498,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 783.68016,
+            "balance_error": 8.9e-05,
+            "last_stroke": {
+              "deposited": 783.68016,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 36.44686,
+              "lift_film_deposited": 0.89187,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.709371188518888,
+                  "mean_ms": 1436.5613248308396,
+                  "last_ms": 1448.484994653868,
+                  "mean_center_clearance_um": -61.48544647325054,
+                  "volume_above_surface": 0.029534995257400255
+                },
+                "pinned_foot": {
+                  "volume": 0.48248429753857636,
+                  "mean_ms": 1441.9612406131441,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -17.873574771875628,
+                  "volume_above_surface": 0.16441467181721237,
+                  "volume_at_break": 0.08187805097259115
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.024986623002553505,
+                "tip": 0.6843845655163355,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.1825,
+              "release_bead_deposited": 0.48248,
+              "displaced_volume": 289.8270635979205,
+              "displaced_donor": 289.8270635979205
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1540.0767945684493
+              },
+              "last_deposited": 783.6801596750503,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "31a99fad08a5b6ece0b70fb4af37d15769e0f92a69d3817024f72500dfe024d0"
+        },
+        "50.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 55,
+              "bare": 0,
+              "mean_um": 2.3728089332580566,
+              "pressure_first": 55,
+              "first_film_um": 0.12257921593284957
+            }
+          ],
+          "full": {
+            "pressure_first": 68589,
+            "direct_first": 720,
+            "pressure_first_depth_um": 492059.946419752
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.5163842983853016,
+              "pale_fraction": 0.3597643097643098,
+              "strong_fraction": {
+                "0.4": 0.5892817059483726,
+                "0.65": 0.5135802469135803
+              },
+              "strong_sites": {
+                "0.4": 21002,
+                "0.65": 18304
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8348,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 5992,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.4105433414717938,
+              "pale_fraction": 0.41734006734006734,
+              "strong_fraction": {
+                "0.4": 0.5228956228956229,
+                "0.65": 0.402020202020202
+              },
+              "strong_sites": {
+                "0.4": 3106,
+                "0.65": 2388
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 954,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 5,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 652,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.20365173795727154,
+              "pale_fraction": 0.6686868686868687,
+              "strong_fraction": {
+                "0.4": 0.24444444444444444,
+                "0.65": 0.13265993265993267
+              },
+              "strong_sites": {
+                "0.4": 363,
+                "0.65": 197
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1540.10568,
+                "fill": 0.564276,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 15.40765,
+                "between_hairs": 12.08402,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 783.65136,
+            "balance_error": 7e-06,
+            "last_stroke": {
+              "deposited": 783.65136,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 36.44264,
+              "lift_film_deposited": 0.89505,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.7085702957213141,
+                  "mean_ms": 1436.5592898399689,
+                  "last_ms": 1448.484994653868,
+                  "mean_center_clearance_um": -61.41495630999775,
+                  "volume_above_surface": 0.02907465352514373
+                },
+                "pinned_foot": {
+                  "volume": 0.4872794031313106,
+                  "mean_ms": 1441.9419205271872,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -17.87894154432848,
+                  "volume_above_surface": 0.16602463914023247,
+                  "volume_at_break": 0.08315374799713027
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.024937651737881088,
+                "tip": 0.6836326439834339,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.18648,
+              "release_bead_deposited": 0.48728,
+              "displaced_volume": 291.6799414575735,
+              "displaced_donor": 291.6799414575735
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1540.1056774109602
+              },
+              "last_deposited": 783.6513576830675,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "e3ff58eac3883c3cbbdc00603ecc7bd8763e6c293c6ea099eb773b83eadac0fc"
+        },
+        "200.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 55,
+              "bare": 0,
+              "mean_um": 2.369760513305664,
+              "pressure_first": 55,
+              "first_film_um": 0.0908077395606186
+            }
+          ],
+          "full": {
+            "pressure_first": 68595,
+            "direct_first": 714,
+            "pressure_first_depth_um": 491956.05256071425
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.5171414492960805,
+              "pale_fraction": 0.35836139169472503,
+              "strong_fraction": {
+                "0.4": 0.5897867564534232,
+                "0.65": 0.5138047138047138
+              },
+              "strong_sites": {
+                "0.4": 21020,
+                "0.65": 18312
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8343,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 5937,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.4106611907239237,
+              "pale_fraction": 0.41784511784511785,
+              "strong_fraction": {
+                "0.4": 0.5237373737373737,
+                "0.65": 0.4035353535353535
+              },
+              "strong_sites": {
+                "0.4": 3111,
+                "0.65": 2397
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 981,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 647,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.1985405361641925,
+              "pale_fraction": 0.6747474747474748,
+              "strong_fraction": {
+                "0.4": 0.23434343434343435,
+                "0.65": 0.1265993265993266
+              },
+              "strong_sites": {
+                "0.4": 348,
+                "0.65": 188
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1540.18185,
+                "fill": 0.564305,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 15.40662,
+                "between_hairs": 12.08372,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 783.57494,
+            "balance_error": 0.000253,
+            "last_stroke": {
+              "deposited": 783.57494,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 36.44317,
+              "lift_film_deposited": 0.90308,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.7070239809259581,
+                  "mean_ms": 1436.555086557081,
+                  "last_ms": 1448.484994653868,
+                  "mean_center_clearance_um": -61.277502904623525,
+                  "volume_above_surface": 0.028243743404934813
+                },
+                "pinned_foot": {
+                  "volume": 0.49706080894804927,
+                  "mean_ms": 1441.9118374779214,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -17.940024344902604,
+                  "volume_above_surface": 0.16799248872848693,
+                  "volume_at_break": 0.08197701339668129
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.024857507975169453,
+                "tip": 0.6821664729507881,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.19606,
+              "release_bead_deposited": 0.49706,
+              "displaced_volume": 291.5853872038485,
+              "displaced_donor": 291.5853872038485
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1540.181850682944
+              },
+              "last_deposited": 783.5749384605998,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "b02f18907f4c801a65dae7130bfe73a655f7ba5c4593e0f7565c9a87a6118d6e"
+        }
+      },
+      "Wipe left": {
+        "0.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 11,
+              "bare": 0,
+              "mean_um": 0.5126429200172424,
+              "pressure_first": 11,
+              "first_film_um": 0.05176816516630377
+            },
+            {
+              "hair": 27,
+              "sites": 101,
+              "bare": 0,
+              "mean_um": 0.6686081886291504,
+              "pressure_first": 101,
+              "first_film_um": 0.01697499739719368
+            }
+          ],
+          "full": {
+            "pressure_first": 67072,
+            "direct_first": 479,
+            "pressure_first_depth_um": 166430.94963748704
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.2508458176971743,
+              "pale_fraction": 0.6847923681257014,
+              "strong_fraction": {
+                "0.4": 0.24983164983164982,
+                "0.65": 0.20878226711560044
+              },
+              "strong_sites": {
+                "0.4": 8904,
+                "0.65": 7441
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8088,
+                  "pale_sites_between_strong": 2
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 6895,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.1858242367655834,
+              "pale_fraction": 0.735016835016835,
+              "strong_fraction": {
+                "0.4": 0.21296296296296297,
+                "0.65": 0.15521885521885523
+              },
+              "strong_sites": {
+                "0.4": 1265,
+                "0.65": 922
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 931,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 622,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.058619987160819946,
+              "pale_fraction": 0.901010101010101,
+              "strong_fraction": {
+                "0.4": 0.05387205387205387,
+                "0.65": 0.016835016835016835
+              },
+              "strong_sites": {
+                "0.4": 80,
+                "0.65": 25
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.20845,
+                "fill": 0.257984,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 12.12345,
+                "between_hairs": 9.17804,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 263.52727,
+            "balance_error": -0.000194,
+            "last_stroke": {
+              "deposited": 263.52727,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.15205,
+              "lift_film_deposited": 0.00042,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.0004098292052262947,
+                  "mean_ms": 1435.5302439284262,
+                  "last_ms": 1445.0662839961733,
+                  "mean_center_clearance_um": -41.32955523561959,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.0002362692039241665,
+                  "mean_ms": 1442.954008121079,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -18.460684771911765,
+                  "volume_above_surface": 4.94835430799867e-05,
+                  "volume_at_break": 4.94835430799867e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.8177209998919477e-05,
+                "tip": 0.00038165199522737533,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1e-05,
+              "release_bead_deposited": 0.00024,
+              "displaced_volume": 91.04540084623362,
+              "displaced_donor": 91.04540084623362
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.2084507774562
+              },
+              "last_deposited": 263.5272655852372,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "a74a636b267ba3063649cc78f31ad41705d80fae55f03b0b5c9dbea973b2d952"
+        },
+        "50.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 11,
+              "bare": 0,
+              "mean_um": 0.5118347406387329,
+              "pressure_first": 11,
+              "first_film_um": 0.044473741692012604
+            },
+            {
+              "hair": 27,
+              "sites": 101,
+              "bare": 0,
+              "mean_um": 0.671472430229187,
+              "pressure_first": 101,
+              "first_film_um": 0.015108750299687957
+            }
+          ],
+          "full": {
+            "pressure_first": 67072,
+            "direct_first": 479,
+            "pressure_first_depth_um": 166401.37410744507
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.2509108730008855,
+              "pale_fraction": 0.684371492704826,
+              "strong_fraction": {
+                "0.4": 0.24971941638608305,
+                "0.65": 0.2089786756453423
+              },
+              "strong_sites": {
+                "0.4": 8900,
+                "0.65": 7448
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8077,
+                  "pale_sites_between_strong": 2
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 6886,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.18627084120746584,
+              "pale_fraction": 0.7358585858585859,
+              "strong_fraction": {
+                "0.4": 0.21616161616161617,
+                "0.65": 0.15572390572390574
+              },
+              "strong_sites": {
+                "0.4": 1284,
+                "0.65": 925
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 963,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 682,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.05636905933204576,
+              "pale_fraction": 0.9043771043771044,
+              "strong_fraction": {
+                "0.4": 0.05387205387205387,
+                "0.65": 0.015488215488215488
+              },
+              "strong_sites": {
+                "0.4": 80,
+                "0.65": 23
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.22792,
+                "fill": 0.257992,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 12.12304,
+                "between_hairs": 9.1781,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 263.50761,
+            "balance_error": -7e-06,
+            "last_stroke": {
+              "deposited": 263.50761,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.15156,
+              "lift_film_deposited": 0.00042,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.0004096635191043808,
+                  "mean_ms": 1435.530495218603,
+                  "last_ms": 1445.0662839961733,
+                  "mean_center_clearance_um": -41.29278163660449,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.000231981113756774,
+                  "mean_ms": 1442.9129116336196,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -19.446358976485605,
+                  "volume_above_surface": 4.465269466891186e-05,
+                  "volume_at_break": 4.465269466891186e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.8179516658481378e-05,
+                "tip": 0.0003814840024458994,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1e-05,
+              "release_bead_deposited": 0.00023,
+              "displaced_volume": 91.01011335439924,
+              "displaced_donor": 91.01011335439924
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.2279182877392
+              },
+              "last_deposited": 263.507610277798,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "69954f1ab793fbceef34f61ad6467ca5129046f2fddb3c249699a812b4d4eb8f"
+        },
+        "200.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 11,
+              "bare": 0,
+              "mean_um": 0.5088330507278442,
+              "pressure_first": 11,
+              "first_film_um": 0.03310599474030561
+            },
+            {
+              "hair": 27,
+              "sites": 101,
+              "bare": 0,
+              "mean_um": 0.6758837699890137,
+              "pressure_first": 101,
+              "first_film_um": 0.01036694051385965
+            }
+          ],
+          "full": {
+            "pressure_first": 67075,
+            "direct_first": 476,
+            "pressure_first_depth_um": 166356.85446445685
+          },
+          "contrast": {
+            "body": {
+              "sites": 35640,
+              "mean": 0.2508681791152984,
+              "pale_fraction": 0.6843995510662177,
+              "strong_fraction": {
+                "0.4": 0.24921436588103255,
+                "0.65": 0.2089786756453423
+              },
+              "strong_sites": {
+                "0.4": 8882,
+                "0.65": 7448
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 34056,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 8077,
+                  "pale_sites_between_strong": 2
+                },
+                "0.65": {
+                  "windows": 34056,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 6885,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_width": {
+              "sites": 5940,
+              "mean": 0.18620618973206524,
+              "pale_fraction": 0.7363636363636363,
+              "strong_fraction": {
+                "0.4": 0.21666666666666667,
+                "0.65": 0.1542087542087542
+              },
+              "strong_sites": {
+                "0.4": 1287,
+                "0.65": 916
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 4356,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 957,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 4356,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 721,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 1485,
+              "mean": 0.05163296143874481,
+              "pale_fraction": 0.9164983164983165,
+              "strong_fraction": {
+                "0.4": 0.04915824915824916,
+                "0.65": 0.012794612794612794
+              },
+              "strong_sites": {
+                "0.4": 73,
+                "0.65": 19
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.27455,
+                "fill": 0.258009,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 12.12385,
+                "between_hairs": 9.17915,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 263.46108,
+            "balance_error": -0.000106,
+            "last_stroke": {
+              "deposited": 263.46108,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.1509,
+              "lift_film_deposited": 0.00043,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.0004093158324907074,
+                  "mean_ms": 1435.530979058411,
+                  "last_ms": 1445.0662839961733,
+                  "mean_center_clearance_um": -41.219786650086824,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.0002419049587842892,
+                  "mean_ms": 1442.9224616813397,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -18.756061861892185,
+                  "volume_above_surface": 5.149348453414859e-05,
+                  "volume_at_break": 5.149348453414859e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.81880397230726e-05,
+                "tip": 0.00038112779276763467,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2e-05,
+              "release_bead_deposited": 0.00024,
+              "displaced_volume": 90.00256991998683,
+              "displaced_donor": 90.00256991998683
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.2745487373322
+              },
+              "last_deposited": 263.4610792086607,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "dc3522885c3deb8f51823fe4b67e9f6b2065c266a31ac32cf400ff7e16c4c840"
+        }
+      }
+    },
+    "25um": {
+      "Loaded": {
+        "0.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 152,
+              "bare": 0,
+              "mean_um": 1.5358173847198486,
+              "pressure_first": 152,
+              "first_film_um": 1.335200156977085
+            }
+          ],
+          "full": {
+            "pressure_first": 123654,
+            "direct_first": 73969,
+            "pressure_first_depth_um": 1123775.0432859766
+          },
+          "contrast": {
+            "body": {
+              "sites": 141840,
+              "mean": 0.4770607034455958,
+              "pale_fraction": 0.4196771009588268,
+              "strong_fraction": {
+                "0.4": 0.5550197405527355,
+                "0.65": 0.4953821206993796
+              },
+              "strong_sites": {
+                "0.4": 78724,
+                "0.65": 70265
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 135339,
+                  "breaks": 5,
+                  "breaks_with_neighbor": 5,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 37676,
+                  "pale_sites_between_strong": 33
+                },
+                "0.65": {
+                  "windows": 135339,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 31738,
+                  "pale_sites_between_strong": 26
+                }
+              }
+            },
+            "last_width": {
+              "sites": 23640,
+              "mean": 0.38998417903906824,
+              "pale_fraction": 0.4607445008460237,
+              "strong_fraction": {
+                "0.4": 0.4991962774957699,
+                "0.65": 0.38413705583756347
+              },
+              "strong_sites": {
+                "0.4": 11801,
+                "0.65": 9081
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 17139,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 4327,
+                  "pale_sites_between_strong": 10
+                },
+                "0.65": {
+                  "windows": 17139,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 3435,
+                  "pale_sites_between_strong": 8
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 5910,
+              "mean": 0.19554219297115316,
+              "pale_fraction": 0.6920473773265652,
+              "strong_fraction": {
+                "0.4": 0.24196277495769883,
+                "0.65": 0.1392554991539763
+              },
+              "strong_sites": {
+                "0.4": 1430,
+                "0.65": 823
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1541.2935,
+                "fill": 0.564828,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 15.10285,
+                "between_hairs": 11.62781,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 782.46342,
+            "balance_error": 0.000113,
+            "last_stroke": {
+              "deposited": 782.46342,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 37.65825,
+              "lift_film_deposited": 0.99353,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.8089095375493106,
+                  "mean_ms": 1436.213284904404,
+                  "last_ms": 1447.0958042913762,
+                  "mean_center_clearance_um": -63.02719565190731,
+                  "volume_above_surface": 0.026800515536115444
+                },
+                "pinned_foot": {
+                  "volume": 0.439308253067793,
+                  "mean_ms": 1442.6686051095708,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -8.987728939147887,
+                  "volume_above_surface": 0.18771753439796157,
+                  "volume_at_break": 0.1283630030520726
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.028470280319536332,
+                "tip": 0.7804392572297753,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.18462,
+              "release_bead_deposited": 0.43931,
+              "displaced_volume": 161.64961975102005,
+              "displaced_donor": 161.64961975102005
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1541.2935039699078
+              },
+              "last_deposited": 782.4634284069301,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "b4105f8454b901edb0739cfbaffe4828d980bee0cb5e59c16746d1031b52d9f5"
+        },
+        "50.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 152,
+              "bare": 0,
+              "mean_um": 1.5082001686096191,
+              "pressure_first": 152,
+              "first_film_um": 1.2561500698181267
+            }
+          ],
+          "full": {
+            "pressure_first": 123653,
+            "direct_first": 73971,
+            "pressure_first_depth_um": 1116722.6580985195
+          },
+          "contrast": {
+            "body": {
+              "sites": 141840,
+              "mean": 0.4794782675419345,
+              "pale_fraction": 0.4172165820642978,
+              "strong_fraction": {
+                "0.4": 0.5573322053017484,
+                "0.65": 0.49800479413423576
+              },
+              "strong_sites": {
+                "0.4": 79052,
+                "0.65": 70637
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 135339,
+                  "breaks": 4,
+                  "breaks_with_neighbor": 4,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 37803,
+                  "pale_sites_between_strong": 24
+                },
+                "0.65": {
+                  "windows": 135339,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 31618,
+                  "pale_sites_between_strong": 20
+                }
+              }
+            },
+            "last_width": {
+              "sites": 23640,
+              "mean": 0.3917625083396204,
+              "pale_fraction": 0.45854483925549916,
+              "strong_fraction": {
+                "0.4": 0.5012267343485618,
+                "0.65": 0.38595600676818953
+              },
+              "strong_sites": {
+                "0.4": 11849,
+                "0.65": 9124
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 17139,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 4439,
+                  "pale_sites_between_strong": 7
+                },
+                "0.65": {
+                  "windows": 17139,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 3399,
+                  "pale_sites_between_strong": 5
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 5910,
+              "mean": 0.19586197799721128,
+              "pale_fraction": 0.6893401015228426,
+              "strong_fraction": {
+                "0.4": 0.24111675126903553,
+                "0.65": 0.138917089678511
+              },
+              "strong_sites": {
+                "0.4": 1425,
+                "0.65": 821
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1541.17873,
+                "fill": 0.564789,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 15.09446,
+                "between_hairs": 11.62254,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 782.57813,
+            "balance_error": 0.000181,
+            "last_stroke": {
+              "deposited": 782.57813,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 37.62522,
+              "lift_film_deposited": 0.99411,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.8089403128392582,
+                  "mean_ms": 1436.2138615643962,
+                  "last_ms": 1447.0958042913762,
+                  "mean_center_clearance_um": -63.01777555756896,
+                  "volume_above_surface": 0.02686048030369928
+                },
+                "pinned_foot": {
+                  "volume": 0.44360952124179676,
+                  "mean_ms": 1442.6466591939165,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -9.090712980017527,
+                  "volume_above_surface": 0.18908884256961755,
+                  "volume_at_break": 0.12930607606540434
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.02844535913875609,
+                "tip": 0.7804949537005033,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.18517,
+              "release_bead_deposited": 0.44361,
+              "displaced_volume": 165.30616084116178,
+              "displaced_donor": 165.30616084116178
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1541.1787287257612
+              },
+              "last_deposited": 782.5781348372619,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "ecbebed743d0de9e1819352595a6ebada69020cfe7364e26d96ada445e17b8c7"
+        },
+        "200.0": {
+          "tubes": [
+            {
+              "hair": 1,
+              "sites": 152,
+              "bare": 0,
+              "mean_um": 1.4088438749313354,
+              "pressure_first": 152,
+              "first_film_um": 1.024030587937014
+            }
+          ],
+          "full": {
+            "pressure_first": 123661,
+            "direct_first": 73961,
+            "pressure_first_depth_um": 1102233.076077292
+          },
+          "contrast": {
+            "body": {
+              "sites": 141840,
+              "mean": 0.48212367355292385,
+              "pale_fraction": 0.41367033276931753,
+              "strong_fraction": {
+                "0.4": 0.5602580372250423,
+                "0.65": 0.5011421319796955
+              },
+              "strong_sites": {
+                "0.4": 79467,
+                "0.65": 71082
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 135339,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 6,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 37620,
+                  "pale_sites_between_strong": 18
+                },
+                "0.65": {
+                  "windows": 135339,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 31444,
+                  "pale_sites_between_strong": 17
+                }
+              }
+            },
+            "last_width": {
+              "sites": 23640,
+              "mean": 0.39302698879681547,
+              "pale_fraction": 0.4563451776649746,
+              "strong_fraction": {
+                "0.4": 0.5016497461928934,
+                "0.65": 0.38659052453468695
+              },
+              "strong_sites": {
+                "0.4": 11859,
+                "0.65": 9139
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 17139,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 4363,
+                  "pale_sites_between_strong": 3
+                },
+                "0.65": {
+                  "windows": 17139,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 3364,
+                  "pale_sites_between_strong": 2
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 5910,
+              "mean": 0.19467550267698816,
+              "pale_fraction": 0.6888324873096446,
+              "strong_fraction": {
+                "0.4": 0.23756345177664975,
+                "0.65": 0.13604060913705585
+              },
+              "strong_sites": {
+                "0.4": 1404,
+                "0.65": 804
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 1541.1624,
+                "fill": 0.564786,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 15.08678,
+                "between_hairs": 11.61795,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 0.0,
+            "on_paper": 782.59478,
+            "balance_error": -0.000139,
+            "last_stroke": {
+              "deposited": 782.59478,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 37.61278,
+              "lift_film_deposited": 0.99749,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.8084273805473035,
+                  "mean_ms": 1436.2121788906018,
+                  "last_ms": 1447.0958042913762,
+                  "mean_center_clearance_um": -62.95650886839667,
+                  "volume_above_surface": 0.02668429761616272
+                },
+                "pinned_foot": {
+                  "volume": 0.4502946978300315,
+                  "mean_ms": 1442.6222706687936,
+                  "last_ms": 1450.0478338116714,
+                  "mean_center_clearance_um": -9.414745979887439,
+                  "volume_above_surface": 0.19030124627170153,
+                  "volume_at_break": 0.12956102451425977
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.028404428745058868,
+                "tip": 0.780022951802244,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.18906,
+              "release_bead_deposited": 0.45029,
+              "displaced_volume": 170.1659496884733,
+              "displaced_donor": 170.1659496884733
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 0.0,
+              "on_brushes": {
+                "flat": 1541.1624004021287
+              },
+              "last_deposited": 782.5947832420012,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "966e0c09bfb9f8d5d7357c77736608598dd928addc75962e8e4105e0c2db0b9b"
+        }
+      },
+      "Wipe left": {
+        "0.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 33,
+              "bare": 0,
+              "mean_um": 0.23741956055164337,
+              "pressure_first": 33,
+              "first_film_um": 0.10567663006588407
+            },
+            {
+              "hair": 27,
+              "sites": 305,
+              "bare": 0,
+              "mean_um": 0.48619693517684937,
+              "pressure_first": 305,
+              "first_film_um": 0.29244601769310213
+            }
+          ],
+          "full": {
+            "pressure_first": 145443,
+            "direct_first": 40793,
+            "pressure_first_depth_um": 355825.53324363934
+          },
+          "contrast": {
+            "body": {
+              "sites": 141840,
+              "mean": 0.22924881746984388,
+              "pale_fraction": 0.7133812746756909,
+              "strong_fraction": {
+                "0.4": 0.24519176536943035,
+                "0.65": 0.20942611393119007
+              },
+              "strong_sites": {
+                "0.4": 34778,
+                "0.65": 29705
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 135339,
+                  "breaks": 3,
+                  "breaks_with_neighbor": 3,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 36331,
+                  "pale_sites_between_strong": 145
+                },
+                "0.65": {
+                  "windows": 135339,
+                  "breaks": 6,
+                  "breaks_with_neighbor": 6,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 30850,
+                  "pale_sites_between_strong": 15
+                }
+              }
+            },
+            "last_width": {
+              "sites": 23640,
+              "mean": 0.17582152143664254,
+              "pale_fraction": 0.7579103214890017,
+              "strong_fraction": {
+                "0.4": 0.20926395939086295,
+                "0.65": 0.1567258883248731
+              },
+              "strong_sites": {
+                "0.4": 4947,
+                "0.65": 3705
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 17139,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 4251,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 17139,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 3478,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 5910,
+              "mean": 0.05405733962546854,
+              "pale_fraction": 0.9084602368866328,
+              "strong_fraction": {
+                "0.4": 0.05685279187817259,
+                "0.65": 0.02656514382402707
+              },
+              "strong_sites": {
+                "0.4": 336,
+                "0.65": 157
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.91721,
+                "fill": 0.258275,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 12.04827,
+                "between_hairs": 9.09035,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 262.81824,
+            "balance_error": 7.6e-05,
+            "last_stroke": {
+              "deposited": 262.81824,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.22153,
+              "lift_film_deposited": 0.00057,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.0004990742704049341,
+                  "mean_ms": 1435.2284601467609,
+                  "last_ms": 1443.4057673910072,
+                  "mean_center_clearance_um": -41.88871000066878,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.0002128846776940918,
+                  "mean_ms": 1443.1855347630913,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -12.481066625599864,
+                  "volume_above_surface": 7.771828768454725e-05,
+                  "volume_at_break": 7.771828768454725e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.280161895048772e-05,
+                "tip": 0.00046627265145444627,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 7e-05,
+              "release_bead_deposited": 0.00021,
+              "displaced_volume": 46.768896485467025,
+              "displaced_donor": 46.768896485467025
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.9172061625868
+              },
+              "last_deposited": 262.8182433402611,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "df5b0e9245fdb15d066fc5dde482153d402729fd0d84fc86e9616e644852cf51"
+        },
+        "50.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 33,
+              "bare": 0,
+              "mean_um": 0.25360384583473206,
+              "pressure_first": 33,
+              "first_film_um": 0.09968593120262749
+            },
+            {
+              "hair": 27,
+              "sites": 305,
+              "bare": 0,
+              "mean_um": 0.508691132068634,
+              "pressure_first": 305,
+              "first_film_um": 0.27831714906439753
+            }
+          ],
+          "full": {
+            "pressure_first": 147534,
+            "direct_first": 40793,
+            "pressure_first_depth_um": 353942.47795114305
+          },
+          "contrast": {
+            "body": {
+              "sites": 141840,
+              "mean": 0.23025598639219166,
+              "pale_fraction": 0.7122673434856176,
+              "strong_fraction": {
+                "0.4": 0.2451565143824027,
+                "0.65": 0.2096094190637338
+              },
+              "strong_sites": {
+                "0.4": 34773,
+                "0.65": 29731
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 135339,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 36582,
+                  "pale_sites_between_strong": 126
+                },
+                "0.65": {
+                  "windows": 135339,
+                  "breaks": 4,
+                  "breaks_with_neighbor": 4,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 30699,
+                  "pale_sites_between_strong": 13
+                }
+              }
+            },
+            "last_width": {
+              "sites": 23640,
+              "mean": 0.17639929630996196,
+              "pale_fraction": 0.7583756345177665,
+              "strong_fraction": {
+                "0.4": 0.20922165820642977,
+                "0.65": 0.157994923857868
+              },
+              "strong_sites": {
+                "0.4": 4946,
+                "0.65": 3735
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 17139,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 4239,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 17139,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 3482,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 5910,
+              "mean": 0.05366430100868847,
+              "pale_fraction": 0.9103214890016921,
+              "strong_fraction": {
+                "0.4": 0.05668358714043993,
+                "0.65": 0.02656514382402707
+              },
+              "strong_sites": {
+                "0.4": 335,
+                "0.65": 157
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.89921,
+                "fill": 0.25827,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 12.04344,
+                "between_hairs": 9.08692,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 262.8362,
+            "balance_error": 0.000108,
+            "last_stroke": {
+              "deposited": 262.8362,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.22376,
+              "lift_film_deposited": 0.00057,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.000499032626837942,
+                  "mean_ms": 1435.228658992217,
+                  "last_ms": 1443.4057673910072,
+                  "mean_center_clearance_um": -41.87889817873162,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.00022006014069120283,
+                  "mean_ms": 1443.1021754359012,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -13.219727546303744,
+                  "volume_above_surface": 7.748216967229382e-05,
+                  "volume_at_break": 7.748216967229382e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.278882399962847e-05,
+                "tip": 0.0004662438028383136,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 7e-05,
+              "release_bead_deposited": 0.00022,
+              "displaced_volume": 47.69262918328457,
+              "displaced_donor": 47.69262918328457
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.8992090150714
+              },
+              "last_deposited": 262.8362059104778,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "9483e67f11c6af6073e07b75b8ee7c38bf2e10cd571c79bd2afe2ae24328f4cc"
+        },
+        "200.0": {
+          "tubes": [
+            {
+              "hair": 26,
+              "sites": 33,
+              "bare": 0,
+              "mean_um": 0.2874976396560669,
+              "pressure_first": 33,
+              "first_film_um": 0.0844471460428689
+            },
+            {
+              "hair": 27,
+              "sites": 305,
+              "bare": 0,
+              "mean_um": 0.5403081178665161,
+              "pressure_first": 305,
+              "first_film_um": 0.23170415422625384
+            }
+          ],
+          "full": {
+            "pressure_first": 147539,
+            "direct_first": 40792,
+            "pressure_first_depth_um": 350182.37788710254
+          },
+          "contrast": {
+            "body": {
+              "sites": 141840,
+              "mean": 0.23082982395082324,
+              "pale_fraction": 0.7128172588832488,
+              "strong_fraction": {
+                "0.4": 0.2450296108291032,
+                "0.65": 0.20971517202481668
+              },
+              "strong_sites": {
+                "0.4": 34755,
+                "0.65": 29746
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 135339,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 36852,
+                  "pale_sites_between_strong": 90
+                },
+                "0.65": {
+                  "windows": 135339,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 2,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 30856,
+                  "pale_sites_between_strong": 8
+                }
+              }
+            },
+            "last_width": {
+              "sites": 23640,
+              "mean": 0.17645043658840806,
+              "pale_fraction": 0.7596869712351946,
+              "strong_fraction": {
+                "0.4": 0.20829103214890016,
+                "0.65": 0.15837563451776648
+              },
+              "strong_sites": {
+                "0.4": 4924,
+                "0.65": 3744
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 17139,
+                  "breaks": 1,
+                  "breaks_with_neighbor": 1,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 4077,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 17139,
+                  "breaks": 2,
+                  "breaks_with_neighbor": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "break_then_resume": 0,
+                  "pale_sites_beside_strong": 3480,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            },
+            "last_quarter_width": {
+              "sites": 5910,
+              "mean": 0.05207322253778686,
+              "pale_fraction": 0.9133671742808799,
+              "strong_fraction": {
+                "0.4": 0.05634517766497462,
+                "0.65": 0.025549915397631132
+              },
+              "strong_sites": {
+                "0.4": 333,
+                "0.65": 151
+              },
+              "structure": {
+                "0.4": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                },
+                "0.65": {
+                  "windows": 0,
+                  "breaks": 0,
+                  "breaks_with_neighbor": 0,
+                  "break_then_resume": 0,
+                  "breaks_with_neighbors_both_sides": 0,
+                  "pale_sites_beside_strong": 0,
+                  "pale_sites_between_strong": 0
+                }
+              }
+            }
+          },
+          "stats": {
+            "brushes": {
+              "flat": {
+                "hairs": 28,
+                "load": 709.91598,
+                "fill": 0.258278,
+                "tip_color": "#9ec9fa",
+                "picked_up_coat": 12.03905,
+                "between_hairs": 9.084,
+                "coat_color": "#9ec9fa"
+              }
+            },
+            "time_seconds": 1.450048,
+            "supplied": 2323.75704,
+            "wiped": 1351.02152,
+            "on_paper": 262.81951,
+            "balance_error": 3.2e-05,
+            "last_stroke": {
+              "deposited": 262.81951,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 4.23074,
+              "lift_film_deposited": 0.00057,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.0004989221477536279,
+                  "mean_ms": 1435.2290311719296,
+                  "last_ms": 1443.4057673910072,
+                  "mean_center_clearance_um": -41.846441194710714,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.00022670821226711269,
+                  "mean_ms": 1443.0274954949166,
+                  "last_ms": 1446.7268006013392,
+                  "mean_center_clearance_um": -13.668287097757707,
+                  "volume_above_surface": 7.802688060110086e-05,
+                  "volume_at_break": 7.802688060110086e-05
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.277338141801976e-05,
+                "tip": 0.000466148766335608,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 7e-05,
+              "release_bead_deposited": 0.00023,
+              "displaced_volume": 47.70820981992432,
+              "displaced_donor": 47.70820981992432
+            },
+            "tracer": {
+              "supplied": 2323.757041454315,
+              "wiped": 1351.021519511938,
+              "on_brushes": {
+                "flat": 709.9159799758345
+              },
+              "last_deposited": 262.81950980599134,
+              "last_picked_up": 0.0
+            }
+          },
+          "rgb_sha256": "ab0ec32f9a011ad71e4cd5efad9d333a1b808b29f3642b45c406771d89ff76c2"
+        }
+      }
+    }
+  }
+}

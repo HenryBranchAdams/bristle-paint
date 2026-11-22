@@ -122,7 +122,7 @@ def scores(signal, valid, stations, width, label):
     return dict(windows=int(len(stations)), name=label, widths=widths, structure=structure)
 
 
-def simulate(document,mode,signal_sites,source_box,transform,paper,pigment):
+def simulate(document,mode,signal_sites,source_box,transform,paper,pigment,configure=None):
     d=deepcopy(document)
     poses=d["actions"][1]["points"]
     if mode=="fixed":
@@ -132,6 +132,8 @@ def simulate(document,mode,signal_sites,source_box,transform,paper,pigment):
     with Engine(d) as brush:
         brush.apply(d["actions"][0])
         starting_inventory = sha256(brush.hair_states("flat")).hexdigest()
+        if configure is not None:
+            configure(brush)
         brush.apply(d["actions"][1])
         stats=brush.stats()
         mass=stats["balance_error"]
@@ -148,7 +150,7 @@ def simulate(document,mode,signal_sites,source_box,transform,paper,pigment):
     return signal,depth,visible,paint_measure
 
 
-def pair(archive,series,index,style,mat,relief):
+def pair(archive,series,index,style,mat,relief,configure=None):
     protocol=json.loads(PROTOCOL.read_text())
     group=protocol["group"]=f"Dataset/shape/{series}/{series}"
     sheet=np.asarray(smudges.read_image(archive,group+".png","RGB"))
@@ -212,7 +214,7 @@ def pair(archive,series,index,style,mat,relief):
     report["results"]["scan"]=scores(np.where(valid,ref,0),valid,stations,width,"RealBrush oil")
     images={"scan":scan}
     for mode in ("fixed","follow"):
-        pred,depth,images[mode],ledger=simulate(doc,mode,native_sites,scan.size,unmap*factor,paper,paint)
+        pred,depth,images[mode],ledger=simulate(doc,mode,native_sites,scan.size,unmap*factor,paper,paint,configure)
         sample=valid&np.isfinite(pred)
         result=scores(np.where(sample,pred,0),sample,stations,width,mode)
         result["source_width_mae_by_threshold"]={}
@@ -228,7 +230,7 @@ def pair(archive,series,index,style,mat,relief):
     return report,images
 
 
-def view(output,comparisons):
+def view(output, comparisons, labels=(("scan", "Real oil"), ("fixed", "Fixed ferrule"), ("follow", "Path-following ferrule"))):
     width=max(round(2.2*item[0]["assumed_flat_source_px"]) for item in comparisons)+20
     top=145
     bottom=width+45
@@ -237,7 +239,7 @@ def view(output,comparisons):
     for num,(r,images) in enumerate(comparisons):
         row=num*(top+bottom)
         x0,y0,x1,y1=r["bend_crop"]
-        for i,(mode,label) in enumerate((("scan","Real oil"),("fixed","Fixed ferrule"),("follow","Path-following ferrule"))):
+        for i,(mode,label) in enumerate(labels):
             x=10+i*width
             im=images[mode]
             draw.text((x,row+4),f"{r['series']}-{r['mark']:02d} / {label}",fill="#253338")

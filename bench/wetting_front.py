@@ -32,7 +32,7 @@ extern "C" void front_observe(Engine *e,int x,int y,int w,int h,double *out){
 """
 
 
-def instrument():
+def instrument(extra_source="", substitutions=(), *, header_overrides=None):
     additions=Path(__file__).with_suffix(".hpp").read_text()
     swaps=[
         ("double min_conducting_film_um=0;", "double min_conducting_film_um=front_interior ? 0. : std::max(0.,front_um);"),
@@ -70,7 +70,8 @@ def instrument():
     coupon=Path(__file__).with_name("pair_sweep.cpp").read_text()
     anchor="bp_rework_depth(&e,2);"
     assert coupon.count(anchor)==1
-    return kernel(ABI+coupon.replace(anchor,anchor+" e.paint_unit_um=40;"),swaps)
+    return kernel(ABI + coupon.replace(anchor, anchor + " e.paint_unit_um=40;") + extra_source,
+                  [*swaps, *substitutions], header_overrides=header_overrides)
 
 
 def config(starter,support,charge,swept):
