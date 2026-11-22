@@ -23,6 +23,16 @@ The shared region matched in decoded RGB and six material fields. Complete paint
 
 Two solver controls keep the current pressure iteration. Cells disconnected from every pressure source accounted for 0.24% of iteration work in the broad pressure fixture and zero in the dense turn. Finding them cost 14 ms in the broad case. Separating the pressure solve's pointwise updates from its ordered reductions preserved pixels, fields, ordered layers and statistics. In the broad fixture, the median solve rose from 0.554 s to 0.728 s when splitting the matrix product and to 0.680 s when splitting the solution update. [Source connectivity and paired loop timings](native-scaling/solver-controls.json)
 
+<a id="full-replay"></a>
+
+## Full 2400 × 2400 replay
+
+All 487 archived actions ran at their original coordinates on the full prepared support with resting flow disabled. The common 465-action prefix took **17 min 55 s** of action time, including 1,059.64 s in strokes and 15.54 s in waits. It peaked at **2.72 GiB** RSS. The final seven strokes took another 1.59 s, plus 2.28 s for the pause. The ledger residual was 0.0375 native units against 203,987 units on the canvas. This run overlapped some smaller benchmark jobs. [Full-size prefix and settings](whole/prefix.json) · [Closing actions, fields and paint ledger](whole/fast.json) · [Native detail after the closing marks](whole/fast.png)
+
+Enabling resting flow on that same prefix activated all 5.76 million canvas cells. It hit the **120 s wall limit** during the first 12-second simulated pause. The fast replay continued to use pressure-driven displacement during brush contact. [Full-size resting arm](whole/resting.json)
+
+The final crop from the full canvas averaged 63.32 µm of paint. The same area averaged 58.67 µm in the windowed replay. The mean decoded difference was 2.67 codes per channel. Windowed runs are useful matched experiments. Replaying the complete surface includes nearby paint and contact beyond the boundaries of that window. [Full-size final detail](whole/fast.png) · [Windowed final detail](fast.png)
+
 ## Keep ordered paint history local to the measured crop
 
 The engine now allocates an ordered diagnostic list only when the replay records a fixed paint layer inside a requested measurement crop. The optical and material state of curing paint is still maintained on every painted cell. At the measured Counterweight opening, 1,105,812 live curing entries used **50.6 MiB less stored payload**, at 288 bytes per entry instead of 336. The full native opening matched the archived shared region, six native fields, paint statistics and pressure operation counts. [Native opening comparison](native-scaling/curing-comparison.json)
@@ -45,7 +55,9 @@ Three matched 0.60 mm pulls over the same underpaint started from one wiped load
 
 Using the current 500 µm response scale inside the local rule gave 57.14 / 30.23 / 16.57 units from the same brush load. The total was within 0.5% of the 180 µm version. The stock branches matched across replays. Changing the scale alone did little to restore delivery over the coated surface. [Matched 500 µm comparison](tooth/500um.json)
 
-The 3 mm flat on the same three paths showed the same tradeoff. The local rule broke up the blue tracks and reduced gross delivery from 317.39 to 284.44 units. The area with at least 5 µm of tagged paint fell from 13,013 to 11,323 pixels. Lift release rose from 19.71 to 20.92 units across the three pulls, and the brush finished with 29.67 extra units. The next test needs to distinguish acceptance during the body from the paint available at lift. [3 mm brush and paint ledger](tooth/3mm.json) · [0.60 mm marks at native size](tooth/comparison.png)
+The 3 mm flat on the same three paths showed the same tradeoff. The local rule broke up the blue tracks and reduced gross delivery from 317.39 to 284.44 units. The area with at least 5 µm of tagged paint fell from 13,013 to 11,323 pixels. Lift release rose from 19.71 to 20.92 units across the three pulls, and the brush finished with 29.67 extra units. [3 mm brush and paint ledger](tooth/3mm.json) · [0.60 mm marks at native size](tooth/comparison.png)
+
+Switching only the grain used during direct contact reproduced nearly the entire delivery loss. Among the three 3 mm pulls, gross release fell to 284.56 units with that switch alone. Switching only grain in the pinned foot and hanging sheet gave 317.30, close to the stock 317.39 units. Direct tip deposits during the body fell from 234.57 to 213.04 units. The lift retained slightly more fluid release when the body delivered less. The transfer tape points to acceptance under the contacting hairs as the next variable to isolate. [Per-phase tip, flank and lift transport](tooth/routes.json)
 
 ![Native Counterweight closing glints and three 3 mm pulls from one wiped load, current oil and local relief side by side](tooth/3mm.png)
 
@@ -64,6 +76,8 @@ Sorting only the nonzero pressures saved about 5–7 ms of ordering on the broad
 The shipping pressure path now records the receive fraction during routing and applies the finished parcels to the canvas in row order. Each cell receives after its upstream parcels have arrived. Older and fresh paint keep their original order within a cell. Four paired runs of the broad wet crossing fell from a median **1.774 s to 1.454 s**, an 18% reduction. The dense turn ran in 0.423 s before and 0.382 s after in that paired benchmark. Its earlier instrumented ranges overlapped. The measured speedup is for the tested strokes. [Uninstrumented timing pairs](pressure/receivers-timing.json) · [Routing phase and receive counts](pressure/receivers-profile.json)
 
 Two aged, overlapping three-color controls matched full decoded RGB, all eleven native field digests, ordered layer readouts, statistics and public material exports. The second control used coarser material sampling and a swept pressure step. The complete strict regression passed with zero decoded pixel differences for the archived loaded pull, dry tail and wet crossing. A rerun from Counterweight’s action log matched the previous underpaint and the final result after seven fast glint strokes in RGB and measured material fields. With resting flow enabled, both runs reached their wall limit during the seventh stroke. That replay ran alongside other jobs and establishes exactness for the fast result and the cost of leaving resting flow on in this case. [Overlap and layer proof](pressure/receivers-exact.json) · [Full regression](pressure/receivers-regression.json) · [Glint replay and memory](pressure/receivers-glint.json)
+
+Increasing the relative solver energy cutoff from 10⁻¹⁶ to 10⁻¹² reduced pressure iterations from 2,799 to 2,141 in the broad crossing. From a common prefix, median stroke time fell from 1.280 to 1.159 s and routing cost stayed similar. Five of 252,000 decoded pixels changed by one RGB code and the largest surface-height change was 0.000090 µm. A dense turn finished about 8% faster with identical decoded pixels. The candidate needs a longer accumulated replay and tagged pickup checks before becoming a versioned setting. [Interleaved timing and decoded material deltas](pressure/tolerance.json)
 
 
 ## Where resting flow spends time
@@ -115,6 +129,8 @@ Run again with `--first 467` in a second output directory to time the strokes af
 
 ```sh
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip"
+python3 bench/counterweight.py "/path/to/Counterweight - Stroke Record.zip" \
+  --whole --deadline 120 --output /path/to/whole
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip" --cached-preview
 python3 bench/counterweight_pressure.py "/path/to/Counterweight - Stroke Record.zip" \
   --output /path/to/pressure-profile
@@ -125,4 +141,7 @@ python3 bench/counterweight_native_scaling.py "/path/to/Counterweight - Stroke R
 python3 bench/counterweight_tooth.py "/path/to/Counterweight - Stroke Record.zip"
 python3 bench/counterweight_tooth.py "/path/to/Counterweight - Stroke Record.zip" \
   --brush flat15 --output /path/to/3mm
+python3 bench/counterweight_tooth_routes.py "/path/to/Counterweight - Stroke Record.zip" \
+  /path/to/routes
+python3 bench/pressure_tolerance.py "/path/to/Counterweight - Stroke Record.zip"
 ```

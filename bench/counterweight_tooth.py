@@ -52,7 +52,7 @@ def observe(paint, action, roi):
     )
 
 
-def arm(lib, paint, mode, scale, actions, roi, output, diagnostic_brush):
+def arm(lib, paint, mode, scale, actions, roi, output, diagnostic_brush, *, observe_stroke=observe):
     lib.test_relative_tooth(paint.handle, scale)
     paint.apply(actions[PASSAGE[0]-1])
     rows = []
@@ -65,7 +65,7 @@ def arm(lib, paint, mode, scale, actions, roi, output, diagnostic_brush):
         initial_stock = paint.brush_inventory(brush)["stores"]
         unit_um = paint.config["canvas"]["ground_map"]["paint_unit_um"]
         for action in gradual_pulls(roi, brush):
-            row = observe(paint, action, roi)
+            row = observe_stroke(paint, action, roi)
             row["stores"] = paint.brush_inventory(brush)["stores"]
             depth = surface(paint, "tracer", roi)*unit_um
             row["tagged_coverage_5um_px"] = int((depth >= 5.).sum())

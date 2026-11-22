@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Counterweight finished all 487 actions at 2400 × 2400 in fast mode. Resting flow hit a 120 s limit in the final pause. A looser pressure solve shortened a separate broad crossing by about 9% with five one-code pixel changes. On the lighter pulls, the transfer tape traced weaker delivery under local relief to the contacting bristles. [Full-size replay](evidence/counterweight/README.md#full-replay) · [Pressure changes](evidence/counterweight/README.md#cost-of-pushing-wet-paint-with-the-brush) · [Transfer by phase](evidence/counterweight/tooth/routes.json)
+
 Alternating lean at steady pressure interrupted thick wiped tracks and preserved the next two prints. On Counterweight's accumulated paint, switching to the local relief rule barely changed the glints but weakened three pulls from one wiped load. The suggested brush settings stay the same. [Lean gesture and track measurements](Thick-tracks.md#shift-weight-between-the-edges-at-steady-pressure) · [Closing passage and three diagnostic pulls](evidence/counterweight/README.md#local-relief-on-accumulated-paint)
 
 The contact bed now keeps a narrow buffer of rows. The isolated calculation used 336 kB of scratch instead of 9.6 MB at 2400 × 1000 and preserved every tested contact value, layer order and rendered pixel. [Buffer measurements and exactness](evidence/counterweight/README.md#bound-the-contact-bed-buffer)
