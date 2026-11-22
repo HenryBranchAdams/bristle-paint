@@ -140,8 +140,8 @@ The script prints wire sizes, hashes and timings. The generated
 python paint.py relief-replay capture integrations/web-viewer/fixtures/study.json /tmp/bristle-surface-replay --crop 12 40 110 40
 ```
 
-For an exact comparison with the checked-in wire bytes, pack the final
-committed state directly. This keeps both payload hashes even when different
+For an exact comparison with the checked-in wire bytes, pack the
+committed states directly. The default still shows the final pad state. This keeps both payload hashes even when different
 native platforms regenerate a few float-height bits differently.
 
 ```sh
