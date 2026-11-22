@@ -503,8 +503,14 @@ def revise_stroke_journal(folder):
         return ("revise-stroke",source,destination,"--at",5,*change,
                 "--if-revision-id",head,"--crop",*crop)
 
-    command = revise(output,("--edit-file",geometry),context["revision_id"])
-    result = cli(*command)[0]
+    command = (*revise(output,("--edit-file",geometry),context["revision_id"]), "--full", "--progress")
+    completed = subprocess.run([sys.executable,str(ROOT/"paint.py"),*map(str,command)],
+                               capture_output=True,text=True,check=True)
+    result = json.loads(completed.stdout)
+    notices = completed.stderr.splitlines()
+    assert notices[0]=="Replaying original 0/8" and "Replaying original 8/8" in notices
+    assert "Replaying revised 0/8" in notices and "Replaying revised 8/8" in notices
+    assert notices[-1]=="Writing native comparisons"
     branch = Path(result["revised_journal"])
     assert json.loads(Path(result["report"]).read_text()) == result
     assert result["parent_revision_id"] == context["selected_action"]["parent_revision_id"]
@@ -535,6 +541,7 @@ def revise_stroke_journal(folder):
                     data = Path(frame["images"][name]).read_bytes()
                     assert data == png(brush.pixels(crop))
                     assert decode_engine_png(Path(frame["images"]["comparison"]).read_bytes())[:2] == (2*crop[2]+8,crop[3])
+            assert Path(result["full_images"][name]).read_bytes() == png(brush.pixels())
     assert source.read_bytes() == original_bytes
     receipt = Path(result["report"]).read_bytes()
     invalid = '{"op":"stroke","points":[[0,5,5,0.5,0],[0,12,12,0.6,0]]}'
@@ -550,7 +557,8 @@ def revise_stroke_journal(folder):
     assert not any((folder/name).exists() for name in ("invalid","stale"))
     assert not list(folder.glob(".bristle-revision-*"))
     assert source.read_bytes() == original_bytes
-    return dict(edited_revision=5,compared_revisions=[5,8],revised_revision_id=result["revised_revision_id"])
+    return dict(edited_revision=5,compared_revisions=[5,8],revised_revision_id=result["revised_revision_id"],
+                full_images_match=True)
 
 
 def oil_journal(folder):

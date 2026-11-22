@@ -23,6 +23,12 @@ The effective width of the nominal 60-pixel flat depended on rotation, pressure 
 
 The new command handled the fork, replay, crops and material comparison together. The agent could write custom poses when it wanted to combine a turn and a lift. It reported that the command was quiet during the replay and used a separate export and render for the full-size painting. The comparison is sized by the requested crop, and the edited journal is available as soon as the comparison directory is complete.
 
+## Review the whole painting during revision
+
+In a second blind tool test, the same agent received the guide, *Thaw at Dusk II* and a note to make the lifted end of an ochre mark recede sooner into the water. Using `context` and one guarded `revise-stroke --full --progress` invocation, it edited stroke 164 and saved both finished 1000 × 660 images, two matched native crops and the revised journal. Each replay reported its progress through 376 actions on stderr. The receipt remained one JSON object on stdout.
+
+The taper was easier to see in the crop after the chosen stroke. A small cooler fade survived beneath later pale accents in the finished painting. The rest of the gestures and the saved settings matched. The original full image matched the archived PNG byte for byte, and the revised image matched a separate render from the revised journal's export. The agent chose crop margins and taper strength from the saved pose coordinates.
+
 ## Reproduce the operation
 
 Use the crossing in the guide for a small repeatable trial. The regression suite also exercises a genuinely older journal, verifies the selected parent and later actions, and compares native crops against a separate replay. It covers stale guards, an invalid edit and a destination that already exists.

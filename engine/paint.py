@@ -12,6 +12,7 @@ import tempfile
 import uuid
 from contextlib import closing, contextmanager, suppress
 from itertools import islice
+from time import monotonic
 
 import engine as runtime
 from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
@@ -762,7 +763,7 @@ def revision_difference(original, revised):
                         if isinstance(value, (int, float))})
 
 
-def revise_stroke(source_path, destination, at, edit, crop, expected_head=None):
+def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, *, full=False, progress=False):
     """Fork a verified journal, change one gesture and compare both replays."""
     destination = destination.parent.resolve() / destination.name
     if destination.exists() or destination.is_symlink():
@@ -817,10 +818,13 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None):
             if len(tracked) == 3:
                 break
 
-    def replay(db=None):
+    def replay(stage, db=None):
         frames, strokes = {}, {}
         digest = parent
         side = "revised" if db is not None else "original"
+        if progress:
+            print(f"Replaying {side} 0/{end}", file=sys.stderr, flush=True)
+            next_notice = monotonic() + 2
         with Engine(config) as painting:
             for row in rows:
                 revision = row["rev"]
@@ -843,6 +847,13 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None):
                     material = paint_summary(painting, crop)
                     material["tagged_volume"] = math.fsum(painting.surface("tracer", crop))/painting.pixels_per_unit**2
                     frames[revision] = (painting.pixels(crop), material)
+                if progress:
+                    now = monotonic()
+                    if revision == end or now >= next_notice:
+                        print(f"Replaying {side} {revision}/{end}", file=sys.stderr, flush=True)
+                        next_notice = now + 2
+            if full:
+                (stage/f"full-{side}.png").write_bytes(png(painting.pixels()))
         return dict(incoming=incoming, frames=frames, strokes=strokes, digest=digest)
 
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -850,16 +861,18 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None):
         stage = Path(scratch)/"result"
         stage.mkdir()
         journal = "revised.sqlite"
-        baseline = replay()
+        baseline = replay(stage)
         with new_database(stage/journal) as db:
             setup(db, config, history_engine)
             if json.loads(db.execute("SELECT config FROM meta").fetchone()["config"]) != config:
                 raise ValueError("the saved journal configuration would change on fork")
             db.executemany("INSERT INTO events VALUES (?,?,?,?,?)", rows[:at-1])
-            revised = replay(db)
+            revised = replay(stage, db)
         if baseline["incoming"] != revised["incoming"]:
             raise RuntimeError("brush state differed before the stroke revision")
 
+        if progress:
+            print("Writing native comparisons", file=sys.stderr, flush=True)
         frames = []
         width, height = crop[2:]
         row_bytes = width*3
@@ -887,6 +900,8 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None):
                       revised_revision_id=revised["digest"], end_revision=end, edited_revision=at, parent_revision=at-1,
                       parent_revision_id=parent, edit=edit_info, crop=crop, brush=brush, frames=frames,
                       incoming_brush=baseline["incoming"], strokes=strokes, report=str(destination/"comparison.json"))
+        if full:
+            report["full_images"] = {side: str(destination/f"full-{side}.png") for side in ("original", "revised")}
         (stage/"comparison.json").write_text(encode(report)+"\n")
 
         # Reserve the final path without overwriting an existing directory.
@@ -1086,6 +1101,8 @@ def main():
     edits.add_argument("--edit-file", type=Path, help="read the stroke editor request from a JSON file")
     revise.add_argument("--crop", required=True, nargs=4, type=int, metavar=("X","Y","W","H"))
     revise.add_argument("--if-revision-id", help="require this journal head digest")
+    revise.add_argument("--full", action="store_true", help="also save both finished paintings at native size")
+    revise.add_argument("--progress", action="store_true", help="report each replay's progress on stderr")
     f=sub.add_parser("fork",help="branch a saved painting at a revision");f.add_argument("session",type=Path);f.add_argument("revision",type=int);f.add_argument("destination",type=Path)
     x=sub.add_parser("export",help="export a replayable document");x.add_argument("session",type=Path);x.add_argument("study",type=Path);x.add_argument("--at",type=int)
     sub.add_parser("build",help="compile the bundled C++ kernel for this computer")
@@ -1173,7 +1190,8 @@ def main():
             print(encode(session.context(a.action)))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)
-        print(encode(revise_stroke(a.session, a.destination, a.at, edit, a.crop, a.if_revision_id)))
+        print(encode(revise_stroke(a.session, a.destination, a.at, edit, a.crop, a.if_revision_id,
+                                   full=a.full, progress=a.progress)))
     elif a.op=="fork":
         print(encode(fork(a.session,a.revision,a.destination)))
     elif a.op=="export":

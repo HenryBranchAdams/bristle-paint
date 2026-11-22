@@ -14,6 +14,8 @@ Judge the whole stroke and native detail against real oil. Look for substantial 
 
 A fresh agent painted an original 91-stroke seascape using the guide and public tools, then used `revise-stroke` to respond to a note on one wet reflection. The command forked from the exact parent, replayed the two later landings and returned two matched native comparisons and paint differences. The art trial exposed the cost of guessing the visible width of a partial charge on a turned flat. The guide now includes a scratch-mark check. [Agent guide](../../Agent-guide.md) · [Fresh-agent trial](Agent-authoring-trial.md)
 
+The blind follow-up changed a lift on the complete 376-action Thaw II journal and received both native full paintings and two local comparisons in one command. Replay progress is available on stderr. Both full views matched independent replay. Reuse this procedure for painting checks when a material change makes a visible difference. [Whole-painting follow-up](Agent-authoring-trial.md#review-the-whole-painting-during-revision)
+
 ## Checks for the behavior that changed
 
 - **Contact and displacement.** Check the footprint through an edge turn or reversal and lift. Refine movement sampling with overlapping tips. Check material pitch at fixed physical brush width when fine streaks or gaps change. [Sampling controls](Swept-pressure.md)

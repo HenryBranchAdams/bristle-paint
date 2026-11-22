@@ -43,13 +43,14 @@ For “lift earlier on this stroke,” run one operation on the saved journal. T
 ```sh
 python3 paint.py revise-stroke painting.sqlite earlier-lift \
   --at 5 --edit '{"op":"shape-lift","last_ms":145,"exponent":2}' \
-  --crop 24 36 568 228
+  --crop 24 36 568 228 --full --progress
 ```
 
 The tool verifies the journal, forks before the stroke and replays every later action. The branch starts from the same brush charge, paint layers and elapsed time. Use `--if-revision-id` with the head digest from `context` to require that exact source version.
 
 - Open `revised.sqlite` with `serve --context` to continue painting. Keep the original journal as the baseline.
-- In `comparison.json`, `frames` points to matched native crops right after the edit and at the finished revision. The original is on the left of each comparison. For a full image, export the revised journal and render the study.
+- In `comparison.json`, `frames` points to matched native crops right after the edit and at the finished revision. The original is on the left of each comparison. Use `--full` to save both finished paintings at native size during the same replays. The `full_images` field gives both paths.
+- Use `--progress` for revision counts during each replay. Updates go to stderr, and the completed comparison receipt is the single JSON response on stdout.
 - `strokes` compares the edit and up to two later strokes from that brush. Check the deposited paint, tagged pickup and release, and tip, belly and outer paint stores. `after_load_or_wipe` flags intervening brush operations. Transfer values are in native volume units.
 
 Use an `exponent` above 1 to release pressure earlier within the last `last_ms`. `turn-lift` changes the ferrule angle near release with `widths` and `degrees`. `taper` eases the pressure over a distance in brush widths. `set-pressure`, `retime` and `move-stroke` isolate other changes. Supply `--edit-file` for a saved JSON request, including `{"op":"stroke","points":[...]}` if you want to supply new poses for the same brush.
