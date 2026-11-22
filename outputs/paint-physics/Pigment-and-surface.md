@@ -40,6 +40,17 @@ The main calculation assigned nominal backing reflectances of 0 and 1. A sensiti
 
 **The probe also reads a real output of the headless engine.** On the saved native straight pull it preserved all 46,945 occupied cells and the depth array. For this numerical example I assigned the Delft lapis spectrum to the entire painted film and chose 25 relative optical-depth units per engine depth unit. The mean backing difference over occupied cells at 548.55 nm was 0.425. The assigned pigment and scale are experimental. An actual color prediction needs the measured pigment, thickness and illumination. [Engine measurement](../flat-oil-transfer/evidence/current/straight-material.zip) · [Depth, occupancy and both optical outputs](evidence/finite-film/frozen-film.npz)
 
+## A separate oil chart for mixed-film hiding
+
+Geldof and colleagues reconstructed zinc-white and cochineal oils, spread them on a BYK-Gardner black-and-white chart with a nominal 100 µm applicator, and measured the panels after air drying with a diffuse sphere that included specular reflection. I traced the measured curves in Figures 4a and 5a at four red wavelengths from 660 to 685 nm, between the authors’ model markers. The comparison fits absorption and scattering on the two pure oils and predicts the complete paired readings for the 0.8%, 9.9% and 50.6% cochineal mixtures. It uses the listed mixture fractions. The paper gives no local thickness or bare-card spectrum for these specimens. The script therefore fits per nominal application, using assumed reflectances of 0.06 and 0.90 for the bare black and white regions. Slightly recentering the traced lines changed a reading by at most 0.13 reflectance percentage points. The curves provide no independent repeat statistics for these readings. [Geldof et al., methods and Figures 3–5](https://link.springer.com/article/10.1186/s40494-018-0181-6) · [Traced readings and all predictions](evidence/finite-film/oil-chart-films.json)
+
+| Optical calculation | RMS error over both backings | RMS error in white minus black reflectance |
+| --- | ---: | ---: |
+| Finite diffuse layer | 13.15 pp | 6.44 pp |
+| Same layer with the paper’s instrument interface correction | 12.15 pp | 5.63 pp |
+
+The ordering persisted across assumed black reflectances of 0.045–0.08 and white of 0.85–0.95. After scoring the predictions, I allowed each tint one common thickness multiplier across both backings and all four wavelengths, from 0.25× to 4× nominal. With the interface correction, the lightest tint could then be reproduced within 1.16 percentage points RMS. The other two retained errors of 13.12 and 15.01 points. This fitted thickness is a sensitivity test. The scattering, absorption and actual thickness of these mixtures are still unresolved. The script also verifies the existing engine’s diffuse layer calculation against the benchmark model. The useful next measurement is bare backing plus actual wet thickness and spectra for both pure paints and one weighed mixture, with a separate mixture and thickness reserved. [Calculation and thickness sensitivity](bench/oil_chart_films.py)
+
 ## Physical layers on prepared linen
 
 A published experiment used 7.5 cm plain-weave linen coupons, seven coats of bright white acrylic primer and brush-applied single-pigment oils in alkali-refined linseed oil. Table A1 gives the following sample-specific bounds from cross-sections. Values are in micrometres. [Materials and Table A1](https://www.mdpi.com/2571-9408/9/2/54)
@@ -83,6 +94,7 @@ python3 bench/oil_mixture_figure.py
 python3 bench/backing_probe.py evidence/finite-film --bundle ../flat-oil-transfer/evidence/current/straight-material.zip --optical-depth-per-engine-unit 25
 python3 bench/azurite_films.py ../../work/paint-physics/pozo-antonio-oil-reflectance.pdf evidence/finite-film
 python3 bench/cobalt_films.py ../../work/paint-physics/oct-blue-paint.pdf evidence/finite-film/cobalt-on-primed-canvas.json
+python3 bench/oil_chart_films.py ../../work/paint-physics/geldof.pdf evidence/finite-film/oil-chart-films.json
 python3 bench/surface_texture.py evidence/surface-texture scans ../../work/paint-physics
 python3 bench/surface_texture.py evidence/surface-texture native paper
 python3 bench/surface_texture.py evidence/surface-texture native primed_canvas
