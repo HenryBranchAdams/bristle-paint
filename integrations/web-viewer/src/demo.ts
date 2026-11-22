@@ -61,7 +61,7 @@ async function start() {
         const started = performance.now()
         const stamp = viewer.applyUpdate(bytes, { replaceEpoch: true })
         if (query.has('metrics')) console.info('live-surface apply', JSON.stringify({
-          revision: stamp.revision, bytes: bytes.byteLength, ms: performance.now() - started,
+          revision: stamp.revision, bytes: bytes.byteLength, ms: performance.now() - started, resources: viewer.metrics(),
         }))
         return stamp
       },
