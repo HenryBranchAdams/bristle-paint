@@ -55,3 +55,30 @@ python3 bench/pressed_flank_surface.py
 python3 bench/mixed_bridge.py
 python3 bench/pressed_flank.py /path/to/thurman.mp4
 ```
+
+## Does a longer flank change the next pull?
+
+The replay varies the projected length of the wetted flank at the same commanded path, pressure, rotation and starting charge. A shallower incline extends the existing patch behind each sliding tip. The leading edge stays fixed. Only the length past one bristle radius scales with the cotangent of the angle. The exchange caps, tip and pickup footprints, and rules for mechanically supporting the bristles are shared. Their interaction with the new paint evolves during the replay.
+
+The numerical test uses 35° and 80°, relative to 60° for the oil-fast control. Ranquet held a 15 mm flat at 60° to hot-press paper in a repeatable oil stroke. The study supplies a physical fixture to vary. The effective angle of the local wetted bristle in contact remains unknown. [Ranquet's brushstroke method](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-023-36859-5/MediaObjects/41467_2023_36859_MOESM1_ESM.pdf)
+
+![Three successive pulls from the same wiped charge at native size. The columns show oil-fast, the longer projected flank and the shorter projected flank.](evidence/flank-inclination/successive-wipes.png)
+
+On the prepared control the ordinary firm wiped pull laid 161.67 native units. The moving flank supplied 4.63. The next two pulls laid 97.49 and 69.59, with less than 0.001 units from the flank across both angles, both grounds and all tested samplings. The first fully loaded stroke had more paint available to the flank. Its largest total dose change was 0.58%. Every wiped arm had a median path at or above 5 µm that spanned the measured two brush widths. The path can follow adjacent lanes and bridge one-sample holes. This held on smooth and prepared supports, at half the handle pose step and at 25 µm material pitch. [Three pulls, local heights and track lengths](evidence/flank-inclination/clean.json)
+
+The tagged stroke through wet blue and its two later prints kept blue pickup and receiver doses within 0.91% of the control. Gross pressure displacement at the crossing changed by up to 2.5%. The bench with the angle at its control value reproduced the uninstrumented crossing history exactly, including material, brush state and pixels. [Wet control and two prints](evidence/flank-inclination/wet.json)
+
+![Three successive Thaw II overpainting actions from one saved charge at native crop size, comparing the same three flank settings.](evidence/flank-inclination/Thaw-II.png)
+
+The held-out comparison forked three successive actions, 106 through 108, in the Thaw II shoreline from the same painted surface and the same flat after its first two pulls. The moving flank supplied 33–43% of their ordinary dose. Only 0.8–3.4% of that flank paint bore the current charge's tag. Even there, varying the footprint changed less than 0.30% of the native crop by five or more RGB code values. The current charge's gross printed pigment shifted up to 2.92%, with no consistent visual benefit. Keep the inclination hypothesis in the bench. [Native crop values and material ledger](evidence/flank-inclination/painting.json)
+
+Five passive relabelings of that same fork followed the paint starting in each of four brush stores and on the canvas. Paint that started on the canvas supplied 61%, 94% and 96% of the flank dose on the three passes. The second pass deposited 204 units and picked up 214, for a net loss of about 10 from the canvas. This is one painted passage and the numbers include repeated brush–canvas exchange. The labeled replays preserved the native crop pixels and the full paint amount field exactly. Use net thickness and the origin of retained paint alongside gross transfer when evaluating a fuller overpainted mark. [Passive labels and net volume](evidence/flank-inclination/origins.json)
+
+Run the comparison in the bench environment from the repository root.
+
+```sh
+PYTHONPATH=engine python3 bench/flank_inclination.py clean /tmp/flank-clean
+PYTHONPATH=engine python3 bench/flank_inclination.py wet /tmp/flank-wet
+PYTHONPATH=engine python3 bench/flank_inclination.py painting /tmp/flank-painting
+PYTHONPATH=engine python3 bench/flank_inclination.py origins /tmp/flank-origins
+```

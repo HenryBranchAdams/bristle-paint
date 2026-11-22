@@ -1,0 +1,93 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "source_sha256": "6f3c2ed739fe07e1beaf105a35f58a9326e2d34f8d83a1d6e25b9800be73531a",
+  "load_index": 103,
+  "strokes": [
+    106,
+    107,
+    108
+  ],
+  "rows": [
+    {
+      "native_flank": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 23.489612878909305,
+        "pocket": 0.8431285529485184,
+        "canvas": 37.93233193869293
+      },
+      "native_deposited": {
+        "tip": 21.46869562636664,
+        "belly": 4.146245446580853,
+        "skin": 64.45950333930033,
+        "pocket": 2.5998595288202466,
+        "canvas": 96.37993161612792
+      },
+      "native_picked_up": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0,
+        "canvas": 182.88181658494156
+      },
+      "net_canvas": 6.172420994276763,
+      "rgb_sha256": "4e56bf0a93f66c0bebe5093c16ffa4e94547d10e70db04b3214f91e96bd6459f",
+      "depth_sha256": "cba9ebfe6bdae81a46db9467e73bc09aa715fe38fa52d4627940df31e549e614",
+      "largest_ledger_error": 0.010902
+    },
+    {
+      "native_flank": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 4.097134226842167,
+        "pocket": 0.8914014526677403,
+        "canvas": 83.3689437675965
+      },
+      "native_deposited": {
+        "tip": 10.015591755459207,
+        "belly": 6.075314374063036,
+        "skin": 10.601130042080076,
+        "pocket": 2.3913774885926182,
+        "canvas": 174.8887868205132
+      },
+      "native_picked_up": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0,
+        "canvas": 213.8177040987759
+      },
+      "net_canvas": -9.845504514443746,
+      "rgb_sha256": "769f3e223f09c629646821c1c4d7c47445afb0270192f7fc22ba7bcbbe4f9844",
+      "depth_sha256": "17b93fa5a586c6dc6743d95172c471a8e90bb2f0f43976f6fe87720b1b936657",
+      "largest_ledger_error": 0.011013
+    },
+    {
+      "native_flank": {
+        "tip": 0.08309233670693691,
+        "belly": 0.021301033408861178,
+        "skin": 1.101837405277921,
+        "pocket": 1.3095464900010112,
+        "canvas": 65.94976573994879
+      },
+      "native_deposited": {
+        "tip": 6.181125766407461,
+        "belly": 6.033464161064086,
+        "skin": 2.9418331610443498,
+        "pocket": 3.3194743439590346,
+        "canvas": 139.1366570103199
+      },
+      "native_picked_up": {
+        "tip": 0.834408774787978,
+        "belly": 0.30608413623928893,
+        "skin": 0.28947086230357,
+        "pocket": 0.0267911725506307,
+        "canvas": 143.2680931687154
+      },
+      "net_canvas": 12.88770380445203,
+      "rgb_sha256": "cb67464736be17c5bdcb0e36da2d9bc21b39481da4a41253531a8a18e6c9ed22",
+      "depth_sha256": "79a3deb879a7ca5527b006afe81e514ea41d94c1e5f0e0464c3a1af661fabb37",
+      "largest_ledger_error": 0.011116
+    }
+  ]
+}
