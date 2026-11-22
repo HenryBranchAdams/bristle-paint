@@ -330,6 +330,26 @@ def verify_crossing_relief(folder, design, baseline):
                                    [area, -.040*area], atol=1.e-12, rtol=0)
         model = band["predicted"]
         np.testing.assert_allclose(model["total_mm3"], model["brush_exchange_mm3"]+model["displacement_mm3"], atol=1e-12)
+
+    # The cloth moves by different amounts across the scan. Its motion is
+    # missing in the last visible column, which must leave the common area.
+    columns = np.arange(25)[None, :]
+    support_valid = np.broadcast_to(columns < 19, mask.shape)
+    motion = np.broadcast_to(np.where(columns < 15, -75., -175.), mask.shape)
+    fields = dict(height_change_um=np.where(mask, -40.+motion, np.nan), valid=mask,
+                  pitch_xy_mm=[.16, .19], origin_xy_mm=[5.43, 4.83],
+                  support_motion_um=np.where(support_valid, motion, np.nan))
+    np.savez_compressed(scan, **fields)
+    expect_failure(lambda:trial_score.score(output,path), "provide support_motion_um and support_valid together")
+    np.savez_compressed(scan, **fields, support_valid=support_valid)
+    corrected = trial_score.score(output, path)["crossing"]["relief"]
+    for name, area in (("front", .67*2), ("left", 2.2*1.25), ("right", 2.2*.64)):
+        band = corrected["bands"][name]["compared"]
+        shift = (-75.*.03-175.*.64)*2/1000 if name=="front" else -.075*area
+        np.testing.assert_allclose([band["area_mm2"], band["measured_mm3"], band["support_motion_mm3"],
+                                    band["raw_surface_mm3"], band["residual_mm3"]],
+                                   [area, -.040*area, shift, -.040*area+shift, band["predicted_mm3"]+.040*area],
+                                   atol=1.e-12, rtol=0)
     capture["capture_ms"][1] += 4
     write(path, observed)
     late = trial_score.score(output, path)["crossing"]["relief"]
@@ -338,7 +358,7 @@ def verify_crossing_relief(folder, design, baseline):
     write(path, observed)
     expect_failure(lambda:trial_score.score(output,path), "ground_scan_id")
     expect_failure(lambda:trial_score.score(folder/"frozen.zip",path), "freeze crossing relief")
-    return result
+    return dict(result, support_motion_control=corrected)
 
 
 if __name__=="__main__":

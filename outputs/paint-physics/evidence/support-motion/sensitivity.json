@@ -1,0 +1,1439 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "reference_pressure": 0.6,
+  "coupons": {
+    "prepared": {
+      "loaded": {
+        "4": {
+          "0": [
+            {
+              "deposited": 802.68537,
+              "picked_up": 0.0,
+              "pressure_displaced": 221.18885826692127,
+              "brush_load": 1521.07169,
+              "tagged_pickup": 0.0,
+              "tagged_print": 802.6853730042554,
+              "tagged_held": 1521.071693867445,
+              "new_area_mm2": 151.68750000000003,
+              "new_area_at_least_one_um_mm2": 105.46250000000002,
+              "max_ledger_error": 2.4816004497552058e-05
+            },
+            {
+              "deposited": 143.57313,
+              "picked_up": 0.0,
+              "pressure_displaced": 80.87708349481738,
+              "brush_load": 1377.49844,
+              "tagged_pickup": 0.0,
+              "tagged_print": 143.57313022976803,
+              "tagged_held": 1377.498439972406,
+              "new_area_mm2": 56.95750000000001,
+              "new_area_at_least_one_um_mm2": 35.190000000000005,
+              "max_ledger_error": 9.9e-05
+            },
+            {
+              "deposited": 116.65712,
+              "picked_up": 0.0,
+              "pressure_displaced": 76.79590587687646,
+              "brush_load": 1260.84125,
+              "tagged_pickup": 0.0,
+              "tagged_print": 116.65712477066617,
+              "tagged_held": 1260.8412542971469,
+              "new_area_mm2": 57.05250000000001,
+              "new_area_at_least_one_um_mm2": 34.29750000000001,
+              "max_ledger_error": 0.000160129106916429
+            }
+          ],
+          "25": [
+            {
+              "deposited": 769.46148,
+              "picked_up": 0.0,
+              "pressure_displaced": 186.1172451500832,
+              "brush_load": 1554.29554,
+              "tagged_pickup": 0.0,
+              "tagged_print": 769.461477600495,
+              "tagged_held": 1554.2955375164747,
+              "new_area_mm2": 149.38250000000002,
+              "new_area_at_least_one_um_mm2": 102.14500000000002,
+              "max_ledger_error": 2.8e-05
+            },
+            {
+              "deposited": 137.25757,
+              "picked_up": 0.0,
+              "pressure_displaced": 68.43388197340616,
+              "brush_load": 1417.03789,
+              "tagged_pickup": 0.0,
+              "tagged_print": 137.25756812949496,
+              "tagged_held": 1417.037894107402,
+              "new_area_mm2": 55.797500000000014,
+              "new_area_at_least_one_um_mm2": 33.74000000000001,
+              "max_ledger_error": 0.000103
+            },
+            {
+              "deposited": 112.22467,
+              "picked_up": 0.0,
+              "pressure_displaced": 65.53949796210644,
+              "brush_load": 1304.81303,
+              "tagged_pickup": 0.0,
+              "tagged_print": 112.22467411329222,
+              "tagged_held": 1304.813025867363,
+              "new_area_mm2": 55.84250000000001,
+              "new_area_at_least_one_um_mm2": 32.845000000000006,
+              "max_ledger_error": 0.000297
+            }
+          ],
+          "75": [
+            {
+              "deposited": 689.63629,
+              "picked_up": 0.0,
+              "pressure_displaced": 123.30783450615552,
+              "brush_load": 1634.12073,
+              "tagged_pickup": 0.0,
+              "tagged_print": 689.636287529041,
+              "tagged_held": 1634.1207307949662,
+              "new_area_mm2": 145.09750000000003,
+              "new_area_at_least_one_um_mm2": 94.09750000000003,
+              "max_ledger_error": 2.3220833327286527e-05
+            },
+            {
+              "deposited": 123.08737,
+              "picked_up": 0.0,
+              "pressure_displaced": 45.93664512035235,
+              "brush_load": 1511.03329,
+              "tagged_pickup": 0.0,
+              "tagged_print": 123.08736513816105,
+              "tagged_held": 1511.0332864243537,
+              "new_area_mm2": 53.87750000000001,
+              "new_area_at_least_one_um_mm2": 30.495000000000005,
+              "max_ledger_error": 0.0001025335200210975
+            },
+            {
+              "deposited": 101.78879,
+              "picked_up": 0.0,
+              "pressure_displaced": 44.67272976898483,
+              "brush_load": 1409.24454,
+              "tagged_pickup": 0.0,
+              "tagged_print": 101.7887860584485,
+              "tagged_held": 1409.2445449787597,
+              "new_area_mm2": 53.90750000000001,
+              "new_area_at_least_one_um_mm2": 29.700000000000006,
+              "max_ledger_error": 5.813608822791139e-05
+            }
+          ]
+        },
+        "8": {
+          "0": [
+            {
+              "deposited": 802.17861,
+              "picked_up": 0.0,
+              "pressure_displaced": 188.9901543166028,
+              "brush_load": 1521.57849,
+              "tagged_pickup": 0.0,
+              "tagged_print": 802.1786214708256,
+              "tagged_held": 1521.578493192792,
+              "new_area_mm2": 128.88187500000004,
+              "new_area_at_least_one_um_mm2": 101.92125000000001,
+              "max_ledger_error": 7.263546012836741e-05
+            },
+            {
+              "deposited": 143.28891,
+              "picked_up": 0.0,
+              "pressure_displaced": 67.45485065111941,
+              "brush_load": 1378.28953,
+              "tagged_pickup": 0.0,
+              "tagged_print": 143.2889088722586,
+              "tagged_held": 1378.289527785383,
+              "new_area_mm2": 49.32250000000001,
+              "new_area_at_least_one_um_mm2": 33.62375000000001,
+              "max_ledger_error": 1.5961846884238184e-05
+            },
+            {
+              "deposited": 116.37204,
+              "picked_up": 0.0,
+              "pressure_displaced": 63.37254824726545,
+              "brush_load": 1261.91758,
+              "tagged_pickup": 0.0,
+              "tagged_print": 116.3720412216433,
+              "tagged_held": 1261.917581024971,
+              "new_area_mm2": 49.36687500000001,
+              "new_area_at_least_one_um_mm2": 32.314375000000005,
+              "max_ledger_error": 0.00011018576105925604
+            }
+          ],
+          "25": [
+            {
+              "deposited": 768.99962,
+              "picked_up": 0.0,
+              "pressure_displaced": 157.92392742158836,
+              "brush_load": 1554.7576,
+              "tagged_pickup": 0.0,
+              "tagged_print": 768.9996215783198,
+              "tagged_held": 1554.7576036527753,
+              "new_area_mm2": 126.48750000000003,
+              "new_area_at_least_one_um_mm2": 99.30437500000002,
+              "max_ledger_error": 0.00018371459032096027
+            },
+            {
+              "deposited": 137.05978,
+              "picked_up": 0.0,
+              "pressure_displaced": 57.160732492454656,
+              "brush_load": 1417.69769,
+              "tagged_pickup": 0.0,
+              "tagged_print": 137.05978560076952,
+              "tagged_held": 1417.6976882023744,
+              "new_area_mm2": 48.04500000000001,
+              "new_area_at_least_one_um_mm2": 32.35062500000001,
+              "max_ledger_error": 5.371964607547852e-05
+            },
+            {
+              "deposited": 112.02843,
+              "picked_up": 0.0,
+              "pressure_displaced": 54.210886928842505,
+              "brush_load": 1305.6693,
+              "tagged_pickup": 0.0,
+              "tagged_print": 112.02842577571842,
+              "tagged_held": 1305.6692970950864,
+              "new_area_mm2": 48.08000000000001,
+              "new_area_at_least_one_um_mm2": 31.109375000000007,
+              "max_ledger_error": 8.830600040710124e-05
+            }
+          ],
+          "75": [
+            {
+              "deposited": 689.14908,
+              "picked_up": 0.0,
+              "pressure_displaced": 103.52046998879578,
+              "brush_load": 1634.60789,
+              "tagged_pickup": 0.0,
+              "tagged_print": 689.1490779444924,
+              "tagged_held": 1634.607892844826,
+              "new_area_mm2": 122.09687500000003,
+              "new_area_at_least_one_um_mm2": 92.90000000000002,
+              "max_ledger_error": 7.2e-05
+            },
+            {
+              "deposited": 123.06325,
+              "picked_up": 0.0,
+              "pressure_displaced": 38.15283436549347,
+              "brush_load": 1511.54467,
+              "tagged_pickup": 0.0,
+              "tagged_print": 123.06325158459784,
+              "tagged_held": 1511.5446693170816,
+              "new_area_mm2": 45.98250000000001,
+              "new_area_at_least_one_um_mm2": 29.651250000000005,
+              "max_ledger_error": 4.4e-05
+            },
+            {
+              "deposited": 101.73466,
+              "picked_up": 0.0,
+              "pressure_displaced": 36.94910480385063,
+              "brush_load": 1409.81003,
+              "tagged_pickup": 0.0,
+              "tagged_print": 101.73465899938057,
+              "tagged_held": 1409.8100322666455,
+              "new_area_mm2": 46.025000000000006,
+              "new_area_at_least_one_um_mm2": 28.705000000000005,
+              "max_ledger_error": 2.3e-05
+            }
+          ]
+        }
+      },
+      "light": {
+        "4": {
+          "0": [
+            {
+              "deposited": 125.47178,
+              "picked_up": 0.0,
+              "pressure_displaced": 99.22638608710407,
+              "brush_load": 414.93683,
+              "tagged_pickup": 0.0,
+              "tagged_print": 125.47177792141686,
+              "tagged_held": 414.9368319362402,
+              "new_area_mm2": 152.24750000000003,
+              "new_area_at_least_one_um_mm2": 36.760000000000005,
+              "max_ledger_error": 2.065407784357376e-06
+            },
+            {
+              "deposited": 11.62537,
+              "picked_up": 0.0,
+              "pressure_displaced": 19.260249509251153,
+              "brush_load": 403.31146,
+              "tagged_pickup": 0.0,
+              "tagged_print": 11.625367160751864,
+              "tagged_held": 403.31146226823427,
+              "new_area_mm2": 58.16250000000001,
+              "new_area_at_least_one_um_mm2": 2.7925000000000004,
+              "max_ledger_error": 1e-06
+            },
+            {
+              "deposited": 9.19803,
+              "picked_up": 0.0,
+              "pressure_displaced": 15.230147437147748,
+              "brush_load": 394.11343,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.19803461863484,
+              "tagged_held": 394.1134304702282,
+              "new_area_mm2": 58.257500000000014,
+              "new_area_at_least_one_um_mm2": 1.8425000000000002,
+              "max_ledger_error": 2.4024492404350895e-06
+            }
+          ],
+          "25": [
+            {
+              "deposited": 119.46233,
+              "picked_up": 0.0,
+              "pressure_displaced": 90.62077219531162,
+              "brush_load": 420.94624,
+              "tagged_pickup": 0.0,
+              "tagged_print": 119.46232960581204,
+              "tagged_held": 420.9462419748306,
+              "new_area_mm2": 150.24000000000004,
+              "new_area_at_least_one_um_mm2": 36.76500000000001,
+              "max_ledger_error": 3.6225832445779815e-05
+            },
+            {
+              "deposited": 10.69331,
+              "picked_up": 0.0,
+              "pressure_displaced": 18.578918527209517,
+              "brush_load": 410.2529,
+              "tagged_pickup": 0.0,
+              "tagged_print": 10.693312271156426,
+              "tagged_held": 410.25290389359134,
+              "new_area_mm2": 57.29000000000001,
+              "new_area_at_least_one_um_mm2": 1.8275000000000003,
+              "max_ledger_error": 6.205583179053065e-05
+            },
+            {
+              "deposited": 8.83596,
+              "picked_up": 0.0,
+              "pressure_displaced": 15.302409571172625,
+              "brush_load": 401.41695,
+              "tagged_pickup": 0.0,
+              "tagged_print": 8.835960945697176,
+              "tagged_held": 401.4169463366274,
+              "new_area_mm2": 57.38500000000001,
+              "new_area_at_least_one_um_mm2": 1.2450000000000003,
+              "max_ledger_error": 5.866627446948769e-05
+            }
+          ],
+          "75": [
+            {
+              "deposited": 110.83952,
+              "picked_up": 0.0,
+              "pressure_displaced": 75.42491734151571,
+              "brush_load": 429.56908,
+              "tagged_pickup": 0.0,
+              "tagged_print": 110.83951737488842,
+              "tagged_held": 429.56907948851585,
+              "new_area_mm2": 145.96000000000004,
+              "new_area_at_least_one_um_mm2": 40.43750000000001,
+              "max_ledger_error": 1.1e-05
+            },
+            {
+              "deposited": 11.088,
+              "picked_up": 0.0,
+              "pressure_displaced": 16.629386932446206,
+              "brush_load": 418.48107,
+              "tagged_pickup": 0.0,
+              "tagged_print": 11.087995927873084,
+              "tagged_held": 418.4810715019703,
+              "new_area_mm2": 55.69000000000001,
+              "new_area_at_least_one_um_mm2": 1.5375000000000003,
+              "max_ledger_error": 2.3e-05
+            },
+            {
+              "deposited": 9.56896,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.65234814346021,
+              "brush_load": 408.91209,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.568956480795634,
+              "tagged_held": 408.9120877161622,
+              "new_area_mm2": 55.84750000000001,
+              "new_area_at_least_one_um_mm2": 0.7025000000000001,
+              "max_ledger_error": 5.0257651309948415e-05
+            }
+          ]
+        },
+        "8": {
+          "0": [
+            {
+              "deposited": 125.44912,
+              "picked_up": 0.0,
+              "pressure_displaced": 79.32410992160045,
+              "brush_load": 414.95949,
+              "tagged_pickup": 0.0,
+              "tagged_print": 125.44911875360009,
+              "tagged_held": 414.9594877809286,
+              "new_area_mm2": 129.28562500000004,
+              "new_area_at_least_one_um_mm2": 35.52875000000001,
+              "max_ledger_error": 1e-06
+            },
+            {
+              "deposited": 11.64471,
+              "picked_up": 0.0,
+              "pressure_displaced": 17.582966469467472,
+              "brush_load": 403.31479,
+              "tagged_pickup": 0.0,
+              "tagged_print": 11.644712594325664,
+              "tagged_held": 403.3147921413193,
+              "new_area_mm2": 50.59500000000001,
+              "new_area_at_least_one_um_mm2": 3.946875000000001,
+              "max_ledger_error": 1.6e-05
+            },
+            {
+              "deposited": 9.22092,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.457086958878534,
+              "brush_load": 394.09388,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.220924971477391,
+              "tagged_held": 394.0938772633672,
+              "new_area_mm2": 50.70500000000001,
+              "new_area_at_least_one_um_mm2": 3.1237500000000007,
+              "max_ledger_error": 2.6034519237327913e-05
+            }
+          ],
+          "25": [
+            {
+              "deposited": 119.46679,
+              "picked_up": 0.0,
+              "pressure_displaced": 72.26741919624806,
+              "brush_load": 420.94178,
+              "tagged_pickup": 0.0,
+              "tagged_print": 119.46679243056104,
+              "tagged_held": 420.94178231060505,
+              "new_area_mm2": 127.26000000000002,
+              "new_area_at_least_one_um_mm2": 35.336875000000006,
+              "max_ledger_error": 3.3e-05
+            },
+            {
+              "deposited": 10.71318,
+              "picked_up": 0.0,
+              "pressure_displaced": 16.851853680164908,
+              "brush_load": 410.22858,
+              "tagged_pickup": 0.0,
+              "tagged_print": 10.713180423964475,
+              "tagged_held": 410.2285760194078,
+              "new_area_mm2": 49.78375000000001,
+              "new_area_at_least_one_um_mm2": 3.025000000000001,
+              "max_ledger_error": 5.9e-05
+            },
+            {
+              "deposited": 8.85358,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.366469588536763,
+              "brush_load": 401.37498,
+              "tagged_pickup": 0.0,
+              "tagged_print": 8.853584099857496,
+              "tagged_held": 401.37497997283975,
+              "new_area_mm2": 49.92687500000001,
+              "new_area_at_least_one_um_mm2": 2.3275000000000006,
+              "max_ledger_error": 7.1e-05
+            }
+          ],
+          "75": [
+            {
+              "deposited": 110.83921,
+              "picked_up": 0.0,
+              "pressure_displaced": 61.95124287626963,
+              "brush_load": 429.56935,
+              "tagged_pickup": 0.0,
+              "tagged_print": 110.83920727310606,
+              "tagged_held": 429.5693544447422,
+              "new_area_mm2": 122.90937500000003,
+              "new_area_at_least_one_um_mm2": 37.57625000000001,
+              "max_ledger_error": 4.6e-05
+            },
+            {
+              "deposited": 11.09754,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.736151588192511,
+              "brush_load": 418.47185,
+              "tagged_pickup": 0.0,
+              "tagged_print": 11.09753513158832,
+              "tagged_held": 418.47184766829014,
+              "new_area_mm2": 48.25375000000001,
+              "new_area_at_least_one_um_mm2": 2.1637500000000003,
+              "max_ledger_error": 1.8e-05
+            },
+            {
+              "deposited": 9.57589,
+              "picked_up": 0.0,
+              "pressure_displaced": 13.280125575251466,
+              "brush_load": 408.89595,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.575891803201511,
+              "tagged_held": 408.8959540873766,
+              "new_area_mm2": 48.43312500000001,
+              "new_area_at_least_one_um_mm2": 1.3518750000000002,
+              "max_ledger_error": 2e-05
+            }
+          ]
+        }
+      }
+    },
+    "smooth": {
+      "loaded": {
+        "4": {
+          "0": [
+            {
+              "deposited": 812.05875,
+              "picked_up": 0.0,
+              "pressure_displaced": 219.08241650578503,
+              "brush_load": 1511.69819,
+              "tagged_pickup": 0.0,
+              "tagged_print": 812.0587509330313,
+              "tagged_held": 1511.6981891393661,
+              "new_area_mm2": 151.79750000000004,
+              "new_area_at_least_one_um_mm2": 105.42750000000002,
+              "max_ledger_error": 0.000104
+            },
+            {
+              "deposited": 147.99341,
+              "picked_up": 0.0,
+              "pressure_displaced": 81.11556527996447,
+              "brush_load": 1363.70486,
+              "tagged_pickup": 0.0,
+              "tagged_print": 147.9934118771601,
+              "tagged_held": 1363.704859264954,
+              "new_area_mm2": 57.110000000000014,
+              "new_area_at_least_one_um_mm2": 35.285000000000004,
+              "max_ledger_error": 2.2e-05
+            },
+            {
+              "deposited": 120.21704,
+              "picked_up": 0.0,
+              "pressure_displaced": 77.26511606770474,
+              "brush_load": 1243.48771,
+              "tagged_pickup": 0.0,
+              "tagged_print": 120.21703771552863,
+              "tagged_held": 1243.4877086367442,
+              "new_area_mm2": 57.187500000000014,
+              "new_area_at_least_one_um_mm2": 34.50500000000001,
+              "max_ledger_error": 0.000135
+            }
+          ],
+          "25": [
+            {
+              "deposited": 779.48578,
+              "picked_up": 0.0,
+              "pressure_displaced": 183.62678908115817,
+              "brush_load": 1544.27144,
+              "tagged_pickup": 0.0,
+              "tagged_print": 779.485776980351,
+              "tagged_held": 1544.271441347897,
+              "new_area_mm2": 149.19250000000002,
+              "new_area_at_least_one_um_mm2": 102.11750000000002,
+              "max_ledger_error": 0.0001756673516410956
+            },
+            {
+              "deposited": 141.46045,
+              "picked_up": 0.0,
+              "pressure_displaced": 68.51390324060121,
+              "brush_load": 1402.81106,
+              "tagged_pickup": 0.0,
+              "tagged_print": 141.46044810743368,
+              "tagged_held": 1402.8110551759607,
+              "new_area_mm2": 55.87000000000001,
+              "new_area_at_least_one_um_mm2": 33.85750000000001,
+              "max_ledger_error": 0.0002374289113049599
+            },
+            {
+              "deposited": 116.15146,
+              "picked_up": 0.0,
+              "pressure_displaced": 65.88995213788337,
+              "brush_load": 1286.6596,
+              "tagged_pickup": 0.0,
+              "tagged_print": 116.15146146785551,
+              "tagged_held": 1286.659599924666,
+              "new_area_mm2": 55.91750000000001,
+              "new_area_at_least_one_um_mm2": 33.160000000000004,
+              "max_ledger_error": 0.00024374493682444154
+            }
+          ],
+          "75": [
+            {
+              "deposited": 701.58128,
+              "picked_up": 0.0,
+              "pressure_displaced": 120.50840206578658,
+              "brush_load": 1622.17558,
+              "tagged_pickup": 0.0,
+              "tagged_print": 701.5812858387907,
+              "tagged_held": 1622.1755786202848,
+              "new_area_mm2": 144.77250000000004,
+              "new_area_at_least_one_um_mm2": 94.11750000000002,
+              "max_ledger_error": 0.000179
+            },
+            {
+              "deposited": 127.42111,
+              "picked_up": 0.0,
+              "pressure_displaced": 45.34376385461951,
+              "brush_load": 1494.75459,
+              "tagged_pickup": 0.0,
+              "tagged_print": 127.42110553240701,
+              "tagged_held": 1494.754592555575,
+              "new_area_mm2": 53.97250000000001,
+              "new_area_at_least_one_um_mm2": 30.740000000000006,
+              "max_ledger_error": 5.9e-05
+            },
+            {
+              "deposited": 106.02451,
+              "picked_up": 0.0,
+              "pressure_displaced": 44.35229790958447,
+              "brush_load": 1388.73004,
+              "tagged_pickup": 0.0,
+              "tagged_print": 106.02451341954766,
+              "tagged_held": 1388.7300390411285,
+              "new_area_mm2": 53.99000000000001,
+              "new_area_at_least_one_um_mm2": 30.057500000000005,
+              "max_ledger_error": 0.0001
+            }
+          ]
+        },
+        "8": {
+          "0": [
+            {
+              "deposited": 811.61236,
+              "picked_up": 0.0,
+              "pressure_displaced": 186.52529777964372,
+              "brush_load": 1512.14477,
+              "tagged_pickup": 0.0,
+              "tagged_print": 811.6123694896817,
+              "tagged_held": 1512.144771516323,
+              "new_area_mm2": 128.77937500000002,
+              "new_area_at_least_one_um_mm2": 101.86812500000002,
+              "max_ledger_error": 9.900854797706415e-05
+            },
+            {
+              "deposited": 147.65785,
+              "picked_up": 0.0,
+              "pressure_displaced": 67.77706155421049,
+              "brush_load": 1364.48702,
+              "tagged_pickup": 0.0,
+              "tagged_print": 147.65785529301587,
+              "tagged_held": 1364.4870227149827,
+              "new_area_mm2": 49.48812500000001,
+              "new_area_at_least_one_um_mm2": 33.745625000000004,
+              "max_ledger_error": 0.00020530894926196197
+            },
+            {
+              "deposited": 119.8206,
+              "picked_up": 0.0,
+              "pressure_displaced": 63.82914691732047,
+              "brush_load": 1244.66646,
+              "tagged_pickup": 0.0,
+              "tagged_print": 119.82060311803227,
+              "tagged_held": 1244.6664620214196,
+              "new_area_mm2": 49.53375000000001,
+              "new_area_at_least_one_um_mm2": 32.590625,
+              "max_ledger_error": 0.0002475594260431535
+            }
+          ],
+          "25": [
+            {
+              "deposited": 779.04714,
+              "picked_up": 0.0,
+              "pressure_displaced": 155.1740727426509,
+              "brush_load": 1544.70981,
+              "tagged_pickup": 0.0,
+              "tagged_print": 779.0471478562712,
+              "tagged_held": 1544.7098138257861,
+              "new_area_mm2": 126.25000000000003,
+              "new_area_at_least_one_um_mm2": 99.27312500000002,
+              "max_ledger_error": 8.6e-05
+            },
+            {
+              "deposited": 141.20868,
+              "picked_up": 0.0,
+              "pressure_displaced": 57.110999935332686,
+              "brush_load": 1403.50109,
+              "tagged_pickup": 0.0,
+              "tagged_print": 141.20867651482385,
+              "tagged_held": 1403.5010853344581,
+              "new_area_mm2": 48.11875000000001,
+              "new_area_at_least_one_um_mm2": 32.52375000000001,
+              "max_ledger_error": 0.000138
+            },
+            {
+              "deposited": 115.81507,
+              "picked_up": 0.0,
+              "pressure_displaced": 54.381523551559866,
+              "brush_load": 1287.68599,
+              "tagged_pickup": 0.0,
+              "tagged_print": 115.81506808391887,
+              "tagged_held": 1287.6859869746936,
+              "new_area_mm2": 48.14750000000001,
+              "new_area_at_least_one_um_mm2": 31.481250000000006,
+              "max_ledger_error": 0.000169
+            }
+          ],
+          "75": [
+            {
+              "deposited": 701.15651,
+              "picked_up": 0.0,
+              "pressure_displaced": 100.37127060567647,
+              "brush_load": 1622.6004,
+              "tagged_pickup": 0.0,
+              "tagged_print": 701.1565136143591,
+              "tagged_held": 1622.600404061377,
+              "new_area_mm2": 121.67875000000002,
+              "new_area_at_least_one_um_mm2": 93.05250000000002,
+              "max_ledger_error": 0.00013
+            },
+            {
+              "deposited": 127.35416,
+              "picked_up": 0.0,
+              "pressure_displaced": 37.46648566722493,
+              "brush_load": 1495.24632,
+              "tagged_pickup": 0.0,
+              "tagged_print": 127.35415775408656,
+              "tagged_held": 1495.2463224707171,
+              "new_area_mm2": 45.91250000000001,
+              "new_area_at_least_one_um_mm2": 29.895000000000007,
+              "max_ledger_error": 5.4e-05
+            },
+            {
+              "deposited": 105.87676,
+              "picked_up": 0.0,
+              "pressure_displaced": 36.45613939401761,
+              "brush_load": 1389.3695,
+              "tagged_pickup": 0.0,
+              "tagged_print": 105.87675899163645,
+              "tagged_held": 1389.3694956148768,
+              "new_area_mm2": 46.001250000000006,
+              "new_area_at_least_one_um_mm2": 29.156250000000007,
+              "max_ledger_error": 0.000122
+            }
+          ]
+        }
+      },
+      "light": {
+        "4": {
+          "0": [
+            {
+              "deposited": 122.12754,
+              "picked_up": 0.0,
+              "pressure_displaced": 95.09078827991692,
+              "brush_load": 418.28111,
+              "tagged_pickup": 0.0,
+              "tagged_print": 122.12753751361157,
+              "tagged_held": 418.28111243247986,
+              "new_area_mm2": 152.27500000000003,
+              "new_area_at_least_one_um_mm2": 35.11500000000001,
+              "max_ledger_error": 4.226251849104301e-05
+            },
+            {
+              "deposited": 9.78639,
+              "picked_up": 0.0,
+              "pressure_displaced": 15.883264150748905,
+              "brush_load": 408.49472,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.786385475727425,
+              "tagged_held": 408.49471674859535,
+              "new_area_mm2": 58.187500000000014,
+              "new_area_at_least_one_um_mm2": 1.6400000000000003,
+              "max_ledger_error": 3.2055820383902756e-05
+            },
+            {
+              "deposited": 8.86671,
+              "picked_up": 0.0,
+              "pressure_displaced": 15.141865609186917,
+              "brush_load": 399.62794,
+              "tagged_pickup": 0.0,
+              "tagged_print": 8.866705467639663,
+              "tagged_held": 399.6279445141563,
+              "new_area_mm2": 58.29500000000001,
+              "new_area_at_least_one_um_mm2": 1.3875000000000002,
+              "max_ledger_error": 3.5e-05
+            }
+          ],
+          "25": [
+            {
+              "deposited": 116.75903,
+              "picked_up": 0.0,
+              "pressure_displaced": 87.67900226299751,
+              "brush_load": 423.64956,
+              "tagged_pickup": 0.0,
+              "tagged_print": 116.7590343853764,
+              "tagged_held": 423.64956344664097,
+              "new_area_mm2": 150.16500000000002,
+              "new_area_at_least_one_um_mm2": 35.252500000000005,
+              "max_ledger_error": 1e-05
+            },
+            {
+              "deposited": 9.27117,
+              "picked_up": 0.0,
+              "pressure_displaced": 15.859811312803712,
+              "brush_load": 414.37842,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.271171302306152,
+              "tagged_held": 414.3784202784301,
+              "new_area_mm2": 57.257500000000014,
+              "new_area_at_least_one_um_mm2": 1.0375000000000003,
+              "max_ledger_error": 1.8187832608873578e-05
+            },
+            {
+              "deposited": 7.8897,
+              "picked_up": 0.0,
+              "pressure_displaced": 13.681499648080868,
+              "brush_load": 406.48873,
+              "tagged_pickup": 0.0,
+              "tagged_print": 7.889695703090547,
+              "tagged_held": 406.48873369395767,
+              "new_area_mm2": 57.30750000000001,
+              "new_area_at_least_one_um_mm2": 0.6725000000000001,
+              "max_ledger_error": 2.7298420775423438e-05
+            }
+          ],
+          "75": [
+            {
+              "deposited": 110.26104,
+              "picked_up": 0.0,
+              "pressure_displaced": 74.02647153899983,
+              "brush_load": 430.14757,
+              "tagged_pickup": 0.0,
+              "tagged_print": 110.26103670110365,
+              "tagged_held": 430.14756920933723,
+              "new_area_mm2": 145.92750000000004,
+              "new_area_at_least_one_um_mm2": 40.27750000000001,
+              "max_ledger_error": 2e-06
+            },
+            {
+              "deposited": 10.79954,
+              "picked_up": 0.0,
+              "pressure_displaced": 16.23911993400607,
+              "brush_load": 419.34806,
+              "tagged_pickup": 0.0,
+              "tagged_print": 10.799543861610426,
+              "tagged_held": 419.34806448221207,
+              "new_area_mm2": 55.64250000000001,
+              "new_area_at_least_one_um_mm2": 1.2300000000000002,
+              "max_ledger_error": 3.730647466682058e-05
+            },
+            {
+              "deposited": 9.32786,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.311730392349066,
+              "brush_load": 410.02019,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.327864207618106,
+              "tagged_held": 410.02018854022026,
+              "new_area_mm2": 55.84250000000001,
+              "new_area_at_least_one_um_mm2": 0.4325000000000001,
+              "max_ledger_error": 2.6e-05
+            }
+          ]
+        },
+        "8": {
+          "0": [
+            {
+              "deposited": 122.09172,
+              "picked_up": 0.0,
+              "pressure_displaced": 76.129946510702,
+              "brush_load": 418.3169,
+              "tagged_pickup": 0.0,
+              "tagged_print": 122.09172139967966,
+              "tagged_held": 418.31690379977226,
+              "new_area_mm2": 129.21750000000003,
+              "new_area_at_least_one_um_mm2": 34.29625000000001,
+              "max_ledger_error": 1.8e-05
+            },
+            {
+              "deposited": 9.81714,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.976794841681663,
+              "brush_load": 408.4998,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.817139712550757,
+              "tagged_held": 408.49980245530617,
+              "new_area_mm2": 50.59437500000001,
+              "new_area_at_least_one_um_mm2": 3.0337500000000004,
+              "max_ledger_error": 5.601295447377197e-05
+            },
+            {
+              "deposited": 8.876,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.3595729908519,
+              "brush_load": 399.62382,
+              "tagged_pickup": 0.0,
+              "tagged_print": 8.875995630862471,
+              "tagged_held": 399.62381526082845,
+              "new_area_mm2": 50.69687500000001,
+              "new_area_at_least_one_um_mm2": 2.6756250000000006,
+              "max_ledger_error": 6.444643724989874e-05
+            }
+          ],
+          "25": [
+            {
+              "deposited": 116.76373,
+              "picked_up": 0.0,
+              "pressure_displaced": 69.85845692828323,
+              "brush_load": 423.64496,
+              "tagged_pickup": 0.0,
+              "tagged_print": 116.76372966355858,
+              "tagged_held": 423.64496117830276,
+              "new_area_mm2": 127.13937500000003,
+              "new_area_at_least_one_um_mm2": 34.166875000000005,
+              "max_ledger_error": 8.319122702005188e-05
+            },
+            {
+              "deposited": 9.28732,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.719894764815711,
+              "brush_load": 414.35769,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.287318104943232,
+              "tagged_held": 414.35768565535557,
+              "new_area_mm2": 49.72625000000001,
+              "new_area_at_least_one_um_mm2": 2.3237500000000004,
+              "max_ledger_error": 0.00012577102756949898
+            },
+            {
+              "deposited": 7.90724,
+              "picked_up": 0.0,
+              "pressure_displaced": 13.004734958277533,
+              "brush_load": 406.45044,
+              "tagged_pickup": 0.0,
+              "tagged_print": 7.90723662043342,
+              "tagged_held": 406.45043733716045,
+              "new_area_mm2": 49.81875000000001,
+              "new_area_at_least_one_um_mm2": 1.8025000000000004,
+              "max_ledger_error": 0.0001140737945206638
+            }
+          ],
+          "75": [
+            {
+              "deposited": 110.24112,
+              "picked_up": 0.0,
+              "pressure_displaced": 60.74388105802038,
+              "brush_load": 430.1675,
+              "tagged_pickup": 0.0,
+              "tagged_print": 110.24112049299768,
+              "tagged_held": 430.16750371456146,
+              "new_area_mm2": 122.77500000000002,
+              "new_area_at_least_one_um_mm2": 37.42812500000001,
+              "max_ledger_error": 1.6498338197834528e-05
+            },
+            {
+              "deposited": 10.81671,
+              "picked_up": 0.0,
+              "pressure_displaced": 14.430182086554524,
+              "brush_load": 419.35076,
+              "tagged_pickup": 0.0,
+              "tagged_print": 10.816712238506053,
+              "tagged_held": 419.3507649600506,
+              "new_area_mm2": 48.26750000000001,
+              "new_area_at_least_one_um_mm2": 1.8762500000000004,
+              "max_ledger_error": 1.1e-05
+            },
+            {
+              "deposited": 9.34101,
+              "picked_up": 0.0,
+              "pressure_displaced": 12.988770438557925,
+              "brush_load": 410.00975,
+              "tagged_pickup": 0.0,
+              "tagged_print": 9.341013276913174,
+              "tagged_held": 410.00974929332733,
+              "new_area_mm2": 48.45062500000001,
+              "new_area_at_least_one_um_mm2": 1.0531250000000003,
+              "max_ledger_error": 1.3e-05
+            }
+          ]
+        }
+      }
+    }
+  },
+  "crossing": {
+    "wet": {
+      "4": {
+        "0": [
+          {
+            "deposited": 397.04536,
+            "picked_up": 72.88405,
+            "pressure_displaced": 97.07651852779198,
+            "brush_load": 1999.59565,
+            "tagged_pickup": 72.88404831487141,
+            "tagged_print": 39.533870312394065,
+            "tagged_held": 33.350176104797114,
+            "new_area_mm2": 41.657500000000006,
+            "new_area_at_least_one_um_mm2": 26.687500000000004,
+            "max_ledger_error": 4.9128702968914695e-05
+          },
+          {
+            "deposited": 127.86386,
+            "picked_up": 0.0,
+            "pressure_displaced": 25.3016712925899,
+            "brush_load": 1871.73178,
+            "tagged_pickup": 0.0,
+            "tagged_print": 20.509851977083585,
+            "tagged_held": 12.840324447108049,
+            "new_area_mm2": 26.220000000000006,
+            "new_area_at_least_one_um_mm2": 17.322500000000005,
+            "max_ledger_error": 4.953672491936345e-05
+          },
+          {
+            "deposited": 113.41235,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.884983995434684,
+            "brush_load": 1758.31946,
+            "tagged_pickup": 0.0,
+            "tagged_print": 7.36928740565208,
+            "tagged_held": 5.471038047032984,
+            "new_area_mm2": 26.120000000000005,
+            "new_area_at_least_one_um_mm2": 17.260000000000005,
+            "max_ledger_error": 5.054564318385246e-05
+          }
+        ],
+        "25": [
+          {
+            "deposited": 373.98998,
+            "picked_up": 73.64637,
+            "pressure_displaced": 82.51263411759584,
+            "brush_load": 2023.41352,
+            "tagged_pickup": 73.64636811783367,
+            "tagged_print": 38.49125477758988,
+            "tagged_held": 35.15512238751545,
+            "new_area_mm2": 39.800000000000004,
+            "new_area_at_least_one_um_mm2": 25.105000000000004,
+            "max_ledger_error": 0.000139
+          },
+          {
+            "deposited": 130.05241,
+            "picked_up": 0.0,
+            "pressure_displaced": 25.363931974260186,
+            "brush_load": 1893.36105,
+            "tagged_pickup": 0.0,
+            "tagged_print": 21.64501262552365,
+            "tagged_held": 13.510111351388142,
+            "new_area_mm2": 26.215000000000003,
+            "new_area_at_least_one_um_mm2": 17.322500000000005,
+            "max_ledger_error": 8.3e-05
+          },
+          {
+            "deposited": 115.25469,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.865137321415624,
+            "brush_load": 1778.10638,
+            "tagged_pickup": 0.0,
+            "tagged_print": 7.747249599595552,
+            "tagged_held": 5.762862833259115,
+            "new_area_mm2": 26.065000000000005,
+            "new_area_at_least_one_um_mm2": 17.237500000000004,
+            "max_ledger_error": 8.9e-05
+          }
+        ],
+        "75": [
+          {
+            "deposited": 314.43123,
+            "picked_up": 99.6818,
+            "pressure_displaced": 54.03390972764653,
+            "brush_load": 2109.00772,
+            "tagged_pickup": 99.68180214228167,
+            "tagged_print": 48.96602921129597,
+            "tagged_held": 50.715797110065424,
+            "new_area_mm2": 34.040000000000006,
+            "new_area_at_least_one_um_mm2": 19.575000000000003,
+            "max_ledger_error": 0.000161
+          },
+          {
+            "deposited": 136.20277,
+            "picked_up": 0.0,
+            "pressure_displaced": 25.736331276165835,
+            "brush_load": 1972.80486,
+            "tagged_pickup": 0.0,
+            "tagged_print": 30.96337515453433,
+            "tagged_held": 19.752423032648657,
+            "new_area_mm2": 26.522500000000004,
+            "new_area_at_least_one_um_mm2": 17.472500000000004,
+            "max_ledger_error": 7.7e-05
+          },
+          {
+            "deposited": 120.92873,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.928615841189476,
+            "brush_load": 1851.87612,
+            "tagged_pickup": 0.0,
+            "tagged_print": 11.012304141896399,
+            "tagged_held": 8.740120831638814,
+            "new_area_mm2": 26.055000000000007,
+            "new_area_at_least_one_um_mm2": 17.255000000000003,
+            "max_ledger_error": 7.807334122311715e-05
+          }
+        ]
+      },
+      "8": {
+        "0": [
+          {
+            "deposited": 396.98174,
+            "picked_up": 71.95573,
+            "pressure_displaced": 96.32274587876799,
+            "brush_load": 1998.73106,
+            "tagged_pickup": 71.9557279922861,
+            "tagged_print": 39.13948479188452,
+            "tagged_held": 32.81625477714039,
+            "new_area_mm2": 40.91250000000001,
+            "new_area_at_least_one_um_mm2": 28.625000000000007,
+            "max_ledger_error": 0.00012431288121206308
+          },
+          {
+            "deposited": 127.75184,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.68830218519084,
+            "brush_load": 1870.97925,
+            "tagged_pickup": 0.0,
+            "tagged_print": 20.200874420409168,
+            "tagged_held": 12.615380700218878,
+            "new_area_mm2": 22.479375000000005,
+            "new_area_at_least_one_um_mm2": 16.911250000000003,
+            "max_ledger_error": 0.00012400204886375832
+          },
+          {
+            "deposited": 113.32578,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.353589373268953,
+            "brush_load": 1757.65344,
+            "tagged_pickup": 0.0,
+            "tagged_print": 7.271369675989413,
+            "tagged_held": 5.344011455985399,
+            "new_area_mm2": 22.398750000000003,
+            "new_area_at_least_one_um_mm2": 16.851250000000004,
+            "max_ledger_error": 0.00012358143274227018
+          }
+        ],
+        "25": [
+          {
+            "deposited": 373.86329,
+            "picked_up": 72.6049,
+            "pressure_displaced": 81.64720289867418,
+            "brush_load": 2022.49864,
+            "tagged_pickup": 72.6048952550015,
+            "tagged_print": 38.077746751085165,
+            "tagged_held": 34.52715008780236,
+            "new_area_mm2": 38.91062500000001,
+            "new_area_at_least_one_um_mm2": 27.054375000000004,
+            "max_ledger_error": 0.000154
+          },
+          {
+            "deposited": 129.84046,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.758321042172135,
+            "brush_load": 1892.65819,
+            "tagged_pickup": 0.0,
+            "tagged_print": 21.287472745037615,
+            "tagged_held": 13.239681179933466,
+            "new_area_mm2": 22.462500000000006,
+            "new_area_at_least_one_um_mm2": 16.915000000000003,
+            "max_ledger_error": 0.000151
+          },
+          {
+            "deposited": 115.15087,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.352757317160474,
+            "brush_load": 1777.50727,
+            "tagged_pickup": 0.0,
+            "tagged_print": 7.6268867541801555,
+            "tagged_held": 5.612794827214906,
+            "new_area_mm2": 22.351250000000004,
+            "new_area_at_least_one_um_mm2": 16.813750000000002,
+            "max_ledger_error": 0.000193
+          }
+        ],
+        "75": [
+          {
+            "deposited": 314.01622,
+            "picked_up": 98.28693,
+            "pressure_displaced": 53.172113809864996,
+            "brush_load": 2108.02785,
+            "tagged_pickup": 98.28693155540566,
+            "tagged_print": 48.32795335110977,
+            "tagged_held": 49.95900495226589,
+            "new_area_mm2": 32.448750000000004,
+            "new_area_at_least_one_um_mm2": 21.288125000000004,
+            "max_ledger_error": 0.00010897202236748171
+          },
+          {
+            "deposited": 135.90404,
+            "picked_up": 0.0,
+            "pressure_displaced": 22.144762575059744,
+            "brush_load": 1972.12388,
+            "tagged_pickup": 0.0,
+            "tagged_print": 30.550681463514803,
+            "tagged_held": 19.40833357120744,
+            "new_area_mm2": 22.793750000000003,
+            "new_area_at_least_one_um_mm2": 17.048750000000002,
+            "max_ledger_error": 9.89923487928479e-05
+          },
+          {
+            "deposited": 120.81193,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.404714846225854,
+            "brush_load": 1851.31202,
+            "tagged_pickup": 0.0,
+            "tagged_print": 10.875898765681438,
+            "tagged_held": 8.532436420130974,
+            "new_area_mm2": 22.343125000000004,
+            "new_area_at_least_one_um_mm2": 16.821250000000003,
+            "max_ledger_error": 9.737572475287948e-05
+          }
+        ]
+      }
+    },
+    "set": {
+      "4": {
+        "0": [
+          {
+            "deposited": 378.8842,
+            "picked_up": 0.0,
+            "pressure_displaced": 87.27693985223895,
+            "brush_load": 1944.87301,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 38.540000000000006,
+            "new_area_at_least_one_um_mm2": 24.437500000000004,
+            "max_ledger_error": 0.000215
+          },
+          {
+            "deposited": 119.99747,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.697910001076554,
+            "brush_load": 1824.87547,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 26.242500000000007,
+            "new_area_at_least_one_um_mm2": 17.267500000000002,
+            "max_ledger_error": 0.000149
+          },
+          {
+            "deposited": 104.76638,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.45835863651367,
+            "brush_load": 1720.10917,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 26.135000000000005,
+            "new_area_at_least_one_um_mm2": 17.167500000000004,
+            "max_ledger_error": 0.000227
+          }
+        ],
+        "25": [
+          {
+            "deposited": 357.19477,
+            "picked_up": 0.0,
+            "pressure_displaced": 73.73234226729298,
+            "brush_load": 1966.56229,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 37.01250000000001,
+            "new_area_at_least_one_um_mm2": 23.012500000000003,
+            "max_ledger_error": 7.1e-05
+          },
+          {
+            "deposited": 122.23379,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.734265722060226,
+            "brush_load": 1844.32853,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 26.235000000000007,
+            "new_area_at_least_one_um_mm2": 17.275000000000002,
+            "max_ledger_error": 0.000101
+          },
+          {
+            "deposited": 106.64243,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.471097003279446,
+            "brush_load": 1737.68621,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 26.130000000000006,
+            "new_area_at_least_one_um_mm2": 17.190000000000005,
+            "max_ledger_error": 0.00021
+          }
+        ],
+        "75": [
+          {
+            "deposited": 296.5509,
+            "picked_up": 0.0,
+            "pressure_displaced": 46.709249162808845,
+            "brush_load": 2027.20617,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 31.832500000000007,
+            "new_area_at_least_one_um_mm2": 18.432500000000005,
+            "max_ledger_error": 7.5e-05
+          },
+          {
+            "deposited": 126.26739,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.829914813604507,
+            "brush_load": 1900.93883,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 26.217500000000005,
+            "new_area_at_least_one_um_mm2": 17.287500000000005,
+            "max_ledger_error": 0.000124
+          },
+          {
+            "deposited": 110.91053,
+            "picked_up": 0.0,
+            "pressure_displaced": 24.448991396664518,
+            "brush_load": 1790.02835,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 26.127500000000005,
+            "new_area_at_least_one_um_mm2": 17.207500000000003,
+            "max_ledger_error": 0.000183
+          }
+        ]
+      },
+      "8": {
+        "0": [
+          {
+            "deposited": 379.13504,
+            "picked_up": 0.0,
+            "pressure_displaced": 82.99350696057496,
+            "brush_load": 1944.62199,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 37.13125000000001,
+            "new_area_at_least_one_um_mm2": 26.359375000000004,
+            "max_ledger_error": 0.000139
+          },
+          {
+            "deposited": 119.93341,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.159387682392182,
+            "brush_load": 1824.68854,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 22.475625000000004,
+            "new_area_at_least_one_um_mm2": 16.891875000000002,
+            "max_ledger_error": 0.000189
+          },
+          {
+            "deposited": 104.76775,
+            "picked_up": 0.0,
+            "pressure_displaced": 20.9765818917453,
+            "brush_load": 1719.92081,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 22.417500000000004,
+            "new_area_at_least_one_um_mm2": 16.808750000000003,
+            "max_ledger_error": 0.000175
+          }
+        ],
+        "25": [
+          {
+            "deposited": 357.37846,
+            "picked_up": 0.0,
+            "pressure_displaced": 69.70539715979935,
+            "brush_load": 1966.37885,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 35.566250000000004,
+            "new_area_at_least_one_um_mm2": 24.903750000000006,
+            "max_ledger_error": 0.000141
+          },
+          {
+            "deposited": 122.21835,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.187610825258673,
+            "brush_load": 1844.16055,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 22.470000000000006,
+            "new_area_at_least_one_um_mm2": 16.893750000000004,
+            "max_ledger_error": 0.000186
+          },
+          {
+            "deposited": 106.65867,
+            "picked_up": 0.0,
+            "pressure_displaced": 20.988635576212687,
+            "brush_load": 1737.50193,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 22.416875000000005,
+            "new_area_at_least_one_um_mm2": 16.819375000000004,
+            "max_ledger_error": 0.000241
+          }
+        ],
+        "75": [
+          {
+            "deposited": 296.46766,
+            "picked_up": 0.0,
+            "pressure_displaced": 42.912337011564155,
+            "brush_load": 2027.28946,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 30.104375000000005,
+            "new_area_at_least_one_um_mm2": 20.058750000000003,
+            "max_ledger_error": 0.00012119751596628703
+          },
+          {
+            "deposited": 126.22997,
+            "picked_up": 0.0,
+            "pressure_displaced": 21.284809524076874,
+            "brush_load": 1901.05958,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 22.468125000000004,
+            "new_area_at_least_one_um_mm2": 16.901875000000004,
+            "max_ledger_error": 0.00012119751596628703
+          },
+          {
+            "deposited": 110.93681,
+            "picked_up": 0.0,
+            "pressure_displaced": 20.973945196714467,
+            "brush_load": 1790.12279,
+            "tagged_pickup": 0.0,
+            "tagged_print": 0.0,
+            "tagged_held": 0.0,
+            "new_area_mm2": 22.417500000000004,
+            "new_area_at_least_one_um_mm2": 16.835000000000004,
+            "max_ledger_error": 0.00012119751596628703
+          }
+        ]
+      }
+    }
+  },
+  "registered_bands": {
+    "front": {
+      "area_mm2": 3.15,
+      "stock_net_relief_nl": 0.6565404459834083,
+      "adaptive_net_relief_nl": 0.6085646182298646,
+      "mean_shift_to_equal_stock_um": 0.20842553840743122,
+      "mean_shift_to_equal_difference_um": 0.015230421509061492
+    },
+    "left": {
+      "area_mm2": 0.9500000000000002,
+      "stock_net_relief_nl": 0.35472514033317526,
+      "adaptive_net_relief_nl": 0.3861941456794736,
+      "mean_shift_to_equal_stock_um": 0.37339488456123704,
+      "mean_shift_to_equal_difference_um": 0.03312526878557717
+    },
+    "right": {
+      "area_mm2": 0.9500000000000002,
+      "stock_net_relief_nl": 0.5919701293110843,
+      "adaptive_net_relief_nl": 0.7130420818924896,
+      "mean_shift_to_equal_stock_um": 0.6231264519064044,
+      "mean_shift_to_equal_difference_um": 0.1274441606120056
+    }
+  }
+}

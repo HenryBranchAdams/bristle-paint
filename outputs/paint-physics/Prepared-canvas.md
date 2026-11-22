@@ -66,6 +66,33 @@ In the normal recovery trial, the same medium wiped gesture lost contact repeate
 
 **Physical comparison still needed.** Register bare smooth and primed coupons, weigh the same brush before and after each pass, and repeat these four gestures at controlled speed and normal load. Record the actual commercial batch, preparation, warp direction and mounting. Capture whole marks, native details and wet heights in valleys and over crowns at matched times. Reserve fresh patches before fitting. This comparison can establish whether the effective support retains the right amount of weave through a thin film and whether the loaded body fills it enough. A timed uptake comparison and a stretched-versus-rigid contact test can then establish whether either effect matters at this scale. [Working-surface roadmap](Roadmap.md#the-working-surface-and-the-light-it-returns)
 
+## How the mounting changes approach and relief
+
+Del Sette and colleagues advanced a rear probe by 1 and 2 mm on a historical stretched canvas and saw maximum changes of about 0.9 and 1.5 mm on the front. They measured the moving surface relative to references fixed to the stretcher. Iaccarino Idelson also records force and deflection together and reports a stiffer response near the perimeter. These measurements establish a separate contribution from the moving support. The deflection of an artist’s primed canvas under this flat brush still needs its own force and motion readings. [Published maps in Figure 7](https://doi.org/10.1186/s40494-017-0135-4) · [Force and displacement apparatus](https://www.antonioiaccarinoidelson.com/research-project/paintings-mechanical-response-to-an-out-of-plane-force/)
+
+In a simulation, the same ferrule path loses 25 or 75 µm of normal approach at the 0.60 pressure command. The imposed loss grows in proportion to the command and vanishes at release. These are sensitivity inputs for the existing 500 µm approach range. Each clean case uses one charge for three pulls with fixed timing, angle and ground. In the wet case both prints land at their original approaches after the changed crossing.
+
+| Prepared control at 50 µm material pitch | Rigid | 25 µm movement | 75 µm movement |
+| --- | ---: | ---: | ---: |
+| First loaded deposit, native volume | 802.69 | 769.46 | 689.64 |
+| Third light deposit, native volume | 9.20 | 8.84 | 9.57 |
+| New film at least 1 µm deep on the third light pull, mm² | 1.84 | 1.25 | 0.70 |
+| Gross pressure relocation in the wet crossing, native volume | 97.08 | 82.51 | 54.03 |
+| First and second receiver blue, native volume | 20.51 / 7.37 | 21.65 / 7.75 | 30.96 / 11.01 |
+
+The 75 µm arm left a little more paint on the third light pull and reduced the area of its substantial tracks by 62%. The same trend held at 25 µm grid pitch and on smooth support. Blue pickup grew from 72.88 to 99.68 units in the wet crossing. The genuinely set donor gave zero blue pickup and zero on both prints throughout. A change in effective approach can therefore alter both the depleted mark and the next two landings. [Matched physical widths, two surfaces, wet and set donors and balance checks](evidence/support-motion/sensitivity.json)
+
+![Three pulls from one light charge at three effective approaches](evidence/support-motion/Light-pulls.png)
+
+Motion also affects the height measurement itself. Across the frozen crossing’s 3.15 mm² front band, a mean vertical error of 0.208 µm equals the full 0.657 nL relief that oil-fast predicts. A mean error of 0.015 µm equals the difference between oil-fast and the swept-pressure trial there. Those are band-average errors. Estimate support motion at the same time as the wet scan before using those small differences to select a solver. The scorer now subtracts an independently supplied support-motion field on the shared valid area. A manufactured scan with partial overlap recovers a known −40 µm film change beneath two different amounts of downward cloth motion. [Band sensitivity](evidence/support-motion/sensitivity.json) · [Manufactured comparison](evidence/support-motion/registered-control.json) · [Capture fields](Registered-capture.md#compare-moving-wet-relief-ahead-of-and-beside-the-brush)
+
+Use oil-fast for painting. For the first physical comparison, rigidly backing the primed coupon and matching it to a smooth control isolates the surface preparation. On a repeat with the same preparation stretched, record ferrule height, normal force and local support motion together. Compare equal handle travel and equal measured force to tell whether a correction to effective approach is enough. The model still needs a bare prepared height map across several weave repeats.
+
+```sh
+python3 bench/support_motion.py /tmp/bristle-support-motion
+python3 outputs/paint-physics/bench/successive_pull_checks.py
+```
+
 ## Import a measured support
 
 Export a blank oil-fast journal and supply a bare height raster in micrometres. The packed study embeds the heights and saves their physical pitch and datum with the painting. It keeps the exported brush, contact sampling, tip transfer and pressure solver. The scan and canvas must cover the same physical rectangle. At the starter's 0.05 mm material pitch, this example takes a 30 × 15 mm scan. The indentation and paint-depth values shown are the starter's modeled settings. [Import tool](../flat-oil-ground/bench/pack_ground.py)

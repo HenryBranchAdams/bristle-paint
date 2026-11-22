@@ -109,6 +109,7 @@ def compare(spec, frozen, capture, observation_path):
     model_edges = cell_edges(spec["origin_xy_mm"], spec["pitch_xy_mm"], change.shape)
     result = dict(model_stroke_ms=spec["model_stroke_ms"], residual_basis=spec["residual_basis"], bands={})
     measured_edges = None
+    support_motion = None
     if capture:
         times = capture["capture_ms"]
         if not isinstance(times, list) or len(times) != 2:
@@ -121,12 +122,22 @@ def compare(spec, frozen, capture, observation_path):
         with np.load(observation_path(capture["file"]), allow_pickle=False) as scan:
             observed, valid = scan["height_change_um"], scan["valid"]
             origin, pitch = scan["origin_xy_mm"], scan["pitch_xy_mm"]
+            if ("support_motion_um" in scan) != ("support_valid" in scan):
+                raise ValueError("provide support_motion_um and support_valid together")
+            if "support_motion_um" in scan:
+                support_motion, support_valid = scan["support_motion_um"], scan["support_valid"]
         if (observed.ndim != 2 or not observed.size or observed.dtype.kind not in "fiu" or
                 valid.shape != observed.shape or valid.dtype != bool or
                 not np.isfinite(observed[valid]).all()):
             raise ValueError("the registered scan needs signed heights and a matching valid mask")
         if origin.shape != (2,) or pitch.shape != (2,) or not np.isfinite([origin, pitch]).all() or np.any(pitch <= 0):
             raise ValueError("register the crossing scan's origin and positive pitches in mm")
+        if support_motion is not None:
+            if (support_motion.shape != observed.shape or support_motion.dtype.kind not in "fiu" or
+                    support_valid.shape != observed.shape or support_valid.dtype != bool or
+                    not np.isfinite(support_motion[support_valid]).all()):
+                raise ValueError("the registered support motion needs signed heights and a matching valid mask")
+            valid = valid & support_valid
         if result["paired"]:
             measured_edges = cell_edges(origin, pitch, observed.shape)
 
@@ -144,9 +155,13 @@ def compare(spec, frozen, capture, observation_path):
             mask = valid[scan]
             if mask.any():
                 volumes = area[mask] / 1000
-                measured = float(np.sum(observed[scan][mask]*volumes))
+                surface = float(np.sum(observed[scan][mask]*volumes))
                 predicted = float(np.sum(change[native][mask]*volumes))
-                region["compared"] = dict(area_mm2=float(area[mask].sum()), measured_mm3=measured,
-                                          predicted_mm3=predicted, residual_mm3=predicted-measured)
+                compared = dict(area_mm2=float(area[mask].sum()), measured_mm3=surface, predicted_mm3=predicted)
+                if support_motion is not None:
+                    motion = float(np.sum(support_motion[scan][mask]*volumes))
+                    compared.update(raw_surface_mm3=surface, support_motion_mm3=motion, measured_mm3=surface-motion)
+                compared["residual_mm3"] = predicted-compared["measured_mm3"]
+                region["compared"] = compared
         result["bands"][name] = region
     return result
