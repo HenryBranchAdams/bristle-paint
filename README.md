@@ -8,6 +8,8 @@ Use `paint.py revise-stroke` to edit a saved stroke, replay later marks on a new
 
 A saved study can add a knife, card, compliant edge, wiping pad or seeded sponge, and can select mechanically distinct flat brush profiles. They work on the same native paint, keep their own loads, and show their changes in relief replay. [Tool setup and recipes](Agent-guide.md#spread-scrape-or-lift-with-a-second-tool)
 
+Use the browser viewer to relight and inspect native paint from a fixture or an active painting session. [Viewer setup](integrations/web-viewer/README.md) · [Live session](integrations/web-viewer/live/README.md)
+
 ## Start with the oil flat
 
 Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at each new landing. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.

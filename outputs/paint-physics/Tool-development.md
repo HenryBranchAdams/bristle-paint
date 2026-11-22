@@ -69,3 +69,14 @@ On Apple Silicon, kernel `e93051ff085ad0e7` passed the strict 56-group regressio
 | [#12 Live publication](https://github.com/HenryBranchAdams/bristle-paint/issues/12) | [Live painting publication](codex://threads/6b035d05-5c20-83ea-a5f5-b7f6c027b0e5) | `tools/live-surface-publication` |
 
 The two consumers began against v1 at `78398e1`. The renderer owns decoding and applying wire frames in TypeScript. The bridge owns transport, delivery and observation of committed session state. Coordination checks both against the same native fixture before linking them in the live demo.
+
+
+The [viewer at bdd714e](https://github.com/HenryBranchAdams/bristle-paint/commit/bdd714e)
+and the [live bridge at 2dafde0](https://github.com/HenryBranchAdams/bristle-paint/commit/2dafde0)
+were integrated into one production build. The static fixture and live
+session modes share the frame decoder, camera, lighting and controls.
+The combined acceptance run used the exact shared wire bytes in the
+browser and FFrames. It advanced a real session through the compact tool
+sequence and a settling wait, reconnected, and checked final browser
+payload equality. [Viewer receipt](../../integrations/web-viewer/README.md#apple-silicon-acceptance) ·
+[Live receipt](../../integrations/web-viewer/live/README.md#combined-build-on-apple-silicon)

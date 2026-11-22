@@ -152,3 +152,25 @@ remained fixed.
 [Wait grazing](evidence/rest-grazing.png) ·
 [Wait with light moved](evidence/rest-grazing-light-110.png) ·
 [Raw measurements and journal digests](evidence/receipt.json)
+
+
+## Combined build on Apple Silicon
+
+The unified production page ran the brush, knife, pad and 100 ms settling
+wait on Chrome 157 through Apple Metal. The browser advanced through
+revision 5, reloaded to a full snapshot, and retained the last complete
+surface when the bridge closed. The final browser payload SHA-256 was
+`91c138dbe95393b460a0d470f73f5224e5726fa9d1931ec5d664101d8c1e930a`.
+It matched a direct paired native read from the same committed revision.
+When rendering the fixture, the browser applied action updates in
+0.2–0.7 ms of CPU work. The 33,289-byte recovery snapshot took 2.6 ms.
+Loopback requests reached their last byte in 0.73–1.07 ms. The 200 ms
+poll interval remains separate. [Receipt](evidence/apple-metal.json) ·
+[Settled native relief](evidence/apple-metal-settled.png)
+
+In a full-canvas run, the bridge restored the 600 × 300 *Cutbank at Dusk*
+journal at the original revision 51. Replaying the saved history on cold
+start took 16.7 seconds. After that one restore, paired extraction
+took about 5 ms, encoding about 13 ms, and browser application about
+17 ms for the 1.26 MB snapshot. Camera and light updates stayed local.
+[Full-size browser view](../evidence/apple-metal/cutbank.png)

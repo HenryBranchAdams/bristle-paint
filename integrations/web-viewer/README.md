@@ -16,7 +16,7 @@ npm run build
 
 Open the URL printed by Vite. The build emits the demo and five binary fixture
 assets under `dist/`. Use Node 20.19+ or 22.12+ with npm. The browser requires
-WebGL2. The package has no Python build or server dependency.
+WebGL2. The static viewer builds and runs without Python. The same build can observe an existing paint session. [Live session setup](live/README.md)
 
 ## Viewer API
 
@@ -145,9 +145,13 @@ These profiles allow comparisons of registration and relief under a shared
 light direction. The different BRDF, filtering, exposure and shadow paths
 can change pixel brightness, highlight shape and crease visibility.
 
-Cloud had Chromium but lacked the pinned Rust toolchain. Exact field bytes
-were verified through archive packing and unpacking. The FFrames image
-comparison is pending a run on a host with that renderer.
+The comparison below used the same final payload and native scale, both at
+12° tilt, 318° camera azimuth, and a 315° key at 32° elevation. The browser
+shows the entire north-up panel with a dark margin. FFrames fits more
+tightly to the crop. Both show the scraped tracks at left and the wiped
+region at right. The browser's darker output reflects its exposure and
+shading settings. [Chrome image](evidence/apple-metal/browser-rake.png) ·
+[FFrames image](evidence/apple-metal/fframes-rake.png)
 
 ## Cloud browser receipt
 
@@ -190,3 +194,29 @@ program counts were zero. Three.js still reported one shared BRDF lookup
 texture in its counters, and Chromium confirmed the disposed viewer's
 WebGL context was lost. The replacement's unlit RGB read back within one
 RGB8 code per channel, with background outside its new bounds.
+
+
+## Apple Silicon acceptance
+
+Chrome 157.0.8103.80 used WebGL2 through ANGLE Metal on Apple M1 Pro. The
+automated browser test ran the 1120 × 540 desktop viewport and the 390 ×
+844 emulated mobile viewport. It verified fixture navigation, pointer
+orbit, local lighting, flat-height and unlit controls, same-patch normals,
+and 30 full-replacement cycles. The geometry count stayed at one during
+replacement. Disposal released the surface geometry and shader programs
+and lost the viewer-owned context. The no-error browser checks included
+page identity, a rendered canvas and the fixture revision selector.
+
+The 9,102-triangle fixture on the 1120 × 440 drawing buffer had a 0.10 ms
+median and 0.20 ms p95 overview render plus `gl.finish()`. The grazing
+view measured 0.30 ms median and 0.70 ms p95. The headless animation callback
+interval was 16.7 ms median in both views. These values describe the fixture
+and machine tested. Actual mobile hardware remains unmeasured.
+[Browser receipt](evidence/apple-metal/browser.json) · [Narrow viewport](evidence/apple-metal/mobile.png)
+
+The browser also opened the full 600 × 300 *Cutbank at Dusk* journal at
+revision 51. Its largest observed height was 739 µm above the datum at
+site (87,119). The saved ground already measured 682 µm at that site.
+The grazing view makes this and other narrow features visible in the
+actual material relief. [Full painting in the viewer](evidence/apple-metal/cutbank.png) ·
+[Grazing close-up](evidence/apple-metal/cutbank-grazing.png)

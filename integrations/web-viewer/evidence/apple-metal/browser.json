@@ -1,0 +1,152 @@
+{
+  "chromium": "157.0.8103.80",
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      780,
+      1338
+    ],
+    "devicePixelRatio": 2,
+    "horizontalOverflow": false
+  },
+  "platform": {
+    "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)"
+  },
+  "baseline": {
+    "geometries": 1,
+    "textures": 2,
+    "triangles": 9102,
+    "programs": 1,
+    "width": 1120,
+    "height": 440,
+    "eye": [
+      1.635954735651759e-19,
+      0.010715670945203284,
+      0.0026717168358922332
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "afterCycles": {
+    "geometries": 1,
+    "textures": 2,
+    "triangles": 9102,
+    "programs": 2,
+    "width": 1120,
+    "height": 440,
+    "eye": [
+      1.635954735651759e-19,
+      0.010715670945203284,
+      0.0026717168358922332
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "disposed": {
+    "geometries": 0,
+    "textures": 1,
+    "triangles": 9102,
+    "programs": 0,
+    "width": 1120,
+    "height": 440,
+    "eye": [
+      0.0007000000000000001,
+      0.0013125754180383761,
+      0.004039691755397636
+    ],
+    "target": [
+      0.0006999999999999999,
+      0,
+      0
+    ],
+    "contextLost": true,
+    "canLoseContext": true
+  },
+  "northUp": {
+    "camera": {
+      "geometries": 1,
+      "textures": 2,
+      "triangles": 9102,
+      "programs": 2,
+      "width": 1120,
+      "height": 440,
+      "eye": [
+        0.0017063480434498914,
+        0.010802384820895444,
+        -0.0015364026793019887
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "overview": {
+    "camera": {
+      "geometries": 1,
+      "textures": 2,
+      "triangles": 9102,
+      "programs": 2,
+      "width": 1120,
+      "height": 440,
+      "eye": [
+        1.635954735651759e-19,
+        0.010715670945203284,
+        0.0026717168358922332
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "renderAndFinishMs": {
+      "median": 0.10000002384185791,
+      "p95": 0.20000004768371582
+    },
+    "animationIntervalMs": {
+      "median": 16.699999999999818,
+      "p95": 16.700000000000273
+    }
+  },
+  "closeup": {
+    "camera": {
+      "geometries": 1,
+      "textures": 2,
+      "triangles": 9102,
+      "programs": 2,
+      "width": 1120,
+      "height": 440,
+      "eye": [
+        0.0007000000000000001,
+        0.0013125754180383761,
+        0.004039691755397636
+      ],
+      "target": [
+        0.0006999999999999999,
+        0,
+        0
+      ]
+    },
+    "renderAndFinishMs": {
+      "median": 0.30000007152557373,
+      "p95": 0.7000000476837158
+    },
+    "animationIntervalMs": {
+      "median": 16.699999999999818,
+      "p95": 16.700000000000273
+    }
+  }
+}
