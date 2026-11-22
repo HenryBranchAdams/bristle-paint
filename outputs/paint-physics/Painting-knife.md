@@ -38,6 +38,8 @@ The panel reads from top left to bottom right. The face and light edge share a c
 
 ![The same native panel under raking light](evidence/painting-knife/panel-rake.png)
 
+The FFrames CPU render includes 67 paired native states from the first spread through scraping at a saved pitch of 100 µm. It plays for 4.25 seconds at 24 fps. [FFrames replay](evidence/painting-knife/panel-fframes.mp4)
+
 The normal kernel was `08b20e6b1eeb2fdc`. The half-step comparison changes the maximum movement subdivision from 0.72 to 0.36 simulation units. It keeps the 0.10 mm pitch, the pose times and the contact coefficients. The normal and half-step runs use the same width and depth. [Saved panel](evidence/painting-knife/panel.json) · [Native measurements and engine ID](evidence/painting-knife/measurements.json) · [Half-step measurements](evidence/painting-knife/half-step.json)
 
 - The loaded face at 0.84 pressure left 1,059 pixels above 1 µm and transferred 85.34 native volume units. The edge at 0.42 pressure and 0.72 lean left 408 pixels above 1 µm and transferred 6.94 units. The face and lighter edge include different ground conditions. The latter runs over a synthetic corrugation whose crests interrupt the mark.
