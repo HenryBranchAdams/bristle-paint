@@ -96,6 +96,39 @@ PYTHONPATH=engine python3 bench/sideways_feed.py wet /tmp/sideways-wet --fine
 PYTHONPATH=engine python3 bench/sideways_feed.py painting /tmp/sideways-painting
 ```
 
+## Put the other edge down on the next pull
+
+Start with the same lightly and evenly wiped 3 mm flat. Make two pulls leaning toward one edge, then use the same twelve-width path and lift with the same edge, the other edge or a level ferrule. Hold the last two pulls on the original edge without a wipe or reload. Choose the pressures once on a dry smooth control so the three versions have the same mean summed firm indentation during travel. In the simulated prepared ground replay the two edge versions differ by at most 1.1% in this load proxy. Repeat with the signs mirrored, at half the movement step and at 25 µm material pitch.
+
+| Prepared ground at 50 µm, first two pulls leaning +0.62 | Same edge | Other edge | Level |
+| --- | ---: | ---: | ---: |
+| Third-pull deposit, native volume | 23.31 | 35.73 | 37.11 |
+| From the tagged interior of rarely touching hairs | 0.005 | 9.05 | 4.72 |
+| Fourth and fifth deposits on the original edge | 5.80 / 5.46 | 7.82 / 6.59 | 5.88 / 5.36 |
+
+The tag follows the tip and belly paint of hairs that bore on less than 10% of the second pull's steady travel. It leaves color and depth identical. On prepared ground the opposite edge releases 53–65% more on the third pull across the tested directions and samplings. On smooth ground the gain is 41–67%. Both later pulls are stronger when the third uses the other edge. Most of the tagged interior paint still stays on the flat. The visible stroke is a stronger pale band, with long parallel tracks. Even at 25 µm, the prepared late body has less than 0.03 mm² at least 5 µm thick. A richer edge helps one kind of depletion and still leaves the thin-track problem. [Coupon receipts](evidence/edge-lean/coupons.json)
+
+![Whole third pulls and native details on prepared and smooth controls](evidence/edge-lean/Third-pulls.png)
+
+In *Thaw at Dusk II*, the 11-pixel flat had received a top-up on range 0.35–1.0 before two glints leaned onto that side. On the third glint, reversing lean at matched dry overlap reduced net paint from 9.21 to 5.85 units and reduced paint from the top-up. At half the movement step the net deposits were 9.86 and 6.44. The next two glints gained slightly more paint at both steps. The native image shows a weaker, differently placed mark after switching, with the darker underpaint still visible. Use inventory to identify the likely fuller edge, then check the mark and its follow-through on a fork. Oil-fast stays the recommended setup. [Exact gestures and painted results](evidence/edge-lean/painting.json) · [Native painted detail](evidence/edge-lean/Thaw.png)
+
+The physical comparison can distinguish paint remaining on the edge that stays above the ground from paint held by bristles that already bear. Repeat the third gesture from a matched prior pair, with measured charge, normal force, tip contact and the wet profile on the same clock. [Force and contact capture](Registered-capture.md#compare-timed-contact-and-force)
+
+The public CLI replayed both prepared edge studies with exact decoded RGB at all three scored pulls. Repairing the shared contact audit's source anchor also restored the earlier sideways-feed runs. The labeled origin measurements matched the stored results, and the crossing study matched all 36 image digests and its recorded pickup, pressure displacement and receiver amounts on this Mac.
+
+```sh
+PYTHONPATH=engine python3 bench/edge_lean.py coupons /tmp/bristle-edge-coupons
+PYTHONPATH=engine python3 bench/edge_lean.py painting /tmp/bristle-edge-painting
+```
+
+### Repeating marks along the pull
+
+The smooth coupon shows a regular dotted pattern inside its tracks. On the same third pull, the strongest nearby height frequency at 50 µm and 25 µm corresponds to a period of 0.144 mm, close to the nominal spacing between movement samples. At 50 µm, quartering that step with the same charge and path reduces the normalized height amplitude above four cycles per millimetre from 0.230 to 0.023. Gross paint changes from 34.75 to 34.90 units, while area at least 1 µm deep in the same window falls from 14.94 to 10.24 mm². On prepared ground the high-frequency amplitude also falls, from 0.238 to 0.107. The simulated ripple can make part of a weak film look thicker. Sweeping the footprint at the normal step removes some of the ripple and leaves the same peak spacing. Test the direct transfer between fixed tip positions before changing how much paint the brush releases. [Both supports, material pitches and movement steps](evidence/edge-lean/cadence.json)
+
+```sh
+PYTHONPATH=engine python3 bench/edge_lean.py cadence /tmp/bristle-edge-cadence
+```
+
 ## Reproduce the earlier comparisons
 
 ```sh

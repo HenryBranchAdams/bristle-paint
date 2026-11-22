@@ -12,7 +12,7 @@ FIELDS = (
 )
 CORE_ID, EXTERIOR_ID = 6, 7
 HOP_ANCHOR = "            int n = std::max(1, int(std::ceil(sweep / .72)));"
-BOUNDS_ANCHOR = "            float transfer_force = force;\n            a.immersed_only = false;"
+BOUNDS_ANCHOR = "            a.immersed_only = false;"
 FIRM_ANCHOR = "                auto surfaces = interfaces_at(px, py, t);"
 AIR_ANCHOR = "                a.down = false;\n                a.x = target_x;\n                a.y = target_y;\n                continue;"
 SUPPORTED_ANCHOR = "            Sweep sweep{&a,old_x,old_y,travel,fed_travel,std::sqrt(transfer_force),contact_peel,dir_x,dir_y,hops};"

@@ -28,6 +28,8 @@ These seven actions fit a fresh 600 × 300 `--oil-fast` journal. Blue is tagged 
 
 `load` replaces the specified charge by default. Use `mode: "topup"` to add paint to the current charge. A `range` such as `[0,0.5]` follows the ferrule through rotation and works with `load` or `wipe`. Use a fractional wipe to trim a color or keep one edge charged. `inventory` reports the brush stores. Its bins help you find which side has paint left.
 
+If light pulls fade on one edge, check the stored charge before reloading. Positive lean favors the end of the brush range near 1 and negative lean favors the end near 0. Try the fuller edge on a test strip or a fork and check the next two pulls from the same brush. On a selectively topped-up brush, staying on the charged edge can give a stronger mark. [Compared pulls and a painted passage](outputs/paint-physics/Light-contact.md#put-the-other-edge-down-on-the-next-pull)
+
 ## Revise a gesture from feedback
 
 Read saved setup and recent actions with `{"op":"context"}` in the live process. To recover the crossing above, send `{"op":"context","action_revision":5}` or run this from a new shell.
