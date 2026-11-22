@@ -1,6 +1,6 @@
 // Optional acceptance runner. Set PLAYWRIGHT_MODULE to an installed Playwright package.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -43,8 +43,10 @@ def timed(self, action, *args, **kwargs):
 Engine.apply = timed
 runpy.run_path("paint.py", run_name="__main__")
 `;
-const engine = spawn(process.env.PYTHON ?? "python3", [
-  "-c", probe, "serve", join(tmp, "receipt.sqlite"), "--study", join(tmp, "study.json"),
+const python = process.env.PYTHON ?? "python3";
+const journal = join(tmp, "receipt.sqlite");
+const engine = spawn(python, [
+  "-c", probe, "serve", journal, "--study", join(tmp, "study.json"),
   "--context", "--live-assets", assets, "--live-crop", "12", "40", "110", "40", "--live-metrics",
 ], { cwd: root });
 const exited = once(engine, "exit");
@@ -136,6 +138,34 @@ try {
   await page.reload();
   await shown(5);
   assert.equal(receipt.applied.at(-1).revision, 5);
+  receipt.finalSurface = await page.evaluate(async () => {
+    const response = await fetch("/surface", { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not read the final surface");
+    const bytes = await response.arrayBuffer();
+    const offset = 12 + new DataView(bytes).getUint32(8, true);
+    const metadata = JSON.parse(new TextDecoder().decode(bytes.slice(12, offset)));
+    if (Object.hasOwn(metadata, "base")) throw new Error("Expected a recovery snapshot");
+    const digest = await crypto.subtle.digest("SHA-256", bytes.slice(offset));
+    const payloadHash = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
+    return { revision: metadata.target[1], digest: metadata.target[2], payloadHash };
+  });
+  const direct = JSON.parse(execFileSync(python, ["-c", `
+from contextlib import closing
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+sys.path.insert(0, "engine")
+from native_surface import extract
+from paint import Session
+with closing(Session(Path(sys.argv[1]), read_only=True)) as session:
+    session.sync()
+    surface = extract(session.engine, painting=session.identity, epoch="receipt", sequence=0,
+                      revision=session.revision, digest=session.digest, crop=(12, 40, 110, 40))
+    print(json.dumps(dict(revision=surface.stamp.revision, digest=surface.stamp.digest,
+                          payloadHash=sha256(surface.rgb + surface.height).hexdigest())))
+`, journal], { cwd: root, encoding: "utf8" }));
+  assert.deepEqual(receipt.finalSurface, direct);
   disconnected = true;
   await command({ op: "quit" });
   assert.deepEqual(await exited, [0, null]);
