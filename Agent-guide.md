@@ -63,6 +63,7 @@ In the reference run, `last_ms: 145` and `exponent: 2` kept blue pickup at about
 | --- | --- |
 | How does the new mark look in the painting? | `observe` with `view_divisor` for an overview, then a native `crop` for track and edge detail. |
 | Is a pale passage thin or actually open? | `observe` with `paint_summary` for the amount and positive cells. For a closer diagnosis, use `measure` on a crop to compare amount, occupancy and appearance. |
+| Did a wet pass build paint where I wanted it? | Subtract `last_stroke.picked_up` from `last_stroke.deposited` for the whole stroke. Use matching `observe` crops with `paint_summary` before and after to check the region you meant to thicken. |
 | Has the flat lost its charge, or is the paint farther up the brush? | `inventory` before another `load`. Use `bins` to inspect the charged edge and `weigh` when the setup has a mass calibration. |
 | Did blue move onto the brush and into later marks? | `carry` with `after` set to the donor stroke’s revision. Bound the `source` or `receiver` to answer a location-specific question. |
 | Which bristles made the mark, and what sits underneath it? | `trace` or `measure` with `layers` on a small crop. These detailed reads can replay history and generate large files. |

@@ -52,3 +52,34 @@ python3 paint.py regress --strict-reference
 ```
 
 The public regression exercises journal append, retry, fork, measure, export and replay. The loaded pull, dry tail and wet crossing matched the archived kernel pixel for pixel on the tested host. [Kernel, compiler, fork revisions and pixel deltas](evidence/swept-transfer/verification.json)
+
+## Where a wet pass takes and leaves paint
+
+The bench moves the pickup footprint by half its radius along the tip's local motion in either direction. Its shape, nominal pickup law, direct deposit footprint and pressure solver are shared. On a uniform wet bed the amount picked up is the same for the translated footprints. The measured center moves by the requested distance for a single tip and for two overlapping tips, in both travel directions at 50 and 25 µm. In a separate test, paint about to land in the current stamp shields as much older paint as the same amount landed in an earlier stamp. The test leaves that new paint in the top coat and preserves the remaining workability of the older coat. This isolates the ordering of local pickup and deposit. Chu and colleagues used a snapshot to avoid repeatedly exchanging recently deposited paint in digital brushing. That supports checking where exchange occurs. Offset and shielding values here are sensitivity tests. [Footprint and overlap controls](evidence/pickup-placement/controls.json) · [Chu et al., 2010](https://www.microsoft.com/en-us/research/wp-content/uploads/2010/06/PaintModel_NPAR_2010.pdf)
+
+Every arm reproduced the native crop pixels and net paint of the three loaded and wiped pulls on each initially bare support. The tested differences in gross pressure displacement on those pulls were under 2 × 10⁻¹⁴ native units. A set donor yielded zero tagged pickup and two clean prints with zero donor. On the fresh stripe at 50 µm, pickup behind the tip increased net paint in the original wet region from 96.63 to 99.35 units and changed the gain on bare ground from 227.53 to 227.24. Blue pickup fell 4.4–4.7% across the three samplings. The first receiver got 2.5–3.0% less blue and the second got 3.4–4.1% less. Gross pressure displacement rose 0.5–0.7%. The clean prints used the normal pickup rule. [Loaded and wiped controls](evidence/pickup-placement/clean.json) · [Wet and set donors, transfer routes and later prints](evidence/pickup-placement/wet.json)
+
+The painted comparisons each forked three passes from a single charge over the same existing paint. One revisits the region in Thaw II where gross pickup nearly matched gross delivery. The other uses previously untested actions 69–71 from the original Thaw. The tracer follows the paint present on the canvas at each fork. Stock laid 551 and 1,578 gross units respectively at 50 µm. The net gains were much smaller.
+
+| Wet passage over three passes | Movement step | Oil-fast net paint | Pickup behind | Deposit shields |
+| --- | --- | ---: | ---: | ---: |
+| Thaw II | Usual | +9.22 | +23.28 | +33.08 |
+| Thaw II | Half | +11.80 | +24.03 | +21.63 |
+| Thaw | Usual | +242.96 | +290.24 | +272.22 |
+| Thaw | Half | +243.30 | +290.57 | +257.18 |
+
+Pickup behind retained more paint at both movement steps. Nearly all of the gain was on areas already wet when the pass began. The first held-out stroke under oil-fast lifted 40 units more than it laid during the first quarter of travel and laid 57 more than it lifted during the last quarter. Counting the imminent deposit as a shield also retained more paint, with a smaller gain as brush movement was sampled more finely. [Thaw II transfer and wet regions](evidence/pickup-placement/painting.json) · [Held-out Thaw transfer and wet regions](evidence/pickup-placement/held-out.json)
+
+![Three stages of the held-out Thaw passage under the same directional side light. Columns show ordinary pickup, pickup ahead, pickup behind and deposit shielding. Every crop is at native size.](evidence/pickup-placement/Thaw-side-light.png)
+
+Side light shows the relief under the marks. Moving pickup behind changed fewer than 0.9% of native side-lit crop pixels by five or more RGB levels on either passage. The current recommendation remains oil-fast. The next physical comparison should measure entry loss, exit gain and both prints on one registered stripe. Differences in thickness across physical repeats will help distinguish a useful change from a redistribution too small to matter in a painting. [Thaw II with the usual color view](evidence/pickup-placement/Thaw-II.png) · [Registered overpainting method](Registered-capture.md#one-physical-comparison)
+
+Run in the bench environment from the repository root.
+
+```sh
+PYTHONPATH=engine python3 bench/pickup_placement.py controls /tmp/pickup-controls
+PYTHONPATH=engine python3 bench/pickup_placement.py clean /tmp/pickup-clean
+PYTHONPATH=engine python3 bench/pickup_placement.py wet /tmp/pickup-wet
+PYTHONPATH=engine python3 bench/pickup_placement.py painting /tmp/pickup-thaw-ii --side-light
+PYTHONPATH=engine python3 bench/pickup_placement.py held-out /tmp/pickup-thaw --side-light
+```

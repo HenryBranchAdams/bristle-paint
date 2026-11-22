@@ -1,0 +1,2095 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "arms": [
+    [
+      "Oil-fast",
+      0.0,
+      false
+    ],
+    [
+      "Pickup ahead",
+      0.5,
+      false
+    ],
+    [
+      "Pickup behind",
+      -0.5,
+      false
+    ],
+    [
+      "Deposit shields",
+      0.0,
+      true
+    ]
+  ],
+  "results": {
+    "source_sha256": "38a52b6aee306a2e9b2b28d4fa6ae4f31dd70604218776a15a8edac28c37b5a6",
+    "load_index": 67,
+    "strokes": [
+      69,
+      70,
+      71
+    ],
+    "rows": {
+      "1": {
+        "Oil-fast": [
+          {
+            "laid": 527.98356,
+            "picked": 475.31590380831256,
+            "donor": 269.5335579524592,
+            "moved": 127.73282634646901,
+            "remaining": 2878.59664,
+            "held": 205.78241960448014,
+            "pickup": 475.3159,
+            "net_volume": 52.667662462219596,
+            "net_tag": -205.78234731033444,
+            "routes": {
+              "volume": {
+                "pickup": 475.31590380831256,
+                "tip": 295.9261105334196,
+                "flank": 191.06798299340113,
+                "peeling_sheet": 39.31756805099127,
+                "between_hairs": 1.4289873856891921,
+                "foot": 0.2429220617050774
+              },
+              "donor": {
+                "pickup": 475.31590380831256,
+                "tip": 135.25061589574048,
+                "flank": 122.8509374950473,
+                "peeling_sheet": 11.349760807008238,
+                "between_hairs": 0.07497126331752087,
+                "foot": 0.007272473225852619
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 52.667662462219596,
+                "net_tag": -205.78234731033444,
+                "direct_net": 52.667667216890315,
+                "pressure_net": -4.754670714923748e-06,
+                "positive_pressure": 25.08998821571864,
+                "cells_gaining_five_um": 5885,
+                "cells_losing_five_um": 3017
+              }
+            },
+            "quarters": [
+              {
+                "placed": 91.63361867192569,
+                "picked": 131.73986392403714
+              },
+              {
+                "placed": 159.97171688763683,
+                "picked": 152.38886349372964
+              },
+              {
+                "placed": 164.5257481105761,
+                "picked": 136.2225786227829
+              },
+              {
+                "placed": 111.85248735506421,
+                "picked": 54.96459776776288
+              }
+            ],
+            "ledger_error": 0.003629,
+            "scale": 21.315048193808373,
+            "strong_resumptions": 0,
+            "rgb_sha256": "567f8c64f631721e5c463edd1b9c9fb402b5337615e6c2a0fb85c545405eb0a0",
+            "raking_rgb_sha256": "b34cab201a774c9dfa79216fa85026127194833b9e17b0ee2c8fa9d4fb1712b1"
+          },
+          {
+            "laid": 659.39923,
+            "picked": 508.22273900993713,
+            "donor": 478.3815213613273,
+            "moved": 151.3975628184592,
+            "remaining": 2727.42028,
+            "held": 235.623676993899,
+            "pickup": 508.22274,
+            "net_volume": 151.17650210306093,
+            "net_tag": -29.84122261153332,
+            "routes": {
+              "volume": {
+                "pickup": 508.22273900993713,
+                "tip": 404.2772777185936,
+                "flank": 216.59354937469456,
+                "peeling_sheet": 37.10023737800142,
+                "between_hairs": 1.344137551052958,
+                "foot": 0.08404349117602404
+              },
+              "donor": {
+                "pickup": 508.22273900993713,
+                "tip": 267.8404220663677,
+                "flank": 197.48292406021577,
+                "peeling_sheet": 12.898130239367404,
+                "between_hairs": 0.15695207537651815,
+                "foot": 0.003092948630922523
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.389541777702739,
+                "net_tag": 0.24365753314638283,
+                "direct_net": 0.0,
+                "pressure_net": 0.389541777702739,
+                "positive_pressure": 0.389541777702739,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 150.78696032535817,
+                "net_tag": -30.0848801446797,
+                "direct_net": 151.17650650358482,
+                "pressure_net": -0.38954617822664184,
+                "positive_pressure": 30.38072631309936,
+                "cells_gaining_five_um": 9109,
+                "cells_losing_five_um": 2118
+              }
+            },
+            "quarters": [
+              {
+                "placed": 147.88156041612646,
+                "picked": 133.25173589728763
+              },
+              {
+                "placed": 189.4719326697192,
+                "picked": 149.631146854097
+              },
+              {
+                "placed": 188.0394724098407,
+                "picked": 137.0194262728792
+              },
+              {
+                "placed": 134.00628001783437,
+                "picked": 88.32042998567208
+              }
+            ],
+            "ledger_error": 0.003799,
+            "scale": 28.739477638678586,
+            "strong_resumptions": 0,
+            "rgb_sha256": "ff0604a8ecc7dc57f94d33e37118d4854e281d0677952f7c196f6a2be8ed0743",
+            "raking_rgb_sha256": "2b0a0ed1194f7b5f8ce40425f653a09c3d759b6bc5561f2e413356d3637111a4"
+          },
+          {
+            "laid": 390.59888,
+            "picked": 351.4881176169432,
+            "donor": 303.63587318630186,
+            "moved": 86.70665353277218,
+            "remaining": 2688.30943,
+            "held": 283.47589735175325,
+            "pickup": 351.48816,
+            "net_volume": 39.11072336456784,
+            "net_tag": -47.85224545754124,
+            "routes": {
+              "volume": {
+                "pickup": 351.48815887909575,
+                "tip": 265.58684798418,
+                "flank": 119.78791048187637,
+                "peeling_sheet": 5.045241039948113,
+                "between_hairs": 0.1788832057247229,
+                "foot": 9.88780612942719e-09
+              },
+              "donor": {
+                "pickup": 351.4881176169432,
+                "tip": 187.48738013379315,
+                "flank": 114.18874233859219,
+                "peeling_sheet": 1.9388071621224197,
+                "between_hairs": 0.020943534922168272,
+                "foot": 4.789337801947245e-10
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.6344113346007703,
+                "net_tag": 0.3551036784260475,
+                "direct_net": 0.3699845589399636,
+                "pressure_net": 0.26442677566080663,
+                "positive_pressure": 0.26613315323785985,
+                "cells_gaining_five_um": 20,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 38.47631202996707,
+                "net_tag": -48.207349135967284,
+                "direct_net": 38.74073928358415,
+                "pressure_net": -0.26442725361707425,
+                "positive_pressure": 16.96812631282142,
+                "cells_gaining_five_um": 4164,
+                "cells_losing_five_um": 2636
+              }
+            },
+            "quarters": [
+              {
+                "placed": 77.70352665605434,
+                "picked": 64.2875413056224
+              },
+              {
+                "placed": 110.11899897393312,
+                "picked": 77.55843605680765
+              },
+              {
+                "placed": 108.07352044768135,
+                "picked": 109.94750495722072
+              },
+              {
+                "placed": 94.70283664394927,
+                "picked": 99.69467655944318
+              }
+            ],
+            "ledger_error": 0.003698,
+            "scale": 35.307234492116734,
+            "strong_resumptions": 0,
+            "rgb_sha256": "f6250058a27c66d537f9e98581c82fe5caf7154cbbbdc2dbd8a2124b93883eb8",
+            "raking_rgb_sha256": "97b1e079fbea47957d1c78d37a5ba395d1a606273df26a64abd195e679f0b554"
+          }
+        ],
+        "Pickup ahead": [
+          {
+            "laid": 546.45355,
+            "picked": 484.31846738842313,
+            "donor": 285.96518084399037,
+            "moved": 124.87822285291332,
+            "remaining": 2869.12933,
+            "held": 198.35338098323052,
+            "pickup": 484.31847,
+            "net_volume": 62.13508993014693,
+            "net_tag": -198.3532893145457,
+            "routes": {
+              "volume": {
+                "pickup": 484.31846738842313,
+                "tip": 297.35100233390204,
+                "flank": 208.24630016034473,
+                "peeling_sheet": 39.090517745818225,
+                "between_hairs": 1.4729207090670953,
+                "foot": 0.2928222041886399
+              },
+              "donor": {
+                "pickup": 484.31846738842313,
+                "tip": 138.7865457169712,
+                "flank": 135.89594191625275,
+                "peeling_sheet": 11.199290879546655,
+                "between_hairs": 0.07480220562224497,
+                "foot": 0.00860014104592309
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 62.13508993014693,
+                "net_tag": -198.3532893145457,
+                "direct_net": 62.13509576489677,
+                "pressure_net": -5.834749839728204e-06,
+                "positive_pressure": 24.673024208758797,
+                "cells_gaining_five_um": 5965,
+                "cells_losing_five_um": 2816
+              }
+            },
+            "quarters": [
+              {
+                "placed": 96.55203352994964,
+                "picked": 141.35052134848763
+              },
+              {
+                "placed": 167.53315701535405,
+                "picked": 151.95657635490733
+              },
+              {
+                "placed": 169.58515797841994,
+                "picked": 136.12159557338884
+              },
+              {
+                "placed": 112.7832146295967,
+                "picked": 54.88977411163978
+              }
+            ],
+            "ledger_error": 0.003745,
+            "scale": 21.315048193808373,
+            "strong_resumptions": 0,
+            "rgb_sha256": "8ef30e7a3fc329e66d3838bb734831ed3c38cb552753bb3378f5389e5b282d32",
+            "raking_rgb_sha256": "0b336e51c26da2c6ade1abaa3009937be85b37d4274e85e34701052138147307",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 9,
+              "maximum_code_difference": 6
+            }
+          },
+          {
+            "laid": 672.11299,
+            "picked": 527.8734907466315,
+            "donor": 490.3124729235722,
+            "moved": 148.1820174650797,
+            "remaining": 2724.89016,
+            "held": 235.91453263967816,
+            "pickup": 527.87349,
+            "net_volume": 144.23951445002035,
+            "net_tag": -37.56102187338303,
+            "routes": {
+              "volume": {
+                "pickup": 527.8734907466315,
+                "tip": 406.43942358257135,
+                "flank": 227.34986087754703,
+                "peeling_sheet": 36.81514077680825,
+                "between_hairs": 1.3737977240113426,
+                "foot": 0.1347869496087318
+              },
+              "donor": {
+                "pickup": 527.8734907466315,
+                "tip": 269.7047216263389,
+                "flank": 207.53475230749075,
+                "peeling_sheet": 12.910051490312576,
+                "between_hairs": 0.15811617608070283,
+                "foot": 0.0048314464536556205
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.3686304301143508,
+                "net_tag": 0.23509113326282716,
+                "direct_net": 0.0,
+                "pressure_net": 0.3686304301143508,
+                "positive_pressure": 0.3686304301143508,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 143.870884019906,
+                "net_tag": -37.796113006645854,
+                "direct_net": 144.23951916392076,
+                "pressure_net": -0.36863514401476216,
+                "positive_pressure": 29.657070193859006,
+                "cells_gaining_five_um": 8708,
+                "cells_losing_five_um": 2193
+              }
+            },
+            "quarters": [
+              {
+                "placed": 150.62611815061354,
+                "picked": 137.91334794216394
+              },
+              {
+                "placed": 194.2952136227985,
+                "picked": 154.07490239299534
+              },
+              {
+                "placed": 191.54163928076105,
+                "picked": 142.33461919555867
+              },
+              {
+                "placed": 135.65003885637765,
+                "picked": 93.55062121591197
+              }
+            ],
+            "ledger_error": 0.004107,
+            "scale": 28.739477638678586,
+            "strong_resumptions": 0,
+            "rgb_sha256": "60a0a39d224d8ab700f073f818750db0ee4c5a44ae5b48c1f89b0ea8c01a17e3",
+            "raking_rgb_sha256": "d7abf897d5599c7fef61e844b4e28c3270b84fbc8140902cc609e665893928d2",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 925,
+              "maximum_code_difference": 16
+            }
+          },
+          {
+            "laid": 400.22398,
+            "picked": 373.58462404678573,
+            "donor": 315.69720746142866,
+            "moved": 84.31336071293083,
+            "remaining": 2698.25081,
+            "held": 293.80191626451926,
+            "pickup": 373.58467,
+            "net_volume": 26.639315426201513,
+            "net_tag": -57.88741708191895,
+            "routes": {
+              "volume": {
+                "pickup": 373.5846717924261,
+                "tip": 266.3573924026603,
+                "flank": 128.7761411701472,
+                "peeling_sheet": 4.907456423043028,
+                "between_hairs": 0.18267667777152619,
+                "foot": 0.00032112762056820516
+              },
+              "donor": {
+                "pickup": 373.58462404678573,
+                "tip": 190.33004736889112,
+                "flank": 123.42320737456212,
+                "peeling_sheet": 1.9228011610918934,
+                "between_hairs": 0.021135136830757763,
+                "foot": 1.6452358928985117e-05
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.6332209376026015,
+                "net_tag": 0.36777778152981,
+                "direct_net": 0.37177814465758674,
+                "pressure_net": 0.2614427929450147,
+                "positive_pressure": 0.26322491204105425,
+                "cells_gaining_five_um": 20,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 26.00609448859891,
+                "net_tag": -58.255194863448764,
+                "direct_net": 26.26753786416067,
+                "pressure_net": -0.26144337556175934,
+                "positive_pressure": 16.590152137747676,
+                "cells_gaining_five_um": 3974,
+                "cells_losing_five_um": 3003
+              }
+            },
+            "quarters": [
+              {
+                "placed": 79.3379616624181,
+                "picked": 67.37723331623093
+              },
+              {
+                "placed": 112.92209013793078,
+                "picked": 80.91839055331954
+              },
+              {
+                "placed": 111.23915756293866,
+                "picked": 115.82970879439407
+              },
+              {
+                "placed": 96.7247784379553,
+                "picked": 109.45933912848002
+              }
+            ],
+            "ledger_error": 0.004111,
+            "scale": 35.307234492116734,
+            "strong_resumptions": 0,
+            "rgb_sha256": "0cd02b4da0705f9a8680e2057868e2106ab8660bd0ac3d04b7bd1fb7c64839d7",
+            "raking_rgb_sha256": "31b49329c73fa4b477c3189464b905c5e049a9fb03369ae5fdf4bfc04b802867",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 1012,
+              "maximum_code_difference": 25
+            }
+          }
+        ],
+        "Pickup behind": [
+          {
+            "laid": 500.63074,
+            "picked": 431.5132259165878,
+            "donor": 238.10715192948962,
+            "moved": 131.14121140038432,
+            "remaining": 2862.14665,
+            "held": 193.40610047484435,
+            "pickup": 431.51323,
+            "net_volume": 69.11752138379961,
+            "net_tag": -193.40607483731583,
+            "routes": {
+              "volume": {
+                "pickup": 431.5132259165878,
+                "tip": 296.18420447702294,
+                "flank": 163.27875024852958,
+                "peeling_sheet": 39.51783100902328,
+                "between_hairs": 1.4131026195711078,
+                "foot": 0.23686547896908108
+              },
+              "donor": {
+                "pickup": 431.5132259165878,
+                "tip": 127.2430633059946,
+                "flank": 99.71583800489432,
+                "peeling_sheet": 11.07072539535997,
+                "between_hairs": 0.07092036265851037,
+                "foot": 0.0066048584241544285
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 69.11752138379961,
+                "net_tag": -193.40607483731583,
+                "direct_net": 69.11752791652839,
+                "pressure_net": -6.532728763719575e-06,
+                "positive_pressure": 25.641851594903564,
+                "cells_gaining_five_um": 6160,
+                "cells_losing_five_um": 2852
+              }
+            },
+            "quarters": [
+              {
+                "placed": 86.91814208618383,
+                "picked": 109.50763775522199
+              },
+              {
+                "placed": 149.4952495599025,
+                "picked": 141.73693413977722
+              },
+              {
+                "placed": 155.2765789671521,
+                "picked": 128.6325485154614
+              },
+              {
+                "placed": 108.940783219879,
+                "picked": 51.636105506128445
+              }
+            ],
+            "ledger_error": 0.003496,
+            "scale": 21.315048193808373,
+            "strong_resumptions": 0,
+            "rgb_sha256": "c6b9c3b7289dd66ea2830b62a615f93fe7c0197148a5c20ed7f5c2e4da341341",
+            "raking_rgb_sha256": "856e63c758cdabc07903261f7e4a2eaf1d1c32e1dcb7e6cb19d449500d7e5cf7",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 148,
+              "maximum_code_difference": 15
+            }
+          },
+          {
+            "laid": 627.91724,
+            "picked": 465.2467269130407,
+            "donor": 442.73138601537624,
+            "moved": 154.9420325293578,
+            "remaining": 2699.47632,
+            "held": 215.92151163354123,
+            "pickup": 465.24673,
+            "net_volume": 162.6705179880338,
+            "net_tag": -22.515343840307644,
+            "routes": {
+              "volume": {
+                "pickup": 465.2467269130407,
+                "tip": 401.8007332978175,
+                "flank": 187.39055348639482,
+                "peeling_sheet": 37.293590951861844,
+                "between_hairs": 1.375494041777472,
+                "foot": 0.05687678779603149
+              },
+              "donor": {
+                "pickup": 465.2467269130407,
+                "tip": 261.2324351347644,
+                "flank": 168.78360461455998,
+                "peeling_sheet": 12.559717429835715,
+                "between_hairs": 0.15360143900498247,
+                "foot": 0.0020274140400404384
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.38309553466626056,
+                "net_tag": 0.2414922301836313,
+                "direct_net": 0.0,
+                "pressure_net": 0.38309553466626056,
+                "positive_pressure": 0.38309553466626056,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 162.28742245336753,
+                "net_tag": -22.756836070491275,
+                "direct_net": 162.67052165261006,
+                "pressure_net": -0.3830991992425161,
+                "positive_pressure": 30.67422255257421,
+                "cells_gaining_five_um": 9697,
+                "cells_losing_five_um": 2146
+              }
+            },
+            "quarters": [
+              {
+                "placed": 140.70090525151517,
+                "picked": 121.22092621220978
+              },
+              {
+                "placed": 179.14247182122824,
+                "picked": 137.82760284143427
+              },
+              {
+                "placed": 178.68293900611528,
+                "picked": 126.91973664304872
+              },
+              {
+                "placed": 129.39093248679285,
+                "picked": 79.2784612163487
+              }
+            ],
+            "ledger_error": 0.003719,
+            "scale": 28.739477638678586,
+            "strong_resumptions": 0,
+            "rgb_sha256": "36e1fc7b09fb8f6bc24dd6292d8b7bf634381a8b6c14e8cd629649f701618acb",
+            "raking_rgb_sha256": "f956eb76fd8df2a215f986d7b3cf624bbf1e2a678178b2dcfe225313197bf0c8",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 1111,
+              "maximum_code_difference": 16
+            }
+          },
+          {
+            "laid": 367.7892,
+            "picked": 309.33940175197057,
+            "donor": 276.3041792690873,
+            "moved": 89.31627434228545,
+            "remaining": 2641.02662,
+            "held": 248.9567419943791,
+            "pickup": 309.33945,
+            "net_volume": 58.44975616668007,
+            "net_tag": -33.03522304313466,
+            "routes": {
+              "volume": {
+                "pickup": 309.33945043429713,
+                "tip": 263.5542505128361,
+                "flank": 98.91125356771114,
+                "peeling_sheet": 5.130323009858605,
+                "between_hairs": 0.19338022739897995,
+                "foot": 0.0
+              },
+              "donor": {
+                "pickup": 309.33940175197057,
+                "tip": 181.10915421070166,
+                "flank": 93.28297524537261,
+                "peeling_sheet": 1.8907587446705265,
+                "between_hairs": 0.021291036600093037,
+                "foot": 0.0
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.6291156461214484,
+                "net_tag": 0.3332953416190776,
+                "direct_net": 0.3645067345314984,
+                "pressure_net": 0.26460891158995004,
+                "positive_pressure": 0.26613456925699086,
+                "cells_gaining_five_um": 20,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 57.82064052055862,
+                "net_tag": -33.368518384753735,
+                "direct_net": 58.085250148977735,
+                "pressure_net": -0.26460962841912106,
+                "positive_pressure": 17.389501809472875,
+                "cells_gaining_five_um": 4835,
+                "cells_losing_five_um": 2308
+              }
+            },
+            "quarters": [
+              {
+                "placed": 73.36257638905938,
+                "picked": 58.03356511334583
+              },
+              {
+                "placed": 103.64939368816238,
+                "picked": 69.71590041114784
+              },
+              {
+                "placed": 101.26966243046633,
+                "picked": 97.38644433533287
+              },
+              {
+                "placed": 89.50757481011738,
+                "picked": 84.20354057446968
+              }
+            ],
+            "ledger_error": 0.003806,
+            "scale": 35.307234492116734,
+            "strong_resumptions": 0,
+            "rgb_sha256": "13d87a4b0f37f399a7d907624e89c9d514f1e42f454cd38758ae2496c7e0b3e5",
+            "raking_rgb_sha256": "38a6c0f564e2454b0b9f67f8e570e614ca64683554966fcd7e53e7502f235f1a",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 1331,
+              "maximum_code_difference": 39
+            }
+          }
+        ],
+        "Deposit shields": [
+          {
+            "laid": 519.46931,
+            "picked": 455.2077974254887,
+            "donor": 258.6405489621867,
+            "moved": 127.96319355545504,
+            "remaining": 2867.00288,
+            "held": 196.56735036511333,
+            "pickup": 455.2078,
+            "net_volume": 64.26151706837118,
+            "net_tag": -196.56725199474022,
+            "routes": {
+              "volume": {
+                "pickup": 455.2077974254887,
+                "tip": 296.7841697311556,
+                "flank": 181.67367514652108,
+                "peeling_sheet": 39.32689436452776,
+                "between_hairs": 1.4415098829789765,
+                "foot": 0.24307105844954657
+              },
+              "donor": {
+                "pickup": 455.2077974254887,
+                "tip": 133.2980798846244,
+                "flank": 114.0786878090113,
+                "peeling_sheet": 11.183941838085119,
+                "between_hairs": 0.07288193743067425,
+                "foot": 0.0069574921021442904
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 64.26151706837118,
+                "net_tag": -196.56725199474022,
+                "direct_net": 64.26152275815203,
+                "pressure_net": -5.689780845807846e-06,
+                "positive_pressure": 25.12655629465108,
+                "cells_gaining_five_um": 5998,
+                "cells_losing_five_um": 2733
+              }
+            },
+            "quarters": [
+              {
+                "placed": 90.51864682393983,
+                "picked": 123.14266367258413
+              },
+              {
+                "placed": 156.97478174916375,
+                "picked": 146.58681713113668
+              },
+              {
+                "placed": 161.29742116112666,
+                "picked": 131.82734751591158
+              },
+              {
+                "placed": 110.67847044940771,
+                "picked": 53.650969105853534
+              }
+            ],
+            "ledger_error": 0.003723,
+            "scale": 21.315048193808373,
+            "strong_resumptions": 0,
+            "rgb_sha256": "83c30851a93935a33ea58e014988b7ff16a2f9fe899d0c4e24073237ab94b1b5",
+            "raking_rgb_sha256": "ef7cfdafcddfb116c18bf8b49fea85eadf637ba9cb1b90daefde7cbb70077572",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 9,
+              "maximum_code_difference": 6
+            }
+          },
+          {
+            "laid": 642.25329,
+            "picked": 483.45779973540755,
+            "donor": 458.3808916731321,
+            "moved": 151.54127907537412,
+            "remaining": 2708.20756,
+            "held": 221.64432502515461,
+            "pickup": 483.4578,
+            "net_volume": 158.7954868356772,
+            "net_tag": -25.076911446976148,
+            "routes": {
+              "volume": {
+                "pickup": 483.45779973540755,
+                "tip": 404.5360850631494,
+                "flank": 199.15493634491293,
+                "peeling_sheet": 37.09779535150731,
+                "between_hairs": 1.3854332967406338,
+                "foot": 0.07904098337378708
+              },
+              "donor": {
+                "pickup": 483.45779973540755,
+                "tip": 265.52803581411075,
+                "flank": 180.00605695545113,
+                "peeling_sheet": 12.68870250739496,
+                "between_hairs": 0.1552616302016902,
+                "foot": 0.0028348217385349237
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.3754850603628057,
+                "net_tag": 0.2389499007575253,
+                "direct_net": 0.0,
+                "pressure_net": 0.3754850603628057,
+                "positive_pressure": 0.3754850603628057,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 158.4200017753144,
+                "net_tag": -25.315861347733673,
+                "direct_net": 158.79549130427708,
+                "pressure_net": -0.37548952896270327,
+                "positive_pressure": 30.193100884291674,
+                "cells_gaining_five_um": 9306,
+                "cells_losing_five_um": 1915
+              }
+            },
+            "quarters": [
+              {
+                "placed": 144.28162777413297,
+                "picked": 125.200535256824
+              },
+              {
+                "placed": 183.9554712983471,
+                "picked": 142.01202239726675
+              },
+              {
+                "placed": 182.83551042277836,
+                "picked": 132.34995060747715
+              },
+              {
+                "placed": 131.18068154442668,
+                "picked": 83.89529147384015
+              }
+            ],
+            "ledger_error": 0.003917,
+            "scale": 28.739477638678586,
+            "strong_resumptions": 0,
+            "rgb_sha256": "c65db2a2064381f1852596ae7ae1ac5dab5f9e16fd3b34b0a5fdfb4a277f07c0",
+            "raking_rgb_sha256": "83c741d61e1e120f137750b7de8f015ebcf879259b901c3e3e61c00d849b35b7",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 878,
+              "maximum_code_difference": 14
+            }
+          },
+          {
+            "laid": 376.69577,
+            "picked": 327.5320084990012,
+            "donor": 287.8894824403262,
+            "moved": 86.92837823740298,
+            "remaining": 2659.04381,
+            "held": 261.28688800381457,
+            "pickup": 327.53205,
+            "net_volume": 49.163720034624625,
+            "net_tag": -39.64252589363313,
+            "routes": {
+              "volume": {
+                "pickup": 327.53204976946745,
+                "tip": 265.20542633057954,
+                "flank": 106.24343224709207,
+                "peeling_sheet": 5.05427021074658,
+                "between_hairs": 0.1926407918461722,
+                "foot": 0.0
+              },
+              "donor": {
+                "pickup": 327.5320084990012,
+                "tip": 185.31341779034497,
+                "flank": 100.65257373889004,
+                "peeling_sheet": 1.9021454776266695,
+                "between_hairs": 0.021345405570375633,
+                "foot": 0.0
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.630991083064032,
+                "net_tag": 0.34887210363680765,
+                "direct_net": 0.36796612152757163,
+                "pressure_net": 0.2630249615364604,
+                "positive_pressure": 0.2646808030062515,
+                "cells_gaining_five_um": 20,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 48.53272895156059,
+                "net_tag": -39.991397997269935,
+                "direct_net": 48.795753689270185,
+                "pressure_net": -0.26302473770959844,
+                "positive_pressure": 16.999037190350045,
+                "cells_gaining_five_um": 4352,
+                "cells_losing_five_um": 2294
+              }
+            },
+            "quarters": [
+              {
+                "placed": 75.06141517900848,
+                "picked": 60.24871888526202
+              },
+              {
+                "placed": 106.32048215860979,
+                "picked": 72.87546065758451
+              },
+              {
+                "placed": 103.97479510064791,
+                "picked": 102.70717508765073
+              },
+              {
+                "placed": 91.3390771419992,
+                "picked": 91.70069513897035
+              }
+            ],
+            "ledger_error": 0.003923,
+            "scale": 35.307234492116734,
+            "strong_resumptions": 0,
+            "rgb_sha256": "0a21f318a5fd2b2a454fa9939ba912adae06e3a3ac1a6b9a0cb60cd6220c9174",
+            "raking_rgb_sha256": "a6ca8e7f6b7f41c6e2bd4d32481c5e91db2253dee106e47e8cac8a5895943bfd",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 912,
+              "maximum_code_difference": 14
+            }
+          }
+        ]
+      },
+      "0.5": {
+        "Oil-fast": [
+          {
+            "laid": 527.76399,
+            "picked": 474.73114783283114,
+            "donor": 270.14267291785126,
+            "moved": 136.73384965002938,
+            "remaining": 2878.23169,
+            "held": 204.58857472193847,
+            "pickup": 474.73115,
+            "net_volume": 53.032844820059836,
+            "net_tag": -204.5884794634767,
+            "routes": {
+              "volume": {
+                "pickup": 474.73114783283114,
+                "tip": 297.87689958580734,
+                "flank": 189.39088200394696,
+                "peeling_sheet": 38.44402219118175,
+                "between_hairs": 1.6820689100119943,
+                "foot": 0.3701318137040997
+              },
+              "donor": {
+                "pickup": 474.73114783283114,
+                "tip": 137.7216552583688,
+                "flank": 121.17043682487989,
+                "peeling_sheet": 11.152570057387466,
+                "between_hairs": 0.08709779105392353,
+                "foot": 0.01091300533489117
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 53.032844820059836,
+                "net_tag": -204.5884794634767,
+                "direct_net": 53.03285667182719,
+                "pressure_net": -1.1851767355075538e-05,
+                "positive_pressure": 27.396413867900822,
+                "cells_gaining_five_um": 5856,
+                "cells_losing_five_um": 3018
+              }
+            },
+            "quarters": [
+              {
+                "placed": 92.2885598462547,
+                "picked": 131.44511540437767
+              },
+              {
+                "placed": 154.26448699376158,
+                "picked": 147.01041572938334
+              },
+              {
+                "placed": 167.20162064989563,
+                "picked": 139.03975937476804
+              },
+              {
+                "placed": 114.00933701474469,
+                "picked": 57.23585732430041
+              }
+            ],
+            "ledger_error": 0.003867,
+            "scale": 21.436372477238073,
+            "strong_resumptions": 0,
+            "rgb_sha256": "f7ce3fad3682bed457bf7c65ec39188584f1d3f2fca0072b74f0da1417b4eecb",
+            "raking_rgb_sha256": "1921a4160baa64081c705280f985b7d2449b83b988328def442f57d76ead2868"
+          },
+          {
+            "laid": 659.8974,
+            "picked": 509.4805097952758,
+            "donor": 479.7857308670678,
+            "moved": 163.08705485149702,
+            "remaining": 2727.81515,
+            "held": 234.2834768067133,
+            "pickup": 509.48051,
+            "net_volume": 150.41689425075444,
+            "net_tag": -29.69478463572738,
+            "routes": {
+              "volume": {
+                "pickup": 509.4805097952758,
+                "tip": 407.89548267310414,
+                "flank": 213.6572762565569,
+                "peeling_sheet": 36.39542405039155,
+                "between_hairs": 1.8191957435449089,
+                "foot": 0.13003465877907838
+              },
+              "donor": {
+                "pickup": 509.4805097952758,
+                "tip": 272.3724637229357,
+                "flank": 194.51638258399265,
+                "peeling_sheet": 12.68713393240985,
+                "between_hairs": 0.2049863554440205,
+                "foot": 0.0047643035395725465
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.4094612483845417,
+                "net_tag": 0.2529113166328436,
+                "direct_net": 0.0,
+                "pressure_net": 0.4094612483845417,
+                "positive_pressure": 0.4094612483845417,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 150.0074330023699,
+                "net_tag": -29.94769595236022,
+                "direct_net": 150.41690358710338,
+                "pressure_net": -0.4094705847334825,
+                "positive_pressure": 33.173079703280095,
+                "cells_gaining_five_um": 9100,
+                "cells_losing_five_um": 2205
+              }
+            },
+            "quarters": [
+              {
+                "placed": 149.85609396786325,
+                "picked": 134.8006686761442
+              },
+              {
+                "placed": 189.5007652547036,
+                "picked": 150.05774300665894
+              },
+              {
+                "placed": 185.5913975015281,
+                "picked": 135.3054143183627
+              },
+              {
+                "placed": 134.94915665828094,
+                "picked": 89.3166837941067
+              }
+            ],
+            "ledger_error": 0.004248,
+            "scale": 29.5,
+            "strong_resumptions": 0,
+            "rgb_sha256": "a03c0f9f10d589f3ca0a1f1102b97ad10e0a7b5a83773e2d8a302e351fdb894c",
+            "raking_rgb_sha256": "c05f957a33c922cdc19b0609d2dbf3120a215bc367d1cb931b0508bbcd0d493b"
+          },
+          {
+            "laid": 390.94043,
+            "picked": 351.09261134668844,
+            "donor": 304.58360065794926,
+            "moved": 93.09419440593604,
+            "remaining": 2687.96733,
+            "held": 280.7925059482284,
+            "pickup": 351.09266,
+            "net_volume": 39.84777741908588,
+            "net_tag": -46.50901250687746,
+            "routes": {
+              "volume": {
+                "pickup": 351.0926576422573,
+                "tip": 267.5285041582444,
+                "flank": 118.40386457113459,
+                "peeling_sheet": 4.758430332135207,
+                "between_hairs": 0.24963841464806122,
+                "foot": 0.0
+              },
+              "donor": {
+                "pickup": 351.09261134668844,
+                "tip": 189.82691835913536,
+                "flank": 112.89616825408731,
+                "peeling_sheet": 1.8323242315999808,
+                "between_hairs": 0.028189805519722697,
+                "foot": 0.0
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.6815610582767988,
+                "net_tag": 0.3834343118495269,
+                "direct_net": 0.39717646468769435,
+                "pressure_net": 0.28438459358910445,
+                "positive_pressure": 0.2853407615079646,
+                "cells_gaining_five_um": 23,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 39.16621636080908,
+                "net_tag": -46.89244681872699,
+                "direct_net": 39.450603369220985,
+                "pressure_net": -0.2843870084119161,
+                "positive_pressure": 18.477393211641562,
+                "cells_gaining_five_um": 4244,
+                "cells_losing_five_um": 2668
+              }
+            },
+            "quarters": [
+              {
+                "placed": 76.12440628735794,
+                "picked": 63.34669039384045
+              },
+              {
+                "placed": 107.53173804639258,
+                "picked": 75.12938563479118
+              },
+              {
+                "placed": 113.87146196474166,
+                "picked": 114.71497067143834
+              },
+              {
+                "placed": 93.41283117767358,
+                "picked": 97.90161094218712
+              }
+            ],
+            "ledger_error": 0.004247,
+            "scale": 35.38686882617967,
+            "strong_resumptions": 0,
+            "rgb_sha256": "b26b873d2950c0d5535a80a7ec7402f2283d1ab243ad243378ff6320876b2bcd",
+            "raking_rgb_sha256": "ec8b6e537d8867aef9442f4723a8fea918732a9ef752988860d46c65952e153c"
+          }
+        ],
+        "Pickup ahead": [
+          {
+            "laid": 545.51167,
+            "picked": 484.8695804091355,
+            "donor": 286.2210032112694,
+            "moved": 134.13076068782476,
+            "remaining": 2870.62253,
+            "held": 198.64877247243305,
+            "pickup": 484.86958,
+            "net_volume": 60.642083844169974,
+            "net_tag": -198.6485818857327,
+            "routes": {
+              "volume": {
+                "pickup": 484.8695804091355,
+                "tip": 298.70849072448874,
+                "flank": 206.3924736228679,
+                "peeling_sheet": 38.21625786574384,
+                "between_hairs": 1.7267633599224137,
+                "foot": 0.4676915265624587
+              },
+              "donor": {
+                "pickup": 484.8695804091355,
+                "tip": 141.09781015063393,
+                "flank": 134.00601039854192,
+                "peeling_sheet": 11.01654034677816,
+                "between_hairs": 0.08702800993406716,
+                "foot": 0.013614314738383811
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 60.642083844169974,
+                "net_tag": -198.6485818857327,
+                "direct_net": 60.64209669044833,
+                "pressure_net": -1.2846278347744544e-05,
+                "positive_pressure": 27.006347041722698,
+                "cells_gaining_five_um": 5880,
+                "cells_losing_five_um": 2816
+              }
+            },
+            "quarters": [
+              {
+                "placed": 97.22004504520899,
+                "picked": 141.614036945757
+              },
+              {
+                "placed": 161.22833398280875,
+                "picked": 146.9059271018001
+              },
+              {
+                "placed": 172.08190027907835,
+                "picked": 139.13305004828868
+              },
+              {
+                "placed": 114.98139779249115,
+                "picked": 57.21656631329314
+              }
+            ],
+            "ledger_error": 0.003949,
+            "scale": 21.436372477238073,
+            "strong_resumptions": 0,
+            "rgb_sha256": "723ecf07cb205154b89a3d48204eec0076a148210a589b1f278c8b750ffaa25c",
+            "raking_rgb_sha256": "6a48ed2fec544966badf18221e622d8657d4940a2549a6526d368d7d7e856c48",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 8,
+              "maximum_code_difference": 5
+            }
+          },
+          {
+            "laid": 673.87837,
+            "picked": 529.6756516600406,
+            "donor": 492.99266671422936,
+            "moved": 160.41274875719162,
+            "remaining": 2726.42024,
+            "held": 235.33195148937529,
+            "pickup": 529.67565,
+            "net_volume": 144.2027204639925,
+            "net_tag": -36.68298902138691,
+            "routes": {
+              "volume": {
+                "pickup": 529.6756516600406,
+                "tip": 409.3546151886835,
+                "flank": 226.33121037170974,
+                "peeling_sheet": 36.12740805596623,
+                "between_hairs": 1.8530459522839133,
+                "foot": 0.21210042286072217
+              },
+              "donor": {
+                "pickup": 529.6756516600406,
+                "tip": 273.6217332201793,
+                "flank": 206.44545186935102,
+                "peeling_sheet": 12.711352351890897,
+                "between_hairs": 0.2065020665002018,
+                "foot": 0.007627272975533819
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.407484098609757,
+                "net_tag": 0.2511168380126172,
+                "direct_net": 0.0,
+                "pressure_net": 0.407484098609757,
+                "positive_pressure": 0.407484098609757,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 143.79523636538278,
+                "net_tag": -36.93410585939952,
+                "direct_net": 144.20272833146635,
+                "pressure_net": -0.4074919660835955,
+                "positive_pressure": 32.70737488970202,
+                "cells_gaining_five_um": 8776,
+                "cells_losing_five_um": 2221
+              }
+            },
+            "quarters": [
+              {
+                "placed": 152.90874181862034,
+                "picked": 139.74940577390612
+              },
+              {
+                "placed": 194.56010119864698,
+                "picked": 154.82487558353648
+              },
+              {
+                "placed": 189.40535195630835,
+                "picked": 140.8268820985121
+              },
+              {
+                "placed": 137.00418501793345,
+                "picked": 94.27448820408804
+              }
+            ],
+            "ledger_error": 0.004405,
+            "scale": 29.5,
+            "strong_resumptions": 0,
+            "rgb_sha256": "dec60c87cfa1d615b928e2c68cbe015db497a5bd51f133127331dfd70c552a27",
+            "raking_rgb_sha256": "02f39fcaf0118e12821e7841dcf0c7f79ae6e65830517686399a0d6e19458a3b",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 45,
+              "maximum_code_difference": 11
+            }
+          },
+          {
+            "laid": 401.71016,
+            "picked": 374.4759722487123,
+            "donor": 317.57674357942835,
+            "moved": 90.93021281426195,
+            "remaining": 2699.18617,
+            "held": 292.23122732392807,
+            "pickup": 374.47602,
+            "net_volume": 27.2341429755135,
+            "net_tag": -56.899229716902525,
+            "routes": {
+              "volume": {
+                "pickup": 374.47602293200305,
+                "tip": 267.82433112682463,
+                "flank": 129.00382507584644,
+                "peeling_sheet": 4.629160769761497,
+                "between_hairs": 0.2521330865019543,
+                "foot": 0.0007168741605273667
+              },
+              "donor": {
+                "pickup": 374.4759722487123,
+                "tip": 192.02687651050772,
+                "flank": 123.70160637799648,
+                "peeling_sheet": 1.8200257009058252,
+                "between_hairs": 0.02819790896114936,
+                "foot": 3.706673062685758e-05
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.6816889853570558,
+                "net_tag": 0.38952262591102027,
+                "direct_net": 0.3979118109622291,
+                "pressure_net": 0.2837771743948267,
+                "positive_pressure": 0.2847369591632646,
+                "cells_gaining_five_um": 23,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 26.552453990156444,
+                "net_tag": -57.28875234281355,
+                "direct_net": 26.836232190130175,
+                "pressure_net": -0.2837781999737291,
+                "positive_pressure": 18.11084195967561,
+                "cells_gaining_five_um": 4018,
+                "cells_losing_five_um": 3018
+              }
+            },
+            "quarters": [
+              {
+                "placed": 78.0136421783593,
+                "picked": 66.74945389972873
+              },
+              {
+                "placed": 110.51998205710511,
+                "picked": 78.85549338468084
+              },
+              {
+                "placed": 117.48801028860464,
+                "picked": 120.80035004558104
+              },
+              {
+                "placed": 95.68853240902581,
+                "picked": 108.07072560201186
+              }
+            ],
+            "ledger_error": 0.004507,
+            "scale": 35.38686882617967,
+            "strong_resumptions": 0,
+            "rgb_sha256": "6aceecdfc087983175e2cceb52f8f1278a3b0f9353913ad3dce1322a412098b6",
+            "raking_rgb_sha256": "9a19efd965a5446b2da7cb7b04b73fbd4b9e5ea47a80be8c89f49546f02b1ccc",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 126,
+              "maximum_code_difference": 17
+            }
+          }
+        ],
+        "Pickup behind": [
+          {
+            "laid": 501.15423,
+            "picked": 431.6324016669996,
+            "donor": 238.68057437886068,
+            "moved": 140.36111320245595,
+            "remaining": 2861.74251,
+            "held": 192.95193655219344,
+            "pickup": 431.6324,
+            "net_volume": 69.52182469051331,
+            "net_tag": -192.95182906230912,
+            "routes": {
+              "volume": {
+                "pickup": 431.6324016669996,
+                "tip": 298.1765137393355,
+                "flank": 162.31145980839094,
+                "peeling_sheet": 38.6461965288709,
+                "between_hairs": 1.6585884107759534,
+                "foot": 0.36147805355274903
+              },
+              "donor": {
+                "pickup": 431.6324016669996,
+                "tip": 128.77718737302135,
+                "flank": 98.95865797089884,
+                "peeling_sheet": 10.8523167103065,
+                "between_hairs": 0.08247214705095901,
+                "foot": 0.009940167698529161
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 69.52182469051331,
+                "net_tag": -192.95182906230912,
+                "direct_net": 69.52183487392293,
+                "pressure_net": -1.0183409596464799e-05,
+                "positive_pressure": 27.948134334186058,
+                "cells_gaining_five_um": 6096,
+                "cells_losing_five_um": 2936
+              }
+            },
+            "quarters": [
+              {
+                "placed": 87.55548692930331,
+                "picked": 109.17909740991755
+              },
+              {
+                "placed": 144.33172735423798,
+                "picked": 136.85463536664594
+              },
+              {
+                "placed": 158.11499306866838,
+                "picked": 131.66473145424933
+              },
+              {
+                "placed": 111.15202918871125,
+                "picked": 53.9339374361852
+              }
+            ],
+            "ledger_error": 0.003676,
+            "scale": 21.436372477238073,
+            "strong_resumptions": 0,
+            "rgb_sha256": "60e1eaaf93c2cf4d36e6bfd7c7b3d96e3a5a653540d010639822d27a5d79c8d6",
+            "raking_rgb_sha256": "d5a105038c505d5951ba3c7e9fd4a9fe26e3c77aa70485d256bcb23b2b341a9a",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 179,
+              "maximum_code_difference": 14
+            }
+          },
+          {
+            "laid": 629.39618,
+            "picked": 466.9399074920535,
+            "donor": 444.69362467913567,
+            "moved": 166.94398639069587,
+            "remaining": 2699.28643,
+            "held": 215.19821957464555,
+            "pickup": 466.93991,
+            "net_volume": 162.45627265320917,
+            "net_tag": -22.24628880358445,
+            "routes": {
+              "volume": {
+                "pickup": 466.9399074920535,
+                "tip": 405.3345532377898,
+                "flank": 185.52151903176994,
+                "peeling_sheet": 36.60644405706908,
+                "between_hairs": 1.8443131352345126,
+                "foot": 0.08935957581180463
+              },
+              "donor": {
+                "pickup": 466.9399074920535,
+                "tip": 265.15084418604795,
+                "flank": 166.99768828201218,
+                "peeling_sheet": 12.343017037137525,
+                "between_hairs": 0.19890387737148002,
+                "foot": 0.0031713269993909445
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.4126842416969012,
+                "net_tag": 0.24804682737195094,
+                "direct_net": 0.0,
+                "pressure_net": 0.4126842416969012,
+                "positive_pressure": 0.4126842416969012,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 162.04358841151227,
+                "net_tag": -22.4943356309564,
+                "direct_net": 162.45628154562243,
+                "pressure_net": -0.41269313411016584,
+                "positive_pressure": 33.73552168878888,
+                "cells_gaining_five_um": 9665,
+                "cells_losing_five_um": 2227
+              }
+            },
+            "quarters": [
+              {
+                "placed": 142.7189033312749,
+                "picked": 123.17924525088398
+              },
+              {
+                "placed": 179.52526043003428,
+                "picked": 138.6992569645703
+              },
+              {
+                "placed": 176.78267121787212,
+                "picked": 125.44365514911715
+              },
+              {
+                "placed": 130.36935405849374,
+                "picked": 79.61775012748113
+              }
+            ],
+            "ledger_error": 0.003897,
+            "scale": 29.5,
+            "strong_resumptions": 0,
+            "rgb_sha256": "d9a1525c55356ae79d973012576c8273e0cb355c0906bdbb649d14fd657db726",
+            "raking_rgb_sha256": "b3a22d5fc6e1df0e88dfdd66ed4072b75af8480789d55374383e90b6c429a9c6",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 303,
+              "maximum_code_difference": 27
+            }
+          },
+          {
+            "laid": 368.73711,
+            "picked": 310.1462513584724,
+            "donor": 277.4421863709049,
+            "moved": 95.87244694327194,
+            "remaining": 2640.69563,
+            "held": 247.90229682265348,
+            "pickup": 310.14631,
+            "net_volume": 58.590809386242846,
+            "net_tag": -32.70406784392375,
+            "routes": {
+              "volume": {
+                "pickup": 310.14630744386255,
+                "tip": 265.3797843991039,
+                "flank": 98.25220446130598,
+                "peeling_sheet": 4.841133624099855,
+                "between_hairs": 0.2639963031669943,
+                "foot": 0.0
+              },
+              "donor": {
+                "pickup": 310.1462513584724,
+                "tip": 182.90856559195083,
+                "flank": 92.7182939525819,
+                "peeling_sheet": 1.7871266973915074,
+                "between_hairs": 0.028200130686275665,
+                "foot": 0.0
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.6761497330027879,
+                "net_tag": 0.3563400891256592,
+                "direct_net": 0.3915536168756909,
+                "pressure_net": 0.284596116127097,
+                "positive_pressure": 0.28554355478643895,
+                "cells_gaining_five_um": 23,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 57.91465965324006,
+                "net_tag": -33.06040793304941,
+                "direct_net": 58.19925772693926,
+                "pressure_net": -0.28459807369920365,
+                "positive_pressure": 18.916834349947006,
+                "cells_gaining_five_um": 4889,
+                "cells_losing_five_um": 2419
+              }
+            },
+            "quarters": [
+              {
+                "placed": 71.95687475398584,
+                "picked": 57.20003885407381
+              },
+              {
+                "placed": 101.33403585626696,
+                "picked": 67.8416305914425
+              },
+              {
+                "placed": 106.95316693215977,
+                "picked": 102.39830433256641
+              },
+              {
+                "placed": 88.493041245265,
+                "picked": 82.70633366577991
+              }
+            ],
+            "ledger_error": 0.003937,
+            "scale": 35.38686882617967,
+            "strong_resumptions": 0,
+            "rgb_sha256": "f0bfc6d02dcffc261326c13bebb60b2d7ed8d4e76916901eff9097c59ef422b3",
+            "raking_rgb_sha256": "76f4153e717238c32c62b6e9c3a84b0af737b2d828ebb693473dfe235526ab41",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 529,
+              "maximum_code_difference": 54
+            }
+          }
+        ],
+        "Deposit shields": [
+          {
+            "laid": 523.95368,
+            "picked": 465.7996948911874,
+            "donor": 265.2355552039418,
+            "moved": 136.87127950129192,
+            "remaining": 2873.11057,
+            "held": 200.56428647171168,
+            "pickup": 465.79969,
+            "net_volume": 58.1539799394086,
+            "net_tag": -200.5641450844705,
+            "routes": {
+              "volume": {
+                "pickup": 465.7996948911874,
+                "tip": 298.162730844089,
+                "flank": 185.28427088349815,
+                "peeling_sheet": 38.44969179466169,
+                "between_hairs": 1.6868038712983107,
+                "foot": 0.37018932585526637
+              },
+              "donor": {
+                "pickup": 465.7996948911874,
+                "tip": 136.68549965840828,
+                "flank": 117.37451810167624,
+                "peeling_sheet": 11.078891838979677,
+                "between_hairs": 0.08594592883414437,
+                "foot": 0.010699644839869779
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 58.1539799394086,
+                "net_tag": -200.5641450844705,
+                "direct_net": 58.15399182821905,
+                "pressure_net": -1.1888810445004339e-05,
+                "positive_pressure": 27.41536008739545,
+                "cells_gaining_five_um": 5910,
+                "cells_losing_five_um": 2894
+              }
+            },
+            "quarters": [
+              {
+                "placed": 91.71095728241511,
+                "picked": 127.25391498555815
+              },
+              {
+                "placed": 152.94988995301262,
+                "picked": 144.66313454573498
+              },
+              {
+                "placed": 165.79094611010174,
+                "picked": 137.23622643958052
+              },
+              {
+                "placed": 113.5018933738781,
+                "picked": 56.64641892031486
+              }
+            ],
+            "ledger_error": 0.003887,
+            "scale": 21.436372477238073,
+            "strong_resumptions": 0,
+            "rgb_sha256": "1ff59e93080f19f4e1f37e8287b745f5da93f6e5a62ba4c3f6dee7a83b75b580",
+            "raking_rgb_sha256": "ffaef8d6cf747cfe2f69a18728b7a4dc8c899657eb7a0813cd554509619814f8",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 0,
+              "maximum_code_difference": 4
+            }
+          },
+          {
+            "laid": 652.32361,
+            "picked": 497.9945047559816,
+            "donor": 471.05103330733266,
+            "moved": 163.25712917856671,
+            "remaining": 2718.78185,
+            "held": 227.50787960226074,
+            "pickup": 497.9945,
+            "net_volume": 154.32910492958132,
+            "net_tag": -26.943474898275063,
+            "routes": {
+              "volume": {
+                "pickup": 497.9945047559816,
+                "tip": 407.8653425884101,
+                "flank": 206.09155531041563,
+                "peeling_sheet": 36.401244153437624,
+                "between_hairs": 1.8400616768078852,
+                "foot": 0.12541253179515413
+              },
+              "donor": {
+                "pickup": 497.9945047559816,
+                "tip": 271.2521441489198,
+                "flank": 187.0016300016496,
+                "peeling_sheet": 12.589365490326173,
+                "between_hairs": 0.20334145292288155,
+                "foot": 0.004552185370936578
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.4091938721277728,
+                "net_tag": 0.2510195764022498,
+                "direct_net": 0.0,
+                "pressure_net": 0.4091938721277728,
+                "positive_pressure": 0.4091938721277728,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 153.91991105745353,
+                "net_tag": -27.194494474677313,
+                "direct_net": 154.3291115048903,
+                "pressure_net": -0.40920044743677697,
+                "positive_pressure": 33.20609286452763,
+                "cells_gaining_five_um": 9208,
+                "cells_losing_five_um": 2096
+              }
+            },
+            "quarters": [
+              {
+                "placed": 148.25082317405167,
+                "picked": 131.34341806514843
+              },
+              {
+                "placed": 187.10914986530187,
+                "picked": 146.6772603625869
+              },
+              {
+                "placed": 183.3160322967695,
+                "picked": 132.95139450648134
+              },
+              {
+                "placed": 133.64761092474728,
+                "picked": 87.02243182176333
+              }
+            ],
+            "ledger_error": 0.004302,
+            "scale": 29.5,
+            "strong_resumptions": 0,
+            "rgb_sha256": "9f39ca677711f0927d9418d53758214d8a869280ae3c48d501ade8de28e9d833",
+            "raking_rgb_sha256": "43305a9f1d107dd07f19c12a4c7b6b2979588613da1b867f3a8283f7c3fc3e1e",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 50,
+              "maximum_code_difference": 27
+            }
+          },
+          {
+            "laid": 384.46423,
+            "picked": 339.76908388612475,
+            "donor": 297.18815277812166,
+            "moved": 93.23684011572874,
+            "remaining": 2674.08676,
+            "held": 270.08882983554145,
+            "pickup": 339.76913,
+            "net_volume": 44.695099275547605,
+            "net_tag": -42.58093300305193,
+            "routes": {
+              "volume": {
+                "pickup": 339.76913010348363,
+                "tip": 267.2691817696921,
+                "flank": 112.17444815386108,
+                "peeling_sheet": 4.763829724270901,
+                "between_hairs": 0.25677159420261775,
+                "foot": 0.0
+              },
+              "donor": {
+                "pickup": 339.76908388612475,
+                "tip": 188.6721768880743,
+                "flank": 106.67153655629083,
+                "peeling_sheet": 1.816135135707965,
+                "between_hairs": 0.028304232461995076,
+                "foot": 0.0
+              }
+            },
+            "regions": {
+              "initially bare": {
+                "net_volume": 0.6800963125641672,
+                "net_tag": 0.3772906991264051,
+                "direct_net": 0.3958221781955632,
+                "pressure_net": 0.2842741343686041,
+                "positive_pressure": 0.2852306919801394,
+                "cells_gaining_five_um": 23,
+                "cells_losing_five_um": 0
+              },
+              "initially set": {
+                "net_volume": 0.0,
+                "net_tag": 0.0,
+                "direct_net": 0.0,
+                "pressure_net": 0.0,
+                "positive_pressure": 0.0,
+                "cells_gaining_five_um": 0,
+                "cells_losing_five_um": 0
+              },
+              "initially wet": {
+                "net_volume": 44.01500296298344,
+                "net_tag": -42.95822370217834,
+                "direct_net": 44.29927896034584,
+                "pressure_net": -0.2842759973623995,
+                "positive_pressure": 18.497868342418382,
+                "cells_gaining_five_um": 4308,
+                "cells_losing_five_um": 2545
+              }
+            },
+            "quarters": [
+              {
+                "placed": 74.91593913354572,
+                "picked": 61.401337390013
+              },
+              {
+                "placed": 105.82539905261717,
+                "picked": 73.14744424735223
+              },
+              {
+                "placed": 111.86647840472087,
+                "picked": 111.188649516017
+              },
+              {
+                "placed": 91.85641465114095,
+                "picked": 94.03169895010109
+              }
+            ],
+            "ledger_error": 0.004348,
+            "scale": 35.38686882617967,
+            "strong_resumptions": 0,
+            "rgb_sha256": "5047fa72339c01db0be4f2224c4e9a1f745fcd7f2e2bab6a0eed8d1ee7d5a386",
+            "raking_rgb_sha256": "f5c13a0da5295f67ced79604031ccc7e5ebdf7380d484a67debe536c25869744",
+            "rgb_difference": {
+              "pixels": 205800,
+              "pixels_with_five_code_difference": 51,
+              "maximum_code_difference": 27
+            }
+          }
+        ]
+      }
+    },
+    "light": {
+      "azimuth_deg": 135.0,
+      "elevation_deg": 25.0,
+      "ambient": 0.4
+    }
+  }
+}
