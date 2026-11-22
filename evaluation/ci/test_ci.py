@@ -7,9 +7,16 @@ import tempfile
 import unittest
 
 from history import HISTORY, ev, load, propose, report, selected
+from lane import SELECTIONS
 
 
 class BaselineHistory(unittest.TestCase):
+    def test_manual_companions_leave_automatic_smoke_small(self):
+        companions = {case["id"] for case in ev.cases_for(SELECTIONS["companions"])}
+        self.assertEqual(companions, {"native-fields", "native-browser", "visual-tools", "native-compact"})
+        smoke = {case["id"] for case in ev.cases_for(SELECTIONS["smoke"])}
+        self.assertTrue(companions.isdisjoint(smoke))
+
     def test_proposal_preserves_before_and_after(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "history"

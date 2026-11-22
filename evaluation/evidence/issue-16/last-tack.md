@@ -19,6 +19,8 @@ The journal and exported study reproduced the same ordered native RGB/height tim
 
 Cloud reported `capability_skip` for the CPU video case. Unavailable: FFrames Cargo driver. The native capture and full journal lifecycle passed independently. The renderer command is ready for the Mac FFrames runtime. The CPU-render/encode interval, hardware GPU, multi-thousand-action replay and first-use compilation remain unmeasured on this host.
 
+Apple Silicon verification from clean commit `a4f672f012b609975f06e4413b477ac74abfc1f8` passed all three CPU render-and-encode repetitions. The combined median was 0.796 s (MAD 0.006 s, range 0.782–0.802 s). Each run used the 18 native paired samples and produced 20 H.264 frames at 256 × 256 and 12 fps. Every decoded result, including each warm-up, matched RGB SHA-256 `f119284cc66d9374d4883ecce52ba9f5547b079c541e0b77491cb2f571407c24`. Capture and verification are outside this timing.
+
 Run the three commands serially with fresh output directories. [Boundaries and prerequisites](../../performance.md#archived-last-tack-history)
 
 ```sh

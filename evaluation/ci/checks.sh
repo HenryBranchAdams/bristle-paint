@@ -24,17 +24,25 @@ check ci-policy 120 python -m unittest discover -s evaluation/ci
 check live-python 240 python -m unittest discover -s integrations/web-viewer/live -v
 check live-node 60 node --test integrations/web-viewer/live/test_client.mjs
 viewer=integrations/web-viewer
-if check viewer-install 180 npm --prefix "$viewer" ci --no-audit --no-fund; then
+if [[ ${BRISTLE_VIEWER_PREPARED:-0} == 1 ]] ||
+   check viewer-install 180 npm --prefix "$viewer" ci --no-audit --no-fund; then
     check viewer-tests 120 npm --prefix "$viewer" test
     check viewer-build 120 npm --prefix "$viewer" run build
 else
     echo "- Viewer tests/build: unrun (installation failed)" >> "$out/checks.md"
 fi
+if [[ $tier == full || $tier == companions ]]; then
+    check authoring-pilot 180 python evaluation/authoring/test_pilot.py -v
+    if [[ -n ${BRISTLE_CHROMIUM:-} && -x $BRISTLE_CHROMIUM ]]; then
+        check authoring-browser 240 python evaluation/authoring/test_visual_review.py -v
+    else
+        echo "- Authoring browser: optional unavailable (set BRISTLE_CHROMIUM to an installed Chromium)." >> "$out/checks.md"
+    fi
+fi
 if [[ $tier == full ]]; then
     check root-tests 900 python -m unittest discover -s tests
-    check regress 1200 python paint.py regress --output "$out/regression.json"
 else
-    echo "- Full root tests and regress: unselected (manual full)" >> "$out/checks.md"
+    echo "- Full root tests and public regress: unselected (manual full)" >> "$out/checks.md"
 fi
-echo "- Browser/WebGL and physical GPU: unrun (manual platform checks). Paid authoring: unselected." >> "$out/checks.md"
+echo "- Browser coverage is listed in the evaluation receipt and the authoring check above. Hardware GPU and paid authoring: unselected." >> "$out/checks.md"
 exit "$failed"

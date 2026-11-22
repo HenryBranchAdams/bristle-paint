@@ -11,7 +11,8 @@ lockfile and runner platform. Results always start in a fresh directory.
 | --- | --- | --- |
 | smoke (default) | Native mass gate and appearance capture, harness and policy tests, live Python/Node, viewer tests and build | 10 min / 10 MiB |
 | advisory (manual) | Smoke plus three render repetitions, median and range in seconds | 12 min / 12 MiB |
-| full (manual) | All registered cases, optional Cargo CPU relief, root unit tests and public regress | 58 min / 100 MiB |
+| companions (manual) | Native RGB/height reconstruction, mixed-tool visual capture, optional Chrome recovery, compact serial performance and scripted authoring checks | 18 min / 30 MiB |
+| full (manual) | All registered cases, optional Chrome and Cargo, root unit tests, public regress and scripted authoring checks | 77 min / 150 MiB |
 | failure-drill (manual) | Mass with an impossible zero bound in this process only. Expected red job with ledger and reason | 3 min / 2 MiB |
 
 Times and sizes are planning budgets. The workflow bounds the collection and
@@ -19,10 +20,12 @@ check steps separately and reserves time for artifact upload. The artifact
 expires after 14 days. A cancelled runner or killed host may prevent upload.
 A partially written receipt or missing summary means incomplete. Consult
 `checks/checks.md` and the individual logs for commands that timed out or failed.
-CPU is the public default. An absent Cargo driver skips only optional relief.
-A present but broken driver yields an error. Browser/WebGL and physical GPU
-checks are separate manual platform work (see the viewer README). No paid
-authoring, scheduled performance comparisons or timing thresholds are enabled.
+CPU is the public default. A missing Cargo driver or Chromium produces explicit
+optional skips for its cases. A present but broken driver yields an error. The
+manual lanes use software WebGL when Chromium is available. Independent review
+of a visual packet and hardware GPU checks use the separate workflows in the
+[visual guide](../VISUAL.md) and [viewer guide](../../integrations/web-viewer/README.md).
+No paid authoring, scheduled performance comparisons or timing thresholds are enabled.
 
 ## Reproduce
 
@@ -30,12 +33,25 @@ Use Python 3.12, Git, a C++ compiler, Node 22+, npm and GNU timeout.
 From the repository root on Linux, use a fresh output directory each time.
 
 ```sh
-python -m pip install 'jsonschema>=4.18,<5'
+python -m pip install 'jsonschema>=4.18,<5' numpy Pillow
 TIER=smoke
 python evaluation/ci/lane.py "$TIER" work/ci
 bash evaluation/ci/checks.sh "$TIER" work/ci/checks
 python evaluation/ci/history.py report
 ```
+
+For `companions` or `full` with Chrome evidence, prepare the locked viewer and set both browser variables before running the commands:
+
+```sh
+npm --prefix integrations/web-viewer ci --no-audit --no-fund
+npm --prefix integrations/web-viewer run build -- --mode receipt
+export CHROMIUM="$(command -v google-chrome || command -v chromium)"
+export BRISTLE_CHROMIUM="$CHROMIUM" BRISTLE_VIEWER_PREPARED=1
+```
+
+The authoring checks run a pinned scripted cohort, including failed and interrupted
+attempts and a synthetic tally control. Independently judged paintings and
+calibrated physical comparisons require separate evidence.
 
 The job summary links to the whole artifact. Extract it and open
 `summary.md`, then `comparison/report.md` for the before/after images.
@@ -85,7 +101,7 @@ python evaluation/ci/history.py propose work/proposal --name crossing-v2 \
 python evaluation/ci/lane.py smoke work/inspect-old --baseline crossing-v1
 ```
 
-The registered #13 cases provide this first lane. Coordinate additional case
-IDs and their reviewed references with #14–16 before expanding selection.
-Browser evidence, extended journals, controlled-host performance history,
-cross-platform qualification and opt-in authoring are follow-up coverage.
+The selected baseline covers the initial crossing workload. The manual
+companion lanes retain their own receipts and report missing baselines until
+compatible references are reviewed. [Controlled performance evidence](../performance.md)
+and [opt-in authoring receipts](../authoring/README.md) are independently reproducible.

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from history import HISTORY, ev, selected
 
-SELECTIONS = {"smoke": "smoke", "advisory": "milestone", "full": "full",
+SELECTIONS = {"smoke": "smoke", "advisory": "milestone", "companions": "companions", "full": "full",
               "failure-drill": "mass"}
 INCOMPARABLE = {"missing_baseline", "incompatible_workload", "incompatible_environment"}
 
@@ -54,6 +54,14 @@ def collect(tier, out, baseline=None):
             if samples:
                 lines.append(f"  Candidate n={len(samples)}, median {statistics.median(samples):.6f} s, "
                              f"range {min(samples):.6f}–{max(samples):.6f} s; shared-host diagnostic.")
+            for phase, measured in case["metrics"].get("summary_s", {}).items():
+                lines.append(f"  - {phase} · n={measured['n']}, median {measured['median']:.6f} s, "
+                             f"MAD {measured['mad']:.6f} s; shared-host diagnostic.")
+            for window in case["metrics"].get("windows", []):
+                admitted = window["admission_ms"]
+                lines.append(f"  - Live window {window['cycle']} · revision {window['revision']}, "
+                             f"n={admitted['n']}, median {admitted['median']:.2f} ms, "
+                             f"MAD {admitted['mad']:.2f} ms{' (warm-up)' if window['warmup'] else ''}.")
             if row["status"] in {"fail", "error"}:
                 failed = True
             if case["status"] == "capability_skip" and not case["workload"].get("optional"):

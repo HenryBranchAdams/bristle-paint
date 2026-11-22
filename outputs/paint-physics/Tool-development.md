@@ -60,7 +60,9 @@ The evaluation foundation landed at [926faf9](https://github.com/HenryBranchAdam
 | #17 CI and baseline history | [Bristle Paint #17 · evaluation CI and baseline history](codex://threads/6b037371-36d8-83e9-84be-29a900fb10ea) | `roadmap/eval-ci` |
 | #18 Opt-in authoring evaluation | [Bristle Paint #18 · authoring evaluation pilot](codex://threads/6b037561-4f04-83ea-a327-a3c0104c30f5) | `roadmap/eval-authoring` |
 
-The [Bristle Paint · blind authoring and revision trial](codex://threads/6b0374ef-6ef8-83e9-9261-7ecfa84c10df) uses `roadmap/blind-painting` and the integrated oil-fast build at `e5e7748`. The artist has the public guide and tools. The first result is an original painting from a blank canvas. Coordination will inspect it before choosing a targeted revision. Keep this trial separate from fixed-journal replay and the later repeatable #18 lane. [Evaluation sequencing](Roadmap.md#evaluation-and-release-checks)
+The [blind authoring and revision trial](codex://threads/6b0374ef-6ef8-83e9-9261-7ecfa84c10df) used the public guide and oil-fast build at `e5e7748`. The artist painted *Last Tack* from a blank canvas, then revised the sail lift after feedback. The initial journal, guarded edit and same-host journal/study replay are on main. [Painting and evidence](../../paintings/last-tack/README.md)
+
+All eleven branches in this round were reviewed. The four material branches supplied bounded studies, including [terminal lean](Depletion-terminal-lean.md), [pressed reversal](Pressed-clearance.md), [blade convergence](Blade-convergence.md) and [physical registration](Physical-validation.md). The terminal-lean integration includes a correction to isolate the comparison library. The visual branch's large comparison archive remains linked at its pinned cloud commit. The native, performance, CI and authoring branches are integrated. Their technical outcomes and independent review status are recorded on the [roadmap](Roadmap.md#evaluation-and-release-checks).
 
 ## Earlier cloud work
 

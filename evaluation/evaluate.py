@@ -50,6 +50,7 @@ def environment():
 ADAPTERS = {"mass", "appearance", "render-time", "relief", "visual-native", "native",
             "native-performance", "live-performance", "archive-performance"}
 MILESTONE_CASES = {"mass", "appearance", "render-time"}
+COMPANION_CASES = {"native-fields", "native-browser", "visual-tools", "native-compact"}
 
 
 def renderer_build(adapter, binary, driver=None, log=""):
@@ -189,6 +190,7 @@ def cases_for(selection):
         or selection == "visual-corpus" and case.get("adapter") == "visual-native"
         or selection == "native-all" and case.get("adapter") == "native"
         or selection == "milestone" and case["id"] in MILESTONE_CASES
+        or selection == "companions" and case["id"] in COMPANION_CASES
         or selection == "smoke" and case["tier"] in ("core", "visual")
     ]
 
