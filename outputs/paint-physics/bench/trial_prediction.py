@@ -282,7 +282,7 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
         if contact is None:
             brush.apply(action)
         else:
-            traces["firm_contact"] = contact_trials.apply(brush, action, brush_name, pitch, contact)
+            traces = contact_trials.apply(brush, action, brush_name, pitch, contact)
             contact["stroke_end_ms"] = float(action["points"][-1][0])
         chain = revision_id(parent,encode(action))
         stats = brush.stats()

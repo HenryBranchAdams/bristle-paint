@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Reducing extra refill on bristles that still carry an exterior coat kept the controlled wet pickup and both blue prints within 0.4% of oil-fast. It delivered about a third more paint on the third edge-wiped pull and strengthened the long bands. The effect was small in Thaw II and the gated reflection in *The Last Light on the Sound* reproduced oil-fast exactly. Reversing tip traversal barely changed track persistence and changed some local color at the usual movement step. Oil-fast remains the recommendation. The frozen physical trial can now distinguish a locally missing firm contact from a change in the outline. [Refill, traversal and registered contact controls](Coated-refill.md)
+
 New oil journals use local relief for flank and lift transfer and signed grades for tuft drag. Moving the brush and ground together gave identical crossing pixels in the active-pressure test. The two clean prints stayed within 1% of the previous setup's blue dose at all tested samplings. A complete painting preserved the character of its reflection passage. [Working surface, release decision and exact journal checks](Surface-response.md)
 
 The frozen trial now pairs timed observations of firm-tip spans and measured force with the recorded replay poses. Manufactured controls recover a placed span error and reject a mismatched ground scan. [Contact capture and scoring](Registered-capture.md#compare-timed-contact-and-force)

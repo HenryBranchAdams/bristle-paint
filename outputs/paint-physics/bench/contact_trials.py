@@ -14,38 +14,73 @@ def clock(spec):
     if "contact_trace" not in spec:
         return None
     settings = spec["contact_trace"]
-    if not isinstance(settings, dict) or set(settings) != {"sample_ms", "maximum_offset_ms"}:
-        raise ValueError("contact_trace requires sample_ms and maximum_offset_ms")
+    required = {"sample_ms", "maximum_offset_ms"}
+    if not isinstance(settings, dict) or not required <= settings.keys() <= required | {"include_firm_centers"}:
+        raise ValueError("contact_trace requires sample_ms and maximum_offset_ms and accepts include_firm_centers")
     sample = real(settings["sample_ms"], "sample_ms")
     offset = real(settings["maximum_offset_ms"], "maximum_offset_ms")
     if not .1 <= sample <= 3600000 or not 0 <= offset <= 3600000:
         raise ValueError("use a supported contact interval and nonnegative timing tolerance in milliseconds")
-    return dict(sample_ms=sample, maximum_offset_ms=offset)
+    centers = settings.get("include_firm_centers", False)
+    if type(centers) is not bool:
+        raise ValueError("include_firm_centers must be a boolean")
+    trace = dict(sample_ms=sample, maximum_offset_ms=offset)
+    if centers:
+        trace["include_firm_centers"] = True
+    return trace
 
 
 def apply(brush, action, tool, pitch_mm, settings):
-    rows = []
+    rows, centers = [], []
+    include_centers = settings.get("include_firm_centers", False)
+    if include_centers:
+        from engine import HAIR_FIELDS
+
+        coordinates_at = [HAIR_FIELDS.index(field) for field in ("x_px", "y_px")]
+        contact_at = HAIR_FIELDS.index("contact")
 
     def observe(ms):
         pressed, bridge, _, _, left, top, right, bottom, *other = brush.contact(tool)
         immersed = other[0] if other else 0
         bounds = [v * pitch_mm for v in (left, top, right, bottom)] if pressed else [np.nan] * 4
         rows.append((ms, pressed, bridge, immersed, *bounds))
+        if include_centers:
+            hairs = np.asarray(brush.hair_states(tool)).reshape(-1, len(HAIR_FIELDS))
+            coordinates = hairs[:, coordinates_at].astype("<f8") * pitch_mm
+            coordinates[hairs[:, contact_at] != 1] = np.nan
+            centers.append(coordinates)
 
     brush.apply(action, observer=observe, interval_ms=settings["sample_ms"])
-    return np.asarray(rows, dtype="<f8").reshape(-1, 8)
+    fields = {"firm_contact": np.asarray(rows, dtype="<f8").reshape(-1, 8)}
+    if include_centers:
+        fields["firm_tip_centers_mm"] = np.stack(centers) if centers else np.empty((0, 0, 2), "<f8")
+    return fields
 
 
-def physical_bounds(row):
-    value = row["firm_tip_bounds_mm"]
-    if value is None:
-        return None
+def rectangle(value, name):
     if not isinstance(value, list) or len(value) != 4:
-        raise ValueError("give the four firm tip bounds in canvas millimetres or null for clear contact")
-    left, top, right, bottom = [real(v, "firm_tip_bounds_mm") for v in value]
+        raise ValueError(f"give four bounds in canvas millimetres for {name}")
+    left, top, right, bottom = [real(v, name) for v in value]
     if left > right or top > bottom:
         raise ValueError("contact bounds must be ordered left, top, right, bottom")
     return [left, top, right, bottom]
+
+
+def firm_tip_probes(row, centers_available):
+    probes = row.get("firm_tip_probes", [])
+    if not isinstance(probes, list):
+        raise ValueError("firm_tip_probes must contain the contact windows for this frame")
+    if probes and not centers_available:
+        raise ValueError("freeze contact with include_firm_centers before scoring firm tip probes")
+    validated = []
+    for probe in probes:
+        if not isinstance(probe, dict) or set(probe) != {"bounds_mm", "occupied"} or type(probe["occupied"]) is not bool:
+            raise ValueError("a firm tip probe needs bounds_mm and boolean occupied")
+        bounds = rectangle(probe["bounds_mm"], "firm tip probe")
+        if bounds[0] == bounds[2] or bounds[1] == bounds[3]:
+            raise ValueError("a firm tip probe must have positive area")
+        validated.append(dict(bounds_mm=bounds, observed_occupied=probe["occupied"]))
+    return validated
 
 
 def score(history, spec, capture):
@@ -65,14 +100,27 @@ def score(history, spec, capture):
     native = history["firm_contact"]
     if native.ndim != 2 or native.shape[1] != 8 or np.any(np.diff(native[:, 0]) <= 0):
         raise ValueError("invalid frozen native contact trace")
+    centers = None
+    if "firm_tip_centers_mm" in history:
+        centers = history["firm_tip_centers_mm"]
+        if centers.ndim != 3 or centers.shape[0] != len(native) or centers.shape[2] != 2:
+            raise ValueError("invalid frozen native firm tip centers")
+        firm = np.isfinite(centers).all(axis=2)
+        if not np.all(firm | np.isnan(centers).all(axis=2)) or not np.array_equal(firm.sum(axis=1), native[:, 1]):
+            raise ValueError("frozen firm tip centers disagree with contact counts")
     times = native[:, 0]
     records, residuals, displacements = [], [], []
     state_counts = dict(agrees=0, disagrees=0)
+    probe_counts = dict(agrees=0, disagrees=0, unmatched=0)
     for time, row in zip(clock_ms, observed):
-        measured = physical_bounds(row) if "firm_tip_bounds_mm" in row else None
+        value = row.get("firm_tip_bounds_mm")
+        measured = rectangle(value, "firm_tip_bounds_mm") if value is not None else None
         reading = dict(stroke_ms=time)
         if "firm_tip_bounds_mm" in row:
             reading["observed_bounds_mm"] = measured
+        probes = firm_tip_probes(row, centers is not None)
+        if probes:
+            reading["firm_tip_probes"] = probes
         for name in ("normal_force_n", "tangential_force_n"):
             if row.get(name) is not None:
                 reading[name] = real(row[name], name)
@@ -94,14 +142,26 @@ def score(history, spec, capture):
                 residual = np.asarray(bounds) - measured
                 residuals.append(residual)
                 reading["bounds_residual_mm"] = residual.tolist()
+            for probe in probes:
+                region = probe["bounds_mm"]
+                within = (centers[closest] >= region[:2]) & (centers[closest] < region[2:])
+                count = int(np.count_nonzero(within.all(axis=1)))
+                probe.update(native_firm_tips=count, native_occupied=bool(count))
+                key = "agrees" if bool(count) == probe["observed_occupied"] else "disagrees"
+                probe_counts[key] += 1
+        else:
+            probe_counts["unmatched"] += len(probes)
         records.append(reading)
     forces = [r["normal_force_n"] for r in records if "normal_force_n" in r]
-    return dict(matched=len(displacements), unmatched=len(records) - len(displacements),
-                maximum_used_offset_ms=max(displacements, default=None), firm_contact_state=state_counts,
-                paired_bounds=len(residuals),
-                bounds_rmse_mm=np.sqrt(np.mean(np.square(residuals), axis=0)).tolist() if residuals else None,
-                normal_force_n=dict(n=len(forces), minimum=min(forces, default=None), maximum=max(forces, default=None)),
-                frames=records)
+    result = dict(matched=len(displacements), unmatched=len(records) - len(displacements),
+                  maximum_used_offset_ms=max(displacements, default=None), firm_contact_state=state_counts,
+                  paired_bounds=len(residuals),
+                  bounds_rmse_mm=np.sqrt(np.mean(np.square(residuals), axis=0)).tolist() if residuals else None,
+                  normal_force_n=dict(n=len(forces), minimum=min(forces, default=None), maximum=max(forces, default=None)),
+                  frames=records)
+    if any(probe_counts.values()):
+        result["firm_tip_probe_state"] = probe_counts
+    return result
 
 
 def repeats(pulls):

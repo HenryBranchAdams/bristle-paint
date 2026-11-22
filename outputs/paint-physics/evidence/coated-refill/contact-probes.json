@@ -1,0 +1,226 @@
+{
+  "repeat_mass": [
+    {
+      "support_id": "prepared",
+      "condition_id": "one-full-charge",
+      "sample_ids": [
+        "run-first",
+        "run-repeat"
+      ],
+      "pulls": [
+        {
+          "coupon_mass_mg": {
+            "n": 2,
+            "mean_mg": 0.20000000000000284,
+            "repeat_sd_mg": 0.028284271247456274,
+            "mean_residual_mg": 1.6561482690553806
+          },
+          "returned_brush_mass_mg": {
+            "n": 2,
+            "mean_mg": 0.24585148841142657,
+            "repeat_sd_mg": 9.225776551648354e-06,
+            "mean_residual_mg": -0.0020000000000000018
+          }
+        },
+        {
+          "coupon_mass_mg": {
+            "n": 2,
+            "mean_mg": 0.10000000000000142,
+            "repeat_sd_mg": 0.02828427124746632,
+            "mean_residual_mg": -0.09234428287356433
+          },
+          "returned_brush_mass_mg": {
+            "n": 2,
+            "mean_mg": 0.23819576567411427,
+            "repeat_sd_mg": 2.5390104479772635e-06,
+            "mean_residual_mg": -0.0020000000000000018
+          }
+        },
+        {
+          "coupon_mass_mg": {
+            "n": 2,
+            "mean_mg": 0.05999999999999517,
+            "repeat_sd_mg": 0.014142135623728137,
+            "mean_residual_mg": -0.053713725304196935
+          },
+          "returned_brush_mass_mg": {
+            "n": 1,
+            "mean_mg": 0.23191194647550586,
+            "repeat_sd_mg": null,
+            "mean_residual_mg": -0.0020000000000000018
+          }
+        }
+      ]
+    },
+    {
+      "support_id": "smooth",
+      "condition_id": "one-full-charge",
+      "sample_ids": [
+        "run-control"
+      ],
+      "pulls": [
+        {
+          "coupon_mass_mg": {
+            "n": 1,
+            "mean_mg": 0.21999999999999886,
+            "repeat_sd_mg": null,
+            "mean_residual_mg": 1.6349514154175575
+          },
+          "returned_brush_mass_mg": {
+            "n": 1,
+            "mean_mg": 0.24704839158058173,
+            "repeat_sd_mg": null,
+            "mean_residual_mg": -0.0020000000000000018
+          }
+        },
+        {
+          "coupon_mass_mg": {
+            "n": 1,
+            "mean_mg": 0.0799999999999983,
+            "repeat_sd_mg": null,
+            "mean_residual_mg": -0.0729476397206168
+          },
+          "returned_brush_mass_mg": {
+            "n": 1,
+            "mean_mg": 0.23999602866172798,
+            "repeat_sd_mg": null,
+            "mean_residual_mg": -0.0020000000000000018
+          }
+        },
+        {
+          "coupon_mass_mg": {
+            "n": 1,
+            "mean_mg": 0.04999999999999716,
+            "repeat_sd_mg": null,
+            "mean_residual_mg": -0.04372367648262143
+          },
+          "returned_brush_mass_mg": {
+            "n": 1,
+            "mean_mg": 0.23371970856189733,
+            "repeat_sd_mg": null,
+            "mean_residual_mg": -0.0020000000000000018
+          }
+        }
+      ]
+    }
+  ],
+  "repeat_contact": [
+    {
+      "support_id": "prepared",
+      "condition_id": "one-full-charge",
+      "sample_ids": [
+        "run-first",
+        "run-repeat"
+      ],
+      "pulls": [
+        {
+          "width_x_mm": {
+            "n": 2,
+            "mean_mm": 3.2,
+            "repeat_sd_mm": 0.2828427124746193
+          },
+          "width_y_mm": {
+            "n": 2,
+            "mean_mm": 14.089079213142396,
+            "repeat_sd_mm": 0.0002719314665922883
+          }
+        },
+        {
+          "width_x_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          },
+          "width_y_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          }
+        },
+        {
+          "width_x_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          },
+          "width_y_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          }
+        }
+      ]
+    },
+    {
+      "support_id": "smooth",
+      "condition_id": "one-full-charge",
+      "sample_ids": [
+        "run-control"
+      ],
+      "pulls": [
+        {
+          "width_x_mm": {
+            "n": 1,
+            "mean_mm": 3.8,
+            "repeat_sd_mm": null
+          },
+          "width_y_mm": {
+            "n": 1,
+            "mean_mm": 14.08926672935486,
+            "repeat_sd_mm": null
+          }
+        },
+        {
+          "width_x_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          },
+          "width_y_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          }
+        },
+        {
+          "width_x_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          },
+          "width_y_mm": {
+            "n": 0,
+            "mean_mm": null,
+            "repeat_sd_mm": null
+          }
+        }
+      ]
+    }
+  ],
+  "contact_control": {
+    "matched": 3,
+    "unmatched": 1,
+    "maximum_used_offset_ms": 0.25,
+    "firm_contact_state": {
+      "agrees": 1,
+      "disagrees": 1
+    },
+    "paired_bounds": 1,
+    "bounds_rmse_mm": [
+      0.20000000000000007,
+      0.0,
+      1.4494503974914554,
+      0.0
+    ],
+    "normal_force_n": {
+      "n": 4,
+      "minimum": -0.01,
+      "maximum": 0.91
+    },
+    "firm_tip_probe_state": {
+      "agrees": 2,
+      "disagrees": 0,
+      "unmatched": 1
+    }
+  }
+}

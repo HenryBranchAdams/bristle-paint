@@ -81,6 +81,8 @@ def fixture(folder):
                               coupon_xywh_mm=[left,0,15,15],width=design["straight"]["width"],
                               times_since_release_s=[0.] if i<2 else [0.,.11,.33]))
         pulls[0]["contact_trace"] = dict(sample_ms=8., maximum_offset_ms=2.)
+        if name == "first":
+            pulls[0]["contact_trace"]["include_firm_centers"] = True
         series.append(dict(sample_id=f"run-{name}",support_id=support,condition_id="one-full-charge",
                            study=f"{name}.json",ground_scan_id=scan,pulls=pulls))
     design["successive_pulls"]=series
@@ -115,8 +117,9 @@ def contact_capture(folder, bundle, run, material, width):
     pull = run["pulls"][0]
     with ZipFile(bundle) as archive, np.load(io.BytesIO(archive.read(pull["member"])), allow_pickle=False) as history:
         contacting = history["firm_contact"]
-        pressing = contacting[contacting[:, 1] > 0]
-        first, second, third = pressing[1:4]
+        indices = np.flatnonzero(contacting[:, 1] > 0)
+        first, second, third = contacting[indices[1:4]]
+        centers = history["firm_tip_centers_mm"][indices[1]] if "firm_tip_centers_mm" in history else None
     left, top, _, bottom = first[4:]
     measured_left = left + .2
     offset = min(.25, (third[0] - second[0]) * .25)
@@ -129,6 +132,17 @@ def contact_capture(folder, bundle, run, material, width):
         dict(stroke_ms=second[0] + offset, firm_tip_bounds_mm=None, normal_force_n=.91),
         dict(stroke_ms=third[0], normal_force_n=.84),
     ])
+    if centers is not None:
+        firm = centers[np.isfinite(centers).all(axis=1)]
+        x, y = firm[0]
+        touched = dict(bounds_mm=[x-.001, y-.001, x+.001, y+.001], occupied=True)
+        heights = np.unique(firm[:, 1])
+        gap = np.diff(heights)
+        i = int(gap.argmax())
+        clear = dict(bounds_mm=[float(firm[:, 0].min())-.001, heights[i]+gap[i]/4,
+                               float(firm[:, 0].max())+.001, heights[i+1]-gap[i]/4], occupied=False)
+        capture["frames"][0]["firm_tip_probes"] = [touched]
+        capture["frames"][1]["firm_tip_probes"] = [touched, clear]
     path = folder / f"{run['sample_id']}-contacts.json"
     write(path, capture)
     return path.name
@@ -183,6 +197,11 @@ def verify(folder):
     assert 0. < contact["maximum_used_offset_ms"] <= .25
     assert contact["frames"][1]["tangential_force_n"] == .14
     assert "native_pressed" not in contact["frames"][0]
+    assert contact["firm_tip_probe_state"] == {"agrees": 2, "disagrees": 0, "unmatched": 1}
+    assert "native_occupied" not in contact["frames"][0]["firm_tip_probes"][0]
+    positive, clear = contact["frames"][1]["firm_tip_probes"]
+    assert positive["native_firm_tips"] > 0 and clear["native_firm_tips"] == 0
+    assert "firm_tip_probe_state" not in result["runs"][1]["pulls"][0]["contact"]
     np.testing.assert_allclose(contact["bounds_rmse_mm"][:2], [.2, 0.], atol=1e-12)
     repeated = result["repeat_contact"][0]["pulls"][0]["width_x_mm"]
     assert repeated["n"] == 2
@@ -192,7 +211,20 @@ def verify(folder):
     capture = json.loads(registered.read_bytes())
     write(registered, dict(capture, ground_scan_id="wrong-coupon"))
     expect_failure(lambda:trial_score.score(target,observations), "ground_scan_id")
+    changed_probe = deepcopy(capture)
+    changed_probe["frames"][1]["firm_tip_probes"][1]["occupied"] = True
+    write(registered, changed_probe)
+    changed = trial_score.score(target,observations)["successive_pulls"]["runs"][0]["pulls"][0]["contact"]
+    assert changed["bounds_rmse_mm"] == contact["bounds_rmse_mm"]
+    assert changed["firm_tip_probe_state"] == {"agrees": 1, "disagrees": 1, "unmatched": 1}
     write(registered, capture)
+    no_centers = folder / measured[1]["pulls"][0]["registered_contact"]
+    prior = json.loads(no_centers.read_bytes())
+    no_centers_capture = deepcopy(prior)
+    no_centers_capture["frames"][1]["firm_tip_probes"] = capture["frames"][1]["firm_tip_probes"]
+    write(no_centers, no_centers_capture)
+    expect_failure(lambda:trial_score.score(target,observations), "freeze contact with include_firm_centers")
+    write(no_centers, prior)
 
     invalid=deepcopy(obs)
     invalid["successive_pulls"][0]["pulls"][1]["sample_id"]=measured[1]["pulls"][1]["sample_id"]
