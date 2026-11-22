@@ -78,13 +78,12 @@ python -m unittest discover -s integrations/web-viewer/live -v
 node --test integrations/web-viewer/live/test_client.mjs
 ```
 
-The browser receipt requires Chromium and a separately installed Playwright
-package. `PLAYWRIGHT_MODULE` can point to an installed package directory.
-`CHROMIUM` defaults to `/usr/bin/chromium`. Pass the built live page, then an
-output directory for the JSON receipt and PNGs.
+The browser receipt uses the viewer package’s Playwright dependency.
+`CHROMIUM` defaults to `/usr/bin/chromium` and accepts a local Chrome or
+Chromium executable. Pass the built assets and an output directory.
 
 ```sh
-PLAYWRIGHT_MODULE=/path/to/node_modules/playwright \
+CHROMIUM=/usr/bin/chromium \
   node integrations/web-viewer/live/browser-receipt.mjs \
   integrations/web-viewer/dist /tmp/bristle-live-receipt
 ```
@@ -96,7 +95,7 @@ after each commit, moves the camera and light at the final revision, reloads
 to check full-snapshot reconnection, and checks that shutdown leaves the last
 complete surface visible. `--live-metrics` logs extraction, comparison and
 encoding, and socket writes on stderr. The runner separately measures
-`Engine.apply`, browser request timing, and synchronous browser application.
+`Engine.apply`, browser request timing, and synchronous browser application. It compares the browser’s final recovery snapshot with direct native fields from the same committed journal revision.
 Browser application timing includes frame decoding and CPU-side viewer work.
 The PNGs capture the resulting render.
 

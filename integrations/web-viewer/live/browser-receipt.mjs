@@ -1,4 +1,4 @@
-// Optional acceptance runner. Set PLAYWRIGHT_MODULE to an installed Playwright package.
+// Optional acceptance runner. Set CHROMIUM to an installed Chrome or Chromium executable.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -12,7 +12,7 @@ import { performance } from "node:perf_hooks";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE ?? "playwright");
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE ?? "playwright-core");
 const [assetArgument, outputArgument] = process.argv.slice(2);
 if (!assetArgument || !outputArgument) throw new Error("Pass the built asset and receipt output directories");
 const assets = resolve(assetArgument);
