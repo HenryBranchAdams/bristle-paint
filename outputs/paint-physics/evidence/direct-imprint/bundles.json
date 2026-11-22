@@ -1,0 +1,434 @@
+{
+  "standard": {
+    "Loaded": {
+      "Stock": [
+        {
+          "gross": 487.26795,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 9155,
+          "balance_error": 7.8e-05
+        },
+        {
+          "gross": 233.84808,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 6368,
+          "balance_error": 7.7e-05
+        },
+        {
+          "gross": 156.32424,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 3396,
+          "balance_error": 0.000105
+        }
+      ],
+      "Individual connection": [
+        {
+          "gross": 450.71829,
+          "breaks": 2,
+          "resumed": 2,
+          "high_sites": 8069,
+          "balance_error": 9.913749090628698e-05
+        },
+        {
+          "gross": 219.94054,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5186,
+          "balance_error": 0.0001801933490241936
+        },
+        {
+          "gross": 145.88681,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3037,
+          "balance_error": 0.0003270216705004714
+        }
+      ],
+      "Bundle connection": [
+        {
+          "gross": 437.06352,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 7940,
+          "balance_error": 8.9e-05
+        },
+        {
+          "gross": 214.55121,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4977,
+          "balance_error": 0.0001295030074288661
+        },
+        {
+          "gross": 143.72536,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 2907,
+          "balance_error": 7.2e-05
+        }
+      ]
+    },
+    "Wipe left": {
+      "Stock": [
+        {
+          "gross": 203.61774,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4598,
+          "balance_error": 6.7e-05
+        },
+        {
+          "gross": 81.10665,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 1886,
+          "balance_error": 3.894103429047391e-06
+        },
+        {
+          "gross": 50.25608,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 761,
+          "balance_error": 2.811512445077824e-06
+        }
+      ],
+      "Individual connection": [
+        {
+          "gross": 187.41259,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3773,
+          "balance_error": 1.2e-05
+        },
+        {
+          "gross": 77.23248,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1656,
+          "balance_error": 0.00011433503755142738
+        },
+        {
+          "gross": 46.25819,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 707,
+          "balance_error": 0.00015422821752508753
+        }
+      ],
+      "Bundle connection": [
+        {
+          "gross": 179.79151,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3537,
+          "balance_error": 1.4138075584924081e-05
+        },
+        {
+          "gross": 75.75862,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 1653,
+          "balance_error": 4.2e-05
+        },
+        {
+          "gross": 48.02535,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 709,
+          "balance_error": 3.0484580179290788e-05
+        }
+      ]
+    }
+  },
+  "half-movement": {
+    "Loaded": {
+      "Stock": [
+        {
+          "gross": 491.37251,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 9191,
+          "balance_error": 0.0002315781046036136
+        },
+        {
+          "gross": 236.36298,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 6501,
+          "balance_error": 0.000209
+        },
+        {
+          "gross": 157.06136,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3318,
+          "balance_error": 0.00016286089385175728
+        }
+      ],
+      "Individual connection": [
+        {
+          "gross": 445.81759,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 8075,
+          "balance_error": 3e-06
+        },
+        {
+          "gross": 221.91643,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5164,
+          "balance_error": 0.000156
+        },
+        {
+          "gross": 147.9012,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3022,
+          "balance_error": 8.3e-05
+        }
+      ],
+      "Bundle connection": [
+        {
+          "gross": 427.20666,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 7804,
+          "balance_error": 7.558065522061952e-05
+        },
+        {
+          "gross": 216.45029,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4887,
+          "balance_error": 0.00020801330356334802
+        },
+        {
+          "gross": 147.21474,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 2767,
+          "balance_error": 0.00017551986570651934
+        }
+      ]
+    },
+    "Wipe left": {
+      "Stock": [
+        {
+          "gross": 204.91231,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4613,
+          "balance_error": 1.9e-05
+        },
+        {
+          "gross": 81.90406,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1832,
+          "balance_error": 9.209788117914286e-06
+        },
+        {
+          "gross": 50.51252,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 700,
+          "balance_error": 0.000185
+        }
+      ],
+      "Individual connection": [
+        {
+          "gross": 186.69948,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3752,
+          "balance_error": 4.9453595238446724e-05
+        },
+        {
+          "gross": 77.88255,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 1576,
+          "balance_error": 1e-06
+        },
+        {
+          "gross": 46.60509,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 665,
+          "balance_error": 0.000175
+        }
+      ],
+      "Bundle connection": [
+        {
+          "gross": 175.89709,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3629,
+          "balance_error": 5.9e-05
+        },
+        {
+          "gross": 76.85677,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 1614,
+          "balance_error": 0.000146
+        },
+        {
+          "gross": 49.20105,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 656,
+          "balance_error": 0.00021
+        }
+      ]
+    }
+  },
+  "25um": {
+    "Loaded": {
+      "Stock": [
+        {
+          "gross": 486.09562,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 35667,
+          "balance_error": 9.46931809266971e-05
+        },
+        {
+          "gross": 233.94446,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 24325,
+          "balance_error": 0.00015772414280945668
+        },
+        {
+          "gross": 156.08988,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 13092,
+          "balance_error": 0.00032992285537147836
+        }
+      ],
+      "Individual connection": [
+        {
+          "gross": 447.29307,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 31013,
+          "balance_error": 0.00014731860801475705
+        },
+        {
+          "gross": 220.11669,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 19810,
+          "balance_error": 0.00035934250581703964
+        },
+        {
+          "gross": 145.70508,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 11807,
+          "balance_error": 0.0002514994064313214
+        }
+      ],
+      "Bundle connection": [
+        {
+          "gross": 438.48952,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 30771,
+          "balance_error": 4.4e-05
+        },
+        {
+          "gross": 214.91579,
+          "breaks": 2,
+          "resumed": 1,
+          "high_sites": 19010,
+          "balance_error": 4.149809456066578e-06
+        },
+        {
+          "gross": 143.82262,
+          "breaks": 2,
+          "resumed": 1,
+          "high_sites": 11009,
+          "balance_error": 0.00019319569537401549
+        }
+      ]
+    },
+    "Wipe left": {
+      "Stock": [
+        {
+          "gross": 202.97021,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 17524,
+          "balance_error": 8.4e-05
+        },
+        {
+          "gross": 81.28346,
+          "breaks": 3,
+          "resumed": 0,
+          "high_sites": 7177,
+          "balance_error": 4.2e-05
+        },
+        {
+          "gross": 50.2852,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3091,
+          "balance_error": 2.979600037633645e-05
+        }
+      ],
+      "Individual connection": [
+        {
+          "gross": 186.06637,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 14318,
+          "balance_error": 0.000119
+        },
+        {
+          "gross": 77.08934,
+          "breaks": 2,
+          "resumed": 0,
+          "high_sites": 6555,
+          "balance_error": 1.4e-05
+        },
+        {
+          "gross": 46.49223,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 2975,
+          "balance_error": 0.00011387860945433204
+        }
+      ],
+      "Bundle connection": [
+        {
+          "gross": 177.52643,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 13429,
+          "balance_error": 1.4e-05
+        },
+        {
+          "gross": 76.08077,
+          "breaks": 2,
+          "resumed": 0,
+          "high_sites": 6298,
+          "balance_error": 0.0001904270648083184
+        },
+        {
+          "gross": 48.42963,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 3051,
+          "balance_error": 0.00017405063351816352
+        }
+      ]
+    }
+  }
+}

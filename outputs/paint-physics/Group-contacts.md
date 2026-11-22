@@ -86,6 +86,16 @@ A separate fixed-deposit control used the measured Delft lapis and lake paintout
 
 Rearranging the same recessions into neighboring bands kept the starting inventory identical. The loaded comparison matched the first two doses within 0.5% with a small pressure adjustment. In path-centered crops, the clustered profile gave one strong break on its first pull at standard sampling and four at 25 µm material pitch, against zero for the stock profile. Both profiles gave zero on that first pull at half movement steps. The clustered third pull deposited about 5.9% less across all three samplings. This fixed geometry does not yet give a dependable interrupted mark from a persistent load. A preliminary crop put its center below the path and overstated the first-pull gain. [Three loaded pulls at native size](evidence/optical-limits/tip-correlation.png) · [Loaded and wiped results across samplings](evidence/optical-limits/tip-correlation.json)
 
+## Neighboring bristles fill in an interrupted track
+
+A contact trial lets the tip-to-surface liquid connection open where the loaded footprint overlaps the wet or firm face. It can stay open across a small gap set by paint in the tip and skin. When it closes, the same hair retains paint that would otherwise leave the tip. Both the requested volume and the swept allowance fall. Changing the request alone can leave a supply-limited tip spending its original allowance. The connection geometry and reach in the trial are empirical.
+
+On three loaded .32-pressure pulls, the original-width trial gave 30, 37 and 29 genuine interruptions with supported neighbors still laying paint. The median share of direct paint supplied by other hairs in those lanes was 79%, 72% and 68%. Narrowing the direct deposit footprint to 60% of its width reduced those medians to 72%, 54% and 54%. Every sampled interrupted lane still received direct paint. The test kept pickup, flank, pressure displacement and terminal film geometry on their ordinary rules. The narrower footprint redistributes the same nominal direct supply within each hair. [Common lanes and source attribution](evidence/direct-imprint/overlap.json) · [Center-aligned native marks](evidence/direct-imprint/Loaded.png)
+
+Narrowing alone preserved gross delivery within 0.9% across three loaded and three wiped pulls at all tested samplings. The first loaded pull gained two strong breaks at 50 µm and none at half movement. At 25 µm the gains were on the second and third pulls. Adding the stronger interruptions cost about 8–9% of first-pull paint without consistent visible gains. A separate trial let wet-linked bands use one shared connection when at least two thirds of the supported hairs still had an active connection. The first loaded pull lost 10–13% of its paint and gained zero strong breaks at all three samplings. [Three-pull sampling controls](evidence/direct-imprint/three-pulls.json) · [Shared-bundle control](evidence/direct-imprint/bundles.json)
+
+At 50 µm, the narrower direct footprint alone changed blue pickup from 73.38 to 72.92 units and the two clean prints from 20.66 and 7.42 to 20.08 and 7.58. Pressure displacement moved from 97.09 to 96.33 units. The combined interruption reduced the first blue print to 18.67. All arms started on the same tagged stripe and kept the same two clean landings. A stronger next test should follow how real loaded bands split or merge sideways, and compare which narrower groups touch and which ones leave a substantial wet strip. [Tagged carry at three samplings](evidence/direct-imprint/wet.json)
+
 ## Reproduce
 
 ```sh
@@ -135,4 +145,14 @@ To repeat the finite-film and bristle-profile controls:
 ```sh
 python3 bench/fixed_film_validation.py --crossing --output /path/to/fixed-film
 python3 bench/tip_correlation.py --output /path/to/tip-correlation
+```
+
+To reproduce the supported-lane and direct-width controls:
+
+```sh
+python3 bench/neck_events.py --arm .99 --length 3 --output /path/to/wide-lanes.json
+python3 bench/neck_events.py --arm .99 --length 3 --direct-width .60 --output /path/to/narrow-lanes.json
+python3 bench/direct_imprint.py --output /path/to/direct-width
+python3 bench/direct_imprint.py --wet --output /path/to/direct-wet
+python3 bench/direct_imprint.py --bundle --output /path/to/bundles
 ```

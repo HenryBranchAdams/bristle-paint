@@ -1,0 +1,572 @@
+{
+  "standard": {
+    "Loaded": {
+      "Stock": [
+        {
+          "gross": 487.26795,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 9155,
+          "balance_error": 7.8e-05
+        },
+        {
+          "gross": 233.84808,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 6368,
+          "balance_error": 7.7e-05
+        },
+        {
+          "gross": 156.32424,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 3396,
+          "balance_error": 0.000105
+        }
+      ],
+      "Narrow direct deposit": [
+        {
+          "gross": 487.68469,
+          "breaks": 2,
+          "resumed": 2,
+          "high_sites": 8551,
+          "balance_error": 0.000135
+        },
+        {
+          "gross": 235.25539,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5828,
+          "balance_error": 4.663469326260383e-05
+        },
+        {
+          "gross": 156.57496,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3495,
+          "balance_error": 2.9e-05
+        }
+      ],
+      "Interrupted tip supply": [
+        {
+          "gross": 448.92855,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 8631,
+          "balance_error": 0.000167
+        },
+        {
+          "gross": 217.72061,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5572,
+          "balance_error": 0.000276
+        },
+        {
+          "gross": 145.63865,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 2969,
+          "balance_error": 0.000228
+        }
+      ],
+      "Narrow and interrupted": [
+        {
+          "gross": 450.71829,
+          "breaks": 2,
+          "resumed": 2,
+          "high_sites": 8069,
+          "balance_error": 9.913749090628698e-05
+        },
+        {
+          "gross": 219.94054,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5186,
+          "balance_error": 0.0001801933490241936
+        },
+        {
+          "gross": 145.88681,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3037,
+          "balance_error": 0.0003270216705004714
+        }
+      ]
+    },
+    "Wipe left": {
+      "Stock": [
+        {
+          "gross": 203.61774,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4598,
+          "balance_error": 6.7e-05
+        },
+        {
+          "gross": 81.10665,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 1886,
+          "balance_error": 3.894103429047391e-06
+        },
+        {
+          "gross": 50.25608,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 761,
+          "balance_error": 2.811512445077824e-06
+        }
+      ],
+      "Narrow direct deposit": [
+        {
+          "gross": 203.65259,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4158,
+          "balance_error": 0.000173
+        },
+        {
+          "gross": 81.64853,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1988,
+          "balance_error": 0.000247
+        },
+        {
+          "gross": 50.41377,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 941,
+          "balance_error": 0.000382
+        }
+      ],
+      "Interrupted tip supply": [
+        {
+          "gross": 186.66567,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4126,
+          "balance_error": 4.3e-05
+        },
+        {
+          "gross": 76.59012,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1579,
+          "balance_error": 0.000308
+        },
+        {
+          "gross": 46.19141,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 495,
+          "balance_error": 0.000392
+        }
+      ],
+      "Narrow and interrupted": [
+        {
+          "gross": 187.41259,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3773,
+          "balance_error": 1.2e-05
+        },
+        {
+          "gross": 77.23248,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1656,
+          "balance_error": 0.00011433503755142738
+        },
+        {
+          "gross": 46.25819,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 707,
+          "balance_error": 0.00015422821752508753
+        }
+      ]
+    }
+  },
+  "half-movement": {
+    "Loaded": {
+      "Stock": [
+        {
+          "gross": 491.37251,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 9191,
+          "balance_error": 0.0002315781046036136
+        },
+        {
+          "gross": 236.36298,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 6501,
+          "balance_error": 0.000209
+        },
+        {
+          "gross": 157.06136,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3318,
+          "balance_error": 0.00016286089385175728
+        }
+      ],
+      "Narrow direct deposit": [
+        {
+          "gross": 493.03928,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 8644,
+          "balance_error": 0.00042516293183325615
+        },
+        {
+          "gross": 238.27826,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5865,
+          "balance_error": 0.00040184450563174323
+        },
+        {
+          "gross": 157.5799,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3447,
+          "balance_error": 0.0008087378337222617
+        }
+      ],
+      "Interrupted tip supply": [
+        {
+          "gross": 444.92004,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 8744,
+          "balance_error": 4.7e-05
+        },
+        {
+          "gross": 219.48065,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5602,
+          "balance_error": 0.00011
+        },
+        {
+          "gross": 147.40934,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 2846,
+          "balance_error": 0.00012550608698802534
+        }
+      ],
+      "Narrow and interrupted": [
+        {
+          "gross": 445.81759,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 8075,
+          "balance_error": 3e-06
+        },
+        {
+          "gross": 221.91643,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 5164,
+          "balance_error": 0.000156
+        },
+        {
+          "gross": 147.9012,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3022,
+          "balance_error": 8.3e-05
+        }
+      ]
+    },
+    "Wipe left": {
+      "Stock": [
+        {
+          "gross": 204.91231,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4613,
+          "balance_error": 1.9e-05
+        },
+        {
+          "gross": 81.90406,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1832,
+          "balance_error": 9.209788117914286e-06
+        },
+        {
+          "gross": 50.51252,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 700,
+          "balance_error": 0.000185
+        }
+      ],
+      "Narrow direct deposit": [
+        {
+          "gross": 205.53603,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4178,
+          "balance_error": 7.6e-05
+        },
+        {
+          "gross": 82.54786,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1955,
+          "balance_error": 0.0001001248432430657
+        },
+        {
+          "gross": 50.71301,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 906,
+          "balance_error": 0.000146
+        }
+      ],
+      "Interrupted tip supply": [
+        {
+          "gross": 185.97119,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 4134,
+          "balance_error": 1.4e-05
+        },
+        {
+          "gross": 77.27419,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 1508,
+          "balance_error": 3.911412738943909e-05
+        },
+        {
+          "gross": 46.36313,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 475,
+          "balance_error": 2.6e-05
+        }
+      ],
+      "Narrow and interrupted": [
+        {
+          "gross": 186.69948,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3752,
+          "balance_error": 4.9453595238446724e-05
+        },
+        {
+          "gross": 77.88255,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 1576,
+          "balance_error": 1e-06
+        },
+        {
+          "gross": 46.60509,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 665,
+          "balance_error": 0.000175
+        }
+      ]
+    }
+  },
+  "25um": {
+    "Loaded": {
+      "Stock": [
+        {
+          "gross": 486.09562,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 35667,
+          "balance_error": 9.46931809266971e-05
+        },
+        {
+          "gross": 233.94446,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 24325,
+          "balance_error": 0.00015772414280945668
+        },
+        {
+          "gross": 156.08988,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 13092,
+          "balance_error": 0.00032992285537147836
+        }
+      ],
+      "Narrow direct deposit": [
+        {
+          "gross": 486.51418,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 33111,
+          "balance_error": 2.3e-05
+        },
+        {
+          "gross": 235.10735,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 21868,
+          "balance_error": 2.5549655219947454e-05
+        },
+        {
+          "gross": 156.48458,
+          "breaks": 2,
+          "resumed": 2,
+          "high_sites": 13295,
+          "balance_error": 4.6e-05
+        }
+      ],
+      "Interrupted tip supply": [
+        {
+          "gross": 445.32119,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 33862,
+          "balance_error": 4.2e-05
+        },
+        {
+          "gross": 218.08702,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 21271,
+          "balance_error": 0.000236
+        },
+        {
+          "gross": 145.70594,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 11513,
+          "balance_error": 0.000201
+        }
+      ],
+      "Narrow and interrupted": [
+        {
+          "gross": 447.29307,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 31013,
+          "balance_error": 0.00014731860801475705
+        },
+        {
+          "gross": 220.11669,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 19810,
+          "balance_error": 0.00035934250581703964
+        },
+        {
+          "gross": 145.70508,
+          "breaks": 1,
+          "resumed": 1,
+          "high_sites": 11807,
+          "balance_error": 0.0002514994064313214
+        }
+      ]
+    },
+    "Wipe left": {
+      "Stock": [
+        {
+          "gross": 202.97021,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 17524,
+          "balance_error": 8.4e-05
+        },
+        {
+          "gross": 81.28346,
+          "breaks": 3,
+          "resumed": 0,
+          "high_sites": 7177,
+          "balance_error": 4.2e-05
+        },
+        {
+          "gross": 50.2852,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 3091,
+          "balance_error": 2.979600037633645e-05
+        }
+      ],
+      "Narrow direct deposit": [
+        {
+          "gross": 202.92776,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 15618,
+          "balance_error": 2.2e-05
+        },
+        {
+          "gross": 81.79484,
+          "breaks": 3,
+          "resumed": 3,
+          "high_sites": 7530,
+          "balance_error": 0.000108
+        },
+        {
+          "gross": 50.46814,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 3821,
+          "balance_error": 0.000168
+        }
+      ],
+      "Interrupted tip supply": [
+        {
+          "gross": 185.08731,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 15951,
+          "balance_error": 7.8e-05
+        },
+        {
+          "gross": 76.6287,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 6144,
+          "balance_error": 5e-06
+        },
+        {
+          "gross": 46.56543,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 2103,
+          "balance_error": 6e-06
+        }
+      ],
+      "Narrow and interrupted": [
+        {
+          "gross": 186.06637,
+          "breaks": 0,
+          "resumed": 0,
+          "high_sites": 14318,
+          "balance_error": 0.000119
+        },
+        {
+          "gross": 77.08934,
+          "breaks": 2,
+          "resumed": 0,
+          "high_sites": 6555,
+          "balance_error": 1.4e-05
+        },
+        {
+          "gross": 46.49223,
+          "breaks": 1,
+          "resumed": 0,
+          "high_sites": 2975,
+          "balance_error": 0.00011387860945433204
+        }
+      ]
+    }
+  }
+}
