@@ -1,0 +1,76 @@
+name: Evaluation
+on:
+  pull_request:
+    paths: &evaluation-paths
+      - 'engine/**'
+      - 'paint.py'
+      - 'evaluation/**'
+      - 'studies/**'
+      - 'outputs/**'
+      - 'tests/**'
+      - 'bench/**'
+      - 'integrations/**'
+      - '.github/workflows/**'
+  push:
+    branches: [main]
+    paths: *evaluation-paths
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: Evaluation tier
+        type: choice
+        options: [smoke, advisory, full, failure-drill]
+        default: smoke
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      TIER: ${{ inputs.tier || 'smoke' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: integrations/web-viewer/package-lock.json
+      - name: Install receipt validator
+        run: python -m pip install 'jsonschema>=4.18,<5'
+      - name: Run evaluation and compare retained evidence
+        timeout-minutes: 14
+        run: python evaluation/ci/lane.py "$TIER" work/ci
+      - name: Verify manual failure receipt
+        if: failure() && env.TIER == 'failure-drill'
+        run: python evaluation/ci/verify_drill.py work/ci
+      - name: Run repository checks
+        if: ${{ !cancelled() && env.TIER != 'failure-drill' }}
+        timeout-minutes: 44
+        run: bash evaluation/ci/checks.sh "$TIER" work/ci/checks
+      - name: Retain raw evidence
+        id: evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: work/ci/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Publish job summary
+        if: always()
+        env:
+          ARTIFACT: ${{ steps.evidence.outputs.artifact-url }}
+        run: |
+          {
+            echo "[Download raw evaluation evidence]($ARTIFACT)"
+            sed -E 's/\[([^]]+)\]\(([^)]+)\)/\1 (`\2`)/g' work/ci/summary.md || echo 'Evaluation incomplete before summary creation.'
+            cat work/ci/checks/checks.md || echo 'Repository checks unrun or incomplete.'
+          } >> "$GITHUB_STEP_SUMMARY"

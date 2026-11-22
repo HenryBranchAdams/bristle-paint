@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "started": "2026-11-22T22:59:41.609116+00:00",
+  "commit": "926faf91ab982455012bbb97dd0b6eaef557cd47",
+  "dirty": false,
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "untracked": {},
+  "selection": "milestone",
+  "harness_sha256": "ff96d8f6138cb552a919e3d57149f7aa7bf25f886ccf9ac7563111a67586a856",
+  "environment": {
+    "host": "34e189a45335",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "arch": "x86_64",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "compiler_available": "c++ (Debian 14.2.0-19) 14.2.0",
+    "backend": "CPU",
+    "threads": null
+  },
+  "cases": [
+    {
+      "id": "mass",
+      "workload": {
+        "id": "mass",
+        "tier": "core",
+        "entry": "paint.py weigh",
+        "purpose": "Require deposited paint and a balanced material ledger",
+        "limit_mg": 0.0003,
+        "rationale": "Same absolute mass tolerance as bench/rework_trials.py",
+        "provenance": "synthetic invariant"
+      },
+      "input": "outputs/flat-oil-dip/evidence/joined/1x/crossing.json",
+      "manifest": "116d43442f4b85240d2c4482e4486d7c4b2859710bcc7ec8ab155812b3be419e",
+      "status": "pass",
+      "commands": [
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "paint.py",
+          "weigh",
+          "/workspace/scratch/eval-ci/outputs/flat-oil-dip/evidence/joined/1x/crossing.json"
+        ]
+      ],
+      "metrics": {
+        "residual_mg": 5.297985987695597e-07,
+        "deposited_mg": 1.4590140425328575
+      },
+      "input_sha256": "8dba3688816ebcd7c466c70efe871cdc1bbe995e3e50432158f19319249981ad",
+      "engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "kernel": "b5829fc333f6fc1a",
+      "library": "/workspace/scratch/eval-ci/bristle-paint-1000/bristle-linux-x86_64-b5829fc333f6fc1a.so",
+      "library_sha256": "a422855ba01a437042b9882a2dde07886153b4e54ba6ea99b91962af84016e71",
+      "duration_s": 11.925828565999993,
+      "artifacts": {
+        "1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "1.stdout": "3b495146be064bd4fd95761cfd5e3d22fc881b6a3cf51fe47fd4d26744787ed3"
+      }
+    },
+    {
+      "id": "appearance",
+      "workload": {
+        "id": "appearance",
+        "tier": "visual",
+        "entry": "paint.py measure",
+        "purpose": "Review the final paired native PNG and height at matched framing",
+        "provenance": "visual review"
+      },
+      "input": "outputs/flat-oil-dip/evidence/joined/1x/crossing.json",
+      "manifest": "6467f18ef79da451811e044bb7892f729bfa427b599b5d405483b12ffae80357",
+      "status": "pass",
+      "commands": [
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "paint.py",
+          "measure",
+          "/workspace/scratch/eval-ci/outputs/flat-oil-dip/evidence/joined/1x/crossing.json",
+          "/workspace/scratch/eval-ci/work/seed/appearance/surface.zip"
+        ]
+      ],
+      "metrics": {},
+      "input_sha256": "8dba3688816ebcd7c466c70efe871cdc1bbe995e3e50432158f19319249981ad",
+      "engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "kernel": "b5829fc333f6fc1a",
+      "library": "/workspace/scratch/eval-ci/bristle-paint-1000/bristle-linux-x86_64-b5829fc333f6fc1a.so",
+      "library_sha256": "a422855ba01a437042b9882a2dde07886153b4e54ba6ea99b91962af84016e71",
+      "framing": {
+        "canvas_size": [
+          225,
+          75
+        ],
+        "crop_xywh": [
+          0,
+          0,
+          225,
+          75
+        ],
+        "pixels_per_unit": 1,
+        "revision": 8,
+        "pitch_mm": [
+          0.2,
+          0.2
+        ],
+        "datum_um": 0.0
+      },
+      "renderer_build": {
+        "sources": {
+          "engine/engine.py": "8c4bd441038b63d22fcb2a7ed8d8e053cc8223e475a8df975dfe9809ee5b1867",
+          "engine/measurement.py": "2898b382463afdfbdae072c2d0cfa0b8defe138535acdff45266db3e62c9a450"
+        },
+        "lock_sha256": null,
+        "driver": null,
+        "driver_sha256": null,
+        "executable": "/workspace/scratch/eval-ci/bristle-paint-1000/bristle-linux-x86_64-b5829fc333f6fc1a.so",
+        "executable_sha256": "a422855ba01a437042b9882a2dde07886153b4e54ba6ea99b91962af84016e71"
+      },
+      "renderer": "native RGB PNG",
+      "duration_s": 0.7240070379999963,
+      "artifacts": {
+        "1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "1.stdout": "e421861fd5f655922b727f4670bde4cebb6e80dc835bf12862322c6488191644",
+        "free_surface_um.npy": "994c85b60886b4deaf3d5bc3578e1994c92e97ab3838d2c3a4a3a72935c4f064",
+        "render.png": "691fe9ea498ced1ec612bf41e672a2a3d89f6b250fdd7fdea986f6413cf89188",
+        "surface.zip": "c89a33a89491d63361369843dc2a2b372be9dc31922011bb71c5dd03b2f38bc7"
+      }
+    },
+    {
+      "id": "render-time",
+      "workload": {
+        "id": "render-time",
+        "tier": "performance",
+        "entry": "bench/performance.py --phase render",
+        "purpose": "Measure complete public render including PNG write, excluding interpreter startup and study parsing",
+        "samples": 3,
+        "unit": "seconds",
+        "provenance": "measured experiment"
+      },
+      "input": "outputs/flat-oil-dip/evidence/joined/1x/crossing.json",
+      "manifest": "3c302ee7bcf9dc720d0b854a85aae3ec33728c089e20a3d03be6e766fc6504a4",
+      "status": "pass",
+      "commands": [
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "bench/performance.py",
+          "--phase",
+          "render",
+          "/workspace/scratch/eval-ci/work/seed/render-time"
+        ],
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "bench/performance.py",
+          "--phase",
+          "render",
+          "/workspace/scratch/eval-ci/work/seed/render-time"
+        ],
+        [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "bench/performance.py",
+          "--phase",
+          "render",
+          "/workspace/scratch/eval-ci/work/seed/render-time"
+        ]
+      ],
+      "metrics": {
+        "seconds": [
+          0.5632406180000089,
+          0.5060704750000014,
+          0.5982691709999983
+        ]
+      },
+      "input_sha256": "8dba3688816ebcd7c466c70efe871cdc1bbe995e3e50432158f19319249981ad",
+      "engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "kernel": "b5829fc333f6fc1a",
+      "library": "/workspace/scratch/eval-ci/bristle-paint-1000/bristle-linux-x86_64-b5829fc333f6fc1a.so",
+      "library_sha256": "a422855ba01a437042b9882a2dde07886153b4e54ba6ea99b91962af84016e71",
+      "renderer_build": {
+        "sources": {
+          "engine/engine.py": "8c4bd441038b63d22fcb2a7ed8d8e053cc8223e475a8df975dfe9809ee5b1867",
+          "engine/paint.py": "6cf4cacf51c075b31ff94f2161e53019b031e16d13d4107b692faafc087bd5ac"
+        },
+        "lock_sha256": null,
+        "driver": null,
+        "driver_sha256": null,
+        "executable": "/workspace/scratch/eval-ci/bristle-paint-1000/bristle-linux-x86_64-b5829fc333f6fc1a.so",
+        "executable_sha256": "a422855ba01a437042b9882a2dde07886153b4e54ba6ea99b91962af84016e71"
+      },
+      "renderer": "native RGB PNG",
+      "duration_s": 2.0115459909999913,
+      "artifacts": {
+        "1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "1.stdout": "04820ab993585e94ec55ba7697b2f2abb4ca30ff760e9977077d97ab30d94b59",
+        "2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "2.stdout": "240bafc8eb5fce175a0f43c849df31b81460e5bd3432fb5081e6f7bd422b63b7",
+        "3.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "3.stdout": "34a3f69ad5ea389713212e264017bd8aab031ff7ec5c92be60050ebeb86d497e",
+        "render.png": "691fe9ea498ced1ec612bf41e672a2a3d89f6b250fdd7fdea986f6413cf89188",
+        "study.json": "8dba3688816ebcd7c466c70efe871cdc1bbe995e3e50432158f19319249981ad"
+      }
+    }
+  ],
+  "coverage": {
+    "requested": 3,
+    "executed": 3,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0
+  }
+}
