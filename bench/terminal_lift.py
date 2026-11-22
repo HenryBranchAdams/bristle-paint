@@ -1,9 +1,8 @@
 """Separate lean and liquid routing on the third wiped Counterweight pull.
 
-The temporary kernel omits selected transfer operations before they debit the
-brush. This isolates their roles in the tail without changing the journal or
-proposing that a real brush stops making liquid bridges. Both receiver strokes
-use the continued load and ordinary transfer.
+The temporary kernel either omits selected transfer operations or weights the
+moving sheet by available exterior paint. Both receiver strokes use the continued
+load and ordinary transfer.
 """
 import argparse
 import ctypes as ct
@@ -25,6 +24,8 @@ TERMINAL_START_MS = 1040.0
 BRUSH = "flat15"
 SHEET = 1
 PINNED = 2
+SKIN_SUPPLY = 4
+COAT_REFERENCE_DEPTH = .075
 ALL_BRIDGES = SHEET | PINNED
 BRIDGE_ROUTES = {SHEET: ("peeling_sheet",), PINNED: ("between_hairs", "foot")}
 ABI = '''
@@ -34,6 +35,8 @@ extern "C" void trial_bridges(Engine *engine, int mask) {
 '''
 SHEET_GUARD = f"(trial_suppress_tail_routes & {SHEET}) && current_pose_ms > {TERMINAL_START_MS}"
 PINNED_GUARD = f"(trial_suppress_tail_routes & {PINNED}) && current_pose_ms > {TERMINAL_START_MS}"
+SUPPLY_GUARD = f"(trial_suppress_tail_routes & {SKIN_SUPPLY}) && current_pose_ms > {TERMINAL_START_MS}"
+SHEET_FLUX = "        float sheet_flux = fed_travel * a.radius * peel * (.19f + .23f * contact) * ease(pressure / .28f);"
 HOOKS = [
     ("    double current_pose_ms=0;", "    double current_pose_ms=0;\n    int trial_suppress_tail_routes = 0;"),
     ("                if (sheet > 0) {\n                    sheet *= .70f",
@@ -43,6 +46,14 @@ HOOKS = [
     ("        float wet = std::min(a.peel_contact, b.peel_contact);",
      f"        if ({PINNED_GUARD}) return;\n        float wet = std::min(a.peel_contact, b.peel_contact);"),
 ]
+SUPPLY_HOOK = (SHEET_FLUX, SHEET_FLUX + f"""
+        if ({SUPPLY_GUARD}) {{
+            // Use the same coat area and reference depth as covered_flank.
+            float coating_length = 2.f * a.radius + .38f * width * contact;
+            float skin_depth = a.skin.amount / (2.f * pi * a.radius * coating_length);
+            sheet_flux *= skin_depth / (skin_depth + {COAT_REFERENCE_DEPTH}f);
+        }}
+""")
 FACTORIAL = (
     ("stock", False, 0),
     ("lean", True, 0),
@@ -53,6 +64,10 @@ ROUTE_SPLIT = (
     ("stock", False, 0),
     ("no-sheet", False, SHEET),
     ("no-foot-or-interhair", False, PINNED),
+)
+SUPPLY_COMPARISON = (
+    ("stock", False, 0),
+    ("skin-supply", False, SKIN_SUPPLY),
 )
 
 
@@ -180,10 +195,57 @@ def branch(brush, lib, scratch, initial, label, reverse_lean, route_mask, third,
     return result
 
 
-def compare(archive, output, scratch, arms):
+def run_arms(brush, lib, scratch, arms, third, crop, group=""):
+    before = native_grid(brush, "tracer", crop).copy()
+    start = brush.brush_inventory(BRUSH)["stores"]
+    rows = {}
+    for arm, lean, route_mask in arms:
+        label = f"{group}-{arm}" if group else arm
+        name = scratch / f"{label}.json"
+        pid = os.fork()
+        if pid == 0:
+            try:
+                result = branch(brush, lib, scratch, before, label, lean, route_mask, third, crop)
+                if group:
+                    result.update(starting_brush=start, skin_supply=bool(route_mask & SKIN_SUPPLY))
+                name.write_text(json.dumps(result, indent=2) + "\n")
+            except Exception:
+                import traceback
+                traceback.print_exc()
+                os._exit(1)
+            os._exit(0)
+        _, status = os.waitpid(pid, 0)
+        if status:
+            raise RuntimeError(f"{label} failed")
+        rows[arm] = json.loads(name.read_text())
+        print(f"Completed {label}", flush=True)
+    assert len({result["body_event_digest"] for result in rows.values()}) == 1
+    return rows
+
+
+def draw_plate(path, scratch, groups, fields, crop):
+    width, height = crop[2:]
+    band = height + 20
+    columns = len(next(iter(groups.values())))
+    full = Image.new("RGB", (columns * width, len(groups) * len(fields) * band), "white")
+    draw = ImageDraw.Draw(full)
+    for group_row, (group, arms) in enumerate(groups.items()):
+        for row, field in enumerate(fields, group_row * len(fields)):
+            for col, arm in enumerate(arms):
+                label = f"{group}-{arm}" if group else arm
+                x, y = col * width, row * band
+                caption = f"{label} / {field}" if group else f"{label} · {field}"
+                draw.text((x + 6, y + (3 if group else 4)), caption, fill="black")
+                with Image.open(scratch / f"{label}-{field}.png") as image:
+                    full.paste(image, (x, y + 18))
+    full.save(path)
+
+
+def compare(archive, output, scratch, arms, skin_supply):
     doc, actions, _, roi = painting.document(archive, painting.CROP)
     profile(doc)
-    with painting.kernel(ABI, HOOKS) as lib, painting.engine.Engine(doc) as brush:
+    hooks = HOOKS + [SUPPLY_HOOK] if skin_supply else HOOKS
+    with painting.kernel(ABI, hooks) as lib, painting.engine.Engine(doc) as brush:
         lib.trial_bridges.argtypes = [ct.c_void_p, ct.c_int]
         lib.trial_bridges.restype = None
         for revision, action in enumerate(actions[:painting.PASSAGE[0]], 1):
@@ -192,62 +254,53 @@ def compare(archive, output, scratch, arms):
                 print(f"Applied shared action {revision}", flush=True)
         brush.apply(dict(op="wipe", brush=BRUSH))
         brush.apply(dict(op="load", brush=BRUSH, color="#315d97", amount=.76, tracer=1.))
-        brush.apply(dict(op="wipe", brush=BRUSH, range=[0., .58], feather=.08))
-        brush.apply(dict(op="wipe", brush=BRUSH, fraction=.28))
         first, second, third = painting.gradual_pulls(roi, BRUSH)
-        brush.apply(first)
-        brush.apply(second)
         x, y, width, _ = roi
         crop = (x + 18, y + 31, width - 18, 91)
-        before = native_grid(brush, "tracer", crop).copy()
-        common = dict(
-            rgb=digest(painting.image_at(brush, roi)), tracer=digest(before),
-            material=brush.stats(), brush=brush.brush_inventory(BRUSH)["stores"],
-            peak_mib=painting.peak_mib(),
-        )
-        rows = {}
-        for label, lean, route_mask in arms:
-            name = scratch / f"{label}.json"
-            pid = os.fork()
-            if pid == 0:
-                try:
-                    result = branch(brush, lib, scratch, before, label, lean, route_mask, third, crop)
-                    name.write_text(json.dumps(result, indent=2) + "\n")
-                except Exception:
-                    import traceback
-                    traceback.print_exc()
-                    os._exit(1)
-                os._exit(0)
-            _, status = os.waitpid(pid, 0)
-            if status:
-                raise RuntimeError(f"{label} failed")
-            rows[label] = json.loads(name.read_text())
-            print(f"Completed {label}", flush=True)
-        assert len({result["body_event_digest"] for result in rows.values()}) == 1
+        if skin_supply:
+            loaded = run_arms(brush, lib, scratch, arms, third, crop, "loaded")
+
+        brush.apply(dict(op="wipe", brush=BRUSH, range=[0., .58], feather=.08))
+        brush.apply(dict(op="wipe", brush=BRUSH, fraction=.28))
+        brush.apply(first)
+        brush.apply(second)
         receipt = dict(native=painting.engine.NATIVE_ID, crop=crop, gesture=third,
-                       terminal_start_ms=TERMINAL_START_MS, starting_state=common, results=rows)
+                       terminal_start_ms=TERMINAL_START_MS)
+        if skin_supply:
+            depleted = run_arms(brush, lib, scratch, arms, third, crop, "depleted")
+            groups = dict(depleted=depleted, loaded=loaded)
+            receipt.update(
+                trial=dict(factor=f"skin_depth / (skin_depth + {COAT_REFERENCE_DEPTH:g})", source="exterior skin",
+                           scope="moving sheet in terminal interval only"),
+                peak_mib=painting.peak_mib(), results=groups,
+            )
+            fields = ("rgb", "bridges", "final")
+        else:
+            common = dict(
+                rgb=digest(painting.image_at(brush, roi)), tracer=digest(native_grid(brush, "tracer", crop)),
+                material=brush.stats(), brush=brush.brush_inventory(BRUSH)["stores"],
+                peak_mib=painting.peak_mib(),
+            )
+            rows = run_arms(brush, lib, scratch, arms, third, crop)
+            groups = {"": rows}
+            receipt.update(starting_state=common, results=rows)
+            fields = ("rgb", "direct", "bridges", "final")
         (output / "comparison.json").write_text(json.dumps(receipt, indent=2) + "\n")
-        band_height = crop[3] + 20
-        full = Image.new("RGB", (len(rows) * width, 4 * band_height), "white")
-        draw = ImageDraw.Draw(full)
-        for row, map_name in enumerate(("rgb", "direct", "bridges", "final")):
-            for col, label in enumerate(rows):
-                x, y = col * width, row * band_height
-                draw.text((x + 6, y + 4), f"{label} · {map_name}", fill="black")
-                with Image.open(scratch / f"{label}-{map_name}.png") as image:
-                    full.paste(image, (x, y + 18))
-        full.save(output / "comparison.png")
+        draw_plate(output / "comparison.png", scratch, groups, fields, crop)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Original Counterweight stroke-record ZIP")
     parser.add_argument("--output", type=Path, required=True, help="Destination for PNG and JSON")
-    parser.add_argument("--route-split", action="store_true", help="Separate moving sheet from pinned bridges")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--route-split", action="store_true", help="Separate moving sheet from pinned bridges")
+    mode.add_argument("--skin-supply", action="store_true", help="Weight the moving sheet on depleted and loaded turns")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    arms = SUPPLY_COMPARISON if args.skin_supply else ROUTE_SPLIT if args.route_split else FACTORIAL
     with TemporaryDirectory(prefix="bristle-terminal-lift-") as directory:
-        compare(args.archive, args.output, Path(directory), ROUTE_SPLIT if args.route_split else FACTORIAL)
+        compare(args.archive, args.output, Path(directory), arms, args.skin_supply)
 
 
 if __name__ == "__main__":

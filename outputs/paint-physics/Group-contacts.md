@@ -40,6 +40,8 @@ With the ordinary lean, withholding the bridge deposits reduced the cap from 544
 
 Disabling just the moving sheet left 129 of the 544 thick pixels; disabling the other two routes left 363. With the moving sheet off, the far edge of the 1 µm film retracted by one pixel. The other bridges compensated for some of the lost paint and slightly more tagged blue reached the following two landings. Test a narrower moving sheet whose supply follows the exterior film on each bristle group, with the small pinned bridges still active. [Native route split](evidence/terminal-lift/route-split.png) · [Route measurements](evidence/terminal-lift/route-split.json)
 
+A first supply test weighted only the moving sheet by the local exterior paint it could reach. The thick depleted cap fell from 544 to 232 pixels and the 1 µm tip reached the same place. Carry to the next two landings increased slightly. On the same turning gesture from a wiped and freshly charged brush, terminal blue dropped from 36.89 to 29.60 units. The fresh load starts in the belly and tips with an empty exterior. The observed loss is a reason to include paint from a connected wet tip in the next trial. The tested supply factor and its scale are empirical. [Matched native marks](evidence/terminal-lift/skin-supply.png) · [Supply and carry measurements](evidence/terminal-lift/skin-supply.json)
+
 ## Reproduce
 
 ```sh
@@ -51,4 +53,5 @@ python3 bench/group_release_replay.py --film-damping --archive "/path/to/Counter
 python3 bench/lean_and_speed.py
 python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/lift
 python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --route-split --output /path/to/routes
+python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --skin-supply --output /path/to/supply
 ```
