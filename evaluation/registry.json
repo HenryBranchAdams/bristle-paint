@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "input": "outputs/flat-oil-dip/evidence/joined/1x/crossing.json",
+  "sha256": "8dba3688816ebcd7c466c70efe871cdc1bbe995e3e50432158f19319249981ad",
+  "source": "Repository flat-oil-dip joined crossing, 1x. Replay every action at native resolution with the embedded ground and charge calibration.",
+  "cases": [
+    {"id":"mass","tier":"core","entry":"paint.py weigh","purpose":"Require deposited paint and a balanced material ledger","limit_mg":0.0003,"rationale":"Same absolute mass tolerance as bench/rework_trials.py","provenance":"synthetic invariant"},
+    {"id":"appearance","tier":"visual","entry":"paint.py render","purpose":"Review the final native PNG at matched framing","provenance":"visual review"},
+    {"id":"render-time","tier":"performance","entry":"bench/performance.py --phase render","purpose":"Measure complete public render including PNG write, excluding interpreter startup and study parsing","samples":3,"unit":"seconds","provenance":"measured experiment"},
+    {"id":"relief","tier":"extended","entry":"paint.py relief-replay still","purpose":"Review optional FFrames CPU still from native relief capture","requires":["cargo or fframes-cargo"],"provenance":"visual review"}
+  ]
+}
