@@ -1,0 +1,3635 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "rows": [
+    {
+      "support": "smooth",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 19.021821975708008,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.116175577044487,
+      "body_height_span_um": 23.9557826757431,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 7.649803638458252,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 388.91342,
+      "gross_pickup": 0.0,
+      "displaced": 85.41437158234518,
+      "brush_held": 1934.84365,
+      "ledger_error": 2.5e-05,
+      "material_sha256": "0ac7ebcc6e1d5e8e171bd44bffa3e2e996f0bb3edccef8eebedce3de14f8b0bb",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.995161056518555,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.10999468713998795,
+      "body_height_span_um": 20.122205209732055,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 6.162441253662109,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 389.18248,
+      "gross_pickup": 0.0,
+      "displaced": 87.1955128753586,
+      "brush_held": 1934.5746,
+      "ledger_error": 3.9e-05,
+      "material_sha256": "13bfab5333da09ae3a246bab372d1120e1fa43de1e59af9404ea62fa99f862e6",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.4096293449401855,
+      "body_gap": 0.0,
+      "tail_gap": 0.041666666666666664,
+      "backing_fraction": 0.46876657009124756,
+      "body_height_span_um": 13.066070875525472,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 4.291330814361572,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 134.47716,
+      "gross_pickup": 0.0,
+      "displaced": 60.395725142983466,
+      "brush_held": 405.93144,
+      "ledger_error": 1e-05,
+      "material_sha256": "6a559539fc3a59e9eb326f462d6352f49e803b1b9c9280357f6ad88ecfaaef12",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.411773204803467,
+      "body_gap": 0.0,
+      "tail_gap": 0.041666666666666664,
+      "backing_fraction": 0.4691604971885681,
+      "body_height_span_um": 13.096382427215575,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 4.307528495788574,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 134.62832,
+      "gross_pickup": 0.0,
+      "displaced": 60.58071695082385,
+      "brush_held": 405.7803,
+      "ledger_error": 8e-06,
+      "material_sha256": "2be506913c8fd28b8a83f5cc4d1478959001e3bac8b1e7a432ff9c89c953f9fa",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.13926124572754,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0024738917127251625,
+      "body_height_span_um": 21.68787927627563,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 6.682614803314209,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 480.24795,
+      "gross_pickup": 332.49052,
+      "displaced": 125.17228520941164,
+      "brush_held": 2175.99975,
+      "ledger_error": 0.000133,
+      "material_sha256": "4297822acbd9f7c90f0690d06e0fd662567d859b50fab5363f98be8a9f545674",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.081729888916016,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0021243304945528507,
+      "body_height_span_um": 18.80536451339721,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 5.604912281036377,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 481.35659,
+      "gross_pickup": 333.21134,
+      "displaced": 125.1388356102415,
+      "brush_held": 2175.6117,
+      "ledger_error": 9.8e-05,
+      "material_sha256": "f9161f50bdcbe918505290adf379980a3abcfcf5d508fcca09f990014600c40b",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "set",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 39.034881591796875,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.002764306263998151,
+      "body_height_span_um": 50.5374247550964,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 15.80639362335205,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 406.24224,
+      "gross_pickup": 0.0,
+      "displaced": 94.67723522796892,
+      "brush_held": 1917.51481,
+      "ledger_error": 2.568408660863497e-06,
+      "material_sha256": "4aa5a77c704136e4ad38f1f20dbe92c0ddb5cff74d5f133a40071c107cd7d358",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "set",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.93288040161133,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0014373845187947154,
+      "body_height_span_um": 38.52234067916869,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 11.845595359802246,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 407.1683,
+      "gross_pickup": 0.0,
+      "displaced": 97.24398352702508,
+      "brush_held": 1916.58877,
+      "ledger_error": 2.9e-05,
+      "material_sha256": "6083ba3e0e336b29a2b1cc420aa3981a80ff27101129c93e241c32c481a3d5a2",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 19.046981811523438,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11121528595685959,
+      "body_height_span_um": 21.680073833465563,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 6.771834850311279,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 390.56759,
+      "gross_pickup": 0.0,
+      "displaced": 124.40383263582355,
+      "brush_held": 1933.18935,
+      "ledger_error": 0.000106,
+      "material_sha256": "ba6f5e193baae2a293c45c5f3da18e4403423200b4bd75b35aba9349d560078a",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 19.024442672729492,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.1066642627120018,
+      "body_height_span_um": 17.717794418334947,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 5.44980525970459,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 390.64036,
+      "gross_pickup": 0.0,
+      "displaced": 125.85645832606995,
+      "brush_held": 1933.11664,
+      "ledger_error": 4.5e-05,
+      "material_sha256": "78f930da7ae99b9269ddf9e14e865cc3fd61858e8787a4cdaa8866376d3a86d4",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 4.2276530265808105,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.4531196355819702,
+      "body_height_span_um": 10.976208642125115,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 3.720017910003662,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 134.81194,
+      "gross_pickup": 0.0,
+      "displaced": 87.08398018677272,
+      "brush_held": 405.59666,
+      "ledger_error": 1.5e-05,
+      "material_sha256": "606b8286a6abe57d208e4d284a9adc398d5e68c8a32dfafe6355bea2df0cd7c6",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 4.227706432342529,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.4533461928367615,
+      "body_height_span_um": 11.050176098942751,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 3.727119207382202,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 134.89015,
+      "gross_pickup": 0.0,
+      "displaced": 87.18482134904318,
+      "brush_held": 405.51844,
+      "ledger_error": 2e-05,
+      "material_sha256": "2366086f3a3af0a2b2930dfeb904ba9f7fa2b05329354d95179229b034c373ef",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 29.887483596801758,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0022299967240542173,
+      "body_height_span_um": 19.25247936248779,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 6.125452995300293,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 479.36881,
+      "gross_pickup": 335.64321,
+      "displaced": 142.45463766586414,
+      "brush_held": 2180.0316,
+      "ledger_error": 0.000153,
+      "material_sha256": "a3f920f996f2417bb9e4cfe67af1beb3e516ea3ba18cf28747c59e96c157a377",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 29.837425231933594,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0019767354242503643,
+      "body_height_span_um": 16.476006984710683,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 5.125321865081787,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 480.38124,
+      "gross_pickup": 336.47863,
+      "displaced": 142.40879913548633,
+      "brush_held": 2179.85475,
+      "ledger_error": 0.000308,
+      "material_sha256": "bc54f6af53b4e3c64aa32b7885707819873d4557491e7fe91dd94740a9b31334",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "loaded",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.945741653442383,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.122225821018219,
+      "body_height_span_um": 26.482489991188046,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 8.780335426330566,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 388.74227,
+      "gross_pickup": 0.0,
+      "displaced": 76.26964539806319,
+      "brush_held": 1935.01471,
+      "ledger_error": 5.2e-05,
+      "material_sha256": "ae84d6f00e02511dac9a014f892373045933304cc42b521a3bd09f1bd24eee35",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "loaded",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.937009811401367,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11397649347782135,
+      "body_height_span_um": 21.92720637321472,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 7.084190845489502,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 389.01621,
+      "gross_pickup": 0.0,
+      "displaced": 78.05800349260998,
+      "brush_held": 1934.74083,
+      "ledger_error": 4e-06,
+      "material_sha256": "8e4d4789abd5aebff6009754ea2911d3c56a1dd75517a39aa1747f0bd6fc4d25",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "light",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.502771377563477,
+      "body_gap": 0.0,
+      "tail_gap": 0.07615740740740741,
+      "backing_fraction": 0.5164574384689331,
+      "body_height_span_um": 16.108450831472858,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 6.046773910522461,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 134.27667,
+      "gross_pickup": 0.0,
+      "displaced": 50.76459870197529,
+      "brush_held": 406.13194,
+      "ledger_error": 6e-06,
+      "material_sha256": "b2864ad157dfb05c4ce7e1ce8dff0ffb8d9cc47b8227e022de6643555aefb1d3",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "light",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.505605220794678,
+      "body_gap": 0.0,
+      "tail_gap": 0.0763888888888889,
+      "backing_fraction": 0.5170722603797913,
+      "body_height_span_um": 16.151016896963096,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 6.070798873901367,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 134.45338,
+      "gross_pickup": 0.0,
+      "displaced": 51.00052164787155,
+      "brush_held": 405.95521,
+      "ledger_error": 1e-05,
+      "material_sha256": "0b96bd5be3eb9535fa8fcb7b4af3fc532713a206fe6fd0fc3cbbb42e5ca5e602",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "wet",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.251522064208984,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0026988214813172817,
+      "body_height_span_um": 23.073276615142817,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 7.284897327423096,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 479.58367,
+      "gross_pickup": 330.24771,
+      "displaced": 127.42839040965482,
+      "brush_held": 2174.42114,
+      "ledger_error": 9.4e-05,
+      "material_sha256": "5fdc979d87da9f21e150c79829eee20670d89a3c705657f52db398b3f594937d",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "wet",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.17586898803711,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0022413760889321566,
+      "body_height_span_um": 19.86045322418212,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 6.105950355529785,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 480.79422,
+      "gross_pickup": 331.36814,
+      "displaced": 127.37798200768523,
+      "brush_held": 2174.33104,
+      "ledger_error": 0.000116,
+      "material_sha256": "37b721f206561470efcba07b58d39e33423e777b048a1c2c06298bd3d5e137c3",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "set",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.84729766845703,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.004235825035721064,
+      "body_height_span_um": 53.95654554367066,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 17.196754455566406,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 406.10372,
+      "gross_pickup": 0.0,
+      "displaced": 85.04739934830673,
+      "brush_held": 1917.65332,
+      "ledger_error": 6.109178201540999e-05,
+      "material_sha256": "46c9413feb1b9fcc26c4312024aa4bb297d7c384b7eb82fb4713db28765ea916",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "smooth",
+      "case": "set",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.744178771972656,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0021805716678500175,
+      "body_height_span_um": 41.55613775253295,
+      "ground_rms_um": 0.0,
+      "paint_height_rms_um": 12.998860359191895,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": null,
+          "ground_aligned_gain": null
+        }
+      },
+      "gross_placed": 407.08219,
+      "gross_pickup": 0.0,
+      "displaced": 87.67318045944081,
+      "brush_held": 1916.67489,
+      "ledger_error": 8.2e-05,
+      "material_sha256": "acb9c6fcbfca19e0e3054624f66e9fc9f0427a6d96e13da446690e9ae3d5237a",
+      "ground_paint_covariance_um2": 0.0
+    },
+    {
+      "support": "prepared",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.898326873779297,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11639665812253952,
+      "body_height_span_um": 58.2843343734741,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 17.996339797973633,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.0623734027512408,
+          "ground_aligned_gain": 1.0265461680496377
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0138206579216442,
+          "ground_aligned_gain": 1.0113505199743764
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0299438258113074,
+          "ground_aligned_gain": 1.020853911669787
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.6821530130580067,
+          "ground_aligned_gain": 1.1023604346576288
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.187171054341679,
+          "ground_aligned_gain": 1.150445293755453
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9661739713051186,
+          "ground_aligned_gain": 0.94812285698767
+        }
+      },
+      "gross_placed": 385.08696,
+      "gross_pickup": 0.0,
+      "displaced": 85.22016051919645,
+      "brush_held": 1938.67013,
+      "ledger_error": 4.5e-05,
+      "material_sha256": "efd22bf2e0152ac229d28b30297077e3a71ba17d70b08bcd5ca9f638c02663e9",
+      "ground_paint_covariance_um2": -15.957122802734375
+    },
+    {
+      "support": "prepared",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.86083221435547,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11712224036455154,
+      "body_height_span_um": 45.41100350618359,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 14.476418495178223,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.756311524923584,
+          "ground_aligned_gain": 0.7147622769912081
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.7921073551611066,
+          "ground_aligned_gain": 0.7802554771269536
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9032167496655525,
+          "ground_aligned_gain": 0.890387183224886
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.3516807407324023,
+          "ground_aligned_gain": 0.7416274537868034
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.987856152928663,
+          "ground_aligned_gain": 0.9517281922195546
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.7632273068205057,
+          "ground_aligned_gain": 0.7444895574675786
+        }
+      },
+      "gross_placed": 385.77566,
+      "gross_pickup": 0.0,
+      "displaced": 86.67754066732194,
+      "brush_held": 1937.9814,
+      "ledger_error": 2.1e-05,
+      "material_sha256": "b0471e0c2fedf905e9c36b4595ec19c333257e03189a2c75500ad680a2413e7c",
+      "ground_paint_covariance_um2": -72.37893676757812
+    },
+    {
+      "support": "prepared",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.441219806671143,
+      "body_gap": 0.0,
+      "tail_gap": 0.04722222222222222,
+      "backing_fraction": 0.4661702513694763,
+      "body_height_span_um": 57.80993728637693,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.018348693847656,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.190941038745703,
+          "ground_aligned_gain": 1.1435869624357227
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.049053829450782,
+          "ground_aligned_gain": 1.0437499414224247
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0221296030374294,
+          "ground_aligned_gain": 1.0068266855157086
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.314550341794705,
+          "ground_aligned_gain": 1.1511711504055107
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0317863600772192,
+          "ground_aligned_gain": 1.0278079199741814
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9944486239303781,
+          "ground_aligned_gain": 0.9915366652940758
+        }
+      },
+      "gross_placed": 133.41354,
+      "gross_pickup": 0.0,
+      "displaced": 61.48400439586675,
+      "brush_held": 406.99508,
+      "ledger_error": 8e-06,
+      "material_sha256": "3a467cc4adb8e4127706eae20c60ce20d4966fb59c2f71ad30609c3e844b56bb",
+      "ground_paint_covariance_um2": 3.650130271911621
+    },
+    {
+      "support": "prepared",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.437544822692871,
+      "body_gap": 0.0,
+      "tail_gap": 0.04814814814814815,
+      "backing_fraction": 0.46692314743995667,
+      "body_height_span_um": 57.80469007492063,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.016403198242188,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1903724521533614,
+          "ground_aligned_gain": 1.143263446216229
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0491726515125601,
+          "ground_aligned_gain": 1.0438834715772818
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.022133240511377,
+          "ground_aligned_gain": 1.0065882942311581
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.3141577105159883,
+          "ground_aligned_gain": 1.1506774318992923
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0317353479033533,
+          "ground_aligned_gain": 1.0277294384641738
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9941923050023258,
+          "ground_aligned_gain": 0.9912511887197104
+        }
+      },
+      "gross_placed": 133.68911,
+      "gross_pickup": 0.0,
+      "displaced": 61.56367666509386,
+      "brush_held": 406.71947,
+      "ledger_error": 2.8e-05,
+      "material_sha256": "dc497b0262368d4b2aeeb22a0a500bb0b27c1e032fc1de43f2e0d0a5000d8168",
+      "ground_paint_covariance_um2": 3.5726566314697266
+    },
+    {
+      "support": "prepared",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.023452758789062,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0024158102460205555,
+      "body_height_span_um": 60.37440336346626,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.780202865600586,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1131974449409727,
+          "ground_aligned_gain": 1.098982168924284
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0172903819838361,
+          "ground_aligned_gain": 1.0154709460822895
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0272113494541968,
+          "ground_aligned_gain": 1.018667750164337
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.5962643689905032,
+          "ground_aligned_gain": 1.119455934950761
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.2147906983752221,
+          "ground_aligned_gain": 1.1744864915459914
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9664172190072872,
+          "ground_aligned_gain": 0.9558840828956421
+        }
+      },
+      "gross_placed": 475.53933,
+      "gross_pickup": 327.32181,
+      "displaced": 125.26647029340585,
+      "brush_held": 2175.53961,
+      "ledger_error": 0.000132,
+      "material_sha256": "7e2551384ed9afb795da1aa58a9f638ff64171052a77ee4e88155b35c0610b8b",
+      "ground_paint_covariance_um2": 5.35312557220459
+    },
+    {
+      "support": "prepared",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.031417846679688,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.002320722211152315,
+      "body_height_span_um": 50.46963644027709,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 15.906021118164062,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.8439744390602261,
+          "ground_aligned_gain": 0.8177088107653613
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8103630168841124,
+          "ground_aligned_gain": 0.8014372592339293
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9149534365165132,
+          "ground_aligned_gain": 0.9056758257489658
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.3073712807965354,
+          "ground_aligned_gain": 0.8122230770154089
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0515349591655005,
+          "ground_aligned_gain": 1.0128781934153146
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.796920060044656,
+          "ground_aligned_gain": 0.7878989023157882
+        }
+      },
+      "gross_placed": 476.93435,
+      "gross_pickup": 326.90481,
+      "displaced": 125.06751762564562,
+      "brush_held": 2173.72733,
+      "ledger_error": 0.000138,
+      "material_sha256": "e5d30e7a258b125afd1a0da9bbd2b2f656b1bc66310ffc644b16081e7de5f524",
+      "ground_paint_covariance_um2": -42.07558822631836
+    },
+    {
+      "support": "prepared",
+      "case": "set",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.80751037597656,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.002639586105942726,
+      "body_height_span_um": 72.55375741720196,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 22.098987579345703,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1753170466662917,
+          "ground_aligned_gain": 1.077125542411511
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.037696566094001,
+          "ground_aligned_gain": 1.0313729059001238
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0718959330958593,
+          "ground_aligned_gain": 1.041549056544479
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 2.9002725395912483,
+          "ground_aligned_gain": 1.2454775786923336
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.510131612903004,
+          "ground_aligned_gain": 1.3663156769793126
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.944609575280238,
+          "ground_aligned_gain": 0.8557222732974886
+        }
+      },
+      "gross_placed": 403.54961,
+      "gross_pickup": 0.0,
+      "displaced": 94.28013322161073,
+      "brush_held": 1920.2074,
+      "ledger_error": 3.8668828324261995e-05,
+      "material_sha256": "ca566bfe925442997f3b594b645a5589a1546be80f4ee90e4bafab35829d8ab3",
+      "ground_paint_covariance_um2": -27.732210159301758
+    },
+    {
+      "support": "prepared",
+      "case": "set",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.67808532714844,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0015624198131263256,
+      "body_height_span_um": 55.827779722213734,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 17.123661041259766,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.8207381834572306,
+          "ground_aligned_gain": 0.7429612125106244
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8058074762418508,
+          "ground_aligned_gain": 0.791584282626848
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9423355841726697,
+          "ground_aligned_gain": 0.9106336124621431
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 2.2387480374623614,
+          "ground_aligned_gain": 0.8342046248117246
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.237084750904285,
+          "ground_aligned_gain": 1.1241978736627118
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.7560689454526595,
+          "ground_aligned_gain": 0.6798278498626635
+        }
+      },
+      "gross_placed": 404.7245,
+      "gross_pickup": 0.0,
+      "displaced": 96.52594091215168,
+      "brush_held": 1919.03264,
+      "ledger_error": 0.000128,
+      "material_sha256": "ef96ddf31d65cf2c94800a4fb770600bfa90ae5f2f1ef59d636edbd0f5a9867c",
+      "ground_paint_covariance_um2": -81.50614166259766
+    },
+    {
+      "support": "prepared",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 18.91306495666504,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11166997253894806,
+      "body_height_span_um": 56.107972407340995,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 17.50141716003418,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.098107354613797,
+          "ground_aligned_gain": 1.022655157327507
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0072905757714066,
+          "ground_aligned_gain": 1.005346112576141
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.023704184390945,
+          "ground_aligned_gain": 1.015448779400003
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.548371722588936,
+          "ground_aligned_gain": 1.097625816561636
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.1584700538705723,
+          "ground_aligned_gain": 1.1286762983893603
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9519242995277628,
+          "ground_aligned_gain": 0.9404865129583978
+        }
+      },
+      "gross_placed": 386.62473,
+      "gross_pickup": 0.0,
+      "displaced": 124.34791066246007,
+      "brush_held": 1937.13228,
+      "ledger_error": 3.4e-05,
+      "material_sha256": "e7d686dd8a9a3efdc30be746d1b1ffca9d819c0befed39baba5d931974b82ebc",
+      "ground_paint_covariance_um2": -18.712066650390625
+    },
+    {
+      "support": "prepared",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 18.882551193237305,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.1146104633808136,
+      "body_height_span_um": 44.19424275159836,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 14.07585620880127,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.7625244936212696,
+          "ground_aligned_gain": 0.7057258434641188
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.783295533541241,
+          "ground_aligned_gain": 0.7724387678298903
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.8974289711344957,
+          "ground_aligned_gain": 0.8865302504804552
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.2248059154444342,
+          "ground_aligned_gain": 0.7331233143176711
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.962998013835411,
+          "ground_aligned_gain": 0.9331542757582777
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.7559564207385443,
+          "ground_aligned_gain": 0.742500644429009
+        }
+      },
+      "gross_placed": 387.21011,
+      "gross_pickup": 0.0,
+      "displaced": 124.92700645991725,
+      "brush_held": 1936.54691,
+      "ledger_error": 2.5e-05,
+      "material_sha256": "73a75227cf4422235ad547418a4ed9262017e37f883fa881a95ce05455709cbb",
+      "ground_paint_covariance_um2": -74.45059967041016
+    },
+    {
+      "support": "prepared",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 4.276282787322998,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.4499850273132324,
+      "body_height_span_um": 56.001486301422105,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 17.67488670349121,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.156406163648032,
+          "ground_aligned_gain": 1.1171999395622079
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0425664371669,
+          "ground_aligned_gain": 1.0397317525728687
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0102473738672428,
+          "ground_aligned_gain": 0.9986583158076698
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.2301187394583506,
+          "ground_aligned_gain": 1.1312305553574449
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0014733028296277,
+          "ground_aligned_gain": 0.9993759056527762
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9875841272905977,
+          "ground_aligned_gain": 0.9857968939872263
+        }
+      },
+      "gross_placed": 133.69223,
+      "gross_pickup": 0.0,
+      "displaced": 88.8064790918581,
+      "brush_held": 406.7164,
+      "ledger_error": 2.8e-05,
+      "material_sha256": "5fab53bb50b4550f9279df56700f05ac3a0c92a409b17bc8ddec4c7a918d17e2",
+      "ground_paint_covariance_um2": 0.12082374095916748
+    },
+    {
+      "support": "prepared",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 4.270086288452148,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.4507828950881958,
+      "body_height_span_um": 55.989670276641846,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 17.67774772644043,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1560653430584589,
+          "ground_aligned_gain": 1.116873785085325
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0419409918142861,
+          "ground_aligned_gain": 1.0390764698386972
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0103868893236587,
+          "ground_aligned_gain": 0.9986864844779978
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.2321056551472656,
+          "ground_aligned_gain": 1.1311884258651106
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0019062149987783,
+          "ground_aligned_gain": 0.9998043381785152
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9875167952406493,
+          "ground_aligned_gain": 0.9856714364780534
+        }
+      },
+      "gross_placed": 133.86051,
+      "gross_pickup": 0.0,
+      "displaced": 88.75061320347459,
+      "brush_held": 406.54804,
+      "ledger_error": 5.5e-05,
+      "material_sha256": "945a2ab83df01874f57891794a7593a19887cb615ef96b61afa7b558454a5873",
+      "ground_paint_covariance_um2": 0.10006868839263916
+    },
+    {
+      "support": "prepared",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 29.756389617919922,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.002236305270344019,
+      "body_height_span_um": 59.49476455450056,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.51893424987793,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1066280745501293,
+          "ground_aligned_gain": 1.0941670687922835
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0180534716273966,
+          "ground_aligned_gain": 1.0163757114263243
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0258699681198218,
+          "ground_aligned_gain": 1.0155823300541762
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.494525624989541,
+          "ground_aligned_gain": 1.1064893145827837
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.1779536294038357,
+          "ground_aligned_gain": 1.1465063172360277
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9568765093289767,
+          "ground_aligned_gain": 0.9502299919373263
+        }
+      },
+      "gross_placed": 474.80964,
+      "gross_pickup": 330.64052,
+      "displaced": 142.73418873336394,
+      "brush_held": 2179.58803,
+      "ledger_error": 0.000144,
+      "material_sha256": "5eccd49b1fd45f5b7bf875fb3736f93e05560d9b1c53050b950dcc5dae27737c",
+      "ground_paint_covariance_um2": 3.559474229812622
+    },
+    {
+      "support": "prepared",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 29.761823654174805,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0022762827575206757,
+      "body_height_span_um": 50.00745372772216,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 15.70657730102539,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.8377696292912947,
+          "ground_aligned_gain": 0.8113599381710879
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8109445000801633,
+          "ground_aligned_gain": 0.8023630082780575
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9112943954951633,
+          "ground_aligned_gain": 0.9016793816249478
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.213957215401488,
+          "ground_aligned_gain": 0.8005238787537344
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0204157444160236,
+          "ground_aligned_gain": 0.9888657349670736
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.7965310801597791,
+          "ground_aligned_gain": 0.790336428957338
+        }
+      },
+      "gross_placed": 476.11588,
+      "gross_pickup": 330.13709,
+      "displaced": 142.56030404851566,
+      "brush_held": 2177.77825,
+      "ledger_error": 7.387262870395261e-05,
+      "material_sha256": "be9ac1bfe55a539da8d5d07423ad06db5165446bc1ece41d1a2969a004f1282c",
+      "ground_paint_covariance_um2": -43.50839614868164
+    },
+    {
+      "support": "prepared",
+      "case": "loaded",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.81034278869629,
+      "body_gap": 0.0,
+      "tail_gap": 0.004166666666666667,
+      "backing_fraction": 0.12276580184698105,
+      "body_height_span_um": 59.547763490676864,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.414588928222656,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.0681308401506036,
+          "ground_aligned_gain": 1.0377006554356145
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.019896695823853,
+          "ground_aligned_gain": 1.017403485726285
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0377562430054035,
+          "ground_aligned_gain": 1.025946617331463
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.7943975594056587,
+          "ground_aligned_gain": 1.122316215865277
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.1769177191728475,
+          "ground_aligned_gain": 1.136556178037875
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9561740307974095,
+          "ground_aligned_gain": 0.935988350061276
+        }
+      },
+      "gross_placed": 384.78186,
+      "gross_pickup": 0.0,
+      "displaced": 76.09691867226837,
+      "brush_held": 1938.97521,
+      "ledger_error": 3.5e-05,
+      "material_sha256": "04a1088c2c7ee8e9e1dcafc5f5cf0f79d42b09eadaaf6a453544fb61510df35c",
+      "ground_paint_covariance_um2": -17.178407669067383
+    },
+    {
+      "support": "prepared",
+      "case": "loaded",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.80805206298828,
+      "body_gap": 0.0,
+      "tail_gap": 0.004166666666666667,
+      "backing_fraction": 0.12184646725654602,
+      "body_height_span_um": 46.48939480781554,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 14.842021942138672,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.7705269524028734,
+          "ground_aligned_gain": 0.7264376635133216
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8026831099198019,
+          "ground_aligned_gain": 0.7900086408957777
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.914729812914951,
+          "ground_aligned_gain": 0.8978866272329856
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.4606063805095373,
+          "ground_aligned_gain": 0.7646633582276334
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9846894402850035,
+          "ground_aligned_gain": 0.9449246678625391
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.7588894399849975,
+          "ground_aligned_gain": 0.7362656225291111
+        }
+      },
+      "gross_placed": 385.47206,
+      "gross_pickup": 0.0,
+      "displaced": 77.4698857295287,
+      "brush_held": 1938.28504,
+      "ledger_error": 5.2e-05,
+      "material_sha256": "9709bf619418428cd434412fa6bb33e4fca36cdb4adcdc0985ade969407f933c",
+      "ground_paint_covariance_um2": -73.12057495117188
+    },
+    {
+      "support": "prepared",
+      "case": "light",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.527761459350586,
+      "body_gap": 0.0,
+      "tail_gap": 0.09004629629629629,
+      "backing_fraction": 0.51870197057724,
+      "body_height_span_um": 59.8458915710449,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.581178665161133,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1856144207097798,
+          "ground_aligned_gain": 1.133385358313671
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0527073155410345,
+          "ground_aligned_gain": 1.047691822999302
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0382497088667502,
+          "ground_aligned_gain": 1.0145515663226328
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.3168997650100402,
+          "ground_aligned_gain": 1.1468952474857304
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0363493699600703,
+          "ground_aligned_gain": 1.0303630030271986
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 1.0111142867481715,
+          "ground_aligned_gain": 1.0054024153360535
+        }
+      },
+      "gross_placed": 133.28788,
+      "gross_pickup": 0.0,
+      "displaced": 51.57018856163693,
+      "brush_held": 407.12071,
+      "ledger_error": 2.3e-05,
+      "material_sha256": "0a2460f7e4e97006f5598e6565809e5de0b655c35a0dc893cd861925a19d8129",
+      "ground_paint_covariance_um2": 5.221041202545166
+    },
+    {
+      "support": "prepared",
+      "case": "light",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.526134014129639,
+      "body_gap": 0.0,
+      "tail_gap": 0.09027777777777778,
+      "backing_fraction": 0.5193639397621155,
+      "body_height_span_um": 59.895156669616654,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.57769203186035,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1841016571193077,
+          "ground_aligned_gain": 1.1323422297496513
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0525292484130657,
+          "ground_aligned_gain": 1.0474627086217365
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0377083269477267,
+          "ground_aligned_gain": 1.0142058978052846
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.3162529950976853,
+          "ground_aligned_gain": 1.1460659506666975
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0360648975364946,
+          "ground_aligned_gain": 1.0300483818441872
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 1.0109256271828813,
+          "ground_aligned_gain": 1.0050994453336937
+        }
+      },
+      "gross_placed": 133.55889,
+      "gross_pickup": 0.0,
+      "displaced": 51.71646823927999,
+      "brush_held": 406.84973,
+      "ledger_error": 5e-06,
+      "material_sha256": "b532311b7e1f5abd277c3e642088cfbe49b5928b71ce9fb95e315a7466692c06",
+      "ground_paint_covariance_um2": 5.1021223068237305
+    },
+    {
+      "support": "prepared",
+      "case": "wet",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.12087631225586,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0026513554621487856,
+      "body_height_span_um": 61.94293199181556,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 18.995624542236328,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1185889033271927,
+          "ground_aligned_gain": 1.0983839329422938
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.017249881761302,
+          "ground_aligned_gain": 1.0152269365981854
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.034490833137199,
+          "ground_aligned_gain": 1.0212509894399842
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.6738803102920972,
+          "ground_aligned_gain": 1.1082588013961288
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.2084696514714877,
+          "ground_aligned_gain": 1.1666703745777018
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9660125067608542,
+          "ground_aligned_gain": 0.9514013256313706
+        }
+      },
+      "gross_placed": 474.71385,
+      "gross_pickup": 324.85919,
+      "displaced": 127.40067184554141,
+      "brush_held": 2173.90237,
+      "ledger_error": 6.4e-05,
+      "material_sha256": "c5180e54a3c457f263c09c13f0de1dd7d89743d1af8ed7c8d1f793eb725b5c5d",
+      "ground_paint_covariance_um2": 4.2549262046813965
+    },
+    {
+      "support": "prepared",
+      "case": "wet",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.125219345092773,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0025092412251979113,
+      "body_height_span_um": 51.637297272682154,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 16.16497039794922,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.8558941236654587,
+          "ground_aligned_gain": 0.8198673745351236
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8137350412252817,
+          "ground_aligned_gain": 0.8045443122173462
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9240583303544122,
+          "ground_aligned_gain": 0.90834355836904
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 1.3679038031036597,
+          "ground_aligned_gain": 0.7992875327340752
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0522534504674181,
+          "ground_aligned_gain": 1.0123437488119127
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.8018600226281707,
+          "ground_aligned_gain": 0.7892182169367381
+        }
+      },
+      "gross_placed": 476.23213,
+      "gross_pickup": 324.85393,
+      "displaced": 127.16089809883655,
+      "brush_held": 2172.37904,
+      "ledger_error": 0.000155,
+      "material_sha256": "210db54c50c62bf92afd44e0eb385a8de6960be6b6a90c5b06100455f3692efb",
+      "ground_paint_covariance_um2": -42.392189025878906
+    },
+    {
+      "support": "prepared",
+      "case": "set",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.63594436645508,
+      "body_gap": 0.0,
+      "tail_gap": 0.002777777777777778,
+      "backing_fraction": 0.004128475207835436,
+      "body_height_span_um": 75.1348679900169,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 23.01079559326172,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.186974272512334,
+          "ground_aligned_gain": 1.0985718930376924
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0490279749657454,
+          "ground_aligned_gain": 1.0424099997427547
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0810989436599507,
+          "ground_aligned_gain": 1.0452059934960949
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 3.13625472020551,
+          "ground_aligned_gain": 1.2740730195148091
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.4972355549530612,
+          "ground_aligned_gain": 1.3403096060316642
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.9243895931049407,
+          "ground_aligned_gain": 0.8263964092957926
+        }
+      },
+      "gross_placed": 403.45447,
+      "gross_pickup": 0.0,
+      "displaced": 84.55147015942546,
+      "brush_held": 1920.30255,
+      "ledger_error": 5.8e-05,
+      "material_sha256": "97027432fcdc748d3bde0c0109cf850720cab5fb9641c2f5ec232b96ffa950d8",
+      "ground_paint_covariance_um2": -29.746074676513672
+    },
+    {
+      "support": "prepared",
+      "case": "set",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.520748138427734,
+      "body_gap": 0.0,
+      "tail_gap": 0.002777777777777778,
+      "backing_fraction": 0.0023075437638908625,
+      "body_height_span_um": 58.476451420783995,
+      "ground_rms_um": 17.27778434753418,
+      "paint_height_rms_um": 17.860065460205078,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.843445002481698,
+          "ground_aligned_gain": 0.7564339793798942
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8188062504540232,
+          "ground_aligned_gain": 0.803066824002987
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9497508702374386,
+          "ground_aligned_gain": 0.9127180409911734
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 2.429909524386634,
+          "ground_aligned_gain": 0.8598296323207394
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.2341107350015097,
+          "ground_aligned_gain": 1.1096293879634713
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 0.7460066771816717,
+          "ground_aligned_gain": 0.6588668485146421
+        }
+      },
+      "gross_placed": 404.67631,
+      "gross_pickup": 0.0,
+      "displaced": 86.71658539114105,
+      "brush_held": 1919.0808,
+      "ledger_error": 2.6539065345332347e-05,
+      "material_sha256": "85e4fcedb3d13035c16d9dd295ecdb17d6988bfb7d16ec4652c97efe6eba396c",
+      "ground_paint_covariance_um2": -83.11056518554688
+    },
+    {
+      "support": "OCT section",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.99460220336914,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11695186048746109,
+      "body_height_span_um": 83.44272756576537,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.507326126098633,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1786845978470466,
+          "ground_aligned_gain": 1.034344580469232
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0120765220197578,
+          "ground_aligned_gain": 1.0112771806624627
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0053998691458756,
+          "ground_aligned_gain": 1.0042214876903648
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 378463916.2044032,
+          "ground_aligned_gain": -465387.3959770054
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 63763934.90589206,
+          "ground_aligned_gain": -1664051.4156213393
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 484617.1747989808,
+          "ground_aligned_gain": -65765.22010318145
+        }
+      },
+      "gross_placed": 388.49118,
+      "gross_pickup": 0.0,
+      "displaced": 87.28291891004697,
+      "brush_held": 1935.26579,
+      "ledger_error": 7.8e-05,
+      "material_sha256": "29ddeb1793a6db67396da53c998695fec5b7e9fc92c7c1cd4a57c277309f22f7",
+      "ground_paint_covariance_um2": 31.607757568359375
+    },
+    {
+      "support": "OCT section",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.932851791381836,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11241620779037476,
+      "body_height_span_um": 78.79045615196223,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 23.7299747467041,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.7204128775334327,
+          "ground_aligned_gain": 0.5615713411050511
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8689347846307517,
+          "ground_aligned_gain": 0.8631033255619074
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9496600084909341,
+          "ground_aligned_gain": 0.9486110352811362
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 317789941.0969607,
+          "ground_aligned_gain": -2850773.111028102
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 53995967.44838593,
+          "ground_aligned_gain": -1096178.9162600362
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 446538.24846609344,
+          "ground_aligned_gain": -44448.029872246516
+        }
+      },
+      "gross_placed": 389.04372,
+      "gross_pickup": 0.0,
+      "displaced": 88.82143762494469,
+      "brush_held": 1934.71324,
+      "ledger_error": 7.9e-05,
+      "material_sha256": "4a030d5f55674543ea68e3202a1eaff7bc858ff575d1f2aa21a967cc4fbedf24",
+      "ground_paint_covariance_um2": -4.726410388946533
+    },
+    {
+      "support": "OCT section",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.41192102432251,
+      "body_gap": 0.0,
+      "tail_gap": 0.032407407407407406,
+      "backing_fraction": 0.4805060625076294,
+      "body_height_span_um": 80.59584999084473,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.1983699798584,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.3540396861990236,
+          "ground_aligned_gain": 1.1881248965308806
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0376563828963439,
+          "ground_aligned_gain": 1.0360790973481495
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0061315840140794,
+          "ground_aligned_gain": 1.0032755498852506
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 197300388.5196452,
+          "ground_aligned_gain": 1214613.5491722478
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 15616119.389538698,
+          "ground_aligned_gain": -333428.07692400634
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 212552.25323127687,
+          "ground_aligned_gain": -17406.395240662474
+        }
+      },
+      "gross_placed": 134.73939,
+      "gross_pickup": 0.0,
+      "displaced": 62.47642482620445,
+      "brush_held": 405.66921,
+      "ledger_error": 4e-06,
+      "material_sha256": "cfad6170b7f584326ab8c15ba0f3e41c2a1df02139b591edd54d5727f8cd27b0",
+      "ground_paint_covariance_um2": 43.02309036254883
+    },
+    {
+      "support": "OCT section",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.405229091644287,
+      "body_gap": 0.0,
+      "tail_gap": 0.032407407407407406,
+      "backing_fraction": 0.4800379276275635,
+      "body_height_span_um": 80.6097463607788,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.209903717041016,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.3572853801562468,
+          "ground_aligned_gain": 1.1894851432765277
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0382391514177778,
+          "ground_aligned_gain": 1.0366724921937642
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0068570848298375,
+          "ground_aligned_gain": 1.0041239437480258
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 197276257.1332243,
+          "ground_aligned_gain": 1551593.9060957935
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 15690734.197779147,
+          "ground_aligned_gain": -327921.18177716725
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 206868.4043325472,
+          "ground_aligned_gain": -16676.59426097747
+        }
+      },
+      "gross_placed": 134.87723,
+      "gross_pickup": 0.0,
+      "displaced": 62.57395827283634,
+      "brush_held": 405.53135,
+      "ledger_error": 2.2e-05,
+      "material_sha256": "5cfb06f3b9f6bd3d9fc499a75a31749b559a2e53ab2ec7086446d0b15f8c82ca",
+      "ground_paint_covariance_um2": 43.4613037109375
+    },
+    {
+      "support": "OCT section",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.057130813598633,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0026224968023598194,
+      "body_height_span_um": 81.73164231032133,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.135534286499023,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.133772284088863,
+          "ground_aligned_gain": 1.086307818845363
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0139947336847202,
+          "ground_aligned_gain": 1.013549978452019
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0106846409383572,
+          "ground_aligned_gain": 1.0095714491268832
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 343384919.856634,
+          "ground_aligned_gain": -1510976.585453093
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 68975149.22164968,
+          "ground_aligned_gain": -1629112.4991518678
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 422053.42891370796,
+          "ground_aligned_gain": -31370.10320415033
+        }
+      },
+      "gross_placed": 479.00826,
+      "gross_pickup": 330.83256,
+      "displaced": 126.98049557242278,
+      "brush_held": 2175.58128,
+      "ledger_error": 6.888785549108434e-05,
+      "material_sha256": "42dab4c749b45bcade2a13d7d1de8a44a9921fd0126d2800a53e91522104a444",
+      "ground_paint_covariance_um2": 29.295621871948242
+    },
+    {
+      "support": "OCT section",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 29.94473648071289,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.002405688399448991,
+      "body_height_span_um": 77.47945122122756,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 23.479005813598633,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.6894607642899124,
+          "ground_aligned_gain": 0.6332156884152628
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.874298777858531,
+          "ground_aligned_gain": 0.8687810887855423
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9592462627693031,
+          "ground_aligned_gain": 0.9579504251512297
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 297735911.0184936,
+          "ground_aligned_gain": -1875427.7055633457
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 60827617.832565814,
+          "ground_aligned_gain": -1579998.1175250218
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 414482.5888883831,
+          "ground_aligned_gain": -23553.269686844338
+        }
+      },
+      "gross_placed": 480.31093,
+      "gross_pickup": 331.22648,
+      "displaced": 126.8568150791711,
+      "brush_held": 2174.67272,
+      "ledger_error": 0.000169,
+      "material_sha256": "4ffeef3233348df41fe91853b0f3d83cbd03dc79e079140386bf67b90a8be848",
+      "ground_paint_covariance_um2": -7.042082786560059
+    },
+    {
+      "support": "OCT section",
+      "case": "set",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.91158676147461,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0029720847960561514,
+      "body_height_span_um": 98.86036612391467,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 30.238983154296875,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.4321762080838898,
+          "ground_aligned_gain": 1.0838520539214977
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0323846853473149,
+          "ground_aligned_gain": 1.0299034533533684
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0143756390891419,
+          "ground_aligned_gain": 1.0107257388153215
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 773647219.1402048,
+          "ground_aligned_gain": -1032080.891373531
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 142020229.85167482,
+          "ground_aligned_gain": -4402859.420285535
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 1066528.5723585482,
+          "ground_aligned_gain": -149394.7176161742
+        }
+      },
+      "gross_placed": 406.17741,
+      "gross_pickup": 0.0,
+      "displaced": 96.25799571907064,
+      "brush_held": 1917.57956,
+      "ledger_error": 4.922660997408457e-05,
+      "material_sha256": "22eabf78cef8ff867d79b818e5f735a6b37af31a6fe80b8d3004b363c169480e",
+      "ground_paint_covariance_um2": 66.54695892333984
+    },
+    {
+      "support": "OCT section",
+      "case": "set",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.755470275878906,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0016286910977214575,
+      "body_height_span_um": 89.23359417915334,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 27.183839797973633,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.8790029748086052,
+          "ground_aligned_gain": 0.5933530044200253
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8907458546558984,
+          "ground_aligned_gain": 0.8836471373384664
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9573268934995415,
+          "ground_aligned_gain": 0.9543809248616314
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 589454659.49924,
+          "ground_aligned_gain": -5581694.134509308
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 113603997.48910981,
+          "ground_aligned_gain": -3325771.8286579056
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 924312.6032201702,
+          "ground_aligned_gain": -110949.06813188108
+        }
+      },
+      "gross_placed": 407.33143,
+      "gross_pickup": 0.0,
+      "displaced": 98.6088830308914,
+      "brush_held": 1916.42573,
+      "ledger_error": 0.000163,
+      "material_sha256": "8553aa9fc5f1e539ad1dab46fc2579e1b244b259be49899a6daf9f44d5fcd486",
+      "ground_paint_covariance_um2": 31.093463897705078
+    },
+    {
+      "support": "OCT section",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 19.0017032623291,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11185314506292343,
+      "body_height_span_um": 81.74511299133299,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.21748924255371,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.2496565872375904,
+          "ground_aligned_gain": 0.9875077055094476
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0080071332877492,
+          "ground_aligned_gain": 1.0074352490389986
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0035943135494694,
+          "ground_aligned_gain": 1.0020912444438572
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 325143293.44633937,
+          "ground_aligned_gain": -4608713.797899329
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 54930036.09043209,
+          "ground_aligned_gain": -667494.1347650937
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 395595.2957319721,
+          "ground_aligned_gain": -29579.570834976377
+        }
+      },
+      "gross_placed": 389.96316,
+      "gross_pickup": 0.0,
+      "displaced": 126.37097330193517,
+      "brush_held": 1933.79406,
+      "ledger_error": 0.000179,
+      "material_sha256": "e2fbfe9edca7441fdae15af58e475c08c041ce190a372922ecf99117b8d1f2f7",
+      "ground_paint_covariance_um2": 30.701276779174805
+    },
+    {
+      "support": "OCT section",
+      "case": "loaded",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 18.957202911376953,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.10888286679983139,
+      "body_height_span_um": 77.29471902847288,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 23.510761260986328,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.7276854028705673,
+          "ground_aligned_gain": 0.5334279609864653
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8638021896236662,
+          "ground_aligned_gain": 0.8578774506407204
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9485263622016136,
+          "ground_aligned_gain": 0.9472929864038263
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 272531609.3634347,
+          "ground_aligned_gain": -4696367.678159613
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 45816458.98498222,
+          "ground_aligned_gain": -319380.45723905374
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 387532.8772905707,
+          "ground_aligned_gain": -18627.9474072725
+        }
+      },
+      "gross_placed": 390.36771,
+      "gross_pickup": 0.0,
+      "displaced": 127.317874466529,
+      "brush_held": 1933.38934,
+      "ledger_error": 8e-06,
+      "material_sha256": "cb367f47a11bdcaf431c5145475c49e7c91a371e29377147177655e35c9cfa71",
+      "ground_paint_covariance_um2": -5.669116020202637
+    },
+    {
+      "support": "OCT section",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 4.216455936431885,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.46364155411720276,
+      "body_height_span_um": 80.18299465179442,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.001951217651367,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.2726417562805528,
+          "ground_aligned_gain": 1.1601559189717499
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0279620065421726,
+          "ground_aligned_gain": 1.0271747289879887
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0020993861111467,
+          "ground_aligned_gain": 1.000180053364098
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 139088187.43898892,
+          "ground_aligned_gain": -2031112.8366546682
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 11409827.278034454,
+          "ground_aligned_gain": 696023.6952931981
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 148658.9014796902,
+          "ground_aligned_gain": 9789.83673528715
+        }
+      },
+      "gross_placed": 134.99011,
+      "gross_pickup": 0.0,
+      "displaced": 89.96144355927477,
+      "brush_held": 405.41854,
+      "ledger_error": 4.2e-05,
+      "material_sha256": "4b7fb4fbfe30b1fee273cfb3f271e7b8c613c4879e204da0ca1220c0a6580bc7",
+      "ground_paint_covariance_um2": 41.298118591308594
+    },
+    {
+      "support": "OCT section",
+      "case": "light",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 4.213857173919678,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.4639209508895874,
+      "body_height_span_um": 80.17261457443237,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.00224494934082,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.2723735010425294,
+          "ground_aligned_gain": 1.1600377081233062
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0279447503778463,
+          "ground_aligned_gain": 1.0271591905823445
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0020428775101518,
+          "ground_aligned_gain": 1.000120259650734
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 138980258.52587458,
+          "ground_aligned_gain": -2032592.4540162007
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 11411039.228405926,
+          "ground_aligned_gain": 698540.8173184574
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 148811.66943694768,
+          "ground_aligned_gain": 9904.368821510954
+        }
+      },
+      "gross_placed": 135.06408,
+      "gross_pickup": 0.0,
+      "displaced": 89.77791400307144,
+      "brush_held": 405.34456,
+      "ledger_error": 3.6e-05,
+      "material_sha256": "69b5708b9c382ada95114df66064371bd9896b72e87335e92e477081d4f912c1",
+      "ground_paint_covariance_um2": 41.30603790283203
+    },
+    {
+      "support": "OCT section",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 0,
+      "clock_step": 0.5,
+      "mean_paint_um": 29.82347869873047,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0023462113458663225,
+      "body_height_span_um": 81.76632757484913,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 25.0277099609375,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.0904617358687003,
+          "ground_aligned_gain": 1.0524022057238216
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.013160127835297,
+          "ground_aligned_gain": 1.0128448370271008
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0126172438333954,
+          "ground_aligned_gain": 1.0113852071880216
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 307625662.86616474,
+          "ground_aligned_gain": -3034934.211056456
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 58591573.11282651,
+          "ground_aligned_gain": -1053514.8077991356
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 347082.4253005463,
+          "ground_aligned_gain": -21563.769033293607
+        }
+      },
+      "gross_placed": 478.30804,
+      "gross_pickup": 333.87663,
+      "displaced": 144.38915869411883,
+      "brush_held": 2179.32572,
+      "ledger_error": 0.000133,
+      "material_sha256": "13c26e345254f1e6bcabaf507bf83e8adfc03edbf92b5a4e7388f86e1968f104",
+      "ground_paint_covariance_um2": 29.841503143310547
+    },
+    {
+      "support": "OCT section",
+      "case": "wet",
+      "sampling": 4,
+      "requested_rule": 1,
+      "clock_step": 0.5,
+      "mean_paint_um": 29.72444725036621,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.002233630046248436,
+      "body_height_span_um": 77.33181275129317,
+      "ground_rms_um": 22.961734771728516,
+      "paint_height_rms_um": 23.432390213012695,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.6760881399726665,
+          "ground_aligned_gain": 0.6151172692145502
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8743952184952738,
+          "ground_aligned_gain": 0.8690526926395896
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9615592470792425,
+          "ground_aligned_gain": 0.9603869709220807
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 264797763.54707912,
+          "ground_aligned_gain": -3542152.4402544796
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 51320645.77035886,
+          "ground_aligned_gain": -903924.7676301124
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 362773.463129735,
+          "ground_aligned_gain": -13645.551472230838
+        }
+      },
+      "gross_placed": 479.46614,
+      "gross_pickup": 334.188,
+      "displaced": 144.281955785431,
+      "brush_held": 2178.47924,
+      "ledger_error": 0.000384,
+      "material_sha256": "7c6314f1b7df69b95bb8df0255b9aa9727f6ecaec4c95c8b711f31ccfb57966f",
+      "ground_paint_covariance_um2": -5.785359859466553
+    },
+    {
+      "support": "OCT section",
+      "case": "loaded",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.893781661987305,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.12318102270364761,
+      "body_height_span_um": 84.17951879501342,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 25.971357345581055,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.138612412843174,
+          "ground_aligned_gain": 1.0316206779185144
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0171487224748117,
+          "ground_aligned_gain": 1.0162538460626729
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.008460564069451,
+          "ground_aligned_gain": 1.0058069524915134
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 435316022.34819853,
+          "ground_aligned_gain": -4732260.476977104
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 73309595.79959749,
+          "ground_aligned_gain": -3339134.502817959
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 273800.9784900163,
+          "ground_aligned_gain": -49116.608357285586
+        }
+      },
+      "gross_placed": 388.37353,
+      "gross_pickup": 0.0,
+      "displaced": 78.17991124778025,
+      "brush_held": 1935.38358,
+      "ledger_error": 7.1e-05,
+      "material_sha256": "551862d6d2baa3d6aa9c16ed6cb124f37c7f4f5e7d04893301d145ed4b724f1f",
+      "ground_paint_covariance_um2": 32.382408142089844
+    },
+    {
+      "support": "OCT section",
+      "case": "loaded",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 18.863510131835938,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.11679665744304657,
+      "body_height_span_um": 78.93320460319516,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 24.090181350708008,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.7138732587028472,
+          "ground_aligned_gain": 0.567978372185301
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.8753320598569978,
+          "ground_aligned_gain": 0.8691441018316668
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.954271372629175,
+          "ground_aligned_gain": 0.9517163263858919
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 366429456.57462937,
+          "ground_aligned_gain": -6011206.320544329
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 62693619.92523738,
+          "ground_aligned_gain": -2210501.213428749
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 263390.2501845088,
+          "ground_aligned_gain": -36845.609832490154
+        }
+      },
+      "gross_placed": 388.92569,
+      "gross_pickup": 0.0,
+      "displaced": 79.69813923071933,
+      "brush_held": 1934.83128,
+      "ledger_error": 7.5e-05,
+      "material_sha256": "4ab422cfada04ac83496cac52e16366f3344121de2c3fc5e5e7613383e7f1f05",
+      "ground_paint_covariance_um2": -4.205377101898193
+    },
+    {
+      "support": "OCT section",
+      "case": "light",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.4881086349487305,
+      "body_gap": 0.0,
+      "tail_gap": 0.06944444444444445,
+      "backing_fraction": 0.5267463326454163,
+      "body_height_span_um": 80.3877243995666,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 25.66264533996582,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.3303855384389125,
+          "ground_aligned_gain": 1.1954910700023127
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0374295820241834,
+          "ground_aligned_gain": 1.0355564524767895
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.012535062554581,
+          "ground_aligned_gain": 1.00794104349604
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 212209306.52218753,
+          "ground_aligned_gain": -3933391.0376126557
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 23535254.36116971,
+          "ground_aligned_gain": -399117.0612108714
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 142571.4241354068,
+          "ground_aligned_gain": -6556.471615021462
+        }
+      },
+      "gross_placed": 134.59383,
+      "gross_pickup": 0.0,
+      "displaced": 52.86777716565221,
+      "brush_held": 405.81476,
+      "ledger_error": 1.6e-05,
+      "material_sha256": "9bb7fe574a8bbb601f54d9dde6cdb9d0091464447485edd491d4abb25feb5e82",
+      "ground_paint_covariance_um2": 43.970211029052734
+    },
+    {
+      "support": "OCT section",
+      "case": "light",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 4.484806537628174,
+      "body_gap": 0.0,
+      "tail_gap": 0.06898148148148148,
+      "backing_fraction": 0.527090847492218,
+      "body_height_span_um": 80.44477481842037,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 25.66897201538086,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.3299843467897599,
+          "ground_aligned_gain": 1.1954187648919443
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0373956038687668,
+          "ground_aligned_gain": 1.0355255018236085
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0123998369513028,
+          "ground_aligned_gain": 1.0078049225339751
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 212033418.35044312,
+          "ground_aligned_gain": -3909014.24856797
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 23528717.62994599,
+          "ground_aligned_gain": -406369.9389297005
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 142670.6133026906,
+          "ground_aligned_gain": -6687.5710672157675
+        }
+      },
+      "gross_placed": 134.75016,
+      "gross_pickup": 0.0,
+      "displaced": 53.03007800798745,
+      "brush_held": 405.65846,
+      "ledger_error": 5e-06,
+      "material_sha256": "2ee6c77f0fa4149adc0b2daf7e2160993c9e0c4bfb35de280229659f1fc06d86",
+      "ground_paint_covariance_um2": 44.12451934814453
+    },
+    {
+      "support": "OCT section",
+      "case": "wet",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.159055709838867,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0028502708300948143,
+      "body_height_span_um": 82.97423777058721,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 25.39792251586914,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.1365577870392534,
+          "ground_aligned_gain": 1.0806898938236482
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.0171137564309516,
+          "ground_aligned_gain": 1.0165913597648264
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0134803512625559,
+          "ground_aligned_gain": 1.0117903591432007
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 389205847.59262407,
+          "ground_aligned_gain": -5622749.829086117
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 77896290.46597175,
+          "ground_aligned_gain": -5259760.745326677
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 249239.39813469496,
+          "ground_aligned_gain": -48422.594856306096
+        }
+      },
+      "gross_placed": 478.36778,
+      "gross_pickup": 328.71202,
+      "displaced": 129.23288531834928,
+      "brush_held": 2174.10149,
+      "ledger_error": 0.000229,
+      "material_sha256": "80341d07cc80e41c7566abfe22ec5b16ba02ccb4428cd7fefbae6071ab092ab1",
+      "ground_paint_covariance_um2": 30.16576385498047
+    },
+    {
+      "support": "OCT section",
+      "case": "wet",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 30.042150497436523,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0025366744957864285,
+      "body_height_span_um": 77.8316141963005,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 23.701223373413086,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.7165671712155095,
+          "ground_aligned_gain": 0.6362837071434873
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.879828346845884,
+          "ground_aligned_gain": 0.8738695872661276
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9632873741604464,
+          "ground_aligned_gain": 0.9614311524389828
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 333969009.6440238,
+          "ground_aligned_gain": -5576247.162218698
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 69425764.86269206,
+          "ground_aligned_gain": -4507328.451007338
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 241884.41794710903,
+          "ground_aligned_gain": -38272.95408901488
+        }
+      },
+      "gross_placed": 479.77366,
+      "gross_pickup": 329.50254,
+      "displaced": 129.0938267496297,
+      "brush_held": 2173.48602,
+      "ledger_error": 0.000108,
+      "material_sha256": "4937277a926695ff04c61436a82dce0bd1a0d65d95226a67f2d0f82ee5146bec",
+      "ground_paint_covariance_um2": -6.446936130523682
+    },
+    {
+      "support": "OCT section",
+      "case": "set",
+      "sampling": 8,
+      "requested_rule": 0,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.683372497558594,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.004516001790761948,
+      "body_height_span_um": 102.73162186145781,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 31.092193603515625,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 1.323648413597175,
+          "ground_aligned_gain": 1.0618012245783532
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 1.040511585793964,
+          "ground_aligned_gain": 1.0379429817324584
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 1.0214354862293695,
+          "ground_aligned_gain": 1.0152556068778325
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 885807576.1531795,
+          "ground_aligned_gain": -5763727.859818069
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 160263842.67730814,
+          "ground_aligned_gain": -7588622.504903249
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 579215.9955412879,
+          "ground_aligned_gain": -97331.89231298283
+        }
+      },
+      "gross_placed": 406.14219,
+      "gross_pickup": 0.0,
+      "displaced": 86.84850683291766,
+      "brush_held": 1917.61477,
+      "ledger_error": 7e-05,
+      "material_sha256": "936dcaedfaaefbba856b6052e3bfdd4ac6e6eb45c60e9df540dfd1fb0e71b230",
+      "ground_paint_covariance_um2": 67.63003540039062
+    },
+    {
+      "support": "OCT section",
+      "case": "set",
+      "sampling": 8,
+      "requested_rule": 1,
+      "clock_step": 1.0,
+      "mean_paint_um": 38.55859375,
+      "body_gap": 0.0,
+      "tail_gap": 0.0,
+      "backing_fraction": 0.0024830522015690804,
+      "body_height_span_um": 92.66377142667767,
+      "ground_rms_um": 23.03084945678711,
+      "paint_height_rms_um": 27.837797164916992,
+      "horizontal_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 16,
+          "rms_ratio": 0.8591458983034936,
+          "ground_aligned_gain": 0.5784020100062471
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 5,
+          "rms_ratio": 0.9007736544343992,
+          "ground_aligned_gain": 0.892882774981929
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 0.9652095504511662,
+          "ground_aligned_gain": 0.96007177184549
+        }
+      },
+      "transverse_bands": {
+        "150\u2013500 \u00b5m": {
+          "frequencies": 9,
+          "rms_ratio": 681804246.8572526,
+          "ground_aligned_gain": -11082858.826261278
+        },
+        "500\u20131400 \u00b5m": {
+          "frequencies": 2,
+          "rms_ratio": 129951682.2875918,
+          "ground_aligned_gain": -5719280.780983759
+        },
+        "above 1400 \u00b5m": {
+          "frequencies": 1,
+          "rms_ratio": 518791.4304029133,
+          "ground_aligned_gain": -81406.18308256583
+        }
+      },
+      "gross_placed": 407.34431,
+      "gross_pickup": 0.0,
+      "displaced": 89.11094198494173,
+      "brush_held": 1916.41274,
+      "ledger_error": 2.7960103636814893e-05,
+      "material_sha256": "d67bec198eecd1abacfcb6bad01cd479bba7838de10b6b8be0636b93b529895b",
+      "ground_paint_covariance_um2": 32.24856948852539
+    }
+  ]
+}

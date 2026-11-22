@@ -93,6 +93,42 @@ python3 bench/support_motion.py /tmp/bristle-support-motion
 python3 outputs/paint-physics/bench/successive_pull_checks.py
 ```
 
+## How a thick coat changes the ground pattern
+
+Duivenvoorden and colleagues imaged a smalt oil drawdown on sized linen with a glue–chalk ground and an intermediate reactive oil layer. The nominal wet application was 50 µm for the intermediate coat and 100 µm for the smalt coat. Figure 9 begins 10 days after the topcoat was applied. I traced the air boundary and the upper edge of the chalk scattering band over 3.5 mm, using the printed ruler, the stated vertical stretch, and 25 and 50 µm averaged samples. A sectional microscope image in the supplement helps identify the chalk boundary. [Study methods and Figure 9](https://pure.uva.nl/ws/files/260457398/s40494-025-01583-4.pdf) · [Supplement, Figures S12–S13](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs40494-025-01583-4/MediaObjects/40494_2025_1583_MOESM1_ESM.pdf)
+
+![The upper paint surface and buried chalk profile, with amplitudes and aligned relief measured on the same section](evidence/coat-relief/OCT-profile.png)
+
+At the first Figure 9 time point, the thickness between the traced boundaries averaged 91.5 µm. After removing tilt, the paint surface had 19.7 µm RMS relief over a ground with 18.5 µm RMS. Within wavelengths from 0.5 to 1.4 mm, the part of the painted relief aligned with the ground was 0.38 times the ground amplitude. A gain of one would carry that band through at full amplitude. Across the panels and edge-detection settings this gain was 0.24–0.39. The supplementary line gave about 0.12 in that band and 0.68 at wavelengths over 1.4 mm. The two inferred thicknesses beside marked arrows on that line differed from the annotated readings by 8 and 30 µm. Read the estimates at the scale of the ground folds. The main figure deliberately includes protrusions, and its four times revisit one nominal line. Independent specimen variation and wet leveling rates remain unmeasured. [Paired profiles, ruler calibration and detector sensitivity](evidence/coat-relief/oct.json)
+
+### Fill lower receiving sites during the pull
+
+The trial keeps the direct transfer request per bristle and contact event. Within that footprint it favors lower reachable sites when the hair is firmly in contact and has a substantial paint charge. The relative preference decays over 20 µm of height difference. The engine still debits the paint from the brush, and the usual pickup, flank and pressure routes operate. The two versions read either the evolving free surface or the surface just before the pass. A third version buffers the same requests and gives every site its original weight. [Benchmark implementation](../../bench/coat_relief.py)
+
+| Prepared 50 µm body | Oil-fast height span | Favor lower current sites | Favor lower original sites | Mean paint in all three |
+| --- | ---: | ---: | ---: | ---: |
+| Loaded | 58.28 µm | 45.41 µm | 48.64 µm | 18.84–18.90 µm |
+| Wet overpaint | 60.37 µm | 50.47 µm | 49.71 µm | 30.02–30.08 µm |
+
+The span covers the 5th to 95th percentiles. On the prepared ground, the loaded coat retained about 12% of backing contrast and the overpaint about 0.24% at matched thickness. Both bodies were covered throughout. With evolving-height weighting, the light passage still transmitted about 47% and had about 5% true gaps in the lift window. Buffering alone changed the prepared height spans by less than 0.03 µm at 50 µm pitch. Using the original surface preserved the brush's loaded relief on smooth ground within 0.1 µm at both pitches. Using the evolving surface lowered that relief by 3.8–4.6 µm. The smoother prepared body is a material change visible under the same lamp. [All loaded, light and overpainted controls](evidence/coat-relief/coupons.json) · [Transfer order and original-surface controls](evidence/coat-relief/order.json)
+
+![Matched raking views of the loaded, light and overpainted pulls across smooth, modeled prepared and extruded chalk-section controls](evidence/coat-relief/coupons.png)
+
+To compare at a similar total thickness, the bench extruded the first measured chalk line across the stroke and repeated the cloth-side profile by reflection. Five loaded coats separated by simulated setting reached 90–91 µm. The ground-aligned gain from 0.5 to 1.4 mm was 1.06 in oil-fast and 0.49 when delivery favored lower original sites at 50 µm pitch. The gain at 25 µm was 1.07 and 0.51. The original-site rule also reduced the aligned 150–500 µm component to 0.02–0.06 while leaving longer undulations largely in place. The prepared width and thickness therefore both matter. The physical drawdown and repeatedly brushed numerical strip have different histories. The comparison bounds the shape of the response and leaves the wet material settings open. [Matched-thickness series](evidence/coat-relief/stack.json)
+
+Using the original receiving surface kept the crossing's blue pickup, pressure displacement and both receiver doses within 0.32% of oil-fast at the three tested samplings. In a held-out Thaw II passage with three marks from one charge, up to 1.6% of the native side-lit crop pixels changed by five or more RGB levels. The original-surface rule is the better candidate for preserving the brush's own relief on smooth, loaded marks. Keep it in the bench while testing registered wet height immediately after release and at selected rest times on the target canvas. Oil-fast remains the recommended painting setup. [Crossing and receiver controls](evidence/coat-relief/wet.json) · [Held-out painting](evidence/coat-relief/Thaw-side-light.png) · [Physical capture procedure](Registered-capture.md#one-physical-comparison)
+
+Run in the bench environment with the paper and supplement from the links above.
+
+```sh
+PYTHONPATH=engine python3 bench/oil_ground_profiles.py /tmp/article.pdf /tmp/oct.json --supplement /tmp/supplement.pdf --plot /tmp/OCT-profile.png
+PYTHONPATH=engine python3 bench/coat_relief.py coupons /tmp/relief-coupons --profile /tmp/oct.json
+PYTHONPATH=engine python3 bench/coat_relief.py order /tmp/relief-order --profile /tmp/oct.json
+PYTHONPATH=engine python3 bench/coat_relief.py stack /tmp/relief-stack --profile /tmp/oct.json
+PYTHONPATH=engine python3 bench/coat_relief.py wet /tmp/relief-wet
+PYTHONPATH=engine python3 bench/coat_relief.py painting /tmp/relief-painting
+```
+
 ## Import a measured support
 
 Export a blank oil-fast journal and supply a bare height raster in micrometres. The packed study embeds the heights and saves their physical pitch and datum with the painting. It keeps the exported brush, contact sampling, tip transfer and pressure solver. The scan and canvas must cover the same physical rectangle. At the starter's 0.05 mm material pitch, this example takes a 30 × 15 mm scan. The indentation and paint-depth values shown are the starter's modeled settings. [Import tool](../flat-oil-ground/bench/pack_ground.py)
