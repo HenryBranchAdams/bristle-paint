@@ -50,6 +50,14 @@ Save a `tools` map in a study and start it with `serve JOURNAL --study STUDY`. T
 
 Use `{"op":"stroke","tool":"pad","points":[[0,140,43,0.32,90]]}` for a canvas dab, `{"op":"inventory","tool":"pad"}` to check what it holds, and `{"op":"wipe","tool":"pad","fraction":1}` to send that load to disposal. Give journal edits the usual request IDs. The same tool names and retained charges survive replay and local checkpoints. The first models handle workable bulk paint. Compare a mark before enlarging the contact or working on a high ridge. [Knife panel and recipe](outputs/paint-physics/Painting-knife.md) · [Pad panel and recipe](outputs/paint-physics/Canvas-wiping-pad.md)
 
+### Choose a contact for the mark
+
+Use the ordinary knife for a broken scrape. Save `"profile":"card"` on a knife for a fuller band over set relief, or `"profile":"compliant_edge"` for a thinner, more even film. Wet terminal ridge peaks remain sensitive to movement sampling. [Blade controls and settings](outputs/paint-physics/Blade-profiles.md)
+
+Use a seeded sponge for irregular dabs and short foliage edges. Rotate the same sponge to turn its pore pattern, and change pressure to vary coverage. The pad remains the softer lift. [Sponge and pad comparison](outputs/paint-physics/Porous-sponge.md)
+
+For distinct, stronger tracks use `"firm-sparse-v1"` in the study’s `brush_profiles` map. Use `"compliant-dense-v1"` for wider, lower-relief contact at moderate pressure. The profiles change capacity, so match the supplied paint when comparing the marks. [Profile settings and matched loads](outputs/paint-physics/Brush-profiles.md)
+
 ## Revise a gesture from feedback
 
 Read saved setup and recent actions with `{"op":"context"}` in the live process. To recover the crossing above, send `{"op":"context","action_revision":5}` or run this from a new shell.

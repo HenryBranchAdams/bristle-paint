@@ -6,7 +6,7 @@ The [agent guide](Agent-guide.md) starts with a background block-in and walks th
 
 Use `paint.py revise-stroke` to edit a saved stroke, replay later marks on a new journal and compare the native crop and carried paint. [Stroke revision example](Agent-guide.md#revise-a-gesture-from-feedback)
 
-A saved study can also add one rigid painting knife and one wiping-pad profile. Both work on the same native paint as the flat, keep their own loads, and show their changes in relief replay. [Tool setup and recipes](Agent-guide.md#spread-scrape-or-lift-with-a-second-tool)
+A saved study can add a knife, card, compliant edge, wiping pad or seeded sponge, and can select mechanically distinct flat brush profiles. They work on the same native paint, keep their own loads, and show their changes in relief replay. [Tool setup and recipes](Agent-guide.md#spread-scrape-or-lift-with-a-second-tool)
 
 ## Start with the oil flat
 
