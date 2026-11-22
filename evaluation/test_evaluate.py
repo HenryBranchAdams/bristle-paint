@@ -38,3 +38,23 @@ class Outcomes(unittest.TestCase):
             self.assertEqual(compare(base, "b"), "incompatible_workload")
             (run / "mass/1.stdout").unlink()
             self.assertEqual(compare(base, "c"), "error")
+
+    def test_dispatch_and_required_capability(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            with patch.dict("os.environ", PATH=""):
+                required = dict(ev.REGISTRY["cases"][-1], optional=False)
+                self.assertEqual(ev.execute(required, folder)["status"], "error")
+                unknown = ev.execute(dict(required, adapter="typo"), folder)
+                self.assertIn("unknown evaluation adapter", unknown["reason"])
+                self.assertEqual(unknown["commands"], [])
+
+    def test_invalid_receipts(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for index, contents in enumerate(('{', '{"version":1}')):
+                (folder / "result.json").write_text(contents)
+                out = folder / str(index)
+                self.assertTrue(ev.compare(folder, folder, out))
+                self.assertIn("result.json", (out / "report.md").read_text())
+                self.assertEqual(json.loads((out / "comparison.json").read_bytes())["status"], "error")

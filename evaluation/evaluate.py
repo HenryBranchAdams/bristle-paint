@@ -5,6 +5,9 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
+import shlex
+import zipfile
 import shutil
 import statistics
 import subprocess
@@ -40,6 +43,29 @@ def environment():
                 if compiler else None, backend="CPU", threads=os.getenv("OMP_NUM_THREADS"))
 
 
+ADAPTERS = {"mass", "appearance", "render-time", "relief"}
+
+
+def renderer_build(adapter, binary, driver=None, log=""):
+    if adapter == "relief":
+        crate = ROOT / "integrations/fframes"
+        sources = [crate / "Cargo.toml", crate / "rust-toolchain.toml", *sorted((crate / "src").rglob("*.rs"))]
+        sources.append(ROOT / "engine/relief_replay.py")
+        # Cargo's Running line identifies its selected executable even with a custom target directory.
+        match = re.search(r"^\s*Running `([^`]+)`", log, re.MULTILINE)
+        executable = crate / shlex.split(match[1])[0] if match else None
+        lock = sha((crate / "Cargo.lock").read_bytes())
+    else:
+        entry = "measurement.py" if adapter == "appearance" else "paint.py"
+        sources = [ROOT / "engine" / name for name in ("engine.py", entry)]
+        executable = binary
+        lock = None
+    return dict(sources={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in sources},
+                lock_sha256=lock, driver=driver, driver_sha256=sha(Path(driver).read_bytes()) if driver else None,
+                executable=str(executable) if executable else None,
+                executable_sha256=sha(executable.read_bytes()) if executable and executable.is_file() else None)
+
+
 def execute(case, folder):
     commands = []
     result = dict(id=case["id"], workload=case, input=REGISTRY["input"],
@@ -56,18 +82,22 @@ def execute(case, folder):
         return log.with_suffix(".stdout")
 
     try:
+        adapter = case.get("adapter", case["id"])
+        if adapter not in ADAPTERS:
+            raise ValueError(f"unknown evaluation adapter {adapter!r}")
+        driver = shutil.which("fframes-cargo") or shutil.which("cargo")
         fixture = ROOT / REGISTRY["input"]
         result["input_sha256"] = sha(fixture.read_bytes())
         if result["input_sha256"] != REGISTRY["sha256"]:
             raise ValueError("fixture hash differs from registry")
-        if case["id"] == "relief" and not any(shutil.which(k) for k in ("fframes-cargo", "cargo")):
-            result.update(status="capability_skip", reason="FFrames requires a Cargo driver")
+        if adapter == "relief" and not driver:
+            result.update(status="capability_skip" if case.get("optional", False) else "error", reason="FFrames requires a Cargo driver")
             return result
         binary = Path(engine.binding()._name)
         result.update(engine=engine.ENGINE_ID, kernel=engine.NATIVE_ID, library=str(binary),
                       library_sha256=sha(binary.read_bytes()))
         image = folder / "render.png"
-        if case["id"] == "mass":
+        if adapter == "mass":
             ledger = json.loads(invoke("paint.py", "weigh", fixture).read_bytes())
             residual = max(map(abs, ledger["balance_error"].values()))
             deposited = ledger["on_canvas"]["total_mg"]
@@ -75,9 +105,18 @@ def execute(case, folder):
             if residual >= case["limit_mg"] or deposited <= 0:
                 result.update(status="fail", reason="material ledger outside declared bounds")
                 return result
-        elif case["id"] == "appearance":
-            invoke("paint.py", "render", fixture, image)
-        elif case["id"] == "render-time":
+        elif adapter == "appearance":
+            bundle = folder / "surface.zip"
+            invoke("paint.py", "measure", fixture, bundle)
+            with zipfile.ZipFile(bundle) as archive:
+                meta = json.loads(archive.read("metadata.json"))
+                if (meta["engine"], meta["kernel"]) != (result["engine"], result["kernel"]):
+                    raise ValueError("measurement executed a different engine or kernel")
+                result["framing"] = {key:meta[key] for key in ("canvas_size","crop_xywh","pixels_per_unit","revision")}
+                result["framing"].update(pitch_mm=meta["ground_map"]["pitch_mm"], datum_um=meta["ground_map"]["datum_um"])
+                image.write_bytes(archive.read("appearance.png"))
+                (folder / "free_surface_um.npy").write_bytes(archive.read("free_surface_um.npy"))
+        elif adapter == "render-time":
             shutil.copyfile(fixture, folder / "study.json")
             samples = result["metrics"]["seconds"] = []
             for _ in range(case["samples"]):
@@ -87,11 +126,12 @@ def execute(case, folder):
             capture = folder / "capture"
             invoke("paint.py", "relief-replay", "capture", fixture, capture)
             invoke("paint.py", "relief-replay", "still", capture, image, "--cpu")
-        if case["id"] != "mass":
+        if adapter != "mass":
             if not image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("missing PNG evidence")
-            result["renderer_source_sha256"] = sha((ROOT / "engine/paint.py").read_bytes())
-            result["renderer"] = "FFrames CPU" if case["id"] == "relief" else "native RGB PNG"
+            log = (folder / "2.stderr").read_text(errors="replace") if adapter == "relief" else ""
+            result["renderer_build"] = renderer_build(adapter, binary, driver if adapter == "relief" else None, log)
+            result["renderer"] = "FFrames CPU" if adapter == "relief" else "native RGB PNG"
         result["status"] = "pass"
     except Exception as exc:
         result["reason"] = str(exc)
@@ -129,14 +169,71 @@ def run(folder, selection):
     return any(r["status"] in ("error","fail") for r in receipt["cases"])
 
 
+def read_receipt(directory):
+    from jsonschema import Draft202012Validator
+    path = directory / "result.json"
+    try:
+        data = json.loads(path.read_bytes())
+        validator = Draft202012Validator(json.loads((HERE / "result.schema.json").read_bytes()))
+        problem = next(validator.iter_errors(data), None)
+        if problem:
+            raise ValueError(f"{problem.json_path}: {problem.message}")
+        cases = data["cases"]
+        if data["coverage"]["requested"] != len(cases) or len({c["id"] for c in cases}) != len(cases):
+            raise ValueError("incomplete or duplicate case list")
+        statuses = [case["status"] for case in cases]
+        counts = dict(executed=len(cases)-statuses.count("capability_skip"), skipped=statuses.count("capability_skip"),
+                      failed=statuses.count("fail"), errors=statuses.count("error"))
+        if any(data["coverage"][k] != v for k, v in counts.items()):
+            raise ValueError("coverage disagrees with case outcomes")
+        for case in cases:
+            name = case["id"]
+            adapter = case["workload"].get("adapter", name)
+            if name != case["workload"]["id"]:
+                raise ValueError("case and workload IDs differ")
+            if not re.fullmatch(r"[a-zA-Z0-9_-]+", name) or adapter not in ADAPTERS:
+                raise ValueError(f"unknown or invalid case {name!r} ({adapter!r})")
+            for item in case["artifacts"]:
+                target = directory / name / item
+                if Path(item).is_absolute() or not target.resolve().is_relative_to(directory.resolve() / name):
+                    raise ValueError(f"invalid evidence path {item!r}")
+            if case["status"] != "pass":
+                continue
+            metrics = case["metrics"]
+            if adapter == "mass":
+                if not all(isinstance(metrics.get(k), (int,float)) for k in ("residual_mg","deposited_mg")):
+                    raise ValueError("missing numeric mass metrics")
+            elif "render.png" not in case["artifacts"]:
+                raise ValueError("missing render.png manifest entry")
+            if adapter == "render-time":
+                samples = metrics.get("seconds")
+                if not isinstance(samples,list) or not samples or len(samples) != case["workload"].get("samples") or not all(isinstance(v,(int,float)) and v >= 0 for v in samples):
+                    raise ValueError("invalid render timing samples")
+            if adapter == "appearance" and case["workload"].get("entry") == "paint.py measure":
+                if not case.get("framing") or "free_surface_um.npy" not in case["artifacts"]:
+                    raise ValueError("missing paired appearance evidence")
+        return data
+    except ValueError as exc:
+        raise ValueError(f"{path}: {exc}") from exc
+
+
 def compare(base, candidate, output):
-    current = json.loads((candidate / "result.json").read_bytes())
-    previous = json.loads((base / "result.json").read_bytes()) if (base / "result.json").exists() else {}
+    output.mkdir(parents=True)
+    try:
+        current = read_receipt(candidate)
+        previous = read_receipt(base) if (base / "result.json").exists() else {}
+    except (ValueError, OSError, ImportError) as exc:
+        message = f"Invalid comparison input: {exc}"
+        save(output / "comparison.json", dict(version=1, status="error", detail=message))
+        (output / "report.md").write_text(message + "\n")
+        print(message, file=sys.stderr)
+        return True
     rows = []
     for r in current["cases"]:
         old = next((b for b in previous.get("cases", []) if b["id"] == r["id"]), None)
         status = r["status"]
         detail = r.get("reason", "")
+        adapter = r["workload"].get("adapter", r["id"])
         if status == "pass":
             if not old:
                 status = "missing_baseline"
@@ -144,24 +241,32 @@ def compare(base, candidate, output):
                 status, detail = old["status"], "baseline: " + old.get("reason","")
             elif (old["manifest"],old["input_sha256"]) != (r["manifest"],r["input_sha256"]):
                 status = "incompatible_workload"
-            elif r["id"] == "render-time" and current["environment"] != previous["environment"]:
+            elif old.get("framing") != r.get("framing"):
+                status, detail = "incompatible_workload", "different capture framing"
+            elif adapter == "render-time" and current["environment"] != previous["environment"]:
                 status = "incompatible_environment"
-            elif r["id"] == "render-time":
+            elif adapter == "render-time":
                 detail = f'Median seconds {statistics.median(old["metrics"]["seconds"]):.6f} → {statistics.median(r["metrics"]["seconds"]):.6f}'
-            elif r["id"] == "mass":
+            elif adapter == "mass":
                 detail = f'Deposited mg {old["metrics"]["deposited_mg"]} → {r["metrics"]["deposited_mg"]}'
             else:
                 status = "review"
-                detail = "Inspect matched PNGs"
+                files = ["render.png"]
+                if "framing" in r:
+                    files.append("free_surface_um.npy")
+                detail = "; ".join(f"{name} {old['artifacts'][name]} → {r['artifacts'][name]} "
+                                   + ("(identical)" if old["artifacts"][name] == r["artifacts"][name] else "(changed)")
+                                   for name in files)
         rows.append(dict(id=r["id"], status=status, detail=detail))
-        for directory, record in ((candidate,r),(base,old)):
+        checks = rows[-1]["checked_artifacts"] = []
+        for side, directory, record in (("candidate",candidate,r),("baseline",base,old)):
             if record:
                 for name, digest in record["artifacts"].items():
                     path = directory / record["id"] / name
-                    if not path.is_file() or sha(path.read_bytes()) != digest:
+                    actual = sha(path.read_bytes()) if path.is_file() else None
+                    checks.append(dict(side=side, path=str(path.relative_to(directory)), expected=digest, actual=actual))
+                    if actual != digest:
                         rows[-1].update(status="error", detail=f"missing or changed evidence {path}")
-                        break
-    output.mkdir(parents=True)
     save(output / "comparison.json", dict(version=1, baseline=previous, candidate=current, cases=rows))
     lines = [f'# {previous.get("commit","Missing baseline")} → {current["commit"]}', ""]
     for row in rows:
