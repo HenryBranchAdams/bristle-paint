@@ -3,6 +3,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -77,6 +78,13 @@ def worker(name, folder):
         sys.path.insert(0, str(ROOT / "bench"))
         from regression import recent_journals
         save(folder / "replay.json", recent_journals(folder, commits=("0f061e6",)))
+    elif name == "native-browser":
+        assets = folder / "assets"
+        build = ["npm", "run", "build", "--", "--mode", "receipt", "--outDir", str(assets)]
+        render = ["node", str(VIEWER / "live/browser-receipt.mjs"), str(assets), str(folder / "browser")]
+        for cmd in (build, render):
+            print(json.dumps(cmd), flush=True)
+            subprocess.run(cmd, cwd=VIEWER, check=True, env={**os.environ, "PYTHON": sys.executable})
     elif name == "native-reference":
         score_reference(folder)
     elif name == "native-fields":
@@ -89,7 +97,7 @@ def worker(name, folder):
         import test_native_surface as surface
         surface.FIXTURE = folder / "wire"
         suite = unittest.defaultTestLoader.loadTestsFromTestCase(surface.NativeSurface)
-        if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():
+        if not unittest.TextTestRunner(verbosity=2, failfast=True).run(suite).wasSuccessful():
             sys.exit(1)
     else:
         raise ValueError(name)
@@ -98,9 +106,10 @@ def worker(name, folder):
 def execute(case, folder, result):
     import engine
     name = case["id"]
+    result["input"] = "inputs.json"
     inputs = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in case["inputs"]}
     save(folder / "inputs.json", inputs)
-    result.update(input="inputs.json", input_sha256=hashlib.sha256((folder / "inputs.json").read_bytes()).hexdigest())
+    result["input_sha256"] = hashlib.sha256((folder / "inputs.json").read_bytes()).hexdigest()
     if name == "native-wire":
         (folder / "wire").mkdir()
         for path in case["inputs"]:
@@ -111,12 +120,19 @@ def execute(case, folder, result):
                   library_sha256=hashlib.sha256(binary.read_bytes()).hexdigest())
     cwd = ROOT
     argv = case["command"]
+    if name == "native-browser":
+        browser = os.environ.get("CHROMIUM", "/usr/bin/chromium")
+        if not shutil.which(browser) or not shutil.which("npm") or not (VIEWER / "node_modules/playwright-core").is_dir():
+            result.update(status="capability_skip", reason="Browser receipt needs Chromium (set CHROMIUM), npm and viewer npm ci")
+            return
     if argv[0] == "worker":
         argv = [sys.executable, str(Path(__file__).resolve()), name, str(folder)]
         if name == "native-material":
             argv.append(str(case["limits"]["mass_residual_mg"]))
     elif argv[0] == "python":
         argv = [sys.executable, *argv[1:]]
+        if name == "native-regression":
+            argv.extend(["--failure-evidence", str(folder / "regression")])
     elif argv[0] == "npm":
         cwd = VIEWER
         if not (cwd / "node_modules/tsx").is_dir():
@@ -162,29 +178,62 @@ def execute(case, folder, result):
             path = folder / filename
             if path.is_file():
                 result["metrics"][path.stem] = json.loads(path.read_bytes())
+        if name == "native-browser":
+            receipt = json.loads((folder / "browser/receipt.json").read_bytes())
+            result["metrics"]["finalSurface"] = receipt["finalSurface"]
         result["status"] = "pass"
 
 
-def comparison(old, current):
+def comparison(old, current, baseline_env, candidate_env):
+    if current["id"] == "native-fields":
+        same_host = all(baseline_env.get(k) == candidate_env.get(k) for k in ("host", "arch", "platform"))
+        differences = []
+        for before, after in zip(old["metrics"]["frames"], current["metrics"]["frames"], strict=True):
+            for key in ("rgb_sha256", "height_sha256"):
+                if before[key] != after[key]:
+                    differences.append(f"{after['frame']} rev {after['revision']} {key}: {before[key]} → {after[key]}")
+        if differences:
+            return ("fail" if same_host else "review"), " | ".join(differences)
+        return "pass", "All five generated RGB and height pairs match exactly"
     if current["id"] == "native-reference":
         previous = old["metrics"]["reference"]["rms_reflectance"]
         observed = current["metrics"]["reference"]["rms_reflectance"]
-        return f"Archived held-out reflectance RMS {previous:.6f} → {observed:.6f} (descriptive)"
-    return current["workload"]["comparison"] + ": assertions passed in each run"
+        return "pass", f"Archived held-out reflectance RMS {previous:.6f} → {observed:.6f} (descriptive)"
+    return "pass", current["workload"]["comparison"] + ": assertions passed in each run"
 
 
 def validate(case):
+    if not isinstance(case["workload"].get("comparison"), str):
+        raise ValueError(f"{case['id']}: missing comparison policy")
+    if case["artifacts"].get("inputs.json") != case["input_sha256"]:
+        raise ValueError(f"{case['id']}: input manifest digest mismatch")
     required = {
         "native-archive": ("archived", "archived.json"),
         "native-material": ("receiver_mg", "receiver_mg.json"),
         "native-journal": ("replay", "replay.json"),
         "native-fields": ("frames", "frames.json"),
         "native-reference": ("reference", "reference.json"),
+        "native-browser": ("finalSurface", "browser/receipt.json"),
     }
     if case["id"] in required:
         metric, artifact = required[case["id"]]
         if not case["metrics"].get(metric) or artifact not in case["artifacts"]:
             raise ValueError(f"{case['id']}: missing {metric} evidence")
+    if case["id"] == "native-fields":
+        frames = case["metrics"]["frames"]
+        names = ("ground", "load", "brush", "knife", "pad")
+        if not isinstance(frames, list) or len(frames) != len(names):
+            raise ValueError("native-fields: incomplete frame sequence")
+        for revision, (name, frame) in enumerate(zip(names, frames)):
+            if (not isinstance(frame, dict) or frame.get("frame") != name or frame.get("revision") != revision
+                    or f"frames/{name}.brsl" not in case["artifacts"]
+                    or not all(isinstance(frame.get(k), str) and re.fullmatch("[0-9a-f]{64}", frame[k])
+                               for k in ("rgb_sha256", "height_sha256"))):
+                raise ValueError(f"native-fields: invalid {name} frame receipt")
+    if case["id"] == "native-reference":
+        score = case["metrics"]["reference"]
+        if not isinstance(score, dict) or not isinstance(score.get("rms_reflectance"), (int, float)):
+            raise ValueError("native-reference: missing reflectance RMS")
     if case["metrics"].get("exit_code") != 0 or not {"1.stdout", "1.stderr", "inputs.json"} <= case["artifacts"].keys():
         raise ValueError(f"{case['id']}: missing native execution evidence")
 

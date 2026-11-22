@@ -1316,12 +1316,13 @@ def main():
     rg=sub.add_parser("regress",help="report this build, wet-paint checks and decoded reference-pixel differences")
     rg.add_argument("--strict-reference",action="store_true",help="also fail on any stored-reference RGB drift")
     rg.add_argument("--performance",action="store_true",help="time a 1,024-stroke journal, fork and replay")
+    rg.add_argument("--failure-evidence",type=Path,help="preserve partial checks and working files on a regression failure in a fresh directory")
     rg.add_argument("--output",type=Path,help="save the JSON regression report")
     a=p.parse_args()
     if a.op=="regress":
         sys.path.insert(0,str(ROOT.parent/"bench"))
         from regression import run
-        result=run(a.strict_reference,a.performance)
+        result=run(a.strict_reference,a.performance,failure_evidence=a.failure_evidence)
         if a.output:
             atomic_write(a.output,(json.dumps(result,indent=2)+"\n").encode())
         print(encode(result))

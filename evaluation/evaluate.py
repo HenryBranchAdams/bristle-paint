@@ -262,7 +262,7 @@ def compare(base, candidate, output):
             elif adapter == "render-time":
                 detail = f'Median seconds {statistics.median(old["metrics"]["seconds"]):.6f} → {statistics.median(r["metrics"]["seconds"]):.6f}'
             elif adapter == "native":
-                detail = native_cases.comparison(old, r)
+                status, detail = native_cases.comparison(old, r, previous["environment"], current["environment"])
             elif adapter == "mass":
                 detail = f'Deposited mg {old["metrics"]["deposited_mg"]} → {r["metrics"]["deposited_mg"]}'
             else:

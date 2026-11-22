@@ -1,5 +1,5 @@
 """Report native build identity, decoded image drift and physically targeted regressions."""
-from contextlib import closing
+from contextlib import closing, contextmanager
 import gzip
 import hashlib
 import json
@@ -1817,7 +1817,21 @@ def archived_image(folder, study_root, archived_program, name):
         current_decoded_sha256=digest(current[2]))
 
 
-def run(strict_reference=False,performance=False):
+@contextmanager
+def regression_workspace(evidence, receipt):
+    with tempfile.TemporaryDirectory() as tmp:
+        if evidence is not None:
+            evidence.mkdir(parents=True)
+        try:
+            yield Path(tmp)
+        except Exception:
+            if evidence is not None:
+                (evidence / "partial.json").write_text(json.dumps(receipt, indent=2) + "\n")
+                shutil.copytree(tmp, evidence / "failed-work")
+            raise
+
+
+def run(strict_reference=False,performance=False,*,failure_evidence=None):
     compiler=os.environ.get("CXX") or shutil.which("c++")
     if not compiler: raise ValueError("C++17 compiler required")
     version=subprocess.run([compiler,"--version"],check=True,capture_output=True,text=True).stdout.splitlines()[0]
@@ -1825,9 +1839,8 @@ def run(strict_reference=False,performance=False):
     archived_program = ROOT / "outputs/flat-oil-dip/agent/paint.py"
     receipt=dict(kernel=NATIVE_ID,engine=ENGINE_ID,platform=platform.platform(),architecture=platform.machine(),
                  python=platform.python_version(),compiler=version,images={})
-    receipt["ranged_wipe"]=wipe_range_control()
-    with tempfile.TemporaryDirectory() as tmp:
-        folder=Path(tmp)
+    with regression_workspace(failure_evidence, receipt) as folder:
+        receipt["ranged_wipe"]=wipe_range_control()
         exe=folder/"wet-layers"
         subprocess.run([compiler,"-std=c++17","-O2","-fno-fast-math","-ffp-contract=off",
                         str(ROOT/"tests/wet_rework.cpp"),"-o",str(exe)],check=True)
@@ -1889,7 +1902,7 @@ def run(strict_reference=False,performance=False):
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
         receipt["recent_journals"] = recent_journals(folder)
         receipt["checkpoint_journal"] = checkpoint_journal(folder/"checkpoint")
-    receipt["two_clean_prints_donor_mg"]=public_reworking()
+        receipt["two_clean_prints_donor_mg"]=public_reworking()
     receipt["passed"]=all(r["current_vs_archived_on_this_host"]["different_pixels"]==0 and
         (not strict_reference or r["stored_vs_current"]["different_pixels"]==0) for r in receipt["images"].values())
     if performance:

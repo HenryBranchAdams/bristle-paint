@@ -95,7 +95,10 @@ def generate(directory):
                 direct = engine.surface("free_surface_um", target.layout.capture)
                 check_plane(directory, name, "height", struct.pack(f"<{len(direct)}f", *direct), reconstructed.height)
                 check_plane(directory, name, "rgb", engine.pixels(target.layout.capture, albedo=True)[2], reconstructed.rgb)
-                measurements.append(dict(frame=name, bytes=len(data), sha256=sha256(data).hexdigest(),
+                measurements.append(dict(frame=name, revision=target.stamp.revision,
+                                         rgb_sha256=sha256(reconstructed.rgb).hexdigest(),
+                                         height_sha256=sha256(reconstructed.height).hexdigest(),
+                                         bytes=len(data), sha256=sha256(data).hexdigest(),
                                          action_ms=round(action_ms, 3), extract_ms=round(extraction_ms, 3),
                                          compare_ms=round(comparison_ms, 3), encode_ms=round(encoding_ms, 3),
                                          canvas_amount=engine.canvas_amount(),
