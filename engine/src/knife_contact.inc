@@ -1,0 +1,111 @@
+// A rigid blade bears on a broad face at low lean and a narrow, offset
+// strip at high lean. Clearances are qualitative values in micrometres.
+void knife_contact(WetTool &tool, const WetToolStep &step) {
+    const Pose &pose = step.pose;
+    const double angle = pose.angle * pi / 180.;
+    const double ux = std::cos(angle), uy = std::sin(angle);
+    const double vx = -uy, vy = ux;
+    const double edge = std::abs(pose.lean);
+    const double half_width = std::max(.5 * double(pitch), .5 * tool.width);
+    const double half_depth = std::max(.5 * double(pitch), .5 * tool.depth * (1. - .85 * edge));
+    const double offset = .5 * tool.depth * .85 * pose.lean;
+    const double cx = pose.x + offset * vx, cy = pose.y + offset * vy;
+    const double rx = std::abs(ux) * half_width + std::abs(vx) * half_depth + pitch;
+    const double ry = std::abs(uy) * half_width + std::abs(vy) * half_depth + pitch;
+    const int left = std::max(0, int(std::floor((cx - rx) / pitch)));
+    const int right = std::min(w, int(std::ceil((cx + rx) / pitch)));
+    const int top = std::max(0, int(std::floor((cy - ry) / pitch)));
+    const int bottom = std::min(h, int(std::ceil((cy + ry) / pitch)));
+    if (left >= right || top >= bottom)
+        return;
+
+    const double pressure = pose.pressure;
+    const double clearance = (1. - pressure) * (1. - pressure) * 55. +
+                             (1. - edge) * 24. * pressure;
+    const double coating = 3. + pressure * (37. - 29. * edge);
+    const double plane = clearance + (.45 - .20 * edge) * coating;
+    const double bearing = (step.touchdown ? .33 : 0.) + step.elapsed_ms / 48. +
+                           step.distance / std::max(2. * half_depth, 2. * pitch);
+    const double release_rate = -std::expm1(-.55 * bearing);
+    const double scrape_rate = -std::expm1(-(1. + 1.65 * edge) * bearing);
+    const double load = std::clamp(tool.retained.amount / tool.capacity, 0., 1.);
+
+    const double dx = pose.x - step.previous.x, dy = pose.y - step.previous.y;
+    const double travel = std::hypot(dx, dy);
+    const double mx = travel > 0. && !step.touchdown ? dx / travel : 0.;
+    const double my = travel > 0. && !step.touchdown ? dy / travel : 0.;
+    // Send paint beyond the leading contact zone by a short, fixed reach.
+    // All requests are computed before transfer, so the new ridge does not
+    // change which existing sites bear on the blade within this sample.
+    const double reach = std::max(1., .65 * half_depth / pitch);
+    const int tx = int(std::lround(mx * reach)), ty = int(std::lround(my * reach));
+    const double push_distance = std::hypot(tx, ty) * pitch;
+    const double push_rate = -std::expm1(-step.distance / std::max(push_distance, double(pitch)));
+
+    struct Contact {
+        int x, y;
+        double release, scrape, push;
+    };
+    std::vector<Contact> contacts;
+    double requested_release = 0.;
+    // Unmapped legacy canvases have no micrometre calibration. Use the
+    // starter oil thickness scale for contact on those canvases.
+    const double thickness = paint_unit_um > 0. ? paint_unit_um : 40.;
+    const double volume_per_um = cell_area / thickness;
+    const double load_factor = std::sqrt(load);
+    const auto coverage = [&](double local_x, double local_y) {
+        // A slight taper rounds the blade ends. The subcell ramp keeps the
+        // edge footprint from disappearing between two material rows.
+        const double cap = std::clamp((std::abs(local_x) / half_width - .78) / .22, 0., 1.);
+        return std::clamp(.5 + (half_width - std::abs(local_x)) / pitch, 0., 1.) *
+               std::clamp(.5 + (half_depth * (1. - .45 * cap) - std::abs(local_y)) / pitch, 0., 1.);
+    };
+    for (int y = top; y < bottom; ++y) {
+        for (int x = left; x < right; ++x) {
+            const double px = (x + .5) * pitch - cx, py = (y + .5) * pitch - cy;
+            const double a = px * ux + py * uy, b = px * vx + py * vy;
+            const double weight = coverage(a, b);
+            if (weight <= 0.)
+                continue;
+            const Cell &cell = canvas[size_t(y) * w + x];
+            const double height = paint_unit_um > 0. ? free_surface_um(cell)
+                                                     : thickness * RidgeFlow::height(cell);
+            const double excess = std::max(0., height - plane);
+            const double film = std::clamp(height - clearance + coating, 0., coating);
+            // Release into the coating gap, with marginal bearing on raised
+            // ground during a feather-light pass.
+            const double gap = std::min(film, std::max(0., plane - height));
+            const double release = weight * release_rate * load_factor * gap * volume_per_um;
+            const double target_a = a + pitch * (tx * ux + ty * uy);
+            const double target_b = b + pitch * (tx * vx + ty * vy);
+            const double front = std::max(0., weight - coverage(target_a, target_b));
+            const double push = pressure * (.55 + .35 * edge) * push_rate * front * excess * volume_per_um;
+            const double scrape = pressure * (.18 + .82 * edge) * scrape_rate * weight * excess * volume_per_um;
+            if (release > 0. || scrape > 0. || push > 0.)
+                contacts.push_back({x, y, release, scrape, push});
+            requested_release += release;
+        }
+    }
+
+    // Share a dwindling load across the footprint rather than favoring the
+    // cells visited first. Scrape before pushing so the new front survives.
+    const double release_scale = requested_release > tool.retained.amount
+        ? tool.retained.amount / requested_release : 1.;
+    for (const Contact &site : contacts) {
+        if (site.release > 0.)
+            tool_release(tool, site.x, site.y, site.release * release_scale, step.time);
+    }
+    for (const Contact &site : contacts) {
+        if (site.scrape > 0.)
+            tool_collect(tool, site.x, site.y, site.scrape, step.time);
+    }
+    if (tx == 0 && ty == 0)
+        return;
+    std::sort(contacts.begin(), contacts.end(), [&](const Contact &a, const Contact &b) {
+        return a.x * double(tx) + a.y * double(ty) > b.x * double(tx) + b.y * double(ty);
+    });
+    for (const Contact &site : contacts) {
+        if (site.push > 0.)
+            tool_push(site.x, site.y, site.x + tx, site.y + ty, site.push, step.time);
+    }
+}
