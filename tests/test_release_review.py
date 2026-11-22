@@ -1,0 +1,141 @@
+from contextlib import closing
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import sqlite3
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "engine"))
+
+from engine import Engine, compile_native
+from paint import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
+                   new_session, revise_stroke)
+
+FIXTURE = ROOT / "tests/fixtures/pre-pad-allocation.sqlite.gz"
+VIEWER_STUDY = ROOT / "integrations/web-viewer/fixtures/study.json"
+
+
+class ReleaseReview(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def test_receipt_distinguishes_preview_failure_from_rollback(self):
+        study = json.loads(VIEWER_STUDY.read_text())
+        path = self.root / "painting.sqlite"
+        new_session(path, {**study, "actions": study["actions"][:1]})
+        with closing(Session(path)) as session:
+            published = []
+            session.on_commit = lambda owner: published.append(owner.digest)
+            stroke = {"id": "stroke", **study["actions"][1]}
+            with patch.object(session, "image", side_effect=OSError("preview write failed")):
+                receipt = session.handle(stroke)
+            self.assertEqual(receipt["revision"], 2)
+            self.assertEqual(receipt["preview_error"], "preview write failed")
+            self.assertEqual(published, [receipt["revision_id"]])
+            repeat = session.handle(stroke)
+            self.assertTrue(repeat["repeated"])
+            self.assertEqual(repeat["revision_id"], receipt["revision_id"])
+            self.assertIn("image", repeat)
+            self.assertNotIn("preview_error", repeat)
+            self.assertEqual(len(published), 1)
+            before = session.engine.pixels(albedo=True), session.engine.stats()
+
+            session.db.execute("CREATE TEMP TRIGGER fail BEFORE INSERT ON events "
+                               "BEGIN SELECT RAISE(ABORT, 'insert failed'); END")
+            next_stroke = {**stroke, "id": "next", "preview": False}
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "insert failed"):
+                session.handle(next_stroke)
+            session.sync()
+            self.assertEqual(session.revision, 2)
+            self.assertEqual(session.digest, receipt["revision_id"])
+            self.assertEqual((session.engine.pixels(albedo=True), session.engine.stats()), before)
+            self.assertEqual(len(published), 1)
+            session.db.execute("DROP TRIGGER fail")
+            self.assertEqual(session.handle(next_stroke)["revision"], 3)
+
+    def test_native_install_keeps_the_competing_winners_inode(self):
+        library = self.root / "kernel"
+        winner = []
+
+        def compile_with_competitor(args, *, check):
+            self.assertTrue(check)
+            Path(args[-1]).write_bytes(b"contender")
+            library.write_bytes(b"winner")
+            winner.append(library.stat().st_ino)
+
+        with patch("engine.subprocess.run", side_effect=compile_with_competitor) as build:
+            compile_native(library)
+            compile_native(library)
+        self.assertEqual(build.call_count, 1)
+        self.assertEqual(library.stat().st_ino, winner[0])
+        self.assertEqual(library.read_bytes(), b"winner")
+
+    def test_balanced_pad_lifts_from_both_halves_and_retains_old_replay(self):
+        path = self.root / "old.sqlite"
+        path.write_bytes(gzip.decompress(FIXTURE.read_bytes()))
+        with closing(Session(path, read_only=True)) as old:
+            self.assertEqual(old.history_engine, PRE_PAD_ALLOCATION_ENGINE)
+            old.sync()
+            study = export_study(old.db, None)
+            persisted = json.loads(old.db.execute("SELECT stats FROM events WHERE rev=4").fetchone()[0])
+            self.assertEqual(old.revision, 4)
+            replayed = old.engine.stats()
+            self.assertAlmostEqual(replayed["on_paper"], persisted["on_paper"], delta=1e-5)
+            for quantity in ("load", "donor"):
+                self.assertAlmostEqual(replayed["tools"]["pad"][quantity],
+                                       persisted["tools"]["pad"][quantity], delta=1e-7)
+        rect = (66, 43, 28, 22)
+
+        def removal(document):
+            with Engine(document) as engine:
+                for action in document["actions"][:2]:
+                    engine.apply(action)
+                before = engine.surface("amount", rect)
+                engine.apply(document["actions"][2])
+                after = engine.surface("amount", rect)
+                difference = [(a - b) / engine.pixels_per_unit**2 for a, b in zip(before, after, strict=True)]
+                load = engine.wet_tool_inventory("pad")
+                self.assertAlmostEqual(load["load"], 5, delta=1e-10)
+                self.assertAlmostEqual(load["donor"], 2, delta=1e-6)
+                self.assertLess(abs(engine.stats()["balance_error"]), .003)
+                return sum(difference[:308]), sum(difference[308:])
+
+        upper, lower = removal(study)
+        self.assertAlmostEqual(upper, 5, delta=1e-5)
+        self.assertAlmostEqual(lower, 0, delta=1e-9)
+        study["tools"]["pad"]["pickup_allocation"] = "proportional"
+        upper, lower = removal(study)
+        self.assertAlmostEqual(upper, 2.5, delta=1e-5)
+        self.assertAlmostEqual(lower, 2.5, delta=1e-5)
+
+    def test_mixed_tool_comparison_follows_selected_implement(self):
+        study = json.loads(VIEWER_STUDY.read_text())
+        load, brush, knife, pad = study["actions"]
+        study["actions"] = [load, brush, knife, pad, brush, knife, pad, knife]
+        path = self.root / "mixed.sqlite"
+        new_session(path, study)
+        crop = [12, 40, 110, 40]
+        out = self.root / "measure.zip"
+        measure(study, out, crop=crop, trace_ms=20)
+        with ZipFile(out) as archive:
+            rows = list(csv.DictReader(io.StringIO(archive.read("contact.csv").decode())))
+        self.assertEqual({row["revision"] for row in rows}, {"2", "5"})
+        self.assertEqual({row["brush"] for row in rows}, {"flat"})
+        changed = [point.copy() for point in knife["points"]]
+        changed[0][3] *= .9
+        report = revise_stroke(path, self.root / "fork", 3, {"op": "stroke", "points": changed}, crop)
+        self.assertEqual(report["tool"], knife["tool"])
+        self.assertEqual(set(report["incoming_tool"]), {"retained"})
+        self.assertEqual([entry["revision"] for entry in report["strokes"]], [3, 6, 8])
+        self.assertEqual(set(report["strokes"][0]["tool_stores"]), {"retained"})
+        with closing(Session(Path(report["revised_journal"]), read_only=True)) as saved:
+            self.assertEqual(saved.context()["revision_id"], report["revised_revision_id"])

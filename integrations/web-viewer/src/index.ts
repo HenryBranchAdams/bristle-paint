@@ -217,6 +217,10 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     const resetCamera = !state || state.layout.source[3] !== next.layout.source[3]
     if (resetCamera && state) cameraSettings = { tilt: 14, azimuth: 90, zoom: 1 }
     state = next
+    if (import.meta.env?.MODE === 'receipt') {
+      const testPage = globalThis as typeof globalThis & { __bristleReceipt?: (surface: Surface, full: boolean) => void }
+      testPage.__bristleReceipt?.(state, full)
+    }
     if (resetCamera) placeCamera()
     if (frame.blocks.length) redraw()
     return displayed

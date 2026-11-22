@@ -20,6 +20,7 @@ from paint import Session, new_session, session_engine
 class CanvasWipingPad(unittest.TestCase):
     def test_layered_panel_and_material_accounting(self):
         doc, marks = panel()
+        doc["tools"][PAD]["pickup_allocation"] = "proportional"
         crops = tuple(WINDOWS.values())
         observations = {}
         names = {revision: name for name, revision in marks.items()}
@@ -155,6 +156,7 @@ class CanvasWipingPad(unittest.TestCase):
 
     def test_saved_tool_state_and_native_replay(self):
         doc, marks = panel()
+        doc["tools"][PAD]["pickup_allocation"] = "proportional"
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             study, journal = folder / "panel.json", folder / "panel.sqlite"

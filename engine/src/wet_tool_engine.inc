@@ -2,6 +2,28 @@
         return x >= 0 && y >= 0 && x < w && y < h;
     }
 
+    int tool_workable_strata(size_t index) const {
+        auto fixed = curing.find(index);
+        if (fixed == curing.end()) return 3;
+        if (fixed->second.strata[2].amount > 0) return 1;
+        if (fixed->second.strata[1].amount > 0) return 2;
+        return 3;
+    }
+
+    double tool_available(int x, int y, double now) {
+        const size_t index = size_t(y)*w+x;
+        Cell &c = canvas[index];
+        settle_workable(c,float(now));
+        const int strata = tool_workable_strata(index);
+        const auto depth = [](const Paint &paint, double roundoff) {
+            return std::max(0., double(paint.amount) + roundoff);
+        };
+        double available = depth(c.pass,c.pass_roundoff);
+        if (strata >= 2) available += depth(c.exposed,c.exposed_roundoff);
+        if (strata >= 3) available += depth(c.buried,c.buried_roundoff);
+        return available * cell_area;
+    }
+
     // Tool parcels use volume. Canvas strata and the pressure solver use cell depth.
     RidgeFlow::Mixture tool_take(int x, int y, double volume, double now) {
         RidgeFlow::Mixture parcel, result;
@@ -9,18 +31,14 @@
         size_t index = size_t(y)*w+x;
         Cell &c = canvas[index];
         settle_workable(c,float(now));
-        auto fixed = curing.find(index);
-        auto barrier = [&](int slot) {
-            return fixed != curing.end() && fixed->second.strata[slot].amount > 0;
-        };
+        const int strata = tool_workable_strata(index);
         double budget = volume/cell_area;
         const double height = RidgeFlow::height(c);
         lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,parcel);
-        if (!barrier(2)) {
+        if (strata >= 2)
             lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,parcel);
-            if (!barrier(1))
-                lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
-        }
+        if (strata >= 3)
+            lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
         if (parcel.amount > 0) {
             c.rubbed *= float(std::max(0.,1.-parcel.amount/height));
             ridge.mark(x,y);

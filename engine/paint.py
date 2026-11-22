@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render a timed bristle painting or let an agent use the brush one stroke at a time."""
 import argparse
+import fcntl
 import gzip
 import hashlib
 import json
@@ -36,6 +37,7 @@ from restart import MIB, restore_checkpoint, save_checkpoint
 STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
 # First combined brush, knife and pad release.
 PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc941e71b90f1e"
+PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 RECENT_COMPATIBLE_ENGINES = (
     "7d68293892a5c7a34cc6c2536d430daa0fd143a008854dda4edc3afad925809c",  # 299662a
     "b77d07d3aa46cb07aedd70d0e763716d041e8271aac16678497e6f5a949a9b6f",  # 1e09027
@@ -259,7 +261,8 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
         engine.rectangle(crop)
         digest = revision_id(history_engine, encode(engine.config))
         for revision, action in enumerate(actions[:stop], 1):
-            if trace_ms is not None and isinstance(action, dict) and action.get("op") == "stroke":
+            if (trace_ms is not None and isinstance(action, dict)
+                    and action.get("op") == "stroke" and "tool" not in action):
                 brush = action.get("brush", engine.default_brush)
                 def record(ms):
                     rows.writerow((revision, brush, ms, *engine.contact(brush)))
@@ -274,10 +277,14 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
     config = json.loads(row["config"])
+    if row["engine"] == PRE_PAD_ALLOCATION_ENGINE:
+        if any("pickup_allocation" in spec for spec in config.get("tools", {}).values()):
+            raise ValueError("session configuration uses pad pickup unavailable in its saved kernel")
+        return config, row["engine"]
     if row["engine"] == PRE_TOOL_PROFILE_ENGINE:
         has_new_tools = "brush_profiles" in config or any(
             spec["kind"] not in ("knife", "pad") or
-            bool({"profile", "profile_version", "profile_flex_um", "pattern_seed"}.intersection(spec))
+            bool({"profile", "profile_version", "profile_flex_um", "pattern_seed", "pickup_allocation"}.intersection(spec))
             for spec in config.get("tools", {}).values()
         )
         if has_new_tools:
@@ -442,6 +449,7 @@ class Session:
         self.checkpoint_status = None
         self.progress = progress
         self.on_commit = None
+        self._live_writer = False
         self._engine = None
         self.revision = 0
         self.root_digest = revision_id(self.history_engine, encode(self.config))
@@ -452,6 +460,27 @@ class Session:
         if self._engine is None:
             self._engine = session_engine(self.config)
         return self._engine
+
+    @contextmanager
+    def writer_access(self, *, live=False):
+        if self._live_writer and not live:
+            yield
+            return
+        if self._live_writer:
+            raise ValueError("this session already owns the live viewer")
+        # Leave the lock file in place so all participants lock the same inode,
+        # including when the live owner exits or crashes.
+        lock = self.path.with_name(self.path.name + ".writer-lock")
+        with lock.open("a") as lease:
+            try:
+                fcntl.flock(lease, (fcntl.LOCK_EX if live else fcntl.LOCK_SH) | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise ValueError("journal has an active live writer or write in progress") from exc
+            self._live_writer = live
+            try:
+                yield
+            finally:
+                self._live_writer = False
 
     def pending_events(self, *, from_start=False):
         start, digest = (0, self.root_digest) if from_start else (self.revision, self.digest)
@@ -821,8 +850,25 @@ class Session:
             elif not isinstance(preview, bool):
                 raise ValueError("stroke preview must be true, false, or [x,y,width,height]")
         body = encode(action)
+        with self.writer_access():
+            result, changed, stats = self._commit_action(action, body, request_id, guard, parent_guard)
+        if changed and self.on_commit is not None:
+            try:
+                self.on_commit(self)
+            except Exception as exc:
+                result["publication_error"] = str(exc)
+        if op == "stroke" and preview is not False:
+            crop = preview if isinstance(preview, list) else None
+            try:
+                result["image"] = self.image(result["revision"], crop, view_divisor, observation_stats=stats)
+            except Exception as exc:
+                result["preview_error"] = str(exc)
+        return result
+
+    def _commit_action(self, action, body, request_id, guard, parent_guard):
         self.db.execute("BEGIN IMMEDIATE")
         changed = False
+        stats = None
         try:
             prior = self.db.execute("SELECT * FROM events WHERE request=?", (request_id,)).fetchone()
             if prior is not None:
@@ -848,25 +894,27 @@ class Session:
             if changed:
                 self.reset()
             raise
-        if changed and self.on_commit is not None:
-            self.on_commit(self)
-        if op == "stroke" and preview is not False:
-            crop = preview if isinstance(preview, list) else None
-            result["image"] = self.image(result["revision"], crop, view_divisor, observation_stats=stats if changed else None)
-        return result
+        return result, changed, stats
 
 
 STROKE_EDITS = ("shape-lift", "turn-lift", "taper", "set-pressure", "retime", "move-stroke", "orient", "resample")
 
 
-def revision_stroke_stats(engine, brush, stats):
+def revision_inventory(engine, field, name):
+    if field == "brush":
+        return engine.brush_inventory(name)["stores"]
+    inventory = engine.wet_tool_inventory(name)
+    return {"retained": {key: inventory[key] for key in ("load", "donor", "capacity")}}
+
+
+def revision_stroke_stats(stats, stores):
     stroke = stats["last_stroke"]
     tag = stats.get("tracer", {})
     return dict(
         transfer=dict(deposited=stroke["deposited"], picked_up=stroke["picked_up"],
                       displaced=stroke.get("displaced_volume", 0), lift_film=stroke["lift_film_deposited"],
                       tagged_deposited=tag.get("last_deposited", 0), tagged_picked_up=tag.get("last_picked_up", 0)),
-        stores=engine.brush_inventory(brush)["stores"],
+        stores=stores,
     )
 
 
@@ -909,6 +957,8 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
             replacement = dict(original, points=edit["points"])
             edit_info = dict(op=op)
         else:
+            if "tool" in original and op != "resample":
+                raise ValueError("revise a wet-tool stroke with explicit points or resample")
             edit_info = source.handle(dict(edit, stroke=original))
             replacement = edit_info.pop("stroke")
             edit_info["op"] = op
@@ -917,12 +967,14 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
 
     parent = rows[at-2]["digest"] if at > 1 else root
     default = "flat" if "flat" in config["brushes"] else next(iter(config["brushes"]))
-    brush = original.get("brush", default)
+    field = "tool" if "tool" in original else "brush"
+    name = original.get(field, default)
     tracked = {at: False}
     adjusted_charge = False
     for row in rows[at:]:
         action = json.loads(row["action"])
-        if action.get("brush", default) != brush:
+        action_field = "tool" if "tool" in action else "brush"
+        if action_field != field or action.get(field, default) != name:
             continue
         if action["op"] in ("load", "wipe"):
             adjusted_charge = True
@@ -943,7 +995,7 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
                 revision = row["rev"]
                 body = encode(replacement) if db is not None and revision == at else row["action"]
                 if revision == at:
-                    incoming = painting.brush_inventory(brush)["stores"]
+                    incoming = revision_inventory(painting, field, name)
                 try:
                     painting.apply(json.loads(body))
                 except (ValueError, KeyError, TypeError) as error:
@@ -955,7 +1007,7 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
                     db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
                                (revision,row["request"],body,encode(stats),digest))
                 if revision in tracked:
-                    strokes[revision] = revision_stroke_stats(painting, brush, stats)
+                    strokes[revision] = revision_stroke_stats(stats, revision_inventory(painting, field, name))
                 if revision in (at, end):
                     material = paint_summary(painting, crop)
                     material["tagged_volume"] = math.fsum(painting.surface("tracer", crop))/painting.pixels_per_unit**2
@@ -982,7 +1034,7 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
             db.executemany("INSERT INTO events VALUES (?,?,?,?,?)", rows[:at-1])
             revised = replay(stage, db)
         if baseline["incoming"] != revised["incoming"]:
-            raise RuntimeError("brush state differed before the stroke revision")
+            raise RuntimeError("tool state differed before the stroke revision")
 
         if progress:
             print("Writing native comparisons", file=sys.stderr, flush=True)
@@ -1006,13 +1058,14 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
             left, right = baseline["strokes"][revision], revised["strokes"][revision]
             strokes.append(dict(revision=revision, after_load_or_wipe=after_charge_action,
                                 transfer=revision_difference(left["transfer"],right["transfer"]),
-                                brush_stores={name: revision_difference(store,right["stores"][name])
-                                              for name, store in left["stores"].items()}))
+                                **{f"{field}_stores": {key: revision_difference(store, right["stores"][key])
+                                                       for key, store in left["stores"].items()}}))
         report = dict(format="bristle-paint/revision-comparison/1", kernel=NATIVE_ID, history_engine=history_engine,
                       source=str(source_path.resolve()), source_revision_id=original_head, revised_journal=str(destination/journal),
                       revised_revision_id=revised["digest"], end_revision=end, edited_revision=at, parent_revision=at-1,
-                      parent_revision_id=parent, edit=edit_info, crop=crop, brush=brush, frames=frames,
-                      incoming_brush=baseline["incoming"], strokes=strokes, report=str(destination/"comparison.json"))
+                      parent_revision_id=parent, edit=edit_info, crop=crop, frames=frames,
+                      strokes=strokes, report=str(destination/"comparison.json"))
+        report.update({field: name, f"incoming_{field}": baseline["incoming"]})
         if full:
             report["full_images"] = {side: str(destination/f"full-{side}.png") for side in ("original", "revised")}
         (stage/"comparison.json").write_text(encode(report)+"\n")

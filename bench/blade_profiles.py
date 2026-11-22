@@ -3,6 +3,7 @@ import argparse
 from base64 import b64encode
 from hashlib import sha256
 import json
+from math import fsum
 from pathlib import Path
 import shutil
 import subprocess
@@ -123,8 +124,16 @@ def run(out):
         rises = [a - b for a, b in zip(field, before, strict=True)]
         front = heights(engine, FRONT)
         front_gain = [a - b for a, b in zip(front, front_before, strict=True)]
+        pitch_mm = engine.config["canvas"]["ground_map"]["mm_per_unit"] / engine.pixels_per_unit
+        column_volume = pitch_mm**2 / 1000
+        peak_index = max(range(len(rises)), key=rises.__getitem__)
+        peak_y, peak_x = divmod(peak_index, WET[2])
         return dict(**balance(engine), film_um=mean(field),
                     peak_gain_um=max(rises), gained_sites=sum(z > .5 for z in rises),
+                    gain_peak_xy=[WET[0] + peak_x, WET[1] + peak_y],
+                    gained_mm3=fsum(value for value in rises if value > 0) * column_volume,
+                    lost_mm3=fsum(value for value in rises if value < 0) * column_volume,
+                    front_net_mm3=fsum(front_gain) * column_volume,
                     thin_film_um=mean(heights(engine, THIN)),
                     thick_film_um=mean(heights(engine, THICK)),
                     front_um=mean(front), front_gain_um=mean(front_gain),
@@ -185,7 +194,7 @@ def run(out):
                                                          profiles=results, controls=controls), indent=2) + "\n")
 
 
-def refine(out):
+def refine(out, step):
     with TemporaryDirectory(prefix="bristle-blade-refine-") as path:
         trial = Path(path)
         shutil.copytree(ROOT / "engine", trial / "engine", ignore=shutil.ignore_patterns("bin", "__pycache__"))
@@ -199,9 +208,9 @@ def refine(out):
             raise RuntimeError("could not locate the blade movement step")
         doc, _ = panel("knife")
         # Refine the experimental blade only. The narrower preparation tool
-        # must paint the same wet bank and set slope in both runs.
+        # must paint the same wet bank and set slope in each run.
         probe_width = doc["tools"]["blade"]["width"] / doc["canvas"]["pixels_per_unit"]
-        sampler.write_text(content.replace(source, f"std::ceil(sweep/(tool.width == {probe_width} ? .54 : .72))"))
+        sampler.write_text(content.replace(source, f"std::ceil(sweep/(tool.width == {probe_width} ? {step} : .72))"))
         subprocess.run([sys.executable, str(trial / "bench" / Path(__file__).name),
                         str(out.resolve())], check=True)
 
@@ -210,5 +219,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--refine", action="store_true")
+    parser.add_argument("--movement-step", type=float, metavar="STEP")
     args = parser.parse_args()
-    (refine if args.refine else run)(args.output)
+    if args.movement_step is not None and (not args.refine or not 0 < args.movement_step < .72):
+        parser.error("--movement-step needs --refine and a positive step below .72")
+    if args.refine:
+        refine(args.output, args.movement_step if args.movement_step is not None else .54)
+    else:
+        run(args.output)

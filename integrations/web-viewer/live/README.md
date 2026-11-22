@@ -34,6 +34,9 @@ actions one line at a time, or run the automated sequence below. Send
 disposes the viewer. The session can continue painting with the page closed.
 
 Omit `--live-assets` for ordinary serving.
+While a live viewer is attached, send edits through the session that started it.
+Other sessions can read the journal. An edit through another session is
+rejected until the live owner closes.
 
 ## Transport and recovery
 
@@ -80,12 +83,13 @@ node --test integrations/web-viewer/live/test_client.mjs
 
 The browser receipt uses the viewer package’s Playwright dependency.
 `CHROMIUM` defaults to `/usr/bin/chromium` and accepts a local Chrome or
-Chromium executable. Pass the built assets and an output directory.
+Chromium executable. Build the receipt assets and pass them with an output directory.
 
 ```sh
+npm --prefix integrations/web-viewer run build -- --mode receipt --outDir dist-receipt
 CHROMIUM=/usr/bin/chromium \
   node integrations/web-viewer/live/browser-receipt.mjs \
-  integrations/web-viewer/dist /tmp/bristle-live-receipt
+  integrations/web-viewer/dist-receipt /tmp/bristle-live-receipt
 ```
 
 The runner starts a temporary blank native session using the shared study with
@@ -95,7 +99,9 @@ after each commit, moves the camera and light at the final revision, reloads
 to check full-snapshot reconnection, and checks that shutdown leaves the last
 complete surface visible. `--live-metrics` logs extraction, comparison and
 encoding, and socket writes on stderr. The runner separately measures
-`Engine.apply`, browser request timing, and synchronous browser application. It compares the browser’s final recovery snapshot with direct native fields from the same committed journal revision.
+`Engine.apply`, browser request timing, and synchronous browser application. It
+compares the viewer’s accepted RGB and height planes after patch application
+and after recovery with direct native fields from the same journal revision.
 Browser application timing includes frame decoding and CPU-side viewer work.
 The PNGs capture the resulting render.
 

@@ -3,10 +3,12 @@
 Use a named pad for lifting and thinning wet paint. Add this to a saved mapped-ground study's configuration alongside its brushes.
 
 ```json
-"tools": {"pad": {"kind": "pad", "width": 38, "depth": 22, "capacity": 95}}
+"tools": {"pad": {"kind": "pad", "width": 38, "depth": 22, "capacity": 95, "pickup_allocation": "proportional"}}
 ```
 
 Width and depth are saved material pixels along and across the pose angle. Capacity is bulk native paint volume. Saturation is retained volume divided by that capacity. As saturation rises, a pad picks up less. A loaded pad can leave a weak print where the surface does not fill its pickup demand, especially on a blank receiver. This is bulk paint transfer. The coefficients are qualitative.
+
+Proportional pickup shares capacity over the workable paint the pad can reach. In a centered 28 × 22 px dab on a symmetric film, a 5-unit pad lifted 2.5 units from each half. The archived rule lifted 5 from the upper half. Saved studies and journals that omit the setting use the archived rule and reproduce their original marks. The [regression fixture](../../tests/fixtures/pre-pad-allocation.sqlite.gz) was created by the release at `cc4fbcc`.
 
 ## Artist recipe
 

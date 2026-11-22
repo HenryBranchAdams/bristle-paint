@@ -74,6 +74,9 @@ try {
   });
   receipt.browser = await browser.version();
   const page = await browser.newPage({ viewport: { width: 1200, height: 760 }, deviceScaleFactor: 1 });
+  await page.addInitScript(() => {
+    window.__bristleReceipt = (state, full) => { window.__bristleAccepted = { state, full }; };
+  });
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   let disconnected = false;
@@ -99,6 +102,22 @@ try {
       (rev) => document.querySelector("#status").value.startsWith(`Current · revision ${rev} ·`),
       revision, { timeout: 5_000 },
     );
+  }
+  async function acceptedSurface(revision, full) {
+    return page.evaluate(async ({ expected, full }) => {
+      const { state, full: acceptedFull } = window.__bristleAccepted ?? {};
+      if (!state || state.stamp.revision !== expected) {
+        throw new Error("Missing accepted surface at the displayed revision. Build assets with --mode receipt.");
+      }
+      if (acceptedFull !== full) throw new Error(full ? "Expected a recovery snapshot" : "Expected a live patch");
+      const bytes = new Uint8Array(state.rgb.length + state.heights.length * 4);
+      bytes.set(state.rgb);
+      const heights = new DataView(bytes.buffer, state.rgb.length);
+      state.heights.forEach((value, index) => heights.setFloat32(index * 4, value, true));
+      const hash = await crypto.subtle.digest("SHA-256", bytes);
+      const payloadHash = [...new Uint8Array(hash)].map(value => value.toString(16).padStart(2, "0")).join("");
+      return { revision: state.stamp.revision, digest: state.stamp.digest, payloadHash };
+    }, { expected: revision, full });
   }
   async function snapshot(name) {
     const file = `${name}.png`;
@@ -135,20 +154,11 @@ try {
   assert.notEqual(grazing, await snapshot("rest-grazing-light-110"));
   await shown(5);
   assert.deepEqual(await command({ op: "inventory" }), before);
+  receipt.patchedSurface = await acceptedSurface(5, false);
   await page.reload();
   await shown(5);
   assert.equal(receipt.applied.at(-1).revision, 5);
-  receipt.finalSurface = await page.evaluate(async () => {
-    const response = await fetch("/surface", { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not read the final surface");
-    const bytes = await response.arrayBuffer();
-    const offset = 12 + new DataView(bytes).getUint32(8, true);
-    const metadata = JSON.parse(new TextDecoder().decode(bytes.slice(12, offset)));
-    if (Object.hasOwn(metadata, "base")) throw new Error("Expected a recovery snapshot");
-    const digest = await crypto.subtle.digest("SHA-256", bytes.slice(offset));
-    const payloadHash = [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, "0")).join("");
-    return { revision: metadata.target[1], digest: metadata.target[2], payloadHash };
-  });
+  receipt.finalSurface = await acceptedSurface(5, true);
   const direct = JSON.parse(execFileSync(python, ["-c", `
 from contextlib import closing
 from hashlib import sha256
@@ -165,6 +175,7 @@ with closing(Session(Path(sys.argv[1]), read_only=True)) as session:
     print(json.dumps(dict(revision=surface.stamp.revision, digest=surface.stamp.digest,
                           payloadHash=sha256(surface.rgb + surface.height).hexdigest())))
 `, journal], { cwd: root, encoding: "utf8" }));
+  assert.deepEqual(receipt.patchedSurface, direct);
   assert.deepEqual(receipt.finalSurface, direct);
   disconnected = true;
   await command({ op: "quit" });

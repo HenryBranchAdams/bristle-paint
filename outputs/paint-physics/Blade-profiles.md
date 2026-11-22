@@ -31,6 +31,18 @@ A forward ridge was visible locally at the original step. The compliant terminal
 
 Total and tagged ledgers at each measured checkpoint record supplied, retained, canvas, and discarded volumes. Errors on the main and refined panels were below 0.000008 native volume against a 0.001 test tolerance. Each retained load stayed within its declared capacity, and the final wipe emptied the test blade. [Native panel data](evidence/blade-profiles/panel/measurements.json) · [Finer-step data](evidence/blade-profiles/panel/refined-measurements.json)
 
+### Three-step ridge check
+
+The same bank replayed with identical RGB and height at movement limits of 0.72, 0.54 and 0.36 simulation units. The compliant edge gave the following results after the continuous return. Gained and lost volume are the positive and negative sums of height change in the wet-bank crop, converted using the saved 100 µm cell pitch. The front strip is a separate region.
+
+| Movement limit | Front strip peak gain, µm | Front strip net change, mm³ | Wet-bank gained / lost, mm³ | Wet-bank gain peak, canvas x/y | Receiver, tagged native volume |
+| ---: | ---: | ---: | ---: | :--- | ---: |
+| 0.72 | 1.595 | −0.000131 | +0.001930 / −0.058303 | 76 / 93 | 24.24 |
+| 0.54 | 0.001 | +0.00000013 | +0.001486 / −0.046477 | 77 / 64 | 21.27 |
+| 0.36 | 1.715 | +0.000381 | +0.001724 / −0.031489 | 81 / 66 | 16.13 |
+
+The front peak reappeared at the finest step, and the receiver lost a third of its tagged paint between the coarsest and finest runs. A smaller step alone does not stabilize this gesture. Keep the published blade settings. A follow-up can isolate the moving front from scraping by measuring the same samples before the return and recording paint pushed ahead separately from paint removed onto the blade.
+
 ## Tidal Sill
 
 ![Tidal Sill with card and matched ordinary-knife control at native scale](evidence/blade-profiles/tidal-sill/comparison.png)
@@ -53,6 +65,7 @@ Both captures pair native RGB and ground-inclusive float32 height at 100 µm pit
 out=work/blade-profiles
 python bench/blade_profiles.py "$out/panel"
 python bench/blade_profiles.py --refine "$out/refined"
+python bench/blade_profiles.py --refine --movement-step .36 "$out/refined-036"
 python bench/blade_profile_passage.py "$out/tidal-sill"
 printf '{"op":"quit"}\n' | python paint.py serve "$out/tidal-sill/card.sqlite" --study "$out/tidal-sill/card.json"
 python paint.py relief-replay capture "$out/tidal-sill/card.sqlite" "$out/tidal-sill/native" --journal --after 31 --every-ms 45

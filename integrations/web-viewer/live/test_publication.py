@@ -71,6 +71,22 @@ class LiveTest(unittest.TestCase):
             action["preview"] = False
         return self.session.handle(dict(id=f"fixture-{index}", **action))
 
+    def test_second_writer_is_excluded_until_live_owner_releases_journal(self):
+        self.perform(0)
+        frame = self.committed_frame(1)
+        other = Session(self.session.path)
+        self.addCleanup(other.close)
+        action = dict(self.study["actions"][1], id="other", preview=False)
+        self.assertEqual(other.context()["revision"], 1)
+        with self.assertRaisesRegex(ValueError, "active live writer"):
+            other.handle(action)
+        self.assertEqual(self.request(f"/surface?after={cursor(frame)}")[0], 204)
+        receipt = self.perform(1)
+        published = self.committed_frame(2, frame)
+        self.assertEqual(published.stamp.digest, receipt["revision_id"])
+        self.bridge.close()
+        self.assertEqual(other.handle(action)["revision"], 3)
+
     def test_commits_recovery_and_observation(self):
         ground = self.committed_frame(0)
         self.assertIsInstance(ground, Snapshot)

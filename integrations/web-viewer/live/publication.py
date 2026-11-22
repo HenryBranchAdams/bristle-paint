@@ -147,6 +147,15 @@ class LiveSurface:
         self.owner_layout = None
         self.owner_stamp = None
         self.previous = None
+        self.lease = session.writer_access(live=True)
+        self.lease.__enter__()
+        try:
+            self.start(session, port)
+        except BaseException:
+            self.lease.__exit__(None, None, None)
+            raise
+
+    def start(self, session, port):
         with session.db:
             session.db.execute("BEGIN")
             start = perf_counter()
@@ -247,8 +256,11 @@ class LiveSurface:
             self.closed = True
             self.pending = None
             self.condition.notify()
-        self.server.shutdown()
-        self.server.server_close()
-        self.http.join()
-        self.encoder.join()
-        self.latest = self.previous = None
+        try:
+            self.server.shutdown()
+            self.server.server_close()
+            self.http.join()
+            self.encoder.join()
+            self.latest = self.previous = None
+        finally:
+            self.lease.__exit__(None, None, None)

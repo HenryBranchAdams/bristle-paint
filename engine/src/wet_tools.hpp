@@ -5,6 +5,7 @@ struct WetTool {
     RidgeFlow::Mixture retained{};
     int knife_profile = 0;
     double profile_flex_um = 0.;
+    bool proportional_pickup = false;
 };
 
 struct WetToolStep {

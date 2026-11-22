@@ -55,6 +55,8 @@ def native_name():
 
 
 def compile_native(destination):
+    if destination.is_file():
+        return
     compiler = os.environ.get("CXX") or shutil.which("c++")
     if not compiler:
         raise RuntimeError("this platform needs a C++17 compiler to build the painting kernel")
@@ -67,7 +69,13 @@ def compile_native(destination):
             linker = ["-dynamiclib", "-mmacosx-version-min=11.0", "-Wl,-install_name,@rpath/"+destination.name]
         subprocess.run([compiler, "-std=c++17", "-O3", "-fno-fast-math", "-ffp-contract=off",
                         "-fPIC", *linker, str(SOURCE), "-o", name], check=True)
-        os.replace(name, destination)
+        # All contenders built the same content-addressed kernel. Keep the
+        # winner's inode stable for loaded engines and native checkpoints.
+        try:
+            os.link(name, destination)
+        except FileExistsError:
+            if not destination.is_file():
+                raise
     finally:
         Path(name).unlink(missing_ok=True)
 
@@ -148,7 +156,7 @@ def binding():
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
         "bp_wipe_range": (None, [ptr, integer, number, number, number, number]),
-        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double, integer, ct.c_double, u32]),
+        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double, integer, ct.c_double, u32, integer]),
         "bp_load_wet_tool": (None, [ptr, integer, u32, ct.c_double, number, integer]),
         "bp_wipe_wet_tool": (None, [ptr, integer, ct.c_double]),
         "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
@@ -368,7 +376,8 @@ def config_of(document):
         for name, spec in tools.items():
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name) or name in brushes:
                 raise ValueError("tool names must be unique across brushes and tools")
-            fields(spec, ("kind", "width", "depth", "capacity", "profile", "profile_version", "profile_flex_um", "pattern_seed"), "tool")
+            fields(spec, ("kind", "width", "depth", "capacity", "profile", "profile_version",
+                          "profile_flex_um", "pattern_seed", "pickup_allocation"), "tool")
             kind = spec.get("kind")
             if kind not in tuple(WET_TOOL_KINDS):
                 raise ValueError("tool kind must be knife, pad or sponge")
@@ -390,6 +399,10 @@ def config_of(document):
                 raise ValueError("profile metadata requires a knife profile")
             if kind == "sponge":
                 tool["pattern_seed"] = number(spec.get("pattern_seed", 1), "pattern_seed", 0, 0xffffffff, True)
+            if "pickup_allocation" in spec:
+                if kind != "pad" or spec["pickup_allocation"] != "proportional":
+                    raise ValueError("pickup_allocation must be proportional and requires a pad")
+                tool["pickup_allocation"] = "proportional"
             tools_config[name] = tool
         if tools_config:
             config["tools"] = dict(sorted(tools_config.items()))
@@ -686,7 +699,8 @@ class Engine:
             index = self.lib.bp_add_wet_tool(self.handle, WET_TOOL_KINDS[spec["kind"]],
                                              spec["width"]/self.pixels_per_unit,
                                              spec["depth"]/self.pixels_per_unit, spec["capacity"],
-                                             profile, flex, spec.get("pattern_seed", 0))
+                                             profile, flex, spec.get("pattern_seed", 0),
+                                             int(spec.get("pickup_allocation") == "proportional"))
             if index < 0:
                 self.close()
                 raise ValueError(f"this build does not include the {spec['kind']} contact model")

@@ -39,6 +39,9 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
     // canvas. Sample its area so the smallest supported pad can still dab.
     const bool subcell = std::min(half_width, half_depth) * pixels_per_unit < 1.5;
 
+    struct Site { int x, y; double demand, offer; };
+    std::vector<Site> sites;
+    double demand_sum = 0., offer_sum = 0.;
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
             const double dx = (x + .5) / pixels_per_unit - center_x;
@@ -59,11 +62,36 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
                 continue;
 
             const double request = intake * weight;
+            if (tool.proportional_pickup) {
+                const double demand = request > 0 ? std::min(request, tool_available(x, y, step.time)) : 0.;
+                const double unfilled = request > 0 ? std::clamp(1. - demand / request, 0., 1.) : 1.;
+                const double offer = print * weight * unfilled;
+                if (demand > 0 || offer > 0)
+                    sites.push_back({x, y, demand, offer});
+                demand_sum += demand;
+                offer_sum += offer;
+                continue;
+            }
             const double collected = request > 0 ? tool_collect(tool, x, y, request, step.time) : 0.;
             const double unfilled = request > 0 ? std::clamp(1. - collected / request, 0., 1.) : 1.;
             const double offer = std::min(printable, print * weight * unfilled);
             if (offer > 0)
                 printable -= tool_release(tool, x, y, offer, step.time);
         }
+    }
+
+    // Capacity is shared over the contact patch. Scarcity inside the pad
+    // does not turn an otherwise wet site into a receiver for weak printing.
+    if (demand_sum > 0) {
+        const double share = std::min(1., (tool.capacity - starting_load) / demand_sum);
+        for (const Site &site : sites)
+            if (site.demand > 0)
+                tool_collect(tool, site.x, site.y, share * site.demand, step.time);
+    }
+    if (offer_sum > 0) {
+        const double share = std::min(1., starting_load / offer_sum);
+        for (const Site &site : sites)
+            if (site.offer > 0)
+                tool_release(tool, site.x, site.y, share * site.offer, step.time);
     }
 }

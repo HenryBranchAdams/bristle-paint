@@ -27,6 +27,8 @@ def select_stroke(actions, at):
 
 
 def write_trace(path, engine, action, revision, digest, crop, sample_ms):
+    if "tool" in action:
+        raise ValueError("the bristle transfer trace requires a brush stroke")
     rect = engine.rectangle(crop)
     number(sample_ms, "bristle sample interval in ms", .1, 3600000)
     brush = action.get("brush", engine.default_brush)
