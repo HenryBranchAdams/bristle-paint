@@ -176,6 +176,44 @@ python3 bench/score_profile.py verify timing-control.json
 ```
 
 In a manufactured pair of opposing 18-second line sweeps, assigning every pixel the midpoint produced 2.20 µm RMS error. Reading the actual sample times recovered the same synthetic film to roundoff. A second control passed a real headless deposit through the public prediction exporter and a *synthetic* timed scanner. Both sweep directions and an unresolved line recovered the expected comparisons. [Timing and missing-data controls](evidence/scan-timing-check.json) · [Native export through the scanner](../flat-oil-curvature/evidence/journal-controls.json)
+### Pair wet thickness with backing visibility
+
+Prepare dark and light fields with the same surface preparation and comparable texture. Use the same recorded gesture, charge and paint lot. Register each bare height and diffuse image, then measure wet height and diffuse linear luminance at the corresponding physical sites. Record the height and image acquisition windows separately for each backing. Use neutral backings and document their bare reflectance, the exposure, and the positive contrast required by the instrument. Choose the crop and the timing, height and contrast tolerances before reading the held pair.
+
+The joined trial accepts a `backing` section on the straight specimen, an individual successive pull, or either receiving print. Use `"engine_release": "engine"` in the trial design. Bounds use study coordinates in millimetres. Straight and successive pulls freeze the release. A receiving print uses its existing `read_revision`, including the age recorded there.
+
+```json
+{
+  "crop_xywh_mm": [4, 5, 4, 3],
+  "dark_reflectance": 0.053,
+  "light_reflectance": 0.75,
+  "maximum_offset_s": 0.01,
+  "thickness_tolerance_um": 0.5,
+  "detection_threshold_um": 1.0,
+  "minimum_bare_difference": 0.05
+}
+```
+
+Use instrument-appropriate tolerances. The numbers above are from the manufactured control. Set `"registered_backing": "coupon-backing.npz"` on the matching specimen in the observation manifest. Store the following arrays and scalars in that file.
+
+| Contents | Keys |
+| --- | --- |
+| Frozen specimen, model ground scan, brush, lot and support identities | `sample_id`, `ground_scan_id`, `brush_id`, `paint_lot`, `support_id` |
+| Identified physical fields and nominal reflectances | `dark_field_id`, `light_field_id`, `dark_reflectance`, `light_reflectance` |
+| Top-left cell edge, x and y pitch, sampling and clock | `origin_xy_mm`, `pitch_xy_mm`, `sampling="cell_area_mean"`, `time_origin="end_of_stroke"` |
+| Height above the field's own bare ground, locally bare luminance, coated luminance and boolean validity mask | `dark_thickness_um`, `dark_bare_y`, `dark_coated_y`, `dark_valid` and the four corresponding `light_` fields |
+| Start and end of each acquisition in seconds since the relevant lift | `dark_height_window_s`, `dark_optics_window_s`, `light_height_window_s`, `light_optics_window_s` |
+
+Use one registered raster for all measured fields. Keep the height and light planes as averages over those cells. Leave unreadable sites out of the validity masks. The prediction averages wet thickness and the two linear luminance differences over the same cells before forming the coated-to-bare contrast ratio. It uses the current renderer's diffuse RGB values and verifies that both optical views preserve the native paint and donor fields. The scorer reports each backing's thickness error separately. It excludes sites with a measured thickness mismatch or too little bare contrast from the visibility score, and reports a second visibility score restricted to sites whose thickness also agrees with the model. Exact native gaps and experimentally undetectable paint have separate readouts. For a delayed print or slowly acquired scan, all four windows must fit within the stated tolerance. [Prediction and score](bench/registered_backing.py)
+
+Successive-pull repeats with the same support, condition, crop, sampling and thresholds report the mean and repeat standard deviation for thickness and backing visibility across complete independent pairs. For an optical interpretation, document pigment composition, surface preparation and lighting alongside the height match. A manufactured check covers a delayed first receiver, known thickness and luminance errors, incomplete fields, and a detector grid at a different pitch. The held oil specimen remains to be measured. [Manufactured controls](evidence/flat-brush-trials/registered-backing.json)
+
+```sh
+python3 bench/trial_prediction.py design.json prediction.zip
+python3 bench/trial_score.py prediction.zip observations.json score.json
+python3 bench/registered_backing_checks.py /tmp/registered-backing-check.json
+```
+
 ## Measure what remains in the brush
 
 Prepare replicate flats at the same tared charge and record the dip depth, wipe or palette-working procedure, delay before contact and orientation. In one set lift at the middle of the pull, in another at the start of unloading, and in another complete the gesture. Weigh and inspect each brush immediately. A side image with a scale records the extent of the wetted tuft. Weighing the ground gives an independent transfer balance.

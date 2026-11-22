@@ -11,6 +11,7 @@ import numpy as np
 
 import contact_trials
 import crossing_relief
+import registered_backing
 import score_landings
 import score_profile
 from trial_prediction import INVENTORY_MASSES, MATERIAL_KEYS, digest
@@ -250,7 +251,21 @@ def score_crossing_inventory(prediction, observations):
                 gross_transport_native=prediction["gross_transport_native"])
 
 
-def pull_score(history, spec, recorded, expected, observation_path, ground_scan_id):
+def backing_score(spec, recorded, expected, observation_path, ground_scan_id, member):
+    if "registered_backing" not in recorded:
+        return None
+    if "backing" not in spec:
+        raise ValueError("freeze the backing comparison before scoring registered backing observations")
+    if not ground_scan_id:
+        raise ValueError("identify the registered ground in the frozen backing trial")
+    frozen = spec["backing"]
+    path = observation_path(recorded["registered_backing"])
+    with np.load(member(frozen["member"]), allow_pickle=False) as model, np.load(path, allow_pickle=False) as lab:
+        return registered_backing.compare(frozen, model, lab, dict(
+            expected, sample_id=spec["sample_id"], ground_scan_id=ground_scan_id))
+
+
+def pull_score(history, spec, recorded, expected, observation_path, ground_scan_id, member):
     expected={**expected,"sample_id":spec["sample_id"]}
     identities(history,{"sample_id":spec["sample_id"]})
     width=None
@@ -278,6 +293,9 @@ def pull_score(history, spec, recorded, expected, observation_path, ground_scan_
         capture = json.loads(observation_path(recorded["registered_contact"]).read_bytes())
         identities(capture, dict(expected, ground_scan_id=ground_scan_id))
         result["contact"] = contact_trials.score(history, spec, capture)
+    backing = backing_score(spec, recorded, expected, observation_path, ground_scan_id, member)
+    if backing is not None:
+        result["registered_backing"] = backing
     return result
 
 
@@ -326,7 +344,7 @@ def repeat_summary(runs, corridors):
     for run in runs:
         key=(run["support_id"],run["condition_id"])
         groups.setdefault(key,[]).append(run)
-    summaries, contacts, coverage = [], [], []
+    summaries, contacts, coverage, backings = [], [], [], []
     for (support,condition),group in groups.items():
         pulls=[]
         for stage in range(3):
@@ -348,7 +366,10 @@ def repeat_summary(runs, corridors):
         measured = [coverage_repeats([run["pulls"][i] for run in group], corridors) for i in range(3)]
         if any(measured):
             coverage.append(dict(**identity, pulls=measured))
-    return summaries, contacts, coverage
+        hiding = [registered_backing.repeats([run["pulls"][i] for run in group]) for i in range(3)]
+        if any(hiding):
+            backings.append(dict(**identity, pulls=hiding))
+    return summaries, contacts, coverage, backings
 
 
 def score(prediction_path, observations_path):
@@ -384,7 +405,7 @@ def score(prediction_path, observations_path):
             return path
         with np.load(member("straight.npz"),allow_pickle=False) as history:
             ground_scan_id = meta.get("ground_scans", {}).get("straight")
-            straight_score=pull_score(history,straight,recorded,expected,observation_path,ground_scan_id)
+            straight_score=pull_score(history,straight,recorded,expected,observation_path,ground_scan_id,member)
         frozen_runs=meta.get("successive_pulls",[])
         observed_runs=by_specimen(observations.get("successive_pulls",[]),frozen_runs)
         scored_runs=[]
@@ -399,7 +420,7 @@ def score(prediction_path, observations_path):
             for pull in run["pulls"]:
                 with np.load(member(pull["member"]),allow_pickle=False) as history:
                     result=pull_score(history,pull,observed_pulls.get(pull["sample_id"],{}),support,observation_path,
-                                      run["ground_scan_id"])
+                                      run["ground_scan_id"], member)
                 pulls.append(result)
             scored_runs.append(dict(**run_identity,pulls=pulls))
         cross=meta["crossing"]
@@ -440,6 +461,12 @@ def score(prediction_path, observations_path):
         manifest=dict(**material,calibration_sample_ids=meta["development_sample_ids"],crossing_id=cross["sample_id"],
                       donor_density_mg_per_mm3=meta["donor_density_mg_per_mm3"],landings=rows)
         landings=score_landings.score(manifest,meta["scale"],*members,base,allow_missing_mass=True)
+        for frozen, result in zip(cross["landings"], landings["landings"], strict=True):
+            observed = observed_by_stage.get(frozen["stage"], {})
+            backing = backing_score(frozen, observed, expected, observation_path,
+                                    meta.get("ground_scans", {}).get("crossing"), member)
+            if backing is not None:
+                result["registered_backing"] = backing
         if "inventory" in cross:
             landings["inventory"] = score_crossing_inventory(cross["inventory"], inputs.get("inventory", {}))
         if "relief" in cross:
@@ -456,12 +483,14 @@ def score(prediction_path, observations_path):
                 kernel=meta["kernel"],scale=meta["scale"],material=material,straight=straight_score,crossing=landings)
     if scored_runs:
         corridors = {p["sample_id"]: p["width"] for run in frozen_runs for p in run["pulls"]}
-        mass, contact, coverage = repeat_summary(scored_runs, corridors)
+        mass, contact, coverage, backings = repeat_summary(scored_runs, corridors)
         result["successive_pulls"] = dict(runs=scored_runs, repeat_mass=mass)
         if contact:
             result["successive_pulls"]["repeat_contact"] = contact
         if coverage:
             result["successive_pulls"]["repeat_coverage"] = coverage
+        if backings:
+            result["successive_pulls"]["repeat_backing"] = backings
     return result
 
 

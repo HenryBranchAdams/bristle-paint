@@ -15,6 +15,7 @@ import numpy as np
 
 import contact_trials
 import crossing_relief
+import registered_backing
 import volume_scale
 from score_landings import identity
 
@@ -347,6 +348,10 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
             if abs(outside)>max(.000001,before*.000001):
                 raise ValueError("the pull changes net paint mass outside its measured coupon")
         release = stats["time_seconds"]
+        backing = None
+        if "backing" in spec:
+            backing = backing_field(study, brush, spec["backing"], crop, pitch, scale["paint_unit_um"],
+                                    rev, chain, 0., folder/(Path(member).stem+"-backing.npz"))
         _,_,w,h = brush.rectangle(crop)
         z = np.empty((len(times),h,w),dtype="<f4")
         for j,t in enumerate(times):
@@ -362,6 +367,8 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
                 predicted_on_brush_before_mg=before,predicted_on_brush_after_mg=after)
     if contact is not None:
         result["contact_trace"] = contact
+    if backing is not None:
+        result["backing"] = backing
     if weighed:
         result["brush_mass_roles"]={"before":"initial condition from loading history","after":"prediction after the held pull"}
     if crop is not None:
@@ -381,6 +388,19 @@ def coupon_crop(brush,bounds,pitch):
     if cells.shape!=(4,) or not np.isfinite(cells).all() or not np.allclose(cells,np.rint(cells),rtol=0,atol=1e-7):
         raise ValueError("register the complete coupon to native cell edges")
     return list(brush.rectangle(np.rint(cells).astype(int).tolist()))
+
+
+def backing_field(study, brush, spec, enclosing, pitch, depth, rev, chain, elapsed, path):
+    if ENGINE_ROOT.resolve() != engine_path(ACTIVE_RELEASE).resolve():
+        raise ValueError("freezing a backing pair requires engine_release engine")
+    settings = registered_backing.settings(spec)
+    crop = coupon_crop(brush, settings["crop_xywh_mm"], pitch)
+    if enclosing is not None:
+        x, y, w, h = enclosing
+        bx, by, bw, bh = crop
+        if bx < x or by < y or bx+bw > x+w or by+bh > y+h:
+            raise ValueError("the backing crop must lie within the selected coupon")
+    return registered_backing.freeze(study, brush, rev, chain, crop, settings, elapsed, pitch, depth, path)
 
 
 def successive_fields(study,spec,brush_name,scale,folder,member_number,*,stiffness=None):
@@ -505,6 +525,11 @@ def landing_fields(study,spec,brush_name,scale,folder):
                 row=landings[i]
                 write_measurement(folder/(row["stage"]+".zip"),brush,rev,chain,crops[i])
                 results[i].update(read_revision=rev,revision_id=chain,model_read_time_s=brush.stats()["time_seconds"])
+                if "backing" in row:
+                    elapsed = results[i]["model_read_time_s"] - results[i]["model_release_time_s"]
+                    results[i]["backing"] = backing_field(
+                        study, brush, row["backing"], crops[i], pitch, scale["paint_unit_um"], rev, chain,
+                        elapsed, folder/(row["stage"]+"-backing.npz"))
     result = dict(sample_id=spec["sample_id"],crossing_revision=crossing,revision_id=crossing_chain,landings=results)
     if record_inventory:
         result["inventory"] = inventory
@@ -602,6 +627,8 @@ def prediction(design_path,output):
         series=[successive_fields(study,spec,brush,scale,folder,i,stiffness=stiffness)
                 for i,(study,spec) in enumerate(zip(effective[3:],sequences),1)]
         members.extend(row["member"] for run in series for row in run["pulls"])
+        results = [straight, *crossing["landings"], *(row for run in series for row in run["pulls"])]
+        members.extend(row["backing"]["member"] for row in results if "backing" in row)
         meta=dict(format="flat-brush-prediction/1",engine=ENGINE_ID,kernel=NATIVE_ID,material=material,scale=scale,
                   development_sample_ids=[ids[0],*extra],donor_density_mg_per_mm3=donor_rho,common_settings=controls[0],
                   straight=straight,crossing=crossing,fit_trials=trials,design_sha256=digest(design_bytes),
