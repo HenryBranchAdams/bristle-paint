@@ -60,12 +60,13 @@ class BrushProfiles(unittest.TestCase):
         self.assertGreater(dense[0], base[0])
 
     def test_matched_load_crossings_and_returns(self):
-        capacities = []
+        capacities, pressure_ranges = [], []
         for profile in PROFILES:
             doc, labels = panel(profile)
             row, _, _ = run_panel(doc, labels)
             capacities.append(row["capacity"]["internal"])
             stages = row["stages"]
+            pressure_ranges.append(stages["pressure"]["sections"])
             for name in ("load-pressure", "load-cross-fresh", "load-cross-set"):
                 self.assertAlmostEqual(stages[name]["accessible_tip"], 130, delta=.001)
             self.assertGreater(stages["cross-fresh"]["tagged_pickup"], 10)
@@ -75,10 +76,16 @@ class BrushProfiles(unittest.TestCase):
                 self.assertEqual(stages[name+"-set"]["tagged_deposition"], 0)
             pressed, _ = run_return(reversal(profile, False))
             lifted, _ = run_return(reversal(profile, True))
-            self.assertGreater(lifted[1]["picked"], 5 * pressed[1]["picked"])
-            self.assertGreater(lifted[1]["picked"], 1)
+            pressed_pickup = pressed[1]["return_pickup"]["tagged"]
+            lifted_pickup = lifted[1]["return_pickup"]["tagged"]
+            self.assertGreater(lifted_pickup, 5 * pressed_pickup)
+            self.assertGreater(lifted_pickup, 1)
         self.assertLess(capacities[1], capacities[0])
         self.assertGreater(capacities[2], capacities[0])
+        standard, firm, dense = (sections[1] for sections in pressure_ranges)
+        self.assertGreater(firm["high_ridge_pixels"], 1.5 * standard["high_ridge_pixels"])
+        self.assertGreater(dense["mean_projected_width_px"], standard["mean_projected_width_px"] + 3)
+        self.assertLess(dense["high_ridge_pixels"], standard["high_ridge_pixels"])
 
     def test_profile_journal_checkpoint_and_native_capture(self):
         for profile in (FIRM, DENSE):
