@@ -23,6 +23,8 @@ The shared region matched in decoded RGB and six material fields. Complete paint
 
 Two solver controls keep the current pressure iteration. Cells disconnected from every pressure source accounted for 0.24% of iteration work in the broad pressure fixture and zero in the dense turn. Finding them cost 14 ms in the broad case. Separating the pressure solve's pointwise updates from its ordered reductions preserved pixels, fields, ordered layers and statistics. In the broad fixture, the median solve rose from 0.554 s to 0.728 s when splitting the matrix product and to 0.680 s when splitting the solution update. [Source connectivity and paired loop timings](native-scaling/solver-controls.json)
 
+Keeping contiguous records for pressure ranking reduced median sort time in the broad crossing from 106.5 to 97.1 ms. Whole-stroke times overlapped, and the dense-turn median rose. Skipping zero-amount strata and skipping a second age check on already-aged receivers produced no reliable wall-time gain. Decoded pixels, ten material fields and ordered layer crops matched in the tested cases. [Routing layout and empty strata](pressure/routing-layout-trials.json) · [Receiver aging](pressure/receiver-aging-trial.json)
+
 <a id="full-replay"></a>
 
 ## Full 2400 × 2400 replay
@@ -64,7 +66,7 @@ python3 bench/restart_probe.py --archive "/path/to/Counterweight - Stroke Record
 
 Putting bytes at the same offset in adjacent native records next to each other before compression reduced the 487-action region from 99.92 MB to 74.52 MB. The compact decoder opened the region in 0.85 s, preserved its raw native hash, and reproduced the next guarded edit and all five saved suffix actions. This is a slower restore than the single gzip stream and a 25% reduction in storage. On the active-leveling fixture the compact writer enforced its byte budget, rejected eight damaged block encodings, and preserved both brush stores through later edits. [Dense region byte count](whole-current/restart-compact-region.json) · [Region edits and restart time](whole-current/restart-compact-region-restore.json) · [Active-leveling checks](whole-current/restart-compact-leveling.json)
 
-The same score ran through all 487 actions of the full 2400 × 2400 journal. It matched the archived final RGB, native material crop and paint ledger. All 5.76 million cells held curing records. Block decoding recovered the entire 2.489 GB native stream exactly. Counting ordinary gzip gave 1.36 GiB, and counting compact blocks gave 1.02 GiB. No cache file was written. Rebuilding took 20 min 19 s in this run, while the three-way compression comparison and byte checks took 97.5 s. Peak resident memory across replay and scoring was 2.73 GiB. Full-canvas restore latency and its peak memory remain open. [Full-canvas size, method and replay receipt](whole-current/restart-compact-full.json)
+The same score ran through all 487 actions of the full 2400 × 2400 journal. It matched the archived final RGB, native material crop and paint ledger. All 5.76 million cells held curing records. Block decoding recovered the entire 2.489 GB native stream exactly. Counting ordinary gzip gave 1.36 GiB, and counting compact blocks gave 1.02 GiB. No cache file was written. Rebuilding took 20 min 19 s in this run, while the three-way compression comparison and byte checks took 97.5 s. Peak resident memory across replay and scoring was 2.73 GiB. The size run measured encoding and verification. The separate restore run below measures opening the full state. [Full-canvas size, method and replay receipt](whole-current/restart-compact-full.json)
 
 ```sh
 python3 bench/restart_probe.py --compact --leveling --output /path/to/compact-restart-probe
@@ -72,6 +74,18 @@ python3 bench/restart_probe.py --score-journal Counterweight.sqlite --reference 
 ```
 
 The score command replays and verifies the source painting, reverses each encoded block and counts the result without keeping a checkpoint. The cache format applies to the exact instrumented build. The ordinary journal is the source for reopening and editing.
+
+### Open the entire retained state and commit the next edit
+
+On a separate public-journal replay, encoding all 487 actions of Counterweight into a compact checkpoint took 31.90 s after 16 min 59 s of native reconstruction. The checkpoint used 1.02 GiB. With 844 MB of free disk when encoding began, the probe used bounded RAM. It destroyed the first engine before creating the restored engine. Restoration took 12.53 s including the compressed checksum and journal-prefix check. A fresh native serialization, the complete image, the archived crop fields and paint accounting all agreed. The next guarded glint took 0.30 s and matched its independently stored crop, statistics and revision hash. Peak RSS across the run was 3.63 GiB. The same runner verified both RAM and temporary-file restore on an active-leveling control. Full disk latency remains unmeasured. [Exact full restore and edit](whole-current/restart-restored-full.json) · [Backing smoke tests](whole-current/restart-restore-backing-smoke.json)
+
+An additional trial encoded changes from reproducible ground fields and relationships between native records. It reduced the dense regional file from 74.52 MB to 58.02 MB and preserved its five follow-up actions after file restore. A separate wet crossing went from 9.13 to 6.88 MB with the same exactness. The native bed changes with past painting and needs state even when the ground height and tooth can be reconstructed. The smaller encoding remains experimental. [Regional file restores and field checks](whole-current/restart-predictive-regions.json)
+
+```sh
+python3 bench/restart_restore.py Counterweight.sqlite Counterweight-glint-edit.sqlite receipt.json restore.json --backing memory
+```
+
+The benchmark verifies one source journal and the known next edit. Normal editing continues to use the journal. The memory measurement applies to a verified checkpoint already available in RAM.
 
 ## Keep ordered paint history local to the measured crop
 
