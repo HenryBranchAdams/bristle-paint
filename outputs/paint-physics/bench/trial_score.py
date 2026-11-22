@@ -277,6 +277,15 @@ def pull_score(history, spec, recorded, expected, observation_path, ground_scan_
             with capture.open("valid_coupon.npy") as mask:
                 shape=np.load(mask,allow_pickle=False).shape
         identities(scan["identity"],expected)
+        registration = scan.get("profile_registration")
+        if registration is None and spec.get("require_profile_registration"):
+            raise ValueError("supply the profile registration for this frozen pull")
+        if registration is not None:
+            identities(registration, {"ground_scan_id": ground_scan_id})
+            origin = np.asarray(registration["origin_xy_mm"], dtype=float)
+            frozen_origin = spec.get("coupon_xywh_mm", (0., 0.))[:2]
+            if origin.shape != (2,) or not np.allclose(origin, frozen_origin, rtol=0., atol=1e-8):
+                raise ValueError("the profile origin does not match the frozen coupon")
         if scan.get("time_origin")!="end_of_stroke":
             raise ValueError("relate the ridge acquisition times to brush release")
         sampling=recorded.get("profile_sampling","native_grid")

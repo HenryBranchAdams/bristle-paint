@@ -365,6 +365,8 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
     result = dict(sample_id=spec["sample_id"],revision=rev,revision_id=chain,release_clock_s=release,
                 grid_pitch_mm=pitch,predicted_wet_mass_mg=mg,width=width,
                 predicted_on_brush_before_mg=before,predicted_on_brush_after_mg=after)
+    if spec.get("require_profile_registration"):
+        result["require_profile_registration"] = True
     if contact is not None:
         result["contact_trace"] = contact
     if backing is not None:

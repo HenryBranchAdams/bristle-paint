@@ -55,6 +55,7 @@ def studies(folder):
                       width=dict(start_xy_mm=[1.6,7.5],end_xy_mm=[13.6,7.5],width_mm=8.,bins=6,threshold_um=1.,
                                  search_from_fraction=.50,depletion_gap_fraction=.8)),
         crossing=dict(**ref("crossing"),crossing_revision=5,landings=landings))
+    design["straight"]["require_profile_registration"] = True
     write(folder/"design.json",design)
     return design
 
@@ -82,7 +83,8 @@ def observations(folder,meta):
         points=np.array([[0,0],[nx-1,0],[0,ny-1],[nx-1,ny-1]],float)
         arrays=dict(ground_um=ground,painted_um=painted+ground+.01*x-.03*y,coupon=coupon,stationary_reference=ref,
                     painted_fiducials_xy=points,ground_fiducials_xy=points)
-        cap=dict(**identity,phase="post-release",elapsed_since_release_s=.25,painted_pitch_xy_mm=[.2,.2],
+        registration = dict(origin_xy_mm=[0., 0.], ground_scan_id=meta["ground_scans"]["straight"])
+        cap=dict(**identity,profile_registration=registration,phase="post-release",elapsed_since_release_s=.25,painted_pitch_xy_mm=[.2,.2],
                  time_origin="end_of_stroke",sections=rows,section_times_s={"35":.25},
                  section_windows_s={"30":dict(start=0,end=2,sweep="uniform_x_increasing")})
         info,h,valid=capture_pair.measure(arrays,cap)
@@ -190,6 +192,23 @@ def verify(folder):
                 for k in ("calibration","straight","crossing"):
                     candidate[k]["study"]=str((folder/candidate[k]["study"]).resolve())
             return candidate
+        for registration, message in (
+            (None, "supply the profile registration"),
+            (dict(origin_xy_mm=[.2, 0.], ground_scan_id=meta["ground_scans"]["straight"]), "profile origin"),
+            (dict(origin_xy_mm=[0., 0.], ground_scan_id="different-scan"), "ground_scan_id"),
+        ):
+            with zipfile.ZipFile(folder/"ridge.zip") as source, zipfile.ZipFile(temp/"ridge.zip", "w") as target:
+                receipt = json.loads(source.read("relief.json"))
+                receipt.pop("profile_registration")
+                if registration is not None:
+                    receipt["profile_registration"] = registration
+                for name in source.namelist():
+                    target.writestr(name, json.dumps(receipt) if name == "relief.json" else source.read(name))
+            wrong_profile = dict(format=obs["format"], material=obs["material"],
+                                 straight=dict(sample_id=s["sample_id"], registered_profiles=["ridge.zip"]))
+            write(temp/"profile.json", wrong_profile)
+            expect_failure(lambda:trial_score.score(frozen,temp/"profile.json"),message)
+
         def testdesign(obj,phrase):
             path=temp/"design.json"
             write(path,linked(obj))
@@ -241,6 +260,7 @@ def verify(folder):
                 second_landing_mass_preserving_shift_tv=b["spatial"]["normalized_shape_tv"],
                 analytic=analytic_width(),partial_measurements_scored=True,duplicate_specimen_rejected=True,
                 first_coupon_read_after_second_landing_s=a["model_elapsed_since_release_s"],
+                missing_shifted_and_wrong_ground_profiles_rejected=True,
                 swapped_coupon_data_rejected=True,overlapping_coupons_rejected=True,inconsistent_scale_bracket_rejected=True)
 
 
