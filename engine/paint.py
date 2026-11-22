@@ -37,6 +37,8 @@ from restart import MIB, restore_checkpoint, save_checkpoint
 STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
 # First combined brush, knife and pad release.
 PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc941e71b90f1e"
+# Published card and compliant-edge studies at e9f62f0.
+BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 RECENT_COMPATIBLE_ENGINES = (
     "7d68293892a5c7a34cc6c2536d430daa0fd143a008854dda4edc3afad925809c",  # 299662a
@@ -281,10 +283,13 @@ def load_meta(db):
         if any("pickup_allocation" in spec for spec in config.get("tools", {}).values()):
             raise ValueError("session configuration uses pad pickup unavailable in its saved kernel")
         return config, row["engine"]
-    if row["engine"] == PRE_TOOL_PROFILE_ENGINE:
+    if row["engine"] in (PRE_TOOL_PROFILE_ENGINE, BLADE_PROFILE_ENGINE):
+        later_fields = {"pattern_seed", "pickup_allocation"}
+        if row["engine"] == PRE_TOOL_PROFILE_ENGINE:
+            later_fields.update(("profile", "profile_version", "profile_flex_um"))
         has_new_tools = "brush_profiles" in config or any(
             spec["kind"] not in ("knife", "pad") or
-            bool({"profile", "profile_version", "profile_flex_um", "pattern_seed", "pickup_allocation"}.intersection(spec))
+            bool(later_fields.intersection(spec))
             for spec in config.get("tools", {}).values()
         )
         if has_new_tools:

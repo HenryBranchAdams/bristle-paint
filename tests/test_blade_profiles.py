@@ -1,4 +1,5 @@
 """Compare the optional blade profiles on the native paint state."""
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -9,10 +10,31 @@ from test_relief_replay import cli, ROOT
 
 sys.path.insert(0, str(ROOT / "bench"))
 from blade_profiles import Engine, SLOPE, heights, panel, run, stroke
-from paint import session_binding, session_engine
+from paint import BLADE_PROFILE_ENGINE, session_binding, session_engine
 
 
 class BladeProfiles(unittest.TestCase):
+    def test_reopen_and_continue_the_original_compliant_journal(self):
+        fixture = ROOT / "tests/fixtures/pre-sponge-blade-profiles.sqlite.gz"
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            original, branch = folder / "original.sqlite", folder / "branch.sqlite"
+            original.write_bytes(gzip.decompress(fixture.read_bytes()))
+            saved = json.loads(cli("context", original, "--action", 28).stdout)
+            self.assertEqual(saved["history_engine"], BLADE_PROFILE_ENGINE)
+            self.assertEqual(saved["revision"], 28)
+            self.assertEqual(saved["settings"]["tools"]["blade"]["profile"], "compliant_edge")
+            cli("fork", original, 27, branch)
+            prefix = json.loads(cli("context", branch).stdout)
+            request = dict(saved["selected_action"]["action"], id="replay-final-wipe",
+                           if_revision_id=prefix["revision_id"])
+            result = cli("serve", branch, "--context",
+                         commands=json.dumps(request) + '\n{"op":"quit"}\n')
+            receipt = json.loads(result.stdout.splitlines()[1])
+            self.assertTrue(receipt["ok"], receipt)
+            self.assertEqual(receipt["revision_id"], saved["revision_id"])
+            self.assertEqual(receipt["tools"]["blade"]["load"], 0)
+
     def test_matched_panel(self):
         # Verify the library before the benchmark loads it in this process.
         session_binding()
