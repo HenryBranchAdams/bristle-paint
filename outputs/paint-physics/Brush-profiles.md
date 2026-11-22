@@ -68,6 +68,10 @@ The 420 × 260 passage uses the width-only flat for the sky, water and headland 
 
 The implementation starts at main `0e5252cf3bade37b58910f03823953a48f0dafdd`. The plates and native passage capture use engine `44ab05a2e9bfba3b793f45a587daa19d038888c229f0ac2943fb34c1b6f251ce` and kernel `270d1406388fdc17` on Linux. The optional profile map stays omitted for old studies so their revision roots and exact width-only mechanics survive. The compatibility command runs the actual old engine to create both journals and checkpoints. On the same host, current replay preserved the chain head, RGB, height, amount, tracer, hair state and material stats exactly for the 8-revision brush study and the 51-revision knife, pad and brush study. The older binary checkpoints were discarded and the journals replayed from verified history. The new profile tests verify that same-build checkpoints restore the profiled hair inventory and that saved study and journal yield identical paired native fields. [Compatibility hashes and stats](evidence/brush-profiles/compatibility.json)
 
+The brush profile, knife, pad and relief capture tests passed. A journal using both new flats with knife and pad also replayed and restored from checkpoint. The strict reference suite completed on Linux x86-64 with exact same-host archived comparisons for all three baseline scenes. Its stored wet-crossing PNG differed by one channel level at seven pixels, with the same differences from the archived solver on this host. The strict command returned 1. [Earlier Linux comparison](Tool-development.md#first-milestone-integration-review)
+
+Profile journals require a matching engine identity. The saved study and native capture retain the versioned recipe and the fields for reuse.
+
 From the repository root, the focused test requires standard-library Python and the native C++17 compiler. Plate generation also uses Pillow.
 
 ```sh
