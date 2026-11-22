@@ -9,15 +9,13 @@ from pathlib import Path
 import struct
 import sys
 
-import numpy as np
-from PIL import Image, ImageDraw
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-from engine import BRUSH_PROFILES, ENGINE_ID, NATIVE_ID, Engine
+from engine import BRUSH_PROFILES, ENGINE_ID, NATIVE_ID, TRANSFER_FLOATS, TRANSFER_INTS, Engine
 
 WIDTH = 40
 PROFILES = ("default", *BRUSH_PROFILES)
+TRANSFER_EVENT = struct.Struct("=" + "d" * len(TRANSFER_FLOATS) + "i" * len(TRANSFER_INTS))
 RAKE = dict(azimuth_deg=315, elevation_deg=23, ambient=.57)
 
 
@@ -114,6 +112,8 @@ def ledger(engine):
 
 
 def image(engine, relief=False):
+    from PIL import Image
+
     width, height, rgb = engine.pixels(albedo=not relief, light=RAKE if relief else None)
     return Image.frombytes("RGB", (width, height), rgb)
 
@@ -124,43 +124,64 @@ def capacity(engine):
     return dict(hairs=int(state[6]), internal=state[1])
 
 
-def run_panel(doc, labels):
+def run_panel(doc, labels, *, plates=False):
     report = {}
     with Engine(doc) as engine:
         for label, action in zip(labels, doc["actions"], strict=True):
             engine.apply(action)
             stats = engine.stats()
-            report[label] = dict(ledger=ledger(engine), transfer=stats["last_stroke"],
-                                 tagged_pickup=stats.get("tracer", {}).get("last_picked_up", 0),
-                                 tagged_deposition=stats.get("tracer", {}).get("last_deposited", 0))
+            report[label] = dict(ledger=ledger(engine))
+            if action["op"] == "stroke":
+                tracer = stats.get("tracer", {})
+                report[label].update(transfer=stats["last_stroke"],
+                                     tagged_pickup=tracer.get("last_picked_up", 0),
+                                     tagged_deposition=tracer.get("last_deposited", 0))
             if label.startswith("load-"):
                 stores = engine.brush_inventory(action["brush"])["stores"]
                 report[label]["accessible_tip"] = stores["tip"]["native_volume"]
             if label == "pressure":
-                film = np.array(engine.surface("free_surface_um")) - np.array(engine.surface("ground_um"))
-                amount = np.array(engine.surface("amount"))
-                np.testing.assert_allclose(film, amount * 40, rtol=1e-6, atol=1e-5)
-                coverage = (film.reshape(engine.height, engine.width) > 2)
-                report[label]["sections"] = [dict(
-                    painted_fraction=float(coverage[7:56, x:x+26].mean()),
-                    mean_projected_width_px=float(coverage[7:56, x:x+26].sum(axis=0).mean()),
-                    mean_crossings=float(np.count_nonzero(np.diff(coverage[7:56, x:x+26], axis=0)) / 26))
-                    for x in (39, 117, 201)]
-        return dict(capacity=capacity(engine), stages=report), image(engine), image(engine, True)
+                film = [top - base for top, base in
+                        zip(engine.surface("free_surface_um"), engine.surface("ground_um"), strict=True)]
+                for z, amount in zip(film, engine.surface("amount"), strict=True):
+                    assert abs(z - amount * 40) <= 1e-5 + abs(z) * 1e-6
+                sections = []
+                for x in (39, 117, 201):
+                    coupon = [z for y in range(7, 56)
+                              for z in film[y*engine.width+x:y*engine.width+x+26]]
+                    sections.append(dict(mean_depth_um=sum(coupon)/len(coupon),
+                                         mean_projected_width_px=sum(z > .25 for z in coupon)/26,
+                                         high_ridge_pixels=sum(z > 2 for z in coupon)))
+                report[label]["sections"] = sections
+        result = dict(capacity=capacity(engine), stages=report)
+        return result, image(engine) if plates else None, image(engine, True) if plates else None
 
 
-def run_return(doc):
+def run_return(doc, *, plates=False):
     stages = []
     with Engine(doc) as engine:
-        for action in doc["actions"]:
-            engine.apply(action)
-            tracer = engine.stats()["tracer"]
-            stages.append(dict(ledger=ledger(engine), picked=tracer["last_picked_up"],
-                               deposited=tracer["last_deposited"]))
-        return stages, image(engine).crop((93, 65, 267, 165))
+        for i, action in enumerate(doc["actions"]):
+            blocks = []
+            if i == 1:
+                engine.apply(action, transfer_sink=lambda data: blocks.append(bytes(data)))
+            else:
+                engine.apply(action)
+            stage = dict(ledger=ledger(engine))
+            if action["op"] == "stroke":
+                tracer = engine.stats()["tracer"]
+                stage.update(picked=tracer["last_picked_up"], deposited=tracer["last_deposited"])
+            if i == 1:
+                returned = [(volume, donor) for block in blocks
+                            for ms, volume, donor, _, _, _, _, kind, _ in TRANSFER_EVENT.iter_unpack(block)
+                            if kind == 0 and ms >= 240]
+                stage["return_pickup"] = dict(total=sum(volume for volume, _ in returned),
+                                              tagged=sum(donor for _, donor in returned))
+            stages.append(stage)
+        return stages, image(engine).crop((93, 65, 267, 165)) if plates else None
 
 
 def sheet(columns, path):
+    from PIL import Image, ImageDraw
+
     width, height = columns[0][1].size
     plate = Image.new("RGB", (len(columns) * (width + 8) + 8, height + 34), "#f3eee4")
     draw = ImageDraw.Draw(plate)
@@ -178,12 +199,12 @@ def run(out):
     for profile in PROFILES:
         doc, labels = panel(profile)
         (out / (profile + ".json")).write_text(json.dumps(doc, indent=2) + "\n")
-        row, rgb, raking = run_panel(doc, labels)
+        row, rgb, raking = run_panel(doc, labels, plates=True)
         color.append((profile, rgb))
         relief.append((profile, raking))
         for lifted in (False, True):
             kind = "lifted" if lifted else "pressed"
-            row[kind], rgb = run_return(reversal(profile, lifted))
+            row[kind], rgb = run_return(reversal(profile, lifted), plates=True)
             returns.append((profile + " " + kind, rgb))
         report["profiles"][profile] = row
     sheet(color, out / "panel-color.png")
