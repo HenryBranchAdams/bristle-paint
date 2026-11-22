@@ -58,6 +58,22 @@ In the prepared wet crossing, the same limit moved tagged pickup from 73.38 to 7
 
 Six further RealBrush oil scans show why the trial stays experimental. Several scanned endings have dark, irregular islands and gaps. The current engine and both trials missed all 315 registered dark sites at either tested load. The thin simulated endings were nearly unchanged by limiting overlap. The archives identify the stroke shape and appearance, while the path, pressure and load used for replay are estimates. Build variation in how individual groups release and resume paint during the body so substantial color can survive in broken tracks through the lift. Keep the observed wet pickup and pressure displacement while testing that change. [Whole oil pulls](evidence/connected-sheet/oil-pulls.png) · [Native scan endings](evidence/connected-sheet/oil-endings.png) · [Overlap trial values](evidence/connected-sheet/oil-scans-8.json) · [RealBrush acquisition](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/index.php)
 
+## Can interrupted tracks also hold strong color?
+
+On Counterweight’s underpaint, two prescribed schedules shifted direct delivery between groups during the third pull from one wiped charge. The diagnostic varied both the nominal request and the swept tip allowance. Whole-brush motion and the pressure solver were identical. The controls matched 62.076 units of direct body deposit and 48.667 units of tagged blue to within 0.22%. The area with strong new visible blue grew from 1.43 to 1.68 and 1.74 mm². The area with at least 8 µm of tagged paint rose from 2.08 to 2.42 and 2.51 mm². Both following prints used the ordinary brush and changed by less than 0.01 tagged unit. [Native clean and coated comparison](evidence/intermittent-body/matched-redistribution.png) · [Dose, color and carry measurements](evidence/intermittent-body/matched-redistribution.json)
+
+The prescribed pauses made visible notches. At some contrast thresholds the remaining tracks grew longer. On clean ground, thicker blue covered more area while strong visible blue covered less. Changing only the request matched total direct deposit on the coated mark but reduced tagged blue from 48.67 to about 46.8 units, with a smaller visible blue area. This test makes pigment-specific dose necessary when judging a change on a wet ground that can contribute its own paint. [Request and allowance controls](evidence/intermittent-body/matched-redistribution.json)
+
+A separate model let a group release when the mobile paint thickness ahead of its last tip positions differed from the thickness behind. One arm moved the group laterally while the other paused part of its direct demand and offered it to nearby supported hairs. Each hair delivered from its own stocks. On prepared ground, lateral release shortened the median late 5 µm run from 2.70 to 0.45 brush widths in the medium wipe and from 2.875 to 1.225 in the loaded brush. Pausing and reallocating demand gave 0.65 and 1.00 widths, with late direct and overall first-pull dose within 1.5% of the baseline. At half movement steps the wipe went from 2.875 to 0.60 widths and at 25 µm from 1.925 to 0.625. The next two standard-sampling wipe deposits stayed close to the original 130.40 and 68.95 units with the model active. [Native coupon details](evidence/intermittent-body/coupon-replays.png) · [Movement, material and carry controls](evidence/intermittent-body/coupon-measurements.json)
+
+In the prepared crossing, lateral release moved pressure-driven displacement by less than 0.002 unit and left blue pickup unchanged to the reported precision. Reallocating demand reduced pickup from 73.38 to 73.01 and displacement from 97.09 to 96.95. Both clean prints remained within 2% of the original tagged deposits at all three samplings. On a second, regionally replayed Counterweight edge, all three turning passes retained similar delivery and still looked parallel in both model arms. Reallocating demand changed 77 of 66,560 pixels by more than five RGB codes. [Wet transfer and two clean prints](evidence/intermittent-body/wet-controls.json) · [Prepared-paint passage, local release](evidence/intermittent-body/painted-edge-flow.png) · [Prepared-paint passage, lateral release](evidence/intermittent-body/painted-edge-slide.png) · [Before and after measurements](evidence/intermittent-body/painted-edge-flow.json)
+
+A trailing-film feedback control produced clearer repeats. Holding loaded dose within 0.08% and moving the sensing offset from 0.09 to 0.15 to 0.21 brush widths moved the strongest added contrast repeat from 20 to 32 to 40 pixels. Its frozen wiped setting also weakened the actual closing glints. The repeat therefore follows the imposed sensing distance in that control. [Offset comparison](evidence/intermittent-body/imposed-spacing.png) · [Dose, offset and spectrum measurements](evidence/intermittent-body/imposed-spacing.json)
+
+## Count a break with a dark neighbor still printing
+
+The scan comparison measures sustained strong-to-pale transitions with a neighboring strong track continuing through the interruption. It samples by physical-image width and scores the body and ending separately. Six scans showed 58 high-contrast body breaks, of which 27 resumed on the same lane. The current brush and lateral trial scored zero at the corresponding high threshold for either simulated load. At a moderate contrast threshold the lighter trial gave 14 breaks against three for the current brush, and the heavier trial gave nine against zero. The scans had 85 at that threshold. Lowering the allowed contrast of a pale gap made those gains smaller. The demand redistribution left the corresponding counts unchanged in the two scans tested. None of the candidates recovered the rich broken endings. The inferred handle motions and paint charges are held fixed within each pair. [Registered native body and ending details](evidence/intermittent-body/scan-detail.png) · [Whole oil marks](evidence/intermittent-body/whole-oil-tracks.png) · [Per-mark comparison](evidence/intermittent-body/scan-breaks.json) · [Threshold sensitivity](evidence/intermittent-body/scan-thresholds.json) · [Demand redistribution on two scans](evidence/intermittent-body/scan-flow.json)
+
 ## Reproduce
 
 ```sh
@@ -81,4 +97,16 @@ python3 bench/connected_sheet_pulls.py --full --output /path/to/clean-pulls
 python3 bench/connected_sheet_pulls.py --mode 3 --first-only --output /path/to/clean-receivers
 python3 bench/connected_sheet_wet.py --mode 8 --output /path/to/wet-pulls
 python3 bench/lift_supply_oils.py /path/to/RealBrush.zip --connected 8 --output /path/to/oil-scans
+```
+
+The intermittent-body comparisons reuse the original oil profile and the same archives.
+
+```sh
+python3 bench/body_redistribution.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/matched-dose
+python3 bench/film_release.py --active-receivers --output /path/to/late-body
+python3 bench/film_release.py --active-receivers --fine --output /path/to/half-step
+python3 bench/film_release.py --active-receivers --grid --output /path/to/fine-material
+python3 bench/film_release_validation.py --mode film-flow --output /path/to/wet-control
+python3 bench/film_release_validation.py --mode film-flow --archive "/path/to/Counterweight - Stroke Record.zip" --output /path/to/painted-edge
+python3 bench/track_reference.py /path/to/RealBrush.zip --film-release film-slide --trace --native --output /path/to/oil-tracks
 ```

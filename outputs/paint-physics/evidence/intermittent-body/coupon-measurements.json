@@ -1,0 +1,2450 @@
+{
+  "nominal": {
+    "grid": false,
+    "fine": false,
+    "active_receivers": true,
+    "cases": {
+      "prepared/Wipe left": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 325.94993,
+            "pressure_displacement": 83.48820365697345,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.8216946020620526e-05,
+            "late_direct_by_store": {
+              "tip": 43.12235230017947,
+              "skin": 7.969945750004273
+            },
+            "late_thick_coverage": 0.41878260869565215,
+            "late_thick_run_widths": 2.7,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 79.23381090164185,
+              "belly": 558.0231838226318,
+              "skin": 2.859260343015194,
+              "pocket": 6.669313495513052
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 130.40431,
+            "pressure_displacement": 64.40004603790383,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 1.7151215843114187e-05,
+            "late_direct_by_store": {
+              "tip": 24.051301822054107,
+              "skin": 0.5980875015605822
+            },
+            "late_thick_coverage": 0.10747826086956522,
+            "late_thick_run_widths": 0.55,
+            "initial_tip_wet_stock": {
+              "tip": 79.23381090164185,
+              "belly": 558.0231838226318,
+              "skin": 2.859260343015194,
+              "pocket": 6.669313495513052
+            },
+            "after_stroke_stock": {
+              "tip": 66.87790489196777,
+              "belly": 447.7377710342407,
+              "skin": 0.7028756665031093,
+              "pocket": 1.0627552885562181
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 68.95164,
+            "pressure_displacement": 47.91800265003909,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.1e-05,
+            "late_direct_by_store": {
+              "tip": 5.06711514195211,
+              "skin": 0.021497464543109614
+            },
+            "late_thick_coverage": 0.014956521739130434,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 66.87790489196777,
+              "belly": 447.7377710342407,
+              "skin": 0.7028756665031093,
+              "pocket": 1.0627552885562181
+            },
+            "after_stroke_stock": {
+              "tip": 60.6411612033844,
+              "belly": 386.009238243103,
+              "skin": 0.38882814280084566,
+              "pocket": 0.3904411644907668
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 329.63603,
+            "pressure_displacement": 80.96317772581935,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 4.246213597980386e-05,
+            "late_direct_by_store": {
+              "tip": 44.322785493875486,
+              "skin": 7.908469746882929
+            },
+            "late_thick_coverage": 0.43095652173913046,
+            "late_thick_run_widths": 0.45,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 78.25296914577484,
+              "belly": 555.4986619949341,
+              "skin": 2.749608924612403,
+              "pocket": 6.598297483753413
+            },
+            "modeled_yield_events": 105
+          },
+          {
+            "pull": 2,
+            "gross": 130.99035,
+            "pressure_displacement": 60.35934613355249,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 4.3e-05,
+            "late_direct_by_store": {
+              "tip": 24.27184651717139,
+              "skin": 0.5868888779057377
+            },
+            "late_thick_coverage": 0.1248695652173913,
+            "late_thick_run_widths": 0.2,
+            "initial_tip_wet_stock": {
+              "tip": 78.25296914577484,
+              "belly": 555.4986619949341,
+              "skin": 2.749608924612403,
+              "pocket": 6.598297483753413
+            },
+            "after_stroke_stock": {
+              "tip": 66.05415868759155,
+              "belly": 444.30723667144775,
+              "skin": 0.6973132478918016,
+              "pocket": 1.050481116399169
+            },
+            "modeled_yield_events": 185
+          },
+          {
+            "pull": 3,
+            "gross": 67.59449,
+            "pressure_displacement": 45.85655447912426,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 8.917444534972674e-05,
+            "late_direct_by_store": {
+              "tip": 5.248012585557836,
+              "skin": 0.022725503723268873
+            },
+            "late_thick_coverage": 0.019130434782608695,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 66.05415868759155,
+              "belly": 444.30723667144775,
+              "skin": 0.6973132478918016,
+              "pocket": 1.050481116399169
+            },
+            "after_stroke_stock": {
+              "tip": 60.218169927597046,
+              "belly": 383.5135955810547,
+              "skin": 0.3911862372388804,
+              "pocket": 0.3917953004129231
+            },
+            "modeled_yield_events": 226
+          }
+        ],
+        "film-slide-adaptive": [
+          {
+            "pull": 1,
+            "gross": 327.00867,
+            "pressure_displacement": 82.14962381006724,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 1.1258665608693263e-05,
+            "late_direct_by_store": {
+              "tip": 43.651397688579586,
+              "skin": 8.00119413536806
+            },
+            "late_thick_coverage": 0.424,
+            "late_thick_run_widths": 0.975,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 78.77316451072693,
+              "belly": 557.48277759552,
+              "skin": 2.831418739631772,
+              "pocket": 6.639482842292637
+            },
+            "modeled_yield_events": 28
+          },
+          {
+            "pull": 2,
+            "gross": 130.73668,
+            "pressure_displacement": 62.760746459315975,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.8071367978554917e-05,
+            "late_direct_by_store": {
+              "tip": 24.333134873203683,
+              "skin": 0.5991883395721105
+            },
+            "late_thick_coverage": 0.12069565217391304,
+            "late_thick_run_widths": 0.375,
+            "initial_tip_wet_stock": {
+              "tip": 78.77316451072693,
+              "belly": 557.48277759552,
+              "skin": 2.831418739631772,
+              "pocket": 6.639482842292637
+            },
+            "after_stroke_stock": {
+              "tip": 66.52940344810486,
+              "belly": 446.7022466659546,
+              "skin": 0.7001826444457091,
+              "pocket": 1.0583144947886467
+            },
+            "modeled_yield_events": 54
+          },
+          {
+            "pull": 3,
+            "gross": 68.71837,
+            "pressure_displacement": 46.83829060794308,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 6.22348804313333e-05,
+            "late_direct_by_store": {
+              "tip": 5.1023142004309054,
+              "skin": 0.021583078531141376
+            },
+            "late_thick_coverage": 0.01634782608695652,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 66.52940344810486,
+              "belly": 446.7022466659546,
+              "skin": 0.7001826444457091,
+              "pocket": 1.0583144947886467
+            },
+            "after_stroke_stock": {
+              "tip": 60.351491808891296,
+              "belly": 385.1406297683716,
+              "skin": 0.38852362662422957,
+              "pocket": 0.39122597069945186
+            },
+            "modeled_yield_events": 76
+          }
+        ]
+      },
+      "prepared/Loaded": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 784.15066,
+            "pressure_displacement": 162.3899261690237,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00015698391962359892,
+            "late_direct_by_store": {
+              "tip": 109.8986384269791,
+              "skin": 19.766204615470933
+            },
+            "late_thick_coverage": 0.7756521739130435,
+            "late_thick_run_widths": 2.875,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 173.30827045440674,
+              "belly": 1350.6155185699463,
+              "skin": 3.5130555033683777,
+              "pocket": 12.169696137309074
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 354.08973,
+            "pressure_displacement": 140.94468312875767,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0003091299467996578,
+            "late_direct_by_store": {
+              "tip": 53.80595123545936,
+              "skin": 0.5631580240131809
+            },
+            "late_thick_coverage": 0.3342608695652174,
+            "late_thick_run_widths": 1.05,
+            "initial_tip_wet_stock": {
+              "tip": 173.30827045440674,
+              "belly": 1350.6155185699463,
+              "skin": 3.5130555033683777,
+              "pocket": 12.169696137309074
+            },
+            "after_stroke_stock": {
+              "tip": 136.62152004241943,
+              "belly": 1048.0274572372437,
+              "skin": 0.23939097875836213,
+              "pocket": 0.6285996900405735
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 199.20971,
+            "pressure_displacement": 113.10126828820856,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0003731097322088317,
+            "late_direct_by_store": {
+              "tip": 6.474100543178666,
+              "skin": 0.016452470661226133
+            },
+            "late_thick_coverage": 0.043478260869565216,
+            "late_thick_run_widths": 0.3,
+            "initial_tip_wet_stock": {
+              "tip": 136.62152004241943,
+              "belly": 1048.0274572372437,
+              "skin": 0.23939097875836213,
+              "pocket": 0.6285996900405735
+            },
+            "after_stroke_stock": {
+              "tip": 119.00917601585388,
+              "belly": 867.1660175323486,
+              "skin": 0.04039139254823331,
+              "pocket": 0.09173350533092162
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 789.40494,
+            "pressure_displacement": 161.94046575788073,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00011842817866636324,
+            "late_direct_by_store": {
+              "tip": 112.4545380943481,
+              "skin": 19.7412802811604
+            },
+            "late_thick_coverage": 0.7346086956521739,
+            "late_thick_run_widths": 1.225,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 171.64007425308228,
+              "belly": 1347.3058242797852,
+              "skin": 3.470686212182045,
+              "pocket": 11.935635715723038
+            },
+            "modeled_yield_events": 160
+          },
+          {
+            "pull": 2,
+            "gross": 356.9706,
+            "pressure_displacement": 136.0155922393248,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.694631813137676e-05,
+            "late_direct_by_store": {
+              "tip": 53.35798856975114,
+              "skin": 0.5378713322589921
+            },
+            "late_thick_coverage": 0.34017391304347827,
+            "late_thick_run_widths": 0.4,
+            "initial_tip_wet_stock": {
+              "tip": 171.64007425308228,
+              "belly": 1347.3058242797852,
+              "skin": 3.470686212182045,
+              "pocket": 11.935635715723038
+            },
+            "after_stroke_stock": {
+              "tip": 135.25097608566284,
+              "belly": 1041.2897634506226,
+              "skin": 0.23014398156655202,
+              "pocket": 0.6106988033279777
+            },
+            "modeled_yield_events": 295
+          },
+          {
+            "pull": 3,
+            "gross": 197.7419,
+            "pressure_displacement": 108.74254292691283,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 4.402626768751361e-05,
+            "late_direct_by_store": {
+              "tip": 6.604173425850673,
+              "skin": 0.01629107265229177
+            },
+            "late_thick_coverage": 0.043478260869565216,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 135.25097608566284,
+              "belly": 1041.2897634506226,
+              "skin": 0.23014398156655202,
+              "pocket": 0.6106988033279777
+            },
+            "after_stroke_stock": {
+              "tip": 118.1090099811554,
+              "belly": 861.3995561599731,
+              "skin": 0.039389941261540586,
+              "pocket": 0.09169328082498396
+            },
+            "modeled_yield_events": 395
+          }
+        ],
+        "film-slide-adaptive": [
+          {
+            "pull": 1,
+            "gross": 785.41601,
+            "pressure_displacement": 162.20281534520743,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0003649654611308506,
+            "late_direct_by_store": {
+              "tip": 110.24734753792958,
+              "skin": 19.758107943150875
+            },
+            "late_thick_coverage": 0.7673043478260869,
+            "late_thick_run_widths": 2.125,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 172.74814343452454,
+              "belly": 1349.9821662902832,
+              "skin": 3.4696210883557796,
+              "pocket": 12.141464963555336
+            },
+            "modeled_yield_events": 40
+          },
+          {
+            "pull": 2,
+            "gross": 355.22099,
+            "pressure_displacement": 139.25280961948943,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0003499260453736497,
+            "late_direct_by_store": {
+              "tip": 53.88947867046636,
+              "skin": 0.5576423313075316
+            },
+            "late_thick_coverage": 0.34017391304347827,
+            "late_thick_run_widths": 0.525,
+            "initial_tip_wet_stock": {
+              "tip": 172.74814343452454,
+              "belly": 1349.9821662902832,
+              "skin": 3.4696210883557796,
+              "pocket": 12.141464963555336
+            },
+            "after_stroke_stock": {
+              "tip": 136.14951157569885,
+              "belly": 1046.1129541397095,
+              "skin": 0.23559473339400672,
+              "pocket": 0.622333605075255
+            },
+            "modeled_yield_events": 83
+          },
+          {
+            "pull": 3,
+            "gross": 199.14909,
+            "pressure_displacement": 111.28333772541421,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00039609144050700706,
+            "late_direct_by_store": {
+              "tip": 6.794976391161926,
+              "skin": 0.016767639003950775
+            },
+            "late_thick_coverage": 0.04765217391304348,
+            "late_thick_run_widths": 0.125,
+            "initial_tip_wet_stock": {
+              "tip": 136.14951157569885,
+              "belly": 1046.1129541397095,
+              "skin": 0.23559473339400672,
+              "pocket": 0.622333605075255
+            },
+            "after_stroke_stock": {
+              "tip": 118.53534698486328,
+              "belly": 865.3054389953613,
+              "skin": 0.03914236425266046,
+              "pocket": 0.09142588756367331
+            },
+            "modeled_yield_events": 132
+          }
+        ]
+      },
+      "smooth/Wipe left": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 332.35991,
+            "pressure_displacement": 83.75705870720526,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.2e-05,
+            "late_direct_by_store": {
+              "tip": 45.11641929870057,
+              "skin": 7.90250589687885
+            },
+            "late_thick_coverage": 0.4351304347826087,
+            "late_thick_run_widths": 2.875,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 77.49298524856567,
+              "belly": 553.3639802932739,
+              "skin": 2.843263207934797,
+              "pocket": 6.675406485795975
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 133.19253,
+            "pressure_displacement": 65.24910269966604,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7e-06,
+            "late_direct_by_store": {
+              "tip": 24.248414438179033,
+              "skin": 0.5732363934630607
+            },
+            "late_thick_coverage": 0.11513043478260869,
+            "late_thick_run_widths": 1.05,
+            "initial_tip_wet_stock": {
+              "tip": 77.49298524856567,
+              "belly": 553.3639802932739,
+              "skin": 2.843263207934797,
+              "pocket": 6.675406485795975
+            },
+            "after_stroke_stock": {
+              "tip": 65.30082416534424,
+              "belly": 439.8156213760376,
+              "skin": 0.8690511436510243,
+              "pocket": 1.1975930016487837
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 66.3119,
+            "pressure_displacement": 47.536986871129926,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 8.4e-05,
+            "late_direct_by_store": {
+              "tip": 4.846676942217087,
+              "skin": 0.017495048966164686
+            },
+            "late_thick_coverage": 0.0006956521739130435,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 65.30082416534424,
+              "belly": 439.8156213760376,
+              "skin": 0.8690511436510243,
+              "pocket": 1.1975930016487837
+            },
+            "after_stroke_stock": {
+              "tip": 59.909491658210754,
+              "belly": 379.8602638244629,
+              "skin": 0.5117630602588513,
+              "pocket": 0.589748163241893
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 336.67885,
+            "pressure_displacement": 79.16248735507003,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.4e-05,
+            "late_direct_by_store": {
+              "tip": 46.445608938436536,
+              "skin": 7.832598096700081
+            },
+            "late_thick_coverage": 0.43721739130434784,
+            "late_thick_run_widths": 0.4,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 76.33527863025665,
+              "belly": 550.4415502548218,
+              "skin": 2.751891321502626,
+              "pocket": 6.528030186891556
+            },
+            "modeled_yield_events": 110
+          },
+          {
+            "pull": 2,
+            "gross": 132.56265,
+            "pressure_displacement": 61.300356001194,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 3e-06,
+            "late_direct_by_store": {
+              "tip": 24.037148894399582,
+              "skin": 0.558870876673994
+            },
+            "late_thick_coverage": 0.12695652173913044,
+            "late_thick_run_widths": 0.4,
+            "initial_tip_wet_stock": {
+              "tip": 76.33527863025665,
+              "belly": 550.4415502548218,
+              "skin": 2.751891321502626,
+              "pocket": 6.528030186891556
+            },
+            "after_stroke_stock": {
+              "tip": 64.85223400592804,
+              "belly": 436.59668254852295,
+              "skin": 0.8616916692321597,
+              "pocket": 1.1834198301658034
+            },
+            "modeled_yield_events": 185
+          },
+          {
+            "pull": 3,
+            "gross": 64.86106,
+            "pressure_displacement": 46.108602382944554,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 5.4079098731563136e-05,
+            "late_direct_by_store": {
+              "tip": 4.81825501917006,
+              "skin": 0.017611021199970853
+            },
+            "late_thick_coverage": 0.0006956521739130435,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 64.85223400592804,
+              "belly": 436.59668254852295,
+              "skin": 0.8616916692321597,
+              "pocket": 1.1834198301658034
+            },
+            "after_stroke_stock": {
+              "tip": 59.68614876270294,
+              "belly": 377.84911346435547,
+              "skin": 0.5097493139034004,
+              "pocket": 0.5880068497499451
+            },
+            "modeled_yield_events": 218
+          }
+        ],
+        "film-slide-adaptive": [
+          {
+            "pull": 1,
+            "gross": 332.99253,
+            "pressure_displacement": 82.85207096079492,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 4.320686230130377e-06,
+            "late_direct_by_store": {
+              "tip": 45.3889692357772,
+              "skin": 7.894595054850751
+            },
+            "late_thick_coverage": 0.41947826086956524,
+            "late_thick_run_widths": 1.325,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 77.35934698581696,
+              "belly": 552.9010982513428,
+              "skin": 2.832405366934836,
+              "pocket": 6.6501486003398895
+            },
+            "modeled_yield_events": 21
+          },
+          {
+            "pull": 2,
+            "gross": 133.20306,
+            "pressure_displacement": 64.60614131393436,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.789680917203441e-05,
+            "late_direct_by_store": {
+              "tip": 24.189040795993442,
+              "skin": 0.569398924776066
+            },
+            "late_thick_coverage": 0.12173913043478261,
+            "late_thick_run_widths": 0.9,
+            "initial_tip_wet_stock": {
+              "tip": 77.35934698581696,
+              "belly": 552.9010982513428,
+              "skin": 2.832405366934836,
+              "pocket": 6.6501486003398895
+            },
+            "after_stroke_stock": {
+              "tip": 65.23998641967773,
+              "belly": 439.238676071167,
+              "skin": 0.867237875838677,
+              "pocket": 1.1940607326105237
+            },
+            "modeled_yield_events": 36
+          },
+          {
+            "pull": 3,
+            "gross": 66.09206,
+            "pressure_displacement": 47.00778836977602,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 4.9e-05,
+            "late_direct_by_store": {
+              "tip": 4.86587281947957,
+              "skin": 0.017433207036654814
+            },
+            "late_thick_coverage": 0.0038260869565217392,
+            "late_thick_run_widths": 0.025,
+            "initial_tip_wet_stock": {
+              "tip": 65.23998641967773,
+              "belly": 439.238676071167,
+              "skin": 0.867237875838677,
+              "pocket": 1.1940607326105237
+            },
+            "after_stroke_stock": {
+              "tip": 59.872215270996094,
+              "belly": 379.47556495666504,
+              "skin": 0.5110788034616154,
+              "pocket": 0.5889677327359095
+            },
+            "modeled_yield_events": 46
+          }
+        ]
+      },
+      "smooth/Loaded": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 795.60029,
+            "pressure_displacement": 161.60127321911386,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 8.258541447503376e-05,
+            "late_direct_by_store": {
+              "tip": 113.32854215061374,
+              "skin": 19.59343524303731
+            },
+            "late_thick_coverage": 0.7881739130434783,
+            "late_thick_run_widths": 2.875,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 170.39918041229248,
+              "belly": 1342.6358528137207,
+              "skin": 3.434608768671751,
+              "pocket": 11.687191896140575
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 366.06904,
+            "pressure_displacement": 143.185046971718,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 9.904379930958385e-05,
+            "late_direct_by_store": {
+              "tip": 55.531247831487285,
+              "skin": 0.5263806281857568
+            },
+            "late_thick_coverage": 0.3586086956521739,
+            "late_thick_run_widths": 1.225,
+            "initial_tip_wet_stock": {
+              "tip": 170.39918041229248,
+              "belly": 1342.6358528137207,
+              "skin": 3.434608768671751,
+              "pocket": 11.687191896140575
+            },
+            "after_stroke_stock": {
+              "tip": 132.4451093673706,
+              "belly": 1028.8626194000244,
+              "skin": 0.22340629244668508,
+              "pocket": 0.5566731048747897
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 200.21699,
+            "pressure_displacement": 114.43085614333822,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0001805441203259761,
+            "late_direct_by_store": {
+              "tip": 6.354590079237459,
+              "skin": 0.013949614989707492
+            },
+            "late_thick_coverage": 0.01008695652173913,
+            "late_thick_run_widths": 0.275,
+            "initial_tip_wet_stock": {
+              "tip": 132.4451093673706,
+              "belly": 1028.8626194000244,
+              "skin": 0.22340629244668508,
+              "pocket": 0.5566731048747897
+            },
+            "after_stroke_stock": {
+              "tip": 116.10116076469421,
+              "belly": 845.6465654373169,
+              "skin": 0.03855427901509785,
+              "pocket": 0.0846161477820715
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 801.49833,
+            "pressure_displacement": 160.97376630168398,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.168512696698599e-05,
+            "late_direct_by_store": {
+              "tip": 116.2358285307372,
+              "skin": 19.587838344618632
+            },
+            "late_thick_coverage": 0.7502608695652174,
+            "late_thick_run_widths": 1.6,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 168.5642125606537,
+              "belly": 1338.8642463684082,
+              "skin": 3.3904657885432243,
+              "pocket": 11.439805589616299
+            },
+            "modeled_yield_events": 167
+          },
+          {
+            "pull": 2,
+            "gross": 368.79612,
+            "pressure_displacement": 137.70888139791586,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.5e-05,
+            "late_direct_by_store": {
+              "tip": 55.32789339596604,
+              "skin": 0.5062872657753018
+            },
+            "late_thick_coverage": 0.36869565217391304,
+            "late_thick_run_widths": 0.35,
+            "initial_tip_wet_stock": {
+              "tip": 168.5642125606537,
+              "belly": 1338.8642463684082,
+              "skin": 3.3904657885432243,
+              "pocket": 11.439805589616299
+            },
+            "after_stroke_stock": {
+              "tip": 131.28436040878296,
+              "belly": 1021.4428424835205,
+              "skin": 0.22003645067887811,
+              "pocket": 0.5152755684684962
+            },
+            "modeled_yield_events": 298
+          },
+          {
+            "pull": 3,
+            "gross": 197.95893,
+            "pressure_displacement": 110.87965350406805,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 3.5e-05,
+            "late_direct_by_store": {
+              "tip": 6.538397438911668,
+              "skin": 0.014079487624286466
+            },
+            "late_thick_coverage": 0.028869565217391303,
+            "late_thick_run_widths": 0.125,
+            "initial_tip_wet_stock": {
+              "tip": 131.28436040878296,
+              "belly": 1021.4428424835205,
+              "skin": 0.22003645067887811,
+              "pocket": 0.5152755684684962
+            },
+            "after_stroke_stock": {
+              "tip": 115.45836162567139,
+              "belly": 839.922251701355,
+              "skin": 0.03864391534504407,
+              "pocket": 0.08436333299323451
+            },
+            "modeled_yield_events": 386
+          }
+        ],
+        "film-slide-adaptive": [
+          {
+            "pull": 1,
+            "gross": 796.56969,
+            "pressure_displacement": 161.43646708646762,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 6.82783711454249e-05,
+            "late_direct_by_store": {
+              "tip": 113.86734519342993,
+              "skin": 19.596062758955696
+            },
+            "late_thick_coverage": 0.7725217391304348,
+            "late_thick_run_widths": 2.175,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 170.14354968070984,
+              "belly": 1341.9706916809082,
+              "skin": 3.4097746647894382,
+              "pocket": 11.663407124578953
+            },
+            "modeled_yield_events": 32
+          },
+          {
+            "pull": 2,
+            "gross": 366.97974,
+            "pressure_displacement": 141.98555023072342,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 9.630264230509056e-05,
+            "late_direct_by_store": {
+              "tip": 55.49512698535074,
+              "skin": 0.5221830889837245
+            },
+            "late_thick_coverage": 0.3617391304347826,
+            "late_thick_run_widths": 1.05,
+            "initial_tip_wet_stock": {
+              "tip": 170.14354968070984,
+              "belly": 1341.9706916809082,
+              "skin": 3.4097746647894382,
+              "pocket": 11.663407124578953
+            },
+            "after_stroke_stock": {
+              "tip": 132.2237138748169,
+              "belly": 1027.2173738479614,
+              "skin": 0.22937625529820105,
+              "pocket": 0.5372512801550329
+            },
+            "modeled_yield_events": 66
+          },
+          {
+            "pull": 3,
+            "gross": 199.92005,
+            "pressure_displacement": 113.39159429236213,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 5.625774804229877e-05,
+            "late_direct_by_store": {
+              "tip": 6.427516875959741,
+              "skin": 0.014112479144798365
+            },
+            "late_thick_coverage": 0.025391304347826087,
+            "late_thick_run_widths": 0.125,
+            "initial_tip_wet_stock": {
+              "tip": 132.2237138748169,
+              "belly": 1027.2173738479614,
+              "skin": 0.22937625529820105,
+              "pocket": 0.5372512801550329
+            },
+            "after_stroke_stock": {
+              "tip": 115.9505820274353,
+              "belly": 844.2141561508179,
+              "skin": 0.0384985364071978,
+              "pocket": 0.08438927126553608
+            },
+            "modeled_yield_events": 91
+          }
+        ]
+      }
+    }
+  },
+  "flow": {
+    "grid": false,
+    "fine": false,
+    "active_receivers": true,
+    "cases": {
+      "prepared/Wipe left": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 325.94993,
+            "pressure_displacement": 83.48820365697345,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.8216946020620526e-05,
+            "late_direct_by_store": {
+              "tip": 43.12235230017947,
+              "skin": 7.969945750004273
+            },
+            "late_thick_coverage": 0.41878260869565215,
+            "late_thick_run_widths": 2.7,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 79.23381090164185,
+              "belly": 558.0231838226318,
+              "skin": 2.859260343015194,
+              "pocket": 6.669313495513052
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 130.40431,
+            "pressure_displacement": 64.40004603790383,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 1.7151215843114187e-05,
+            "late_direct_by_store": {
+              "tip": 24.051301822054107,
+              "skin": 0.5980875015605822
+            },
+            "late_thick_coverage": 0.10747826086956522,
+            "late_thick_run_widths": 0.55,
+            "initial_tip_wet_stock": {
+              "tip": 79.23381090164185,
+              "belly": 558.0231838226318,
+              "skin": 2.859260343015194,
+              "pocket": 6.669313495513052
+            },
+            "after_stroke_stock": {
+              "tip": 66.87790489196777,
+              "belly": 447.7377710342407,
+              "skin": 0.7028756665031093,
+              "pocket": 1.0627552885562181
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 68.95164,
+            "pressure_displacement": 47.91800265003909,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.1e-05,
+            "late_direct_by_store": {
+              "tip": 5.06711514195211,
+              "skin": 0.021497464543109614
+            },
+            "late_thick_coverage": 0.014956521739130434,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 66.87790489196777,
+              "belly": 447.7377710342407,
+              "skin": 0.7028756665031093,
+              "pocket": 1.0627552885562181
+            },
+            "after_stroke_stock": {
+              "tip": 60.6411612033844,
+              "belly": 386.009238243103,
+              "skin": 0.38882814280084566,
+              "pocket": 0.3904411644907668
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-flow": [
+          {
+            "pull": 1,
+            "gross": 321.14386,
+            "pressure_displacement": 81.81384846033117,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.682812452003418e-05,
+            "late_direct_by_store": {
+              "tip": 42.44064487787785,
+              "skin": 8.257851089569693
+            },
+            "late_thick_coverage": 0.41495652173913045,
+            "late_thick_run_widths": 0.65,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 80.42861652374268,
+              "belly": 561.2151470184326,
+              "skin": 2.981795258820057,
+              "pocket": 6.966177535330644
+            },
+            "modeled_yield_events": 109
+          },
+          {
+            "pull": 2,
+            "gross": 131.6139,
+            "pressure_displacement": 63.65279325712674,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0001041774119130423,
+            "late_direct_by_store": {
+              "tip": 24.293197449312977,
+              "skin": 0.6479487104550876
+            },
+            "late_thick_coverage": 0.11895652173913043,
+            "late_thick_run_widths": 0.225,
+            "initial_tip_wet_stock": {
+              "tip": 80.42861652374268,
+              "belly": 561.2151470184326,
+              "skin": 2.981795258820057,
+              "pocket": 6.966177535330644
+            },
+            "after_stroke_stock": {
+              "tip": 67.51602566242218,
+              "belly": 450.6674566268921,
+              "skin": 0.7073242331644309,
+              "pocket": 1.0870563052594662
+            },
+            "modeled_yield_events": 191
+          },
+          {
+            "pull": 3,
+            "gross": 71.00407,
+            "pressure_displacement": 47.91041890724742,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00012633297717457026,
+            "late_direct_by_store": {
+              "tip": 4.936427979888,
+              "skin": 0.02195139127495211
+            },
+            "late_thick_coverage": 0.01634782608695652,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 67.51602566242218,
+              "belly": 450.6674566268921,
+              "skin": 0.7073242331644309,
+              "pocket": 1.0870563052594662
+            },
+            "after_stroke_stock": {
+              "tip": 60.86747884750366,
+              "belly": 387.33837032318115,
+              "skin": 0.3832857915880503,
+              "pocket": 0.3846806865185499
+            },
+            "modeled_yield_events": 234
+          }
+        ],
+        "film-flow-adaptive": [
+          {
+            "pull": 1,
+            "gross": 325.48319,
+            "pressure_displacement": 82.92363993476103,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 9.3e-05,
+            "late_direct_by_store": {
+              "tip": 43.32841025030681,
+              "skin": 8.057794727565225
+            },
+            "late_thick_coverage": 0.41739130434782606,
+            "late_thick_run_widths": 1.125,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 79.28990650177002,
+              "belly": 558.3048400878906,
+              "skin": 2.8951554019004107,
+              "pocket": 6.7625279277563095
+            },
+            "modeled_yield_events": 38
+          },
+          {
+            "pull": 2,
+            "gross": 130.3018,
+            "pressure_displacement": 64.10977923588543,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 1.6283476838907518e-05,
+            "late_direct_by_store": {
+              "tip": 23.875621343315863,
+              "skin": 0.6065710643088025
+            },
+            "late_thick_coverage": 0.10956521739130434,
+            "late_thick_run_widths": 0.375,
+            "initial_tip_wet_stock": {
+              "tip": 79.28990650177002,
+              "belly": 558.3048400878906,
+              "skin": 2.8951554019004107,
+              "pocket": 6.7625279277563095
+            },
+            "after_stroke_stock": {
+              "tip": 67.07875418663025,
+              "belly": 448.0853281021118,
+              "skin": 0.71310180466154,
+              "pocket": 1.073339782655239
+            },
+            "modeled_yield_events": 68
+          },
+          {
+            "pull": 3,
+            "gross": 69.40993,
+            "pressure_displacement": 47.867997647715924,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 4.5e-05,
+            "late_direct_by_store": {
+              "tip": 5.177502196421754,
+              "skin": 0.021185752010446122
+            },
+            "late_thick_coverage": 0.01808695652173913,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 67.07875418663025,
+              "belly": 448.0853281021118,
+              "skin": 0.71310180466154,
+              "pocket": 1.073339782655239
+            },
+            "after_stroke_stock": {
+              "tip": 60.719640135765076,
+              "belly": 386.040283203125,
+              "skin": 0.389120836952897,
+              "pocket": 0.3915173236746341
+            },
+            "modeled_yield_events": 91
+          }
+        ]
+      },
+      "prepared/Loaded": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 784.15066,
+            "pressure_displacement": 162.3899261690237,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00015698391962359892,
+            "late_direct_by_store": {
+              "tip": 109.8986384269791,
+              "skin": 19.766204615470933
+            },
+            "late_thick_coverage": 0.7756521739130435,
+            "late_thick_run_widths": 2.875,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 173.30827045440674,
+              "belly": 1350.6155185699463,
+              "skin": 3.5130555033683777,
+              "pocket": 12.169696137309074
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 354.08973,
+            "pressure_displacement": 140.94468312875767,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0003091299467996578,
+            "late_direct_by_store": {
+              "tip": 53.80595123545936,
+              "skin": 0.5631580240131809
+            },
+            "late_thick_coverage": 0.3342608695652174,
+            "late_thick_run_widths": 1.05,
+            "initial_tip_wet_stock": {
+              "tip": 173.30827045440674,
+              "belly": 1350.6155185699463,
+              "skin": 3.5130555033683777,
+              "pocket": 12.169696137309074
+            },
+            "after_stroke_stock": {
+              "tip": 136.62152004241943,
+              "belly": 1048.0274572372437,
+              "skin": 0.23939097875836213,
+              "pocket": 0.6285996900405735
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 199.20971,
+            "pressure_displacement": 113.10126828820856,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0003731097322088317,
+            "late_direct_by_store": {
+              "tip": 6.474100543178666,
+              "skin": 0.016452470661226133
+            },
+            "late_thick_coverage": 0.043478260869565216,
+            "late_thick_run_widths": 0.3,
+            "initial_tip_wet_stock": {
+              "tip": 136.62152004241943,
+              "belly": 1048.0274572372437,
+              "skin": 0.23939097875836213,
+              "pocket": 0.6285996900405735
+            },
+            "after_stroke_stock": {
+              "tip": 119.00917601585388,
+              "belly": 867.1660175323486,
+              "skin": 0.04039139254823331,
+              "pocket": 0.09173350533092162
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-flow": [
+          {
+            "pull": 1,
+            "gross": 779.14723,
+            "pressure_displacement": 160.3523081951065,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00015946753546813852,
+            "late_direct_by_store": {
+              "tip": 108.01675124895024,
+              "skin": 19.784507620481207
+            },
+            "late_thick_coverage": 0.7259130434782609,
+            "late_thick_run_widths": 1.0,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 174.83233952522278,
+              "belly": 1353.7801094055176,
+              "skin": 3.727952267974615,
+              "pocket": 12.269570231437683
+            },
+            "modeled_yield_events": 164
+          },
+          {
+            "pull": 2,
+            "gross": 354.04693,
+            "pressure_displacement": 138.13487449925236,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0002026116505930986,
+            "late_direct_by_store": {
+              "tip": 54.12145498926274,
+              "skin": 0.6053376437094184
+            },
+            "late_thick_coverage": 0.336,
+            "late_thick_run_widths": 0.375,
+            "initial_tip_wet_stock": {
+              "tip": 174.83233952522278,
+              "belly": 1353.7801094055176,
+              "skin": 3.727952267974615,
+              "pocket": 12.269570231437683
+            },
+            "after_stroke_stock": {
+              "tip": 137.6274721622467,
+              "belly": 1052.0158309936523,
+              "skin": 0.24580527166784377,
+              "pocket": 0.6739750897977501
+            },
+            "modeled_yield_events": 307
+          },
+          {
+            "pull": 3,
+            "gross": 201.84181,
+            "pressure_displacement": 112.01239602637274,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00032830812415340915,
+            "late_direct_by_store": {
+              "tip": 6.707336417282599,
+              "skin": 0.017066665218635542
+            },
+            "late_thick_coverage": 0.06226086956521739,
+            "late_thick_run_widths": 0.125,
+            "initial_tip_wet_stock": {
+              "tip": 137.6274721622467,
+              "belly": 1052.0158309936523,
+              "skin": 0.24580527166784377,
+              "pocket": 0.6739750897977501
+            },
+            "after_stroke_stock": {
+              "tip": 119.34654903411865,
+              "belly": 869.2421731948853,
+              "skin": 0.03984847728159448,
+              "pocket": 0.09282864819397219
+            },
+            "modeled_yield_events": 412
+          }
+        ],
+        "film-flow-adaptive": [
+          {
+            "pull": 1,
+            "gross": 783.76846,
+            "pressure_displacement": 161.83971311849555,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 9.9e-05,
+            "late_direct_by_store": {
+              "tip": 109.9442822875337,
+              "skin": 19.76039014351163
+            },
+            "late_thick_coverage": 0.7641739130434783,
+            "late_thick_run_widths": 2.6,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 173.36178708076477,
+              "belly": 1350.898754119873,
+              "skin": 3.615733340382576,
+              "pocket": 12.112406320869923
+            },
+            "modeled_yield_events": 52
+          },
+          {
+            "pull": 2,
+            "gross": 354.38277,
+            "pressure_displacement": 140.2501716721373,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 1.9113584585284116e-05,
+            "late_direct_by_store": {
+              "tip": 53.939764100590224,
+              "skin": 0.5754262220748614
+            },
+            "late_thick_coverage": 0.3426086956521739,
+            "late_thick_run_widths": 0.675,
+            "initial_tip_wet_stock": {
+              "tip": 173.36178708076477,
+              "belly": 1350.898754119873,
+              "skin": 3.615733340382576,
+              "pocket": 12.112406320869923
+            },
+            "after_stroke_stock": {
+              "tip": 136.67977809906006,
+              "belly": 1048.042486190796,
+              "skin": 0.24318667982558662,
+              "pocket": 0.6403437773697078
+            },
+            "modeled_yield_events": 103
+          },
+          {
+            "pull": 3,
+            "gross": 199.53467,
+            "pressure_displacement": 112.5532019253942,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.560036817721993e-05,
+            "late_direct_by_store": {
+              "tip": 6.611695345092112,
+              "skin": 0.016929645027273656
+            },
+            "late_thick_coverage": 0.06017391304347826,
+            "late_thick_run_widths": 0.225,
+            "initial_tip_wet_stock": {
+              "tip": 136.67977809906006,
+              "belly": 1048.042486190796,
+              "skin": 0.24318667982558662,
+              "pocket": 0.6403437773697078
+            },
+            "after_stroke_stock": {
+              "tip": 119.10122799873352,
+              "belly": 866.8362045288086,
+              "skin": 0.040717147063281084,
+              "pocket": 0.09291874022164848
+            },
+            "modeled_yield_events": 152
+          }
+        ]
+      }
+    }
+  },
+  "flow-fine": {
+    "grid": false,
+    "fine": true,
+    "active_receivers": true,
+    "cases": {
+      "prepared/Wipe left": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 326.31641,
+            "pressure_displacement": 144.86514769099995,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 5.129243163537467e-07,
+            "late_direct_by_store": {
+              "tip": 43.19479016132183,
+              "skin": 8.02905726295084
+            },
+            "late_thick_coverage": 0.41878260869565215,
+            "late_thick_run_widths": 2.875,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 79.14074695110321,
+              "belly": 557.5180053710938,
+              "skin": 2.7555141001939774,
+              "pocket": 7.004845966119319
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 130.61104,
+            "pressure_displacement": 113.74845220536449,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 5.473045007420296e-05,
+            "late_direct_by_store": {
+              "tip": 24.01736292026646,
+              "skin": 0.6129767410413356
+            },
+            "late_thick_coverage": 0.08869565217391304,
+            "late_thick_run_widths": 0.8,
+            "initial_tip_wet_stock": {
+              "tip": 79.14074695110321,
+              "belly": 557.5180053710938,
+              "skin": 2.7555141001939774,
+              "pocket": 7.004845966119319
+            },
+            "after_stroke_stock": {
+              "tip": 66.83122301101685,
+              "belly": 447.1640291213989,
+              "skin": 0.6892264000309023,
+              "pocket": 1.1235412191599607
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 68.76495,
+            "pressure_displacement": 85.51943017843585,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00011698402670390351,
+            "late_direct_by_store": {
+              "tip": 5.038366623873994,
+              "skin": 0.02237289384766444
+            },
+            "late_thick_coverage": 0.0006956521739130435,
+            "late_thick_run_widths": 0.025,
+            "initial_tip_wet_stock": {
+              "tip": 66.83122301101685,
+              "belly": 447.1640291213989,
+              "skin": 0.6892264000309023,
+              "pocket": 1.1235412191599607
+            },
+            "after_stroke_stock": {
+              "tip": 60.62664556503296,
+              "belly": 385.61704444885254,
+              "skin": 0.36287352593602407,
+              "pocket": 0.43643988762050867
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 330.04417,
+            "pressure_displacement": 143.09898536116998,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 5.77718650447423e-05,
+            "late_direct_by_store": {
+              "tip": 44.304392769955825,
+              "skin": 7.9823538136583805
+            },
+            "late_thick_coverage": 0.4142608695652174,
+            "late_thick_run_widths": 0.4,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 78.07902872562408,
+              "belly": 555.0423412322998,
+              "skin": 2.6743554268032312,
+              "pocket": 6.895570782478899
+            },
+            "modeled_yield_events": 103
+          },
+          {
+            "pull": 2,
+            "gross": 130.57713,
+            "pressure_displacement": 109.13727041957473,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00014063746937154065,
+            "late_direct_by_store": {
+              "tip": 24.136316142357515,
+              "skin": 0.6054866939289604
+            },
+            "late_thick_coverage": 0.11060869565217392,
+            "late_thick_run_widths": 0.225,
+            "initial_tip_wet_stock": {
+              "tip": 78.07902872562408,
+              "belly": 555.0423412322998,
+              "skin": 2.6743554268032312,
+              "pocket": 6.895570782478899
+            },
+            "after_stroke_stock": {
+              "tip": 66.18919789791107,
+              "belly": 444.116587638855,
+              "skin": 0.6551388355432017,
+              "pocket": 1.1531562507152557
+            },
+            "modeled_yield_events": 171
+          },
+          {
+            "pull": 3,
+            "gross": 67.84717,
+            "pressure_displacement": 83.14664673410026,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0001288653410256302,
+            "late_direct_by_store": {
+              "tip": 5.287175757838392,
+              "skin": 0.023768278693308813
+            },
+            "late_thick_coverage": 0.013565217391304348,
+            "late_thick_run_widths": 0.1,
+            "initial_tip_wet_stock": {
+              "tip": 66.18919789791107,
+              "belly": 444.116587638855,
+              "skin": 0.6551388355432017,
+              "pocket": 1.1531562507152557
+            },
+            "after_stroke_stock": {
+              "tip": 60.15734136104584,
+              "belly": 383.30575942993164,
+              "skin": 0.36372007606702056,
+              "pocket": 0.44009981607086957
+            },
+            "modeled_yield_events": 206
+          }
+        ],
+        "film-flow": [
+          {
+            "pull": 1,
+            "gross": 321.95352,
+            "pressure_displacement": 142.5209706198122,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00013029005049247644,
+            "late_direct_by_store": {
+              "tip": 42.870609855079124,
+              "skin": 8.346476095119638
+            },
+            "late_thick_coverage": 0.41147826086956524,
+            "late_thick_run_widths": 0.6,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 80.15291786193848,
+              "belly": 560.5005626678467,
+              "skin": 2.9105751924216747,
+              "pocket": 7.218075126875192
+            },
+            "modeled_yield_events": 108
+          },
+          {
+            "pull": 2,
+            "gross": 131.68493,
+            "pressure_displacement": 112.52487599639578,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.6e-05,
+            "late_direct_by_store": {
+              "tip": 24.022102379796557,
+              "skin": 0.6481212989236103
+            },
+            "late_thick_coverage": 0.10121739130434783,
+            "late_thick_run_widths": 0.25,
+            "initial_tip_wet_stock": {
+              "tip": 80.15291786193848,
+              "belly": 560.5005626678467,
+              "skin": 2.9105751924216747,
+              "pocket": 7.218075126875192
+            },
+            "after_stroke_stock": {
+              "tip": 67.34640443325043,
+              "belly": 449.90986919403076,
+              "skin": 0.6911249036627762,
+              "pocket": 1.1497519481927156
+            },
+            "modeled_yield_events": 183
+          },
+          {
+            "pull": 3,
+            "gross": 70.72189,
+            "pressure_displacement": 85.5476283294998,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.000157,
+            "late_direct_by_store": {
+              "tip": 5.007859118648581,
+              "skin": 0.022686692972800817
+            },
+            "late_thick_coverage": 0.006956521739130435,
+            "late_thick_run_widths": 0.025,
+            "initial_tip_wet_stock": {
+              "tip": 67.34640443325043,
+              "belly": 449.90986919403076,
+              "skin": 0.6911249036627762,
+              "pocket": 1.1497519481927156
+            },
+            "after_stroke_stock": {
+              "tip": 60.78378450870514,
+              "belly": 386.8052501678467,
+              "skin": 0.3554838214938276,
+              "pocket": 0.43082406953908503
+            },
+            "modeled_yield_events": 220
+          }
+        ]
+      },
+      "prepared/Loaded": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 785.0333,
+            "pressure_displacement": 269.562149888841,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0003973443776885688,
+            "late_direct_by_store": {
+              "tip": 110.02208202529718,
+              "skin": 19.992229435319494
+            },
+            "late_thick_coverage": 0.8180869565217391,
+            "late_thick_run_widths": 2.8,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 173.0346233844757,
+              "belly": 1349.4406394958496,
+              "skin": 3.506300415843725,
+              "pocket": 12.742578327655792
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 354.86678,
+            "pressure_displacement": 238.6448533707527,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0002960177473596559,
+            "late_direct_by_store": {
+              "tip": 53.75202430679285,
+              "skin": 0.5929758857178636
+            },
+            "late_thick_coverage": 0.33043478260869563,
+            "late_thick_run_widths": 0.475,
+            "initial_tip_wet_stock": {
+              "tip": 173.0346233844757,
+              "belly": 1349.4406394958496,
+              "skin": 3.506300415843725,
+              "pocket": 12.742578327655792
+            },
+            "after_stroke_stock": {
+              "tip": 136.39471769332886,
+              "belly": 1046.5322713851929,
+              "skin": 0.244502686956646,
+              "pocket": 0.685767509508878
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 198.76728,
+            "pressure_displacement": 192.11607930577392,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0002940001003253201,
+            "late_direct_by_store": {
+              "tip": 6.443626286372309,
+              "skin": 0.017377539070175693
+            },
+            "late_thick_coverage": 0.014260869565217391,
+            "late_thick_run_widths": 0.125,
+            "initial_tip_wet_stock": {
+              "tip": 136.39471769332886,
+              "belly": 1046.5322713851929,
+              "skin": 0.244502686956646,
+              "pocket": 0.685767509508878
+            },
+            "after_stroke_stock": {
+              "tip": 118.93977332115173,
+              "belly": 866.0065040588379,
+              "skin": 0.04471967255420556,
+              "pocket": 0.09897837501193862
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 790.53217,
+            "pressure_displacement": 271.15095590319527,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00016,
+            "late_direct_by_store": {
+              "tip": 112.72222950577208,
+              "skin": 19.980465689868762
+            },
+            "late_thick_coverage": 0.7513043478260869,
+            "late_thick_run_widths": 1.05,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 171.28987741470337,
+              "belly": 1345.9798698425293,
+              "skin": 3.3563156835734844,
+              "pocket": 12.598646022379398
+            },
+            "modeled_yield_events": 173
+          },
+          {
+            "pull": 2,
+            "gross": 357.19197,
+            "pressure_displacement": 234.87964082517328,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.000149,
+            "late_direct_by_store": {
+              "tip": 53.34821071780972,
+              "skin": 0.5683025713825789
+            },
+            "late_thick_coverage": 0.3412173913043478,
+            "late_thick_run_widths": 0.35,
+            "initial_tip_wet_stock": {
+              "tip": 171.28987741470337,
+              "belly": 1345.9798698425293,
+              "skin": 3.3563156835734844,
+              "pocket": 12.598646022379398
+            },
+            "after_stroke_stock": {
+              "tip": 135.13924622535706,
+              "belly": 1039.9898471832275,
+              "skin": 0.24331732879266665,
+              "pocket": 0.6603407128714025
+            },
+            "modeled_yield_events": 290
+          },
+          {
+            "pull": 3,
+            "gross": 197.09223,
+            "pressure_displacement": 187.91848531264918,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.000301163634162549,
+            "late_direct_by_store": {
+              "tip": 6.607313413729813,
+              "skin": 0.01757247128680866
+            },
+            "late_thick_coverage": 0.02191304347826087,
+            "late_thick_run_widths": 0.025,
+            "initial_tip_wet_stock": {
+              "tip": 135.13924622535706,
+              "belly": 1039.9898471832275,
+              "skin": 0.24331732879266665,
+              "pocket": 0.6603407128714025
+            },
+            "after_stroke_stock": {
+              "tip": 118.03203058242798,
+              "belly": 860.7659168243408,
+              "skin": 0.0437257910205722,
+              "pocket": 0.09869793932011817
+            },
+            "modeled_yield_events": 374
+          }
+        ],
+        "film-flow": [
+          {
+            "pull": 1,
+            "gross": 779.41575,
+            "pressure_displacement": 266.45869986925754,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 3.3e-05,
+            "late_direct_by_store": {
+              "tip": 108.5392912855648,
+              "skin": 20.24654050801416
+            },
+            "late_thick_coverage": 0.7659130434782608,
+            "late_thick_run_widths": 1.025,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 174.23270869255066,
+              "belly": 1353.3537044525146,
+              "skin": 3.6529244668781757,
+              "pocket": 13.101924479007721
+            },
+            "modeled_yield_events": 177
+          },
+          {
+            "pull": 2,
+            "gross": 355.89227,
+            "pressure_displacement": 235.54059619627014,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2e-06,
+            "late_direct_by_store": {
+              "tip": 53.7196412581726,
+              "skin": 0.6247619771409365
+            },
+            "late_thick_coverage": 0.33843478260869564,
+            "late_thick_run_widths": 0.375,
+            "initial_tip_wet_stock": {
+              "tip": 174.23270869255066,
+              "belly": 1353.3537044525146,
+              "skin": 3.6529244668781757,
+              "pocket": 13.101924479007721
+            },
+            "after_stroke_stock": {
+              "tip": 137.40167117118835,
+              "belly": 1050.0557012557983,
+              "skin": 0.2563303824075962,
+              "pocket": 0.735320036765188
+            },
+            "modeled_yield_events": 310
+          },
+          {
+            "pull": 3,
+            "gross": 201.12328,
+            "pressure_displacement": 191.1412966656068,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 9.617829698527203e-05,
+            "late_direct_by_store": {
+              "tip": 6.554502187876402,
+              "skin": 0.018515914816820037
+            },
+            "late_thick_coverage": 0.02017391304347826,
+            "late_thick_run_widths": 0.15,
+            "initial_tip_wet_stock": {
+              "tip": 137.40167117118835,
+              "belly": 1050.0557012557983,
+              "skin": 0.2563303824075962,
+              "pocket": 0.735320036765188
+            },
+            "after_stroke_stock": {
+              "tip": 119.36936736106873,
+              "belly": 867.8118333816528,
+              "skin": 0.04435912304678813,
+              "pocket": 0.10008325026137754
+            },
+            "modeled_yield_events": 396
+          }
+        ]
+      }
+    }
+  },
+  "flow-grid": {
+    "grid": true,
+    "fine": false,
+    "active_receivers": true,
+    "cases": {
+      "prepared/Wipe left": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 325.72822,
+            "pressure_displacement": 67.20528676349906,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 4.7e-05,
+            "late_direct_by_store": {
+              "tip": 43.09626920773067,
+              "skin": 7.999612212287902
+            },
+            "late_thick_coverage": 0.45362318840579713,
+            "late_thick_run_widths": 1.925,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 79.26849114894867,
+              "belly": 558.1479053497314,
+              "skin": 2.8781625758856535,
+              "pocket": 6.712693814188242
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 130.36094,
+            "pressure_displacement": 50.27094973368478,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 3.069052252158144e-05,
+            "late_direct_by_store": {
+              "tip": 24.07271550194274,
+              "skin": 0.6032422439160849
+            },
+            "late_thick_coverage": 0.09492753623188406,
+            "late_thick_run_widths": 1.175,
+            "initial_tip_wet_stock": {
+              "tip": 79.26849114894867,
+              "belly": 558.1479053497314,
+              "skin": 2.8781625758856535,
+              "pocket": 6.712693814188242
+            },
+            "after_stroke_stock": {
+              "tip": 66.89536786079407,
+              "belly": 447.96711349487305,
+              "skin": 0.7154016784547359,
+              "pocket": 1.0685022361576557
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 69.06677,
+            "pressure_displacement": 36.7091590130418,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 1.87354901299841e-05,
+            "late_direct_by_store": {
+              "tip": 5.078862486838912,
+              "skin": 0.02153614522933739
+            },
+            "late_thick_coverage": 0.0,
+            "late_thick_run_widths": null,
+            "initial_tip_wet_stock": {
+              "tip": 66.89536786079407,
+              "belly": 447.96711349487305,
+              "skin": 0.7154016784547359,
+              "pocket": 1.0685022361576557
+            },
+            "after_stroke_stock": {
+              "tip": 60.64134621620178,
+              "belly": 386.15017890930176,
+              "skin": 0.39359266520421843,
+              "pocket": 0.39448230795096606
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 329.63803,
+            "pressure_displacement": 64.22234672248955,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.5e-05,
+            "late_direct_by_store": {
+              "tip": 44.20244655298568,
+              "skin": 7.934645846372463
+            },
+            "late_thick_coverage": 0.4409420289855073,
+            "late_thick_run_widths": 0.675,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 78.1539112329483,
+              "belly": 555.5453701019287,
+              "skin": 2.817173272371292,
+              "pocket": 6.581016641110182
+            },
+            "modeled_yield_events": 106
+          },
+          {
+            "pull": 2,
+            "gross": 130.59326,
+            "pressure_displacement": 47.245182636951505,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 8.5e-05,
+            "late_direct_by_store": {
+              "tip": 24.14817603995364,
+              "skin": 0.5941791198703199
+            },
+            "late_thick_coverage": 0.11557971014492753,
+            "late_thick_run_widths": 0.275,
+            "initial_tip_wet_stock": {
+              "tip": 78.1539112329483,
+              "belly": 555.5453701019287,
+              "skin": 2.817173272371292,
+              "pocket": 6.581016641110182
+            },
+            "after_stroke_stock": {
+              "tip": 66.12440288066864,
+              "belly": 444.60808086395264,
+              "skin": 0.7074962903768669,
+              "pocket": 1.0641749780625105
+            },
+            "modeled_yield_events": 190
+          },
+          {
+            "pull": 3,
+            "gross": 68.16836,
+            "pressure_displacement": 35.03007229000244,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 9.6e-05,
+            "late_direct_by_store": {
+              "tip": 5.467175913440404,
+              "skin": 0.023269944032735676
+            },
+            "late_thick_coverage": 0.030434782608695653,
+            "late_thick_run_widths": 0.075,
+            "initial_tip_wet_stock": {
+              "tip": 66.12440288066864,
+              "belly": 444.60808086395264,
+              "skin": 0.7074962903768669,
+              "pocket": 1.0641749780625105
+            },
+            "after_stroke_stock": {
+              "tip": 60.061052203178406,
+              "belly": 383.48508167266846,
+              "skin": 0.3942983180983149,
+              "pocket": 0.3953544028336182
+            },
+            "modeled_yield_events": 240
+          }
+        ],
+        "film-flow": [
+          {
+            "pull": 1,
+            "gross": 320.93443,
+            "pressure_displacement": 65.70789618262016,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 6.84110749489264e-05,
+            "late_direct_by_store": {
+              "tip": 43.3961509349188,
+              "skin": 8.493218864761346
+            },
+            "late_thick_coverage": 0.4358695652173913,
+            "late_thick_run_widths": 0.625,
+            "initial_tip_wet_stock": {
+              "tip": 173.0590991973877,
+              "belly": 653.7661018371582,
+              "skin": 145.91032791137695,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 80.06495130062103,
+              "belly": 561.696141242981,
+              "skin": 2.9481238555163145,
+              "pocket": 7.09193902881816
+            },
+            "modeled_yield_events": 110
+          },
+          {
+            "pull": 2,
+            "gross": 131.02721,
+            "pressure_displacement": 49.52794390003978,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.969573016453069e-05,
+            "late_direct_by_store": {
+              "tip": 24.098597771201106,
+              "skin": 0.6511905681485175
+            },
+            "late_thick_coverage": 0.10833333333333334,
+            "late_thick_run_widths": 0.3,
+            "initial_tip_wet_stock": {
+              "tip": 80.06495130062103,
+              "belly": 561.696141242981,
+              "skin": 2.9481238555163145,
+              "pocket": 7.09193902881816
+            },
+            "after_stroke_stock": {
+              "tip": 67.5834732055664,
+              "belly": 451.36553859710693,
+              "skin": 0.7212558222516325,
+              "pocket": 1.1036913469433784
+            },
+            "modeled_yield_events": 201
+          },
+          {
+            "pull": 3,
+            "gross": 71.11644,
+            "pressure_displacement": 36.84177830429883,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0001437968234085929,
+            "late_direct_by_store": {
+              "tip": 4.978818730805598,
+              "skin": 0.022240317279701986
+            },
+            "late_thick_coverage": 0.003260869565217391,
+            "late_thick_run_widths": 0.087,
+            "initial_tip_wet_stock": {
+              "tip": 67.5834732055664,
+              "belly": 451.36553859710693,
+              "skin": 0.7212558222516325,
+              "pocket": 1.1036913469433784
+            },
+            "after_stroke_stock": {
+              "tip": 60.94999897480011,
+              "belly": 387.9267826080322,
+              "skin": 0.38999304928858697,
+              "pocket": 0.39080737181939185
+            },
+            "modeled_yield_events": 250
+          }
+        ]
+      },
+      "prepared/Loaded": {
+        "current": [
+          {
+            "pull": 1,
+            "gross": 783.80202,
+            "pressure_displacement": 135.93283506147404,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.0002,
+            "late_direct_by_store": {
+              "tip": 109.78971108674409,
+              "skin": 19.84375695829271
+            },
+            "late_thick_coverage": 0.7905797101449276,
+            "late_thick_run_widths": 2.85,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 173.3893256187439,
+              "belly": 1350.8069705963135,
+              "skin": 3.5300808511674404,
+              "pocket": 12.228444255888462
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 2,
+            "gross": 353.724,
+            "pressure_displacement": 114.62395596665216,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.000216,
+            "late_direct_by_store": {
+              "tip": 53.853911808147835,
+              "skin": 0.5677924109995519
+            },
+            "late_thick_coverage": 0.32065217391304346,
+            "late_thick_run_widths": 1.025,
+            "initial_tip_wet_stock": {
+              "tip": 173.3893256187439,
+              "belly": 1350.8069705963135,
+              "skin": 3.5300808511674404,
+              "pocket": 12.228444255888462
+            },
+            "after_stroke_stock": {
+              "tip": 136.720929145813,
+              "belly": 1048.6368885040283,
+              "skin": 0.24062725339317836,
+              "pocket": 0.6323620630428195
+            },
+            "modeled_yield_events": 0
+          },
+          {
+            "pull": 3,
+            "gross": 199.31554,
+            "pressure_displacement": 90.40725367313892,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.000369,
+            "late_direct_by_store": {
+              "tip": 6.487663021177963,
+              "skin": 0.016497047573260225
+            },
+            "late_thick_coverage": 0.008695652173913044,
+            "late_thick_run_widths": 0.025,
+            "initial_tip_wet_stock": {
+              "tip": 136.720929145813,
+              "belly": 1048.6368885040283,
+              "skin": 0.24062725339317836,
+              "pocket": 0.6323620630428195
+            },
+            "after_stroke_stock": {
+              "tip": 119.05180239677429,
+              "belly": 867.730749130249,
+              "skin": 0.04051094814111107,
+              "pocket": 0.09205312014819356
+            },
+            "modeled_yield_events": 0
+          }
+        ],
+        "film-slide": [
+          {
+            "pull": 1,
+            "gross": 788.80603,
+            "pressure_displacement": 135.22784607578066,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 3.9e-05,
+            "late_direct_by_store": {
+              "tip": 112.35511320742584,
+              "skin": 19.839657460942963
+            },
+            "late_thick_coverage": 0.7260869565217392,
+            "late_thick_run_widths": 1.125,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 171.80981373786926,
+              "belly": 1347.6393070220947,
+              "skin": 3.493651833385229,
+              "pocket": 12.008200645446777
+            },
+            "modeled_yield_events": 153
+          },
+          {
+            "pull": 2,
+            "gross": 357.11807,
+            "pressure_displacement": 110.65948614998811,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 2.9598978244393948e-05,
+            "late_direct_by_store": {
+              "tip": 53.321032354889226,
+              "skin": 0.5414117070286867
+            },
+            "late_thick_coverage": 0.34601449275362317,
+            "late_thick_run_widths": 0.4,
+            "initial_tip_wet_stock": {
+              "tip": 171.80981373786926,
+              "belly": 1347.6393070220947,
+              "skin": 3.493651833385229,
+              "pocket": 12.008200645446777
+            },
+            "after_stroke_stock": {
+              "tip": 135.3543736934662,
+              "belly": 1041.6322288513184,
+              "skin": 0.23319602115465088,
+              "pocket": 0.6131681213155389
+            },
+            "modeled_yield_events": 300
+          },
+          {
+            "pull": 3,
+            "gross": 197.56173,
+            "pressure_displacement": 87.13483411712745,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.000115,
+            "late_direct_by_store": {
+              "tip": 6.714135604824622,
+              "skin": 0.016450046041797728
+            },
+            "late_thick_coverage": 0.02644927536231884,
+            "late_thick_run_widths": 0.05,
+            "initial_tip_wet_stock": {
+              "tip": 135.3543736934662,
+              "belly": 1041.6322288513184,
+              "skin": 0.23319602115465088,
+              "pocket": 0.6131681213155389
+            },
+            "after_stroke_stock": {
+              "tip": 118.16636657714844,
+              "belly": 861.9734401702881,
+              "skin": 0.039628592864165965,
+              "pocket": 0.09166371640458237
+            },
+            "modeled_yield_events": 409
+          }
+        ],
+        "film-flow": [
+          {
+            "pull": 1,
+            "gross": 780.1761,
+            "pressure_displacement": 134.18198764024802,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 0.00013460131913234363,
+            "late_direct_by_store": {
+              "tip": 109.20237357815566,
+              "skin": 19.920856158338264
+            },
+            "late_thick_coverage": 0.7456521739130435,
+            "late_thick_run_widths": 1.1,
+            "initial_tip_wet_stock": {
+              "tip": 391.26834297180176,
+              "belly": 1583.9251441955566,
+              "skin": 348.5635542869568,
+              "pocket": 0.0
+            },
+            "after_stroke_stock": {
+              "tip": 174.32795429229736,
+              "belly": 1353.2638854980469,
+              "skin": 3.7108181938529015,
+              "pocket": 12.278413832187653
+            },
+            "modeled_yield_events": 159
+          },
+          {
+            "pull": 2,
+            "gross": 353.10496,
+            "pressure_displacement": 111.99612407271621,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 7.261285031745501e-05,
+            "late_direct_by_store": {
+              "tip": 53.87346584531919,
+              "skin": 0.6009307276114878
+            },
+            "late_thick_coverage": 0.3253623188405797,
+            "late_thick_run_widths": 0.325,
+            "initial_tip_wet_stock": {
+              "tip": 174.32795429229736,
+              "belly": 1353.2638854980469,
+              "skin": 3.7108181938529015,
+              "pocket": 12.278413832187653
+            },
+            "after_stroke_stock": {
+              "tip": 137.5682566165924,
+              "belly": 1051.9849863052368,
+              "skin": 0.2466243237275839,
+              "pocket": 0.676181081449613
+            },
+            "modeled_yield_events": 310
+          },
+          {
+            "pull": 3,
+            "gross": 201.96888,
+            "pressure_displacement": 89.3831036470283,
+            "dry_or_wet_pickup": 0.0,
+            "balance": 3.356834429268929e-05,
+            "late_direct_by_store": {
+              "tip": 6.648957335135375,
+              "skin": 0.017275739440469968
+            },
+            "late_thick_coverage": 0.021376811594202898,
+            "late_thick_run_widths": 0.025,
+            "initial_tip_wet_stock": {
+              "tip": 137.5682566165924,
+              "belly": 1051.9849863052368,
+              "skin": 0.2466243237275839,
+              "pocket": 0.676181081449613
+            },
+            "after_stroke_stock": {
+              "tip": 119.3982400894165,
+              "belly": 868.9753160476685,
+              "skin": 0.0399903276378004,
+              "pocket": 0.0935790845687734
+            },
+            "modeled_yield_events": 423
+          }
+        ]
+      }
+    }
+  }
+}
