@@ -57,9 +57,9 @@ def panel():
     add("wet_over_set", clean(), wipe_path(242, 342, 115, .98))
     add("set_control", clean(), wipe_path(242, 342, 189, .98))
     add("loaded", wipe_path(80, 440, 255, .98))
-    add("loaded_receiver", dict(op="stroke", tool=PAD, points=[[0, 500, 190, .85, 90]]))
+    add("loaded_receiver", dict(op="stroke", tool=PAD, points=[[0, 574, 190, .85, 90]]))
     add("cleaned", clean())
-    add("clean_receiver", dict(op="stroke", tool=PAD, points=[[0, 500, 190, .85, 90]]))
+    add("clean_receiver", dict(op="stroke", tool=PAD, points=[[0, 574, 111, .85, 90]]))
     add("repaint", dict(op="load", color="#e7c27f", amount=.50),
         dict(op="stroke", points=[[0, 260, 115, .16, 90], [380, 331, 111, .42, 90]]))
     return doc, marks

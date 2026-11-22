@@ -24,7 +24,7 @@ class CanvasWipingPad(unittest.TestCase):
         ground_wipe = (270, 36, 55, 14)
         layered_wipe = (270, 109, 55, 12)
         fixed_control = (270, 182, 55, 14)
-        receiver = (490, 177, 20, 26)
+        receiver = (564, 177, 20, 26)
         crops = (light_dab, ground_wipe, layered_wipe, fixed_control, receiver)
         observations = {}
         names = {revision: name for name, revision in marks.items()}
