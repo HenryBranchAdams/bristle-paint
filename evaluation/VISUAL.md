@@ -61,3 +61,25 @@ python evaluation/visual_cases.py tally work/engine-packet work/engine-packet/ro
 Tally verifies the image hashes and preserves each judgment, reviewer, case, revision, dimension, count and uncertainty. Left/right preferences become candidate-relative wins or losses after reveal. The initial zero-reviewer result records the absence of ballots. Pixel changes and native height deltas locate differences. Human reviewers decide their artistic significance.
 
 To promote a reviewed candidate, retain its v1 run directory, comparison directory, ballots and results together. Record the selected run path and commit in the review decision. Pass that saved run as the baseline in the next packet. Existing directories and results retain their identities. The optional FFrames CPU pipeline remains available through the shared relief case. These packets use the browser profile.
+
+## Retained milestone run
+
+The 23 MB evidence archive on the reviewed topic commit contains both complete native runs, public measurement ZIPs, BRSL snapshots, and both comparison directories. Unpack it into a fresh directory and open `engine-packet/review/index.html` or `renderer-packet/review/index.html`. The adjacent `report.md` and `reveal.json` are for the coordinator. [Download milestone evidence](https://github.com/HenryBranchAdams/bristle-paint/raw/06d380b4df4907294cf0ca29f694d88925a894f2/evaluation/visual_evidence/milestone-1.tar.xz)
+
+The archive SHA-256 is `3eef8406b864db96b7117b5bca502a1d65c70f0d14f2ccb28d4ef886735051dc`. Main retains the pinned inputs and packet generator.
+
+```sh
+mkdir -p work/retained-1
+tar -xJf /path/to/milestone-1.tar.xz -C work/retained-1
+```
+
+| Actual run | Observation |
+| --- | --- |
+| Fixed actions | Historical kernel `e93051ff085ad0e7` and current `b5829fc333f6fc1a` each passed 8/8 captures. Across 17 checkpoints, unlit RGB, physical height and paired images matched. |
+| Fixed native | Viewer `bdd714e` and the viewer at the issue base consumed the same 17 current snapshots. The 17 ordinary raking pairs matched. |
+| Controls | Both packets retained the brush/knife/pad revision 4 control at 100 µm native pitch. The flat substitution changed 47,330 of 230,400 raking pixels. Both overview and detail had zero changed pixels. The independent repeat had zero changed pixels in all three views. |
+| Provenance example | The highest site on that tool panel was (43, 65). Free surface was 85.803 µm above datum and local ground was 13.000 µm above datum. |
+| Review | Each packet has 19 pairs and 82 dimension rows. No human ballots were collected during implementation. |
+| Backends | Chromium 156.0.8078.79, SwiftShader WebGL2, Three.js 0.182.0. Both builds used the dielectric MeshPhysicalMaterial with metalness 0, roughness 0.73 and clearcoat 0.10. The Cloud shell had neither Cargo nor fframes-cargo. FFrames and hardware GPU captures were unexecuted. |
+
+The captures used the clean harness at `d1c968dbc78cd1be9a66209da46696b087e88a42` and its overlay on `cc4fbcce264d2bfc87afc2e54a347244f6382614`. The packet generator digest is recorded in each reveal. Native field and rendered-pixel equality characterize these builds on this corpus. A completed independent human review remains pending.
