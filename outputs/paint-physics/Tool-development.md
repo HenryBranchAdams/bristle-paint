@@ -47,3 +47,25 @@ The Linux knife workspace reported one channel level of drift at seven pixels ag
 | [#6 Brush profiles](https://github.com/HenryBranchAdams/bristle-paint/issues/6) | [Mechanically distinct flats](codex://threads/6b035856-4aec-83ea-ae42-1077969030f0) | `tools/brush-profiles` |
 
 The branches use `0e5252c` as their common base. Blade and sponge work share the existing wet-tool storage and transfer. Brush profiles extend the current width-based configuration with opt-in contact differences. Coordination owns the shared bindings, serialized settings, compatibility checks and combined replay. Review changes to the native dispatch and Python schema together before merging. Compare the original tool and brush in their unchanged configurations, including the journal written by the first combined runtime.
+
+
+## Tool-family release
+
+The combined build keeps the original brush, knife and pad paths and adds the tested opt-in profiles and sponge. It carries the four implementation receipts together.
+
+- [Blade profiles](Blade-profiles.md) from [the blade cloud branch at 73836b4](https://github.com/HenryBranchAdams/bristle-paint/commit/73836b4). Time-aware firm support gives the same deposit after an explicit wait or an equally long raised-brush action. The stable comparison is even spreading and gross displacement. Fine terminal ridge height remains sensitive to sampling.
+- [Porous sponge](Porous-sponge.md) from [the sponge cloud branch at 947c405](https://github.com/HenryBranchAdams/bristle-paint/commit/947c405). The combined branch adds FFrames replays of the matched dab and drag study and the windward bank passage.
+- [Brush profiles](Brush-profiles.md) from [the brush cloud branch at 768c3a2](https://github.com/HenryBranchAdams/bristle-paint/commit/768c3a2). The combined branch includes the standard-library test fix and renders the headland passage from the archived paired fields.
+- [Native surface format](../../integrations/web-viewer/SURFACE.md) from [the format cloud branch at 923ae18](https://github.com/HenryBranchAdams/bristle-paint/commit/923ae18). Its committed fixture gives the browser and FFrames the same payloads even across native platforms.
+
+On Apple Silicon, kernel `e93051ff085ad0e7` passed the strict 56-group regression. The exact prior runtime matched the mixed-tool journal, its retained-knife continuation, and the 51-action *Cutbank at Dusk* native state. Thirty-three focused tests covered tool choice, combined contact, checkpoint restoration, replay and the snapshot contract. The combined crossing exercises a card, firm sparse brush, sponge, wiping pad and compliant edge on one patch of wet paint, with every stroke changing its registered RGB and height.
+
+## Interactive viewer work
+
+| Issue | Cloud thread | Branch |
+| --- | --- | --- |
+| [#10 Surface contract](https://github.com/HenryBranchAdams/bristle-paint/issues/10) | [Native surface contract](codex://threads/6b035b75-4030-83e9-b1a7-c15c864360e5) | `tools/native-surface-contract` |
+| [#11 Browser surface](https://github.com/HenryBranchAdams/bristle-paint/issues/11) | [Native browser surface](codex://threads/6b035d0c-3068-83ea-9f84-dd77179a40c4) | `tools/browser-surface-viewer` |
+| [#12 Live publication](https://github.com/HenryBranchAdams/bristle-paint/issues/12) | [Live painting publication](codex://threads/6b035d05-5c20-83ea-a5f5-b7f6c027b0e5) | `tools/live-surface-publication` |
+
+The two consumers began against v1 at `78398e1`. The renderer owns decoding and applying wire frames in TypeScript. The bridge owns transport, delivery and observation of committed session state. Coordination checks both against the same native fixture before linking them in the live demo.
