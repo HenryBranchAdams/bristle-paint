@@ -29,3 +29,10 @@ Keep writes behind these helpers so the tools share layer order, workability, op
 | [#3 Canvas-wiping pad](https://github.com/HenryBranchAdams/bristle-paint/issues/3) | [Canvas-wiping pad](codex://threads/6b0350eb-2958-83ea-a3bf-6eb5178ab0eb) | [`tools/canvas-wiping-pad`](https://github.com/HenryBranchAdams/bristle-paint/tree/tools/canvas-wiping-pad) |
 
 Coordination shares the native foundation from `tools/shared-wet-tools`. Each development branch can add and test its contact include independently. The combined study will exercise tool switching against one journal.
+
+
+## First milestone integration review
+
+The production engine and the knife and pad regressions landed together at [0f061e6](https://github.com/HenryBranchAdams/bristle-paint/commit/0f061e6c029e077fecc6db6ed83a16004805ed0d). The pad cloud branch’s final commit labeled the four comparison views. The final knife cloud commit added an independent rendering of the same panel, which is linked below. The main study keeps the clip made on the combined kernel. The separate cloud workspaces shared the established contract and both supplied tests for retention, workability, and native replay.
+
+The Linux knife workspace reported one channel level of drift at seven pixels against the stored wet-crossing reference. Its same-host archived comparison matched. The strict stored-reference suite passed on the combined kernel on Apple Silicon. This is a platform-specific observation. [Cloud knife replay](https://github.com/HenryBranchAdams/bristle-paint/blob/07a583465eec142affebe986d0be90ab5f7add0e/outputs/paint-physics/evidence/painting-knife/panel-fframes.mp4) · [Combined native replay and material evidence](Knife-pad-integration.md)
