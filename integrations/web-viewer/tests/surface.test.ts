@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+import { createGeometry, refreshRelief } from '../src/mesh'
+import { decodeFrame, reconstruct, ResyncRequired } from '../src/surface'
+
+const fixture = (name: string) => readFileSync(new URL(`../fixtures/${name}.brsl`, import.meta.url))
+const messages = ['ground', 'load', 'brush', 'knife', 'pad'].map(name => decodeFrame(fixture(name)))
+
+test('reconstructs all five paired engine states and matches the contract receipt', () => {
+  const [ground, load, ...patches] = messages
+  let state = reconstruct(undefined, ground)
+  assert.deepEqual(state.layout.view, [12, 40, 110, 40])
+  assert.deepEqual(state.layout.capture, [11, 39, 112, 42])
+  const loaded = reconstruct(state, load)
+  assert.equal(loaded.rgb, state.rgb)
+  assert.equal(loaded.heights, state.heights)
+  state = loaded
+  for (const patch of patches) state = reconstruct(state, patch)
+  assert.equal(state.stamp.revision, 4)
+  assert.equal(state.stamp.nativeMs, 970)
+  const heightBytes = Buffer.alloc(state.heights.length * 4)
+  state.heights.forEach((height, i) => heightBytes.writeFloatLE(height, i * 4))
+  assert.equal(createHash('sha256').update(state.rgb).update(heightBytes).digest('hex'),
+    'c311a26e04ede1b12c9a69f95bacc904e7483c8eaddfe3de2cfb67f52accbe13')
+})
+
+test('rejects malformed frames before reconstructing', () => {
+  const raw = fixture('ground')
+  const header = raw.readUInt32LE(8)
+  function edit(rewrite: (json: string) => string) {
+    const json = Buffer.from(rewrite(raw.toString('ascii', 12, 12 + header)))
+    const prefix = Buffer.from(raw.subarray(0, 12))
+    prefix.writeUInt32LE(json.length, 8)
+    return Buffer.concat([prefix, json, raw.subarray(12 + header)])
+  }
+  assert.throws(() => decodeFrame(raw.subarray(0, -1)), /payload length/)
+  assert.throws(() => decodeFrame(Buffer.concat([raw, Buffer.alloc(1)])), /payload length/)
+  assert.throws(() => decodeFrame(edit(json => json.replace('"canvas":[160,150]', '"canvas":[16e1,150]'))), /Invalid canvas/)
+  assert.throws(() => decodeFrame(edit(json => json.replace('"phase":', '"phase":"committed","ph\\u0061se":'))), /Duplicate/)
+  assert.throws(() => decodeFrame(edit(json => json.replace('"phase":', '"extra":0,"phase":'))), /Invalid metadata keys/)
+  const badHeight = Buffer.from(raw)
+  badHeight.writeUInt32LE(0x7fc00000, badHeight.length - 4)
+  assert.throws(() => decodeFrame(badHeight), /Nonfinite height/)
+  const badVersion = Buffer.from(raw)
+  badVersion.writeUInt32LE(2, 4)
+  assert.throws(() => decodeFrame(badVersion), /Unsupported/)
+})
+
+test('ignores stale delivery and requires an exact base or a selected replacement', () => {
+  const [ground, load, brush] = messages
+  const state = reconstruct(undefined, ground)
+  assert.equal(reconstruct(state, ground), state)
+  assert.throws(() => reconstruct(state, brush), ResyncRequired)
+  assert.throws(() => reconstruct(undefined, load), ResyncRequired)
+  const replacement = { ...ground, layout: { ...ground.layout, source: ['engine', 'kernel', 'painting', 'new'] as const } }
+  assert.throws(() => reconstruct(state, replacement), ResyncRequired)
+  assert.equal(reconstruct(state, replacement, true).layout.source[3], 'new')
+  assert.throws(() => reconstruct(state, { ...load, stamp: { ...load.stamp, revision: 0 } }), ResyncRequired)
+})
+
+test('registers native centers and extents, uses the capture halo, and retains albedo UVs when flat', () => {
+  const ground = reconstruct(undefined, messages[0])
+  const heights = ground.heights.map((_, i) => (i % 112) * 25 + Math.floor(i / 112) * 50)
+  const surface = { ...ground, heights }
+  const geometry = createGeometry(surface, false)
+  const position = geometry.getAttribute('position')
+  const normal = geometry.getAttribute('normal')
+  const uv = geometry.getAttribute('uv')
+  const center = 113
+  const near = (actual: number, expected: number) => assert.ok(Math.abs(actual - expected) < 1e-7)
+  near(position.getX(0), -0.0055)
+  near(position.getZ(0), -0.002)
+  near(position.getX(center), -0.00545)
+  near(position.getZ(center), -0.00195)
+  near(position.getY(center), 75e-6)
+  near(uv.getX(center), 1.5 / 112)
+  near(uv.getY(center), 1.5 / 42)
+  near(normal.getX(center), -0.25 / Math.hypot(0.25, 1, 0.5))
+  near(normal.getZ(center), -0.50 / Math.hypot(0.25, 1, 0.5))
+  heights[112] += 100 // Change only an invisible left halo sample.
+  const before = normal.getX(center)
+  refreshRelief(geometry, surface, false, [0, 1, 1, 1])
+  assert.notEqual(normal.getX(center), before)
+  assert.equal(normal.getX(center - 1), normal.getX(center))
+  refreshRelief(geometry, surface, true, [0, 0, 112, 42])
+  assert.equal(position.getY(center), 0)
+  assert.deepEqual([normal.getX(center), normal.getY(center), normal.getZ(center)].map(v => v + 0), [0, 1, 0])
+  near(uv.getX(center), 1.5 / 112)
+})
+
+test('incremental displacement and normals exactly match each complete mesh rebuild', () => {
+  let state = reconstruct(undefined, messages[0])
+  const geometry = createGeometry(state, false)
+  for (const frame of messages.slice(1)) {
+    state = reconstruct(state, frame)
+    for (const { rect } of frame.blocks) refreshRelief(geometry, state, false, rect)
+    const rebuilt = createGeometry(state, false)
+    assert.deepEqual(geometry.getAttribute('position').array, rebuilt.getAttribute('position').array)
+    assert.deepEqual(geometry.getAttribute('normal').array, rebuilt.getAttribute('normal').array)
+  }
+})
