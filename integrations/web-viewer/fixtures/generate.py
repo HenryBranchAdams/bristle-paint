@@ -62,10 +62,14 @@ def generate(directory):
                     result = session.handle(dict(id=name, **action))
                 action_ms = 1000 * (perf_counter() - start)
                 engine = session.engine
+                before = (session.revision, session.digest, list(session.db.iterdump()),
+                          engine.stats(), engine.canvas_amount())
                 start = perf_counter()
                 target = extract(engine, painting=PAINTING, epoch=EPOCH, sequence=sequence,
                                  revision=session.revision, digest=session.digest, crop=VIEW)
                 extraction_ms = 1000 * (perf_counter() - start)
+                assert before == (session.revision, session.digest, list(session.db.iterdump()),
+                                  engine.stats(), engine.canvas_amount())
                 start = perf_counter()
                 frame = make_update(previous, target)
                 comparison_ms = 1000 * (perf_counter() - start)

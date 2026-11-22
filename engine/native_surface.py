@@ -152,6 +152,8 @@ def make_update(base, target):
         return target
     _successor(base, target)
     _require(target.stamp.sequence > base.stamp.sequence, "target must advance sequence")
+    if base.rgb == target.rgb and base.height == target.height:
+        return Update(target.layout, target.stamp, base.stamp.sequence, ())
     _, _, width, height = target.layout.capture
     cols, rows = _grid(target.layout)
     if cols * rows > MAX_TILES:
