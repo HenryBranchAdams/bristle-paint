@@ -205,8 +205,8 @@ def ground_config(ground, canvas_width, canvas_height, scale):
     fields(ground, ("sample_id", "width", "height", "pitch_mm", "mm_per_unit", "datum_um",
                     "full_indent_um", "paint_unit_um", "height_um_f32le", "contact_sampling", "tuft_surface",
                     "tip_transfer"), "ground_map")
-    if "tip_transfer" in ground and ground["tip_transfer"] != "local_relief":
-        raise ValueError("ground_map.tip_transfer must be local_relief")
+    if "tip_transfer" in ground and ground["tip_transfer"] not in ("local_relief", "scumble_relief"):
+        raise ValueError("ground_map.tip_transfer must be local_relief or scumble_relief")
     if ground.get("tuft_surface", "bare") not in ("bare", "firm_at_touchdown"):
         raise ValueError("ground_map.tuft_surface must be bare or firm_at_touchdown")
     if ground.get("contact_sampling", "cell") not in ("cell", "source_tip", "source_area"):
@@ -525,14 +525,18 @@ class Engine:
                     raise ValueError("could not set the measured ground")
                 if g.get("tuft_surface") == "firm_at_touchdown":
                     self.lib.bp_firm_tuft_bed(self.handle, 1)
-                if g.get("tip_transfer") == "local_relief":
-                    # Bind only for documents that request the new rule so bench
-                    # tools can still load a historical native library.
+                if g.get("tip_transfer") in ("local_relief", "scumble_relief"):
+                    # Bind optional rules on demand for bench tools using historical libraries.
                     set_relief = self.lib.bp_tip_relief
                     set_relief.argtypes = [ct.c_void_p, ct.c_int]
                     set_relief.restype = None
                     span = max(1, round(.10 * self.pixels_per_unit / g["mm_per_unit"]))
                     set_relief(self.handle, span)
+                if g.get("tip_transfer") == "scumble_relief":
+                    set_scumble = self.lib.bp_scumble_relief
+                    set_scumble.argtypes = [ct.c_void_p, ct.c_int]
+                    set_scumble.restype = None
+                    set_scumble(self.handle, 1)
             except BaseException:
                 self.close()
                 raise

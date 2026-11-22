@@ -198,7 +198,7 @@ def cli(*args, requests=()):
 
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
-    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012")
+    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"

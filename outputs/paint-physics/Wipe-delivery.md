@@ -35,3 +35,21 @@ The ordinary replays and observed replays matched in pixels and final statistics
 python3 bench/wipe_delivery.py
 python3 bench/wipe_delivery.py --pocket-flow
 ```
+
+## Let the lightly supplied tip print on local rises
+
+The scumble option concentrates a lightly supplied tip's direct deposit on the higher parts of the firm receiving surface under its footprint. It averages along the tip's travel before weighting the sites, then normalizes the request before the usual inventory and uptake limits. This reduces the tendency to print a dot on every tall crossing of the weave. The 4 µm weighting length is an empirical setting. It applies to the direct tip, with less influence as the brush lifts or the tip fills.
+
+On the 50 µm prepared proxy, three pulls after the same edge wipe delivered 72.72, 37.10 and 22.43 native units with oil-fast. Scumble relief delivered 73.13, 36.93 and 22.39. Strong blue in the third body window rose from 0.04% to 0.51%. The increase survived halving the movement step and changing material pitch to 25 µm. Smooth-ground marks had little visible response. Loaded first-pull coverage held. By the third loaded pull, strong blue occupied 30.1% of the prepared body window, down from 32.6%, despite similar gross delivery. The tagged wet crossing and two clean receiver prints stayed close at all three samplings.
+
+![Oil-fast and scumble relief on the same two later pulls of Thaw at Dusk II](evidence/scumble-relief/Thaw-II-scumble.png)
+
+The frozen shoreline comparison used the same painted prefix and wet crossing. The two subsequent pulls show finer broken color on the underside of the ochre band. A blind reviewer working from the earlier matched images preferred that edge at native detail and could barely distinguish the silhouettes at whole-mark size. Some regular dots remain. Pressure redistribution fell about 5% on these two scumbled pulls. The two deeper crossing controls tracked forward and side ridges through material and movement refinement. Neither shoreline arm generated strong, reopening gaps in the loaded body. [Selected measurements](evidence/scumble-relief/measurements.json)
+
+Keep `--oil-fast` as the ordinary setup. For a deliberate scumble study, set `canvas.ground_map.tip_transfer` to `scumble_relief` in its starting JSON. The journal records the setting. Older reports that patched the tip allocation directly can be rerun at [e0a9c84](https://github.com/HenryBranchAdams/bristle-paint/tree/e0a9c84374e4be7114e61e0687f1ff32ec269f42/bench).
+
+```sh
+python3 bench/scumble_delivery.py clean /path/to/clean-scumble-checks
+python3 bench/scumble_delivery.py wet /path/to/wet-scumble-checks
+python3 bench/scumble_delivery.py thaw-ii /path/to/painted-scumble-checks
+```

@@ -4,6 +4,8 @@ Each gzip file contains a SQLite journal created by that commit's CLI. The study
 
 The `9932012` fixture uses the same fast-pressure actions and was written by the build before the set-underpaint option. On the reference host, the active engine replayed its PNG byte for byte and matched all 18 material archive members. The archive metadata records the rendering build.
 
+The `e0a9c84` fixture was written before the optional scumble transfer rule, with local relief and fast pressure. It also matched the original PNG and all 18 material members on the reference host.
+
 The regression opens and forks each fixture and paints a guarded follow-on stroke. It checks the original database rows, the fork's inherited settings and hashes, and the pixels and material statistics before and after continuation.
 
 For the compatibility decision, each original executable also authored a seven-action journal at 600 × 300 from its `artist-flat` study with resting flow disabled. The same wet crossing and two clean prints were rendered with both executables. The original and current builds then forked and appended the same wait. All four builds matched current output byte for byte in RGB and in 18 material export members, including ordered layer arrays, on the same Mac. Configuration, revision chain and material statistics also matched. The export metadata identifies each rendering executable. [Cross-build receipt](cross-build.json)

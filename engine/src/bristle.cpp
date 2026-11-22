@@ -430,6 +430,13 @@ struct Engine {
     double lift_film = 0, interhair_print = 0, edge_bead = 0, pickup_film = 0;
     std::vector<Cell> canvas;
     std::vector<FilmPixel> film_pixels;
+    struct TipReceiver {
+        int ix,iy;
+        float demand,coat_share,exposed_tooth,pickup_shape,coating,sheet;
+        double height_um=0.;
+    };
+    bool scumble_relief=false;
+    std::vector<TipReceiver> tip_receivers;
     std::vector<Brush> brushes;
     RidgeFlow ridge;
     LayerHistory layers;
@@ -1556,111 +1563,15 @@ struct Engine {
             if (flank_flux > 0)
                 flank_area = EllipticFootprint::oriented(flank_length, flank_width, ux, uy, half_dx, half_dy);
         }
-        for (int iy = y0; iy <= y1; ++iy)
-            for (int ix = x0; ix <= x1; ++ix) {
-                float rx = (ix + .5f) * pitch - x, ry = (iy + .5f) * pitch - y;
-                float dx = (ux * rx + uy * ry) / tip_along;
-                float dy = (ux * ry - uy * rx) / tip_across;
-                float shape = (integrate_footprint ? tip_area.mean<false>(rx, ry, pitch)
-                                                   : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
+        const float receiver_focus = scumble_relief ?
+            ease((.64f-fullness)/.35f) * (1.f-peel) : 0.f;
+        double highest=-std::numeric_limits<double>::infinity(), requested=0.;
+        if (receiver_focus > 0) tip_receivers.clear();
+        auto exchange_at = [&](TipReceiver site) {
+                auto [ix,iy,demand,coat_share,exposed_tooth,pickup_shape,coating,sheet,height_um]=site;
                 Cell &c = canvas[size_t(iy) * w + ix];
-                float pickup_shape = 0;
-                if (c.exposed.amount > 0 || c.pass.amount > 0 || (pickup_undercoat && c.buried.amount > 0)) {
-                    pickup_shape = stripe == 0 ? shape : pickup_norm *
-                        (integrate_footprint ? pickup_area.mean<false>(rx, ry, pitch)
-                                             : std::max(0.f, 1.f - (rx * rx + ry * ry) / (radius * radius)));
-                }
-                float sheet = 0;
-                if (sheet_flux > 0 && integrate_footprint) {
-                    sheet = sheet_flux * sheet_norm * sheet_area.mean<true>(rx, ry, pitch) * cell_area;
-                } else if (sheet_flux > 0) {
-                    float along = (ux * rx + uy * ry) / sheet_x;
-                    float across = (ux * ry - uy * rx) / sheet_y;
-                    float rim = std::max(0.f, 1.f - along * along - across * across);
-                    sheet = sheet_flux * sheet_norm * rim * rim * cell_area;
-                }
-                float coating = 0;
-                if (flank_flux > 0 && integrate_footprint) {
-                    coating = flank_flux * flank_norm * flank_area.mean<true>(rx, ry, pitch) * cell_area;
-                } else if (flank_flux > 0) {
-                    float along = (ux * rx + uy * ry) / flank_length;
-                    float across = (ux * ry - uy * rx) / flank_width;
-                    float rim = std::max(0.f, 1.f - along * along - across * across);
-                    coating = flank_flux * flank_norm * rim * rim * cell_area;
-                }
-                if (shape <= 0 && pickup_shape <= 0 && sheet <= 0 && coating <= 0)
-                    continue;
-                if (!contact_ground.limits.empty()) {
-                    // Paint depth is a volume per whole paint cell. Only the bare
-                    // support and the pressure law vary inside that inventory.
-                    double zero = -a.nominal_approach*full_indent_um - paint_unit_um*RidgeFlow::height(c);
-                    if (shape > 0)
-                        shape *= contact_ground.elliptical<false>(ix,iy,x,y,zero,
-                                                                  a.tip_overlap*full_indent_um,tip_area);
-                    if (pickup_shape > 0)
-                        pickup_shape *= contact_ground.elliptical<false>(ix,iy,x,y,zero,
-                                                                        a.tip_overlap*full_indent_um,pickup_area);
-                    if (coating > 0) {
-                        double depth = outside*paint_unit_um/(pi*flank_length*flank_width);
-                        coating *= contact_ground.elliptical<true>(ix,iy,x,y,zero-depth,depth,flank_area);
-                    }
-                    if (sheet > 0) {
-                        double depth = (a.tip.amount + a.skin.amount + (contact_feed.active() ? 0.f : a.belly.amount))
-                                       * paint_unit_um / (pi * sheet_x * sheet_y);
-                        sheet *= contact_ground.elliptical<true>(ix,iy,x,y,zero-depth,depth,sheet_area);
-                    }
-                    if (shape == 0 && pickup_shape == 0 && sheet == 0 && coating == 0)
-                        continue;
-                } else if (full_indent_um > 0) {
-                    // Solid contact and contact with an existing liquid layer can both
-                    // exchange paint. Shield neighboring low cells from a hair resting on a crest.
-                    double local = a.nominal_approach + free_surface_um(c) / full_indent_um;
-                    float support = a.tip_overlap > 0 ? unit(float(local / a.tip_overlap)) : 0.f;
-                    shape *= support;
-                    pickup_shape *= support;
-                    // The coating has a finite normal reach. Its supply and footprint
-                    // bound the average thickness it can carry across an open gap.
-                    if (local < 0) {
-                        double gap_um = -local * full_indent_um;
-                        double coat_um = outside * paint_unit_um / (pi * flank_length * flank_width);
-                        double sheet_um = (a.tip.amount + a.skin.amount + (contact_feed.active() ? 0.f : a.belly.amount)) * paint_unit_um /
-                                          (pi * sheet_x * sheet_y);
-                        coating *= coat_um > 0 ? unit(float(1.-gap_um/coat_um)) : 0.f;
-                        sheet *= sheet_um > 0 ? unit(float(1.-gap_um/sheet_um)) : 0.f;
-                    }
-                    if (shape == 0 && pickup_shape == 0 && sheet == 0 && coating == 0)
-                        continue;
-                }
-                expose(c, t, distance, width);
-                float exposed_tooth = surface_tooth(c);
-                const float tip_tooth = tip_relief_span > 0 ? local_tip_tooth(c) : exposed_tooth;
-                float tooth_range = .21f - .09f * dry;
-                float contact_grain = ease(.5f + (tip_tooth - threshold) / tooth_range);
-                contact_grain = blend(contact_grain, .16f + .63f * tip_tooth, skim);
-                // A wet bed can support the hair over a valley in the bare ground.
-                // Both previous wet strata support the brush. reachable() below limits
-                // which pigment it can actually draw through the current coat.
-                float wet_face = c.exposed.amount + (pickup_undercoat ? c.buried.amount : 0.f);
-                contact_grain = blend(contact_grain, 1.f, ease(wet_face / .45f) * (1.f - skim));
-                // The wet outside touches between yarn crowns before the solid tip.
-                // The measured surface overlap and the finite dose still bound the transfer.
-                if (coated_contact)
-                    contact_grain = blend(contact_grain, 1.f, covered_flank * (1.f - skim));
-                float demand = wanted * shape * contact_grain * (1.f - .97f * peel) * cell_area;
-                if (skim > 0) {
-                    // At light pressure the accessible fiber crowns fill first. Material
-                    // refused at a coated crown stays on the hair for the next contact.
-                    float crown_capacity = .056f + .070f * tip_tooth;
-                    float free = unit((crown_capacity - c.rubbed) / (.37f * crown_capacity));
-                    demand *= blend(1.f, free, crown_contact);
-                }
                 float skin_left = std::max(0.f, a.skin.amount - from_skin);
                 float tip_left = std::max(0.f, a.tip.amount - from_tip);
-                float side = a.rim_side * (rx * ferrule_x + ry * ferrule_y) / rim_span;
-                float rim = ease(.5f + (side + 2.f * rim_fraction - 1.f) / rim_softness);
-                float coat_share = blend(skin_fraction, rim, wet_coat);
-                if (split_wet_film)
-                    coat_share += (1.f-coat_share) * .5f * covered_flank;
                 float qs = std::min(skin_left, demand * coat_share);
                 float qt = std::min(tip_left, demand - qs);
                 // Exterior paint touches only the part left open by the actual
@@ -1788,7 +1699,144 @@ struct Engine {
                     from_tip += qt;
                     from_skin += qs;
                 }
+        };
+        for (int iy = y0; iy <= y1; ++iy)
+            for (int ix = x0; ix <= x1; ++ix) {
+                float rx = (ix + .5f) * pitch - x, ry = (iy + .5f) * pitch - y;
+                float dx = (ux * rx + uy * ry) / tip_along;
+                float dy = (ux * ry - uy * rx) / tip_across;
+                float shape = (integrate_footprint ? tip_area.mean<false>(rx, ry, pitch)
+                                                   : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
+                Cell &c = canvas[size_t(iy) * w + ix];
+                float pickup_shape = 0;
+                if (c.exposed.amount > 0 || c.pass.amount > 0 || (pickup_undercoat && c.buried.amount > 0)) {
+                    pickup_shape = stripe == 0 ? shape : pickup_norm *
+                        (integrate_footprint ? pickup_area.mean<false>(rx, ry, pitch)
+                                             : std::max(0.f, 1.f - (rx * rx + ry * ry) / (radius * radius)));
+                }
+                float sheet = 0;
+                if (sheet_flux > 0 && integrate_footprint) {
+                    sheet = sheet_flux * sheet_norm * sheet_area.mean<true>(rx, ry, pitch) * cell_area;
+                } else if (sheet_flux > 0) {
+                    float along = (ux * rx + uy * ry) / sheet_x;
+                    float across = (ux * ry - uy * rx) / sheet_y;
+                    float rim = std::max(0.f, 1.f - along * along - across * across);
+                    sheet = sheet_flux * sheet_norm * rim * rim * cell_area;
+                }
+                float coating = 0;
+                if (flank_flux > 0 && integrate_footprint) {
+                    coating = flank_flux * flank_norm * flank_area.mean<true>(rx, ry, pitch) * cell_area;
+                } else if (flank_flux > 0) {
+                    float along = (ux * rx + uy * ry) / flank_length;
+                    float across = (ux * ry - uy * rx) / flank_width;
+                    float rim = std::max(0.f, 1.f - along * along - across * across);
+                    coating = flank_flux * flank_norm * rim * rim * cell_area;
+                }
+                if (shape <= 0 && pickup_shape <= 0 && sheet <= 0 && coating <= 0)
+                    continue;
+                if (!contact_ground.limits.empty()) {
+                    // Paint depth is a volume per whole paint cell. Only the bare
+                    // support and the pressure law vary inside that inventory.
+                    double zero = -a.nominal_approach*full_indent_um - paint_unit_um*RidgeFlow::height(c);
+                    if (shape > 0)
+                        shape *= contact_ground.elliptical<false>(ix,iy,x,y,zero,
+                                                                  a.tip_overlap*full_indent_um,tip_area);
+                    if (pickup_shape > 0)
+                        pickup_shape *= contact_ground.elliptical<false>(ix,iy,x,y,zero,
+                                                                        a.tip_overlap*full_indent_um,pickup_area);
+                    if (coating > 0) {
+                        double depth = outside*paint_unit_um/(pi*flank_length*flank_width);
+                        coating *= contact_ground.elliptical<true>(ix,iy,x,y,zero-depth,depth,flank_area);
+                    }
+                    if (sheet > 0) {
+                        double depth = (a.tip.amount + a.skin.amount + (contact_feed.active() ? 0.f : a.belly.amount))
+                                       * paint_unit_um / (pi * sheet_x * sheet_y);
+                        sheet *= contact_ground.elliptical<true>(ix,iy,x,y,zero-depth,depth,sheet_area);
+                    }
+                    if (shape == 0 && pickup_shape == 0 && sheet == 0 && coating == 0)
+                        continue;
+                } else if (full_indent_um > 0) {
+                    // Solid contact and contact with an existing liquid layer can both
+                    // exchange paint. Shield neighboring low cells from a hair resting on a crest.
+                    double local = a.nominal_approach + free_surface_um(c) / full_indent_um;
+                    float support = a.tip_overlap > 0 ? unit(float(local / a.tip_overlap)) : 0.f;
+                    shape *= support;
+                    pickup_shape *= support;
+                    // The coating has a finite normal reach. Its supply and footprint
+                    // bound the average thickness it can carry across an open gap.
+                    if (local < 0) {
+                        double gap_um = -local * full_indent_um;
+                        double coat_um = outside * paint_unit_um / (pi * flank_length * flank_width);
+                        double sheet_um = (a.tip.amount + a.skin.amount + (contact_feed.active() ? 0.f : a.belly.amount)) * paint_unit_um /
+                                          (pi * sheet_x * sheet_y);
+                        coating *= coat_um > 0 ? unit(float(1.-gap_um/coat_um)) : 0.f;
+                        sheet *= sheet_um > 0 ? unit(float(1.-gap_um/sheet_um)) : 0.f;
+                    }
+                    if (shape == 0 && pickup_shape == 0 && sheet == 0 && coating == 0)
+                        continue;
+                }
+                expose(c, t, distance, width);
+                float exposed_tooth = surface_tooth(c);
+                const float tip_tooth = tip_relief_span > 0 ? local_tip_tooth(c) : exposed_tooth;
+                float tooth_range = .21f - .09f * dry;
+                float contact_grain = ease(.5f + (tip_tooth - threshold) / tooth_range);
+                contact_grain = blend(contact_grain, .16f + .63f * tip_tooth, skim);
+                // A wet bed can support the hair over a valley in the bare ground.
+                // Both previous wet strata support the brush. reachable() below limits
+                // which pigment it can actually draw through the current coat.
+                float wet_face = c.exposed.amount + (pickup_undercoat ? c.buried.amount : 0.f);
+                contact_grain = blend(contact_grain, 1.f, ease(wet_face / .45f) * (1.f - skim));
+                // The wet outside touches between yarn crowns before the solid tip.
+                // The measured surface overlap and the finite dose still bound the transfer.
+                if (coated_contact)
+                    contact_grain = blend(contact_grain, 1.f, covered_flank * (1.f - skim));
+                float demand = wanted * shape * contact_grain * (1.f - .97f * peel) * cell_area;
+                if (skim > 0) {
+                    // At light pressure the accessible fiber crowns fill first. Material
+                    // refused at a coated crown stays on the hair for the next contact.
+                    float crown_capacity = .056f + .070f * tip_tooth;
+                    float free = unit((crown_capacity - c.rubbed) / (.37f * crown_capacity));
+                    demand *= blend(1.f, free, crown_contact);
+                }
+                float side = a.rim_side * (rx * ferrule_x + ry * ferrule_y) / rim_span;
+                float rim = ease(.5f + (side + 2.f * rim_fraction - 1.f) / rim_softness);
+                float coat_share = blend(skin_fraction, rim, wet_coat);
+                if (split_wet_film)
+                    coat_share += (1.f-coat_share) * .5f * covered_flank;
+                TipReceiver site{ix,iy,demand,coat_share,exposed_tooth,pickup_shape,coating,sheet};
+                if (receiver_focus > 0) {
+                    if (demand > 0) {
+                        // Average the receiving bed along the tip's swept direction.
+                        // The instantaneous footprint still sets where it can print.
+                        const float px=(ix+.5f)*pitch, py=(iy+.5f)*pitch;
+                        const float span=.5f*tip_along;
+                        site.height_um=.25*firm_surface_um(c,t);
+                        for (int pole : {-2,-1,1,2})
+                            site.height_um+=.1875*interfaces_at(px+pole*ux*span,py+pole*uy*span,t).first;
+                        highest=std::max(highest,site.height_um);
+                        requested+=demand;
+                    }
+                    tip_receivers.push_back(site);
+                } else {
+                    exchange_at(site);
+                }
             }
+        if (receiver_focus > 0) {
+            double weighted=0.;
+            for (auto &site : tip_receivers) {
+                if (site.demand<=0) continue;
+                site.height_um=std::exp((site.height_um-highest)/4.);
+                weighted+=site.demand*site.height_um;
+            }
+            // Preserve total requested paint. Store limits, pickup and other
+            // delivery routes use the same exchange and accounting as ordinary contact.
+            const double scale=weighted>0 ? requested/weighted : 1.;
+            for (auto site : tip_receivers) {
+                if (site.demand>0)
+                    site.demand*=float((1.-receiver_focus)+receiver_focus*scale*site.height_um);
+                exchange_at(site);
+            }
+        }
         moving_film.record(moving_deposit,current_pose_ms,a.center_clearance_um);
         float laid = from_tip + from_skin + from_shank;
         a.tip.remove(from_tip);
@@ -2655,6 +2703,7 @@ void bp_destroy(Engine *e) {
     delete e;
 }
 void bp_tip_relief(Engine *e, int span) { e->tip_relief_span = span; }
+void bp_scumble_relief(Engine *e, int enabled) { e->scumble_relief = enabled != 0; }
 int bp_enable_leveling(Engine *e, double rate, double threshold) {
     try {
         e->ridge.configure(e->w, e->h, e->pitch, rate, threshold);

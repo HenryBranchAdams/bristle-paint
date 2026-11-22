@@ -8,6 +8,8 @@ Ferrule angle changes which bristles make a track. Lean can lift a group and lea
 
 Compare how individual groups stop and resume direct delivery when the brush has paint left. Use successive pulls from one load and include the smooth and prepared supports. Measure which groups lift or stop printing, what neighbors put into those lanes and how the paint that stays on the brush affects the next two landings.
 
+An optional scumble transfer rule gives a wiped flat finer broken color by concentrating its existing tip dose on local rises. The effect survived finer material and motion sampling, and wet carry stayed close. It barely reads at whole-stroke size, and the loaded third pass loses some strong color, so the general oil-fast setup remains the reference. Spend the next delivery experiment on changes a painter can see across the body, lift and subsequent landings from the same load. [Matched scumble and deeper wet control](Wipe-delivery.md#let-the-lightly-supplied-tip-print-on-local-rises)
+
 Judge the whole stroke and native detail against real oil. Look for substantial interrupted tracks as the brush depletes and an ending the artist can vary with lift. Check loaded coverage and groove variation, and match each pigment as well as total volume. A gain should survive finer sampling and preserve the next two pulls, pressure-pushed ridges and wet carry.
 
 ## Agent authoring milestone
