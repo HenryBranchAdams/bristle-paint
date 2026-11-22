@@ -1,6 +1,7 @@
 """Exercise canvas wiping through the public engine and saved journal."""
 from contextlib import closing
 import json
+from math import sqrt
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -12,33 +13,36 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 sys.path.insert(0, str(ROOT / "bench"))
 
-from canvas_wiping_pad import panel
-from engine import Engine
-from paint import Session, new_session
+from canvas_wiping_pad import PAD, WINDOWS, panel
+from paint import Session, new_session, session_engine
 
 
 class CanvasWipingPad(unittest.TestCase):
     def test_layered_panel_and_material_accounting(self):
         doc, marks = panel()
-        light_dab = (132, 36, 24, 14)
-        ground_wipe = (270, 36, 55, 14)
-        layered_wipe = (270, 109, 55, 12)
-        fixed_control = (270, 182, 55, 14)
-        receiver = (564, 177, 20, 26)
-        crops = (light_dab, ground_wipe, layered_wipe, fixed_control, receiver)
+        crops = tuple(WINDOWS.values())
         observations = {}
         names = {revision: name for name, revision in marks.items()}
 
-        with Engine(doc) as engine:
+        with session_engine(doc) as engine:
             for revision, action in enumerate(doc["actions"], 1):
                 engine.apply(action)
                 stats = engine.stats()
                 self.assertLess(abs(stats["balance_error"]), .003, f"at action {revision}")
+                pad = engine.wet_tool_inventory(PAD)
+                donor = engine.lib.bp_canvas_donor(engine.handle)
+                tracer = stats.get("tracer")
+                if tracer:
+                    donor_error = (tracer["supplied"] - tracer["wiped"] - donor
+                                   - sum(tracer["on_brushes"].values()) - pad["donor"])
+                    self.assertLess(abs(donor_error), .003, f"donor at action {revision}")
+                self.assertLessEqual(pad["load"], pad["capacity"] + 1e-10)
                 if revision not in names:
                     continue
                 observations[names[revision]] = {
                     "canvas": engine.canvas_amount(),
-                    "donor": engine.lib.bp_canvas_donor(engine.handle),
+                    "donor": donor,
+                    "pad": pad,
                     "wiped": stats["wiped"],
                     "rgb": [engine.pixels(crop, albedo=True)[2] for crop in crops],
                     "height": [engine.surface("free_surface_um", crop) for crop in crops],
@@ -64,12 +68,67 @@ class CanvasWipingPad(unittest.TestCase):
         self.assertGreaterEqual(mean_change("lower", "wet_over_set", 2), -.001)
         self.assertEqual(mean_change("before", "set_control", 3), 0)
         self.assertEqual(rgb_distance("before", "set_control", 3), 0)
+        dab_load = observations["dab"]["pad"]["load"]
+        drag_load = observations["light_ground_wipe"]["pad"]["load"]
+        self.assertGreater(dab_load, 0)
+        self.assertGreater(drag_load, 3 * dab_load)
+        loaded = observations["loaded"]["pad"]
+        self.assertGreater(loaded["load"] / loaded["capacity"], .98)
+        self.assertEqual(observations["cleaned"]["pad"]["load"], 0)
+        self.assertAlmostEqual(
+            observations["cleaned"]["wiped"] - observations["loaded_receiver"]["wiped"],
+            observations["loaded_receiver"]["pad"]["load"], delta=.00002)
         self.assertGreater(mean_change("loaded", "loaded_receiver", 4), 0)
         self.assertGreater(observations["loaded_receiver"]["donor"], observations["loaded"]["donor"])
         self.assertGreater(observations["cleaned"]["wiped"], observations["loaded_receiver"]["wiped"])
         self.assertEqual(observations["cleaned"]["canvas"], observations["loaded_receiver"]["canvas"])
         self.assertEqual(observations["clean_receiver"]["canvas"], observations["cleaned"]["canvas"])
         self.assertGreater(rgb_distance("wet_over_set", "repaint", 2), 0)
+
+    def test_small_pad_contacts_at_cell_corner(self):
+        doc = {
+            "format": "bristle-paint/2",
+            "canvas": {"width": 120, "height": 80},
+            "brushes": {"flat": 24},
+            "tools": {PAD: {"kind": "pad", "width": 1, "depth": 1, "capacity": 1}},
+        }
+        with session_engine(doc) as engine:
+            engine.apply(dict(op="load", color="#913b29", amount=.9))
+            engine.apply(dict(op="stroke", points=[[0, 30, 40, .85, 90], [160, 90, 40, .85, 90]]))
+            before = engine.canvas_amount()
+            engine.apply(dict(op="stroke", tool=PAD, points=[[0, 60, 40, .9, 17]]))
+            self.assertGreater(engine.wet_tool_inventory(PAD)["load"], 0)
+            self.assertLess(engine.canvas_amount(), before)
+
+    def test_reversal_and_motion_sampling(self):
+        doc, marks = panel()
+        out = [0, 262, 43, .72, 90], [270, 305, 43, .72, 90]
+        end = [560, 262, 43, .72, 90]
+        base = [*out, end]
+        # A tiny cross-track offset keeps the waypoints through canonical pose
+        # reduction, refining motion steps without materially changing the path.
+        outward = [[270 * i / 4, 262 + 43 * i / 4, 43.0001, .72, 90] for i in range(1, 4)]
+        inward = [[270 + 290 * i / 4, 305 - 43 * i / 4, 43.0001, .72, 90] for i in range(1, 4)]
+        refined = [out[0], *outward, out[1], *inward, end]
+        lifted = [*out, [271, 305, 43, 0, 90], [279, 305, 43, 0, 90],
+                  [280, 305, 43, .72, 90], end]
+
+        def run(poses):
+            with session_engine(doc) as engine:
+                for action in doc["actions"][:marks["before"]]:
+                    engine.apply(action)
+                before = engine.canvas_amount()
+                engine.apply(dict(op="stroke", tool=PAD, points=poses))
+                return before - engine.canvas_amount(), engine.surface("free_surface_um", (247, 20, 72, 46))
+
+        loss, height = run(base)
+        self.assertGreater(loss, 0)
+        for name, variant in (("refined", refined), ("lifted", lifted)):
+            with self.subTest(name=name):
+                other_loss, other_height = run(variant)
+                self.assertAlmostEqual(loss, other_loss, delta=.03 * loss)
+                rms = sqrt(sum((a - b)**2 for a, b in zip(height, other_height, strict=True)) / len(height))
+                self.assertLess(rms, .1)
 
     def test_saved_tool_state_and_native_replay(self):
         doc, marks = panel()
@@ -78,7 +137,7 @@ class CanvasWipingPad(unittest.TestCase):
             study, journal = folder / "panel.json", folder / "panel.sqlite"
             study.write_text(json.dumps(doc))
             new_session(journal, doc)
-            with Engine(doc) as direct, closing(Session(journal, read_only=True)) as saved:
+            with session_engine(doc) as direct, closing(Session(journal, read_only=True)) as saved:
                 for action in doc["actions"]:
                     direct.apply(action)
                 saved.sync()
@@ -87,6 +146,25 @@ class CanvasWipingPad(unittest.TestCase):
                 self.assertEqual(saved.engine.pixels(albedo=True), direct.pixels(albedo=True))
                 for field in ("amount", "tracer", "free_surface_um"):
                     self.assertEqual(saved.engine.surface(field), direct.surface(field))
+
+            prefix = folder / "loaded.sqlite"
+            new_session(prefix, dict(doc, actions=doc["actions"][:marks["loaded"]]))
+            budget = 256 * 1024**2
+            with closing(Session(prefix, checkpoint_budget=budget)) as session:
+                session.checkpoint()
+                load = session.engine.wet_tool_inventory(PAD)
+                self.assertGreater(load["load"], 0)
+            with closing(Session(prefix, checkpoint_budget=budget)) as restored:
+                restored.sync()
+                self.assertEqual(restored.checkpoint_status["status"], "restored")
+                self.assertEqual(restored.engine.wet_tool_inventory(PAD), load)
+                for action in doc["actions"][marks["loaded"]:]:
+                    restored.engine.apply(action)
+                with closing(Session(journal, read_only=True)) as saved:
+                    saved.sync()
+                    self.assertEqual(restored.engine.stats(), saved.engine.stats())
+                    self.assertEqual(restored.engine.surface("free_surface_um"),
+                                     saved.engine.surface("free_surface_um"))
 
             options = ("--after", marks["before"], "--every-ms", 75, "--crop", 222, 91, 140, 48)
             captures = folder / "study", folder / "journal"

@@ -10,6 +10,9 @@ sys.path.insert(0, str(ROOT / "engine"))
 from engine import Engine, png
 PAD = "pad"
 RAKE = dict(azimuth_deg=220, elevation_deg=22, ambient=.4)
+WINDOWS = dict(dab=(132, 36, 24, 14), ground=(270, 36, 55, 14),
+               underlayer=(270, 109, 55, 12), set=(270, 182, 55, 14),
+               receiver=(564, 177, 20, 26))
 
 
 def paint(color, y, *, amount=0.68, tracer=0):
@@ -74,7 +77,11 @@ def measure(doc, marks, directory):
             if revision not in names:
                 continue
             name = names[revision]
-            report[name] = dict(revision=revision, **engine.stats())
+            means = {}
+            for window, crop in WINDOWS.items():
+                height = engine.surface("free_surface_um", crop)
+                means[window] = sum(height) / len(height)
+            report[name] = dict(revision=revision, mean_free_surface_um=means, **engine.stats())
             (directory / f"{name}.png").write_bytes(png(engine.pixels()))
             if name in ("before", "wet_over_set", "repaint"):
                 (directory / f"{name}-raking.png").write_bytes(png(engine.pixels(light=RAKE)))
