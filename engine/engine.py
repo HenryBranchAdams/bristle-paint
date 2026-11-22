@@ -992,11 +992,20 @@ class Engine:
             held[name] = dict(**self.material_mass(values[0],tracer[2]),internal_capacity_mm3=values[1]*self.volume_unit_mm3)
         paper = self.material_mass(self.canvas_amount(),self.lib.bp_canvas_donor(self.handle))
         supplied,wiped = self.material_mass(values[8],tracer[0]),self.material_mass(values[9],tracer[1])
-        balance = {k:supplied[k]-wiped[k]-paper[k]-sum(b[k] for b in held.values())
+        tools = {}
+        for name in self.tools:
+            inventory = self.wet_tool_inventory(name)
+            tools[name] = dict(**self.material_mass(inventory["load"], inventory["donor"]),
+                               capacity_mm3=inventory["capacity"]*self.volume_unit_mm3)
+        stores = (*held.values(), *tools.values())
+        balance = {k:supplied[k]-wiped[k]-paper[k]-sum(store[k] for store in stores)
                    for k in ("total_mg","donor_mg","base_mg")}
-        return dict(brushes=held,on_canvas=paper,supplied=supplied,wiped=wiped,balance_error=balance,
-                    unit_volume_mm3=self.volume_unit_mm3,base_density_mg_per_mm3=self.charge["base_density_mg_per_mm3"],
-                    donor_density_mg_per_mm3=self.charge["donor_density_mg_per_mm3"])
+        result = dict(brushes=held,on_canvas=paper,supplied=supplied,wiped=wiped,balance_error=balance,
+                      unit_volume_mm3=self.volume_unit_mm3,base_density_mg_per_mm3=self.charge["base_density_mg_per_mm3"],
+                      donor_density_mg_per_mm3=self.charge["donor_density_mg_per_mm3"])
+        if tools:
+            result["tools"] = tools
+        return result
 
     def release_timing(self):
         values=(ct.c_double*12)()
