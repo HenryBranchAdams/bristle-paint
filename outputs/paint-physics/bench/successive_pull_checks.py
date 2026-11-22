@@ -1,0 +1,179 @@
+"""Check continuous weighed pulls and repeat scoring on manufactured coupons."""
+from copy import deepcopy
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+import numpy as np
+
+import capture_pair
+import trial_prediction as pred
+import trial_score
+from trial_checks import coupons, expect_failure, studies, write
+
+
+def weighed(study):
+    study["pose_sampling"]="contact_clock"
+    study["canvas"]["ground_map"].update(tuft_surface="firm_at_touchdown",tip_transfer="local_relief")
+    study["wet_rework"]=dict(full_contact_depth=.75,pickup_layers="workable",squeeze_depth=.25,
+                             squeeze_routing="pressure",pressure_solver="fast")
+    for action in study["actions"]:
+        if action["op"]=="load":
+            action["mass_mg"]=5.*action.pop("amount")
+    return study
+
+
+def pack_smooth(folder, study, ground, scan):
+    source=folder/"unpacked.json"
+    heights=folder/"smooth.npy"
+    output=folder/"control.json"
+    write(source,study)
+    np.save(heights,ground)
+    packer=pred.OUTPUTS/"flat-oil-ground/bench/pack_ground.py"
+    subprocess.run([sys.executable,str(packer),str(source),str(heights),str(output),
+                    "--current","--sample-id",scan,"--pitch-mm",".2",".2","--mm-per-unit",".2",
+                    "--datum-um","0","--full-indent-um","500","--paint-unit-um","40"],check=True)
+    expected=study["canvas"]["ground_map"]
+    actual=json.loads(output.read_bytes())["canvas"]["ground_map"]
+    assert actual["height_um_f32le"]!=expected["height_um_f32le"]
+    assert all(actual[k]==expected[k] for k in ("contact_sampling","tuft_surface","tip_transfer"))
+    heights.unlink()
+
+
+def fixture(folder):
+    design=studies(folder)
+    material=design["material"]
+    design["engine_release"]=pred.ACTIVE_RELEASE
+    design["reservoir_calibration"]=dict(sample_id="capacity-weighing",brush_id=material["brush_id"],
+                                        paint_lot=material["paint_lot"],tare_mg=100.,charged_mg=105.)
+    design["calibration"].update(fixed_depth_um=40.,depth_reference_id="independent-depth-reference")
+    del design["calibration"]["depth_bounds_um"]
+    for name in ("development","straight","crossing"):
+        path=folder/f"{name}.json"
+        write(path,weighed(json.loads(path.read_bytes())))
+
+    series=[]
+    row_shape=(75,225)
+    y,x=np.indices(row_shape)
+    rough=8*np.sin(y/4)*np.cos(x/3)
+    smooth=np.zeros(row_shape)
+    for name,support,ground in (("first","prepared",rough),("repeat","prepared",rough[::-1]),("control","smooth",smooth)):
+        scan=f"registered-ground-{name}"
+        actions=[coupons.load(.42,0),coupons.pull(y=37.5,pressure=.58),dict(op="wait",seconds=.23),
+                 coupons.pull(84,141,pressure=.58),coupons.pull(159,216,pressure=.58)]
+        study=coupons.document(rough if name=="control" else ground,scan,1,actions,width=row_shape[1])
+        study["footprint"]="cell_integral"
+        study["canvas"]["ground_map"]["contact_sampling"]="source_area"
+        study=weighed(study)
+        if name=="control":
+            pack_smooth(folder,study,ground,scan)
+        else:
+            write(folder/f"{name}.json",study)
+        pulls=[]
+        for i,rev in enumerate((2,4,5)):
+            left=i*15
+            pulls.append(dict(sample_id=f"{name}-mark-{i+1}",release_revision=rev,
+                              coupon_xywh_mm=[left,0,15,15],width=design["straight"]["width"],
+                              times_since_release_s=[0.] if i<2 else [0.,.11,.33]))
+        series.append(dict(sample_id=f"run-{name}",support_id=support,condition_id="one-full-charge",
+                           study=f"{name}.json",ground_scan_id=scan,pulls=pulls))
+    design["successive_pulls"]=series
+    write(folder/"design.json",design)
+    return design
+
+
+def first_release_profile(folder, prediction, run, material):
+    first=run["pulls"][0]
+    with ZipFile(prediction) as archive, np.load(io.BytesIO(archive.read(first["member"])),allow_pickle=False) as history:
+        assert history["model_time_s"].tolist()==[0.]
+        model=history["paint_height_um"][0].astype(float)
+    height,width=model.shape
+    references=np.zeros(model.shape,dtype=bool)
+    references[[0,-1]]=True
+    ground=np.zeros(model.shape)
+    actual=np.where(references,0.,model+1.3)
+    fiducials=np.array([[0,0],[width-1,0],[0,height-1],[width-1,height-1]],float)
+    arrays=dict(ground_um=ground,painted_um=actual,coupon=~references,stationary_reference=references,
+                painted_fiducials_xy=fiducials,ground_fiducials_xy=fiducials)
+    middle=height//2
+    meta=dict(sample_id=first["sample_id"],brush_id=material["brush_id"],paint_lot=material["paint_lot"],
+              support_id=run["support_id"],phase="release",elapsed_since_release_s=0.,painted_pitch_xy_mm=[.2,.2],
+              time_origin="end_of_stroke",sections=[middle,middle+1],section_times_s={str(middle):0.,str(middle+1):.05})
+    info,field,valid=capture_pair.measure(arrays,meta)
+    path=folder/"first-release.zip"
+    capture_pair.write_pair(path,info,field,valid,meta)
+    return path.name
+
+
+def verify(folder):
+    design=fixture(folder)
+    path=folder/"design.json"
+    target=folder/"frozen.zip"
+    meta=pred.prediction(path,target)
+    assert len(meta["successive_pulls"])==3
+    frozen=target.read_bytes()
+    assert pred.prediction(path,target)==meta and target.read_bytes()==frozen
+    measured=[]
+    for i,run in enumerate(meta["successive_pulls"]):
+        before=[p["predicted_on_brush_before_mg"] for p in run["pulls"]]
+        after=[p["predicted_on_brush_after_mg"] for p in run["pulls"]]
+        np.testing.assert_allclose(before[1:],after[:-1],atol=1e-6,rtol=0)
+        assert all(b>a for b,a in zip(before,after))
+        masses=[p["predicted_wet_mass_mg"] for p in run["pulls"]]
+        np.testing.assert_allclose(masses,np.array(before)-after,atol=1e-6,rtol=0)
+        assert run["pulls"][1]["release_clock_s"]>run["pulls"][0]["release_clock_s"]+.23
+        # Known synthetic balance readings and a staggered missing value.
+        observed=[.18,.12,.07] if i==0 else [.22,.08,.05]
+        pulls=[dict(sample_id=p["sample_id"],mass_before_mg=100.,mass_after_mg=100.+mass,
+                    paint_on_brush_after_mg=left+.002)
+               for p,mass,left in zip(run["pulls"],observed,after)]
+        if i==1:
+            del pulls[2]["paint_on_brush_after_mg"]
+        measured.append({**{k:run[k] for k in ("sample_id","support_id","condition_id","ground_scan_id")},"pulls":pulls})
+    obs=dict(format="flat-brush-observations/1",material=design["material"],successive_pulls=measured)
+    measured[0]["pulls"][0]["registered_profiles"]=[first_release_profile(folder,target,meta["successive_pulls"][0],design["material"])]
+    observations=folder/"observations.json"
+    write(observations,obs)
+    result=trial_score.score(target,observations)["successive_pulls"]
+    profile=result["runs"][0]["pulls"][0]["ridge_profiles"][0]
+    np.testing.assert_allclose(profile["point_rmse_um"],1.3,atol=1e-6)
+    assert profile["counts"]["outside_model_time"]==profile["counts"]["point"]>0
+    prepared, smooth=result["repeat_mass"]
+    assert prepared["support_id"]=="prepared" and smooth["support_id"]=="smooth"
+    np.testing.assert_allclose(prepared["pulls"][0]["coupon_mass_mg"]["mean_mg"],.2,atol=1e-12)
+    np.testing.assert_allclose(prepared["pulls"][0]["coupon_mass_mg"]["repeat_sd_mg"],.04/np.sqrt(2),atol=1e-12)
+    np.testing.assert_allclose(prepared["pulls"][0]["returned_brush_mass_mg"]["mean_residual_mg"],-.002,atol=1e-12)
+    assert prepared["pulls"][2]["returned_brush_mass_mg"]["n"]==1
+    assert prepared["pulls"][2]["returned_brush_mass_mg"]["repeat_sd_mg"] is None
+    assert smooth["pulls"][0]["coupon_mass_mg"]["n"]==1
+
+    invalid=deepcopy(obs)
+    invalid["successive_pulls"][0]["pulls"][1]["sample_id"]=measured[1]["pulls"][1]["sample_id"]
+    write(observations,invalid)
+    expect_failure(lambda:trial_score.score(target,observations),"specimen identities")
+    invalid=deepcopy(design)
+    invalid["successive_pulls"][1]["sample_id"]=design["calibration"]["sample_id"]
+    write(path,invalid)
+    command=[sys.executable,pred.__file__,str(path),str(target)]
+    failure=subprocess.run(command,text=True,capture_output=True)
+    assert failure.returncode and "distinct physical identities" in failure.stderr
+    assert target.read_bytes()==frozen
+
+    write(path,design)
+    study_path=folder/design["successive_pulls"][0]["study"]
+    changed=json.loads(study_path.read_bytes())
+    changed["actions"][2]=dict(op="wipe",brush="flat",fraction=.1)
+    write(study_path,changed)
+    failure=subprocess.run(command,text=True,capture_output=True)
+    assert failure.returncode and "without reloading or wiping" in failure.stderr
+    assert target.read_bytes()==frozen
+    return result["repeat_mass"]
+
+
+if __name__=="__main__":
+    with TemporaryDirectory() as scratch:
+        print(json.dumps(verify(Path(scratch)),indent=2,allow_nan=False))

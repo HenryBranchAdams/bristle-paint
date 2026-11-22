@@ -20,7 +20,7 @@ def compare(capture, prediction):
             shape=np.load(source,allow_pickle=False).shape
     time=np.asarray(prediction["model_time_s"],dtype=float)
     fields=np.asarray(prediction["paint_height_um"],dtype=float)
-    if time.ndim!=1 or len(time)<2 or not np.isfinite(time).all() or (np.diff(time)<=0).any() or time[0]<0:
+    if time.ndim!=1 or len(time)==0 or not np.isfinite(time).all() or (np.diff(time)<=0).any() or time[0]<0:
         raise ValueError("model times must increase strictly from a nonnegative value")
     if fields.shape!=(len(time),*shape):
         raise ValueError("model and capture must share a registered painted raster")

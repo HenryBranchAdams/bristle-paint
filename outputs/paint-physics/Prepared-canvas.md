@@ -44,3 +44,18 @@ The bare support span in that region was 0 µm on the smooth control, 164.4 µm 
 The optional scumble rule makes the distinction important at finer scale. In the third edge-wiped pass on the prepared proxy, every sampled body site held paint at both 50 and 25 µm. At 50 µm the share with a film no thicker than 1 µm rose from 68.4% to 73.6%. At 25 µm it rose from 68.1% to 74.2%. The median backing difference rose slightly in both runs. The broken-looking passages in those windows are variations within a thin film. On the smooth control, this redistribution was much smaller. Using the same paint and inspecting over two different backings verified identical mechanics within each arm. [Backing and thickness measurements](evidence/scumble-relief/backing-and-coverage.json) · [Free-surface lighting](Surface-light.md)
 
 **Physical comparison still needed.** Register bare smooth and primed coupons, weigh the same brush before and after each pass, and repeat these four gestures at controlled speed and normal load. Record the actual commercial batch, preparation, warp direction and mounting. Capture whole marks, native details and wet heights in valleys and over crowns at matched times. Reserve fresh patches before fitting. This comparison can establish whether the effective support retains the right amount of weave through a thin film and whether the loaded body fills it enough. A timed uptake comparison and a stretched-versus-rigid contact test can then establish whether either effect matters at this scale. [Working-surface roadmap](Roadmap.md#the-working-surface-and-the-light-it-returns)
+
+## Import a measured support
+
+Export a blank oil-fast journal and supply a bare height raster in micrometres. The packed study embeds the heights and saves their physical pitch and datum with the painting. It keeps the exported brush, contact sampling, tip transfer and pressure solver. The scan and canvas must cover the same physical rectangle. At the starter's 0.05 mm material pitch, this example takes a 30 × 15 mm scan. The indentation and paint-depth values shown are the starter's modeled settings. [Import tool](../flat-oil-ground/bench/pack_ground.py)
+
+```sh
+python3 paint.py serve template.sqlite --oil-fast </dev/null
+python3 paint.py export template.sqlite template.json
+python3 outputs/flat-oil-ground/bench/pack_ground.py template.json bare-um.npy registered.json \
+  --current --sample-id prepared-coupon-01 --pitch-mm 0.05 0.05 --mm-per-unit 0.2 \
+  --datum-um 0 --full-indent-um 500 --paint-unit-um 40
+python3 paint.py serve registered.sqlite --study registered.json
+```
+
+A 15 × 15 mm journal using the digitized bare cotton replayed a loaded pass, a light pass and a wet crossing after the original raster was moved away. The journal and standalone export produced the same pixels. For a physical comparison, collect the bare prepared surface and the wet film on registered patches. Werner and colleagues report an 80 µm point spacing and saved linen meshes. The article supplies images of the scans. The published views support footprint comparison, while the registered height grid and paired wet measurements for the chosen ground are still needed. [Cotton control](../flat-oil-ground/README.md) · [Linen scanning and figures](https://reference-global.com/article/10.2478/ama-2025-0050?tab=article)

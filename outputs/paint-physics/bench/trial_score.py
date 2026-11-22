@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from statistics import mean, stdev
 import zipfile
 
 import numpy as np
@@ -201,6 +202,63 @@ def on_brush(row,straight):
     return values
 
 
+def pull_score(history, spec, recorded, expected, observation_path):
+    expected={**expected,"sample_id":spec["sample_id"]}
+    identities(history,{"sample_id":spec["sample_id"]})
+    width=None
+    profiles=[]
+    for file in recorded.get("registered_profiles",[]):
+        path=observation_path(file)
+        with zipfile.ZipFile(path) as capture:
+            scan=json.loads(capture.read("relief.json"))
+            with capture.open("valid_coupon.npy") as mask:
+                shape=np.load(mask,allow_pickle=False).shape
+        identities(scan["identity"],expected)
+        if scan.get("time_origin")!="end_of_stroke":
+            raise ValueError("relate the ridge acquisition times to brush release")
+        sampling=recorded.get("profile_sampling","native_grid")
+        profiles_at_pitch=profile_grid(history,scan,shape,sampling)
+        summary,samples=score_profile.compare(path,profiles_at_pitch)
+        profiles.append(dict(file=file,sampling=sampling,**summary,samples=samples))
+    if "registered_coverage" in recorded:
+        width=width_score(history,spec["width"],observation_path(recorded["registered_coverage"]),expected)
+    return dict(sample_id=spec["sample_id"],mass=net_mass(recorded,spec["predicted_wet_mass_mg"]),
+                paint_on_brush=on_brush(recorded,spec),width_and_depletion=width,ridge_profiles=profiles)
+
+
+def by_specimen(observed, frozen):
+    if not isinstance(observed,list):
+        raise ValueError("supply the observations as an array of identified specimens")
+    observed_by_id={row["sample_id"]:row for row in observed}
+    if len(observed_by_id)!=len(observed) or set(observed_by_id)-{row["sample_id"] for row in frozen}:
+        raise ValueError("use only the distinct specimen identities in the frozen prediction")
+    return observed_by_id
+
+
+def repeat_summary(runs):
+    groups={}
+    for run in runs:
+        key=(run["support_id"],run["condition_id"])
+        groups.setdefault(key,[]).append(run)
+    summaries=[]
+    for (support,condition),group in groups.items():
+        pulls=[]
+        for stage in range(3):
+            summary={}
+            for metric in ("coupon_mass_mg","returned_brush_mass_mg"):
+                values=[r["pulls"][stage] for r in group]
+                masses=[r["mass"] if metric=="coupon_mass_mg" else r["paint_on_brush"]["after"] for r in values]
+                matched=[r for r in masses if r["measured_mg"] is not None]
+                measured=[r["measured_mg"] for r in matched]
+                summary[metric]=dict(n=len(measured),mean_mg=mean(measured) if measured else None,
+                                     repeat_sd_mg=stdev(measured) if len(measured)>1 else None,
+                                     mean_residual_mg=mean(r["residual_mg"] for r in matched) if matched else None)
+            pulls.append(summary)
+        summaries.append(dict(support_id=support,condition_id=condition,
+                              sample_ids=[r["sample_id"] for r in group],pulls=pulls))
+    return summaries
+
+
 def score(prediction_path, observations_path):
     observation_bytes=observations_path.read_bytes()
     observations=json.loads(observation_bytes)
@@ -227,30 +285,29 @@ def score(prediction_path, observations_path):
         if recorded:
             identities(recorded,{"sample_id":straight["sample_id"]})
         expected={k:material[k] for k in ("brush_id","paint_lot","support_id")}
-        expected.update(sample_id=straight["sample_id"])
-        width=None
-        profiles=[]
         measured_digests={}
         def observation_path(name):
             path=base/name
             measured_digests[name]=digest(path.read_bytes())
             return path
         with np.load(member("straight.npz"),allow_pickle=False) as history:
-            for file in recorded.get("registered_profiles",[]):
-                path=observation_path(file)
-                with zipfile.ZipFile(path) as capture:
-                    scan=json.loads(capture.read("relief.json"))
-                    with capture.open("valid_coupon.npy") as mask:
-                        shape=np.load(mask,allow_pickle=False).shape
-                identities(scan["identity"],expected)
-                if scan.get("time_origin")!="end_of_stroke":
-                    raise ValueError("relate the ridge acquisition times to brush release")
-                sampling=recorded.get("profile_sampling","native_grid")
-                profiles_at_pitch=profile_grid(history,scan,shape,sampling)
-                summary,samples=score_profile.compare(path,profiles_at_pitch)
-                profiles.append(dict(file=file,sampling=sampling,**summary,samples=samples))
-            if "registered_coverage" in recorded:
-                width=width_score(history,straight["width"],observation_path(recorded["registered_coverage"]),expected)
+            straight_score=pull_score(history,straight,recorded,expected,observation_path)
+        frozen_runs=meta.get("successive_pulls",[])
+        observed_runs=by_specimen(observations.get("successive_pulls",[]),frozen_runs)
+        scored_runs=[]
+        for run in frozen_runs:
+            measured=observed_runs.get(run["sample_id"],{})
+            run_identity={k:run[k] for k in ("sample_id","support_id","condition_id","ground_scan_id")}
+            if measured:
+                identities(measured,run_identity)
+            observed_pulls=by_specimen(measured.get("pulls",[]),run["pulls"])
+            support={**expected,"support_id":run["support_id"]}
+            pulls=[]
+            for pull in run["pulls"]:
+                with np.load(member(pull["member"]),allow_pickle=False) as history:
+                    result=pull_score(history,pull,observed_pulls.get(pull["sample_id"],{}),support,observation_path)
+                pulls.append(result)
+            scored_runs.append(dict(**run_identity,pulls=pulls))
         cross=meta["crossing"]
         inputs=observations.get("crossing",{})
         if inputs:
@@ -287,12 +344,12 @@ def score(prediction_path, observations_path):
         landings=score_landings.score(manifest,meta["scale"],*members,base,allow_missing_mass=True)
     if any(digest((base/name).read_bytes())!=value for name,value in measured_digests.items()):
         raise ValueError("a measurement changed during scoring. Retry with the finalized capture")
-    return dict(format="flat-brush-trial-score/1",prediction_sha256=frozen_hash.hexdigest(),
+    result=dict(format="flat-brush-trial-score/1",prediction_sha256=frozen_hash.hexdigest(),
                 observations_sha256=digest(observation_bytes),observed_files_sha256=measured_digests,
-                kernel=meta["kernel"],scale=meta["scale"],material=material,straight=dict(sample_id=straight["sample_id"],
-                    mass=net_mass(recorded,straight["predicted_wet_mass_mg"]),paint_on_brush=on_brush(recorded,straight),
-                    width_and_depletion=width,ridge_profiles=profiles),
-                crossing=landings)
+                kernel=meta["kernel"],scale=meta["scale"],material=material,straight=straight_score,crossing=landings)
+    if scored_runs:
+        result["successive_pulls"]=dict(runs=scored_runs,repeat_mass=repeat_summary(scored_runs))
+    return result
 
 
 if __name__=="__main__":

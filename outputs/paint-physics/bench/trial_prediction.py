@@ -72,7 +72,7 @@ def snapshot(study, depth):
     return result
 
 
-def common(study, brush):
+def common(study, brush, include_response=False):
     config = config_of(study)
     canvas = config["canvas"]
     g = canvas["ground_map"]
@@ -95,6 +95,16 @@ def common(study, brush):
         effective_feed = feed["by_brush"].get(brush) if "by_brush" in feed else feed
         if effective_feed is not None:
             result["brush_feed"] = effective_feed
+    if include_response:
+        for name in ("optical_depth_scale","pose_sampling","wet_tip_shape","bundle_contact"):
+            if name in config:
+                result[name] = config[name]
+        for name in ("tip_recession_um","retained_bend_mm"):
+            if brush in config.get(name,{}):
+                result[name] = config[name][brush]
+        for name in ("tuft_surface","tip_transfer"):
+            if name in g:
+                result[name] = g[name]
     return result
 
 
@@ -230,8 +240,8 @@ def coupled_fit(study, rev, spec, density, formulation, scratch):
 
 def profile_times(values):
     t = np.asarray(values,float)
-    if t.ndim!=1 or len(t)<2 or t[0]!=0 or not np.isfinite(t).all() or not (np.diff(t)>0).all():
-        raise ValueError("record release at zero and at least one later profile time in seconds")
+    if t.ndim!=1 or len(t)==0 or t[0]!=0 or not np.isfinite(t).all() or not (np.diff(t)>0).all():
+        raise ValueError("record release at zero and list any later profile times in increasing order")
     return t
 
 
@@ -249,14 +259,22 @@ def ribbon(spec):
     return spec
 
 
-def straight_fields(study,spec,rev,scale,folder,brush_name):
+def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"):
     times = profile_times(spec["times_since_release_s"])
     width = ribbon(spec["width"])
     with Engine(study) as brush:
         parent = last_revision(brush,study["actions"][:rev-1])
         mg_per_volume = scale["mm3_per_volume_unit"] * scale["density_mg_per_mm3"]
         weighed = "charge_calibration" in study
-        before = brush.weigh()["brushes"][brush_name]["total_mg"] if weighed else brush.stats()["brushes"][brush_name]["load"] * mg_per_volume
+        incoming = brush.weigh() if weighed else None
+        before = incoming["brushes"][brush_name]["total_mg"] if weighed else brush.stats()["brushes"][brush_name]["load"] * mg_per_volume
+        pitch = scale["mm_per_material_unit"] / brush.pixels_per_unit
+        crop = None
+        if "coupon_xywh_mm" in spec:
+            crop = coupon_crop(brush,spec["coupon_xywh_mm"],pitch)
+            if any(brush.surface("amount",crop)):
+                raise ValueError("a pull coupon must be clean before the selected release")
+            previous = incoming["on_canvas"]["total_mg"] if weighed else brush.canvas_amount()*mg_per_volume
         action = study["actions"][rev-1]
         brush.apply(action)
         chain = revision_id(parent,encode(action))
@@ -267,14 +285,24 @@ def straight_fields(study,spec,rev,scale,folder,brush_name):
             mg=masses["on_canvas"]["total_mg"]
         else:
             after=stats["brushes"][brush_name]["load"] * mg_per_volume
+        if crop is not None:
+            amount = np.asarray(brush.surface("amount",crop)).sum(dtype=np.float64)/brush.pixels_per_unit**2
+            if weighed:
+                donor = np.asarray(brush.surface("tracer",crop)).sum(dtype=np.float64)/brush.pixels_per_unit**2
+                mg -= previous
+                outside = mg-brush.material_mass(amount,donor)["total_mg"]
+            else:
+                outside = (brush.canvas_amount()-amount)*mg_per_volume-previous
+            if abs(outside)>max(.000001,before*.000001):
+                raise ValueError("the pull changes net paint mass outside its measured coupon")
         release = stats["time_seconds"]
-        z = np.empty((len(times),brush.height,brush.width),dtype="<f4")
+        _,_,w,h = brush.rectangle(crop)
+        z = np.empty((len(times),h,w),dtype="<f4")
         for j,t in enumerate(times):
             if j:
                 brush.apply(dict(op="wait",seconds=float(t-times[j-1])))
-            z[j] = np.asarray(brush.surface("amount")).reshape(z.shape[1:])*scale["paint_unit_um"]
-        pitch = scale["mm_per_material_unit"] / brush.pixels_per_unit
-    np.savez_compressed(folder/"straight.npz", sample_id=spec["sample_id"],pitch_xy_mm=[pitch,pitch],
+            z[j] = np.asarray(brush.surface("amount",crop)).reshape(h,w)*scale["paint_unit_um"]
+    np.savez_compressed(folder/member, sample_id=spec["sample_id"],pitch_xy_mm=[pitch,pitch],
                         model_time_s=times,paint_height_um=z,time_origin="end_of_stroke")
     if not weighed:
         mg = float(z[0].sum(dtype=np.float64) * pitch**2 / 1000 * scale["density_mg_per_mm3"])
@@ -283,6 +311,9 @@ def straight_fields(study,spec,rev,scale,folder,brush_name):
                 predicted_on_brush_before_mg=before,predicted_on_brush_after_mg=after)
     if weighed:
         result["brush_mass_roles"]={"before":"initial condition from loading history","after":"prediction after the held pull"}
+    if crop is not None:
+        result.update(member=member,coupon_xywh_mm=spec["coupon_xywh_mm"],
+                      brush_mass_roles={"before":"prediction from the same charge history","after":"prediction after this pull"})
     return result
 
 
@@ -290,6 +321,37 @@ def rectangles_overlap(a,b):
     x,y,w,h=a
     X,Y,W,H=b
     return min(x+w,X+W)>max(x,X) and min(y+h,Y+H)>max(y,Y)
+
+
+def coupon_crop(brush,bounds,pitch):
+    cells = np.asarray(bounds,float)/pitch
+    if cells.shape!=(4,) or not np.isfinite(cells).all() or not np.allclose(cells,np.rint(cells),rtol=0,atol=1e-7):
+        raise ValueError("register the complete coupon to native cell edges")
+    return list(brush.rectangle(np.rint(cells).astype(int).tolist()))
+
+
+def successive_fields(study,spec,brush_name,scale,folder,member_number):
+    actions=study["actions"]
+    pulls=spec["pulls"]
+    revisions=[checkpoint(study,row,"release_revision",brush_name) for row in pulls]
+    strokes=[i for i,action in enumerate(actions[:revisions[-1]],1) if action["op"]=="stroke"]
+    active=actions[revisions[0]-1:revisions[-1]]
+    if revisions!=strokes or any(a["op"] not in ("stroke","wait") for a in active):
+        raise ValueError("use three consecutive pulls on the same brush without reloading or wiping")
+    setup=actions[:revisions[0]-1]
+    charges=[a for a in setup if a["op"]=="load"]
+    configured=config_of(study)["brushes"]
+    default="flat" if "flat" in configured else next(iter(configured))
+    if len(charges)!=1 or charges[0].get("brush",default)!=brush_name:
+        raise ValueError("start the three pulls from one charge")
+    bounds=[row["coupon_xywh_mm"] for row in pulls]
+    if any(rectangles_overlap(a,b) for i,a in enumerate(bounds) for b in bounds[i+1:]):
+        raise ValueError("the three pull coupons must have disjoint physical areas")
+    results=[]
+    for i,(row,rev) in enumerate(zip(pulls,revisions),1):
+        member=f"sequence-{member_number}-pull-{i}.npz"
+        results.append(straight_fields(study,row,rev,scale,folder,brush_name,member))
+    return {**{k:identity(spec,k) for k in ("sample_id","support_id","condition_id","ground_scan_id")},"pulls":results}
 
 
 def handle_enters(points,crop):
@@ -328,12 +390,7 @@ def landing_fields(study,spec,brush_name,scale,folder):
     results = [{},{}]
     with Engine(study) as brush:
         pitch=scale["mm_per_material_unit"]/brush.pixels_per_unit
-        def crop(row):
-            bounds = np.asarray(row["coupon_xywh_mm"],float)/pitch
-            if bounds.shape!=(4,) or not np.isfinite(bounds).all() or not np.allclose(bounds,np.rint(bounds),rtol=0,atol=1e-7):
-                raise ValueError("register the complete coupon to native cell edges")
-            return list(brush.rectangle(np.rint(bounds).astype(int).tolist()))
-        crops=[crop(l) for l in (first,second)]
+        crops=[coupon_crop(brush,l["coupon_xywh_mm"],pitch) for l in (first,second)]
         if rectangles_overlap(*crops):
             raise ValueError("the two receiving coupons must have disjoint physical areas")
         for rev,chain in walk(brush,study["actions"][:max(reads)]):
@@ -375,6 +432,15 @@ def prediction(design_path,output):
     names=("calibration","straight","crossing")
     specs=[design[k] for k in names]
     ids=[identity(r,"sample_id") for r in [*specs,*specs[2]["landings"]]]
+    sequences=design.get("successive_pulls",[])
+    if not isinstance(sequences,list):
+        raise ValueError("supply each successive-pull run as a separate specimen")
+    sequence_ids=[]
+    for spec in sequences:
+        pulls=spec["pulls"]
+        if not isinstance(pulls,list) or len(pulls)!=3:
+            raise ValueError("record three releases for each charge")
+        sequence_ids.extend(identity(row,"sample_id") for row in (spec,*pulls))
     extra=design.get("other_development_sample_ids",[])
     if not isinstance(extra,list) or any(not isinstance(i,str) or not i.strip() for i in extra):
         raise ValueError("identify additional development specimens, if any")
@@ -382,17 +448,23 @@ def prediction(design_path,output):
         extra=[*extra,identity(design["reservoir_calibration"],"sample_id")]
     if "fixed_depth_um" in specs[0]:
         extra=[*extra,identity(specs[0],"depth_reference_id")]
-    if len(set(ids+extra))!=len(ids+extra):
-        raise ValueError("development, straight, crossing and both receiving specimens must have distinct physical identities")
-    source_paths=[design_path.parent/r["study"] for r in specs]
+    specimens=ids+extra+sequence_ids
+    if len(set(specimens))!=len(specimens):
+        raise ValueError("development, straight, crossing, receiving and successive-pull specimens must have distinct physical identities")
+    all_specs=[*specs,*sequences]
+    all_names=[*names,*(f"sequence-{number}" for number in range(1,len(sequences)+1))]
+    source_paths=[design_path.parent/r["study"] for r in all_specs]
     if output.resolve() in {p.resolve() for p in [design_path,*source_paths]}:
         raise ValueError("write the prediction to a separate file")
     source_bytes=[path.read_bytes() for path in source_paths]
-    source_hashes={n:digest(data) for n,data in zip(names,source_bytes)}
+    source_hashes={n:digest(data) for n,data in zip(all_names,source_bytes)}
     studies=[json.loads(data) for data in source_bytes]
     del source_bytes
     brush=identity(design,"brush")
-    for study,spec in zip(studies,specs):
+    scans=[identity(spec,"ground_scan_id") for spec in all_specs]
+    if set(scans[:3])&set(scans[3:]) or len(set(scans[3:]))!=len(sequences):
+        raise ValueError("register a separate ground scan for each independent successive-pull run")
+    for study,spec in zip(studies,all_specs):
         cc=config_of(study)["canvas"]
         if cc.get("ground_map",{}).get("sample_id")!=identity(spec,"ground_scan_id"):
             raise ValueError("each native replay must identify its registered ground scan")
@@ -413,20 +485,25 @@ def prediction(design_path,output):
         folder=Path(tmp)
         scale,trials=coupled_fit(studies[0],rev,specs[0],rho,material["formulation"],folder/"fit.zip")
         effective=[snapshot(s,scale["paint_unit_um"]) for s in studies]
-        controls=[common(s,brush) for s in effective]
-        if not controls[0]==controls[1]==controls[2]:
+        controls=[common(s,brush,include_response=bool(sequences)) for s in effective]
+        if any(control!=controls[0] for control in controls[1:]):
             raise ValueError("hold the active brush geometry, material, ground units and native settings fixed across specimens")
         straight=straight_fields(effective[1],specs[1],straight_rev,scale,folder,brush)
         crossing=landing_fields(effective[2],specs[2],brush,scale,folder)
         members=["straight.npz","first.zip","second.zip"]
+        series=[successive_fields(study,spec,brush,scale,folder,i)
+                for i,(study,spec) in enumerate(zip(effective[3:],sequences),1)]
+        members.extend(row["member"] for run in series for row in run["pulls"])
         meta=dict(format="flat-brush-prediction/1",engine=ENGINE_ID,kernel=NATIVE_ID,material=material,scale=scale,
                   development_sample_ids=[ids[0],*extra],donor_density_mg_per_mm3=donor_rho,common_settings=controls[0],
                   straight=straight,crossing=crossing,fit_trials=trials,design_sha256=digest(design_bytes),
-                  ground_scans={n:s["ground_scan_id"] for n,s in zip(names,specs)},
+                  ground_scans=dict(zip(all_names,scans)),
                   input_sha256=source_hashes,
                   member_sha256={name:digest((folder/name).read_bytes()) for name in members})
         if reservoir is not None:
             meta["reservoir_calibration"]=reservoir
+        if series:
+            meta["successive_pulls"]=series
         target=folder/"prediction.zip"
         with zipfile.ZipFile(target,"w") as archive:
             archive.writestr(entry("prediction.json"),encode(meta))
