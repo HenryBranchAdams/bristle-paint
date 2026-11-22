@@ -149,8 +149,9 @@ def new_database(path):
         Path(temporary).unlink(missing_ok=True)
 
 
-def connect(path):
-    db = sqlite3.connect(str(path), timeout=30, isolation_level=None)
+def connect(path, *, read_only=False):
+    source = path.resolve().as_uri() + "?mode=ro" if read_only else str(path)
+    db = sqlite3.connect(source, timeout=30, isolation_level=None, uri=read_only)
     db.row_factory = sqlite3.Row
     return db
 
@@ -366,15 +367,16 @@ def fork(source, revision, destination):
 
 
 class Session:
-    def __init__(self, path):
+    def __init__(self, path, *, read_only=False):
         self.path = path.resolve()
-        self.db = connect(self.path)
+        self.db = connect(self.path, read_only=read_only)
         self.config,self.history_engine = load_meta(self.db)
         identity = self.db.execute("SELECT identity FROM meta").fetchone()[0]
         self.previews = self.path.with_name(self.path.name+".images")/identity/NATIVE_ID
         self._engine = None
         self.revision = 0
-        self.digest=revision_id(self.history_engine,encode(self.config))
+        self.root_digest = revision_id(self.history_engine, encode(self.config))
+        self.digest = self.root_digest
 
     @property
     def engine(self):
@@ -382,13 +384,54 @@ class Session:
             self._engine = session_engine(self.config)
         return self._engine
 
-    def pending_events(self):
-        digest = self.digest
-        for r in self.db.execute("SELECT rev,action,digest FROM events WHERE rev>? ORDER BY rev", (self.revision,)):
+    def pending_events(self, *, from_start=False):
+        start, digest = (0, self.root_digest) if from_start else (self.revision, self.digest)
+        rows = self.db.execute("SELECT rev,action,digest FROM events WHERE rev>? ORDER BY rev", (start,))
+        for expected, r in enumerate(rows, start+1):
             digest=revision_id(digest,r["action"])
-            if digest!=r["digest"]:
+            if r["rev"] != expected or digest != r["digest"]:
                 raise ValueError("stored gesture history failed its revision check")
             yield r
+
+    def context(self, action_revision=None):
+        """Read a verified journal head and at most one complete saved action."""
+        canvas = dict(self.config["canvas"])
+        canvas["pixels_per_unit"] = canvas.get("pixels_per_unit", 1)
+        canvas["support"] = canvas.get("support", "paper")
+        ground = canvas.get("ground_map")
+        if ground is not None:
+            canvas["ground_map"] = {key: value for key, value in ground.items() if key != "height_um_f32le"}
+            canvas["cell_pitch_um"] = 1000 * ground["mm_per_unit"] / canvas["pixels_per_unit"]
+        brushes = self.config["brushes"]
+        default_brush = "flat" if "flat" in brushes else next(iter(brushes))
+        settings = {key: value for key, value in self.config.items()
+                    if key not in ("canvas", "brushes", "tip_recession_um")}
+        recent = []
+        selected = None
+        parent = self.root_digest
+        with self.db:
+            self.db.execute("BEGIN")
+            current = head(self.db)
+            if action_revision is not None:
+                if current == 0:
+                    raise ValueError("this journal has no saved actions")
+                number(action_revision, "action revision", 1, current, True)
+            for row in self.pending_events(from_start=True):
+                revision = row["rev"]
+                if revision >= current-7 or revision == action_revision:
+                    action = json.loads(row["action"])
+                    entry = dict(revision=revision, revision_id=row["digest"], op=action["op"])
+                    if entry["op"] in ("load", "stroke", "wipe"):
+                        entry["brush"] = action.get("brush", default_brush)
+                    if revision >= current-7:
+                        recent.append(entry)
+                    if revision == action_revision:
+                        selected = dict(entry, parent_revision=revision-1, parent_revision_id=parent, action=action)
+                parent = row["digest"]
+        return dict(context_version=1, revision=current, revision_id=parent, history_engine=self.history_engine,
+                    kernel=NATIVE_ID, canvas=canvas, brushes_px=brushes, default_brush=default_brush,
+                    tip_profiles=sorted(self.config.get("tip_recession_um", {})), settings=settings,
+                    recent_actions=recent, selected_action=selected)
 
     def verify_pending_history(self):
         for _ in self.pending_events():
@@ -417,7 +460,7 @@ class Session:
             self._engine.close()
             self._engine = None
         self.revision = 0
-        self.digest=revision_id(self.history_engine,encode(self.config))
+        self.digest = self.root_digest
 
     def close(self):
         if self._engine is not None:
@@ -505,18 +548,21 @@ class Session:
         if not isinstance(message, dict):
             raise ValueError("send one JSON object per line")
         op = message.get("op")
+        if op == "context":
+            fields(message, ("op", "action_revision"), op)
+            return self.context(message.get("action_revision"))
         if op == "turn-lift":
             fields(message, ("op","stroke","widths","degrees"), op)
-            prepared, receipt = turn_lift_stroke(message.get("stroke"), self.engine.config,
+            prepared, receipt = turn_lift_stroke(message.get("stroke"), self.config,
                                                  message.get("widths"), message.get("degrees"))
             return dict(stroke=prepared, **receipt)
         if op == "orient":
             fields(message,("op","stroke","rotation_fraction"),op)
-            prepared, receipt = orient_stroke(message.get("stroke"),self.engine.config,message.get("rotation_fraction"))
+            prepared, receipt = orient_stroke(message.get("stroke"),self.config,message.get("rotation_fraction"))
             return dict(stroke=prepared,**receipt)
         if op == "move-stroke":
             fields(message, ("op", "stroke", "by_widths"), op)
-            stroke, receipt = move_stroke(message.get("stroke"), self.engine.config, message.get("by_widths"))
+            stroke, receipt = move_stroke(message.get("stroke"), self.config, message.get("by_widths"))
             return dict(stroke=stroke, **receipt)
         if op == "set-pressure":
             fields(message, ("op", "stroke", "peak"), op)
@@ -534,14 +580,14 @@ class Session:
             return dict(stroke=prepared,**receipt)
         if op == "taper":
             fields(message,("op","stroke","widths","from_pressure"),op)
-            prepared,receipt=taper_stroke(message.get("stroke"),self.engine.config,message.get("widths"),message.get("from_pressure",1.))
+            prepared,receipt=taper_stroke(message.get("stroke"),self.config,message.get("widths"),message.get("from_pressure",1.))
             return dict(stroke=prepared,**receipt)
         if op == "resample":
             fields(message, ("op", "stroke", "hz"), op)
             stroke = message.get("stroke")
             if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
                 raise ValueError("provide one proposed stroke to resample")
-            prepared, receipt = prepare_study(dict(self.engine.config, actions=[stroke]), message.get("hz", 120))
+            prepared, receipt = prepare_study(dict(self.config, actions=[stroke]), message.get("hz", 120))
             return dict(stroke=prepared["actions"][0], hz=receipt["hz"],
                         geometry={k:v for k,v in receipt["strokes"][0].items() if k != "revision"})
         if op in ("trace", "backings", "carry"):
@@ -691,7 +737,7 @@ class Session:
         return result
 
 
-def serve(path, initial, oil=False, oil_fast=False):
+def serve(path, initial, oil=False, oil_fast=False, context=False):
     if oil or oil_fast:
         document = read(ROOT.parent/"studies"/"artist-flat.json")
         document["actions"] = []
@@ -721,7 +767,11 @@ def serve(path, initial, oil=False, oil_fast=False):
                 requested.pop("bundle_contact",None)
             if requested!=session.config:
                 raise ValueError("requested canvas and brushes differ from the existing session")
-        print(encode(dict(ok=True,session=str(path.resolve()),kernel=NATIVE_ID,**session.handle({"op":"observe"}))),flush=True)
+        if context:
+            ready = session.context()
+        else:
+            ready = dict(kernel=NATIVE_ID, **session.handle({"op":"observe"}))
+        print(encode(dict(ok=True, session=str(path.resolve()), **ready)), flush=True)
         for line in sys.stdin:
             try:
                 msg = json.loads(line)
@@ -860,6 +910,10 @@ def main():
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
     start.add_argument("--oil-fast",action="store_true",help="start with the oil flat and pressure displacement, with resting leveling off")
+    s.add_argument("--context", action="store_true", help="start with journal context instead of rendering a preview")
+    c = sub.add_parser("context", help="read saved setup, recent actions and one exact action without rendering")
+    c.add_argument("session", type=Path)
+    c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
     f=sub.add_parser("fork",help="branch a saved painting at a revision");f.add_argument("session",type=Path);f.add_argument("revision",type=int);f.add_argument("destination",type=Path)
     x=sub.add_parser("export",help="export a replayable document");x.add_argument("session",type=Path);x.add_argument("study",type=Path);x.add_argument("--at",type=int)
     sub.add_parser("build",help="compile the bundled C++ kernel for this computer")
@@ -941,7 +995,10 @@ def main():
             raise ValueError("use a separate destination for the transfer trace")
         print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
-        serve(a.session,a.study,a.oil,a.oil_fast)
+        serve(a.session,a.study,a.oil,a.oil_fast,a.context)
+    elif a.op=="context":
+        with closing(Session(a.session, read_only=True)) as session:
+            print(encode(session.context(a.action)))
     elif a.op=="fork":
         print(encode(fork(a.session,a.revision,a.destination)))
     elif a.op=="export":

@@ -392,6 +392,16 @@ def cached_preview_journal(folder):
                 writer.handle(dict(op="wait",seconds=.5,id="wait",if_revision=2))
                 last=writer.handle(view)
                 assert reader.handle(view)==last and last["revision"]==3
+                context=reader.handle({"op":"context","action_revision":2})
+                assert context["revision_id"]==last["revision_id"]
+                assert context["canvas"]["pixels_per_unit"]==1 and context["brushes_px"]=={"flat":8}
+                assert [row["op"] for row in context["recent_actions"]]==["load","stroke","wait"]
+                selected=context["selected_action"]
+                assert selected["action"]=={k:v for k,v in stroke.items() if k not in ("id","if_revision")}
+                assert selected["parent_revision"]==1
+                assert selected["parent_revision_id"]==context["recent_actions"][0]["revision_id"]
+                moved=reader.handle(dict(op="move-stroke",stroke=selected["action"],by_widths=[0,.25]))
+                assert moved["stroke"]["points"][0][2]==14
                 original_stats=writer.db.execute("SELECT stats FROM events WHERE rev=3").fetchone()["stats"]
                 writer.db.execute("UPDATE events SET stats=? WHERE rev=3", ('{}',))
                 try:
@@ -418,7 +428,8 @@ def cached_preview_journal(folder):
                 old=writer.db.execute("SELECT action FROM events WHERE rev=1").fetchone()["action"]
                 writer.db.execute("UPDATE events SET action=? WHERE rev=1", ('{}',))
                 try:
-                    for message in (view, dict(stroke, preview=False), dict(op="wait", seconds=1, id="stale", if_revision=2)):
+                    for message in (view, {"op":"context","action_revision":2}, dict(stroke, preview=False),
+                                    dict(op="wait", seconds=1, id="stale", if_revision=2)):
                         try:
                             reader.handle(message)
                         except ValueError as error:
@@ -460,6 +471,12 @@ def cached_preview_journal(folder):
             result=missing.handle(dict(view,view_divisor=3))
             assert result["revision_id"]==last["revision_id"] and result["image"]!=last["image"]
             assert missing.revision==3
+        standalone=cli("context",path,"--action",2)[0]
+        welcome,live,_=cli("serve",path,"--context",requests=[
+            {"op":"context","action_revision":2},{"op":"quit"}])
+        assert standalone==context and live==dict(context,ok=True)
+        assert welcome["selected_action"] is None and welcome["revision_id"]==context["revision_id"]
+        assert "image" not in welcome
         return dict(first_revision=first["revision"],last_revision=last["revision"],revision_id=last["revision_id"])
 
 

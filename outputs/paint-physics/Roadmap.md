@@ -10,6 +10,12 @@ Compare how individual groups stop and resume direct delivery when the brush has
 
 Judge the whole stroke and native detail against real oil. Look for substantial interrupted tracks as the brush depletes and an ending the artist can vary with lift. Check loaded coverage and groove variation, and match each pigment as well as total volume. A gain should survive finer sampling and preserve the next two pulls, pressure-pushed ridges and wet carry.
 
+## Agent authoring milestone
+
+Give a new agent one entry point for the saved setup, exact strokes and the paint–inspect–revise loop. The journal context and starter guide cover cold attachment and recovering a gesture for an edit. Wrap the current fork and replay operations so a local edit can replay the affected passage and return matched native crops with the brush and paint changes. Use stable revision guards throughout. [Agent guide](../../Agent-guide.md)
+
+Test the handoff with an agent given only the guide, tools and a new subject. Have it make a complete passage that uses a loaded mark, an edge turn or lift, wet pickup and lighter pulls from the same charge. Give it one local edit request, such as an earlier lift, and check that the branch carries the same paint into the edit, then replays both the revised stroke and its subsequent landings. Verify the saved result independently and record where the agent needed help finding or using a control.
+
 ## Checks for the behavior that changed
 
 - **Contact and displacement.** Check the footprint through an edge turn or reversal and lift. Refine movement sampling with overlapping tips. Check material pitch at fixed physical brush width when fine streaks or gaps change. [Sampling controls](Swept-pressure.md)
