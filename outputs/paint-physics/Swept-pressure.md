@@ -96,6 +96,46 @@ python3 bench/swept_closure.py painting /tmp/bp-pressure-passage
 python3 bench/swept_closure.py set /tmp/bp-pressure-set
 ```
 
+## Restrict pressure substeps to thin film
+
+On the smooth third pull from the edge-lean test, the regular dots were faint in the transfer tape and prominent in the final height. The tape records what each bristle deposited before pressure moved it. Removing pressure on the same incoming state recovered an almost even band. Sweeping the whole direct contact patch or increasing transfer stamps fourfold largely removed the periodic component from the direct deposit. The final mark still had a pronounced rhythm at the ordinary pressure cadence. The smooth tip centers agreed within a small fraction of one pixel. On the prepared support a few contact states changed as the redistributed paint fed back into contact. [Matching controls and contact differences](evidence/thin-film-pressure/light.json)
+
+Capping pressure withdrawal on sixteen subcell samples before summing reduced the smooth 50 µm ripple by about 11% at the original cadence. The test preserved the analytic whole-cell closing budget, apportioned it by positive subcell closure, and capped each share by the wet depth. It had little effect at 25 µm. Interleaving the existing pressure and transfer updates at a 50 µm travel step reduced the periodic component much further. Refining every interval also cut the blue in the wet crossing's forward ridge nearly in half. [Subcell and peak-pixel trials](evidence/thin-film-pressure/prototype-checks.json) · [Registered wet ridge](evidence/thin-film-pressure/relief.json)
+
+The saved scope `thin_film` uses the smaller step only if the weighted mean mobile film under every tip at both ends of the interval stays below the largest current excluded depth. The weights follow the rounded pressure patch. The two endpoint geometries come from the original brush motion. A peak-pixel criterion used substeps through much of the 50 µm pull and through only two intervals at 25 µm. Averaging over the tip's footprint gave the same decision across the weak part of both sampled strokes. An interval with a deeper film uses the ordinary pressure solve, and its endpoint becomes the start of the next interval.
+
+| Third pull | Ripple at movement-sample spacing, oil-fast | Thin-film scope |
+| --- | ---: | ---: |
+| Smooth, 50 µm material pitch | 0.158 | 0.001 |
+| Smooth, 25 µm | 0.261 | 0.012 |
+| Prepared, 50 µm | 0.140 | 0.024 |
+| Prepared, 25 µm | 0.227 | 0.027 |
+
+The metric is the normalized RMS height in the 6.8–7.1 cycles/mm band. On prepared ground at the usual step, the area at least 1 µm deep fell from 14.65 to 10.76 mm² in the scoring window. The runner accounts for all paint and pigment and checks the untraced replay against the traced material state. Across the three pulls, gross delivery stayed within 0.6% of oil-fast at the tested samplings. The regular stamp pattern receded, and the stroke still reads as a thin film with long tracks. There is more pressure redistribution in the light pull. [Native views and route totals](evidence/thin-film-pressure/Pressure-ripple.png) · [Material pitch and half-step controls](evidence/thin-film-pressure/light.json)
+
+With the scoped option, the tagged blue gain in the wet crossing's front band at 50 µm was 0.37308 nL, against 0.37308 for oil-fast and 0.18975 for full subdivision. The two side bands stayed close at both pitches. Pickup and the two blue prints differed by less than 0.01% across the tested pitches and motion steps. The three loaded passes kept their thick coverage. On three reserved strokes in *Thaw at Dusk II*, net paint stayed within 0.03% of oil-fast while pressure displacement shifted slightly. Coincident tips reproduced the same field as a single tip on thick and thin wet films, with zero displacement when held stationary. [Wet crossing and prints](evidence/thin-film-pressure/wet.json) · [Ridge bands](evidence/thin-film-pressure/relief.json) · [Loaded pulls](evidence/thin-film-pressure/loaded.json) · [Painted passage](evidence/thin-film-pressure/Thaw.png) · [Overlapping tips](evidence/thin-film-pressure/overlap.json)
+
+The three light prepared pulls took 1.67 s of untraced CPU time with the scope, up from 0.37 s. The loaded prepared sequence took 0.87 s against 0.84 s, and the painted passage took 0.156 s against 0.154 s on the same Mac. Keep oil-fast for ordinary authoring. The scope is an experimental way to reduce the periodic artifact in thin marks. Its redistribution still needs a registered wet-height comparison on the chosen prepared canvas. [Runtime and material receipts](evidence/thin-film-pressure/light.json)
+
+Add these fields to the study's existing `wet_rework` section. The scope and distance are saved with the study and journal.
+
+```json
+{
+  "swept_pressure_um": 50,
+  "swept_pressure_scope": "thin_film"
+}
+```
+
+```sh
+for case in light loaded wet relief painting overlap
+do
+  PYTHONPATH=engine python3 bench/thin_film_pressure.py "$case" /tmp/bristle-thin-film
+done
+python3 paint.py regress --strict-reference
+```
+
+Strict regression verified the scoped journal's fork, retry, export, and image replay. A genuine prior journal with unconditional subdivision and another in ordinary oil-fast reopened and continued with matching RGB, ordered material exports, and history. [Public regression](evidence/thin-film-pressure/verification.json) · [Previous build comparison](evidence/thin-film-pressure/compatibility.json)
+
 ## Replay the earlier coupled experiment
 
 The experimental journal setting is `wet_rework.swept_pressure_um` with pressure routing and a physically scaled ground. The saved flick embeds that ground, the brush and its charge, the full gesture and both receiver prints. The ordinary engine reproduces the diagnostic build’s cropped RGB and tagged prints exactly. Strict regression passed on Apple silicon, including the journal fork, ordered two-color aging and exact archived pixels for the loaded pull, dry tail and wet crossing. [Versioned regression receipt](evidence/pair-sweep/regression.json)

@@ -370,7 +370,8 @@ def config_of(document):
         config["brush_feed"] = feed_config(document["brush_feed"], brushes)
     if "wet_rework" in document:
         option=document["wet_rework"]
-        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","swept_pressure_um","min_conducting_film_um",
+        fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","swept_pressure_um","swept_pressure_scope",
+                       "min_conducting_film_um",
                        "pressure_solver","pressure_relief","pickup_layers","drying_clock","contact_boundary"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
         if "contact_boundary" in option:
@@ -407,6 +408,10 @@ def config_of(document):
         if "swept_pressure_um" in option:
             cell_um=1000*surface["ground_map"]["mm_per_unit"]/surface.get("pixels_per_unit",1)
             config["wet_rework"]["swept_pressure_um"]=number(option["swept_pressure_um"],"swept pressure step in µm",max(.1,cell_um/64),1e6)
+        if "swept_pressure_scope" in option:
+            if option["swept_pressure_scope"] != "thin_film" or "swept_pressure_um" not in option:
+                raise ValueError("wet_rework.swept_pressure_scope requires thin_film and a swept_pressure_um step")
+            config["wet_rework"]["swept_pressure_scope"] = "thin_film"
         if "squeeze_depth" in option:
             depth=option["squeeze_depth"]
             if isinstance(depth,dict):
@@ -519,6 +524,11 @@ class Engine:
                 if "swept_pressure_um" in c["wet_rework"]:
                     pitch_um=1000*c["canvas"]["ground_map"]["mm_per_unit"]/self.pixels_per_unit
                     self.lib.bp_swept_pressure(self.handle,c["wet_rework"]["swept_pressure_um"]/pitch_um)
+                    if "swept_pressure_scope" in c["wet_rework"]:
+                        enable = self.lib.bp_swept_pressure_thin_film
+                        enable.argtypes = (ct.c_void_p,)
+                        enable.restype = None
+                        enable(self.handle)
         if "bundle_contact" in c:
             self.lib.bp_bundle_contact(self.handle, c["bundle_contact"].get("rest_seconds", 0))
         if "wet_tip_shape" in c:

@@ -407,6 +407,7 @@ struct Engine {
     ContactGap contact_gap;
     std::array<unsigned,4> gap_status{};
     double swept_pressure_px=0;
+    bool sweep_only_thin_film=false;
     std::vector<SqueezePatch::Tip> previous_solids, next_solids, phase_solids;
     SqueezePatch previous_patch, current_patch;
     struct DisplacedPaint { RidgeFlow::Mixture older, fresh; };
@@ -2321,6 +2322,33 @@ struct Engine {
             start = end + 1;
         }
     }
+    bool thin_pressure_interval(float time) const {
+        double exclusion=0.;
+        for (const auto &tip : next_solids)
+            exclusion=std::max(exclusion,tip.depth);
+        if (exclusion<=0) return false;
+
+        // Measure mobile film over each tip, in the geometry of the pressure
+        // patch. One tall pixel should not disable refinement as the grid gets finer.
+        auto has_thick_film=[&](const SqueezePatch::Tip &tip) {
+            if (tip.r<=0 || tip.depth<=0) return false;
+            int left=std::clamp(int(std::floor(tip.x-tip.r)),0,w);
+            int right=std::clamp(int(std::ceil(tip.x+tip.r)),0,w);
+            int top=std::clamp(int(std::floor(tip.y-tip.r)),0,h);
+            int bottom=std::clamp(int(std::ceil(tip.y+tip.r)),0,h);
+            double weight_sum=0.,wet_sum=0.,radius_squared=tip.r*tip.r;
+            for (int y=top;y<bottom;++y) for (int x=left;x<right;++x) {
+                double dx=x+.5-tip.x,dy=y+.5-tip.y;
+                double weight=1.-(dx*dx+dy*dy)/radius_squared;
+                if (weight<=0) continue;
+                weight_sum+=weight;
+                wet_sum+=weight*mobile_depth(canvas[size_t(y)*w+x],time);
+            }
+            return wet_sum>weight_sum*exclusion;
+        };
+        return std::none_of(previous_solids.begin(),previous_solids.end(),has_thick_film)
+            && std::none_of(next_solids.begin(),next_solids.end(),has_thick_film);
+    }
     template<class Sweeps,class Stamp>
     void advance_swept_pressure(const Sweeps &sweeps,Stamp stamp,float t,float distance,float width) {
         if (previous_solids.size()!=next_solids.size()) previous_solids.assign(next_solids.size(),{});
@@ -2537,7 +2565,7 @@ struct Engine {
             // Rotating the brush also sweeps the outer hairs. Subdivide their own tracks.
             int hops = std::max(1, int(std::ceil(travel / .78f)));
             if (swept_pressure)
-                hops=std::max(hops,int(std::ceil(travel*pixels_per_unit/swept_pressure_px)));
+                hops=sweep_only_thin_film ? hops : std::max(hops,int(std::ceil(travel*pixels_per_unit/swept_pressure_px)));
             if (entering) {
                 old_x = a.x;
                 old_y = a.y;
@@ -2572,6 +2600,18 @@ struct Engine {
                     if (swept_pressure) next_solids[a.ordinal]=tip;
                     else solids.push_back(tip);
                 }
+            }
+        }
+        if (swept_pressure && sweep_only_thin_film) {
+            swept_pressure=thin_pressure_interval(t);
+            if (swept_pressure) {
+                for (auto &s : sweeps)
+                    s.hops=std::max(s.hops,int(std::ceil(s.travel*pixels_per_unit/swept_pressure_px)));
+            } else {
+                for (const auto &tip : next_solids)
+                    if (tip.depth>0) solids.push_back(tip);
+                // Keep the endpoint even if this interval uses one solve.
+                previous_solids.swap(next_solids);
             }
         }
         if (swept_pressure) {
@@ -2872,6 +2912,7 @@ void bp_gap_stats(Engine *e,double *out) {
 void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0; e->layered_sliding=enabled>=2; e->layered_pressure=enabled==3;}
 void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
 void bp_swept_pressure(Engine *e,double step_px) { e->swept_pressure_px=step_px; }
+void bp_swept_pressure_thin_film(Engine *e) { e->sweep_only_thin_film=true; }
 void bp_min_conducting_film(Engine *e,double depth_um) { e->min_conducting_film_um=depth_um; }
 void bp_pressure_rim(Engine *e,int mode) {
     e->pressure_rim = mode!=0;

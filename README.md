@@ -96,6 +96,8 @@ The experimental `brush_feed.tip_affinity` setting keeps more of a partial charg
 
 Two experimental options improve numerical sampling of a moving bristle and wet pickup. The strongest visible discrepancy on the reference crossing is still the continuous red entry where the oil breaks into fine tracks. [Matched oil details, lift on two supports and replay settings](outputs/paint-physics/Swept-transfer.md)
 
+The experimental `wet_rework.swept_pressure_scope: "thin_film"` reduces repeating dots in thin marks by interleaving pressure and transfer at the saved `swept_pressure_um` step. The ordinary solve still handles thicker film. [Native marks, wet ridge and runtime](outputs/paint-physics/Swept-pressure.md#restrict-pressure-substeps-to-thin-film)
+
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)
 
 Sliding contact can also be tested on the same gesture. The depth-resolved experiment moves the upper and lower colors at the expected speeds in a shear test. A narrow streak still blurs on reversal. A related squeeze experiment moves the expected fraction of lower pigment under a test plate and slightly worsens downstream color in scanned crossings. [Pressure and clean prints](outputs/paint-physics/Pressure-layers.md) [Whole oil marks, streak profiles and two receiver prints](outputs/paint-physics/Layered-slide.md)

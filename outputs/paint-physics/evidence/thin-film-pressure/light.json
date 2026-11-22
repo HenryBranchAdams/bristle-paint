@@ -1,0 +1,2061 @@
+{
+  "kernel": "a4781c42874bc4cc",
+  "results": {
+    "smooth": {
+      "4/1": {
+        "Oil-fast": [
+          {
+            "laid": 34.7509,
+            "pickup": 0.0,
+            "moved": 27.56322960561736,
+            "blue_picked": 0.0,
+            "blue_laid": 34.75089684552415,
+            "blue_held": 472.6112051606178,
+            "held": 472.61121,
+            "balance_error": 0.00013260867297049117,
+            "positive_displaced": 7.612217388101406,
+            "positive_tagged_displaced": 7.612217388101406,
+            "signed_displacement": -3.7396265528677475e-08,
+            "signed_tagged_displacement": -3.7396265528677475e-08,
+            "new_five_um_mm2": 0.23000000000000004,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 253,
+            "final": {
+              "stamp_frequency": 0.1578362323473589,
+              "above_four_per_mm": 0.23049061758907258,
+              "area_at_least_one_um_mm2": 14.937500000000004
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.0059447923056277635,
+              "above_four_per_mm": 0.006405372070969528,
+              "area_at_least_one_um_mm2": 19.075000000000003
+            },
+            "displacement": {
+              "stamp_frequency": 0.35157410998901123,
+              "above_four_per_mm": 0.5142048754136256,
+              "area_at_least_one_um_mm2": 2.1850000000000005
+            }
+          },
+          {
+            "laid": 8.28363,
+            "pickup": 0.0,
+            "moved": 6.192704662795052,
+            "blue_picked": 0.0,
+            "blue_laid": 8.283631850843454,
+            "blue_held": 464.32759618759155,
+            "held": 464.3276,
+            "balance_error": 0.00015550144752296546,
+            "positive_displaced": 1.6847700694092405,
+            "positive_tagged_displaced": 1.6847700694092405,
+            "signed_displacement": 1.495731682954471e-08,
+            "signed_tagged_displacement": 1.495731682954471e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86
+          },
+          {
+            "laid": 7.01249,
+            "pickup": 0.0,
+            "moved": 5.444278051154375,
+            "blue_picked": 0.0,
+            "blue_laid": 7.012485803255114,
+            "blue_held": 457.3151245266199,
+            "held": 457.31512,
+            "balance_error": 0.0001696429153525969,
+            "positive_displaced": 1.3952851711919294,
+            "positive_tagged_displaced": 1.3952851711919294,
+            "signed_displacement": -8.156150754778935e-10,
+            "signed_tagged_displacement": -8.156150754778935e-10,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "untraced_sequence_cpu_s": 0.34978199999999937
+          }
+        ],
+        "Displacement off": [
+          {
+            "laid": 34.80011,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 34.80011001095778,
+            "blue_held": 472.5620223879814,
+            "held": 472.56202,
+            "balance_error": 0.00016306453898096152,
+            "positive_displaced": 1.2221281080449017e-06,
+            "positive_tagged_displaced": 1.2221281080449017e-06,
+            "signed_displacement": 2.5672383846839724e-08,
+            "signed_tagged_displacement": 2.5672383846839724e-08,
+            "new_five_um_mm2": 0.31000000000000005,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 7.62939453125e-05,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.005388922913588569,
+              "above_four_per_mm": 0.005803665323770113,
+              "area_at_least_one_um_mm2": 19.100000000000005
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.005388921882170888,
+              "above_four_per_mm": 0.0058036644812100545,
+              "area_at_least_one_um_mm2": 19.100000000000005
+            },
+            "displacement": {
+              "stamp_frequency": 0.17561894265196157,
+              "above_four_per_mm": 0.7719818749645387,
+              "area_at_least_one_um_mm2": 0.0
+            }
+          },
+          {
+            "laid": 8.31351,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 8.31351279097106,
+            "blue_held": 464.24851509928703,
+            "held": 464.24852,
+            "balance_error": 0.00016855722111586147,
+            "positive_displaced": 3.234255711541195e-07,
+            "positive_tagged_displaced": 3.234255711541195e-07,
+            "signed_displacement": -9.594575108394271e-09,
+            "signed_tagged_displacement": -9.594575108394271e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 5.541526846975055e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.02553,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 7.025525395153579,
+            "blue_held": 457.22301226854324,
+            "held": 457.22301,
+            "balance_error": 0.00019110217465367896,
+            "positive_displaced": 2.8216485855538174e-07,
+            "positive_tagged_displaced": 2.8216485855538174e-07,
+            "signed_displacement": -1.945619004052588e-08,
+            "signed_tagged_displacement": -1.945619004052588e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 6.103515625e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Swept footprint": [
+          {
+            "laid": 34.78472,
+            "pickup": 0.0,
+            "moved": 21.575353689160803,
+            "blue_picked": 0.0,
+            "blue_laid": 34.78471820915117,
+            "blue_held": 472.57739904522896,
+            "held": 472.5774,
+            "balance_error": 0.000148,
+            "positive_displaced": 5.553477777033373,
+            "positive_tagged_displaced": 5.553477777033373,
+            "signed_displacement": -1.431618823488634e-08,
+            "signed_tagged_displacement": -1.431618823488634e-08,
+            "new_five_um_mm2": 0.23000000000000004,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 253,
+            "path_delta_p99_px": 6.103515625e-05,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.10180654237187599,
+              "above_four_per_mm": 0.13611606931186146,
+              "area_at_least_one_um_mm2": 16.330000000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.0005013754677131925,
+              "above_four_per_mm": 0.0006791999740178794,
+              "area_at_least_one_um_mm2": 19.057500000000005
+            },
+            "displacement": {
+              "stamp_frequency": 0.33076226688431976,
+              "above_four_per_mm": 0.44227106312580444,
+              "area_at_least_one_um_mm2": 1.0625000000000002
+            }
+          },
+          {
+            "laid": 8.29836,
+            "pickup": 0.0,
+            "moved": 4.785045181806931,
+            "blue_picked": 0.0,
+            "blue_laid": 8.29836100831368,
+            "blue_held": 464.2790470421314,
+            "held": 464.27905,
+            "balance_error": 0.000157,
+            "positive_displaced": 1.1915773588195457,
+            "positive_tagged_displaced": 1.1915773588195457,
+            "signed_displacement": -7.594297968260832e-09,
+            "signed_tagged_displacement": -7.594297968260832e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.01708,
+            "pickup": 0.0,
+            "moved": 4.220146972957328,
+            "blue_picked": 0.0,
+            "blue_laid": 7.017077649432376,
+            "blue_held": 457.2619753330946,
+            "held": 457.26198,
+            "balance_error": 0.000163,
+            "positive_displaced": 1.012729191581116,
+            "positive_tagged_displaced": 1.012729191581116,
+            "signed_displacement": -3.3315629144325953e-08,
+            "signed_tagged_displacement": -3.3315629144325953e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Four transfer stamps": [
+          {
+            "laid": 34.7658,
+            "pickup": 0.0,
+            "moved": 22.947836282910025,
+            "blue_picked": 0.0,
+            "blue_laid": 34.76579823437545,
+            "blue_held": 472.59627389907837,
+            "held": 472.59627,
+            "balance_error": 0.000103,
+            "positive_displaced": 6.016566012611701,
+            "positive_tagged_displaced": 6.016566012611701,
+            "signed_displacement": -1.5389105212371135e-07,
+            "signed_tagged_displacement": -1.5389105212371135e-07,
+            "new_five_um_mm2": 0.22000000000000003,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 253,
+            "path_delta_p99_px": 4.57763671875e-05,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.11135510097199706,
+              "above_four_per_mm": 0.15292921318131836,
+              "area_at_least_one_um_mm2": 16.1
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.0005746994092841344,
+              "above_four_per_mm": 0.0007953109437913006,
+              "area_at_least_one_um_mm2": 19.060000000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.3295717389574724,
+              "above_four_per_mm": 0.45269863581287095,
+              "area_at_least_one_um_mm2": 1.3725000000000003
+            }
+          },
+          {
+            "laid": 8.29664,
+            "pickup": 0.0,
+            "moved": 5.1130905657729775,
+            "blue_picked": 0.0,
+            "blue_laid": 8.296641698299625,
+            "blue_held": 464.29965277016163,
+            "held": 464.29965,
+            "balance_error": 0.00012318298428226626,
+            "positive_displaced": 1.307481209335042,
+            "positive_tagged_displaced": 1.307481209335042,
+            "signed_displacement": -5.888733944914293e-09,
+            "signed_tagged_displacement": -5.888733944914293e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.02198,
+            "pickup": 0.0,
+            "moved": 4.506351261296693,
+            "blue_picked": 0.0,
+            "blue_laid": 7.021980779327528,
+            "blue_held": 457.27766828238964,
+            "held": 457.27767,
+            "balance_error": 0.0001194744781969348,
+            "positive_displaced": 1.1045791503557152,
+            "positive_tagged_displaced": 1.1045791503557152,
+            "signed_displacement": -6.155209675284823e-11,
+            "signed_tagged_displacement": -6.155209675284823e-11,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Full sweep": [
+          {
+            "laid": 34.73922,
+            "pickup": 0.0,
+            "moved": 44.60629731122478,
+            "blue_picked": 0.0,
+            "blue_laid": 34.739220638344115,
+            "blue_held": 472.6228614896536,
+            "held": 472.62286,
+            "balance_error": 0.000113,
+            "positive_displaced": 9.577519755758223,
+            "positive_tagged_displaced": 9.577519755758223,
+            "signed_displacement": -3.553103544717828e-08,
+            "signed_tagged_displacement": -3.553103544717828e-08,
+            "new_five_um_mm2": 0.16250000000000003,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 753,
+            "path_delta_p99_px": 6.103515625e-05,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.000644568792290952,
+              "above_four_per_mm": 0.003239174694015322,
+              "area_at_least_one_um_mm2": 10.550000000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 2.271334780872803e-05,
+              "above_four_per_mm": 3.1262683236067596e-05,
+              "area_at_least_one_um_mm2": 19.060000000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.0012267190731848085,
+              "above_four_per_mm": 0.006151839506058563,
+              "area_at_least_one_um_mm2": 0.44500000000000006
+            }
+          },
+          {
+            "laid": 8.30046,
+            "pickup": 0.0,
+            "moved": 9.625493457777308,
+            "blue_picked": 0.0,
+            "blue_laid": 8.300460915968948,
+            "blue_held": 464.32243499159813,
+            "held": 464.32243,
+            "balance_error": 0.00014713788146991646,
+            "positive_displaced": 1.9481262090112217,
+            "positive_tagged_displaced": 1.9481262090112217,
+            "signed_displacement": -1.2425788176173569e-08,
+            "signed_tagged_displacement": -1.2425788176173569e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.01989,
+            "pickup": 0.0,
+            "moved": 8.418546451393857,
+            "blue_picked": 0.0,
+            "blue_laid": 7.019893452916507,
+            "blue_held": 457.30253997445107,
+            "held": 457.30254,
+            "balance_error": 0.00014556772549667585,
+            "positive_displaced": 1.6475083813101472,
+            "positive_tagged_displaced": 1.6475083813101472,
+            "signed_displacement": -5.9254314233037064e-09,
+            "signed_tagged_displacement": -5.9254314233037064e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 3.145679951185349e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Thin-film sweep": [
+          {
+            "laid": 34.73922,
+            "pickup": 0.0,
+            "moved": 44.60596626608907,
+            "blue_picked": 0.0,
+            "blue_laid": 34.73921910676421,
+            "blue_held": 472.6228630691767,
+            "held": 472.62286,
+            "balance_error": 0.000113,
+            "positive_displaced": 9.577561764410998,
+            "positive_tagged_displaced": 9.577561764410998,
+            "signed_displacement": -3.626773681375539e-08,
+            "signed_tagged_displacement": -3.626773681375539e-08,
+            "new_five_um_mm2": 0.16250000000000003,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 752,
+            "path_delta_p99_px": 6.103515625e-05,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.000644568792290952,
+              "above_four_per_mm": 0.003239174694015322,
+              "area_at_least_one_um_mm2": 10.550000000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 2.271334780872803e-05,
+              "above_four_per_mm": 3.1262683236067596e-05,
+              "area_at_least_one_um_mm2": 19.060000000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.0012267190731848085,
+              "above_four_per_mm": 0.006151839506058563,
+              "area_at_least_one_um_mm2": 0.44500000000000006
+            }
+          },
+          {
+            "laid": 8.30046,
+            "pickup": 0.0,
+            "moved": 9.625493634929747,
+            "blue_picked": 0.0,
+            "blue_laid": 8.300461208402506,
+            "blue_held": 464.32243770360947,
+            "held": 464.32244,
+            "balance_error": 0.000149,
+            "positive_displaced": 1.9481262251049576,
+            "positive_tagged_displaced": 1.9481262251049576,
+            "signed_displacement": -6.321639767215004e-09,
+            "signed_tagged_displacement": -6.321639767215004e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.01989,
+            "pickup": 0.0,
+            "moved": 8.418546524425432,
+            "blue_picked": 0.0,
+            "blue_laid": 7.019893605039094,
+            "blue_held": 457.3025425374508,
+            "held": 457.30254,
+            "balance_error": 0.0001470452729677163,
+            "positive_displaced": 1.6475083854726476,
+            "positive_tagged_displaced": 1.6475083854726476,
+            "signed_displacement": -9.72131836141088e-09,
+            "signed_tagged_displacement": -9.72131836141088e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 3.145679951185349e-05,
+            "support_state_changes": 0,
+            "untraced_sequence_cpu_s": 1.4523189999999992
+          }
+        ]
+      },
+      "4/0.5": {
+        "Oil-fast": [
+          {
+            "laid": 34.78577,
+            "pickup": 0.0,
+            "moved": 40.30954426392428,
+            "blue_picked": 0.0,
+            "blue_laid": 34.78577503960779,
+            "blue_held": 472.57655757665634,
+            "held": 472.57656,
+            "balance_error": 0.0003632149930581363,
+            "positive_displaced": 9.107732785261954,
+            "positive_tagged_displaced": 9.107732785261954,
+            "signed_displacement": -4.119803564961444e-08,
+            "signed_tagged_displacement": -4.119803564961444e-08,
+            "new_five_um_mm2": 0.17750000000000005,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 504,
+            "final": {
+              "stamp_frequency": 0.0106327488400832,
+              "above_four_per_mm": 0.10811149769690297,
+              "area_at_least_one_um_mm2": 12.370000000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 8.952641131501892e-05,
+              "above_four_per_mm": 0.000703304505221841,
+              "area_at_least_one_um_mm2": 19.057500000000005
+            },
+            "displacement": {
+              "stamp_frequency": 0.021145663374350337,
+              "above_four_per_mm": 0.2151618867906509,
+              "area_at_least_one_um_mm2": 1.3825000000000003
+            }
+          },
+          {
+            "laid": 8.29958,
+            "pickup": 0.0,
+            "moved": 8.647708180555952,
+            "blue_picked": 0.0,
+            "blue_laid": 8.299579606464665,
+            "blue_held": 464.27697448432446,
+            "held": 464.27697,
+            "balance_error": 0.00036,
+            "positive_displaced": 1.8477476270167879,
+            "positive_tagged_displaced": 1.8477476270167879,
+            "signed_displacement": -1.69591091170318e-09,
+            "signed_tagged_displacement": -1.69591091170318e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 172
+          },
+          {
+            "laid": 7.02012,
+            "pickup": 0.0,
+            "moved": 7.573857472444217,
+            "blue_picked": 0.0,
+            "blue_laid": 7.020121627680171,
+            "blue_held": 457.25684325397015,
+            "held": 457.25684,
+            "balance_error": 0.0003501439443880372,
+            "positive_displaced": 1.5506440818067522,
+            "positive_tagged_displaced": 1.5506440818067522,
+            "signed_displacement": 1.9188597988328837e-08,
+            "signed_tagged_displacement": 1.9188597988328837e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 172
+          }
+        ],
+        "Thin-film sweep": [
+          {
+            "laid": 34.78682,
+            "pickup": 0.0,
+            "moved": 46.321615600132084,
+            "blue_picked": 0.0,
+            "blue_laid": 34.78681566408856,
+            "blue_held": 472.57547384500504,
+            "held": 472.57547,
+            "balance_error": 0.0003201147159188622,
+            "positive_displaced": 9.840153308202037,
+            "positive_tagged_displaced": 9.840153308202037,
+            "signed_displacement": -3.430565342910086e-08,
+            "signed_tagged_displacement": -3.430565342910086e-08,
+            "new_five_um_mm2": 0.14250000000000002,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 998,
+            "path_delta_p99_px": 1.52587890625e-05,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.0015893592981772967,
+              "above_four_per_mm": 0.02281290303116997,
+              "area_at_least_one_um_mm2": 10.267500000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 6.35099783426898e-06,
+              "above_four_per_mm": 8.080604934685848e-05,
+              "area_at_least_one_um_mm2": 19.047500000000003
+            },
+            "displacement": {
+              "stamp_frequency": 0.0029083005862077307,
+              "above_four_per_mm": 0.04174404454074548,
+              "area_at_least_one_um_mm2": 0.56
+            }
+          },
+          {
+            "laid": 8.30758,
+            "pickup": 0.0,
+            "moved": 10.045017440387108,
+            "blue_picked": 0.0,
+            "blue_laid": 8.307577736480864,
+            "blue_held": 464.2678772956133,
+            "held": 464.26788,
+            "balance_error": 0.00030127556647130405,
+            "positive_displaced": 2.0000376030848654,
+            "positive_tagged_displaced": 2.0000376030848654,
+            "signed_displacement": -2.6238497152775153e-08,
+            "signed_tagged_displacement": -2.6238497152775153e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 331,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.02349,
+            "pickup": 0.0,
+            "moved": 8.802324381494266,
+            "blue_picked": 0.0,
+            "blue_laid": 7.0234880645824385,
+            "blue_held": 457.24440628290176,
+            "held": 457.24441,
+            "balance_error": 0.00031829257790150223,
+            "positive_displaced": 1.6953798176651023,
+            "positive_tagged_displaced": 1.6953798176651023,
+            "signed_displacement": -3.485955855919709e-08,
+            "signed_tagged_displacement": -3.485955855919709e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 331,
+            "path_delta_p99_px": 3.0517578125e-05,
+            "support_state_changes": 0
+          }
+        ]
+      },
+      "8/1": {
+        "Oil-fast": [
+          {
+            "laid": 34.7451,
+            "pickup": 0.0,
+            "moved": 22.883725952331474,
+            "blue_picked": 0.0,
+            "blue_laid": 34.74510245132022,
+            "blue_held": 472.7845642119646,
+            "held": 472.78456,
+            "balance_error": 6.8e-05,
+            "positive_displaced": 8.980614971762504,
+            "positive_tagged_displaced": 8.980614971762504,
+            "signed_displacement": -1.5141895182146925e-08,
+            "signed_tagged_displacement": -1.5141895182146925e-08,
+            "new_five_um_mm2": 0.7275000000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 253,
+            "final": {
+              "stamp_frequency": 0.26090317827015197,
+              "above_four_per_mm": 0.4877366311267474,
+              "area_at_least_one_um_mm2": 13.966250000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.008557491931578908,
+              "above_four_per_mm": 0.009721954605740886,
+              "area_at_least_one_um_mm2": 18.937500000000004
+            },
+            "displacement": {
+              "stamp_frequency": 0.40835963958043836,
+              "above_four_per_mm": 0.7651214953642501,
+              "area_at_least_one_um_mm2": 3.2275000000000005
+            }
+          },
+          {
+            "laid": 8.28112,
+            "pickup": 0.0,
+            "moved": 5.394421078094142,
+            "blue_picked": 0.0,
+            "blue_laid": 8.281124261411584,
+            "blue_held": 464.5034444630146,
+            "held": 464.50344,
+            "balance_error": 7.246241170832945e-05,
+            "positive_displaced": 1.9115053821566106,
+            "positive_tagged_displaced": 1.9115053821566106,
+            "signed_displacement": 3.2404070537950247e-09,
+            "signed_tagged_displacement": 3.2404070537950247e-09,
+            "new_five_um_mm2": 0.04250000000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86
+          },
+          {
+            "laid": 7.0234,
+            "pickup": 0.0,
+            "moved": 4.824916521487418,
+            "blue_picked": 0.0,
+            "blue_laid": 7.023395201541124,
+            "blue_held": 457.48002687096596,
+            "held": 457.48003,
+            "balance_error": 5.006505216442747e-05,
+            "positive_displaced": 1.584974046838926,
+            "positive_tagged_displaced": 1.584974046838926,
+            "signed_displacement": -6.851977985000701e-09,
+            "signed_tagged_displacement": -6.851977985000701e-09,
+            "new_five_um_mm2": 0.0037500000000000007,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86
+          }
+        ],
+        "Displacement off": [
+          {
+            "laid": 34.79742,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 34.797421069511906,
+            "blue_held": 472.7322632819414,
+            "held": 472.73226,
+            "balance_error": 8.561735660350678e-05,
+            "positive_displaced": 1.1126381554150019e-06,
+            "positive_tagged_displaced": 1.1126381554150019e-06,
+            "signed_displacement": -3.266390612884415e-08,
+            "signed_tagged_displacement": -3.266390612884415e-08,
+            "new_five_um_mm2": 0.31062500000000004,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 0.000213623046875,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.007905575730257498,
+              "above_four_per_mm": 0.008891139982579479,
+              "area_at_least_one_um_mm2": 18.942500000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.007905575822879485,
+              "above_four_per_mm": 0.008891139863440211,
+              "area_at_least_one_um_mm2": 18.942500000000003
+            },
+            "displacement": {
+              "stamp_frequency": 0.11627433069443095,
+              "above_four_per_mm": 0.8935797769687145,
+              "area_at_least_one_um_mm2": 0.0
+            }
+          },
+          {
+            "laid": 8.34255,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 8.34254887472593,
+            "blue_held": 464.3897433578968,
+            "held": 464.38974,
+            "balance_error": 0.00011456610093318886,
+            "positive_displaced": 3.072688802688472e-07,
+            "positive_tagged_displaced": 3.072688802688472e-07,
+            "signed_displacement": -1.937072638670832e-09,
+            "signed_tagged_displacement": -1.937072638670832e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 0.00018310546875,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.04862,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 7.048619323225383,
+            "blue_held": 457.34114925563335,
+            "held": 457.34115,
+            "balance_error": 0.00013978298039774018,
+            "positive_displaced": 2.750285882531492e-07,
+            "positive_tagged_displaced": 2.750285882531492e-07,
+            "signed_displacement": -4.08244529586294e-09,
+            "signed_tagged_displacement": -4.08244529586294e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 0.00029357910156249667,
+            "support_state_changes": 0
+          }
+        ],
+        "Swept footprint": [
+          {
+            "laid": 34.78109,
+            "pickup": 0.0,
+            "moved": 17.83714176785754,
+            "blue_picked": 0.0,
+            "blue_laid": 34.781091406448574,
+            "blue_held": 472.7485533207655,
+            "held": 472.74855,
+            "balance_error": 4.6024341656902834e-05,
+            "positive_displaced": 6.296824773335733,
+            "positive_tagged_displaced": 6.296824773335733,
+            "signed_displacement": -1.4394905267778313e-09,
+            "signed_tagged_displacement": -1.4394905267778313e-09,
+            "new_five_um_mm2": 0.40312500000000007,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 253,
+            "path_delta_p99_px": 0.00013647875839232116,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.18117243293328458,
+              "above_four_per_mm": 0.34088194545694367,
+              "area_at_least_one_um_mm2": 15.903750000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.0006718936457786331,
+              "above_four_per_mm": 0.0011546552011174683,
+              "area_at_least_one_um_mm2": 18.906875000000003
+            },
+            "displacement": {
+              "stamp_frequency": 0.38743769124436434,
+              "above_four_per_mm": 0.7290241646292677,
+              "area_at_least_one_um_mm2": 2.2456250000000004
+            }
+          },
+          {
+            "laid": 8.31109,
+            "pickup": 0.0,
+            "moved": 4.139418902011108,
+            "blue_picked": 0.0,
+            "blue_laid": 8.311092408436757,
+            "blue_held": 464.43749774992466,
+            "held": 464.4375,
+            "balance_error": 8.284893590371212e-05,
+            "positive_displaced": 1.351729460625068,
+            "positive_tagged_displaced": 1.351729460625068,
+            "signed_displacement": -1.3001668797141264e-08,
+            "signed_tagged_displacement": -1.3001668797141264e-08,
+            "new_five_um_mm2": 0.0056250000000000015,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 6.823937919616058e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.02983,
+            "pickup": 0.0,
+            "moved": 3.713761001819623,
+            "blue_picked": 0.0,
+            "blue_laid": 7.029827247233387,
+            "blue_held": 457.4076673090458,
+            "held": 457.40767,
+            "balance_error": 7.965435270307353e-05,
+            "positive_displaced": 1.13858591131683,
+            "positive_tagged_displaced": 1.13858591131683,
+            "signed_displacement": -9.37786959198661e-10,
+            "signed_tagged_displacement": -9.37786959198661e-10,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0
+          }
+        ],
+        "Four transfer stamps": [
+          {
+            "laid": 34.76316,
+            "pickup": 0.0,
+            "moved": 19.021120891663593,
+            "blue_picked": 0.0,
+            "blue_laid": 34.76315888921149,
+            "blue_held": 472.7665250003338,
+            "held": 472.76653,
+            "balance_error": 8.513504582197129e-05,
+            "positive_displaced": 6.917058936900459,
+            "positive_tagged_displaced": 6.917058936900459,
+            "signed_displacement": -5.306589012654683e-08,
+            "signed_tagged_displacement": -5.306589012654683e-08,
+            "new_five_um_mm2": 0.46812500000000007,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 253,
+            "path_delta_p99_px": 9.1552734375e-05,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.20555810097832597,
+              "above_four_per_mm": 0.38391559832309624,
+              "area_at_least_one_um_mm2": 15.451250000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.0006583844664799255,
+              "above_four_per_mm": 0.0011486357919585572,
+              "area_at_least_one_um_mm2": 18.913125000000004
+            },
+            "displacement": {
+              "stamp_frequency": 0.3980047076068432,
+              "above_four_per_mm": 0.7433328702540538,
+              "area_at_least_one_um_mm2": 2.5018750000000005
+            }
+          },
+          {
+            "laid": 8.30443,
+            "pickup": 0.0,
+            "moved": 4.443756688206688,
+            "blue_picked": 0.0,
+            "blue_laid": 8.304430875839373,
+            "blue_held": 464.46210364997387,
+            "held": 464.4621,
+            "balance_error": 9.465170836620018e-05,
+            "positive_displaced": 1.479384116503594,
+            "positive_tagged_displaced": 1.479384116503594,
+            "signed_displacement": -8.817068630762037e-09,
+            "signed_tagged_displacement": -8.817068630762037e-09,
+            "new_five_um_mm2": 0.015000000000000003,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 6.103515625e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.03736,
+            "pickup": 0.0,
+            "moved": 3.978727448358662,
+            "blue_picked": 0.0,
+            "blue_laid": 7.037355418508891,
+            "blue_held": 457.42472314834595,
+            "held": 457.42472,
+            "balance_error": 6.954448525675616e-05,
+            "positive_displaced": 1.2437007880206772,
+            "positive_tagged_displaced": 1.2437007880206772,
+            "signed_displacement": -2.4104105239564078e-08,
+            "signed_tagged_displacement": -2.4104105239564078e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 86,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0
+          }
+        ],
+        "Full sweep": [
+          {
+            "laid": 34.742,
+            "pickup": 0.0,
+            "moved": 39.66416707206862,
+            "blue_picked": 0.0,
+            "blue_laid": 34.74200243366374,
+            "blue_held": 472.787719681859,
+            "held": 472.78772,
+            "balance_error": 0.00012340522886233884,
+            "positive_displaced": 10.756950247418974,
+            "positive_tagged_displaced": 10.756950247418974,
+            "signed_displacement": -8.861153588668458e-09,
+            "signed_tagged_displacement": -8.861153588668458e-09,
+            "new_five_um_mm2": 0.4281250000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 753,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.012220085670595597,
+              "above_four_per_mm": 0.27741162000860964,
+              "area_at_least_one_um_mm2": 11.571250000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 5.654030102683858e-05,
+              "above_four_per_mm": 0.0011186834164230725,
+              "area_at_least_one_um_mm2": 18.908750000000005
+            },
+            "displacement": {
+              "stamp_frequency": 0.018820912867985172,
+              "above_four_per_mm": 0.4270819417224396,
+              "area_at_least_one_um_mm2": 2.9287500000000004
+            }
+          },
+          {
+            "laid": 8.32731,
+            "pickup": 0.0,
+            "moved": 8.784916119151125,
+            "blue_picked": 0.0,
+            "blue_laid": 8.327309079799843,
+            "blue_held": 464.46041394770145,
+            "held": 464.46041,
+            "balance_error": 0.000127,
+            "positive_displaced": 2.182743200596797,
+            "positive_tagged_displaced": 2.182743200596797,
+            "signed_displacement": -1.1424993007214113e-08,
+            "signed_tagged_displacement": -1.1424993007214113e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.03924,
+            "pickup": 0.0,
+            "moved": 7.822067378428875,
+            "blue_picked": 0.0,
+            "blue_laid": 7.039241099232648,
+            "blue_held": 457.4211667627096,
+            "held": 457.42117,
+            "balance_error": 0.00012065973709241007,
+            "positive_displaced": 1.7708253678385377,
+            "positive_tagged_displaced": 1.7708253678385377,
+            "signed_displacement": 6.050063745127732e-09,
+            "signed_tagged_displacement": 6.050063745127732e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 0.00018310546875,
+            "support_state_changes": 0
+          }
+        ],
+        "Thin-film sweep": [
+          {
+            "laid": 34.742,
+            "pickup": 0.0,
+            "moved": 39.66382290747608,
+            "blue_picked": 0.0,
+            "blue_laid": 34.74200468130093,
+            "blue_held": 472.7877172380686,
+            "held": 472.78772,
+            "balance_error": 0.00012320932768261628,
+            "positive_displaced": 10.756941313935771,
+            "positive_tagged_displaced": 10.756941313935771,
+            "signed_displacement": -8.60906679278628e-09,
+            "signed_tagged_displacement": -8.60906679278628e-09,
+            "new_five_um_mm2": 0.4281250000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 752,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0,
+            "final": {
+              "stamp_frequency": 0.012220085670595597,
+              "above_four_per_mm": 0.27741162000860964,
+              "area_at_least_one_um_mm2": 11.571250000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 5.654030102683858e-05,
+              "above_four_per_mm": 0.0011186834164230725,
+              "area_at_least_one_um_mm2": 18.908750000000005
+            },
+            "displacement": {
+              "stamp_frequency": 0.018820912867985172,
+              "above_four_per_mm": 0.4270819417224396,
+              "area_at_least_one_um_mm2": 2.9287500000000004
+            }
+          },
+          {
+            "laid": 8.32731,
+            "pickup": 0.0,
+            "moved": 8.784915747487783,
+            "blue_picked": 0.0,
+            "blue_laid": 8.327308446116977,
+            "blue_held": 464.46041245758533,
+            "held": 464.46041,
+            "balance_error": 0.000127,
+            "positive_displaced": 2.1827430545438724,
+            "positive_tagged_displaced": 2.1827430545438724,
+            "signed_displacement": -1.5777827377938536e-08,
+            "signed_tagged_displacement": -1.5777827377938536e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 7.03924,
+            "pickup": 0.0,
+            "moved": 7.822067175753755,
+            "blue_picked": 0.0,
+            "blue_laid": 7.039240784188665,
+            "blue_held": 457.42116548120975,
+            "held": 457.42117,
+            "balance_error": 0.00012067059503806377,
+            "positive_displaced": 1.770825299572178,
+            "positive_tagged_displaced": 1.770825299572178,
+            "signed_displacement": 3.59830418239504e-09,
+            "signed_tagged_displacement": 3.59830418239504e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 249,
+            "path_delta_p99_px": 0.00018310546875,
+            "support_state_changes": 0
+          }
+        ]
+      }
+    },
+    "prepared": {
+      "4/1": {
+        "Oil-fast": [
+          {
+            "laid": 35.72793,
+            "pickup": 0.0,
+            "moved": 27.322066879300557,
+            "blue_picked": 0.0,
+            "blue_laid": 35.72793165655402,
+            "blue_held": 473.49863040447235,
+            "held": 473.49863,
+            "balance_error": 3.905211070787118e-05,
+            "positive_displaced": 7.628690606415692,
+            "positive_tagged_displaced": 7.628690606415692,
+            "signed_displacement": -2.8147237207676312e-08,
+            "signed_tagged_displacement": -2.8147237207676312e-08,
+            "new_five_um_mm2": 0.32250000000000006,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 254,
+            "final": {
+              "stamp_frequency": 0.14028055881609555,
+              "above_four_per_mm": 0.23830684576536032,
+              "area_at_least_one_um_mm2": 14.652500000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.027907547780310512,
+              "above_four_per_mm": 0.13672462526811627,
+              "area_at_least_one_um_mm2": 18.542500000000004
+            },
+            "displacement": {
+              "stamp_frequency": 0.31165959507955454,
+              "above_four_per_mm": 0.49416477136239756,
+              "area_at_least_one_um_mm2": 1.9550000000000003
+            }
+          },
+          {
+            "laid": 7.82033,
+            "pickup": 0.0,
+            "moved": 5.903643124729787,
+            "blue_picked": 0.0,
+            "blue_laid": 7.820325585442594,
+            "blue_held": 465.6783339083195,
+            "held": 465.67833,
+            "balance_error": 6.814997527726518e-05,
+            "positive_displaced": 1.6238339786881326,
+            "positive_tagged_displaced": 1.6238339786881326,
+            "signed_displacement": 8.574815857365081e-09,
+            "signed_tagged_displacement": 8.574815857365081e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87
+          },
+          {
+            "laid": 6.59348,
+            "pickup": 0.0,
+            "moved": 5.166349906884321,
+            "blue_picked": 0.0,
+            "blue_laid": 6.593484924785017,
+            "blue_held": 459.0848510414362,
+            "held": 459.08485,
+            "balance_error": 7.018964151939144e-05,
+            "positive_displaced": 1.3463161432348563,
+            "positive_tagged_displaced": 1.3463161432348563,
+            "signed_displacement": -1.8235474325001277e-08,
+            "signed_tagged_displacement": -1.8235474325001277e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "untraced_sequence_cpu_s": 0.37143999999999977
+          }
+        ],
+        "Displacement off": [
+          {
+            "laid": 35.77472,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 35.77471779634047,
+            "blue_held": 473.4518408924341,
+            "held": 473.45184,
+            "balance_error": 3.6e-05,
+            "positive_displaced": 1.2613646328681587e-06,
+            "positive_tagged_displaced": 1.2613646328681587e-06,
+            "signed_displacement": 6.698087716498056e-08,
+            "signed_tagged_displacement": 6.698087716498056e-08,
+            "new_five_um_mm2": 0.5050000000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 0.0001068115234375,
+            "support_state_changes": 10,
+            "final": {
+              "stamp_frequency": 0.027851782811367652,
+              "above_four_per_mm": 0.13787036932316013,
+              "area_at_least_one_um_mm2": 18.515000000000004
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.027851759888430718,
+              "above_four_per_mm": 0.13787022935620324,
+              "area_at_least_one_um_mm2": 18.515000000000004
+            },
+            "displacement": {
+              "stamp_frequency": 0.1662275613846327,
+              "above_four_per_mm": 0.7800851866863491,
+              "area_at_least_one_um_mm2": 0.0
+            }
+          },
+          {
+            "laid": 7.81873,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 7.81872704317962,
+            "blue_held": 465.6331212222576,
+            "held": 465.63312,
+            "balance_error": 4.3130782103162346e-05,
+            "positive_displaced": 3.0157770313003217e-07,
+            "positive_tagged_displaced": 3.0157770313003217e-07,
+            "signed_displacement": -1.715324168553989e-08,
+            "signed_tagged_displacement": -1.715324168553989e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 6.103515625e-05,
+            "support_state_changes": 1
+          },
+          {
+            "laid": 6.58991,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 6.58990958452125,
+            "blue_held": 459.04318065941334,
+            "held": 459.04318,
+            "balance_error": 1.213883331274701e-05,
+            "positive_displaced": 2.716990704290515e-07,
+            "positive_tagged_displaced": 2.716990704290515e-07,
+            "signed_displacement": -1.3625792209198218e-08,
+            "signed_tagged_displacement": -1.3625792209198218e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 9.1552734375e-05,
+            "support_state_changes": 1
+          }
+        ],
+        "Swept footprint": [
+          {
+            "laid": 35.7375,
+            "pickup": 0.0,
+            "moved": 21.261050693126855,
+            "blue_picked": 0.0,
+            "blue_laid": 35.73749697950013,
+            "blue_held": 473.48904943466187,
+            "held": 473.48905,
+            "balance_error": 2.3407486082760443e-05,
+            "positive_displaced": 5.632177856501304,
+            "positive_tagged_displaced": 5.632177856501304,
+            "signed_displacement": -2.5975995354698966e-08,
+            "signed_tagged_displacement": -2.5975995354698966e-08,
+            "new_five_um_mm2": 0.3550000000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 254,
+            "path_delta_p99_px": 5.5190086155580986e-05,
+            "support_state_changes": 4,
+            "final": {
+              "stamp_frequency": 0.09512602242826651,
+              "above_four_per_mm": 0.17963910268881866,
+              "area_at_least_one_um_mm2": 15.522500000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.0276603031872843,
+              "above_four_per_mm": 0.13712013008491278,
+              "area_at_least_one_um_mm2": 18.497500000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.2918171181811578,
+              "above_four_per_mm": 0.4477414092941987,
+              "area_at_least_one_um_mm2": 0.9000000000000001
+            }
+          },
+          {
+            "laid": 7.78948,
+            "pickup": 0.0,
+            "moved": 4.524094746133155,
+            "blue_picked": 0.0,
+            "blue_laid": 7.789476028737434,
+            "blue_held": 465.6995592266321,
+            "held": 465.69956,
+            "balance_error": 9.230440355167957e-06,
+            "positive_displaced": 1.1774113225138083,
+            "positive_tagged_displaced": 1.1774113225138083,
+            "signed_displacement": 2.24662310976953e-09,
+            "signed_tagged_displacement": 2.24662310976953e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 6.141989727876145e-05,
+            "support_state_changes": 1
+          },
+          {
+            "laid": 6.57164,
+            "pickup": 0.0,
+            "moved": 4.007985791301182,
+            "blue_picked": 0.0,
+            "blue_laid": 6.57164130282043,
+            "blue_held": 459.1279433518648,
+            "held": 459.12794,
+            "balance_error": 3.464752148829575e-05,
+            "positive_displaced": 0.9950158110028413,
+            "positive_tagged_displaced": 0.9950158110028413,
+            "signed_displacement": -1.0972046396440227e-08,
+            "signed_tagged_displacement": -1.0972046396440227e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 9.187007582696759e-05,
+            "support_state_changes": 1
+          }
+        ],
+        "Four transfer stamps": [
+          {
+            "laid": 35.74239,
+            "pickup": 0.0,
+            "moved": 22.692885836202972,
+            "blue_picked": 0.0,
+            "blue_laid": 35.7423896296154,
+            "blue_held": 473.48415970802307,
+            "held": 473.48416,
+            "balance_error": 2.6247941377732786e-05,
+            "positive_displaced": 6.093271171153397,
+            "positive_tagged_displaced": 6.093271171153397,
+            "signed_displacement": -1.0900733027341403e-07,
+            "signed_tagged_displacement": -1.0900733027341403e-07,
+            "new_five_um_mm2": 0.3475000000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 254,
+            "path_delta_p99_px": 7.62939453125e-05,
+            "support_state_changes": 4,
+            "final": {
+              "stamp_frequency": 0.10340017933732154,
+              "above_four_per_mm": 0.18926141995906137,
+              "area_at_least_one_um_mm2": 15.355000000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.027720826563015073,
+              "above_four_per_mm": 0.13769832188661352,
+              "area_at_least_one_um_mm2": 18.517500000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.29341229864450863,
+              "above_four_per_mm": 0.45174731602219603,
+              "area_at_least_one_um_mm2": 1.1400000000000001
+            }
+          },
+          {
+            "laid": 7.79387,
+            "pickup": 0.0,
+            "moved": 4.8646932814783606,
+            "blue_picked": 0.0,
+            "blue_laid": 7.793867482175122,
+            "blue_held": 465.6903070807457,
+            "held": 465.69031,
+            "balance_error": 4.106059094510783e-05,
+            "positive_displaced": 1.274897546434221,
+            "positive_tagged_displaced": 1.274897546434221,
+            "signed_displacement": -4.2248224169094684e-08,
+            "signed_tagged_displacement": -4.2248224169094684e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 6.103515625e-05,
+            "support_state_changes": 1
+          },
+          {
+            "laid": 6.57964,
+            "pickup": 0.0,
+            "moved": 4.281519518143006,
+            "blue_picked": 0.0,
+            "blue_laid": 6.57963995553832,
+            "blue_held": 459.1106932014227,
+            "held": 459.11069,
+            "balance_error": 6.707709496822645e-05,
+            "positive_displaced": 1.0798000449649536,
+            "positive_tagged_displaced": 1.0798000449649536,
+            "signed_displacement": -5.971129160564637e-08,
+            "signed_tagged_displacement": -5.971129160564637e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 9.747613743872967e-05,
+            "support_state_changes": 1
+          }
+        ],
+        "Full sweep": [
+          {
+            "laid": 35.72628,
+            "pickup": 0.0,
+            "moved": 44.12461416429094,
+            "blue_picked": 0.0,
+            "blue_laid": 35.726283001218874,
+            "blue_held": 473.5003139823675,
+            "held": 473.50031,
+            "balance_error": 7.4e-05,
+            "positive_displaced": 9.572550243961398,
+            "positive_tagged_displaced": 9.572550243961398,
+            "signed_displacement": -6.627337878484241e-08,
+            "signed_tagged_displacement": -6.627337878484241e-08,
+            "new_five_um_mm2": 0.21000000000000005,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 809,
+            "path_delta_p99_px": 0.0003469014068999504,
+            "support_state_changes": 13,
+            "final": {
+              "stamp_frequency": 0.0235323696096155,
+              "above_four_per_mm": 0.11042228742396948,
+              "area_at_least_one_um_mm2": 10.757500000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.027168817974969228,
+              "above_four_per_mm": 0.13672291209702475,
+              "area_at_least_one_um_mm2": 18.517500000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.03177522033014689,
+              "above_four_per_mm": 0.1579524294633586,
+              "area_at_least_one_um_mm2": 0.4375000000000001
+            }
+          },
+          {
+            "laid": 7.80229,
+            "pickup": 0.0,
+            "moved": 9.319981066169209,
+            "blue_picked": 0.0,
+            "blue_laid": 7.802289884532709,
+            "blue_held": 465.69802199304104,
+            "held": 465.69802,
+            "balance_error": 7.2e-05,
+            "positive_displaced": 1.9584475258297562,
+            "positive_tagged_displaced": 1.9584475258297562,
+            "signed_displacement": 4.801309572144419e-09,
+            "signed_tagged_displacement": 4.801309572144419e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 269,
+            "path_delta_p99_px": 9.1552734375e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.57251,
+            "pickup": 0.0,
+            "moved": 8.062825410245209,
+            "blue_picked": 0.0,
+            "blue_laid": 6.5725145520014285,
+            "blue_held": 459.1255044788122,
+            "held": 459.1255,
+            "balance_error": 6.9e-05,
+            "positive_displaced": 1.653145652284951,
+            "positive_tagged_displaced": 1.653145652284951,
+            "signed_displacement": 4.711720680283804e-09,
+            "signed_tagged_displacement": 4.711720680283804e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 269,
+            "path_delta_p99_px": 6.291359902370698e-05,
+            "support_state_changes": 1
+          }
+        ],
+        "Thin-film sweep": [
+          {
+            "laid": 35.72628,
+            "pickup": 0.0,
+            "moved": 44.12461416429094,
+            "blue_picked": 0.0,
+            "blue_laid": 35.726283001218874,
+            "blue_held": 473.5003139823675,
+            "held": 473.50031,
+            "balance_error": 7.4e-05,
+            "positive_displaced": 9.572550243961398,
+            "positive_tagged_displaced": 9.572550243961398,
+            "signed_displacement": -6.627337878484241e-08,
+            "signed_tagged_displacement": -6.627337878484241e-08,
+            "new_five_um_mm2": 0.21000000000000005,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 809,
+            "path_delta_p99_px": 0.0003469014068999504,
+            "support_state_changes": 13,
+            "final": {
+              "stamp_frequency": 0.0235323696096155,
+              "above_four_per_mm": 0.11042228742396948,
+              "area_at_least_one_um_mm2": 10.757500000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.027168817974969228,
+              "above_four_per_mm": 0.13672291209702475,
+              "area_at_least_one_um_mm2": 18.517500000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.03177522033014689,
+              "above_four_per_mm": 0.1579524294633586,
+              "area_at_least_one_um_mm2": 0.4375000000000001
+            }
+          },
+          {
+            "laid": 7.80229,
+            "pickup": 0.0,
+            "moved": 9.319981066169209,
+            "blue_picked": 0.0,
+            "blue_laid": 7.802289884532709,
+            "blue_held": 465.69802199304104,
+            "held": 465.69802,
+            "balance_error": 7.2e-05,
+            "positive_displaced": 1.9584475258297562,
+            "positive_tagged_displaced": 1.9584475258297562,
+            "signed_displacement": 4.801309572144419e-09,
+            "signed_tagged_displacement": 4.801309572144419e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 269,
+            "path_delta_p99_px": 9.1552734375e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.57251,
+            "pickup": 0.0,
+            "moved": 8.062825410245209,
+            "blue_picked": 0.0,
+            "blue_laid": 6.5725145520014285,
+            "blue_held": 459.1255044788122,
+            "held": 459.1255,
+            "balance_error": 6.9e-05,
+            "positive_displaced": 1.653145652284951,
+            "positive_tagged_displaced": 1.653145652284951,
+            "signed_displacement": 4.711720680283804e-09,
+            "signed_tagged_displacement": 4.711720680283804e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 269,
+            "path_delta_p99_px": 6.291359902370698e-05,
+            "support_state_changes": 1,
+            "untraced_sequence_cpu_s": 1.6735499999999988
+          }
+        ]
+      },
+      "4/0.5": {
+        "Oil-fast": [
+          {
+            "laid": 35.91764,
+            "pickup": 0.0,
+            "moved": 39.98349450184408,
+            "blue_picked": 0.0,
+            "blue_laid": 35.917639152528714,
+            "blue_held": 473.309038490057,
+            "held": 473.30904,
+            "balance_error": 0.000155,
+            "positive_displaced": 9.326635035087264,
+            "positive_tagged_displaced": 9.326635035087264,
+            "signed_displacement": -8.320010524975885e-08,
+            "signed_tagged_displacement": -8.320010524975885e-08,
+            "new_five_um_mm2": 0.23750000000000004,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 507,
+            "final": {
+              "stamp_frequency": 0.02731103281275802,
+              "above_four_per_mm": 0.14392318378845756,
+              "area_at_least_one_um_mm2": 12.280000000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.028002017237985847,
+              "above_four_per_mm": 0.13877411349974828,
+              "area_at_least_one_um_mm2": 18.595000000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.04638932382543027,
+              "above_four_per_mm": 0.25051902710123175,
+              "area_at_least_one_um_mm2": 1.4050000000000002
+            }
+          },
+          {
+            "laid": 7.80491,
+            "pickup": 0.0,
+            "moved": 8.375380221666047,
+            "blue_picked": 0.0,
+            "blue_laid": 7.804912664821977,
+            "blue_held": 465.5040800124407,
+            "held": 465.50408,
+            "balance_error": 0.000109,
+            "positive_displaced": 1.8727980752271547,
+            "positive_tagged_displaced": 1.8727980752271547,
+            "signed_displacement": -3.635028178461397e-08,
+            "signed_tagged_displacement": -3.635028178461397e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 173
+          },
+          {
+            "laid": 6.58787,
+            "pickup": 0.0,
+            "moved": 7.318229919797651,
+            "blue_picked": 0.0,
+            "blue_laid": 6.587865123869161,
+            "blue_held": 458.9162197560072,
+            "held": 458.91622,
+            "balance_error": 0.000114,
+            "positive_displaced": 1.5640180997293327,
+            "positive_tagged_displaced": 1.5640180997293327,
+            "signed_displacement": -2.574391524956532e-08,
+            "signed_tagged_displacement": -2.574391524956532e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 173
+          }
+        ],
+        "Thin-film sweep": [
+          {
+            "laid": 35.93654,
+            "pickup": 0.0,
+            "moved": 45.938488982358,
+            "blue_picked": 0.0,
+            "blue_laid": 35.93653533647181,
+            "blue_held": 473.29016494750977,
+            "held": 473.29016,
+            "balance_error": 0.00017718286119361437,
+            "positive_displaced": 9.8845974786784,
+            "positive_tagged_displaced": 9.8845974786784,
+            "signed_displacement": -1.204120037012757e-07,
+            "signed_tagged_displacement": -1.204120037012757e-07,
+            "new_five_um_mm2": 0.20250000000000004,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 1003,
+            "path_delta_p99_px": 3.411968959808029e-05,
+            "support_state_changes": 13,
+            "final": {
+              "stamp_frequency": 0.0209011642381091,
+              "above_four_per_mm": 0.1069576301384049,
+              "area_at_least_one_um_mm2": 10.682500000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.028164249779865345,
+              "above_four_per_mm": 0.13932196412581088,
+              "area_at_least_one_um_mm2": 18.575000000000003
+            },
+            "displacement": {
+              "stamp_frequency": 0.034038464088740554,
+              "above_four_per_mm": 0.16822004682558886,
+              "area_at_least_one_um_mm2": 0.5425000000000001
+            }
+          },
+          {
+            "laid": 7.79951,
+            "pickup": 0.0,
+            "moved": 9.737798245092689,
+            "blue_picked": 0.0,
+            "blue_laid": 7.799505903091549,
+            "blue_held": 465.49060536921024,
+            "held": 465.49061,
+            "balance_error": 0.00012349091178975868,
+            "positive_displaced": 2.0245873585489047,
+            "positive_tagged_displaced": 2.0245873585489047,
+            "signed_displacement": -1.674141525409567e-08,
+            "signed_tagged_displacement": -1.674141525409567e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 334,
+            "path_delta_p99_px": 3.145679951185349e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.5856,
+            "pickup": 0.0,
+            "moved": 8.456410128569301,
+            "blue_picked": 0.0,
+            "blue_laid": 6.585596265708819,
+            "blue_held": 458.905010253191,
+            "held": 458.90501,
+            "balance_error": 0.000125,
+            "positive_displaced": 1.7081819684024735,
+            "positive_tagged_displaced": 1.7081819684024735,
+            "signed_displacement": -1.957243409012044e-08,
+            "signed_tagged_displacement": -1.957243409012044e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 334,
+            "path_delta_p99_px": 3.145679951185349e-05,
+            "support_state_changes": 0
+          }
+        ]
+      },
+      "8/1": {
+        "Oil-fast": [
+          {
+            "laid": 35.66094,
+            "pickup": 0.0,
+            "moved": 22.827517447742196,
+            "blue_picked": 0.0,
+            "blue_laid": 35.66094334353172,
+            "blue_held": 473.6109125763178,
+            "held": 473.61091,
+            "balance_error": 0.00012269278869325717,
+            "positive_displaced": 9.028290851558438,
+            "positive_tagged_displaced": 9.028290851558438,
+            "signed_displacement": 5.771356281769613e-09,
+            "signed_tagged_displacement": 5.771356281769613e-09,
+            "new_five_um_mm2": 0.7681250000000002,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 254,
+            "final": {
+              "stamp_frequency": 0.22683193516989175,
+              "above_four_per_mm": 0.47840148624604606,
+              "area_at_least_one_um_mm2": 13.700000000000003
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.023949280522341992,
+              "above_four_per_mm": 0.1373508685776265,
+              "area_at_least_one_um_mm2": 18.158125000000002
+            },
+            "displacement": {
+              "stamp_frequency": 0.35847773245665404,
+              "above_four_per_mm": 0.7526556223371271,
+              "area_at_least_one_um_mm2": 3.0993750000000007
+            }
+          },
+          {
+            "laid": 7.8201,
+            "pickup": 0.0,
+            "moved": 5.2049714945664,
+            "blue_picked": 0.0,
+            "blue_laid": 7.820103162311392,
+            "blue_held": 465.79080007970333,
+            "held": 465.7908,
+            "balance_error": 0.00011336256261529343,
+            "positive_displaced": 1.8490519231791172,
+            "positive_tagged_displaced": 1.8490519231791172,
+            "signed_displacement": 4.076898513227789e-09,
+            "signed_tagged_displacement": 4.076898513227789e-09,
+            "new_five_um_mm2": 0.035,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87
+          },
+          {
+            "laid": 6.59637,
+            "pickup": 0.0,
+            "moved": 4.604553665308878,
+            "blue_picked": 0.0,
+            "blue_laid": 6.596368280052638,
+            "blue_held": 459.1944478005171,
+            "held": 459.19445,
+            "balance_error": 0.000129360883533991,
+            "positive_displaced": 1.529434706905964,
+            "positive_tagged_displaced": 1.529434706905964,
+            "signed_displacement": -2.54543464084378e-09,
+            "signed_tagged_displacement": -2.54543464084378e-09,
+            "new_five_um_mm2": 0.010625000000000002,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87
+          }
+        ],
+        "Displacement off": [
+          {
+            "laid": 35.70255,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 35.70254517917064,
+            "blue_held": 473.56930835545063,
+            "held": 473.56931,
+            "balance_error": 0.00012032588006150036,
+            "positive_displaced": 1.1673916124534617e-06,
+            "positive_tagged_displaced": 1.1673916124534617e-06,
+            "signed_displacement": 2.410063586110164e-08,
+            "signed_tagged_displacement": 2.410063586110164e-08,
+            "new_five_um_mm2": 0.5350000000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 0.000274658203125,
+            "support_state_changes": 10,
+            "final": {
+              "stamp_frequency": 0.023706318455184835,
+              "above_four_per_mm": 0.13858534902086428,
+              "area_at_least_one_um_mm2": 18.146875000000005
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.02370621202404089,
+              "above_four_per_mm": 0.1385839727569332,
+              "area_at_least_one_um_mm2": 18.146875000000005
+            },
+            "displacement": {
+              "stamp_frequency": 0.12388148472356926,
+              "above_four_per_mm": 0.896130657090121,
+              "area_at_least_one_um_mm2": 0.0
+            }
+          },
+          {
+            "laid": 7.83463,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 7.834628082639302,
+            "blue_held": 465.7346755862236,
+            "held": 465.73468,
+            "balance_error": 0.00011564106250716577,
+            "positive_displaced": 2.928904682163715e-07,
+            "positive_tagged_displaced": 2.928904682163715e-07,
+            "signed_displacement": 1.770208400592436e-09,
+            "signed_tagged_displacement": 1.770208400592436e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 6.823937919616058e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.6025,
+            "pickup": 0.0,
+            "moved": 0.0,
+            "blue_picked": 0.0,
+            "blue_laid": 6.602497455416634,
+            "blue_held": 459.1321823745966,
+            "held": 459.13218,
+            "balance_error": 0.00011987803361535043,
+            "positive_displaced": 2.599061157162174e-07,
+            "positive_tagged_displaced": 2.599061157162174e-07,
+            "signed_displacement": -6.818529491882291e-09,
+            "signed_tagged_displacement": -6.818529491882291e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 0,
+            "path_delta_p99_px": 6.291359902370698e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Swept footprint": [
+          {
+            "laid": 35.66184,
+            "pickup": 0.0,
+            "moved": 17.777811750309844,
+            "blue_picked": 0.0,
+            "blue_laid": 35.66184093036814,
+            "blue_held": 473.6099901944399,
+            "held": 473.60999,
+            "balance_error": 9.788487801642987e-05,
+            "positive_displaced": 6.401914484367852,
+            "positive_tagged_displaced": 6.401914484367852,
+            "signed_displacement": -7.045410144179698e-09,
+            "signed_tagged_displacement": -7.045410144179698e-09,
+            "new_five_um_mm2": 0.5193750000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 254,
+            "path_delta_p99_px": 0.0008434317166680779,
+            "support_state_changes": 3,
+            "final": {
+              "stamp_frequency": 0.15941402728596543,
+              "above_four_per_mm": 0.34914557680400354,
+              "area_at_least_one_um_mm2": 15.234375000000004
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.02256020242790106,
+              "above_four_per_mm": 0.13731667819843982,
+              "area_at_least_one_um_mm2": 18.070625000000003
+            },
+            "displacement": {
+              "stamp_frequency": 0.338997415546132,
+              "above_four_per_mm": 0.721426089760382,
+              "area_at_least_one_um_mm2": 2.1400000000000006
+            }
+          },
+          {
+            "laid": 7.80568,
+            "pickup": 0.0,
+            "moved": 4.01181308782461,
+            "blue_picked": 0.0,
+            "blue_laid": 7.805684517900232,
+            "blue_held": 465.80432926118374,
+            "held": 465.80433,
+            "balance_error": 0.00012145669109031587,
+            "positive_displaced": 1.3277326046131608,
+            "positive_tagged_displaced": 1.3277326046131608,
+            "signed_displacement": -1.2831022161430283e-08,
+            "signed_tagged_displacement": -1.2831022161430283e-08,
+            "new_five_um_mm2": 0.004375,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.58508,
+            "pickup": 0.0,
+            "moved": 3.5624963941627206,
+            "blue_picked": 0.0,
+            "blue_laid": 6.585082840792994,
+            "blue_held": 459.21923407912254,
+            "held": 459.21923,
+            "balance_error": 0.0001091109045887606,
+            "positive_displaced": 1.1155360706831132,
+            "positive_tagged_displaced": 1.1155360706831132,
+            "signed_displacement": -4.518177124102074e-09,
+            "signed_tagged_displacement": -4.518177124102074e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 6.291359902370698e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Four transfer stamps": [
+          {
+            "laid": 35.66872,
+            "pickup": 0.0,
+            "moved": 18.968691657092215,
+            "blue_picked": 0.0,
+            "blue_laid": 35.66872263026012,
+            "blue_held": 473.60305024683475,
+            "held": 473.60305,
+            "balance_error": 3.958361696732027e-05,
+            "positive_displaced": 7.014485980529033,
+            "positive_tagged_displaced": 7.014485980529033,
+            "signed_displacement": -6.061689417080629e-08,
+            "signed_tagged_displacement": -6.061689417080629e-08,
+            "new_five_um_mm2": 0.5762500000000002,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 254,
+            "path_delta_p99_px": 0.0008434317166680779,
+            "support_state_changes": 3,
+            "final": {
+              "stamp_frequency": 0.1809392777517217,
+              "above_four_per_mm": 0.3849352181581104,
+              "area_at_least_one_um_mm2": 14.901875000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.022571171574085728,
+              "above_four_per_mm": 0.13782133312190453,
+              "area_at_least_one_um_mm2": 18.098750000000003
+            },
+            "displacement": {
+              "stamp_frequency": 0.3514985791012151,
+              "above_four_per_mm": 0.7324223234494026,
+              "area_at_least_one_um_mm2": 2.3787500000000006
+            }
+          },
+          {
+            "laid": 7.81017,
+            "pickup": 0.0,
+            "moved": 4.300205420045336,
+            "blue_picked": 0.0,
+            "blue_laid": 7.810172340726011,
+            "blue_held": 465.79288733005524,
+            "held": 465.79289,
+            "balance_error": 4.9008455448529276e-05,
+            "positive_displaced": 1.4471612090851798,
+            "positive_tagged_displaced": 1.4471612090851798,
+            "signed_displacement": 8.918976945881951e-10,
+            "signed_tagged_displacement": 8.918976945881951e-10,
+            "new_five_um_mm2": 0.006875000000000001,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 6.823937919616058e-05,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.59309,
+            "pickup": 0.0,
+            "moved": 3.817320008549013,
+            "blue_picked": 0.0,
+            "blue_laid": 6.593085225584649,
+            "blue_held": 459.19982163608074,
+            "held": 459.19982,
+            "balance_error": 6.85303132286208e-05,
+            "positive_displaced": 1.2126437505991448,
+            "positive_tagged_displaced": 1.2126437505991448,
+            "signed_displacement": -9.752276014518557e-09,
+            "signed_tagged_displacement": -9.752276014518557e-09,
+            "new_five_um_mm2": 0.0012500000000000002,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 87,
+            "path_delta_p99_px": 6.823937919616058e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Full sweep": [
+          {
+            "laid": 35.64581,
+            "pickup": 0.0,
+            "moved": 40.27516805988104,
+            "blue_picked": 0.0,
+            "blue_laid": 35.64581246704005,
+            "blue_held": 473.62599094212055,
+            "held": 473.62599,
+            "balance_error": 7.01615689990831e-05,
+            "positive_displaced": 10.760025904623696,
+            "positive_tagged_displaced": 10.760025904623696,
+            "signed_displacement": -1.4732940423201057e-08,
+            "signed_tagged_displacement": -1.4732940423201057e-08,
+            "new_five_um_mm2": 0.42437500000000006,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 817,
+            "path_delta_p99_px": 0.0012935620689590159,
+            "support_state_changes": 9,
+            "final": {
+              "stamp_frequency": 0.026904413013057796,
+              "above_four_per_mm": 0.2795506982640743,
+              "area_at_least_one_um_mm2": 11.596875000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.022472234245176605,
+              "above_four_per_mm": 0.1369981465280248,
+              "area_at_least_one_um_mm2": 18.131875000000004
+            },
+            "displacement": {
+              "stamp_frequency": 0.03745910430287513,
+              "above_four_per_mm": 0.42719501107266633,
+              "area_at_least_one_um_mm2": 2.5743750000000003
+            }
+          },
+          {
+            "laid": 7.80803,
+            "pickup": 0.0,
+            "moved": 8.728220616085393,
+            "blue_picked": 0.0,
+            "blue_laid": 7.808034116666186,
+            "blue_held": 465.8179839849472,
+            "held": 465.81798,
+            "balance_error": 9.731183911299013e-05,
+            "positive_displaced": 2.1399816307380632,
+            "positive_tagged_displaced": 2.1399816307380632,
+            "signed_displacement": -9.22270315673046e-09,
+            "signed_tagged_displacement": -9.22270315673046e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 271,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.59134,
+            "pickup": 0.0,
+            "moved": 7.671599380936682,
+            "blue_picked": 0.0,
+            "blue_laid": 6.591342708971742,
+            "blue_held": 459.22663210332394,
+            "held": 459.22663,
+            "balance_error": 8.812822647996654e-05,
+            "positive_displaced": 1.756409853461617,
+            "positive_tagged_displaced": 1.756409853461617,
+            "signed_displacement": -1.0961067983816797e-08,
+            "signed_tagged_displacement": -1.0961067983816797e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 271,
+            "path_delta_p99_px": 6.823937919616058e-05,
+            "support_state_changes": 0
+          }
+        ],
+        "Thin-film sweep": [
+          {
+            "laid": 35.64581,
+            "pickup": 0.0,
+            "moved": 40.27516805988104,
+            "blue_picked": 0.0,
+            "blue_laid": 35.64581246704005,
+            "blue_held": 473.62599094212055,
+            "held": 473.62599,
+            "balance_error": 7.01615689990831e-05,
+            "positive_displaced": 10.760025904623696,
+            "positive_tagged_displaced": 10.760025904623696,
+            "signed_displacement": -1.4732940423201057e-08,
+            "signed_tagged_displacement": -1.4732940423201057e-08,
+            "new_five_um_mm2": 0.42437500000000006,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 817,
+            "path_delta_p99_px": 0.0012935620689590159,
+            "support_state_changes": 9,
+            "final": {
+              "stamp_frequency": 0.026904413013057796,
+              "above_four_per_mm": 0.2795506982640743,
+              "area_at_least_one_um_mm2": 11.596875000000002
+            },
+            "direct_tip": {
+              "stamp_frequency": 0.022472234245176605,
+              "above_four_per_mm": 0.1369981465280248,
+              "area_at_least_one_um_mm2": 18.131875000000004
+            },
+            "displacement": {
+              "stamp_frequency": 0.03745910430287513,
+              "above_four_per_mm": 0.42719501107266633,
+              "area_at_least_one_um_mm2": 2.5743750000000003
+            }
+          },
+          {
+            "laid": 7.80803,
+            "pickup": 0.0,
+            "moved": 8.728220616085393,
+            "blue_picked": 0.0,
+            "blue_laid": 7.808034116666186,
+            "blue_held": 465.8179839849472,
+            "held": 465.81798,
+            "balance_error": 9.731183911299013e-05,
+            "positive_displaced": 2.1399816307380632,
+            "positive_tagged_displaced": 2.1399816307380632,
+            "signed_displacement": -9.22270315673046e-09,
+            "signed_tagged_displacement": -9.22270315673046e-09,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 271,
+            "path_delta_p99_px": 0.0001220703125,
+            "support_state_changes": 0
+          },
+          {
+            "laid": 6.59134,
+            "pickup": 0.0,
+            "moved": 7.671599380936682,
+            "blue_picked": 0.0,
+            "blue_laid": 6.591342708971742,
+            "blue_held": 459.22663210332394,
+            "held": 459.22663,
+            "balance_error": 8.812822647996654e-05,
+            "positive_displaced": 1.756409853461617,
+            "positive_tagged_displaced": 1.756409853461617,
+            "signed_displacement": -1.0961067983816797e-08,
+            "signed_tagged_displacement": -1.0961067983816797e-08,
+            "new_five_um_mm2": 0.0,
+            "lost_five_um_mm2": 0.0,
+            "pressure_solves": 271,
+            "path_delta_p99_px": 6.823937919616058e-05,
+            "support_state_changes": 0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kernel": "a4781c42874bc4cc",
+  "results": [
+    {
+      "thick_film": false,
+      "held": false,
+      "refined": true,
+      "moved": 0.04522580471062246,
+      "blue_error": 1.7763568394002505e-15,
+      "coincident_match": true
+    },
+    {
+      "thick_film": false,
+      "held": true,
+      "refined": true,
+      "moved": 0.0,
+      "blue_error": 0.0,
+      "coincident_match": true
+    },
+    {
+      "thick_film": true,
+      "held": false,
+      "refined": false,
+      "moved": 0.13019372360849957,
+      "blue_error": -1.7053025658242404e-13,
+      "coincident_match": true
+    },
+    {
+      "thick_film": true,
+      "held": true,
+      "refined": false,
+      "moved": 0.0,
+      "blue_error": 0.0,
+      "coincident_match": true
+    }
+  ]
+}

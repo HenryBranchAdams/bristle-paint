@@ -1,0 +1,113 @@
+{
+  "source_kernel": "9075894cbaf47e79",
+  "description": {
+    "Local film cap": "16 area samples of positive change in the union of the excluded tips. Reset to the stock integrated budget and limit each local share to available wet film before summing.",
+    "Thin intervals": "Use the 50 um interleaved step when every mobile paint cell in the bounding box of the two resolved poses is shallower than the greatest current exclusion."
+  },
+  "results": {
+    "smooth/50 um": {
+      "Oil-fast": {
+        "deposited": 34.7509,
+        "displaced": 27.56322960561736,
+        "above_four_per_mm": 0.23049061758907258,
+        "regular_cadence_band": 0.1578362323473589,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Local film cap": {
+        "deposited": 34.75346,
+        "displaced": 26.608336109161964,
+        "above_four_per_mm": 0.2053866544400904,
+        "regular_cadence_band": 0.14833801377926042,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Thin intervals": {
+        "deposited": 34.74028,
+        "displaced": 37.36802782404735,
+        "above_four_per_mm": 0.09501890745633117,
+        "regular_cadence_band": 0.06334113031999783,
+        "considered_intervals": 256.0,
+        "refined_intervals": 173.0
+      }
+    },
+    "prepared/50 um": {
+      "Oil-fast": {
+        "deposited": 35.72793,
+        "displaced": 27.322066879300557,
+        "above_four_per_mm": 0.23830684576536032,
+        "regular_cadence_band": 0.14028055881609555,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Local film cap": {
+        "deposited": 35.72913,
+        "displaced": 26.337914278377276,
+        "above_four_per_mm": 0.2220428915679376,
+        "regular_cadence_band": 0.1347069750484883,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Thin intervals": {
+        "deposited": 35.7081,
+        "displaced": 36.84016527329471,
+        "above_four_per_mm": 0.14208858203348512,
+        "regular_cadence_band": 0.05308895951722944,
+        "considered_intervals": 256.0,
+        "refined_intervals": 166.0
+      }
+    },
+    "smooth/25 um": {
+      "Oil-fast": {
+        "deposited": 34.7451,
+        "displaced": 22.883725952331474,
+        "above_four_per_mm": 0.4877366311267474,
+        "regular_cadence_band": 0.26090317827015197,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Local film cap": {
+        "deposited": 34.74549,
+        "displaced": 22.66209503190906,
+        "above_four_per_mm": 0.49070847656398103,
+        "regular_cadence_band": 0.25075023211535236,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Thin intervals": {
+        "deposited": 34.7451,
+        "displaced": 22.883721189420765,
+        "above_four_per_mm": 0.4877365632209302,
+        "regular_cadence_band": 0.26090312894314244,
+        "considered_intervals": 256.0,
+        "refined_intervals": 2.0
+      }
+    },
+    "prepared/25 um": {
+      "Oil-fast": {
+        "deposited": 35.66094,
+        "displaced": 22.827517447742196,
+        "above_four_per_mm": 0.47840148624604606,
+        "regular_cadence_band": 0.22683193516989175,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Local film cap": {
+        "deposited": 35.66133,
+        "displaced": 22.60171443882573,
+        "above_four_per_mm": 0.4734604666368284,
+        "regular_cadence_band": 0.2164799471728241,
+        "considered_intervals": 0.0,
+        "refined_intervals": 0.0
+      },
+      "Thin intervals": {
+        "deposited": 35.66095,
+        "displaced": 22.835229234798657,
+        "above_four_per_mm": 0.47840148769243607,
+        "regular_cadence_band": 0.22683192156137197,
+        "considered_intervals": 256.0,
+        "refined_intervals": 2.0
+      }
+    }
+  }
+}

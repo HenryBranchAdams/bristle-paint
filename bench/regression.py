@@ -199,7 +199,7 @@ def cli(*args, requests=()):
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
     commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4", "7a98f47",
-               "153ca3c", "b665839", "6629e56")
+               "153ca3c", "b665839", "6629e56", "1e09027")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -354,7 +354,10 @@ def checkpoint_journal(folder):
                 progress_on_stderr=True)
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None,swept_pressure_um=None,min_conducting_film_um=None,pressure_relief=None):
+def squeeze_journal(folder, study_name="live-squeeze/enabled.json", workable=False, routing=None,
+                    optical_depth_scale=None, footprint=None, wet_exchange=None, tuft_surface=None,
+                    light=None, drying_clock=None, swept_pressure_um=None, min_conducting_film_um=None,
+                    pressure_relief=None, swept_pressure_scope=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
@@ -381,6 +384,17 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
             except ValueError:
                 continue
             raise AssertionError("accepted an invalid swept-pressure setting")
+    if swept_pressure_scope is not None:
+        doc["wet_rework"]["swept_pressure_scope"] = swept_pressure_scope
+        unknown_scope = dict(doc["wet_rework"], swept_pressure_scope="unsupported")
+        missing_step = dict(doc["wet_rework"])
+        missing_step.pop("swept_pressure_um")
+        for bad in (unknown_scope, missing_step):
+            try:
+                config_of(dict(doc, wet_rework=bad))
+            except ValueError:
+                continue
+            raise AssertionError("accepted an invalid swept-pressure scope")
     if light is not None:
         doc["canvas"]["light"] = light
     if tuft_surface is not None:
@@ -1825,6 +1839,8 @@ def run(strict_reference=False,performance=False):
         assert receipt["surface_light_journal"]["balance_error"] == receipt["pressure_journal"]["balance_error"]
         receipt["swept_footprint_journal"] = squeeze_journal(folder/"swept-footprint", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral")
         assert receipt["swept_footprint_journal"]["image_sha256"] != receipt["pressure_journal"]["image_sha256"]
+        receipt["thin_film_pressure_journal"] = squeeze_journal(folder/"thin-film-pressure",
+            "pressure-rim/pressure/enabled.json", swept_pressure_um=50, swept_pressure_scope="thin_film")
         receipt["integrated_pickup_journal"] = squeeze_journal(folder/"integrated-pickup", "pressure-rim/pressure/enabled.json", footprint="swept_cell_integral", wet_exchange="integrated_coated_contact")
         assert receipt["integrated_pickup_journal"]["image_sha256"] != receipt["swept_footprint_journal"]["image_sha256"]
         receipt["optical_depth_journal"] = squeeze_journal(folder/"optical-depth","pressure-rim/pressure/enabled.json",routing="pressure",optical_depth_scale=2)
