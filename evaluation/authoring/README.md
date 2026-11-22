@@ -42,6 +42,30 @@ receipt.json and seal.sha256 identify the artist, budget, material checks, inspe
 
 Give each assigned reviewer only a copy of review/<opaque ID>/, with its assignment.json and registered before/after (or final) PNG and float32 height arrays in micrometres. The operator retains the private attempt-to-assignment mapping. Randomize presentation order across author configurations. Record each reviewer's pseudonym, assignment, dimension, observation and judgment in a separate returned copy. Retain ties, divergent judgments and inability to judge. Keep the original assignment sealed. Exact hue matters only where the brief calls for it. Reviewers may request native evidence from the operator for a claimed material operation. More marks or tool changes earn no workflow credit.
 
-The handoff to #15 is the assignment ID, rubric version, brief, phase and SHA-256 for each paired asset. Coordination can link its eventual machine-readable review packet by assignment ID and packet hash alongside the sealed receipt. Artistic judgments remain pending until reviewers return them.
+## Send two sealed final states to the visual ballot
 
-[Public evaluation contract](../README.md) · [Companion review lane](https://github.com/HenryBranchAdams/bristle-paint/issues/15)
+Use two distinct completed attempts from one cohort. The operator verifies every registered artifact and seal, the selected task, assigned color/height files, initial fixture and budget pins, and the recaptured final state. The bridge uses each study’s own final revision. The two arms must agree on canvas, pitch, datum, renderer and engine identity. Failed, interrupted and partial attempts remain in the private cohort accounting. Output must be a new directory outside the cohort.
+
+From the repository root, with the visual lane’s Node and Chromium prerequisites installed, reproduce the retained control packet with these commands. On Cloud, the temporary and Chromium directories must be writable.
+
+```sh
+A=evaluation/authoring
+D=work/author-review
+mkdir -p "$D" "$D/tmp" "$D/config" "$D/cache"
+export TMPDIR="$PWD/$D/tmp" XDG_CONFIG_HOME="$PWD/$D/config" XDG_CACHE_HOME="$PWD/$D/cache"
+export BRISTLE_CHROMIUM="$(command -v chromium)"
+npm ci --prefix integrations/web-viewer
+tar -xzf "$A/evidence/acceptance.tar.gz" -C "$D"
+python3 "$A/visual_review.py" "$D/acceptance" a2b18bace4b8068454c0 d5fa6aa4c8aecf39cbd2 "$D/packet"
+python3 "$A/test_visual_review.py" -v
+```
+
+Give reviewers only `packet/review/`. Its packet.json lists the blinded views and image hashes, and its index.html carries the public task intent. Overview is native unlit sRGB. Detail is a 1:1 target crop (the central half for an original painting). The displaced raking view uses the shipped 640 × 360 WebGL2 profile. The sealed appearance PNG is a separate native measurement; the bridge checks it and the free-surface plane against an independent recapture before rendering. Return a completed copy of ballot.json per reviewer. To record a human round, run the shipped tally:
+
+```sh
+python3 evaluation/visual_cases.py tally "$D/packet" "$D/packet/round-1.json" reviewer-1.json
+```
+
+Keep reveal.json and comparison.json private during review. The reveal records the randomly assigned candidate side; its evidence list maps baseline then candidate to attempt IDs, assignment IDs, revision digests and verified assets. The initial results.json records zero reviewers. Each rebuild chooses a fresh packet ID and side assignment. Ballots belong to that specific packet.
+
+[Retained controlled packet and tally test](evidence/visual-handoff.md) · [Public visual contract](../VISUAL.md)
