@@ -103,7 +103,7 @@ In the reference run, `last_ms: 145` and `exponent: 2` kept blue pickup at about
 | What did the surface look like as the stroke formed? | `texture-replay` on a bounded revision interval and crop. It saves the pigment and surface height at each frame. |
 | How do I replay a painting as a lit 3D surface? | Use `relief-replay capture` from a saved study or journal, then `relief-replay render` for an MP4 or `relief-replay still` for a detail. [FFrames setup and close-up recipe](integrations/fframes/README.md) |
 
-A live `observe` with a crop and a brush `inventory` are the usual paint–inspect loop. `context` can read a saved journal before a preview is rendered. The first material operation after a cold reopen can reconstruct the painting, so keep the live process open while you work.
+A live `observe` with a crop and a brush `inventory` are the usual paint–inspect loop. Pass the PNG path in the `image` response to your image viewer while the session stays open. `context` can read a saved journal before a preview is rendered. The first material operation after a cold reopen can reconstruct the painting, so keep the live process open while you work.
 
 An edit receipt with `ok: true`, its revision and a `preview_error` means the stroke was saved. Observe the current painting or retry with the same request ID to recover the preview.
 

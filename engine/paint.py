@@ -836,6 +836,8 @@ class Session:
             except BaseException:
                 self.db.rollback()
                 raise
+        if op not in ("load", "wipe", "stroke", "wait"):
+            raise ValueError(f"unknown operation {op!r}. Use 'observe' for the current painting or 'context' for the journal.")
         request_id = message.get("id")
         if not isinstance(request_id, str) or not 1 <= len(request_id) <= 256:
             raise ValueError("give each edit a request id")
