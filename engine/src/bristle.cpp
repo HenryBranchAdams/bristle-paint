@@ -282,6 +282,7 @@ struct Brush {
     std::vector<Hair> hairs;
     float exterior_fill = 0;
     double feed_time = 0;
+    double firm_approach = 0;
     BrushFeed feed;
     void clear_links(size_t i) {
         hairs[i].sheltered=false;
@@ -2369,6 +2370,7 @@ struct Engine {
                 float dy, float t, double start_ms, bool airborne) {
         current_pose_ms = start_ms + p.ms;
         last_sample_time = t;
+        b.firm_approach = 0;
         if (trace)
             trace->ms = current_pose_ms;
         float pressure = float(p.pressure);
@@ -2486,6 +2488,7 @@ struct Engine {
             // little past mechanical contact. At zero pressure the bridge is gone.
             float gap = a.recess - pressure - float(p.lean) * a.u * .56f;
             float transfer_force = force;
+            double firm_approach = 0;
             a.immersed_only = false;
             if (full_indent_um > 0) {
                 float px = target_x - drag_offset(ux,a.flex,force);
@@ -2496,9 +2499,10 @@ struct Engine {
                 }
                 auto surfaces = interfaces_at(px, py, t);
                 a.nominal_approach = -gap;
-                force = unit(float((-gap + surfaces.first / full_indent_um) / (1.f - a.reach)));
+                firm_approach = -gap + surfaces.first / full_indent_um;
+                force = unit(float(firm_approach / (1.f - a.reach)));
                 if (b.bend_limit > 0)
-                    a.solid_approach = unit(float(-gap + surfaces.first / full_indent_um));
+                    a.solid_approach = unit(float(firm_approach));
                 gap -= float(surfaces.second / full_indent_um);
                 a.center_clearance_um=gap*full_indent_um;
                 a.tip_overlap = std::max(0.f, -gap);
@@ -2528,6 +2532,7 @@ struct Engine {
             a.x = entering ? target_x : blend(a.x, target_x, spring);
             a.y = entering ? target_y : blend(a.y, target_y, spring);
             a.down = true;
+            if (a.mechanical_contact) b.firm_approach += firm_approach;
             float travel = entering ? .62f * std::sqrt(transfer_force) : std::hypot(a.x - old_x, a.y - old_y);
             // Rotating the brush also sweeps the outer hairs. Subdivide their own tracks.
             int hops = std::max(1, int(std::ceil(travel / .78f)));
@@ -2732,6 +2737,7 @@ struct Engine {
             }
         }
         finish_time(time + (poses[count - 1].ms - start_ms) * .001, &b);
+        b.firm_approach = 0;
         for (Hair &a : b.hairs) {
             a.down = false;
             a.foot = {};
@@ -3146,6 +3152,10 @@ void bp_transport_stats(const Engine *e, int tool, double *out) {
     out[5] = double(e->ridge.steps);
     out[6] = e->ridge.moved;
     out[7] = double(e->ridge.limited_donors);
+}
+// Effective firm indentation summed over pressing tufts at the sampled pose.
+double bp_firm_overlap_mm(const Engine *e, int tool) {
+    return e->brushes[tool].firm_approach * e->full_indent_um * .001;
 }
 void bp_contact(const Engine *e, int tool, double *out) {
     int pressing = 0, bridging = 0, immersed = 0;

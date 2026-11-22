@@ -10,28 +10,36 @@ def real(value, name):
     return float(value)
 
 
-def clock(spec):
+def clock(spec, stiffness=None):
     if "contact_trace" not in spec:
         return None
     settings = spec["contact_trace"]
     required = {"sample_ms", "maximum_offset_ms"}
-    if not isinstance(settings, dict) or not required <= settings.keys() <= required | {"include_firm_centers"}:
-        raise ValueError("contact_trace requires sample_ms and maximum_offset_ms and accepts include_firm_centers")
+    optional = {"include_firm_centers", "include_normal_overlap"}
+    if not isinstance(settings, dict) or not required <= settings.keys() <= required | optional:
+        raise ValueError("contact_trace needs sample_ms and maximum_offset_ms and accepts firm centers and normal overlap")
     sample = real(settings["sample_ms"], "sample_ms")
     offset = real(settings["maximum_offset_ms"], "maximum_offset_ms")
     if not .1 <= sample <= 3600000 or not 0 <= offset <= 3600000:
         raise ValueError("use a supported contact interval and nonnegative timing tolerance in milliseconds")
-    centers = settings.get("include_firm_centers", False)
-    if type(centers) is not bool:
-        raise ValueError("include_firm_centers must be a boolean")
     trace = dict(sample_ms=sample, maximum_offset_ms=offset)
-    if centers:
-        trace["include_firm_centers"] = True
+    for key in sorted(optional):
+        value = settings.get(key, False)
+        if type(value) is not bool:
+            raise ValueError(f"{key} must be a boolean")
+        if value:
+            trace[key] = True
+    if stiffness is not None:
+        trace.update(include_normal_overlap=True, normal_stiffness_n_per_mm=stiffness)
     return trace
 
 
 def apply(brush, action, tool, pitch_mm, settings):
     rows, centers = [], []
+    overlap = []
+    include_overlap = settings.get("include_normal_overlap", False)
+    if include_overlap and not hasattr(brush, "firm_overlap_mm"):
+        raise ValueError("normal overlap requires the current engine")
     include_centers = settings.get("include_firm_centers", False)
     if include_centers:
         from engine import HAIR_FIELDS
@@ -44,6 +52,8 @@ def apply(brush, action, tool, pitch_mm, settings):
         immersed = other[0] if other else 0
         bounds = [v * pitch_mm for v in (left, top, right, bottom)] if pressed else [np.nan] * 4
         rows.append((ms, pressed, bridge, immersed, *bounds))
+        if include_overlap:
+            overlap.append(brush.firm_overlap_mm(tool))
         if include_centers:
             hairs = np.asarray(brush.hair_states(tool)).reshape(-1, len(HAIR_FIELDS))
             coordinates = hairs[:, coordinates_at].astype("<f8") * pitch_mm
@@ -54,6 +64,8 @@ def apply(brush, action, tool, pitch_mm, settings):
     fields = {"firm_contact": np.asarray(rows, dtype="<f8").reshape(-1, 8)}
     if include_centers:
         fields["firm_tip_centers_mm"] = np.stack(centers) if centers else np.empty((0, 0, 2), "<f8")
+    if include_overlap:
+        fields["firm_overlap_mm"] = np.asarray(overlap, dtype="<f8")
     return fields
 
 
@@ -100,6 +112,17 @@ def score(history, spec, capture):
     native = history["firm_contact"]
     if native.ndim != 2 or native.shape[1] != 8 or np.any(np.diff(native[:, 0]) <= 0):
         raise ValueError("invalid frozen native contact trace")
+    overlap = None
+    stiffness = settings.get("normal_stiffness_n_per_mm")
+    if stiffness is not None and (real(stiffness, "normal stiffness") <= 0 or not settings.get("include_normal_overlap")):
+        raise ValueError("normal force prediction requires positive stiffness and saved firm overlap")
+    if settings.get("include_normal_overlap", False):
+        if "firm_overlap_mm" not in history:
+            raise ValueError("freeze normal overlap before scoring the force trace")
+        overlap = history["firm_overlap_mm"]
+        if (overlap.shape != (len(native),) or not np.isfinite(overlap).all() or (overlap < 0).any() or
+                not np.array_equal(overlap > 0, native[:, 1] > 0)):
+            raise ValueError("frozen normal overlap disagrees with firm tip contact")
     centers = None
     if "firm_tip_centers_mm" in history:
         centers = history["firm_tip_centers_mm"]
@@ -109,7 +132,7 @@ def score(history, spec, capture):
         if not np.all(firm | np.isnan(centers).all(axis=2)) or not np.array_equal(firm.sum(axis=1), native[:, 1]):
             raise ValueError("frozen firm tip centers disagree with contact counts")
     times = native[:, 0]
-    records, residuals, displacements = [], [], []
+    records, residuals, displacements, force_residuals = [], [], [], []
     state_counts = dict(agrees=0, disagrees=0)
     probe_counts = dict(agrees=0, disagrees=0, unmatched=0)
     for time, row in zip(clock_ms, observed):
@@ -135,6 +158,15 @@ def score(history, spec, capture):
             reading.update(native_ms=ms, time_offset_ms=offset, native_pressed=int(pressed),
                            native_bridge_only=int(bridge), native_immersed_only=int(immersed),
                            native_bounds_mm=bounds if pressed else None)
+            if overlap is not None:
+                reading["firm_overlap_mm"] = float(overlap[closest])
+                if stiffness is not None:
+                    prediction = stiffness * reading["firm_overlap_mm"]
+                    reading["predicted_normal_force_n"] = prediction
+                    if "normal_force_n" in reading:
+                        error = prediction - reading["normal_force_n"]
+                        reading["normal_force_residual_n"] = error
+                        force_residuals.append(error)
             if "firm_tip_bounds_mm" in row:
                 key = "agrees" if bool(pressed) == (measured is not None) else "disagrees"
                 state_counts[key] += 1
@@ -161,7 +193,30 @@ def score(history, spec, capture):
                   frames=records)
     if any(probe_counts.values()):
         result["firm_tip_probe_state"] = probe_counts
+    if stiffness is not None:
+        result["normal_force_prediction"] = dict(
+            pairs=len(force_residuals), bias_n=mean(force_residuals) if force_residuals else None,
+            rmse_n=float(np.sqrt(np.mean(np.square(force_residuals)))) if force_residuals else None)
     return result
+
+
+def fit_normal_force(aligned):
+    """Fit one tared elastic coefficient from an aligned development press."""
+    poses = {}
+    for row in aligned["frames"]:
+        if "firm_overlap_mm" in row and "normal_force_n" in row:
+            overlap, readings = poses.setdefault(row["native_ms"], (row["firm_overlap_mm"], []))
+            readings.append(row["normal_force_n"])
+    samples = [(overlap, mean(values)) for overlap, values in poses.values()]
+    norm = sum(overlap**2 for overlap, _ in samples)
+    product = sum(overlap * force for overlap, force in samples)
+    if not np.isfinite([norm, product]).all() or norm <= 0 or product <= 0:
+        raise ValueError("a normal-force calibration needs positive force at a paired firm contact")
+    stiffness = product / norm
+    residual = [stiffness * overlap - force for overlap, force in samples]
+    return dict(normal_stiffness_n_per_mm=stiffness, matched_native_poses=len(samples),
+                force_readings=sum(len(values) for _, values in poses.values()),
+                development_rmse_n=float(np.sqrt(np.mean(np.square(residual)))))
 
 
 def repeats(pulls):
@@ -176,4 +231,16 @@ def repeats(pulls):
                 run_means.append(mean(widths))
         summaries[bounds] = dict(n=len(run_means), mean_mm=mean(run_means) if run_means else None,
                                 repeat_sd_mm=stdev(run_means) if len(run_means) > 1 else None)
+    if any("normal_force_prediction" in pull.get("contact", {}) for pull in pulls):
+        readings, biases = [], []
+        for pull in pulls:
+            frames = pull.get("contact", {}).get("frames", [])
+            pairs = [row for row in frames if "normal_force_residual_n" in row]
+            if pairs:
+                readings.append(mean(row["normal_force_n"] for row in pairs))
+                biases.append(mean(row["normal_force_residual_n"] for row in pairs))
+        summaries["normal_force_n"] = dict(
+            n=len(readings), mean_n=mean(readings) if readings else None,
+            repeat_sd_n=stdev(readings) if len(readings) > 1 else None,
+            mean_residual_n=mean(biases) if biases else None)
     return summaries

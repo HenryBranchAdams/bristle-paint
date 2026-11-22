@@ -1,0 +1,27 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "journals": {
+    "small": {
+      "engine": "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652",
+      "revision": 5,
+      "original_revision_id": "496ee1ee2799ed1f835bc5c36578a77afbbe1d48745b7b90c1fb92e2e63413b7",
+      "next_revision_id": "5eccfe93f2260c730874ba9e7539e0deb4810394e8c6855edd7a683b1515e9f3",
+      "material_members": 18,
+      "reopened_rgb_sha256": "c77035fa0042e3a504890a5423c6233cce27f8b5efbcaa66384b6d7596f0a2de",
+      "continued_rgb_sha256": "0f2855f032c82fd8bb6fec4d74130b4c590bf65e24a3642a62185f55f70232ae",
+      "history_and_stats_exact": true,
+      "current_replay_engine": "b77d07d3aa46cb07aedd70d0e763716d041e8271aac16678497e6f5a949a9b6f"
+    },
+    "wet": {
+      "engine": "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652",
+      "revision": 7,
+      "original_revision_id": "9d5b4a3b4fde84aa9ccf9ecbf2c5df0e69c770e94b48590eded7f1cf21c1c6bf",
+      "next_revision_id": "cf21465d7aa6c5971f016dc80f2221bf47770dd3b3e86d2c4b8a5a29aa45c6c5",
+      "material_members": 18,
+      "reopened_rgb_sha256": "148f47d9597a4f8984a57576f7586e6108143999d99841ed9e873b2dbdbb01c4",
+      "continued_rgb_sha256": "afbe9506a9f6ec590c4ddf03554483ceb681b83d36afef145d2545411b10cc68",
+      "history_and_stats_exact": true,
+      "current_replay_engine": "b77d07d3aa46cb07aedd70d0e763716d041e8271aac16678497e6f5a949a9b6f"
+    }
+  }
+}

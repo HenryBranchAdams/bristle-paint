@@ -214,6 +214,30 @@ Put `"registered_contact": "coupon-contact.json"` on the corresponding observati
 }
 ```
 
-The scorer pairs observations with the closest actual native pose and reports the time offset and both contact states. Frames outside the tolerance or the stroke stay unpaired. The score reports the four bound errors in millimetres when both sides show firm contact. Forces are observed values. Fitting an absolute force law requires force and indentation from the documented brush. Repeat spread uses the per-specimen mean span in each direction, so compare equivalent capture windows and note how many frames matched. [Scorer](bench/contact_trials.py) · [Manufactured displacement and timing checks](bench/successive_pull_checks.py) · [Control results](evidence/local-surface-response/timed-contact-control.json)
+The scorer pairs observations with the closest actual native pose and reports the time offset and both contact states. Frames outside the tolerance or the stroke stay unpaired. The score reports the four bound errors in millimetres when both sides show firm contact. Repeat spread uses the per-specimen mean span in each direction, so compare equivalent capture windows and note how many frames matched. [Scorer](bench/contact_trials.py) · [Manufactured displacement and timing checks](bench/successive_pull_checks.py) · [Control results](evidence/local-surface-response/timed-contact-control.json)
 
 To resolve a gap within the footprint, add `"include_firm_centers": true` to `contact_trace`. This stores the firm tip centers at each sampled pose. On a frame with a clear view, add `"firm_tip_probes": [{"bounds_mm": [6.2, 12.1, 6.5, 12.6], "occupied": false}]` to test a registered window. Include a window in a neighboring group that stayed in contact when it can be observed. `occupied` means at least one firm tip center is visible inside the region. The left and top edges are included and the right and bottom edges are excluded. Set windows wider than the registration error and keep frames with obscured tips free of a probe. The score gives matching and mismatched windows and counts unmatched ones separately. Use wet height or an independently recorded wet footprint to see whether a raised tip still connects through paint. [Refill investigation and manufactured inside-footprint test](Coated-refill.md#the-order-of-neighboring-transfers)
+
+### Fit a normal-force baseline
+
+Use the current engine to record a separate slow press, hold and unload with the documented flat on a rigid dry coupon. Tare the force sensor before touchdown. Synchronize measured ferrule travel, brush angle and normal force, and take a side view to locate where the unloaded brush first contacts the ground. Encode the approach from that point as measured travel divided by `full_indent_um`, in the same units. Keep the brush geometry and indentation scale identical for the press and the trials. Record the press as a stroke in its own study and store the force readings in the timed contact format above. Give the press a distinct specimen and ground scan ID.
+
+Add this section to the trial design alongside the development and held specimens. Paths are relative to the design file.
+
+```json
+{
+  "normal_force_calibration": {
+    "sample_id": "flat-01-dry-press",
+    "study": "normal-press.json",
+    "capture": "normal-development-capture.json",
+    "support_id": "smooth-control",
+    "ground_scan_id": "normal-press-ground",
+    "release_revision": 1,
+    "contact_trace": {"sample_ms": 5, "maximum_offset_ms": 2}
+  }
+}
+```
+
+The fit uses one effective stiffness times the summed firm indentation of the tips. It averages readings paired to the same native pose and fits the resulting samples through the tared origin. Tips connected only by a liquid bridge or immersion contribute zero. The prediction bundle records the fit and hashes of the press inputs before the held readings are scored. Each selected held trace reports predicted minus observed normal force, bias and RMS error for paired readings. Between-specimen variation uses each repeat's mean paired force. An unfitted trace can also store summed indentation with `"include_normal_overlap": true`.
+
+This baseline isolates the calculated elastic contribution. Departure during travel can reflect dynamic bending, liquid forces or a change in the contact footprint. Read the force residual with the registered tip positions and wet height before changing transfer. [Manufactured press and held-pull check](bench/normal_force_checks.py) · [Control results](evidence/normal-force/manufactured.json)

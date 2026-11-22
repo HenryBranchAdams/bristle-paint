@@ -29,12 +29,17 @@ OUTPUTS = Path(__file__).resolve().parents[2]
 
 
 def engine_release(design):
-    name = design.get("engine_release", CHARGE_RELEASE if "reservoir_calibration" in design else DEFAULT_RELEASE)
+    default = CHARGE_RELEASE if "reservoir_calibration" in design else DEFAULT_RELEASE
+    if "normal_force_calibration" in design:
+        default = ACTIVE_RELEASE
+    name = design.get("engine_release", default)
     weighed_releases = (CHARGE_RELEASE, CONTACT_RELEASE, FEED_RELEASE, TIP_RELEASE, DIP_RELEASE, ACTIVE_RELEASE)
     if name not in (DEFAULT_RELEASE, *weighed_releases):
         raise ValueError("unknown flat-brush engine release")
     if "reservoir_calibration" in design and name not in weighed_releases:
         raise ValueError("use the weighed-charge engine for an independent reservoir calibration")
+    if "normal_force_calibration" in design and name != ACTIVE_RELEASE:
+        raise ValueError("normal force prediction requires the current engine")
     return name
 
 
@@ -265,7 +270,41 @@ def ribbon(spec):
     return spec
 
 
-def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"):
+def force_calibration(spec, study_path, capture_path, material, reference, scale, brush_name):
+    study_bytes, capture_bytes = study_path.read_bytes(), capture_path.read_bytes()
+    study = snapshot(json.loads(study_bytes), scale["paint_unit_um"])
+    capture = json.loads(capture_bytes)
+    scan = identity(spec, "ground_scan_id")
+    if config_of(study)["canvas"].get("ground_map", {}).get("sample_id") != scan:
+        raise ValueError("identify the registered ground in the force calibration study")
+    contact = contact_trials.clock(spec)
+    if contact is None:
+        raise ValueError("record contact trace timing for the force calibration")
+    sample = identity(spec, "sample_id")
+    for key, value in dict(sample_id=sample, ground_scan_id=scan, brush_id=material["brush_id"]).items():
+        if identity(capture, key) != value:
+            raise ValueError(f"force calibration capture has a different {key}")
+    if "support_id" in spec and identity(capture, "support_id") != identity(spec, "support_id"):
+        raise ValueError("force calibration capture has a different support_id")
+    geometry = ("brush_width_mm", "seed", "mm_per_unit", "full_indent_um", "contact_sampling", "pose_sampling",
+                "tip_recession_um", "retained_bend_mm", "tuft_surface", "surface_response",
+                "wet_tip_shape", "bundle_contact")
+    calibration, held = (common(item, brush_name, include_response=True) for item in (study, reference))
+    if any(calibration.get(key) != held.get(key) for key in geometry):
+        raise ValueError("use the same flat, physical indentation scale and contact geometry in force calibration and held replay")
+    rev = checkpoint(study, spec, "release_revision", brush_name)
+    action = study["actions"][rev - 1]
+    contact.update(include_normal_overlap=True, stroke_end_ms=float(action["points"][-1][0]))
+    with Engine(study) as brush:
+        last_revision(brush, study["actions"][:rev - 1])
+        pitch = scale["mm_per_material_unit"] / brush.pixels_per_unit
+        trace = contact_trials.apply(brush, action, brush_name, pitch, contact)
+    fit = contact_trials.fit_normal_force(contact_trials.score(trace, {"contact_trace": contact}, capture))
+    return dict(sample_id=sample, ground_scan_id=scan, support_id=identity(capture, "support_id"), revision=rev,
+                study_sha256=digest(study_bytes), capture_sha256=digest(capture_bytes), contact_trace=contact, **fit)
+
+
+def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz",*,stiffness=None):
     times = profile_times(spec["times_since_release_s"])
     width = ribbon(spec["width"])
     with Engine(study) as brush:
@@ -282,7 +321,7 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
                 raise ValueError("a pull coupon must be clean before the selected release")
             previous = incoming["on_canvas"]["total_mg"] if weighed else brush.canvas_amount()*mg_per_volume
         action = study["actions"][rev-1]
-        contact = contact_trials.clock(spec)
+        contact = contact_trials.clock(spec,stiffness)
         traces = {}
         if contact is None:
             brush.apply(action)
@@ -344,7 +383,7 @@ def coupon_crop(brush,bounds,pitch):
     return list(brush.rectangle(np.rint(cells).astype(int).tolist()))
 
 
-def successive_fields(study,spec,brush_name,scale,folder,member_number):
+def successive_fields(study,spec,brush_name,scale,folder,member_number,*,stiffness=None):
     actions=study["actions"]
     pulls=spec["pulls"]
     revisions=[checkpoint(study,row,"release_revision",brush_name) for row in pulls]
@@ -364,7 +403,7 @@ def successive_fields(study,spec,brush_name,scale,folder,member_number):
     results=[]
     for i,(row,rev) in enumerate(zip(pulls,revisions),1):
         member=f"sequence-{member_number}-pull-{i}.npz"
-        results.append(straight_fields(study,row,rev,scale,folder,brush_name,member))
+        results.append(straight_fields(study,row,rev,scale,folder,brush_name,member,stiffness=stiffness))
     return {**{k:identity(spec,k) for k in ("sample_id","support_id","condition_id","ground_scan_id")},"pulls":results}
 
 
@@ -506,13 +545,20 @@ def prediction(design_path,output):
         extra=[*extra,identity(design["reservoir_calibration"],"sample_id")]
     if "fixed_depth_um" in specs[0]:
         extra=[*extra,identity(specs[0],"depth_reference_id")]
+    force = design.get("normal_force_calibration")
+    force_paths = []
+    if "normal_force_calibration" in design:
+        if not isinstance(force, dict):
+            raise ValueError("identify the independent normal-force calibration press")
+        extra = [*extra, identity(force, "sample_id")]
+        force_paths = [design_path.parent / identity(force, key) for key in ("study", "capture")]
     specimens=ids+extra+sequence_ids
     if len(set(specimens))!=len(specimens):
-        raise ValueError("development, straight, crossing, receiving and successive-pull specimens must have distinct physical identities")
+        raise ValueError("development and evaluation specimens must have distinct physical identities")
     all_specs=[*specs,*sequences]
     all_names=[*names,*(f"sequence-{number}" for number in range(1,len(sequences)+1))]
     source_paths=[design_path.parent/r["study"] for r in all_specs]
-    if output.resolve() in {p.resolve() for p in [design_path,*source_paths]}:
+    if output.resolve() in {p.resolve() for p in [design_path,*source_paths,*force_paths]}:
         raise ValueError("write the prediction to a separate file")
     source_bytes=[path.read_bytes() for path in source_paths]
     source_hashes={n:digest(data) for n,data in zip(all_names,source_bytes)}
@@ -546,12 +592,14 @@ def prediction(design_path,output):
         controls=[common(s,brush,include_response=bool(sequences)) for s in effective]
         if any(control!=controls[0] for control in controls[1:]):
             raise ValueError("hold the active brush geometry, material, ground units and native settings fixed across specimens")
-        straight=straight_fields(effective[1],specs[1],straight_rev,scale,folder,brush)
+        fit = force_calibration(force, *force_paths, material, effective[1], scale, brush) if force_paths else None
+        stiffness = fit["normal_stiffness_n_per_mm"] if fit else None
+        straight=straight_fields(effective[1],specs[1],straight_rev,scale,folder,brush,stiffness=stiffness)
         crossing=landing_fields(effective[2],specs[2],brush,scale,folder)
         members=["straight.npz","first.zip","second.zip"]
         if "relief" in crossing:
             members.append(crossing["relief"]["member"])
-        series=[successive_fields(study,spec,brush,scale,folder,i)
+        series=[successive_fields(study,spec,brush,scale,folder,i,stiffness=stiffness)
                 for i,(study,spec) in enumerate(zip(effective[3:],sequences),1)]
         members.extend(row["member"] for run in series for row in run["pulls"])
         meta=dict(format="flat-brush-prediction/1",engine=ENGINE_ID,kernel=NATIVE_ID,material=material,scale=scale,
@@ -562,6 +610,8 @@ def prediction(design_path,output):
                   member_sha256={name:digest((folder/name).read_bytes()) for name in members})
         if reservoir is not None:
             meta["reservoir_calibration"]=reservoir
+        if fit is not None:
+            meta["normal_force_calibration"]=fit
         if series:
             meta["successive_pulls"]=series
         target=folder/"prediction.zip"

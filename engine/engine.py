@@ -844,6 +844,15 @@ class Engine:
         regular = (int(values[0]), int(values[1]), *positions)
         return (*regular, int(values[8])) if "ground_map" in self.config["canvas"] else regular
 
+    def firm_overlap_mm(self, brush):
+        """Return the summed firm indentation in millimetres at the sampled pose."""
+        if "ground_map" not in self.config["canvas"]:
+            raise ValueError("normal overlap requires a mapped ground")
+        read = self.lib.bp_firm_overlap_mm
+        read.argtypes = (ct.c_void_p, ct.c_int)
+        read.restype = ct.c_double
+        return read(self.handle,self.brushes[brush])
+
     def canvas_amount(self):
         return self.lib.bp_canvas_amount(self.handle)
 
