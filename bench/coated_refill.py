@@ -96,14 +96,14 @@ def summary(rows):
             + (r["strong_resumptions"],) for r in rows]
 
 
-def clean(output, arms, samples, *, configure=arm, read_stroke=measure, refine_wipes=("Wipe left",)):
+def clean(output, arms, samples, *, configure=arm, read_stroke=measure, refine_wipes=("Wipe left",), prepare=setup):
     cases = (("Wipe left", .58, "alternating angle", .36),
              ("Even", .20, "straight", .20),
              ("Loaded", .58, "straight", .86))
     result = {}
     for support in ("prepared", "smooth"):
         base, tint = study(.86, support)
-        setup(base)
+        prepare(base)
         for grid, step in samples:
             doc = regrid(base, grid)
             ratio = grid // 4
@@ -192,9 +192,9 @@ def compare(doc, prefix, crop, step, plate, arms, *, configure=arm, read_stroke=
     return rows
 
 
-def wet(output, arms, samples=SAMPLES, *, configure=arm, read_stroke=measure):
+def wet(output, arms, samples=SAMPLES, *, configure=arm, read_stroke=measure, prepare=setup):
     doc = json.loads((ROOT / "studies/artist-flat.json").read_bytes())
-    setup(doc)
+    prepare(doc)
     doc["actions"] = doc["actions"][:5] + receiver_actions(doc)
     result = {}
     for grid, step in samples:

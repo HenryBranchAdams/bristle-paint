@@ -1,0 +1,971 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "results": {
+    "4/1": {
+      "Oil-fast": [
+        {
+          "deposited": 397.04536,
+          "pickup_donor": 72.88404831487141,
+          "printed_donor": 39.533870312394065,
+          "displaced": 97.07651852779198,
+          "held_donor": 33.350176104797114,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 231.59593558311462,
+              "native_donor_volume": 0.7508645951747894
+            },
+            "belly": {
+              "native_volume": 1566.9181079864502,
+              "native_donor_volume": 0.0016686043333974387
+            },
+            "skin": {
+              "native_volume": 80.36559700965881,
+              "native_donor_volume": 29.197053104639053
+            },
+            "pocket": {
+              "native_volume": 120.71601053141057,
+              "native_donor_volume": 3.40058982932324
+            }
+          },
+          "balance": 4.9128702968914695e-05
+        },
+        {
+          "deposited": 127.86386,
+          "pickup_donor": 0.0,
+          "printed_donor": 20.509851977083585,
+          "displaced": 25.3016712925899,
+          "held_donor": 12.840324447108049,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 216.79401969909668,
+              "native_donor_volume": 0.8069565799087286
+            },
+            "belly": {
+              "native_volume": 1519.689754486084,
+              "native_donor_volume": 0.0016305517079878706
+            },
+            "skin": {
+              "native_volume": 41.91856735944748,
+              "native_donor_volume": 9.071487680077553
+            },
+            "pocket": {
+              "native_volume": 93.32944202423096,
+              "native_donor_volume": 2.960249636331721
+            }
+          },
+          "balance": 4.953672491936345e-05
+        },
+        {
+          "deposited": 113.41235,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.36928740565208,
+          "displaced": 24.884983995434684,
+          "held_donor": 5.471038047032984,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 203.37367725372314,
+              "native_donor_volume": 0.6642562667839229
+            },
+            "belly": {
+              "native_volume": 1465.9026508331299,
+              "native_donor_volume": 0.0015822480713295617
+            },
+            "skin": {
+              "native_volume": 24.92938095331192,
+              "native_donor_volume": 2.7502226047217846
+            },
+            "pocket": {
+              "native_volume": 64.113753631711,
+              "native_donor_volume": 2.0549769345734554
+            }
+          },
+          "balance": 5.054564318385246e-05
+        }
+      ],
+      "Refill throughout": [
+        {
+          "deposited": 402.59441,
+          "pickup_donor": 68.8426685067642,
+          "printed_donor": 34.75777833084693,
+          "displaced": 97.92639107436543,
+          "held_donor": 34.08489386476085,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 221.94109296798706,
+              "native_donor_volume": 0.7163794436492026
+            },
+            "belly": {
+              "native_volume": 1537.804672241211,
+              "native_donor_volume": 0.0003788938771865261
+            },
+            "skin": {
+              "native_volume": 93.403160572052,
+              "native_donor_volume": 28.943700551986694
+            },
+            "pocket": {
+              "native_volume": 136.85637903865427,
+              "native_donor_volume": 4.4244349643122405
+            }
+          },
+          "balance": 5.7e-05
+        },
+        {
+          "deposited": 131.56774,
+          "pickup_donor": 0.0,
+          "printed_donor": 18.85819696075785,
+          "displaced": 25.941237274549042,
+          "held_donor": 15.22669882644218,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 200.4151520729065,
+              "native_donor_volume": 0.7343651340343058
+            },
+            "belly": {
+              "native_volume": 1479.774995803833,
+              "native_donor_volume": 0.00037076576966449675
+            },
+            "skin": {
+              "native_volume": 62.76833915710449,
+              "native_donor_volume": 10.461691290140152
+            },
+            "pocket": {
+              "native_volume": 115.47920399904251,
+              "native_donor_volume": 4.030271619558334
+            }
+          },
+          "balance": 0.000185
+        },
+        {
+          "deposited": 118.03502,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.267418877703686,
+          "displaced": 25.62060629936943,
+          "held_donor": 7.959280147660858,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 184.663898229599,
+              "native_donor_volume": 0.5708860420854762
+            },
+            "belly": {
+              "native_volume": 1410.9606075286865,
+              "native_donor_volume": 0.0003593252643786606
+            },
+            "skin": {
+              "native_volume": 51.25735539197922,
+              "native_donor_volume": 4.167194068431854
+            },
+            "pocket": {
+              "native_volume": 93.52086007595062,
+              "native_donor_volume": 3.2208406683057547
+            }
+          },
+          "balance": 0.000233
+        }
+      ],
+      "Crossing only": [
+        {
+          "deposited": 402.59441,
+          "pickup_donor": 68.8426685067642,
+          "printed_donor": 34.75777833084693,
+          "displaced": 97.92639107436543,
+          "held_donor": 34.08489386476085,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 221.94109296798706,
+              "native_donor_volume": 0.7163794436492026
+            },
+            "belly": {
+              "native_volume": 1537.804672241211,
+              "native_donor_volume": 0.0003788938771865261
+            },
+            "skin": {
+              "native_volume": 93.403160572052,
+              "native_donor_volume": 28.943700551986694
+            },
+            "pocket": {
+              "native_volume": 136.85637903865427,
+              "native_donor_volume": 4.4244349643122405
+            }
+          },
+          "balance": 5.7e-05
+        },
+        {
+          "deposited": 129.73941,
+          "pickup_donor": 0.0,
+          "printed_donor": 19.66581387859619,
+          "displaced": 25.648173409745503,
+          "held_donor": 14.419084527262578,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 211.71937704086304,
+              "native_donor_volume": 0.7968944779131562
+            },
+            "belly": {
+              "native_volume": 1490.4469985961914,
+              "native_donor_volume": 0.000372098933768298
+            },
+            "skin": {
+              "native_volume": 50.26910310983658,
+              "native_donor_volume": 9.859438814222813
+            },
+            "pocket": {
+              "native_volume": 107.8304295539856,
+              "native_donor_volume": 3.7623792053200305
+            }
+          },
+          "balance": 6.7e-05
+        },
+        {
+          "deposited": 115.48405,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.763543243775918,
+          "displaced": 25.103168032684437,
+          "held_donor": 6.655540498141646,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 199.68628454208374,
+              "native_donor_volume": 0.6738886404782534
+            },
+            "belly": {
+              "native_volume": 1438.8624839782715,
+              "native_donor_volume": 0.0003635220168517715
+            },
+            "skin": {
+              "native_volume": 30.62084835767746,
+              "native_donor_volume": 3.3011138159781694
+            },
+            "pocket": {
+              "native_volume": 75.61224868893623,
+              "native_donor_volume": 2.6801745644770563
+            }
+          },
+          "balance": 7.2e-05
+        }
+      ],
+      "Prints only": [
+        {
+          "deposited": 397.04536,
+          "pickup_donor": 72.88404831487141,
+          "printed_donor": 39.533870312394065,
+          "displaced": 97.07651852779198,
+          "held_donor": 33.350176104797114,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 231.59593558311462,
+              "native_donor_volume": 0.7508645951747894
+            },
+            "belly": {
+              "native_volume": 1566.9181079864502,
+              "native_donor_volume": 0.0016686043333974387
+            },
+            "skin": {
+              "native_volume": 80.36559700965881,
+              "native_donor_volume": 29.197053104639053
+            },
+            "pocket": {
+              "native_volume": 120.71601053141057,
+              "native_donor_volume": 3.40058982932324
+            }
+          },
+          "balance": 4.9128702968914695e-05
+        },
+        {
+          "deposited": 129.57051,
+          "pickup_donor": 0.0,
+          "printed_donor": 19.223548836707035,
+          "displaced": 25.68908621036787,
+          "held_donor": 14.126627811812861,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 202.73044276237488,
+              "native_donor_volume": 0.7286748667247593
+            },
+            "belly": {
+              "native_volume": 1505.4743404388428,
+              "native_donor_volume": 0.0016167442637171625
+            },
+            "skin": {
+              "native_volume": 58.14207315444946,
+              "native_donor_volume": 10.116965249180794
+            },
+            "pocket": {
+              "native_volume": 103.6783429980278,
+              "native_donor_volume": 3.2793709784859013
+            }
+          },
+          "balance": 4.964856203493184e-05
+        },
+        {
+          "deposited": 117.42346,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.003520961307488,
+          "displaced": 25.498934341413417,
+          "held_donor": 7.123109151449546,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 185.89516162872314,
+              "native_donor_volume": 0.547720740782097
+            },
+            "belly": {
+              "native_volume": 1431.8134860992432,
+              "native_donor_volume": 0.001548254515212899
+            },
+            "skin": {
+              "native_volume": 48.60587811470032,
+              "native_donor_volume": 3.863685492426157
+            },
+            "pocket": {
+              "native_volume": 86.28724259138107,
+              "native_donor_volume": 2.710154702896875
+            }
+          },
+          "balance": 6.4e-05
+        }
+      ]
+    },
+    "4/0.5": {
+      "Oil-fast": [
+        {
+          "deposited": 399.39968,
+          "pickup_donor": 73.51903378453387,
+          "printed_donor": 40.05466014333884,
+          "displaced": 114.84424652549146,
+          "held_donor": 33.464374714568315,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 230.83746647834778,
+              "native_donor_volume": 0.7391446242108941
+            },
+            "belly": {
+              "native_volume": 1565.818717956543,
+              "native_donor_volume": 0.0016597798942214748
+            },
+            "skin": {
+              "native_volume": 80.31146359443665,
+              "native_donor_volume": 29.1801116168499
+            },
+            "pocket": {
+              "native_volume": 120.90894984267652,
+              "native_donor_volume": 3.5434588229384847
+            }
+          },
+          "balance": 0.000252
+        },
+        {
+          "deposited": 128.79434,
+          "pickup_donor": 0.0,
+          "printed_donor": 20.486693260515185,
+          "displaced": 39.0289235430397,
+          "held_donor": 12.97767851539502,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 215.6777470111847,
+              "native_donor_volume": 0.7923869052901864
+            },
+            "belly": {
+              "native_volume": 1517.8601531982422,
+              "native_donor_volume": 0.00162022545468727
+            },
+            "skin": {
+              "native_volume": 41.51248759031296,
+              "native_donor_volume": 9.047555454075336
+            },
+            "pocket": {
+              "native_volume": 94.03176563978195,
+              "native_donor_volume": 3.1361160355024302
+            }
+          },
+          "balance": 0.000146
+        },
+        {
+          "deposited": 114.06864,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.392188813021558,
+          "displaced": 38.71297770331066,
+          "held_donor": 5.585491352509691,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 202.20369672775269,
+              "native_donor_volume": 0.6499527697451413
+            },
+            "belly": {
+              "native_volume": 1463.3097953796387,
+              "native_donor_volume": 0.0015701238675773013
+            },
+            "skin": {
+              "native_volume": 24.890361428260803,
+              "native_donor_volume": 2.7796615567058325
+            },
+            "pocket": {
+              "native_volume": 64.60968482494354,
+              "native_donor_volume": 2.154306914805812
+            }
+          },
+          "balance": 0.000172
+        }
+      ],
+      "Refill throughout": [
+        {
+          "deposited": 404.93247,
+          "pickup_donor": 69.28384571965432,
+          "printed_donor": 35.10225265269206,
+          "displaced": 115.37462153479149,
+          "held_donor": 34.18159704182704,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 220.9374349117279,
+              "native_donor_volume": 0.707508628256619
+            },
+            "belly": {
+              "native_volume": 1536.3776454925537,
+              "native_donor_volume": 0.0003598803422798972
+            },
+            "skin": {
+              "native_volume": 93.50521099567413,
+              "native_donor_volume": 28.943141281604767
+            },
+            "pocket": {
+              "native_volume": 137.28807796351612,
+              "native_donor_volume": 4.53058735630475
+            }
+          },
+          "balance": 5.4592028497779665e-05
+        },
+        {
+          "deposited": 132.55176,
+          "pickup_donor": 0.0,
+          "printed_donor": 18.851399766025338,
+          "displaced": 39.37817527719434,
+          "held_donor": 15.330202465835688,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 199.26974868774414,
+              "native_donor_volume": 0.7229298162274063
+            },
+            "belly": {
+              "native_volume": 1477.596534729004,
+              "native_donor_volume": 0.00035180582266115714
+            },
+            "skin": {
+              "native_volume": 62.19677686691284,
+              "native_donor_volume": 10.43700398504734
+            },
+            "pocket": {
+              "native_volume": 116.4937065243721,
+              "native_donor_volume": 4.1699168724007905
+            }
+          },
+          "balance": 0.000151
+        },
+        {
+          "deposited": 118.71807,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.2842633305227995,
+          "displaced": 39.16273186344318,
+          "held_donor": 8.045940072358896,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 183.5810890197754,
+              "native_donor_volume": 0.5603330248268321
+            },
+            "belly": {
+              "native_volume": 1408.1534957885742,
+              "native_donor_volume": 0.0003405139381175929
+            },
+            "skin": {
+              "native_volume": 50.91378074884415,
+              "native_donor_volume": 4.161383654922247
+            },
+            "pocket": {
+              "native_volume": 94.19032257795334,
+              "native_donor_volume": 3.3238828871399164
+            }
+          },
+          "balance": 0.000147
+        }
+      ],
+      "Crossing only": [
+        {
+          "deposited": 404.93247,
+          "pickup_donor": 69.28384571965432,
+          "printed_donor": 35.10225265269206,
+          "displaced": 115.37462153479149,
+          "held_donor": 34.18159704182704,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 220.9374349117279,
+              "native_donor_volume": 0.707508628256619
+            },
+            "belly": {
+              "native_volume": 1536.3776454925537,
+              "native_donor_volume": 0.0003598803422798972
+            },
+            "skin": {
+              "native_volume": 93.50521099567413,
+              "native_donor_volume": 28.943141281604767
+            },
+            "pocket": {
+              "native_volume": 137.28807796351612,
+              "native_donor_volume": 4.53058735630475
+            }
+          },
+          "balance": 5.4592028497779665e-05
+        },
+        {
+          "deposited": 130.68979,
+          "pickup_donor": 0.0,
+          "printed_donor": 19.65103665536069,
+          "displaced": 39.2549337051706,
+          "held_donor": 14.53056482823701,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 210.48375415802002,
+              "native_donor_volume": 0.7845889155287296
+            },
+            "belly": {
+              "native_volume": 1488.1954517364502,
+              "native_donor_volume": 0.00035310084285842934
+            },
+            "skin": {
+              "native_volume": 49.822199046611786,
+              "native_donor_volume": 9.837705209851265
+            },
+            "pocket": {
+              "native_volume": 108.91712778806686,
+              "native_donor_volume": 3.907917497912422
+            }
+          },
+          "balance": 5.893026446379679e-05
+        },
+        {
+          "deposited": 116.15317,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.775204027347174,
+          "displaced": 38.86096890936144,
+          "held_donor": 6.7553638029301775,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 198.4357306957245,
+              "native_donor_volume": 0.6612203058321029
+            },
+            "belly": {
+              "native_volume": 1435.8403797149658,
+              "native_donor_volume": 0.0003445622383752856
+            },
+            "skin": {
+              "native_volume": 30.632147401571274,
+              "native_donor_volume": 3.3242495637387037
+            },
+            "pocket": {
+              "native_volume": 76.35701736807823,
+              "native_donor_volume": 2.769549427786842
+            }
+          },
+          "balance": 0.000135
+        }
+      ],
+      "Prints only": [
+        {
+          "deposited": 399.39968,
+          "pickup_donor": 73.51903378453387,
+          "printed_donor": 40.05466014333884,
+          "displaced": 114.84424652549146,
+          "held_donor": 33.464374714568315,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 230.83746647834778,
+              "native_donor_volume": 0.7391446242108941
+            },
+            "belly": {
+              "native_volume": 1565.818717956543,
+              "native_donor_volume": 0.0016597798942214748
+            },
+            "skin": {
+              "native_volume": 80.31146359443665,
+              "native_donor_volume": 29.1801116168499
+            },
+            "pocket": {
+              "native_volume": 120.90894984267652,
+              "native_donor_volume": 3.5434588229384847
+            }
+          },
+          "balance": 0.000252
+        },
+        {
+          "deposited": 130.45871,
+          "pickup_donor": 0.0,
+          "printed_donor": 19.202265881090916,
+          "displaced": 39.22190519515779,
+          "held_donor": 14.262113963466497,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 201.73321557044983,
+              "native_donor_volume": 0.7145972945727408
+            },
+            "belly": {
+              "native_volume": 1503.6539249420166,
+              "native_donor_volume": 0.001606104925095768
+            },
+            "skin": {
+              "native_volume": 57.62985110282898,
+              "native_donor_volume": 10.049216203391552
+            },
+            "pocket": {
+              "native_volume": 104.40116077661514,
+              "native_donor_volume": 3.496694349014652
+            }
+          },
+          "balance": 0.000521
+        },
+        {
+          "deposited": 118.13641,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.001388757714315,
+          "displaced": 39.07253829539093,
+          "held_donor": 7.260727490655043,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 184.8592758178711,
+              "native_donor_volume": 0.5352678513154387
+            },
+            "belly": {
+              "native_volume": 1429.355764389038,
+              "native_donor_volume": 0.0015357167224330504
+            },
+            "skin": {
+              "native_volume": 48.294553101062775,
+              "native_donor_volume": 3.8564285449683666
+            },
+            "pocket": {
+              "native_volume": 86.77223718166351,
+              "native_donor_volume": 2.8674953842981092
+            }
+          },
+          "balance": 0.00061
+        }
+      ]
+    },
+    "8/1": {
+      "Oil-fast": [
+        {
+          "deposited": 396.98174,
+          "pickup_donor": 71.9557279922861,
+          "printed_donor": 39.13948479188452,
+          "displaced": 96.32274587876799,
+          "held_donor": 32.81625477714039,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 231.61437487602234,
+              "native_donor_volume": 0.7414843598380685
+            },
+            "belly": {
+              "native_volume": 1566.7754440307617,
+              "native_donor_volume": 0.0016218070014015762
+            },
+            "skin": {
+              "native_volume": 80.05706548690796,
+              "native_donor_volume": 28.832626521587372
+            },
+            "pocket": {
+              "native_volume": 120.28417449072003,
+              "native_donor_volume": 3.240521994419396
+            }
+          },
+          "balance": 0.00012431288121206308
+        },
+        {
+          "deposited": 127.75184,
+          "pickup_donor": 0.0,
+          "printed_donor": 20.200874420409168,
+          "displaced": 21.68830218519084,
+          "held_donor": 12.615380700218878,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 216.59397888183594,
+              "native_donor_volume": 0.7958492254838347
+            },
+            "belly": {
+              "native_volume": 1519.4420833587646,
+              "native_donor_volume": 0.0015848061562906413
+            },
+            "skin": {
+              "native_volume": 41.88828980922699,
+              "native_donor_volume": 8.982390396296978
+            },
+            "pocket": {
+              "native_volume": 93.05489748716354,
+              "native_donor_volume": 2.835556212812662
+            }
+          },
+          "balance": 0.00012400204886375832
+        },
+        {
+          "deposited": 113.32578,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.271369675989413,
+          "displaced": 21.353589373268953,
+          "held_donor": 5.344011455985399,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 203.18388032913208,
+              "native_donor_volume": 0.6549298390746117
+            },
+            "belly": {
+              "native_volume": 1465.5431156158447,
+              "native_donor_volume": 0.0015378671056440751
+            },
+            "skin": {
+              "native_volume": 24.963900476694107,
+              "native_donor_volume": 2.7177830152213573
+            },
+            "pocket": {
+              "native_volume": 63.962547451257706,
+              "native_donor_volume": 1.9697607085108757
+            }
+          },
+          "balance": 0.00012358143274227018
+        }
+      ],
+      "Refill throughout": [
+        {
+          "deposited": 402.92181,
+          "pickup_donor": 67.9223772770988,
+          "printed_donor": 34.396524856518425,
+          "displaced": 97.29037178683,
+          "held_donor": 33.525862747148956,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 221.79661464691162,
+              "native_donor_volume": 0.707897819345817
+            },
+            "belly": {
+              "native_volume": 1537.548355102539,
+              "native_donor_volume": 0.0003715124340608566
+            },
+            "skin": {
+              "native_volume": 92.99110019207001,
+              "native_donor_volume": 28.544114008545876
+            },
+            "pocket": {
+              "native_volume": 136.4215628709644,
+              "native_donor_volume": 4.273479524767026
+            }
+          },
+          "balance": 0.00012540301445795876
+        },
+        {
+          "deposited": 131.4226,
+          "pickup_donor": 0.0,
+          "printed_donor": 18.568165733496652,
+          "displaced": 22.359965010089063,
+          "held_donor": 14.957699327546559,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 200.12438702583313,
+              "native_donor_volume": 0.724060500273481
+            },
+            "belly": {
+              "native_volume": 1479.265064239502,
+              "native_donor_volume": 0.00036350762894186013
+            },
+            "skin": {
+              "native_volume": 62.73551642894745,
+              "native_donor_volume": 10.330478012561798
+            },
+            "pocket": {
+              "native_volume": 115.21007108688354,
+              "native_donor_volume": 3.9027973068878055
+            }
+          },
+          "balance": 0.00012314300624005625
+        },
+        {
+          "deposited": 117.74281,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.145819403505733,
+          "displaced": 22.007672537249146,
+          "held_donor": 7.811880974397328,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 184.42084074020386,
+              "native_donor_volume": 0.5627184401964769
+            },
+            "belly": {
+              "native_volume": 1410.3205261230469,
+              "native_donor_volume": 0.0003522265962291753
+            },
+            "skin": {
+              "native_volume": 51.33649545907974,
+              "native_donor_volume": 4.128056026995182
+            },
+            "pocket": {
+              "native_volume": 93.51438575983047,
+              "native_donor_volume": 3.1207542889751494
+            }
+          },
+          "balance": 0.00012211452243882093
+        }
+      ],
+      "Crossing only": [
+        {
+          "deposited": 402.92181,
+          "pickup_donor": 67.9223772770988,
+          "printed_donor": 34.396524856518425,
+          "displaced": 97.29037178683,
+          "held_donor": 33.525862747148956,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 221.79661464691162,
+              "native_donor_volume": 0.707897819345817
+            },
+            "belly": {
+              "native_volume": 1537.548355102539,
+              "native_donor_volume": 0.0003715124340608566
+            },
+            "skin": {
+              "native_volume": 92.99110019207001,
+              "native_donor_volume": 28.544114008545876
+            },
+            "pocket": {
+              "native_volume": 136.4215628709644,
+              "native_donor_volume": 4.273479524767026
+            }
+          },
+          "balance": 0.00012540301445795876
+        },
+        {
+          "deposited": 129.53513,
+          "pickup_donor": 0.0,
+          "printed_donor": 19.36485038737604,
+          "displaced": 22.04668461549787,
+          "held_donor": 14.161015084909923,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 211.50101113319397,
+              "native_donor_volume": 0.7862875855062157
+            },
+            "belly": {
+              "native_volume": 1490.0007553100586,
+              "native_donor_volume": 0.00036483240276685453
+            },
+            "skin": {
+              "native_volume": 50.13533055782318,
+              "native_donor_volume": 9.735067881643772
+            },
+            "pocket": {
+              "native_volume": 107.58541989326477,
+              "native_donor_volume": 3.6392947495914996
+            }
+          },
+          "balance": 0.00012269564355094076
+        },
+        {
+          "deposited": 115.3199,
+          "pickup_donor": 0.0,
+          "printed_donor": 7.643124917892522,
+          "displaced": 21.550208896117482,
+          "held_donor": 6.517891418523385,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 199.46134185791016,
+              "native_donor_volume": 0.664615043438971
+            },
+            "belly": {
+              "native_volume": 1438.3117427825928,
+              "native_donor_volume": 0.00035637373815274287
+            },
+            "skin": {
+              "native_volume": 30.675048530101776,
+              "native_donor_volume": 3.2619457580149174
+            },
+            "pocket": {
+              "native_volume": 75.45442405343056,
+              "native_donor_volume": 2.590974257327616
+            }
+          },
+          "balance": 0.000165
+        }
+      ],
+      "Prints only": [
+        {
+          "deposited": 396.98174,
+          "pickup_donor": 71.9557279922861,
+          "printed_donor": 39.13948479188452,
+          "displaced": 96.32274587876799,
+          "held_donor": 32.81625477714039,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 231.61437487602234,
+              "native_donor_volume": 0.7414843598380685
+            },
+            "belly": {
+              "native_volume": 1566.7754440307617,
+              "native_donor_volume": 0.0016218070014015762
+            },
+            "skin": {
+              "native_volume": 80.05706548690796,
+              "native_donor_volume": 28.832626521587372
+            },
+            "pocket": {
+              "native_volume": 120.28417449072003,
+              "native_donor_volume": 3.240521994419396
+            }
+          },
+          "balance": 0.00012431288121206308
+        },
+        {
+          "deposited": 129.3654,
+          "pickup_donor": 0.0,
+          "printed_donor": 18.93315748967264,
+          "displaced": 22.081071427114438,
+          "held_donor": 13.88310066125158,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 202.53837060928345,
+              "native_donor_volume": 0.7184516871348023
+            },
+            "belly": {
+              "native_volume": 1505.1637573242188,
+              "native_donor_volume": 0.0015713659783340717
+            },
+            "skin": {
+              "native_volume": 58.1029896736145,
+              "native_donor_volume": 10.011602222919464
+            },
+            "pocket": {
+              "native_volume": 103.56058436632156,
+              "native_donor_volume": 3.1514753066003323
+            }
+          },
+          "balance": 0.00012092259307827646
+        },
+        {
+          "deposited": 117.17532,
+          "pickup_donor": 0.0,
+          "printed_donor": 6.898961593391051,
+          "displaced": 21.906139593103454,
+          "held_donor": 6.984140413861963,
+          "brush_stores": {
+            "tip": {
+              "native_volume": 185.70959329605103,
+              "native_donor_volume": 0.5400783671066165
+            },
+            "belly": {
+              "native_volume": 1431.4158363342285,
+              "native_donor_volume": 0.0015048764721752317
+            },
+            "skin": {
+              "native_volume": 48.746115028858185,
+              "native_donor_volume": 3.8380527421832085
+            },
+            "pocket": {
+              "native_volume": 86.31879502534866,
+              "native_donor_volume": 2.6045044641941786
+            }
+          },
+          "balance": 0.00011958315040949685
+        }
+      ]
+    }
+  }
+}

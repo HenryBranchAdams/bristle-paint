@@ -1,0 +1,277 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "results": {
+    "prepared/4/Even": {
+      "Oil-fast": {
+        "state_sha256": "34b221b75d6a0accab9508334a719ce6b718707237e4f79c5e4aa86b7f26d65a",
+        "mean_um": 0.5259244441986084,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.8257575757575758,
+        "average_backing_contrast": 0.9102804064750671,
+        "coated_sites_with_ninety_percent_backing": 0.6645021645021645
+      },
+      "Coat refill": {
+        "state_sha256": "68bf1fb01716557ff8028d8f2266873c82cba88345c2286472c80effed619c7c",
+        "mean_um": 0.5997958183288574,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.784992784992785,
+        "average_backing_contrast": 0.8988919854164124,
+        "coated_sites_with_ninety_percent_backing": 0.6114718614718615
+      },
+      "Rapid coat refill": {
+        "state_sha256": "ef14ae7de2a6887eb8a674bedd76dcabc2be7ca463b0918efadd43254dd85cc4",
+        "mean_um": 0.599521279335022,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7954545454545454,
+        "average_backing_contrast": 0.8986008763313293,
+        "coated_sites_with_ninety_percent_backing": 0.5963203463203464
+      },
+      "Count sheltered coat": {
+        "state_sha256": "154383e4afaf5583eb6ca0debebe47cc53de6b2c2bd88372595590fc4850ba05",
+        "mean_um": 0.5652190446853638,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.8055555555555556,
+        "average_backing_contrast": 0.9041616916656494,
+        "coated_sites_with_ninety_percent_backing": 0.6374458874458875
+      }
+    },
+    "prepared/4/Wipe left": {
+      "Oil-fast": {
+        "state_sha256": "fac97d44e1b11147d776e8e5a2d662ab0fe92f1d34c3e130b6756b9e5fb6484a",
+        "mean_um": 3.736234664916992,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.34559884559884557,
+        "average_backing_contrast": 0.6336946487426758,
+        "coated_sites_with_ninety_percent_backing": 0.2417027417027417
+      },
+      "Coat refill": {
+        "state_sha256": "5c5f1e1c9242af9723c01f3841b7bace35b8a54a86e54321e68c768cf0acade7",
+        "mean_um": 4.705471515655518,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.3106060606060606,
+        "average_backing_contrast": 0.593422532081604,
+        "coated_sites_with_ninety_percent_backing": 0.22655122655122656
+      },
+      "Rapid coat refill": {
+        "state_sha256": "6f2f7c4ce6dc32f1a44361ed83562e5ccd384939e4cd211dfc4b7d2110dcf046",
+        "mean_um": 4.839783668518066,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.3055555555555556,
+        "average_backing_contrast": 0.5959225296974182,
+        "coated_sites_with_ninety_percent_backing": 0.22402597402597402
+      },
+      "Count sheltered coat": {
+        "state_sha256": "382b7264b4608f4de0f2daa07915cd23343aa5120b7837e2a1398e94c37edc1f",
+        "mean_um": 4.564651966094971,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.32756132756132755,
+        "average_backing_contrast": 0.6028324961662292,
+        "coated_sites_with_ninety_percent_backing": 0.22835497835497837
+      }
+    },
+    "prepared/8/Even": {
+      "Oil-fast": {
+        "state_sha256": "ac77f477c305ab442bb2dc3b559872b228848f07a93478b8cb50dfa6fc996253",
+        "mean_um": 0.5255853533744812,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.8201659451659452,
+        "average_backing_contrast": 0.9118703603744507,
+        "coated_sites_with_ninety_percent_backing": 0.6617965367965368
+      },
+      "Coat refill": {
+        "state_sha256": "dbff6ca2fb409eee64d31ca175419ef0b78f9e4630a33383b4951f7ce4393649",
+        "mean_um": 0.599115252494812,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7743506493506493,
+        "average_backing_contrast": 0.9008097052574158,
+        "coated_sites_with_ninety_percent_backing": 0.6184163059163059
+      },
+      "Rapid coat refill": {
+        "state_sha256": "b493cb6fc473d9a50c8c04ab1ebc93783c87e443616d71f80e049685c0eb7d2c",
+        "mean_um": 0.5968839526176453,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7852633477633477,
+        "average_backing_contrast": 0.9008671045303345,
+        "coated_sites_with_ninety_percent_backing": 0.6051587301587301
+      },
+      "Count sheltered coat": {
+        "state_sha256": "bbf7e6cd47edd0f41900115a472a8c25d670a1f7b989a7b0c80667cecb8716c0",
+        "mean_um": 0.5650466680526733,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7935606060606061,
+        "average_backing_contrast": 0.9059133529663086,
+        "coated_sites_with_ninety_percent_backing": 0.637987012987013
+      }
+    },
+    "prepared/8/Wipe left": {
+      "Oil-fast": {
+        "state_sha256": "e3be6941b32f356965bae9f8394782680d813d669f1703fe93f6b59dba49aa0f",
+        "mean_um": 3.7595770359039307,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.38401875901875904,
+        "average_backing_contrast": 0.6460564732551575,
+        "coated_sites_with_ninety_percent_backing": 0.2987012987012987
+      },
+      "Coat refill": {
+        "state_sha256": "cd5c424376664f19e70d2d94bbd8eb6e52bf5e77236f287079be48ad04c2b28e",
+        "mean_um": 4.736738681793213,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.3723845598845599,
+        "average_backing_contrast": 0.6102661490440369,
+        "coated_sites_with_ninety_percent_backing": 0.29283910533910534
+      },
+      "Rapid coat refill": {
+        "state_sha256": "186a901693340f0deb548cf7bd31281f6e399a93d24c8cd77e680a484011279e",
+        "mean_um": 4.879363536834717,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.3722041847041847,
+        "average_backing_contrast": 0.6141520142555237,
+        "coated_sites_with_ninety_percent_backing": 0.29103535353535354
+      },
+      "Count sheltered coat": {
+        "state_sha256": "81c5344e36fa3e0bc321a061d1d13136745029309836c6ef5bdba40d201af42c",
+        "mean_um": 4.602618217468262,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.38861832611832614,
+        "average_backing_contrast": 0.6200280785560608,
+        "coated_sites_with_ninety_percent_backing": 0.30726911976911975
+      }
+    },
+    "smooth/4/Even": {
+      "Oil-fast": {
+        "state_sha256": "b2f6ccd7debe2fc8c2ddf6b11a1f1085244acdbfe644185b92153106bbbd92ce",
+        "mean_um": 0.616131603717804,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7831890331890332,
+        "average_backing_contrast": 0.8953452110290527,
+        "coated_sites_with_ninety_percent_backing": 0.6096681096681097
+      },
+      "Coat refill": {
+        "state_sha256": "574c7aed7e5516c448886dabd791bbb1ff543e6b73b149142fcfab31a9abf090",
+        "mean_um": 0.6842002868652344,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7362914862914863,
+        "average_backing_contrast": 0.8850752711296082,
+        "coated_sites_with_ninety_percent_backing": 0.5577200577200577
+      },
+      "Rapid coat refill": {
+        "state_sha256": "600b4d700a65a65848cda6f4e3f21cc0f91cab2734718280bbcd98d9913f9202",
+        "mean_um": 0.6786441802978516,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7496392496392497,
+        "average_backing_contrast": 0.8855991363525391,
+        "coated_sites_with_ninety_percent_backing": 0.5393217893217893
+      },
+      "Count sheltered coat": {
+        "state_sha256": "41f8a21de703a0edfbd80349c9928ec97884195afb1ee7a1351c4be4dc527855",
+        "mean_um": 0.6478992700576782,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.759018759018759,
+        "average_backing_contrast": 0.8904775381088257,
+        "coated_sites_with_ninety_percent_backing": 0.5854978354978355
+      }
+    },
+    "smooth/4/Wipe left": {
+      "Oil-fast": {
+        "state_sha256": "3610a301fadf93b4fc07d443559b3aab0e043c6efe76143d4f0b1e66aea23e37",
+        "mean_um": 3.7340259552001953,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.3398268398268398,
+        "average_backing_contrast": 0.6328995823860168,
+        "coated_sites_with_ninety_percent_backing": 0.24639249639249639
+      },
+      "Coat refill": {
+        "state_sha256": "b762adfc35bc900ce41795d44da403505205d9725b6601ba8b93c465ab5d801c",
+        "mean_um": 4.7705464363098145,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.31096681096681095,
+        "average_backing_contrast": 0.5919979214668274,
+        "coated_sites_with_ninety_percent_backing": 0.2287157287157287
+      },
+      "Rapid coat refill": {
+        "state_sha256": "309c2823f4a79a3a5e63987bd462e198bd753e0dbecf5da51143a5e80579be29",
+        "mean_um": 4.8312482833862305,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.30663780663780665,
+        "average_backing_contrast": 0.5982441902160645,
+        "coated_sites_with_ninety_percent_backing": 0.23015873015873015
+      },
+      "Count sheltered coat": {
+        "state_sha256": "0dd3e9d3a638cc671bf67431dcbc53e2c4d9471fab0bc174902680f01b7f0aac",
+        "mean_um": 4.594048976898193,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.3246753246753247,
+        "average_backing_contrast": 0.6030192375183105,
+        "coated_sites_with_ninety_percent_backing": 0.23196248196248195
+      }
+    },
+    "smooth/8/Even": {
+      "Oil-fast": {
+        "state_sha256": "ac028d5f47ca6cf61d6482bd95dcf2841c995473d34d1cda4e30b515255a0ec7",
+        "mean_um": 0.6188481450080872,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7639790764790765,
+        "average_backing_contrast": 0.8965009450912476,
+        "coated_sites_with_ninety_percent_backing": 0.613546176046176
+      },
+      "Coat refill": {
+        "state_sha256": "f46368a820340f3cd7207c63b05297f7185e6c1263173a28de0d10655b37c47c",
+        "mean_um": 0.6835110783576965,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7277236652236653,
+        "average_backing_contrast": 0.8868696093559265,
+        "coated_sites_with_ninety_percent_backing": 0.5741341991341992
+      },
+      "Rapid coat refill": {
+        "state_sha256": "7bdcee700c6a648872cf1d6f0b00cba08e0d78e471a5777a062c22333066ec8a",
+        "mean_um": 0.6755155324935913,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7461219336219336,
+        "average_backing_contrast": 0.8879199028015137,
+        "coated_sites_with_ninety_percent_backing": 0.5548340548340548
+      },
+      "Count sheltered coat": {
+        "state_sha256": "98bc52d9201d7abba700f5ed483216f8bda9668a113165fdaf94f527b173d030",
+        "mean_um": 0.6483367681503296,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.7419733044733045,
+        "average_backing_contrast": 0.8920468688011169,
+        "coated_sites_with_ninety_percent_backing": 0.5972222222222222
+      }
+    },
+    "smooth/8/Wipe left": {
+      "Oil-fast": {
+        "state_sha256": "c6f922627f08c0aca0808517a81f2661bc68330c54ab08da0776224ff1a2deed",
+        "mean_um": 3.7619800567626953,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.38834776334776333,
+        "average_backing_contrast": 0.6465710401535034,
+        "coated_sites_with_ninety_percent_backing": 0.292027417027417
+      },
+      "Coat refill": {
+        "state_sha256": "790d60c93104d6d21d9eb50e4d832cac96ec153391f62b15849aaced56fdb3b5",
+        "mean_um": 4.794294834136963,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.37184343434343436,
+        "average_backing_contrast": 0.6101409196853638,
+        "coated_sites_with_ninety_percent_backing": 0.28905122655122656
+      },
+      "Rapid coat refill": {
+        "state_sha256": "3223670915649ab7b94080b1c39468afc9ec1a94b5c258bcc83a043faaf3d65c",
+        "mean_um": 4.871400833129883,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.38032106782106784,
+        "average_backing_contrast": 0.6180694103240967,
+        "coated_sites_with_ninety_percent_backing": 0.3005952380952381
+      },
+      "Count sheltered coat": {
+        "state_sha256": "7ee18645beef89c404676b1cc9f634b7dab7c4b6e0921a1d8526cdcf47ccae7c",
+        "mean_um": 4.626415729522705,
+        "ground_gap_fraction": 0.0,
+        "thin_film_fraction": 0.4014249639249639,
+        "average_backing_contrast": 0.6215644478797913,
+        "coated_sites_with_ninety_percent_backing": 0.299963924963925
+      }
+    }
+  }
+}
