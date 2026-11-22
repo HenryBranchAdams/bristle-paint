@@ -42,7 +42,7 @@ def propose(run, name, rationale, profile, changes, root=HISTORY):
     if receipt["dirty"] or any(c["status"] != "pass" for c in receipt["cases"]):
         raise ValueError("promotion requires a clean complete passing run")
     if receipt["selection"] != "milestone" or {c["id"] for c in receipt["cases"]} != {
-        c["id"] for c in ev.REGISTRY["cases"] if c["tier"] != "extended"
+        c["id"] for c in ev.cases_for("milestone")
     }:
         raise ValueError("baseline must cover the complete milestone")
     # Build a fresh record from the verified manifest, excluding unrelated files.

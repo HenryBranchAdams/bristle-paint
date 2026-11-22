@@ -8,6 +8,10 @@ import evaluate as ev
 
 
 class Outcomes(unittest.TestCase):
+    def test_milestone_keeps_the_original_workload_set(self):
+        self.assertEqual([case["id"] for case in ev.cases_for("milestone")],
+                         ["mass", "appearance", "render-time"])
+
     def test_failure_and_skip(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
