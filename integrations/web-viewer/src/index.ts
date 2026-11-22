@@ -21,10 +21,12 @@ export type CameraSettings = {
 export type LightSettings = { azimuth?: number; elevation?: number; key?: number; fill?: number }
 export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number }
 type Vec3 = readonly [number, number, number]
+export type DisplayedStamp = Stamp & Readonly<{ epoch: string }>
+type FrameOptions = { replaceEpoch?: boolean }
 
 export interface SurfaceViewer {
-  loadSnapshot(frame: BinaryFrame, options?: { replaceEpoch?: boolean }): Stamp
-  applyUpdate(frame: BinaryFrame): Stamp
+  loadSnapshot(frame: BinaryFrame, options?: FrameOptions): DisplayedStamp
+  applyUpdate(frame: BinaryFrame, options?: FrameOptions): DisplayedStamp
   setCamera(settings: CameraSettings): void
   setLight(settings: LightSettings): void
   setDiagnostics(settings: { flat?: boolean; unlit?: boolean }): void
@@ -60,6 +62,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   scene.background = new Color(0x222528)
   const camera = new PerspectiveCamera(26, 1, 0.00001, 1)
   camera.position.set(0, 1, 1)
+  // Keep orbit math Y-up and render with the same canvas-north vector as FFrames.
+  const renderCamera = camera.clone()
+  renderCamera.up.set(0, 0, -1)
   const controls = new OrbitControls(camera, canvas)
   controls.enablePan = false
   controls.maxPolarAngle = Math.PI * 0.495
@@ -89,7 +94,11 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     alive()
     if (request) cancelAnimationFrame(request)
     request = 0
-    renderer.render(scene, camera)
+    renderCamera.position.copy(camera.position)
+    renderCamera.projectionMatrix.copy(camera.projectionMatrix)
+    renderCamera.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
+    renderCamera.lookAt(controls.target)
+    renderer.render(scene, renderCamera)
   }
 
   function redraw() {
@@ -160,21 +169,23 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     texture.needsUpdate = true
   }
 
-  function accept(input: BinaryFrame, full: boolean, replaceEpoch = false) {
+  function accept(input: BinaryFrame, snapshotOnly: boolean, replaceEpoch = false): DisplayedStamp {
     alive()
     const frame = decodeFrame(input)
-    if ((frame.base === undefined) !== full) throw new Error(full ? 'Expected a full snapshot' : 'Expected a paired update')
-    const { view, capture, pitchUm } = frame.layout
-    const [, , cw, ch] = capture
-    if (cw > renderer.capabilities.maxTextureSize || ch > renderer.capabilities.maxTextureSize
-      || cw * ch > maxTexels || (view[2] + 2) * (view[3] + 2) > maxVertices) {
-      throw new Error('Surface exceeds the viewer geometry or texture budget')
-    }
-    // Extreme wire pitches are valid numbers but cannot be projected reliably as metres in WebGL.
-    bounded(pitchUm, 0.000001, 1_000_000_000)
+    const full = frame.base === undefined
+    if (snapshotOnly && !full) throw new Error('Expected a full snapshot')
     const next = reconstruct(state, frame, replaceEpoch)
-    if (next === state) return { ...state.stamp }
+    const displayed = { ...next.stamp, epoch: next.layout.source[3] }
+    if (next === state) return displayed
     if (full) {
+      const { view, capture, pitchUm } = frame.layout
+      const [, , cw, ch] = capture
+      if (cw > renderer.capabilities.maxTextureSize || ch > renderer.capabilities.maxTextureSize
+        || cw * ch > maxTexels || (view[2] + 2) * (view[3] + 2) > maxVertices) {
+        throw new Error('Surface exceeds the viewer geometry or texture budget')
+      }
+      // Extreme wire pitches cannot be projected reliably as metres in WebGL.
+      bounded(pitchUm, 0.000001, 1_000_000_000)
       const geometry = createGeometry(next, flat)
       const texture = new DataTexture(new Uint8Array(cw * ch * 4), cw, ch)
       texture.colorSpace = SRGBColorSpace
@@ -205,7 +216,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     state = next
     if (resetCamera) placeCamera()
     if (frame.blocks.length) redraw()
-    return { ...next.stamp }
+    return displayed
   }
 
   const observer = new ResizeObserver(resize)
@@ -215,7 +226,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   setLight(light)
   return {
     loadSnapshot: (frame, settings) => accept(frame, true, settings?.replaceEpoch),
-    applyUpdate: frame => accept(frame, false),
+    applyUpdate: (frame, settings) => accept(frame, false, settings?.replaceEpoch),
     setCamera(settings) {
       alive()
       const next = { ...cameraSettings, ...settings }
