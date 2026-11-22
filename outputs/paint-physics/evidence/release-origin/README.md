@@ -8,6 +8,18 @@ The pinned foot also used the broad bed to determine how much paint stays at fir
 
 At the original datum on the active prepared crossing, the candidate changed displaced paint from 105.231 to 105.189 native units. The two tagged prints changed from 19.134 and 6.839 to 19.264 and 6.909 units. The candidate is compiled only in the benchmark's temporary kernel. Its response remains experimental.
 
+
+## Check the correction at the original height
+
+On prepared and smooth ground, four tapered pulls from each loaded or edge-wiped flat changed no more than 0.45% in gross delivery. Across all 16 pairs, only one pixel in the taper and lift changed by at least five RGB codes. In the prepared wet crossing the candidate picked up 73.218 units of tagged blue against 73.380. It printed 20.597 and 7.416 units on the clean receivers against 20.658 and 7.417. The pressure-driven displacement stayed within 0.01 native units on both grounds. [Juxtaposed native pulls](pulls.png) · [Wet crossing and prints](crossings.png) · [Routes and accounting](marks.json)
+
+The seven Counterweight glints changed by less than five RGB codes at every pixel of the regional comparison. A separate replay of three 3 mm wiped pulls on the same underpainting changed local color more, with 848 of 117,000 pixels changing by at least five codes. The third pull spent about 1.2% less paint, chiefly through the flank. Both versions kept continuous tracks and similar lift shape. These comparisons support the datum correction as a coordinate fix. Its receiving response stays experimental while there is no visible gain on the oily marks. [Native underpainting forks](native.png) · [Transfer and displacement receipts](native.json)
+
 ```sh
 python3 bench/release_origin.py --output /path/to/release-origin
+```
+
+```sh
+python3 bench/release_origin_marks.py --output /path/to/paired-mark-checks
+python3 bench/release_origin_marks.py --archive "/path/to/Counterweight - Stroke Record.zip" --output /path/to/painted-checks
 ```
