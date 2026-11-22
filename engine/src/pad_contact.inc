@@ -29,13 +29,32 @@ void pad_contact(WetTool &tool, const WetToolStep &step) {
     // Bound this step's release by what the pad was carrying on entry.
     const double print = dose * .10 * saturation * saturation;
     double printable = starting_load;
+
+    const auto contact_weight = [&](double dx, double dy) {
+        const double u = (cs * dx + sn * dy) / half_width;
+        const double v = (-sn * dx + cs * dy) / half_depth;
+        return std::clamp(1. - u * u - v * v, 0., 1.);
+    };
+    // A small footprint can sit between cell centers, especially on a coarse
+    // canvas. Sample its area so the smallest supported pad can still dab.
+    const bool subcell = std::min(half_width, half_depth) * pixels_per_unit < 1.5;
+
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
             const double dx = (x + .5) / pixels_per_unit - center_x;
             const double dy = (y + .5) / pixels_per_unit - center_y;
-            const double u = (cs * dx + sn * dy) / half_width;
-            const double v = (-sn * dx + cs * dy) / half_depth;
-            const double weight = std::clamp(1. - u * u - v * v, 0., 1.);
+            double weight = 0.;
+            if (subcell) {
+                for (int row = 0; row < 4; ++row) {
+                    for (int col = 0; col < 4; ++col) {
+                        weight += contact_weight(dx + (col - 1.5) / (4 * pixels_per_unit),
+                                                 dy + (row - 1.5) / (4 * pixels_per_unit));
+                    }
+                }
+                weight /= 16.;
+            } else {
+                weight = contact_weight(dx, dy);
+            }
             if (weight == 0)
                 continue;
 
