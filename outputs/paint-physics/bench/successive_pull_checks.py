@@ -49,6 +49,7 @@ def fixture(folder):
     design=studies(folder)
     material=design["material"]
     design["engine_release"]=pred.ACTIVE_RELEASE
+    design["crossing"]["record_inventory"] = True
     design["reservoir_calibration"]=dict(sample_id="capacity-weighing",brush_id=material["brush_id"],
                                         paint_lot=material["paint_lot"],tare_mg=100.,charged_mg=105.)
     design["calibration"].update(fixed_depth_um=40.,depth_reference_id="independent-depth-reference")
@@ -156,6 +157,16 @@ def verify(folder):
     assert len(meta["successive_pulls"])==3
     frozen=target.read_bytes()
     assert pred.prediction(path,target)==meta and target.read_bytes()==frozen
+    cross = meta["crossing"]
+    inventory = cross["inventory"]
+    before, release = (inventory[phase] for phase in ("before", "release"))
+    assert before["revision"] + 1 == release["revision"] == cross["crossing_revision"]
+    assert before["time_s"] < release["time_s"] and release["revision_id"] == cross["revision_id"]
+    assert before["brush"]["donor_mg"] == 0 < release["brush"]["donor_mg"]
+    transport = inventory["gross_transport_native"]
+    assert transport["donor_pickup"] > transport["donor_deposit"] > 0 and transport["pressure_displaced"] > 0
+    returned_donor = (transport["donor_pickup"]-transport["donor_deposit"])*meta["scale"]["mm3_per_volume_unit"]*meta["donor_density_mg_per_mm3"]
+    np.testing.assert_allclose(release["brush"]["donor_mg"], returned_donor, atol=2e-7, rtol=0)
     measured=[]
     for i,run in enumerate(meta["successive_pulls"]):
         before=[p["predicted_on_brush_before_mg"] for p in run["pulls"]]
@@ -175,10 +186,36 @@ def verify(folder):
         pulls[0]["registered_contact"] = contact_capture(folder, target, run, design["material"], 3. + .4 * i)
         measured.append({**{k:run[k] for k in ("sample_id","support_id","condition_id","ground_scan_id")},"pulls":pulls})
     obs=dict(format="flat-brush-observations/1",material=design["material"],successive_pulls=measured)
+    observations_at_crossing = {phase: {place: dict(inventory[phase][place]) for place in ("brush", "canvas")}
+                                for phase in ("before", "release")}
+    observations_at_crossing["release"]["brush"]["donor_mg"] += .004
+    observations_at_crossing["release"]["canvas"]["donor_mg"] -= .004
+    obs["crossing"] = dict(sample_id=cross["sample_id"], inventory=observations_at_crossing)
     measured[0]["pulls"][0]["registered_profiles"]=[first_release_profile(folder,target,meta["successive_pulls"][0],design["material"])]
     observations=folder/"observations.json"
     write(observations,obs)
-    result=trial_score.score(target,observations)["successive_pulls"]
+    score = trial_score.score(target,observations)
+    crossing_score = score["crossing"]["inventory"]
+    changes = crossing_score["net_change"]
+    np.testing.assert_allclose([changes["brush"]["donor_mg"]["residual_mg"],
+                                changes["canvas"]["donor_mg"]["residual_mg"]], [-.004, .004], atol=1e-12, rtol=0)
+    for balance in crossing_score["brush_and_canvas_closure"].values():
+        np.testing.assert_allclose([balance["predicted_mg"],balance["measured_mg"]], 0., atol=1e-6, rtol=0)
+    partial = deepcopy(obs)
+    del partial["crossing"]["inventory"]["release"]["canvas"]["donor_mg"]
+    write(observations, partial)
+    partial_crossing = trial_score.score(target,observations)["crossing"]["inventory"]
+    assert partial_crossing["brush_and_canvas_closure"]["donor_mg"]["measured_mg"] is None
+    assert partial_crossing["net_change"]["brush"]["donor_mg"] == changes["brush"]["donor_mg"]
+    write(observations, obs)
+    without_inventory = deepcopy(design)
+    del without_inventory["crossing"]["record_inventory"]
+    plain_design, plain_target = folder / "plain.json", folder / "plain.zip"
+    write(plain_design, without_inventory)
+    plain = pred.prediction(plain_design, plain_target)
+    assert plain["member_sha256"] == meta["member_sha256"]
+    expect_failure(lambda:trial_score.score(plain_target,observations), "freeze crossing inventory")
+    result=score["successive_pulls"]
     profile=result["runs"][0]["pulls"][0]["ridge_profiles"][0]
     np.testing.assert_allclose(profile["point_rmse_um"],1.3,atol=1e-6)
     assert profile["counts"]["outside_model_time"]==profile["counts"]["point"]>0
@@ -247,7 +284,8 @@ def verify(folder):
     assert failure.returncode and "without reloading or wiping" in failure.stderr
     assert target.read_bytes()==frozen
     return dict(repeat_mass=result["repeat_mass"], repeat_contact=result["repeat_contact"],
-                contact_control={k:v for k,v in contact.items() if k != "frames"})
+                contact_control={k:v for k,v in contact.items() if k != "frames"},
+                crossing_control=crossing_score)
 
 
 if __name__=="__main__":

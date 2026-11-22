@@ -1,0 +1,662 @@
+{
+  "kernel": "32cf570a919130d4",
+  "arms": [
+    [
+      "Oil-fast",
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      "Stronger delivery",
+      0.01,
+      0.02,
+      1.65
+    ],
+    [
+      "Pause below 84%",
+      0.84,
+      0.93,
+      1.65
+    ],
+    [
+      "Pause below 90%",
+      0.9,
+      0.97,
+      1.65
+    ]
+  ],
+  "fixture": "The Last Light on the Sound.study.json.gz",
+  "fixture_sha256": "ff5bb29d4f4c0b1ff9f098fd3f6937da891696825e9e13a989f99693fb6509e8",
+  "prefix": 99,
+  "tagged_load_revision": 97,
+  "crop": [
+    240,
+    190,
+    360,
+    110
+  ],
+  "results": {
+    "1": {
+      "Oil-fast": [
+        {
+          "laid": 75.51051,
+          "picked": 0.0,
+          "donor": 45.901212965513096,
+          "moved": 7.288949261906619,
+          "lift": 0.0,
+          "error": 0.005349,
+          "held": 2309.285788307023,
+          "remaining": 2384.25809,
+          "losses": 1,
+          "body_losses": 1,
+          "scale": 45.033216173707466,
+          "strong_resumptions": 0,
+          "rgb_sha256": "64a2490daa3352e139901067bca01d58f126ff3208e709e221607b387ab9139d",
+          "tip_drawdown": {
+            "travel": 0.0,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 0.0
+          }
+        },
+        {
+          "laid": 56.15085,
+          "picked": 0.0,
+          "donor": 29.19362268956734,
+          "moved": 6.037970564004337,
+          "lift": 0.0,
+          "error": 0.005378,
+          "held": 2280.0922253657654,
+          "remaining": 2367.52274,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.734041128190015,
+          "strong_resumptions": 0,
+          "rgb_sha256": "690c7e9b8d2cd3b2b08e2615ab2a893cadc2b3677320f17eba0892312e66389c",
+          "tip_drawdown": {
+            "travel": 0.0,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 0.0
+          }
+        },
+        {
+          "laid": 116.27216,
+          "picked": 1.9027884444981085e-11,
+          "donor": 56.84863138958766,
+          "moved": 11.441860376006513,
+          "lift": 0.0,
+          "error": 0.005402,
+          "held": 2223.243685721634,
+          "remaining": 2306.82451,
+          "losses": 4,
+          "body_losses": 2,
+          "scale": 46.5644514943773,
+          "strong_resumptions": 0,
+          "rgb_sha256": "c551045c703429a895fcab2bac3290042bc5b1c48c3cce1f003b2d0a04b882bc",
+          "tip_drawdown": {
+            "travel": 0.0,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 0.0
+          }
+        }
+      ],
+      "Stronger delivery": [
+        {
+          "laid": 75.51051,
+          "picked": 0.0,
+          "donor": 45.901212965513096,
+          "moved": 7.288949261906619,
+          "lift": 0.0,
+          "error": 0.005349,
+          "held": 2309.285788307023,
+          "remaining": 2384.25809,
+          "losses": 1,
+          "body_losses": 1,
+          "scale": 45.033216173707466,
+          "strong_resumptions": 0,
+          "rgb_sha256": "64a2490daa3352e139901067bca01d58f126ff3208e709e221607b387ab9139d",
+          "tip_drawdown": {
+            "travel": 463.85402743145823,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 162.2518990538083
+          }
+        },
+        {
+          "laid": 56.15085,
+          "picked": 0.0,
+          "donor": 29.19362268956734,
+          "moved": 6.037970564004337,
+          "lift": 0.0,
+          "error": 0.005378,
+          "held": 2280.0922253657654,
+          "remaining": 2367.52274,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.734041128190015,
+          "strong_resumptions": 0,
+          "rgb_sha256": "690c7e9b8d2cd3b2b08e2615ab2a893cadc2b3677320f17eba0892312e66389c",
+          "tip_drawdown": {
+            "travel": 349.1527311615646,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 114.87538150604814
+          }
+        },
+        {
+          "laid": 116.27216,
+          "picked": 1.9027884444981085e-11,
+          "donor": 56.84863138958766,
+          "moved": 11.441860376006513,
+          "lift": 0.0,
+          "error": 0.005402,
+          "held": 2223.243685721634,
+          "remaining": 2306.82451,
+          "losses": 4,
+          "body_losses": 2,
+          "scale": 46.5644514943773,
+          "strong_resumptions": 0,
+          "rgb_sha256": "c551045c703429a895fcab2bac3290042bc5b1c48c3cce1f003b2d0a04b882bc",
+          "tip_drawdown": {
+            "travel": 757.3170943940058,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 227.96970423823223
+          }
+        }
+      ],
+      "Pause below 84%": [
+        {
+          "laid": 75.51051,
+          "picked": 0.0,
+          "donor": 45.901212965513096,
+          "moved": 7.288949261906619,
+          "lift": 0.0,
+          "error": 0.005349,
+          "held": 2309.285788307023,
+          "remaining": 2384.25809,
+          "losses": 1,
+          "body_losses": 1,
+          "scale": 45.033216173707466,
+          "strong_resumptions": 0,
+          "rgb_sha256": "64a2490daa3352e139901067bca01d58f126ff3208e709e221607b387ab9139d",
+          "tip_drawdown": {
+            "travel": 463.85402743145823,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 162.2518990538083
+          }
+        },
+        {
+          "laid": 56.15085,
+          "picked": 0.0,
+          "donor": 29.19362268956734,
+          "moved": 6.037970564004337,
+          "lift": 0.0,
+          "error": 0.005378,
+          "held": 2280.0922253657654,
+          "remaining": 2367.52274,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.734041128190015,
+          "strong_resumptions": 0,
+          "rgb_sha256": "690c7e9b8d2cd3b2b08e2615ab2a893cadc2b3677320f17eba0892312e66389c",
+          "tip_drawdown": {
+            "travel": 349.1527311615646,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 114.87538150604814
+          }
+        },
+        {
+          "laid": 116.27216,
+          "picked": 1.9027884444981085e-11,
+          "donor": 56.84863138958766,
+          "moved": 11.441860376006513,
+          "lift": 0.0,
+          "error": 0.005402,
+          "held": 2223.243685721634,
+          "remaining": 2306.82451,
+          "losses": 4,
+          "body_losses": 2,
+          "scale": 46.5644514943773,
+          "strong_resumptions": 0,
+          "rgb_sha256": "c551045c703429a895fcab2bac3290042bc5b1c48c3cce1f003b2d0a04b882bc",
+          "tip_drawdown": {
+            "travel": 757.3170943940058,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 227.96970423823223
+          }
+        }
+      ],
+      "Pause below 90%": [
+        {
+          "laid": 75.51051,
+          "picked": 0.0,
+          "donor": 45.901212965513096,
+          "moved": 7.288949261906619,
+          "lift": 0.0,
+          "error": 0.005349,
+          "held": 2309.285788307023,
+          "remaining": 2384.25809,
+          "losses": 1,
+          "body_losses": 1,
+          "scale": 45.033216173707466,
+          "strong_resumptions": 0,
+          "rgb_sha256": "64a2490daa3352e139901067bca01d58f126ff3208e709e221607b387ab9139d",
+          "tip_drawdown": {
+            "travel": 463.85402743145823,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 162.2518990538083
+          }
+        },
+        {
+          "laid": 56.15085,
+          "picked": 0.0,
+          "donor": 29.19362268956734,
+          "moved": 6.037970564004337,
+          "lift": 0.0,
+          "error": 0.005378,
+          "held": 2280.0922253657654,
+          "remaining": 2367.52274,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.734041128190015,
+          "strong_resumptions": 0,
+          "rgb_sha256": "690c7e9b8d2cd3b2b08e2615ab2a893cadc2b3677320f17eba0892312e66389c",
+          "tip_drawdown": {
+            "travel": 349.1527311615646,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 114.87538150604814
+          }
+        },
+        {
+          "laid": 116.27216,
+          "picked": 1.9027884444981085e-11,
+          "donor": 56.84863138958766,
+          "moved": 11.441860376006513,
+          "lift": 0.0,
+          "error": 0.005402,
+          "held": 2223.243685721634,
+          "remaining": 2306.82451,
+          "losses": 4,
+          "body_losses": 2,
+          "scale": 46.5644514943773,
+          "strong_resumptions": 0,
+          "rgb_sha256": "c551045c703429a895fcab2bac3290042bc5b1c48c3cce1f003b2d0a04b882bc",
+          "tip_drawdown": {
+            "travel": 757.3170943940058,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 227.96970423823223
+          }
+        }
+      ]
+    },
+    "0.5": {
+      "Oil-fast": [
+        {
+          "laid": 75.62249,
+          "picked": 0.0,
+          "donor": 46.0994843394891,
+          "moved": 8.86188749621211,
+          "lift": 0.0,
+          "error": 0.005335,
+          "held": 2309.0875628033086,
+          "remaining": 2384.49685,
+          "losses": 2,
+          "body_losses": 2,
+          "scale": 45.491552896007896,
+          "strong_resumptions": 0,
+          "rgb_sha256": "ea6a9ecbfa377815cfe6db6b88d941296d97e55e58a48b7b856368efc7d9cd05",
+          "tip_drawdown": {
+            "travel": 0.0,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 0.0
+          }
+        },
+        {
+          "laid": 56.27301,
+          "picked": 0.0,
+          "donor": 29.35654559004263,
+          "moved": 6.921360167704909,
+          "lift": 0.0,
+          "error": 0.005362,
+          "held": 2279.7311971744216,
+          "remaining": 2368.28643,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.921053774238594,
+          "strong_resumptions": 0,
+          "rgb_sha256": "5486ca9b5238434b0b45593c668fdd27d867e53112ef59b0b0c47adee11cc815",
+          "tip_drawdown": {
+            "travel": 0.0,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 0.0
+          }
+        },
+        {
+          "laid": 116.4564,
+          "picked": 4.577744583485907e-08,
+          "donor": 57.174756146775614,
+          "moved": 13.720547474253669,
+          "lift": 0.0,
+          "error": 0.005568,
+          "held": 2222.556639929022,
+          "remaining": 2308.99052,
+          "losses": 5,
+          "body_losses": 2,
+          "scale": 47.2513415163034,
+          "strong_resumptions": 0,
+          "rgb_sha256": "cbee196da530e295667e57eb9585cd561180794cc9032941f7ed17a183f80099",
+          "tip_drawdown": {
+            "travel": 0.0,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 0.0
+          }
+        }
+      ],
+      "Stronger delivery": [
+        {
+          "laid": 75.62249,
+          "picked": 0.0,
+          "donor": 46.0994843394891,
+          "moved": 8.86188749621211,
+          "lift": 0.0,
+          "error": 0.005335,
+          "held": 2309.0875628033086,
+          "remaining": 2384.49685,
+          "losses": 2,
+          "body_losses": 2,
+          "scale": 45.491552896007896,
+          "strong_resumptions": 0,
+          "rgb_sha256": "ea6a9ecbfa377815cfe6db6b88d941296d97e55e58a48b7b856368efc7d9cd05",
+          "tip_drawdown": {
+            "travel": 464.50068556005135,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 162.62903010367882
+          }
+        },
+        {
+          "laid": 56.27301,
+          "picked": 0.0,
+          "donor": 29.35654559004263,
+          "moved": 6.921360167704909,
+          "lift": 0.0,
+          "error": 0.005362,
+          "held": 2279.7311971744216,
+          "remaining": 2368.28643,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.921053774238594,
+          "strong_resumptions": 0,
+          "rgb_sha256": "5486ca9b5238434b0b45593c668fdd27d867e53112ef59b0b0c47adee11cc815",
+          "tip_drawdown": {
+            "travel": 350.46308381063864,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 115.39443463576026
+          }
+        },
+        {
+          "laid": 116.4564,
+          "picked": 4.577744583485907e-08,
+          "donor": 57.174756146775614,
+          "moved": 13.720547474253669,
+          "lift": 0.0,
+          "error": 0.005568,
+          "held": 2222.556639929022,
+          "remaining": 2308.99052,
+          "losses": 5,
+          "body_losses": 2,
+          "scale": 47.2513415163034,
+          "strong_resumptions": 0,
+          "rgb_sha256": "cbee196da530e295667e57eb9585cd561180794cc9032941f7ed17a183f80099",
+          "tip_drawdown": {
+            "travel": 761.8821285367012,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 230.07508383016102
+          }
+        }
+      ],
+      "Pause below 84%": [
+        {
+          "laid": 75.62249,
+          "picked": 0.0,
+          "donor": 46.0994843394891,
+          "moved": 8.86188749621211,
+          "lift": 0.0,
+          "error": 0.005335,
+          "held": 2309.0875628033086,
+          "remaining": 2384.49685,
+          "losses": 2,
+          "body_losses": 2,
+          "scale": 45.491552896007896,
+          "strong_resumptions": 0,
+          "rgb_sha256": "ea6a9ecbfa377815cfe6db6b88d941296d97e55e58a48b7b856368efc7d9cd05",
+          "tip_drawdown": {
+            "travel": 464.50068556005135,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 162.62903010367882
+          }
+        },
+        {
+          "laid": 56.27301,
+          "picked": 0.0,
+          "donor": 29.35654559004263,
+          "moved": 6.921360167704909,
+          "lift": 0.0,
+          "error": 0.005362,
+          "held": 2279.7311971744216,
+          "remaining": 2368.28643,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.921053774238594,
+          "strong_resumptions": 0,
+          "rgb_sha256": "5486ca9b5238434b0b45593c668fdd27d867e53112ef59b0b0c47adee11cc815",
+          "tip_drawdown": {
+            "travel": 350.46308381063864,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 115.39443463576026
+          }
+        },
+        {
+          "laid": 116.4564,
+          "picked": 4.577744583485907e-08,
+          "donor": 57.174756146775614,
+          "moved": 13.720547474253669,
+          "lift": 0.0,
+          "error": 0.005568,
+          "held": 2222.556639929022,
+          "remaining": 2308.99052,
+          "losses": 5,
+          "body_losses": 2,
+          "scale": 47.2513415163034,
+          "strong_resumptions": 0,
+          "rgb_sha256": "cbee196da530e295667e57eb9585cd561180794cc9032941f7ed17a183f80099",
+          "tip_drawdown": {
+            "travel": 761.8821285367012,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 230.07508383016102
+          }
+        }
+      ],
+      "Pause below 90%": [
+        {
+          "laid": 75.62249,
+          "picked": 0.0,
+          "donor": 46.0994843394891,
+          "moved": 8.86188749621211,
+          "lift": 0.0,
+          "error": 0.005335,
+          "held": 2309.0875628033086,
+          "remaining": 2384.49685,
+          "losses": 2,
+          "body_losses": 2,
+          "scale": 45.491552896007896,
+          "strong_resumptions": 0,
+          "rgb_sha256": "ea6a9ecbfa377815cfe6db6b88d941296d97e55e58a48b7b856368efc7d9cd05",
+          "tip_drawdown": {
+            "travel": 464.50068556005135,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 162.62903010367882
+          }
+        },
+        {
+          "laid": 56.27301,
+          "picked": 0.0,
+          "donor": 29.35654559004263,
+          "moved": 6.921360167704909,
+          "lift": 0.0,
+          "error": 0.005362,
+          "held": 2279.7311971744216,
+          "remaining": 2368.28643,
+          "losses": 3,
+          "body_losses": 1,
+          "scale": 52.921053774238594,
+          "strong_resumptions": 0,
+          "rgb_sha256": "5486ca9b5238434b0b45593c668fdd27d867e53112ef59b0b0c47adee11cc815",
+          "tip_drawdown": {
+            "travel": 350.46308381063864,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 115.39443463576026
+          }
+        },
+        {
+          "laid": 116.4564,
+          "picked": 4.577744583485907e-08,
+          "donor": 57.174756146775614,
+          "moved": 13.720547474253669,
+          "lift": 0.0,
+          "error": 0.005568,
+          "held": 2222.556639929022,
+          "remaining": 2308.99052,
+          "losses": 5,
+          "body_losses": 2,
+          "scale": 47.2513415163034,
+          "strong_resumptions": 0,
+          "rgb_sha256": "cbee196da530e295667e57eb9585cd561180794cc9032941f7ed17a183f80099",
+          "tip_drawdown": {
+            "travel": 761.8821285367012,
+            "weighted_travel": 0.0,
+            "relative_integral": 0.0,
+            "fullness_integral": 0.0,
+            "closed": 0.0,
+            "reopened": 0.0,
+            "weighted_closed_travel": 0.0,
+            "coat_integral": 230.07508383016102
+          }
+        }
+      ]
+    }
+  },
+  "wipe_fraction": 0.0
+}

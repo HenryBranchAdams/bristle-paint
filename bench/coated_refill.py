@@ -96,7 +96,7 @@ def summary(rows):
             + (r["strong_resumptions"],) for r in rows]
 
 
-def clean(output, arms, samples):
+def clean(output, arms, samples, *, configure=arm, read_stroke=measure):
     cases = (("Wipe left", .58, "alternating angle", .36),
              ("Even", .20, "straight", .20),
              ("Loaded", .58, "straight", .86))
@@ -123,13 +123,13 @@ def clean(output, arms, samples):
                         rows, frames = [], []
                         with Engine(doc) as brush:
                             start(brush, doc["actions"][0], wipe, target)
-                            arm(brush, step, *settings)
+                            configure(brush, step, *settings)
                             for i, motion in enumerate(doc["actions"][1:4]):
                                 gesture = travel(motion, pressure, path, 1)
                                 crop = (0, i * 100 * ratio, 300 * ratio, 100 * ratio)
                                 window = (slice(40 * ratio, 61 * ratio), slice(76 * ratio, 208 * ratio), tint)
                                 tape = Path(scratch) / "transfers.npz" if wipe == "Wipe left" else None
-                                row, rgb = measure(brush, gesture, crop, step, scales[i], tape, window)
+                                row, rgb = read_stroke(brush, gesture, crop, step, scales[i], tape, window)
                                 if label == arms[0][0]:
                                     scales[i] = row["scale"]
                                 rows.append(row)
@@ -143,7 +143,7 @@ def clean(output, arms, samples):
             save(output / "clean.json", dict(kernel=NATIVE_ID, arms=arms, results=result))
 
 
-def compare(doc, prefix, crop, step, plate, arms):
+def compare(doc, prefix, crop, step, plate, arms, *, configure=arm, read_stroke=measure, compare_pixels=False):
     actions = doc["actions"]
     if len(actions) != prefix + 3:
         raise ValueError("Expected exactly three comparison strokes")
@@ -159,10 +159,10 @@ def compare(doc, prefix, crop, step, plate, arms):
             if pid == 0:
                 try:
                     assert digest(brush, "flat") == parent
-                    arm(brush, step, *settings)
+                    configure(brush, step, *settings)
                     readings, frames = [], []
                     for j, action in enumerate(actions[prefix:]):
-                        reading, rgb = measure(brush, action, crop, step, scales[j], None)
+                        reading, rgb = read_stroke(brush, action, crop, step, scales[j], None)
                         readings.append(reading)
                         frames.append(rgb)
                     save(out.with_suffix(".json"), readings)
@@ -178,7 +178,7 @@ def compare(doc, prefix, crop, step, plate, arms):
             frames = np.load(out.with_suffix(".npy"), allow_pickle=False)
             if i == 0:
                 scales = [row["scale"] for row in readings]
-            if settings[-1]:
+            if compare_pixels and i:
                 for row, before, after in zip(readings, panels[0][1], frames, strict=True):
                     delta = np.abs(before.astype(np.int16) - after).max(axis=2)
                     row["rgb_difference"] = dict(pixels=int(delta.size),
@@ -191,14 +191,15 @@ def compare(doc, prefix, crop, step, plate, arms):
     return rows
 
 
-def wet(output, arms):
+def wet(output, arms, samples=SAMPLES, *, configure=arm, read_stroke=measure):
     doc = json.loads((ROOT / "studies/artist-flat.json").read_bytes())
     setup(doc)
     doc["actions"] = doc["actions"][:5] + receiver_actions(doc)
     result = {}
-    for grid, step in SAMPLES:
+    for grid, step in samples:
         crop = tuple(v * grid // 4 for v in (10, 21, 584, 260))
-        result[f"{grid}/{step:g}"] = compare(regrid(doc, grid), 4, crop, step, output / f"wet-{grid}-{step:g}.png", arms)
+        result[f"{grid}/{step:g}"] = compare(regrid(doc, grid), 4, crop, step, output / f"wet-{grid}-{step:g}.png", arms,
+                                             configure=configure, read_stroke=read_stroke, compare_pixels=arms == TRAVERSAL)
         save(output / "wet.json", dict(kernel=NATIVE_ID, arms=arms, results=result))
 
 

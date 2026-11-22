@@ -57,6 +57,19 @@ python3 bench/score_landings.py specimens.json frozen-scale.json first.zip secon
 
 Optional donor maps contain `donor_mg_per_mm2`, a boolean `valid` mask, `pitch_xy_mm` and `origin_xy_mm`. Register the axes and bounds before scoring. Supply a calibrated areal quantity and the assay identity. Align the simulated release with the reported acquisition window. The tool sums mass on each complete shared cell and reports the fraction of the coupon that could be compared. It also computes the fraction of donor that would have to move to reproduce the observed distribution after matching totals. A manufactured control keeps the second coupon's total mass fixed while moving its donor map sideways by 0.4 mm. The score exposes the shift, retains a negative blank-corrected weighing and skips a map acquired outside the model time. [Scorer](bench/score_landings.py) · [Mass and spatial results](../flat-oil-footprint/evidence/paired-coupon-control/scored.json) · [Missing-data and timing checks](../flat-oil-footprint/evidence/paired-coupon-control/controls.json)
 
+### Measure the brush and canvas at the crossing
+
+In a weighed-charge design, set `crossing.record_inventory` to `true` to freeze the state immediately before the crossing and after its last lift, before either print. Add those readings under `crossing.inventory` in the observation manifest for the same sample. Enter the paint mass after subtracting the conditioned brush tare and the bare coupon mass. Use an independently calibrated assay to express `donor_mg` in milligrams of the original wet donor paint. Use separately conditioned repeats when an assay consumes the material or the weighing would disturb either next print. Record the actual timing and weighing and assay uncertainties with the specimens.
+
+```json
+{
+  "before": {"brush": {"total_mg": 2.4, "donor_mg": 0}, "canvas": {"total_mg": 1.2, "donor_mg": 1.2}},
+  "release": {"brush": {"total_mg": 2.2, "donor_mg": 0.28}, "canvas": {"total_mg": 1.4, "donor_mg": 0.92}}
+}
+```
+
+Supply any measured endpoint. The score reports paired net changes and the brush-plus-canvas closure where all necessary readings exist. The release reading is the donor still on the brush after it lifts. The change between the two readings is the net gain. The model separately logs gross pickup and deposition, both of which can be larger than the net gain. Register the wet relief ahead and beside the brush and keep an untouched same-age witness to locate the displaced paint. A manufactured control shifts 0.004 mg of donor between the observed endpoints while keeping the balance closed. The score recovers the two opposite residuals and leaves the combined donor balance unscored when one assay is missing. Receiver export members reproduce exactly with the option off or on. [Manufactured crossing control](evidence/tip-drawdown/crossing-inventory.json)
+
 ## Timing and ridge spacing
 
 At the terminal portion of a loaded crossing, register the visible gaps to the local thickness field. In the revised numerical comparison, 45% of the central ending was below the chosen optical contrast while only 4% of the sampled area held zero paint. A measured section through both a bright gap and a colored track would separate true ground exposure from a weakly hiding film. Record returned brush mass and the actual time and distance of unloading with that section. [Thirteen scanned endings and numerical alternatives](../flat-oil-contact-film/evidence/ending-sensitivity.json)

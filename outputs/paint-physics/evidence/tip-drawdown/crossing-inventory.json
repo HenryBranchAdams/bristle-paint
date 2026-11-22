@@ -1,0 +1,107 @@
+{
+  "basis": "manufactured",
+  "score": {
+    "before": {
+      "revision": 4,
+      "revision_id": "47d69f808e4e287a6dc5f1a2183d7e2a67b89e9d7ab97fac396f85eccf1d137c",
+      "time_s": 0.53,
+      "brush": {
+        "total_mg": {
+          "predicted_mg": 0.7999999817013742,
+          "measured_mg": 0.7999999817013742,
+          "residual_mg": 0.0
+        },
+        "donor_mg": {
+          "predicted_mg": 0.0,
+          "measured_mg": 0.0,
+          "residual_mg": 0.0
+        }
+      },
+      "canvas": {
+        "total_mg": {
+          "predicted_mg": 3.8011830555364923,
+          "measured_mg": 3.8011830555364923,
+          "residual_mg": 0.0
+        },
+        "donor_mg": {
+          "predicted_mg": 3.8011830555364923,
+          "measured_mg": 3.8011830555364923,
+          "residual_mg": 0.0
+        }
+      }
+    },
+    "release": {
+      "revision": 5,
+      "revision_id": "d83c8c9201dede97fbc62b02d6a7018e19f74acefb82c0346a9b97741367b349",
+      "time_s": 1.14,
+      "brush": {
+        "total_mg": {
+          "predicted_mg": 1.3931479684143366,
+          "measured_mg": 1.3931479684143366,
+          "residual_mg": 0.0
+        },
+        "donor_mg": {
+          "predicted_mg": 1.304057718009779,
+          "measured_mg": 1.308057718009779,
+          "residual_mg": -0.0040000000000000036
+        }
+      },
+      "canvas": {
+        "total_mg": {
+          "predicted_mg": 3.2080350570617413,
+          "measured_mg": 3.2080350570617413,
+          "residual_mg": 0.0
+        },
+        "donor_mg": {
+          "predicted_mg": 2.4971253513903786,
+          "measured_mg": 2.4931253513903786,
+          "residual_mg": 0.0040000000000000036
+        }
+      }
+    },
+    "net_change": {
+      "brush": {
+        "total_mg": {
+          "predicted_mg": 0.5931479867129624,
+          "measured_mg": 0.5931479867129624,
+          "residual_mg": 0.0
+        },
+        "donor_mg": {
+          "predicted_mg": 1.304057718009779,
+          "measured_mg": 1.308057718009779,
+          "residual_mg": -0.0040000000000000036
+        }
+      },
+      "canvas": {
+        "total_mg": {
+          "predicted_mg": -0.593147998474751,
+          "measured_mg": -0.593147998474751,
+          "residual_mg": 0.0
+        },
+        "donor_mg": {
+          "predicted_mg": -1.3040577041461137,
+          "measured_mg": -1.3080577041461137,
+          "residual_mg": 0.0040000000000000036
+        }
+      }
+    },
+    "brush_and_canvas_closure": {
+      "total_mg": {
+        "predicted_mg": -1.1761788543118712e-08,
+        "measured_mg": -1.1761788543118712e-08
+      },
+      "donor_mg": {
+        "predicted_mg": 1.3863665326852015e-08,
+        "measured_mg": 1.3863665326852015e-08
+      }
+    },
+    "gross_transport_native": {
+      "brush_deposit": 403.88961,
+      "brush_pickup": 599.1348,
+      "donor_deposit": 48.4347547593164,
+      "donor_pickup": 599.1347947076428,
+      "donor_pressure_displaced": 37.30226035861662,
+      "pressure_displaced": 178.5423990940083
+    }
+  }
+}

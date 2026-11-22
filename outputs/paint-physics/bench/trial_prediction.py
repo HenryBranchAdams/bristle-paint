@@ -57,6 +57,7 @@ from paint import revision_id
 
 
 MATERIAL_KEYS = ("brush_id","paint_lot","support_id","formulation","donor_paint_lot","donor_formulation")
+INVENTORY_MASSES = ("total_mg", "donor_mg")
 
 
 def digest(data):
@@ -381,8 +382,21 @@ def handle_enters(points,crop):
     return False
 
 
+def crossing_inventory(brush, name, revision, chain, time):
+    weighed = brush.weigh()
+    return dict(revision=revision, revision_id=chain, time_s=time,
+                brush={k: weighed["brushes"][name][k] for k in INVENTORY_MASSES},
+                canvas={k: weighed["on_canvas"][k] for k in INVENTORY_MASSES})
+
+
 def landing_fields(study,spec,brush_name,scale,folder):
     crossing = checkpoint(study,spec,"crossing_revision",brush_name)
+    record_inventory = spec.get("record_inventory", False)
+    if type(record_inventory) is not bool:
+        raise ValueError("record_inventory must be a boolean")
+    if record_inventory and "charge_calibration" not in study:
+        raise ValueError("record_inventory needs the independently calibrated brush charge and wet densities")
+    inventory = {}
     first,second = spec["landings"]
     revisions = [checkpoint(study,l,"release_revision",brush_name) for l in (first,second)]
     if not crossing<revisions[0]<revisions[1] or [l["stage"] for l in (first,second)]!=["first","second"]:
@@ -403,6 +417,18 @@ def landing_fields(study,spec,brush_name,scale,folder):
         if rectangles_overlap(*crops):
             raise ValueError("the two receiving coupons must have disjoint physical areas")
         for rev,chain in walk(brush,study["actions"][:max(reads)]):
+            if record_inventory and rev in (crossing-1, crossing):
+                stats = brush.stats()
+                phase = "before" if rev < crossing else "release"
+                inventory[phase] = crossing_inventory(brush, brush_name, rev, chain, stats["time_seconds"])
+                if rev == crossing:
+                    stroke = stats["last_stroke"]
+                    tagged = stats.get("tracer", {})
+                    inventory["gross_transport_native"] = dict(
+                        brush_pickup=stroke["picked_up"], brush_deposit=stroke["deposited"],
+                        donor_pickup=tagged.get("last_picked_up", 0.), donor_deposit=tagged.get("last_deposited", 0.),
+                        pressure_displaced=stroke.get("displaced_volume"),
+                        donor_pressure_displaced=stroke.get("displaced_donor"))
             if rev==crossing:
                 crossing_chain=chain
             if rev in (revisions[0]-1,revisions[1]-1):
@@ -422,7 +448,10 @@ def landing_fields(study,spec,brush_name,scale,folder):
                 row=landings[i]
                 write_measurement(folder/(row["stage"]+".zip"),brush,rev,chain,crops[i])
                 results[i].update(read_revision=rev,revision_id=chain,model_read_time_s=brush.stats()["time_seconds"])
-    return dict(sample_id=spec["sample_id"],crossing_revision=crossing,revision_id=crossing_chain,landings=results)
+    result = dict(sample_id=spec["sample_id"],crossing_revision=crossing,revision_id=crossing_chain,landings=results)
+    if record_inventory:
+        result["inventory"] = inventory
+    return result
 
 
 def prediction(design_path,output):

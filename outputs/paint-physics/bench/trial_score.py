@@ -12,7 +12,7 @@ import numpy as np
 import contact_trials
 import score_landings
 import score_profile
-from trial_prediction import MATERIAL_KEYS, digest
+from trial_prediction import INVENTORY_MASSES, MATERIAL_KEYS, digest
 
 
 def identities(actual, expected):
@@ -181,6 +181,11 @@ def width_score(history, spec, capture, expected):
                 first_measured_depletion_bin_mm=onset("measured"),first_predicted_depletion_bin_mm=onset("predicted"))
 
 
+def mass_comparison(predicted, measured):
+    residual = predicted - measured if measured is not None else None
+    return dict(predicted_mg=predicted, measured_mg=measured, residual_mg=residual)
+
+
 def net_mass(row,predicted):
     pair=[k in row for k in ("mass_before_mg","mass_after_mg")]
     if any(pair) and not all(pair):
@@ -188,7 +193,7 @@ def net_mass(row,predicted):
     gain=None
     if all(pair):
         gain=score_landings.number(row["mass_after_mg"],"after mass")-score_landings.number(row["mass_before_mg"],"before mass")
-    return dict(predicted_mg=predicted,measured_mg=gain,residual_mg=predicted-gain if gain is not None else None)
+    return mass_comparison(predicted, gain)
 
 
 def on_brush(row,straight):
@@ -197,10 +202,51 @@ def on_brush(row,straight):
         predicted=straight[f"predicted_on_brush_{when}_mg"]
         key=f"paint_on_brush_{when}_mg"
         found=score_landings.number(row[key],key) if key in row else None
-        values[when]=dict(predicted_mg=predicted,measured_mg=found,residual_mg=predicted-found if found is not None else None)
+        values[when]=mass_comparison(predicted, found)
         if "brush_mass_roles" in straight:
             values[when]["role"]=straight["brush_mass_roles"][when]
     return values
+
+
+def score_crossing_inventory(prediction, observations):
+    phases = ("before", "release")
+    places = ("brush", "canvas")
+    scored = {}
+    if not isinstance(observations, dict) or observations.keys() - set(phases):
+        raise ValueError("crossing inventory observations use before and release phases")
+    for phase in phases:
+        model = prediction[phase]
+        readings = observations.get(phase, {})
+        if not isinstance(readings, dict) or readings.keys() - set(places):
+            raise ValueError("put crossing inventory readings on the brush or canvas")
+        output = {k: model[k] for k in ("revision", "revision_id", "time_s")}
+        for place in places:
+            masses = readings.get(place, {})
+            if not isinstance(masses, dict) or masses.keys() - set(INVENTORY_MASSES):
+                raise ValueError("crossing inventory accepts total_mg and independent donor_mg readings")
+            output[place] = {}
+            for kind in INVENTORY_MASSES:
+                expected = model[place][kind]
+                measured = score_landings.number(masses[kind], f"{phase} {place} {kind}") if kind in masses else None
+                output[place][kind] = mass_comparison(expected, measured)
+        scored[phase] = output
+
+    change = {place: {} for place in places}
+    for place in places:
+        for kind in INVENTORY_MASSES:
+            before, release = (scored[phase][place][kind] for phase in phases)
+            expected = release["predicted_mg"] - before["predicted_mg"]
+            first, last = before["measured_mg"], release["measured_mg"]
+            measured = last - first if first is not None and last is not None else None
+            change[place][kind] = mass_comparison(expected, measured)
+    closure = {}
+    for kind in INVENTORY_MASSES:
+        closure[kind] = {}
+        for quantity in ("predicted_mg", "measured_mg"):
+            transfers = [change[place][kind][quantity] for place in places]
+            closure[kind][quantity] = sum(transfers) if None not in transfers else None
+    return dict(**scored, net_change=change, brush_and_canvas_closure=closure,
+                gross_transport_native=prediction["gross_transport_native"])
 
 
 def pull_score(history, spec, recorded, expected, observation_path, ground_scan_id):
@@ -325,6 +371,8 @@ def score(prediction_path, observations_path):
         inputs=observations.get("crossing",{})
         if inputs:
             identities(inputs,{"sample_id":cross["sample_id"]})
+        if "inventory" in inputs and "inventory" not in cross:
+            raise ValueError("freeze crossing inventory with record_inventory before scoring these observations")
         observed_rows=inputs.get("landings",[])
         if not isinstance(observed_rows,list):
             raise ValueError("observed landings must be identified by stage")
@@ -355,6 +403,8 @@ def score(prediction_path, observations_path):
         manifest=dict(**material,calibration_sample_ids=meta["development_sample_ids"],crossing_id=cross["sample_id"],
                       donor_density_mg_per_mm3=meta["donor_density_mg_per_mm3"],landings=rows)
         landings=score_landings.score(manifest,meta["scale"],*members,base,allow_missing_mass=True)
+        if "inventory" in cross:
+            landings["inventory"] = score_crossing_inventory(cross["inventory"], inputs.get("inventory", {}))
     if any(digest((base/name).read_bytes())!=value for name,value in measured_digests.items()):
         raise ValueError("a measurement changed during scoring. Retry with the finalized capture")
     result=dict(format="flat-brush-trial-score/1",prediction_sha256=frozen_hash.hexdigest(),
