@@ -2,6 +2,7 @@ struct WetTool {
     int kind;
     double width, depth, capacity;
     RidgeFlow::Mixture retained{};
+    int knife_profile = 0;
 };
 
 struct WetToolStep {

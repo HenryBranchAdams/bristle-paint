@@ -2,13 +2,18 @@
 // strip at high lean. Clearances are qualitative values in micrometres.
 void knife_contact(WetTool &tool, const WetToolStep &step) {
     const Pose &pose = step.pose;
+    const bool card = tool.knife_profile == 1;
+    const bool compliant = tool.knife_profile == 2;
+    const bool profiled = card || compliant;
     const double angle = pose.angle * pi / 180.;
     const double ux = std::cos(angle), uy = std::sin(angle);
     const double vx = -uy, vy = ux;
     const double edge = std::abs(pose.lean);
     const double half_width = std::max(.5 * double(pitch), .5 * tool.width);
-    const double half_depth = std::max(.5 * double(pitch), .5 * tool.depth * (1. - .85 * edge));
-    const double offset = .5 * tool.depth * .85 * pose.lean;
+    const double recession = card ? .65 : .85;
+    const double face_fraction = compliant ? .44 - .26 * edge : 1. - recession * edge;
+    const double half_depth = std::max(.5 * double(pitch), .5 * tool.depth * face_fraction);
+    const double offset = .5 * tool.depth * recession * pose.lean;
     const double cx = pose.x + offset * vx, cy = pose.y + offset * vy;
     const double sweep_x = step.touchdown ? 0. : pose.x - step.previous.x;
     const double sweep_y = step.touchdown ? 0. : pose.y - step.previous.y;
@@ -23,8 +28,10 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
 
     const double pressure = pose.pressure;
     const double clearance = (1. - pressure) * (1. - pressure) * 55. +
-                             (1. - edge) * 24. * pressure;
-    const double coating = 3. + pressure * (37. - 29. * edge);
+                             (1. - edge) * (profiled ? 5. : 24.) * pressure;
+    const double coating = card ? 3. + pressure * (44. - 28. * edge)
+        : compliant ? 3. + pressure * (19. - 12. * edge)
+        : 3. + pressure * (37. - 29. * edge);
     const double plane = clearance + (.45 - .20 * edge) * coating;
     const double bearing = (step.touchdown ? .33 : 0.) + step.elapsed_ms / 48. +
                            step.distance / std::max(2. * half_depth, 2. * pitch);
@@ -55,12 +62,32 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     const double thickness = paint_unit_um > 0. ? paint_unit_um : 40.;
     const double volume_per_um = cell_area / thickness;
     const double load_factor = std::sqrt(load);
+    // The support excludes mobile paint, so the blade cannot ride the bank
+    // it is pushing. The rigid card translates with the supported center.
+    // Each part of the yielding edge can deflect from that datum.
+    const auto support = [thickness](const Cell &cell) {
+        return cell.ground_um + thickness * cell.bound;
+    };
+    const auto support_at = [&](double x, double y) {
+        const double gx = std::clamp(x / pitch - .5, 0., double(w - 1));
+        const double gy = std::clamp(y / pitch - .5, 0., double(h - 1));
+        const int ix = int(gx), iy = int(gy);
+        const int nx = std::min(ix + 1, w - 1), ny = std::min(iy + 1, h - 1);
+        const double fx = gx - ix, fy = gy - iy;
+        const double top_support = (1. - fx) * support(canvas[size_t(iy) * w + ix])
+            + fx * support(canvas[size_t(iy) * w + nx]);
+        const double bottom_support = (1. - fx) * support(canvas[size_t(ny) * w + ix])
+            + fx * support(canvas[size_t(ny) * w + nx]);
+        return (1. - fy) * top_support + fy * bottom_support;
+    };
+    const double datum = profiled ? support_at(cx - .5 * sweep_x, cy - .5 * sweep_y) : 0.;
+    const double flex = 45. * pressure;
     const auto coverage = [&](double local_x, double local_y) {
         // A slight taper rounds the blade ends. The subcell ramp keeps the
         // edge footprint from disappearing between two material rows.
         const double cap = std::clamp((std::abs(local_x) / half_width - .78) / .22, 0., 1.);
         return std::clamp(.5 + (half_width - std::abs(local_x)) / pitch, 0., 1.) *
-               std::clamp(.5 + (half_depth * (1. - .45 * cap) - std::abs(local_y)) / pitch, 0., 1.);
+               std::clamp(.5 + (half_depth * (1. - (card ? .08 : .45) * cap) - std::abs(local_y)) / pitch, 0., 1.);
     };
     const double sweep_a = sweep_x * ux + sweep_y * uy;
     const double sweep_b = sweep_x * vx + sweep_y * vy;
@@ -80,19 +107,23 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
             const Cell &cell = canvas[size_t(y) * w + x];
             const double height = paint_unit_um > 0. ? free_surface_um(cell)
                                                      : thickness * RidgeFlow::height(cell);
-            const double excess = std::max(0., height - plane);
-            const double film = std::clamp(height - clearance + coating, 0., coating);
+            const double datum_shift = compliant
+                ? datum + std::clamp(support(cell) - datum, -flex, flex) : datum;
+            const double local_plane = profiled ? datum_shift + plane : plane;
+            const double local_clearance = profiled ? datum_shift + clearance : clearance;
+            const double excess = std::max(0., height - local_plane);
+            const double film = std::clamp(height - local_clearance + coating, 0., coating);
             // Release into the coating gap, with marginal bearing on raised
             // ground during a feather-light pass.
-            const double gap = std::min(film, std::max(0., plane - height));
+            const double gap = std::min(film, std::max(0., local_plane - height));
             const double release = weight * release_rate * load_factor * gap * volume_per_um;
             const double target_a = a + pitch * (tx * ux + ty * uy);
             const double target_b = b + pitch * (tx * vx + ty * vy);
             const double front = std::max(0., weight - swept_coverage(target_a, target_b));
             const double moving_depth = std::min(excess, coating);
-            const double push = pressure * (.28 + .20 * edge) * push_rate * front *
+            const double push = pressure * (compliant ? 1.25 : .28 + .20 * edge) * push_rate * front *
                                 moving_depth * volume_per_um;
-            const double scrape = pressure * (.18 + .82 * edge) * scrape_rate * weight * excess * volume_per_um;
+            const double scrape = pressure * (compliant ? .14 + .40 * edge : .18 + .82 * edge) * scrape_rate * weight * excess * volume_per_um;
             if (release > 0. || scrape > 0. || push > 0.)
                 contacts.push_back({x, y, release, scrape, push});
             requested_release += release;

@@ -20,6 +20,7 @@ import zlib
 ROOT = Path(__file__).resolve().parent
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 FORMAT = "bristle-paint/2"
+KNIFE_PROFILES = {"card": 1, "compliant_edge": 2}
 LEGACY_FORMAT = "bristle-paint/1"
 SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
@@ -140,7 +141,7 @@ def binding():
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
         "bp_wipe_range": (None, [ptr, integer, number, number, number, number]),
-        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double]),
+        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double, integer]),
         "bp_load_wet_tool": (None, [ptr, integer, u32, ct.c_double, number, integer]),
         "bp_wipe_wet_tool": (None, [ptr, integer, ct.c_double]),
         "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
@@ -353,13 +354,21 @@ def config_of(document):
         for name, spec in tools.items():
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name) or name in brushes:
                 raise ValueError("tool names must be unique across brushes and tools")
-            fields(spec, ("kind", "width", "depth", "capacity"), "tool")
+            fields(spec, ("kind", "width", "depth", "capacity", "profile", "profile_version"), "tool")
             if spec.get("kind") not in ("knife", "pad"):
                 raise ValueError("tool kind must be knife or pad")
             tools_config[name] = dict(kind=spec["kind"],
                                       width=number(spec["width"], "tool width in pixels", scale, 256*scale),
                                       depth=number(spec["depth"], "tool depth in pixels", scale, 256*scale),
                                       capacity=number(spec["capacity"], "tool capacity", 1e-6, 1e6))
+            if "profile" in spec:
+                profile = spec["profile"]
+                if spec["kind"] != "knife" or profile not in tuple(KNIFE_PROFILES):
+                    raise ValueError("knife profile must be card or compliant_edge")
+                version = number(spec.get("profile_version", 1), "knife profile version", 1, 1, True)
+                tools_config[name].update(profile=profile, profile_version=version)
+            elif "profile_version" in spec:
+                raise ValueError("profile_version requires a knife profile")
         if tools_config:
             config["tools"] = dict(sorted(tools_config.items()))
     if "optical_depth_scale" in document:
@@ -648,7 +657,8 @@ class Engine:
         for name, spec in c.get("tools", {}).items():
             index = self.lib.bp_add_wet_tool(self.handle, int(spec["kind"] == "pad"),
                                              spec["width"]/self.pixels_per_unit,
-                                             spec["depth"]/self.pixels_per_unit, spec["capacity"])
+                                             spec["depth"]/self.pixels_per_unit, spec["capacity"],
+                                             KNIFE_PROFILES.get(spec.get("profile"), 0))
             if index < 0:
                 self.close()
                 raise ValueError(f"this build does not include the {spec['kind']} contact model")
