@@ -41,3 +41,12 @@ python evaluation/evaluate.py compare work/issue16-recorded/live work/issue16-re
 ```
 
 The live self-comparison verifies the archived evidence. This receipt covers one sustained session on software WebGL. Fresh-process startup, native build latency, standalone fork, static overview/grazing GPU completion, long-history and FFrames render/encode breakdowns, physical devices and hardware GPU baselines remain outside this measured milestone. Timing results are advisory.
+
+## Extended native profiles
+
+The compact preview-on case and the 600 × 300 settling-flow case each passed three fresh-journal repetitions at `716f9643e7aa1fc892dcce1743ac1f09e8ddc6bb`. The latter's 18 warm edits took a median of 49.01 seconds (MAD 0.88 seconds). Its final PNG SHA-256 was `d7e7cfb9cdc6f8863eea390737e36ded4e8eb560663699f3b19138a048417d37`. Both profiles validated journal reconstruction, checkpoint restore and offline replay. The preview receipt is in the main bundle. The separate [settling-flow archive](settling.tar.gz) contains the extended raw measurements, logs and PNG.
+
+```sh
+python evaluation/evaluate.py run work/preview native-preview
+python evaluation/evaluate.py run work/settling native-settling
+```
