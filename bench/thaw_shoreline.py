@@ -237,40 +237,44 @@ def window_score(lane, depth_delta, rgb_delta):
     return rows
 
 
+def measure_stroke(brush, action, lane, scale):
+    before = image_at(brush, CROP).copy()
+    old_depth = field(brush, "amount").copy()
+    events = trace(brush, action, CROP)
+    residual = donor_balance(brush)
+    state = brush.stats()
+    assert abs(residual) < .001 and abs(state["balance_error"]) < .008
+    np.testing.assert_allclose(events["volume"][events["kind"] > 0].sum(),
+                               state["last_stroke"]["deposited"], rtol=0, atol=.002)
+    end = image_at(brush, CROP).copy()
+    depth = field(brush, "amount")
+    scores = score(before, end, old_depth, depth, action, scale)
+    record = dict(stats=state["last_stroke"], brush=brush.brush_inventory("middle")["stores"],
+                  tracer=state["tracer"], paint_residual=state["balance_error"], tracer_residual=residual,
+                  transfer=routes(events), scores=scores, rgb_sha256=sha256(end).hexdigest())
+    if lane:
+        record["fixed_windows"] = window_score(lane, (depth-old_depth)*40,
+                                                np.abs(end.astype(np.int16)-before).max(axis=-1))
+    return record, end
+
+
 def directions(brush, lib, actions, settings, scales, step):
     rows, images = [], []
     drop, fixed_receiver, pair_mode, pressure_um, group_knee = settings
     lib.thaw_receiving_trial(brush.handle, drop, fixed_receiver, step, group_knee)
     if pressure_um:
-        lib.bp_swept_pressure(brush.handle,pressure_um/50)
+        lib.bp_swept_pressure(brush.handle, pressure_um/50)
     for n, action in enumerate(actions):
-        before = image_at(brush, CROP).copy()
-        old_depth = field(brush, "amount").copy()
         lane = REFERENCE["windows"].get(str(PREFIX+n+1))
         if lane and pair_mode:
-            lib.thaw_receiving_pair(brush.handle,pair_mode,lane["hair_pair"][0],*lane["ms"])
+            lib.thaw_receiving_pair(brush.handle, pair_mode, lane["hair_pair"][0], *lane["ms"])
         else:
-            lib.thaw_receiving_pair(brush.handle,0,0,0.,0.)
-        events = trace(brush, action, CROP)
-        residual = donor_balance(brush)
-        state = brush.stats()
-        assert abs(residual) < .001 and abs(state["balance_error"]) < .008
-        np.testing.assert_allclose(events["volume"][events["kind"]>0].sum(),
-                                   state["last_stroke"]["deposited"], rtol=0, atol=.002)
-        end = image_at(brush, CROP).copy()
-        depth = field(brush, "amount")
-        scores = score(before, end, old_depth, depth, action, scales[n])
-        scales[n] = scores["scale"]
+            lib.thaw_receiving_pair(brush.handle, 0, 0, 0., 0.)
+        record, end = measure_stroke(brush, action, lane, scales[n])
+        scales[n] = record["scores"]["scale"]
         totals = (ct.c_double * 3)()
         lib.thaw_receiving_totals(brush.handle, totals)
-        record = dict(stats=state["last_stroke"], brush=brush.brush_inventory("middle")["stores"],
-                      tracer=state["tracer"], paint_residual=state["balance_error"], tracer_residual=residual,
-                      transfer=routes(events), scores=scores, tip_core_contact=dict(offered=totals[0], held=totals[1],
-                                                                                     direct_exterior_held=totals[2]),
-                      rgb_sha256=sha256(end).hexdigest())
-        if lane:
-            record["fixed_windows"]=window_score(lane,(depth-old_depth)*40,
-                                                  np.abs(end.astype(np.int16)-before).max(axis=-1))
+        record["tip_core_contact"] = dict(offered=totals[0], held=totals[1], direct_exterior_held=totals[2])
         rows.append(record)
         images.append(end)
     return rows, images
@@ -292,11 +296,11 @@ def plate(output, original, arms):
     page.save(output)
 
 
-def child(brush, lib, actions, name, step, scales, folder):
+def child(brush, lib, actions, name, step, scales, folder, trial, settings):
     pid = os.fork()
     if pid == 0:
         try:
-            rows, images = directions(brush, lib, actions, ARMS[name], scales, step)
+            rows, images = trial(brush, lib, actions, settings, scales, step)
             summary = dict(rows=rows, scales=scales)
             (folder/"rows.json").write_text(json.dumps(summary, indent=2)+"\n")
             np.save(folder/"images.npy",images)
@@ -315,15 +319,14 @@ def read_study(study):
     return json.loads(gzip.decompress(source) if study.suffix == ".gz" else source)
 
 
-def run(study, output, arms, steps):
+def replay(study, output, arms, steps, lib, trial):
     document = read_study(study)
     commands = document["actions"]
     assert document["canvas"]["width"] == 850 and document["brushes"]["middle"] == 40 and len(commands) >= PREFIX+3
     assert all(c["op"] == "stroke" and c["brush"] == "middle" for c in commands[PREFIX:PREFIX+3])
     output.mkdir(parents=True, exist_ok=True)
     receipts = {}
-    with kernel(ABI, HOOKS) as lib, Engine(document) as brush, TemporaryDirectory() as scratch:
-        bind(lib)
+    with Engine(document) as brush, TemporaryDirectory() as scratch:
         for action in commands[:PREFIX]:
             brush.apply(action)
         print("Common prefix complete", flush=True)
@@ -332,20 +335,29 @@ def run(study, output, arms, steps):
         assert sha256(before).hexdigest() == REFERENCE["prefix_rgb_sha256"]
         for step in steps:
             rows, panels, scales = {}, {}, [None]*3
-            for name in arms:
-                result, panels[name] = child(brush,lib,commands[PREFIX:PREFIX+3],name,step,scales,Path(scratch))
+            for name, settings in arms.items():
+                result, panels[name] = child(brush, lib, commands[PREFIX:PREFIX+3], name, step,
+                                             scales, Path(scratch), trial, settings)
                 if name == "Stock":
                     scales = result["scales"]
                     if step == 1.:
                         assert [r["rgb_sha256"] for r in result["rows"]] == REFERENCE["stroke_rgb_sha256"]
                 rows[name] = result["rows"]
-                print(step, name, [(round(r["stats"]["deposited"],2), round(r["tracer"]["last_deposited"],3),
-                                    r["scores"]["body"]["0.65"]["breaks_with_neighbor"]) for r in rows[name]],flush=True)
-            plate(output/f"shoreline-{step:g}.png",before,panels)
+                print(step, name, [(round(r["stats"]["deposited"], 2), round(r["tracer"]["last_deposited"], 3),
+                                    r["scores"]["body"]["0.65"]["breaks_with_neighbor"]) for r in rows[name]],
+                      flush=True)
+            plate(output/f"shoreline-{step:g}.png", before, panels)
             receipts[str(step)] = rows
     result = dict(native=NATIVE_ID, source_sha256=sha256(study.read_bytes()).hexdigest(), prefix=PREFIX, crop=CROP,
-                  initial=initial, arms={a:ARMS[a] for a in arms}, samplings=receipts)
-    (output/"shoreline.json").write_text(json.dumps(result,indent=2)+"\n")
+                  initial=initial, arms=arms, samplings=receipts)
+    (output/"shoreline.json").write_text(json.dumps(result, indent=2)+"\n")
+    return result
+
+
+def run(study, output, arms, steps):
+    with kernel(ABI, HOOKS) as lib:
+        bind(lib)
+        return replay(study, output, {name: ARMS[name] for name in arms}, steps, lib, directions)
 
 
 if __name__=="__main__":

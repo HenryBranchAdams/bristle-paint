@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The prescribed Thaw at Dusk interruption can stay open while the pair prints some of its retained exterior paint 1.3–1.5 mm farther along the same pull. A relief-linked return recovered most of the lost delivery and held loaded volume within 1.3% on a separate control. It still gave too little visible resumption on the painting and weakened the first clean blue print at finer movement steps, so it remains experimental. [Reopening, native details and independent controls](Thaw-shoreline.md#reopen-a-pair-and-print-its-retained-paint)
+
 The Thaw at Dusk shoreline replay separated the crossing’s wide moving film from the tip-dominated follow-on marks. Withholding both direct supplies from two neighboring hairs opened two deliberately chosen lanes and reduced carried blue. The relief-triggered version made only modest visual gains while weakening the last pull. The painting fixture now checks bare primer, set snow, wet pickup and two subsequent marks from one charge. [Native controls and measurements](Thaw-shoreline.md)
 
 Pressure left its first film in 791 traced sites that got no direct deposits from a bristle. Most were outside active compression. A delayed-relay trial opened some loaded tracks and preserved both wet prints, but weakened a dry-start forward ridge and made no change to the two later Counterweight pulls. Recommended settings are unchanged. [Source trace, scanned oils and native passage](Track-takeover.md#trace-the-pressure-front-into-an-open-lane)
