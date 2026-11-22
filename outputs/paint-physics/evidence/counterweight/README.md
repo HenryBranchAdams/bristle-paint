@@ -33,6 +33,20 @@ Enabling resting flow on that same prefix activated all 5.76 million canvas cell
 
 The final crop from the full canvas averaged 63.32 µm of paint. The same area averaged 58.67 µm in the windowed replay. The mean decoded difference was 2.67 codes per channel. Windowed runs are useful matched experiments. Replaying the complete surface includes nearby paint and contact beyond the boundaries of that window. [Full-size final detail](whole/fast.png) · [Windowed final detail](fast.png)
 
+## Full replay with the saved local-tip and fast-pressure settings
+
+With both current settings active, the whole 2400 × 2400 replay completed all 487 actions in **17 min 47 s** of native action time and peaked at **2.70 GiB** resident. The closing seven strokes took **2.08 s**. The 12-second modeled pause took **3.29 s** with resting flow disabled. Turning it on from the same 465-action prefix again hit the **120 s** wall limit during that pause with 5.76 million active cells. Pressure still pushed wet paint during ordinary strokes. [Current native replay](whole-current/fast.json) · [Resting control](whole-current/resting.json)
+
+Against the previous full-canvas result, the 450 × 260 glint crop changed by 0.0062 RGB codes per channel on average. Only 27 pixels changed by more than five codes, with a single maximum difference of 37. Mean paint thickness changed from 63.324 to 63.318 µm. Each runtime was measured in a separate run, so the timing difference does not isolate the contribution of either setting. [Native details side by side](whole-current/comparison.png) · [RGB and field comparison](whole-current/comparison.json)
+
+### Full-size journal and inspection
+
+The corresponding journal saved all 487 actions with the same current settings. It took **16 min 58 s** in action handling, with a 2,797 MiB authoring peak and a 2,903 MiB peak through inspection. Saving the full 2400 × 2400 image took 2.019 s. Inspecting the native 450 × 260 glint detail with a paint summary took 45.5 ms. A fresh CLI returned the already verified full image in a median 211.2 ms. A fork took 0.718 s. The full image’s glint crop matched the direct replay exactly, along with four native material fields.
+
+The branch reopened its cached preview without allocating native state. Its first edit then reconstructed the complete master in **17 min 05 s** at **2,754 MiB** peak. Decoded full RGB, the sampled native material fields and the paint ledger matched the master before the alternate glint was applied. The edit itself added about 0.12 s beyond reconstruction, excluding the explicit verification. The master kept its original 487 actions and revision hashes. [Full journal timings](whole-current/journal.json) · [Independent checks](whole-current/journal-verification.json)
+
+In a second part of the painting, two 60-pixel, 3 mm flat passes turned and tapered along the edge on accumulated paint. They used the charge still held after archived stroke 416. The passes applied different pressures and left 96.30 and 62.34 units from that same opened brush, picked up 25.90 and 19.69, and reduced its inventory from 1,909.75 to 1,796.70. This checks a narrow brush through two distinct moves with retained paint. At native size the curves merge into the dark form while the new marks still show parallel tracks. [Native prepared-paint passage](whole-current/held-out.png)
+
 ## Keep ordered paint history local to the measured crop
 
 The engine now allocates an ordered diagnostic list only when the replay records a fixed paint layer inside a requested measurement crop. The optical and material state of curing paint is still maintained on every painted cell. At the measured Counterweight opening, 1,105,812 live curing entries used **50.6 MiB less stored payload**, at 288 bytes per entry instead of 336. The full native opening matched the archived shared region, six native fields, paint statistics and pressure operation counts. [Native opening comparison](native-scaling/curing-comparison.json)
@@ -137,6 +151,8 @@ Run again with `--first 467` in a second output directory to time the strokes af
 
 ```sh
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip"
+python3 bench/counterweight_whole_journal.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/current-counterweight
+python3 bench/counterweight_whole_journal.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/current-counterweight --edit
 python3 bench/counterweight.py "/path/to/Counterweight - Stroke Record.zip" \
   --whole --deadline 120 --output /path/to/whole
 python3 bench/counterweight.py "/path/to/Counterweight - Stroke Record.zip" \

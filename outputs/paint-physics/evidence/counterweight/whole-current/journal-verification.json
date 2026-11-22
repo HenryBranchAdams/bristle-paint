@@ -1,0 +1,58 @@
+{
+  "master_unchanged": true,
+  "exact_reconstructed_full_rgb": true,
+  "native_roi_matches_direct": true,
+  "journal_revisions": [
+    487,
+    490
+  ],
+  "assets": {
+    "Counterweight.png": {
+      "size": [
+        2400,
+        2400
+      ],
+      "decoded_rgb_sha256": "7f682ae8b9de5f505e5636eacc03510e81237b035b254a48f65615a31fa2a250"
+    },
+    "Underpaint.png": {
+      "size": [
+        450,
+        260
+      ],
+      "decoded_rgb_sha256": "9fcdbf49eb81e6025e74550ec45c387dd16760133a23ff08c789f9f9b5b63b9b"
+    },
+    "Glints.png": {
+      "size": [
+        450,
+        260
+      ],
+      "decoded_rgb_sha256": "e68e41ae279be180619cc18be553bf9a57e461473b644a29a03f16b90433cb26"
+    },
+    "Alternate-glint.png": {
+      "size": [
+        450,
+        260
+      ],
+      "decoded_rgb_sha256": "15ff369a813eaabdff8da5f6d9cc62bd8c6606446fa9908006e7431df6fdc928"
+    },
+    "Held-out-before.png": {
+      "size": [
+        256,
+        260
+      ],
+      "decoded_rgb_sha256": "891360d256f714fbbb1aedc6a5facdece4e523ce4f6fe93da4a1cae0a533e2e6"
+    },
+    "Held-out-after.png": {
+      "size": [
+        256,
+        260
+      ],
+      "decoded_rgb_sha256": "edd36b5adce56d8c4dc4f7ed754f7f31a39b9fd6a15d4142ed965efaac28f530"
+    }
+  },
+  "held_out_rgb_delta": {
+    "changed_pixels": 13680,
+    "channels_mean": 1.3699669471153846,
+    "maximum_channel": 77
+  }
+}

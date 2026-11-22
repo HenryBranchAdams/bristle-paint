@@ -1,0 +1,612 @@
+{
+  "status": "complete",
+  "engine": "47d5efc6ddee7ef6199e00aa06c5977064dd72b290462141e8c716aa5c48c823",
+  "native": "2134bdc0f99346eb",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "gesture_sha256": "f86187f0de8b5e43a84f837368a7f41363273cb408b777ee8b1420effa13ad1f",
+  "canvas": [
+    2400,
+    2400
+  ],
+  "roi": [
+    1310,
+    535,
+    450,
+    260
+  ],
+  "tip_transfer": "local_relief",
+  "pressure_solver": "fast",
+  "journal_creation_s": 1.4124445839552209,
+  "revision": 487,
+  "authoring_prefix_s": {
+    "load": 0.9192104109097272,
+    "stroke": 1000.0313325809548,
+    "wait": 15.27659695839975
+  },
+  "authoring_passage_s": {
+    "load": 0.011331457877531648,
+    "stroke": 1.0347141679376364,
+    "wait": 0.9467300829710439
+  },
+  "authoring_peak_mib": 2796.984375,
+  "live_underpaint_inspection_s": 0.049882750026881695,
+  "underpaint": {
+    "size": [
+      450,
+      260
+    ],
+    "decoded_rgb_sha256": "9fcdbf49eb81e6025e74550ec45c387dd16760133a23ff08c789f9f9b5b63b9b",
+    "paint_summary": {
+      "crop": [
+        1310,
+        535,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 11090.502160786185,
+      "native_mobile_volume": 590.9648527510183,
+      "mean_thickness_um": 60.66599472566803,
+      "peak_thickness_um": 176.02657318115234
+    }
+  },
+  "live_full_inspection_s": 2.0188089159782976,
+  "full": {
+    "size": [
+      2400,
+      2400
+    ],
+    "decoded_rgb_sha256": "7f682ae8b9de5f505e5636eacc03510e81237b035b254a48f65615a31fa2a250"
+  },
+  "live_detail_inspection_s": 0.04550970799755305,
+  "detail": {
+    "size": [
+      450,
+      260
+    ],
+    "decoded_rgb_sha256": "e68e41ae279be180619cc18be553bf9a57e461473b644a29a03f16b90433cb26",
+    "paint_summary": {
+      "crop": [
+        1310,
+        535,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 11575.29455876071,
+      "native_mobile_volume": 902.9061932478876,
+      "mean_thickness_um": 63.31785057783637,
+      "peak_thickness_um": 263.9727210998535
+    }
+  },
+  "final": {
+    "revision_id": "53e61639930275fa35e3fd65fc5b1cdb0fe2e103bc742bc2adb3d8993b76085d",
+    "rgb_sha256": "e68e41ae279be180619cc18be553bf9a57e461473b644a29a03f16b90433cb26",
+    "fields": {
+      "amount": "7c1dad11050b4b46660a1ace008ea4ec3f30898dd614f88c2af243e4c09d182e",
+      "mobile": "a1468a928ffbfaf43a7927142ffbe816c5e639ac84b4ec1e681a9610d0f9e247",
+      "bound": "7468c3a46b37615c0eabf016237485dcbc85d0753fb8c55ca19732625e390a41",
+      "free_surface_um": "704ef5bb4a58a7b3fd32526764d79636d9690c0c432ada00496fdf98fb1d1103"
+    },
+    "all_stats": {
+      "brushes": {
+        "flat104": {
+          "hairs": 191,
+          "load": 32466.54988,
+          "fill": 0.688506,
+          "tip_color": "#253447",
+          "picked_up_coat": 904.93793,
+          "between_hairs": 486.27862,
+          "coat_color": "#24364a"
+        },
+        "flat11": {
+          "hairs": 21,
+          "load": 1154.27149,
+          "fill": 0.738649,
+          "tip_color": "#38586d",
+          "picked_up_coat": 32.73783,
+          "between_hairs": 14.7863,
+          "coat_color": "#495860"
+        },
+        "flat122": {
+          "hairs": 224,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat13": {
+          "hairs": 24,
+          "load": 1300.92956,
+          "fill": 0.752035,
+          "tip_color": "#f17d47",
+          "picked_up_coat": 64.88866,
+          "between_hairs": 35.11276,
+          "coat_color": "#ea673c"
+        },
+        "flat144": {
+          "hairs": 264,
+          "load": 70277.03877,
+          "fill": 0.928559,
+          "tip_color": "#233547",
+          "picked_up_coat": 1109.22229,
+          "between_hairs": 636.07706,
+          "coat_color": "#223549"
+        },
+        "flat15": {
+          "hairs": 28,
+          "load": 1909.74585,
+          "fill": 0.78953,
+          "tip_color": "#2e3f4e",
+          "picked_up_coat": 7.44846,
+          "between_hairs": 1.68695,
+          "coat_color": "#776a5b"
+        },
+        "flat18": {
+          "hairs": 33,
+          "load": 2378.04623,
+          "fill": 0.760206,
+          "tip_color": "#2c4b64",
+          "picked_up_coat": 0.59661,
+          "between_hairs": 0.08974,
+          "coat_color": "#bc4c3d"
+        },
+        "flat2": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat21": {
+          "hairs": 39,
+          "load": 2772.15113,
+          "fill": 0.755378,
+          "tip_color": "#eb5f37",
+          "picked_up_coat": 122.70876,
+          "between_hairs": 65.04986,
+          "coat_color": "#ea6335"
+        },
+        "flat25": {
+          "hairs": 46,
+          "load": 4209.90285,
+          "fill": 0.757161,
+          "tip_color": "#ed6835",
+          "picked_up_coat": 144.84308,
+          "between_hairs": 77.26959,
+          "coat_color": "#e15434"
+        },
+        "flat2p5": {
+          "hairs": 14,
+          "load": 794.72035,
+          "fill": 0.84875,
+          "tip_color": "#fee0a6",
+          "picked_up_coat": 11.76008,
+          "between_hairs": 3.30234,
+          "coat_color": "#f8b87a"
+        },
+        "flat3": {
+          "hairs": 14,
+          "load": 734.56729,
+          "fill": 0.841696,
+          "tip_color": "#e7af7f",
+          "picked_up_coat": 0.26158,
+          "between_hairs": 0.08859,
+          "coat_color": "#be5446"
+        },
+        "flat30": {
+          "hairs": 55,
+          "load": 5897.23009,
+          "fill": 0.758252,
+          "tip_color": "#e9663a",
+          "picked_up_coat": 22.80262,
+          "between_hairs": 9.80677,
+          "coat_color": "#ac3833"
+        },
+        "flat36": {
+          "hairs": 66,
+          "load": 6845.39259,
+          "fill": 0.78932,
+          "tip_color": "#e45433",
+          "picked_up_coat": 28.7724,
+          "between_hairs": 12.98824,
+          "coat_color": "#bc3d31"
+        },
+        "flat3p75": {
+          "hairs": 14,
+          "load": 704.29117,
+          "fill": 0.791716,
+          "tip_color": "#f8ba7c",
+          "picked_up_coat": 6.95623,
+          "between_hairs": 2.66891,
+          "coat_color": "#f1a168"
+        },
+        "flat42": {
+          "hairs": 77,
+          "load": 8986.48934,
+          "fill": 0.782796,
+          "tip_color": "#96313d",
+          "picked_up_coat": 254.30182,
+          "between_hairs": 137.65857,
+          "coat_color": "#753341"
+        },
+        "flat4p5": {
+          "hairs": 14,
+          "load": 731.69596,
+          "fill": 0.734082,
+          "tip_color": "#f59452",
+          "picked_up_coat": 8.91287,
+          "between_hairs": 4.56124,
+          "coat_color": "#ea7244"
+        },
+        "flat50": {
+          "hairs": 92,
+          "load": 12384.52332,
+          "fill": 0.77652,
+          "tip_color": "#8b3238",
+          "picked_up_coat": 400.12067,
+          "between_hairs": 216.4014,
+          "coat_color": "#462b3d"
+        },
+        "flat5p5": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "flat60": {
+          "hairs": 110,
+          "load": 17240.70893,
+          "fill": 0.828885,
+          "tip_color": "#cd4934",
+          "picked_up_coat": 997.82288,
+          "between_hairs": 602.51663,
+          "coat_color": "#a73c35"
+        },
+        "flat6p5": {
+          "hairs": 14,
+          "load": 773.4112,
+          "fill": 0.782876,
+          "tip_color": "#e05536",
+          "picked_up_coat": 10.54369,
+          "between_hairs": 3.29089,
+          "coat_color": "#e66c41"
+        },
+        "flat72": {
+          "hairs": 132,
+          "load": 20253.70518,
+          "fill": 0.793341,
+          "tip_color": "#b13934",
+          "picked_up_coat": 707.90076,
+          "between_hairs": 394.75501,
+          "coat_color": "#6e303b"
+        },
+        "flat8": {
+          "hairs": 15,
+          "load": 622.71057,
+          "fill": 0.735643,
+          "tip_color": "#ab3e3b",
+          "picked_up_coat": 10.13669,
+          "between_hairs": 4.61348,
+          "coat_color": "#f37541"
+        },
+        "flat86": {
+          "hairs": 158,
+          "load": 23042.66179,
+          "fill": 0.660213,
+          "tip_color": "#2a4d6a",
+          "picked_up_coat": 259.02765,
+          "between_hairs": 136.33331,
+          "coat_color": "#26435e"
+        },
+        "flat9p5": {
+          "hairs": 18,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        }
+      },
+      "time_seconds": 456.24804,
+      "supplied": 2813953.25921,
+      "wiped": 2394506.1315,
+      "on_paper": 203966.33712,
+      "balance_error": 0.047061,
+      "last_stroke": {
+        "deposited": 34.41034,
+        "picked_up": 17.34232,
+        "pickup_film_deposited": 0.0,
+        "lift_film_deposited": 1.19078,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 1.1810867529014697,
+            "mean_ms": 152.61098017211944,
+            "last_ms": 165.04,
+            "mean_center_clearance_um": -284.8406012512264,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 2.270931618042482e-05,
+            "mean_ms": 164.73352838243443,
+            "last_ms": 165.04,
+            "mean_center_clearance_um": -216.05932717223135,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.24358461325657996,
+          "tip": 0.9375021396448898,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.00969,
+        "release_bead_deposited": 2e-05,
+        "displaced_volume": 5.899181267751327,
+        "displaced_donor": 0.0
+      }
+    }
+  },
+  "inspection_peak_mib": 2902.890625,
+  "cached": {
+    "revision": 487,
+    "revision_id": "53e61639930275fa35e3fd65fc5b1cdb0fe2e103bc742bc2adb3d8993b76085d",
+    "image_sha256": "0d41b2c4c5b5dbe69f33fbb96359dec2c9790bf2d44b6d54370da15be7d7521d",
+    "seconds_cached": [
+      0.48946245899423957,
+      0.11485791602171957,
+      0.11823495896533132,
+      0.11529208300635219,
+      0.11600949999410659,
+      0.1112722500693053,
+      0.11362925008870661
+    ],
+    "seconds_cli": [
+      0.2645260419230908,
+      0.21117833396419883,
+      0.205857792054303
+    ],
+    "median_cached_s": 0.11529208300635219,
+    "median_cli_s": 0.21117833396419883
+  },
+  "journal_bytes": 33382400,
+  "fork_creation_s": 0.7184730420121923,
+  "branch_cached_inspection_s": 0.00731899996753782,
+  "edited_action": 488,
+  "first_edit_reconstruction_s": 1025.3986926249927,
+  "first_edit_reconstruction_peak_mib": 2754.484375,
+  "first_edit_reconstruction_verification_s": 1.6639828749466687,
+  "reconstructed_full_rgb_sha256": "7f682ae8b9de5f505e5636eacc03510e81237b035b254a48f65615a31fa2a250",
+  "first_edit_s_including_verification": 1027.1787865839433,
+  "first_edit_s_excluding_verification": 1025.5148037089966,
+  "edited_detail_inspection_s": 0.05715554195921868,
+  "edited_detail": {
+    "size": [
+      450,
+      260
+    ],
+    "decoded_rgb_sha256": "15ff369a813eaabdff8da5f6d9cc62bd8c6606446fa9908006e7431df6fdc928",
+    "paint_summary": {
+      "crop": [
+        1310,
+        535,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 11593.27461070288,
+      "native_mobile_volume": 917.6949750959487,
+      "mean_thickness_um": 63.41620299871661,
+      "peak_thickness_um": 340.84075927734375
+    },
+    "revision_id": "5ce210efc5ea9344e698f8d9c492912ab5a3aedd90befd304f1048b07a244a18"
+  },
+  "held_out_passage_s": 0.5692414999939501,
+  "held_out_passage": {
+    "crop": [
+      1856,
+      1516,
+      256,
+      260
+    ],
+    "source_stroke": 416,
+    "source_loads": [
+      414,
+      415
+    ],
+    "nearby_archived_strokes": [
+      42,
+      48,
+      253,
+      256,
+      259,
+      262,
+      265,
+      292,
+      416,
+      419
+    ],
+    "brush": "flat15",
+    "brush_width_pixels": 60,
+    "reloaded": false,
+    "first": {
+      "size": [
+        256,
+        260
+      ],
+      "decoded_rgb_sha256": "891360d256f714fbbb1aedc6a5facdece4e523ce4f6fe93da4a1cae0a533e2e6",
+      "revision_id": "5ce210efc5ea9344e698f8d9c492912ab5a3aedd90befd304f1048b07a244a18",
+      "revision": 488,
+      "paint_summary": {
+        "crop": [
+          1856,
+          1516,
+          256,
+          260
+        ],
+        "cells": 66560,
+        "positive_cells": 66560,
+        "native_volume": 2346.658212831244,
+        "native_mobile_volume": 142.15436428752787,
+        "mean_thickness_um": 22.5640212772235,
+        "peak_thickness_um": 196.66332244873047
+      },
+      "brush_stock": {
+        "hairs": 28,
+        "load": 1909.74585,
+        "fill": 0.78953,
+        "tip_color": "#2e3f4e",
+        "picked_up_coat": 7.44846,
+        "between_hairs": 1.68695,
+        "coat_color": "#776a5b"
+      }
+    },
+    "last": {
+      "size": [
+        256,
+        260
+      ],
+      "decoded_rgb_sha256": "edd36b5adce56d8c4dc4f7ed754f7f31a39b9fd6a15d4142ed965efaac28f530",
+      "revision_id": "fdccec60da85a1bc83aa810d584dc04bd8bc4d5f87d4898ac2e423478d92b38e",
+      "revision": 490,
+      "paint_summary": {
+        "crop": [
+          1856,
+          1516,
+          256,
+          260
+        ],
+        "cells": 66560,
+        "positive_cells": 66560,
+        "native_volume": 2459.7075777342543,
+        "native_mobile_volume": 249.93579739308572,
+        "mean_thickness_um": 23.651034401290904,
+        "peak_thickness_um": 196.66332244873047
+      },
+      "brush_stock": {
+        "hairs": 28,
+        "load": 1796.69655,
+        "fill": 0.736709,
+        "tip_color": "#2d3e4e",
+        "picked_up_coat": 21.66768,
+        "between_hairs": 12.23896,
+        "coat_color": "#32404d"
+      }
+    },
+    "strokes": [
+      {
+        "revision": 489,
+        "peak": 0.47,
+        "offset_px": [
+          29,
+          18
+        ],
+        "output": {
+          "deposited": 96.29976,
+          "picked_up": 25.90436,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.39816,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.3490167301148581,
+              "mean_ms": 484.33392059845943,
+              "last_ms": 585.5799999999999,
+              "mean_center_clearance_um": -72.03552842561642,
+              "volume_above_surface": 0.0005183322259505576
+            },
+            "pinned_foot": {
+              "volume": 0.2323832176707583,
+              "mean_ms": 534.2852830975723,
+              "last_ms": 598.0799999999999,
+              "mean_center_clearance_um": -31.575133303130798,
+              "volume_above_surface": 0.02903028289983922,
+              "volume_at_break": 0.029854075057301088
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.026291075669592986,
+            "tip": 0.32272565444526574,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.04914,
+          "release_bead_deposited": 0.23238,
+          "displaced_volume": 28.31993603316981,
+          "displaced_donor": 0.0
+        },
+        "remaining_stock": {
+          "hairs": 28,
+          "load": 1839.35053,
+          "fill": 0.756243,
+          "tip_color": "#2d3e4e",
+          "picked_up_coat": 17.25499,
+          "between_hairs": 9.70075,
+          "coat_color": "#36434e"
+        },
+        "paint_ledger_residual": 0.04698
+      },
+      {
+        "revision": 490,
+        "peak": 0.33,
+        "offset_px": [
+          57,
+          32
+        ],
+        "output": {
+          "deposited": 62.34201,
+          "picked_up": 19.68804,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 14.794613649515952,
+          "displaced_donor": 0.0
+        },
+        "remaining_stock": {
+          "hairs": 28,
+          "load": 1796.69655,
+          "fill": 0.736709,
+          "tip_color": "#2d3e4e",
+          "picked_up_coat": 21.66768,
+          "between_hairs": 12.23896,
+          "coat_color": "#32404d"
+        },
+        "paint_ledger_residual": 0.046979
+      }
+    ]
+  },
+  "first_edit_process_peak_mib": 2803.5,
+  "original_preserved": true
+}

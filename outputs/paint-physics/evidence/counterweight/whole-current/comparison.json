@@ -1,0 +1,190 @@
+{
+  "scope": "The full runs were separate and overlapped smaller benchmarks. Timing differences are observational.",
+  "canvas": [
+    2400,
+    2400
+  ],
+  "actions": 487,
+  "roi": [
+    1310,
+    535,
+    450,
+    260
+  ],
+  "historical_native": "c2cfb528207c1a13",
+  "native": "2134bdc0f99346eb",
+  "current_profile": {
+    "tip_transfer": "local_relief",
+    "pressure_solver": "fast"
+  },
+  "previous": {
+    "prefix_s": {
+      "stroke": 1059.6398579515517,
+      "wait": 15.535292417742312,
+      "load": 0.01317758101504296
+    },
+    "prefix_action_s": 1075.188327950309,
+    "finish_s": {
+      "stroke": 1.5914290830260143,
+      "wait": 2.27533608302474,
+      "load": 0.0006086671492084861
+    },
+    "finish_action_s": 3.867373833199963,
+    "fast_action_s": 1079.055701783509,
+    "prefix_peak_mib": 2785.875,
+    "finish_peak_mib": 2329.359375,
+    "canvas_native_volume": 203987.35487,
+    "balance_error": 0.037495,
+    "balance_relative_to_canvas": 1.838104132675055e-07,
+    "initial_crop": {
+      "crop": [
+        1310,
+        535,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 11091.520810077898,
+      "native_mobile_volume": 591.1277438875031,
+      "mean_thickness_um": 60.67156682435773,
+      "peak_thickness_um": 176.01272583007812
+    },
+    "final_crop": {
+      "crop": [
+        1310,
+        535,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 11576.45323870005,
+      "native_mobile_volume": 903.1594741450456,
+      "mean_thickness_um": 63.32418865613703,
+      "peak_thickness_um": 263.973388671875
+    }
+  },
+  "current": {
+    "prefix_s": {
+      "stroke": 1038.9705540841678,
+      "wait": 22.278958456823602,
+      "load": 0.02378571208100766
+    },
+    "prefix_action_s": 1061.2732982530724,
+    "finish_s": {
+      "stroke": 2.078099624020979,
+      "wait": 3.2880308750318363,
+      "load": 0.0018977500731125474
+    },
+    "finish_action_s": 5.368028249125928,
+    "fast_action_s": 1066.6413265021984,
+    "prefix_peak_mib": 2767.6875,
+    "finish_peak_mib": 1686.8125,
+    "canvas_native_volume": 203966.33712,
+    "balance_error": 0.047061,
+    "balance_relative_to_canvas": 2.3072925005420128e-07,
+    "initial_crop": {
+      "crop": [
+        1310,
+        535,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 11090.502160786185,
+      "native_mobile_volume": 590.9648527510183,
+      "mean_thickness_um": 60.66599472566803,
+      "peak_thickness_um": 176.02657318115234
+    },
+    "final_crop": {
+      "crop": [
+        1310,
+        535,
+        450,
+        260
+      ],
+      "cells": 117000,
+      "positive_cells": 117000,
+      "native_volume": 11575.29455876071,
+      "native_mobile_volume": 902.9061932478876,
+      "mean_thickness_um": 63.31785057783637,
+      "peak_thickness_um": 263.9727210998535
+    }
+  },
+  "prefix_rgb_delta": {
+    "changed_pixels": 1558,
+    "total_pixels": 117000,
+    "pixels_above_5": 24,
+    "pixels_above_10": 15,
+    "groups_above_5": 21,
+    "largest_group_above_5": 2,
+    "maximum_channel": 37,
+    "mean_channel": 0.006085470085470086,
+    "maximum_xy": [
+      436,
+      185
+    ],
+    "previous_rgb": [
+      199,
+      122,
+      96
+    ],
+    "current_rgb": [
+      162,
+      115,
+      96
+    ]
+  },
+  "final_rgb_delta": {
+    "changed_pixels": 1544,
+    "total_pixels": 117000,
+    "pixels_above_5": 27,
+    "pixels_above_10": 18,
+    "groups_above_5": 22,
+    "largest_group_above_5": 2,
+    "maximum_channel": 37,
+    "mean_channel": 0.0061994301994301995,
+    "maximum_xy": [
+      436,
+      185
+    ],
+    "previous_rgb": [
+      199,
+      122,
+      96
+    ],
+    "current_rgb": [
+      162,
+      115,
+      96
+    ]
+  },
+  "resting": {
+    "previous": {
+      "mode": "resting",
+      "result": "timed out",
+      "actions": [],
+      "initial_wet_sites": 5760000,
+      "activation_s": 0.19423183309845626,
+      "in_progress": {
+        "revision": 466,
+        "op": "wait"
+      },
+      "deadline_wall_s": 120.0
+    },
+    "current": {
+      "mode": "resting",
+      "result": "timed out",
+      "actions": [],
+      "initial_wet_sites": 5760000,
+      "activation_s": 0.22011787502560765,
+      "in_progress": {
+        "revision": 466,
+        "op": "wait"
+      },
+      "deadline_wall_s": 120.0
+    }
+  }
+}
