@@ -52,3 +52,5 @@ python3 paint.py relief-replay still passage-25ms flat.png --cpu --flat \
 ```
 
 The 5.07-second video uses the saved 50 µm pitch and contemporaneous physical height at each sample. The camera and light move during the final hold. Matching lit and flat stills verified the appearance change from relief. The video ran through the software renderer on this host.
+
+At revision 32, the highest site in the crop was (332, 124). Its final surface was 481 µm above the datum, including 443 µm of saved ground and 38 µm of paint. Against the median of its eight adjacent cells, the surface rose by 463 µm and the ground alone by 458 µm. This registered comparison places the largest local peak in the prepared-ground geometry on this replay. [Measured native fields at the peak](relief-peaks.json)
