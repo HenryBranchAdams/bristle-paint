@@ -48,7 +48,7 @@ The shared runner compares a native material check, matched RGB and height evide
 | [#14 Native correctness and replay](https://github.com/HenryBranchAdams/bristle-paint/issues/14) | Active with #15 and #16. | Bring existing paint accounting, historical journals and native state checks into the same reports. |
 | [#15 Visual corpus and review](https://github.com/HenryBranchAdams/bristle-paint/issues/15) | Active. | Compare matched whole paintings and native details with blinded, dimension-specific judgments. |
 | [#16 Performance](https://github.com/HenryBranchAdams/bristle-paint/issues/16) | Active. | Capture repeat timings and resource use for the same native, replay and live-viewer work. |
-| [#17 CI and baseline history](https://github.com/HenryBranchAdams/bristle-paint/issues/17) | Active on the first registered cases. | Run deterministic smoke checks and retain reviewable results. Keep visual and performance decisions tied to comparable evidence. |
+| [#17 CI and baseline history](https://github.com/HenryBranchAdams/bristle-paint/issues/17) | Core workflow and reviewed crossing baseline integrated. Companion tiers are still being wired. | Run deterministic smoke checks and retain reviewable results. Keep visual and performance decisions tied to comparable evidence. |
 | [#18 Agent authoring pilot](https://github.com/HenryBranchAdams/bristle-paint/issues/18) | Active. Uses the shared runner and will link to the matched review packet. | Record original and targeted revision attempts separately from fixed-journal replay, with versioned briefs and native evidence. |
 
 ## Native painting tools

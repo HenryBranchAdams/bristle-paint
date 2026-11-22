@@ -46,11 +46,16 @@ jobs:
       - name: Install receipt validator
         run: python -m pip install 'jsonschema>=4.18,<5'
       - name: Run evaluation and compare retained evidence
+        id: evaluation
         timeout-minutes: 14
         run: python evaluation/ci/lane.py "$TIER" work/ci
       - name: Verify manual failure receipt
-        if: failure() && env.TIER == 'failure-drill'
-        run: python evaluation/ci/verify_drill.py work/ci
+        if: ${{ !cancelled() && env.TIER == 'failure-drill' }}
+        env:
+          EVALUATION_OUTCOME: ${{ steps.evaluation.outcome }}
+        run: |
+          test "$EVALUATION_OUTCOME" = failure
+          python evaluation/ci/verify_drill.py work/ci
       - name: Run repository checks
         if: ${{ !cancelled() && env.TIER != 'failure-drill' }}
         timeout-minutes: 44
