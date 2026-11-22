@@ -61,8 +61,12 @@ export function createGeometry(surface: Surface, flat: boolean) {
       uvs[index * 2 + 1] = (y - cy + row + 0.5) / ch
       if (i < columns - 1 && j < rows - 1) {
         const below = index + columns
-        indices.set([index, below, index + 1, index + 1, below, below + 1], offset)
-        offset += 6
+        indices[offset++] = index
+        indices[offset++] = below
+        indices[offset++] = index + 1
+        indices[offset++] = index + 1
+        indices[offset++] = below
+        indices[offset++] = below + 1
       }
     }
   }
