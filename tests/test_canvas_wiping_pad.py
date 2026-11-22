@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 sys.path.insert(0, str(ROOT / "bench"))
 
-from canvas_wiping_pad import PAD, WINDOWS, panel
+from canvas_wiping_pad import PAD, WINDOWS, panel, wipe_path
 from paint import Session, new_session, session_engine
 
 
@@ -84,6 +84,29 @@ class CanvasWipingPad(unittest.TestCase):
         self.assertEqual(observations["cleaned"]["canvas"], observations["loaded_receiver"]["canvas"])
         self.assertEqual(observations["clean_receiver"]["canvas"], observations["cleaned"]["canvas"])
         self.assertGreater(rgb_distance("wet_over_set", "repaint", 2), 0)
+
+    def test_progressive_setting_and_clean_brush_control(self):
+        doc, marks = panel()
+        collected = []
+        for age in (0, 12, 36, 150):
+            with session_engine(doc) as engine:
+                for action in doc["actions"][:marks["before"]]:
+                    engine.apply(action)
+                engine.apply(dict(op="wait", seconds=age))
+                engine.apply(wipe_path(244, 344, 43))
+                collected.append(engine.wet_tool_inventory(PAD)["load"])
+        self.assertGreater(collected[0], collected[1])
+        self.assertGreater(collected[1], collected[2])
+        self.assertGreater(collected[2], 0)
+        self.assertEqual(collected[3], 0)
+
+        with session_engine(doc) as engine:
+            for action in doc["actions"][:marks["lower"]]:
+                engine.apply(action)
+            before = engine.surface("amount")
+            engine.apply(dict(op="stroke", points=[[0, 242, 189, .98, 90], [540, 342, 189, .98, 90]]))
+            self.assertEqual(engine.stats()["last_stroke"]["picked_up"], 0)
+            self.assertEqual(engine.surface("amount"), before)
 
     def test_small_pad_contacts_at_cell_corner(self):
         doc = {

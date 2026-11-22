@@ -38,6 +38,8 @@ The study uses the saved mapped primed ground and 50 µm pitch of `studies/artis
 
 The fixed blue underlayer and set control rested for 150 seconds with a 12-second open-time setting. The fresh ochre upper passage lost 4.72 µm of mean free-surface height in the registered window, dropping from 22.28 to 17.56 µm. The same window measured 16.47 µm before the upper coat, and the wiped color moved closer to the saved blue underlayer. Repainting brought the mean height back to 22.12 µm. The matched pressure gesture on the set row left its RGB and height unchanged.
 
+Repeating the light-ground drag after an additional 0, 12, 36 and 150 seconds yielded 19.003, 7.258, 0.996 and 0 native volume units. A clean brush crossing the isolated set row picked up zero paint and left the amount field unchanged.
+
 | Contact or cleaning | Native volume |
 | --- | ---: |
 | Light dab retained | 1.656 |
