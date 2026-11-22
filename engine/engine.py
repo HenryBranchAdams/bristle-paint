@@ -21,6 +21,11 @@ ROOT = Path(__file__).resolve().parent
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 FORMAT = "bristle-paint/2"
 LEGACY_FORMAT = "bristle-paint/1"
+# Saved identifiers are immutable. Values are compliance, pressure splay and hair density.
+BRUSH_PROFILES = {
+    "firm-sparse-v1": (.55, .65, .48),
+    "compliant-dense-v1": (1.35, 1.22, 1.45),
+}
 SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
@@ -112,6 +117,7 @@ def binding():
         "bp_set_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double), integer]),
         "bp_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_add_brush": (integer, [ptr, number, u32]),
+        "bp_add_profile_brush": (integer, [ptr, number, u32, number, number, number]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_inventory_tip_shape": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
@@ -310,7 +316,7 @@ def light_config(light, canvas):
 
 
 def config_of(document):
-    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "tools", "actions", "leveling", "footprint",
+    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "tools", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
@@ -345,6 +351,13 @@ def config_of(document):
     if scale != 1:
         surface["pixels_per_unit"] = scale
     config = dict(format=document["format"], canvas=surface, seed=seed, open_seconds=drying, brushes=dict(sorted(brushes.items())))
+    if "brush_profiles" in document:
+        profiles = document["brush_profiles"]
+        if document["format"] != FORMAT or not isinstance(profiles, dict) or set(profiles)-set(brushes):
+            raise ValueError("brush_profiles must name configured brushes in a current study")
+        if any(not isinstance(profile, str) or profile not in BRUSH_PROFILES for profile in profiles.values()):
+            raise ValueError("unknown brush profile version")
+        config["brush_profiles"] = dict(sorted(profiles.items()))
     if "tools" in document:
         tools = document["tools"]
         if document["format"] != FORMAT or not isinstance(tools, dict) or len(tools) > 16:
@@ -616,7 +629,12 @@ class Engine:
             self.volume_unit_mm3 = self.charge["paint_unit_um"] / 1000 * self.charge["mm_per_unit"]**2
         for name, width in c["brushes"].items():
             seed = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], "little")
-            index = self.lib.bp_add_brush(self.handle, width / self.pixels_per_unit, seed)
+            preset = c.get("brush_profiles", {}).get(name)
+            if preset is None:
+                index = self.lib.bp_add_brush(self.handle, width / self.pixels_per_unit, seed)
+            else:
+                index = self.lib.bp_add_profile_brush(self.handle, width / self.pixels_per_unit, seed,
+                                                      *BRUSH_PROFILES[preset])
             if index < 0:
                 self.close()
                 raise MemoryError("could not allocate brush")

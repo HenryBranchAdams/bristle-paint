@@ -293,6 +293,7 @@ struct Brush {
             hairs[i+1].sheltered=false;
     }
     float bend_limit = 0, bend_indent = 0;
+    float splay_response = 1.f;
 };
 struct Pose {
     double ms, x, y, pressure, angle, lean;
@@ -588,9 +589,12 @@ struct Engine {
         bed_reference_um = total_height / canvas.size();
         average_bed(1.f);
     }
-    int add_brush(float width, uint32_t id) {
+    int add_brush(float width, uint32_t id, float compliance = 1.f,
+                  float splay_response = 1.f, float density = 1.f) {
         Brush b{width, {}};
-        int n = std::max(14, int(std::ceil(width * 1.83f)));
+        b.splay_response = splay_response;
+        const float legacy_count = std::max(14.f, std::ceil(width * 1.83f));
+        int n = int(std::ceil(legacy_count * density));
         b.hairs.reserve(n);
         for (int i = 0; i < n; ++i) {
             uint32_t key = hash32(seed + id * 0x9e3779b1u + uint32_t(i) * 1664525u);
@@ -611,7 +615,7 @@ struct Engine {
             a.grip = .035f + 2.7f * affinity;
             a.skin_share = .25f + .74f * affinity;
             a.wick = .30f + .62f * power;
-            a.flex = .45f + 1.5f * rnd(7);
+            a.flex = (.45f + 1.5f * rnd(7)) * compliance;
             float scale = std::clamp(std::sqrt(width / 48.f), .47f, 1.8f);
             a.tip_capacity = scale * (11.f + 21.f * rnd(8)) * (.65f + .65f * a.radius);
             a.belly_capacity = scale *
@@ -2431,7 +2435,7 @@ struct Engine {
             local_print = contact_feed.local_light_contact;
             if (local_print) sample_light_charge(b,pressure_factor);
         }
-        float splay = .56f + .51f * std::sqrt(pressure);
+        float splay = .56f + (.51f * b.splay_response) * std::sqrt(pressure);
         float dt = float(std::max(0., p.ms - history.previous_ms) * .001);
         float unloading = history.unload(p, cs, sn, ux, uy, delta, swept, b.width);
         float travel_rate = dt > 0 ? swept/dt : 0;
@@ -2982,6 +2986,14 @@ void bp_tip_profile(const Engine *e, int tool, double *samples) {
 int bp_add_brush(Engine *e, float width, uint32_t seed) {
     try {
         return e->add_brush(width, seed);
+    } catch (...) {
+        return -1;
+    }
+}
+int bp_add_profile_brush(Engine *e, float width, uint32_t seed, float compliance,
+                         float splay_response, float density) {
+    try {
+        return e->add_brush(width, seed, compliance, splay_response, density);
     } catch (...) {
         return -1;
     }
