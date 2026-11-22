@@ -42,6 +42,22 @@ Disabling just the moving sheet left 129 of the 544 thick pixels; disabling the 
 
 A first supply test weighted only the moving sheet by the local exterior paint it could reach. The thick depleted cap fell from 544 to 232 pixels and the 1 µm tip reached the same place. Carry to the next two landings increased slightly. On the same turning gesture from a wiped and freshly charged brush, terminal blue dropped from 36.89 to 29.60 units. The fresh load starts in the belly and tips with an empty exterior. The observed loss is a reason to include paint from a connected wet tip in the next trial. The tested supply factor and its scale are empirical. [Matched native marks](evidence/terminal-lift/skin-supply.png) · [Supply and carry measurements](evidence/terminal-lift/skin-supply.json)
 
+## Feed the moving film from the contacting tip
+
+The connected-supply experiment treats the exposed part of the tip as another source for the moving film. The tip contribution falls with local contact overlap, and the exterior coat remains available as the tip lifts. Applying the same supply estimate to the amount and width of the sheet brought the freshly loaded Counterweight lift back to **36.36 tagged units**, against 36.89 for the current brush and 29.60 with only the exterior contributing to the estimate. The depleted cap fell from 544 to 470 cells at 5 µm. All arms had identical transfer records before the final pressure release. Changing only the normalized width left 545 cells in the cap. On the clean sequence it actually made the thick patch larger. [Counterweight ending comparison](evidence/connected-sheet/counterweight-ends.png) · [Matched settings and transfer receipts](evidence/connected-sheet/counterweight.json)
+
+Leaving the connected-supply rule active for all three light pulls on prepared ground reduced the last two total deposits by 8.6–9.6%. Applying it only on the first pull and restoring ordinary transfer on the receivers increased those subsequent deposits from 20.34 and 16.48 to 20.72 and 16.67 units. The brush still held usable paint. The rule restricted release at each later landing. [Three successive pulls and sampler controls](evidence/connected-sheet/clean-pulls.json)
+
+## Limit film where bristle tracks overlap
+
+A second experiment keeps the current footprint and limits sheet delivery only where the present pass has already put liquid film down. It follows the same contact-based supply estimate per hair, with a small empirical reference depth. Empty sites keep their original rate. Allowing transfer to depend on all mobile paint at the site gave more cap reduction over thick underpaint, with a larger cost on a freshly loaded lift. Both are numerical models of film acceptance.
+
+At 50 µm with the normal movement step on prepared ground, the current-pass limit reduced the cap area from 1.00, 0.68 and 0.51 mm² to 0.73, 0.48 and 0.33 mm². The 1 µm tip reach was unchanged. The last two pulls lost about 3.5% of total paint with the trial active. Freshly loaded pulls lost less than 0.5%. The cap reduction persisted on smooth ground, at 25 µm material pitch, and at half the movement step. On Counterweight the cap changed by only 36 pixels out of 544, with the same faint endpoint and only 0.24 fewer tagged units on the loaded lift. These are modest changes in the existing painted passage. [Paired clean pull strip](evidence/connected-sheet/clean-pulls.png) · [Whole-pull measurement receipt](evidence/connected-sheet/clean-pulls.json)
+
+In the prepared wet crossing, the same limit moved tagged pickup from 73.38 to 73.31 units and pressure displacement from 97.09 to 97.06. Total paint on both clean receivers rose from 127.97 and 113.34 to 128.42 and 113.67. Both carried more blue. With the trial active from the first load, the donor stripe lost about one unit, mostly around its own lift. Downstream volumes were within 0.001 units of the arm that started with the identical stock stripe. The crossing meets the donor in its body. A crossing at the altered ending remains to be tested. [Wet crossing and both clean receivers](evidence/connected-sheet/wet-crossing.png) · [Separate matched-stripe and first-load controls](evidence/connected-sheet/wet-crossing.json)
+
+Six further RealBrush oil scans show why the trial stays experimental. Several scanned endings have dark, irregular islands and gaps. The current engine and both trials missed all 315 registered dark sites at either tested load. The thin simulated endings were nearly unchanged by limiting overlap. The archives identify the stroke shape and appearance, while the path, pressure and load used for replay are estimates. Build variation in how individual groups release and resume paint during the body so substantial color can survive in broken tracks through the lift. Keep the observed wet pickup and pressure displacement while testing that change. [Whole oil pulls](evidence/connected-sheet/oil-pulls.png) · [Native scan endings](evidence/connected-sheet/oil-endings.png) · [Overlap trial values](evidence/connected-sheet/oil-scans-8.json) · [RealBrush acquisition](https://pixl.cs.princeton.edu/gfx/pubs/Lu_2013_RPW/index.php)
+
 ## Reproduce
 
 ```sh
@@ -54,4 +70,15 @@ python3 bench/lean_and_speed.py
 python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/lift
 python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --route-split --output /path/to/routes
 python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --skin-supply --output /path/to/supply
+```
+
+Run the connected-film controls with the benchmark Python environment. The scan benchmark also imports the existing Matplotlib dependencies.
+
+```sh
+python3 bench/connected_sheet.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/tip-supply
+python3 bench/connected_sheet.py "/path/to/Counterweight - Stroke Record.zip" --room --output /path/to/film-room
+python3 bench/connected_sheet_pulls.py --full --output /path/to/clean-pulls
+python3 bench/connected_sheet_pulls.py --mode 3 --first-only --output /path/to/clean-receivers
+python3 bench/connected_sheet_wet.py --mode 8 --output /path/to/wet-pulls
+python3 bench/lift_supply_oils.py /path/to/RealBrush.zip --connected 8 --output /path/to/oil-scans
 ```

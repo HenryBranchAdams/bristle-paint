@@ -1,0 +1,1213 @@
+{
+  "engine": "47d5efc6ddee7ef6199e00aa06c5977064dd72b290462141e8c716aa5c48c823",
+  "native": "2134bdc0f99346eb",
+  "study_sha256": "0724a54a58280e36b7c69486c48a8b61241611789902343f86895c85f2f43b05",
+  "candidate_sha256": "1dffd5d0775fd21ceece5ff7b309b80d5d200551a91610d6c24e2e9705c1d8ef",
+  "candidate_mode": 8,
+  "cases": {
+    "prepared": {
+      "stock": {
+        "donor": {
+          "paint": 426.75807,
+          "picked_up": 0.0,
+          "tag": 426.75807707306024,
+          "tag_pickup": 0.0,
+          "sheet": 19.844955077890344,
+          "sheet_tag": 19.844955077890344,
+          "pressure": 86.9926567367214,
+          "pressure_tag": 86.9926567367214,
+          "brush_tag": 2140.1828763484955,
+          "canvas_tag": 426.7580768649723,
+          "balances": [
+            -9.2e-05,
+            -9.4849362540117e-05
+          ],
+          "rgb_sha256": "da963820bc53837ce616bb380eab5e31e3614db2b07dfac2708d8d64c21fb572"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "da963820bc53837ce616bb380eab5e31e3614db2b07dfac2708d8d64c21fb572",
+            "paint": "9424979a2410300dd0cd732da8a5276af7a5fd757e349858c970c75fc3aca8f0",
+            "tagged": "9424979a2410300dd0cd732da8a5276af7a5fd757e349858c970c75fc3aca8f0",
+            "mobile": "54c1e23713811f112edffb7fefc234d384f1b588fed43b738ff0005aa8cf3b75",
+            "hairs": "ef4f3026827186abf6e3890f708d42927d091ea4d633a0869bc669029e40f504"
+          },
+          "stripe": {
+            "native_volume": 426.7580768649723,
+            "sites_ge_5_um": 13258,
+            "peak_um": 55.658565521240234
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 398.76305,
+          "picked_up": 73.38015,
+          "tag": 39.75266025926867,
+          "tag_pickup": 73.38015263379243,
+          "sheet": 149.2119725538673,
+          "sheet_tag": 20.69234745252697,
+          "pressure": 97.09205776223,
+          "pressure_tag": 18.193772091253855,
+          "brush_tag": 33.627508946234066,
+          "canvas_tag": 393.13058412203884,
+          "balances": [
+            -0.000129,
+            -0.00011105266315780682
+          ],
+          "rgb_sha256": "209ea2672570bcacc9b3e25955270d06ca9e6839ed51619114a0e7f53aae3218",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 266,
+            "sites_ge_5_um": 2631
+          }
+        },
+        "prints": [
+          {
+            "paint": 127.96669,
+            "picked_up": 0.0,
+            "tag": 20.65815906881369,
+            "tag_pickup": 0.0,
+            "sheet": 12.548643463911702,
+            "sheet_tag": 0.6626917683367151,
+            "pressure": 25.288511880120925,
+            "pressure_tag": 5.733036393462368,
+            "brush_tag": 12.969349831346516,
+            "canvas_tag": 413.78874321770957,
+            "balances": [
+              -0.000228,
+              -0.00011103344633056622
+            ],
+            "rgb_sha256": "159b1102c5ea6739d078d0b2ebf8c2ceb23346ddc33e03585b5bdabdf7684192"
+          },
+          {
+            "paint": 113.3433,
+            "picked_up": 0.0,
+            "tag": 7.41728413021316,
+            "tag_pickup": 0.0,
+            "sheet": 12.579587098521499,
+            "sheet_tag": 0.2505333784483418,
+            "pressure": 24.885592572607866,
+            "pressure_tag": 2.2888518445794657,
+            "brush_tag": 5.552067518214987,
+            "canvas_tag": 421.2060273337644,
+            "balances": [
+              -0.000232,
+              -0.0001128363696238921
+            ],
+            "rgb_sha256": "6cd1d87fc94aff64ccb2248f87431228c05fb74b14ea1fbc0cc82c699848b630"
+          }
+        ]
+      },
+      "matched_prefix": {
+        "crossing": {
+          "paint": 387.72302,
+          "picked_up": 73.31279,
+          "tag": 38.38827836112356,
+          "tag_pickup": 73.31279122409472,
+          "sheet": 137.13090598162887,
+          "sheet_tag": 19.41925080190499,
+          "pressure": 97.06008272357103,
+          "pressure_tag": 18.239740416898474,
+          "brush_tag": 34.92452622274125,
+          "canvas_tag": 391.8335634429185,
+          "balances": [
+            -0.000275,
+            -0.00010765004998347649
+          ],
+          "rgb_sha256": "4551bbe44a7e3cd04beb706f274c1863c750b45654dd45c6b900c50ec2419c36",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 266,
+            "sites_ge_5_um": 2598
+          }
+        },
+        "prints": [
+          {
+            "paint": 128.42301,
+            "picked_up": 0.0,
+            "tag": 21.483551392971385,
+            "tag_pickup": 0.0,
+            "sheet": 11.859229892394568,
+            "sheet_tag": 0.657101580608718,
+            "pressure": 25.32900631033965,
+            "pressure_tag": 5.912891933624959,
+            "brush_tag": 13.440972796758242,
+            "canvas_tag": 413.31711489938334,
+            "balances": [
+              -0.000302,
+              -0.00010568053181714276
+            ],
+            "rgb_sha256": "468c5ac14abdf083b5fd0bd2d46d22d0fb27ad281c429c96b933479c71f5b9da"
+          },
+          {
+            "paint": 113.66803,
+            "picked_up": 0.0,
+            "tag": 7.701403172540636,
+            "tag_pickup": 0.0,
+            "sheet": 11.799517123498639,
+            "sheet_tag": 0.24651136265140575,
+            "pressure": 24.85427449914077,
+            "pressure_tag": 2.3565561282615675,
+            "brush_tag": 5.739570474305259,
+            "canvas_tag": 421.01851802767186,
+            "balances": [
+              -0.000304,
+              -0.00010648636737187189
+            ],
+            "rgb_sha256": "782816f4d685f8e2ef895c78a0ff70a733583e8237a591ff9381643581a77224"
+          }
+        ],
+        "final_rgb_vs_stock": {
+          "changed": 27078,
+          "max_code": 105,
+          "mean_code": 0.19301666666666667
+        }
+      },
+      "matched_prefix_verified": true,
+      "from_first_load": {
+        "donor": {
+          "paint": 425.78169,
+          "picked_up": 0.0,
+          "tag": 425.7816918574677,
+          "tag_pickup": 0.0,
+          "sheet": 18.718363481922996,
+          "sheet_tag": 18.718363481922996,
+          "pressure": 86.98549656353775,
+          "pressure_tag": 86.98549656353775,
+          "brush_tag": 2141.159242719412,
+          "canvas_tag": 425.7816913528277,
+          "balances": [
+            -7.3e-05,
+            -7.570813431811985e-05
+          ],
+          "rgb_sha256": "5f8fdeb6a0168a849eafc2a588ebcb4c5d89892d47ff4e6dcc3865e551d80e55"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "5f8fdeb6a0168a849eafc2a588ebcb4c5d89892d47ff4e6dcc3865e551d80e55",
+            "paint": "8858eff68904c60530a33cdc4c37a2b08c665d7c08237a0bc3ce8cc794a8fba9",
+            "tagged": "8858eff68904c60530a33cdc4c37a2b08c665d7c08237a0bc3ce8cc794a8fba9",
+            "mobile": "55138dabd7c1c9e6e3ffaa24c61bb03234335286ac3bb20a468bb0f5ba3ad912",
+            "hairs": "0bf3813ce3dd537213d1eadca8632ce1a27302cdf714a3d0d5b909a7fe126dd9"
+          },
+          "stripe": {
+            "native_volume": 425.7816913528277,
+            "sites_ge_5_um": 13247,
+            "peak_um": 55.658565521240234
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 387.72335,
+          "picked_up": 73.3125,
+          "tag": 38.388330335608984,
+          "tag_pickup": 73.3125048416563,
+          "sheet": 137.13064196702794,
+          "sheet_tag": 19.419255207775908,
+          "pressure": 97.0592513071313,
+          "pressure_tag": 18.239695401274062,
+          "brush_tag": 34.924181800908165,
+          "canvas_tag": 390.8575163540953,
+          "balances": [
+            -0.000261,
+            -8.251031010786392e-05
+          ],
+          "rgb_sha256": "ea9e781f513fdb8303c42b717e7bcc4e0481032163e2419c34c4fc73570b6dfe",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 266,
+            "sites_ge_5_um": 2598
+          }
+        },
+        "prints": [
+          {
+            "paint": 128.42298,
+            "picked_up": 0.0,
+            "tag": 21.483462768695574,
+            "tag_pickup": 0.0,
+            "sheet": 11.859228654876006,
+            "sheet_tag": 0.657100655627457,
+            "pressure": 25.32899916711983,
+            "pressure_tag": 5.9128440629497785,
+            "brush_tag": 13.440720319126354,
+            "canvas_tag": 412.3409790652472,
+            "balances": [
+              -0.000263,
+              -8.37396801784962e-05
+            ],
+            "rgb_sha256": "348e9782ed888c5f074e2098812acf6e6c53d91d0879863740707c916b2c4a5c"
+          },
+          {
+            "paint": 113.66799,
+            "picked_up": 0.0,
+            "tag": 7.7013395935366065,
+            "tag_pickup": 0.0,
+            "sheet": 11.799517267548284,
+            "sheet_tag": 0.24650968622983394,
+            "pressure": 24.854265245115563,
+            "pressure_tag": 2.356532383998807,
+            "brush_tag": 5.7393818497700115,
+            "canvas_tag": 420.0423186396467,
+            "balances": [
+              -0.000294,
+              -8.484472328973425e-05
+            ],
+            "rgb_sha256": "c11dfee0a96f2462de05fbe7b0ae7fc667fee8bb41b068b6e699250f708b5038"
+          }
+        ],
+        "prefix_rgb_vs_stock": {
+          "changed": 2306,
+          "max_code": 6,
+          "mean_code": 0.010751851851851853
+        },
+        "crossing_rgb_vs_matched": {
+          "changed": 2412,
+          "max_code": 6,
+          "mean_code": 0.010962962962962963
+        },
+        "final_rgb_vs_matched": {
+          "changed": 2420,
+          "max_code": 6,
+          "mean_code": 0.010977777777777777
+        }
+      }
+    },
+    "smooth": {
+      "stock": {
+        "donor": {
+          "paint": 429.55876,
+          "picked_up": 0.0,
+          "tag": 429.5587579609235,
+          "tag_pickup": 0.0,
+          "sheet": 20.128097196407506,
+          "sheet_tag": 20.128097196407506,
+          "pressure": 86.85375417551988,
+          "pressure_tag": 86.85375417551988,
+          "brush_tag": 2137.382100790739,
+          "canvas_tag": 429.55875682899216,
+          "balances": [
+            2e-06,
+            7.443740059898118e-07
+          ],
+          "rgb_sha256": "e90ef087a787910af97523ad930d98f59ae23d8db7792e30b04661b7958e42c0"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "e90ef087a787910af97523ad930d98f59ae23d8db7792e30b04661b7958e42c0",
+            "paint": "012134ba71ea2be1b74b65edbde288ce91f1e09dfb8cadc2e6d5f00cb7c011f7",
+            "tagged": "012134ba71ea2be1b74b65edbde288ce91f1e09dfb8cadc2e6d5f00cb7c011f7",
+            "mobile": "5b1a828800e95d909483f276a19983f563985cfd32f99ff978d042526d03bb98",
+            "hairs": "64f348a9db022c68a4f083c3ad0fa71996bc9ebe5b88c2fa6538dbdd9fae419a"
+          },
+          "stripe": {
+            "native_volume": 429.55875682899216,
+            "sites_ge_5_um": 13246,
+            "peak_um": 55.67303466796875
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 402.97462,
+          "picked_up": 74.06414,
+          "tag": 40.66994801186578,
+          "tag_pickup": 74.06413579115502,
+          "sheet": 150.93887349479277,
+          "sheet_tag": 20.960477442313856,
+          "pressure": 95.98274412599807,
+          "pressure_tag": 18.22051267027272,
+          "brush_tag": 33.394193205812165,
+          "canvas_tag": 396.1645683258506,
+          "balances": [
+            -2e-06,
+            -3.958296588280064e-06
+          ],
+          "rgb_sha256": "74ae7103bc35c4d90e635065a1a6a9ddf289c3781a2ad106092446b0d73adffc",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 262,
+            "sites_ge_5_um": 2617
+          }
+        },
+        "prints": [
+          {
+            "paint": 128.85526,
+            "picked_up": 0.0,
+            "tag": 20.648439527499416,
+            "tag_pickup": 0.0,
+            "sheet": 12.855796736029397,
+            "sheet_tag": 0.667900787893948,
+            "pressure": 25.23449088894934,
+            "pressure_tag": 5.71614556436587,
+            "brush_tag": 12.745755677399528,
+            "canvas_tag": 416.81300777321405,
+            "balances": [
+              -2.1e-05,
+              -5.877247417629405e-06
+            ],
+            "rgb_sha256": "0f6340a6920b24849d4b0ee4ca55327312f52effb549e199316abdf407914e12"
+          },
+          {
+            "paint": 114.22354,
+            "picked_up": 0.0,
+            "tag": 7.332924412189959,
+            "tag_pickup": 0.0,
+            "sheet": 12.82014773811172,
+            "sheet_tag": 0.24808578205084086,
+            "pressure": 24.717222435894918,
+            "pressure_tag": 2.2389407870452303,
+            "brush_tag": 5.412832902338009,
+            "canvas_tag": 424.145932148181,
+            "balances": [
+              -6.4e-05,
+              -7.477152792034758e-06
+            ],
+            "rgb_sha256": "6188c8ad93fba76c45307186a3e680fc47c6e7c4fc5488f515eff2cefa307535"
+          }
+        ]
+      },
+      "matched_prefix": {
+        "crossing": {
+          "paint": 391.86153,
+          "picked_up": 73.99527,
+          "tag": 39.26760227892409,
+          "tag_pickup": 73.99527070086188,
+          "sheet": 138.52933490047837,
+          "sheet_tag": 19.657088236312024,
+          "pressure": 95.94302302611854,
+          "pressure_tag": 18.266652727116615,
+          "brush_tag": 34.727683740723926,
+          "canvas_tag": 394.83108825733984,
+          "balances": [
+            -1.6e-05,
+            -1.4424697610593284e-05
+          ],
+          "rgb_sha256": "31830c5bebf6e651f9122a27504e08fcf2e935c3c4742b747942523dcea2957c",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 262,
+            "sites_ge_5_um": 2582
+          }
+        },
+        "prints": [
+          {
+            "paint": 129.38549,
+            "picked_up": 0.0,
+            "tag": 21.430848329432703,
+            "tag_pickup": 0.0,
+            "sheet": 12.102624570731738,
+            "sheet_tag": 0.6615890483056801,
+            "pressure": 25.26550599494975,
+            "pressure_tag": 5.897630574687094,
+            "brush_tag": 13.296838954347347,
+            "canvas_tag": 416.2619365496213,
+            "balances": [
+              -6.3e-05,
+              -1.7930602439264476e-05
+            ],
+            "rgb_sha256": "3473ce2a44979d270e60cb9afa1e7353b0f4307403cd25158ced23f77cf746f3"
+          },
+          {
+            "paint": 114.47997,
+            "picked_up": 0.0,
+            "tag": 7.660525457996098,
+            "tag_pickup": 0.0,
+            "sheet": 11.974742381468621,
+            "sheet_tag": 0.24488257436641964,
+            "pressure": 24.716469538890546,
+            "pressure_tag": 2.330732697931206,
+            "brush_tag": 5.6363141226059765,
+            "canvas_tag": 423.9224619660784,
+            "balances": [
+              -0.000148,
+              -1.851531823149344e-05
+            ],
+            "rgb_sha256": "0202da6079467fb47f0dbe0f2609494b35d58111ee4dc38f9b024278b0bd0292"
+          }
+        ],
+        "final_rgb_vs_stock": {
+          "changed": 26439,
+          "max_code": 58,
+          "mean_code": 0.1406777777777778
+        }
+      },
+      "matched_prefix_verified": true,
+      "from_first_load": {
+        "donor": {
+          "paint": 428.56145,
+          "picked_up": 0.0,
+          "tag": 428.5614566498465,
+          "tag_pickup": 0.0,
+          "sheet": 18.934944687006936,
+          "sheet_tag": 18.934944687006936,
+          "pressure": 86.84648811048581,
+          "pressure_tag": 86.84648811048581,
+          "brush_tag": 2138.3793197125196,
+          "canvas_tag": 428.5614555618281,
+          "balances": [
+            8.5e-05,
+            8.30897574815026e-05
+          ],
+          "rgb_sha256": "ae9ededb1a1f11aae431b788b03f8a4ba23ff00a6edafd8e0997da21a226e3a2"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "ae9ededb1a1f11aae431b788b03f8a4ba23ff00a6edafd8e0997da21a226e3a2",
+            "paint": "e52556adea4d9c6a727f532d056c80e2c86a3656304b1ff7cb2fa572b0572ff8",
+            "tagged": "e52556adea4d9c6a727f532d056c80e2c86a3656304b1ff7cb2fa572b0572ff8",
+            "mobile": "d668f187de9954acbfd4c5ac7088c28c3cd32c0083008215c537ced8d14ef884",
+            "hairs": "a24f596147221a9198fc15f42c017612388d9de8e64a26be38b4291053c2dd21"
+          },
+          "stripe": {
+            "native_volume": 428.5614555618281,
+            "sites_ge_5_um": 13225,
+            "peak_um": 55.67303466796875
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 391.86151,
+          "picked_up": 73.99526,
+          "tag": 39.26759903561443,
+          "tag_pickup": 73.9952645150088,
+          "sheet": 138.52933448302412,
+          "sheet_tag": 19.65708674986428,
+          "pressure": 95.94301345143572,
+          "pressure_tag": 18.266650266987952,
+          "brush_tag": 34.727682515800346,
+          "canvas_tag": 393.8337899787232,
+          "balances": [
+            7.9e-05,
+            6.615706206503091e-05
+          ],
+          "rgb_sha256": "f67256d090861cda78deaa1d24923bd46b6f0c6c6853c0e72cce352dab5b45c2",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 262,
+            "sites_ge_5_um": 2582
+          }
+        },
+        "prints": [
+          {
+            "paint": 129.38549,
+            "picked_up": 0.0,
+            "tag": 21.430847230750985,
+            "tag_pickup": 0.0,
+            "sheet": 12.10262457285845,
+            "sheet_tag": 0.6615890176282695,
+            "pressure": 25.265505942870732,
+            "pressure_tag": 5.897630962388219,
+            "brush_tag": 13.296839056290871,
+            "canvas_tag": 415.26463714101465,
+            "balances": [
+              3.1e-05,
+              6.245428005513531e-05
+            ],
+            "rgb_sha256": "672fb7ebefdd46e00e88922ad8599f3ac0fc035d1ba6987dedf48c8b737f37c1"
+          },
+          {
+            "paint": 114.47997,
+            "picked_up": 0.0,
+            "tag": 7.660525256728044,
+            "tag_pickup": 0.0,
+            "sheet": 11.974742387769837,
+            "sheet_tag": 0.24488257571229127,
+            "pressure": 24.716469480088886,
+            "pressure_tag": 2.330732974181673,
+            "brush_tag": 5.636314382414971,
+            "canvas_tag": 422.9251623560978,
+            "balances": [
+              -6.2e-05,
+              6.19130727841366e-05
+            ],
+            "rgb_sha256": "8db6cea4f4814bbb0364dab9f7f2dc76b93b458bd3c39d63a146fc89e3f758f6"
+          }
+        ],
+        "prefix_rgb_vs_stock": {
+          "changed": 2318,
+          "max_code": 6,
+          "mean_code": 0.012109259259259259
+        },
+        "crossing_rgb_vs_matched": {
+          "changed": 2319,
+          "max_code": 6,
+          "mean_code": 0.01211111111111111
+        },
+        "final_rgb_vs_matched": {
+          "changed": 2319,
+          "max_code": 6,
+          "mean_code": 0.01211111111111111
+        }
+      }
+    },
+    "fine-pitch": {
+      "stock": {
+        "donor": {
+          "paint": 426.78205,
+          "picked_up": 0.0,
+          "tag": 426.7820639499607,
+          "tag_pickup": 0.0,
+          "sheet": 19.847863450426644,
+          "sheet_tag": 19.847863450426644,
+          "pressure": 78.53134795550704,
+          "pressure_tag": 78.53134795550704,
+          "brush_tag": 2140.1588737368584,
+          "canvas_tag": 426.78206317539616,
+          "balances": [
+            -6.7e-05,
+            -7.85481493039697e-05
+          ],
+          "rgb_sha256": "3a8f78b42c6cdc2acc0a6857d1142bb91d219b599796a81f19a67121f449cfbd"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "3a8f78b42c6cdc2acc0a6857d1142bb91d219b599796a81f19a67121f449cfbd",
+            "paint": "c1135b617c3f55e858d18d9404ba092f0c258ffd025fded3c3a215549e4580ce",
+            "tagged": "c1135b617c3f55e858d18d9404ba092f0c258ffd025fded3c3a215549e4580ce",
+            "mobile": "ae55c46cd3b58272d13c1b74727badb0d4274852eedfc5ac4a4ccb01784e2501",
+            "hairs": "28a4070293b1849b5f024c5887a9b2d9b6b1eaba23d7b0bc1303b7d313e54531"
+          },
+          "stripe": {
+            "native_volume": 426.78206317539616,
+            "sites_ge_5_um": 53320,
+            "peak_um": 81.61152648925781
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 398.8036,
+          "picked_up": 72.47969,
+          "tag": 39.37931267909859,
+          "tag_pickup": 72.4796924464293,
+          "sheet": 148.7577408700332,
+          "sheet_tag": 20.501730985848894,
+          "pressure": 96.35087873228784,
+          "pressure_tag": 19.82023619856493,
+          "brush_tag": 33.10039865233324,
+          "canvas_tag": 393.68168327845876,
+          "balances": [
+            -4.5e-05,
+            -9.730354514658757e-05
+          ],
+          "rgb_sha256": "009e56fc24b6dee52101c14c867e7c077758eb2ff16cc660be7bca2fe824c980",
+          "tail": {
+            "start_x": 382,
+            "last_x_ge_1_um": 533,
+            "sites_ge_5_um": 10513
+          }
+        },
+        "prints": [
+          {
+            "paint": 127.74612,
+            "picked_up": 0.0,
+            "tag": 20.355395259656472,
+            "tag_pickup": 0.0,
+            "sheet": 12.537023652029461,
+            "sheet_tag": 0.6569418480499807,
+            "pressure": 21.685916755776287,
+            "pressure_tag": 4.667501008018624,
+            "brush_tag": 12.745004544304582,
+            "canvas_tag": 414.0370785158501,
+            "balances": [
+              -2.9e-05,
+              -9.843290786193393e-05
+            ],
+            "rgb_sha256": "3f1b4baaa037e2fca4559957f5735a94ac3c4098c400a916255a919d61088cac"
+          },
+          {
+            "paint": 112.73454,
+            "picked_up": 0.0,
+            "tag": 7.3133553417002535,
+            "tag_pickup": 0.0,
+            "sheet": 12.530323600300285,
+            "sheet_tag": 0.24878801051626842,
+            "pressure": 21.194876860181402,
+            "pressure_tag": 1.8545430910554952,
+            "brush_tag": 5.43165005771,
+            "canvas_tag": 421.3504338380639,
+            "balances": [
+              -8.9e-05,
+              -9.926852703756595e-05
+            ],
+            "rgb_sha256": "7b8c085242c87274ed7606c37f67812073f0b7d3d3c66ff238828c0bec810f05"
+          }
+        ]
+      },
+      "matched_prefix": {
+        "crossing": {
+          "paint": 388.00437,
+          "picked_up": 72.41553,
+          "tag": 38.02744415106571,
+          "tag_pickup": 72.41552863390812,
+          "sheet": 136.73201302470227,
+          "sheet_tag": 19.237378082190208,
+          "pressure": 96.31949013096323,
+          "pressure_tag": 19.86831199665639,
+          "brush_tag": 34.388095940735816,
+          "canvas_tag": 392.39397841747666,
+          "balances": [
+            3.5e-05,
+            -8.973096561248894e-05
+          ],
+          "rgb_sha256": "e14d6f98a48fb966399b915f78afbdf11f7161e74b3b20d7b5aaeb9203f77fb3",
+          "tail": {
+            "start_x": 382,
+            "last_x_ge_1_um": 533,
+            "sites_ge_5_um": 10379
+          }
+        },
+        "prints": [
+          {
+            "paint": 128.28866,
+            "picked_up": 0.0,
+            "tag": 21.116628576814392,
+            "tag_pickup": 0.0,
+            "sheet": 11.84474588460365,
+            "sheet_tag": 0.6508810601124377,
+            "pressure": 21.724523650690017,
+            "pressure_tag": 4.824384675089337,
+            "brush_tag": 13.271469551337296,
+            "canvas_tag": 413.51060698654305,
+            "balances": [
+              8.4e-05,
+              -9.191063350044715e-05
+            ],
+            "rgb_sha256": "9b41156f47d842be2f82bfd91f73da8cf7fb438768e61c81b75b0ba2d7a1a5b9"
+          },
+          {
+            "paint": 112.9943,
+            "picked_up": 0.0,
+            "tag": 7.619582012739423,
+            "tag_pickup": 0.0,
+            "sheet": 11.72892240340722,
+            "sheet_tag": 0.24584516494016165,
+            "pressure": 21.171492028406778,
+            "pressure_tag": 1.921368145678881,
+            "brush_tag": 5.651888072778045,
+            "canvas_tag": 421.1301889675922,
+            "balances": [
+              4.1e-05,
+              -9.241312335461771e-05
+            ],
+            "rgb_sha256": "eaf97216d0d65fba918dda74a7e756a047d70960cfcb90dd3c8cdde3e9a70f7e"
+          }
+        ],
+        "final_rgb_vs_stock": {
+          "changed": 106783,
+          "max_code": 151,
+          "mean_code": 0.17133425925925927
+        }
+      },
+      "matched_prefix_verified": true,
+      "from_first_load": {
+        "donor": {
+          "paint": 425.80495,
+          "picked_up": 0.0,
+          "tag": 425.80496358267146,
+          "tag_pickup": 0.0,
+          "sheet": 18.718205620184136,
+          "sheet_tag": 18.718205620184136,
+          "pressure": 78.52232129698011,
+          "pressure_tag": 78.52232129698011,
+          "brush_tag": 2141.1360023915768,
+          "canvas_tag": 425.80496289395154,
+          "balances": [
+            -9.9e-05,
+            -0.00010692142308244001
+          ],
+          "rgb_sha256": "af57990c4e783ab235be066da5191d1c96047702384698705ec29f28b4a15ad0"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "af57990c4e783ab235be066da5191d1c96047702384698705ec29f28b4a15ad0",
+            "paint": "271fa4815764bb3c2183a30c4a22b78ba7e4ed9cb6cdc75cfe54f48bbda069a6",
+            "tagged": "271fa4815764bb3c2183a30c4a22b78ba7e4ed9cb6cdc75cfe54f48bbda069a6",
+            "mobile": "e8ca084d3725c007ff6ceb95a610b7e0e2632c6e02bf4f70d4e67808860dc6aa",
+            "hairs": "6fd9e8e3cf9649ab7119f609320190971bcdc5d9fa86ee8312288e1ba4bc28e2"
+          },
+          "stripe": {
+            "native_volume": 425.80496289395154,
+            "sites_ge_5_um": 53264,
+            "peak_um": 81.61152648925781
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 388.00436,
+          "picked_up": 72.41552,
+          "tag": 38.02744126080225,
+          "tag_pickup": 72.41552203109835,
+          "sheet": 136.73201748817374,
+          "sheet_tag": 19.23737852670107,
+          "pressure": 96.31947876557625,
+          "pressure_tag": 19.868309506596376,
+          "brush_tag": 34.38809693607925,
+          "canvas_tag": 391.41688182834827,
+          "balances": [
+            5e-06,
+            -0.00012279189905939347
+          ],
+          "rgb_sha256": "d41f685dcf8b8fb97f3a7f77b736c8de0535642fb676f4b0aef4aff7fbbdf00a",
+          "tail": {
+            "start_x": 382,
+            "last_x_ge_1_um": 533,
+            "sites_ge_5_um": 10379
+          }
+        },
+        "prints": [
+          {
+            "paint": 128.28866,
+            "picked_up": 0.0,
+            "tag": 21.116628981082286,
+            "tag_pickup": 0.0,
+            "sheet": 11.84474592815846,
+            "sheet_tag": 0.6508810215389094,
+            "pressure": 21.724524338290152,
+            "pressure_tag": 4.824384895166926,
+            "brush_tag": 13.271468082775801,
+            "canvas_tag": 412.53351075911763,
+            "balances": [
+              5.8e-05,
+              -0.0001228693649863999
+            ],
+            "rgb_sha256": "74e27442e60e3043bc6b6305d3710dce5460adb12fcb69b32fa551fad7372f80"
+          },
+          {
+            "paint": 112.9943,
+            "picked_up": 0.0,
+            "tag": 7.619581631929628,
+            "tag_pickup": 0.0,
+            "sheet": 11.728922751218391,
+            "sheet_tag": 0.2458451439240896,
+            "pressure": 21.171491367633923,
+            "pressure_tag": 1.921367880485641,
+            "brush_tag": 5.651886680137849,
+            "canvas_tag": 420.1530923725918,
+            "balances": [
+              5e-06,
+              -0.00012308020120599394
+            ],
+            "rgb_sha256": "02d3eabfd30c1c4d9abd3708fd2bb66da5ef9768707735decb4c8032ae452129"
+          }
+        ],
+        "prefix_rgb_vs_stock": {
+          "changed": 9169,
+          "max_code": 7,
+          "mean_code": 0.010852777777777777
+        },
+        "crossing_rgb_vs_matched": {
+          "changed": 9177,
+          "max_code": 7,
+          "mean_code": 0.01085648148148148
+        },
+        "final_rgb_vs_matched": {
+          "changed": 9181,
+          "max_code": 7,
+          "mean_code": 0.010858333333333333
+        }
+      }
+    },
+    "fine-movement": {
+      "stock": {
+        "donor": {
+          "paint": 427.93241,
+          "picked_up": 0.0,
+          "tag": 427.9324116831875,
+          "tag_pickup": 0.0,
+          "sheet": 19.361469561175095,
+          "sheet_tag": 19.361469561175095,
+          "pressure": 126.18719730628746,
+          "pressure_tag": 126.18719730628746,
+          "brush_tag": 2139.008360505104,
+          "canvas_tag": 427.9324087174323,
+          "balances": [
+            9e-05,
+            8.914156887840363e-05
+          ],
+          "rgb_sha256": "2b88373ab2282805fce2ac16343d874901ad7200d9edec7bab5d01ec09513b85"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "2b88373ab2282805fce2ac16343d874901ad7200d9edec7bab5d01ec09513b85",
+            "paint": "d21c1c67f6ae5c9e4f42616b5381afd37eec2e7d60ef7fa76e824085cf1f9891",
+            "tagged": "d21c1c67f6ae5c9e4f42616b5381afd37eec2e7d60ef7fa76e824085cf1f9891",
+            "mobile": "76590a08372eeefdf54d4fe05aafa8793ceb4c55a628072d67df710b021ebb7d",
+            "hairs": "b451d1cc65d9ae2ad5aaeb0d61dda4686b8db5ba0b8aad09193be526e5122913"
+          },
+          "stripe": {
+            "native_volume": 427.9324087174323,
+            "sites_ge_5_um": 13433,
+            "peak_um": 55.203330993652344
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 401.09674,
+          "picked_up": 74.29999,
+          "tag": 40.45339904970604,
+          "tag_pickup": 74.29998968397334,
+          "sheet": 148.6554081218119,
+          "sheet_tag": 20.64623364689684,
+          "pressure": 115.02607535064867,
+          "pressure_tag": 15.48607769979535,
+          "brush_tag": 33.846596343171484,
+          "canvas_tag": 394.0858168548,
+          "balances": [
+            0.000139,
+            8.466102968895939e-05
+          ],
+          "rgb_sha256": "895fa28dc724c18c286fd79d223dda04ee291c3582b51b57d487370e2f677928",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 266,
+            "sites_ge_5_um": 2606
+          }
+        },
+        "prints": [
+          {
+            "paint": 128.82578,
+            "picked_up": 0.0,
+            "tag": 20.71934077517991,
+            "tag_pickup": 0.0,
+            "sheet": 12.49715049546904,
+            "sheet_tag": 0.6616360352306816,
+            "pressure": 39.02698838329926,
+            "pressure_tag": 8.875141939204646,
+            "brush_tag": 13.127261520722794,
+            "canvas_tag": 414.8051574765409,
+            "balances": [
+              8.2e-05,
+              7.886173744964253e-05
+            ],
+            "rgb_sha256": "5a0feaf9659bf779611e9229fd1c3f860062e24fe48c661c4c3d82474e26bdfb"
+          },
+          {
+            "paint": 114.04174,
+            "picked_up": 0.0,
+            "tag": 7.468124361311577,
+            "tag_pickup": 0.0,
+            "sheet": 12.532637691545078,
+            "sheet_tag": 0.25213415759364355,
+            "pressure": 38.7119848126059,
+            "pressure_tag": 3.593876626786011,
+            "brush_tag": 5.659137478113174,
+            "canvas_tag": 422.2732817712395,
+            "balances": [
+              1.8e-05,
+              7.86096484830523e-05
+            ],
+            "rgb_sha256": "8529f32663f16422a395e7b25330d43ab8d3e7336a065ad41aafa4b0d2d50891"
+          }
+        ]
+      },
+      "matched_prefix": {
+        "crossing": {
+          "paint": 390.05853,
+          "picked_up": 74.22389,
+          "tag": 39.049053741253466,
+          "tag_pickup": 74.22388638553116,
+          "sheet": 136.2364003776735,
+          "sheet_tag": 19.335243054319257,
+          "pressure": 114.98656470312228,
+          "pressure_tag": 15.521618576682613,
+          "brush_tag": 35.17482542827914,
+          "canvas_tag": 392.7575753296195,
+          "balances": [
+            4.6e-05,
+            9.710110253990933e-05
+          ],
+          "rgb_sha256": "3361c5c1cdb2464eb680b1e27a4198903c8833ed3daebf67885611f1291f3259",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 266,
+            "sites_ge_5_um": 2559
+          }
+        },
+        "prints": [
+          {
+            "paint": 129.36017,
+            "picked_up": 0.0,
+            "tag": 21.508547788129505,
+            "tag_pickup": 0.0,
+            "sheet": 11.764238985646701,
+            "sheet_tag": 0.653985670912198,
+            "pressure": 39.09911122417518,
+            "pressure_tag": 9.179234972367912,
+            "brush_tag": 13.666279458657963,
+            "canvas_tag": 414.26612305740366,
+            "balances": [
+              7.6e-05,
+              9.534293951674044e-05
+            ],
+            "rgb_sha256": "d5a15d62b954e07fa4a93d79b980f8437bc7fdd8177aa49c683f72406080e2e7"
+          },
+          {
+            "paint": 114.30023,
+            "picked_up": 0.0,
+            "tag": 7.782052158630934,
+            "tag_pickup": 0.0,
+            "sheet": 11.708679613196681,
+            "sheet_tag": 0.24836025155073466,
+            "pressure": 38.664382580441725,
+            "pressure_tag": 3.7223410332834788,
+            "brush_tag": 5.884227630095028,
+            "canvas_tag": 422.04817519089306,
+            "balances": [
+              4e-06,
+              9.503801305754678e-05
+            ],
+            "rgb_sha256": "ee224f79a96ecba448e01515827eb5388eb1dad19f5d7756e8ce4c718f288a36"
+          }
+        ],
+        "final_rgb_vs_stock": {
+          "changed": 27697,
+          "max_code": 83,
+          "mean_code": 0.18487962962962962
+        }
+      },
+      "matched_prefix_verified": true,
+      "from_first_load": {
+        "donor": {
+          "paint": 426.90854,
+          "picked_up": 0.0,
+          "tag": 426.90854611682096,
+          "tag_pickup": 0.0,
+          "sheet": 18.195812647096027,
+          "sheet_tag": 18.195812647096027,
+          "pressure": 126.181349489638,
+          "pressure_tag": 126.181349489638,
+          "brush_tag": 2140.032202631235,
+          "canvas_tag": 426.9085431116243,
+          "balances": [
+            0.000112,
+            0.0001126212458189002
+          ],
+          "rgb_sha256": "7a32b809c758dd5110718a194dc1c22770236a9c8e19837cce3e9cddfe4b6103"
+        },
+        "initial": {
+          "sha256": {
+            "rgb": "7a32b809c758dd5110718a194dc1c22770236a9c8e19837cce3e9cddfe4b6103",
+            "paint": "7d64adb4b6af15e57faeee0e967ccd4db963c031411cbd0efc86cb6a7e855d93",
+            "tagged": "7d64adb4b6af15e57faeee0e967ccd4db963c031411cbd0efc86cb6a7e855d93",
+            "mobile": "71c2a4d4ea01cce92a83e6a6f701a74f64e09c5c182d7aa1c7239af2317f0530",
+            "hairs": "0a8af49669dbb36d3aab387a5d1f4d1507083b0c467edfa3776206588ef2b15d"
+          },
+          "stripe": {
+            "native_volume": 426.9085431116243,
+            "sites_ge_5_um": 13424,
+            "peak_um": 55.203330993652344
+          },
+          "initial_brush": {
+            "tip": [
+              391.26834297180176,
+              0.0
+            ],
+            "belly": [
+              1583.9251441955566,
+              0.0
+            ],
+            "skin": [
+              348.5635542869568,
+              0.0
+            ],
+            "pocket": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "crossing": {
+          "paint": 390.05853,
+          "picked_up": 74.22388,
+          "tag": 39.04905136724591,
+          "tag_pickup": 74.22388117114338,
+          "sheet": 136.23640326036553,
+          "sheet_tag": 19.335242384771526,
+          "pressure": 114.98655456167336,
+          "pressure_tag": 15.521619500661172,
+          "brush_tag": 35.17482622065737,
+          "canvas_tag": 391.73371226474416,
+          "balances": [
+            4.6e-05,
+            0.00011724746855179546
+          ],
+          "rgb_sha256": "ff74c74b3e9253856b77f3ffa8b2de2e03642cf220d266dff60c1ff99221345e",
+          "tail": {
+            "start_x": 191,
+            "last_x_ge_1_um": 266,
+            "sites_ge_5_um": 2559
+          }
+        },
+        "prints": [
+          {
+            "paint": 129.36017,
+            "picked_up": 0.0,
+            "tag": 21.50854833521435,
+            "tag_pickup": 0.0,
+            "sheet": 11.764239124217946,
+            "sheet_tag": 0.6539857041330297,
+            "pressure": 39.099110420508644,
+            "pressure_tag": 9.17923597063971,
+            "brush_tag": 13.66628004559739,
+            "canvas_tag": 413.2422605414109,
+            "balances": [
+              8e-05,
+              0.00011514586185512599
+            ],
+            "rgb_sha256": "9a978464c85e824e7c21da05869cdd3b53ce8c38c899ff8239a2e5e36e81a76d"
+          },
+          {
+            "paint": 114.30023,
+            "picked_up": 0.0,
+            "tag": 7.782052138955552,
+            "tag_pickup": 0.0,
+            "sheet": 11.708679439107724,
+            "sheet_tag": 0.24836023230108295,
+            "pressure": 38.664384107572914,
+            "pressure_tag": 3.7223417117071924,
+            "brush_tag": 5.884227789711672,
+            "canvas_tag": 421.0243126628809,
+            "balances": [
+              2.6e-05,
+              0.0001152802775550299
+            ],
+            "rgb_sha256": "939dc1fcb3a85c3a477de8b64c48185bef0077626f4dd61ec5b995460f3f2087"
+          }
+        ],
+        "prefix_rgb_vs_stock": {
+          "changed": 2248,
+          "max_code": 7,
+          "mean_code": 0.010785185185185186
+        },
+        "crossing_rgb_vs_matched": {
+          "changed": 2253,
+          "max_code": 7,
+          "mean_code": 0.010794444444444445
+        },
+        "final_rgb_vs_matched": {
+          "changed": 2253,
+          "max_code": 7,
+          "mean_code": 0.010794444444444445
+        }
+      }
+    }
+  }
+}
