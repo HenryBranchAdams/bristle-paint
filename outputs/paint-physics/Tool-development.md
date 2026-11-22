@@ -50,7 +50,16 @@ The active work started from [22d3a12](https://github.com/HenryBranchAdams/brist
 | Prepared support, optics and registered measurements | [Bristle Paint · prepared ground, optics and physical validation](codex://threads/6b036fd9-724c-83e9-a904-32badd05e0d6) | `roadmap/physical-validation` |
 | Evaluation runner and first end-to-end comparison | [Bristle Paint #13 · evaluation foundation](codex://threads/6b036ffe-5058-83ea-999e-224448b060c6) | `roadmap/evaluation-foundation` |
 
-The evaluation foundation establishes the contract for [#14–#18](Roadmap.md#evaluation-and-release-checks). Review material comparisons and compatibility in their topic branches, then replay a representative painted passage on the combined configuration. Use a fresh agent for the authoring and revision check.
+The evaluation foundation landed at [926faf9](https://github.com/HenryBranchAdams/bristle-paint/commit/926faf9). The follow-on branches use its [v1 contract](../../evaluation/README.md#shared-v1-extension-points).
+
+| Issue | Cloud chat | Working branch |
+| --- | --- | --- |
+| #14 Native correctness and replay | [Bristle Paint #14 · native correctness and replay](codex://threads/6b037369-cd60-83ea-a461-67bb1504a0fa) | `roadmap/eval-native` |
+| #15 Matched visual evidence | [Bristle Paint #15 · matched visual evidence](codex://threads/6b037358-f82c-83ea-a062-0087dc3130f7) | `roadmap/eval-visual` |
+| #16 Performance workloads | [Bristle Paint #16 · comparable performance workloads](codex://threads/6b037361-f7a8-83e8-9ed3-3d28db1dc0f0) | `roadmap/eval-performance` |
+| #17 CI and baseline history | [Bristle Paint #17 · evaluation CI and baseline history](codex://threads/6b037371-36d8-83e9-84be-29a900fb10ea) | `roadmap/eval-ci` |
+
+Review material comparisons and compatibility in their topic branches, then replay a representative painted passage on the combined configuration. Use a fresh agent for the authoring and revision check. [Evaluation sequencing](Roadmap.md#evaluation-and-release-checks)
 
 ## Earlier cloud work
 
