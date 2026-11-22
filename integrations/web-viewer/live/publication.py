@@ -1,0 +1,249 @@
+"""Read-only local publication of committed native surfaces."""
+from dataclasses import dataclass, replace
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from mimetypes import guess_type
+import re
+import shutil
+from socket import SHUT_RDWR
+from socketserver import ThreadingMixIn
+import sys
+from threading import Condition, Lock, Thread
+from time import perf_counter
+from urllib.parse import unquote, urlsplit
+from uuid import uuid4
+
+from native_surface import MAX_INT, Update, encode, extract, make_update
+
+
+@dataclass(frozen=True)
+class Publication:
+    target: str
+    full: bytes
+    base: str | None = None
+    patch: bytes | None = None
+
+    def select(self, after):
+        if after == self.target:
+            return None
+        return self.patch if after == self.base and self.patch is not None else self.full
+
+
+def cursor(snapshot):
+    return f"{snapshot.layout.epoch}.{snapshot.stamp.sequence}"
+
+
+class Server(ThreadingMixIn, HTTPServer):
+    request_queue_size = 8
+    client_limit = 4
+
+    def __init__(self, port, bridge):
+        self.bridge = bridge
+        self.clients = set()
+        self.client_lock = Lock()
+        super().__init__(("127.0.0.1", port), Handler)
+
+    def process_request(self, request, address):
+        with self.client_lock:
+            if len(self.clients) >= self.client_limit:
+                self.shutdown_request(request)
+                return
+            self.clients.add(request)
+        request.settimeout(2)
+        try:
+            super().process_request(request, address)
+        except BaseException:
+            with self.client_lock:
+                self.clients.remove(request)
+            raise
+
+    def process_request_thread(self, request, address):
+        try:
+            super().process_request_thread(request, address)
+        finally:
+            with self.client_lock:
+                self.clients.remove(request)
+
+    def handle_error(self, request, address):
+        if not isinstance(sys.exception(), (BrokenPipeError, ConnectionResetError, TimeoutError)):
+            super().handle_error(request, address)
+
+    def server_close(self):
+        with self.client_lock:
+            for request in self.clients:
+                try:
+                    request.shutdown(SHUT_RDWR)
+                except OSError:
+                    pass
+        super().server_close()
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
+            self.send_error(403)
+            return
+        url = urlsplit(self.path)
+        bridge = self.server.bridge
+        if url.path == "/surface":
+            after = url.query.removeprefix("after=")
+            if url.query and not re.fullmatch(r"after=[0-9a-f]{32}\.[0-9]{1,16}", url.query):
+                self.send_error(400)
+                return
+            publication, error = bridge.current()
+            if error or publication is None:
+                self.send_error(503, "Surface unavailable")
+                return
+            data = publication.select(after)
+            self.send_response(204 if data is None else 200)
+            self.send_header("Cache-Control", "no-store")
+            if data is not None:
+                self.send_header("Content-Type", "application/octet-stream")
+                self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            if data is not None:
+                start = perf_counter()
+                self.wfile.write(data)
+                bridge.record("delivery", bytes=len(data), ms=elapsed(start))
+            return
+
+        relative = unquote(url.path).lstrip("/") or "index.html"
+        if "\x00" in relative:
+            self.send_error(404)
+            return
+        path = (bridge.assets / relative).resolve()
+        if not path.is_relative_to(bridge.assets) or not path.is_file():
+            self.send_error(404)
+            return
+        with path.open("rb") as source:
+            self.send_response(200)
+            self.send_header("Content-Type", guess_type(path.name)[0] or "application/octet-stream")
+            self.send_header("Content-Length", str(path.stat().st_size))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            shutil.copyfileobj(source, self.wfile)
+
+
+def elapsed(start):
+    return round((perf_counter() - start) * 1000, 3)
+
+
+class LiveSurface:
+    def __init__(self, session, assets, port, crop=None, *, metrics=False):
+        self.assets = assets.resolve()
+        if not (self.assets / "index.html").is_file():
+            raise ValueError("live viewer assets must contain index.html")
+        self.crop = crop
+        self.metrics = metrics
+        self.condition = Condition()
+        self.closed = False
+        self.capture_error = False
+        self.encode_error = False
+        self.pending = None
+        self.latest = None
+        self.owner_layout = None
+        self.owner_stamp = None
+        self.previous = None
+        start = perf_counter()
+        with session.db:
+            session.db.execute("BEGIN")
+            session.sync()
+            initial = self.capture(session)
+        self.record("initial-restore-extract", revision=session.revision, ms=elapsed(start))
+        self.publish(initial)
+        self.server = Server(port, self)
+        self.encoder = Thread(target=self.encode_pending, name="bristle-surface-encoder")
+        self.http = Thread(target=self.server.serve_forever, name="bristle-surface-http")
+        self.encoder.start()
+        self.http.start()
+
+    @property
+    def url(self):
+        return f"http://127.0.0.1:{self.server.server_port}/"
+
+    def record(self, stage, **values):
+        if self.metrics:
+            print(f"live-surface {stage} " + " ".join(f"{k}={v}" for k, v in values.items()),
+                  file=sys.stderr, flush=True)
+
+    def capture(self, session):
+        layout, stamp = self.owner_layout, self.owner_stamp
+        exhausted = stamp is None or stamp.sequence == MAX_INT
+        epoch = uuid4().hex if exhausted else layout.epoch
+        target = extract(session.engine, painting=session.identity, epoch=epoch,
+                         sequence=0 if exhausted else stamp.sequence + 1,
+                         revision=session.revision, digest=session.digest, crop=self.crop)
+        if not exhausted and (layout != target.layout or target.stamp.revision < stamp.revision
+                              or target.stamp.native_ms < stamp.native_ms
+                              or (target.stamp.revision == stamp.revision and target.stamp.digest != stamp.digest)):
+            target = replace(target, layout=replace(target.layout, epoch=uuid4().hex),
+                             stamp=replace(target.stamp, sequence=0))
+        self.owner_layout, self.owner_stamp = target.layout, target.stamp
+        return target
+
+    def committed(self, session):
+        start = perf_counter()
+        try:
+            target = self.capture(session)
+        except Exception:
+            with self.condition:
+                self.capture_error = True
+                self.owner_stamp = None
+                self.pending = None
+            return
+        with self.condition:
+            if not self.closed:
+                self.pending = target, elapsed(start)
+                self.condition.notify()
+
+    def publish(self, target):
+        previous = self.previous
+        start = perf_counter()
+        update = make_update(previous, target)
+        compare_ms = elapsed(start)
+        start = perf_counter()
+        full = encode(target)
+        patch = encode(update) if isinstance(update, Update) else None
+        publication = Publication(cursor(target), full, cursor(previous) if patch is not None else None, patch)
+        with self.condition:
+            self.latest = publication
+            self.previous = target
+            self.encode_error = False
+            if self.owner_stamp == target.stamp and self.owner_layout == target.layout:
+                self.capture_error = False
+        self.record("encode", revision=target.stamp.revision, compare_ms=compare_ms, ms=elapsed(start),
+                    full_bytes=len(full), patch_bytes=len(patch) if patch is not None else 0)
+
+    def encode_pending(self):
+        while True:
+            with self.condition:
+                self.condition.wait_for(lambda: self.closed or self.pending is not None)
+                if self.closed:
+                    return
+                (target, extract_ms), self.pending = self.pending, None
+            try:
+                self.record("extract", revision=target.stamp.revision, ms=extract_ms)
+                self.publish(target)
+            except Exception as exc:
+                with self.condition:
+                    self.encode_error = True
+                self.record("encode-error", reason=exc)
+
+    def current(self):
+        with self.condition:
+            return self.latest, self.capture_error or self.encode_error
+
+    def close(self):
+        with self.condition:
+            if self.closed:
+                return
+            self.closed = True
+            self.pending = None
+            self.condition.notify()
+        self.server.shutdown()
+        self.server.server_close()
+        self.http.join()
+        self.encoder.join()
+        self.latest = self.previous = None

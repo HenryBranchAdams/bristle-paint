@@ -1,0 +1,145 @@
+"""Run from the checkout root with python -m unittest discover -s integrations/web-viewer/live."""
+from http.client import HTTPConnection
+import json
+from pathlib import Path
+from socket import create_connection
+import struct
+import sys
+from tempfile import TemporaryDirectory
+from time import perf_counter, sleep
+import unittest
+from urllib.parse import urlsplit
+
+VIEWER = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(VIEWER.parents[1] / "engine"))
+
+from native_surface import Snapshot, Update, apply, decode
+from paint import Session, new_session
+from publication import LiveSurface, cursor
+
+CROP = (12, 40, 110, 40)
+
+
+class LiveTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.assets = self.root / "assets"
+        self.assets.mkdir()
+        (self.assets / "index.html").write_text("live test")
+        self.study = json.loads((VIEWER / "fixtures/study.json").read_text())
+        self.session = self.open_session("study")
+        self.bridge = LiveSurface(self.session, self.assets, 0, CROP)
+        self.session.on_commit = self.bridge.committed
+        self.addCleanup(self.bridge.close)
+        self.port = urlsplit(self.bridge.url).port
+
+    def open_session(self, name):
+        path = self.root / name
+        new_session(path, {**self.study, "actions": []})
+        session = Session(path)
+        self.addCleanup(session.close)
+        return session
+
+    def request(self, path="/surface", method="GET"):
+        with_connection = HTTPConnection("127.0.0.1", self.port, timeout=2)
+        try:
+            with_connection.request(method, path)
+            response = with_connection.getresponse()
+            return response.status, response.read()
+        finally:
+            with_connection.close()
+
+    def committed_frame(self, revision, after=None):
+        path = "/surface" + (f"?after={cursor(after)}" if after else "")
+        deadline = perf_counter() + 5
+        while perf_counter() < deadline:
+            status, data = self.request(path)
+            if status == 200:
+                frame = decode(data)
+                if frame.stamp.revision == revision:
+                    return frame
+            sleep(.01)
+        self.fail(f"no live frame for revision {revision}")
+
+    def perform(self, index):
+        action = dict(self.study["actions"][index])
+        if action["op"] == "stroke":
+            action["preview"] = False
+        return self.session.handle(dict(id=f"fixture-{index}", **action))
+
+    def test_commits_recovery_and_observation(self):
+        ground = self.committed_frame(0)
+        self.assertIsInstance(ground, Snapshot)
+        self.assertEqual(self.request("/"), (200, b"live test"))
+        self.assertEqual(self.request("/surface", "POST")[0], 501)
+        self.perform(0)
+        frame = self.committed_frame(1, ground)
+        self.assertIsInstance(frame, Update)
+        self.assertEqual(frame.tiles, ())
+        loaded = apply(ground, frame)
+        self.assertTrue(self.perform(0)["repeated"])
+        with self.assertRaises(ValueError):
+            self.session.handle(dict(op="wait", id="bad", seconds=-1))
+        self.session.sync()
+        self.assertEqual(self.session.revision, 1)
+        self.assertEqual(self.request(f"/surface?after={cursor(loaded)}")[0], 204)
+
+        self.perform(1)
+        brush = self.committed_frame(2, loaded)
+        self.assertIsInstance(brush, Update)
+        self.perform(2)
+        knife = self.committed_frame(3, loaded)
+        self.assertIsInstance(knife, Snapshot)
+        self.assertIs(apply(knife, brush), knife)
+        self.perform(3)
+        pad = apply(knife, self.committed_frame(4, knife))
+        self.assertEqual(pad, self.committed_frame(4))
+        self.session.handle(dict(op="wait", id="rest", seconds=.1))
+        rest = apply(pad, self.committed_frame(5, pad))
+        self.assertGreater(rest.stamp.native_ms, pad.stamp.native_ms)
+        engine = self.session.engine
+        before = (self.session.revision, self.session.digest, engine.stats(), engine.brush_inventory("flat"))
+        capture = rest.layout.capture
+        direct_height = engine.surface("free_surface_um", capture)
+        self.assertEqual(rest.height, struct.pack(f"<{len(direct_height)}f", *direct_height))
+        self.assertEqual(rest.rgb, engine.pixels(capture, albedo=True)[2])
+        for _ in range(8):
+            self.assertEqual(self.committed_frame(5), rest)
+        self.assertEqual(before, (self.session.revision, self.session.digest,
+                                  engine.stats(), engine.brush_inventory("flat")))
+
+        replacement = self.open_session("replacement")
+        self.bridge.committed(replacement)
+        replaced = self.committed_frame(0, rest)
+        self.assertIsInstance(replaced, Snapshot)
+        self.assertNotEqual(rest.layout.epoch, replaced.layout.epoch)
+        self.assertEqual(apply(rest, replaced, replace_epoch=True), replaced)
+
+    def test_slow_connections_leave_writer_and_cleanup_independent(self):
+        clients = []
+        try:
+            for _ in range(self.bridge.server.client_limit):
+                client = create_connection(("127.0.0.1", self.port), timeout=1)
+                clients.append(client)
+                client.sendall(b"GET /surface HTTP/1.1\r\n")
+            deadline = perf_counter() + 1
+            while len(self.bridge.server.clients) < len(clients) and perf_counter() < deadline:
+                sleep(.005)
+            self.assertEqual(len(self.bridge.server.clients), len(clients))
+            self.perform(0)
+            self.perform(1)
+            self.assertEqual(self.session.revision, 2)
+            self.assertEqual(len(self.bridge.server.clients), len(clients))
+            start = perf_counter()
+            self.bridge.close()
+            self.assertLess(perf_counter() - start, 1.5)
+            self.assertFalse(self.bridge.server.clients)
+            self.assertFalse(self.bridge.encoder.is_alive())
+            self.assertFalse(self.bridge.http.is_alive())
+            with self.assertRaises(OSError):
+                create_connection(("127.0.0.1", self.port), timeout=1)
+        finally:
+            for client in clients:
+                client.close()
