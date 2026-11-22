@@ -1,0 +1,57 @@
+{
+  "model_stroke_ms": 308.5882352941176,
+  "residual_basis": "pressure_and_rest",
+  "bands": {
+    "front": {
+      "area_mm2": 2.5000000000000018,
+      "predicted": {
+        "total_mm3": 0.0002172341899946223,
+        "brush_exchange_mm3": -0.00025166808378586684,
+        "displacement_mm3": 0.00046890227378048905,
+        "tagged_displacement_mm3": 0.0001866822424578588
+      },
+      "compared": {
+        "area_mm2": 1.6599999999999984,
+        "measured_mm3": -0.06639999999999993,
+        "predicted_mm3": 0.00021239291522650818,
+        "residual_mm3": 0.06661239291522644
+      }
+    },
+    "left": {
+      "area_mm2": 2.750000000000001,
+      "predicted": {
+        "total_mm3": -0.01144128798544404,
+        "brush_exchange_mm3": -0.011573329436183995,
+        "displacement_mm3": 0.00013204145073995573,
+        "tagged_displacement_mm3": 0.0003353754509358716
+      },
+      "compared": {
+        "area_mm2": 2.75,
+        "measured_mm3": -0.11000000000000001,
+        "predicted_mm3": -0.011441287985444039,
+        "residual_mm3": 0.09855871201455597
+      }
+    },
+    "right": {
+      "area_mm2": 2.750000000000001,
+      "predicted": {
+        "total_mm3": -0.07008210284411909,
+        "brush_exchange_mm3": -0.0700134174315516,
+        "displacement_mm3": -6.86854125674783e-05,
+        "tagged_displacement_mm3": 0.0003919560737205019
+      },
+      "compared": {
+        "area_mm2": 1.4080000000000015,
+        "measured_mm3": -0.05632000000000005,
+        "predicted_mm3": -0.03704522105038169,
+        "residual_mm3": 0.019274778949618362
+      }
+    }
+  },
+  "capture_ms": [
+    306.5882352941176,
+    311.5882352941176
+  ],
+  "maximum_used_offset_ms": 3.0,
+  "paired": true
+}

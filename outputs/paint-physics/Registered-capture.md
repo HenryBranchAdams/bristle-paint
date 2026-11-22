@@ -70,6 +70,27 @@ In a weighed-charge design, set `crossing.record_inventory` to `true` to freeze 
 
 Supply any measured endpoint. The score reports paired net changes and the brush-plus-canvas closure where all necessary readings exist. The release reading is the donor still on the brush after it lifts. The change between the two readings is the net gain. The model separately logs gross pickup and deposition, both of which can be larger than the net gain. Register the wet relief ahead and beside the brush and keep an untouched same-age witness to locate the displaced paint. A manufactured control shifts 0.004 mg of donor between the observed endpoints while keeping the balance closed. The score recovers the two opposite residuals and leaves the combined donor balance unscored when one assay is missing. Receiver export members reproduce exactly with the option off or on. [Manufactured crossing control](evidence/tip-drawdown/crossing-inventory.json)
 
+### Compare moving wet relief ahead of and beside the brush
+
+Freeze `crossing.relief` with the current engine. Specify one small crop on native cell edges. Choose the three bands from the registered specimen and handle motion before running the prediction. The crop and bands use `[x, y, width, height]` in millimetres from the study origin. The observer records the first native pose at or after `stroke_ms`. Its actual time is saved with the fields.
+
+```json
+{
+  "crop_xywh_mm": [0, 0, 15, 15],
+  "stroke_ms": 305,
+  "maximum_offset_ms": 6,
+  "bands_xywh_mm": {
+    "front": [7.8, 6.5, 1.25, 2],
+    "left": [5.6, 5.05, 2.2, 1.25],
+    "right": [5.6, 8.75, 2.2, 1.25]
+  }
+}
+```
+
+Register the wet region immediately before the crossing and at that stroke time on the same axes and vertical datum. Use an unchanged same-age witness to check drift and keep cells obscured by the brush invalid. Supply an NPZ with signed `height_change_um` from the calibrated heights (later minus earlier), a boolean `valid` mask, `pitch_xy_mm` and `origin_xy_mm`. The origin is the upper-left cell **edge** in specimen coordinates. The bands can cut cells and the two rasters can have different pitches. In `crossing.registered_relief`, give the NPZ `file`, the frozen `ground_scan_id`, and `capture_ms` as the start and end of acquisition measured from the first stroke pose. An instantaneous capture may use the same timestamp twice. The score pairs the scan when both times fall within the frozen tolerance around the sampled pose.
+
+The score compares signed volume change on exactly the shared valid area in each band. It reports the full band area and the area that could be compared. Inside the replay, subtracting logged brush-to-canvas exchange from the signed change estimates paint moved by pressure when resting flow is off. The replay includes both contributions when resting flow is enabled. The model also tracks how much of this displaced volume was tagged donor. A physical height scan measures net relief change, which combines exchange and displacement. Use synchronized weighing or a control without brush deposition to test the partition. The manufactured comparison uses offset cells, an occluded region, a negative film change and an acquisition that ran too late. The ordinary receiver outputs replay identically with this option enabled. [Manufactured comparison](evidence/pressure-contact/registered-relief.json) · [Regression](bench/successive_pull_checks.py)
+
 ## Timing and ridge spacing
 
 At the terminal portion of a loaded crossing, register the visible gaps to the local thickness field. In the revised numerical comparison, 45% of the central ending was below the chosen optical contrast while only 4% of the sampled area held zero paint. A measured section through both a bright gap and a colored track would separate true ground exposure from a weakly hiding film. Record returned brush mass and the actual time and distance of unloading with that section. [Thirteen scanned endings and numerical alternatives](../flat-oil-contact-film/evidence/ending-sensitivity.json)

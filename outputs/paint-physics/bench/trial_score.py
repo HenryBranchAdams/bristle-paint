@@ -10,6 +10,7 @@ import zipfile
 import numpy as np
 
 import contact_trials
+import crossing_relief
 import score_landings
 import score_profile
 from trial_prediction import INVENTORY_MASSES, MATERIAL_KEYS, digest
@@ -373,6 +374,8 @@ def score(prediction_path, observations_path):
             identities(inputs,{"sample_id":cross["sample_id"]})
         if "inventory" in inputs and "inventory" not in cross:
             raise ValueError("freeze crossing inventory with record_inventory before scoring these observations")
+        if "registered_relief" in inputs and "relief" not in cross:
+            raise ValueError("freeze crossing relief before scoring a registered relief scan")
         observed_rows=inputs.get("landings",[])
         if not isinstance(observed_rows,list):
             raise ValueError("observed landings must be identified by stage")
@@ -405,6 +408,13 @@ def score(prediction_path, observations_path):
         landings=score_landings.score(manifest,meta["scale"],*members,base,allow_missing_mass=True)
         if "inventory" in cross:
             landings["inventory"] = score_crossing_inventory(cross["inventory"], inputs.get("inventory", {}))
+        if "relief" in cross:
+            relief = cross["relief"]
+            capture = inputs.get("registered_relief")
+            if capture is not None:
+                identities(capture, {"ground_scan_id":relief["ground_scan_id"]})
+            with np.load(member(relief["member"]),allow_pickle=False) as frozen_relief:
+                landings["relief"] = crossing_relief.compare(relief, frozen_relief, capture, observation_path)
     if any(digest((base/name).read_bytes())!=value for name,value in measured_digests.items()):
         raise ValueError("a measurement changed during scoring. Retry with the finalized capture")
     result=dict(format="flat-brush-trial-score/1",prediction_sha256=frozen_hash.hexdigest(),

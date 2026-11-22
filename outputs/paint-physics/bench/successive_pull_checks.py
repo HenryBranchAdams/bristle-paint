@@ -283,9 +283,62 @@ def verify(folder):
     failure=subprocess.run(command,text=True,capture_output=True)
     assert failure.returncode and "without reloading or wiping" in failure.stderr
     assert target.read_bytes()==frozen
+    relief = verify_crossing_relief(folder, design, meta)
     return dict(repeat_mass=result["repeat_mass"], repeat_contact=result["repeat_contact"],
                 contact_control={k:v for k,v in contact.items() if k != "frames"},
-                crossing_control=crossing_score)
+                crossing_control=crossing_score, relief_control=relief)
+
+
+def verify_crossing_relief(folder, design, baseline):
+    design = deepcopy(design)
+    design.pop("successive_pulls")
+    crossing = design["crossing"]
+    crossing["relief"] = dict(crop_xywh_mm=[0, 0, 15, 15], stroke_ms=305., maximum_offset_ms=6.,
+                              bands_xywh_mm={"front":[7.8, 6.5, 1.25, 2.],
+                                             "left":[5.6, 5.05, 2.2, 1.25], "right":[5.6, 8.75, 2.2, 1.25]})
+    design_path, output = folder/"relief-design.json", folder/"relief-frozen.zip"
+    write(design_path, design)
+    meta = pred.prediction(design_path, output)
+    relief = meta["crossing"]["relief"]
+    assert relief["residual_basis"] == "pressure_and_rest"
+    assert 305. <= relief["model_stroke_ms"] < 311.
+    assert meta["crossing"]["inventory"] == baseline["crossing"]["inventory"]
+    for member in ("straight.npz", "first.zip", "second.zip"):
+        assert meta["member_sha256"][member] == baseline["member_sha256"][member]
+    with ZipFile(output) as pack, np.load(io.BytesIO(pack.read(relief["member"]))) as fields:
+        difference = fields["height_change_um"] - fields["brush_exchange_um"]
+        assert np.abs(difference).max() > .1
+        np.testing.assert_allclose(difference.sum(axis=(1,2)) * .2**2 / 1000, 0, atol=2e-7)
+
+    # Offset scanner cells cut both model cells and the frozen band edges.
+    # The invalid part of the front and the short right scan stay unmeasured.
+    mask = np.broadcast_to(np.arange(25)<20, (24,25))
+    scan = folder/"relief-scan.npz"
+    np.savez_compressed(scan, height_change_um=np.where(mask, -40., np.nan), valid=mask,
+                        pitch_xy_mm=[.16, .19], origin_xy_mm=[5.43, 4.83])
+    when = relief["model_stroke_ms"]
+    capture = dict(file=scan.name, ground_scan_id=relief["ground_scan_id"], capture_ms=[when-2, when+3])
+    observed = dict(format="flat-brush-observations/1", material=design["material"],
+                    crossing=dict(sample_id=crossing["sample_id"], registered_relief=capture))
+    path = folder/"relief-observations.json"
+    write(path, observed)
+    result = trial_score.score(output, path)["crossing"]["relief"]
+    assert result["paired"] and result["maximum_used_offset_ms"] == 3.
+    for name, area in (("front", .83*2), ("left", 2.2*1.25), ("right", 2.2*.64)):
+        band = result["bands"][name]
+        np.testing.assert_allclose([band["compared"]["area_mm2"], band["compared"]["measured_mm3"]],
+                                   [area, -.040*area], atol=1.e-12, rtol=0)
+        model = band["predicted"]
+        np.testing.assert_allclose(model["total_mm3"], model["brush_exchange_mm3"]+model["displacement_mm3"], atol=1e-12)
+    capture["capture_ms"][1] += 4
+    write(path, observed)
+    late = trial_score.score(output, path)["crossing"]["relief"]
+    assert not late["paired"] and all(row["compared"] is None for row in late["bands"].values())
+    capture["ground_scan_id"] = "misregistered-scan"
+    write(path, observed)
+    expect_failure(lambda:trial_score.score(output,path), "ground_scan_id")
+    expect_failure(lambda:trial_score.score(folder/"frozen.zip",path), "freeze crossing relief")
+    return result
 
 
 if __name__=="__main__":

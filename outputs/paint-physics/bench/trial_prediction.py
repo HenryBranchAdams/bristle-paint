@@ -14,6 +14,7 @@ import zipfile
 import numpy as np
 
 import contact_trials
+import crossing_relief
 import volume_scale
 from score_landings import identity
 
@@ -150,11 +151,14 @@ def checkpoint(study, spec, name, brush):
     return rev
 
 
-def walk(engine, actions):
+def walk(engine, actions, observed=None):
     chain = revision_id(ENGINE_ID,encode(engine.config))
     yield 0,chain
     for rev,action in enumerate(actions,1):
-        engine.apply(action)
+        if observed and rev in observed:
+            observed[rev](action)
+        else:
+            engine.apply(action)
         chain = revision_id(chain,encode(action))
         yield rev,chain
 
@@ -411,12 +415,26 @@ def landing_fields(study,spec,brush_name,scale,folder):
     if any(a["op"]!="wait" for a in study["actions"][revisions[1]:max(reads)]):
         raise ValueError("after the second landing use the recorded rest to observe these coupons")
     results = [{},{}]
+    relief = None
     with Engine(study) as brush:
         pitch=scale["mm_per_material_unit"]/brush.pixels_per_unit
         crops=[coupon_crop(brush,l["coupon_xywh_mm"],pitch) for l in (first,second)]
         if rectangles_overlap(*crops):
             raise ValueError("the two receiving coupons must have disjoint physical areas")
-        for rev,chain in walk(brush,study["actions"][:max(reads)]):
+        observers = {}
+        if "relief" in spec:
+            if ENGINE_ROOT.resolve() != engine_path(ACTIVE_RELEASE).resolve():
+                raise ValueError("freezing crossing relief requires the current engine")
+            settings = crossing_relief.settings(spec["relief"], study["actions"][crossing-1]["points"][-1][0])
+            crop = coupon_crop(brush, settings["crop_xywh_mm"], pitch)
+
+            def observe_relief(action):
+                nonlocal relief
+                relief = crossing_relief.freeze(brush, action, crop, pitch, scale["paint_unit_um"], settings,
+                                                folder/crossing_relief.MEMBER)
+
+            observers[crossing] = observe_relief
+        for rev,chain in walk(brush,study["actions"][:max(reads)],observers):
             if record_inventory and rev in (crossing-1, crossing):
                 stats = brush.stats()
                 phase = "before" if rev < crossing else "release"
@@ -451,6 +469,8 @@ def landing_fields(study,spec,brush_name,scale,folder):
     result = dict(sample_id=spec["sample_id"],crossing_revision=crossing,revision_id=crossing_chain,landings=results)
     if record_inventory:
         result["inventory"] = inventory
+    if relief is not None:
+        result["relief"] = dict(relief, ground_scan_id=spec["ground_scan_id"], member=crossing_relief.MEMBER)
     return result
 
 
@@ -529,6 +549,8 @@ def prediction(design_path,output):
         straight=straight_fields(effective[1],specs[1],straight_rev,scale,folder,brush)
         crossing=landing_fields(effective[2],specs[2],brush,scale,folder)
         members=["straight.npz","first.zip","second.zip"]
+        if "relief" in crossing:
+            members.append(crossing["relief"]["member"])
         series=[successive_fields(study,spec,brush,scale,folder,i)
                 for i,(study,spec) in enumerate(zip(effective[3:],sequences),1)]
         members.extend(row["member"] for run in series for row in run["pulls"])

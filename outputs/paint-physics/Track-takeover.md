@@ -80,6 +80,16 @@ The thick-oil scan was pale through 14.7% of its occupied lateral spans, with pa
 
 The native Counterweight region replayed the same first 387 actions in both arms. The archived 2.2 mm-flat turn changes ferrule angle by almost 90°. The comparison holds that angle at its initial value. It leaves the exact original path, timing, pressure, lean and starting inventory fixed. The tip becomes narrower in the original curve's wake, changing 4,136 pixels by at least five RGB codes. It deposits 119.11 units with the angle held against 121.31 in the archived turn. The next two pulls move the same gesture to separate painted patches, add a lift, and use the remaining charge. Gross deposits stay within 0.3%. Paint passively tagged in the first patch prints 2.60 and 0.61 units on those landings, against 3.55 and 0.78 after the archived turn. The later images stay close. The measured difference in transported paint survives that similar appearance. [Accumulated paint and native branches](evidence/curved-contact/Native-turn.png) · [Reproducible paths and origin ledger](evidence/curved-contact/counterweight.json)
 
+### Stop pressure at dry sites inside the contact
+
+A bench variant lets a dry cell under a loaded tip receive paint and stops it relaying the pressure parcel on the same step. A newly wetted cell can relay on the next step. This changes only pressure routing. Both brushes have the same starting charge, contact geometry and direct transfer.
+
+On the 50 µm confined-puddle test with 32 downward increments, paint beyond the plate falls from 21.1% to 0.005%. The radius containing 99% of the paint falls from 2.810 to 1.312 mm. The filled-gap prediction is 0.668 mm. The tested rule still runs ahead of the wet front at finer movement sampling. It retains excess paint under the plate when the press happens in one large increment. With two translating, overlapping tips on a wet film, the forward pile is unchanged at 24–384 movements and the side pile changes by less than 0.6%. A duplicate tip and a held pose add no displacement. [Confined-puddle geometry](Confined-paint.md) · [Plate and moving-tip controls](evidence/pressure-contact/controls.json)
+
+All three wiped pulls retained continuous paint through their central windows on both the prepared proxy and the smooth control. On prepared ground at 50 µm, the third pull had less area below 1 µm, falling from 34.6% to 31.5%. At 25 µm it rose from 38.4% to 38.7%. The largest change in gross delivery on a wiped pull was 0.11%. The loaded first pull kept its body but displaced roughly a quarter less paint on the prepared proxy. Through an already wet stripe, pickup and the two later blue deposits changed by less than 0.3%. [Successive pulls and support controls](evidence/pressure-contact/clean.json) · [Tagged crossing and two prints](evidence/pressure-contact/wet.json)
+
+On a separate three-pass water passage in *The Last Light on the Sound*, the first mark reproduced exactly. In the third view, only 9 of 11,819 pixels changed by at least five RGB codes at the usual movement step, and 6 at half the step. The painted tracks and edges read the same at native size. Keep this rule in the bench. The registered crossing can now test how much paint piles up in front and on both sides at one measured contact time. [Matched painted passage](evidence/pressure-contact/Sound.png) · [Native measurements](evidence/pressure-contact/painting.json) · [Registered wet relief](Registered-capture.md#compare-moving-wet-relief-ahead-of-and-beside-the-brush)
+
 ## Replay
 
 The example holds a charge through all three marks. It exports an ordinary study whose only angle edit is in the first body.
@@ -114,3 +124,5 @@ python3 bench/curved_contact.py --example curve-and-two-pulls.json
 python3 paint.py render curve-and-two-pulls.json curve-and-two-pulls.png
 python3 bench/curved_passage.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/curve-on-paint
 ```
+
+Run `python3 bench/pressure_contact.py controls --output /path/to/pressure-contact` for the confined and moving-tip controls. The same command accepts `clean`, `wet` or `painting` for the transfers and marked passages.
