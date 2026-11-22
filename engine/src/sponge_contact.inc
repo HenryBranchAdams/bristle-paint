@@ -9,7 +9,8 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
         return;
 
     struct Pore { double u, v, inverse_width, inverse_depth, recess; };
-    std::array<Pore, 23> pores;
+    constexpr size_t interior_pores = 23;
+    std::array<Pore, interior_pores + 7> pores;
     uint32_t state = tool.pattern_seed;
     auto sample = [&]() {
         uint32_t bits = (state += 0x9e3779b9u);
@@ -17,12 +18,22 @@ void sponge_contact(WetTool &tool, const WetToolStep &step) {
         bits = (bits ^ (bits >> 15)) * 0x735a2d97u;
         return (bits ^ (bits >> 15)) / 4294967296.;
     };
-    for (size_t i = 0; i < pores.size(); ++i) {
+    for (size_t i = 0; i < interior_pores; ++i) {
         const double u = 2. * sample() - 1.;
         const double v = 2. * sample() - 1.;
         const double scale = (i < 7 ? .26 : .105) * (.7 + .6 * sample());
         pores[i] = {u, v, 1. / scale, 1. / (scale * (.65 + .85 * sample())),
                     .62 + .54 * sample()};
+    }
+
+    // Chambers that intersect the edge interrupt the rim of a light print.
+    const double phase = sample() * 2. * pi;
+    for (size_t i = interior_pores; i < pores.size(); ++i) {
+        const double angle = phase + (i - interior_pores) * (2. * pi / 7.) + .5 * sample();
+        const double radius = .78 + .18 * sample();
+        const double scale = .17 + .13 * sample();
+        pores[i] = {radius * std::cos(angle), radius * std::sin(angle),
+                    1. / scale, 1. / (scale * (.8 + .4 * sample())), .9 + .25 * sample()};
     }
 
     const double theta = pose.angle * pi / 180.;

@@ -1924,7 +1924,7 @@ struct Engine {
         return cell_at(x, y).bed;
     }
     float mobile_depth(const Cell &c, float t) const {
-        if (full_rework_depth>0)
+        if (full_rework_depth>0 || c.buried.amount>0)
             return float(RidgeFlow::available(c.buried,RidgeFlow::undercoat(c),c.buried_at,t,open_seconds)+
                          RidgeFlow::available(c.exposed,RidgeFlow::lower(c),c.exposed_at,t,open_seconds)+
                          RidgeFlow::available(c.pass,RidgeFlow::upper(c),c.pass_at,t,open_seconds));
@@ -3207,7 +3207,8 @@ void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int
         for (int col = x; col < x + w; ++col) {
             const Cell &c = e->canvas[size_t(row) * e->w + col];
             if (plane == 0)
-                *out++ = e->ridge.enabled() || e->full_rework_depth>0 ? float(RidgeFlow::height(c)) :
+                *out++ = (e->ridge.enabled() || e->full_rework_depth>0 || c.buried.amount>0)
+                         ? float(RidgeFlow::height(c)) :
                          c.bound + c.exposed.amount + c.pass.amount;
             else if (plane == 1)
                 *out++ = e->mobile_depth(c, t);

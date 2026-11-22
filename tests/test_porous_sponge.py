@@ -1,6 +1,8 @@
 """Native and journal checks for the porous sponge."""
 from contextlib import closing
+import gzip
 import json
+from math import fsum
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -14,7 +16,7 @@ sys.path.insert(0, str(ROOT / "bench"))
 
 from engine import config_of
 from paint import Session, new_session, session_engine
-from porous_sponge import SPONGE, dab, ledger, load, panel
+from porous_sponge import SPONGE, dab, gesture, ledger, load, pad_control, painting, panel, wipe
 
 
 class PorousSponge(unittest.TestCase):
@@ -78,6 +80,93 @@ class PorousSponge(unittest.TestCase):
         turned = print_field(1438, 55, 55, 90)
         expected = [field[(47-x)*48+y] for y in range(48) for x in range(48)]
         self.assertLess(max(abs(a-b) for a,b in zip(expected, turned, strict=True)), .0001)
+
+    def test_matched_pad_print(self):
+        doc, marks = pad_control()
+        states = {}
+        with session_engine(doc) as engine:
+            for revision, action in enumerate(doc["actions"], 1):
+                engine.apply(action)
+                states[revision] = ledger(engine)
+            matched = states[marks["pad_matched"]]["tools"]
+            self.assertGreaterEqual(matched["pad"]["load"], matched[SPONGE]["load"])
+            self.assertAlmostEqual(matched["pad"]["load"], matched[SPONGE]["load"], delta=.25)
+            self.assertAlmostEqual(matched["pad"]["donor"], matched[SPONGE]["donor"], delta=.25)
+            pad = states[marks["pad_print"]]["transfer"]["deposited"]
+            sponge = states[marks["sponge_print"]]["transfer"]["deposited"]
+            self.assertGreater(pad, 1.)
+            self.assertGreater(sponge, 5 * pad)
+            self.assertLess(abs(ledger(engine)["tagged"]["error"]), .003)
+
+    def test_revisited_layers_and_paint_supply(self):
+        doc, _ = panel()
+        with session_engine(doc) as engine:
+            for i in range(4):
+                engine.apply(load("#ac5140" if i % 2 else "#345633", .42, i % 2))
+                engine.apply(dict(load("#4a6067", .86), mode="topup"))
+                self.assertEqual(engine.wet_tool_inventory(SPONGE)["load"], 155)
+                engine.apply(dab(88, 70, .83, i * 10))
+                engine.apply(wipe(fraction=.25))
+            self.assertAlmostEqual(engine.canvas_amount(), fsum(engine.surface("amount")) / 4, delta=.003)
+            for material in ("total", "tagged"):
+                self.assertLess(abs(ledger(engine)[material]["error"]), .003)
+
+    def test_drag_refinement(self):
+        doc, _ = panel()
+        start, finish = [0, 70, 53, .62, -18], [240, 119, 53, .62, 14]
+        refined = [start, [60, 82.25, 53.0001, .62, -10], [120, 94.5, 52.9999, .62, -2],
+                   [180, 106.75, 53.0001, .62, 6], finish]
+        def drag(poses):
+            with session_engine(doc) as engine:
+                engine.apply(load("#345633"))
+                engine.apply(gesture(*poses))
+                trail = engine.surface("amount", (70, 40, 61, 26))
+                tail = sum(v for i, v in enumerate(trail) if i % 61 > 43)
+                self.assertGreater(tail, .1)
+                return engine.canvas_amount(), trail
+
+        volume, trail = drag([start, finish])
+        other_volume, other_trail = drag(refined)
+        self.assertAlmostEqual(volume, other_volume, delta=.02 * volume)
+        rms = (fsum((a-b)**2 for a,b in zip(trail, other_trail, strict=True)) / len(trail))**.5
+        self.assertLess(rms, .06)
+
+    def test_painting_keeps_foliage_local(self):
+        doc, marks = painting()
+        crop = (0, 90, 200, 85)
+        quiet = (250, 0, 350, 300)
+        with session_engine(doc) as engine:
+            for action in doc["actions"][:marks["block_in"]]:
+                engine.apply(action)
+            block = engine.pixels(crop, albedo=True)[2]
+            quiet_block = engine.pixels(quiet, albedo=True)
+            for action in doc["actions"][marks["block_in"]:]:
+                engine.apply(action)
+                state = ledger(engine)
+                self.assertLess(abs(state["total"]["error"]), .005)
+                self.assertLess(abs(state["tagged"]["error"]), .003)
+            final = engine.pixels(crop, albedo=True)[2]
+            self.assertGreater(sum(abs(a-b) > 8 for a,b in zip(block, final, strict=True)), 300)
+            self.assertEqual(engine.pixels(quiet, albedo=True), quiet_block)
+            self.assertGreater(state["tagged"]["canvas"], 10)
+
+    def test_pre_sponge_history_replays_with_implicit_defaults(self):
+        old = ROOT / "tests" / "fixtures" / "pre-sponge-defaults.sqlite.gz"
+        with TemporaryDirectory() as tmp:
+            journal = Path(tmp) / "old.sqlite"
+            journal.write_bytes(gzip.decompress(old.read_bytes()))
+            with closing(Session(journal, read_only=True)) as saved:
+                saved.sync()
+                self.assertEqual(saved.config["brushes"], {"flat": 48})
+                self.assertEqual(saved.revision, 5)
+                self.assertEqual(saved.digest, "b0c963afbb53d011283ef2951e50d1aaeadd13c160f5ee9afa7d6db4f8a02e5e")
+                with session_engine(saved.config) as current:
+                    for row in saved.db.execute("SELECT action FROM events ORDER BY rev"):
+                        current.apply(json.loads(row["action"]))
+                    self.assertEqual(saved.engine.stats(), current.stats())
+                    self.assertEqual(saved.engine.pixels(albedo=True), current.pixels(albedo=True))
+                    for field in ("amount", "tracer"):
+                        self.assertEqual(saved.engine.surface(field), current.surface(field))
 
     def test_journal_checkpoint_and_native_capture(self):
         doc, marks = panel()

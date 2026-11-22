@@ -81,12 +81,31 @@ def panel():
     return doc, marks
 
 
+def pad_control():
+    doc, marks = panel()
+    doc["actions"] = doc["actions"][:marks["before"]]
+    actions = doc["actions"]
+    marks = {"source": len(actions)}
+
+    def add(name, *steps):
+        actions.extend(steps)
+        marks[name] = len(actions)
+
+    add("pad_loaded", gesture([0, 38, 164, 1, 0], [400, 148, 164, 1, 0], tool="pad"))
+    # The wet donor nearly fills the pad. Keep the pad's starting load at
+    # least as high as the sponge's and match both within .2% of capacity.
+    add("pad_matched", wipe("pad", .299), load("#406e76", .7, 1))
+    add("pad_print", dab(235, 164, .87, tool="pad"))
+    add("sponge_print", dab(291, 164, .87))
+    return doc, marks
+
+
 def painting():
     doc = json.loads((ROOT / "studies" / "artist-flat.json").read_text())
     doc.pop("leveling")
     doc["canvas"]["paper"] = "#a2b6b6"
-    doc["brushes"] = {"flat": 124, "bank": 54, "edge": 19, "reed": 9}
-    doc["tools"] = {SPONGE: dict(PROFILE, width=67, depth=41, capacity=90)}
+    doc["brushes"] = {"flat": 124, "bank": 54, "edge": 19, "reed": 8}
+    doc["tools"] = {SPONGE: dict(PROFILE, width=33, depth=22, capacity=24)}
     actions = doc["actions"] = []
 
     def brush(name, color, amount, paths):
@@ -126,21 +145,32 @@ def painting():
     ])
     marks = {"block_in": len(actions)}
 
-    actions.extend([load("#263e37", .85),
-                    gesture([0, -5, 129, .54, 10], [115, 27, 118, .61, 34], [220, 58, 130, .52, 57]),
-                    dab(63, 132, .57, 68), dab(84, 145, .56, 20), dab(112, 155, .52, 58),
-                    load("#4b6341", .83),
-                    gesture([0, 2, 118, .48, 20], [96, 28, 107, .66, 43], [190, 53, 124, .45, 58]),
-                    dab(79, 127, .53, 47), dab(104, 147, .46, -16),
-                    gesture([0, 126, 150, .31, 17], [127, 153, 154, .45, 13],
-                            [230, 168, 156, .3, -16]),
-                    load("#768054", .74), dab(26, 105, .39, 18), dab(47, 119, .36, 43),
-                    dab(83, 130, .37, 62), dab(122, 146, .30, 26), wipe()])
-    brush("reed", "#a4a472", .69, [
-        [(34, 178, .4, 0), (29, 157, .36, 6), (24, 148, 0, 3)],
-        [(36, 177, .42, 0), (40, 161, .31, 3), (46, 153, 0, 1)],
-        [(54, 180, .43, 0), (61, 164, .28, 11), (67, 160, 0, 8)],
-        [(190, 170, .29, 0), (186, 154, .3, 11), (184, 148, 0, 8)],
+    def foliage(color, amount, *gestures):
+        actions.append(load(color, amount, tracer=1))
+        actions.extend(gesture(*points) for points in gestures)
+
+    foliage("#344b41", .84,
+            ([0, -7, 124, .54, 31], [95, 8, 115, .72, -16], [205, 26, 124, .47, 53]),
+            ([0, 25, 118, .60, 58], [102, 39, 128, .63, 107], [181, 51, 137, .37, 126]),
+            ([0, 53, 132, .50, -45], [81, 65, 126, .55, -11], [172, 86, 142, .53, 32]))
+    foliage("#3b5446", .79,
+            ([0, 62, 139, .58, 18], [91, 81, 141, .51, 53], [221, 103, 154, .31, 19]),
+            ([0, 103, 150, .46, -33], [113, 121, 153, .43, -6], [247, 152, 164, .28, 25]),
+            ([0, 159, 159, .43, 80], [105, 174, 157, .32, 97], [195, 194, 160, .18, 79]))
+    foliage("#647153", .73,
+            ([0, 1, 115, .36, 25], [70, 13, 111, .55, 64], [166, 27, 119, .37, 89]),
+            ([0, 31, 113, .38, 51], [102, 43, 126, .43, 77], [167, 50, 130, .24, 63]),
+            ([0, 62, 125, .42, -4], [111, 79, 136, .42, 38], [208, 95, 141, .30, 17]))
+    foliage("#8a8960", .53,
+            ([0, 19, 110, .32, 50], [74, 23, 105, .45, 47], [162, 36, 112, .25, 29]),
+            ([0, 42, 121, .32, 73], [75, 52, 119, .37, 36], [154, 63, 124, .21, 55]),
+            ([0, 73, 131, .33, 14], [74, 81, 134, .38, 12], [160, 94, 141, .25, 18]),
+            ([0, 111, 149, .30, 36],), ([0, 145, 155, .29, 43],))
+    actions.append(wipe())
+    brush("reed", "#a4a472", .25, [
+        [(39, 177, .15, 0), (36, 165, .10, 6), (32, 158, 0, 3)],
+        [(40, 177, .13, 0), (44, 167, .09, 3), (49, 160, 0, 1)],
+        [(58, 180, .14, 0), (65, 168, .08, 11), (71, 164, 0, 8)],
     ])
     marks["painting"] = len(actions)
     return doc, marks
@@ -159,33 +189,46 @@ def ledger(engine):
         tagged=dict(supplied=tracer.get("supplied", 0), retained=retained_tag, canvas=canvas_tag,
                     discarded=tracer.get("wiped", 0),
                     error=tracer.get("supplied", 0) - retained_tag - canvas_tag - tracer.get("wiped", 0)),
-        sponge=engine.wet_tool_inventory(SPONGE), transfer=stats["last_stroke"])
+        sponge=engine.wet_tool_inventory(SPONGE), tools=stats["tools"], transfer=stats["last_stroke"])
 
 
 def measure(doc, marks, directory):
     report = {}
+    entries = []
+    labels = {revision: name for name, revision in marks.items()}
     with Engine(doc) as engine:
         for rev, action in enumerate(doc["actions"], 1):
             engine.apply(action)
-            for name, revision in marks.items():
-                if rev == revision:
-                    report[name] = dict(revision=revision, **ledger(engine))
-                    if name in ("block_in", "painting", "before", "clean_receiver"):
-                        (directory / f"{name}.png").write_bytes(png(engine.pixels()))
-                    if name in ("before", "clean_receiver"):
-                        (directory / f"{name}-relief.png").write_bytes(png(engine.pixels(light=RAKE)))
-    return dict(engine=ENGINE_ID, kernel=NATIVE_ID, marks=report)
+            state = dict(revision=rev, op=action["op"], **ledger(engine))
+            entries.append(state)
+            if rev not in labels:
+                continue
+            name = labels[rev]
+            report[name] = state
+            if name in ("block_in", "painting", "before", "clean_receiver", "sponge_print"):
+                (directory / f"{name}.png").write_bytes(png(engine.pixels(albedo=True)))
+            if name in ("before", "clean_receiver", "sponge_print"):
+                (directory / f"{name}-relief.png").write_bytes(png(engine.pixels(light=RAKE)))
+    return dict(engine=ENGINE_ID, kernel=NATIVE_ID, marks=report, entries=entries)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--painting", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--painting", action="store_true")
+    modes.add_argument("--pad-control", action="store_true")
     args = parser.parse_args()
     directory = args.directory
     directory.mkdir(parents=True, exist_ok=True)
-    doc, marks = painting() if args.painting else panel()
+    if args.painting:
+        doc, marks = painting()
+    elif args.pad_control:
+        doc, marks = pad_control()
+    else:
+        doc, marks = panel()
     (directory / "study.json").write_text(json.dumps(doc) + "\n")
+    (directory / "revisions.json").write_text(json.dumps(marks, indent=2) + "\n")
     report = measure(doc, marks, directory)
     (directory / "measurements.json").write_text(json.dumps(report, indent=2) + "\n")
 
