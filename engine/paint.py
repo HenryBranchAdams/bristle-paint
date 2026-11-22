@@ -1073,7 +1073,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             from publication import LiveSurface
             bridge = LiveSurface(session, live_assets, live_port, live_crop, metrics=live_metrics)
             session.on_commit = bridge.committed
-            print(f"Live surface viewer: {bridge.url}", file=sys.stderr, flush=True)
+            print(f"Live surface viewer: {bridge.url}?live=1", file=sys.stderr, flush=True)
         if context:
             ready = session.context()
         else:

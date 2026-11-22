@@ -1,4 +1,5 @@
 import { createViewer } from './index'
+import { connectLiveSurface } from './live-client'
 import ground from '../fixtures/ground.brsl?url&no-inline'
 import load from '../fixtures/load.brsl?url&no-inline'
 import brush from '../fixtures/brush.brsl?url&no-inline'
@@ -8,50 +9,106 @@ import pad from '../fixtures/pad.brsl?url&no-inline'
 const field = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 const status = field<HTMLOutputElement>('status')
 const sample = field<HTMLSelectElement>('sample')
+const query = new URLSearchParams(location.search)
+const live = query.get('live') === '1'
 
 async function start() {
-  const frames = await Promise.all([ground, load, brush, knife, pad].map(async url => {
+  const frames = live ? [] : await Promise.all([ground, load, brush, knife, pad].map(async url => {
     const response = await fetch(url)
     if (!response.ok) throw new Error(`Could not load fixture (${response.status})`)
     return response.arrayBuffer()
   }))
-  const viewer = createViewer(field('surface'))
+  let viewer = createViewer(field('surface'))
   let shown = -1
-  // Rewind selects a different playback epoch locally. Recreate the fixture viewer to
-  // start the same recorded sequence again without accepting stale transport frames.
-  let current = viewer
-  function show(target: number) {
-    if (target < shown) {
-      current.dispose()
-      current = createViewer(field('surface'))
-      configure()
-      shown = -1
-    }
-    while (shown < target) {
-      const next = shown + 1
-      const stamp = next === 0 ? current.loadSnapshot(frames[next]) : current.applyUpdate(frames[next])
-      status.value = `Revision ${stamp.revision} · ${stamp.nativeMs} ms native time`
-      shown = next
-    }
-  }
 
   const light = field<HTMLInputElement>('light')
   const flat = field<HTMLInputElement>('flat')
   const unlit = field<HTMLInputElement>('unlit')
   const overview = field<HTMLButtonElement>('overview')
   const closeup = field<HTMLButtonElement>('closeup')
+  const displayControls = [overview, closeup, light, flat, unlit]
+  field('sample-control').hidden = live
+
   function configure() {
-    current.setLight({ azimuth: light.valueAsNumber })
-    current.setDiagnostics({ flat: flat.checked, unlit: unlit.checked })
+    viewer.setLight({ azimuth: light.valueAsNumber })
+    viewer.setDiagnostics({ flat: flat.checked, unlit: unlit.checked })
   }
-  show(Number(sample.value))
-  configure()
-  sample.onchange = () => show(Number(sample.value))
-  overview.onclick = () => current.setCamera({ tilt: 14, azimuth: 90, zoom: 1, aim: undefined })
-  closeup.onclick = () => current.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: [74, 60] })
+
+  function show(target: number) {
+    if (target < shown) {
+      viewer.dispose()
+      viewer = createViewer(field('surface'))
+      configure()
+      shown = -1
+    }
+    while (shown < target) {
+      const next = shown + 1
+      const stamp = viewer.applyUpdate(frames[next])
+      status.value = `Revision ${stamp.revision} · ${stamp.nativeMs} ms native time`
+      shown = next
+    }
+  }
+
+  overview.onclick = () => viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1, aim: undefined })
+  closeup.onclick = () => viewer.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: live ? undefined : [74, 60] })
   light.oninput = flat.onchange = unlit.onchange = configure
-  for (const control of [sample, overview, closeup, light, flat, unlit]) control.disabled = false
-  if (import.meta.hot) import.meta.hot.dispose(() => current.dispose())
+  configure()
+
+  let stopLive: (() => void) | undefined
+  if (live) {
+    stopLive = connectLiveSurface({
+      apply(bytes) {
+        const started = performance.now()
+        const stamp = viewer.applyUpdate(bytes, { replaceEpoch: true })
+        if (query.has('metrics')) console.info('live-surface apply', JSON.stringify({
+          revision: stamp.revision, bytes: bytes.byteLength, ms: performance.now() - started,
+        }))
+        return stamp
+      },
+      status({ state, displayed, error }) {
+        const label = state[0].toUpperCase() + state.slice(1)
+        const stamp = displayed ? ` · revision ${displayed.revision} · sequence ${displayed.sequence}` : ''
+        const text = label + stamp + (error ? ` · ${error}` : '')
+        if (status.value !== text) status.value = text
+        for (const control of displayControls) control.disabled = !displayed || state === 'closed'
+      },
+    })
+  } else {
+    show(Number(sample.value))
+    sample.onchange = () => show(Number(sample.value))
+    for (const control of [sample, ...displayControls]) control.disabled = false
+  }
+
+  return () => {
+    stopLive?.()
+    viewer.dispose()
+  }
 }
 
-start().catch(error => { status.value = String(error) })
+let generation = 0
+let stop: (() => void) | undefined
+function open() {
+  const current = ++generation
+  start().then(dispose => {
+    if (current === generation) stop = dispose
+    else dispose()
+  }).catch(error => {
+    if (current === generation) status.value = String(error)
+  })
+}
+function close() {
+  generation++
+  stop?.()
+  stop = undefined
+}
+function reopen(event: PageTransitionEvent) {
+  if (event.persisted) open()
+}
+window.addEventListener('pagehide', close)
+window.addEventListener('pageshow', reopen)
+if (import.meta.hot) import.meta.hot.dispose(() => {
+  close()
+  window.removeEventListener('pagehide', close)
+  window.removeEventListener('pageshow', reopen)
+})
+open()

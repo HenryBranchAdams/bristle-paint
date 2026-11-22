@@ -12,11 +12,11 @@ From a checkout with both the browser renderer and the live bridge:
 ```sh
 cd integrations/web-viewer
 npm ci
-npm exec vite -- build live --config live/vite.config.ts
+npm run build
 cd ../..
 
 python paint.py serve /tmp/live-paint.sqlite --oil --context \
-  --live-assets integrations/web-viewer/live/dist --live-crop 12 40 110 40
+  --live-assets integrations/web-viewer/dist --live-crop 12 40 110 40
 ```
 
 Use a crop that covers the area you plan to paint. Without a crop the bridge
@@ -25,7 +25,7 @@ geometry budget. With an existing journal, pass its path and omit `--oil`.
 Use a physically mapped ground. An unmapped ground or an oversized capture
 produces an explicit startup error. Serve a dedicated viewer build directory.
 
-Open the `http://127.0.0.1:PORT/` address printed to stderr. Connect with the
+Open the `http://127.0.0.1:PORT/?live=1` address printed to stderr. The same build opens the recorded fixture when the live query is omitted. Connect with the
 address as printed. The port defaults to an available local port and can be
 set with `--live-port`. The command keeps JSON-line responses on stdout and
 accepts ordinary actions on stdin. Use the existing artist client, enter
@@ -86,7 +86,7 @@ output directory for the JSON receipt and PNGs.
 ```sh
 PLAYWRIGHT_MODULE=/path/to/node_modules/playwright \
   node integrations/web-viewer/live/browser-receipt.mjs \
-  integrations/web-viewer/live/dist /tmp/bristle-live-receipt
+  integrations/web-viewer/dist /tmp/bristle-live-receipt
 ```
 
 The runner starts a temporary blank native session using the shared study with
@@ -101,6 +101,8 @@ Browser application timing includes frame decoding and CPU-side viewer work.
 The PNGs capture the resulting render.
 
 ## Measured Linux desktop run
+
+This archived run used the cloud branch’s standalone test page before the fixture and live demos shared one entry point.
 
 Live source `6adc4386861e4062fcda2527589e1c27d6f88963` and renderer
 `c4840f47307f5be4c9da5c102671d379a86b02fa`. Headless Chromium

@@ -43,7 +43,7 @@ def timed(self, action, *args, **kwargs):
 Engine.apply = timed
 runpy.run_path("paint.py", run_name="__main__")
 `;
-const engine = spawn("python", [
+const engine = spawn(process.env.PYTHON ?? "python3", [
   "-c", probe, "serve", join(tmp, "receipt.sqlite"), "--study", join(tmp, "study.json"),
   "--context", "--live-assets", assets, "--live-crop", "12", "40", "110", "40", "--live-metrics",
 ], { cwd: root });
@@ -66,12 +66,18 @@ try {
   assert.ok(url, stderr.join(""));
   browser = await chromium.launch({
     executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium",
-    args: ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+    args: process.platform === "linux"
+      ? ["--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+      : [],
   });
   receipt.browser = await browser.version();
   const page = await browser.newPage({ viewport: { width: 1200, height: 760 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
+  let disconnected = false;
+  page.on("console", (message) => {
+    if (message.type() === "error" && !disconnected) errors.push(message.text());
+  });
   page.on("console", (message) => {
     const prefix = "live-surface apply ";
     if (message.text().startsWith(prefix)) receipt.applied.push(JSON.parse(message.text().slice(prefix.length)));
@@ -83,7 +89,9 @@ try {
       requestToLastByteMs: timing.responseEnd - timing.requestStart,
       firstToLastByteMs: timing.responseEnd - timing.responseStart });
   });
-  await page.goto(url + "?metrics");
+  const destination = new URL(url);
+  destination.searchParams.set("metrics", "");
+  await page.goto(destination.toString());
   async function shown(revision) {
     await page.waitForFunction(
       (rev) => document.querySelector("#status").value.startsWith(`Current · revision ${rev} ·`),
@@ -128,6 +136,7 @@ try {
   await page.reload();
   await shown(5);
   assert.equal(receipt.applied.at(-1).revision, 5);
+  disconnected = true;
   await command({ op: "quit" });
   assert.deepEqual(await exited, [0, null]);
   await page.waitForFunction(() => document.querySelector("#status").value.startsWith("Stale · revision 5"));
