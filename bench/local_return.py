@@ -1,29 +1,34 @@
 """Follow only oil laid before a turn, across local re-entry and two clean prints."""
+from contextlib import contextmanager
 import ctypes as ct
 import hashlib
 import json
 from pathlib import Path
+import tempfile
+from unittest.mock import patch
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-from relief_displacement import kernel
 from return_contact import TURN, path, baseline, geometry, receiver_actions
 from support_handoff import surface, check_ledger
 from wet_tile import ROOT, Engine, NATIVE_ID, save
 from live_squeeze import EVENT
+import engine
 
 OUT=ROOT/"outputs/paint-physics/evidence/local-return"
 SOURCE=Path(__file__).with_suffix(".hpp").read_text()
 HOOKS=(
     ("    std::vector<Cell> canvas;", "    std::vector<Cell> canvas;\n"+SOURCE),
-    ("void expose(Cell &c, float t, float distance, float width) {",
-     "void expose(Cell &c, float t, float distance, float width, bool revisited=false) {"),
+    ("void expose(Cell &c, float t, float distance, float width, bool ordered_contact=false) {",
+     "void expose(Cell &c, float t, float distance, float width, bool ordered_contact=false, bool revisited=false) {"),
     ("bool new_contact =\n", "bool new_contact = revisited ||\n"),
     ("        current_pose_ms = start_ms + p.ms;",
      "        current_pose_ms = start_ms + p.ms;\n        sample_clock.push_back(t*1000.);"),
-    ("        if (squeeze_depth>0) squeeze(solids,t,distance,b.width);",
-     "        if (guard_wet) guard_contacts(b,t,distance);\n        if (squeeze_depth>0) squeeze(solids,t,distance,b.width);"),
+    ("        auto drag_offset =",
+     "        if (guard_parts & prior_foot) guard_feet(b,t,distance);\n        auto drag_offset ="),
+    ("        if (swept_pressure && sweep_only_thin_film) {",
+     "        if (guard_wet) guard_contacts(b,t,distance);\n        if (swept_pressure && sweep_only_thin_film) {"),
     ("                expose(c, t, distance, width);\n                float exposed_tooth",
      "                visit(c,t,distance,width,true);\n                expose(c, t, distance, width);\n                float exposed_tooth"),
     ("            expose(c, t, distance, brush.width);","            visit(c,t,distance,brush.width,true);\n            expose(c, t, distance, brush.width);"),
@@ -33,11 +38,15 @@ HOOKS=(
      "                probe_pickup(c,contact,room,pickup_shape,take);\n                if (take > 0) {\n                    Color picked_color"),
     # A displaced parcel arriving after a gap can include fresh oil. Treat its
     # arrival as an exchange before storing the parcel, to protect new material.
-    ("        if (fresh) expose(c,t,distance,width);","        if(count_arrival) visit(c,t,distance,width,true);\n        if (fresh && (!preserve_touch || c.contact!=stroke_number)) expose(c,t,distance,width);")
+    ("        if (fresh) expose(c,t,distance,width,ordered_contact);","        if(count_arrival) visit(c,t,distance,width,true);\n        if (fresh && (!preserve_touch || c.contact!=stroke_number)) expose(c,t,distance,width,ordered_contact);")
 )
 EXPORT="""
 extern "C" void trial_return(Engine *e,int active,int guard,double gap) {
     e->reopen=active; e->guard_wet=guard; e->gap_ms=gap;
+}
+extern "C" void trial_guard_parts(Engine *e,int mask) { e->guard_parts=mask; }
+extern "C" void trial_read_clearance(Engine *e,size_t *out) {
+    std::copy(e->clearance.begin(),e->clearance.end(),out);
 }
 extern "C" void trial_guard_scale(Engine *e,float scale) { e->guard_scale=scale; }
 extern "C" void trial_preserve_touch(Engine *e,int on) { e->preserve_touch=on; }
@@ -51,7 +60,7 @@ extern "C" void trial_open_trail(Engine *e) {
     for(size_t i=0;i<e->canvas.size();++i) {
         Cell &c=e->canvas[i];
         if(c.pass.amount<=0) continue;
-        e->expose(c,e->last_sample_time,c.last_touch,e->brushes[0].width,true);
+        e->expose(c,e->last_sample_time,c.last_touch,e->brushes[0].width,false,true);
         e->revisit[i].promoted=true;
     }
 }
@@ -68,6 +77,25 @@ extern "C" double trial_tag_trail(Engine *e) {
     return total;
 }
 """
+
+
+@contextmanager
+def kernel(extra_source, substitutions):
+    """Build the release with only the requested bench hooks."""
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        source = engine.SOURCE.read_text()
+        for before, after in substitutions:
+            assert source.count(before) == 1, before
+            source = source.replace(before, after)
+        trial = root / "bristle.cpp"
+        trial.write_text(source + "\n" + extra_source)
+        for dependency in engine.SOURCE.parent.iterdir():
+            if dependency.suffix in (".hpp", ".inc"):
+                (root / dependency.name).symlink_to(dependency)
+        with patch.object(engine, "SOURCE", trial), patch.object(engine, "ROOT", root), patch.object(engine, "_BINDING", None):
+            engine.compile_native(root / "bin" / engine.native_name())
+            yield engine.binding()
 
 
 def run(lib,doc,leg,mode,active=False,guard=True,gap=60,open_ms=None,
@@ -165,7 +193,7 @@ def experiments(leg,mode):
 def main():
     rows=[]
     pictures={}
-    previous=json.loads((OUT.parent/"return-contact/lift-off.json").read_text())["rows"]
+    previous=json.loads((OUT.parent/"return-contact/lift-off.json").read_text())
     for fine in (False,True):
         steps=(("sweep / .72","sweep / .36"),("travel / .78f","travel / .39f")) if fine else ()
         with kernel(EXPORT,HOOKS+steps) as lib:
@@ -181,9 +209,9 @@ def main():
                             original=image
                             original_donor=donor
                             prefix=row["prefix"]
-                            if not fine and mode in ("reverse","lift"):
+                            if previous["kernel"]==NATIVE_ID and not fine and mode in ("reverse","lift"):
                                 old_case="continuous" if mode=="reverse" else "one stroke"
-                                old=next(r for r in previous if (r["case"],r["leg_px"],r["support"])==
+                                old=next(r for r in previous["rows"] if (r["case"],r["leg_px"],r["support"])==
                                          (old_case,leg,support))
                                 assert abs(old["gross_return"]-row["gross"])<1e-6
                         if mode=="straight" and leg==20:
