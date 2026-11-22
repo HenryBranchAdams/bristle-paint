@@ -390,15 +390,33 @@ def cached_preview_journal(folder):
                     assert reader.handle(view)==last
                 finally:
                     writer.db.execute("UPDATE events SET stats=? WHERE rev=3", (original_stats,))
+                duplicate = reader.handle(dict(stroke, preview=False, if_revision_id="old parent"))
+                assert duplicate["repeated"] and duplicate["revision"] == 2
+                duplicate_image = reader.handle(stroke)
+                assert duplicate_image["image"] == writer.preview_path(2, None, 1, None)[0].as_posix()
+                for message, expected in (
+                    (dict(load, color="#202020"), "request id already used"),
+                    (dict(op="wait", seconds=1, id="stale", if_revision=2), "current revision is 3"),
+                    (dict(op="wait", seconds=1, id="stale-parent", if_revision=3,
+                          if_revision_id=duplicate["revision_id"]), "parent revision id differs"),
+                ):
+                    try:
+                        reader.handle(message)
+                    except ValueError as error:
+                        assert expected in str(error)
+                    else:
+                        raise AssertionError("a stale edit changed the journal")
+                assert reader._engine is None and reader.revision == 0
                 old=writer.db.execute("SELECT action FROM events WHERE rev=1").fetchone()["action"]
                 writer.db.execute("UPDATE events SET action=? WHERE rev=1", ('{}',))
                 try:
-                    try:
-                        reader.handle(view)
-                    except ValueError as error:
-                        assert "stored gesture history" in str(error)
-                    else:
-                        raise AssertionError("cached observation accepted a broken gesture chain")
+                    for message in (view, dict(stroke, preview=False), dict(op="wait", seconds=1, id="stale", if_revision=2)):
+                        try:
+                            reader.handle(message)
+                        except ValueError as error:
+                            assert "stored gesture history" in str(error)
+                        else:
+                            raise AssertionError("a cached command accepted a broken gesture chain")
                 finally:
                     writer.db.execute("UPDATE events SET action=? WHERE rev=1", (old,))
             observed=reader.handle(dict(view,paint_summary=True))

@@ -350,6 +350,22 @@ class Session:
                 raise ValueError("stored gesture history failed its revision check")
             yield r
 
+    def verify_pending_history(self):
+        for _ in self.pending_events():
+            pass
+
+    def check_edit_head(self, revision, parent):
+        if revision is None and parent is None:
+            return
+        row = self.db.execute("SELECT rev,digest FROM events ORDER BY rev DESC LIMIT 1").fetchone()
+        actual, digest = (row["rev"], row["digest"]) if row is not None else (self.revision, self.digest)
+        if revision is not None and revision != actual:
+            self.verify_pending_history()
+            raise ValueError(f"expected revision {revision}, current revision is {actual}")
+        if parent is not None and parent != digest:
+            self.verify_pending_history()
+            raise ValueError("parent revision id differs from the current painting")
+
     def sync(self):
         for r in self.pending_events():
             self.engine.apply(json.loads(r["action"]))
@@ -442,8 +458,7 @@ class Session:
             return None
         # The read transaction pins the journal head while we verify its chain.
         # Leave the engine's revision cursor at zero until it actually replays.
-        for _ in self.pending_events():
-            pass
+        self.verify_pending_history()
         return dict(revision=row["rev"], revision_id=row["digest"], image=str(target), **stats)
 
     def handle(self, message):
@@ -606,17 +621,15 @@ class Session:
         self.db.execute("BEGIN IMMEDIATE")
         changed = False
         try:
-            self.sync()
             prior = self.db.execute("SELECT * FROM events WHERE request=?", (request_id,)).fetchone()
-            if prior:
+            if prior is not None:
+                self.verify_pending_history()
                 if prior["action"] != body:
                     raise ValueError("request id already used for a different action")
                 result = dict(revision=prior["rev"], revision_id=prior["digest"], repeated=True, **json.loads(prior["stats"]))
             else:
-                if guard is not None and guard != self.revision:
-                    raise ValueError(f"expected revision {guard}, current revision is {self.revision}")
-                if parent_guard is not None and parent_guard!=self.digest:
-                    raise ValueError("parent revision id differs from the current painting")
+                self.check_edit_head(guard, parent_guard)
+                self.sync()
                 changed = True
                 self.engine.apply(action)
                 stats = self.engine.stats()
