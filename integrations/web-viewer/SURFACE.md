@@ -140,6 +140,16 @@ The script prints wire sizes, hashes and timings. The generated
 python paint.py relief-replay capture integrations/web-viewer/fixtures/study.json /tmp/bristle-surface-replay --crop 12 40 110 40
 ```
 
+For an exact comparison with the checked-in wire bytes, pack the final
+committed state directly. This keeps both payload hashes even when different
+native platforms regenerate a few float-height bits differently.
+
+```sh
+python integrations/web-viewer/fixtures/fframes_reference.py work/surface-wire-reference
+python paint.py relief-replay still work/surface-wire-reference work/surface-rake.png \
+  --cpu --long-edge 880 --tilt 12 --camera-azimuth 318 --light 315 32
+```
+
 ### Fixture receipt
 
 Measured on x86-64 Linux with an Intel Xeon Platinum 8573C and Python
