@@ -8,11 +8,15 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "node tests/browser.mjs"
   },
-  "dependencies": { "three": "0.182.0" },
+  "dependencies": {
+    "three": "0.182.0"
+  },
   "devDependencies": {
     "@types/three": "0.182.0",
+    "playwright-core": "1.58.2",
     "tsx": "4.21.0",
     "typescript": "5.9.3",
     "vite": "7.3.1"

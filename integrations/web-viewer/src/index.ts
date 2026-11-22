@@ -95,6 +95,8 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     if (request) cancelAnimationFrame(request)
     request = 0
     renderCamera.position.copy(camera.position)
+    renderCamera.near = camera.near
+    renderCamera.far = camera.far
     renderCamera.projectionMatrix.copy(camera.projectionMatrix)
     renderCamera.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
     renderCamera.lookAt(controls.target)
@@ -132,7 +134,8 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     const w = Math.max(1, host.clientWidth)
     const h = Math.max(1, host.clientHeight)
     const limit = context!.getParameter(context!.MAX_VIEWPORT_DIMS) as Int32Array
-    const scale = Math.min(devicePixelRatio, Math.sqrt(maxDisplayPixels / w / h), limit[0] / w, limit[1] / h)
+    const scale = Math.min(devicePixelRatio, Math.sqrt(maxDisplayPixels / w / h),
+      limit[0] / w, limit[1] / h, maxDisplayPixels / w, maxDisplayPixels / h)
     renderer.setSize(Math.max(1, Math.floor(w * scale)), Math.max(1, Math.floor(h * scale)), false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
@@ -270,6 +273,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       unlitMaterial.dispose()
       lit.map = unlitMaterial.map = null
       renderer.dispose()
+      renderer.forceContextLoss()
       canvas.remove()
       state = mesh = color = undefined
     },
