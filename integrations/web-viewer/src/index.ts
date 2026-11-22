@@ -62,6 +62,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   scene.background = new Color(0x222528)
   const camera = new PerspectiveCamera(26, 1, 0.00001, 1)
   camera.position.set(0, 1, 1)
+  // Keep orbit math Y-up and render with the same canvas-north vector as FFrames.
+  const renderCamera = camera.clone()
+  renderCamera.up.set(0, 0, -1)
   const controls = new OrbitControls(camera, canvas)
   controls.enablePan = false
   controls.maxPolarAngle = Math.PI * 0.495
@@ -91,7 +94,11 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     alive()
     if (request) cancelAnimationFrame(request)
     request = 0
-    renderer.render(scene, camera)
+    renderCamera.position.copy(camera.position)
+    renderCamera.projectionMatrix.copy(camera.projectionMatrix)
+    renderCamera.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
+    renderCamera.lookAt(controls.target)
+    renderer.render(scene, renderCamera)
   }
 
   function redraw() {
