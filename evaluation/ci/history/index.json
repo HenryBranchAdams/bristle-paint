@@ -1,0 +1,15 @@
+{
+  "selected": "crossing-v1",
+  "records": [
+    {
+      "id": "crossing-v1",
+      "supersedes": null,
+      "profile": "native-crossing-1x",
+      "changes": "Initial v1 fixture, engine and tolerances as recorded in the receipt; visual review is human, no scored rubric.",
+      "rationale": "Reviewed as the initial native crossing reference from #13 main. Two same-host runs reproduced color and height exactly. In PR 19 the PNG matched and the maximum cross-host height delta was 0.000006 micrometres.",
+      "commit": "926faf91ab982455012bbb97dd0b6eaef557cd47",
+      "schema": 1,
+      "receipt_sha256": "06181ffab1382eda4593bae2f41fb860cd6a750c1d4c58d58ee44f1d9d6d6098"
+    }
+  ]
+}

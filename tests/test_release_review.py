@@ -28,6 +28,15 @@ class ReleaseReview(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
+    def test_unknown_observation_does_not_ask_for_an_edit_id(self):
+        study = json.loads(VIEWER_STUDY.read_text())
+        path = self.root / "painting.sqlite"
+        new_session(path, {**study, "actions": []})
+        with closing(Session(path)) as session:
+            with self.assertRaisesRegex(ValueError, "unknown operation 'inspect'.*'observe'"):
+                session.handle({"op": "inspect"})
+            self.assertEqual(session.context()["revision"], 0)
+
     def test_receipt_distinguishes_preview_failure_from_rollback(self):
         study = json.loads(VIEWER_STUDY.read_text())
         path = self.root / "painting.sqlite"

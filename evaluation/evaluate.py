@@ -44,7 +44,7 @@ def environment():
                 if compiler else None, backend="CPU", threads=os.getenv("OMP_NUM_THREADS"))
 
 
-ADAPTERS = {"mass", "appearance", "render-time", "relief"}
+ADAPTERS = {"mass", "appearance", "render-time", "relief", "visual-native"}
 
 
 def renderer_build(adapter, binary, driver=None, log=""):
@@ -87,9 +87,10 @@ def execute(case, folder):
         if adapter not in ADAPTERS:
             raise ValueError(f"unknown evaluation adapter {adapter!r}")
         driver = shutil.which("fframes-cargo") or shutil.which("cargo")
-        fixture = ROOT / REGISTRY["input"]
+        result["input"] = case.get("source", REGISTRY["input"])
+        fixture = ROOT / result["input"]
         result["input_sha256"] = sha(fixture.read_bytes())
-        if result["input_sha256"] != REGISTRY["sha256"]:
+        if result["input_sha256"] != case.get("source_sha256", REGISTRY["sha256"]):
             raise ValueError("fixture hash differs from registry")
         if adapter == "relief" and not driver:
             result.update(status="capability_skip" if case.get("optional", False) else "error", reason="FFrames requires a Cargo driver")
@@ -98,7 +99,10 @@ def execute(case, folder):
         result.update(engine=engine.ENGINE_ID, kernel=engine.NATIVE_ID, library=str(binary),
                       library_sha256=sha(binary.read_bytes()))
         image = folder / "render.png"
-        if adapter == "mass":
+        if adapter == "visual-native":
+            from visual_cases import capture
+            capture(case, fixture, folder)
+        elif adapter == "mass":
             ledger = json.loads(invoke("paint.py", "weigh", fixture).read_bytes())
             residual = max(map(abs, ledger["balance_error"].values()))
             deposited = ledger["on_canvas"]["total_mg"]
@@ -127,7 +131,7 @@ def execute(case, folder):
             capture = folder / "capture"
             invoke("paint.py", "relief-replay", "capture", fixture, capture)
             invoke("paint.py", "relief-replay", "still", capture, image, "--cpu")
-        if adapter != "mass":
+        if adapter not in ("mass", "visual-native"):
             if not image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("missing PNG evidence")
             log = (folder / "2.stderr").read_text(errors="replace") if adapter == "relief" else ""
@@ -145,6 +149,7 @@ def execute(case, folder):
 
 def run(folder, selection):
     cases = [c for c in REGISTRY["cases"] if selection in (c["id"], c["tier"], "full")
+             or selection == "visual-corpus" and c.get("adapter") == "visual-native"
              or selection == "milestone" and c["tier"] != "extended"
              or selection == "smoke" and c["tier"] in ("core", "visual")]
     if not cases:
@@ -212,6 +217,10 @@ def read_receipt(directory):
                     raise ValueError("missing numeric mass metrics")
             elif "render.png" not in case["artifacts"]:
                 raise ValueError("missing render.png manifest entry")
+            if adapter == "visual-native":
+                from visual_cases import required_files
+                if not required_files(case["workload"]).issubset(case["artifacts"]):
+                    raise ValueError("missing registered visual capture")
             if adapter == "render-time":
                 samples = metrics.get("seconds")
                 if not isinstance(samples,list) or not samples or len(samples) != case["workload"].get("samples") or not all(isinstance(v,(int,float)) and v >= 0 for v in samples):
