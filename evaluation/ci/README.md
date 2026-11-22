@@ -1,6 +1,6 @@
 # Evaluation CI
 
-PRs and pushes to main or the integration topic touching the paths in
+PRs and pushes to main touching the paths in
 `.github/workflows/evaluation.yml` run the smoke lane. This includes registry,
 fixture, schema, engine, renderer, integration and workflow changes.
 Documentation-only changes outside those paths skip it. Ordinary jobs use
@@ -9,7 +9,7 @@ lockfile and runner platform. Results always start in a fresh directory.
 
 | Selection | Registry and repository coverage | Planning budget (time / raw evidence) |
 | --- | --- | --- |
-| smoke (default) | Native mass gate and appearance capture, expected-failure evidence rehearsal, harness and policy tests, live Python/Node, viewer tests and build | 10 min / 10 MiB |
+| smoke (default) | Native mass gate and appearance capture, harness and policy tests, live Python/Node, viewer tests and build | 10 min / 10 MiB |
 | advisory (manual) | Smoke plus three render repetitions, median and range in seconds | 12 min / 12 MiB |
 | full (manual) | All registered cases, optional Cargo CPU relief, root unit tests and public regress | 58 min / 100 MiB |
 | failure-drill (manual) | Mass with an impossible zero bound in this process only. Expected red job with ledger and reason | 3 min / 2 MiB |
@@ -46,7 +46,9 @@ different workloads, framing or environments are listed as incomparable. They
 cannot support a timing or quality claim. Receipt/schema or evidence errors
 and failed native invariants block. No jobs update a baseline.
 
-For failure evidence run `python evaluation/ci/lane.py failure-drill work/red`.
+For failure evidence run `python evaluation/ci/lane.py failure-drill work/red`
+and verify the expected exit 1 and `python evaluation/ci/verify_drill.py work/red`.
+Only explicit dispatch selects this red workflow job.
 For an optional skip run full on a system without Cargo. On the same host as
 a retained timing baseline, changing OMP_NUM_THREADS for an advisory run
 exercises the v1 environment mismatch. Use controlled, idle, matching hosts

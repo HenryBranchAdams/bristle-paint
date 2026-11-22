@@ -12,7 +12,7 @@ on:
       - 'integrations/**'
       - '.github/workflows/**'
   push:
-    branches: [main, roadmap/eval-ci]
+    branches: [main]
     paths: *evaluation-paths
   workflow_dispatch:
     inputs:
@@ -48,18 +48,9 @@ jobs:
       - name: Run evaluation and compare retained evidence
         timeout-minutes: 14
         run: python evaluation/ci/lane.py "$TIER" work/ci
-      - name: Exercise deterministic failure evidence
-        id: drill
-        if: env.TIER == 'smoke'
-        continue-on-error: true
-        run: python evaluation/ci/lane.py failure-drill work/ci/failure-drill
-      - name: Verify expected failure receipt
-        if: env.TIER == 'smoke'
-        env:
-          DRILL_OUTCOME: ${{ steps.drill.outcome }}
-        run: |
-          test "$DRILL_OUTCOME" = failure
-          python evaluation/ci/verify_drill.py work/ci/failure-drill
+      - name: Verify manual failure receipt
+        if: failure() && env.TIER == 'failure-drill'
+        run: python evaluation/ci/verify_drill.py work/ci
       - name: Run repository checks
         if: ${{ !cancelled() && env.TIER != 'failure-drill' }}
         timeout-minutes: 44
@@ -81,8 +72,5 @@ jobs:
           {
             echo "[Download raw evaluation evidence]($ARTIFACT)"
             sed -E 's/\[([^]]+)\]\(([^)]+)\)/\1 (`\2`)/g' work/ci/summary.md || echo 'Evaluation incomplete before summary creation.'
-            if [[ -f work/ci/failure-drill/candidate/result.json ]]; then
-              echo 'Failure rehearsal receipt and raw ledger: `failure-drill/candidate/` in the artifact.'
-            fi
             cat work/ci/checks/checks.md || echo 'Repository checks unrun or incomplete.'
           } >> "$GITHUB_STEP_SUMMARY"
