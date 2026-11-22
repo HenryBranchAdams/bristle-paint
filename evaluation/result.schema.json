@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["version","selection","started","commit","dirty","patch_sha256","untracked","harness_sha256","environment","coverage","cases"],
+  "properties":{
+    "version":{"const":1},"selection":{"type":"string"},"started":{"type":"string","format":"date-time"},
+    "commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},"dirty":{"type":"boolean"},
+    "patch_sha256":{"$ref":"#/$defs/hash"},"harness_sha256":{"$ref":"#/$defs/hash"},
+    "untracked":{"$ref":"#/$defs/files"},"environment":{"type":"object","required":["host","platform","arch","python","executable","cpu","compiler_available","backend","threads"]},
+    "coverage":{"type":"object","required":["requested","executed","skipped","failed","errors"],"additionalProperties":{"type":"integer","minimum":0}},
+    "cases":{"type":"array","minItems":1,"items":{
+      "type":"object","required":["id","workload","input","manifest","status","commands","metrics","duration_s","artifacts"],
+      "properties":{"id":{"type":"string"},"input":{"type":"string"},"workload":{"type":"object"},"manifest":{"$ref":"#/$defs/hash"},
+        "status":{"enum":["pass","fail","error","capability_skip"]},"commands":{"type":"array","items":{"type":"array","items":{"type":"string"}}},
+        "duration_s":{"type":"number","minimum":0},"metrics":{"type":"object"},"artifacts":{"$ref":"#/$defs/files"}},
+      "if":{"properties":{"status":{"const":"pass"}}},"then":{"required":["input_sha256","engine","kernel","library_sha256"],"properties":{"artifacts":{"minProperties":1}}},
+      "else":{"required":["reason"]}
+    }}
+  },
+  "$defs":{"hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},"files":{"type":"object","additionalProperties":{"$ref":"#/$defs/hash"}}}
+}
