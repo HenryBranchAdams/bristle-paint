@@ -1420,6 +1420,89 @@ def material_views(folder):
                 reduced_sha256=rendered["image_sha256"], revision_id=small["revision_id"])
 
 
+def surface_replay_control(folder):
+    from base64 import b64encode
+    from measurement import npy_header
+
+    w, h = 96, 80
+    heights = [float((x * 3 + (y % 5) * 7) % 21) for y in range(h) for x in range(w)]
+    ground = dict(sample_id="Synthetic prepared relief", width=w, height=h, pitch_mm=[.05, .05],
+                  mm_per_unit=.2, datum_um=3, full_indent_um=500, paint_unit_um=40,
+                  height_um_f32le=b64encode(struct.pack(f"<{len(heights)}f", *heights)).decode())
+    lamp = dict(azimuth_deg=210, elevation_deg=22, ambient=.45)
+    doc = dict(format="bristle-paint/2", canvas=dict(width=w, height=h, pixels_per_unit=4,
+               ground_map=ground, light=lamp), brushes={"flat": 29},
+               leveling=dict(capillary_rate=.003, yield_threshold=.00001))
+    actions = [dict(op="load", color="#22458e", tracer=1, amount=.8),
+               dict(op="stroke", points=[[0, 29, 8, .66, 0], [180, 30, 65, 0, 10]]),
+               dict(op="wipe"), dict(op="load", color="#b84c21", amount=.7),
+               dict(op="stroke", points=[[0, 4, 33, .62, 85], [170, 44, 33, .60, 85],
+                                         [260, 62, 39, 0, 42]]),
+               dict(op="wait", seconds=.26),
+               dict(op="stroke", points=[[0, 49, 37, .53, 83]])]
+    doc["actions"] = actions
+    source = folder / "surface-replay.json"
+    source.write_text(json.dumps(doc))
+    journal = folder / "surface-replay.sqlite"
+    cli("serve", journal, "--study", source, requests=[dict(op="quit")])
+    original_journal = journal.read_bytes()
+    crop = [0, 14, 65, 44]
+    halo = [0, 13, 66, 46]
+    options = ["--crop", *crop, "--after", 2, "--every-ms", 65]
+    from_study, from_journal = [folder / f"surface-replay-{kind}.zip" for kind in ("study", "journal")]
+    expected = cli("texture-replay", source, from_study, *options)[0]
+    actual = cli("texture-replay", journal, from_journal, *options, "--journal")[0]
+    assert expected["end_revision_id"] == actual["end_revision_id"]
+    assert from_study.read_bytes() == from_journal.read_bytes()
+    assert journal.read_bytes() == original_journal
+
+    def height_blob(brush, name):
+        values = brush.surface(name, halo)
+        raw = struct.pack(f"<{len(values)}f", *values)
+        return npy_header("<f4", (halo[3], halo[2])) + raw
+
+    with zipfile.ZipFile(from_journal) as archive, Engine(doc) as brush:
+        manifest = json.loads(archive.read("manifest.json"))
+        assert manifest["crop_xywh"] == crop and manifest["height_xywh"] == halo
+        assert manifest["light"] == lamp and manifest["pitch_um"] == 50.
+        frames = manifest["frames"]
+        assert archive.read("ground_um.npy") == height_blob(brush, "ground_um")
+        assert frames[0]["revision"] == 2 and frames[0]["phase"] == "start"
+        assert frames[-1]["revision"] == 7 and frames[-1]["local_ms"] == 0
+        assert all(a["time_ms"] <= b["time_ms"] for a, b in zip(frames, frames[1:]))
+        assert frames[-1]["time_ms"] == 520
+        boundary = {frame["revision"]: frame for frame in frames
+                    if frame["phase"] == "start" or frame["phase"].endswith("-end")}
+        assert set(boundary) == {2, 5, 6, 7}
+        for revision, action in enumerate(actions, 1):
+            brush.apply(action)
+            if revision in boundary:
+                frame = boundary[revision]
+                stem = frame["folder"]
+                color = brush.pixels(crop, albedo=True)
+                assert archive.read(stem + "/albedo.png") == png(color)
+                assert archive.read(stem + "/free_surface_um.npy") == height_blob(brush, "free_surface_um")
+                assert archive.read(stem + "/directional.png") == png(brush.pixels(crop, light=lamp))
+        assert manifest["final_stats"] == brush.stats()
+        for operation in ("stroke", "wait"):
+            assert len({f["height_f32le_sha256"] for f in frames if f["phase"] == operation}) > 1
+
+    broken = folder / "surface-replay-broken.sqlite"
+    shutil.copyfile(journal, broken)
+    with closing(sqlite3.connect(broken)) as db:
+        db.execute("UPDATE events SET digest=? WHERE rev=5", ("0" * 64,))
+        db.commit()
+    rejected = folder / "surface-replay-rejected.zip"
+    try:
+        cli("texture-replay", broken, rejected, *options, "--journal")
+    except subprocess.CalledProcessError as exc:
+        assert "stored gesture history" in exc.stderr and not rejected.exists()
+    else:
+        raise AssertionError("texture export accepted a damaged journal")
+    return dict(frames=actual["frames"], crop=crop, height_crop=halo, checked_boundaries=list(boundary),
+                end_revision_id=actual["end_revision_id"], identical_study_and_journal=True)
+
+
 def run(strict_reference=False,performance=False):
     compiler=os.environ.get("CXX") or shutil.which("c++")
     if not compiler: raise ValueError("C++17 compiler required")
@@ -1477,6 +1560,7 @@ def run(strict_reference=False,performance=False):
         assert receipt["optical_depth_journal"]["image_sha256"]!=receipt["pressure_journal"]["image_sha256"]
         assert receipt["optical_depth_journal"]["balance_error"]==receipt["pressure_journal"]["balance_error"]
         receipt["material_views"] = material_views(folder)
+        receipt["surface_replay"] = surface_replay_control(folder)
         receipt["taper"] = taper_control(folder)
         receipt["cached_preview_journal"] = cached_preview_journal(folder)
         receipt["oil_journal"] = oil_journal(folder)

@@ -48,3 +48,18 @@ python3 paint.py regress --strict-reference
 The photograph benchmark needs NumPy, Pillow and the authors' original `item5` and `item6` directories. The engine itself uses its existing Python and C++17 runtime.
 
 The bounded replay benchmark exports each native color frame and the free-surface height sampled at that same instant. It saves the height plane in micrometres with an aligned directional preview. The final wiped pass painted 13,398 crop sites whose unlit RGB remained unchanged. The directional preview also changed by less than two RGB codes at those sites. A 370 ms wet rest changed the height at almost 30,000 sites. These controls keep relief, lighting and visible pigment independently measurable. [Bench and reproduction](../../bench/native_texture_replay.py) · [Replay verification](evidence/surface-light/native-replay.json)
+
+## Export a textured passage
+
+`texture-replay` reads a gesture study or the verified action chain from a journal. `--after` selects the painting state for the opening frame. `--at` selects the last action to replay. The complete canvas and history contribute to the material state. Only the requested rectangle is written. The lamp defaults to the saved canvas light when present. Pass azimuth, elevation and ambient to `--light` to relight the passage without changing its paint. The older standalone benchmark and its archive format remain available above.
+
+```sh
+python3 paint.py texture-replay painting.sqlite passage.zip --journal \
+  --after 40 --at 48 --crop 120 160 320 240 --every-ms 40 --light 180 25 .55
+```
+
+Each numbered frame contains native `albedo.png`, `directional.png` and `free_surface_um.npy`. The height plane records the upper surface in micrometres on `height_xywh`, with one neighboring cell on each available side of the color rectangle. The root `ground_um.npy` uses the same rectangle. Manifest timing uses the actual motion samples and a separate starting action-clock time. Timed actions also record their finalized state at the action boundary. Resting waits record interior frames when leveling is active. At most 240 frames and 128,000 color sites per frame are supported. Select a shorter passage, use a smaller crop, or increase `--every-ms` for larger sequences.
+
+The 50 µm Counterweight region replayed 466 actions before capturing the seven closing marks on accumulated paint. Its 450 × 260 crop produced 71 frames over 2.778 seconds of modeled motion. Recomputing the lighting from each stored height plane and its color gave identical RGB in all 71 frames. Using the final height for an earlier frame instead changed at least one channel by five or more codes at 2,261 sites, with a maximum difference of 36. The retained regional boundary affects paint near its edges throughout replay. Re-exporting from a separate journal fork gave an identical 63 MiB archive. The repeat took 121.5 s including rebuilding the first 466 actions. [Video comparison](evidence/surface-light/Counterweight-glint-replay.mp4) · [Frame and data receipts](evidence/surface-light/counterweight-glint-replay.json) · [Native comparison](evidence/surface-light/Counterweight-glint-replay.png)
+
+The public regression compares study and journal archives byte for byte. It matches RGB and height at the opening, a crossing, a resting wait and an instantaneous dab to ordinary replay. It also checks that the wait's surface changes between the captured frames and that a broken journal produces no archive.

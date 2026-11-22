@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+Public `texture-replay` exports native pigment, evolving height and directional PNGs from a bounded passage in a study or verified journal. Recomputing the light on 71 Counterweight glint frames matched the original RGB exactly using each frame’s saved height. A fixed final height produced incorrect shading during the approach. [Replay format and native passage](Surface-light.md#export-a-textured-passage)
+
 Changing optical attenuation at identical paint and bristle state darkened some photographed-oil ending sites but recovered none of the high-contrast body breaks. Almost all scanned dark ending sites already had a very thin simulated deposit. Separate finite-film controls changed hiding while leaving those clean-pull break counts at zero. [Registered optics and measured-palette controls](Group-contacts.md#how-much-can-optics-recover-from-fixed-paint)
 
 Cold exact retries and stale edit guards use the verified journal without native replay. The 487-action benchmark measured 1.7–1.9 ms for request handling in fresh session objects. New edits still reconstruct native paint state at first use. [Measured cold requests](evidence/counterweight/whole-current/cold-guard-timing.json)

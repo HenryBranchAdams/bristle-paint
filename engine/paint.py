@@ -9,7 +9,8 @@ import sqlite3
 import sys
 import tempfile
 import uuid
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
+from itertools import islice
 
 import engine as runtime
 from engine import Engine, ENGINE_ID, NATIVE_ID, atomic_write, compile_native, config_of, encode, fields, light_config, native_name, number, png, reduce_view, ROOT
@@ -22,6 +23,7 @@ from pose_clock import move_stroke, prepare_study, retime_stroke, set_pressure, 
 import finite_film
 import backings
 from film_view import FilmView
+from texture_replay import write_replay
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
@@ -254,6 +256,43 @@ def export_study(db, through):
     end = head(db) if through is None else number(through, "revision", 0, head(db), True)
     config["actions"] = [json.loads(r["action"]) for r in db.execute("SELECT action FROM events WHERE rev<=? ORDER BY rev", (end,))]
     return config
+
+
+def replay_texture(source, output, from_journal, after, at, crop, interval, light):
+    if not source.is_file():
+        raise ValueError("replay source does not exist")
+    if output.exists():
+        raise FileExistsError(f"destination already exists: {output}")
+    if from_journal:
+        with closing(Session(source)) as session:
+            session.db.execute("BEGIN")
+            stop = head(session.db) if at is None else number(at, "end revision", 0, head(session.db), True)
+            after = number(after, "start revision", 0, stop, True)
+            document = dict(session.config, actions=[])
+            keys = [session.digest]
+            for expected, row in enumerate(islice(session.pending_events(), stop), 1):
+                if row["rev"] != expected:
+                    raise ValueError("stored gesture history failed its revision check")
+                document["actions"].append(json.loads(row["action"]))
+                keys.append(row["digest"])
+            if len(keys) != stop + 1:
+                raise ValueError("stored gesture history failed its revision check")
+            history_engine = session.history_engine
+    else:
+        document = read(source)
+        actions = document.get("actions", [])
+        if not isinstance(actions, list):
+            raise ValueError("study actions must be an array")
+        stop = len(actions) if at is None else number(at, "end revision", 0, len(actions), True)
+        after = number(after, "start revision", 0, stop, True)
+        document["actions"] = actions[:stop]
+        history_engine = ENGINE_ID
+        keys = [revision_id(history_engine, encode(config_of(document)))]
+        for action in document["actions"]:
+            keys.append(revision_id(keys[-1], encode(action)))
+    history = dict(start_revision=after, end_revision=stop, start_revision_id=keys[after],
+                   end_revision_id=keys[-1], history_engine=history_engine)
+    return write_replay(document, output, crop, interval, light, after, history)
 
 
 def existing_native_path():
@@ -727,6 +766,16 @@ def main():
     r.add_argument("--motion",type=Path,help="record the actual mark within each stroke");r.add_argument("--fps",type=int,default=24)
     r.add_argument("--view-divisor", type=int, default=1, help="resolve each block of material pixels to one output pixel")
     r.add_argument("--film-palette", type=Path, help="render each deposited layer using a fitted two-paint linear RGB calibration")
+    texture = sub.add_parser("texture-replay", help="export native color, evolving surface height and directional replay")
+    texture.add_argument("source", type=Path, help="a gesture study or, with --journal, a painting journal")
+    texture.add_argument("bundle", type=Path)
+    texture.add_argument("--journal", action="store_true", help="replay the verified history of an existing SQLite journal")
+    texture.add_argument("--crop", nargs=4, type=int, metavar=("X", "Y", "W", "H"), required=True)
+    texture.add_argument("--after", type=int, default=0, help="begin observing the painting after this revision")
+    texture.add_argument("--at", type=int, help="finish after this revision")
+    texture.add_argument("--every-ms", type=float, default=100, help="requested capture interval in the native motion")
+    texture.add_argument("--light", nargs=3, type=float, metavar=("AZIMUTH", "ELEVATION", "AMBIENT"),
+                         help="use this lamp instead of the saved or standard replay lamp")
     m = sub.add_parser("measure", help="export paint amount, mobility, occupancy, support and appearance")
     m.add_argument("study", type=Path)
     m.add_argument("bundle", type=Path)
@@ -872,6 +921,9 @@ def main():
         if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")
         print(encode(render(read(a.study),a.png,a.frames,a.at,a.motion,a.fps,a.film_palette,a.view_divisor)))
+    elif a.op == "texture-replay":
+        lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
+        print(encode(replay_texture(a.source, a.bundle, a.journal, a.after, a.at, a.crop, a.every_ms, lamp)))
     elif a.op == "measure":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the measurement")

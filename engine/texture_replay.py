@@ -1,0 +1,113 @@
+"""Export contemporaneous native RGB, surface and light over a replay interval."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from engine import ENGINE_ID, NATIVE_ID, Engine, light_config, number, png
+from measurement import entry, write_plane
+
+DEFAULT_LIGHT = dict(azimuth_deg=180, elevation_deg=25, ambient=.4)
+MAX_CROP_SITES = 128_000
+MAX_FRAMES = 240
+
+
+def action_duration(action):
+    if not isinstance(action, dict):
+        raise ValueError("action must be an object")
+    if action.get("op") == "stroke":
+        try:
+            return number(action["points"][-1][0], "time in ms", 0, 3600000)
+        except (IndexError, TypeError):
+            raise ValueError("a stroke needs timed poses") from None
+    if action.get("op") == "wait":
+        return 1000 * number(action["seconds"], "seconds", 0, 86400)
+    return 0
+
+
+def height_halo(rect, width, height):
+    x, y, w, h = rect
+    left, top = max(0, x - 1), max(0, y - 1)
+    return left, top, min(width, x + w + 1) - left, min(height, y + h + 1) - top
+
+
+def plane(archive, name, values, rect):
+    if sys.byteorder != "little":
+        values.byteswap()
+    data = values.tobytes()
+    write_plane(archive, name, "<f4", rect[2], rect[3], data)
+    return sha256(data).hexdigest()
+
+
+def write_replay(document, output, crop, interval, light, after, history):
+    """Write an archive from the complete state, observing only the requested passage."""
+    if output.exists():
+        raise FileExistsError(f"destination already exists: {output}")
+    number(interval, "capture interval in ms", .1, 3600000)
+    actions = document["actions"]
+    canvas = document["canvas"]
+    if "ground_map" not in canvas:
+        raise ValueError("texture replay needs a mapped support with physical height and pitch")
+    lamp = light_config(light if light is not None else canvas.get("light", DEFAULT_LIGHT), canvas)
+    timed = [(action, action_duration(action)) for action in actions[after:]]
+    if sum(action.get("op") == "stroke" or span > 0 for action, span in timed) >= MAX_FRAMES:
+        raise ValueError(f"choose a passage with fewer than {MAX_FRAMES} timed or stroke actions")
+
+    with Engine(document) as brush:
+        rect = brush.rectangle(crop)
+        if rect[2] * rect[3] > MAX_CROP_SITES:
+            raise ValueError(f"choose a crop with at most {MAX_CROP_SITES} sites")
+        halo = height_halo(rect, brush.width, brush.height)
+        for action in actions[:after]:
+            brush.apply(action)
+        start_ms = 1000 * brush.stats()["time_seconds"]
+        frames = []
+        elapsed = 0.
+        ground = brush.config["canvas"]["ground_map"]
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=output.parent, prefix=".texture-replay-") as temp:
+            packed = Path(temp) / "replay.zip"
+            with ZipFile(packed, "w") as archive:
+                def capture(revision, ms, phase):
+                    if len(frames) >= MAX_FRAMES:
+                        raise ValueError("frame limit reached; use a shorter passage or increase --every-ms")
+                    folder = f"frames/{len(frames):04d}"
+                    color = brush.pixels(rect, albedo=True)
+                    topography = brush.surface("free_surface_um", halo)
+                    lit = brush.illuminate(color[2], lamp, rect)
+                    archive.writestr(entry(folder + "/albedo.png"), png(color))
+                    height = plane(archive, folder + "/free_surface_um", topography, halo)
+                    archive.writestr(entry(folder + "/directional.png"), png((*rect[2:], lit)))
+                    frames.append(dict(folder=folder, revision=revision, phase=phase,
+                                       time_ms=round(elapsed + ms, 9), local_ms=round(ms, 9),
+                                       albedo_rgb_sha256=sha256(color[2]).hexdigest(),
+                                       height_f32le_sha256=height, directional_rgb_sha256=sha256(lit).hexdigest()))
+
+                plane(archive, "ground_um", brush.surface("ground_um", halo), halo)
+                capture(after, 0., "start")
+                for revision, (action, span) in enumerate(timed, after + 1):
+                    operation = action["op"]
+
+                    def observe(ms):
+                        # Native stroke callbacks fire before the action is finalized.
+                        # Always read the terminal frame after apply returns.
+                        if 0 < ms < span - 1e-8:
+                            capture(revision, ms, operation)
+
+                    observe_interior = span > 0 and (operation == "stroke" or "leveling" in brush.config)
+                    brush.apply(action, observer=observe if observe_interior else None, interval_ms=interval)
+                    if operation == "stroke" or span > 0:
+                        capture(revision, span, operation + "-end")
+                    elapsed += span
+
+                metadata = dict(format="bristle-texture-replay/1", engine=ENGINE_ID, kernel=NATIVE_ID,
+                                history=history, canvas_wh=[brush.width, brush.height], crop_xywh=list(rect),
+                                height_xywh=list(halo), height_datum_um=ground["datum_um"],
+                                pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,
+                                light=lamp, start_time_ms=start_ms, interval_ms=interval, frames=frames,
+                                final_stats=brush.stats())
+                archive.writestr(entry("manifest.json"), json.dumps(metadata, indent=2) + "\n")
+            output.hardlink_to(packed)
+    return dict(bundle=str(output.resolve()), frames=len(frames), crop_xywh=list(rect), **history)
