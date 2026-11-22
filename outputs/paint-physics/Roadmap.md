@@ -10,6 +10,8 @@ An optional scumble transfer rule gives a wiped flat finer broken color by conce
 
 Allowing wet links to break or reform as the tips spread gave a stronger second wiped pull and a weaker third. The changed links did little for interruptions in a held reflection passage and shifted blue between the two receiver prints. Measure when the physical flat loses contact and when paint bridges actually separate. [Spacing experiment and native comparisons](Wet-link-spacing.md)
 
+The experimental `brush_feed.tip_affinity` setting sustains fuller later strokes from one charge, including eight consecutive pulls and the Thaw II shoreline. The lightest wipe stays pale, strong tracks still need more believable breaks, and the second clean coupon after the controlled crossing gets less blue. Use oil-fast for ordinary work. [Paint stores, successive pulls and wet carry](Tip-refill.md)
+
 Judge the whole stroke and native detail against real oil. Look for substantial interrupted tracks as the brush depletes and an ending the artist can vary with lift. Check loaded coverage and groove variation, and match each pigment as well as total volume. A gain should survive finer sampling and preserve the next two pulls, pressure-pushed ridges and wet carry.
 
 ## Agent authoring milestone

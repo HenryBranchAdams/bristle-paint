@@ -53,7 +53,7 @@ def check_ledger(brush):
     blue = stats["tracer"]
     held = blue["on_brushes"]["flat"]
     on_canvas = float(surface(brush, "tracer").sum(dtype=float)/brush.pixels_per_unit**2)
-    blue_error = blue["supplied"]-blue["wiped"]-on_canvas-held
+    blue_error = blue["supplied"]-blue["wiped"]-on_canvas-sum(blue["on_brushes"].values())
     assert max(abs(stats["balance_error"]), abs(blue_error)) < 3e-5*max(1,blue["supplied"])
     return held, max(abs(stats["balance_error"]), abs(blue_error))
 

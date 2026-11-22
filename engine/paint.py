@@ -33,6 +33,7 @@ from restart import MIB, restore_checkpoint, save_checkpoint
 # their original chain roots, including when an artist forks or appends an action.
 STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
 RECENT_COMPATIBLE_ENGINES = (
+    "d05228992f613f51ce4d263acd50613cede5545989abcf4d97e9fc25f2a1ce8d",  # d8686f4
     "9ca044e8cdfdf3f754a8e46acd8a8c555088b66ec51fac6d49135e03ef9cc609",  # 3401af7
     "850d769bde39d1023cfeb049c1af25600da453d3ce0d5b083a9b2fe6d723149d",  # e0a9c84
     "47d5efc6ddee7ef6199e00aa06c5977064dd72b290462141e8c716aa5c48c823",  # 9932012

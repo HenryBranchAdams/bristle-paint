@@ -600,7 +600,11 @@ struct Engine {
     void feed_until(Brush &b, double now) {
         if (now <= b.feed_time)
             return;
-        if (b.feed.active()) {
+        if (b.feed.active() && b.feed.tip_affinity != 1.) {
+            double fraction = b.feed.relaxation(now - b.feed_time);
+            for (auto &a : b.hairs)
+                b.feed.exchange_at_partial_fill(fraction, a.belly, a.tip, a.belly_capacity, a.tip_capacity);
+        } else if (b.feed.active()) {
             double fraction = b.feed.relaxation(now - b.feed_time);
             for (auto &a : b.hairs)
                 BrushFeed::exchange(a.belly, a.tip, a.belly_capacity, a.tip_capacity, fraction);
@@ -2765,6 +2769,9 @@ void bp_squeeze_stats(const Engine *e,double *out) {
 void bp_set_brush_feed(Engine *e, int tool, double length_widths, double seconds) {
     e->brushes[tool].feed = {length_widths, seconds};
 }
+void bp_set_tip_affinity(Engine *e, int tool, double affinity) {
+    e->brushes[tool].feed.tip_affinity = affinity;
+}
 void bp_bundle_contact(Engine *e, double rest_seconds) {
     e->resolved_bundles=true;
     e->coat_rest_seconds=rest_seconds;
@@ -2912,7 +2919,9 @@ int bp_hair_states(const Engine *e, int tool, float *out, int capacity) {
         *out++ = a.radius * e->pixels_per_unit;
         Paint tip = a.tip, belly = a.belly, skin = a.skin, pocket = a.pocket;
         a.relax_coat(skin,pocket,coat_relaxation);
-        if (relaxation > 0)
+        if (relaxation > 0 && b.feed.tip_affinity != 1.)
+            b.feed.exchange_at_partial_fill(relaxation, belly, tip, a.belly_capacity, a.tip_capacity);
+        else if (relaxation > 0)
             BrushFeed::exchange(belly, tip, a.belly_capacity, a.tip_capacity, relaxation);
         for (const Paint *p : std::initializer_list<const Paint *>{&tip, &belly, &skin, &pocket}) {
             *out++ = p->amount;

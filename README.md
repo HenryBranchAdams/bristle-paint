@@ -90,6 +90,8 @@ The oil starter saves `canvas.ground_map.tuft_surface` as `"firm_at_touchdown"`.
 
 New oil journals save `canvas.ground_map.tip_transfer` as `"local_relief"`. Direct tip transfer responds to local relief and the amount of paint already laid down. This preserves substantial paint while interrupting some tracks over set paint. Recipes without the field replay with their recorded transfer rule. [Repeated pulls, loaded marks and wet carry](outputs/paint-physics/Coated-surfaces.md#restore-substantial-local-tracks-on-existing-paint)
 
+The experimental `brush_feed.tip_affinity` setting keeps more of a partial charge at the tips. A value of `2` gives fuller successive pulls. It can also reduce the blue left on the second clean print after a wet crossing. [Eight pulls and a native painting passage](outputs/paint-physics/Tip-refill.md)
+
 Two experimental options improve numerical sampling of a moving bristle and wet pickup. The strongest visible discrepancy on the reference crossing is still the continuous red entry where the oil breaks into fine tracks. [Matched oil details, lift on two supports and replay settings](outputs/paint-physics/Swept-transfer.md)
 
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)

@@ -34,5 +34,15 @@
     "exact_material_files": 18,
     "exact_material_statistics": true,
     "exact_rgb_before_and_after": true
+  },
+  "d8686f4": {
+    "old_engine": "d05228992f613f51ce4d263acd50613cede5545989abcf4d97e9fc25f2a1ce8d",
+    "old_revision_id": "f905a30847826dd1184b95fa0cbad328a5820e48437de1b61ca4c5d8ad4bbb9f",
+    "continued_revision_id": "8107150dd3475354cf85ca01154ec479ad7fcd6c2c7c702660a12ec1acb22d45",
+    "png_sha256": "1cc5bf3783c3cc9c7eb380ab85dc29a7ccb03ff32e5172bcae7fa446031f1f4a",
+    "continued_png_sha256": "1cc5bf3783c3cc9c7eb380ab85dc29a7ccb03ff32e5172bcae7fa446031f1f4a",
+    "exact_material_files": 18,
+    "exact_material_statistics": true,
+    "exact_rgb_before_and_after": true
   }
 }

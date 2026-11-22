@@ -198,7 +198,7 @@ def cli(*args, requests=()):
 
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
-    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7")
+    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -247,6 +247,45 @@ def recent_journals(folder):
     return receipts
 
 
+def tip_affinity_wait():
+    """Follow a partial two-color charge through one rest and repeated shorter rests."""
+    feed = dict(wet_length_widths=1, recharge_seconds=.16)
+    study = dict(format="bristle-paint/1", canvas=dict(width=64,height=48), brushes={"flat":25,"edge":25},
+                 brush_feed={"by_brush":{"flat":feed,"edge":feed}})
+
+    def read(affinity, segments):
+        chosen = dict(study, brush_feed={"by_brush":{"flat":dict(feed,tip_affinity=affinity),"edge":feed}})
+        with Engine(chosen) as brush:
+            for tool in ("flat","edge"):
+                brush.apply(dict(op="load",brush=tool,color="#993c2c",amount=.19,tip_fraction=0))
+                brush.apply(dict(op="load",brush=tool,color="#2d61ba",amount=.04,tip_fraction=1,tracer=1,mode="topup"))
+            for _ in range(segments):
+                brush.apply(dict(op="wait",seconds=.24/segments))
+            readings = {name:brush.brush_inventory(name)["stores"] for name in ("flat","edge")}
+            stats = brush.stats()
+            for name, stores in readings.items():
+                tag = math.fsum(row["native_donor_volume"] for row in stores.values())
+                assert tag>0
+                assert math.isclose(math.fsum(v["native_volume"] for v in stores.values()),
+                                    stats["brushes"][name]["load"], rel_tol=0,abs_tol=2e-4)
+            assert abs(stats["balance_error"])<.0002
+            assert math.isclose(math.fsum(row["native_donor_volume"] for stores in readings.values() for row in stores.values()),
+                                stats["tracer"]["supplied"],rel_tol=0,abs_tol=.0002)
+        return readings
+
+    stock = read(1.,1)
+    preferred = read(2.,1)
+    divided = read(2.,12)
+    assert preferred["edge"] == stock["edge"]
+    assert preferred["flat"]["tip"]["native_volume"] > stock["flat"]["tip"]["native_volume"]
+    for brush, stores in preferred.items():
+        for key, values in stores.items():
+            for metric, value in values.items():
+                assert math.isclose(value,divided[brush][key][metric],rel_tol=0,abs_tol=.0002)
+    return dict(stock_tip=stock["flat"]["tip"],partial_fill_tip=preferred["flat"]["tip"],
+                split_rest_equivalent_within_native_precision=True,separate_brush_profile=True)
+
+
 def checkpoint_journal(folder):
     folder.mkdir()
     prior = ROOT / "tests/fixtures/recent-journals/3401af7.sqlite.gz"
@@ -256,6 +295,7 @@ def checkpoint_journal(folder):
     cli("export", source, study_path)
     doc = json.loads(study_path.read_text())
     doc["brushes"]["edge"] = 9
+    doc["brush_feed"]["tip_affinity"] = 2.
     doc["leveling"] = json.loads((ROOT / "studies/artist-flat.json").read_text())["leveling"]
     doc["actions"].extend([dict(op="load", brush="edge", color="#613487", amount=.35, tracer=1),
                            dict(op="wait", seconds=.04)])
@@ -1771,6 +1811,7 @@ def run(strict_reference=False,performance=False):
         receipt["covered_layer_export"] = exported_layers(folder)
         receipt["ordered_layer_export"] = exported_layers(folder,ordered_aging=True)
         receipt["ordered_wait"] = ordered_wait_control()
+        receipt["tip_affinity_wait"] = tip_affinity_wait()
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
         receipt["recent_journals"] = recent_journals(folder)
         receipt["checkpoint_journal"] = checkpoint_journal(folder/"checkpoint")
