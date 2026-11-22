@@ -29,6 +29,12 @@ In a second blind tool test, the same agent received the guide, *Thaw at Dusk II
 
 The taper was easier to see in the crop after the chosen stroke. A small cooler fade survived beneath later pale accents in the finished painting. The rest of the gestures and the saved settings matched. The original full image matched the archived PNG byte for byte, and the revised image matched a separate render from the revised journal's export. The agent chose crop margins and taper strength from the saved pose coordinates.
 
+## Close the painting and continue from the same charge
+
+Using the guide and public interface, the blind tester reopened a copy of the 376-action *Thaw at Dusk II* journal. An ordinary rebuild took 81.4 s to report the edge brush's inventory. The saved 46.7 MiB checkpoint took 1.29 s to write, and reopening it took 0.280 s to report the same inventory. The agent used the pale gray already on the edge brush to add a single ice fleck. The stroke deposited 8.13 native units and took another 0.014 s. The original journal's checksum matched.
+
+The guide led the agent through saving, quitting and reopening. The first replay gave no progress for its full duration, and the agent had to choose a disk budget without an example. The guide now gives measured sizing examples and a progress option. [Resume a long painting](../../Agent-guide.md#resume-a-long-painting) · [Full-canvas disk benchmark](evidence/counterweight/README.md#resume-the-full-painting-from-a-disk-checkpoint)
+
 ## Reproduce the operation
 
 Use the crossing in the guide for a small repeatable trial. The regression suite also exercises a genuinely older journal, verifies the selected parent and later actions, and compares native crops against a separate replay. It covers stale guards, an invalid edit and a destination that already exists.

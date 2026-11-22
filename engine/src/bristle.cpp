@@ -3175,3 +3175,5 @@ double bp_pickup_film(const Engine *e) {
     return e->pickup_film;
 }
 }
+
+#include "checkpoint.hpp"

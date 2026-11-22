@@ -69,3 +69,17 @@ In the reference run, `last_ms: 145` and `exponent: 2` kept blue pickup at about
 | What did the surface look like as the stroke formed? | `texture-replay` on a bounded revision interval and crop. It saves the pigment and surface height at each frame. |
 
 A live `observe` with a crop and a brush `inventory` are the usual paint–inspect loop. `context` can read a saved journal before a preview is rendered. The first material operation after a cold reopen can reconstruct the painting, so keep the live process open while you work.
+
+## Resume a long painting
+
+Enable a local checkpoint budget if you need to close a dense painting and keep painting later. For a new painting, add the same option to the `--oil-fast` command above.
+
+```sh
+python3 paint.py serve painting.sqlite --context --checkpoint-mib 2048 --progress
+```
+
+After a passage, send `{"op":"checkpoint"}` before `quit`. It saves the brush stores, layers and wet paint at the current revision, and gives the path and size. This takes time on a dense canvas. Use the same `--checkpoint-mib` option when reopening. `context` is still immediate. The first operation that needs material state reports `checkpoint_status`, including the restored revision or why it replayed the journal. Saved actions after the checkpoint replay automatically.
+
+There is one local file per journal. A successful save replaces it. The journal is the file to keep, export or share. The checkpoint is disposable and works with its own local build and journal. A missing or stale cache falls back to ordinary replay. `--progress` prints the replay count and checkpoint steps on stderr and keeps stdout as JSON. Forked journals have their own caches.
+
+The 1000 × 660 *Thaw at Dusk II* used 47 MiB. Dense paintings can use much more because the size depends on coverage and paint layers. Start with 512 MiB for a modest canvas or 2048 MiB for a dense 2400 × 2400 painting. The writer leaves a 256 MiB disk reserve.

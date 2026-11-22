@@ -77,7 +77,7 @@ The score command replays and verifies the source painting, reverses each encode
 
 ### Open the entire retained state and commit the next edit
 
-On a separate public-journal replay, encoding all 487 actions of Counterweight into a compact checkpoint took 31.90 s after 16 min 59 s of native reconstruction. The checkpoint used 1.02 GiB. With 844 MB of free disk when encoding began, the probe used bounded RAM. It destroyed the first engine before creating the restored engine. Restoration took 12.53 s including the compressed checksum and journal-prefix check. A fresh native serialization, the complete image, the archived crop fields and paint accounting all agreed. The next guarded glint took 0.30 s and matched its independently stored crop, statistics and revision hash. Peak RSS across the run was 3.63 GiB. The same runner verified both RAM and temporary-file restore on an active-leveling control. Full disk latency remains unmeasured. [Exact full restore and edit](whole-current/restart-restored-full.json) · [Backing smoke tests](whole-current/restart-restore-backing-smoke.json)
+On a separate public-journal replay, encoding all 487 actions of Counterweight into a compact checkpoint took 31.90 s after 16 min 59 s of native reconstruction. The checkpoint used 1.02 GiB. With 844 MB of free disk when encoding began, the probe used bounded RAM. It destroyed the first engine before creating the restored engine. Restoration took 12.53 s including the compressed checksum and journal-prefix check. A fresh native serialization, the complete image, the archived crop fields and paint accounting all agreed. The next guarded glint took 0.30 s and matched its independently stored crop, statistics and revision hash. Peak RSS across the run was 3.63 GiB. The same runner verified both RAM and temporary-file restore on an active-leveling control. [Exact full restore and edit](whole-current/restart-restored-full.json) · [Backing smoke tests](whole-current/restart-restore-backing-smoke.json)
 
 An additional trial encoded changes from reproducible ground fields and relationships between native records. It reduced the dense regional file from 74.52 MB to 58.02 MB and preserved its five follow-up actions after file restore. A separate wet crossing went from 9.13 to 6.88 MB with the same exactness. The native bed changes with past painting and needs state even when the ground height and tooth can be reconstructed. The smaller encoding remains experimental. [Regional file restores and field checks](whole-current/restart-predictive-regions.json)
 
@@ -86,6 +86,16 @@ The predictive scoring probe also checks whether a candidate file would fit with
 ```sh
 python3 bench/restart_restore.py Counterweight.sqlite Counterweight-glint-edit.sqlite receipt.json restore.json --backing memory
 python3 bench/restart_predictive_score.py Counterweight.sqlite receipt.json score.json --reserve-mib 256
+```
+
+## Resume the full painting from a disk checkpoint
+
+The public command saved the 487-action, 2400 × 2400 *Counterweight* in a 1.36 GiB file under a 2 GiB disk budget. A verified cold rebuild and crop took 17 min 03 s. In a new process, restoring and inspecting the native crop took 8.45 s. Restoring and accepting the next guarded glint as the first material operation took 8.60 s in another process. The full image, native crop, 13 material arrays, brush and paint statistics, and first edit agreed with the independent journal or uninterrupted rendering. Peak RSS was 2.82 GiB across the restore measurements. Saving again after a restore took 40.53 s. A subsequent native crop in the running session took 0.038 s. [Full timing and exactness receipt](whole-current/public-checkpoint.json)
+
+The normal command writes one atomic local file at the current revision. The verified journal still supplies all action history. Saving leaves 256 MiB free and honors the requested file size cap. Reopening under a valid checkpoint replays any suffix. A corrupt or foreign cache falls back to ordinary replay. The regression exercises this with two brushes, active resting flow and a saved wait after the checkpoint. The first guarded edit matches a cold replay in image, brush inventory and material export. [Agent instructions](../../../../Agent-guide.md#resume-a-long-painting)
+
+```sh
+python3 bench/checkpoint_workflow.py Counterweight.sqlite Counterweight-glint-edit.sqlite receipt.json full-restart
 ```
 
 The benchmark verifies one source journal and the known next edit. Normal editing continues to use the journal. The memory measurement applies to a verified checkpoint already available in RAM.

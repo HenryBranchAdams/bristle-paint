@@ -198,7 +198,7 @@ def cli(*args, requests=()):
 
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
-    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84")
+    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -245,6 +245,72 @@ def recent_journals(folder):
         receipts[commit] = dict(history_engine=legacy_engine, revision_id=final_digest,
                                 continued_revision_id=received["revision_id"], reopened=initial, continued=after)
     return receipts
+
+
+def checkpoint_journal(folder):
+    folder.mkdir()
+    prior = ROOT / "tests/fixtures/recent-journals/3401af7.sqlite.gz"
+    source = folder / "previous.sqlite"
+    source.write_bytes(gzip.decompress(prior.read_bytes()))
+    study_path = folder / "checkpoint-study.json"
+    cli("export", source, study_path)
+    doc = json.loads(study_path.read_text())
+    doc["brushes"]["edge"] = 9
+    doc["leveling"] = json.loads((ROOT / "studies/artist-flat.json").read_text())["leveling"]
+    doc["actions"].extend([dict(op="load", brush="edge", color="#613487", amount=.35, tracer=1),
+                           dict(op="wait", seconds=.04)])
+    study_path.write_text(json.dumps(doc))
+    journal = folder / "active.sqlite"
+    quit_request = dict(op="quit")
+    options = ("--context", "--checkpoint-mib", 16)
+    _, checkpoint, _ = cli("serve", journal, "--study", study_path, *options,
+                           requests=[dict(op="checkpoint"), quit_request])
+    start = checkpoint["revision"]
+    assert start == len(doc["actions"])
+    cache = Path(checkpoint["checkpoint"])
+    assert cache.stat().st_size == checkpoint["bytes"]
+
+    cli("serve", journal, "--context", requests=[
+        dict(op="wait", seconds=.1, id="suffix", if_revision=start), quit_request])
+    cold = folder / "cold.sqlite"
+    shutil.copyfile(journal, cold)
+    follow = dict(op="stroke", brush="edge", id="edge-edit", if_revision=start+1, preview=False,
+                  points=[[0,32,35,0,90],[65,45,35,.53,90],[220,77,42,.39,83],[261,83,44,0,82]])
+    crop = [4,8,86,48]
+    actions = [follow, dict(op="observe", crop=crop, paint_summary=True),
+               dict(op="inventory", brush="edge", bins=5), dict(op="measure", crop=crop), quit_request]
+    prior_ready, prior_edit, prior_view, prior_inventory, prior_fields, _ = cli(
+        "serve", cold, "--context", requests=actions)
+    ready, resumed, view, inventory, material, _ = cli("serve", journal, *options, requests=actions)
+    assert ready["revision_id"] == prior_ready["revision_id"]
+    assert resumed.pop("checkpoint_status") == {"status":"restored","revision":start}
+    assert resumed == prior_edit and inventory == prior_inventory
+    assert Path(view.pop("image")).read_bytes() == Path(prior_view.pop("image")).read_bytes()
+    assert view == prior_view
+    assert Path(material["measurement"]).read_bytes() == Path(prior_fields["measurement"]).read_bytes()
+
+    branch = folder / "branch.sqlite"
+    cli("fork", journal, start+2, branch)
+    shutil.copy2(cache, branch.with_name(branch.name + ".checkpoint"))
+    _, foreign, _ = cli("serve", branch, *options, requests=[actions[2], quit_request])
+    assert foreign.pop("checkpoint_status")["status"] == "ignored"
+    assert foreign == inventory
+
+    damaged = bytearray(cache.read_bytes())
+    damaged[-14] ^= 1
+    cache.write_bytes(damaged)
+    failed_read = subprocess.run([sys.executable, str(ROOT/"paint.py"), "serve", str(journal),
+                                  "--context", "--checkpoint-mib", "16", "--progress"],
+                                 input="".join(json.dumps(a)+"\n" for a in (actions[2], quit_request)), text=True, capture_output=True, check=True)
+    _, fallback, closed = [json.loads(line) for line in failed_read.stdout.splitlines()]
+    assert closed["closed"] and fallback.pop("checkpoint_status")["status"] == "ignored"
+    assert f"Replaying saved painting 0/{start+2}" in failed_read.stderr
+    assert f"Replaying saved painting {start+2}/{start+2}" in failed_read.stderr
+    assert fallback == inventory
+    assert not list(folder.glob(".bristle-checkpoint-*"))
+    return dict(revision=start, checkpoint_bytes=checkpoint["bytes"], replayed_suffix=1,
+                exact_edit_and_material=True, rejected_foreign_cache=True, corrupted_cache_replayed=True,
+                progress_on_stderr=True)
 
 
 def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None,swept_pressure_um=None,min_conducting_film_um=None,pressure_relief=None):
@@ -1707,6 +1773,7 @@ def run(strict_reference=False,performance=False):
         receipt["ordered_wait"] = ordered_wait_control()
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
         receipt["recent_journals"] = recent_journals(folder)
+        receipt["checkpoint_journal"] = checkpoint_journal(folder/"checkpoint")
     receipt["two_clean_prints_donor_mg"]=public_reworking()
     receipt["passed"]=all(r["current_vs_archived_on_this_host"]["different_pixels"]==0 and
         (not strict_reference or r["stored_vs_current"]["different_pixels"]==0) for r in receipt["images"].values())

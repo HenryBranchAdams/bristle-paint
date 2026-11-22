@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The public checkpoint workflow restored the full 2400 × 2400 *Counterweight* for its first guarded edit in 8.60 s. Replaying the journal took 17 min 03 s. The saved file used 1.36 GiB and reproduced the image and material. A blind tester resumed *Thaw at Dusk II* and painted from the existing brush charge. The guide includes sizing examples and the CLI reports replay progress. [Full-canvas proof](evidence/counterweight/README.md#resume-the-full-painting-from-a-disk-checkpoint) · [Blind resume](Agent-authoring-trial.md#close-the-painting-and-continue-from-the-same-charge)
+
 Scumble relief gives an edge-wiped flat finer breaks over prepared ground and existing paint at nearly matched delivery. The shoreline blind comparison favored the scumbled edge up close. The difference was small in the whole stroke. The option is saved with the study, while oil-fast remains the ordinary setup. [Native comparison and transfer controls](Wipe-delivery.md#let-the-lightly-supplied-tip-print-on-local-rises)
 
 An agent starting from the guide painted a complete seascape and revised one reflection from visual feedback. The new journal tool compared the changed lift and the effect on the next two prints from the same charge. The original and edited journals and their native crops replayed exactly on the reference host. [Agent painting, feedback and verification](Agent-authoring-trial.md)

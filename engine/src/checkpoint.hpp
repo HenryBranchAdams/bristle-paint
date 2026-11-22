@@ -1,0 +1,189 @@
+#pragma once
+
+#include <cstddef>
+#include <cstring>
+#include <type_traits>
+
+namespace {
+using RestartIO = int (*)(void *, int);
+
+// Same-build checkpoint format. Read into a newly configured engine and discard it
+// on any error. No C++ object with a pointer is written as raw bytes.
+struct RestartStream {
+    RestartIO io;
+    bool writing;
+    bool ok = true;
+    std::array<unsigned char, 256 * 1024> buffer{};
+    size_t begin = 0, end = 0, position = 0;
+
+    void flush() {
+        if (end && io(buffer.data(), int(end)) != int(end))
+            ok = false;
+        end = 0;
+    }
+
+    void bytes(void *data, size_t size) {
+        auto *p = static_cast<unsigned char *>(data);
+        while (ok && size) {
+            if (writing) {
+                const size_t n = std::min(size, buffer.size() - end);
+                std::memcpy(buffer.data() + end, p, n);
+                end += n;
+                if (end == buffer.size())
+                    flush();
+                p += n;
+                position += n;
+                size -= n;
+            } else {
+                if (begin == end) {
+                    const int n = io(buffer.data(), int(buffer.size()));
+                    if (n <= 0 || n > int(buffer.size())) {
+                        ok = false;
+                        break;
+                    }
+                    begin = 0;
+                    end = size_t(n);
+                }
+                const size_t n = std::min(size, end - begin);
+                std::memcpy(p, buffer.data() + begin, n);
+                begin += n;
+                p += n;
+                position += n;
+                size -= n;
+            }
+        }
+    }
+
+    template<class T> void array(T *values, size_t count = 1) {
+        static_assert(std::is_trivially_copyable<T>::value);
+        bytes(values, count * sizeof(T));
+    }
+
+    template<class... T> void fields(T &...value) { (array(&value), ...); }
+
+    bool finish() {
+        if (!ok)
+            return false;
+        if (writing) {
+            flush();
+            return ok;
+        }
+        // Also forces the decompressor to validate its stream trailer.
+        return begin == end && io(buffer.data(), 1) == 0;
+    }
+};
+
+bool valid_window(const Engine &e) {
+    const auto &r = e.ridge;
+    if (!r.enabled())
+        return r.x0 == 0 && r.x1 == -1 && r.y0 == 0 && r.y1 == -1;
+    if (r.x0 == e.w && r.y0 == e.h && r.x1 == -1 && r.y1 == -1)
+        return true;
+    return r.x0 >= 0 && r.x0 <= r.x1 && r.x1 < e.w &&
+           r.y0 >= 0 && r.y0 <= r.y1 && r.y1 < e.h;
+}
+
+bool valid_hair_flags(const Hair &hair) {
+    static_assert(sizeof(bool) == 1 && std::is_standard_layout<Hair>::value);
+    static_assert(std::is_standard_layout<WetFoot>::value);
+    const auto *bytes = reinterpret_cast<const unsigned char *>(&hair);
+    for (size_t field : {offsetof(Hair, bridged_left), offsetof(Hair, down),
+                         offsetof(Hair, mechanical_contact), offsetof(Hair, immersed_only),
+                         offsetof(Hair, sheltered), offsetof(Hair, foot) + offsetof(WetFoot, attached),
+                         offsetof(Hair, foot) + offsetof(WetFoot, breaking)})
+        if (bytes[field] > 1)
+            return false;
+    return true;
+}
+
+bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
+    if (e.trace || e.tracking_origin || e.layers.width)
+        return false;
+    std::array<uint32_t, 9> expected = {0x42525354, 2, uint32_t(e.w), uint32_t(e.h), e.seed,
+        uint32_t(e.pixels_per_unit), uint32_t(e.brushes.size()), uint32_t(sizeof(Cell)), uint32_t(sizeof(Hair))};
+    auto header = expected;
+    out.array(header.data(), header.size());
+    if (!out.ok || header != expected)
+        return false;
+    auto &r = e.ridge;
+    if (sections) sections[0] = out.position;
+    out.fields(r.x0, r.y0, r.x1, r.y1, r.time, r.moved, r.steps, r.limited_donors, r.maximum_face_sum);
+    if (!out.ok || !valid_window(e))
+        return false;
+    out.fields(e.time, e.stroke_number, e.last_sample_time, e.current_pose_ms, e.supplied, e.waste,
+               e.paper_paint, e.transferred_out, e.transferred_in, e.supplied_tracer, e.wiped_tracer,
+               e.deposited_tracer, e.picked_tracer, e.lift_film, e.interhair_print, e.edge_bead, e.pickup_film,
+               e.squeezed_volume, e.squeezed_donor, e.moving_film, e.pinned_foot, e.peeling_supply, e.gap_status);
+    if (!out.ok || !std::isfinite(e.time) || e.time < 0 || !std::isfinite(r.time) || r.time < 0 ||
+        !std::isfinite(e.last_sample_time) || !std::isfinite(e.current_pose_ms))
+        return false;
+    out.array(e.canvas.data(), e.canvas.size());
+    if (!out.ok)
+        return false;
+    if (sections) sections[1] = out.position;
+    for (auto &brush : e.brushes) {
+        uint32_t size = uint32_t(brush.hairs.size());
+        out.fields(size, brush.exterior_fill, brush.feed_time);
+        if (!out.ok || size != brush.hairs.size() || !std::isfinite(brush.feed_time) || brush.feed_time < 0 ||
+            !std::isfinite(brush.exterior_fill))
+            return false;
+        out.array(brush.hairs.data(), size);
+        if (!out.ok || (!out.writing && !std::all_of(brush.hairs.begin(), brush.hairs.end(), valid_hair_flags)))
+            return false;
+    }
+    if (sections) sections[2] = out.position;
+    uint64_t count = e.curing.size();
+    out.fields(count);
+    if (!out.ok || count > e.canvas.size())
+        return false;
+    if (sections) sections[3] = out.position;
+    const auto transfer_coat = [&](CuringCell &cell) {
+        out.fields(cell.bound, cell.donor);
+        for (auto &coat : cell.strata) {
+            if (coat.history)
+                return false;
+            out.fields(coat.additive, coat.transmission, coat.last, coat.amount, coat.film,
+                       coat.last_wet, coat.last_at, coat.expires);
+        }
+        return out.ok;
+    };
+    if (out.writing) {
+        std::vector<uint64_t> order;
+        order.reserve(count);
+        for (const auto &entry : e.curing)
+            order.push_back(entry.first);
+        std::sort(order.begin(), order.end());
+        for (uint64_t i : order) {
+            out.fields(i);
+            if (!transfer_coat(e.curing.at(i)))
+                return false;
+        }
+    } else {
+        e.curing.clear();
+        uint64_t previous = 0;
+        for (uint64_t row = 0; row < count; ++row) {
+            uint64_t index = 0;
+            out.fields(index);
+            if (!out.ok || index >= e.canvas.size() || (row && index <= previous))
+                return false;
+            previous = index;
+            auto entry = e.curing.try_emplace(index);
+            if (!transfer_coat(entry.first->second))
+                return false;
+        }
+    }
+    if (sections) sections[4] = out.position;
+    return out.finish();
+}
+} // namespace
+
+extern "C" int bp_checkpoint(Engine *engine, RestartIO io, int writing, uint64_t *sections) {
+    if (!engine || !io)
+        return 0;
+    try {
+        RestartStream stream{io, bool(writing)};
+        return restart_payload(*engine, stream, sections);
+    } catch (...) {
+        return 0;
+    }
+}

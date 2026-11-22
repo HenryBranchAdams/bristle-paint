@@ -10,6 +10,7 @@ import sqlite3
 import sys
 import tempfile
 import uuid
+import zlib
 from contextlib import closing, contextmanager, suppress
 from itertools import islice
 from time import monotonic
@@ -26,11 +27,13 @@ import finite_film
 import backings
 from film_view import FilmView
 from texture_replay import write_replay
+from restart import MIB, restore_checkpoint, save_checkpoint
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
 STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
 RECENT_COMPATIBLE_ENGINES = (
+    "9ca044e8cdfdf3f754a8e46acd8a8c555088b66ec51fac6d49135e03ef9cc609",  # 3401af7
     "850d769bde39d1023cfeb049c1af25600da453d3ce0d5b083a9b2fe6d723149d",  # e0a9c84
     "47d5efc6ddee7ef6199e00aa06c5977064dd72b290462141e8c716aa5c48c823",  # 9932012
     "ebb770753126c4781eb0466c121ba50197bccb0c4741b1a3f7f94b326418bcf9",  # 103c61a
@@ -326,14 +329,22 @@ def native_observation_key(path):
     return hashlib.sha256(encode(identity).encode()).hexdigest()
 
 
-def session_engine(document):
+def session_binding():
     # Bind a cache identity only when the library on disk was checked before
     # this process loaded it. An already-loaded handle may outlive that file.
-    key = native_observation_key(existing_native_path()) if runtime._BINDING is None else None
-    engine = Engine(document)
-    if key is not None and native_observation_key(Path(engine.lib._name)) == key:
-        engine.lib._observation_key = key
-    return engine
+    if runtime._BINDING is None:
+        path = existing_native_path()
+        if not path.is_file():
+            compile_native(path)
+        key = native_observation_key(path)
+        lib = runtime.binding()
+        if key is not None and native_observation_key(Path(lib._name)) == key:
+            lib._observation_key = key
+
+
+def session_engine(document):
+    session_binding()
+    return Engine(document)
 
 
 def local_observation_key():
@@ -342,6 +353,11 @@ def local_observation_key():
         return native_observation_key(existing_native_path())
     key = getattr(lib, "_observation_key", None)
     return key if key is not None and native_observation_key(Path(lib._name)) == key else None
+
+
+def checkpoint_binary_identity():
+    session_binding()
+    return local_observation_key()
 
 
 def new_session(path, document):
@@ -378,12 +394,16 @@ def fork(source, revision, destination):
 
 
 class Session:
-    def __init__(self, path, *, read_only=False):
+    def __init__(self, path, *, read_only=False, checkpoint_budget=None, progress=False):
         self.path = path.resolve()
         self.db = connect(self.path, read_only=read_only)
         self.config,self.history_engine = load_meta(self.db)
-        identity = self.db.execute("SELECT identity FROM meta").fetchone()[0]
-        self.previews = self.path.with_name(self.path.name+".images")/identity/NATIVE_ID
+        self.identity = self.db.execute("SELECT identity FROM meta").fetchone()[0]
+        self.previews = self.path.with_name(self.path.name+".images")/self.identity/NATIVE_ID
+        self.checkpoint_path = self.path.with_name(self.path.name + ".checkpoint")
+        self.checkpoint_budget = checkpoint_budget
+        self.checkpoint_status = None
+        self.progress = progress
         self._engine = None
         self.revision = 0
         self.root_digest = revision_id(self.history_engine, encode(self.config))
@@ -457,10 +477,51 @@ class Session:
             raise ValueError("parent revision id differs from the current painting")
 
     def sync(self):
+        cold = self._engine is None
+        if cold and self.checkpoint_budget is not None:
+            try:
+                if self.progress and self.checkpoint_path.is_file():
+                    print("Restoring local paint checkpoint", file=sys.stderr, flush=True)
+                self._engine, self.revision, self.digest = restore_checkpoint(
+                    self.checkpoint_path, budget=self.checkpoint_budget, identity=self.identity,
+                    root=self.root_digest, events=self.pending_events(from_start=True),
+                    create_engine=lambda: session_engine(self.config), binary_identity=checkpoint_binary_identity)
+            except FileNotFoundError:
+                self.checkpoint_status = dict(status="missing")
+            except (OSError, ValueError, EOFError, zlib.error) as exc:
+                self.checkpoint_status = dict(status="ignored", reason=str(exc))
+            else:
+                self.checkpoint_status = dict(status="restored", revision=self.revision)
+        end = head(self.db) if cold and self.progress else 0
+        reporting = end > self.revision
+        if reporting:
+            print(f"Replaying saved painting {self.revision}/{end}", file=sys.stderr, flush=True)
+            next_notice = monotonic() + 2
         for r in self.pending_events():
             self.engine.apply(json.loads(r["action"]))
             self.revision = r["rev"]
             self.digest=r["digest"]
+            if reporting and (self.revision == end or monotonic() >= next_notice):
+                print(f"Replaying saved painting {self.revision}/{end}", file=sys.stderr, flush=True)
+                next_notice = monotonic() + 2
+                reporting = self.revision < end
+
+    def checkpoint(self):
+        if self.checkpoint_budget is None:
+            raise ValueError("enable a local disk budget with serve --checkpoint-mib")
+        with self.db:
+            self.db.execute("BEGIN")
+            self.sync()
+            if self.revision == 0:
+                raise ValueError("paint at least one action before saving a checkpoint")
+            binary = local_observation_key()
+            if binary is None:
+                raise ValueError("could not verify the local kernel used by this session")
+            if self.progress:
+                print(f"Saving local paint checkpoint at revision {self.revision}", file=sys.stderr, flush=True)
+            return save_checkpoint(self.checkpoint_path, self.engine, budget=self.checkpoint_budget,
+                                   binary=binary, identity=self.identity, root=self.root_digest,
+                                   revision=self.revision, revision_id=self.digest)
 
     def reset(self):
         if self._engine is not None:
@@ -558,6 +619,9 @@ class Session:
         if op == "context":
             fields(message, ("op", "action_revision"), op)
             return self.context(message.get("action_revision"))
+        if op == "checkpoint":
+            fields(message, ("op",), op)
+            return self.checkpoint()
         if op == "turn-lift":
             fields(message, ("op","stroke","widths","degrees"), op)
             prepared, receipt = turn_lift_stroke(message.get("stroke"), self.config,
@@ -916,7 +980,8 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
     return report
 
 
-def serve(path, initial, oil=False, oil_fast=False, context=False):
+def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False):
+    budget = None if checkpoint_mib is None else MIB * number(checkpoint_mib, "checkpoint budget in MiB", 1, 16384, True)
     if oil or oil_fast:
         document = read(ROOT.parent/"studies"/"artist-flat.json")
         document["actions"] = []
@@ -933,7 +998,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False):
             new_session(path, document)
         except FileExistsError:
             pass
-    session = Session(path)
+    session = Session(path, checkpoint_budget=budget, progress=progress)
     try:
         if document is not None:
             requested=config_of(document)
@@ -950,7 +1015,13 @@ def serve(path, initial, oil=False, oil_fast=False, context=False):
             ready = session.context()
         else:
             ready = dict(kernel=NATIVE_ID, **session.handle({"op":"observe"}))
-        print(encode(dict(ok=True, session=str(path.resolve()), **ready)), flush=True)
+        def send(response):
+            if session.checkpoint_status is not None:
+                response["checkpoint_status"] = session.checkpoint_status
+                session.checkpoint_status = None
+            print(encode(response), flush=True)
+
+        send(dict(ok=True, session=str(path.resolve()), **ready))
         for line in sys.stdin:
             try:
                 msg = json.loads(line)
@@ -960,7 +1031,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False):
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
                 response = dict(ok=False, error=str(exc))
-            print(encode(response), flush=True)
+            send(response)
     finally:
         session.close()
 
@@ -1090,6 +1161,9 @@ def main():
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
     start.add_argument("--oil-fast",action="store_true",help="start with the oil flat and pressure displacement, with resting leveling off")
     s.add_argument("--context", action="store_true", help="start with journal context instead of rendering a preview")
+    s.add_argument("--checkpoint-mib", nargs="?", const=2048, type=int,
+                   help="enable one local restart checkpoint with this disk budget (default 2048 MiB if supplied)")
+    s.add_argument("--progress", action="store_true", help="report cold replay and checkpoint work on stderr")
     c = sub.add_parser("context", help="read saved setup, recent actions and one exact action without rendering")
     c.add_argument("session", type=Path)
     c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
@@ -1185,7 +1259,7 @@ def main():
             raise ValueError("use a separate destination for the transfer trace")
         print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
-        serve(a.session,a.study,a.oil,a.oil_fast,a.context)
+        serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress)
     elif a.op=="context":
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))

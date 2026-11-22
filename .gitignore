@@ -6,6 +6,8 @@ node_modules/
 bin/
 *.dylib
 *.so
+*.sqlite.checkpoint
+*.db.checkpoint
 /work/
 /crossing.png
 /crossing-fields.zip

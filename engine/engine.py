@@ -26,7 +26,8 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
                                                 SOURCE.parent / "layers.hpp", SOURCE.parent / "aging.hpp", SOURCE.parent / "feed.hpp",
                                                 SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp",
-                                                SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp"))
+                                                SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
+                                                SOURCE.parent / "checkpoint.hpp"))
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
 _BINDING = None
