@@ -50,6 +50,7 @@ def instrument():
             if header.suffix in (".hpp", ".inc"):
                 (root / header.name).symlink_to(header)
         with patch.object(engine, "SOURCE", source), patch.object(engine, "ROOT", root), patch.object(engine, "_BINDING", None):
+            engine.compile_native(root / "bin" / engine.native_name())
             library = engine.binding()
             audit.bind(library)
             yield library

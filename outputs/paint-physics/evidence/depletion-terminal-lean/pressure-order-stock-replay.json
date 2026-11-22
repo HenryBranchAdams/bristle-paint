@@ -1,0 +1,18 @@
+{
+  "stock_matches": {
+    "light:stock": "7efff862f7aae12e0af486d55fce4ff95830fb498080a5a7879e0a1b5954ecd0",
+    "light:dip-first": "c5822de384dfd7a42769d2af62e3ac8ed9424fe01813feeecac18b17c295ca9d",
+    "light:press-first": "1c5168004b3a771bfd71890ef44c72c282c0595c920ff88461aad000fa0bf99f",
+    "loaded:stock": "f0ce46c975ba88ffaadd6ee6d8974b0fc50fc9d6d1d7a670e2a507f04a0f1c46",
+    "loaded:dip-first": "ea93453408b3c6e9cf59f6094a8adce05e69aa07e40144e788985608ce1a6dde",
+    "loaded:press-first": "7bd0420430402d1077484eed15ce1f1b77ea0bab5a0fd81729b32672d2e37262",
+    "wet:stock": "465df16da41437b26e65146794d84827e8b223881bc0b617ac79992f4824a2f6",
+    "wet:dip-first": "684aa287058740edfd8a793c0199bfdbe99a27344159f84290e6f3d2509f850d",
+    "wet:press-first": "fdf16093104ad4e77ef22ef244536668b27d802f9c1b3ed88ee924c34f70f708",
+    "painting:stock": "f24ce209985a4f543d239fba4f0705c3c4b958b546c40f5adb3caff5cb65cde0",
+    "painting:dip-first": "312480b3a80055ca195fb97d028e80ae9c8e7b4c9741028bfd9db29c068c6a47",
+    "painting:press-first": "619e15a9345920ff871118efd1e07567df3386b03217b8febb6db4497605de26"
+  },
+  "archived_journals": 14,
+  "edited_journal_stock_reopen_matched_rgb_and_stats": true
+}
