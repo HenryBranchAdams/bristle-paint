@@ -1,0 +1,14 @@
+{
+  "canvas": [
+    580,
+    600
+  ],
+  "curing_cells": 348000,
+  "reversible_stream_seconds": 6.82169795804657,
+  "checkpoint_file_bytes": 0,
+  "indexed_zlib_bytes": 74522077,
+  "raw_native_bytes": 150864372,
+  "exact_native_sha256": "ecc2fdcafd536e9d94cca41d91ccd0ead21d0db691d35307f56633e9cd494039",
+  "direct_gzip_bytes": 99923444,
+  "shuffled_gzip_bytes": 74503916
+}

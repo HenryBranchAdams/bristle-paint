@@ -1,0 +1,13 @@
+{
+  "anchor_revision": 487,
+  "pack_from_gzip_s": 2.614017790998332,
+  "compact_bytes": 74522077,
+  "compact_restore_s": 0.8526961660245433,
+  "first_guarded_edit_s": 0.0018172500422224402,
+  "verified_suffix_actions": 5,
+  "raw_sha256": "ecc2fdcafd536e9d94cca41d91ccd0ead21d0db691d35307f56633e9cd494039",
+  "source_gzip_bytes": 99923444,
+  "exact_anchor": true,
+  "exact_first_edit": true,
+  "elapsed_s": 10.136127874953672
+}

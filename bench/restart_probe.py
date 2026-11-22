@@ -2,7 +2,9 @@
 
 Run from a checkout with ``python bench/restart_probe.py --output /tmp/restart``.
 Add ``--leveling`` for the malformed fixtures or ``--archive PATH`` for the
-recorded Counterweight region. The checkpoint files are private scratch data.
+recorded Counterweight region. ``--compact`` uses indexed compressed blocks.
+Use ``--score-existing CHECKPOINT`` or ``--score-journal DB --reference JSON``
+to measure compression without saving a checkpoint. Checkpoints are scratch data.
 """
 import argparse
 import base64
@@ -11,6 +13,7 @@ from copy import deepcopy
 from ctypes import CFUNCTYPE, POINTER, c_int, c_ubyte, c_uint64, c_void_p
 import gzip
 from hashlib import sha256
+from io import BufferedReader
 import json
 import os
 from pathlib import Path
@@ -25,9 +28,11 @@ from time import perf_counter
 from unittest.mock import patch
 
 from counterweight import CROP, ROOT, document
+from counterweight_journal import digest as journal_digest
 import engine as runtime
 from engine import Engine, atomic_write
 from paint import Session, fork, new_session, revision_id
+from restart_codec import BLOCK, HEADER, CompactReader, CompactWriter, engine_geometry, probe_geometry
 
 HERE = Path(__file__).resolve().parent
 IO = CFUNCTYPE(c_int, c_void_p, c_int)
@@ -99,8 +104,17 @@ def write_cache(session, file, max_bytes):
         stage = Path(stream.name)
         try:
             output = BoundedWriter(stream, max_bytes)
-            with gzip.GzipFile(filename="", fileobj=output, mode="wb", compresslevel=1, mtime=0) as zipped:
-                checkpoint["format"] = native_stream(session.engine, zipped, True)
+            if file.suffix == ".bristle":
+                native = session.engine
+                geometry = engine_geometry(native)
+                indexed = CompactWriter(output, geometry)
+                checkpoint["format"] = native_stream(native, indexed, True)
+                indexed.finish()
+                if geometry != probe_geometry(session.config["canvas"], checkpoint["format"]):
+                    raise ValueError("native checkpoint layout changed")
+            else:
+                with gzip.GzipFile(filename="", fileobj=output, mode="wb", compresslevel=1, mtime=0) as zipped:
+                    checkpoint["format"] = native_stream(session.engine, zipped, True)
             stream.flush()
             checkpoint.update(compressed_bytes=output.size, sha256=output.digest.hexdigest())
             os.replace(stage, file)
@@ -108,6 +122,12 @@ def write_cache(session, file, max_bytes):
             stage.unlink(missing_ok=True)
     atomic_write(file.with_suffix(".json"), (json.dumps(checkpoint, indent=2) + "\n").encode())
     return checkpoint
+
+
+def open_raw(compressed, file, canvas, sections):
+    if file.suffix == ".bristle":
+        return BufferedReader(CompactReader(compressed, probe_geometry(canvas, sections)), buffer_size=1 << 18)
+    return gzip.GzipFile(fileobj=compressed, mode="rb")
 
 
 def read_cache(session, file, checkpoint):
@@ -145,7 +165,7 @@ def read_cache(session, file, checkpoint):
         compressed.seek(0)
         fresh = Engine(session.config)
         try:
-            with gzip.GzipFile(fileobj=compressed, mode="rb") as stream:
+            with open_raw(compressed, file, canvas, checkpoint["format"]) as stream:
                 sections = native_stream(fresh, stream, False)
             if sections != checkpoint["format"]:
                 raise ValueError("checkpoint sections differ from the receipt")
@@ -158,13 +178,17 @@ def read_cache(session, file, checkpoint):
     session.digest = anchor
 
 
+def cache_manifest(file):
+    with file.with_suffix(".json").open("rb") as handle:
+        data = handle.read(MANIFEST_LIMIT + 1)
+    if len(data) > MANIFEST_LIMIT:
+        raise ValueError("checkpoint manifest exceeds its byte budget")
+    return json.loads(data)
+
+
 def hydrate(session, file):
     try:
-        with file.with_suffix(".json").open("rb") as handle:
-            data = handle.read(MANIFEST_LIMIT + 1)
-        if len(data) > MANIFEST_LIMIT:
-            raise ValueError("checkpoint manifest exceeds its byte budget")
-        read_cache(session, file, json.loads(data))
+        read_cache(session, file, cache_manifest(file))
         return True
     except (OSError, ValueError, EOFError, TypeError, KeyError):
         return False
@@ -239,7 +263,7 @@ def time_run(fn):
     return value, perf_counter() - start
 
 
-def run(archive, level, output, max_bytes):
+def run(archive, level, output, max_bytes, *, compact=False):
     output.mkdir(parents=True, exist_ok=True)
     doc, prefix, tail, name = make_case(archive, level)
     doc["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
@@ -249,7 +273,9 @@ def run(archive, level, output, max_bytes):
     compiler = subprocess.check_output([os.environ.get("CXX") or "c++", "--version"], text=True).splitlines()[0]
     report = dict(case=name, canvas=[doc["canvas"]["width"], doc["canvas"]["height"]], actions=len(prefix),
                   kernel=runtime.NATIVE_ID, platform=platform.platform(), compiler=compiler)
-    file = output/"checkpoint.gz"
+    file = output / ("checkpoint.bristle" if compact else "checkpoint.gz")
+    if compact:
+        report["codec"] = "indexed byte shuffle"
     with closing(Session(database)) as authored:
         def replay():
             for i, action in enumerate(prefix, 1):
@@ -260,7 +286,7 @@ def run(archive, level, output, max_bytes):
         before = fingerprint(authored.engine)
         checkpoint, report["compressed_save_seconds"] = time_run(lambda: write_cache(authored, file, max_bytes))
         if level:
-            limited = output / "test-over-budget.gz"
+            limited = output / ("test-over-budget" + file.suffix)
             try:
                 write_cache(authored, limited, max_bytes=1024)
             except (OSError, ValueError):
@@ -301,11 +327,83 @@ def run(archive, level, output, max_bytes):
             _, report["cold_full_journal_replay_seconds"] = time_run(cold.sync)
             assert fingerprint(cold.engine) == ref[-1]
         if level:
-            report["malformed_payloads_rejected"] = damaged_cache(branch_db, file, checkpoint)
+            malformed = damaged_compact if compact else damaged_cache
+            report["malformed_payloads_rejected"] = malformed(branch_db, file, checkpoint)
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     report["benchmark_peak_rss_bytes"] = peak if sys.platform == "darwin" else peak * 1024
-    print(json.dumps(report,indent=2),flush=True)
-    (output/"receipt.json").write_text(json.dumps(report,indent=2)+"\n")
+    write_report(output, report)
+
+
+def write_report(output, report):
+    output.mkdir(parents=True, exist_ok=True)
+    result = json.dumps(report, indent=2) + "\n"
+    atomic_write(output / "receipt.json", result.encode())
+    print(result, end="", flush=True)
+
+
+class CountOnly:
+    def __init__(self):
+        self.size = 0
+
+    def write(self, data):
+        self.size += len(data)
+
+
+def score_existing(file, output):
+    checkpoint = cache_manifest(file)
+    sections = checkpoint["format"]
+    if file.suffix != ".gz":
+        raise ValueError("score-existing expects the gzip checkpoint from the original probe")
+    output_sink = CountOnly()
+    start = perf_counter()
+    with file.open("rb") as compressed:
+        if os.fstat(compressed.fileno()).st_size != checkpoint["compressed_bytes"] or digest(compressed) != checkpoint["sha256"]:
+            raise ValueError("checkpoint checksum mismatch")
+        compressed.seek(0)
+        with gzip.GzipFile(fileobj=compressed, mode="rb") as source:
+            header = source.read(36)
+            if len(header) != 36:
+                raise ValueError("truncated native checkpoint header")
+            magic, version, width, height, *_ = struct.unpack("=9I", header)
+            if magic != 0x42525354 or version != FORMAT or not 0 < width <= 4096 or not 0 < height <= 4096:
+                raise ValueError("invalid native checkpoint header")
+            geometry = probe_geometry(dict(width=width, height=height), sections)
+            scorer = CompactWriter(output_sink, geometry, verify=True)
+            scorer.write(memoryview(header))
+            for data in iter(lambda: source.read(1 << 18), b""):
+                scorer.write(memoryview(data))
+    write_report(output, dict(canvas=[width, height], curing_cells=geometry[2],
+                              reversible_stream_seconds=perf_counter() - start, checkpoint_file_bytes=0,
+                              indexed_zlib_bytes=output_sink.size, **scorer.finish()))
+
+
+def score_journal(database, reference, output):
+    expected = json.loads(reference.read_text())
+    if (expected["engine"], expected["native"]) != (runtime.ENGINE_ID, runtime.NATIVE_ID):
+        raise ValueError("reference belongs to another engine build")
+    report = dict(engine=runtime.ENGINE_ID, kernel=runtime.NATIVE_ID, journal=database.name, canvas=expected["canvas"])
+    with closing(Session(database)) as live:
+        start = perf_counter()
+        for row in live.pending_events():
+            live.engine.apply(json.loads(row["action"]))
+            live.revision, live.digest = row["rev"], row["digest"]
+            if live.revision % 50 == 0:
+                print(f"Replayed {live.revision} of {expected['revision']} in {perf_counter() - start:.1f} s", flush=True)
+        report["replay_seconds"] = perf_counter() - start
+        assert live.revision == expected["revision"] and journal_digest(live, expected["roi"]) == expected["final"]
+        rgb = sha256(live.engine.pixels()[2]).hexdigest()
+        assert rgb == expected["full"]["decoded_rgb_sha256"]
+        output_sink = CountOnly()
+        geometry = engine_geometry(live.engine)
+        scorer = CompactWriter(output_sink, geometry, verify=True)
+        sections, elapsed = time_run(lambda: native_stream(live.engine, scorer, True))
+        assert geometry == probe_geometry(live.config["canvas"], sections)
+        report.update(status="verified", revision=live.revision, revision_id=live.digest, decoded_rgb_sha256=rgb,
+                      curing_cells=geometry[2], native_sections=sections, reversible_stream_seconds=elapsed,
+                      checkpoint_file_bytes=0, indexed_zlib_bytes=output_sink.size, **scorer.finish())
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    report["peak_rss_bytes"] = peak if sys.platform == "darwin" else peak * 1024
+    write_report(output, report)
 
 
 def damaged_cache(database, file, checkpoint):
@@ -394,6 +492,35 @@ def damaged_cache(database, file, checkpoint):
     return out
 
 
+def damaged_compact(database, file, checkpoint):
+    assert checkpoint["compressed_bytes"] < 8 * MIB
+    valid = file.read_bytes()
+    bad = file.with_name("test-damaged.bristle")
+    manifest = bad.with_suffix(".json")
+    block = HEADER.size
+    damage = {
+        "magic": b"?" + valid[1:],
+        "version": valid[:8] + struct.pack("<I", 2) + valid[12:],
+        "cell_count": valid[:12] + b"\x00" * 8 + valid[20:],
+        "compressed_length": valid[:block + 4] + struct.pack("<I", 0xffffffff) + valid[block + BLOCK.size:],
+        "decoded_length": valid[:block] + struct.pack("<I", 0xffffffff) + valid[block + 4:],
+        "truncation": valid[:-1],
+        "trailing_payload": valid + b"?",
+        "zlib_payload": valid[:block + BLOCK.size] + b"?" + valid[block + BLOCK.size + 1:],
+    }
+    try:
+        for name, data in damage.items():
+            bad.write_bytes(data)
+            manifest.write_text(json.dumps(dict(checkpoint, compressed_bytes=len(data), sha256=sha256(data).hexdigest())))
+            with closing(Session(database)) as fresh:
+                assert not hydrate(fresh, bad), name
+                assert fresh._engine is None and fresh.revision == 0
+    finally:
+        bad.unlink(missing_ok=True)
+        manifest.unlink(missing_ok=True)
+    return list(damage)
+
+
 def digest_file(path):
     with path.open("rb") as handle:
         return digest(handle)
@@ -407,14 +534,28 @@ def digest(handle):
 
 
 if __name__ == "__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__)
     case = parser.add_mutually_exclusive_group()
     case.add_argument("--archive", type=Path)
     case.add_argument("--leveling", action="store_true")
+    case.add_argument("--score-existing", type=Path)
+    case.add_argument("--score-journal", type=Path)
+    parser.add_argument("--reference", type=Path, help="verification receipt for --score-journal")
+    parser.add_argument("--compact", action="store_true", help="store indexed checkpoint blocks in the small-case run")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--max-checkpoint-mib", type=int, default=256)
     args = parser.parse_args()
     if args.max_checkpoint_mib < 1:
         parser.error("--max-checkpoint-mib must be positive")
-    with native():
-        run(args.archive, args.leveling, args.output, args.max_checkpoint_mib * MIB)
+    if (args.score_journal is None) != (args.reference is None):
+        parser.error("--score-journal and --reference must be used together")
+    if args.compact and (args.score_existing or args.score_journal):
+        parser.error("score-only operations already include the compact codec")
+    if args.score_existing:
+        score_existing(args.score_existing, args.output)
+    else:
+        with native():
+            if args.score_journal:
+                score_journal(args.score_journal, args.reference, args.output)
+            else:
+                run(args.archive, args.leveling, args.output, args.max_checkpoint_mib * MIB, compact=args.compact)

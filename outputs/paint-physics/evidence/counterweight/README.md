@@ -60,6 +60,19 @@ python3 bench/restart_probe.py --leveling --output /path/to/small-restart-probe
 python3 bench/restart_probe.py --archive "/path/to/Counterweight - Stroke Record.zip" --output /path/to/regional-restart-probe
 ```
 
+### Count the same native state with less storage
+
+Putting bytes at the same offset in adjacent native records next to each other before compression reduced the 487-action region from 99.92 MB to 74.52 MB. The compact decoder opened the region in 0.85 s, preserved its raw native hash, and reproduced the next guarded edit and all five saved suffix actions. This is a slower restore than the single gzip stream and a 25% reduction in storage. On the active-leveling fixture the compact writer enforced its byte budget, rejected eight damaged block encodings, and preserved both brush stores through later edits. [Dense region byte count](whole-current/restart-compact-region.json) · [Region edits and restart time](whole-current/restart-compact-region-restore.json) · [Active-leveling checks](whole-current/restart-compact-leveling.json)
+
+The same score ran through all 487 actions of the full 2400 × 2400 journal. It matched the archived final RGB, native material crop and paint ledger. All 5.76 million cells held curing records. Block decoding recovered the entire 2.489 GB native stream exactly. Counting ordinary gzip gave 1.36 GiB, and counting compact blocks gave 1.02 GiB. No cache file was written. Rebuilding took 20 min 19 s in this run, while the three-way compression comparison and byte checks took 97.5 s. Peak resident memory across replay and scoring was 2.73 GiB. Full-canvas restore latency and its peak memory remain open. [Full-canvas size, method and replay receipt](whole-current/restart-compact-full.json)
+
+```sh
+python3 bench/restart_probe.py --compact --leveling --output /path/to/compact-restart-probe
+python3 bench/restart_probe.py --score-journal Counterweight.sqlite --reference receipt.json --output /path/to/whole-restart-score
+```
+
+The score command replays and verifies the source painting, reverses each encoded block and counts the result without keeping a checkpoint. The cache format applies to the exact instrumented build. The ordinary journal is the source for reopening and editing.
+
 ## Keep ordered paint history local to the measured crop
 
 The engine now allocates an ordered diagnostic list only when the replay records a fixed paint layer inside a requested measurement crop. The optical and material state of curing paint is still maintained on every painted cell. At the measured Counterweight opening, 1,105,812 live curing entries used **50.6 MiB less stored payload**, at 288 bytes per entry instead of 336. The full native opening matched the archived shared region, six native fields, paint statistics and pressure operation counts. [Native opening comparison](native-scaling/curing-comparison.json)
