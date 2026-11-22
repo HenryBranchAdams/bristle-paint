@@ -51,7 +51,7 @@
         remainder.add_fraction(tool.retained,1.-fraction);
         tool.retained = remainder;
         parcel.wet = parcel.amount;
-        parcel.workable_until = 0;
+        parcel.workable_until = deposition_clock ? float(now) + 12.f * open_seconds : 0.f;
         tool_place(x,y,parcel,now);
         transferred_out += parcel.amount;
         deposited_tracer += parcel.tag;
