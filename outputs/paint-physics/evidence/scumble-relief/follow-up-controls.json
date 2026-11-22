@@ -1,0 +1,1495 @@
+{
+  "reentry": {
+    "prepared": {
+      "1.0": {
+        "0": [
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.8797676675021648,
+            "accepted_reentry_travel": 0.8797676675021648,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.2706810235977173,
+            "deposited": 130.85295,
+            "picked": 0.0,
+            "blue": 130.85294557246766,
+            "pressure": 22.28124120168533,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.9236501306295395,
+            "accepted_reentry_travel": 0.9236501306295395,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.257835667580366,
+            "deposited": 80.0806,
+            "picked": 0.0,
+            "blue": 80.08060356579912,
+            "pressure": 19.76554842259207,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 2.0,
+            "nominal_reentry_travel": 0.1731291376054287,
+            "accepted_reentry_travel": 0.1731291376054287,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.2604206539690495,
+            "deposited": 63.36148,
+            "picked": 0.0,
+            "blue": 63.361477811754575,
+            "pressure": 18.6888987444422,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "1": [
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.879761353135109,
+            "accepted_reentry_travel": 0.8685564547777176,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.2706810235977173,
+            "deposited": 130.85208,
+            "picked": 0.0,
+            "blue": 130.85208480465351,
+            "pressure": 22.280707337244774,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.9236485958099365,
+            "accepted_reentry_travel": 0.9152171760797501,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.2578356824815273,
+            "deposited": 80.08064,
+            "picked": 0.0,
+            "blue": 80.08063970613429,
+            "pressure": 19.765146266566948,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 2.0,
+            "nominal_reentry_travel": 0.1731291376054287,
+            "accepted_reentry_travel": 0.1731291376054287,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.260419625788927,
+            "deposited": 63.36173,
+            "picked": 0.0,
+            "blue": 63.36172833767436,
+            "pressure": 18.688906006357588,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "2": [
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.8772483877837658,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.2706810235977173,
+            "deposited": 130.79993,
+            "picked": 0.0,
+            "blue": 130.79992664044988,
+            "pressure": 22.2182580342491,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.9229952245950699,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.257834542542696,
+            "deposited": 80.07395,
+            "picked": 0.0,
+            "blue": 80.07395169074377,
+            "pressure": 19.719904141141168,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 2.0,
+            "nominal_reentry_travel": 0.173130851238966,
+            "accepted_reentry_travel": 0.173130851238966,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.260418578982353,
+            "deposited": 63.37858,
+            "picked": 0.0,
+            "blue": 63.37857947537264,
+            "pressure": 18.689471048411317,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ]
+      },
+      "0.5": {
+        "0": [
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 1.0043207742273808,
+            "accepted_reentry_travel": 1.0043207742273808,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.8561600036919117,
+            "deposited": 131.06439,
+            "picked": 0.0,
+            "blue": 131.06438722681926,
+            "pressure": 36.46837601779805,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 1.0317392572760582,
+            "accepted_reentry_travel": 1.0317392572760582,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.8381862975656986,
+            "deposited": 80.24575,
+            "picked": 0.0,
+            "blue": 80.24575046382184,
+            "pressure": 33.30492925526135,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 2.0,
+            "nominal_reentry_travel": 0.2948601692914963,
+            "accepted_reentry_travel": 0.2948601692914963,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.840786252170801,
+            "deposited": 63.61035,
+            "picked": 0.0,
+            "blue": 63.6103520634131,
+            "pressure": 33.056708903629925,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "1": [
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 1.0041864663362503,
+            "accepted_reentry_travel": 0.8449276126921177,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.8561600036919117,
+            "deposited": 131.05611,
+            "picked": 0.0,
+            "blue": 131.0561108180626,
+            "pressure": 36.4664037302308,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 1.0316264852881432,
+            "accepted_reentry_travel": 0.8455537706613541,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.838186401873827,
+            "deposited": 80.2442,
+            "picked": 0.0,
+            "blue": 80.24420217607195,
+            "pressure": 33.30283654508613,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 2.0,
+            "nominal_reentry_travel": 0.29485997557640076,
+            "accepted_reentry_travel": 0.29485997557640076,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.8407846204936504,
+            "deposited": 63.61328,
+            "picked": 0.0,
+            "blue": 63.61327961081829,
+            "pressure": 33.056989220962635,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "2": [
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 0.9979650527238846,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.8561600036919117,
+            "deposited": 131.01437,
+            "picked": 0.0,
+            "blue": 131.01436883207597,
+            "pressure": 36.42394020970063,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 1.0296008586883545,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.838191468268633,
+            "deposited": 80.24228,
+            "picked": 0.0,
+            "blue": 80.24228319634554,
+            "pressure": 33.272173714858575,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 2.0,
+            "nominal_reentry_travel": 0.2948613911867142,
+            "accepted_reentry_travel": 0.2948613911867142,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.8407891131937504,
+            "deposited": 63.62614,
+            "picked": 0.0,
+            "blue": 63.62614225125747,
+            "pressure": 33.058605468991686,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ]
+      }
+    },
+    "smooth": {
+      "1.0": {
+        "0": [
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.8498489484190941,
+            "accepted_reentry_travel": 0.8498489484190941,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.3113966435194016,
+            "deposited": 133.46188,
+            "picked": 0.0,
+            "blue": 133.46187801942568,
+            "pressure": 22.02270823592146,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.8476068750023842,
+            "accepted_reentry_travel": 0.8476068750023842,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.3033598735928535,
+            "deposited": 81.98842,
+            "picked": 0.0,
+            "blue": 81.98842150295084,
+            "pressure": 19.695967729018054,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 0.0,
+            "nominal_reentry_travel": 0.0,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.301905579864979,
+            "deposited": 65.56869,
+            "picked": 0.0,
+            "blue": 65.56869330381622,
+            "pressure": 18.951236398946687,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "1": [
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.8498197868466377,
+            "accepted_reentry_travel": 0.8337169177830219,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.3113966435194016,
+            "deposited": 133.46114,
+            "picked": 0.0,
+            "blue": 133.46114353620595,
+            "pressure": 22.021049225564475,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.8475964441895485,
+            "accepted_reentry_travel": 0.8314936086535454,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.3033598884940147,
+            "deposited": 81.98854,
+            "picked": 0.0,
+            "blue": 81.98853567065106,
+            "pressure": 19.695206131232027,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 0.0,
+            "nominal_reentry_travel": 0.0,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.301905579864979,
+            "deposited": 65.56883,
+            "picked": 0.0,
+            "blue": 65.56882841326959,
+            "pressure": 18.951240983006432,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "2": [
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.846887119114399,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.3113966435194016,
+            "deposited": 133.39169,
+            "picked": 0.0,
+            "blue": 133.39168735288368,
+            "pressure": 21.9519049347444,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.8462546095252037,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.3033617958426476,
+            "deposited": 81.97453,
+            "picked": 0.0,
+            "blue": 81.97452951708217,
+            "pressure": 19.63893238398969,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 0.0,
+            "nominal_reentry_travel": 0.0,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.3019075095653534,
+            "deposited": 65.59234,
+            "picked": 0.0,
+            "blue": 65.59233707991466,
+            "pressure": 18.95183483291927,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ]
+      },
+      "0.5": {
+        "0": [
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.33901345916092396,
+            "accepted_reentry_travel": 0.33901345916092396,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.308917968533933,
+            "deposited": 133.72731,
+            "picked": 0.0,
+            "blue": 133.72730499726427,
+            "pressure": 36.05360463266939,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.5881479047238827,
+            "accepted_reentry_travel": 0.5881479047238827,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.4052426889538765,
+            "deposited": 82.11399,
+            "picked": 0.0,
+            "blue": 82.11399132361662,
+            "pressure": 33.18102594272031,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 0.0,
+            "nominal_reentry_travel": 0.0,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.402493927627802,
+            "deposited": 65.7955,
+            "picked": 0.0,
+            "blue": 65.79549560067039,
+            "pressure": 33.30996522223623,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "1": [
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.33775149565190077,
+            "accepted_reentry_travel": 0.2819976989121642,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.308917968533933,
+            "deposited": 133.7254,
+            "picked": 0.0,
+            "blue": 133.7254019809056,
+            "pressure": 36.050299380109315,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.5881367139518261,
+            "accepted_reentry_travel": 0.5407548639923334,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.4052427373826504,
+            "deposited": 82.11377,
+            "picked": 0.0,
+            "blue": 82.11377490082049,
+            "pressure": 33.179073028218696,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 0.0,
+            "nominal_reentry_travel": 0.0,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.4024939499795437,
+            "deposited": 65.79613,
+            "picked": 0.0,
+            "blue": 65.79613366938223,
+            "pressure": 33.31002080340081,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ],
+        "2": [
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.5889645926654339,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.308917968533933,
+            "deposited": 133.67359,
+            "picked": 0.0,
+            "blue": 133.67359249081102,
+            "pressure": 36.01083280713456,
+            "resumptions": 1,
+            "normalization": 83.0
+          },
+          {
+            "reentry_contacts": 6.0,
+            "nominal_reentry_travel": 0.5880076996982098,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.40524373203516,
+            "deposited": 82.11122,
+            "picked": 0.0,
+            "blue": 82.11121778322143,
+            "pressure": 33.14298160427577,
+            "resumptions": 1,
+            "normalization": 82.5
+          },
+          {
+            "reentry_contacts": 0.0,
+            "nominal_reentry_travel": 0.0,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.402496162801981,
+            "deposited": 65.81191,
+            "picked": 0.0,
+            "blue": 65.81190938989303,
+            "pressure": 33.31085615544916,
+            "resumptions": 0,
+            "normalization": 81.5
+          }
+        ]
+      }
+    },
+    "seascape": {
+      "1.0": {
+        "0": [
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.9058995619416237,
+            "accepted_reentry_travel": 0.9058995619416237,
+            "initial_contacts": 28.0,
+            "initial_travel": 4.0451298374682665,
+            "deposited": 156.23906,
+            "picked": 9.367731683579253,
+            "blue": 30.378845455793762,
+            "pressure": 26.941722567165495,
+            "resumptions": 0,
+            "normalization": 56.63407518223305
+          },
+          {
+            "reentry_contacts": 19.0,
+            "nominal_reentry_travel": 2.301972970366478,
+            "accepted_reentry_travel": 2.301972970366478,
+            "initial_contacts": 28.0,
+            "initial_travel": 4.232493180781603,
+            "deposited": 88.22947,
+            "picked": 0.026924469337475866,
+            "blue": 10.405630830725359,
+            "pressure": 16.27828369958184,
+            "resumptions": 0,
+            "normalization": 62.230757255265715
+          }
+        ],
+        "1": [
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.9058997705578804,
+            "accepted_reentry_travel": 0.8840686678886414,
+            "initial_contacts": 28.0,
+            "initial_travel": 4.0451298374682665,
+            "deposited": 156.2372,
+            "picked": 9.367799581138224,
+            "blue": 30.37839028963548,
+            "pressure": 26.94168119749283,
+            "resumptions": 0,
+            "normalization": 56.63407518223305
+          },
+          {
+            "reentry_contacts": 19.0,
+            "nominal_reentry_travel": 2.301975827664137,
+            "accepted_reentry_travel": 2.301975827664137,
+            "initial_contacts": 28.0,
+            "initial_travel": 4.232494685798883,
+            "deposited": 88.22975,
+            "picked": 0.0269245074059663,
+            "blue": 10.405763455631048,
+            "pressure": 16.278288000705956,
+            "resumptions": 0,
+            "normalization": 62.230757255265715
+          }
+        ],
+        "2": [
+          {
+            "reentry_contacts": 8.0,
+            "nominal_reentry_travel": 0.9075830839574337,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 4.0451298374682665,
+            "deposited": 156.14194,
+            "picked": 9.363979442113035,
+            "blue": 30.361794607350554,
+            "pressure": 26.94115205573453,
+            "resumptions": 0,
+            "normalization": 56.63407518223305
+          },
+          {
+            "reentry_contacts": 19.0,
+            "nominal_reentry_travel": 2.313131621107459,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 4.232466738671064,
+            "deposited": 88.06525,
+            "picked": 0.02590192011296428,
+            "blue": 10.38672569049226,
+            "pressure": 16.27910105402986,
+            "resumptions": 0,
+            "normalization": 62.230757255265715
+          }
+        ]
+      },
+      "0.5": {
+        "0": [
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 0.8450033292174339,
+            "accepted_reentry_travel": 0.8450033292174339,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.9376552938483655,
+            "deposited": 155.51289,
+            "picked": 9.22361310720144,
+            "blue": 29.442041622819506,
+            "pressure": 29.611319283804036,
+            "resumptions": 0,
+            "normalization": 56.49326554987929
+          },
+          {
+            "reentry_contacts": 28.0,
+            "nominal_reentry_travel": 2.924163991585374,
+            "accepted_reentry_travel": 2.924163991585374,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.052272356580943,
+            "deposited": 88.32726,
+            "picked": 0.034329041956892056,
+            "blue": 10.189944529158696,
+            "pressure": 17.78886192657857,
+            "resumptions": 0,
+            "normalization": 62.41300618211958
+          }
+        ],
+        "1": [
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 0.844994792714715,
+            "accepted_reentry_travel": 0.7438768967986107,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.9376552938483655,
+            "deposited": 155.50866,
+            "picked": 9.22327436958575,
+            "blue": 29.441060597324174,
+            "pressure": 29.611624895679505,
+            "resumptions": 0,
+            "normalization": 56.49326554987929
+          },
+          {
+            "reentry_contacts": 28.0,
+            "nominal_reentry_travel": 2.9238238111138344,
+            "accepted_reentry_travel": 2.6308451807126403,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.0522713060490787,
+            "deposited": 88.31726,
+            "picked": 0.034266390453572514,
+            "blue": 10.18868027286696,
+            "pressure": 17.78879943693842,
+            "resumptions": 0,
+            "normalization": 62.41300618211958
+          }
+        ],
+        "2": [
+          {
+            "reentry_contacts": 9.0,
+            "nominal_reentry_travel": 0.8449462559074163,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 2.9376552938483655,
+            "deposited": 155.45414,
+            "picked": 9.223638252224275,
+            "blue": 29.43167167970399,
+            "pressure": 29.61193026534729,
+            "resumptions": 0,
+            "normalization": 56.49326554987929
+          },
+          {
+            "reentry_contacts": 28.0,
+            "nominal_reentry_travel": 2.932406624779105,
+            "accepted_reentry_travel": 0.0,
+            "initial_contacts": 28.0,
+            "initial_travel": 3.052225214894861,
+            "deposited": 88.17511,
+            "picked": 0.03336911877376597,
+            "blue": 10.170406766553729,
+            "pressure": 17.78749463343192,
+            "resumptions": 0,
+            "normalization": 62.41300618211958
+          }
+        ]
+      }
+    }
+  },
+  "local_skim": {
+    "kernel": "4a7e856b54606e4d",
+    "cases": {
+      "prepared 4 1.0": {
+        "Wipe left 0.2": {
+          "Stock": [
+            {
+              "dose": 7.33896,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.529946804046631,
+              "thin": 0.7752525252525253,
+              "inventory": [
+                70.9201717376709,
+                387.1444854736328,
+                48.47897529602051,
+                26.526063978672028
+              ],
+              "balance": 3.9162498751466046e-05
+            },
+            {
+              "dose": 5.67361,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.884167194366455,
+              "thin": 0.7968975468975469,
+              "inventory": [
+                69.54628622531891,
+                387.39606857299805,
+                41.36527219414711,
+                29.088514268398285
+              ],
+              "balance": 9.613754764359328e-05
+            },
+            {
+              "dose": 5.02458,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.4779212474823,
+              "thin": 0.8091630591630592,
+              "inventory": [
+                69.29447281360626,
+                386.5597095489502,
+                37.35375878214836,
+                29.16365334391594
+              ],
+              "balance": 0.00013240918929113832
+            }
+          ],
+          "Local dose": [
+            {
+              "dose": 7.3969,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.612238883972168,
+              "thin": 0.775974025974026,
+              "inventory": [
+                70.92070436477661,
+                387.1445622444153,
+                48.45192354917526,
+                26.494536221027374
+              ],
+              "balance": 1.1e-05
+            },
+            {
+              "dose": 5.77229,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.9613373279571533,
+              "thin": 0.7947330447330447,
+              "inventory": [
+                69.54643774032593,
+                387.3958730697632,
+                41.281805634498596,
+                29.015375316143036
+              ],
+              "balance": 6.9e-05
+            },
+            {
+              "dose": 5.1192,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.528900623321533,
+              "thin": 0.8091630591630592,
+              "inventory": [
+                69.29537034034729,
+                386.55934858322144,
+                37.2156123816967,
+                29.049965262413025
+              ],
+              "balance": 7.7e-05
+            }
+          ],
+          "Local tip footprint": [
+            {
+              "dose": 7.43999,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.840660333633423,
+              "thin": 0.7997835497835498,
+              "inventory": [
+                70.92313873767853,
+                387.14474630355835,
+                48.41358768939972,
+                26.487177848815918
+              ],
+              "balance": 2.3259317231349996e-05
+            },
+            {
+              "dose": 5.85667,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.226638078689575,
+              "thin": 0.8152958152958153,
+              "inventory": [
+                69.54719078540802,
+                387.3762798309326,
+                41.21504855155945,
+                28.973508715629578
+              ],
+              "balance": 6.6e-05
+            },
+            {
+              "dose": 5.21623,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.817148447036743,
+              "thin": 0.8243145743145743,
+              "inventory": [
+                69.29496490955353,
+                386.50837993621826,
+                37.114529222249985,
+                28.977936148643494
+              ],
+              "balance": 7.6e-05
+            }
+          ]
+        },
+        "Even 0.2": {
+          "Stock": [
+            {
+              "dose": 9.34639,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.5122337341308594,
+              "thin": 0.6518759018759018,
+              "inventory": [
+                67.114630818367,
+                390.7688856124878,
+                50.45683443546295,
+                22.721865594387054
+              ],
+              "balance": 1.1274083135504043e-05
+            },
+            {
+              "dose": 6.43691,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.9003665447235107,
+              "thin": 0.7662337662337663,
+              "inventory": [
+                65.85370826721191,
+                390.83646726608276,
+                45.17295780777931,
+                22.762186497449875
+              ],
+              "balance": 2.2e-05
+            },
+            {
+              "dose": 5.41864,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.5614209175109863,
+              "thin": 0.8214285714285714,
+              "inventory": [
+                65.64493584632874,
+                389.9059000015259,
+                41.932682543992996,
+                21.723144620656967
+              ],
+              "balance": 7e-06
+            }
+          ],
+          "Local dose": [
+            {
+              "dose": 9.29736,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.513460636138916,
+              "thin": 0.6551226551226551,
+              "inventory": [
+                67.11448431015015,
+                390.76874256134033,
+                50.49100959300995,
+                22.73701137304306
+              ],
+              "balance": 1.4e-05
+            },
+            {
+              "dose": 6.3729,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.8829001188278198,
+              "thin": 0.766955266955267,
+              "inventory": [
+                65.85283732414246,
+                390.8352074623108,
+                45.23789721727371,
+                22.812417060136795
+              ],
+              "balance": 2.6e-05
+            },
+            {
+              "dose": 5.34497,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.5474238395690918,
+              "thin": 0.8282828282828283,
+              "inventory": [
+                65.64262568950653,
+                389.9015316963196,
+                42.033974438905716,
+                21.81525617837906
+              ],
+              "balance": 2.4327737719431752e-05
+            }
+          ],
+          "Local tip footprint": [
+            {
+              "dose": 9.36608,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.512216329574585,
+              "thin": 0.6598124098124099,
+              "inventory": [
+                67.1016788482666,
+                390.7546992301941,
+                50.46151149272919,
+                22.724614828824997
+              ],
+              "balance": 1.6e-05
+            },
+            {
+              "dose": 6.51124,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.8788875341415405,
+              "thin": 0.7680375180375181,
+              "inventory": [
+                65.82422757148743,
+                390.77950286865234,
+                45.16377431154251,
+                22.76374703645706
+              ],
+              "balance": 3.218374934021995e-05
+            },
+            {
+              "dose": 5.52473,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.574105978012085,
+              "thin": 0.8304473304473304,
+              "inventory": [
+                65.59506225585938,
+                389.78071212768555,
+                41.908058524131775,
+                21.722675025463104
+              ],
+              "balance": 4.4e-05
+            }
+          ]
+        },
+        "Wipe left 0.36": {
+          "Stock": [
+            {
+              "dose": 46.26188,
+              "lift": 0.0,
+              "high_color": 0.002886002886002886,
+              "depth_p95": 6.8518218994140625,
+              "thin": 0.48953823953823955,
+              "inventory": [
+                66.3578919172287,
+                380.65021085739136,
+                14.54247522354126,
+                32.59618532657623
+              ],
+              "balance": 3.3e-05
+            },
+            {
+              "dose": 23.30774,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.855107069015503,
+              "thin": 0.5147907647907648,
+              "inventory": [
+                63.919498920440674,
+                373.17791843414307,
+                10.567134320735931,
+                23.174474954605103
+              ],
+              "balance": 3.523914631387015e-05
+            },
+            {
+              "dose": 17.86086,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.97825288772583,
+              "thin": 0.5425685425685426,
+              "inventory": [
+                62.63276553153992,
+                365.6009578704834,
+                8.501624405384064,
+                16.24279317818582
+              ],
+              "balance": 7.026495893569518e-06
+            }
+          ],
+          "Local dose": [
+            {
+              "dose": 47.70307,
+              "lift": 0.0,
+              "high_color": 0.003246753246753247,
+              "depth_p95": 7.0669379234313965,
+              "thin": 0.4935064935064935,
+              "inventory": [
+                66.36948108673096,
+                380.63744592666626,
+                13.889690339565277,
+                31.80890655517578
+              ],
+              "balance": 1.5070461813593283e-05
+            },
+            {
+              "dose": 23.82309,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.9435935020446777,
+              "thin": 0.5158730158730159,
+              "inventory": [
+                63.98149585723877,
+                373.2481441497803,
+                9.732609063386917,
+                21.920197308063507
+              ],
+              "balance": 1e-06
+            },
+            {
+              "dose": 18.12414,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.048851490020752,
+              "thin": 0.5450937950937951,
+              "inventory": [
+                62.744107246398926,
+                365.81732749938965,
+                7.32325442135334,
+                14.873603893211111
+              ],
+              "balance": 1.5113834422209038e-05
+            }
+          ],
+          "Local tip footprint": [
+            {
+              "dose": 46.95934,
+              "lift": 0.0,
+              "high_color": 0.007936507936507936,
+              "depth_p95": 7.487201690673828,
+              "thin": 0.5559163059163059,
+              "inventory": [
+                66.48867416381836,
+                380.7686548233032,
+                14.091731429100037,
+                32.10022109746933
+              ],
+              "balance": 7.397246463369811e-06
+            },
+            {
+              "dose": 23.25118,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 4.129533290863037,
+              "thin": 0.6096681096681097,
+              "inventory": [
+                64.21190464496613,
+                373.6126651763916,
+                10.02773004770279,
+                22.345827519893646
+              ],
+              "balance": 3.501614258993868e-05
+            },
+            {
+              "dose": 17.16251,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.7889606952667236,
+              "thin": 0.6572871572871573,
+              "inventory": [
+                63.151273131370544,
+                366.57957315444946,
+                7.923101514577866,
+                15.381617836654186
+              ],
+              "balance": 1.8e-05
+            }
+          ]
+        }
+      },
+      "smooth 4 1.0": {
+        "Wipe left 0.2": {
+          "Stock": [
+            {
+              "dose": 7.25179,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.4845597743988037,
+              "thin": 0.6940836940836941,
+              "inventory": [
+                71.03079056739807,
+                387.12961435317993,
+                66.1704266667366,
+                8.826019585132599
+              ],
+              "balance": 2.7293375069348258e-05
+            },
+            {
+              "dose": 5.40505,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.8474626541137695,
+              "thin": 0.7435064935064936,
+              "inventory": [
+                69.69948363304138,
+                387.46017265319824,
+                63.25808507204056,
+                7.334111988544464
+              ],
+              "balance": 8.403415426982974e-05
+            },
+            {
+              "dose": 4.46894,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.328371047973633,
+              "thin": 0.7647907647907648,
+              "inventory": [
+                69.49054563045502,
+                386.70999002456665,
+                61.25847840309143,
+                5.8238741755485535
+              ],
+              "balance": 6.3e-05
+            }
+          ],
+          "Local dose": [
+            {
+              "dose": 7.29322,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.565685749053955,
+              "thin": 0.6940836940836941,
+              "inventory": [
+                71.03175961971283,
+                387.1300139427185,
+                66.15552562475204,
+                8.798125624656677
+              ],
+              "balance": 2.945294556866429e-05
+            },
+            {
+              "dose": 5.44008,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.9370174407958984,
+              "thin": 0.7413419913419913,
+              "inventory": [
+                69.70155870914459,
+                387.46284675598145,
+                63.22152239084244,
+                7.289485275745392
+              ],
+              "balance": 9.643370992762357e-05
+            },
+            {
+              "dose": 4.46199,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.381610155105591,
+              "thin": 0.7662337662337663,
+              "inventory": [
+                69.49519717693329,
+                386.7174620628357,
+                61.23893719911575,
+                5.761800169944763
+              ],
+              "balance": 7.141175319702597e-05
+            }
+          ],
+          "Local tip footprint": [
+            {
+              "dose": 7.25523,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.9848551750183105,
+              "thin": 0.7431457431457431,
+              "inventory": [
+                71.03925716876984,
+                387.13883924484253,
+                66.1613376736641,
+                8.813965797424316
+              ],
+              "balance": 1.9e-05
+            },
+            {
+              "dose": 5.44402,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.277066946029663,
+              "thin": 0.7683982683982684,
+              "inventory": [
+                69.71496403217316,
+                387.46860694885254,
+                63.23216658830643,
+                7.293708682060242
+              ],
+              "balance": 8.310934401833947e-05
+            },
+            {
+              "dose": 4.47819,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.7040295600891113,
+              "thin": 0.7806637806637806,
+              "inventory": [
+                69.5151801109314,
+                386.7174668312073,
+                61.22727167606354,
+                5.771318852901459
+              ],
+              "balance": 6.130892734290683e-05
+            }
+          ]
+        },
+        "Even 0.2": {
+          "Stock": [
+            {
+              "dose": 9.91681,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.5153303146362305,
+              "thin": 0.573953823953824,
+              "inventory": [
+                67.11075270175934,
+                390.73968505859375,
+                59.638307988643646,
+                13.003030359745026
+              ],
+              "balance": 1.0083537176797108e-05
+            },
+            {
+              "dose": 6.99397,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.973704218864441,
+              "thin": 0.6919191919191919,
+              "inventory": [
+                65.85453414916992,
+                390.77260160446167,
+                55.56031119823456,
+                11.310362815856934
+              ],
+              "balance": 5e-06
+            },
+            {
+              "dose": 5.82812,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.6625750064849854,
+              "thin": 0.7611832611832612,
+              "inventory": [
+                65.6493980884552,
+                389.8028235435486,
+                52.73705178499222,
+                9.4804368019104
+              ],
+              "balance": 1.4110470942796383e-05
+            }
+          ],
+          "Local dose": [
+            {
+              "dose": 9.86967,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.5041916370391846,
+              "thin": 0.5804473304473304,
+              "inventory": [
+                67.11058497428894,
+                390.73953437805176,
+                59.67104160785675,
+                13.017753541469574
+              ],
+              "balance": 9.448005130252568e-06
+            },
+            {
+              "dose": 6.92965,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.9765303134918213,
+              "thin": 0.6944444444444444,
+              "inventory": [
+                65.85379421710968,
+                390.77151918411255,
+                55.63187664747238,
+                11.352090656757355
+              ],
+              "balance": 1.0507929800951388e-05
+            },
+            {
+              "dose": 5.72774,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.651328206062317,
+              "thin": 0.7687590187590188,
+              "inventory": [
+                65.6475248336792,
+                389.79939365386963,
+                52.86611795425415,
+                9.568504273891449
+              ],
+              "balance": 1.4038295148566249e-05
+            }
+          ],
+          "Local tip footprint": [
+            {
+              "dose": 9.92909,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.5332930088043213,
+              "thin": 0.5948773448773449,
+              "inventory": [
+                67.0973688364029,
+                390.72435188293457,
+                59.650164276361465,
+                13.007609128952026
+              ],
+              "balance": 1.0288064231644967e-05
+            },
+            {
+              "dose": 7.05492,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.007725477218628,
+              "thin": 0.6940836940836941,
+              "inventory": [
+                65.82441449165344,
+                390.71532678604126,
+                55.57119944691658,
+                11.313639402389526
+              ],
+              "balance": 1.219217438119813e-07
+            },
+            {
+              "dose": 5.91832,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 1.6893196105957031,
+              "thin": 0.7640692640692641,
+              "inventory": [
+                65.59592831134796,
+                389.673565864563,
+                52.75121572613716,
+                9.485559225082397
+              ],
+              "balance": 1.2e-05
+            }
+          ]
+        },
+        "Wipe left 0.36": {
+          "Stock": [
+            {
+              "dose": 48.06437,
+              "lift": 0.0,
+              "high_color": 0.003246753246753247,
+              "depth_p95": 7.030728816986084,
+              "thin": 0.5025252525252525,
+              "inventory": [
+                66.09499895572662,
+                380.032133102417,
+                14.208414614200592,
+                32.00868606567383
+              ],
+              "balance": 1.2e-05
+            },
+            {
+              "dose": 22.97925,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.4268975257873535,
+              "thin": 0.5165945165945166,
+              "inventory": [
+                63.765024304389954,
+                372.40657329559326,
+                10.427293956279755,
+                22.766098141670227
+              ],
+              "balance": 6.011679488437949e-06
+            },
+            {
+              "dose": 17.45161,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.5635180473327637,
+              "thin": 0.5292207792207793,
+              "inventory": [
+                62.51287889480591,
+                364.888943195343,
+                8.50796890258789,
+                16.00361825991422
+              ],
+              "balance": 2.2469824898507795e-05
+            }
+          ],
+          "Local dose": [
+            {
+              "dose": 49.49662,
+              "lift": 0.0,
+              "high_color": 0.00468975468975469,
+              "depth_p95": 7.283823490142822,
+              "thin": 0.5043290043290043,
+              "inventory": [
+                66.11863589286804,
+                380.02757453918457,
+                13.548642098903656,
+                31.217151999473572
+              ],
+              "balance": 7.007059764418955e-06
+            },
+            {
+              "dose": 23.40309,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.5614371299743652,
+              "thin": 0.5183982683982684,
+              "inventory": [
+                63.85492193698883,
+                372.52355766296387,
+                9.605572640895844,
+                21.524839758872986
+              ],
+              "balance": 1.8e-05
+            },
+            {
+              "dose": 17.69578,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.5747463703155518,
+              "thin": 0.5339105339105339,
+              "inventory": [
+                62.660003542900085,
+                365.18968534469604,
+                7.296201407909393,
+                14.667224325239658
+              ],
+              "balance": 1.9e-05
+            }
+          ],
+          "Local tip footprint": [
+            {
+              "dose": 48.42907,
+              "lift": 0.0,
+              "high_color": 0.00974025974025974,
+              "depth_p95": 7.4927496910095215,
+              "thin": 0.5566378066378066,
+              "inventory": [
+                66.28776752948761,
+                380.2345561981201,
+                13.835332870483398,
+                31.62189644575119
+              ],
+              "balance": 9e-06
+            },
+            {
+              "dose": 22.54157,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 3.752078056335449,
+              "thin": 0.6028138528138528,
+              "inventory": [
+                64.19045639038086,
+                373.09501791000366,
+                10.026696413755417,
+                22.125792860984802
+              ],
+              "balance": 1.4e-05
+            },
+            {
+              "dose": 16.19666,
+              "lift": 0.0,
+              "high_color": 0.0,
+              "depth_p95": 2.5590014457702637,
+              "thin": 0.6417748917748918,
+              "inventory": [
+                63.25997018814087,
+                366.389301776886,
+                8.20221683382988,
+                15.389792006462812
+              ],
+              "balance": 3.754026062097182e-05
+            }
+          ]
+        }
+      }
+    }
+  }
+}
