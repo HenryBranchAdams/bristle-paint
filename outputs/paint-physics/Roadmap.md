@@ -34,6 +34,19 @@ A fresh agent painted an original 91-stroke seascape using the guide and public 
 
 The blind follow-up changed a lift on the complete 376-action Thaw II journal and received both native full paintings and two local comparisons in one command. Both full views matched independent replay. A second blind follow-up restored the brush inventory after closing and used it for a new ice fleck. Both workflows report progress on stderr. Reuse these procedures when a material change affects a passage. [Whole-painting and resume trials](Agent-authoring-trial.md#review-the-whole-painting-during-revision)
 
+## Evaluation and release checks
+
+The first milestone is one reproducible candidate-to-baseline comparison with a native material check, matched rendered evidence and repeated timing. Reuse the existing regression, journal, render and workload runners. Keep replay correctness, artistic review and measured performance independently inspectable. [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)
+
+| Issue | Sequence | Outcome |
+| --- | --- | --- |
+| [#13 Evaluation runner](https://github.com/HenryBranchAdams/bristle-paint/issues/13) | Active. Provides the shared registry and result format. | List, run and compare versioned cases with identifiable inputs, executable, environment and evidence. |
+| [#14 Native correctness and replay](https://github.com/HenryBranchAdams/bristle-paint/issues/14) | After the shared contract. Parallel with #15 and #16. | Bring existing paint accounting, historical journals and native state checks into the same reports. |
+| [#15 Visual corpus and review](https://github.com/HenryBranchAdams/bristle-paint/issues/15) | After the shared contract. | Compare matched whole paintings and native details with blinded, dimension-specific judgments. |
+| [#16 Performance](https://github.com/HenryBranchAdams/bristle-paint/issues/16) | After the shared contract. | Capture repeat timings and resource use for the same native, replay and live-viewer work. |
+| [#17 CI and baseline history](https://github.com/HenryBranchAdams/bristle-paint/issues/17) | Start once the first cases and reports work. | Run deterministic smoke checks and retain reviewable results. Keep visual and performance decisions tied to comparable evidence. |
+| [#18 Agent authoring pilot](https://github.com/HenryBranchAdams/bristle-paint/issues/18) | Opt-in follow-up after the core comparisons work. | Verify that an agent can create an original work with the guide and tools, then make a specific revision with a replayable journal. |
+
 ## Native painting tools
 
 The knife and pad were built in parallel against one public and native contract. One profile of each now works on the same wet layers as the flat. The compact studies verify pickup, redistribution or thinning, set-layer controls and retained carry. *Cutbank at Dusk* switches among all three in one journal and shows the native deposition and removal in FFrames. The first tool milestone is complete. Carry the graded-underpaint and displaced-ridge sampling checks into the blade family work. The pad’s residual film remains a qualitative result on the tested support. [Tool contracts and cloud branches](Tool-development.md) · [Combined painting and verification](Knife-pad-integration.md)

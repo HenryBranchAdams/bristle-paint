@@ -38,7 +38,21 @@ The production engine and the knife and pad regressions landed together at [0f06
 The Linux knife workspace reported one channel level of drift at seven pixels against the stored wet-crossing reference. Its same-host archived comparison matched. The strict stored-reference suite passed on the combined kernel on Apple Silicon. This is a platform-specific observation. [Cloud knife replay](https://github.com/HenryBranchAdams/bristle-paint/blob/07a583465eec142affebe986d0be90ab5f7add0e/outputs/paint-physics/evidence/painting-knife/panel-fframes.mp4) · [Combined native replay and material evidence](Knife-pad-integration.md)
 
 
-## Follow-up cloud work
+## Remaining roadmap
+
+The active work started from [22d3a12](https://github.com/HenryBranchAdams/bristle-paint/commit/22d3a12). The coordination checkout owns production configuration, journal compatibility, acceptance on `main` and roadmap updates. Material branches can test separate mechanisms in parallel. Review overlapping brush-kernel changes together before adopting either one.
+
+| Work | Cloud chat | Working branch |
+| --- | --- | --- |
+| Successive pulls, depleted tracks and lift | [Bristle Paint · depletion, mark variety and lift](codex://threads/6b036fc5-e2ac-83e9-bd5f-95bec55210d5) | `roadmap/depletion-lift` |
+| Still-pressed reversal and carried prints | [Bristle Paint · still-pressed wet blending](codex://threads/6b036fe0-7bf0-83ea-aab2-962a49d250d7) | `roadmap/pressed-blending` |
+| Virtual knife sweep, ridge and carry | [Bristle Paint · blade ridge and carry convergence](codex://threads/6b036fe7-1d4c-83e8-861d-2dd0d45400fc) | `roadmap/blade-convergence` |
+| Prepared support, optics and registered measurements | [Bristle Paint · prepared ground, optics and physical validation](codex://threads/6b036fd9-724c-83e9-a904-32badd05e0d6) | `roadmap/physical-validation` |
+| Evaluation runner and first end-to-end comparison | [Bristle Paint #13 · evaluation foundation](codex://threads/6b036ffe-5058-83ea-999e-224448b060c6) | `roadmap/evaluation-foundation` |
+
+The evaluation foundation establishes the contract for [#14–#18](Roadmap.md#evaluation-and-release-checks). Review material comparisons and compatibility in their topic branches, then replay a representative painted passage on the combined configuration. Use a fresh agent for the authoring and revision check.
+
+## Earlier cloud work
 
 | Issue | Cloud thread | Working branch |
 | --- | --- | --- |
