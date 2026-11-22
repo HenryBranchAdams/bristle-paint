@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "still-life",
+  "brief": "Paint a folded linen cloth beside a glazed cup. Choose the viewpoint and light. Make the cup read as a solid volume and the cloth as a softer form.",
+  "success_checks": "Show a firm lip, a lost edge, thin cloth shadow and thicker highlight. Inspect the block-in and rework one wet join.",
+  "rubric": "human-dimensions-v1",
+  "reference_policy": "Task, prompt, Agent-guide.md, declared orchestration and native tool documentation only. No external images, other trials or journals except the named start.",
+  "allowed_tools": [
+    "public paint.py via recorder",
+    "Python standard library and declared procedural/form-aware planning in driver"
+  ],
+  "fixture": "blank.json",
+  "fixture_sha256": "46be928630036edffa642d6290834d261402ec3f852d1fce28e720cf6f0c9762",
+  "seed": 181,
+  "budget": {
+    "wall_seconds": 900,
+    "author_requests": 256,
+    "external_cost_usd": 0
+  },
+  "kind": "original"
+}

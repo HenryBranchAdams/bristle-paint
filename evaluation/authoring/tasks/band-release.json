@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "band-release",
+  "brief": "Make the final third of the rust-colored band recede earlier. Preserve its entrance. Revise the saved stroke at revision 2 and keep the original load and path entrance.",
+  "success_checks": "Reduce mean native thickness in the tail. Preserve every RGB and free-surface cell of the entrance. Inspect the starting passage and the revised mark.",
+  "rubric": "human-dimensions-v1",
+  "reference_policy": "Task, prompt, Agent-guide.md, declared orchestration and native tool documentation only. No external images, other trials or journals except the named start.",
+  "allowed_tools": [
+    "public paint.py via recorder",
+    "Python standard library and declared procedural/form-aware planning in driver"
+  ],
+  "fixture": "band.sqlite",
+  "fixture_sha256": "1e5cdd7b8c3e0da83e1395ad097f76446ba12cbb9be409888f43ff4c668ae744",
+  "seed": 181,
+  "budget": {
+    "wall_seconds": 900,
+    "author_requests": 256,
+    "external_cost_usd": 0
+  },
+  "kind": "revision",
+  "revision": 2,
+  "revision_id": "df4971d8f73bef2fadc39dc34e73e252af4c5b540af148c25e55cef780e513fc",
+  "target_xywh": [
+    108,
+    32,
+    44,
+    32
+  ],
+  "preserve_xywh": [
+    8,
+    32,
+    58,
+    32
+  ]
+}
