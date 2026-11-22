@@ -27,6 +27,32 @@ The inferred relief improved six directions on Fattori and four on Marina agains
 
 A separate diagnostic used brightness on the eight-pixel border of each reserved photograph to estimate a single exposure multiplier. With that extra observation, flat and relief errors on the unseen interior fell to 9.25 and 8.91 on Fattori and 3.04 and 2.70 on Marina. A constant training image with the same adjustment scored 8.65 and 3.04. This establishes sensitivity to intensity normalization. Surface gloss, spatially uneven illumination, occlusion, inferred geometry and camera response can also affect the residual. A physical test should capture a matte gray reference beside the wet stroke under both lamps, register measured height to the photographs and repeat after the paint sets. A cross-polarized view would help isolate the diffuse component. [Photo comparison code](../../bench/canvas_relighting.py)
 
+## The same oil on a board and on canvas
+
+Nishi and Tominaga applied Holbein oils with film applicators and measured reflected light with a goniospectrophotometer. Their Burnt Sienna comparison in Figure 9 uses a black acrylic board and a commercial white canvas. At 60° incidence the board reached a radiance factor of 9.70 at about 62°. The sampled late canvas trace reached 2.72 near 77°. Radiance factor is relative to the white reference at that incidence. Table and chart values below come from the centers of printed ink traces. The board trace retains 112 source columns. The canvas trace uses 49 columns of the identifiable late dashes. The peak of the full canvas lobe and repeat variation are unresolved. The paper also shows changes in gloss between nominal 100 and 225 µm films on test cards, and with added painting medium. [Methods and Figures 9, 11–12 and 14–15](https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F10749056)
+
+The bench fits a dielectric microfacet response to three of every four board columns, with the effective refractive index fixed at an assumed 1.50. The other columns have a root-mean-square error of 0.115 in radiance factor. Adjacent printed columns share instrument information. The entire canvas trace stays out of the fit. For the canvas prediction, the same reflector sees the engine's surface normals, weighted by projected area. Four orthogonal orientations cover the modeled warp and weft. The geometry uses the current reconstructed cotton and assumed primer, so this comparison measures how much that geometry could explain. The model includes microfacet masking. It omits shadows cast by resolved ridges. [Microfacet model and masking](https://www.cs.cornell.edu/~srm/publications/EGSR07-btdf.pdf) · [Source coordinates, fit and held measurements](evidence/oil-gloss/gloss.json)
+
+| Surface carrying the board's fitted reflector | RMS error on the sampled canvas trace at 50 µm | At 25 µm |
+| --- | ---: | ---: |
+| Level plane | 3.79 | 3.79 |
+| Coat conforming to the prepared proxy | 1.33–2.48 | 1.20–2.29 |
+| Loaded pull on the prepared proxy | 0.91–2.06 | 0.14–0.91 |
+
+The fitted board reflector spread and weakened once it followed the receiving surface. At the finer pitch, two of the four loaded orientations got close to the sampled canvas measurements. Putting the loaded pull on a smooth support also spread the lobe, because the brush leaves its own ridges. The effects depend on pitch and orientation. The published specimen's height map, local film thickness and time after application remain needed to separate resolved relief from the roughness of the oil's surface. [Simulated and measured angular profiles](evidence/oil-gloss/Angular-reflection.png)
+
+To separate geometry sampling from changes in paint delivery, I averaged the same 25 µm loaded surface into 50 µm cells before computing normals. Its prepared-canvas prediction then differed from the independent 50 µm replay by only 0.05–0.09 RMS over 65.7–77.1°. Comparing the two replays directly gives 0.78–1.18 across the same orientations. Most of the difference comes from reading the finer surface slopes. A reduced preview should keep the native lighting calculation before resampling the image, as the current renderer does. [Fine surface, averaged surface and independent coarse replay](evidence/oil-gloss/gloss.json)
+
+![Measured angular reflection on smooth board and on canvas, with frozen predictions from two material pitches](evidence/oil-gloss/Angular-reflection.png)
+
+The native replay checks the distinct signals over the same 8.4 × 2.6 mm center band. Two diffuse backing renders share the same paint and brush state. In the prepared light pull the band was fully covered, with a 5.44 µm mean film and 43.3% of backing contrast visible. Wet overpainting retained just 0.51% of that contrast while the free surface still had a 59.5 µm central height span. Under the fixed bench lamp the mirror view adds highlights on the same material. In the light pull, 557 sites at or below 1 µm change by at least five RGB codes under the illustrative full-interface rule. A registered wet light pair can test that onset at the thin edge. Keep the directional diffuse view as the supported setting. [Matched loaded, light and overpainted strokes on both supports](evidence/oil-gloss/Oil-surface-comparison.png) · [Native fields and replay receipts](evidence/oil-gloss/gloss.json)
+
+Use the source PDF with the research Python environment, NumPy, Pillow, Matplotlib and Poppler.
+
+```sh
+python3 bench/oil_gloss.py /path/to/nishi-2008.pdf /path/to/results
+```
+
 ## Agent and replay
 
 To inspect the current material from another direction, send this observation to the headless session. It reads the current revision and returns a separate preview.

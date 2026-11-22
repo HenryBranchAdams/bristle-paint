@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+The board's fitted oil reflection became broader and weaker over the simulated prepared stroke. At 25 µm, two orientations approached the measured tail of the canvas highlight. In the prepared light pull the sampled band was coated throughout and still transmitted 43% of backing contrast. The sheen remains a comparison while the actual wet surface and film onset are unmeasured. [Measured oil, material pitch and matched strokes](Surface-light.md#the-same-oil-on-a-board-and-on-canvas)
+
 Changing tip rate by bristle stiffness shifted which hairs supplied the mark, with slightly stronger color on the third wiped pull. The thick paths still spanned the window through the turns. The narrow painted passage left 11–17% less of its currently loaded pigment on the canvas, with little visible difference. Wet crossing pickup and both clean prints stayed close. Oil-fast remains the recommended setup. [Physical brush comparison, simulation controls and painted passage](Thick-tracks.md#vary-the-tips-delivery-rate-with-bristle-stiffness)
 
 Frozen successive-pull scores now report repeat variation in painted width and gap fraction for each registered bin. Manufactured scans at two pitches recovered the known spread. Different corridors, acquisition times and partly obscured bins retained separate counts. [Physical trial scoring and manufactured test](Flat-brush-trials.md#three-pulls-from-one-weighed-charge)
