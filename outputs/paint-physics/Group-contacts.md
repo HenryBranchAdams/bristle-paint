@@ -32,6 +32,14 @@ Five matched timing changes kept path, pressure and total duration fixed. Varyin
 
 On Emily Harman's oil sheet, one real mark showed nine color-track ends with adjacent color continuing, against one in the level wiped replay, on a shared brush-relative length scale. The other photographed mark gave too few such events at this threshold for comparison. This count depends on the display threshold and the minimum run length. The photograph supplies visible color and weave, while the simulated fields supply deposited thickness. [Native photograph from the artist's test](https://www.jacksonsart.com/blog/wp-content/uploads/2023/06/Princeton_Brush_Review_Blog_Image-75.jpg) · [Track-end measurements](evidence/lean-and-speed/adjacent-tracks.json)
 
+## Separate the colored cap from the faint tip of the lift
+
+On the third wiped pull over Counterweight, the four arms shared the same first two pulls and transfer record through 1,040 ms of the third. Mirroring the terminal lean kept the brush path, pressure, yaw and timing fixed. Withholding the moving sheet, between-hair film and pinned-foot deposits kept that paint on the brush.
+
+With the ordinary lean, withholding the bridge deposits reduced the cap from 544 to 13 sites containing at least 5 µm of tagged blue. With the mirrored lean it fell from 648 to 20 sites. The faint tip at the 1 µm contour moved by at most one pixel when the deposits were withheld and by five or six pixels when the lean changed. The same brush left 25.36 and 20.72 tagged units on the two following landings over existing paint, compared with 24.47 and 20.18. The modeled liquid bridges account for most of the rounded cap in this passage. The underlying long tracks stayed visible. The removal is diagnostic. The next material experiment should change the thickness and location of bridge delivery while preserving the thin lift film and following prints. [Native color and tagged blue maps](evidence/terminal-lift/comparison.png) · [Per-route paint and pigment](evidence/terminal-lift/comparison.json)
+
+Disabling just the moving sheet left 129 of the 544 thick pixels; disabling the other two routes left 363. With the moving sheet off, the far edge of the 1 µm film retracted by one pixel. The other bridges compensated for some of the lost paint and slightly more tagged blue reached the following two landings. Test a narrower moving sheet whose supply follows the exterior film on each bristle group, with the small pinned bridges still active. [Native route split](evidence/terminal-lift/route-split.png) · [Route measurements](evidence/terminal-lift/route-split.json)
+
 ## Reproduce
 
 ```sh
@@ -41,4 +49,6 @@ python3 bench/group_release.py --all-groups .37 --film-damping --fine --output /
 python3 bench/group_release_replay.py --film-damping --output /path/to/wet
 python3 bench/group_release_replay.py --film-damping --archive "/path/to/Counterweight - Stroke Record.zip" --output /path/to/painting
 python3 bench/lean_and_speed.py
+python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --output /path/to/lift
+python3 bench/terminal_lift.py "/path/to/Counterweight - Stroke Record.zip" --route-split --output /path/to/routes
 ```

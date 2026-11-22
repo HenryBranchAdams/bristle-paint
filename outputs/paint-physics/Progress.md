@@ -1,5 +1,7 @@
 # Flat oil brush engineering progress
 
+On Counterweight’s third wiped pull, the moving paint sheet accounted for most of the rounded blue cap. Withholding the sheet reduced the thick cap from 544 to 129 sites and shortened the thin tip by one native pixel. Mirroring the lean instead moved the thin tip five to six pixels. These matched trials isolate a material change to try without changing the recommended brush. [Terminal lift and two next landings](Group-contacts.md#separate-the-colored-cap-from-the-faint-tip-of-the-lift)
+
 A surface-triggered experimental release interrupted the thick tracks of a wiped flat at two movement and material samplings. Film damping preserved deposited volume and wet carry, but the narrow repeated pulls over Counterweight still left long parallel bands. The recommended brush is unchanged. Recent journals from four builds reopen and fork with their original settings and history. [Group release and native passage](Group-contacts.md) · [Genuine recent journals](../../tests/fixtures/recent-journals/README.md)
 
 An opt-in test of local film exchange and signed broad surface grade held the same appearance as the ground and brush were translated together. The original loaded flank supplied materially different volumes under that coordinate shift. A separate bounded replay exports native color and the evolving free surface at the same instant and leaves the simulated state unchanged. [Height datum controls](evidence/release-origin/README.md) · [Native textured replay](Surface-light.md#agent-and-replay)
