@@ -200,7 +200,7 @@ def observe(brush, action):
     return report, residuals["amount"] / volume_per_cell, after[0]
 
 
-def compare(doc, prefix, crop, samples, arms, *, prepare=None):
+def compare(doc, prefix, crop, samples, arms, *, prepare=None, configure=None, read=observe):
     result, all_views, fields_by_sample = {}, {}, {}
     unit = doc["canvas"]["ground_map"]["paint_unit_um"]
     tool = doc["actions"][prefix]["brush"]
@@ -222,10 +222,13 @@ def compare(doc, prefix, crop, samples, arms, *, prepare=None):
                 if pristine is None:
                     pristine = initial
                 assert initial == pristine
-                brush.lib.cadence_settings(brush.handle, step, *ARMS[label])
+                if configure:
+                    configure(brush, step, label)
+                else:
+                    brush.lib.cadence_settings(brush.handle, step, *ARMS[label])
                 reports, fields = [], []
                 for action in run["actions"][prefix:]:
-                    row, pressure, film = observe(brush, action)
+                    row, pressure, film = read(brush, action)
                     reports.append(row)
                     rgb = np.frombuffer(brush.pixels(view_crop)[2], dtype=np.uint8).reshape(h,w,3)
                     fields.append((pressure[y:y+h,x:x+w].copy(), film[y:y+h,x:x+w].copy(), rgb))
@@ -252,7 +255,7 @@ def compare(doc, prefix, crop, samples, arms, *, prepare=None):
     return result, all_views
 
 
-def clean(arms, samples):
+def clean(arms, samples, **observations):
     cases = {}
     for support in ("prepared", "smooth"):
         for name, wipe, motion in (("Loaded", "Loaded", "straight"), ("Firm wiped", "Wipe left", "alternating angle")):
@@ -269,7 +272,8 @@ def clean(arms, samples):
                     target.apply(dict(charge, amount=.36))
                     stock = stocks(target).sum()
                 start(brush, charge, wipe, stock)
-            case, views = compare(doc, 0, (0,0,doc["canvas"]["width"],300), samples, arms, prepare=prepare)
+            case, views = compare(doc, 0, (0,0,doc["canvas"]["width"],300), samples, arms,
+                                  prepare=prepare, **observations)
             cases[f"{support}, {name}"] = case, views
     return cases
 
@@ -297,9 +301,9 @@ def stock_revisions(doc, prefix, traced=False):
     return revisions
 
 
-def wet(arms, samples, set_donor):
+def wet(arms, samples, set_donor, **observations):
     doc, prefix = wet_document(set_donor)
-    result, views = compare(doc, prefix, (10,21,584,260), samples, arms)
+    result, views = compare(doc, prefix, (10,21,584,260), samples, arms, **observations)
     if set_donor:
         for sample in result.values():
             for strokes in sample["rows"].values():

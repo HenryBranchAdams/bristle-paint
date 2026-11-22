@@ -48,7 +48,55 @@ The same flat, paint, loading and handle gesture were replayed on the smooth con
 
 Splitting the two numerical changes identified the source of the lost gaps. Finer stamps alone preserved every empty-site fraction in the table. Finer pressure steps alone reduced both to zero, with identical direct-deposit coverage. Even then, 53% of the prepared tail remained below 0.01 µm. This is a pressure-transport effect in the simulation. The physical reach of oil across a partially dry ground still needs measurement. Next, trace the first displaced parcel into each initially empty site and measure its distance from the last wetted tip and local film depth. Compare that front with macro photographs on the smooth and primed specimens before selecting a thin-film transport rule. [Matched whole strokes and details](evidence/pair-sweep/Supports.png) · [Both surfaces and their material fields](evidence/pair-sweep/support.json) · [Independent stamp and pressure controls](evidence/pair-sweep/tail-gaps.json)
 
-## Replay
+## Keep the brush transfer schedule fixed
+
+The previous experiment changed the pressure step and the spacing of the brush stamps together. This bench keeps the stamp schedule at the original resolved brush poses. Between those poses it accumulates increases in excluded depth from the whole tuft, with overlaps counted once. It also averages how much of each cell is open over the interval. Paint already on the canvas can influence the amount exchanged at the scheduled stamps.
+
+In the overlapping-tip control, every version also received exactly the same red deposit at the same sites and times. The tips traveled 1.20 mm at 50 µm material pitch. The reference solves the same pressure law at intervals of 3.125 µm or less. Front pile is the final increase past the leading tip after subtracting direct supply, in native depth times cell area.
+
+| Pressure treatment | Wet and fed, 12 deposits, height error RMS (µm) | Pressure solves | Dry start, 24 deposits, front pile | Pressure solves |
+| --- | ---: | ---: | ---: | ---: |
+| Oil-fast | 0.1777 | 13 | 0.0625 | 23 |
+| Swept depth, end aperture | 0.1017 | 13 | 0.0721 | 23 |
+| Swept depth, averaged aperture | 0.0316 | 13 | 0.0701 | 23 |
+| 50 µm pressure batches | 0.0131 | 26 | 0.1015 | 24 |
+| 25 µm pressure batches | 0.0088 | 50 | 0.2330 | 47 |
+| Split only when the film is too shallow to supply the closing volume | 0.0316 | 13 | 0.2330 | 47 |
+| Fine numerical reference | — | 386 | 0.2378 | 369 |
+
+Opening the outlets according to how long they were covered recovered much of the wet profile. At a dry start, pressure needed to act while the advancing edge was still filling. Averaging the entire interval missed most of that pile. The adaptive version used 25 µm batches there. Coincident tips reproduced the single-tip field, and held tips caused zero displacement even while receiving paint. The measured errors are against the finely stepped simulation. [Overlapping tips, fixed supply and material balances](evidence/swept-closure/overlap.json)
+
+### Wet crossing and receiver prints
+
+At fixed 50 µm material pitch, halving the handle step changed the stock pressure field by 0.563 µm RMS. It changed the adaptive field by 0.122 µm. The adaptive version took 270 pressure solves at the usual step, compared with 105 for oil-fast and 589 for fixed 25 µm batches. Blue pickup rose by 0.76%. Blue on the two receiver prints stayed within 1.05% at 50 µm and 1.49% at 25 µm. The receiver borders lost some stepped texture, and the crossing left a wider pressure fringe. [Tagged transfer and sampling checks](evidence/swept-closure/wet.json)
+
+![Matched native views of the wet crossing and two receiver prints](evidence/swept-closure/Wet-crossing-and-prints.png)
+
+The registered wet pose at 164.53 ms showed a forward pile and both side piles in each version. At the usual handle step and 50 µm pitch, the forward band gained 0.656 nL of pressure-displaced paint with oil-fast and 0.608 nL with adaptive batching. Its original blue fell from 0.373 to 0.235 nL. At half the handle step, adaptive predicted 0.494 nL total and 0.140 nL of blue in that band. The distribution inside the ridge remains sensitive to the movement step. The force, timed height maps and pigment in the physical pile are still missing. The set-undercoat control released zero blue with each tested pressure treatment. [Registered front and side bands](evidence/swept-closure/relief.json) · [Set donor control](evidence/swept-closure/set.json)
+
+### Clean pulls and a painted edge
+
+On the prepared support the adaptive solver changed the first loaded deposit by less than 0.04% at the usual handle step. Pressure alone left at least 1 µm of paint over 12.26 mm² where oil-fast left it over 5.14 mm². The third pull after a firm wipe went from 1.47 to 2.12 mm² with almost identical delivery from the brush. Thin parallel bands became visible beyond the contact mark. The smooth support and the 25 µm material pitch showed the same widening. Much of the clean ground needed subdivision. The first loaded mark took 1,619 pressure solves, close to the 1,625 with fixed 25 µm batches and above the 257 in oil-fast. [Adaptive pulls on both supports](evidence/swept-closure/adaptive-clean.json) · [Fixed batches](evidence/swept-closure/clean.json)
+
+![Three pulls from a firm-wiped charge on the modeled prepared support](evidence/swept-closure/Prepared-wiped-pulls.png)
+
+With fixed 25 µm batches on three small-brush strokes in a held-out passage of *Thaw at Dusk II*, the first pickup fell by 1.44%. At the usual step, four pixels of the final 137 × 103 native crop changed by at least five RGB code values. None changed by that much at half the step. [Held-out handle poses and material results](evidence/swept-closure/painting.json)
+
+Keep oil-fast for painting. Adaptive batching is useful for predicting a pressure field at different movement steps. It still increases work, widens pale fringes, and changes how much blue the moving ridge carries. The next physical comparison should measure the reach and depth of the displaced film where a lightly loaded mark skips, then check the same pressure rule against the tagged front and side piles.
+
+The benchmark verified exact RGB, amount, tagged paint, brush state and material statistics for all seven stock crossing revisions. The experimental library is local to the benchmark.
+
+```sh
+python3 bench/swept_closure.py controls /tmp/bp-pressure-controls
+python3 bench/swept_closure.py wet /tmp/bp-pressure-wet --geometry-um 6.25 --batch-cost-check
+python3 bench/swept_closure.py relief /tmp/bp-pressure-relief --geometry-um 6.25
+python3 bench/swept_closure.py clean /tmp/bp-pressure-clean
+python3 bench/swept_closure.py clean /tmp/bp-pressure-adaptive --geometry-um 6.25 --batch-cost-check
+python3 bench/swept_closure.py painting /tmp/bp-pressure-passage
+python3 bench/swept_closure.py set /tmp/bp-pressure-set
+```
+
+## Replay the earlier coupled experiment
 
 The experimental journal setting is `wet_rework.swept_pressure_um` with pressure routing and a physically scaled ground. The saved flick embeds that ground, the brush and its charge, the full gesture and both receiver prints. The ordinary engine reproduces the diagnostic build’s cropped RGB and tagged prints exactly. Strict regression passed on Apple silicon, including the journal fork, ordered two-color aging and exact archived pixels for the loaded pull, dry tail and wet crossing. [Versioned regression receipt](evidence/pair-sweep/regression.json)
 

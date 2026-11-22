@@ -1,0 +1,474 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "input": {
+    "crop_xywh_mm": [
+      4.25,
+      2.45,
+      2.2,
+      5.25
+    ],
+    "stroke_ms": 164.52873827984936,
+    "maximum_offset_ms": 1e-06,
+    "bands_xywh_mm": {
+      "front": [
+        5.3500000000000005,
+        3.5,
+        1.0,
+        3.1500000000000004
+      ],
+      "left": [
+        4.3500000000000005,
+        2.45,
+        0.9500000000000001,
+        1.0
+      ],
+      "right": [
+        4.3500000000000005,
+        6.65,
+        0.9500000000000001,
+        1.0
+      ]
+    }
+  },
+  "samples": {
+    "4/1": {
+      "Oil-fast": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0006565404459834084,
+              "brush_exchange_mm3": 1.8363625461006406e-07,
+              "displacement_mm3": 0.0006563568097287983,
+              "tagged_displacement_mm3": 0.0003730755944727757
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.00035472514033317527,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.00035472514033317527,
+              "tagged_displacement_mm3": 0.00017385772466659534
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0005919701293110842,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0005919701293110842,
+              "tagged_displacement_mm3": 0.0003304257199168203
+            },
+            "compared": null
+          }
+        }
+      },
+      "Swept depth, averaged aperture": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0005960928633809076,
+              "brush_exchange_mm3": 2.2115960769571258e-07,
+              "displacement_mm3": 0.0005958717037732119,
+              "tagged_displacement_mm3": 0.0002841650750867062
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.00038099135458469354,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.00038099135458469354,
+              "tagged_displacement_mm3": 0.00011772323846817008
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0007021206259727471,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0007021206259727471,
+              "tagged_displacement_mm3": 0.0002603993907570837
+            },
+            "compared": null
+          }
+        }
+      },
+      "Swept depth, 25 um batches": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0006140753895044313,
+              "brush_exchange_mm3": 2.405847332686122e-07,
+              "displacement_mm3": 0.0006138348047711627,
+              "tagged_displacement_mm3": 0.00020336687557145176
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0003900035262107845,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0003900035262107845,
+              "tagged_displacement_mm3": 9.019463956356043e-05
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0007207279518246643,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0007207279518246643,
+              "tagged_displacement_mm3": 0.00021229449659585937
+            },
+            "compared": null
+          }
+        }
+      },
+      "Split when film is shallow": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0006085646182298647,
+              "brush_exchange_mm3": 2.3282596115132698e-07,
+              "displacement_mm3": 0.0006083317922687132,
+              "tagged_displacement_mm3": 0.00023464346116374004
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.00038619414567947355,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.00038619414567947355,
+              "tagged_displacement_mm3": 9.818802773952476e-05
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0007130420818924896,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0007130420818924896,
+              "tagged_displacement_mm3": 0.00022456215769052485
+            },
+            "compared": null
+          }
+        }
+      }
+    },
+    "4/0.5": {
+      "Oil-fast": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0005313076719641673,
+              "brush_exchange_mm3": 5.553726590434847e-09,
+              "displacement_mm3": 0.0005313021182375768,
+              "tagged_displacement_mm3": 0.00016262940467622885
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.00036195538341999016,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.00036195538341999016,
+              "tagged_displacement_mm3": 7.496283054351803e-05
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0006593078911304467,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0006593078911304467,
+              "tagged_displacement_mm3": 0.0001963058754801749
+            },
+            "compared": null
+          }
+        }
+      },
+      "Swept depth, averaged aperture": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0004943387702107418,
+              "brush_exchange_mm3": 6.286897668417166e-09,
+              "displacement_mm3": 0.0004943324833130735,
+              "tagged_displacement_mm3": 0.00014046237868721816
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0003648364216089245,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0003648364216089245,
+              "tagged_displacement_mm3": 6.547521948814388e-05
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0006798537999391549,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0006798537999391549,
+              "tagged_displacement_mm3": 0.00016124030798673618
+            },
+            "compared": null
+          }
+        }
+      },
+      "Swept depth, 25 um batches": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0004983666822314251,
+              "brush_exchange_mm3": 6.2448672572656945e-09,
+              "displacement_mm3": 0.0004983604373641679,
+              "tagged_displacement_mm3": 0.0001372871511579498
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0003674288570880886,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0003674288570880886,
+              "tagged_displacement_mm3": 6.426255404949185e-05
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0006850457802414887,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0006850457802414887,
+              "tagged_displacement_mm3": 0.00015093910247087464
+            },
+            "compared": null
+          }
+        }
+      },
+      "Split when film is shallow": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.15,
+            "predicted": {
+              "total_mm3": 0.0004943428620696056,
+              "brush_exchange_mm3": 6.26451257943472e-09,
+              "displacement_mm3": 0.0004943365975570262,
+              "tagged_displacement_mm3": 0.000140328520460907
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0003649539202451702,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0003649539202451702,
+              "tagged_displacement_mm3": 6.447786986827847e-05
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0006801131948828689,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0006801131948828689,
+              "tagged_displacement_mm3": 0.00015833187401294698
+            },
+            "compared": null
+          }
+        }
+      }
+    },
+    "8/1": {
+      "Oil-fast": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.1500000000000004,
+            "predicted": {
+              "total_mm3": 0.0006660665256902555,
+              "brush_exchange_mm3": 1.6608691531487482e-07,
+              "displacement_mm3": 0.0006659004387749407,
+              "tagged_displacement_mm3": 0.0004222559127406544
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000003,
+            "predicted": {
+              "total_mm3": 0.0003600522384047505,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0003600522384047505,
+              "tagged_displacement_mm3": 0.00019112296476960172
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0006023202512413261,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0006023202512413261,
+              "tagged_displacement_mm3": 0.00037324764989316457
+            },
+            "compared": null
+          }
+        }
+      },
+      "Swept depth, averaged aperture": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.1500000000000004,
+            "predicted": {
+              "total_mm3": 0.0006061209021136147,
+              "brush_exchange_mm3": 2.0641774008154315e-07,
+              "displacement_mm3": 0.0006059144843735332,
+              "tagged_displacement_mm3": 0.00031110650789459646
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000003,
+            "predicted": {
+              "total_mm3": 0.00039104688614606824,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.00039104688614606824,
+              "tagged_displacement_mm3": 0.00012905871197581284
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0007131102705374356,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0007131102705374356,
+              "tagged_displacement_mm3": 0.00028916796147823335
+            },
+            "compared": null
+          }
+        }
+      },
+      "Swept depth, 25 um batches": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.1500000000000004,
+            "predicted": {
+              "total_mm3": 0.0006242493329569679,
+              "brush_exchange_mm3": 2.3189423029030917e-07,
+              "displacement_mm3": 0.0006240174387266775,
+              "tagged_displacement_mm3": 0.00021482766458840542
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000003,
+            "predicted": {
+              "total_mm3": 0.0004021992228925225,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0004021992228925225,
+              "tagged_displacement_mm3": 9.906728044152255e-05
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0007341892901808019,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0007341892901808019,
+              "tagged_displacement_mm3": 0.00023604935258626935
+            },
+            "compared": null
+          }
+        }
+      },
+      "Split when film is shallow": {
+        "model_stroke_ms": 164.52873827984936,
+        "residual_basis": "pressure",
+        "bands": {
+          "front": {
+            "area_mm2": 3.1500000000000004,
+            "predicted": {
+              "total_mm3": 0.0006223270347341876,
+              "brush_exchange_mm3": 2.273063697091309e-07,
+              "displacement_mm3": 0.0006220997283644785,
+              "tagged_displacement_mm3": 0.000227786571125056
+            },
+            "compared": null
+          },
+          "left": {
+            "area_mm2": 0.9500000000000003,
+            "predicted": {
+              "total_mm3": 0.0004007312305271622,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0004007312305271622,
+              "tagged_displacement_mm3": 0.00010122254416346546
+            },
+            "compared": null
+          },
+          "right": {
+            "area_mm2": 0.9500000000000002,
+            "predicted": {
+              "total_mm3": 0.0007311300946399567,
+              "brush_exchange_mm3": 0.0,
+              "displacement_mm3": 0.0007311300946399567,
+              "tagged_displacement_mm3": 0.00023601377867162222
+            },
+            "compared": null
+          }
+        }
+      }
+    }
+  },
+  "geometric_spacing_um": 6.25
+}
