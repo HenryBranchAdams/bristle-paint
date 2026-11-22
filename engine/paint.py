@@ -277,7 +277,7 @@ def load_meta(db):
     if row["engine"] == PRE_TOOL_PROFILE_ENGINE:
         has_new_tools = "brush_profiles" in config or any(
             spec["kind"] not in ("knife", "pad") or
-            bool({"profile", "profile_version", "pattern_seed"}.intersection(spec))
+            bool({"profile", "profile_version", "profile_flex_um", "pattern_seed"}.intersection(spec))
             for spec in config.get("tools", {}).values()
         )
         if has_new_tools:

@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ("knife", "card", "compliant_edge")
 SLOPE = (38, 17, 55, 28)
 WET = (17, 63, 88, 32)
+THIN = (31, 69, 15, 20)
+THICK = (62, 69, 15, 20)
+FRONT = (80, 69, 5, 20)
 RECEIVER = (104, 63, 50, 32)
 
 
@@ -55,7 +58,7 @@ def panel(profile):
     doc = document(profile)
     doc["tools"]["ground"] = dict(kind="knife", width=28, depth=14, capacity=200, profile="card")
     steps = []
-    # Three overlapping deposits form a transverse gradient in actual paint
+    # Four overlapping deposits form a transverse gradient in actual paint
     # height before any experimental blade touches the slope.
     for y, pressure in ((23, .78), (29, .90), (35, .99), (41, .99)):
         if y != 23:
@@ -69,13 +72,14 @@ def panel(profile):
         ("slope-load", load("blade", "#edc58b", tracer=1)),
         ("slope", pull("blade", 30, 102, 30, .9, .12)),
         ("slope-clean", wipe("blade")),
-        ("bed-load", load("ground", "#2b6688", tracer=1)),
+        ("bed-load", load("ground", "#2b6688", .30, tracer=1)),
         ("bed-thin", pull("ground", 25, 53, 79, .52)),
-        ("bed-thick", pull("ground", 53, 87, 79, 1)),
+        ("thick-load", load("ground", "#2b6688", tracer=1)),
+        ("bed-thick", pull("ground", 53, 95, 79, 1)),
         ("bed-clean", wipe("ground")),
         ("return", stroke("blade", [[0, 20, 79, .99, 90, -.85],
-                                     [385, 88, 79, .99, 90, -.85],
-                                     [475, 80, 79, .99, 90, -.85]])),
+                                     [385, 74, 79, .99, 90, -.85],
+                                     [475, 66, 79, .99, 90, -.85]])),
         ("receiver", pull("blade", 113, 145, 79, .9, 0, 220)),
         ("discard", wipe("blade")),
     ]
@@ -112,16 +116,19 @@ def mean(samples):
 
 def run(out):
     out.mkdir(parents=True, exist_ok=True)
-    results = {}
+    results, controls = {}, {}
 
-    def wet_measurement(engine, before):
+    def wet_measurement(engine, before, front_before):
         field = heights(engine, WET)
         rises = [a - b for a, b in zip(field, before, strict=True)]
+        front = heights(engine, FRONT)
+        front_gain = [a - b for a, b in zip(front, front_before, strict=True)]
         return dict(**balance(engine), film_um=mean(field),
                     peak_gain_um=max(rises), gained_sites=sum(z > .5 for z in rises),
-                    thin_film_um=mean(heights(engine, (31, 69, 15, 20))),
-                    thick_film_um=mean(heights(engine, (62, 69, 15, 20))),
-                    front_um=mean(heights(engine, (93, 69, 6, 20))))
+                    thin_film_um=mean(heights(engine, THIN)),
+                    thick_film_um=mean(heights(engine, THICK)),
+                    front_um=mean(front), front_gain_um=mean(front_gain),
+                    front_peak_gain_um=max(front_gain))
     for profile in PROFILES:
         doc, labels = panel(profile)
         (out / f"{profile}.json").write_text(json.dumps(doc, indent=2) + "\n")
@@ -131,9 +138,9 @@ def run(out):
                 if label == "return":
                     def observe(ms):
                         if ms == 385:
-                            rows["wet"] = wet_measurement(engine, wet_height)
+                            rows["wet"] = wet_measurement(engine, wet_height, front_before)
                     engine.apply(action, observer=observe, interval_ms=385)
-                    rows["return"] = wet_measurement(engine, wet_height)
+                    rows["return"] = wet_measurement(engine, wet_height, front_before)
                     continue
                 engine.apply(action)
                 if label == "set":
@@ -149,7 +156,10 @@ def run(out):
                                            mean(diff[i:i+SLOPE[2]*2]) for i in range(0, len(diff), SLOPE[2]*2)])
                 if label == "bed-clean":
                     wet_height = heights(engine, WET)
-                    rows[label] = dict(**balance(engine), peak_um=max(wet_height))
+                    front_before = heights(engine, FRONT)
+                    rows[label] = dict(**balance(engine), **digest(engine, WET), peak_um=max(wet_height),
+                                       thin_film_um=mean(heights(engine, THIN)),
+                                       thick_film_um=mean(heights(engine, THICK)))
                 if label == "receiver":
                     rows[label] = dict(**balance(engine), receiver_donor=
                                        sum(engine.surface("tracer", RECEIVER)) / engine.pixels_per_unit**2)
@@ -158,8 +168,21 @@ def run(out):
             (out / f"{profile}-rgb.png").write_bytes(png(engine.pixels(albedo=True)))
             (out / f"{profile}-relief.png").write_bytes(png(engine.pixels(light=RAKE)))
         results[profile] = rows
+        if profile == "knife":
+            continue
+        # Rebuild the identical set slope and change one artist input at a time.
+        controls[profile] = {}
+        for name, force, lean in (("lighter_pressure", .58, .12), ("steeper_lean", .9, .86)):
+            with Engine(doc) as engine:
+                for action in doc["actions"][:labels.index("slope")]:
+                    engine.apply(action)
+                before = heights(engine, SLOPE)
+                engine.apply(pull("blade", 30, 102, 30, force, lean))
+                diff = [new - old for old, new in zip(before, heights(engine, SLOPE), strict=True)]
+                controls[profile][name] = dict(mean_um=mean(diff), coated_sites=sum(z > 1 for z in diff),
+                                               **balance(engine))
     (out / "measurements.json").write_text(json.dumps(dict(engine=ENGINE_ID, kernel=NATIVE_ID,
-                                                         profiles=results), indent=2) + "\n")
+                                                         profiles=results, controls=controls), indent=2) + "\n")
 
 
 def refine(out):
@@ -174,7 +197,11 @@ def refine(out):
         source = "std::ceil(sweep/.72)"
         if content.count(source) != 1:
             raise RuntimeError("could not locate the blade movement step")
-        sampler.write_text(content.replace(source, "std::ceil(sweep/.54)"))
+        doc, _ = panel("knife")
+        # Refine the experimental blade only. The narrower preparation tool
+        # must paint the same wet bank and set slope in both runs.
+        probe_width = doc["tools"]["blade"]["width"] / doc["canvas"]["pixels_per_unit"]
+        sampler.write_text(content.replace(source, f"std::ceil(sweep/(tool.width == {probe_width} ? .54 : .72))"))
         subprocess.run([sys.executable, str(trial / "bench" / Path(__file__).name),
                         str(out.resolve())], check=True)
 

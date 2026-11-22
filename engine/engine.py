@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 FORMAT = "bristle-paint/2"
-KNIFE_PROFILES = {"card": 1, "compliant_edge": 2}
+KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 LEGACY_FORMAT = "bristle-paint/1"
 # Saved identifiers are immutable. Values are compliance, pressure splay and hair density.
 BRUSH_PROFILES = {
@@ -148,7 +148,7 @@ def binding():
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
         "bp_wipe_range": (None, [ptr, integer, number, number, number, number]),
-        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double, integer, u32]),
+        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double, integer, ct.c_double, u32]),
         "bp_load_wet_tool": (None, [ptr, integer, u32, ct.c_double, number, integer]),
         "bp_wipe_wet_tool": (None, [ptr, integer, ct.c_double]),
         "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
@@ -368,7 +368,7 @@ def config_of(document):
         for name, spec in tools.items():
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name) or name in brushes:
                 raise ValueError("tool names must be unique across brushes and tools")
-            fields(spec, ("kind", "width", "depth", "capacity", "profile", "profile_version", "pattern_seed"), "tool")
+            fields(spec, ("kind", "width", "depth", "capacity", "profile", "profile_version", "profile_flex_um", "pattern_seed"), "tool")
             kind = spec.get("kind")
             if kind not in tuple(WET_TOOL_KINDS):
                 raise ValueError("tool kind must be knife, pad or sponge")
@@ -383,9 +383,11 @@ def config_of(document):
                 if kind != "knife" or profile not in tuple(KNIFE_PROFILES):
                     raise ValueError("knife profile must be card or compliant_edge")
                 version = number(spec.get("profile_version", 1), "knife profile version", 1, 1, True)
-                tool.update(profile=profile, profile_version=version)
-            elif "profile_version" in spec:
-                raise ValueError("profile_version requires a knife profile")
+                _, flex = KNIFE_PROFILES[profile]
+                number(spec.get("profile_flex_um", flex), "knife profile flex in µm", flex, flex)
+                tool.update(profile=profile, profile_version=version, profile_flex_um=flex)
+            elif "profile_version" in spec or "profile_flex_um" in spec:
+                raise ValueError("profile metadata requires a knife profile")
             if kind == "sponge":
                 tool["pattern_seed"] = number(spec.get("pattern_seed", 1), "pattern_seed", 0, 0xffffffff, True)
             tools_config[name] = tool
@@ -680,10 +682,11 @@ class Engine:
         self.default_brush = "flat" if "flat" in self.brushes else next(iter(self.brushes))
         self.tools = {}
         for name, spec in c.get("tools", {}).items():
+            profile, flex = KNIFE_PROFILES.get(spec.get("profile"), (0, 0.))
             index = self.lib.bp_add_wet_tool(self.handle, WET_TOOL_KINDS[spec["kind"]],
                                              spec["width"]/self.pixels_per_unit,
                                              spec["depth"]/self.pixels_per_unit, spec["capacity"],
-                                             KNIFE_PROFILES.get(spec.get("profile"), 0), spec.get("pattern_seed", 0))
+                                             profile, flex, spec.get("pattern_seed", 0))
             if index < 0:
                 self.close()
                 raise ValueError(f"this build does not include the {spec['kind']} contact model")
