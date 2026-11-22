@@ -1,0 +1,1062 @@
+{
+  "engine": "553a0a0647a359e7f69c938bc72c6073018ad398506d5099a892e32f4f53d48a",
+  "kernel": "08b20e6b1eeb2fdc",
+  "rows": {
+    "set": {
+      "painted_pixels": 546,
+      "mean_paint_um": 15.58812801829188,
+      "peak_paint_um": 23.641399383544922,
+      "donor": 53.194487404078245,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 52.64,
+        "supplied": 255.0,
+        "wiped": 23.92893,
+        "on_paper": 231.07107,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 115.37164,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 0.0,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 127.5,
+          "wiped": 12.128364007601077,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 115.37163599239841,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 4.0566561665400513e-07,
+      "rgb_sha256": "030eb5b1742b617e43c16d429626cd082118e9ff754a18ab2560bef5d62b5b21",
+      "height_sha256": "80d6ecee295605f7640fe2413229a9558fead9d97751c5684d5d64fab372e488"
+    },
+    "face": {
+      "painted_pixels": 1059,
+      "mean_paint_um": 7.871719698848784,
+      "peak_paint_um": 24.52997589111328,
+      "donor": 0.0,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 52.96,
+        "supplied": 382.5,
+        "wiped": 23.92893,
+        "on_paper": 316.4083,
+        "balance_error": 0.0,
+        "last_stroke": {
+          "deposited": 85.33723,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 42.162765260974254,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 127.5,
+          "wiped": 12.128364007601077,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 4.0566561665400513e-07,
+      "rgb_sha256": "7943ca429f0fa2f09795672412dcdd376d1e549771e3f6f65de3fdb7acfdd6b3",
+      "height_sha256": "75773c3b91abfb8016acd59dd3fe2855df6e79d316d0dcdfdf275fa8a4be88b7"
+    },
+    "light-edge": {
+      "painted_pixels": 408,
+      "mean_paint_um": 0.6425655114429968,
+      "peak_paint_um": 4.234386444091797,
+      "donor": 0.0,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 53.28,
+        "supplied": 510.0,
+        "wiped": 66.0917,
+        "on_paper": 323.34801,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 6.93971,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 120.56029246629082,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 127.5,
+          "wiped": 12.128364007601077,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 4.0566561665400513e-07,
+      "rgb_sha256": "7880ec1cbc7a930754863d64640d2b098bfb309095016fc1d51c5c22e007c99c",
+      "height_sha256": "abd82426f5ef50b03c6b043c030a61ad3347200e6fc03f1ec5b82e98e393bdc0"
+    },
+    "crossing-red": {
+      "painted_pixels": 1832,
+      "mean_paint_um": 14.939728293826112,
+      "peak_paint_um": 28.96905517578125,
+      "donor": 108.46501080269563,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 53.92,
+        "supplied": 765.0,
+        "wiped": 205.68698,
+        "on_paper": 537.73311,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 105.92009,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 21.579909401175,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 255.0,
+          "wiped": 31.163352768199523,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 4.0552401969762286e-07,
+      "rgb_sha256": "35e2b9e4886fc3d8fccdd3bc701676d6be29fb559a64c1c2e0debce48720d91f",
+      "height_sha256": "dd8b97261ec820658019a21eb2d8d40f331254cef972b29b7ba3260c20faf06b"
+    },
+    "crossing": {
+      "painted_pixels": 1832,
+      "mean_paint_um": 10.506707068961006,
+      "peak_paint_um": 28.96938133239746,
+      "donor": 78.26025969327638,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 54.24,
+        "supplied": 765.0,
+        "wiped": 227.26689,
+        "on_paper": 474.11926,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 0.00192,
+          "picked_up": 63.61578,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 10.910034548294353,
+          "displaced_donor": 5.581428960319162
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 63.613855322968796,
+            "donor": 30.204751576714894,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 255.0,
+          "wiped": 31.163352768199523,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0019244794584285226,
+          "last_picked_up": 30.206676056173315,
+          "on_tools": {
+            "knife": 30.204751576714894
+          }
+        }
+      },
+      "donor_error": 4.1300842568148255e-07,
+      "rgb_sha256": "b62c9e699d27f3277a663ac9b44162e886c43e818bdd8cdc9836a9fbad8a7942",
+      "height_sha256": "e94aa21eb60de7e506ead16f397fec5835c1bb70c5fb7013355d5ad75ec17207",
+      "ridge_gain_um": 0.8176155090332031,
+      "ridge_pixels_over_quarter_um": 44
+    },
+    "carry": {
+      "painted_pixels": 1182,
+      "mean_paint_um": 6.051114082842336,
+      "peak_paint_um": 17.572120666503906,
+      "donor": 28.659709666212773,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 54.56,
+        "supplied": 765.0,
+        "wiped": 227.26689,
+        "on_paper": 534.47912,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 60.35986,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 3.2539924380277023,
+            "donor": 1.5450412920917247,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 255.0,
+          "wiped": 31.163352768199523,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 28.659710284623344,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 1.5450412920917247
+          }
+        }
+      },
+      "donor_error": 1.0989789698268027e-06,
+      "rgb_sha256": "edff83594eb6445ec7f97102aa2079bd5893f1d632859e68ea2844c9abc7858f",
+      "height_sha256": "2e4c9a31902e01d97b7abb1ed5868342bf7a573afb0329d696cff76e703081ea"
+    },
+    "fresh-upper": {
+      "painted_pixels": 546,
+      "mean_paint_um": 28.736005339430367,
+      "peak_paint_um": 33.67843246459961,
+      "donor": 53.194487404078245,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 54.88,
+        "supplied": 892.5,
+        "wiped": 230.52088,
+        "on_paper": 641.30989,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 106.83077,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 20.66923341806221,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 255.0,
+          "wiped": 32.70839406029125,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 1.0989789700488473e-06,
+      "rgb_sha256": "9c641d1e0e9381653a087930e9b58fb530cad253c7c80aa4bb0d5f8cbad544c7",
+      "height_sha256": "750cf3d522bfdc3045b659f13b9148ac8c5a93885cae7b7baf20ceae1bf295ae",
+      "rgb_distance_from_set_undercoat": 70014
+    },
+    "scrape": {
+      "painted_pixels": 546,
+      "mean_paint_um": 22.17052597702641,
+      "peak_paint_um": 33.6815071105957,
+      "donor": 53.194487404078245,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 55.4,
+        "supplied": 892.5,
+        "wiped": 251.19011,
+        "on_paper": 597.85852,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 0.00093,
+          "picked_up": 43.4523,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 2.533114350829216,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 43.45136736956405,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 255.0,
+          "wiped": 32.70839406029125,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 1.0989789700488473e-06,
+      "rgb_sha256": "18b8f7f25936b76297269e45fbc12eb469da9b03f1a32d03dddd4425de60511a",
+      "height_sha256": "98e68c1b1d4f5abcc8497fa7d1d3896e4a3b86ce5bbddaf327a6741c3c9d5853",
+      "rgb_distance_from_set_undercoat": 38920
+    },
+    "clean-scrape": {
+      "painted_pixels": 1434,
+      "mean_paint_um": 8.264287939992105,
+      "peak_paint_um": 23.485919952392578,
+      "donor": 0.0,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 55.4,
+        "supplied": 892.5,
+        "wiped": 294.64148,
+        "on_paper": 597.85852,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 0.00093,
+          "picked_up": 43.4523,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 2.533114350829216,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 0.0,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 255.0,
+          "wiped": 32.70839406029125,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 1.0989789700488473e-06,
+      "rgb_sha256": "15e27bf16b8d4d6cffadb9e8bfafb9bbc882187d170593e3af96fb02d07b642e",
+      "height_sha256": "b23c1be0bf8b82dfdc8b5b9d679bf5a371d67bb9614abf45b11728e3a77917b4"
+    },
+    "set-control": {
+      "painted_pixels": 1434,
+      "mean_paint_um": 8.264287939992105,
+      "peak_paint_um": 23.485919952392578,
+      "donor": 0.0,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 55.92,
+        "supplied": 892.5,
+        "wiped": 294.64148,
+        "on_paper": 597.85852,
+        "balance_error": -0.0,
+        "last_stroke": {
+          "deposited": 0.0,
+          "picked_up": 0.0,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 0.0,
+            "donor": 0.0,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 255.0,
+          "wiped": 32.70839406029125,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 0.0,
+          "last_picked_up": 0.0,
+          "on_tools": {
+            "knife": 0.0
+          }
+        }
+      },
+      "donor_error": 1.0989789700488473e-06,
+      "rgb_sha256": "15e27bf16b8d4d6cffadb9e8bfafb9bbc882187d170593e3af96fb02d07b642e",
+      "height_sha256": "b23c1be0bf8b82dfdc8b5b9d679bf5a371d67bb9614abf45b11728e3a77917b4"
+    },
+    "pressed": {
+      "painted_pixels": 618,
+      "mean_paint_um": 4.990254924302671,
+      "peak_paint_um": 27.333229064941406,
+      "donor": 39.111123069153095,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 0.346,
+        "supplied": 127.5,
+        "wiped": 0.0,
+        "on_paper": 39.11112,
+        "balance_error": 0.0,
+        "last_stroke": {
+          "deposited": 59.31432,
+          "picked_up": 20.2032,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 4.176138792628605,
+          "displaced_donor": 4.176138792628605
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 88.38887699575338,
+            "donor": 88.38887699575338,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 127.5,
+          "wiped": 0.0,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 59.31431918772442,
+          "last_picked_up": 20.20319618347907,
+          "on_tools": {
+            "knife": 88.38887699575338
+          }
+        }
+      },
+      "donor_error": -4.860879698753706e-09,
+      "receiver": {
+        "painted_pixels": 1162,
+        "mean_paint_um": 7.425247401648085,
+        "peak_paint_um": 22.618242263793945,
+        "donor": 82.69869285093057
+      }
+    },
+    "lifted": {
+      "painted_pixels": 614,
+      "mean_paint_um": 4.916195093262012,
+      "peak_paint_um": 27.333229064941406,
+      "donor": 38.53067921042716,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 0.346,
+        "supplied": 127.5,
+        "wiped": 0.0,
+        "on_paper": 38.53068,
+        "balance_error": 0.0,
+        "last_stroke": {
+          "deposited": 58.4743,
+          "picked_up": 19.94362,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 4.092122524865815,
+          "displaced_donor": 4.092122524865815
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 88.96932084310323,
+            "donor": 88.96932084310323,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 127.5,
+          "wiped": 0.0,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 58.47429720847252,
+          "last_picked_up": 19.94361805157659,
+          "on_tools": {
+            "knife": 88.96932084310323
+          }
+        }
+      },
+      "donor_error": -2.1688464357794146e-09,
+      "receiver": {
+        "painted_pixels": 1162,
+        "mean_paint_um": 7.466065042489399,
+        "peak_paint_um": 22.684085845947266,
+        "donor": 83.15329948181471
+      }
+    },
+    "straight": {
+      "painted_pixels": 786,
+      "mean_paint_um": 7.847208492893801,
+      "peak_paint_um": 27.698753356933594,
+      "donor": 61.50249704641158,
+      "stats": {
+        "brushes": {
+          "flat": {
+            "hairs": 22,
+            "load": 0.0,
+            "fill": 0.0,
+            "tip_color": null,
+            "picked_up_coat": 0.0,
+            "between_hairs": 0.0,
+            "coat_color": null
+          }
+        },
+        "time_seconds": 0.346,
+        "supplied": 127.5,
+        "wiped": 0.0,
+        "on_paper": 62.64227,
+        "balance_error": 0.0,
+        "last_stroke": {
+          "deposited": 62.70281,
+          "picked_up": 0.06054,
+          "pickup_film_deposited": 0.0,
+          "lift_film_deposited": 0.0,
+          "release_timing": {
+            "peeling_sheet": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0
+            },
+            "pinned_foot": {
+              "volume": 0.0,
+              "mean_ms": null,
+              "last_ms": null,
+              "mean_center_clearance_um": null,
+              "volume_above_surface": 0.0,
+              "volume_at_break": 0.0
+            }
+          },
+          "peeling_sheet_sources": {
+            "exterior": 0.0,
+            "tip": 0.0,
+            "belly": 0.0
+          },
+          "interhair_film_deposited": 0.0,
+          "release_bead_deposited": 0.0,
+          "displaced_volume": 0.0,
+          "displaced_donor": 0.0
+        },
+        "tools": {
+          "knife": {
+            "tool": "knife",
+            "kind": "knife",
+            "load": 64.85772860888062,
+            "donor": 64.85772860888062,
+            "capacity": 150.0
+          }
+        },
+        "tracer": {
+          "supplied": 127.5,
+          "wiped": 0.0,
+          "on_brushes": {
+            "flat": 0.0
+          },
+          "last_deposited": 62.702807158107056,
+          "last_picked_up": 0.06053576698849982,
+          "on_tools": {
+            "knife": 64.85772860888062
+          }
+        }
+      },
+      "donor_error": 2.4985524760268163e-10,
+      "receiver": {
+        "painted_pixels": 1132,
+        "mean_paint_um": 5.676871281407037,
+        "peak_paint_um": 19.376056671142578,
+        "donor": 63.22615371013569
+      }
+    }
+  }
+}
