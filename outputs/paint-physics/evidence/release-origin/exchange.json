@@ -1,0 +1,4626 @@
+{
+  "native": "2134bdc0f99346eb",
+  "route_mask": {
+    "flank": 1,
+    "sheet": 2,
+    "foot": 4,
+    "between": 8
+  },
+  "at_lift_order": [
+    "tip",
+    "belly",
+    "skin",
+    "pocket"
+  ],
+  "corrections": {
+    "0": "Current oil transfer and bed",
+    "1": "Subtract the known translation at the selected transfer reads for diagnosis",
+    "2": "Use the current tip relief term in the four release routes",
+    "3": "Also use local relief at the pinned foot's attachment",
+    "4": "Also average signed, unclipped height for the broad tuft-drag grade"
+  },
+  "method": "Translate the mapped support and bristle approach along the normal to keep physical clearance fixed. A compensated bed removes the known shift from the original bed reads to isolate transfer. A signed bed solves the clamp issue without supplying the translation. It uses an unclipped average of surface height around the fixed input-ground mean, in place of the clipped bed values. The tuft keeps its broad spatial grade. Local transfer and pinning use the current four nearby samples and the coat-depth response. Direct tip transfer is local in every arm. Resting flow is disabled. Differences are measured against the zero shift for each correction and bed combination. Translation subtraction shares the original zero case. Volumes use native ledger units.",
+  "pressure_displacement": false,
+  "rows": [
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "820f4869798bbda7ef1feb1e80d75c8fc4d4b1b9e6a32f6548ac485f621adbf3",
+      "gross": 134.78023,
+      "at_lift": [
+        42.3148427605629,
+        327.5315136909485,
+        32.57798361778259,
+        3.2039944498578734
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99081533912536,
+        "flank": 0.07172908892504379,
+        "peeling_sheet": 24.40055323139037,
+        "between_hairs": 4.248567527136224,
+        "foot": 4.068563321824789
+      },
+      "receivers": [
+        {
+          "deposited": 17.09511,
+          "tagged": 17.09511170743318,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.70332,
+          "tagged": 15.703319416217772,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 4.6e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "52f55d9fcccdd2c5b15e387e3b06ab8f6479e29be16fb657d8b547a61ccfd957",
+      "gross": 136.71207,
+      "at_lift": [
+        41.294256657361984,
+        326.94563913345337,
+        32.31005084514618,
+        3.1465767642187075
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.81422016230484,
+        "flank": 0.3642066478986175,
+        "peeling_sheet": 26.524200249728857,
+        "between_hairs": 3.9250927165785354,
+        "foot": 4.084353527283401
+      },
+      "receivers": [
+        {
+          "deposited": 17.68951,
+          "tagged": 17.689513294434494,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 16.12036,
+          "tagged": 16.12036131777926,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3e-05,
+      "relative_to_zero": {
+        "max_depth_um": 2.2309112548828125,
+        "pixels_changed": 5465,
+        "max_rgb": 6,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0824432373046875
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "79942a86e656fcc77a024a44c0854f72cf156f710fcb5527ad68bc4e8e987a6c",
+      "gross": 134.78023,
+      "at_lift": [
+        42.31484469771385,
+        327.5315179824829,
+        32.577984035015106,
+        3.2039944014290995
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99081579636092,
+        "flank": 0.07172908584320199,
+        "peeling_sheet": 24.400553292118303,
+        "between_hairs": 4.248567535968902,
+        "foot": 4.068563404656118
+      },
+      "receivers": [
+        {
+          "deposited": 17.09511,
+          "tagged": 17.09511248344364,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.70332,
+          "tagged": 15.703319725188454,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.9e-05,
+      "relative_to_zero": {
+        "max_depth_um": 2.3245811462402344e-05,
+        "pixels_changed": 1,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 7.62939453125e-06
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "67deec2571e32925f6716488158c5c666a6799711c0dd62e7e00c0b2211c67cb",
+      "gross": 132.94273,
+      "at_lift": [
+        43.35123944282532,
+        328.1123161315918,
+        32.78982439637184,
+        3.212480313405422
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 102.0674552196988,
+        "flank": 0.006900792903050658,
+        "peeling_sheet": 22.237268066528124,
+        "between_hairs": 4.593654258316466,
+        "foot": 4.037455238427184
+      },
+      "receivers": [
+        {
+          "deposited": 16.57949,
+          "tagged": 16.57948999775619,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.05362,
+          "tagged": 15.053620185535802,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.4336122262648132e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.703577995300293,
+        "pixels_changed": 4730,
+        "max_rgb": 6,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.07994842529296875
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "820f4869798bbda7ef1feb1e80d75c8fc4d4b1b9e6a32f6548ac485f621adbf3",
+      "gross": 134.78023,
+      "at_lift": [
+        42.31484144926071,
+        327.53151416778564,
+        32.57798454165459,
+        3.2039945653418727
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99081695359261,
+        "flank": 0.0717290909703999,
+        "peeling_sheet": 24.400553290119046,
+        "between_hairs": 4.248567579376787,
+        "foot": 4.068563304547083
+      },
+      "receivers": [
+        {
+          "deposited": 17.09511,
+          "tagged": 17.095111825540076,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.70332,
+          "tagged": 15.703319658695305,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 4.4e-05,
+      "relative_to_zero": {
+        "max_depth_um": 1.3113021850585938e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "f933746cf37b996b4edf963661f26f8c038688cc815776f315bc774e083a88d1",
+      "gross": 134.71336,
+      "at_lift": [
+        42.35279005765915,
+        327.5508427619934,
+        32.58651050925255,
+        3.2050706347129108
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.995940354149,
+        "flank": 0.06365810270217821,
+        "peeling_sheet": 24.336193394878887,
+        "between_hairs": 4.255099181035208,
+        "foot": 4.062472237387775
+      },
+      "receivers": [
+        {
+          "deposited": 17.08925,
+          "tagged": 17.089245865248593,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.69714,
+          "tagged": 15.697144657053126,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.2e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "f933746cf37b996b4edf963661f26f8c038688cc815776f315bc774e083a88d1",
+      "gross": 134.71336,
+      "at_lift": [
+        42.352791488170624,
+        327.5508437156677,
+        32.586510479450226,
+        3.205070373884382
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99594055695512,
+        "flank": 0.06365810284572558,
+        "peeling_sheet": 24.33619336467553,
+        "between_hairs": 4.255099268386416,
+        "foot": 4.062471929277393
+      },
+      "receivers": [
+        {
+          "deposited": 17.08925,
+          "tagged": 17.089246237943353,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.69714,
+          "tagged": 15.697144536042277,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3e-05,
+      "relative_to_zero": {
+        "max_depth_um": 3.5762786865234375e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "f933746cf37b996b4edf963661f26f8c038688cc815776f315bc774e083a88d1",
+      "gross": 134.71336,
+      "at_lift": [
+        42.352789998054504,
+        327.55084228515625,
+        32.586510330438614,
+        3.205070392307107
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99594094294095,
+        "flank": 0.06365811171525725,
+        "peeling_sheet": 24.336193344947773,
+        "between_hairs": 4.2550993081611255,
+        "foot": 4.062471887971223
+      },
+      "receivers": [
+        {
+          "deposited": 17.08925,
+          "tagged": 17.089246148082342,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.69714,
+          "tagged": 15.697144633637599,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.3e-05,
+      "relative_to_zero": {
+        "max_depth_um": 3.5762786865234375e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "f933746cf37b996b4edf963661f26f8c038688cc815776f315bc774e083a88d1",
+      "gross": 134.71336,
+      "at_lift": [
+        42.35279005765915,
+        327.5508427619934,
+        32.58651050925255,
+        3.2050706347129108
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.995940354149,
+        "flank": 0.06365810270217821,
+        "peeling_sheet": 24.336193394878887,
+        "between_hairs": 4.255099181035208,
+        "foot": 4.062472237387775
+      },
+      "receivers": [
+        {
+          "deposited": 17.08925,
+          "tagged": 17.089245865248593,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.69714,
+          "tagged": 15.697144657053126,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.2e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "9e117928322e90d69eb968e49df8c1de2270704a6711c2be12c134a786480ebb",
+      "gross": 134.85978,
+      "at_lift": [
+        42.23463946580887,
+        327.52603816986084,
+        32.58323094248772,
+        3.2048728061345173
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99539765310607,
+        "flank": 0.06365810284572558,
+        "peeling_sheet": 24.33465271935561,
+        "between_hairs": 4.254869327328016,
+        "foot": 4.211208627296046
+      },
+      "receivers": [
+        {
+          "deposited": 17.12612,
+          "tagged": 17.126119537044794,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.73105,
+          "tagged": 15.731049192309372,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 4.9e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.38675785064697266,
+        "pixels_changed": 546,
+        "max_rgb": 2,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0055084228515625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "323e78dc81003a48fee35984e60017f807325c63e507576cc13b5334c4e589bb",
+      "gross": 134.566,
+      "at_lift": [
+        42.471674144268036,
+        327.57584953308105,
+        32.58978286385536,
+        3.2052670013731586
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99648819129415,
+        "flank": 0.06365811171525725,
+        "peeling_sheet": 24.337746418533975,
+        "between_hairs": 4.25538630773823,
+        "foot": 3.912723672891854
+      },
+      "receivers": [
+        {
+          "deposited": 17.05126,
+          "tagged": 17.051257197862746,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.6626,
+          "tagged": 15.662596380822116,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.3e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.39473414421081543,
+        "pixels_changed": 542,
+        "max_rgb": 3,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.00553131103515625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "f933746cf37b996b4edf963661f26f8c038688cc815776f315bc774e083a88d1",
+      "gross": 134.71314,
+      "at_lift": [
+        42.35297226905823,
+        327.55087661743164,
+        32.58651554584503,
+        3.205071372440898
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.9959409725492,
+        "flank": 0.06365810270217821,
+        "peeling_sheet": 24.336195887308616,
+        "between_hairs": 4.255099680503474,
+        "foot": 4.062246769676568
+      },
+      "receivers": [
+        {
+          "deposited": 17.08921,
+          "tagged": 17.089205964864725,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.6971,
+          "tagged": 15.697101462827755,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.2e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "f933746cf37b996b4edf963661f26f8c038688cc815776f315bc774e083a88d1",
+      "gross": 134.71314,
+      "at_lift": [
+        42.35297217965126,
+        327.5508770942688,
+        32.58651542663574,
+        3.2050711191211576
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99594115550502,
+        "flank": 0.06365810284572558,
+        "peeling_sheet": 24.33619585600343,
+        "between_hairs": 4.255099726073356,
+        "foot": 4.062246797482415
+      },
+      "receivers": [
+        {
+          "deposited": 17.08921,
+          "tagged": 17.08920564088344,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.6971,
+          "tagged": 15.697101190946512,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.2e-05,
+      "relative_to_zero": {
+        "max_depth_um": 3.5762786865234375e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 7.62939453125e-06
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "f933746cf37b996b4edf963661f26f8c038688cc815776f315bc774e083a88d1",
+      "gross": 134.71314,
+      "at_lift": [
+        42.35297232866287,
+        327.55087661743164,
+        32.58651527762413,
+        3.2050711337603843
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.99594153777358,
+        "flank": 0.06365811171525725,
+        "peeling_sheet": 24.336195824419494,
+        "between_hairs": 4.255099736453861,
+        "foot": 4.0622466092323215
+      },
+      "receivers": [
+        {
+          "deposited": 17.08921,
+          "tagged": 17.08920596476197,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.6971,
+          "tagged": 15.697101640939808,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.2e-05,
+      "relative_to_zero": {
+        "max_depth_um": 3.5762786865234375e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "340211b752be1b98f2575695b8bf78317d32a7dbc246f3db7792f81242bc7cc9",
+      "gross": 390.97366,
+      "at_lift": [
+        222.4766616821289,
+        1585.7560787200928,
+        40.65055465698242,
+        83.9000606900081
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8669679671974,
+        "flank": 44.18172761848052,
+        "peeling_sheet": 30.785680187756782,
+        "between_hairs": 1.5025396815369083,
+        "foot": 5.636749318983634
+      },
+      "receivers": [
+        {
+          "deposited": 116.75439,
+          "tagged": 116.75439099221174,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.35822,
+          "tagged": 103.3582210691028,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000154,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "dd8448e50f4b799eec520d16427cc728c4e141a0164d1ce5213e0677ddcdda38",
+      "gross": 409.88777,
+      "at_lift": [
+        218.972265958786,
+        1580.7948055267334,
+        35.77618724107742,
+        78.32596576504875
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 307.8700031888641,
+        "flank": 61.13262936243851,
+        "peeling_sheet": 33.652188009393406,
+        "between_hairs": 1.392662677304967,
+        "foot": 5.8402920834901915
+      },
+      "receivers": [
+        {
+          "deposited": 115.19327,
+          "tagged": 115.19326650656842,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.1146,
+          "tagged": 102.11459752736177,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 4.6e-05,
+      "relative_to_zero": {
+        "max_depth_um": 8.88524055480957,
+        "pixels_changed": 11464,
+        "max_rgb": 55,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.11049652099609375
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "340211b752be1b98f2575695b8bf78317d32a7dbc246f3db7792f81242bc7cc9",
+      "gross": 390.97366,
+      "at_lift": [
+        222.47666120529175,
+        1585.7560787200928,
+        40.65055513381958,
+        83.9000616427511
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8669687627848,
+        "flank": 44.18172678915849,
+        "peeling_sheet": 30.78568014742773,
+        "between_hairs": 1.5025396809437839,
+        "foot": 5.636749429875747
+      },
+      "receivers": [
+        {
+          "deposited": 116.75439,
+          "tagged": 116.75439142777293,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.35822,
+          "tagged": 103.35822189847062,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000145,
+      "relative_to_zero": {
+        "max_depth_um": 6.794929504394531e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "1664c7c61d338a48fb3bcbcce202d1399ff44a804a72c93d307e6cc0feabb56c",
+      "gross": 374.06011,
+      "at_lift": [
+        225.5710735321045,
+        1590.08939743042,
+        44.824448227882385,
+        89.21206336980686
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.28438988386836,
+        "flank": 30.798643601299496,
+        "peeling_sheet": 27.917784641010975,
+        "between_hairs": 1.6307246958419064,
+        "foot": 5.428572196594533
+      },
+      "receivers": [
+        {
+          "deposited": 117.79495,
+          "tagged": 117.79494812507525,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 104.34482,
+          "tagged": 104.34482006629631,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00015478874070140591,
+      "relative_to_zero": {
+        "max_depth_um": 7.792055606842041,
+        "pixels_changed": 10298,
+        "max_rgb": 56,
+        "contacts_changed": 1,
+        "max_tip_shift_px": 4.17730712890625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "340211b752be1b98f2575695b8bf78317d32a7dbc246f3db7792f81242bc7cc9",
+      "gross": 390.97366,
+      "at_lift": [
+        222.4766640663147,
+        1585.7560787200928,
+        40.650554955005646,
+        83.90006045158952
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8669691791717,
+        "flank": 44.18172680841708,
+        "peeling_sheet": 30.785680312873556,
+        "between_hairs": 1.5025396667404722,
+        "foot": 5.6367491017814375
+      },
+      "receivers": [
+        {
+          "deposited": 116.75439,
+          "tagged": 116.75439166733301,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.35822,
+          "tagged": 103.35822143279377,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000151,
+      "relative_to_zero": {
+        "max_depth_um": 6.794929504394531e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "e9daa2f01eed891b45a42fd50955fee1ce4c8eb661afc6a5d753dccdc15ab620",
+      "gross": 389.01124,
+      "at_lift": [
+        222.78900718688965,
+        1586.2821445465088,
+        41.12991976737976,
+        84.54474124661647
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8634744598773,
+        "flank": 42.42148509184537,
+        "peeling_sheet": 30.62300698133938,
+        "between_hairs": 1.5024662200978591,
+        "foot": 5.600813785295145
+      },
+      "receivers": [
+        {
+          "deposited": 116.95591,
+          "tagged": 116.9559059251232,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.5392,
+          "tagged": 103.53920085431402,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.0001665310173848411,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "e9daa2f01eed891b45a42fd50955fee1ce4c8eb661afc6a5d753dccdc15ab620",
+      "gross": 389.01124,
+      "at_lift": [
+        222.7890067100525,
+        1586.2821445465088,
+        41.129919588565826,
+        84.54474124661647
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8634744220069,
+        "flank": 42.421485057799075,
+        "peeling_sheet": 30.62300694216238,
+        "between_hairs": 1.5024662086627663,
+        "foot": 5.600813772743372
+      },
+      "receivers": [
+        {
+          "deposited": 116.95591,
+          "tagged": 116.95590577807536,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.5392,
+          "tagged": 103.53920050689207,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00016150631381606217,
+      "relative_to_zero": {
+        "max_depth_um": 6.198883056640625e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "e9daa2f01eed891b45a42fd50955fee1ce4c8eb661afc6a5d753dccdc15ab620",
+      "gross": 389.01125,
+      "at_lift": [
+        222.78900337219238,
+        1586.2821445465088,
+        41.129919826984406,
+        84.54474076977931
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.86347479083975,
+        "flank": 42.42148523299724,
+        "peeling_sheet": 30.623006949455828,
+        "between_hairs": 1.5024662224021037,
+        "foot": 5.6008137952133925
+      },
+      "receivers": [
+        {
+          "deposited": 116.9559,
+          "tagged": 116.9559050601328,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.5392,
+          "tagged": 103.53920052768828,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00016063182329162373,
+      "relative_to_zero": {
+        "max_depth_um": 4.887580871582031e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "e9daa2f01eed891b45a42fd50955fee1ce4c8eb661afc6a5d753dccdc15ab620",
+      "gross": 389.01124,
+      "at_lift": [
+        222.78900718688965,
+        1586.2821445465088,
+        41.12991976737976,
+        84.54474124661647
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8634744598773,
+        "flank": 42.42148509184537,
+        "peeling_sheet": 30.62300698133938,
+        "between_hairs": 1.5024662200978591,
+        "foot": 5.600813785295145
+      },
+      "receivers": [
+        {
+          "deposited": 116.95591,
+          "tagged": 116.9559059251232,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.5392,
+          "tagged": 103.53920085431402,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.0001665310173848411,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "f707915cb40bca379680416df331fe9d588f3d100345cc383ba11bb524c763a0",
+      "gross": 389.18467,
+      "at_lift": [
+        222.64249753952026,
+        1586.2570304870605,
+        41.12893956899643,
+        84.54393844120204
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8631211641752,
+        "flank": 42.421485057799075,
+        "peeling_sheet": 30.622834360209705,
+        "between_hairs": 1.5025027008891956,
+        "foot": 5.774723593210355
+      },
+      "receivers": [
+        {
+          "deposited": 117.02323,
+          "tagged": 117.02323189094321,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.61179,
+          "tagged": 103.61178897657632,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00012457400907806004,
+      "relative_to_zero": {
+        "max_depth_um": 0.5899608135223389,
+        "pixels_changed": 371,
+        "max_rgb": 2,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "8df29681f42b0f48822dda7fc84f844bfe0312367e505bcf8bbdb7dd731da28a",
+      "gross": 388.83109,
+      "at_lift": [
+        222.94099760055542,
+        1586.3084182739258,
+        41.130945324897766,
+        84.54557554773055
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8638382337741,
+        "flank": 42.42148523299724,
+        "peeling_sheet": 30.623174100899387,
+        "between_hairs": 1.5024288308645481,
+        "foot": 5.420169277511241
+      },
+      "receivers": [
+        {
+          "deposited": 116.88729,
+          "tagged": 116.88729516502025,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.4639,
+          "tagged": 103.4639040339502,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000101,
+      "relative_to_zero": {
+        "max_depth_um": 0.4090893268585205,
+        "pixels_changed": 384,
+        "max_rgb": 2,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "239f9ee539c0f8ba029605d54305721fb8fa6b96af921e38064f9dc99f32d443",
+      "gross": 389.00974,
+      "at_lift": [
+        222.79025030136108,
+        1586.2823390960693,
+        41.12992662191391,
+        84.54474766203202
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8634777089285,
+        "flank": 42.42148509184537,
+        "peeling_sheet": 30.6230080245314,
+        "between_hairs": 1.5024658828182718,
+        "foot": 5.599307718431674
+      },
+      "receivers": [
+        {
+          "deposited": 116.95529,
+          "tagged": 116.95528865707793,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.53875,
+          "tagged": 103.53874953100487,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 8.108212705337792e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "239f9ee539c0f8ba029605d54305721fb8fa6b96af921e38064f9dc99f32d443",
+      "gross": 389.00974,
+      "at_lift": [
+        222.79024982452393,
+        1586.2823390960693,
+        41.12992697954178,
+        84.5447479004506
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.8634776613845,
+        "flank": 42.421485057799075,
+        "peeling_sheet": 30.623007987710952,
+        "between_hairs": 1.502465876918956,
+        "foot": 5.599307621615431
+      },
+      "receivers": [
+        {
+          "deposited": 116.95529,
+          "tagged": 116.95528854932964,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.53875,
+          "tagged": 103.53874912673997,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 7.9e-05,
+      "relative_to_zero": {
+        "max_depth_um": 6.198883056640625e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "239f9ee539c0f8ba029605d54305721fb8fa6b96af921e38064f9dc99f32d443",
+      "gross": 389.00974,
+      "at_lift": [
+        222.79025077819824,
+        1586.2823390960693,
+        41.12992733716965,
+        84.54474718519486
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 308.86347809221195,
+        "flank": 42.42148523299724,
+        "peeling_sheet": 30.623008000078276,
+        "between_hairs": 1.5024658855935868,
+        "foot": 5.599307777630621
+      },
+      "receivers": [
+        {
+          "deposited": 116.95529,
+          "tagged": 116.95528841931846,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.53875,
+          "tagged": 103.53874917569775,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 8.01478890934959e-05,
+      "relative_to_zero": {
+        "max_depth_um": 4.887580871582031e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d7351f7ab7184dea70da71d8a9bb8abf7ada451fcb6d0b0bf0b519e4ad0e1531",
+      "gross": 422.42059,
+      "at_lift": [
+        227.97272777557373,
+        1601.3217372894287,
+        67.31146621704102,
+        117.62704874575138
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89640301255811,
+        "tip": 307.2106565733366,
+        "flank": 64.31881960720816,
+        "peeling_sheet": 41.97602906429697,
+        "between_hairs": 1.7665855864913382,
+        "foot": 7.1484974860557635
+      },
+      "receivers": [
+        {
+          "deposited": 127.5026,
+          "tagged": 19.763256865075803,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.60347,
+          "tagged": 7.060862016427504,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000232,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "9cd98af3cd93cb465615836de28e17f9bfc7821f2624f8bc104bdbcdb588553e",
+      "gross": 449.96197,
+      "at_lift": [
+        225.77462911605835,
+        1595.4853286743164,
+        57.564175963401794,
+        107.9273993037641
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.95636634075545,
+        "tip": 312.98342375950665,
+        "flank": 88.51467910750809,
+        "peeling_sheet": 40.71299119229639,
+        "between_hairs": 1.3425454259303693,
+        "foot": 6.408339028204984
+      },
+      "receivers": [
+        {
+          "deposited": 125.42927,
+          "tagged": 16.625087356810475,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 111.0154,
+          "tagged": 5.502352115087823,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 9.9e-05,
+      "relative_to_zero": {
+        "max_depth_um": 8.88524055480957,
+        "pixels_changed": 14428,
+        "max_rgb": 55,
+        "contacts_changed": 11,
+        "max_tip_shift_px": 5.3209381103515625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d7351f7ab7184dea70da71d8a9bb8abf7ada451fcb6d0b0bf0b519e4ad0e1531",
+      "gross": 422.42058,
+      "at_lift": [
+        227.9727292060852,
+        1601.3217372894287,
+        67.31146478652954,
+        117.62704707682133
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89640326227763,
+        "tip": 307.21065699482546,
+        "flank": 64.31881755955794,
+        "peeling_sheet": 41.97602917853944,
+        "between_hairs": 1.7665856026895914,
+        "foot": 7.148497542589759
+      },
+      "receivers": [
+        {
+          "deposited": 127.5026,
+          "tagged": 19.763256433403352,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.60347,
+          "tagged": 7.060861752586074,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000228,
+      "relative_to_zero": {
+        "max_depth_um": 2.384185791015625e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 7.62939453125e-06
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 1,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "192d34128b035d2a9a577d26b141bade213d3d8771530496bf70525abf0219e1",
+      "gross": 426.07811,
+      "at_lift": [
+        226.24838829040527,
+        1600.4427490234375,
+        67.02833676338196,
+        116.85590641200542
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89640326227763,
+        "tip": 307.27592833254465,
+        "flank": 64.31854444124338,
+        "peeling_sheet": 45.80718547592885,
+        "between_hairs": 1.491279385752195,
+        "foot": 7.185175712242305
+      },
+      "receivers": [
+        {
+          "deposited": 128.26549,
+          "tagged": 19.476241933631734,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 114.37333,
+          "tagged": 6.958869596800985,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000145,
+      "relative_to_zero": {
+        "max_depth_um": 1.1794674396514893,
+        "pixels_changed": 5000,
+        "max_rgb": 6,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.08072280883789062
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 2,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "44409f252ea4c14204619ce3d86765ab13490f0927ca4a2906ee03c9814c97ae",
+      "gross": 447.03253,
+      "at_lift": [
+        227.12432742118835,
+        1596.2230892181396,
+        58.27565085887909,
+        108.05793233215809
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.95636634075545,
+        "tip": 312.9415541081866,
+        "flank": 88.51729026345207,
+        "peeling_sheet": 37.31643386346181,
+        "between_hairs": 1.6075292493744893,
+        "foot": 6.6497257589295815
+      },
+      "receivers": [
+        {
+          "deposited": 124.8083,
+          "tagged": 16.829814552844482,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 110.37908,
+          "tagged": 5.593435798542518,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000118,
+      "relative_to_zero": {
+        "max_depth_um": 8.88524055480957,
+        "pixels_changed": 14281,
+        "max_rgb": 55,
+        "contacts_changed": 10,
+        "max_tip_shift_px": 5.3076171875
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 4,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "2e4b1d18794d2386cdf132971433eb9a28de7b0133a2fc56b8f842b40c3257e3",
+      "gross": 449.60251,
+      "at_lift": [
+        226.05815982818604,
+        1595.556282043457,
+        57.56713646650314,
+        107.92945908382535
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.95636634075545,
+        "tip": 312.9842195200073,
+        "flank": 88.51468086091533,
+        "peeling_sheet": 40.71294396128841,
+        "between_hairs": 1.3424884493324816,
+        "foot": 6.048184377697088
+      },
+      "receivers": [
+        {
+          "deposited": 125.32497,
+          "tagged": 16.627085883213734,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 110.915,
+          "tagged": 5.501985210038259,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00018,
+      "relative_to_zero": {
+        "max_depth_um": 8.88524055480957,
+        "pixels_changed": 14348,
+        "max_rgb": 55,
+        "contacts_changed": 11,
+        "max_tip_shift_px": 5.3208770751953125
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 8,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "a864d92fbb8c044e5c756c72ca589a9f9411eeaca0b6cfc8135ac645e8343a24",
+      "gross": 449.90901,
+      "at_lift": [
+        225.80963444709778,
+        1595.5025730133057,
+        57.56477075815201,
+        107.92751044407487
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.95636634075545,
+        "tip": 312.98369764329493,
+        "flank": 88.51468214595727,
+        "peeling_sheet": 40.71199886903643,
+        "between_hairs": 1.2890410138490918,
+        "foot": 6.409594793676325
+      },
+      "receivers": [
+        {
+          "deposited": 125.39805,
+          "tagged": 16.62543415910796,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 110.97962,
+          "tagged": 5.502319330969612,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000187,
+      "relative_to_zero": {
+        "max_depth_um": 8.88524055480957,
+        "pixels_changed": 14424,
+        "max_rgb": 55,
+        "contacts_changed": 11,
+        "max_tip_shift_px": 5.3209228515625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "097cf90246c09ee0f2b76022fb85e34625ec4a93a43dc363ba02fd07688d2ed3",
+      "gross": 397.22089,
+      "at_lift": [
+        230.60844230651855,
+        1606.918254852295,
+        75.03306579589844,
+        126.84685195982456
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.8705088858366,
+        "tip": 301.12219463458837,
+        "flank": 44.52564405246029,
+        "peeling_sheet": 41.33156322316774,
+        "between_hairs": 2.434755122879514,
+        "foot": 7.806740946644525
+      },
+      "receivers": [
+        {
+          "deposited": 128.25439,
+          "tagged": 22.055449317952636,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 115.46198,
+          "tagged": 8.56866924854191,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000109,
+      "relative_to_zero": {
+        "max_depth_um": 7.792055606842041,
+        "pixels_changed": 13516,
+        "max_rgb": 56,
+        "contacts_changed": 2,
+        "max_tip_shift_px": 4.0773162841796875
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d7351f7ab7184dea70da71d8a9bb8abf7ada451fcb6d0b0bf0b519e4ad0e1531",
+      "gross": 422.42059,
+      "at_lift": [
+        227.9727282524109,
+        1601.3217372894287,
+        67.31146657466888,
+        117.62704826891422
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89640311296151,
+        "tip": 307.2106576614045,
+        "flank": 64.31881932364357,
+        "peeling_sheet": 41.976028906505,
+        "between_hairs": 1.7665856004160563,
+        "foot": 7.148497531394457
+      },
+      "receivers": [
+        {
+          "deposited": 127.5026,
+          "tagged": 19.763255990258944,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.60347,
+          "tagged": 7.060861783757817,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000231,
+      "relative_to_zero": {
+        "max_depth_um": 3.814697265625e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 1,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "2d798e66922ae2a8d1ec71c19a7cf328ccf9caa901dae08246981652ce73f985",
+      "gross": 418.79691,
+      "at_lift": [
+        229.68225574493408,
+        1602.18843460083,
+        67.58807444572449,
+        118.39774985611439
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89640311296151,
+        "tip": 307.1496503918122,
+        "flank": 64.31909957632604,
+        "peeling_sheet": 38.133872724431605,
+        "between_hairs": 2.097673934167007,
+        "foot": 7.096623129856006
+      },
+      "receivers": [
+        {
+          "deposited": 126.71525,
+          "tagged": 20.059117664819905,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.8784,
+          "tagged": 7.1628904980700625,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000199,
+      "relative_to_zero": {
+        "max_depth_um": 1.1540818214416504,
+        "pixels_changed": 5022,
+        "max_rgb": 7,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.07973098754882812
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 2,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "28911a520a97155755b1da9e83fa7053fcece2803c4c717429f2c13e5ab6dff6",
+      "gross": 400.58777,
+      "at_lift": [
+        229.21601939201355,
+        1606.1316299438477,
+        74.0411525964737,
+        126.65100358426571
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.8705088858366,
+        "tip": 301.19244264453334,
+        "flank": 44.525631586835125,
+        "peeling_sheet": 45.505038661573124,
+        "between_hairs": 1.9272042828615827,
+        "foot": 7.437460955953478
+      },
+      "receivers": [
+        {
+          "deposited": 128.89713,
+          "tagged": 21.801617976820907,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 116.05407,
+          "tagged": 8.410446980063485,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.7e-05,
+      "relative_to_zero": {
+        "max_depth_um": 7.792055606842041,
+        "pixels_changed": 13256,
+        "max_rgb": 56,
+        "contacts_changed": 2,
+        "max_tip_shift_px": 4.0718994140625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 4,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "29967c35636c58fcbb83c42ba5789de411403ff224bed8c0032492cb14dd1a25",
+      "gross": 397.59572,
+      "at_lift": [
+        230.31867170333862,
+        1606.8402061462402,
+        75.02862536907196,
+        126.84423787891865
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.8705088858366,
+        "tip": 301.1217756866239,
+        "flank": 44.52564405246029,
+        "peeling_sheet": 41.33219721037923,
+        "between_hairs": 2.4347605104143977,
+        "foot": 8.181351907933243
+      },
+      "receivers": [
+        {
+          "deposited": 128.37182,
+          "tagged": 22.05236089904368,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 115.57087,
+          "tagged": 8.568969727413013,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 8.5e-05,
+      "relative_to_zero": {
+        "max_depth_um": 7.792055606842041,
+        "pixels_changed": 13423,
+        "max_rgb": 56,
+        "contacts_changed": 2,
+        "max_tip_shift_px": 4.077301025390625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 8,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d32f022b9b41599bf6c809f43a6b2b8c52619d9bbe78f5ccaaaa2ffa46981cec",
+      "gross": 397.31376,
+      "at_lift": [
+        230.54739332199097,
+        1606.8883571624756,
+        75.03150737285614,
+        126.84658446907997
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.8705088858366,
+        "tip": 301.12196417153154,
+        "flank": 44.52564397146744,
+        "peeling_sheet": 41.33344450074011,
+        "between_hairs": 2.529663687198403,
+        "foot": 7.803048999476012
+      },
+      "receivers": [
+        {
+          "deposited": 128.28433,
+          "tagged": 22.054475013772574,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 115.49925,
+          "tagged": 8.568652423544563,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000166,
+      "relative_to_zero": {
+        "max_depth_um": 7.792055606842041,
+        "pixels_changed": 13512,
+        "max_rgb": 56,
+        "contacts_changed": 2,
+        "max_tip_shift_px": 4.0773162841796875
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "82d02c6b5acebb557a93103f70096c3b2a051b81c6746e01adad424fc763d2d6",
+      "gross": 420.49778,
+      "at_lift": [
+        228.16308283805847,
+        1601.8084182739258,
+        67.3201470375061,
+        118.86018238961697
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256569559171,
+        "tip": 306.7882297934948,
+        "flank": 62.71232400757389,
+        "peeling_sheet": 42.033906226731574,
+        "between_hairs": 1.7905844533493098,
+        "foot": 7.1727410958676
+      },
+      "receivers": [
+        {
+          "deposited": 127.59213,
+          "tagged": 19.927601330974827,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.80081,
+          "tagged": 7.096886250633465,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.7e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "82d02c6b5acebb557a93103f70096c3b2a051b81c6746e01adad424fc763d2d6",
+      "gross": 420.49778,
+      "at_lift": [
+        228.16308522224426,
+        1601.8084201812744,
+        67.32014608383179,
+        118.8601817637682
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256572215763,
+        "tip": 306.7882306499791,
+        "flank": 62.71232334972243,
+        "peeling_sheet": 42.03390576762702,
+        "between_hairs": 1.7905843715627585,
+        "foot": 7.172741241244762
+      },
+      "receivers": [
+        {
+          "deposited": 127.59213,
+          "tagged": 19.927601312171838,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.80081,
+          "tagged": 7.0968861044091565,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.6e-05,
+      "relative_to_zero": {
+        "max_depth_um": 9.5367431640625e-06,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "82d02c6b5acebb557a93103f70096c3b2a051b81c6746e01adad424fc763d2d6",
+      "gross": 420.49778,
+      "at_lift": [
+        228.16308283805847,
+        1601.8084106445312,
+        67.32014608383179,
+        118.86018438637257
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256588778126,
+        "tip": 306.78823024541447,
+        "flank": 62.71232590999775,
+        "peeling_sheet": 42.03390587863689,
+        "between_hairs": 1.7905843715925218,
+        "foot": 7.172741047784582
+      },
+      "receivers": [
+        {
+          "deposited": 127.59213,
+          "tagged": 19.927600608355256,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.80081,
+          "tagged": 7.096885855774056,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.3e-05,
+      "relative_to_zero": {
+        "max_depth_um": 7.987022399902344e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "82d02c6b5acebb557a93103f70096c3b2a051b81c6746e01adad424fc763d2d6",
+      "gross": 420.49778,
+      "at_lift": [
+        228.16308283805847,
+        1601.8084182739258,
+        67.3201470375061,
+        118.86018238961697
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256569559171,
+        "tip": 306.7882297934948,
+        "flank": 62.71232400757389,
+        "peeling_sheet": 42.033906226731574,
+        "between_hairs": 1.7905844533493098,
+        "foot": 7.1727410958676
+      },
+      "receivers": [
+        {
+          "deposited": 127.59213,
+          "tagged": 19.927601330974827,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.80081,
+          "tagged": 7.096886250633465,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.7e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "6f00e95716270c9b1ae8d40263d21bd182453d0bca4f3654550fa00df5ad4e50",
+      "gross": 420.72989,
+      "at_lift": [
+        227.96842455863953,
+        1601.7746696472168,
+        67.31792747974396,
+        118.85870496928692
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256572215763,
+        "tip": 306.78798861588905,
+        "flank": 62.71232334972243,
+        "peeling_sheet": 42.033665559260605,
+        "between_hairs": 1.7906194816730199,
+        "foot": 7.405294945551472
+      },
+      "receivers": [
+        {
+          "deposited": 127.6482,
+          "tagged": 19.925917211870473,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.86942,
+          "tagged": 7.09723835990088,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 8.1e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.4039442539215088,
+        "pixels_changed": 464,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.000247955322265625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "3a3acda0be7ba8dc1379f7fdff6e736b655363dee305465b7706088fe8066e3e",
+      "gross": 420.25709,
+      "at_lift": [
+        228.36517786979675,
+        1601.8431949615479,
+        67.3224333524704,
+        118.86172378063202
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256588778126,
+        "tip": 306.7884812722169,
+        "flank": 62.71232590999775,
+        "peeling_sheet": 42.03414073721935,
+        "between_hairs": 1.7905477240375551,
+        "foot": 6.931600047214091
+      },
+      "receivers": [
+        {
+          "deposited": 127.5359,
+          "tagged": 19.92934192122872,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.731,
+          "tagged": 7.096515032331271,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000109,
+      "relative_to_zero": {
+        "max_depth_um": 0.3554880619049072,
+        "pixels_changed": 487,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0002593994140625
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "ef51ebc1da66f6ee121d849b426fa9f16da32532c62990ba1b03fa9028f398cc",
+      "gross": 420.49638,
+      "at_lift": [
+        228.16426157951355,
+        1601.8085918426514,
+        67.32015883922577,
+        118.86018978059292
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256569559171,
+        "tip": 306.7882315290326,
+        "flank": 62.71232400757389,
+        "peeling_sheet": 42.03390666803587,
+        "between_hairs": 1.7905842364671665,
+        "foot": 7.171335188186736
+      },
+      "receivers": [
+        {
+          "deposited": 127.5914,
+          "tagged": 19.927609450119554,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.80021,
+          "tagged": 7.096884669039455,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000124,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "ef51ebc1da66f6ee121d849b426fa9f16da32532c62990ba1b03fa9028f398cc",
+      "gross": 420.49637,
+      "at_lift": [
+        228.16426348686218,
+        1601.8085918426514,
+        67.32015800476074,
+        118.86018918454647
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256572215763,
+        "tip": 306.7882323657925,
+        "flank": 62.71232334972243,
+        "peeling_sheet": 42.03390625966126,
+        "between_hairs": 1.7905841591759295,
+        "foot": 7.171335023679768
+      },
+      "receivers": [
+        {
+          "deposited": 127.5914,
+          "tagged": 19.927609335525965,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.80021,
+          "tagged": 7.096884571369728,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000123,
+      "relative_to_zero": {
+        "max_depth_um": 9.5367431640625e-06,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "smooth",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "ef51ebc1da66f6ee121d849b426fa9f16da32532c62990ba1b03fa9028f398cc",
+      "gross": 420.49638,
+      "at_lift": [
+        228.1642587184906,
+        1601.8085842132568,
+        67.32015907764435,
+        118.86019204556942
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.89256588778126,
+        "tip": 306.7882315719756,
+        "flank": 62.71232590999775,
+        "peeling_sheet": 42.033906261590495,
+        "between_hairs": 1.790584162195037,
+        "foot": 7.171335689538892
+      },
+      "receivers": [
+        {
+          "deposited": 127.5914,
+          "tagged": 19.927609128600956,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.80021,
+          "tagged": 7.096884602888186,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000129,
+      "relative_to_zero": {
+        "max_depth_um": 7.987022399902344e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "a90c1290ccf311d20c8372b541d898301db18f772931de0c4fdfa2a9e6a592d6",
+      "gross": 133.56886,
+      "at_lift": [
+        42.5289007127285,
+        328.56067276000977,
+        32.593834578990936,
+        3.156320167234753
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15978346089594,
+        "flank": 0.05115626104850318,
+        "peeling_sheet": 24.141308237192263,
+        "between_hairs": 4.162892820627504,
+        "foot": 4.053724665415486
+      },
+      "receivers": [
+        {
+          "deposited": 17.35286,
+          "tagged": 17.352861145494202,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.96898,
+          "tagged": 15.968983628803961,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.5e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "829b4b62c0a84734b60dcf9d64f308c200411d994d440030abe75403fcf72ca6",
+      "gross": 135.52696,
+      "at_lift": [
+        41.518746852874756,
+        327.99030208587646,
+        32.32910242676735,
+        3.0434597498824587
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.0187711600358,
+        "flank": 0.33322428288357836,
+        "peeling_sheet": 26.261893176685607,
+        "between_hairs": 3.829381452058726,
+        "foot": 4.083690320587524
+      },
+      "receivers": [
+        {
+          "deposited": 17.80219,
+          "tagged": 17.802189657173567,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 16.39992,
+          "tagged": 16.39991989677319,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.8e-05,
+      "relative_to_zero": {
+        "max_depth_um": 1.9932007789611816,
+        "pixels_changed": 6168,
+        "max_rgb": 9,
+        "contacts_changed": 2,
+        "max_tip_shift_px": 3.6935577392578125
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "a90c1290ccf311d20c8372b541d898301db18f772931de0c4fdfa2a9e6a592d6",
+      "gross": 133.56886,
+      "at_lift": [
+        42.528901785612106,
+        328.5606732368469,
+        32.59383374452591,
+        3.156319977244948
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15978336685919,
+        "flank": 0.05115626203220186,
+        "peeling_sheet": 24.141308201597475,
+        "between_hairs": 4.1628927589053015,
+        "foot": 4.053724351665058
+      },
+      "receivers": [
+        {
+          "deposited": 17.35286,
+          "tagged": 17.35286119724016,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.96898,
+          "tagged": 15.968984044645405,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.7e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.00010907649993896484,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "e09a4066d758af555163cdac9941bf64b22f75b4e639a413f3e08c26f24e63d4",
+      "gross": 131.74825,
+      "at_lift": [
+        43.558633863925934,
+        329.13792276382446,
+        32.80177876353264,
+        3.162013101058619
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.22640929481155,
+        "flank": 0.001319390824177118,
+        "peeling_sheet": 21.992996160302006,
+        "between_hairs": 4.5119800387478275,
+        "foot": 4.015548753018184
+      },
+      "receivers": [
+        {
+          "deposited": 16.85791,
+          "tagged": 16.857906407329697,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.28671,
+          "tagged": 15.286705367898938,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 6e-06,
+      "relative_to_zero": {
+        "max_depth_um": 0.6921648979187012,
+        "pixels_changed": 4582,
+        "max_rgb": 7,
+        "contacts_changed": 1,
+        "max_tip_shift_px": 0.07982635498046875
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "a03da3173090e72a37777b161911d9dbced53619098446eef180c99b33ceb2f2",
+      "gross": 133.56886,
+      "at_lift": [
+        42.528900027275085,
+        328.56067276000977,
+        32.59383514523506,
+        3.156320223230523
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15978396639343,
+        "flank": 0.05115626080631218,
+        "peeling_sheet": 24.141307943208336,
+        "between_hairs": 4.162892826181356,
+        "foot": 4.053724496651929
+      },
+      "receivers": [
+        {
+          "deposited": 17.35286,
+          "tagged": 17.352861230742448,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.96898,
+          "tagged": 15.968983816406421,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.6e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.00010013580322265625,
+        "pixels_changed": 1,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "349a0a05f89235913a07987f01e9a0036cc4ab406dd0f8a93fff32e5e36dad53",
+      "gross": 133.52006,
+      "at_lift": [
+        42.56172499060631,
+        328.57468700408936,
+        32.59653767943382,
+        3.155615863478488
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.159208958478,
+        "flank": 0.05522298074980518,
+        "peeling_sheet": 24.098978907429842,
+        "between_hairs": 4.161935779955946,
+        "foot": 4.044710528779957
+      },
+      "receivers": [
+        {
+          "deposited": 17.34287,
+          "tagged": 17.342874539979906,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.95322,
+          "tagged": 15.953223181163251,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.546654937101266e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "349a0a05f89235913a07987f01e9a0036cc4ab406dd0f8a93fff32e5e36dad53",
+      "gross": 133.52005,
+      "at_lift": [
+        42.56172549724579,
+        328.57468605041504,
+        32.59653693437576,
+        3.1556157962777434
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15920730349649,
+        "flank": 0.05522297784318542,
+        "peeling_sheet": 24.098978903165005,
+        "between_hairs": 4.161935859281225,
+        "foot": 4.04471041919259
+      },
+      "receivers": [
+        {
+          "deposited": 17.34287,
+          "tagged": 17.342874903126283,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.95322,
+          "tagged": 15.953222897467123,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.4308341008018033e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.00010907649993896484,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "abb4e7cdaff07c0d1e0732b6731246914b175b3d4b39771d23719f5038f3c68e",
+      "gross": 133.52005,
+      "at_lift": [
+        42.56172427535057,
+        328.57468366622925,
+        32.5965373814106,
+        3.1556158560279073
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15920685966324,
+        "flank": 0.055222981338161815,
+        "peeling_sheet": 24.098978436865707,
+        "between_hairs": 4.161935810740635,
+        "foot": 4.044710682317201
+      },
+      "receivers": [
+        {
+          "deposited": 17.34288,
+          "tagged": 17.3428755146836,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.95322,
+          "tagged": 15.953222194309328,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 9e-06,
+      "relative_to_zero": {
+        "max_depth_um": 0.00010251998901367188,
+        "pixels_changed": 1,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "349a0a05f89235913a07987f01e9a0036cc4ab406dd0f8a93fff32e5e36dad53",
+      "gross": 133.52006,
+      "at_lift": [
+        42.56172499060631,
+        328.57468700408936,
+        32.59653767943382,
+        3.155615863478488
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.159208958478,
+        "flank": 0.05522298074980518,
+        "peeling_sheet": 24.098978907429842,
+        "between_hairs": 4.161935779955946,
+        "foot": 4.044710528779957
+      },
+      "receivers": [
+        {
+          "deposited": 17.34287,
+          "tagged": 17.342874539979906,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.95322,
+          "tagged": 15.953223181163251,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.546654937101266e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "d208f7c2f4e1614971109d39b0e682c1b77e44ac458c8de2c6bd460809211324",
+      "gross": 133.6675,
+      "at_lift": [
+        42.4429495036602,
+        328.54965448379517,
+        32.59308537840843,
+        3.1554309500861564
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15844434824133,
+        "flank": 0.05522295576490157,
+        "peeling_sheet": 24.09790661146188,
+        "between_hairs": 4.1591379227827385,
+        "foot": 4.196791435189201
+      },
+      "receivers": [
+        {
+          "deposited": 17.38002,
+          "tagged": 17.380024338466217,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.98534,
+          "tagged": 15.985338628321703,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 1.5607735463163408e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.5331289768218994,
+        "pixels_changed": 1026,
+        "max_rgb": 7,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.00612640380859375
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "52c5adab62d947a83c970503601cb3e59ff481d007bdc4b565a7350966cdb8a6",
+      "gross": 133.37338,
+      "at_lift": [
+        42.67969363927841,
+        328.59969329833984,
+        32.600024193525314,
+        3.1558137084387
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.1596385821332,
+        "flank": 0.05522298864800204,
+        "peeling_sheet": 24.100090151396483,
+        "between_hairs": 4.164874427551043,
+        "foot": 3.8935580054633627
+      },
+      "receivers": [
+        {
+          "deposited": 17.31227,
+          "tagged": 17.312272683288626,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.91746,
+          "tagged": 15.917463778182569,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 3.8002718213192566e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.6814193725585938,
+        "pixels_changed": 646,
+        "max_rgb": 6,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.00594329833984375
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "999fd7de9357df20bc34537979c58ede345454a9eb844dc6364f80d003c516cf",
+      "gross": 133.51898,
+      "at_lift": [
+        42.56254804134369,
+        328.57491970062256,
+        32.59657147526741,
+        3.155616398689517
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.1592121670295,
+        "flank": 0.05522298071797287,
+        "peeling_sheet": 24.098982889767626,
+        "between_hairs": 4.161995372665775,
+        "foot": 4.0435688246105945
+      },
+      "receivers": [
+        {
+          "deposited": 17.34236,
+          "tagged": 17.34236132900897,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.95324,
+          "tagged": 15.953240892650012,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 7.139177046155964e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "4a649bed78f3fce9c31db4e4040c3a7eb251d9eab0e25280de8ee8cafa2ab52a",
+      "gross": 133.51866,
+      "at_lift": [
+        42.5626514852047,
+        328.5750164985657,
+        32.596654802560806,
+        3.155630096579671
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15888104386683,
+        "flank": 0.05522295630423193,
+        "peeling_sheet": 24.099017365151077,
+        "between_hairs": 4.161978647378354,
+        "foot": 4.0435617295930175
+      },
+      "receivers": [
+        {
+          "deposited": 17.34329,
+          "tagged": 17.343292023147505,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.95314,
+          "tagged": 15.953142520101375,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 9.178881896332314e-06,
+      "relative_to_zero": {
+        "max_depth_um": 0.0349503755569458,
+        "pixels_changed": 381,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.00327301025390625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "light lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "2db7475ffb8ab5b743ad64ca6b02860cb29698536885054d774fb42c7978f482",
+      "rgb_sha256": "7b44df43da71d5b4026961bde69e3514aeacfaa3f698861e3280891baece19af",
+      "gross": 133.51898,
+      "at_lift": [
+        42.562548875808716,
+        328.57491636276245,
+        32.59657144546509,
+        3.155616499272355
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 101.15920983063705,
+        "flank": 0.05522298810867168,
+        "peeling_sheet": 24.0989828873223,
+        "between_hairs": 4.161995060273106,
+        "foot": 4.043568701798512
+      },
+      "receivers": [
+        {
+          "deposited": 17.34231,
+          "tagged": 17.342314490145856,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 15.95324,
+          "tagged": 15.953244847070167,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 6.791373152736924e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.00014066696166992188,
+        "pixels_changed": 1,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "7a2556df245287a316ab46ca986bcdbaaa345174b5830ba9b24648f6e9edafaa",
+      "gross": 386.87741,
+      "at_lift": [
+        223.41947269439697,
+        1587.2548961639404,
+        41.728722512722015,
+        84.47662155027501
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.11193142077826,
+        "flank": 44.112187842547314,
+        "peeling_sheet": 30.2916590897986,
+        "between_hairs": 1.5120165263160765,
+        "foot": 5.849618265194397
+      },
+      "receivers": [
+        {
+          "deposited": 115.74408,
+          "tagged": 115.74408591125398,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.54688,
+          "tagged": 102.54687614250648,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 8.353864677701495e-05,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "928262b5a4fb70b86484f671219d8fba28bf29439ea55fee6e8b83ba249236b8",
+      "gross": 405.93575,
+      "at_lift": [
+        219.97427082061768,
+        1582.24289894104,
+        36.79695576429367,
+        78.80723847728223
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 304.1898521303795,
+        "flank": 61.2108509265781,
+        "peeling_sheet": 33.12077655916878,
+        "between_hairs": 1.403098274448107,
+        "foot": 6.0111721483009015
+      },
+      "receivers": [
+        {
+          "deposited": 114.19099,
+          "tagged": 114.19098600449809,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 101.25782,
+          "tagged": 101.25782450469764,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00010875592261072597,
+      "relative_to_zero": {
+        "max_depth_um": 9.01008129119873,
+        "pixels_changed": 11569,
+        "max_rgb": 63,
+        "contacts_changed": 1,
+        "max_tip_shift_px": 4.381622314453125
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "7a2556df245287a316ab46ca986bcdbaaa345174b5830ba9b24648f6e9edafaa",
+      "gross": 386.87741,
+      "at_lift": [
+        223.41947603225708,
+        1587.2548999786377,
+        41.72872215509415,
+        84.47662202711217
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1119325529593,
+        "flank": 44.112186334363756,
+        "peeling_sheet": 30.291659179648946,
+        "between_hairs": 1.5120164225710102,
+        "foot": 5.849618485270116
+      },
+      "receivers": [
+        {
+          "deposited": 115.74408,
+          "tagged": 115.74408625584294,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.54688,
+          "tagged": 102.5468763142172,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 9.04077683117066e-05,
+      "relative_to_zero": {
+        "max_depth_um": 7.390975952148438e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "771b4d2cae8771816780e4203d0a6599bfd1f2a5538ae245e50126f92b4d52fd",
+      "gross": 370.12355,
+      "at_lift": [
+        226.42320585250854,
+        1591.4887447357178,
+        46.047479808330536,
+        89.67416559020057
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 304.5547865510645,
+        "flank": 30.78224811321148,
+        "peeling_sheet": 27.462584782009813,
+        "between_hairs": 1.6376186173680816,
+        "foot": 5.686317754353286
+      },
+      "receivers": [
+        {
+          "deposited": 116.76447,
+          "tagged": 116.76447308828193,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 103.53746,
+          "tagged": 103.53746371673681,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00010960246504509996,
+      "relative_to_zero": {
+        "max_depth_um": 8.258922100067139,
+        "pixels_changed": 10408,
+        "max_rgb": 70,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.08487701416015625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "7a2556df245287a316ab46ca986bcdbaaa345174b5830ba9b24648f6e9edafaa",
+      "gross": 386.87741,
+      "at_lift": [
+        223.41947412490845,
+        1587.254898071289,
+        41.72872185707092,
+        84.47662131185643
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1119324730052,
+        "flank": 44.112187768523015,
+        "peeling_sheet": 30.291659148742113,
+        "between_hairs": 1.512016452749787,
+        "foot": 5.84961808150435
+      },
+      "receivers": [
+        {
+          "deposited": 115.74408,
+          "tagged": 115.744084942223,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.54688,
+          "tagged": 102.54687775192025,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 8.660160824547347e-05,
+      "relative_to_zero": {
+        "max_depth_um": 8.58306884765625e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "d58f1d171ac2b906a1577c59f8bde06ffc6fb83d636cf66e2bac51e85dd1420e",
+      "gross": 385.18145,
+      "at_lift": [
+        223.68230772018433,
+        1587.7104320526123,
+        42.14338833093643,
+        85.03948297630996
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1055939730781,
+        "flank": 42.58396334155707,
+        "peeling_sheet": 30.15561708415926,
+        "between_hairs": 1.5143120504418004,
+        "foot": 5.821968173889339
+      },
+      "receivers": [
+        {
+          "deposited": 115.90888,
+          "tagged": 115.90887628566402,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.68835,
+          "tagged": 102.68834654448807,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00021122713405929971,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "d58f1d171ac2b906a1577c59f8bde06ffc6fb83d636cf66e2bac51e85dd1420e",
+      "gross": 385.18145,
+      "at_lift": [
+        223.68230724334717,
+        1587.710443496704,
+        42.14338731765747,
+        85.03948258887976
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1055947943594,
+        "flank": 42.58396509247427,
+        "peeling_sheet": 30.155617113893484,
+        "between_hairs": 1.514311873087038,
+        "foot": 5.821968188087206
+      },
+      "receivers": [
+        {
+          "deposited": 115.90887,
+          "tagged": 115.90887564981156,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.68835,
+          "tagged": 102.68834729181057,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00022762588059777045,
+      "relative_to_zero": {
+        "max_depth_um": 7.152557373046875e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 7.62939453125e-06
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "d58f1d171ac2b906a1577c59f8bde06ffc6fb83d636cf66e2bac51e85dd1420e",
+      "gross": 385.18145,
+      "at_lift": [
+        223.68230628967285,
+        1587.710428237915,
+        42.14338797330856,
+        85.03948258887976
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.10559446770236,
+        "flank": 42.58396333561557,
+        "peeling_sheet": 30.15561693548515,
+        "between_hairs": 1.5143120324704267,
+        "foot": 5.8219679314897155
+      },
+      "receivers": [
+        {
+          "deposited": 115.90888,
+          "tagged": 115.90887586841383,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.68835,
+          "tagged": 102.68834717319777,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00021123749684193172,
+      "relative_to_zero": {
+        "max_depth_um": 0.00011205673217773438,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "d58f1d171ac2b906a1577c59f8bde06ffc6fb83d636cf66e2bac51e85dd1420e",
+      "gross": 385.18145,
+      "at_lift": [
+        223.68230772018433,
+        1587.7104320526123,
+        42.14338833093643,
+        85.03948297630996
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1055939730781,
+        "flank": 42.58396334155707,
+        "peeling_sheet": 30.15561708415926,
+        "between_hairs": 1.5143120504418004,
+        "foot": 5.821968173889339
+      },
+      "receivers": [
+        {
+          "deposited": 115.90888,
+          "tagged": 115.90887628566402,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.68835,
+          "tagged": 102.68834654448807,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00021122713405929971,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "e0ab1ffb2cb0aeb692fc7a74826a1cd416d6fbae11f658ba0ce1f67817837363",
+      "gross": 385.3871,
+      "at_lift": [
+        223.5108184814453,
+        1587.678524017334,
+        42.14214497804642,
+        85.03852817509323
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.10512569759305,
+        "flank": 42.583941622709006,
+        "peeling_sheet": 30.156049464966546,
+        "between_hairs": 1.514369844416546,
+        "foot": 6.027612198295246
+      },
+      "receivers": [
+        {
+          "deposited": 115.97939,
+          "tagged": 115.97938930255805,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.75841,
+          "tagged": 102.75841244777456,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00014721926959282428,
+      "relative_to_zero": {
+        "max_depth_um": 0.7087969779968262,
+        "pixels_changed": 771,
+        "max_rgb": 12,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.00675201416015625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "239b7ea1a1fdf43f13ca02380d3c21db7ed99ee166bf92b6c4c0ca0da757ca5a",
+      "gross": 384.96695,
+      "at_lift": [
+        223.86069869995117,
+        1587.7442302703857,
+        42.14472442865372,
+        85.04049161099829
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.10601782521434,
+        "flank": 42.583964596887874,
+        "peeling_sheet": 30.155092015265723,
+        "between_hairs": 1.5145343006296756,
+        "foot": 5.60734931670477
+      },
+      "receivers": [
+        {
+          "deposited": 115.83573,
+          "tagged": 115.83572711806107,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.61139,
+          "tagged": 102.6113880087322,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.0001170211701264634,
+      "relative_to_zero": {
+        "max_depth_um": 0.5959618091583252,
+        "pixels_changed": 566,
+        "max_rgb": 13,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "00d3a755358f5123337153375253664948fb5070e123a13a9a540aae3ccf07a4",
+      "gross": 385.18043,
+      "at_lift": [
+        223.6828374862671,
+        1587.7108745574951,
+        42.14342164993286,
+        85.03948702453636
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1055802583875,
+        "flank": 42.58396334168245,
+        "peeling_sheet": 30.155565640465134,
+        "between_hairs": 1.514373428726512,
+        "foot": 5.8209577793769505
+      },
+      "receivers": [
+        {
+          "deposited": 115.91075,
+          "tagged": 115.9107491726958,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.6897,
+          "tagged": 102.68970365793253,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00017576010895936633,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "190b8e096185966204f5f836a19b13bc51f1f8522fcead39649bc6c901a2d5e4",
+      "gross": 385.18022,
+      "at_lift": [
+        223.68303775787354,
+        1587.7108974456787,
+        42.1434171795845,
+        85.03951252764091
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1055777039951,
+        "flank": 42.58394162377034,
+        "peeling_sheet": 30.15549189622541,
+        "between_hairs": 1.5144842162833871,
+        "foot": 5.8207316825543645
+      },
+      "receivers": [
+        {
+          "deposited": 115.91295,
+          "tagged": 115.9129544350427,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.68873,
+          "tagged": 102.6887317550669,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.0002460663308738731,
+      "relative_to_zero": {
+        "max_depth_um": 0.12179374694824219,
+        "pixels_changed": 237,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.00675201416015625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded lift",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "fb3514165cc8db9ccbad1f3d657cd032cafe09adc50c4a15d0ed3db9ec26be8a",
+      "rgb_sha256": "00d3a755358f5123337153375253664948fb5070e123a13a9a540aae3ccf07a4",
+      "gross": 385.18044,
+      "at_lift": [
+        223.68283891677856,
+        1587.7108745574951,
+        42.14341914653778,
+        85.03948505758308
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 0.0,
+        "tip": 305.1055798380178,
+        "flank": 42.583964595195184,
+        "peeling_sheet": 30.15556571105983,
+        "between_hairs": 1.5143733164722055,
+        "foot": 5.8209577806174355
+      },
+      "receivers": [
+        {
+          "deposited": 115.91047,
+          "tagged": 115.91046977694971,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 102.68974,
+          "tagged": 102.68974477728516,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00018879548611039354,
+      "relative_to_zero": {
+        "max_depth_um": 0.00011086463928222656,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "ac46314df3ee2dc5c52be624ba30801f20ef698321ee9bf2a611e286e45a4722",
+      "gross": 417.82203,
+      "at_lift": [
+        229.05998992919922,
+        1602.7418689727783,
+        68.94692361354828,
+        117.42842926084995
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.24215397405231,
+        "tip": 303.0489334879659,
+        "flank": 64.43090167932344,
+        "peeling_sheet": 41.621731795066594,
+        "between_hairs": 1.7657197294496996,
+        "foot": 6.954751441050976
+      },
+      "receivers": [
+        {
+          "deposited": 126.30321,
+          "tagged": 19.628877279086172,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.66136,
+          "tagged": 7.180623708143524,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000115,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "371168edff3b5b19d0ed6582a0470e8da3eda075358640ff2a86188e9ac68968",
+      "gross": 445.5838,
+      "at_lift": [
+        226.64540934562683,
+        1596.7653484344482,
+        58.78058040142059,
+        108.32279169559479
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.34067471481188,
+        "tip": 308.86204041115866,
+        "flank": 88.44564074077424,
+        "peeling_sheet": 40.48145440547703,
+        "between_hairs": 1.3570275937828937,
+        "foot": 6.437646927078956
+      },
+      "receivers": [
+        {
+          "deposited": 124.46485,
+          "tagged": 16.66452797504807,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 110.07736,
+          "tagged": 5.593795130636385,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000286,
+      "relative_to_zero": {
+        "max_depth_um": 9.01008129119873,
+        "pixels_changed": 14502,
+        "max_rgb": 63,
+        "contacts_changed": 14,
+        "max_tip_shift_px": 4.9246826171875
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "8a814d1029695fffefbd91467a1ff4e274874cd9956a3177aa6d479b4deb0ee9",
+      "gross": 417.82203,
+      "at_lift": [
+        229.05998730659485,
+        1602.7418689727783,
+        68.94692635536194,
+        117.42843355238438
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.24215490726212,
+        "tip": 303.04893195607167,
+        "flank": 64.43089827822443,
+        "peeling_sheet": 41.621732754569145,
+        "between_hairs": 1.7657197703290244,
+        "foot": 6.9547521473132825
+      },
+      "receivers": [
+        {
+          "deposited": 126.30321,
+          "tagged": 19.628878820282193,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.66136,
+          "tagged": 7.180624834829352,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000137,
+      "relative_to_zero": {
+        "max_depth_um": 8.344650268554688e-05,
+        "pixels_changed": 1,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 1,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "763e9fdf451cb0319c69b13903276a63b820f0d9a1ddc456625f5f093f1abccf",
+      "gross": 421.45599,
+      "at_lift": [
+        227.35560369491577,
+        1601.8661556243896,
+        68.30304634571075,
+        117.0184513926506
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.24215490726212,
+        "tip": 303.1182995625694,
+        "flank": 64.43074539114701,
+        "peeling_sheet": 45.42628434853785,
+        "between_hairs": 1.497757536865391,
+        "foot": 6.9829038656865805
+      },
+      "receivers": [
+        {
+          "deposited": 127.05099,
+          "tagged": 19.381412808437393,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 113.38063,
+          "tagged": 7.060091237545599,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 4.7e-05,
+      "relative_to_zero": {
+        "max_depth_um": 1.338517665863037,
+        "pixels_changed": 4938,
+        "max_rgb": 9,
+        "contacts_changed": 1,
+        "max_tip_shift_px": 0.08082199096679688
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 2,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d2ef10c8be35fc87ba89d52a1128afd3f174ecfc992ee6679bcccdc89eec9aa3",
+      "gross": 442.61078,
+      "at_lift": [
+        228.02085423469543,
+        1597.512351989746,
+        59.45680868625641,
+        108.4971402734518
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.34067471481188,
+        "tip": 308.8131232908128,
+        "flank": 88.44877082007406,
+        "peeling_sheet": 37.0982794921376,
+        "between_hairs": 1.6204102515113241,
+        "foot": 6.6302014627216455
+      },
+      "receivers": [
+        {
+          "deposited": 123.86876,
+          "tagged": 16.87465642150167,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 109.45018,
+          "tagged": 5.682122530116071,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000262,
+      "relative_to_zero": {
+        "max_depth_um": 9.01008129119873,
+        "pixels_changed": 14378,
+        "max_rgb": 63,
+        "contacts_changed": 13,
+        "max_tip_shift_px": 4.9154205322265625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 4,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "4096a551abe80d2cf3fa3e760b4fba6d4fa97254601c705f11df2ec75e9b0419",
+      "gross": 445.31607,
+      "at_lift": [
+        226.85186886787415,
+        1596.8229961395264,
+        58.77970588207245,
+        108.32733259350061
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.34067471481188,
+        "tip": 308.8625741605601,
+        "flank": 88.44563509440823,
+        "peeling_sheet": 40.479825873815486,
+        "between_hairs": 1.3579088718161563,
+        "foot": 6.170128447569802
+      },
+      "receivers": [
+        {
+          "deposited": 124.35805,
+          "tagged": 16.668222329163882,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 109.97685,
+          "tagged": 5.59272534405098,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000305,
+      "relative_to_zero": {
+        "max_depth_um": 9.01008129119873,
+        "pixels_changed": 14450,
+        "max_rgb": 63,
+        "contacts_changed": 14,
+        "max_tip_shift_px": 4.9246368408203125
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 8,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "11492e7ab03c1858c24a7143dc286fcd706c26efd00feafccaeb05713d8f5bc4",
+      "gross": 445.5303,
+      "at_lift": [
+        226.6805031299591,
+        1596.7828750610352,
+        58.781351923942566,
+        108.32290773838758
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.34067471481188,
+        "tip": 308.8621544753517,
+        "flank": 88.44564622039351,
+        "peeling_sheet": 40.48035604861731,
+        "between_hairs": 1.302960153692579,
+        "foot": 6.43919201491344
+      },
+      "receivers": [
+        {
+          "deposited": 124.43306,
+          "tagged": 16.664900956584184,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 110.04305,
+          "tagged": 5.593804265647684,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000285,
+      "relative_to_zero": {
+        "max_depth_um": 9.01008129119873,
+        "pixels_changed": 14507,
+        "max_rgb": 63,
+        "contacts_changed": 14,
+        "max_tip_shift_px": 4.9246673583984375
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 0,
+      "correction": 0,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "f5cc789fde2f850acbb27e2792491625cfecd6b52cd0ea01e01ef40852f0f231",
+      "gross": 392.64806,
+      "at_lift": [
+        231.69116115570068,
+        1608.2246284484863,
+        75.95517206192017,
+        127.42762494087219
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.18945116561281,
+        "tip": 297.126050539193,
+        "flank": 44.627703192152254,
+        "peeling_sheet": 40.94949393984074,
+        "between_hairs": 2.3959844419112595,
+        "foot": 7.548828810815731
+      },
+      "receivers": [
+        {
+          "deposited": 127.02946,
+          "tagged": 21.946946862563806,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 114.52606,
+          "tagged": 8.675634414958763,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.00015,
+      "relative_to_zero": {
+        "max_depth_um": 8.258922100067139,
+        "pixels_changed": 13547,
+        "max_rgb": 70,
+        "contacts_changed": 12,
+        "max_tip_shift_px": 4.5924224853515625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "8a814d1029695fffefbd91467a1ff4e274874cd9956a3177aa6d479b4deb0ee9",
+      "gross": 417.82203,
+      "at_lift": [
+        229.0599889755249,
+        1602.7418689727783,
+        68.94692611694336,
+        117.42843164503574
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.24215471088995,
+        "tip": 303.0489318261991,
+        "flank": 64.4309005459876,
+        "peeling_sheet": 41.621733338629255,
+        "between_hairs": 1.7657193418679833,
+        "foot": 6.954751840988434
+      },
+      "receivers": [
+        {
+          "deposited": 126.30321,
+          "tagged": 19.628878887217088,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.66136,
+          "tagged": 7.180624367946237,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000133,
+      "relative_to_zero": {
+        "max_depth_um": 8.58306884765625e-05,
+        "pixels_changed": 1,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 1,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "1e5474882a3f1df8c0a1e3bb9afc9d17b219e11e2681c74d1df8399c582c6f76",
+      "gross": 414.21765,
+      "at_lift": [
+        230.7372488975525,
+        1603.6050910949707,
+        68.46200561523438,
+        118.97730800509453
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.24215471088995,
+        "tip": 302.9739223621799,
+        "flank": 64.43105805059828,
+        "peeling_sheet": 37.804322231100194,
+        "between_hairs": 2.09239215488745,
+        "foot": 6.915961298259705
+      },
+      "receivers": [
+        {
+          "deposited": 125.52565,
+          "tagged": 19.976160050449725,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 111.96785,
+          "tagged": 7.259190246271609,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000109,
+      "relative_to_zero": {
+        "max_depth_um": 1.3636541366577148,
+        "pixels_changed": 4996,
+        "max_rgb": 7,
+        "contacts_changed": 2,
+        "max_tip_shift_px": 0.08107185363769531
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 2,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "f7c9bcacac205e60b95b909673f3edbbd2bed53f0f773d35bb8691067f0a03bd",
+      "gross": 396.08379,
+      "at_lift": [
+        230.23420763015747,
+        1607.4237155914307,
+        74.93961095809937,
+        127.2652772963047
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.18945116561281,
+        "tip": 297.19134829236214,
+        "flank": 44.62769728783036,
+        "peeling_sheet": 45.092009775053896,
+        "between_hairs": 1.9048606500729468,
+        "foot": 7.2678760141769185
+      },
+      "receivers": [
+        {
+          "deposited": 127.65323,
+          "tagged": 21.69930799362445,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 115.12001,
+          "tagged": 8.519913502877518,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000198,
+      "relative_to_zero": {
+        "max_depth_um": 8.258922100067139,
+        "pixels_changed": 13280,
+        "max_rgb": 70,
+        "contacts_changed": 10,
+        "max_tip_shift_px": 4.5866241455078125
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 4,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "ad4b0c7c295deeca7413bd74d4883bf985dd806f0a122290070a119f66ea7b44",
+      "gross": 392.93801,
+      "at_lift": [
+        231.47162413597107,
+        1608.1603469848633,
+        75.95116055011749,
+        127.42554745078087
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.18945116561281,
+        "tip": 297.1260208721612,
+        "flank": 44.627703192152254,
+        "peeling_sheet": 40.95164916754744,
+        "between_hairs": 2.3925563402913443,
+        "foot": 7.840085791971601
+      },
+      "receivers": [
+        {
+          "deposited": 127.14731,
+          "tagged": 21.944643375719714,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 114.63332,
+          "tagged": 8.67572032526985,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000232,
+      "relative_to_zero": {
+        "max_depth_um": 8.258922100067139,
+        "pixels_changed": 13456,
+        "max_rgb": 70,
+        "contacts_changed": 12,
+        "max_tip_shift_px": 4.5924224853515625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 8,
+      "correction": 1,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "003b2840aaa9bbf8988ededa1a5a09d75fa6ba39fb54b9a6c09a8f4aa7e1bc0c",
+      "gross": 392.74008,
+      "at_lift": [
+        231.63103675842285,
+        1608.194667816162,
+        75.95351660251617,
+        127.42734172940254
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.18945116561281,
+        "tip": 297.1260102838417,
+        "flank": 44.627703413559644,
+        "peeling_sheet": 40.951281658769375,
+        "between_hairs": 2.4900698260099903,
+        "foot": 7.545024209763549
+      },
+      "receivers": [
+        {
+          "deposited": 127.06034,
+          "tagged": 21.94600587675488,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 114.56125,
+          "tagged": 8.675562968665833,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000184,
+      "relative_to_zero": {
+        "max_depth_um": 8.258922100067139,
+        "pixels_changed": 13546,
+        "max_rgb": 70,
+        "contacts_changed": 12,
+        "max_tip_shift_px": 4.5924224853515625
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d3ca48c3819404daf2f55db319b03df150bb5973bdb6f19e56d9ee3673a2f454",
+      "gross": 416.11752,
+      "at_lift": [
+        229.22316670417786,
+        1603.152732849121,
+        69.37490892410278,
+        118.12672786414623
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23791846766619,
+        "tip": 302.63953224591353,
+        "flank": 63.0543231905984,
+        "peeling_sheet": 41.66349594029011,
+        "between_hairs": 1.787978608597009,
+        "foot": 6.972193826890846
+      },
+      "receivers": [
+        {
+          "deposited": 126.42106,
+          "tagged": 19.735943205021943,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.79807,
+          "tagged": 7.232465481291794,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000237,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d3ca48c3819404daf2f55db319b03df150bb5973bdb6f19e56d9ee3673a2f454",
+      "gross": 416.11752,
+      "at_lift": [
+        229.22316908836365,
+        1603.1527290344238,
+        69.37490940093994,
+        118.12672547996044
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23791696225196,
+        "tip": 302.6395340902601,
+        "flank": 63.05432465848112,
+        "peeling_sheet": 41.66349454096286,
+        "between_hairs": 1.7879787067495796,
+        "foot": 6.972193786544603
+      },
+      "receivers": [
+        {
+          "deposited": 126.42106,
+          "tagged": 19.73594252799224,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.79806,
+          "tagged": 7.232465007282553,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000217,
+      "relative_to_zero": {
+        "max_depth_um": 8.344650268554688e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": true,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d3ca48c3819404daf2f55db319b03df150bb5973bdb6f19e56d9ee3673a2f454",
+      "gross": 416.11752,
+      "at_lift": [
+        229.22316431999207,
+        1603.1527252197266,
+        69.37491071224213,
+        118.12673072516918
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23792124345378,
+        "tip": 302.63953008112355,
+        "flank": 63.054325026648,
+        "peeling_sheet": 41.663498082258386,
+        "between_hairs": 1.7879790670061766,
+        "foot": 6.972194244916871
+      },
+      "receivers": [
+        {
+          "deposited": 126.42106,
+          "tagged": 19.735944006497824,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.79807,
+          "tagged": 7.232466002169791,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000227,
+      "relative_to_zero": {
+        "max_depth_um": 8.106231689453125e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "d3ca48c3819404daf2f55db319b03df150bb5973bdb6f19e56d9ee3673a2f454",
+      "gross": 416.11752,
+      "at_lift": [
+        229.22316670417786,
+        1603.152732849121,
+        69.37490892410278,
+        118.12672786414623
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23791846766619,
+        "tip": 302.63953224591353,
+        "flank": 63.0543231905984,
+        "peeling_sheet": 41.66349594029011,
+        "between_hairs": 1.787978608597009,
+        "foot": 6.972193826890846
+      },
+      "receivers": [
+        {
+          "deposited": 126.42106,
+          "tagged": 19.735943205021943,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.79807,
+          "tagged": 7.232465481291794,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000237,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "9812125bcbd4c54135642fcf2f913e144b742bb0a18eb1f97fec83e104400cd3",
+      "gross": 416.38081,
+      "at_lift": [
+        229.0033745765686,
+        1603.1139736175537,
+        69.37161982059479,
+        118.12468841671944
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23732245240376,
+        "tip": 302.6399296909723,
+        "flank": 63.05445437929276,
+        "peeling_sheet": 41.664266747171595,
+        "between_hairs": 1.7877904646387466,
+        "foot": 7.23437210401104
+      },
+      "receivers": [
+        {
+          "deposited": 126.48039,
+          "tagged": 19.73347686402411,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.89832,
+          "tagged": 7.238475184696316,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000181,
+      "relative_to_zero": {
+        "max_depth_um": 0.6221115589141846,
+        "pixels_changed": 899,
+        "max_rgb": 5,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.008758544921875
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 2,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "a2d694f508ab3166349033b0c942895eb33d0cc9f7b2e1d0faac70aef4a5d282",
+      "gross": 415.85009,
+      "at_lift": [
+        229.44585061073303,
+        1603.1928596496582,
+        69.37791204452515,
+        118.12843957543373
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23791572705817,
+        "tip": 302.6396828484583,
+        "flank": 63.05432634494622,
+        "peeling_sheet": 41.66253298315914,
+        "between_hairs": 1.7883200987775387,
+        "foot": 6.7052378965259205
+      },
+      "receivers": [
+        {
+          "deposited": 126.3598,
+          "tagged": 19.738109142753256,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.72732,
+          "tagged": 7.232144421998383,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000351,
+      "relative_to_zero": {
+        "max_depth_um": 0.6352484226226807,
+        "pixels_changed": 660,
+        "max_rgb": 5,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.000324249267578125
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 0,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "e38d4883fad0f0ac8d6231226d21fc7ca83dd7f6507ba90139f9622227f16e8c",
+      "gross": 416.11378,
+      "at_lift": [
+        229.22583150863647,
+        1603.1537036895752,
+        69.37497198581696,
+        118.1267541795969
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23791846766619,
+        "tip": 302.6395257256986,
+        "flank": 63.05432323992428,
+        "peeling_sheet": 41.66342557766009,
+        "between_hairs": 1.7880713278489297,
+        "foot": 6.968442105105998
+      },
+      "receivers": [
+        {
+          "deposited": 126.42305,
+          "tagged": 19.735994490813322,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.79956,
+          "tagged": 7.232463441630001,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000288,
+      "relative_to_zero": {
+        "max_depth_um": 0.0,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.0
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": 125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "3880c986ede9c09bf35719d7adbf2c8c17d77bf2df5942e2a24d3b19de4a52ff",
+      "gross": 416.1145,
+      "at_lift": [
+        229.22550129890442,
+        1603.1534824371338,
+        69.37461471557617,
+        118.12638436257839
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23732245240376,
+        "tip": 302.6401116981063,
+        "flank": 63.05445471593056,
+        "peeling_sheet": 41.663280563228625,
+        "between_hairs": 1.788159400794008,
+        "foot": 6.968498759276385
+      },
+      "receivers": [
+        {
+          "deposited": 126.42524,
+          "tagged": 19.73567000760191,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.83273,
+          "tagged": 7.2381453379655785,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000162,
+      "relative_to_zero": {
+        "max_depth_um": 0.16411423683166504,
+        "pixels_changed": 277,
+        "max_rgb": 1,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 0.008758544921875
+      }
+    },
+    {
+      "support": "prepared",
+      "fixture": "loaded wet crossing",
+      "shift_um": -125,
+      "corrected_mask": 15,
+      "correction": 3,
+      "compensated_bed": false,
+      "initial_stock_sha256": "4780d6f2b2d99c3578eb454a4b8921e381ea7f58fce8532631214a83a21c660c",
+      "rgb_sha256": "e38d4883fad0f0ac8d6231226d21fc7ca83dd7f6507ba90139f9622227f16e8c",
+      "gross": 416.11378,
+      "at_lift": [
+        229.22583723068237,
+        1603.153699874878,
+        69.37496936321259,
+        118.12675203382969
+      ],
+      "displaced": 0.0,
+      "by_route": {
+        "pickup": 112.23791572705817,
+        "tip": 302.63952508142444,
+        "flank": 63.05432636768081,
+        "peeling_sheet": 41.66342424925891,
+        "between_hairs": 1.7880712936636634,
+        "foot": 6.968442050521313
+      },
+      "receivers": [
+        {
+          "deposited": 126.42271,
+          "tagged": 19.735988188658975,
+          "pickup": 0.0
+        },
+        {
+          "deposited": 112.7996,
+          "tagged": 7.232471911347973,
+          "pickup": 0.0
+        }
+      ],
+      "largest_ledger_error": 0.000303,
+      "relative_to_zero": {
+        "max_depth_um": 9.298324584960938e-05,
+        "pixels_changed": 0,
+        "max_rgb": 0,
+        "contacts_changed": 0,
+        "max_tip_shift_px": 1.52587890625e-05
+      }
+    }
+  ]
+}

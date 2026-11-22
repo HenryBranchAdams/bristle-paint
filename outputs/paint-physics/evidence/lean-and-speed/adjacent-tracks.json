@@ -1,0 +1,251 @@
+{
+  "photo_sha256": "d9692b57007055703f92d0822f2985beed363d405f79d3e520d91ecc0f1e2f0a",
+  "samples_per_width": 40,
+  "photograph": [
+    {
+      "name": "Harman oil mark 1",
+      "width_px": 41.0,
+      "normalization": 1.172461854995956,
+      "late": {
+        "0.5": {
+          "covered": 0.7547814207650273,
+          "ends": 5,
+          "neighboring_track_continues": 5,
+          "median_nearby_end_count": 3.0,
+          "p90_nearby_end_count": 3.0
+        },
+        "0.75": {
+          "covered": 0.44330601092896177,
+          "ends": 15,
+          "neighboring_track_continues": 9,
+          "median_nearby_end_count": 1.0,
+          "p90_nearby_end_count": 2.0
+        }
+      }
+    },
+    {
+      "name": "Harman oil mark 2",
+      "width_px": 47.0,
+      "normalization": 1.1142476523809324,
+      "late": {
+        "0.5": {
+          "covered": 0.6845283018867925,
+          "ends": 2,
+          "neighboring_track_continues": 2,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        },
+        "0.75": {
+          "covered": 0.3237735849056604,
+          "ends": 1,
+          "neighboring_track_continues": 0,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    }
+  ],
+  "replay": [
+    {
+      "name": "Wipe left / steady",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.43582608695652175,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.20452173913043478,
+          "ends": 1,
+          "neighboring_track_continues": 1,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Wipe left / lean alone",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.4365217391304348,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.1986086956521739,
+          "ends": 1,
+          "neighboring_track_continues": 1,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Wipe left / speed alone",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.4445217391304348,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.19826086956521738,
+          "ends": 2,
+          "neighboring_track_continues": 2,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Wipe left / lean and slower first",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.4368695652173913,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.19617391304347825,
+          "ends": 1,
+          "neighboring_track_continues": 1,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Wipe left / lean and faster first",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.43826086956521737,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.19895652173913045,
+          "ends": 2,
+          "neighboring_track_continues": 2,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Loaded / steady",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.9721739130434782,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.6413913043478261,
+          "ends": 1,
+          "neighboring_track_continues": 1,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Loaded / lean alone",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.9742608695652174,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.6462608695652174,
+          "ends": 5,
+          "neighboring_track_continues": 5,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Loaded / speed alone",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.9763478260869565,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.6379130434782608,
+          "ends": 2,
+          "neighboring_track_continues": 2,
+          "median_nearby_end_count": 1.0,
+          "p90_nearby_end_count": 1.0
+        }
+      }
+    },
+    {
+      "name": "Loaded / lean and slower first",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.9742608695652174,
+          "ends": 0,
+          "neighboring_track_continues": null,
+          "median_nearby_end_count": null
+        },
+        "0.75": {
+          "covered": 0.6476521739130435,
+          "ends": 4,
+          "neighboring_track_continues": 4,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        }
+      }
+    },
+    {
+      "name": "Loaded / lean and faster first",
+      "width_px": 60,
+      "normalization": 0.25084014025000245,
+      "late": {
+        "0.5": {
+          "covered": 0.9742608695652174,
+          "ends": 1,
+          "neighboring_track_continues": 1,
+          "median_nearby_end_count": 0.0,
+          "p90_nearby_end_count": 0.0
+        },
+        "0.75": {
+          "covered": 0.6431304347826087,
+          "ends": 6,
+          "neighboring_track_continues": 6,
+          "median_nearby_end_count": 1.0,
+          "p90_nearby_end_count": 1.0
+        }
+      }
+    }
+  ]
+}

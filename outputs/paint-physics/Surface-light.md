@@ -46,3 +46,5 @@ python3 paint.py regress --strict-reference
 ```
 
 The photograph benchmark needs NumPy, Pillow and the authors' original `item5` and `item6` directories. The engine itself uses its existing Python and C++17 runtime.
+
+The bounded replay benchmark exports each native color frame and the free-surface height sampled at that same instant. It saves the height plane in micrometres with an aligned directional preview. The final wiped pass painted 13,398 crop sites whose unlit RGB remained unchanged. The directional preview also changed by less than two RGB codes at those sites. A 370 ms wet rest changed the height at almost 30,000 sites. These controls keep relief, lighting and visible pigment independently measurable. [Bench and reproduction](../../bench/native_texture_replay.py) · [Replay verification](evidence/surface-light/native-replay.json)

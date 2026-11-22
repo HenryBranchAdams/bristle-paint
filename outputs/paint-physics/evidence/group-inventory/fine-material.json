@@ -1,0 +1,3693 @@
+{
+  "native": "2134bdc0f99346eb",
+  "settings": {
+    "grid": true,
+    "fine": false,
+    "late": true,
+    "has_frozen": true,
+    "gate_after_widths": 8
+  },
+  "results": [
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "pressure": 0.2,
+      "gain": 0,
+      "pulls": [
+        {
+          "pull": 1,
+          "deposit": 21.50765,
+          "displaced": 7.867247303656633,
+          "picked": 0.0,
+          "balance": 1.2e-05,
+          "entry_stock": {
+            "tip": 90.99263525009155,
+            "belly": 368.35467529296875,
+            "skin": 81.06128787994385,
+            "pocket": 0.0
+          },
+          "lift_stock": {
+            "tip": 65.61450862884521,
+            "belly": 389.73462772369385,
+            "skin": 40.30602139234543,
+            "pocket": 23.24578309059143
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 1.0785732182675871,
+            "skin": 2.8955517897394776
+          },
+          "gross_late_by_kind": [
+            0.0,
+            3.974125008007054,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 0.39175599081366347,
+            "peak_um": 8.967184880748391,
+            "substantial_fraction": 0.00036231884057971015,
+            "runs": {
+              "runs": 1,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "final": {
+            "mean_um": 0.38730767369270325,
+            "peak_um": 6.893333435058594,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 65.59346723556519,
+            "belly": 389.92271184921265,
+            "skin": 40.73606073856354,
+            "pocket": 23.40764170885086
+          },
+          "contact": {
+            "supported_count_range": [
+              8,
+              15
+            ],
+            "median_relative_delta_y_px": 0.23962783813476562,
+            "median_hair_radius_px": 6.018041133880615,
+            "top_hairs": [
+              {
+                "index": 4,
+                "support": 1.0,
+                "tip_skin_min": 3.0934667587280273,
+                "columns_occupied": 1.0,
+                "mean_dep": 5.624307731224582
+              },
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 3.7757222652435303,
+                "columns_occupied": 1.0,
+                "mean_dep": 4.740763965032113
+              },
+              {
+                "index": 11,
+                "support": 1.0,
+                "tip_skin_min": 2.7980287075042725,
+                "columns_occupied": 1.0,
+                "mean_dep": 3.5643253821911536
+              },
+              {
+                "index": 17,
+                "support": 0.7333333333333333,
+                "tip_skin_min": 3.4526281356811523,
+                "columns_occupied": 0.6965317919075145,
+                "mean_dep": 2.4678951880006577
+              },
+              {
+                "index": 13,
+                "support": 1.0,
+                "tip_skin_min": 1.8249540328979492,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.3435506099359085
+              },
+              {
+                "index": 8,
+                "support": 0.95,
+                "tip_skin_min": 2.0261850357055664,
+                "columns_occupied": 0.9913294797687862,
+                "mean_dep": 2.030568312204848
+              },
+              {
+                "index": 16,
+                "support": 1.0,
+                "tip_skin_min": 1.9173929691314697,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.0169968590287093
+              },
+              {
+                "index": 15,
+                "support": 0.9833333333333333,
+                "tip_skin_min": 2.644359827041626,
+                "columns_occupied": 0.9797687861271677,
+                "mean_dep": 1.9158079439804012
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 6030,
+            "source_overlap": 0.3888057610504474,
+            "same_dominant_hair": 0.36283153722141726,
+            "depth_correlation": 0.12028026896286599
+          }
+        },
+        {
+          "pull": 2,
+          "deposit": 12.0801,
+          "displaced": 5.637269010192843,
+          "picked": 0.0,
+          "balance": 0.0001232628436014238,
+          "entry_stock": {
+            "tip": 65.61450862884521,
+            "belly": 389.73462772369385,
+            "skin": 40.30602139234543,
+            "pocket": 23.24578309059143
+          },
+          "lift_stock": {
+            "tip": 65.17164969444275,
+            "belly": 386.94018602371216,
+            "skin": 34.27909496426582,
+            "pocket": 20.429800033569336
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 0.8431322856603829,
+            "skin": 1.58099874249235
+          },
+          "gross_late_by_kind": [
+            0.0,
+            2.4241310281527317,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 0.29720232763128573,
+            "peak_um": 6.545760595443726,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "final": {
+            "mean_um": 0.2705738842487335,
+            "peak_um": 4.722824573516846,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 65.15084612369537,
+            "belly": 387.10321950912476,
+            "skin": 34.460690185427666,
+            "pocket": 20.601098269224167
+          },
+          "contact": {
+            "supported_count_range": [
+              8,
+              15
+            ],
+            "median_relative_delta_y_px": 0.217071533203125,
+            "median_hair_radius_px": 6.754156112670898,
+            "top_hairs": [
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 3.346102237701416,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.7769666975206353
+              },
+              {
+                "index": 4,
+                "support": 1.0,
+                "tip_skin_min": 2.6601057052612305,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.773053745255345
+              },
+              {
+                "index": 11,
+                "support": 1.0,
+                "tip_skin_min": 2.510774850845337,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.130022973690549
+              },
+              {
+                "index": 17,
+                "support": 0.7333333333333333,
+                "tip_skin_min": 3.146697998046875,
+                "columns_occupied": 0.708092485549133,
+                "mean_dep": 1.9930436723176754
+              },
+              {
+                "index": 13,
+                "support": 1.0,
+                "tip_skin_min": 1.6328182220458984,
+                "columns_occupied": 1.0,
+                "mean_dep": 1.4225625934642325
+              },
+              {
+                "index": 8,
+                "support": 0.95,
+                "tip_skin_min": 1.7862716913223267,
+                "columns_occupied": 0.9884393063583815,
+                "mean_dep": 1.2094303966031381
+              },
+              {
+                "index": 16,
+                "support": 1.0,
+                "tip_skin_min": 1.7293086051940918,
+                "columns_occupied": 1.0,
+                "mean_dep": 1.205727795244273
+              },
+              {
+                "index": 21,
+                "support": 0.6333333333333333,
+                "tip_skin_min": 3.1057333946228027,
+                "columns_occupied": 0.6445086705202312,
+                "mean_dep": 1.1821139113418753
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 8124,
+            "source_overlap": 0.6040571638852765,
+            "same_dominant_hair": 0.5922487958729823,
+            "depth_correlation": 0.16334258578779048
+          }
+        },
+        {
+          "pull": 3,
+          "deposit": 8.41131,
+          "displaced": 4.412014885139191,
+          "picked": 0.0,
+          "balance": 0.000176,
+          "entry_stock": {
+            "tip": 65.17164969444275,
+            "belly": 386.94018602371216,
+            "skin": 34.27909496426582,
+            "pocket": 20.429800033569336
+          },
+          "lift_stock": {
+            "tip": 64.78122818470001,
+            "belly": 384.4979944229126,
+            "skin": 30.868904180824757,
+            "pocket": 18.261238411068916
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 0.018169689083156755,
+            "skin": 0.07657360824486531
+          },
+          "gross_late_by_kind": [
+            0.0,
+            0.09474329732802207,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 0.051430929870673645,
+            "peak_um": 2.1685010951478034,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "final": {
+            "mean_um": 0.05634302645921707,
+            "peak_um": 1.8774936199188232,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 64.76261782646179,
+            "belly": 384.64246797561646,
+            "skin": 30.97095314413309,
+            "pocket": 18.401723384857178
+          },
+          "contact": {
+            "supported_count_range": [
+              8,
+              15
+            ],
+            "median_relative_delta_y_px": 0.1638641357421875,
+            "median_hair_radius_px": 7.474740028381348,
+            "top_hairs": [
+              {
+                "index": 26,
+                "support": 0.4666666666666667,
+                "tip_skin_min": 3.1549324989318848,
+                "columns_occupied": 0.42196531791907516,
+                "mean_dep": 0.42232079698795855
+              },
+              {
+                "index": 23,
+                "support": 0.21666666666666667,
+                "tip_skin_min": 5.197160720825195,
+                "columns_occupied": 0.14450867052023122,
+                "mean_dep": 0.24990128603225298
+              },
+              {
+                "index": 24,
+                "support": 0.03333333333333333,
+                "tip_skin_min": 4.351054668426514,
+                "columns_occupied": 0.017341040462427744,
+                "mean_dep": 0.015566691978859131
+              },
+              {
+                "index": 25,
+                "support": 0.08333333333333333,
+                "tip_skin_min": 2.643136978149414,
+                "columns_occupied": 0.10982658959537572,
+                "mean_dep": 0.013202095404792015
+              },
+              {
+                "index": 0,
+                "support": 0.0,
+                "tip_skin_min": 5.995880126953125,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              },
+              {
+                "index": 22,
+                "support": 0.03333333333333333,
+                "tip_skin_min": 4.732545852661133,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              },
+              {
+                "index": 21,
+                "support": 0.6333333333333333,
+                "tip_skin_min": 3.0065033435821533,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              },
+              {
+                "index": 20,
+                "support": 0.03333333333333333,
+                "tip_skin_min": 5.3862457275390625,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 4,
+            "source_overlap": 0.9760010595470202,
+            "same_dominant_hair": 1.0,
+            "depth_correlation": 0.21628935514070569
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Even",
+      "pressure": 0.2,
+      "gain": 1.345703125,
+      "pulls": [
+        {
+          "pull": 1,
+          "deposit": 21.30007,
+          "displaced": 7.692560349456307,
+          "picked": 0.0,
+          "balance": 4.002216655862867e-07,
+          "entry_stock": {
+            "tip": 90.99263525009155,
+            "belly": 368.35467529296875,
+            "skin": 81.06128787994385,
+            "pocket": 0.0
+          },
+          "lift_stock": {
+            "tip": 65.6409581899643,
+            "belly": 389.7715492248535,
+            "skin": 40.383793115615845,
+            "pocket": 23.312228322029114
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 1.0859278771212955,
+            "skin": 2.891532654630243
+          },
+          "gross_late_by_kind": [
+            0.0,
+            3.977460531751547,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 0.39099439061808294,
+            "peak_um": 10.203828666235495,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "final": {
+            "mean_um": 0.38713619112968445,
+            "peak_um": 9.999893188476562,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 65.60290515422821,
+            "belly": 389.95288372039795,
+            "skin": 40.7863487303257,
+            "pocket": 23.470048367977142
+          },
+          "contact": {
+            "supported_count_range": [
+              8,
+              15
+            ],
+            "median_relative_delta_y_px": 0.23964691162109375,
+            "median_hair_radius_px": 6.018041133880615,
+            "top_hairs": [
+              {
+                "index": 4,
+                "support": 1.0,
+                "tip_skin_min": 3.093017578125,
+                "columns_occupied": 1.0,
+                "mean_dep": 5.333307474678895
+              },
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 3.7759151458740234,
+                "columns_occupied": 0.9855491329479769,
+                "mean_dep": 4.9276958358656415
+              },
+              {
+                "index": 11,
+                "support": 1.0,
+                "tip_skin_min": 2.799476385116577,
+                "columns_occupied": 0.9942196531791907,
+                "mean_dep": 3.690400735050477
+              },
+              {
+                "index": 17,
+                "support": 0.7333333333333333,
+                "tip_skin_min": 3.461087703704834,
+                "columns_occupied": 0.6965317919075145,
+                "mean_dep": 2.468935954960109
+              },
+              {
+                "index": 13,
+                "support": 1.0,
+                "tip_skin_min": 1.8296550512313843,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.3854875514444878
+              },
+              {
+                "index": 16,
+                "support": 1.0,
+                "tip_skin_min": 1.9169201850891113,
+                "columns_occupied": 0.9884393063583815,
+                "mean_dep": 2.0448682861494096
+              },
+              {
+                "index": 8,
+                "support": 0.95,
+                "tip_skin_min": 2.0324110984802246,
+                "columns_occupied": 0.9913294797687862,
+                "mean_dep": 2.008691801308427
+              },
+              {
+                "index": 15,
+                "support": 0.9833333333333333,
+                "tip_skin_min": 2.640608787536621,
+                "columns_occupied": 0.976878612716763,
+                "mean_dep": 2.0049969204423226
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 4421,
+            "source_overlap": 0.4523032421153371,
+            "same_dominant_hair": 0.4304491940803289,
+            "depth_correlation": 0.093663692563391
+          }
+        },
+        {
+          "pull": 2,
+          "deposit": 12.14577,
+          "displaced": 5.6525200093156815,
+          "picked": 0.0,
+          "balance": 6.6e-05,
+          "entry_stock": {
+            "tip": 65.6409581899643,
+            "belly": 389.7715492248535,
+            "skin": 40.383793115615845,
+            "pocket": 23.312228322029114
+          },
+          "lift_stock": {
+            "tip": 65.17824971675873,
+            "belly": 386.9913740158081,
+            "skin": 34.316819593310356,
+            "pocket": 20.476251393556595
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 0.8448620284399194,
+            "skin": 1.5902118202500086
+          },
+          "gross_late_by_kind": [
+            0.0,
+            2.4350738486899304,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 0.298704027093839,
+            "peak_um": 6.570049999281764,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "final": {
+            "mean_um": 0.27192384004592896,
+            "peak_um": 4.739943504333496,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 65.15742564201355,
+            "belly": 387.1546459197998,
+            "skin": 34.49945731461048,
+            "pocket": 20.648367047309875
+          },
+          "contact": {
+            "supported_count_range": [
+              8,
+              15
+            ],
+            "median_relative_delta_y_px": 0.2170867919921875,
+            "median_hair_radius_px": 6.754156112670898,
+            "top_hairs": [
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 3.350128650665283,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.793258363499199
+              },
+              {
+                "index": 4,
+                "support": 1.0,
+                "tip_skin_min": 2.662705898284912,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.7840512005028892
+              },
+              {
+                "index": 11,
+                "support": 1.0,
+                "tip_skin_min": 2.5137248039245605,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.1416471482277233
+              },
+              {
+                "index": 17,
+                "support": 0.7333333333333333,
+                "tip_skin_min": 3.1511263847351074,
+                "columns_occupied": 0.708092485549133,
+                "mean_dep": 2.0002998364963753
+              },
+              {
+                "index": 13,
+                "support": 1.0,
+                "tip_skin_min": 1.6347260475158691,
+                "columns_occupied": 1.0,
+                "mean_dep": 1.4296889785413778
+              },
+              {
+                "index": 8,
+                "support": 0.95,
+                "tip_skin_min": 1.7911763191223145,
+                "columns_occupied": 0.9884393063583815,
+                "mean_dep": 1.2250590727687385
+              },
+              {
+                "index": 16,
+                "support": 1.0,
+                "tip_skin_min": 1.7307865619659424,
+                "columns_occupied": 1.0,
+                "mean_dep": 1.2098493012592846
+              },
+              {
+                "index": 21,
+                "support": 0.6333333333333333,
+                "tip_skin_min": 3.112154483795166,
+                "columns_occupied": 0.6445086705202312,
+                "mean_dep": 1.1870313518514
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 8135,
+            "source_overlap": 0.605121757820497,
+            "same_dominant_hair": 0.5933664736574554,
+            "depth_correlation": 0.16412201601419518
+          }
+        },
+        {
+          "pull": 3,
+          "deposit": 8.44007,
+          "displaced": 4.421179383601042,
+          "picked": 0.0,
+          "balance": 8.4e-05,
+          "entry_stock": {
+            "tip": 65.17824971675873,
+            "belly": 386.9913740158081,
+            "skin": 34.316819593310356,
+            "pocket": 20.476251393556595
+          },
+          "lift_stock": {
+            "tip": 64.787562251091,
+            "belly": 384.54635763168335,
+            "skin": 30.892232045531273,
+            "pocket": 18.29645849764347
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 0.01814959473689391,
+            "skin": 0.07645514332330802
+          },
+          "gross_late_by_kind": [
+            0.0,
+            0.09460473806020193,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 0.05144465080644158,
+            "peak_um": 2.1706319937948138,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "final": {
+            "mean_um": 0.056363943964242935,
+            "peak_um": 1.879380226135254,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 64.76893711090088,
+            "belly": 384.6909775733948,
+            "skin": 30.994601227343082,
+            "pocket": 18.43756626546383
+          },
+          "contact": {
+            "supported_count_range": [
+              8,
+              15
+            ],
+            "median_relative_delta_y_px": 0.1638336181640625,
+            "median_hair_radius_px": 7.474740028381348,
+            "top_hairs": [
+              {
+                "index": 26,
+                "support": 0.4666666666666667,
+                "tip_skin_min": 3.1526570320129395,
+                "columns_occupied": 0.42196531791907516,
+                "mean_dep": 0.42137795270222056
+              },
+              {
+                "index": 23,
+                "support": 0.21666666666666667,
+                "tip_skin_min": 5.190972328186035,
+                "columns_occupied": 0.14450867052023122,
+                "mean_dep": 0.2498171456685129
+              },
+              {
+                "index": 24,
+                "support": 0.03333333333333333,
+                "tip_skin_min": 4.350128173828125,
+                "columns_occupied": 0.017341040462427744,
+                "mean_dep": 0.015588477369572164
+              },
+              {
+                "index": 25,
+                "support": 0.08333333333333333,
+                "tip_skin_min": 2.6419434547424316,
+                "columns_occupied": 0.10982658959537572,
+                "mean_dep": 0.01318211626581271
+              },
+              {
+                "index": 0,
+                "support": 0.0,
+                "tip_skin_min": 5.995880126953125,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              },
+              {
+                "index": 22,
+                "support": 0.03333333333333333,
+                "tip_skin_min": 4.732351779937744,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              },
+              {
+                "index": 21,
+                "support": 0.6333333333333333,
+                "tip_skin_min": 3.011827230453491,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              },
+              {
+                "index": 20,
+                "support": 0.03333333333333333,
+                "tip_skin_min": 5.38990592956543,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 4,
+            "source_overlap": 0.9760775106068003,
+            "same_dominant_hair": 1.0,
+            "depth_correlation": 0.21884248846112658
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "pressure": 0.58,
+      "gain": 0,
+      "pulls": [
+        {
+          "pull": 1,
+          "deposit": 325.72822,
+          "displaced": 67.20528676349906,
+          "picked": 0.0,
+          "balance": 4.7e-05,
+          "entry_stock": {
+            "tip": 173.0590991973877,
+            "belly": 653.7661018371582,
+            "skin": 145.91032791137695,
+            "pocket": 0.0
+          },
+          "lift_stock": {
+            "tip": 79.26849114894867,
+            "belly": 558.1479053497314,
+            "skin": 2.8781625758856535,
+            "pocket": 6.712693814188242
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 43.09626920773067,
+            "skin": 7.999612212287902
+          },
+          "gross_late_by_kind": [
+            0.0,
+            51.095881420018465,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 5.1510426647563055,
+            "peak_um": 20.573956609150628,
+            "substantial_fraction": 0.4652173913043478,
+            "runs": {
+              "runs": 73,
+              "median": 1.475,
+              "above_half": 0.838,
+              "above_one": 0.769,
+              "edge_censored": 0.79
+            }
+          },
+          "final": {
+            "mean_um": 5.118086814880371,
+            "peak_um": 31.829811096191406,
+            "substantial_fraction": 0.45362318840579713,
+            "runs": {
+              "runs": 74,
+              "median": 1.925,
+              "above_half": 0.795,
+              "above_one": 0.692,
+              "edge_censored": 0.65
+            }
+          },
+          "late_stock": {
+            "tip": 79.29972112178802,
+            "belly": 567.4176416397095,
+            "skin": 2.4273651307448745,
+            "pocket": 8.397848844528198
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.3846092224121094,
+            "median_hair_radius_px": 6.911646842956543,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 9.11686897277832,
+                "columns_occupied": 1.0,
+                "mean_dep": 50.32953676726431
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 8.102493286132812,
+                "columns_occupied": 1.0,
+                "mean_dep": 43.822529797753326
+              },
+              {
+                "index": 18,
+                "support": 1.0,
+                "tip_skin_min": 6.4044318199157715,
+                "columns_occupied": 1.0,
+                "mean_dep": 34.94502425363857
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 7.170980930328369,
+                "columns_occupied": 1.0,
+                "mean_dep": 28.745684708401544
+              },
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 4.674714088439941,
+                "columns_occupied": 1.0,
+                "mean_dep": 28.398204952481162
+              },
+              {
+                "index": 17,
+                "support": 1.0,
+                "tip_skin_min": 5.128485202789307,
+                "columns_occupied": 1.0,
+                "mean_dep": 28.30688805300221
+              },
+              {
+                "index": 21,
+                "support": 1.0,
+                "tip_skin_min": 4.074326992034912,
+                "columns_occupied": 1.0,
+                "mean_dep": 24.48475309016724
+              },
+              {
+                "index": 26,
+                "support": 1.0,
+                "tip_skin_min": 5.7782487869262695,
+                "columns_occupied": 1.0,
+                "mean_dep": 23.605989254359564
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 18910,
+            "source_overlap": 0.8985760800310538,
+            "same_dominant_hair": 0.8506649232069505,
+            "depth_correlation": 0.8678277521550695
+          }
+        },
+        {
+          "pull": 2,
+          "deposit": 130.36094,
+          "displaced": 50.27094973368478,
+          "picked": 0.0,
+          "balance": 3.069052252158144e-05,
+          "entry_stock": {
+            "tip": 79.26849114894867,
+            "belly": 558.1479053497314,
+            "skin": 2.8781625758856535,
+            "pocket": 6.712693814188242
+          },
+          "lift_stock": {
+            "tip": 66.89536786079407,
+            "belly": 447.96711349487305,
+            "skin": 0.7154016784547359,
+            "pocket": 1.0685022361576557
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 24.07271550194274,
+            "skin": 0.6032422439160849
+          },
+          "gross_late_by_kind": [
+            0.0,
+            24.67595774585885,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 2.492869683292898,
+            "peak_um": 17.211797943855345,
+            "substantial_fraction": 0.13007246376811593,
+            "runs": {
+              "runs": 65,
+              "median": 0.775,
+              "above_half": 0.571,
+              "above_one": 0.488,
+              "edge_censored": 0.579
+            }
+          },
+          "final": {
+            "mean_um": 2.472428560256958,
+            "peak_um": 28.206016540527344,
+            "substantial_fraction": 0.09492753623188406,
+            "runs": {
+              "runs": 43,
+              "median": 1.175,
+              "above_half": 0.716,
+              "above_one": 0.638,
+              "edge_censored": 0.723
+            }
+          },
+          "late_stock": {
+            "tip": 66.93782484531403,
+            "belly": 453.24759578704834,
+            "skin": 0.6179011591825656,
+            "pocket": 1.2798561081290245
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.3730010986328125,
+            "median_hair_radius_px": 6.911646842956543,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 7.390075206756592,
+                "columns_occupied": 1.0,
+                "mean_dep": 25.445585395893026
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 6.525886058807373,
+                "columns_occupied": 1.0,
+                "mean_dep": 23.604856888422592
+              },
+              {
+                "index": 18,
+                "support": 1.0,
+                "tip_skin_min": 5.30060338973999,
+                "columns_occupied": 1.0,
+                "mean_dep": 19.82502992067851
+              },
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 3.9454398155212402,
+                "columns_occupied": 1.0,
+                "mean_dep": 18.437627082719604
+              },
+              {
+                "index": 22,
+                "support": 1.0,
+                "tip_skin_min": 3.9922525882720947,
+                "columns_occupied": 1.0,
+                "mean_dep": 15.309363306828262
+              },
+              {
+                "index": 17,
+                "support": 1.0,
+                "tip_skin_min": 4.223525047302246,
+                "columns_occupied": 1.0,
+                "mean_dep": 14.322864297130314
+              },
+              {
+                "index": 21,
+                "support": 1.0,
+                "tip_skin_min": 3.260991334915161,
+                "columns_occupied": 1.0,
+                "mean_dep": 12.738317206617976
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 5.850213527679443,
+                "columns_occupied": 1.0,
+                "mean_dep": 10.671996763260925
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 16496,
+            "source_overlap": 0.8836296899204565,
+            "same_dominant_hair": 0.8404315628462437,
+            "depth_correlation": 0.7237488482176477
+          }
+        },
+        {
+          "pull": 3,
+          "deposit": 69.06677,
+          "displaced": 36.7091590130418,
+          "picked": 0.0,
+          "balance": 1.87354901299841e-05,
+          "entry_stock": {
+            "tip": 66.89536786079407,
+            "belly": 447.96711349487305,
+            "skin": 0.7154016784547359,
+            "pocket": 1.0685022361576557
+          },
+          "lift_stock": {
+            "tip": 60.64134621620178,
+            "belly": 386.15017890930176,
+            "skin": 0.39359266520421843,
+            "pocket": 0.39448230795096606
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 5.078862486838912,
+            "skin": 0.02153614522933739
+          },
+          "gross_late_by_kind": [
+            0.0,
+            5.1003986320677015,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 1.225171348678387,
+            "peak_um": 10.291968515375629,
+            "substantial_fraction": 0.005434782608695652,
+            "runs": {
+              "runs": 15,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "final": {
+            "mean_um": 1.0965216159820557,
+            "peak_um": 12.556523323059082,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 60.87846577167511,
+            "belly": 389.1627502441406,
+            "skin": 0.3004919575600596,
+            "pocket": 0.5202924846671522
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.3249664306640625,
+            "median_hair_radius_px": 6.941237449645996,
+            "top_hairs": [
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 3.559875726699829,
+                "columns_occupied": 1.0,
+                "mean_dep": 13.68032358774355
+              },
+              {
+                "index": 22,
+                "support": 1.0,
+                "tip_skin_min": 3.521998167037964,
+                "columns_occupied": 1.0,
+                "mean_dep": 8.93361726664944
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 5.321009635925293,
+                "columns_occupied": 1.0,
+                "mean_dep": 5.031362428616461
+              },
+              {
+                "index": 24,
+                "support": 1.0,
+                "tip_skin_min": 3.73614239692688,
+                "columns_occupied": 1.0,
+                "mean_dep": 4.263412032656355
+              },
+              {
+                "index": 26,
+                "support": 1.0,
+                "tip_skin_min": 4.252565383911133,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.7864853804696
+              },
+              {
+                "index": 25,
+                "support": 1.0,
+                "tip_skin_min": 3.394289970397949,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.756314132199959
+              },
+              {
+                "index": 21,
+                "support": 1.0,
+                "tip_skin_min": 2.8788669109344482,
+                "columns_occupied": 0.569364161849711,
+                "mean_dep": 0.2855386343661386
+              },
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 6.641130447387695,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 13754,
+            "source_overlap": 0.9159934395884195,
+            "same_dominant_hair": 0.904280347715913,
+            "depth_correlation": 0.6588533057090248
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "pressure": 0.58,
+      "gain": 1.9375,
+      "pulls": [
+        {
+          "pull": 1,
+          "deposit": 328.78775,
+          "displaced": 64.49620288728073,
+          "picked": 0.0,
+          "balance": 4.007550160167739e-05,
+          "entry_stock": {
+            "tip": 173.0590991973877,
+            "belly": 653.7661018371582,
+            "skin": 145.91032791137695,
+            "pocket": 0.0
+          },
+          "lift_stock": {
+            "tip": 77.8737119436264,
+            "belly": 557.7130308151245,
+            "skin": 2.4576732120476663,
+            "pocket": 5.903390668916472
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 42.849618723902225,
+            "skin": 8.353393029002397
+          },
+          "gross_late_by_kind": [
+            0.0,
+            51.20301175290459,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 5.170634917306676,
+            "peak_um": 34.39536907710135,
+            "substantial_fraction": 0.40507246376811595,
+            "runs": {
+              "runs": 140,
+              "median": 0.375,
+              "above_half": 0.4,
+              "above_one": 0.096,
+              "edge_censored": 0.146
+            }
+          },
+          "final": {
+            "mean_um": 5.130518913269043,
+            "peak_um": 43.67585754394531,
+            "substantial_fraction": 0.3978260869565217,
+            "runs": {
+              "runs": 149,
+              "median": 0.35,
+              "above_half": 0.439,
+              "above_one": 0.056,
+              "edge_censored": 0.134
+            }
+          },
+          "late_stock": {
+            "tip": 78.97576081752777,
+            "belly": 567.1243047714233,
+            "skin": 1.965207839384675,
+            "pocket": 7.710415256791748
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.3398475646972656,
+            "median_hair_radius_px": 7.02491569519043,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 9.097203254699707,
+                "columns_occupied": 1.0,
+                "mean_dep": 47.93365191750096
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 7.9521708488464355,
+                "columns_occupied": 0.9739884393063584,
+                "mean_dep": 42.347783473981096
+              },
+              {
+                "index": 18,
+                "support": 1.0,
+                "tip_skin_min": 6.368759632110596,
+                "columns_occupied": 0.9913294797687862,
+                "mean_dep": 34.11658036460975
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 6.832712650299072,
+                "columns_occupied": 0.9595375722543352,
+                "mean_dep": 30.620524155003295
+              },
+              {
+                "index": 17,
+                "support": 1.0,
+                "tip_skin_min": 5.046174049377441,
+                "columns_occupied": 0.9710982658959537,
+                "mean_dep": 27.283048129519088
+              },
+              {
+                "index": 26,
+                "support": 1.0,
+                "tip_skin_min": 5.402854919433594,
+                "columns_occupied": 0.9190751445086706,
+                "mean_dep": 25.767372581032905
+              },
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 4.663482189178467,
+                "columns_occupied": 0.9884393063583815,
+                "mean_dep": 25.6278041822674
+              },
+              {
+                "index": 24,
+                "support": 1.0,
+                "tip_skin_min": 4.931296348571777,
+                "columns_occupied": 0.9942196531791907,
+                "mean_dep": 22.74506754866853
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 15684,
+            "source_overlap": 0.22889330860863594,
+            "same_dominant_hair": 0.150400511519663,
+            "depth_correlation": 0.23360445897823598
+          }
+        },
+        {
+          "pull": 2,
+          "deposit": 127.96225,
+          "displaced": 49.71898276280984,
+          "picked": 0.0,
+          "balance": 2.09312552215124e-05,
+          "entry_stock": {
+            "tip": 77.8737119436264,
+            "belly": 557.7130308151245,
+            "skin": 2.4576732120476663,
+            "pocket": 5.903390668916472
+          },
+          "lift_stock": {
+            "tip": 66.7607284784317,
+            "belly": 447.56672859191895,
+            "skin": 0.6709257204821234,
+            "pocket": 0.987151799723506
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 23.91107868275579,
+            "skin": 0.5359062975328268
+          },
+          "gross_late_by_kind": [
+            0.0,
+            24.446984980288526,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 2.4705195611050206,
+            "peak_um": 17.20228692247474,
+            "substantial_fraction": 0.12934782608695652,
+            "runs": {
+              "runs": 59,
+              "median": 0.775,
+              "above_half": 0.575,
+              "above_one": 0.492,
+              "edge_censored": 0.583
+            }
+          },
+          "final": {
+            "mean_um": 2.450247287750244,
+            "peak_um": 28.204334259033203,
+            "substantial_fraction": 0.09528985507246376,
+            "runs": {
+              "runs": 44,
+              "median": 1.175,
+              "above_half": 0.711,
+              "above_one": 0.634,
+              "edge_censored": 0.718
+            }
+          },
+          "late_stock": {
+            "tip": 66.80197489261627,
+            "belly": 452.81917095184326,
+            "skin": 0.5789288172919966,
+            "pocket": 1.1815862227231264
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.3730621337890625,
+            "median_hair_radius_px": 6.911646842956543,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 7.4071550369262695,
+                "columns_occupied": 1.0,
+                "mean_dep": 25.699251943566775
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 6.528645992279053,
+                "columns_occupied": 1.0,
+                "mean_dep": 23.636352715600715
+              },
+              {
+                "index": 18,
+                "support": 1.0,
+                "tip_skin_min": 5.311429977416992,
+                "columns_occupied": 1.0,
+                "mean_dep": 19.959855581160042
+              },
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 3.9538040161132812,
+                "columns_occupied": 1.0,
+                "mean_dep": 18.527943868177726
+              },
+              {
+                "index": 22,
+                "support": 1.0,
+                "tip_skin_min": 3.9902865886688232,
+                "columns_occupied": 1.0,
+                "mean_dep": 15.287357704261671
+              },
+              {
+                "index": 17,
+                "support": 1.0,
+                "tip_skin_min": 4.227874755859375,
+                "columns_occupied": 1.0,
+                "mean_dep": 14.392242349284334
+              },
+              {
+                "index": 21,
+                "support": 1.0,
+                "tip_skin_min": 3.2649986743927,
+                "columns_occupied": 1.0,
+                "mean_dep": 12.777797918957809
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 5.810032844543457,
+                "columns_occupied": 1.0,
+                "mean_dep": 10.166724839568907
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 16357,
+            "source_overlap": 0.885591002638021,
+            "same_dominant_hair": 0.8407311373797075,
+            "depth_correlation": 0.729371618456169
+          }
+        },
+        {
+          "pull": 3,
+          "deposit": 68.72629,
+          "displaced": 36.52323628014829,
+          "picked": 0.0,
+          "balance": 1.3e-05,
+          "entry_stock": {
+            "tip": 66.7607284784317,
+            "belly": 447.56672859191895,
+            "skin": 0.6709257204821234,
+            "pocket": 0.987151799723506
+          },
+          "lift_stock": {
+            "tip": 60.555052042007446,
+            "belly": 385.9525089263916,
+            "skin": 0.376679292733185,
+            "pocket": 0.37497085600625724
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 5.033524505976622,
+            "skin": 0.019922459735415718
+          },
+          "gross_late_by_kind": [
+            0.0,
+            5.053446965711515,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 1.223488517550318,
+            "peak_um": 10.208577906596474,
+            "substantial_fraction": 0.005797101449275362,
+            "runs": {
+              "runs": 16,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "final": {
+            "mean_um": 1.0948843955993652,
+            "peak_um": 12.508460998535156,
+            "substantial_fraction": 0.0,
+            "runs": null
+          },
+          "late_stock": {
+            "tip": 60.789634346961975,
+            "belly": 388.96030044555664,
+            "skin": 0.28741674574423126,
+            "pocket": 0.4947168929502368
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.324951171875,
+            "median_hair_radius_px": 6.941237449645996,
+            "top_hairs": [
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 3.5654261112213135,
+                "columns_occupied": 1.0,
+                "mean_dep": 13.75772070498846
+              },
+              {
+                "index": 22,
+                "support": 1.0,
+                "tip_skin_min": 3.5208635330200195,
+                "columns_occupied": 1.0,
+                "mean_dep": 8.920747496952288
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 5.30081844329834,
+                "columns_occupied": 1.0,
+                "mean_dep": 4.8679853662918156
+              },
+              {
+                "index": 24,
+                "support": 1.0,
+                "tip_skin_min": 3.7324061393737793,
+                "columns_occupied": 1.0,
+                "mean_dep": 4.22665415132173
+              },
+              {
+                "index": 25,
+                "support": 1.0,
+                "tip_skin_min": 3.388355016708374,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.691972908299636
+              },
+              {
+                "index": 26,
+                "support": 1.0,
+                "tip_skin_min": 4.23240327835083,
+                "columns_occupied": 1.0,
+                "mean_dep": 2.6366128271709273
+              },
+              {
+                "index": 21,
+                "support": 1.0,
+                "tip_skin_min": 2.8816275596618652,
+                "columns_occupied": 0.569364161849711,
+                "mean_dep": 0.28797195602375164
+              },
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 6.651618957519531,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 13685,
+            "source_overlap": 0.9125819577117645,
+            "same_dominant_hair": 0.8985822434882458,
+            "depth_correlation": 0.6575429361896045
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "pressure": 0.58,
+      "gain": 0,
+      "pulls": [
+        {
+          "pull": 1,
+          "deposit": 783.80202,
+          "displaced": 135.93283506147404,
+          "picked": 0.0,
+          "balance": 0.0002,
+          "entry_stock": {
+            "tip": 391.26834297180176,
+            "belly": 1583.9251441955566,
+            "skin": 348.5635542869568,
+            "pocket": 0.0
+          },
+          "lift_stock": {
+            "tip": 173.3893256187439,
+            "belly": 1350.8069705963135,
+            "skin": 3.5300808511674404,
+            "pocket": 12.228444255888462
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 109.78971108674409,
+            "skin": 19.84375695829271
+          },
+          "gross_late_by_kind": [
+            0.0,
+            129.63346804503655,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 8.83184203182156,
+            "peak_um": 22.3437288205605,
+            "substantial_fraction": 0.7496376811594203,
+            "runs": {
+              "runs": 32,
+              "median": 2.875,
+              "above_half": 0.974,
+              "above_one": 0.923,
+              "edge_censored": 0.935
+            }
+          },
+          "final": {
+            "mean_um": 8.679947853088379,
+            "peak_um": 50.87428283691406,
+            "substantial_fraction": 0.7905797101449276,
+            "runs": {
+              "runs": 58,
+              "median": 2.85,
+              "above_half": 0.933,
+              "above_one": 0.897,
+              "edge_censored": 0.853
+            }
+          },
+          "late_stock": {
+            "tip": 173.90715098381042,
+            "belly": 1374.5346336364746,
+            "skin": 3.2272887974977493,
+            "pocket": 15.429127961397171
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.4014129638671875,
+            "median_hair_radius_px": 7.658461570739746,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 10.315889358520508,
+                "columns_occupied": 1.0,
+                "mean_dep": 59.07968350967212
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 9.235971450805664,
+                "columns_occupied": 1.0,
+                "mean_dep": 50.70529229375539
+              },
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 8.360045433044434,
+                "columns_occupied": 1.0,
+                "mean_dep": 45.12281131308794
+              },
+              {
+                "index": 5,
+                "support": 1.0,
+                "tip_skin_min": 7.963475704193115,
+                "columns_occupied": 1.0,
+                "mean_dep": 44.341555733593935
+              },
+              {
+                "index": 4,
+                "support": 1.0,
+                "tip_skin_min": 6.11715841293335,
+                "columns_occupied": 1.0,
+                "mean_dep": 41.605489058453415
+              },
+              {
+                "index": 9,
+                "support": 1.0,
+                "tip_skin_min": 7.199466228485107,
+                "columns_occupied": 1.0,
+                "mean_dep": 40.586976012903115
+              },
+              {
+                "index": 18,
+                "support": 1.0,
+                "tip_skin_min": 7.300369739532471,
+                "columns_occupied": 1.0,
+                "mean_dep": 40.5233857574416
+              },
+              {
+                "index": 12,
+                "support": 1.0,
+                "tip_skin_min": 7.8980889320373535,
+                "columns_occupied": 1.0,
+                "mean_dep": 40.34684552211175
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 22288,
+            "source_overlap": 0.8983292153805927,
+            "same_dominant_hair": 0.831680643395451,
+            "depth_correlation": 0.8843313189021682
+          }
+        },
+        {
+          "pull": 2,
+          "deposit": 353.724,
+          "displaced": 114.62395596665216,
+          "picked": 0.0,
+          "balance": 0.000216,
+          "entry_stock": {
+            "tip": 173.3893256187439,
+            "belly": 1350.8069705963135,
+            "skin": 3.5300808511674404,
+            "pocket": 12.228444255888462
+          },
+          "lift_stock": {
+            "tip": 136.720929145813,
+            "belly": 1048.6368885040283,
+            "skin": 0.24062725339317836,
+            "pocket": 0.6323620630428195
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 53.853911808147835,
+            "skin": 0.5677924109995519
+          },
+          "gross_late_by_kind": [
+            0.0,
+            54.421704219147635,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 4.573778467898693,
+            "peak_um": 20.560149121455424,
+            "substantial_fraction": 0.336231884057971,
+            "runs": {
+              "runs": 70,
+              "median": 1.375,
+              "above_half": 0.809,
+              "above_one": 0.656,
+              "edge_censored": 0.58
+            }
+          },
+          "final": {
+            "mean_um": 4.629733562469482,
+            "peak_um": 40.21299362182617,
+            "substantial_fraction": 0.32065217391304346,
+            "runs": {
+              "runs": 101,
+              "median": 1.025,
+              "above_half": 0.651,
+              "above_one": 0.548,
+              "edge_censored": 0.597
+            }
+          },
+          "late_stock": {
+            "tip": 136.50184726715088,
+            "belly": 1063.7842893600464,
+            "skin": 0.21073531904888654,
+            "pocket": 0.7791323566343635
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.332244873046875,
+            "median_hair_radius_px": 7.02491569519043,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 7.875614166259766,
+                "columns_occupied": 1.0,
+                "mean_dep": 32.99623308738349
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 7.025162220001221,
+                "columns_occupied": 1.0,
+                "mean_dep": 30.55035568207576
+              },
+              {
+                "index": 18,
+                "support": 1.0,
+                "tip_skin_min": 5.750049114227295,
+                "columns_occupied": 1.0,
+                "mean_dep": 25.640785386256592
+              },
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 6.303435325622559,
+                "columns_occupied": 1.0,
+                "mean_dep": 25.3794707495333
+              },
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 4.400936603546143,
+                "columns_occupied": 1.0,
+                "mean_dep": 22.52247867135934
+              },
+              {
+                "index": 9,
+                "support": 1.0,
+                "tip_skin_min": 5.630276203155518,
+                "columns_occupied": 1.0,
+                "mean_dep": 20.430466748009867
+              },
+              {
+                "index": 6,
+                "support": 1.0,
+                "tip_skin_min": 4.4364142417907715,
+                "columns_occupied": 1.0,
+                "mean_dep": 19.801038329195347
+              },
+              {
+                "index": 12,
+                "support": 1.0,
+                "tip_skin_min": 5.837727069854736,
+                "columns_occupied": 1.0,
+                "mean_dep": 19.357413037515922
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 21097,
+            "source_overlap": 0.8775550129713865,
+            "same_dominant_hair": 0.8289234104938139,
+            "depth_correlation": 0.7278765660756362
+          }
+        },
+        {
+          "pull": 3,
+          "deposit": 199.31554,
+          "displaced": 90.40725367313892,
+          "picked": 0.0,
+          "balance": 0.000369,
+          "entry_stock": {
+            "tip": 136.720929145813,
+            "belly": 1048.6368885040283,
+            "skin": 0.24062725339317836,
+            "pocket": 0.6323620630428195
+          },
+          "lift_stock": {
+            "tip": 119.05180239677429,
+            "belly": 867.730749130249,
+            "skin": 0.04051094814111107,
+            "pocket": 0.09205312014819356
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 6.487663021177963,
+            "skin": 0.016497047573260225
+          },
+          "gross_late_by_kind": [
+            0.0,
+            6.5041600687511645,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 1.6275841873455548,
+            "peak_um": 10.689760648820084,
+            "substantial_fraction": 0.017028985507246377,
+            "runs": {
+              "runs": 33,
+              "median": 0.05,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.426
+            }
+          },
+          "final": {
+            "mean_um": 1.475696325302124,
+            "peak_um": 14.730338096618652,
+            "substantial_fraction": 0.008695652173913044,
+            "runs": {
+              "runs": 24,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "late_stock": {
+            "tip": 119.36753129959106,
+            "belly": 876.7083158493042,
+            "skin": 0.03983370700652958,
+            "pocket": 0.10229524334135931
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.3226776123046875,
+            "median_hair_radius_px": 6.941237449645996,
+            "top_hairs": [
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 3.8620901107788086,
+                "columns_occupied": 1.0,
+                "mean_dep": 17.521942298583877
+              },
+              {
+                "index": 22,
+                "support": 1.0,
+                "tip_skin_min": 3.7438547611236572,
+                "columns_occupied": 1.0,
+                "mean_dep": 11.320396683308644
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 5.453429698944092,
+                "columns_occupied": 1.0,
+                "mean_dep": 6.1222625007877856
+              },
+              {
+                "index": 24,
+                "support": 1.0,
+                "tip_skin_min": 3.867708206176758,
+                "columns_occupied": 1.0,
+                "mean_dep": 5.723208702691477
+              },
+              {
+                "index": 25,
+                "support": 1.0,
+                "tip_skin_min": 3.4716861248016357,
+                "columns_occupied": 1.0,
+                "mean_dep": 3.5544976730670443
+              },
+              {
+                "index": 26,
+                "support": 1.0,
+                "tip_skin_min": 4.343368053436279,
+                "columns_occupied": 1.0,
+                "mean_dep": 3.4780129671717144
+              },
+              {
+                "index": 21,
+                "support": 1.0,
+                "tip_skin_min": 3.017500638961792,
+                "columns_occupied": 0.6011560693641619,
+                "mean_dep": 0.4029444229534201
+              },
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 6.902557373046875,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 14573,
+            "source_overlap": 0.9142451197660962,
+            "same_dominant_hair": 0.9028360223998528,
+            "depth_correlation": 0.7589312107206863
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "pressure": 0.58,
+      "gain": 2.3125,
+      "pulls": [
+        {
+          "pull": 1,
+          "deposit": 785.84755,
+          "displaced": 128.59023926877663,
+          "picked": 0.0,
+          "balance": 3e-05,
+          "entry_stock": {
+            "tip": 391.26834297180176,
+            "belly": 1583.9251441955566,
+            "skin": 348.5635542869568,
+            "pocket": 0.0
+          },
+          "lift_stock": {
+            "tip": 173.78121900558472,
+            "belly": 1351.6742877960205,
+            "skin": 2.4475660230964422,
+            "pocket": 10.006384007632732
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 108.93085021508176,
+            "skin": 20.896731385119082
+          },
+          "gross_late_by_kind": [
+            0.0,
+            129.82758160020086,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 9.165870711334957,
+            "peak_um": 44.928404635284096,
+            "substantial_fraction": 0.6626811594202898,
+            "runs": {
+              "runs": 167,
+              "median": 0.425,
+              "above_half": 0.302,
+              "above_one": 0.0,
+              "edge_censored": 0.222
+            }
+          },
+          "final": {
+            "mean_um": 9.067447662353516,
+            "peak_um": 55.606292724609375,
+            "substantial_fraction": 0.6681159420289855,
+            "runs": {
+              "runs": 172,
+              "median": 0.4,
+              "above_half": 0.31,
+              "above_one": 0.0,
+              "edge_censored": 0.225
+            }
+          },
+          "late_stock": {
+            "tip": 173.9740116596222,
+            "belly": 1375.0443286895752,
+            "skin": 1.787829739972949,
+            "pocket": 13.281646803021431
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.3670482635498047,
+            "median_hair_radius_px": 7.222005844116211,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 10.361382484436035,
+                "columns_occupied": 0.9855491329479769,
+                "mean_dep": 55.18552201027294
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 9.061890602111816,
+                "columns_occupied": 0.9508670520231214,
+                "mean_dep": 48.94146015977786
+              },
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 8.204717636108398,
+                "columns_occupied": 0.9190751445086706,
+                "mean_dep": 47.51193541306684
+              },
+              {
+                "index": 12,
+                "support": 1.0,
+                "tip_skin_min": 7.612893104553223,
+                "columns_occupied": 0.9075144508670521,
+                "mean_dep": 43.74461267021746
+              },
+              {
+                "index": 5,
+                "support": 1.0,
+                "tip_skin_min": 8.051197052001953,
+                "columns_occupied": 0.9739884393063584,
+                "mean_dep": 43.151477101743644
+              },
+              {
+                "index": 4,
+                "support": 1.0,
+                "tip_skin_min": 6.1270036697387695,
+                "columns_occupied": 0.9739884393063584,
+                "mean_dep": 40.80487247100677
+              },
+              {
+                "index": 2,
+                "support": 1.0,
+                "tip_skin_min": 8.004688262939453,
+                "columns_occupied": 0.9075144508670521,
+                "mean_dep": 40.56672220473432
+              },
+              {
+                "index": 9,
+                "support": 1.0,
+                "tip_skin_min": 7.25354528427124,
+                "columns_occupied": 0.9797687861271677,
+                "mean_dep": 39.863879851355726
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 20563,
+            "source_overlap": 0.12637012657596192,
+            "same_dominant_hair": 0.08804869941187451,
+            "depth_correlation": -0.08181355808755535
+          }
+        },
+        {
+          "pull": 2,
+          "deposit": 350.75596,
+          "displaced": 114.19738804774829,
+          "picked": 0.0,
+          "balance": 8.571394914724806e-05,
+          "entry_stock": {
+            "tip": 173.78121900558472,
+            "belly": 1351.6742877960205,
+            "skin": 2.4475660230964422,
+            "pocket": 10.006384007632732
+          },
+          "lift_stock": {
+            "tip": 136.6958396434784,
+            "belly": 1049.7440872192383,
+            "skin": 0.19669669644953558,
+            "pocket": 0.5169863000046462
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 53.82850322246964,
+            "skin": 0.4582332378897779
+          },
+          "gross_late_by_kind": [
+            0.0,
+            54.286736460359194,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 4.578064071770257,
+            "peak_um": 20.537507114726168,
+            "substantial_fraction": 0.33442028985507244,
+            "runs": {
+              "runs": 70,
+              "median": 1.1,
+              "above_half": 0.802,
+              "above_one": 0.606,
+              "edge_censored": 0.585
+            }
+          },
+          "final": {
+            "mean_um": 4.632266998291016,
+            "peak_um": 42.6895866394043,
+            "substantial_fraction": 0.3199275362318841,
+            "runs": {
+              "runs": 105,
+              "median": 1.025,
+              "above_half": 0.609,
+              "above_one": 0.551,
+              "edge_censored": 0.598
+            }
+          },
+          "late_stock": {
+            "tip": 136.47488379478455,
+            "belly": 1064.9007053375244,
+            "skin": 0.17234830462445228,
+            "pocket": 0.6359812885057181
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.328704833984375,
+            "median_hair_radius_px": 7.02491569519043,
+            "top_hairs": [
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 7.906211853027344,
+                "columns_occupied": 1.0,
+                "mean_dep": 33.408877582453684
+              },
+              {
+                "index": 19,
+                "support": 1.0,
+                "tip_skin_min": 7.028932094573975,
+                "columns_occupied": 1.0,
+                "mean_dep": 30.576455813618004
+              },
+              {
+                "index": 18,
+                "support": 1.0,
+                "tip_skin_min": 5.767478942871094,
+                "columns_occupied": 1.0,
+                "mean_dep": 25.7977178366754
+              },
+              {
+                "index": 10,
+                "support": 1.0,
+                "tip_skin_min": 6.300980091094971,
+                "columns_occupied": 1.0,
+                "mean_dep": 25.33944614872512
+              },
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 4.4131059646606445,
+                "columns_occupied": 1.0,
+                "mean_dep": 22.610321614947352
+              },
+              {
+                "index": 9,
+                "support": 1.0,
+                "tip_skin_min": 5.652318477630615,
+                "columns_occupied": 1.0,
+                "mean_dep": 20.74828501794168
+              },
+              {
+                "index": 6,
+                "support": 1.0,
+                "tip_skin_min": 4.438439846038818,
+                "columns_occupied": 1.0,
+                "mean_dep": 19.78985760346035
+              },
+              {
+                "index": 17,
+                "support": 1.0,
+                "tip_skin_min": 4.529419422149658,
+                "columns_occupied": 1.0,
+                "mean_dep": 19.19360938117109
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 21068,
+            "source_overlap": 0.88270022150962,
+            "same_dominant_hair": 0.833738039952569,
+            "depth_correlation": 0.7343625069418077
+          }
+        },
+        {
+          "pull": 3,
+          "deposit": 199.422,
+          "displaced": 90.34568367760109,
+          "picked": 0.0,
+          "balance": 1.980678450763662e-05,
+          "entry_stock": {
+            "tip": 136.6958396434784,
+            "belly": 1049.7440872192383,
+            "skin": 0.19669669644953558,
+            "pocket": 0.5169863000046462
+          },
+          "lift_stock": {
+            "tip": 119.05315732955933,
+            "belly": 868.5678730010986,
+            "skin": 0.03382097283365243,
+            "pocket": 0.07668991985701723
+          },
+          "late_span_px": [
+            1064,
+            1410
+          ],
+          "depositing_store_late": {
+            "tip": 6.466523915580393,
+            "skin": 0.013773887121607195
+          },
+          "gross_late_by_kind": [
+            0.0,
+            6.480297802701666,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "as_laid": {
+            "mean_um": 1.62403916902152,
+            "peak_um": 10.644578059291234,
+            "substantial_fraction": 0.017028985507246377,
+            "runs": {
+              "runs": 34,
+              "median": 0.05,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.426
+            }
+          },
+          "final": {
+            "mean_um": 1.474726915359497,
+            "peak_um": 14.740372657775879,
+            "substantial_fraction": 0.009057971014492754,
+            "runs": {
+              "runs": 25,
+              "median": 0.025,
+              "above_half": 0.0,
+              "above_one": 0.0,
+              "edge_censored": 0.0
+            }
+          },
+          "late_stock": {
+            "tip": 119.36518359184265,
+            "belly": 877.5651712417603,
+            "skin": 0.03327582057799691,
+            "pocket": 0.08511154862935655
+          },
+          "contact": {
+            "supported_count_range": [
+              28,
+              28
+            ],
+            "median_relative_delta_y_px": 0.322479248046875,
+            "median_hair_radius_px": 6.941237449645996,
+            "top_hairs": [
+              {
+                "index": 23,
+                "support": 1.0,
+                "tip_skin_min": 3.8702337741851807,
+                "columns_occupied": 1.0,
+                "mean_dep": 17.61383246381309
+              },
+              {
+                "index": 22,
+                "support": 1.0,
+                "tip_skin_min": 3.73543643951416,
+                "columns_occupied": 1.0,
+                "mean_dep": 11.231029888673275
+              },
+              {
+                "index": 27,
+                "support": 1.0,
+                "tip_skin_min": 5.443380832672119,
+                "columns_occupied": 1.0,
+                "mean_dep": 6.018480605295628
+              },
+              {
+                "index": 24,
+                "support": 1.0,
+                "tip_skin_min": 3.8732070922851562,
+                "columns_occupied": 1.0,
+                "mean_dep": 5.792896713469045
+              },
+              {
+                "index": 25,
+                "support": 1.0,
+                "tip_skin_min": 3.471801519393921,
+                "columns_occupied": 1.0,
+                "mean_dep": 3.544886104280405
+              },
+              {
+                "index": 26,
+                "support": 1.0,
+                "tip_skin_min": 4.328165054321289,
+                "columns_occupied": 1.0,
+                "mean_dep": 3.3371286004797733
+              },
+              {
+                "index": 21,
+                "support": 1.0,
+                "tip_skin_min": 3.0224034786224365,
+                "columns_occupied": 0.6098265895953757,
+                "mean_dep": 0.4084576902232399
+              },
+              {
+                "index": 20,
+                "support": 1.0,
+                "tip_skin_min": 6.918698787689209,
+                "columns_occupied": 0.0,
+                "mean_dep": 0.0
+              }
+            ]
+          },
+          "direct_sources_at_third_width": {
+            "paired_sites": 14565,
+            "source_overlap": 0.9137875903776321,
+            "same_dominant_hair": 0.9009296883115988,
+            "depth_correlation": 0.7591063644782875
+          }
+        }
+      ]
+    }
+  ],
+  "photo": null,
+  "visual": [
+    {
+      "name": "Even / current",
+      "pull": 1,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.006,
+              "along": {
+                "runs": 12,
+                "median": 0.038,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.056
+              },
+              "along_raw": {
+                "runs": 14,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.062
+              },
+              "across": {
+                "runs": 16,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": {
+                "runs": 1,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "along_raw": {
+                "runs": 1,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "across": {
+                "runs": 1,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.097,
+              "coverage": 0.25,
+              "along": {
+                "runs": 67,
+                "median": 0.975,
+                "above_half": 0.573,
+                "above_one": 0.481,
+                "edge_censored": 0.561
+              },
+              "along_raw": {
+                "runs": 99,
+                "median": 0.425,
+                "above_half": 0.426,
+                "above_one": 0.426,
+                "edge_censored": 0.529
+              },
+              "across": {
+                "runs": 257,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.425
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Even / current",
+      "pull": 2,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 0.661,
+              "along": {
+                "runs": 192,
+                "median": 0.525,
+                "above_half": 0.575,
+                "above_one": 0.0,
+                "edge_censored": 0.023
+              },
+              "along_raw": {
+                "runs": 456,
+                "median": 0.25,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.026
+              },
+              "across": {
+                "runs": 76,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Even / current",
+      "pull": 3,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 1.0,
+              "along": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "along_raw": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "across": {
+                "runs": 115,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Even / group gate, matched first dose",
+      "pull": 1,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.014,
+              "along": {
+                "runs": 13,
+                "median": 0.2,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.049
+              },
+              "along_raw": {
+                "runs": 15,
+                "median": 0.125,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.051
+              },
+              "across": {
+                "runs": 38,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.001,
+              "along": {
+                "runs": 2,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.5
+              },
+              "along_raw": {
+                "runs": 2,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.5
+              },
+              "across": {
+                "runs": 2,
+                "median": 0.025,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 0.07,
+              "coverage": 0.25,
+              "along": {
+                "runs": 72,
+                "median": 0.525,
+                "above_half": 0.519,
+                "above_one": 0.081,
+                "edge_censored": 0.386
+              },
+              "along_raw": {
+                "runs": 95,
+                "median": 0.475,
+                "above_half": 0.472,
+                "above_one": 0.0,
+                "edge_censored": 0.338
+              },
+              "across": {
+                "runs": 216,
+                "median": 0.125,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.652
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Even / group gate, matched first dose",
+      "pull": 2,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 0.652,
+              "along": {
+                "runs": 192,
+                "median": 0.525,
+                "above_half": 0.575,
+                "above_one": 0.0,
+                "edge_censored": 0.023
+              },
+              "along_raw": {
+                "runs": 480,
+                "median": 0.25,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.027
+              },
+              "across": {
+                "runs": 75,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Even / group gate, matched first dose",
+      "pull": 3,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 1.0,
+              "along": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "along_raw": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "across": {
+                "runs": 115,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Wipe left / current",
+      "pull": 1,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.799,
+              "along": {
+                "runs": 46,
+                "median": 2.875,
+                "above_half": 0.958,
+                "above_one": 0.931,
+                "edge_censored": 0.868
+              },
+              "along_raw": {
+                "runs": 100,
+                "median": 2.875,
+                "above_half": 0.913,
+                "above_one": 0.887,
+                "edge_censored": 0.845
+              },
+              "across": {
+                "runs": 156,
+                "median": 0.475,
+                "above_half": 0.287,
+                "above_one": 0.0,
+                "edge_censored": 0.03
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.681,
+              "along": {
+                "runs": 42,
+                "median": 2.875,
+                "above_half": 0.953,
+                "above_one": 0.894,
+                "edge_censored": 0.862
+              },
+              "along_raw": {
+                "runs": 107,
+                "median": 1.725,
+                "above_half": 0.88,
+                "above_one": 0.761,
+                "edge_censored": 0.759
+              },
+              "across": {
+                "runs": 253,
+                "median": 0.35,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            },
+            "rank_25": {
+              "level": 1.182,
+              "coverage": 0.25,
+              "along": {
+                "runs": 69,
+                "median": 1.0,
+                "above_half": 0.699,
+                "above_one": 0.551,
+                "edge_censored": 0.495
+              },
+              "along_raw": {
+                "runs": 147,
+                "median": 0.95,
+                "above_half": 0.596,
+                "above_one": 0.452,
+                "edge_censored": 0.461
+              },
+              "across": {
+                "runs": 330,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Wipe left / current",
+      "pull": 2,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": -0.128,
+              "coverage": 0.252,
+              "along": {
+                "runs": 143,
+                "median": 0.425,
+                "above_half": 0.069,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "along_raw": {
+                "runs": 243,
+                "median": 0.125,
+                "above_half": 0.04,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "across": {
+                "runs": 47,
+                "median": 0.6,
+                "above_half": 0.967,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Wipe left / current",
+      "pull": 3,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 1.0,
+              "along": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "along_raw": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "across": {
+                "runs": 115,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Wipe left / group gate, matched first dose",
+      "pull": 1,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.659,
+              "along": {
+                "runs": 105,
+                "median": 0.675,
+                "above_half": 0.835,
+                "above_one": 0.153,
+                "edge_censored": 0.247
+              },
+              "along_raw": {
+                "runs": 153,
+                "median": 0.675,
+                "above_half": 0.783,
+                "above_one": 0.084,
+                "edge_censored": 0.156
+              },
+              "across": {
+                "runs": 233,
+                "median": 0.35,
+                "above_half": 0.111,
+                "above_one": 0.0,
+                "edge_censored": 0.043
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.53,
+              "along": {
+                "runs": 101,
+                "median": 0.65,
+                "above_half": 0.79,
+                "above_one": 0.03,
+                "edge_censored": 0.136
+              },
+              "along_raw": {
+                "runs": 127,
+                "median": 0.625,
+                "above_half": 0.747,
+                "above_one": 0.03,
+                "edge_censored": 0.131
+              },
+              "across": {
+                "runs": 286,
+                "median": 0.225,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.008
+              }
+            },
+            "rank_25": {
+              "level": 1.178,
+              "coverage": 0.25,
+              "along": {
+                "runs": 81,
+                "median": 0.525,
+                "above_half": 0.588,
+                "above_one": 0.0,
+                "edge_censored": 0.111
+              },
+              "along_raw": {
+                "runs": 127,
+                "median": 0.525,
+                "above_half": 0.53,
+                "above_one": 0.0,
+                "edge_censored": 0.099
+              },
+              "across": {
+                "runs": 403,
+                "median": 0.05,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Wipe left / group gate, matched first dose",
+      "pull": 2,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": -0.127,
+              "coverage": 0.251,
+              "along": {
+                "runs": 167,
+                "median": 0.425,
+                "above_half": 0.041,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "along_raw": {
+                "runs": 264,
+                "median": 0.125,
+                "above_half": 0.04,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "across": {
+                "runs": 47,
+                "median": 0.6,
+                "above_half": 0.97,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Wipe left / group gate, matched first dose",
+      "pull": 3,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 1.0,
+              "along": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "along_raw": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "across": {
+                "runs": 115,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Loaded / current",
+      "pull": 1,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.656,
+              "along": {
+                "runs": 58,
+                "median": 2.2,
+                "above_half": 0.913,
+                "above_one": 0.819,
+                "edge_censored": 0.745
+              },
+              "along_raw": {
+                "runs": 167,
+                "median": 1.1,
+                "above_half": 0.744,
+                "above_one": 0.587,
+                "edge_censored": 0.595
+              },
+              "across": {
+                "runs": 357,
+                "median": 0.225,
+                "above_half": 0.088,
+                "above_one": 0.0,
+                "edge_censored": 0.147
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.285,
+              "along": {
+                "runs": 67,
+                "median": 1.075,
+                "above_half": 0.73,
+                "above_one": 0.535,
+                "edge_censored": 0.471
+              },
+              "along_raw": {
+                "runs": 141,
+                "median": 0.75,
+                "above_half": 0.662,
+                "above_one": 0.447,
+                "edge_censored": 0.435
+              },
+              "across": {
+                "runs": 293,
+                "median": 0.075,
+                "above_half": 0.025,
+                "above_one": 0.0,
+                "edge_censored": 0.025
+              }
+            },
+            "rank_25": {
+              "level": 0.776,
+              "coverage": 0.25,
+              "along": {
+                "runs": 73,
+                "median": 0.95,
+                "above_half": 0.725,
+                "above_one": 0.481,
+                "edge_censored": 0.473
+              },
+              "along_raw": {
+                "runs": 131,
+                "median": 0.925,
+                "above_half": 0.609,
+                "above_one": 0.409,
+                "edge_censored": 0.443
+              },
+              "across": {
+                "runs": 277,
+                "median": 0.075,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Loaded / current",
+      "pull": 2,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": -0.238,
+              "coverage": 0.255,
+              "along": {
+                "runs": 163,
+                "median": 0.25,
+                "above_half": 0.069,
+                "above_one": 0.069,
+                "edge_censored": 0.0
+              },
+              "along_raw": {
+                "runs": 283,
+                "median": 0.15,
+                "above_half": 0.051,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "across": {
+                "runs": 57,
+                "median": 0.6,
+                "above_half": 0.955,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Loaded / current",
+      "pull": 3,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 1.0,
+              "along": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "along_raw": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "across": {
+                "runs": 115,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Loaded / group gate, matched first dose",
+      "pull": 1,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.509,
+              "along": {
+                "runs": 102,
+                "median": 0.625,
+                "above_half": 0.767,
+                "above_one": 0.0,
+                "edge_censored": 0.116
+              },
+              "along_raw": {
+                "runs": 131,
+                "median": 0.6,
+                "above_half": 0.637,
+                "above_one": 0.0,
+                "edge_censored": 0.101
+              },
+              "across": {
+                "runs": 329,
+                "median": 0.2,
+                "above_half": 0.115,
+                "above_one": 0.0,
+                "edge_censored": 0.225
+              }
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.35,
+              "along": {
+                "runs": 107,
+                "median": 0.5,
+                "above_half": 0.551,
+                "above_one": 0.0,
+                "edge_censored": 0.06
+              },
+              "along_raw": {
+                "runs": 158,
+                "median": 0.375,
+                "above_half": 0.436,
+                "above_one": 0.0,
+                "edge_censored": 0.042
+              },
+              "across": {
+                "runs": 314,
+                "median": 0.1,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.064
+              }
+            },
+            "rank_25": {
+              "level": 0.889,
+              "coverage": 0.25,
+              "along": {
+                "runs": 93,
+                "median": 0.375,
+                "above_half": 0.312,
+                "above_one": 0.0,
+                "edge_censored": 0.035
+              },
+              "along_raw": {
+                "runs": 124,
+                "median": 0.3,
+                "above_half": 0.326,
+                "above_one": 0.0,
+                "edge_censored": 0.032
+              },
+              "across": {
+                "runs": 276,
+                "median": 0.087,
+                "above_half": 0.0,
+                "above_one": 0.0,
+                "edge_censored": 0.001
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Loaded / group gate, matched first dose",
+      "pull": 2,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": -0.236,
+              "coverage": 0.254,
+              "along": {
+                "runs": 164,
+                "median": 0.25,
+                "above_half": 0.069,
+                "above_one": 0.069,
+                "edge_censored": 0.0
+              },
+              "along_raw": {
+                "runs": 285,
+                "median": 0.15,
+                "above_half": 0.049,
+                "above_one": 0.0,
+                "edge_censored": 0.0
+              },
+              "across": {
+                "runs": 56,
+                "median": 0.6,
+                "above_half": 0.96,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Loaded / group gate, matched first dose",
+      "pull": 3,
+      "readouts": {
+        "late": {
+          "x": [
+            1064,
+            1410
+          ],
+          "shape": [
+            24,
+            115
+          ],
+          "readouts": {
+            "strong_50": {
+              "level": 0.5,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "strong_75": {
+              "level": 0.75,
+              "coverage": 0.0,
+              "along": null,
+              "along_raw": null,
+              "across": null
+            },
+            "rank_25": {
+              "level": 0.0,
+              "coverage": 1.0,
+              "along": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "along_raw": {
+                "runs": 24,
+                "median": 2.875,
+                "above_half": 1.0,
+                "above_one": 1.0,
+                "edge_censored": 1.0
+              },
+              "across": {
+                "runs": 115,
+                "median": 0.6,
+                "above_half": 1.0,
+                "above_one": 0.0,
+                "edge_censored": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

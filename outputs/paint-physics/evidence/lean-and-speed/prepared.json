@@ -1,0 +1,1289 @@
+{
+  "kernel": "2134bdc0f99346eb",
+  "support": "prepared",
+  "pitch_um": 50,
+  "half_step": false,
+  "exchange_only": false,
+  "rows": [
+    {
+      "name": "steady",
+      "wipe": "Wipe left",
+      "first": {
+        "direct": {
+          "mean_um": 5.083870577812082,
+          "peak_um": 20.22174804565111,
+          "substantial_fraction": 0.44382608695652176,
+          "runs": {
+            "runs": 74,
+            "median": 1.725,
+            "above_half": 0.816,
+            "above_one": 0.641,
+            "edge_censored": 0.699
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 5.018897804054055,
+          "peak_um": 19.96331049484167,
+          "substantial_fraction": 0.43756521739130433,
+          "runs": {
+            "runs": 71,
+            "median": 1.725,
+            "above_half": 0.814,
+            "above_one": 0.643,
+            "edge_censored": 0.707
+          }
+        },
+        "final": {
+          "mean_um": 5.018898010253906,
+          "peak_um": 21.467201232910156,
+          "substantial_fraction": 0.41843478260869565,
+          "runs": {
+            "runs": 88,
+            "median": 2.7,
+            "above_half": 0.754,
+            "above_one": 0.632,
+            "edge_censored": 0.715
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.710779190063477,
+          "p90_um": 21.583324432373047,
+          "below_p10_direct_um": 6.010240475462836,
+          "above_p90_direct_um": 4.668985713211559
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 5353,
+            "source_overlap": 0.9341951075149834,
+            "same_dominant_hair": 0.9059107026954626,
+            "depth_correlation": 0.9000040880680507
+          },
+          "0.3333333333333333": {
+            "paired_sites": 4946,
+            "source_overlap": 0.8750736063033794,
+            "same_dominant_hair": 0.8336892915249757,
+            "depth_correlation": 0.8462604128882817
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 51.09229805018379,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 325.94993,
+        "pressure_moved": 83.48820365697345,
+        "balance": 2.8216946020620526e-05,
+        "rgb_sha256": "74437b992f0ffe4668ddbdbe55c4d3e1a3fd209791384e9c3f58ba04b88f0c42"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 8.009088516235352,
+          "p95_um": 18.535539627075195,
+          "bare": 0.0,
+          "coverage_5um": 0.6852380952380952,
+          "median_run_widths_5um": 4.2,
+          "native_5um": 0.6748176748176749
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 5.018898010253906,
+          "p95_um": 14.010687828063965,
+          "bare": 0.0,
+          "coverage_5um": 0.41843478260869565,
+          "median_run_widths_5um": 2.7,
+          "native_5um": 0.4163411966880175
+        }
+      },
+      "followup": [
+        {
+          "deposit": 53.1395,
+          "donor": 53.13949573545523,
+          "pickup": 0.0,
+          "inventory": [
+            74.11266458034515,
+            515.0443239212036,
+            1.4747111076576402,
+            3.014320645751579
+          ],
+          "balance": 8.09471938509887e-05,
+          "rgb_sha256": "96c95e6959d764ebc28ecbbadccd2bfaaf31b2180814ca757999624db4c02a15"
+        },
+        {
+          "deposit": 41.63463,
+          "donor": 41.63463024791258,
+          "pickup": 0.0,
+          "inventory": [
+            70.16327166557312,
+            479.1453104019165,
+            0.9956039257707516,
+            1.7072097733617164
+          ],
+          "balance": 7.526245997269143e-05,
+          "rgb_sha256": "5a98167bda43cd596c5621625ee2cebfb9da51fbeb7bd95f5a55945c67b32679"
+        }
+      ]
+    },
+    {
+      "name": "lean alone",
+      "wipe": "Wipe left",
+      "first": {
+        "direct": {
+          "mean_um": 5.136895200051134,
+          "peak_um": 24.58950059528206,
+          "substantial_fraction": 0.448,
+          "runs": {
+            "runs": 65,
+            "median": 1.7,
+            "above_half": 0.811,
+            "above_one": 0.7,
+            "edge_censored": 0.583
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 5.037932305499139,
+          "peak_um": 24.115780953411065,
+          "substantial_fraction": 0.43826086956521737,
+          "runs": {
+            "runs": 67,
+            "median": 1.7,
+            "above_half": 0.82,
+            "above_one": 0.665,
+            "edge_censored": 0.594
+          }
+        },
+        "final": {
+          "mean_um": 5.037932395935059,
+          "peak_um": 21.677364349365234,
+          "substantial_fraction": 0.4031304347826087,
+          "runs": {
+            "runs": 86,
+            "median": 1.175,
+            "above_half": 0.774,
+            "above_one": 0.551,
+            "edge_censored": 0.533
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.751564025878906,
+          "p90_um": 21.639205932617188,
+          "below_p10_direct_um": 6.1482395890505375,
+          "above_p90_direct_um": 4.848030681840381
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 5197,
+            "source_overlap": 0.8924521048528411,
+            "same_dominant_hair": 0.8297473873435279,
+            "depth_correlation": 0.8526169831413445
+          },
+          "0.3333333333333333": {
+            "paired_sites": 4798,
+            "source_overlap": 0.8068926875248611,
+            "same_dominant_hair": 0.7095582153028738,
+            "depth_correlation": 0.773830430537059
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 51.55041751635087,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 326.54973,
+        "pressure_moved": 105.24096313195193,
+        "balance": 5.5e-05,
+        "rgb_sha256": "fab295b51f3ef5b973fd75c8b4000ac6cda971c307f68a14a3f7c7358e4dcc03"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 7.938864707946777,
+          "p95_um": 18.617660522460938,
+          "bare": 0.0,
+          "coverage_5um": 0.665,
+          "median_run_widths_5um": 2.775,
+          "native_5um": 0.6571214071214071
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 5.037932395935059,
+          "p95_um": 13.720704078674316,
+          "bare": 0.0,
+          "coverage_5um": 0.4031304347826087,
+          "median_run_widths_5um": 1.175,
+          "native_5um": 0.40946727073894706
+        }
+      },
+      "followup": [
+        {
+          "deposit": 52.82269,
+          "donor": 52.82269296074872,
+          "pickup": 0.0,
+          "inventory": [
+            74.11024963855743,
+            514.9412755966187,
+            1.427523149526678,
+            2.8839715964060453
+          ],
+          "balance": 7.9e-05,
+          "rgb_sha256": "54f57f63122a0baeb57afd9e6189ed8e9e634ea53edb91349479924294f659f0"
+        },
+        {
+          "deposit": 41.53588,
+          "donor": 41.53588115458338,
+          "pickup": 0.0,
+          "inventory": [
+            70.16745150089264,
+            479.04341983795166,
+            0.9697714180326784,
+            1.6465160883963421
+          ],
+          "balance": 5.9e-05,
+          "rgb_sha256": "41897dea9de5173320678571a5cc140dafb4b55988b3661eead7b6cadc6f38fd"
+        }
+      ]
+    },
+    {
+      "name": "speed alone",
+      "wipe": "Wipe left",
+      "first": {
+        "direct": {
+          "mean_um": 5.058474272059705,
+          "peak_um": 20.15655799594242,
+          "substantial_fraction": 0.4410434782608696,
+          "runs": {
+            "runs": 69,
+            "median": 1.725,
+            "above_half": 0.815,
+            "above_one": 0.616,
+            "edge_censored": 0.717
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 4.971072024878925,
+          "peak_um": 19.80828530154405,
+          "substantial_fraction": 0.42817391304347824,
+          "runs": {
+            "runs": 74,
+            "median": 1.725,
+            "above_half": 0.789,
+            "above_one": 0.601,
+            "edge_censored": 0.729
+          }
+        },
+        "final": {
+          "mean_um": 4.971072196960449,
+          "peak_um": 20.830562591552734,
+          "substantial_fraction": 0.41634782608695653,
+          "runs": {
+            "runs": 103,
+            "median": 1.1,
+            "above_half": 0.744,
+            "above_one": 0.596,
+            "edge_censored": 0.695
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.710779190063477,
+          "p90_um": 21.581161499023438,
+          "below_p10_direct_um": 5.958718342244989,
+          "above_p90_direct_um": 4.697850952664081
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 5358,
+            "source_overlap": 0.9358723096539311,
+            "same_dominant_hair": 0.908710894534001,
+            "depth_correlation": 0.9088014795018883
+          },
+          "0.3333333333333333": {
+            "paired_sites": 4952,
+            "source_overlap": 0.878225869008127,
+            "same_dominant_hair": 0.8344306041846917,
+            "depth_correlation": 0.8538252444302424
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 50.81672159212032,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 326.00566,
+        "pressure_moved": 101.35261063174119,
+        "balance": 2.936775513262546e-05,
+        "rgb_sha256": "c39472177883d3688ecc84d29092691c40af6210ef6acb497f8b70c37c4dfb16"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 8.006051063537598,
+          "p95_um": 18.476892471313477,
+          "bare": 0.0,
+          "coverage_5um": 0.6847619047619048,
+          "median_run_widths_5um": 4.175,
+          "native_5um": 0.6736379236379236
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 4.971072196960449,
+          "p95_um": 13.664104461669922,
+          "bare": 0.0,
+          "coverage_5um": 0.41634782608695653,
+          "median_run_widths_5um": 1.1,
+          "native_5um": 0.4135291360724887
+        }
+      },
+      "followup": [
+        {
+          "deposit": 53.12917,
+          "donor": 53.12916686783991,
+          "pickup": 0.0,
+          "inventory": [
+            74.09836089611053,
+            514.9791421890259,
+            1.4839757023728453,
+            3.03920627182737
+          ],
+          "balance": 1.1e-05,
+          "rgb_sha256": "b807143e2233e17f2b659d382f3b9838eea7903d9fd09fe614d64fea0f3a728a"
+        },
+        {
+          "deposit": 41.6356,
+          "donor": 41.63560084933721,
+          "pickup": 0.0,
+          "inventory": [
+            70.15307855606079,
+            479.09123516082764,
+            1.0010091002393438,
+            1.719804190099273
+          ],
+          "balance": 3.212365913896065e-05,
+          "rgb_sha256": "6c19bdc2624b1156f2290f0319c905567c77ba9186dd3dd29f29964fba61f75c"
+        }
+      ]
+    },
+    {
+      "name": "lean and slower first",
+      "wipe": "Wipe left",
+      "first": {
+        "direct": {
+          "mean_um": 5.127042261583307,
+          "peak_um": 24.814959045710197,
+          "substantial_fraction": 0.4459130434782609,
+          "runs": {
+            "runs": 64,
+            "median": 1.7,
+            "above_half": 0.813,
+            "above_one": 0.702,
+            "edge_censored": 0.585
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 5.028038221566943,
+          "peak_um": 24.3357780534304,
+          "substantial_fraction": 0.43443478260869567,
+          "runs": {
+            "runs": 70,
+            "median": 1.7,
+            "above_half": 0.825,
+            "above_one": 0.669,
+            "edge_censored": 0.601
+          }
+        },
+        "final": {
+          "mean_um": 5.028038024902344,
+          "peak_um": 21.88228416442871,
+          "substantial_fraction": 0.4027826086956522,
+          "runs": {
+            "runs": 85,
+            "median": 1.175,
+            "above_half": 0.797,
+            "above_one": 0.552,
+            "edge_censored": 0.533
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.751564025878906,
+          "p90_um": 21.639205932617188,
+          "below_p10_direct_um": 6.123360524249194,
+          "above_p90_direct_um": 4.848759534273281
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 5201,
+            "source_overlap": 0.8919819973539481,
+            "same_dominant_hair": 0.8309659070813001,
+            "depth_correlation": 0.8521581252228466
+          },
+          "0.3333333333333333": {
+            "paired_sites": 4800,
+            "source_overlap": 0.8060227091119967,
+            "same_dominant_hair": 0.7103746337044817,
+            "depth_correlation": 0.773199074541196
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 51.45221507413939,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 326.46534,
+        "pressure_moved": 105.25444144664387,
+        "balance": 0.00010626638641042518,
+        "rgb_sha256": "9e29e310cbd9da90da9dd83634163e07127834fffc59b30570a81a2ee3891d5a"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 7.940663814544678,
+          "p95_um": 18.609766006469727,
+          "bare": 0.0,
+          "coverage_5um": 0.6657142857142857,
+          "median_run_widths_5um": 2.775,
+          "native_5um": 0.6572286572286572
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 5.028038024902344,
+          "p95_um": 13.669469833374023,
+          "bare": 0.0,
+          "coverage_5um": 0.4027826086956522,
+          "median_run_widths_5um": 1.175,
+          "native_5um": 0.40884236837994065
+        }
+      },
+      "followup": [
+        {
+          "deposit": 52.80592,
+          "donor": 52.805922810245015,
+          "pickup": 0.0,
+          "inventory": [
+            74.1184264421463,
+            515.033088684082,
+            1.4278587372100446,
+            2.8850741406761538
+          ],
+          "balance": 0.0001936873503609604,
+          "rgb_sha256": "3ba700d6e6ba9ed450252af670370cf1737460f021a2f57ff0715408206e0528"
+        },
+        {
+          "deposit": 41.55556,
+          "donor": 41.55555968760174,
+          "pickup": 0.0,
+          "inventory": [
+            70.17573988437653,
+            479.1163721084595,
+            0.9698873736977021,
+            1.646894779056342
+          ],
+          "balance": 0.00019951979902543826,
+          "rgb_sha256": "00c186e854281529246645e5e49815a65eceba78a34e603c5ed55e5b246c1d30"
+        }
+      ]
+    },
+    {
+      "name": "lean and faster first",
+      "wipe": "Wipe left",
+      "first": {
+        "direct": {
+          "mean_um": 5.1450787353553515,
+          "peak_um": 24.367460856865364,
+          "substantial_fraction": 0.4514782608695652,
+          "runs": {
+            "runs": 61,
+            "median": 1.7,
+            "above_half": 0.811,
+            "above_one": 0.701,
+            "edge_censored": 0.594
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 5.046055425910015,
+          "peak_um": 23.898479381373935,
+          "substantial_fraction": 0.4389565217391304,
+          "runs": {
+            "runs": 66,
+            "median": 1.7,
+            "above_half": 0.819,
+            "above_one": 0.664,
+            "edge_censored": 0.593
+          }
+        },
+        "final": {
+          "mean_um": 5.046055316925049,
+          "peak_um": 21.486265182495117,
+          "substantial_fraction": 0.4031304347826087,
+          "runs": {
+            "runs": 85,
+            "median": 1.175,
+            "above_half": 0.79,
+            "above_one": 0.567,
+            "edge_censored": 0.549
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.751564025878906,
+          "p90_um": 21.639205932617188,
+          "below_p10_direct_um": 6.174144524328691,
+          "above_p90_direct_um": 4.847637963899444
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 5198,
+            "source_overlap": 0.8927758051780654,
+            "same_dominant_hair": 0.8288322548490725,
+            "depth_correlation": 0.852839351322575
+          },
+          "0.3333333333333333": {
+            "paired_sites": 4797,
+            "source_overlap": 0.8080489036538855,
+            "same_dominant_hair": 0.709208324298585,
+            "depth_correlation": 0.7734157220289922
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 51.625902427714,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 326.55322,
+        "pressure_moved": 105.1889463131764,
+        "balance": 0.000106,
+        "rgb_sha256": "70c3e3b0c352e5b0302fe53a7d05b71ff299fd6b07fdea13b45ecc19af4eaa2e"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 7.934885025024414,
+          "p95_um": 18.64949607849121,
+          "bare": 0.0,
+          "coverage_5um": 0.6652380952380952,
+          "median_run_widths_5um": 2.775,
+          "native_5um": 0.657014157014157
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 5.046055316925049,
+          "p95_um": 13.788888931274414,
+          "bare": 0.0,
+          "coverage_5um": 0.4031304347826087,
+          "median_run_widths_5um": 1.175,
+          "native_5um": 0.40962349632869866
+        }
+      },
+      "followup": [
+        {
+          "deposit": 52.85055,
+          "donor": 52.850554253146825,
+          "pickup": 0.0,
+          "inventory": [
+            74.10870742797852,
+            514.9126977920532,
+            1.4270574937545462,
+            2.8831782363534453
+          ],
+          "balance": 0.000106,
+          "rgb_sha256": "ebc31c748821a1672aa584d5c63b856d0085b401c3f661343a95243c344a9676"
+        },
+        {
+          "deposit": 41.52849,
+          "donor": 41.52849134322236,
+          "pickup": 0.0,
+          "inventory": [
+            70.16450333595276,
+            479.0229024887085,
+            0.9695317667786867,
+            1.6461512893438652
+          ],
+          "balance": 0.000166,
+          "rgb_sha256": "beb41de94aa0c52d489143739df558486cbb8a4441e9ec1740ff003a8fb4eaae"
+        }
+      ]
+    },
+    {
+      "name": "steady",
+      "wipe": "Loaded",
+      "first": {
+        "direct": {
+          "mean_um": 8.817428889635055,
+          "peak_um": 21.951030739583075,
+          "substantial_fraction": 0.7582608695652174,
+          "runs": {
+            "runs": 37,
+            "median": 2.875,
+            "above_half": 0.955,
+            "above_one": 0.896,
+            "edge_censored": 0.925
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 8.674607117052023,
+          "peak_um": 21.595475264229346,
+          "substantial_fraction": 0.7530434782608696,
+          "runs": {
+            "runs": 38,
+            "median": 2.875,
+            "above_half": 0.957,
+            "above_one": 0.898,
+            "edge_censored": 0.926
+          }
+        },
+        "final": {
+          "mean_um": 8.674607276916504,
+          "peak_um": 24.64458656311035,
+          "substantial_fraction": 0.7756521739130435,
+          "runs": {
+            "runs": 55,
+            "median": 2.875,
+            "above_half": 0.924,
+            "above_one": 0.83,
+            "edge_censored": 0.827
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.45561408996582,
+          "p90_um": 22.27120590209961,
+          "below_p10_direct_um": 7.135763391321265,
+          "above_p90_direct_um": 9.017561119809306
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 6062,
+            "source_overlap": 0.9381231899409499,
+            "same_dominant_hair": 0.8821557523277114,
+            "depth_correlation": 0.9241502538148785
+          },
+          "0.3333333333333333": {
+            "paired_sites": 5655,
+            "source_overlap": 0.8881500078539902,
+            "same_dominant_hair": 0.7948471166447301,
+            "depth_correlation": 0.8675163395800689
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 129.66484304244995,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 784.15066,
+        "pressure_moved": 162.3899261690237,
+        "balance": 0.00015698391962359892,
+        "rgb_sha256": "3c5c6ef36d15c368542f37a50e0df206842657ea7b5e1499e6c2c7ca7de0f825"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 13.06989860534668,
+          "p95_um": 22.572221755981445,
+          "bare": 0.0,
+          "coverage_5um": 0.9752380952380952,
+          "median_run_widths_5um": 4.2,
+          "native_5um": 0.9519519519519519
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 8.674607276916504,
+          "p95_um": 17.616918563842773,
+          "bare": 0.0,
+          "coverage_5um": 0.7756521739130435,
+          "median_run_widths_5um": 2.875,
+          "native_5um": 0.7389470395250742
+        }
+      },
+      "followup": [
+        {
+          "deposit": 139.13215,
+          "donor": 139.1321486519548,
+          "pickup": 0.0,
+          "inventory": [
+            157.9924726486206,
+            1237.3065643310547,
+            1.0954962312243879,
+            4.079893125602958
+          ],
+          "balance": 0.00019122144840366673,
+          "rgb_sha256": "9fc75a1ae291fe3eb6ce3ce63e34244e8639d310aff936f10da8d72b8a88af80"
+        },
+        {
+          "deposit": 113.61096,
+          "donor": 113.61096090172143,
+          "pickup": 0.0,
+          "inventory": [
+            146.3176064491272,
+            1138.482042312622,
+            0.47765185249409114,
+            1.586142953019672
+          ],
+          "balance": 0.00016929906450968701,
+          "rgb_sha256": "0c000395e4b834a4c157e2ccc5e9ec1ec9d72a0b410dbb79da3786b38d03dc62"
+        }
+      ]
+    },
+    {
+      "name": "lean alone",
+      "wipe": "Loaded",
+      "first": {
+        "direct": {
+          "mean_um": 8.781084627687026,
+          "peak_um": 25.5326275434345,
+          "substantial_fraction": 0.7693913043478261,
+          "runs": {
+            "runs": 84,
+            "median": 1.175,
+            "above_half": 0.827,
+            "above_one": 0.661,
+            "edge_censored": 0.69
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 8.613417337134821,
+          "peak_um": 25.045103887485656,
+          "substantial_fraction": 0.7596521739130435,
+          "runs": {
+            "runs": 86,
+            "median": 1.15,
+            "above_half": 0.834,
+            "above_one": 0.65,
+            "edge_censored": 0.693
+          }
+        },
+        "final": {
+          "mean_um": 8.613417625427246,
+          "peak_um": 23.818971633911133,
+          "substantial_fraction": 0.8038260869565217,
+          "runs": {
+            "runs": 110,
+            "median": 1.2,
+            "above_half": 0.828,
+            "above_one": 0.674,
+            "edge_censored": 0.671
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.70110511779785,
+          "p90_um": 21.841228485107422,
+          "below_p10_direct_um": 7.0312644526263846,
+          "above_p90_direct_um": 9.428986546816983
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 6066,
+            "source_overlap": 0.6815943138409405,
+            "same_dominant_hair": 0.5256401099885766,
+            "depth_correlation": 0.5195028302269169
+          },
+          "0.3333333333333333": {
+            "paired_sites": 5659,
+            "source_overlap": 0.5155144385735851,
+            "same_dominant_hair": 0.4053436538678059,
+            "depth_correlation": 0.22875690461079634
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 127.71256479333124,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 779.70772,
+        "pressure_moved": 198.0983651973701,
+        "balance": 0.0001801915527721576,
+        "rgb_sha256": "04abf10b6e573bc9b00800e7bd985bca4a6aabaef15b00a32d77e4fec1f8627d"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 13.171174049377441,
+          "p95_um": 22.94341468811035,
+          "bare": 0.0,
+          "coverage_5um": 0.9807142857142858,
+          "median_run_widths_5um": 4.2,
+          "native_5um": 0.9622479622479623
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 8.613417625427246,
+          "p95_um": 17.221473693847656,
+          "bare": 0.0,
+          "coverage_5um": 0.8038260869565217,
+          "median_run_widths_5um": 1.2,
+          "native_5um": 0.7626933291673176
+        }
+      },
+      "followup": [
+        {
+          "deposit": 139.56307,
+          "donor": 139.5630749366125,
+          "pickup": 0.0,
+          "inventory": [
+            158.43674421310425,
+            1240.9384269714355,
+            1.0699053913122043,
+            4.0413556677168
+          ],
+          "balance": 0.00018391555863672693,
+          "rgb_sha256": "e0e97e82ec17aeb83704906d5d80091551c447ac60b81fe5faae99b603b06a48"
+        },
+        {
+          "deposit": 114.1407,
+          "donor": 114.1407022737352,
+          "pickup": 0.0,
+          "inventory": [
+            146.66779732704163,
+            1141.6384134292603,
+            0.4704718228749698,
+            1.569106927141612
+          ],
+          "balance": 0.00024328364702341787,
+          "rgb_sha256": "124063c39dbdc452fa710557cb08ed34bcb0536452a2aad93b544fc9c70a122a"
+        }
+      ]
+    },
+    {
+      "name": "speed alone",
+      "wipe": "Loaded",
+      "first": {
+        "direct": {
+          "mean_um": 8.771540984154413,
+          "peak_um": 22.658695075297146,
+          "substantial_fraction": 0.7537391304347826,
+          "runs": {
+            "runs": 38,
+            "median": 2.875,
+            "above_half": 0.964,
+            "above_one": 0.898,
+            "edge_censored": 0.935
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 8.61067789700828,
+          "peak_um": 22.243152624193094,
+          "substantial_fraction": 0.7481739130434782,
+          "runs": {
+            "runs": 40,
+            "median": 2.875,
+            "above_half": 0.954,
+            "above_one": 0.898,
+            "edge_censored": 0.926
+          }
+        },
+        "final": {
+          "mean_um": 8.610677719116211,
+          "peak_um": 23.043685913085938,
+          "substantial_fraction": 0.7860869565217391,
+          "runs": {
+            "runs": 72,
+            "median": 2.85,
+            "above_half": 0.892,
+            "above_one": 0.818,
+            "edge_censored": 0.858
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.45561408996582,
+          "p90_um": 22.2427921295166,
+          "below_p10_direct_um": 7.140514769150333,
+          "above_p90_direct_um": 9.008755158863563
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 6062,
+            "source_overlap": 0.9347703666661457,
+            "same_dominant_hair": 0.8756243683120516,
+            "depth_correlation": 0.9201145113545325
+          },
+          "0.3333333333333333": {
+            "paired_sites": 5655,
+            "source_overlap": 0.8839544425858791,
+            "same_dominant_hair": 0.7836771958848686,
+            "depth_correlation": 0.8634885621744778
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 129.02121397602662,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 784.27732,
+        "pressure_moved": 195.8048671372686,
+        "balance": 0.00013270748740978888,
+        "rgb_sha256": "60d72c1935dc52d7213148fa3ae793fb1866ae30df28d736536872b559175530"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 13.082837104797363,
+          "p95_um": 22.646310806274414,
+          "bare": 0.0,
+          "coverage_5um": 0.9769047619047619,
+          "median_run_widths_5um": 4.2,
+          "native_5um": 0.9575289575289575
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 8.610677719116211,
+          "p95_um": 17.44516372680664,
+          "bare": 0.0,
+          "coverage_5um": 0.7860869565217391,
+          "median_run_widths_5um": 2.85,
+          "native_5um": 0.7514450867052023
+        }
+      },
+      "followup": [
+        {
+          "deposit": 139.11869,
+          "donor": 139.11868802975962,
+          "pickup": 0.0,
+          "inventory": [
+            157.96741127967834,
+            1237.153413772583,
+            1.1096814458724111,
+            4.130646294489715
+          ],
+          "balance": 0.00012139582827330742,
+          "rgb_sha256": "a771780ae4d4ca97450c6a545f05c078ace5f4358cfd2552b094f10e56ac2d77"
+        },
+        {
+          "deposit": 113.61465,
+          "donor": 113.61464581558737,
+          "pickup": 0.0,
+          "inventory": [
+            146.30223941802979,
+            1138.3544673919678,
+            0.48377385951926044,
+            1.6060876981356085
+          ],
+          "balance": 0.000183,
+          "rgb_sha256": "ae339bcc5403bd16b20ea612c994c892230b4fc219f1a7f211c143692d739768"
+        }
+      ]
+    },
+    {
+      "name": "lean and slower first",
+      "wipe": "Loaded",
+      "first": {
+        "direct": {
+          "mean_um": 8.764749257500453,
+          "peak_um": 25.775828577461652,
+          "substantial_fraction": 0.7662608695652174,
+          "runs": {
+            "runs": 86,
+            "median": 1.175,
+            "above_half": 0.825,
+            "above_one": 0.651,
+            "edge_censored": 0.696
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 8.597001445086706,
+          "peak_um": 25.282507122393117,
+          "substantial_fraction": 0.7582608695652174,
+          "runs": {
+            "runs": 91,
+            "median": 1.125,
+            "above_half": 0.819,
+            "above_one": 0.637,
+            "edge_censored": 0.681
+          }
+        },
+        "final": {
+          "mean_um": 8.597001075744629,
+          "peak_um": 23.778339385986328,
+          "substantial_fraction": 0.8010434782608695,
+          "runs": {
+            "runs": 111,
+            "median": 1.15,
+            "above_half": 0.811,
+            "above_one": 0.613,
+            "edge_censored": 0.66
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.697513580322266,
+          "p90_um": 21.841228485107422,
+          "below_p10_direct_um": 7.019540482997802,
+          "above_p90_direct_um": 9.423793419574183
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 6066,
+            "source_overlap": 0.6841018842692121,
+            "same_dominant_hair": 0.5305835812038826,
+            "depth_correlation": 0.5213263725374168
+          },
+          "0.3333333333333333": {
+            "paired_sites": 5659,
+            "source_overlap": 0.5143819958684404,
+            "same_dominant_hair": 0.4030690525411176,
+            "depth_correlation": 0.22633120126063289
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 127.50446744907975,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 779.58811,
+        "pressure_moved": 198.14086396775156,
+        "balance": 7.5e-05,
+        "rgb_sha256": "98b07be6ef55ca8085a948337313f337234f50f5d523dc1013593800f00e6113"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 13.175801277160645,
+          "p95_um": 22.95357322692871,
+          "bare": 0.0,
+          "coverage_5um": 0.9804761904761905,
+          "median_run_widths_5um": 4.2,
+          "native_5um": 0.9620334620334621
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 8.597001075744629,
+          "p95_um": 17.230125427246094,
+          "bare": 0.0,
+          "coverage_5um": 0.8010434782608695,
+          "median_run_widths_5um": 1.15,
+          "native_5um": 0.761755975628808
+        }
+      },
+      "followup": [
+        {
+          "deposit": 139.51098,
+          "donor": 139.5109821376853,
+          "pickup": 0.0,
+          "inventory": [
+            158.44904279708862,
+            1241.0972166061401,
+            1.0698984834598377,
+            4.0416368880059395
+          ],
+          "balance": 0.000152,
+          "rgb_sha256": "808d42b7ce29461197153f029e13302621fe096bfa84bd6cedc98c48b158e3d9"
+        },
+        {
+          "deposit": 114.16753,
+          "donor": 114.16753112570103,
+          "pickup": 0.0,
+          "inventory": [
+            146.68252563476562,
+            1141.7682037353516,
+            0.4704055332722419,
+            1.569088432472264
+          ],
+          "balance": 0.000192,
+          "rgb_sha256": "51c42038f3c87ff05ea7d89dc74d9ecca867f5be479a13cf8d1a2bc8f3d37276"
+        }
+      ]
+    },
+    {
+      "name": "lean and faster first",
+      "wipe": "Loaded",
+      "first": {
+        "direct": {
+          "mean_um": 8.792487608165342,
+          "peak_um": 25.26527074049227,
+          "substantial_fraction": 0.7693913043478261,
+          "runs": {
+            "runs": 85,
+            "median": 1.15,
+            "above_half": 0.825,
+            "above_one": 0.66,
+            "edge_censored": 0.691
+          }
+        },
+        "dose_matched_direct": {
+          "mean_um": 8.624808379550071,
+          "peak_um": 24.78344337862173,
+          "substantial_fraction": 0.7603478260869565,
+          "runs": {
+            "runs": 86,
+            "median": 1.15,
+            "above_half": 0.832,
+            "above_one": 0.649,
+            "edge_censored": 0.695
+          }
+        },
+        "final": {
+          "mean_um": 8.624808311462402,
+          "peak_um": 23.856203079223633,
+          "substantial_fraction": 0.8059130434782609,
+          "runs": {
+            "runs": 109,
+            "median": 1.2,
+            "above_half": 0.825,
+            "above_one": 0.662,
+            "edge_censored": 0.666
+          }
+        },
+        "relationship_to_relief": {
+          "p10_um": -18.70110511779785,
+          "p90_um": 21.841228485107422,
+          "below_p10_direct_um": 7.050777670431443,
+          "above_p90_direct_um": 9.436539931341255
+        },
+        "source_spacing": {
+          "0.15": {
+            "paired_sites": 6066,
+            "source_overlap": 0.6749362054015636,
+            "same_dominant_hair": 0.512815207278859,
+            "depth_correlation": 0.5127882194285307
+          },
+          "0.3333333333333333": {
+            "paired_sites": 5659,
+            "source_overlap": 0.5117976202241755,
+            "same_dominant_hair": 0.39978837662737854,
+            "depth_correlation": 0.22658089026937211
+          }
+        },
+        "late_transfer_volume": {
+          "pickup": 0.0,
+          "tip": 127.85971383602195,
+          "flank": 0.0,
+          "peeling_sheet": 0.0,
+          "between_hairs": 0.0,
+          "foot": 0.0
+        },
+        "gross": 779.64764,
+        "pressure_moved": 198.06139400608183,
+        "balance": 0.0002418859321551281,
+        "rgb_sha256": "d15a35e3808add7a0783758e094fd99f616ab7dd73e7aa229fb0ac144d3513d3"
+      },
+      "phase": {
+        "body": {
+          "x": [
+            172,
+            424
+          ],
+          "mean_um": 13.163921356201172,
+          "p95_um": 22.925376892089844,
+          "bare": 0.0,
+          "coverage_5um": 0.9809523809523809,
+          "median_run_widths_5um": 4.2,
+          "native_5um": 0.9616044616044616
+        },
+        "late": {
+          "x": [
+            532,
+            705
+          ],
+          "mean_um": 8.624808311462402,
+          "p95_um": 17.233932495117188,
+          "bare": 0.0,
+          "coverage_5um": 0.8059130434782609,
+          "median_run_widths_5um": 1.2,
+          "native_5um": 0.7628495547570692
+        }
+      },
+      "followup": [
+        {
+          "deposit": 139.63825,
+          "donor": 139.63824948145765,
+          "pickup": 0.0,
+          "inventory": [
+            158.44064784049988,
+            1240.919578552246,
+            1.0699904124485329,
+            4.041190085528747
+          ],
+          "balance": 0.00025480154522483645,
+          "rgb_sha256": "b4acfae2b5758295f76330be3a8552c9ca98f1129b3e3d7cccdba2e9c28a583b"
+        },
+        {
+          "deposit": 114.13779,
+          "donor": 114.13779098288767,
+          "pickup": 0.0,
+          "inventory": [
+            146.6658570766449,
+            1141.6282377243042,
+            0.4704761228908865,
+            1.5690591973253307
+          ],
+          "balance": 0.00026893959739027196,
+          "rgb_sha256": "42138775ab2d83e006cad1deaeeb322d83b6d535d1b18098f2332ea6744e720b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+# Interrupting one bristle track while its neighbors keep painting
+
+All 28 hairs stayed supported in the late body of the prepared medium and loaded pulls. On the medium wipe, the same hair supplied 81.5% of the paired direct paint at sites a third of a brush width apart. The median relative sideways tip motion over that distance was 0.19 native pixel, against a tip radius near 3.46 pixels. The eight leading hairs still held 4.07–9.11 native volume units each across their tip and exterior stores in the first mark. Internal tips supplied approximately 85% of the first late direct deposit and more than 99% by the third pull. The lightly wiped brush remained different. Its outer coat supplied much of the small deposit, and its late mean thickness stayed around 0.17–0.38 µm. [Source tape, contact and remaining stock](evidence/group-inventory/observations.json)
+
+## Match the late dose before judging the track length
+
+A controlled test withheld direct deposition from one group while the others kept laying paint, starting after the first eight brush widths. The geometry, pressure, initial charge and other exchange routes stayed fixed. At 50 µm, the prepared medium wipe deposited 51.09 versus 51.05 units of direct paint in the late window. Mean final thickness stayed at 5.02 µm. Its median run at least 5 µm thick fell from 2.70 to 0.325 brush widths. The share of the band above that threshold fell from 41.9% to 38.7%. The loaded test also shortened runs, with substantial coverage falling from 77.6% to 65.1%.
+
+The breakup held with half movement steps and 25 µm material sampling using the same fitted gains. The test still printed periodic gaps and left the light wipe faint. Later medium prints retained 128.10 and 68.66 units, compared with 130.40 and 68.95. These artificial interruptions establish that varying one group's delivery can break a strong track at comparable dose. [Measured late window and two later prints](evidence/group-inventory/matched-late.json) · [Native replays](evidence/group-inventory/matched-late.png) · [Finer movement](evidence/group-inventory/fine-movement.json) · [Finer material pitch](evidence/group-inventory/fine-material.json)
+
+## Test bristle release against actual local relief
+
+The trial lets a supported group accumulate tangential strain as it moves uphill on the firm surface. When the strain reaches a limit, the same group briefly recoils. The neighboring hairs keep their usual paint exchange. A second calculation shifts the modeled normal load onto hairs that remain pressed so the total estimated reaction stays close to the original. Across the flat, the rule lets any group yield. A distance-only trial produced an obvious ladder of notches. Driving it with the local relief made the interruptions less regular.
+
+At the smaller trial amplitude, with modeled reaction held, the prepared wipe retained 320.28 of the current brush's 325.95 first-deposit units. The loaded brush retained 770.11 of 784.15, with later deposits 141.83 and 115.51 against 139.13 and 113.61. The same mechanism had almost no effect on the smooth control. On prepared ground, a group was released while a supported neighbor actually deposited paint in 13.7% of the medium brush's sampled body. [Amplitudes and follow-on deposits](evidence/group-release/amplitude.json) · [Prepared and smooth controls](evidence/group-release/reference-and-release.json) · [Native marks](evidence/group-release/prepared.png)
+
+| Prepared support | Wiped median thick run, current → trial | Loaded median thick run, current → trial |
+| --- | ---: | ---: |
+| 50 µm | 2.70 → 0.825 widths | 2.875 → 1.725 widths |
+| Half movement step | 1.725 → 0.750 widths | 2.80 → 1.60 widths |
+| 25 µm | 1.70 → 0.925 widths | 2.60 → 2.075 widths |
+
+The larger recoil shortened more runs and weakened loaded delivery and wet pickup. With the smaller recoil, tagged blue in the 50 µm wet receiver prints was 20.624 and 7.473 units, compared with 20.658 and 7.417. At half the movement step, the second print went from 7.468 to 7.913. Pressure displacement in the standard crossing rose from 97.09 to 99.29 units. [Finer movement](evidence/group-release/fine-movement.json) · [Finer material pitch](evidence/group-release/fine-material.json) · [Wet crossing and prints](evidence/group-release/wet.json)
+
+Damping the recoil when the group had a fuller connecting film reduced the obvious scallops in the loaded edge. In the strongest tested damping arm the loaded first deposit rose to 781.03 units. Its median thick run was 1.93 widths. The medium wipe kept a median run of 0.85 widths at 323.90 units. The wipe shortening persisted at half movement step (1.725 to 0.775 widths) and 25 µm (1.70 to 0.95). Across all three wet-crossing samplings, pickup and both tagged prints changed by less than 0.012 unit per reading. [Damped rebound controls and native marks](evidence/group-release/film-damping.json) · [Native plate](evidence/group-release/film-damping.png) · [Finer movement](evidence/group-release/damped-fine-movement.json) · [Finer material pitch](evidence/group-release/damped-fine-material.json) · [Wet crossing](evidence/group-release/damped-wet.json)
+
+Over Counterweight’s accumulated paint, the seven closing glints held about 598.63 units versus 598.94 with the current brush. Three narrow, wiped pulls from one charge laid down 106.31, 113.64 and 91.45 units against 108.38, 114.02 and 92.13. Those three pulls still had long parallel bands at native size, with a few more short breaks. The damped response remains experimental. Local relief and film alone may give too few ways for the loaded tips to stop and recover delivery on existing paint. [Matched native details](evidence/group-release/damped-passage.png) · [Passage measurements](evidence/group-release/damped-passage.json)
+
+## Keep speed and lean as separate controls
+
+Five matched timing changes kept path, pressure and total duration fixed. Varying speed alone shortened the standard prepared wipe's final thick run from 2.70 to 1.10 widths. At half the movement step it lengthened the same statistic from 1.73 to 2.70 widths. The constant-speed and varied-speed direct deposits had the same median before pressure transport at standard sampling, and the smooth result barely changed. Alternating lean interrupted substantially loaded tracks on both surfaces. Adding the timing changes to the lean gave little further improvement. [Timing and lean swatches](evidence/lean-and-speed/prepared.png) · [Finer movement](evidence/lean-and-speed/prepared-fine.json) · [Finer material pitch](evidence/lean-and-speed/prepared-grid.json) · [Direct exchange without pressure flow](evidence/lean-and-speed/prepared-exchange-only.json)
+
+On Emily Harman's oil sheet, one real mark showed nine color-track ends with adjacent color continuing, against one in the level wiped replay, on a shared brush-relative length scale. The other photographed mark gave too few such events at this threshold for comparison. This count depends on the display threshold and the minimum run length. The photograph supplies visible color and weave, while the simulated fields supply deposited thickness. [Native photograph from the artist's test](https://www.jacksonsart.com/blog/wp-content/uploads/2023/06/Princeton_Brush_Review_Blog_Image-75.jpg) · [Track-end measurements](evidence/lean-and-speed/adjacent-tracks.json)
+
+## Reproduce
+
+```sh
+python3 bench/group_inventory.py --late --prepared --output /path/to/inventory
+python3 bench/group_release.py --all-groups .37 --support prepared smooth --output /path/to/release
+python3 bench/group_release.py --all-groups .37 --film-damping --fine --output /path/to/release-fine
+python3 bench/group_release_replay.py --film-damping --output /path/to/wet
+python3 bench/group_release_replay.py --film-damping --archive "/path/to/Counterweight - Stroke Record.zip" --output /path/to/painting
+python3 bench/lean_and_speed.py
+```

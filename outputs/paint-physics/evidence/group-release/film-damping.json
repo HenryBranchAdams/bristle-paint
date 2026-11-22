@@ -1,0 +1,557 @@
+{
+  "native": "2134bdc0f99346eb",
+  "rows": [
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "path": "straight",
+      "arm": "same rebound for each charge",
+      "knobs": [
+        0.37,
+        0.62,
+        0.16,
+        0,
+        1,
+        1,
+        1.0
+      ],
+      "first": {
+        "deposit": 320.27618,
+        "body_tip": 307.3440733265122,
+        "lift": 2.1340067546631882,
+        "remaining": {
+          "tip": 80.23244,
+          "belly": 562.35504,
+          "skin": 2.87161,
+          "pocket": 7.00027
+        },
+        "yield_count": 94,
+        "down_quantiles": [
+          26.0,
+          27.0,
+          28.0,
+          28.0,
+          28.0
+        ],
+        "unloaded_and_neighbors_hold_fraction": 0.13692946058091288,
+        "unloaded_and_neighbor_deposits_fraction": 0.13692946058091288,
+        "pressure_volume": 84.18923852607129,
+        "balance": 3.32920733399078e-05,
+        "regions": {
+          "body": {
+            "x": [
+              172,
+              424
+            ],
+            "mean_um": 7.8912787437438965,
+            "p95_um": 18.701669692993164,
+            "bare": 0.0,
+            "coverage_5um": 0.6695238095238095,
+            "median_run_widths_5um": 3.25,
+            "native_5um": 0.6564779064779065
+          },
+          "late": {
+            "x": [
+              532,
+              705
+            ],
+            "mean_um": 4.950788497924805,
+            "p95_um": 13.883039474487305,
+            "bare": 0.0,
+            "coverage_5um": 0.40452173913043477,
+            "median_run_widths_5um": 0.825,
+            "native_5um": 0.4007186377128574
+          }
+        }
+      },
+      "prints": [
+        {
+          "deposit": 54.28708,
+          "donor": 54.28707546299059,
+          "pickup": 0.0,
+          "inventory": [
+            74.57916247844696,
+            518.9989223480225,
+            1.499440488187247,
+            3.0947989148675803
+          ],
+          "balance": 6e-05,
+          "rgb_sha256": "3553063e8ebd4e08d356bed53d827f542b69fe1f87eaa11e593a56534fc3e862"
+        },
+        {
+          "deposit": 42.43031,
+          "donor": 42.43031459005382,
+          "pickup": 0.0,
+          "inventory": [
+            70.52378416061401,
+            482.46945095062256,
+            1.0077850280135863,
+            1.7409456707537596
+          ],
+          "balance": 1.6021694136725273e-05,
+          "rgb_sha256": "7a0ea648d0b315aaa52113dcc4c49ca4c4db34a9dfb9c7a5f7dfc37b6ba5f172"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "path": "straight",
+      "arm": "same rebound for each charge",
+      "knobs": [
+        0.37,
+        0.62,
+        0.16,
+        0,
+        1,
+        1,
+        1.0
+      ],
+      "first": {
+        "deposit": 770.10866,
+        "body_tip": 718.2921811550989,
+        "lift": 5.33243429229497,
+        "remaining": {
+          "tip": 175.76401,
+          "belly": 1360.56958,
+          "skin": 3.84537,
+          "pocket": 13.46972
+        },
+        "yield_count": 63,
+        "down_quantiles": [
+          25.0,
+          27.0,
+          28.0,
+          28.0,
+          28.0
+        ],
+        "unloaded_and_neighbors_hold_fraction": 0.11618257261410789,
+        "unloaded_and_neighbor_deposits_fraction": 0.11618257261410789,
+        "pressure_volume": 165.93887072239164,
+        "balance": 0.00023841178881411906,
+        "regions": {
+          "body": {
+            "x": [
+              172,
+              424
+            ],
+            "mean_um": 12.955281257629395,
+            "p95_um": 22.85796356201172,
+            "bare": 0.0,
+            "coverage_5um": 0.9716666666666667,
+            "median_run_widths_5um": 4.2,
+            "native_5um": 0.9495924495924496
+          },
+          "late": {
+            "x": [
+              532,
+              705
+            ],
+            "mean_um": 8.570134162902832,
+            "p95_um": 17.640039443969727,
+            "bare": 0.0,
+            "coverage_5um": 0.760695652173913,
+            "median_run_widths_5um": 1.725,
+            "native_5um": 0.7309795344477426
+          }
+        }
+      },
+      "prints": [
+        {
+          "deposit": 141.82592,
+          "donor": 141.82592274009122,
+          "pickup": 0.0,
+          "inventory": [
+            159.22586512565613,
+            1246.8374347686768,
+            1.2023187587037683,
+            4.5569978093027
+          ],
+          "balance": 0.00016247094708887744,
+          "rgb_sha256": "4b39d7c721cb8d563ef11db45a7fa239910b794a6289806ed5237a89c46a9864"
+        },
+        {
+          "deposit": 115.50504,
+          "donor": 115.50504026223477,
+          "pickup": 0.0,
+          "inventory": [
+            147.25287008285522,
+            1146.7783670425415,
+            0.525353388127769,
+            1.7610067133792617
+          ],
+          "balance": 0.00018330434113522642,
+          "rgb_sha256": "c26af93a4f9b616e2e7ba152bc40d671f4b80527040e2c8132368a598860e167"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "path": "straight",
+      "arm": "film-damped rebound",
+      "knobs": [
+        0.37,
+        0.62,
+        0.16,
+        0,
+        1,
+        1,
+        1.0
+      ],
+      "first": {
+        "deposit": 322.84392,
+        "body_tip": 309.94122762365146,
+        "lift": 2.123334971602212,
+        "remaining": {
+          "tip": 79.96955,
+          "belly": 560.16431,
+          "skin": 2.85931,
+          "pocket": 6.89833
+        },
+        "yield_count": 93,
+        "down_quantiles": [
+          26.0,
+          27.0,
+          28.0,
+          28.0,
+          28.0
+        ],
+        "unloaded_and_neighbors_hold_fraction": 0.1037344398340249,
+        "unloaded_and_neighbor_deposits_fraction": 0.1037344398340249,
+        "pressure_volume": 83.72752915914363,
+        "balance": 0.00012998463307667407,
+        "regions": {
+          "body": {
+            "x": [
+              172,
+              424
+            ],
+            "mean_um": 7.897334098815918,
+            "p95_um": 18.546741485595703,
+            "bare": 0.0,
+            "coverage_5um": 0.6745238095238095,
+            "median_run_widths_5um": 3.25,
+            "native_5um": 0.6621621621621622
+          },
+          "late": {
+            "x": [
+              532,
+              705
+            ],
+            "mean_um": 4.888641357421875,
+            "p95_um": 13.770028114318848,
+            "bare": 0.0,
+            "coverage_5um": 0.40104347826086956,
+            "median_run_widths_5um": 0.95,
+            "native_5um": 0.3933760349945321
+          }
+        }
+      },
+      "prints": [
+        {
+          "deposit": 53.81556,
+          "donor": 53.81555770831308,
+          "pickup": 0.0,
+          "inventory": [
+            74.35771763324738,
+            517.1756801605225,
+            1.490021596531733,
+            3.0524610737008384
+          ],
+          "balance": 0.00016304695213875675,
+          "rgb_sha256": "b81ad3c7e0903ca07b08b05e36d6420bcda1ee0b427ff8a835ea2761f94578c1"
+        },
+        {
+          "deposit": 42.03015,
+          "donor": 42.03015337891515,
+          "pickup": 0.0,
+          "inventory": [
+            70.35336709022522,
+            480.965106010437,
+            1.0034547104544345,
+            1.72376908361916
+          ],
+          "balance": 0.0001932509721882525,
+          "rgb_sha256": "20cac8058a4912941fe8071966d1aea84fa6a74bc0f63f9513c706dc51364262"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "path": "straight",
+      "arm": "film-damped rebound",
+      "knobs": [
+        0.37,
+        0.62,
+        0.16,
+        0,
+        1,
+        1,
+        1.0
+      ],
+      "first": {
+        "deposit": 778.77274,
+        "body_tip": 726.8207694146524,
+        "lift": 5.268370165052579,
+        "remaining": {
+          "tip": 174.84457,
+          "belly": 1354.02637,
+          "skin": 3.63277,
+          "pocket": 12.4808
+        },
+        "yield_count": 62,
+        "down_quantiles": [
+          25.0,
+          28.0,
+          28.0,
+          28.0,
+          28.0
+        ],
+        "unloaded_and_neighbors_hold_fraction": 0.03734439834024896,
+        "unloaded_and_neighbor_deposits_fraction": 0.03734439834024896,
+        "pressure_volume": 163.97293332808727,
+        "balance": 0.00013978679544379702,
+        "regions": {
+          "body": {
+            "x": [
+              172,
+              424
+            ],
+            "mean_um": 13.04163646697998,
+            "p95_um": 22.64661979675293,
+            "bare": 0.0,
+            "coverage_5um": 0.9766666666666667,
+            "median_run_widths_5um": 4.2,
+            "native_5um": 0.953024453024453
+          },
+          "late": {
+            "x": [
+              532,
+              705
+            ],
+            "mean_um": 8.542698860168457,
+            "p95_um": 17.683673858642578,
+            "bare": 0.0,
+            "coverage_5um": 0.7634782608695653,
+            "median_run_widths_5um": 1.775,
+            "native_5um": 0.7325417903452586
+          }
+        }
+      },
+      "prints": [
+        {
+          "deposit": 140.23235,
+          "donor": 140.23235345825165,
+          "pickup": 0.0,
+          "inventory": [
+            158.46716046333313,
+            1240.9765663146973,
+            1.11909687705338,
+            4.189225148729072
+          ],
+          "balance": 0.00010555736253081704,
+          "rgb_sha256": "a6d990d96fa0b9aac6716bc9e90be66e3b9a539cbe07b6709d9f7503537a614d"
+        },
+        {
+          "deposit": 114.31185,
+          "donor": 114.31184614869203,
+          "pickup": 0.0,
+          "inventory": [
+            146.6687457561493,
+            1141.6581621170044,
+            0.48769460765197437,
+            1.6255588131026284
+          ],
+          "balance": 6.399018297997827e-05,
+          "rgb_sha256": "9f342678a53668b6dc0ab437bd13a7d55f11ddb58d842785ab3ab8bffe903a4a"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Wipe left",
+      "path": "straight",
+      "arm": "stronger film damping",
+      "knobs": [
+        0.37,
+        0.62,
+        0.16,
+        0,
+        1,
+        1,
+        1.0
+      ],
+      "first": {
+        "deposit": 323.89542,
+        "body_tip": 311.00355842408777,
+        "lift": 2.113019485462898,
+        "remaining": {
+          "tip": 79.80537,
+          "belly": 559.33563,
+          "skin": 2.83882,
+          "pocket": 6.8603
+        },
+        "yield_count": 93,
+        "down_quantiles": [
+          26.0,
+          27.0,
+          28.0,
+          28.0,
+          28.0
+        ],
+        "unloaded_and_neighbors_hold_fraction": 0.1037344398340249,
+        "unloaded_and_neighbor_deposits_fraction": 0.1037344398340249,
+        "pressure_volume": 83.9173712582024,
+        "balance": 5.912825827181223e-06,
+        "regions": {
+          "body": {
+            "x": [
+              172,
+              424
+            ],
+            "mean_um": 7.9608964920043945,
+            "p95_um": 18.572921752929688,
+            "bare": 0.0,
+            "coverage_5um": 0.6814285714285714,
+            "median_run_widths_5um": 4.2,
+            "native_5um": 0.6670956670956671
+          },
+          "late": {
+            "x": [
+              532,
+              705
+            ],
+            "mean_um": 4.908753871917725,
+            "p95_um": 13.790037155151367,
+            "bare": 0.0,
+            "coverage_5um": 0.40452173913043477,
+            "median_run_widths_5um": 0.85,
+            "native_5um": 0.39728167473832215
+          }
+        }
+      },
+      "prints": [
+        {
+          "deposit": 53.61111,
+          "donor": 53.611111598798296,
+          "pickup": 0.0,
+          "inventory": [
+            74.27567398548126,
+            516.4222898483276,
+            1.4879179550189292,
+            3.043060412675973
+          ],
+          "balance": 5.3789732646691846e-05,
+          "rgb_sha256": "5e89450a0939f089dc4e48e90861338686254cacb8cb8fe2005e13efc870e00f"
+        },
+        {
+          "deposit": 41.89051,
+          "donor": 41.89051225035183,
+          "pickup": 0.0,
+          "inventory": [
+            70.29014921188354,
+            480.3250370025635,
+            1.0027312160915471,
+            1.7205208949745119
+          ],
+          "balance": 4.538275709364825e-05,
+          "rgb_sha256": "c413091f2b2a91e93de085c5d09812726331024c27eb1a7e16a7500ebd0aafce"
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "wipe": "Loaded",
+      "path": "straight",
+      "arm": "stronger film damping",
+      "knobs": [
+        0.37,
+        0.62,
+        0.16,
+        0,
+        1,
+        1,
+        1.0
+      ],
+      "first": {
+        "deposit": 781.03152,
+        "body_tip": 729.1433976673557,
+        "lift": 5.204947307270637,
+        "remaining": {
+          "tip": 174.41455,
+          "belly": 1352.41357,
+          "skin": 3.56449,
+          "pocket": 12.33301
+        },
+        "yield_count": 63,
+        "down_quantiles": [
+          26.0,
+          28.0,
+          28.0,
+          28.0,
+          28.0
+        ],
+        "unloaded_and_neighbors_hold_fraction": 0.02074688796680498,
+        "unloaded_and_neighbor_deposits_fraction": 0.02074688796680498,
+        "pressure_volume": 163.21312873030894,
+        "balance": 0.00018052430323223234,
+        "regions": {
+          "body": {
+            "x": [
+              172,
+              424
+            ],
+            "mean_um": 13.072333335876465,
+            "p95_um": 22.590192794799805,
+            "bare": 0.0,
+            "coverage_5um": 0.9776190476190476,
+            "median_run_widths_5um": 4.2,
+            "native_5um": 0.9532389532389532
+          },
+          "late": {
+            "x": [
+              532,
+              705
+            ],
+            "mean_um": 8.580327987670898,
+            "p95_um": 17.658084869384766,
+            "bare": 0.0,
+            "coverage_5um": 0.7704347826086957,
+            "median_run_widths_5um": 1.925,
+            "native_5um": 0.7344164974222778
+          }
+        }
+      },
+      "prints": [
+        {
+          "deposit": 139.84108,
+          "donor": 139.84108428451233,
+          "pickup": 0.0,
+          "inventory": [
+            158.27375435829163,
+            1239.3660917282104,
+            1.107949199154973,
+            4.136764243479838
+          ],
+          "balance": 0.000125796796510258,
+          "rgb_sha256": "7282090439b40b6c457556fb695e21713b1ace55373d0b45d45dda1c023fee0f"
+        },
+        {
+          "deposit": 114.04591,
+          "donor": 114.04590516198525,
+          "pickup": 0.0,
+          "inventory": [
+            146.51961588859558,
+            1140.2288227081299,
+            0.48279053160968033,
+            1.6074489932508114
+          ],
+          "balance": 0.0001493552076681226,
+          "rgb_sha256": "f6e9aca952ae6c07f51084fbea86915e1bf589c4225233dd82b5f855bba16d70"
+        }
+      ]
+    }
+  ]
+}
