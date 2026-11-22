@@ -1,4 +1,7 @@
 //! Load evolving Bristle Paint relief as FFrames scenes, one native state at a time.
+mod albedo;
+
+use albedo::{Albedo, Patch, shared_stride};
 use fframes::{
     rayon::prelude::*,
     three_d::{Aabb, Background, Geometry, Material, Node, Rgb, Scene, Texture, vec2, vec3},
@@ -129,7 +132,7 @@ impl Archive {
         })
     }
 
-    fn tile(&self, slot: usize, field: usize, flat: bool) -> Result<Node> {
+    fn tile(&self, slot: usize, field: usize, flat: bool) -> Result<(Arc<Geometry>, Vec<u8>)> {
         let region = &self.manifest.regions[slot];
         let entry = &self.manifest.fields[field];
         let [_, _, sw, sh] = region.samples;
@@ -151,14 +154,8 @@ impl Archive {
         if data.len() != len || format!("{:x}", Sha256::digest(&data)) != entry.sha256 {
             return Err(format!("corrupt native tile {field} at slot {slot}").into());
         }
-        let (rgb, height) = data.split_at(pixels * 3);
-        let mut texels = Vec::with_capacity(pixels * 4);
-        for pixel in rgb.as_chunks::<3>().0 {
-            texels.extend_from_slice(&[pixel[0], pixel[1], pixel[2], 255]);
-        }
-        let texture = Arc::new(Texture::from_rgba8(sw as u32, sh as u32, &texels, true));
         // free_surface_um is already relative to the archived datum.
-        let heights: Vec<_> = height
+        let heights: Vec<_> = data[pixels * 3..]
             .as_chunks::<4>()
             .0
             .iter()
@@ -177,12 +174,8 @@ impl Archive {
             &heights,
             flat,
         );
-        let material = Material::standard(Rgb::WHITE)
-            .map(texture)
-            .metalness(0.)
-            .roughness(0.73)
-            .clearcoat(0.10);
-        Ok(Node::mesh(mesh, material).shadows(true, true))
+        data.truncate(pixels * 3);
+        Ok((Arc::new(mesh), data))
     }
 }
 
@@ -220,10 +213,7 @@ fn geometry(
                 (y as f32 + (cy + row) * 0.5 - (ch - 1) as f32 * 0.5) * pitch,
             ));
             normals.push(vec3(-dx, 1., -dz).normalize());
-            uvs.push(vec2(
-                (u as f32 + 0.5) / sw as f32,
-                (v as f32 + 0.5) / sh as f32,
-            ));
+            uvs.push(vec2(x as f32 + cx + 0.5, y as f32 + cy + 0.5));
         }
     }
     let mut indices = Vec::with_capacity((columns - 1) * (rows - 1) * 6);
@@ -240,7 +230,10 @@ fn geometry(
 /// Reusable adapter for FFrames projects. Its cache keeps the tiles of the current sample.
 pub struct Replay {
     archive: Archive,
-    meshes: Vec<Option<(usize, Node)>>,
+    meshes: Vec<Option<(usize, Arc<Geometry>)>>,
+    albedo: Albedo,
+    patches: Vec<Patch>,
+    shared: Option<(usize, Arc<Texture>)>,
     flat: bool,
 }
 
@@ -248,9 +241,14 @@ impl Replay {
     pub fn open(folder: impl AsRef<Path>) -> Result<Self> {
         let archive = Archive::open(folder.as_ref())?;
         let meshes = vec![None; archive.manifest.regions.len()];
+        let albedo = Albedo::new(archive.manifest.canvas_wh);
+        let patches = archive.manifest.regions.iter().map(Patch::tile).collect();
         Ok(Self {
             archive,
             meshes,
+            albedo,
+            patches,
+            shared: None,
             flat: false,
         })
     }
@@ -294,6 +292,17 @@ impl Replay {
 
     /// Build the requested unlit scene before handing it to the caller's camera and lamps.
     pub fn scene(&mut self, sample: usize, flat: bool) -> Result<Scene> {
+        self.scene_for_footprint(sample, flat, 1.)
+    }
+
+    /// Prepare color filtering for the estimated maximum native sites per output pixel.
+    /// Wide footprints share a full-surface mipmap. Both paths reuse the geometry tiles.
+    pub fn scene_for_footprint(
+        &mut self,
+        sample: usize,
+        flat: bool,
+        footprint: f32,
+    ) -> Result<Scene> {
         let archive = &self.archive;
         let ids = &archive
             .manifest
@@ -305,21 +314,146 @@ impl Replay {
             self.meshes.fill(None);
             self.flat = flat;
         }
-        self.meshes
-            .par_iter_mut()
+        let changed: Vec<_> = self
+            .meshes
+            .par_iter()
             .zip(ids.par_iter())
             .enumerate()
-            .try_for_each(|(slot, (mesh, &id))| -> Result<()> {
-                if mesh.as_ref().is_none_or(|(cached, _)| *cached != id) {
-                    *mesh = None;
-                    *mesh = Some((id, archive.tile(slot, id, flat)?));
+            .filter(|(_, (mesh, id))| mesh.as_ref().is_none_or(|(cached, _)| *cached != **id))
+            .map(|(slot, (_, &id))| {
+                let (geometry, rgb) = archive.tile(slot, id, flat)?;
+                Ok((slot, id, geometry, rgb))
+            })
+            .collect::<Result<_>>()?;
+        let mut color_changes = Vec::new();
+        for (slot, id, geometry, rgb) in changed {
+            self.meshes[slot] = Some((id, geometry));
+            if let Some(rect) = self.albedo.update(&archive.manifest.regions[slot], &rgb) {
+                color_changes.push(rect);
+            }
+        }
+        if !color_changes.is_empty() {
+            self.shared = None;
+            for patch in &mut self.patches {
+                if color_changes.iter().any(|&rect| patch.covers_change(rect)) {
+                    patch.texture = None;
                 }
-                Ok(())
-            })?;
+            }
+        }
+        let shared = shared_stride(footprint).map(|stride| {
+            if self
+                .shared
+                .as_ref()
+                .is_none_or(|(cached, _)| *cached != stride)
+            {
+                self.shared = Some((stride, self.albedo.shared_texture(stride)));
+            }
+            &self.shared.as_ref().expect("loaded shared albedo").1
+        });
+        if shared.is_none() {
+            self.patches.par_iter_mut().for_each(|patch| {
+                if patch.texture.is_none() {
+                    patch.texture = Some(self.albedo.patch_texture(patch));
+                }
+            });
+        }
         let mut scene = Scene::new().background(Background::Transparent);
-        for loaded in self.meshes.iter().flatten() {
-            scene.add(loaded.1.clone());
+        for (mesh, patch) in self.meshes.iter().zip(&self.patches) {
+            let geometry = Arc::clone(&mesh.as_ref().expect("loaded replay mesh").1);
+            let texture = shared.or(patch.texture.as_ref()).expect("loaded albedo");
+            scene.add(paint_mesh(geometry, Arc::clone(texture)));
         }
         Ok(scene)
+    }
+}
+
+fn paint_mesh(geometry: Arc<Geometry>, texture: Arc<Texture>) -> Node {
+    let material = Material::standard(Rgb::WHITE)
+        .map(texture)
+        .metalness(0.)
+        .roughness(0.73)
+        .clearcoat(0.10);
+    Node::mesh(geometry, material).shadows(true, true)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use fframes::three_d::{Camera, Light, Renderer, ToneMapping};
+
+    #[test]
+    fn minified_edge_matches_shared_texture_across_tile_placements() {
+        let canvas = [512, 352];
+        let regions = registered_regions(canvas);
+        let pitch_um = 50.;
+        let pitch = pitch_um * 1e-6;
+        for shift in [0, 16] {
+            let mut albedo = Albedo::new(canvas);
+            let mut geometry_tiles = Vec::new();
+            for region in &regions {
+                let [left, _, w, h] = region.samples;
+                let row: Vec<_> = (left..left + w)
+                    .flat_map(|x| [if x >= shift + 160 { 255 } else { 0 }; 3])
+                    .collect();
+                albedo.update(region, &row.repeat(h));
+                geometry_tiles.push(Arc::new(geometry(
+                    region,
+                    canvas,
+                    pitch_um,
+                    &vec![0.; w * h],
+                    true,
+                )));
+            }
+            let mut tiled = Scene::new();
+            let mut shared = Scene::new();
+            let atlas = albedo.shared_texture(1);
+            for (region, mesh) in regions.iter().zip(geometry_tiles) {
+                let patch = albedo.patch_texture(&Patch::tile(region));
+                tiled.add(paint_mesh(Arc::clone(&mesh), patch));
+                shared.add(paint_mesh(mesh, Arc::clone(&atlas)));
+            }
+            for scene in [&mut tiled, &mut shared] {
+                scene.add(Node::light(Light::ambient(Rgb::WHITE, 2.35)));
+            }
+            let aim = vec3(
+                (shift as f32 - 16.) * pitch,
+                0.,
+                (shift as f32 - 16.) * pitch,
+            );
+            let mut camera = Camera::orthographic(320. * pitch)
+                .position(aim + vec3(0., 0.03, 0.))
+                .look_at(aim);
+            camera.up = vec3(0., 0., -1.);
+            camera.near = 0.0001;
+            camera.far = 0.12;
+            for width in [480, 360, 240] {
+                let height = width * 2 / 3;
+                let renderer = Renderer::new(width, height)
+                    .tone_mapping(ToneMapping::Linear)
+                    .cpu();
+                let actual = renderer.render_pixels(&tiled, &camera);
+                let reference = renderer.render_pixels(&shared, &camera);
+                let dark = reference.get(width / 6, height / 2)[0];
+                let light = reference.get(width / 2, height / 2)[0];
+                assert!(
+                    light.saturating_sub(dark) > 150,
+                    "edge contrast {dark} to {light}"
+                );
+                let mut peak = 0;
+                for y in 2..height - 2 {
+                    for x in 2..width - 2 {
+                        let start = ((y * width + x) * 4) as usize;
+                        for i in start..start + 3 {
+                            peak = peak.max(actual.rgba[i].abs_diff(reference.rgba[i]));
+                        }
+                    }
+                }
+                // Use the same projection and rasterizer on each side of the comparison.
+                assert!(
+                    peak <= 2,
+                    "tile filtering diverged by {peak} at width {width}, shift {shift}"
+                );
+            }
+        }
     }
 }

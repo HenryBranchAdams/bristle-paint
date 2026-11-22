@@ -9,6 +9,7 @@ import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from time import monotonic
 from zipfile import BadZipFile, ZipFile
 import zlib
 
@@ -116,8 +117,23 @@ def capture(document, history, destination, crop, interval):
         timed = [(action, action_duration(action)) for action in actions[after:]]
 
         def record(writer):
-            for action in actions[:after]:
+            end = history["end_revision"]
+            began = last_report = monotonic()
+            print(f"Capturing {rect[2]} × {rect[3]} native sites from revision {after} through {end}.",
+                  file=sys.stderr, flush=True)
+
+            def report(revision, *, done=False):
+                nonlocal last_report
+                now = monotonic()
+                if done or now - last_report >= 10:
+                    print(f"Revision {revision}/{end}, {len(writer.frames)} samples, "
+                          f"{writer.stream.tell() / 2**20:.1f} MiB packed in {now - began:.1f}s.",
+                          file=sys.stderr, flush=True)
+                    last_report = now
+
+            for revision, action in enumerate(actions[:after], 1):
                 brush.apply(action)
+                report(revision)
             start_ms = 1000 * brush.stats()["time_seconds"]
 
             def sample(revision, time_ms, local_ms, phase, *, changed_only=False):
@@ -126,8 +142,10 @@ def capture(document, history, destination, crop, interval):
                 writer.frame(rgb, heights, dict(revision=revision, phase=phase,
                                                native_ms=round(time_ms, 9), local_ms=round(local_ms, 9)),
                              changed_only=changed_only)
+                report(revision)
 
             observe_actions(brush, timed, after, interval, sample)
+            report(end, done=True)
             return dict(source=dict(engine=ENGINE_ID, kernel=NATIVE_ID, history=history), source_canvas_wh=canvas,
                         capture_xywh=list(halo), view_xywh=view, revision=history["end_revision"],
                         datum_um=ground["datum_um"], pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,

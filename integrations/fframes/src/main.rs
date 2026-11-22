@@ -163,6 +163,7 @@ struct View {
     light_bounds: Aabb,
     gpu: bool,
     flat: bool,
+    footprint: f32,
 }
 
 impl View {
@@ -183,6 +184,7 @@ impl View {
             ((n as f64 * f64::from(longer) / f64::from(native * step)).round() as u32).max(1) * step
         };
         let size = [scaled(cw), scaled(ch)];
+        let mut footprint = (cw as f32 / size[0] as f32).max(ch as f32 / size[1] as f32);
         let pitch = replay.pitch_m();
         let [raster_w, raster_h] = replay.canvas_wh();
         let center = |n, span: usize, full| (n as f32 + (span as f32 - full as f32) * 0.5) * pitch;
@@ -223,6 +225,8 @@ impl View {
             direction: vec3(angle.cos(), 0., angle.sin()),
         };
         if a != 0. || b != 0. {
+            // Allow for perspective and foreshortening along the tilt.
+            footprint *= 2.;
             let mut edge = bounds;
             edge.min.x += (x as f32 + 0.25) * pitch;
             edge.min.z += (y as f32 + 0.25) * pitch;
@@ -247,6 +251,7 @@ impl View {
             size,
             framing,
             gpu,
+            footprint,
             light,
             light_bounds,
             flat: options.flat,
@@ -255,6 +260,10 @@ impl View {
 
     fn backend(&self) -> &'static str {
         if self.gpu { "wgpu" } else { "cpu" }
+    }
+
+    fn scene(&self, replay: &mut Replay, sample: usize) -> Result<Scene> {
+        replay.scene_for_footprint(sample, self.flat, self.footprint)
     }
 
     fn moving(&self) -> bool {
@@ -381,7 +390,7 @@ fn film(
     };
     let timer = Instant::now();
     for (index, hold) in timeline.samples.clone().zip(&timeline.exposures) {
-        let scene = replay.scene(index, view.flat)?;
+        let scene = view.scene(replay, index)?;
         let mut last_pixels: Option<(f32, Pixels)> = None;
         for _ in 0..*hold {
             let claim = scheduler
@@ -459,12 +468,23 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             };
             let strokes = samples.iter().filter(|s| s.phase == "stroke-end").count();
             let frame_count: usize = timeline.exposures.iter().sum();
+            let native_seconds = (samples.last().unwrap().native_ms - samples[0].native_ms) / 1000.;
+            let duration_seconds = frame_count as f64 / fps as f64;
+            let rounded =
+                (native_seconds * fps as f64 / speed).round() + (hold * fps as f64).round();
+            let extra_frames = frame_count.saturating_sub(rounded as usize);
             let projection = View::new(&replay, &view, &motion, true)?;
             let backend = projection.backend();
             eprintln!(
-                "FFrames {backend}: {frame_count} frames from {} native samples",
+                "FFrames {backend}: {native_seconds:.2}s native over {} samples. \
+                 Output {duration_seconds:.2}s ({frame_count} frames at {fps} fps).",
                 timeline.exposures.len()
             );
+            if extra_frames > 0 {
+                eprintln!(
+                    "The one-frame-per-sample minimum adds {extra_frames} frames at {speed}×."
+                );
+            }
             film(
                 &mut replay,
                 &projection,
@@ -479,6 +499,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "renderer": backend, "video": view.output, "size": projection.size, "fps": fps,
                     "frames": frame_count, "from_sample": from_sample, "to_sample": end,
                 "samples": timeline.exposures.len(), "stroke_endings": strokes,
+                    "native_seconds": native_seconds, "duration_seconds": duration_seconds,
+                    "minimum_extra_frames": extra_frames,
                 })
             );
         }
@@ -487,7 +509,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             let mut replay = Replay::open(&view.source)?;
             let index = sample.unwrap_or(replay.samples().len() - 1);
             let projection = View::new(&replay, &view, &Motion::default(), false)?;
-            let pixels = projection.pixels(replay.scene(index, view.flat)?, 0.)?;
+            let pixels = projection.pixels(projection.scene(&mut replay, index)?, 0.)?;
             let staged = scratch.join("still.png");
             image::save_buffer(
                 &staged,
