@@ -9,6 +9,7 @@ struct RimPressure {
     std::vector<int> order, cell_index, solve_cells;
     std::vector<Neighbors> stencil;
     std::vector<double> solution;
+    double energy_cutoff=1e-16;
     RimPressure(int width=0,int height=0) { reset(width,height); }
 
     void reset(int width,int height) {
@@ -74,7 +75,7 @@ struct RimPressure {
             direction[j]=residual[j]*inverse_diagonal[j];
             energy+=direction[j]*residual[j];
         }
-        double tolerance=energy*1e-16;
+        double tolerance=energy*energy_cutoff;
         for (int iteration=0;energy>tolerance && iteration<n;++iteration) {
             double denominator=0;
             for (int j=0;j<count;++j) {

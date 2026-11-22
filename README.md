@@ -10,7 +10,7 @@ Start a blank painting from the repository root. This saves the recommended 3 mm
 python3 paint.py serve my-oil.sqlite --oil
 ```
 
-For a full painting where you do not need ridges to relax between strokes, start with `python3 paint.py serve my-painting.sqlite --oil-fast`. This saves the same brush, ground, optics, wet pickup and pressure-driven ridge displacement with resting capillary flow disabled. Choose `--oil` to study how ridges change during a pause. The choice applies when the journal is created. Reopen either journal by filename.
+For a full painting, start with `python3 paint.py serve my-painting.sqlite --oil-fast`. It runs pressure-driven displacement during contact, uses a faster pressure solve and skips resting capillary flow. Choose `--oil` to study how ridges change during a pause. The journal saves these choices at creation and uses them when reopened or forked. [Timing, image differences and wet carry](outputs/paint-physics/evidence/counterweight/README.md#saved-fast-pressure)
 
 For the usual paint–inspect–adjust loop, send `{"op":"observe","crop":[40,103,200,100],"paint_summary":true}`. This returns a preview, the amount and mobile volume in the crop, positive cell count and, on the mapped ground, mean and peak thickness. A trace of paint counts as a positive cell. Use the preview to judge coverage and opacity. Add `"preview":false` to strokes when you plan to inspect a group afterward. Use `measure --layers` on a bounded crop and revision when you need deposit order. [Timings on six gestures from *A Break in the Squall*](outputs/paint-physics/Field-checkpoint.md)
 

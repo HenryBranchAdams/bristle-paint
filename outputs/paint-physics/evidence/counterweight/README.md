@@ -77,7 +77,15 @@ The shipping pressure path now records the receive fraction during routing and a
 
 Two aged, overlapping three-color controls matched full decoded RGB, all eleven native field digests, ordered layer readouts, statistics and public material exports. The second control used coarser material sampling and a swept pressure step. The complete strict regression passed with zero decoded pixel differences for the archived loaded pull, dry tail and wet crossing. A rerun from Counterweight’s action log matched the previous underpaint and the final result after seven fast glint strokes in RGB and measured material fields. With resting flow enabled, both runs reached their wall limit during the seventh stroke. That replay ran alongside other jobs and establishes exactness for the fast result and the cost of leaving resting flow on in this case. [Overlap and layer proof](pressure/receivers-exact.json) · [Full regression](pressure/receivers-regression.json) · [Glint replay and memory](pressure/receivers-glint.json)
 
-Increasing the relative solver energy cutoff from 10⁻¹⁶ to 10⁻¹² reduced pressure iterations from 2,799 to 2,141 in the broad crossing. From a common prefix, median stroke time fell from 1.280 to 1.159 s and routing cost stayed similar. Five of 252,000 decoded pixels changed by one RGB code and the largest surface-height change was 0.000090 µm. A dense turn finished about 8% faster with identical decoded pixels. The candidate needs a longer accumulated replay and tagged pickup checks before becoming a versioned setting. [Interleaved timing and decoded material deltas](pressure/tolerance.json)
+Increasing the relative solver energy cutoff from 10⁻¹⁶ to 10⁻¹² reduced pressure iterations from 2,799 to 2,141 in the broad crossing. From a common prefix, median stroke time fell from 1.280 to 1.159 s and routing cost stayed similar. Five of 252,000 decoded pixels changed by one RGB code and the largest surface-height change was 0.000090 µm. A dense turn finished about 8% faster with identical decoded pixels. [Interleaved timing and decoded material deltas](pressure/tolerance.json)
+
+<a id="saved-fast-pressure"></a>
+
+### Save the faster pressure solve with the painting
+
+The 580 × 600 accumulated-paint window completed all 487 actions from blank at each cutoff. Action time fell from 117.24 to 102.94 s in the single paired replay. The pressure phase fell from 51.54 to 40.24 s. The final image differed at 1,380 of 348,000 pixels, by at most three RGB levels. Mean absolute error was 0.00139 per channel. At action 75 the largest difference was 18 codes and the mean was 0.00635 per channel. Final mean absolute height difference was 0.00269 µm. The final retained amount differed by 0.0233 on 23,034.3 native volume units. The published full 2400 × 2400 timing used the earlier cutoff. [Long replay and per-phase results](pressure/tolerance-replay.json)
+
+The tagged crossing and both clean receiver prints repeated four times at 50 and 25 µm. Tagged quantity on either print differed by less than 0.000001 native units. At 50 µm the final decoded images matched. At 25 µm five of 720,000 pixels changed by one code. Two concurrent production engines reproduced each profile's measured images and transfer statistics. At action 75, 38 pixels differed by more than five codes and the largest connected change covered two pixels. The strict suite passed, including exact decoded pixels for all three archived marks. New `--oil-fast` journals save `wet_rework.pressure_solver` as `"fast"`, which selects the 10⁻¹² cutoff. Existing studies and journals with the field absent retain the 10⁻¹⁶ cutoff. [Tagged carry and material differences](pressure/tolerance-replay.json) · [Production engine comparison](pressure/tolerance-production.json) · [Strict regression](pressure/tolerance-regression.json)
 
 
 ## Where resting flow spends time
@@ -144,4 +152,5 @@ python3 bench/counterweight_tooth.py "/path/to/Counterweight - Stroke Record.zip
 python3 bench/counterweight_tooth_routes.py "/path/to/Counterweight - Stroke Record.zip" \
   /path/to/routes
 python3 bench/pressure_tolerance.py "/path/to/Counterweight - Stroke Record.zip"
+python3 bench/pressure_tolerance_replay.py "/path/to/Counterweight - Stroke Record.zip"
 ```

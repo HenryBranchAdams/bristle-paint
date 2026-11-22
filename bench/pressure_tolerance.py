@@ -29,7 +29,7 @@ extern "C" void bp_scratch_energy_factor(double value) {
     pressure_experiment_factor = value;
 }
 ''')
-    rim = replace(local_rim(), "double tolerance=energy*1e-16;",
+    rim = replace(local_rim(), "double tolerance=energy*energy_cutoff;",
                   "double tolerance=energy*pressure_experiment_factor;")
     (work / "pressure_rim.hpp").write_text("static double pressure_experiment_factor = 1e-16;\n" + rim)
     for header in engine.SOURCE.parent.glob("*.hpp"):

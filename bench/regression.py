@@ -413,7 +413,8 @@ def oil_journal(folder):
     assert responses[-2]["revision"]==len(exported["actions"])
     cli("export",fast,fast_doc)
     recipe=json.loads(fast_doc.read_text())
-    assert recipe=={k:v for k,v in exported.items() if k!="leveling"}
+    old_fast = {k: v for k, v in exported.items() if k != "leveling"}
+    assert recipe == dict(old_fast, wet_rework=dict(old_fast["wet_rework"], pressure_solver="fast"))
     with Engine(recipe) as fast_brush:
         for action in recipe["actions"]: fast_brush.apply(action)
         cell_heights=fast_brush.surface("amount",crop)
@@ -422,6 +423,14 @@ def oil_journal(folder):
         assert report["native_mobile_volume"]==math.fsum(fast_brush.surface("mobile",crop))/fast_brush.pixels_per_unit**2
     reopened=cli("serve",fast,requests=[dict(op="observe",crop=crop,paint_summary=True),dict(op="quit")])[-2]
     assert reopened["paint_summary"]==report and reopened["revision_id"]==responses[-2]["revision_id"]
+    previous_fast_doc = folder/"prior-oil-fast.json"
+    previous_fast_doc.write_text(json.dumps(old_fast))
+    previous_fast = folder/"prior-oil-fast.sqlite"
+    old_fast_id = cli("serve",previous_fast,"--study",previous_fast_doc,requests=[dict(op="quit")])[0]["revision_id"]
+    assert cli("serve",previous_fast,"--oil-fast",requests=[dict(op="quit")])[0]["revision_id"] == old_fast_id
+    previous_fast_export = folder/"prior-oil-fast-export.json"
+    cli("export",previous_fast,previous_fast_export)
+    assert json.loads(previous_fast_export.read_text()) == old_fast
     # Reopening a prior starter with --oil must retain its saved setup.
     previous=dict(exported)
     previous.pop("bundle_contact")

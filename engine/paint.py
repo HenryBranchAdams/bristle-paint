@@ -638,6 +638,7 @@ def serve(path, initial, oil=False, oil_fast=False):
         document["actions"] = []
         if oil_fast:
             document.pop("leveling")
+            document["wet_rework"]["pressure_solver"] = "fast"
     else:
         document = read(initial) if initial is not None else None
     if not path.exists():
@@ -651,6 +652,8 @@ def serve(path, initial, oil=False, oil_fast=False):
     try:
         if document is not None:
             requested=config_of(document)
+            if oil_fast and "pressure_solver" not in session.config.get("wet_rework", {}):
+                requested["wet_rework"].pop("pressure_solver")
             if oil and "bundle_contact" not in session.config:
                 # The preceding oil starter differs by this setting alone.
                 requested.pop("bundle_contact",None)

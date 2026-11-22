@@ -2655,7 +2655,10 @@ void bp_sliding_contact(Engine *e,int enabled) {e->sliding_contact=enabled!=0; e
 void bp_gap_pitch(Engine *e,double pixel_um) { e->gap_pixel_um=pixel_um; }
 void bp_swept_pressure(Engine *e,double step_px) { e->swept_pressure_px=step_px; }
 void bp_min_conducting_film(Engine *e,double depth_um) { e->min_conducting_film_um=depth_um; }
-void bp_pressure_rim(Engine *e,int enabled) { e->pressure_rim = enabled!=0; }
+void bp_pressure_rim(Engine *e,int mode) {
+    e->pressure_rim = mode!=0;
+    e->rim_field.energy_cutoff = mode==2 ? 1e-12 : 1e-16;
+}
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
 void bp_squeeze_stats(const Engine *e,double *out) {
     out[0]=e->squeezed_volume;
