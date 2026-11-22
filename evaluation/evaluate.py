@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "engine"))
 import engine
+import performance_cases
 
 REGISTRY = json.loads((HERE / "registry.json").read_bytes())
 
@@ -44,7 +45,7 @@ def environment():
                 if compiler else None, backend="CPU", threads=os.getenv("OMP_NUM_THREADS"))
 
 
-ADAPTERS = {"mass", "appearance", "render-time", "relief"}
+ADAPTERS = {"mass", "appearance", "render-time", "relief", "native-performance", "live-performance"}
 
 
 def renderer_build(adapter, binary, driver=None, log=""):
@@ -74,12 +75,12 @@ def execute(case, folder):
                   status="error", commands=commands, metrics={})
     start = time.monotonic()
 
-    def invoke(*args):
+    def invoke(*args, timeout=120):
         argv = [sys.executable, *map(str, args)]
         commands.append(argv)
         log = folder / str(len(commands))
         with log.with_suffix(".stdout").open("wb") as stdout, log.with_suffix(".stderr").open("wb") as stderr:
-            subprocess.run(argv, cwd=ROOT, stdout=stdout, stderr=stderr, check=True, timeout=120)
+            subprocess.run(argv, cwd=ROOT, stdout=stdout, stderr=stderr, check=True, timeout=timeout)
         return log.with_suffix(".stdout")
 
     try:
@@ -87,9 +88,10 @@ def execute(case, folder):
         if adapter not in ADAPTERS:
             raise ValueError(f"unknown evaluation adapter {adapter!r}")
         driver = shutil.which("fframes-cargo") or shutil.which("cargo")
-        fixture = ROOT / REGISTRY["input"]
+        result["input"] = case.get("input", REGISTRY["input"])
+        fixture = ROOT / result["input"]
         result["input_sha256"] = sha(fixture.read_bytes())
-        if result["input_sha256"] != REGISTRY["sha256"]:
+        if result["input_sha256"] != case.get("sha256", REGISTRY["sha256"]):
             raise ValueError("fixture hash differs from registry")
         if adapter == "relief" and not driver:
             result.update(status="capability_skip" if case.get("optional", False) else "error", reason="FFrames requires a Cargo driver")
@@ -117,6 +119,17 @@ def execute(case, folder):
                 result["framing"].update(pitch_mm=meta["ground_map"]["pitch_mm"], datum_um=meta["ground_map"]["datum_um"])
                 image.write_bytes(archive.read("appearance.png"))
                 (folder / "free_surface_um.npy").write_bytes(archive.read("free_surface_um.npy"))
+        elif adapter == "live-performance":
+            viewer = ROOT / "integrations/web-viewer"
+            if (not sys.platform.startswith("linux") or not shutil.which("node")
+                    or not Path(os.getenv("CHROMIUM", "/usr/bin/chromium")).is_file()
+                    or not (viewer / "dist/index.html").is_file()):
+                result.update(status="capability_skip" if case.get("optional") else "error", reason="Requires Linux, Chromium, Node and receipt-mode viewer assets")
+                return result
+            invoke("evaluation/performance_cases.py", "--live", case["cycles"], folder, timeout=600)
+            result["metrics"] = performance_cases.live_metrics(folder)
+        elif adapter == "native-performance":
+            result["metrics"] = performance_cases.collect(case, folder, invoke)
         elif adapter == "render-time":
             shutil.copyfile(fixture, folder / "study.json")
             samples = result["metrics"]["seconds"] = []
@@ -132,7 +145,7 @@ def execute(case, folder):
                 raise ValueError("missing PNG evidence")
             log = (folder / "2.stderr").read_text(errors="replace") if adapter == "relief" else ""
             result["renderer_build"] = renderer_build(adapter, binary, driver if adapter == "relief" else None, log)
-            result["renderer"] = "FFrames CPU" if adapter == "relief" else "native RGB PNG"
+            result["renderer"] = "FFrames CPU" if adapter == "relief" else ("WebGL2" if adapter == "live-performance" else "native RGB PNG")
         result["status"] = "pass"
     except Exception as exc:
         result["reason"] = str(exc)
@@ -212,6 +225,11 @@ def read_receipt(directory):
                     raise ValueError("missing numeric mass metrics")
             elif "render.png" not in case["artifacts"]:
                 raise ValueError("missing render.png manifest entry")
+            if adapter == "live-performance":
+                if "receipt.json" not in case["artifacts"] or len(metrics.get("windows", [])) != case["workload"]["cycles"] + 1:
+                    raise ValueError("missing sustained live evidence")
+            if adapter == "native-performance":
+                performance_cases.validate(metrics, case["workload"])
             if adapter == "render-time":
                 samples = metrics.get("seconds")
                 if not isinstance(samples,list) or not samples or len(samples) != case["workload"].get("samples") or not all(isinstance(v,(int,float)) and v >= 0 for v in samples):
@@ -250,8 +268,19 @@ def compare(base, candidate, output):
                 status = "incompatible_workload"
             elif old.get("framing") != r.get("framing"):
                 status, detail = "incompatible_workload", "different capture framing"
-            elif adapter == "render-time" and current["environment"] != previous["environment"]:
+            elif adapter in ("render-time", "native-performance", "live-performance") and current["environment"] != previous["environment"]:
                 status = "incompatible_environment"
+            elif adapter == "live-performance":
+                a, b = old["metrics"], r["metrics"]
+                if any(a[k] != b[k] for k in ("browser", "display", "lock_sha256")):
+                    status = "incompatible_environment"
+                elif a["final"] != b["final"]:
+                    status, detail = "fail", "native-validated final surface changed"
+                else:
+                    detail = "Post-warmup per-window median commit to CPU admission (ms): " + " → ".join(
+                        str([w["admission_ms"]["median"] for w in m["windows"] if not w["warmup"]]) for m in (a, b))
+            elif adapter == "native-performance":
+                status, detail = performance_cases.comparison(old, r)
             elif adapter == "render-time":
                 detail = f'Median seconds {statistics.median(old["metrics"]["seconds"]):.6f} → {statistics.median(r["metrics"]["seconds"]):.6f}'
             elif adapter == "mass":
