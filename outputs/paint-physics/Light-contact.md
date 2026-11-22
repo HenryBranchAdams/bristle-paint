@@ -70,6 +70,34 @@ Using the current brush, a medium edge wipe retained the same amount of paint as
 
 ![Straight, turning and leaning pulls from a medium edge wipe with the two later landings](evidence/coat-pulses/Medium-turn.png)
 
+## Can paint reach the loaded contact from across the flat?
+
+The light flat held 519.15 native units after the third short pull. During that pull, bearing hairs held an average of 22.12 units at their tips and 138.74 in their bellies. The other hairs held 43.61 at their tips and 251.62 in their bellies. Some sat one or more predicted liquid links away from a bearing tip. Others had no link to a bearing hair. These are simulated inventories averaged over the time with at least one supported tip. [Per-route inventory](evidence/sideways-feed/origin.json)
+
+The trial lets internal paint equalize between neighboring tips while the brush bears on the surface. It uses a 40 ms scale in the exchange factor and caps each pair at half its equalization volume. Oil-fast already exchanges paint between exterior coats. One trial follows the existing predicted liquid links. Two permissive controls connect every neighboring pair of tips or every pair of bellies. All four arms share the handle gestures, geometry and contact rules, longitudinal recharge and starting charge. The rule conserves paint and moves its pigment with it. The trial time and links remain model inputs pending physical measurements.
+
+| Prepared third light pull from the same incoming charge | Oil-fast | Linked tips | All tip neighbors | All belly neighbors |
+| --- | ---: | ---: | ---: | ---: |
+| Gross deposit, native volume | 5.451 | 5.518 | 5.529 | 5.485 |
+| Sideways transfer from unsupported to bearing hairs | 0 | 0.509 | 0.641 | 1.204 |
+| Tagged interior paint left on the canvas | 0.0091 | 0.0268 | 0.0264 | 0.0092 |
+
+The passive label marks the 215.67 units of interior paint held by the hairs that bore on less than a tenth of the previous pull's sampled body. Labeling left the RGB and paint height exactly matching the unmarked replay. Links delivered some of that stock to bearing hairs, and only a small fraction of it landed. Across all three movements from a shared charge, the best short third-pull gain was below 2% on both modeled supports at 50 and 25 µm and with half movement steps. The light body never gained a strong-color area. Loaded delivery stayed close. [Passive source labels](evidence/sideways-feed/origin.json) · [Short pulls at both pitches and movement steps](evidence/sideways-feed/clean.json)
+
+Three twelve-width pulls gave the oil more time to move. The best third light dose rose from 9.02 to 9.20 units, with a similar relative gain at the finer movement step. On the firmer edge wipe, allowing every neighboring belly to exchange weakened the second and third marks. The third fell from 68.81 to 54.05 units. The strongest-color tracks ordinarily ran the full two-width late window. Linked tips preserved those lengths. The two photographed oil marks give 0.325 and 0.275 widths at a similar occupied fraction. The third light pull's ranked runs were about half a width, with very little color contrast. The photographs establish a visual comparison at matched relative sampling. They supply no load, speed, force or wet thickness for this experiment. [Twelve-width pulls and the prior photograph readings](evidence/sideways-feed/long.json) · [Original oil swatch](https://www.jacksonsart.com/blog/wp-content/uploads/2023/06/Princeton_Brush_Review_Blog_Image-75.jpg)
+
+On Thaw II, four compared small-flat strokes start after the first pull from the same wiped charge. They retain their original lean, path and timing over the same frozen painted prefix. The change in net deposit was at most 0.055 unit. No crop pixel changed by five RGB levels at either movement step. In the tagged crossing, pickup, both subsequent blue prints and pressure displacement stayed within 0.14% of oil-fast across the three samplings. Oil-fast remains the recommended brush. The next physical comparison should hold the weighed charge and path while measuring where the tips bear and how much paint those tips leave. This would separate the effect of bringing another charged group into contact from releasing more of the charge that already touches. [Thaw II comparison](evidence/sideways-feed/Painted-passage.png) · [Net paint and tagged pigment](evidence/sideways-feed/painting.json) · [Crossing and two receiver prints](evidence/sideways-feed/wet.json)
+
+```sh
+PYTHONPATH=engine python3 bench/sideways_feed.py clean /tmp/sideways-clean --fine
+PYTHONPATH=engine python3 bench/sideways_feed.py origin /tmp/sideways-origin
+PYTHONPATH=engine python3 bench/sideways_feed.py long /tmp/sideways-long
+PYTHONPATH=engine python3 bench/sideways_feed.py wet /tmp/sideways-wet --fine
+PYTHONPATH=engine python3 bench/sideways_feed.py painting /tmp/sideways-painting
+```
+
+## Reproduce the earlier comparisons
+
 ```sh
 python3 bench/exterior_funnel.py
 python3 bench/skim_footprint.py

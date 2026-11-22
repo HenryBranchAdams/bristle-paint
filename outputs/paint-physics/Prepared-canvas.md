@@ -144,6 +144,21 @@ PYTHONPATH=engine python3 bench/coat_relief.py snapshot /tmp/relief-snapshot
 PYTHONPATH=engine python3 bench/coat_relief_workload.py /tmp/relief-workload
 ```
 
+### Compare the same surface at release and after rest
+
+The registered scan readout separates the part of the wet surface that follows the bare weave from the height variation that falls elsewhere. I ran the same loaded model stroke with both transfer rules on the prepared proxy and the smooth control. Both arms used the same experimental capillary settings during the stroke and through a three-second rest. The reported patch is 3.5 × 1.8 mm at 50 µm material pitch. An exposed witness stayed bare at both times. [Registered scan readout](Registered-capture.md#measure-how-much-of-the-ground-pattern-survives)
+
+| Modeled prepared ground, horizontal wavelengths | Oil transfer at release | Oil transfer after 3 s | Relief fill at release | Relief fill after 3 s |
+| --- | ---: | ---: | ---: | ---: |
+| Ground-aligned gain at 0.15–0.50 mm | 0.88 | 0.63 | 0.64 | 0.56 |
+| Ground-aligned gain at 0.50–1.40 mm | 0.99 | 0.94 | 0.75 | 0.74 |
+
+In the short band, the usual transfer reached about the same gain after rest that relief fill already had at release. The longer ground folds retained a larger difference after rest. On smooth ground there was no ground-aligned gain to score. The short-band painted relief decreased from about 1.09 to 0.50 µm RMS with both rules. The total paint remained on the canvas. Use scans of a real prepared coupon at both times to distinguish deposition from leveling. The time course here comes from assumed material settings. [Both modeled surfaces, bands and rest measurements](evidence/coat-relief/registered-predictions.json)
+
+```sh
+PYTHONPATH=engine:outputs/paint-physics/bench python3 bench/coat_relief.py registered /tmp/relief-registered
+```
+
 ## Import a measured support
 
 Export a blank oil-fast journal and supply a bare height raster in micrometres. The packed study embeds the heights and saves their physical pitch and datum with the painting. It keeps the exported brush, contact sampling, tip transfer and pressure solver. The scan and canvas must cover the same physical rectangle. At the starter's 0.05 mm material pitch, this example takes a 30 × 15 mm scan. The indentation and paint-depth values shown are the starter's modeled settings. [Import tool](../flat-oil-ground/bench/pack_ground.py)

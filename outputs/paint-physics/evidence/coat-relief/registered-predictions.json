@@ -1,0 +1,1084 @@
+{
+  "kernel": "d15fca88739c85c6",
+  "modeled": true,
+  "leveling": {
+    "capillary_rate": 0.003,
+    "yield_threshold": 0.025,
+    "curvature": "graph",
+    "step_control": "face_mobility"
+  },
+  "results": {
+    "smooth/local_relief": {
+      "release": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted smooth local_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "smooth",
+            "phase": "release"
+          },
+          "elapsed_since_release_s": 0.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.11974467360615733,
+          "positive_relief_volume_mm3": 0.11974467360615733,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            7.25609438419342,
+            18.85312557220459,
+            30.073462963104244
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 1.0875317500231862,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 1.0875317500231862
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 0.43439396107531175,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 0.43439396107531175
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 5.8086268475549705,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 5.8086268475549705
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 4.298000158038104,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 4.298000158038104
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 388.91319,
+        "leveling": {
+          "steps": 88,
+          "volume_across_faces": 10.339578309131218,
+          "limited_donors": 2
+        }
+      },
+      "after_rest": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted smooth local_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "smooth",
+            "phase": "after_rest"
+          },
+          "elapsed_since_release_s": 3.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.11953167614340786,
+          "positive_relief_volume_mm3": 0.11953167614340786,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            8.551645517349243,
+            18.35639476776123,
+            28.29988794326782
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 0.49700510244190965,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 0.49700510244190965
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 0.29939795941809566,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 0.29939795941809566
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 5.023081303397267,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 5.023081303397267
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 4.0539239506693745,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 4.0539239506693745
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 388.91319,
+        "leveling": {
+          "steps": 263,
+          "volume_across_faces": 30.579776646247986,
+          "limited_donors": 2
+        }
+      }
+    },
+    "smooth/fill_relief": {
+      "release": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted smooth fill_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "smooth",
+            "phase": "release"
+          },
+          "elapsed_since_release_s": 0.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.119869500682354,
+          "positive_relief_volume_mm3": 0.119869500682354,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            7.246628189086914,
+            18.881662368774414,
+            30.16565933227539
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 1.0872152671297723,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 1.0872152671297723
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 0.4340212006777504,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 0.4340212006777504
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 5.823241724864879,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 5.823241724864879
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 4.303183451175013,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 4.303183451175013
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 389.33308,
+        "leveling": {
+          "steps": 88,
+          "volume_across_faces": 10.365654759155293,
+          "limited_donors": 1
+        }
+      },
+      "after_rest": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted smooth fill_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "smooth",
+            "phase": "after_rest"
+          },
+          "elapsed_since_release_s": 3.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.11965353181004527,
+          "positive_relief_volume_mm3": 0.11965353181004527,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            8.55495834350586,
+            18.353283882141113,
+            28.316059875488282
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 0.49690585992394576,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 0.49690585992394576
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 0.2989173711798926,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 0.2989173711798926
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 5.0376302711694265,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 5.0376302711694265
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 0.0,
+                  "surface_rms_um": 4.059284673672816,
+                  "ground_aligned_gain": null,
+                  "unaligned_surface_rms_um": 4.059284673672816
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 389.33308,
+        "leveling": {
+          "steps": 264,
+          "volume_across_faces": 30.67344246457426,
+          "limited_donors": 1
+        }
+      }
+    },
+    "prepared/local_relief": {
+      "release": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted prepared local_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "prepared",
+            "phase": "release"
+          },
+          "elapsed_since_release_s": 0.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.11899408642379905,
+          "positive_relief_volume_mm3": 0.11899408642379905,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            7.410688030719757,
+            18.598267555236816,
+            30.049757075309753
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 5.762871515670784,
+                  "surface_rms_um": 5.275703790827986,
+                  "ground_aligned_gain": 0.881413821970997,
+                  "unaligned_surface_rms_um": 1.4254782333180596
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 9.71249235165046,
+                  "surface_rms_um": 9.683020277627602,
+                  "ground_aligned_gain": 0.9945711991680276,
+                  "unaligned_surface_rms_um": 0.6706852109865518
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 4.942276363723741,
+                  "surface_rms_um": 7.661113416223077,
+                  "ground_aligned_gain": 0.9691849485949867,
+                  "unaligned_surface_rms_um": 5.979025981155051
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 12.296945159454248,
+                  "surface_rms_um": 14.51715018939626,
+                  "ground_aligned_gain": 1.145224561890798,
+                  "unaligned_surface_rms_um": 3.5246869482687373
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 385.0898,
+        "leveling": {
+          "steps": 88,
+          "volume_across_faces": 17.81344032641578,
+          "limited_donors": 10
+        }
+      },
+      "after_rest": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted prepared local_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "prepared",
+            "phase": "after_rest"
+          },
+          "elapsed_since_release_s": 3.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.11883016032800649,
+          "positive_relief_volume_mm3": 0.11883016032800649,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            7.662774705886841,
+            18.38857078552246,
+            30.017395892739295
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 5.762871515670784,
+                  "surface_rms_um": 4.041873760244989,
+                  "ground_aligned_gain": 0.6305739982872005,
+                  "unaligned_surface_rms_um": 1.769573738497986
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 9.71249235165046,
+                  "surface_rms_um": 9.25912471969338,
+                  "ground_aligned_gain": 0.9405364005363244,
+                  "unaligned_surface_rms_um": 1.5113013040588643
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 4.942276363723741,
+                  "surface_rms_um": 6.3794644727994,
+                  "ground_aligned_gain": 0.6703276485593732,
+                  "unaligned_surface_rms_um": 5.451785555503019
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 12.296945159454248,
+                  "surface_rms_um": 14.18990091620364,
+                  "ground_aligned_gain": 1.1173920296512077,
+                  "unaligned_surface_rms_um": 3.5428398061320854
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 385.0898,
+        "leveling": {
+          "steps": 290,
+          "volume_across_faces": 58.422239127042616,
+          "limited_donors": 2462
+        }
+      }
+    },
+    "prepared/fill_relief": {
+      "release": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted prepared fill_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "prepared",
+            "phase": "release"
+          },
+          "elapsed_since_release_s": 0.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.11866097816289042,
+          "positive_relief_volume_mm3": 0.11866097816289042,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            6.305596935749054,
+            18.275877356529236,
+            33.558549642562866
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 5.762871515670784,
+                  "surface_rms_um": 4.135869891556349,
+                  "ground_aligned_gain": 0.6393486317741366,
+                  "unaligned_surface_rms_um": 1.878828697968779
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 9.71249235165046,
+                  "surface_rms_um": 7.467605398572858,
+                  "ground_aligned_gain": 0.746318519409239,
+                  "unaligned_surface_rms_um": 1.7951995002642858
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 4.942276363723741,
+                  "surface_rms_um": 7.2715035071182035,
+                  "ground_aligned_gain": 0.6730743906516928,
+                  "unaligned_surface_rms_um": 6.4659902767675055
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 12.296945159454248,
+                  "surface_rms_um": 12.57602915413077,
+                  "ground_aligned_gain": 0.9719410470299567,
+                  "unaligned_surface_rms_um": 3.912602477099796
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 385.92237,
+        "leveling": {
+          "steps": 88,
+          "volume_across_faces": 14.606362195571418,
+          "limited_donors": 38
+        }
+      },
+      "after_rest": {
+        "summary": {
+          "identity": {
+            "sample_id": "predicted prepared fill_relief",
+            "brush_id": "artist-flat",
+            "paint_lot": "modeled fixture paint",
+            "support_id": "prepared",
+            "phase": "after_rest"
+          },
+          "elapsed_since_release_s": 3.0,
+          "painted_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "painted_to_ground_affine": [
+            [
+              1.0000000000000004,
+              1.593656408880385e-16
+            ],
+            [
+              -3.5324907395950483e-17,
+              1.0
+            ],
+            [
+              2.848700874909515e-14,
+              2.3805713165102475e-15
+            ]
+          ],
+          "registration_rms_px": 1.0662843694097738e-13,
+          "vertical_drift_um_per_mm_and_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_rms_um": 0.0,
+          "valid_reference_samples": 120,
+          "coupon_samples": 2520,
+          "valid_coupon_samples": 2520,
+          "observed_area_fraction": 1.0,
+          "full_coupon": true,
+          "signed_relief_volume_mm3": 0.11891086955221708,
+          "positive_relief_volume_mm3": 0.11891086955221708,
+          "negative_relief_volume_mm3": 0.0,
+          "p05_50_95_height_um": [
+            6.365554714202881,
+            18.788330793380737,
+            32.08130071163177
+          ],
+          "ground_texture": {
+            "crop_xywh_px": [
+              70,
+              38,
+              70,
+              36
+            ],
+            "valid_pixels": 2520,
+            "x": {
+              "lines": 36,
+              "line_ranges": [
+                [
+                  0,
+                  36
+                ]
+              ],
+              "length_mm": 3.5,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 16,
+                  "ground_rms_um": 5.762871515670784,
+                  "surface_rms_um": 3.674888554805107,
+                  "ground_aligned_gain": 0.558692633432498,
+                  "unaligned_surface_rms_um": 1.7715829375772096
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 5,
+                  "ground_rms_um": 9.71249235165046,
+                  "surface_rms_um": 7.372034032677374,
+                  "ground_aligned_gain": 0.7380768979489938,
+                  "unaligned_surface_rms_um": 1.7200418712011254
+                }
+              ]
+            },
+            "y": {
+              "lines": 70,
+              "line_ranges": [
+                [
+                  0,
+                  70
+                ]
+              ],
+              "length_mm": 1.8,
+              "bands": [
+                {
+                  "wavelength_mm": [
+                    0.15,
+                    0.5
+                  ],
+                  "frequency_bins": 9,
+                  "ground_rms_um": 4.942276363723741,
+                  "surface_rms_um": 6.4063608808186645,
+                  "ground_aligned_gain": 0.570313168319888,
+                  "unaligned_surface_rms_um": 5.752973010089414
+                },
+                {
+                  "wavelength_mm": [
+                    0.5,
+                    1.4
+                  ],
+                  "frequency_bins": 2,
+                  "ground_rms_um": 12.296945159454248,
+                  "surface_rms_um": 12.309977787962811,
+                  "ground_aligned_gain": 0.9534405024132083,
+                  "unaligned_surface_rms_um": 3.7515153134918977
+                }
+              ]
+            }
+          }
+        },
+        "total_canvas_paint": 385.92237,
+        "leveling": {
+          "steps": 300,
+          "volume_across_faces": 46.75059008947345,
+          "limited_donors": 3049
+        }
+      }
+    }
+  }
+}

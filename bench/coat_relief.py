@@ -331,15 +331,64 @@ def fill_snapshot_replay():
     return rows
 
 
+def registered_prediction():
+    from capture_pair import measure as register
+
+    source = json.loads((ROOT/"studies/artist-flat.json").read_bytes())
+    capillary = source["leveling"]
+    setup(source)
+    rows = {}
+    x,y,width,height = BODY
+    for support in ("smooth","prepared"):
+        study = geometry(source,support)
+        w,h = study["canvas"]["width"],study["canvas"]["height"]
+        coupon = np.zeros((h,w),bool)
+        witness = np.zeros_like(coupon)
+        coupon[y:y+height,x:x+width] = True
+        witness[:10,:12] = True
+        marks = np.array([[0,0],[w-1,0],[0,h-1],[w-1,h-1]],float)
+        for tip_transfer in ("local_relief","fill_relief"):
+            doc = dict(case_study(study,"loaded"),leveling=capillary)
+            doc["canvas"]["ground_map"]["tip_transfer"] = tip_transfer
+            states = {}
+            with Engine(doc) as brush:
+                for action in doc["actions"]:
+                    brush.apply(action)
+                ground = np.asarray(brush.surface("ground_um")).reshape(h,w)
+                for phase,seconds in (("release",0.),("after_rest",3.)):
+                    if seconds:
+                        brush.apply(dict(op="wait",seconds=seconds))
+                    surface = np.asarray(brush.surface("free_surface_um")).reshape(h,w)
+                    assert np.array_equal(surface[witness],ground[witness])
+                    arrays = dict(ground_um=ground,painted_um=surface,coupon=coupon,stationary_reference=witness,
+                                  painted_fiducials_xy=marks,ground_fiducials_xy=marks)
+                    meta = dict(sample_id=f"predicted {support} {tip_transfer}",brush_id="artist-flat",
+                        paint_lot="modeled fixture paint",support_id=support,phase=phase,elapsed_since_release_s=seconds,
+                        painted_pitch_xy_mm=[.05,.05],
+                        ground_texture=dict(crop_xywh_px=list(BODY),bands_mm=[[.15,.5],[.5,1.4]]))
+                    report,_,_ = register(arrays,meta)
+                    assert report["full_coupon"] and report["reference_rms_um"]<1e-6
+                    stats = brush.stats()
+                    states[phase] = dict(summary=report,total_canvas_paint=stats["on_paper"],leveling=stats["leveling"])
+                first,last = states["release"],states["after_rest"]
+                assert last["leveling"]["steps"]>first["leveling"]["steps"]
+                assert abs(last["total_canvas_paint"]-first["total_canvas_paint"])<.0001
+            rows[f"{support}/{tip_transfer}"] = states
+    return dict(modeled=True,leveling=capillary,results=rows)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("case",choices=("coupons","order","stack","wet","painting","snapshot"))
+    parser.add_argument("case",choices=("coupons","order","stack","wet","painting","snapshot","registered"))
     parser.add_argument("output",type=Path)
     parser.add_argument("--profile",type=Path)
     args = parser.parse_args()
     if args.case in ("coupons","order","stack") and args.profile is None:
         parser.error("--profile needs the extracted OCT line profiles")
     args.output.mkdir(parents=True,exist_ok=True)
+    if args.case=="registered":
+        save(args.output/"registered-predictions.json",dict(kernel=NATIVE_ID,**registered_prediction()))
+        return
     if args.case=="wet":
         doc,start=wet_document()
         expected=stock_revisions(doc,start)

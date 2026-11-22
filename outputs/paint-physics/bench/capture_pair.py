@@ -10,6 +10,8 @@ import zipfile
 
 import numpy as np
 
+import ground_alignment
+
 
 def points(value):
     xy=np.asarray(value,dtype=float)
@@ -115,6 +117,8 @@ def measure(arrays,meta):
         signed_relief_volume_mm3=volume,positive_relief_volume_mm3=float(np.maximum(z,0).sum()*per_pixel),
         negative_relief_volume_mm3=float(np.minimum(z,0).sum()*per_pixel),
         p05_50_95_height_um=np.quantile(z,[.05,.50,.95]).tolist())
+    if "ground_texture" in meta:
+        summary["ground_texture"]=ground_alignment.measure(registered,registered+above,valid,(px,py),meta["ground_texture"])
     check=("check_painted_xy","check_ground_xy")
     if any(k in arrays for k in check):
         if not all(k in arrays for k in check):
@@ -190,7 +194,48 @@ def self_check():
         else:
             raise AssertionError("invalid section accepted")
     return dict(evidence="manufactured scan pair and synthetic weighings",blank=blank,rectangle=test,
-                four_missing_samples=partial,symmetric_noise=perturbed,archive_roundtrip_and_line_times_exact=True)
+                four_missing_samples=partial,symmetric_noise=perturbed,archive_roundtrip_and_line_times_exact=True,
+                ground_texture=ground_texture_control())
+
+
+def ground_texture_control():
+    y,x=np.indices((52,68),dtype=float)
+    region=np.zeros_like(x,dtype=bool)
+    region[6:46,10:58]=True
+    along_x=2*np.pi*(x-33.5)/12
+    along_y=2*np.pi*(y-25.5)/10
+    fabric=18*np.cos(along_x)+11*np.cos(along_y)
+    ridges=23*np.sin(along_x)+9*np.sin(along_y)
+    p=np.array([[1,1],[66,2],[65,48],[2,50]],dtype=float)
+    base=20+.4*x-.8*y
+    drift=3-.07*x+.11*y
+    spec=dict(sample_id="synthetic-relief",brush_id="synthetic",paint_lot="synthetic",support_id="periodic-ground",
+              phase="release",elapsed_since_release_s=0,painted_pitch_xy_mm=[.05,.08],
+              ground_texture=dict(crop_xywh_px=[10,6,48,40],bands_mm=[[.45,.72],[.72,1.0],[.01,.02]]))
+    arrays=dict(coupon=region,stationary_reference=~region,painted_fiducials_xy=p,ground_fiducials_xy=p)
+    results={}
+    for name,gain in (("release",.75),("after_rest",.25),("smooth",0.)):
+        ground=base if name=="smooth" else base+fabric
+        top=np.where(region,base+120+gain*fabric+ridges,ground)+drift
+        top[20,30]=np.nan
+        meta=dict(spec,phase=name,elapsed_since_release_s=60 if name=="after_rest" else 0)
+        summary,_,_=measure(dict(arrays,ground_um=ground,painted_um=top),meta)
+        row=summary["ground_texture"]
+        assert row["valid_pixels"]==48*40-1
+        assert row["x"]["lines"]==39 and row["y"]["lines"]==47
+        assert row["x"]["line_ranges"]==[[0,14],[15,40]] and row["y"]["line_ranges"]==[[0,20],[21,48]]
+        assert row["x"]["bands"][2]["ground_aligned_gain"] is None
+        assert row["x"]["bands"][2]["frequency_bins"]==0
+        for axis,band in (("x",0),("y",1)):
+            power=row[axis]["bands"][band]
+            if name=="smooth":
+                assert power["ground_aligned_gain"] is None and power["surface_rms_um"]>4
+                assert power["unaligned_surface_rms_um"]==power["surface_rms_um"]
+            else:
+                assert abs(power["ground_aligned_gain"]-gain)<1e-10
+                assert power["unaligned_surface_rms_um"]>4
+        results[name]=row
+    return results
 
 
 def save(path,value):

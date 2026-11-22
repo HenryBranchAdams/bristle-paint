@@ -202,6 +202,7 @@ def wet(output, arms, samples=SAMPLES, *, configure=arm, read_stroke=measure, pr
         result[f"{grid}/{step:g}"] = compare(regrid(doc, grid), 4, crop, step, output / f"wet-{grid}-{step:g}.png", arms,
                                              configure=configure, read_stroke=read_stroke, compare_pixels=arms == TRAVERSAL)
         save(output / "wet.json", dict(kernel=NATIVE_ID, arms=arms, results=result))
+    return result
 
 
 def painting(output, sound):

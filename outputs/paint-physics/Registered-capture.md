@@ -132,6 +132,25 @@ The atomic ZIP contains the height and valid-coupon arrays, profile CSV, registr
 
 The numerical fixture recovers an 80 µm patch with volume 0.0800 mm³ after a fractional-pixel affine transformation and vertical tilt. Removing four measured samples gives 0.0792 mm³ of observed relief and correctly marks coverage incomplete. An unpainted control yields zero within roundoff. These tests use manufactured geometry and synthetic weighings. A physical capture from the target flat is still needed. [Verification results](evidence/registered-capture-check.json)
 
+### Measure how much of the ground pattern survives
+
+Add `ground_texture` to the same specimen JSON to measure a fixed patch of the registered bare and painted height maps. Choose the patch and wavelength bands from the bare ground. Use the painted raster's pixel coordinates and orient its axes along the two cloth directions. Use the same physical patch and bands at release and later acquisitions. Record the acquisition times and repeat the matched gesture separately on a smooth control.
+
+```json
+{
+  "ground_texture": {
+    "crop_xywh_px": [72, 30, 96, 80],
+    "bands_mm": [[0.15, 0.50], [0.50, 1.40]]
+  }
+}
+```
+
+The `relief.json` report includes the bare and painted RMS heights in each band and axis. It projects the painted relief onto the paired bare-ground relief. An aligned gain of one means that component survived at its original amplitude and location. A gain of zero means it has no matching in-phase component. The remaining RMS height can still be substantial. A smooth control reports surface RMS and leaves the gain undefined when ground variation is numerically zero. Use the repeat scans to judge gain when measured ground amplitudes approach instrument noise.
+
+The calculation removes offset and tilt along each line and tapers its ends before comparing the height spectra. It uses complete, mutually valid lines of each scan pair. The report includes the retained line ranges relative to the crop, with each end index excluded, and the number of frequency bins. Compare the same lines over time, using a shared validity mask if the instrument misses different sites on repeated visits. An unresolved wavelength or a missing set of lines leaves the relevant readout empty. This height comparison is separate from paint thickness, gaps and backing visibility. In the manufactured control it recovers gains of 0.75 at release and 0.25 after rest on both axes, with the separate ridge amplitudes preserved. [Manufactured release, rest and smooth controls](evidence/registered-capture-check.json)
+
+The same calculation recovered the earlier gain of 0.383 over 0.50–1.40 mm in the traced section from Duivenvoorden and colleagues. That section shows a set oil drawdown over chalk and provides a separate measured check of the readout. [Published section and its preparation](Prepared-canvas.md#how-a-thick-coat-changes-the-ground-pattern)
+
 ## Score the predicted profile at acquisition time
 
 For known scan windows, add `section_windows_s` keyed by painted row. Each entry has `start` and `end` in seconds, plus an optional `sweep`. Use `uniform_x_increasing` or `uniform_x_decreasing` when the instrument timestamps correspond to the first and last pixel centers and the advance is uniform. Otherwise retain the observed bounds and use `unresolved`. A representative `section_times_s` value can accompany a window and must fall inside it. The reader uses original detector columns, including gaps in the mask. A scan-wide timestamp alone describes the acquisition and supplies no individual pixel time.

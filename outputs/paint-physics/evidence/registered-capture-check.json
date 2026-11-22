@@ -206,5 +206,328 @@
     "mass_implied_volume_mm3": 0.08000000000000303,
     "mass_implied_minus_above_ground_mm3": 3.011479954295737e-15
   },
-  "archive_roundtrip_and_line_times_exact": true
+  "archive_roundtrip_and_line_times_exact": true,
+  "ground_texture": {
+    "release": {
+      "crop_xywh_px": [
+        10,
+        6,
+        48,
+        40
+      ],
+      "valid_pixels": 1919,
+      "x": {
+        "lines": 39,
+        "line_ranges": [
+          [
+            0,
+            14
+          ],
+          [
+            15,
+            40
+          ]
+        ],
+        "length_mm": 2.4000000000000004,
+        "bands": [
+          {
+            "wavelength_mm": [
+              0.45,
+              0.72
+            ],
+            "frequency_bins": 2,
+            "ground_rms_um": 11.57196566068855,
+            "surface_rms_um": 17.162132919125607,
+            "ground_aligned_gain": 0.7500000000000004,
+            "unaligned_surface_rms_um": 14.805884383561745
+          },
+          {
+            "wavelength_mm": [
+              0.72,
+              1.0
+            ],
+            "frequency_bins": 1,
+            "ground_rms_um": 5.2980477325638935,
+            "surface_rms_um": 7.77999363757262,
+            "ground_aligned_gain": 0.7499999999999996,
+            "unaligned_surface_rms_um": 6.688745342093307
+          },
+          {
+            "wavelength_mm": [
+              0.01,
+              0.02
+            ],
+            "frequency_bins": 0,
+            "ground_rms_um": null,
+            "surface_rms_um": null,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": null
+          }
+        ]
+      },
+      "y": {
+        "lines": 47,
+        "line_ranges": [
+          [
+            0,
+            20
+          ],
+          [
+            21,
+            48
+          ]
+        ],
+        "length_mm": 3.2,
+        "bands": [
+          {
+            "wavelength_mm": [
+              0.45,
+              0.72
+            ],
+            "frequency_bins": 3,
+            "ground_rms_um": 3.2519387097547896,
+            "surface_rms_um": 3.606576821756864,
+            "ground_aligned_gain": 0.75,
+            "unaligned_surface_rms_um": 2.65685897244903
+          },
+          {
+            "wavelength_mm": [
+              0.72,
+              1.0
+            ],
+            "frequency_bins": 1,
+            "ground_rms_um": 6.273449328658372,
+            "surface_rms_um": 6.970624006485506,
+            "ground_aligned_gain": 0.7499999999999998,
+            "unaligned_surface_rms_um": 5.1431270055499505
+          },
+          {
+            "wavelength_mm": [
+              0.01,
+              0.02
+            ],
+            "frequency_bins": 0,
+            "ground_rms_um": null,
+            "surface_rms_um": null,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": null
+          }
+        ]
+      }
+    },
+    "after_rest": {
+      "crop_xywh_px": [
+        10,
+        6,
+        48,
+        40
+      ],
+      "valid_pixels": 1919,
+      "x": {
+        "lines": 39,
+        "line_ranges": [
+          [
+            0,
+            14
+          ],
+          [
+            15,
+            40
+          ]
+        ],
+        "length_mm": 2.4000000000000004,
+        "bands": [
+          {
+            "wavelength_mm": [
+              0.45,
+              0.72
+            ],
+            "frequency_bins": 2,
+            "ground_rms_um": 11.57196566068855,
+            "surface_rms_um": 15.085874575498009,
+            "ground_aligned_gain": 0.25,
+            "unaligned_surface_rms_um": 14.805884383561745
+          },
+          {
+            "wavelength_mm": [
+              0.72,
+              1.0
+            ],
+            "frequency_bins": 1,
+            "ground_rms_um": 5.2980477325638935,
+            "surface_rms_um": 6.818624942934443,
+            "ground_aligned_gain": 0.24999999999999978,
+            "unaligned_surface_rms_um": 6.6887453420933065
+          },
+          {
+            "wavelength_mm": [
+              0.01,
+              0.02
+            ],
+            "frequency_bins": 0,
+            "ground_rms_um": null,
+            "surface_rms_um": null,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": null
+          }
+        ]
+      },
+      "y": {
+        "lines": 47,
+        "line_ranges": [
+          [
+            0,
+            20
+          ],
+          [
+            21,
+            48
+          ]
+        ],
+        "length_mm": 3.2,
+        "bands": [
+          {
+            "wavelength_mm": [
+              0.45,
+              0.72
+            ],
+            "frequency_bins": 3,
+            "ground_rms_um": 3.2519387097547896,
+            "surface_rms_um": 2.7784606682897306,
+            "ground_aligned_gain": 0.2500000000000003,
+            "unaligned_surface_rms_um": 2.656858972449029
+          },
+          {
+            "wavelength_mm": [
+              0.72,
+              1.0
+            ],
+            "frequency_bins": 1,
+            "ground_rms_um": 6.273449328658372,
+            "surface_rms_um": 5.37694297906998,
+            "ground_aligned_gain": 0.25000000000000017,
+            "unaligned_surface_rms_um": 5.14312700554995
+          },
+          {
+            "wavelength_mm": [
+              0.01,
+              0.02
+            ],
+            "frequency_bins": 0,
+            "ground_rms_um": null,
+            "surface_rms_um": null,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": null
+          }
+        ]
+      }
+    },
+    "smooth": {
+      "crop_xywh_px": [
+        10,
+        6,
+        48,
+        40
+      ],
+      "valid_pixels": 1919,
+      "x": {
+        "lines": 39,
+        "line_ranges": [
+          [
+            0,
+            14
+          ],
+          [
+            15,
+            40
+          ]
+        ],
+        "length_mm": 2.4000000000000004,
+        "bands": [
+          {
+            "wavelength_mm": [
+              0.45,
+              0.72
+            ],
+            "frequency_bins": 2,
+            "ground_rms_um": 2.0344370553465053e-16,
+            "surface_rms_um": 14.80588438356175,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": 14.80588438356175
+          },
+          {
+            "wavelength_mm": [
+              0.72,
+              1.0
+            ],
+            "frequency_bins": 1,
+            "ground_rms_um": 3.3959911968406983e-16,
+            "surface_rms_um": 6.6887453420933065,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": 6.6887453420933065
+          },
+          {
+            "wavelength_mm": [
+              0.01,
+              0.02
+            ],
+            "frequency_bins": 0,
+            "ground_rms_um": null,
+            "surface_rms_um": null,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": null
+          }
+        ]
+      },
+      "y": {
+        "lines": 47,
+        "line_ranges": [
+          [
+            0,
+            20
+          ],
+          [
+            21,
+            48
+          ]
+        ],
+        "length_mm": 3.2,
+        "bands": [
+          {
+            "wavelength_mm": [
+              0.45,
+              0.72
+            ],
+            "frequency_bins": 3,
+            "ground_rms_um": 4.24706593677185e-16,
+            "surface_rms_um": 2.656858972449029,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": 2.656858972449029
+          },
+          {
+            "wavelength_mm": [
+              0.72,
+              1.0
+            ],
+            "frequency_bins": 1,
+            "ground_rms_um": 1.194648497353916e-16,
+            "surface_rms_um": 5.14312700554995,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": 5.14312700554995
+          },
+          {
+            "wavelength_mm": [
+              0.01,
+              0.02
+            ],
+            "frequency_bins": 0,
+            "ground_rms_um": null,
+            "surface_rms_um": null,
+            "ground_aligned_gain": null,
+            "unaligned_surface_rms_um": null
+          }
+        ]
+      }
+    }
+  }
 }
