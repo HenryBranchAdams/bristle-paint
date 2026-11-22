@@ -12,9 +12,7 @@ Judge the whole stroke and native detail against real oil. Look for substantial 
 
 ## Agent authoring milestone
 
-Give a new agent one entry point for the saved setup, exact strokes and the paint–inspect–revise loop. The journal context and starter guide cover cold attachment and recovering a gesture for an edit. Wrap the current fork and replay operations so a local edit can replay the affected passage and return matched native crops with the brush and paint changes. Use stable revision guards throughout. [Agent guide](../../Agent-guide.md)
-
-Test the handoff with an agent given only the guide, tools and a new subject. Have it make a complete passage that uses a loaded mark, an edge turn or lift, wet pickup and lighter pulls from the same charge. Give it one local edit request, such as an earlier lift, and check that the branch carries the same paint into the edit, then replays both the revised stroke and its subsequent landings. Verify the saved result independently and record where the agent needed help finding or using a control.
+A fresh agent painted an original 91-stroke seascape using the guide and public tools, then used `revise-stroke` to respond to a note on one wet reflection. The command forked from the exact parent, replayed the two later landings and returned two matched native comparisons and paint differences. The art trial exposed the cost of guessing the visible width of a partial charge on a turned flat. The guide now includes a scratch-mark check. [Agent guide](../../Agent-guide.md) · [Fresh-agent trial](Agent-authoring-trial.md)
 
 ## Checks for the behavior that changed
 

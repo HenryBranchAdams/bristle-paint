@@ -480,6 +480,79 @@ def cached_preview_journal(folder):
         return dict(first_revision=first["revision"],last_revision=last["revision"],revision_id=last["revision_id"])
 
 
+def revise_stroke_journal(folder):
+    source = folder/"revision-source.sqlite"
+    fixture = ROOT/"tests/fixtures/recent-journals/9932012.sqlite.gz"
+    source.write_bytes(gzip.decompress(fixture.read_bytes()))
+    later = [
+        {"op":"stroke", "id":"first-follow-up", "if_revision":5, "preview":False,
+         "points":[[0,51,49,0,90],[28,56,50,.6,90],[158,91,51,0,90]]},
+        {"op":"wait", "id":"between-marks", "if_revision":6, "seconds":.18},
+        {"op":"stroke", "id":"second-follow-up", "if_revision":7, "preview":False,
+         "points":[[0,50,10,0,90],[31,56,10,.61,90],[168,91,10,0,90]]},
+    ]
+    cli("serve",source,"--context",requests=[*later,{"op":"quit"}])
+    context = cli("context",source,"--action",5)[0]
+    output = folder/"stroke-comparison"
+    geometry = folder/"move.json"
+    geometry.write_text(json.dumps({"op":"move-stroke","by_widths":[0,.25]}))
+    original_bytes = source.read_bytes()
+    crop = (4,5,88,54)
+
+    def revise(destination, change, head):
+        return ("revise-stroke",source,destination,"--at",5,*change,
+                "--if-revision-id",head,"--crop",*crop)
+
+    command = revise(output,("--edit-file",geometry),context["revision_id"])
+    result = cli(*command)[0]
+    branch = Path(result["revised_journal"])
+    assert json.loads(Path(result["report"]).read_text()) == result
+    assert result["parent_revision_id"] == context["selected_action"]["parent_revision_id"]
+    assert result["source_revision_id"] == context["revision_id"]
+    assert result["history_engine"] == context["history_engine"]
+    assert [row["revision"] for row in result["strokes"]] == [5,6,8]
+    assert all(not row["after_load_or_wipe"] for row in result["strokes"])
+    assert [frame["revision"] for frame in result["frames"]] == [5,8]
+    assert all(frame["changed_pixels"]>0 for frame in result["frames"])
+    with closing(sqlite3.connect(source)) as a, closing(sqlite3.connect(branch)) as b:
+        assert a.execute("SELECT config,engine FROM meta").fetchone() == b.execute("SELECT config,engine FROM meta").fetchone()
+        original = a.execute("SELECT * FROM events ORDER BY rev").fetchall()
+        revised = b.execute("SELECT * FROM events ORDER BY rev").fetchall()
+        assert original[:4] == revised[:4]
+        assert [row[2] for row in original[5:]] == [row[2] for row in revised[5:]]
+        assert original[4][2] != revised[4][2]
+        assert revised[-1][-1] == result["revised_revision_id"]
+    for name,session in (("original",source),("revised",branch)):
+        path = folder/f"revision-{name}.json"
+        cli("export",session,path)
+        doc = json.loads(path.read_text())
+        frames = {frame["revision"]:frame for frame in result["frames"]}
+        with Engine(doc) as brush:
+            for at,action in enumerate(doc["actions"],1):
+                brush.apply(action)
+                if at in frames:
+                    frame = frames[at]
+                    data = Path(frame["images"][name]).read_bytes()
+                    assert data == png(brush.pixels(crop))
+                    assert decode_engine_png(Path(frame["images"]["comparison"]).read_bytes())[:2] == (2*crop[2]+8,crop[3])
+    assert source.read_bytes() == original_bytes
+    receipt = Path(result["report"]).read_bytes()
+    invalid = '{"op":"stroke","points":[[0,5,5,0.5,0],[0,12,12,0.6,0]]}'
+    for rejected, expected in (
+        (command,"destination already exists"),
+        (revise(folder/"stale",("--edit-file",geometry),"old-head"),"source revision id differs"),
+        (revise(folder/"invalid",("--edit",invalid),context["revision_id"]),"revised replay failed at revision 5"),
+    ):
+        failed = subprocess.run([sys.executable,str(ROOT/"paint.py"),*map(str,rejected)],
+                                capture_output=True,text=True)
+        assert failed.returncode==1 and expected in failed.stderr, failed.stderr
+    assert Path(result["report"]).read_bytes() == receipt
+    assert not any((folder/name).exists() for name in ("invalid","stale"))
+    assert not list(folder.glob(".bristle-revision-*"))
+    assert source.read_bytes() == original_bytes
+    return dict(edited_revision=5,compared_revisions=[5,8],revised_revision_id=result["revised_revision_id"])
+
+
 def oil_journal(folder):
     # A blank oil journal freezes the same support and model as the artist
     # example. Opening it again must preserve the strokes already authored.
@@ -1605,6 +1678,7 @@ def run(strict_reference=False,performance=False):
         receipt["surface_replay"] = surface_replay_control(folder)
         receipt["taper"] = taper_control(folder)
         receipt["cached_preview_journal"] = cached_preview_journal(folder)
+        receipt["revise_stroke"] = revise_stroke_journal(folder)
         receipt["oil_journal"] = oil_journal(folder)
         receipt["contact_clock"] = contact_clock_control(folder)
         receipt["lift_off"] = lift_off_control()

@@ -4,6 +4,8 @@ Bristle Paint is a headless oil-brush engine for an artist or agent to paint one
 
 The [agent guide](Agent-guide.md) walks through a wet crossing, two pulls from the same charge and a forked stroke edit. Use `paint.py context JOURNAL` to read the saved brush and canvas setup before asking for a render.
 
+Use `paint.py revise-stroke` to edit a saved stroke, replay later marks on a new journal and compare the native crop and carried paint. [Stroke revision example](Agent-guide.md#revise-a-gesture-from-feedback)
+
 ## Start with the oil flat
 
 Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at each new landing. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.

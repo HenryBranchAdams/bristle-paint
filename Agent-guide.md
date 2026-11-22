@@ -8,6 +8,8 @@ python3 paint.py serve painting.sqlite --oil-fast --context
 
 Use `brushes_px` for the available brush names and widths. Paths and crops use material pixels, with x increasing right and y increasing down. A point is `[ms, x, y, pressure, ferrule_angle_deg, optional_lean]`. Start the clock at zero. Pressure is 0 to 1 and lean is −1 to 1. At 90° the flat presents its broad face to a horizontal pull. Use `cell_pitch_um` when the saved support has a physical scale. A smaller preview leaves the path coordinates and simulation grid in material pixels.
 
+The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting.
+
 ## Make a wet crossing and carry its paint
 
 These seven actions fit a fresh 600 × 300 `--oil-fast` journal. Blue is tagged so its pickup and release can be measured. Two clean pulls use the remaining red charge and the blue it picked up. Inspect the new passage before deciding whether to load again.
@@ -34,11 +36,23 @@ Read saved setup and recent actions with `{"op":"context"}` in the live process.
 python3 paint.py context painting.sqlite --action 5
 ```
 
-The response includes the current head and `selected_action`. The selection contains the exact action, its revision and the parent revision and digest. This query verifies the history from the journal. The eight-entry recent list contains action types and brush names. Use `action_revision` or `--action` to get the full pose array for one action.
+The response gives the journal head and eight recent action summaries. `selected_action` includes the exact stroke, its revision and the parent revision and digest. Use its pose coordinates to choose a native crop that covers the area you want to compare.
 
-1. Prepare a change to `selected_action.action`. For “lift earlier,” pass the saved stroke to `shape-lift` as `stroke` with `last_ms` and an `exponent` above 1. `turn-lift` changes ferrule angle near release. `set-pressure`, `retime` and `move-stroke` isolate other changes. These operations return a proposed stroke without updating the painting.
-2. Run `python3 paint.py fork painting.sqlite 4 earlier-lift.sqlite` using the selected parent revision. Open the branch with `serve --context`. Submit the proposed stroke with a new `id`, `if_revision: 4` and `if_revision_id` from the saved parent. The branch starts with the same brush charge, paint layers and elapsed time as the original stroke.
-3. Replay the two later pulls on the branch, then inspect the original and revised passages at the same crop and resolution. `context` can retrieve those exact actions too. Keep both journals so the change in carryover can be revisited. If a guarded write fails, read the head again. Retry a lost response with the same request ID and same action.
+For “lift earlier on this stroke,” run one operation on the saved journal. The destination is a new directory.
+
+```sh
+python3 paint.py revise-stroke painting.sqlite earlier-lift \
+  --at 5 --edit '{"op":"shape-lift","last_ms":145,"exponent":2}' \
+  --crop 24 36 568 228
+```
+
+The tool verifies the journal, forks before the stroke and replays every later action. The branch starts from the same brush charge, paint layers and elapsed time. Use `--if-revision-id` with the head digest from `context` to require that exact source version.
+
+- Open `revised.sqlite` with `serve --context` to continue painting. Keep the original journal as the baseline.
+- In `comparison.json`, `frames` points to matched native crops right after the edit and at the finished revision. The original is on the left of each comparison. For a full image, export the revised journal and render the study.
+- `strokes` compares the edit and up to two later strokes from that brush. Check the deposited paint, tagged pickup and release, and tip, belly and outer paint stores. `after_load_or_wipe` flags intervening brush operations. Transfer values are in native volume units.
+
+Use an `exponent` above 1 to release pressure earlier within the last `last_ms`. `turn-lift` changes the ferrule angle near release with `widths` and `degrees`. `taper` eases the pressure over a distance in brush widths. `set-pressure`, `retime` and `move-stroke` isolate other changes. Supply `--edit-file` for a saved JSON request, including `{"op":"stroke","points":[...]}` if you want to supply new poses for the same brush.
 
 In the reference run, `last_ms: 145` and `exponent: 2` kept blue pickup at about 112 native volume units. The two later prints went from 19.55 and 5.18 units of blue to 21.83 and 5.62. Looking at the edited stroke alone would miss that change in the charge it left for later marks.
 
