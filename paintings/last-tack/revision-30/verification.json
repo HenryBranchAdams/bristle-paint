@@ -1,0 +1,62 @@
+{
+  "head": "9aedc7f04bbeca90e38e1cd797b73711b87a487b2404c5fe40d89e6faa8f0101",
+  "original_action_count": 61,
+  "revised_action_count": 61,
+  "changed_action_indices": [
+    30
+  ],
+  "only_changed_key": "points",
+  "setup_identical": true,
+  "decoded_rgb": {
+    "revised": "6b0a11cdc410b002842d185058f2806b80adabddd43addee8b811b35d84b1944",
+    "cold": "6b0a11cdc410b002842d185058f2806b80adabddd43addee8b811b35d84b1944",
+    "study": "6b0a11cdc410b002842d185058f2806b80adabddd43addee8b811b35d84b1944"
+  },
+  "final_native_fields": {
+    "reopened": {
+      "albedo_sha256": "586f10f40e1043e545e09b9b4349f47e826ad1cfa80ae36bf0c1d2ab6e84c2af",
+      "surface_sha256": "a9e37a288f648d7e2a9882a9a2f8e206d20552dcd24a7941478c3c8184e7b7a3"
+    },
+    "independent": {
+      "albedo_sha256": "586f10f40e1043e545e09b9b4349f47e826ad1cfa80ae36bf0c1d2ab6e84c2af",
+      "surface_sha256": "a9e37a288f648d7e2a9882a9a2f8e206d20552dcd24a7941478c3c8184e7b7a3"
+    }
+  },
+  "regions": {
+    "whole": {
+      "pixels": 180000,
+      "changed": 4598,
+      "max_channel_change": 33
+    },
+    "headland_and_western_sky_x0_249_y0_174": {
+      "pixels": 43750,
+      "changed": 0,
+      "max_channel_change": 0
+    },
+    "open_eastern_sky_x440_599_y0_149": {
+      "pixels": 24000,
+      "changed": 0,
+      "max_channel_change": 0
+    },
+    "sky_just_right_of_upper_mast_y75_115_x_mast_plus_4_to_25": {
+      "pixels": 902,
+      "changed": 445,
+      "max_channel_change": 33
+    },
+    "mast_centerline_plus_minus_2px_y70_200": {
+      "pixels": 525,
+      "changed": 233,
+      "max_channel_change": 6
+    },
+    "hull_band_x294_427_y198_212": {
+      "pixels": 2010,
+      "changed": 11,
+      "max_channel_change": 1
+    },
+    "forewater_y217_299": {
+      "pixels": 49800,
+      "changed": 4,
+      "max_channel_change": 1
+    }
+  }
+}
