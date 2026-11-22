@@ -3030,7 +3030,7 @@ void bp_wipe(Engine *e, int tool, float fraction) {
 void bp_wipe_range(Engine *e, int tool, float fraction, float lo, float hi, float feather) {
     e->wipe(tool, fraction, lo, hi, feather);
 }
-int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capacity) {
+int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capacity, int knife_profile) {
     bool available = false;
 #ifdef BRISTLE_KNIFE_CONTACT
     available |= kind == 0;
@@ -3038,8 +3038,8 @@ int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capa
 #ifdef BRISTLE_PAD_CONTACT
     available |= kind == 1;
 #endif
-    if (!available) return -1;
-    e->wet_tools.push_back({kind,width,depth,capacity,{}});
+    if (!available || knife_profile < 0 || knife_profile > 2 || (kind != 0 && knife_profile != 0)) return -1;
+    e->wet_tools.push_back({kind,width,depth,capacity,{},knife_profile});
     return int(e->wet_tools.size()-1);
 }
 void bp_wipe_wet_tool(Engine *e, int index, double fraction) {
