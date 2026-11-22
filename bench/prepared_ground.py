@@ -11,6 +11,7 @@ from rework_trials import ROOT, Engine, save
 from engine import ENGINE_ID,NATIVE_ID
 from backings import observe,response
 from live_squeeze import EVENT
+from material_grid import regrid
 from oil_setup import run as operating_check
 
 OUT=ROOT/"outputs/paint-physics/evidence/prepared-ground"
@@ -67,28 +68,37 @@ def geometry(doc,mode,large=False):
     return d
 
 
-def run(source,ground,case,resting_flow=False):
-    doc=geometry(source,ground)
+def case_study(source,case,resting_flow=False):
+    doc=copy.deepcopy(source)
     # Disable resting flow for the original equal-relief control. With flow
     # enabled the timed rest changes both relief and workability.
     if not resting_flow:
-        doc.pop("leveling")
+        doc.pop("leveling",None)
     red=dict(source["actions"][3],amount=.20 if case=="light" else .86)
     pre=[]
     if case in ("wet","set"):
         pre=[source["actions"][0],GESTURE,source["actions"][2]]
         if case=="set": pre.append(dict(op="wait",seconds=13*doc["open_seconds"]))
     doc["actions"]=[*pre,red,GESTURE]
+    return doc
+
+
+def run(source,ground,case,resting_flow=False,*,use_source_ground=False,grid=4):
+    doc=case_study(source if use_source_ground else geometry(source,ground),case,resting_flow)
+    doc=regrid(doc,grid)
+    pre=doc["actions"][:-2]
+    red,gesture=doc["actions"][-2:]
+    rect,ending=([v*grid//4 for v in crop] for crop in (RECT,TAIL))
     paint_unit_um=doc["canvas"]["ground_map"]["paint_unit_um"]
-    x,y,w,h=RECT
-    def field(b,name): return np.array(b.surface(name,RECT),dtype=float).reshape(h,w)
+    x,y,w,h=rect
+    def field(b,name): return np.array(b.surface(name,rect),dtype=float).reshape(h,w)
     with Engine(doc) as b:
         for a in pre: b.apply(a)
         original={k:field(b,k) for k in ("amount","ground_um","free_surface_um","firm_surface_um","tracer")}
         b.apply(red)
         initial=b.stats()["brushes"]["flat"]["load"]
         blocks=[]
-        b.apply(GESTURE,transfer_sink=lambda z:blocks.append(bytes(z)),transfer_crop=RECT)
+        b.apply(gesture,transfer_sink=lambda z:blocks.append(bytes(z)),transfer_crop=rect)
         last=b.stats()
         assert abs(last["balance_error"])<4e-6*last["supplied"]
         pw,ph,pixels=b.pixels()
@@ -101,14 +111,19 @@ def run(source,ground,case,resting_flow=False):
         events=np.frombuffer(b"".join(blocks),dtype=EVENT)
         land=events[events["kind"]!=0]
         np.add.at(direct,(land["y"]-y,land["x"]-x),land["volume"])
-        tail=np.asarray(b.surface("amount",TAIL)).reshape(TAIL[3],TAIL[2])
-    observation=[x,y,TAIL[0]+TAIL[2]-x,h]
+        tail=np.asarray(b.surface("amount",ending)).reshape(ending[3],ending[2])
+        if use_source_ground:
+            donor=last.get("tracer",{})
+            canvas=float(np.asarray(b.surface("tracer")).sum(dtype=np.float64)/grid**2)
+            donor_error=donor.get("supplied",0.)-donor.get("wiped",0.)-sum(donor.get("on_brushes",{}).values())-canvas
+            assert abs(donor_error)<4e-6*max(1.,donor.get("supplied",0.))
+    observation=[x,y,ending[0]+ending[2]-x,h]
     pair=observe(doc,crop=observation)
     assert np.array_equal(np.array(pair["amount"]).reshape(h,-1)[:,:w],depth)
     _,remaining=response(pair)
     differences=np.asarray(remaining).reshape(h,-1)
     optical=differences[:,:w]
-    tail_optical=differences[:,TAIL[0]-x:]
+    tail_optical=differences[:,ending[0]-x:]
     bare=depth<=1e-8
     no_red=red_depth<=1e-6
     z=original["ground_um"]
@@ -122,7 +137,7 @@ def run(source,ground,case,resting_flow=False):
         for name,sel in (("valleys",z<=np.quantile(z,.25)),("crowns",z>=np.quantile(z,.75))):
             groups[name]=dict(received_direct=float((direct[sel]>0).mean()),mean_red_um=float(paint_unit_um*red_depth[sel].mean()),
                 mean_total_um=float(paint_unit_um*depth[sel].mean()),bare=float(bare[sel].mean()))
-    row=dict(ground=ground,case=case,roi=RECT,initial_load=initial,final_load=last["brushes"]["flat"]["load"],
+    row=dict(ground=ground,case=case,roi=rect,initial_load=initial,final_load=last["brushes"]["flat"]["load"],
         stroke=last["last_stroke"],brush_balance_error=last["balance_error"],deposited_at_fraction=float((direct>0).mean()),
         true_gaps=float((depth==0).mean()), positive_below_one_um=float(((depth>0)&(paint_unit_um*depth<1.)).mean()),
         bare=float(bare.mean()),red_present=float((~no_red).mean()),paint_with_backing_visible=float((~bare&(optical>.05)).mean()),
@@ -133,10 +148,12 @@ def run(source,ground,case,resting_flow=False):
         firm_relief_before_um=relief(original["firm_surface_um"]),firm_relief_after_um=relief(firm),
         ground_free_correlation=correlation(z,free),
         ground_free_correlation_obscured=correlation(z[obscured],free[obscured]) if obscured.sum()>1 else None,
-        terminal=dict(roi=TAIL,bare=float((tail<=1e-8).mean()),
+        terminal=dict(roi=ending,bare=float((tail<=1e-8).mean()),
             true_gaps=float((tail==0).mean()), positive_below_one_um=float(((tail>0)&(paint_unit_um*tail<1.)).mean()),
             paint_with_backing_visible=float(((tail>1e-8)&(tail_optical>.05)).mean()),
             paint_obscuring_backing=float(((tail>1e-8)&(tail_optical<=.05)).mean())),quartiles=groups,material_sha256=pair["state"])
+    if use_source_ground:
+        row["donor_balance_error"] = donor_error
     return row,rgb
 
 

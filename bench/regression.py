@@ -1584,6 +1584,12 @@ def material_views(folder):
                     dict(op="load", brush="flat", color="#0e48f6", tracer=1, amount=.7),
                     dict(op="stroke", brush="flat", points=[[0,-1,8,.7,60,.2],[120,28,12,.1,41,-.2]])])
     assert json.dumps(regrid(base,1)) == json.dumps(base)
+    shared = dict(base, actions=[*base["actions"], base["actions"][1]])
+    same_gesture_twice = regrid(shared, 8)
+    assert same_gesture_twice == regrid(json.loads(json.dumps(shared)), 8)
+    restored = regrid(same_gesture_twice, 1)
+    assert restored["actions"] == shared["actions"]
+    assert restored["canvas"] == dict(shared["canvas"], pixels_per_unit=1)
     source, fine = folder/"coarse.json", folder/"fine.json"
     source.write_text(json.dumps(base))
     cli("regrid", source, fine, "--pixels-per-unit", 8)
@@ -1632,7 +1638,8 @@ def material_views(folder):
     else:
         raise AssertionError("regridding changed the physical extent")
     return dict(material_size=list(native[:2]), view_size=list(reduced[:2]), crop=crop,
-                reduced_sha256=rendered["image_sha256"], revision_id=small["revision_id"])
+                reduced_sha256=rendered["image_sha256"], revision_id=small["revision_id"],
+                shared_gesture_regrid=True)
 
 
 def surface_replay_control(folder):

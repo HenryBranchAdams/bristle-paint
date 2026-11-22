@@ -25,15 +25,18 @@ def regrid(document, pixels_per_unit):
     actions = result.get("actions", [])
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
-    for action in actions:
+    for index, action in enumerate(actions):
         if not isinstance(action, dict):
             raise ValueError("expected a stroke action object")
         if action.get("op") == "stroke":
             fields(action, ("op", "brush", "points"), "stroke")
             read_path(action["points"], config["canvas"])
-            action["points"] = [
+            points = [
                 [pose[0], pose[1] * new / old, pose[2] * new / old, *pose[3:]]
                 for pose in action["points"]
             ]
-            read_path(action["points"], canvas)
+            read_path(points, canvas)
+            # In-memory studies can reuse the same stroke for overpainting.
+            # Replace each entry so a shared gesture is never scaled twice.
+            actions[index] = dict(action, points=points)
     return result

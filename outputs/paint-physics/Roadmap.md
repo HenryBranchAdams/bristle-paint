@@ -37,7 +37,7 @@ The ground uses reconstructed cotton relief with assumed primer fill and tooth. 
 
 The public `texture-replay` command exports synchronized pigment, free-surface height and lighting from a saved study or journal. Counterweight and a whole *Thaw II* journal both verify the lighting of each frame from its own height. Use the export when a material change needs comparison under a side light. [Replay format and native passage](Surface-light.md#export-a-textured-passage)
 
-An imported height map now carries forward the current oil starter's contact settings. The verified control uses the repository's reconstructed bare cotton. A measured primed height map and registered wet passes are still needed to choose primer relief and tooth for the recommended canvas. [Import and test a measured support](Prepared-canvas.md#import-a-measured-support)
+The importer also replays measured solid oil relief under the same loaded, light and overpainted marks as smooth and modeled primed controls. Two passes can conceal the backing and leave its relief visible. Corrected regridding keeps both overpainting motions at their recorded locations. A measured exposed primer and registered wet passes on that same preparation are still needed to choose primer relief and tooth. [Measured oil comparisons and scan input](Measured-underpaint.md)
 
 ## Prioritized physical validation
 
