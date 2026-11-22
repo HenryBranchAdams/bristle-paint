@@ -85,9 +85,14 @@
           "buried_rms_um": 12.479519597176061,
           "outer_rms_um": 11.964609359560566,
           "outer_to_buried_rms": 0.9587395785866619,
+          "deepest_point_offset_um": 350,
           "edge_detector_ratio_range": [
             0.9250550850252578,
             0.9587395785866619
+          ],
+          "edge_detector_deepest_point_offset_range_um": [
+            275,
+            350
           ]
         },
         "50": {
@@ -130,9 +135,14 @@
           "buried_rms_um": 11.835754595800795,
           "outer_rms_um": 11.725247162241487,
           "outer_to_buried_rms": 0.990663254069283,
+          "deepest_point_offset_um": 300,
           "edge_detector_ratio_range": [
             0.9446931305047312,
             0.990663254069283
+          ],
+          "edge_detector_deepest_point_offset_range_um": [
+            200,
+            300
           ]
         }
       }
@@ -214,9 +224,14 @@
           "buried_rms_um": 29.463550574937436,
           "outer_rms_um": 7.143068970213782,
           "outer_to_buried_rms": 0.24243748057608122,
+          "deepest_point_offset_um": -75,
           "edge_detector_ratio_range": [
             0.23860736133332786,
             0.25006882224955235
+          ],
+          "edge_detector_deepest_point_offset_range_um": [
+            -75,
+            -75
           ]
         },
         "50": {
@@ -259,9 +274,14 @@
           "buried_rms_um": 28.991724793952244,
           "outer_rms_um": 6.755163088945075,
           "outer_to_buried_rms": 0.23300314613755652,
+          "deepest_point_offset_um": -50,
           "edge_detector_ratio_range": [
             0.22251021075374625,
             0.24388205916543065
+          ],
+          "edge_detector_deepest_point_offset_range_um": [
+            -100,
+            -50
           ]
         }
       }

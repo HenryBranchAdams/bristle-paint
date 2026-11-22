@@ -88,7 +88,8 @@ def measure(image, section, pitch, lateral=4, vertical=3):
     residual = detrend(height)
     buried, outer = np.sqrt(np.square(residual).mean(axis=1))
     return dict(detrended_height_um=residual.tolist(), buried_rms_um=float(buried),
-                outer_rms_um=float(outer), outer_to_buried_rms=float(outer/buried))
+                outer_rms_um=float(outer), outer_to_buried_rms=float(outer/buried),
+                deepest_point_offset_um=int((residual[1].argmin()-residual[0].argmin())*pitch))
 
 
 def proxy_distribution():
@@ -122,8 +123,11 @@ def main():
             current = measure(images[name], spec, pitch)
             alternatives = [measure(images[name], spec, pitch, side, height)
                             for side, height in ((3, 2), (6, 4))]
-            ratios = [result["outer_to_buried_rms"] for result in (current, *alternatives)]
+            variants = (current, *alternatives)
+            ratios = [result["outer_to_buried_rms"] for result in variants]
+            offsets = [result["deepest_point_offset_um"] for result in variants]
             current["edge_detector_ratio_range"] = [min(ratios), max(ratios)]
+            current["edge_detector_deepest_point_offset_range_um"] = [min(offsets), max(offsets)]
             by_pitch[pitch] = current
         measured[name] = dict(raster_sha256=spec["sha256"], bar_endpoints_px=spec["bar_endpoints_px"],
                               pitch_um=by_pitch)
