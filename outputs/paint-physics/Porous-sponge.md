@@ -22,6 +22,8 @@ Both tools measured 44 × 26 px with 155 units of capacity, carried the same blu
 
 The flat lays in the pale sky, blue water and dark headland. A 33 × 22 px sponge carries the foliage color along the near ridge at upper left. Short turns follow overlapping clumps. Two small final dabs break the lit edge as it recedes. The sky and water keep their flat marks. [Block-in at the same scale](evidence/porous-sponge/headland-block-in.png) · [Painting ledger](evidence/porous-sponge/headland-material.json)
 
+The combined build adds a [5.83-second FFrames replay](evidence/porous-sponge/windward-bank.mp4) from the saved journal after revision 16. It shows 65 paired native states, with 17 completed strokes and the original 50 µm pitch. The [raking-light close-up](evidence/porous-sponge/windward-relief.png) uses the same final surface.
+
 ## Recipe
 
 Save a named entry in the study’s `tools` map.
@@ -40,7 +42,7 @@ Check what remains with `{"op":"inventory","tool":"sponge"}`. A fractional load 
 - The tagged and total ledgers each record supply, live retention, canvas and disposal. The acceptance tolerance on the isolated panel is 0.003 native volume units per action. The maximum tagged error was 5.42 × 10⁻⁷ and the total error was below the six-decimal reporting precision. In the painting the maximum total error was 0.00427 units, of which 0.00422 was already present in the flat block-in. The maximum tagged error there was below 5.5 × 10⁻⁸.
 - Study and journal captures match byte for byte. The journal reproduces RGB, amount, tagged paint, free-surface height and tool inventory. A same-build checkpoint restores the carried mixture. The seed is reconstructed from saved configuration before applying the checkpoint.
 - The pre-sponge fixture was written on the exact branch base, `0e5252cf3bade37b58910f03823953a48f0dafdd`. It mixes default flat actions with named knife and pad actions. On the same Linux host, the archived build and sponge build gave identical decoded RGB, amount and tracer hashes, stats and revision digest from that journal. The history admission for this base retains its original root and applies only to its existing tool kinds and schema.
-- The prepared FFrames input covers revisions 7–19 with 15 native color and height samples, including three dabs and the continuous drag. Native fields were captured on Linux x86-64 with GCC 14.2.0, engine `fab4dce03fb9a8cddd49080e9ef76d299279d9776ce046ca78b54b376eea5cdc` and native kernel `352c130966f82d5e`. The renderer exited at the prerequisite check because the cloud checkout has FFmpeg but no Cargo driver. The packed capture is ready for the local FFrames runtime. [Capture manifest](evidence/porous-sponge/native/manifest.json) · [Packed fields](evidence/porous-sponge/native/fields.bin)
+- The prepared FFrames input covers revisions 7–19 with 15 native color and height samples, including three dabs and the continuous drag. Native fields were captured on Linux x86-64 with GCC 14.2.0, engine `fab4dce03fb9a8cddd49080e9ef76d299279d9776ce046ca78b54b376eea5cdc` and native kernel `352c130966f82d5e`. The renderer exited at the prerequisite check because the cloud checkout has FFmpeg but no Cargo driver. The local FFrames runtime rendered this exact capture as a [2.90-second dab and drag comparison](evidence/porous-sponge/sponge-panel-replay.mp4). [Capture manifest](evidence/porous-sponge/native/manifest.json) · [Packed fields](evidence/porous-sponge/native/fields.bin)
 
 ```sh
 python3 bench/porous_sponge.py work/sponge-panel
