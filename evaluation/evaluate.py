@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "engine"))
 import engine
+import native_cases
 
 REGISTRY = json.loads((HERE / "registry.json").read_bytes())
 
@@ -44,7 +45,7 @@ def environment():
                 if compiler else None, backend="CPU", threads=os.getenv("OMP_NUM_THREADS"))
 
 
-ADAPTERS = {"mass", "appearance", "render-time", "relief"}
+ADAPTERS = {"mass", "appearance", "render-time", "relief", "native"}
 
 
 def renderer_build(adapter, binary, driver=None, log=""):
@@ -86,6 +87,9 @@ def execute(case, folder):
         adapter = case.get("adapter", case["id"])
         if adapter not in ADAPTERS:
             raise ValueError(f"unknown evaluation adapter {adapter!r}")
+        if adapter == "native":
+            native_cases.execute(case, folder, result)
+            return result
         driver = shutil.which("fframes-cargo") or shutil.which("cargo")
         fixture = ROOT / REGISTRY["input"]
         result["input_sha256"] = sha(fixture.read_bytes())
@@ -145,7 +149,8 @@ def execute(case, folder):
 
 def run(folder, selection):
     cases = [c for c in REGISTRY["cases"] if selection in (c["id"], c["tier"], "full")
-             or selection == "milestone" and c["tier"] != "extended"
+             or selection == "native-all" and c.get("adapter") == "native"
+             or selection == "milestone" and c["tier"] not in ("extended", "native-extended")
              or selection == "smoke" and c["tier"] in ("core", "visual")]
     if not cases:
         raise SystemExit("unknown case or suite")
@@ -210,6 +215,8 @@ def read_receipt(directory):
             if adapter == "mass":
                 if not all(isinstance(metrics.get(k), (int,float)) for k in ("residual_mg","deposited_mg")):
                     raise ValueError("missing numeric mass metrics")
+            elif adapter == "native":
+                native_cases.validate(case)
             elif "render.png" not in case["artifacts"]:
                 raise ValueError("missing render.png manifest entry")
             if adapter == "render-time":
@@ -254,6 +261,8 @@ def compare(base, candidate, output):
                 status = "incompatible_environment"
             elif adapter == "render-time":
                 detail = f'Median seconds {statistics.median(old["metrics"]["seconds"]):.6f} → {statistics.median(r["metrics"]["seconds"]):.6f}'
+            elif adapter == "native":
+                detail = native_cases.comparison(old, r)
             elif adapter == "mass":
                 detail = f'Deposited mg {old["metrics"]["deposited_mg"]} → {r["metrics"]["deposited_mg"]}'
             else:

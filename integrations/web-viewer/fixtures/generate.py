@@ -42,6 +42,17 @@ def study():
                               points=[[0, 72, 58, .96, 90], [220, 103, 58, .96, 90]])])
 
 
+def check_plane(directory, frame, field, expected, observed):
+    if expected == observed:
+        return
+    (directory / f"{frame}-{field}.expected").write_bytes(expected)
+    (directory / f"{frame}-{field}.observed").write_bytes(observed)
+    offset = next((i for i, (a, b) in enumerate(zip(expected, observed)) if a != b),
+                  min(len(expected), len(observed)))
+    raise AssertionError(f"{frame} {field} at byte {offset}: expected {expected[offset:offset+4].hex()}, "
+                         f"observed {observed[offset:offset+4].hex()} (lengths {len(expected)}, {len(observed)})")
+
+
 def generate(directory):
     directory.mkdir(parents=True, exist_ok=True)
     document = study()
@@ -69,7 +80,7 @@ def generate(directory):
                                  revision=session.revision, digest=session.digest, crop=VIEW)
                 extraction_ms = 1000 * (perf_counter() - start)
                 assert before == (session.revision, session.digest, list(session.db.iterdump()),
-                                  engine.stats(), engine.canvas_amount())
+                                  engine.stats(), engine.canvas_amount()), f"{name}: observation changed engine or journal"
                 start = perf_counter()
                 frame = make_update(previous, target)
                 comparison_ms = 1000 * (perf_counter() - start)
@@ -78,10 +89,12 @@ def generate(directory):
                 encoding_ms = 1000 * (perf_counter() - start)
                 (directory / f"{name}.brsl").write_bytes(data)
                 reconstructed = apply(reconstructed, decode(data))
-                assert reconstructed == target
+                assert reconstructed.stamp == target.stamp and reconstructed.layout == target.layout, name
+                check_plane(directory, name, "snapshot-rgb", target.rgb, reconstructed.rgb)
+                check_plane(directory, name, "snapshot-height", target.height, reconstructed.height)
                 direct = engine.surface("free_surface_um", target.layout.capture)
-                assert reconstructed.height == struct.pack(f"<{len(direct)}f", *direct)
-                assert reconstructed.rgb == engine.pixels(target.layout.capture, albedo=True)[2]
+                check_plane(directory, name, "height", struct.pack(f"<{len(direct)}f", *direct), reconstructed.height)
+                check_plane(directory, name, "rgb", engine.pixels(target.layout.capture, albedo=True)[2], reconstructed.rgb)
                 measurements.append(dict(frame=name, bytes=len(data), sha256=sha256(data).hexdigest(),
                                          action_ms=round(action_ms, 3), extract_ms=round(extraction_ms, 3),
                                          compare_ms=round(comparison_ms, 3), encode_ms=round(encoding_ms, 3),

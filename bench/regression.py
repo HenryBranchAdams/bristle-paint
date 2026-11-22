@@ -196,10 +196,11 @@ def cli(*args, requests=()):
     return rows
 
 
-def recent_journals(folder):
+def recent_journals(folder, commits=None):
     fixtures = ROOT / "tests/fixtures/recent-journals"
-    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4", "7a98f47",
-               "153ca3c", "b665839", "6629e56", "1e09027", "0f061e6")
+    if commits is None:
+        commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4", "7a98f47",
+                   "153ca3c", "b665839", "6629e56", "1e09027", "0f061e6")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -230,7 +231,8 @@ def recent_journals(folder):
         quit_request = {"op": "quit"}
         reopened = cli("serve", original, requests=[quit_request])[0]
         assert reopened["revision_id"] == final_digest
-        assert all(reopened[key] == value for key, value in original_stats.items())
+        for key, expected_value in original_stats.items():
+            assert reopened[key] == expected_value, (commit, "reopen", key, expected_value, reopened[key])
         with closing(sqlite3.connect(original)) as db:
             assert db.execute("SELECT config,engine,identity FROM meta").fetchone() == meta
             assert db.execute("SELECT * FROM events ORDER BY rev").fetchall() == history
@@ -240,10 +242,12 @@ def recent_journals(folder):
             dict(follow, id="next-pull", if_revision=final_revision, if_revision_id=final_digest), quit_request])
         assert before["revision_id"] == final_digest
         assert received["revision"] == final_revision + 1
-        assert all(received[key] == value for key, value in next_stats.items())
+        for key, expected_value in next_stats.items():
+            assert received[key] == expected_value, (commit, "continuation", key, expected_value, received[key])
         initial = differences(expected, decode_engine_png(Path(reopened["image"]).read_bytes()))
         after = differences(appended, decode_engine_png(Path(received["image"]).read_bytes()))
-        assert initial["different_pixels"] == after["different_pixels"] == 0
+        assert initial["different_pixels"] == 0, (commit, "reopen", initial)
+        assert after["different_pixels"] == 0, (commit, "continuation", after)
         with closing(sqlite3.connect(branch)) as db:
             assert db.execute("SELECT config,engine FROM meta").fetchone() == meta[:2]
             rows = db.execute("SELECT * FROM events ORDER BY rev").fetchall()
@@ -1793,6 +1797,26 @@ def surface_replay_control(folder):
                 end_revision_id=actual["end_revision_id"], touchdown_frame=True, identical_study_and_journal=True)
 
 
+def archived_image(folder, study_root, archived_program, name):
+    path=study_root/"studies"/(name+".json")
+    source=(study_root/"evidence/revised"/(name+".png")).read_bytes()
+    legacy=folder/(name+".png")
+    subprocess.run([sys.executable,str(archived_program),"render",str(path),str(legacy)],
+                   check=True,capture_output=True)
+    document = json.loads(path.read_bytes())
+    with Engine(document) as active:
+        for a in document["actions"]: active.apply(a)
+        current=active.pixels()
+    old=decode_engine_png(legacy.read_bytes())
+    stored=decode_engine_png(source)
+    same=differences(old,current)
+    drift=differences(stored,old)
+    return dict(current_vs_archived_on_this_host=same,archived_on_this_host_vs_stored=drift,
+        stored_vs_current=differences(stored,current),stored_png_sha256=digest(source),
+        archived_png_sha256=digest(legacy.read_bytes()),current_png_sha256=digest(png(current)),
+        current_decoded_sha256=digest(current[2]))
+
+
 def run(strict_reference=False,performance=False):
     compiler=os.environ.get("CXX") or shutil.which("c++")
     if not compiler: raise ValueError("C++17 compiler required")
@@ -1809,23 +1833,7 @@ def run(strict_reference=False,performance=False):
                         str(ROOT/"tests/wet_rework.cpp"),"-o",str(exe)],check=True)
         receipt["kernel_control"]=subprocess.run([str(exe)],check=True,capture_output=True,text=True).stdout.strip()
         for name in ("loaded-pull","dry-tail","wet-crossing"):
-            path=study_root/"studies"/(name+".json")
-            source=(study_root/"evidence/revised"/(name+".png")).read_bytes()
-            legacy=folder/(name+".png")
-            subprocess.run([sys.executable,str(archived_program),"render",str(path),str(legacy)],
-                           check=True,capture_output=True)
-            document = json.loads(path.read_bytes())
-            with Engine(document) as active:
-                for a in document["actions"]: active.apply(a)
-                current=active.pixels()
-            old=decode_engine_png(legacy.read_bytes())
-            stored=decode_engine_png(source)
-            same=differences(old,current)
-            drift=differences(stored,old)
-            receipt["images"][name]=dict(current_vs_archived_on_this_host=same,archived_on_this_host_vs_stored=drift,
-                stored_vs_current=differences(stored,current),stored_png_sha256=digest(source),
-                archived_png_sha256=digest(legacy.read_bytes()),current_png_sha256=digest(png(current)),
-                current_decoded_sha256=digest(current[2]))
+            receipt["images"][name] = archived_image(folder, study_root, archived_program, name)
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
         receipt["pressure_relief_journal"] = squeeze_journal(folder/"pressure-relief","pressure-rim/pressure/enabled.json",
