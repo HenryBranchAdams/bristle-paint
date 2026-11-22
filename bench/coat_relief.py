@@ -53,19 +53,15 @@ HOOKS = [
      """        const float leveling_focus = !scumble_relief && trial_fill_mode>0 && a.mechanical_contact
             ? ease((fullness-.32f)/.36f)*contact*(1.f-peel) : 0.f;
         const float receiver_focus = leveling_focus>0 ? leveling_focus : scumble_relief ?"""),
-    ("""                        site.height_um=.25*firm_surface_um(c,t);
-                        for (int pole : {-2,-1,1,2})
-                            site.height_um+=.1875*interfaces_at(px+pole*ux*span,py+pole*uy*span,t).first;""",
+    ("""                        if (fill_focus>0) {
+                            site.height_um=-receiving_height(ix,iy);""",
      """                        if (leveling_focus>0) {
                             if (trial_fill_mode==1) site.height_um=-free_surface_um(c);
                             if (trial_fill_mode==2) site.height_um=-trial_receiving_surface[&c-canvas.data()];
-                        } else {
-                            site.height_um=.25*firm_surface_um(c,t);
-                            for (int pole : {-2,-1,1,2})
-                                site.height_um+=.1875*interfaces_at(px+pole*ux*span,py+pole*uy*span,t).first;
-                        }"""),
-    ("site.height_um=std::exp((site.height_um-highest)/4.);",
-     "site.height_um=std::exp((site.height_um-highest)/(leveling_focus>0 ? 20. : 4.));"),
+                        } else if (fill_focus>0) {
+                            site.height_um=-receiving_height(ix,iy);"""),
+    ("const double relief_scale=fill_focus>0 ? 20. : 4.;",
+     "const double relief_scale=(leveling_focus>0 || fill_focus>0) ? 20. : 4.;"),
 ]
 ABI = """
 extern "C" void bp_trial_receiver_fill(Engine *e,double step,int mode) {
@@ -277,9 +273,67 @@ def painting(output):
                 actions=list(range(start,start+3)))
 
 
+def fill_snapshot_replay():
+    """Check the saved option against the original whole-grid snapshot."""
+    source = json.loads((ROOT/"studies/artist-flat.json").read_bytes())
+    leveling = source["leveling"]
+    setup(source)
+    prepared = geometry(source,"prepared")
+    cases = {}
+    for support in ("smooth","prepared"):
+        base = geometry(source,support)
+        for phase in ("loaded","light","wet","set"):
+            cases[f"{support} {phase}"] = (case_study(base,phase),1.)
+    crossing,_ = wet_document()
+    for grid,step in SAMPLES:
+        cases[f"wet crossing and prints {grid}/{step:g}"] = (regrid(crossing,grid),step)
+    resting = dict(case_study(prepared,"wet"),leveling=leveling)
+    turn = dict(op="stroke",points=[[0,178,104,0,90],[50,167,99,.64,90],[140,137,91,.57,30],
+                                   [180,135,92,0,20],[240,246,104,.59,92],[310,264,104,0,88]])
+    turn_study = case_study(prepared,"wet")
+    turn_study["actions"].extend([turn,dict(turn,points=[[0,244,96,0,70],[160,16,74,.6,70]])])
+    cases["interrupted turn and two returns"] = (turn_study,.5)
+    resting["actions"][-1] = turn
+    cases["resting flow during a gesture"] = (resting,1.)
+
+    def replay(doc,step,dense):
+        if not dense:
+            canvas = dict(doc["canvas"],ground_map=dict(doc["canvas"]["ground_map"],tip_transfer="fill_relief"))
+            doc = dict(doc,canvas=canvas)
+        revisions = []
+        with Engine(doc) as brush:
+            brush.record_layers()
+            brush.tracer_in_use = True
+            configure(brush,step,2 if dense else 0)
+            for action in doc["actions"]:
+                brush.apply(action)
+                if action["op"] != "stroke":
+                    continue
+                check_ledger(brush)
+                fields = ("amount","mobile","tracer","free_surface_um")
+                revisions.append(dict(image=sha256(brush.pixels()[2]).hexdigest(),
+                    fields={name:sha256(brush.surface(name)).hexdigest() for name in fields},
+                    layers={name:sha256(values).hexdigest() for name,values in brush.layers().items()},
+                    hair=sha256(brush.hair_states("flat")).hexdigest(),stats=brush.stats()))
+        return revisions
+
+    rows = {}
+    for label,(doc,step) in cases.items():
+        dense,tiles = (replay(doc,step,using_dense) for using_dense in (True,False))
+        assert dense == tiles, label
+        if "leveling" in doc:
+            state = tiles[-1]["stats"]["leveling"]
+            assert state["steps"]>0 and state["volume_across_faces"]>0
+        rows[label] = dict(strokes=len(tiles),last_image_sha256=tiles[-1]["image"],
+                           exact_material_fields=True,exact_layer_order=True,exact_brush=True,
+                           exact_decoded_pixels=True,exact_ledgers=True)
+        print(label,len(tiles),flush=True)
+    return rows
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("case",choices=("coupons","order","stack","wet","painting"))
+    parser.add_argument("case",choices=("coupons","order","stack","wet","painting","snapshot"))
     parser.add_argument("output",type=Path)
     parser.add_argument("--profile",type=Path)
     args = parser.parse_args()
@@ -299,6 +353,8 @@ def main():
             rows=order_check(json.loads(args.profile.read_bytes()))
         elif args.case=="stack":
             rows=stack(json.loads(args.profile.read_bytes()))
+        elif args.case=="snapshot":
+            rows=fill_snapshot_replay()
         else:
             coupons(args.output,json.loads(args.profile.read_bytes()))
             return

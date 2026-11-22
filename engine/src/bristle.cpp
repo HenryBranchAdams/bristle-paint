@@ -438,8 +438,14 @@ struct Engine {
         float demand,coat_share,exposed_tooth,pickup_shape,coating,sheet;
         double height_um=0.;
     };
-    bool scumble_relief=false;
+    bool scumble_relief=false, fill_relief=false;
     std::vector<TipReceiver> tip_receivers;
+    static constexpr int receiving_tile_side=16;
+    static constexpr size_t missing_receiving_tile=std::numeric_limits<size_t>::max();
+    int receiving_tiles_across=0;
+    std::vector<size_t> receiving_tiles;
+    std::vector<std::array<float,receiving_tile_side*receiving_tile_side>> receiving_tile_heights;
+    std::vector<float> receiving_full_height;
     std::vector<Brush> brushes;
     RidgeFlow ridge;
     LayerHistory layers;
@@ -873,6 +879,7 @@ struct Engine {
         at=t;
     }
     void settle_workable(Cell &c,float t) {
+        save_receiving_tile(c);
         if (ordered_aging) {
             age_coat(c,0,c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t);
             age_coat(c,1,c.exposed,c.exposed_roundoff,c.exposed_film,c.exposed_at,t);
@@ -1432,6 +1439,7 @@ struct Engine {
         bool new_contact =
             c.contact != stroke_number || distance - c.last_touch > std::max(8.f, width * .45f);
         if (full_rework_depth>0) settle_workable(c,t);
+        else save_receiving_tile(c);
         if (new_contact) {
             size_t i=size_t(&c-canvas.data());
             auto fixed=curing.find(i);
@@ -1590,8 +1598,10 @@ struct Engine {
             if (flank_flux > 0)
                 flank_area = EllipticFootprint::oriented(flank_length, flank_width, ux, uy, half_dx, half_dy);
         }
+        const float fill_focus = fill_relief && a.mechanical_contact ?
+            ease((fullness-.32f)/.36f)*contact*(1.f-peel) : 0.f;
         const float receiver_focus = scumble_relief ?
-            ease((.64f-fullness)/.35f) * (1.f-peel) : 0.f;
+            ease((.64f-fullness)/.35f) * (1.f-peel) : fill_focus;
         double highest=-std::numeric_limits<double>::infinity(), requested=0.;
         if (receiver_focus > 0) tip_receivers.clear();
         auto exchange_at = [&](TipReceiver site) {
@@ -1834,13 +1844,17 @@ struct Engine {
                 TipReceiver site{ix,iy,demand,coat_share,release_tooth,pickup_shape,coating,sheet};
                 if (receiver_focus > 0) {
                     if (demand > 0) {
-                        // Average the receiving bed along the tip's swept direction.
-                        // The instantaneous footprint still sets where it can print.
-                        const float px=(ix+.5f)*pitch, py=(iy+.5f)*pitch;
-                        const float span=.5f*tip_along;
-                        site.height_um=.25*firm_surface_um(c,t);
-                        for (int pole : {-2,-1,1,2})
-                            site.height_um+=.1875*interfaces_at(px+pole*ux*span,py+pole*uy*span,t).first;
+                        if (fill_focus>0) {
+                            site.height_um=-receiving_height(ix,iy);
+                        } else {
+                            // Average the receiving bed along the tip's swept direction.
+                            // The instantaneous footprint still sets where it can print.
+                            const float px=(ix+.5f)*pitch, py=(iy+.5f)*pitch;
+                            const float span=.5f*tip_along;
+                            site.height_um=.25*firm_surface_um(c,t);
+                            for (int pole : {-2,-1,1,2})
+                                site.height_um+=.1875*interfaces_at(px+pole*ux*span,py+pole*uy*span,t).first;
+                        }
                         highest=std::max(highest,site.height_um);
                         requested+=demand;
                     }
@@ -1850,10 +1864,11 @@ struct Engine {
                 }
             }
         if (receiver_focus > 0) {
+            const double relief_scale=fill_focus>0 ? 20. : 4.;
             double weighted=0.;
             for (auto &site : tip_receivers) {
                 if (site.demand<=0) continue;
-                site.height_um=std::exp((site.height_um-highest)/4.);
+                site.height_um=std::exp((site.height_um-highest)/relief_scale);
                 weighted+=site.demand*site.height_um;
             }
             // Preserve total requested paint. Store limits, pickup and other
@@ -2570,7 +2585,44 @@ struct Engine {
             if (a.foot.breaking)
                 a.foot = {};
     }
+    size_t receiving_tile(int x,int y) const {
+        return size_t(y/receiving_tile_side)*receiving_tiles_across+x/receiving_tile_side;
+    }
+    void begin_receiving_snapshot() {
+        if (ridge.enabled()) {
+            // Resting flow can move paint beyond the contact before we reach it.
+            receiving_full_height.resize(canvas.size());
+            for (size_t i=0;i<canvas.size();++i)
+                receiving_full_height[i]=float(free_surface_um(canvas[i]));
+            return;
+        }
+        receiving_tiles_across=(w+receiving_tile_side-1)/receiving_tile_side;
+        int rows=(h+receiving_tile_side-1)/receiving_tile_side;
+        receiving_tiles.assign(size_t(receiving_tiles_across)*rows,missing_receiving_tile);
+        receiving_tile_heights.clear();
+    }
+    void save_receiving_tile(const Cell &c) {
+        // Pressure and transfer both arrive here before changing the cell.
+        // Keep the original height through every contact run in this gesture.
+        if (receiving_tiles.empty()) return;
+        size_t offset=size_t(&c-canvas.data());
+        int x=int(offset%w), y=int(offset/w);
+        size_t &tile=receiving_tiles[receiving_tile(x,y)];
+        if (tile!=missing_receiving_tile) return;
+        tile=receiving_tile_heights.size();
+        auto &heights=receiving_tile_heights.emplace_back();
+        int left=x-x%receiving_tile_side, top=y-y%receiving_tile_side;
+        for (int row=top;row<std::min(h,top+receiving_tile_side);++row)
+            for (int col=left;col<std::min(w,left+receiving_tile_side);++col)
+                heights[(row-top)*receiving_tile_side+col-left]=float(free_surface_um(canvas[size_t(row)*w+col]));
+    }
+    float receiving_height(int x,int y) const {
+        if (receiving_tiles.empty()) return receiving_full_height[size_t(y)*w+x];
+        return receiving_tile_heights[receiving_tiles[receiving_tile(x,y)]]
+                                     [(y%receiving_tile_side)*receiving_tile_side+x%receiving_tile_side];
+    }
     void stroke(int tool, const Pose *poses, int count, Observer observe = nullptr, double interval = 0) {
+        if (fill_relief) begin_receiving_snapshot();
         Brush &b = brushes[tool];
         contact_feed = b.feed;
         gap_status.fill(0);
@@ -2598,6 +2650,7 @@ struct Engine {
             }
         }
         contact_run(b, poses + first, count - first, observe, interval, next, true);
+        receiving_tiles.clear();
     }
 
     void contact_run(Brush &b, const Pose *poses, int count, Observer observe, double interval,
@@ -2765,6 +2818,7 @@ void bp_relative_release(Engine *e, int span) {
 }
 void bp_tip_relief(Engine *e, int span) { e->tip_relief_span = span; }
 void bp_scumble_relief(Engine *e, int enabled) { e->scumble_relief = enabled != 0; }
+void bp_fill_relief(Engine *e, int enabled) { e->fill_relief = enabled != 0; }
 int bp_enable_leveling(Engine *e, double rate, double threshold) {
     try {
         e->ridge.configure(e->w, e->h, e->pitch, rate, threshold);

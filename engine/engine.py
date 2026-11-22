@@ -208,8 +208,9 @@ def ground_config(ground, canvas_width, canvas_height, scale):
     fields(ground, ("sample_id", "width", "height", "pitch_mm", "mm_per_unit", "datum_um",
                     "full_indent_um", "paint_unit_um", "height_um_f32le", "contact_sampling", "tuft_surface",
                     "tip_transfer", "surface_response"), "ground_map")
-    if "tip_transfer" in ground and ground["tip_transfer"] not in ("local_relief", "scumble_relief"):
-        raise ValueError("ground_map.tip_transfer must be local_relief or scumble_relief")
+    tip_transfers = ("local_relief", "scumble_relief", "fill_relief")
+    if "tip_transfer" in ground and ground["tip_transfer"] not in tip_transfers:
+        raise ValueError("ground_map.tip_transfer must be local_relief, scumble_relief or fill_relief")
     if "surface_response" in ground and ground["surface_response"] != "local_relief":
         raise ValueError("ground_map.surface_response must be local_relief")
     if ground.get("tuft_surface", "bare") not in ("bare", "firm_at_touchdown"):
@@ -543,7 +544,7 @@ class Engine:
                     raise ValueError("could not set the measured ground")
                 if g.get("tuft_surface") == "firm_at_touchdown":
                     self.lib.bp_firm_tuft_bed(self.handle, 1)
-                if not relative_surface and g.get("tip_transfer") in ("local_relief", "scumble_relief"):
+                if not relative_surface and "tip_transfer" in g:
                     # Bind optional rules on demand for bench tools using historical libraries.
                     set_relief = self.lib.bp_tip_relief
                     set_relief.argtypes = [ct.c_void_p, ct.c_int]
@@ -555,6 +556,11 @@ class Engine:
                     set_scumble.argtypes = [ct.c_void_p, ct.c_int]
                     set_scumble.restype = None
                     set_scumble(self.handle, 1)
+                if g.get("tip_transfer") == "fill_relief":
+                    set_fill = self.lib.bp_fill_relief
+                    set_fill.argtypes = [ct.c_void_p, ct.c_int]
+                    set_fill.restype = None
+                    set_fill(self.handle, 1)
             except BaseException:
                 self.close()
                 raise

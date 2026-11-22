@@ -1,0 +1,65 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "results": {
+    "small": {
+      "old_engine": "ae6b50389f911ab36bfbb6eaa42ebb049951adef75f9a181f74716643df627d8",
+      "revision": 5,
+      "old_revision_id": "d33c2c66154d846824d6db4a8910495aba3d95efc9dde06adbf87813322a81c3",
+      "continuation_revision_id": "9fb1ab96eb7b193cf8408ac2026c5272ca97f9cf1c6c88969bacf1d3c1f3f4f6",
+      "exact_database_chain": true,
+      "exact_ledger": true,
+      "exact_png": true,
+      "exact_material_files": 18,
+      "reopened_image_sha256": "985165146f11d8b1d97921d9ebd465de9603553b1695622514ac2823863688c1",
+      "continued_image_sha256": "f97daf23782045820ed061050d74f0f9b699b9d085c76926adee436e165ec7f8",
+      "render_metadata": {
+        "previous": {
+          "engine": "ae6b50389f911ab36bfbb6eaa42ebb049951adef75f9a181f74716643df627d8",
+          "kernel": "dd558b7a64b09d0c"
+        },
+        "current": {
+          "engine": "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652",
+          "kernel": "d15fca88739c85c6"
+        }
+      }
+    },
+    "crossing": {
+      "old_engine": "ae6b50389f911ab36bfbb6eaa42ebb049951adef75f9a181f74716643df627d8",
+      "revision": 7,
+      "old_revision_id": "522d8a43cd6f37c50d4f151f029d81369dd7b701a3c92b8440c58515a7ceca1a",
+      "continuation_revision_id": "abfd56c187914610fef8c48907869c84a2f2b737efbaf602dccb992f30b1620c",
+      "exact_database_chain": true,
+      "exact_ledger": true,
+      "exact_png": true,
+      "exact_material_files": 18,
+      "reopened_image_sha256": "c64aab2f43ac3d1365c56f4b304ac92b27a58e95d36fd5f43e3f37265cb8d0dc",
+      "continued_image_sha256": "eba896fa4d528baed062242b982a3cc8fac5cb08b98c20f7c04cbfe6bce1b519",
+      "render_metadata": {
+        "previous": {
+          "engine": "ae6b50389f911ab36bfbb6eaa42ebb049951adef75f9a181f74716643df627d8",
+          "kernel": "dd558b7a64b09d0c"
+        },
+        "current": {
+          "engine": "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652",
+          "kernel": "d15fca88739c85c6"
+        }
+      }
+    },
+    "opt_in": {
+      "revision": 7,
+      "engine": "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652",
+      "revision_id": "9d5b4a3b4fde84aa9ccf9ecbf2c5df0e69c770e94b48590eded7f1cf21c1c6bf",
+      "public_export_and_render_exact": true,
+      "cold_fork_exact": true,
+      "exact_material_files": 18,
+      "changes_crossing_image": true,
+      "image_sha256": "148f47d9597a4f8984a57576f7586e6108143999d99841ed9e873b2dbdbb01c4",
+      "checkpoint_continuation": {
+        "exact": true,
+        "restored_revision": 7,
+        "new_revision": 8,
+        "checkpoint_bytes": 9207356
+      }
+    }
+  }
+}

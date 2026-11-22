@@ -116,7 +116,7 @@ The span covers the 5th to 95th percentiles. On the prepared ground, the loaded 
 
 To compare at a similar total thickness, the bench extruded the first measured chalk line across the stroke and repeated the cloth-side profile by reflection. Five loaded coats separated by simulated setting reached 90–91 µm. The ground-aligned gain from 0.5 to 1.4 mm was 1.06 in oil-fast and 0.49 when delivery favored lower original sites at 50 µm pitch. The gain at 25 µm was 1.07 and 0.51. The original-site rule also reduced the aligned 150–500 µm component to 0.02–0.06 while leaving longer undulations largely in place. The prepared width and thickness therefore both matter. The physical drawdown and repeatedly brushed numerical strip have different histories. The comparison bounds the shape of the response and leaves the wet material settings open. [Matched-thickness series](evidence/coat-relief/stack.json)
 
-Using the original receiving surface kept the crossing's blue pickup, pressure displacement and both receiver doses within 0.32% of oil-fast at the three tested samplings. In a held-out Thaw II passage with three marks from one charge, up to 1.6% of the native side-lit crop pixels changed by five or more RGB levels. The original-surface rule is the better candidate for preserving the brush's own relief on smooth, loaded marks. Keep it in the bench while testing registered wet height immediately after release and at selected rest times on the target canvas. Oil-fast remains the recommended painting setup. [Crossing and receiver controls](evidence/coat-relief/wet.json) · [Held-out painting](evidence/coat-relief/Thaw-side-light.png) · [Physical capture procedure](Registered-capture.md#one-physical-comparison)
+Using the original receiving surface kept the crossing's blue pickup, pressure displacement and both receiver doses within 0.32% of oil-fast at the three tested samplings. In a held-out Thaw II passage with three marks from one charge, up to 1.6% of the native side-lit crop pixels changed by five or more RGB levels. The original-surface rule better preserved the brush's own relief on smooth, loaded marks. Compare registered wet height immediately after release and at selected rest times on the target canvas before adopting it. [Crossing and receiver controls](evidence/coat-relief/wet.json) · [Held-out painting](evidence/coat-relief/Thaw-side-light.png) · [Physical capture procedure](Registered-capture.md#one-physical-comparison)
 
 Run in the bench environment with the paper and supplement from the links above.
 
@@ -127,6 +127,21 @@ PYTHONPATH=engine python3 bench/coat_relief.py order /tmp/relief-order --profile
 PYTHONPATH=engine python3 bench/coat_relief.py stack /tmp/relief-stack --profile /tmp/oct.json
 PYTHONPATH=engine python3 bench/coat_relief.py wet /tmp/relief-wet
 PYTHONPATH=engine python3 bench/coat_relief.py painting /tmp/relief-painting
+```
+
+### Try the saved relief-fill option
+
+Export a blank oil-fast journal, set `canvas.ground_map.tip_transfer` to `"fill_relief"` in the JSON, and use `serve --study` to start a new journal from it. The study and its forks retain the option and the rest of the support settings. Use oil-fast for general painting. The 20 µm scale and the paint-load response are empirical settings. [Save a new painting from a study](../../README.md#edit-a-stroke)
+
+The engine remembers the surface before the gesture in small tiles. It captures a tile before pressure, pickup or delivery can change it and uses those heights through every lift and re-entry in the action. If resting capillary flow is enabled, it captures the whole grid because paint may move ahead of the brush. The tiled and whole-grid controls matched RGB, free height, ordered paint and brush inventory across 30 checked strokes. These included two material pitches, half-size movement steps, wet crossing and two receiver prints, and motion with a lift and a rest-flow case. The option kept matching appearance and material through a journal fork, standalone export and the first edit after restoring a checkpoint. [Snapshot replay](evidence/coat-relief/snapshot.json) · [Journal checks](evidence/coat-relief/compatibility.json)
+
+On a 2,400 × 2,400 canvas, 15 Thaw II strokes over the same existing paint took 2.18–2.20 s with tiles and 2.41 s with the whole-canvas snapshot. Oil-fast took 2.20–2.45 s across the two runs. The timer covers the passage's paint actions, with setup and image export outside the interval. The snapshot held 0.42 MiB in tiles or 22 MiB for the whole grid. Overall process peaks ranged from 1.16 to 1.22 GiB. The two snapshot methods gave identical results. Between oil-fast and fill, 1.6% of the native detail differed by at least five RGB levels under the same side light. [Full-size workload and matched settings](evidence/coat-relief/workload.json)
+
+![Native details from the same Thaw II passage with oil-fast and relief fill](evidence/coat-relief/Painted-detail.png)
+
+```sh
+PYTHONPATH=engine python3 bench/coat_relief.py snapshot /tmp/relief-snapshot
+PYTHONPATH=engine python3 bench/coat_relief_workload.py /tmp/relief-workload
 ```
 
 ## Import a measured support

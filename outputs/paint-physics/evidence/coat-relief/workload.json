@@ -1,0 +1,124 @@
+{
+  "kernel": "d15fca88739c85c6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "canvas": [
+    2400,
+    2400
+  ],
+  "source_sha256": "6f3c2ed739fe07e1beaf105a35f58a9326e2d34f8d83a1d6e25b9800be73531a",
+  "active_actions": [
+    40,
+    61
+  ],
+  "stroke_count": 15,
+  "crop": [
+    484,
+    216,
+    264,
+    140
+  ],
+  "light": {
+    "azimuth_deg": 135.0,
+    "elevation_deg": 25.0,
+    "ambient": 0.4
+  },
+  "exact_tiled_vs_whole_canvas": true,
+  "runs": {
+    "oil-fast": [
+      {
+        "mode": "oil-fast",
+        "stroke_processing_seconds": 2.448925083037466,
+        "peak_rss_mib": 1188.625,
+        "snapshot_capacity_bytes": 0,
+        "rgb_sha256": "6cbf66eccfe30df6c0a2bda6e4a4696db022f7d502096258bb319cd1a084f742",
+        "paint_added": 152.49399999999878,
+        "fields": {
+          "amount": "3f7485925990f9b9afbf6be47d099eb839e1d31ec3c265ddd84302a763e3e9d4",
+          "free_surface_um": "6b50320aa6cb3d4a0342e16b8c10fbf963e4d9ecbc1bee9296427656e3302974"
+        },
+        "stats_sha256": "86e0884194166b419cf06e3d70e274d187dbf626c0acd9a7626868b16b193efb",
+        "balance_error": -0.004486
+      },
+      {
+        "mode": "oil-fast",
+        "stroke_processing_seconds": 2.2012115840334445,
+        "peak_rss_mib": 1248.453125,
+        "snapshot_capacity_bytes": 0,
+        "rgb_sha256": "6cbf66eccfe30df6c0a2bda6e4a4696db022f7d502096258bb319cd1a084f742",
+        "paint_added": 152.49399999999878,
+        "fields": {
+          "amount": "3f7485925990f9b9afbf6be47d099eb839e1d31ec3c265ddd84302a763e3e9d4",
+          "free_surface_um": "6b50320aa6cb3d4a0342e16b8c10fbf963e4d9ecbc1bee9296427656e3302974"
+        },
+        "stats_sha256": "86e0884194166b419cf06e3d70e274d187dbf626c0acd9a7626868b16b193efb",
+        "balance_error": -0.004486
+      }
+    ],
+    "tiled": [
+      {
+        "mode": "tiled",
+        "stroke_processing_seconds": 2.1958742080023512,
+        "peak_rss_mib": 1248.59375,
+        "snapshot_capacity_bytes": 442144,
+        "rgb_sha256": "292bd1699bb56abdc50e294dfb733b7a69ce3e7ea15b438ee8a642b0a47a2718",
+        "paint_added": 152.91517000000022,
+        "fields": {
+          "amount": "54844d4726d081111be723b5ca3b00f727b7e780039beb632f56bb7268d2ac2f",
+          "free_surface_um": "e0f5887f79e886b694194cefbed3396980592db870be52b978bf1c3503d113dd"
+        },
+        "stats_sha256": "ae22e1054f3dd7d4c918640a77ef38b9a191d74b87a951b59bfbb5d55c12dbbc",
+        "balance_error": -0.00464
+      },
+      {
+        "mode": "tiled",
+        "stroke_processing_seconds": 2.1810782910324633,
+        "peak_rss_mib": 1248.625,
+        "snapshot_capacity_bytes": 442144,
+        "rgb_sha256": "292bd1699bb56abdc50e294dfb733b7a69ce3e7ea15b438ee8a642b0a47a2718",
+        "paint_added": 152.91517000000022,
+        "fields": {
+          "amount": "54844d4726d081111be723b5ca3b00f727b7e780039beb632f56bb7268d2ac2f",
+          "free_surface_um": "e0f5887f79e886b694194cefbed3396980592db870be52b978bf1c3503d113dd"
+        },
+        "stats_sha256": "ae22e1054f3dd7d4c918640a77ef38b9a191d74b87a951b59bfbb5d55c12dbbc",
+        "balance_error": -0.00464
+      }
+    ],
+    "whole canvas": [
+      {
+        "mode": "whole canvas",
+        "stroke_processing_seconds": 2.411781292059459,
+        "peak_rss_mib": 1248.40625,
+        "snapshot_capacity_bytes": 23040000,
+        "rgb_sha256": "292bd1699bb56abdc50e294dfb733b7a69ce3e7ea15b438ee8a642b0a47a2718",
+        "paint_added": 152.91517000000022,
+        "fields": {
+          "amount": "54844d4726d081111be723b5ca3b00f727b7e780039beb632f56bb7268d2ac2f",
+          "free_surface_um": "e0f5887f79e886b694194cefbed3396980592db870be52b978bf1c3503d113dd"
+        },
+        "stats_sha256": "ae22e1054f3dd7d4c918640a77ef38b9a191d74b87a951b59bfbb5d55c12dbbc",
+        "balance_error": -0.00464
+      },
+      {
+        "mode": "whole canvas",
+        "stroke_processing_seconds": 2.4139560000039637,
+        "peak_rss_mib": 1248.625,
+        "snapshot_capacity_bytes": 23040000,
+        "rgb_sha256": "292bd1699bb56abdc50e294dfb733b7a69ce3e7ea15b438ee8a642b0a47a2718",
+        "paint_added": 152.91517000000022,
+        "fields": {
+          "amount": "54844d4726d081111be723b5ca3b00f727b7e780039beb632f56bb7268d2ac2f",
+          "free_surface_um": "e0f5887f79e886b694194cefbed3396980592db870be52b978bf1c3503d113dd"
+        },
+        "stats_sha256": "ae22e1054f3dd7d4c918640a77ef38b9a191d74b87a951b59bfbb5d55c12dbbc",
+        "balance_error": -0.00464
+      }
+    ]
+  },
+  "detail_delta": {
+    "maximum_delta": 51,
+    "mean_absolute_channel_delta": 0.22989718614718616,
+    "pixels_at_least_five": 581,
+    "pixels": 36960
+  }
+}

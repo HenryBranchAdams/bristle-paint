@@ -14,6 +14,8 @@ The `7a98f47` fixture was authored before the saved local surface response, with
 
 The `153ca3c` fixture was written before local light contact. It has the saved local surface response and fast pressure. The original build and the current renderer agreed on the reopened and guarded-continuation PNGs, brush and pigment statistics, and 18 material export members. [Previous and current builds](../../../outputs/paint-physics/evidence/local-light-contact/compatibility.json)
 
+The `b665839` fixture uses local light contact before the optional relief fill. A five-action coupon and a separate seven-action journal with wet pickup and two receivers reopened with exact RGB and 18 matching material members on the same Mac. Guarded fork continuation also matched under both builds. [Previous and current builds](../../../outputs/paint-physics/evidence/coat-relief/compatibility.json)
+
 The regression opens and forks each fixture and paints a guarded follow-on stroke. It checks the original database rows, the fork's inherited settings and hashes, and the pixels and material statistics before and after continuation.
 
 For the compatibility decision, each original executable also authored a seven-action journal at 600 × 300 from its `artist-flat` study with resting flow disabled. The same wet crossing and two clean prints were rendered with both executables. The original and current builds then forked and appended the same wait. All four builds matched current output byte for byte in RGB and in 18 material export members, including ordered layer arrays, on the same Mac. Configuration, revision chain and material statistics also matched. The export metadata identifies each rendering executable. [Cross-build receipt](cross-build.json)
