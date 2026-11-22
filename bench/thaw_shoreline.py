@@ -176,7 +176,7 @@ def imprint(brush):
                 stats=brush.stats())
 
 
-def contact_strip(action, width):
+def contact_strip(action, width, crop=CROP):
     """Use the same smoothed path frame and material pixels for all arms."""
     xy = np.array(action["points"])[:, 1:3]
     length = np.r_[0, np.sqrt(np.sum(np.diff(xy, axis=0)**2, axis=1)).cumsum()]
@@ -191,12 +191,12 @@ def contact_strip(action, width):
     normal = tangent[:, ::-1] * [-1, 1]
     normal /= np.linalg.norm(normal,axis=1)[:, None]
     points = center[:, None] + normal[:, None] * offsets[None,:,None]
-    points -= [CROP[0]+.5, CROP[1]+.5]
-    valid = ((points[...,0] >= 0) & (points[...,0] < CROP[2]-1) &
-             (points[...,1] >= 0) & (points[...,1] < CROP[3]-1))
-    xx, yy = points[...,0].clip(0,CROP[2]-1), points[...,1].clip(0,CROP[3]-1)
+    points -= [crop[0]+.5, crop[1]+.5]
+    valid = ((points[...,0] >= 0) & (points[...,0] < crop[2]-1) &
+             (points[...,1] >= 0) & (points[...,1] < crop[3]-1))
+    xx, yy = points[...,0].clip(0,crop[2]-1), points[...,1].clip(0,crop[3]-1)
     x0,y0 = xx.astype(int), yy.astype(int)
-    x1,y1 = (x0+1).clip(0,CROP[2]-1), (y0+1).clip(0,CROP[3]-1)
+    x1,y1 = (x0+1).clip(0,crop[2]-1), (y0+1).clip(0,crop[3]-1)
     u,v = xx-x0, yy-y0
 
     def sample(a):
@@ -206,8 +206,8 @@ def contact_strip(action, width):
     return stations/length[-1], valid, sample
 
 
-def score(before, after, start_depth, after_depth, action, scale):
-    progress, valid, sample = contact_strip(action, 40)
+def score(before, after, start_depth, after_depth, action, scale, width=40, crop=CROP):
+    progress, valid, sample = contact_strip(action, width, crop)
     change = np.abs(after.astype(float)-before).max(axis=-1)
     contrast = sample(change)
     if scale is None:
@@ -216,7 +216,7 @@ def score(before, after, start_depth, after_depth, action, scale):
     for label, region in (("body", (progress>=.12)&(progress<.76)), ("end", progress>=.68)):
         selected = contrast[region]/scale
         support = valid[region]
-        windows[label] = {str(strong): interruption(selected, support, 40, strong) for strong in (.40,.65)}
+        windows[label] = {str(strong): interruption(selected, support, width, strong) for strong in (.40,.65)}
         windows[label]["strong_sites"]=int(((selected>=.65)&support).sum())
         windows[label]["absolute_contrast_mean"]=float(contrast[region][support].mean())
     windows["new_occupied_sites"] = int(((start_depth==0)&(after_depth>0)).sum())

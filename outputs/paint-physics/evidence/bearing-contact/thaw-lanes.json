@@ -1,0 +1,527 @@
+{
+  "case": "thaw",
+  "crop": [
+    155,
+    423,
+    331,
+    197
+  ],
+  "comparisons": {
+    "1.0": [
+      [
+        {
+          "hair": 16,
+          "span_widths": 0.3404988580731951,
+          "start_ms": 127.373,
+          "resume_ms": 164.18366910381744,
+          "arms": {
+            "Stock": {
+              "sites": 8,
+              "sites_below_1um": 0,
+              "median_prior_um": 17.454402923583984,
+              "median_net_gain_um": 7.849933505058289,
+              "median_rgb_delta": 86.0,
+              "pressure_net_units": -0.004340150654446928,
+              "own_direct": 0.10039750280589033,
+              "other_hair_direct": 0.005693641949723327,
+              "other_hair_direct_during_loss": 0.003443459024382589,
+              "direct_during_loss_by_neighbor": {
+                "15": 0.0009326900899189194,
+                "17": 0.002289889626844399,
+                "18": 0.00022087930761927055
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 8,
+              "sites_below_1um": 4,
+              "median_prior_um": 17.454402923583984,
+              "median_net_gain_um": 0.8821547031402588,
+              "median_rgb_delta": 19.0,
+              "pressure_net_units": 0.01360815870728782,
+              "own_direct": 0.0,
+              "other_hair_direct": 8.17932638854657e-05,
+              "other_hair_direct_during_loss": 7.960507898108204e-05,
+              "direct_during_loss_by_neighbor": {
+                "15": 7.960507898108204e-05
+              },
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 8,
+              "sites_below_1um": 8,
+              "median_prior_um": 17.454402923583984,
+              "median_net_gain_um": 0.0,
+              "median_rgb_delta": 1.0,
+              "pressure_net_units": 7.97067301050447e-10,
+              "own_direct": 0.0,
+              "other_hair_direct": 7.88952635186746e-05,
+              "other_hair_direct_during_loss": 7.68880212049794e-05,
+              "direct_during_loss_by_neighbor": {
+                "15": 7.68880212049794e-05
+              },
+              "film_print": 0.0
+            }
+          }
+        },
+        {
+          "hair": 17,
+          "span_widths": 0.3682766358509729,
+          "start_ms": 127.373,
+          "resume_ms": 167.1866706175475,
+          "arms": {
+            "Stock": {
+              "sites": 3,
+              "sites_below_1um": 0,
+              "median_prior_um": 15.410659790039062,
+              "median_net_gain_um": 11.230188608169556,
+              "median_rgb_delta": 93.0,
+              "pressure_net_units": 6.400214422162126e-05,
+              "own_direct": 0.02757274513351149,
+              "other_hair_direct": 0.027693650283459402,
+              "other_hair_direct_during_loss": 0.00032809029668281336,
+              "direct_during_loss_by_neighbor": {
+                "16": 0.0003280901346442988,
+                "18": 1.6203851455065532e-10
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 3,
+              "sites_below_1um": 3,
+              "median_prior_um": 15.410659790039062,
+              "median_net_gain_um": 0.8101058006286621,
+              "median_rgb_delta": 22.0,
+              "pressure_net_units": 0.0027849780042782935,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.001156204042850384,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 3,
+              "sites_below_1um": 3,
+              "median_prior_um": 15.410659790039062,
+              "median_net_gain_um": 0.0073719024658203125,
+              "median_rgb_delta": 1.0,
+              "pressure_net_units": 1.309108599301112e-09,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0011580834112645544,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        },
+        {
+          "hair": 18,
+          "span_widths": 0.4444444444444448,
+          "start_ms": 122.14164828555752,
+          "resume_ms": 170.18967213127752,
+          "arms": {
+            "Stock": {
+              "sites": 18,
+              "sites_below_1um": 0,
+              "median_prior_um": 16.320432662963867,
+              "median_net_gain_um": 6.787362098693848,
+              "median_rgb_delta": 80.0,
+              "pressure_net_units": -0.01937747007156787,
+              "own_direct": 0.18760360538465903,
+              "other_hair_direct": 0.026992982834997292,
+              "other_hair_direct_during_loss": 0.016640899706317214,
+              "direct_during_loss_by_neighbor": {
+                "16": 5.810177913190273e-05,
+                "17": 0.01658279792718531
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 18,
+              "sites_below_1um": 15,
+              "median_prior_um": 16.320432662963867,
+              "median_net_gain_um": 0.08339345455169678,
+              "median_rgb_delta": 2.0,
+              "pressure_net_units": 0.009373540151096371,
+              "own_direct": 3.2862556003543375e-05,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 18,
+              "sites_below_1um": 18,
+              "median_prior_um": 16.320432662963867,
+              "median_net_gain_um": 0.0,
+              "median_rgb_delta": 0.0,
+              "pressure_net_units": -1.8971313409110735e-10,
+              "own_direct": 3.2743628791465085e-05,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        }
+      ],
+      [
+        {
+          "hair": 16,
+          "span_widths": 0.287777777777778,
+          "start_ms": 109.28155070812657,
+          "resume_ms": 140.64696344387332,
+          "arms": {
+            "Stock": {
+              "sites": 6,
+              "sites_below_1um": 0,
+              "median_prior_um": 22.82345199584961,
+              "median_net_gain_um": 9.534013271331787,
+              "median_rgb_delta": 91.0,
+              "pressure_net_units": -0.004279498965388484,
+              "own_direct": 0.07332469976245193,
+              "other_hair_direct": 0.018929854182260897,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 6,
+              "sites_below_1um": 0,
+              "median_prior_um": 22.82345199584961,
+              "median_net_gain_um": 1.5172576904296875,
+              "median_rgb_delta": 38.0,
+              "pressure_net_units": 0.010628293564224123,
+              "own_direct": 0.0004090361771886819,
+              "other_hair_direct": 0.00316989927679856,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 6,
+              "sites_below_1um": 5,
+              "median_prior_um": 22.82345199584961,
+              "median_net_gain_um": 0.004367828369140625,
+              "median_rgb_delta": 1.0,
+              "pressure_net_units": -1.0345502232667059e-10,
+              "own_direct": 0.00041015928400156554,
+              "other_hair_direct": 0.003174810608243206,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        },
+        {
+          "hair": 17,
+          "span_widths": 0.38888888888888895,
+          "start_ms": 101.28881724026677,
+          "resume_ms": 143.6745105075093,
+          "arms": {
+            "Stock": {
+              "sites": 3,
+              "sites_below_1um": 0,
+              "median_prior_um": 17.152339935302734,
+              "median_net_gain_um": 7.557653188705444,
+              "median_rgb_delta": 90.0,
+              "pressure_net_units": -0.00510890211400683,
+              "own_direct": 0.02614074533028088,
+              "other_hair_direct": 0.012882104425575469,
+              "other_hair_direct_during_loss": 0.008456646818103764,
+              "direct_during_loss_by_neighbor": {
+                "18": 0.008456646818103764
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 3,
+              "sites_below_1um": 3,
+              "median_prior_um": 17.152339935302734,
+              "median_net_gain_um": 0.4381084442138672,
+              "median_rgb_delta": 12.0,
+              "pressure_net_units": 0.002552831545472145,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 3,
+              "sites_below_1um": 3,
+              "median_prior_um": 17.152339935302734,
+              "median_net_gain_um": 0.0,
+              "median_rgb_delta": 0.0,
+              "pressure_net_units": 0.0,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        }
+      ]
+    ],
+    "0.5": [
+      [
+        {
+          "hair": 16,
+          "span_widths": 0.3460544136287506,
+          "start_ms": 127.373,
+          "resume_ms": 164.78426940656345,
+          "arms": {
+            "Stock": {
+              "sites": 11,
+              "sites_below_1um": 0,
+              "median_prior_um": 17.471031188964844,
+              "median_net_gain_um": 8.362051248550415,
+              "median_rgb_delta": 87.0,
+              "pressure_net_units": -0.00048550827778792716,
+              "own_direct": 0.1307706621289526,
+              "other_hair_direct": 0.013460739761339324,
+              "other_hair_direct_during_loss": 0.004872126048309333,
+              "direct_during_loss_by_neighbor": {
+                "15": 0.0013059432567388285,
+                "17": 0.003475214784299574,
+                "18": 9.096800727093068e-05
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 11,
+              "sites_below_1um": 5,
+              "median_prior_um": 17.471031188964844,
+              "median_net_gain_um": 1.1009860038757324,
+              "median_rgb_delta": 25.0,
+              "pressure_net_units": 0.02285147468658393,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0003099831649451927,
+              "other_hair_direct_during_loss": 0.00030904842171802435,
+              "direct_during_loss_by_neighbor": {
+                "15": 0.00030904842171802435
+              },
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 11,
+              "sites_below_1um": 11,
+              "median_prior_um": 17.471031188964844,
+              "median_net_gain_um": 1.0728836059570312e-05,
+              "median_rgb_delta": 1.0,
+              "pressure_net_units": -7.596874110685214e-10,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.00029441045197485614,
+              "other_hair_direct_during_loss": 0.0002935780653196907,
+              "direct_during_loss_by_neighbor": {
+                "15": 0.0002935780653196907
+              },
+              "film_print": 0.0
+            }
+          }
+        },
+        {
+          "hair": 17,
+          "span_widths": 0.3833333333333341,
+          "start_ms": 125.14464958461951,
+          "resume_ms": 166.58607031480147,
+          "arms": {
+            "Stock": {
+              "sites": 6,
+              "sites_below_1um": 0,
+              "median_prior_um": 15.395153045654297,
+              "median_net_gain_um": 10.67869246006012,
+              "median_rgb_delta": 90.5,
+              "pressure_net_units": -0.004337712552473998,
+              "own_direct": 0.051055000657015626,
+              "other_hair_direct": 0.05366152325486389,
+              "other_hair_direct_during_loss": 0.01388231625318475,
+              "direct_during_loss_by_neighbor": {
+                "16": 0.0010924755850650275,
+                "18": 0.012789840668119723
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 6,
+              "sites_below_1um": 4,
+              "median_prior_um": 15.395153045654297,
+              "median_net_gain_um": 0.7281202077865601,
+              "median_rgb_delta": 17.5,
+              "pressure_net_units": 0.006883783164569834,
+              "own_direct": 0.0,
+              "other_hair_direct": 3.947327738096362e-05,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 6,
+              "sites_below_1um": 6,
+              "median_prior_um": 15.395153045654297,
+              "median_net_gain_um": 0.0,
+              "median_rgb_delta": 0.5,
+              "pressure_net_units": 8.073399726526986e-10,
+              "own_direct": 0.0,
+              "other_hair_direct": 3.969216079013904e-05,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        },
+        {
+          "hair": 18,
+          "span_widths": 0.4333333333333339,
+          "start_ms": 121.54104802574511,
+          "resume_ms": 168.3878712230395,
+          "arms": {
+            "Stock": {
+              "sites": 24,
+              "sites_below_1um": 0,
+              "median_prior_um": 16.470458984375,
+              "median_net_gain_um": 6.005423665046692,
+              "median_rgb_delta": 78.0,
+              "pressure_net_units": -0.037854588006698414,
+              "own_direct": 0.24444211138570138,
+              "other_hair_direct": 0.03757535277994975,
+              "other_hair_direct_during_loss": 0.028086767058393886,
+              "direct_during_loss_by_neighbor": {
+                "16": 0.00012241881105268249,
+                "17": 0.027964348247341203
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 24,
+              "sites_below_1um": 23,
+              "median_prior_um": 16.470458984375,
+              "median_net_gain_um": 0.22069156169891357,
+              "median_rgb_delta": 5.5,
+              "pressure_net_units": 0.012849964201450348,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 24,
+              "sites_below_1um": 24,
+              "median_prior_um": 16.470458984375,
+              "median_net_gain_um": 0.0,
+              "median_rgb_delta": 0.0,
+              "pressure_net_units": 0.0,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        }
+      ],
+      [
+        {
+          "hair": 16,
+          "span_widths": 0.29500000000000026,
+          "start_ms": 107.28336734116162,
+          "resume_ms": 139.43594461841892,
+          "arms": {
+            "Stock": {
+              "sites": 9,
+              "sites_below_1um": 0,
+              "median_prior_um": 21.787736892700195,
+              "median_net_gain_um": 9.42272663116455,
+              "median_rgb_delta": 91.0,
+              "pressure_net_units": 0.003094374069075201,
+              "own_direct": 0.11084396917408412,
+              "other_hair_direct": 0.019346877469264,
+              "other_hair_direct_during_loss": 9.391789390633676e-08,
+              "direct_during_loss_by_neighbor": {
+                "15": 9.391789390633676e-08
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 9,
+              "sites_below_1um": 2,
+              "median_prior_um": 21.787736892700195,
+              "median_net_gain_um": 1.5307855606079102,
+              "median_rgb_delta": 39.0,
+              "pressure_net_units": 0.017201961164253987,
+              "own_direct": 0.0005880764156245277,
+              "other_hair_direct": 0.0037331959232247414,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 9,
+              "sites_below_1um": 8,
+              "median_prior_um": 21.787736892700195,
+              "median_net_gain_um": 0.0,
+              "median_rgb_delta": 1.0,
+              "pressure_net_units": 9.579110837876215e-10,
+              "own_direct": 0.0005880825547137647,
+              "other_hair_direct": 0.003742924087205779,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        },
+        {
+          "hair": 17,
+          "span_widths": 0.3833333333333336,
+          "start_ms": 99.47228690666226,
+          "resume_ms": 141.25247285660052,
+          "arms": {
+            "Stock": {
+              "sites": 4,
+              "sites_below_1um": 0,
+              "median_prior_um": 16.743383407592773,
+              "median_net_gain_um": 8.982560634613037,
+              "median_rgb_delta": 91.5,
+              "pressure_net_units": 0.00018514813436415478,
+              "own_direct": 0.03719648255332686,
+              "other_hair_direct": 0.01841628708066817,
+              "other_hair_direct_during_loss": 0.005266200306458135,
+              "direct_during_loss_by_neighbor": {
+                "18": 0.005266200306458135
+              },
+              "film_print": 0.0
+            },
+            "Short tilt": {
+              "sites": 4,
+              "sites_below_1um": 4,
+              "median_prior_um": 16.743383407592773,
+              "median_net_gain_um": 0.6300550699234009,
+              "median_rgb_delta": 17.0,
+              "pressure_net_units": 0.004152147099375725,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            },
+            "Short tilt, no displacement": {
+              "sites": 4,
+              "sites_below_1um": 4,
+              "median_prior_um": 16.743383407592773,
+              "median_net_gain_um": 0.0,
+              "median_rgb_delta": 0.0,
+              "pressure_net_units": 0.0,
+              "own_direct": 0.0,
+              "other_hair_direct": 0.0,
+              "other_hair_direct_during_loss": 0.0,
+              "direct_during_loss_by_neighbor": {},
+              "film_print": 0.0
+            }
+          }
+        }
+      ]
+    ]
+  }
+}
