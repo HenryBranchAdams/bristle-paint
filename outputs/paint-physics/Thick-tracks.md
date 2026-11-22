@@ -1,6 +1,6 @@
 # What keeps the thick tracks connected
 
-On the medium edge wipe, a long track is already present when paint leaves the brush. The pressure solver breaks up some of those tracks. All 28 hairs were supported at every sampled pose in the late band, including during the turn. The prepared surface changes which parts of each footprint receive paint even when the whole brush stays down.
+On the medium edge wipe, long tracks are already present when paint leaves the brush. Pressure redistribution changes the route a thick track takes. All 28 hairs were supported at every sampled pose in the late band, including during the turn. The prepared surface changes which parts of each footprint receive paint even when the whole brush stays down.
 
 ## Trace transfer and surface movement separately
 
@@ -37,6 +37,25 @@ The same medium edge wipe turned at pressure 0.58. During the late body, three b
 
 Lowering pressure alone gave a broader thin blue patch and longer thick runs. At steady pressure all the paint in the sampled late band came from the tips. The effect comes from the weight shift during contact, and a separate pressure release can still shape the lift. These controls show a gesture the artist can use with the current oil setting. The level stroke still has persistent tracks. [Native comparisons](evidence/edge-load-release/prepared.png) · [Transfer and follow-on prints](evidence/edge-load-release/comparison.json) · [Finer movement](evidence/edge-load-release/fine.json) · [Finer material pitch](evidence/edge-load-release/grid.json)
 
+## Follow the tracks as they bend
+
+On the current oil-fast setup, the three lean pulses move blue bands sideways. In a late window two brush widths long, the median fixed-row run of final paint at least 5 µm thick fell from 1.78 to 0.68 widths on prepared ground. Paths allowed to bend still span the window in both marks. They also span it in the as-laid paint, before redistribution, on both supports and at all three samplings. The first deposited volume changed by less than 0.4% and both later doses by less than 0.7%. [Native strokes](evidence/track-continuity/Lean-pulls.png) · [Transfer, pressure and conservation](evidence/track-continuity/continuity.json)
+
+Both readings use 40 samples per brush width and close single-sample holes along the stroke. The second reading allows each longitudinal step to move one sample sideways. A path can follow a curve or join a neighboring lane. A two-width result is limited by the window. The controls recover a continuous sloped track and detect a real gap beside it. For visible color, both the photograph and replay compare their strongest quarter of the center band. The similar occupied fractions after closing the small holes make the runs easier to compare. [Emily Harman’s photographed flat-shader oil marks](https://www.jacksonsart.com/blog/wp-content/uploads/2023/06/Princeton_Brush_Review_Blog_Image-75.jpg)
+
+| Strongest visible color in late body | Occupied sites | Fixed-row median | Median along connected paths |
+| --- | ---: | ---: | ---: |
+| Real oil, first stroke | 26.7% | 0.150 widths | 0.325 widths |
+| Real oil, second stroke | 27.2% | 0.100 widths | 0.275 widths |
+| Prepared, ordinary turn at 50 µm | 27.4% | 0.625 widths | 2.000 widths |
+| Prepared, three lean pulses at 50 µm | 27.2% | 0.525 widths | 2.000 widths |
+| Prepared, three lean pulses with finer motion at 50 µm | 26.0% | 0.450 widths | 1.175 widths |
+| Prepared, three lean pulses at 25 µm | 26.7% | 0.575 widths | 2.000 widths |
+
+At the separate body-relative threshold, stronger color in the first photographed mark covers 52% of the window and follows paths all the way across. The rank comparison shows the strongest streaks breaking sooner at comparable coverage. The two photos are development observations without recorded load, pressure, or wet height. The results support using lean to steer a streak. To decide why a group stops printing and when it can resume, register contact and new wet thickness at the same sites.
+
+On a previously untested three-stroke passage of *Thaw at Dusk II*, the 31-pixel flat was already three pulls into the same charge. One lean reversal on the first gesture, from +0.35 to −0.35 and back, displaced a short highlight and changed the edge locally. It changed 105 native pixels by at least five RGB levels on that landing and 103 at half motion step. The area gaining at least 5 µm near the pulse fell from 0.713 to 0.695 mm², with a similar change at the finer step. The first pull's deposit changed by less than 1% and pickup by less than 0.3%. Tagged paint on each of the next two landings changed by at most 0.31%. The second and third strokes retained their original poses. This uses the same replayed underpaint and brush inventory for both versions. Oil-fast stays the recommendation. [Native comparison](evidence/track-continuity/Thaw-II-passage.png) · [Exact poses and paint accounting](evidence/track-continuity/painted-passage.json)
+
 ## Let relief change transfer while the hairs stay down
 
 The prepared ground uses an assumed full-pressure indentation of 500 µm. Lowering that value to 180 µm makes the same modeled relief a larger part of the effective contact and transfer calculation. At the same unadjusted .36 charge, late paint volume fell by 5.3%. Raising the charge to .374 matched the original late mean thickness across the full strip to within 0.1%. All 28 hairs remained mechanically supported at every sampled pose. The median thick run shortened from 2.08 to 0.88 widths. Strong aligned color was 34.2% and 33.8%, and the next deposits were 52.59 / 41.33 and 51.91 / 42.04 units. The smooth control stayed near the original run length at fixed charge. At 80 µm the prepared stroke showed a repeating ground texture and weaker following prints. The contact setting is a sensitivity test without a measured force equivalent. [Indentation sweep and un-reloaded pulls](evidence/indent-sensitivity/dry.json)
@@ -55,6 +74,8 @@ python3 bench/rolling_withdrawal.py --fast
 python3 bench/edge_load_release.py
 python3 bench/edge_load_release.py --fine
 python3 bench/edge_load_release.py --grid
+python3 bench/track_continuity.py --sheet /path/to/Princeton_Brush_Review_Blog_Image-75.jpg /path/to/results
+python3 bench/track_continuity.py --passage /path/to/results
 python3 bench/rolling_withdrawal.py --fast --export /path/to/rolling-pulls.json
 python3 bench/indent_sensitivity.py
 python3 bench/indent_tooth_split.py
