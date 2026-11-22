@@ -30,8 +30,8 @@
         return result;
     }
 
-    void tool_place(int x, int y, const RidgeFlow::Mixture &parcel, double now) {
-        receive_displacement(x,y,parcel,1./cell_area,true,float(now),0,0);
+    void tool_place(int x, int y, const RidgeFlow::Mixture &parcel, double now, bool ordered_contact=false) {
+        receive_displacement(x,y,parcel,1./cell_area,true,float(now),0,0,ordered_contact);
         paper_paint += parcel.amount;
     }
 
@@ -52,7 +52,7 @@
         tool.retained = remainder;
         parcel.wet = parcel.amount;
         parcel.workable_until = deposition_clock ? float(now) + 12.f * open_seconds : 0.f;
-        tool_place(x,y,parcel,now);
+        tool_place(x,y,parcel,now,tool.kind == 2);
         transferred_out += parcel.amount;
         deposited_tracer += parcel.tag;
         return parcel.amount;
@@ -75,6 +75,10 @@
 #include "pad_contact.inc"
 #endif
 
+#ifdef BRISTLE_SPONGE_CONTACT
+#include "sponge_contact.inc"
+#endif
+
     void wet_tool_stroke(WetTool &tool, const Pose *poses, int count, Observer observe, double interval) {
         ++stroke_number;
         const double start = time;
@@ -95,6 +99,9 @@
 #endif
 #ifdef BRISTLE_PAD_CONTACT
             if (tool.kind == 1) pad_contact(tool,step);
+#endif
+#ifdef BRISTLE_SPONGE_CONTACT
+            if (tool.kind == 2) sponge_contact(tool,step);
 #endif
         };
         Pose hover = poses[0];

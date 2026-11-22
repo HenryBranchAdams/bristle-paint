@@ -18,6 +18,7 @@ import tempfile
 import zlib
 
 ROOT = Path(__file__).resolve().parent
+WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 FORMAT = "bristle-paint/2"
 LEGACY_FORMAT = "bristle-paint/1"
@@ -29,7 +30,7 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
                                                 SOURCE.parent / "wet_tool_engine.inc"))
-for contact_source in ("knife_contact.inc", "pad_contact.inc"):
+for contact_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc"):
     path = SOURCE.parent / contact_source
     if path.is_file():
         _KERNEL += b"\x00" + contact_source.encode() + b"\x00" + path.read_bytes()
@@ -140,7 +141,7 @@ def binding():
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
         "bp_wipe_range": (None, [ptr, integer, number, number, number, number]),
-        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double]),
+        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double, u32]),
         "bp_load_wet_tool": (None, [ptr, integer, u32, ct.c_double, number, integer]),
         "bp_wipe_wet_tool": (None, [ptr, integer, ct.c_double]),
         "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
@@ -353,13 +354,19 @@ def config_of(document):
         for name, spec in tools.items():
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name) or name in brushes:
                 raise ValueError("tool names must be unique across brushes and tools")
-            fields(spec, ("kind", "width", "depth", "capacity"), "tool")
-            if spec.get("kind") not in ("knife", "pad"):
-                raise ValueError("tool kind must be knife or pad")
-            tools_config[name] = dict(kind=spec["kind"],
+            fields(spec, ("kind", "width", "depth", "capacity", "pattern_seed"), "tool")
+            kind = spec.get("kind")
+            if kind not in tuple(WET_TOOL_KINDS):
+                raise ValueError("tool kind must be knife, pad or sponge")
+            if kind != "sponge" and "pattern_seed" in spec:
+                raise ValueError("pattern_seed requires a sponge")
+            tools_config[name] = dict(kind=kind,
                                       width=number(spec["width"], "tool width in pixels", scale, 256*scale),
                                       depth=number(spec["depth"], "tool depth in pixels", scale, 256*scale),
                                       capacity=number(spec["capacity"], "tool capacity", 1e-6, 1e6))
+            if kind == "sponge":
+                tools_config[name]["pattern_seed"] = number(spec.get("pattern_seed", 1),
+                                                             "pattern_seed", 0, 0xffffffff, True)
         if tools_config:
             config["tools"] = dict(sorted(tools_config.items()))
     if "optical_depth_scale" in document:
@@ -646,9 +653,10 @@ class Engine:
         self.default_brush = "flat" if "flat" in self.brushes else next(iter(self.brushes))
         self.tools = {}
         for name, spec in c.get("tools", {}).items():
-            index = self.lib.bp_add_wet_tool(self.handle, int(spec["kind"] == "pad"),
+            index = self.lib.bp_add_wet_tool(self.handle, WET_TOOL_KINDS[spec["kind"]],
                                              spec["width"]/self.pixels_per_unit,
-                                             spec["depth"]/self.pixels_per_unit, spec["capacity"])
+                                             spec["depth"]/self.pixels_per_unit, spec["capacity"],
+                                             spec.get("pattern_seed", 0))
             if index < 0:
                 self.close()
                 raise ValueError(f"this build does not include the {spec['kind']} contact model")
@@ -776,7 +784,7 @@ class Engine:
         op = action.get("op")
         if op == "load":
             fields(action, ("op", "tool", "color", "amount", "tracer", "mode"), "tool load")
-            if self.config["tools"][name]["kind"] != "knife":
+            if self.config["tools"][name]["kind"] == "pad":
                 raise ValueError("a wiping pad acquires its load from the canvas")
             mode = action.get("mode", "replace")
             if mode not in ("replace", "topup"):

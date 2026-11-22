@@ -304,6 +304,9 @@ struct Pose {
 #if __has_include("pad_contact.inc")
 #define BRISTLE_PAD_CONTACT
 #endif
+#if __has_include("sponge_contact.inc")
+#define BRISTLE_SPONGE_CONTACT
+#endif
 // Compression relaxes over time. Bent wet hairs can keep their broad contact
 // direction for part of a moving lift even as the ferrule rolls away.
 struct ContactHistory {
@@ -919,10 +922,10 @@ struct Engine {
         budget-=take;
     }
     void receive_displacement(int x,int y,const RidgeFlow::Mixture &parcel,double share,
-                              bool fresh,float t,float distance,float width) {
+                              bool fresh,float t,float distance,float width,bool ordered_contact=false) {
         if (parcel.amount==0) return;
         Cell &c=canvas[size_t(y)*w+x];
-        if (fresh) expose(c,t,distance,width);
+        if (fresh) expose(c,t,distance,width,ordered_contact);
         else settle_workable(c,t);
         // A transported deposit from this pass is still this brush's new paint.
         // An older parcel joins the upper available undercoat, even at an untouched site.
@@ -1446,10 +1449,11 @@ struct Engine {
         float reach=std::max(0.f,full_rework_depth*contact-c.pass.amount);
         return {std::min(c.exposed.amount,reach),std::min(c.buried.amount,std::max(0.f,reach-c.exposed.amount))};
     }
-    void expose(Cell &c, float t, float distance, float width) {
+    void expose(Cell &c, float t, float distance, float width, bool ordered_contact=false) {
+        const bool layered = full_rework_depth>0 || ordered_contact;
         bool new_contact =
             c.contact != stroke_number || distance - c.last_touch > std::max(8.f, width * .45f);
-        if (full_rework_depth>0) settle_workable(c,t);
+        if (layered) settle_workable(c,t);
         else save_receiving_tile(c);
         if (new_contact) {
             size_t i=size_t(&c-canvas.data());
@@ -1462,7 +1466,7 @@ struct Engine {
                     bands[1]=std::move(bands[2]);
                     bands[2]={};
                 }
-                if (full_rework_depth>0) {
+                if (layered) {
                     bury_exposed(c,t);
                 } else {
                     c.base = optics.coat(c.base, c.exposed.color, c.exposed.amount, c.exposed_film,optical_depth_scale);
@@ -1482,7 +1486,7 @@ struct Engine {
         }
         c.last_touch = distance;
         // Aging binds part of the lower coat in place. Its visible color remains continuous.
-        if (full_rework_depth==0 && c.exposed.amount > 0 && t > c.exposed_at) {
+        if (!layered && c.exposed.amount > 0 && t > c.exposed_at) {
             float age = (t - c.exposed_at) / open_seconds;
             float mobile = age >= 12.f ? 0.f : c.exposed.amount * std::exp(-age);
             float bound_fraction = 1.f - mobile / c.exposed.amount;
@@ -3030,7 +3034,7 @@ void bp_wipe(Engine *e, int tool, float fraction) {
 void bp_wipe_range(Engine *e, int tool, float fraction, float lo, float hi, float feather) {
     e->wipe(tool, fraction, lo, hi, feather);
 }
-int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capacity) {
+int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capacity, uint32_t pattern_seed) {
     bool available = false;
 #ifdef BRISTLE_KNIFE_CONTACT
     available |= kind == 0;
@@ -3038,8 +3042,11 @@ int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capa
 #ifdef BRISTLE_PAD_CONTACT
     available |= kind == 1;
 #endif
+#ifdef BRISTLE_SPONGE_CONTACT
+    available |= kind == 2;
+#endif
     if (!available) return -1;
-    e->wet_tools.push_back({kind,width,depth,capacity,{}});
+    e->wet_tools.push_back({kind,width,depth,capacity,pattern_seed,{}});
     return int(e->wet_tools.size()-1);
 }
 void bp_wipe_wet_tool(Engine *e, int index, double fraction) {
