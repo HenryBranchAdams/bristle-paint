@@ -1,0 +1,548 @@
+{
+  "kernel": "2134bdc0f99346eb",
+  "source": "Synthetic prepared-ground coupon",
+  "material_parameters": "Empirical profile ordering and normalized pressure controls",
+  "strong_body_contrast": 0.65,
+  "cases": {
+    "standard": {
+      "Wipe left": {
+        "stock": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 203.61774,
+              "picked_up": 0.0,
+              "displaced": 24.33979910161793,
+              "balance_error": 6.7e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 81.10665,
+              "picked_up": 0.0,
+              "displaced": 19.553186928449563,
+              "balance_error": 3.894103429047391e-06,
+              "breaks": 1,
+              "resumed": 0
+            },
+            {
+              "deposit": 50.25608,
+              "picked_up": 0.0,
+              "displaced": 16.89050317350227,
+              "balance_error": 2.811512445077824e-06,
+              "breaks": 0,
+              "resumed": 0
+            }
+          ]
+        },
+        "clustered": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 187.47245,
+              "picked_up": 0.0,
+              "displaced": 22.976629016025097,
+              "balance_error": 3.854809688164096e-05,
+              "breaks": 2,
+              "resumed": 2
+            },
+            {
+              "deposit": 77.56608,
+              "picked_up": 0.0,
+              "displaced": 17.941233951537594,
+              "balance_error": 5.844861561854486e-06,
+              "breaks": 4,
+              "resumed": 1
+            },
+            {
+              "deposit": 46.97335,
+              "picked_up": 0.0,
+              "displaced": 15.037242626347643,
+              "balance_error": 4e-05,
+              "breaks": 1,
+              "resumed": 0
+            }
+          ]
+        },
+        "matched": {
+          "pressure": 0.334,
+          "pulls": [
+            {
+              "deposit": 203.15905,
+              "picked_up": 0.0,
+              "displaced": 26.64754124399293,
+              "balance_error": 0.000135,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 83.51522,
+              "picked_up": 0.0,
+              "displaced": 21.229923024064252,
+              "balance_error": 0.000105,
+              "breaks": 1,
+              "resumed": 1
+            },
+            {
+              "deposit": 50.09175,
+              "picked_up": 0.0,
+              "displaced": 17.796051223268215,
+              "balance_error": 4e-05,
+              "breaks": 0,
+              "resumed": 0
+            }
+          ]
+        }
+      },
+      "Loaded": {
+        "stock": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 487.26795,
+              "picked_up": 0.0,
+              "displaced": 48.069647701477756,
+              "balance_error": 7.8e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 233.84808,
+              "picked_up": 0.0,
+              "displaced": 42.91243273216193,
+              "balance_error": 7.7e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 156.32424,
+              "picked_up": 0.0,
+              "displaced": 41.12828269142202,
+              "balance_error": 0.000105,
+              "breaks": 1,
+              "resumed": 1
+            }
+          ]
+        },
+        "clustered": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 475.79575,
+              "picked_up": 0.0,
+              "displaced": 43.03532731656917,
+              "balance_error": 6.19537399870751e-06,
+              "breaks": 3,
+              "resumed": 3
+            },
+            {
+              "deposit": 229.01936,
+              "picked_up": 0.0,
+              "displaced": 38.11709791714096,
+              "balance_error": 0.000168,
+              "breaks": 3,
+              "resumed": 2
+            },
+            {
+              "deposit": 143.97406,
+              "picked_up": 0.0,
+              "displaced": 35.3845724305007,
+              "balance_error": 0.000182,
+              "breaks": 2,
+              "resumed": 1
+            }
+          ]
+        },
+        "matched": {
+          "pressure": 0.325,
+          "pulls": [
+            {
+              "deposit": 487.25209,
+              "picked_up": 0.0,
+              "displaced": 44.93746903485834,
+              "balance_error": 0.000108,
+              "breaks": 1,
+              "resumed": 1
+            },
+            {
+              "deposit": 233.83106,
+              "picked_up": 0.0,
+              "displaced": 39.83562745065881,
+              "balance_error": 6.6e-05,
+              "breaks": 4,
+              "resumed": 2
+            },
+            {
+              "deposit": 147.037,
+              "picked_up": 0.0,
+              "displaced": 36.90499626919362,
+              "balance_error": 0.00014,
+              "breaks": 2,
+              "resumed": 0
+            }
+          ]
+        }
+      }
+    },
+    "half-movement": {
+      "Wipe left": {
+        "stock": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 204.91231,
+              "picked_up": 0.0,
+              "displaced": 41.51345654339072,
+              "balance_error": 1.9e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 81.90406,
+              "picked_up": 0.0,
+              "displaced": 34.388316607228504,
+              "balance_error": 9.209788117914286e-06,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 50.51252,
+              "picked_up": 0.0,
+              "displaced": 29.874819692656565,
+              "balance_error": 0.000185,
+              "breaks": 0,
+              "resumed": 0
+            }
+          ]
+        },
+        "clustered": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 188.40037,
+              "picked_up": 0.0,
+              "displaced": 41.6458005738481,
+              "balance_error": 4e-06,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 78.16246,
+              "picked_up": 0.0,
+              "displaced": 33.4561132010822,
+              "balance_error": 0.000134,
+              "breaks": 2,
+              "resumed": 1
+            },
+            {
+              "deposit": 47.3244,
+              "picked_up": 0.0,
+              "displaced": 28.0382480670404,
+              "balance_error": 0.000235,
+              "breaks": 1,
+              "resumed": 0
+            }
+          ]
+        },
+        "matched": {
+          "pressure": 0.334,
+          "pulls": [
+            {
+              "deposit": 205.17751,
+              "picked_up": 0.0,
+              "displaced": 47.041157407952,
+              "balance_error": 8.458501815766795e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 83.99169,
+              "picked_up": 0.0,
+              "displaced": 38.11909799535629,
+              "balance_error": 8.932818218454486e-08,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 50.12362,
+              "picked_up": 0.0,
+              "displaced": 31.983092768208223,
+              "balance_error": 0.00017,
+              "breaks": 0,
+              "resumed": 0
+            }
+          ]
+        }
+      },
+      "Loaded": {
+        "stock": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 491.37251,
+              "picked_up": 0.0,
+              "displaced": 77.53273604287003,
+              "balance_error": 0.0002315781046036136,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 236.36298,
+              "picked_up": 0.0,
+              "displaced": 71.46727631147476,
+              "balance_error": 0.000209,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 157.06136,
+              "picked_up": 0.0,
+              "displaced": 67.76528639947966,
+              "balance_error": 0.00016286089385175728,
+              "breaks": 0,
+              "resumed": 0
+            }
+          ]
+        },
+        "clustered": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 478.16921,
+              "picked_up": 0.0,
+              "displaced": 77.46127623276583,
+              "balance_error": 0.0002386016724358342,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 231.01099,
+              "picked_up": 0.0,
+              "displaced": 70.79433886546656,
+              "balance_error": 0.00025315153561678017,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 144.78773,
+              "picked_up": 0.0,
+              "displaced": 65.41239822041591,
+              "balance_error": 9.354108851766796e-05,
+              "breaks": 1,
+              "resumed": 0
+            }
+          ]
+        },
+        "matched": {
+          "pressure": 0.325,
+          "pulls": [
+            {
+              "deposit": 489.04885,
+              "picked_up": 0.0,
+              "displaced": 80.5049400713748,
+              "balance_error": 0.00012023120370940887,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 235.74479,
+              "picked_up": 0.0,
+              "displaced": 73.71453573674347,
+              "balance_error": 3.1e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 147.82089,
+              "picked_up": 0.0,
+              "displaced": 67.89883050186015,
+              "balance_error": 0.00017118059349741088,
+              "breaks": 1,
+              "resumed": 0
+            }
+          ]
+        }
+      }
+    },
+    "25um": {
+      "Wipe left": {
+        "stock": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 202.97021,
+              "picked_up": 0.0,
+              "displaced": 19.10564788471779,
+              "balance_error": 8.4e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 81.28346,
+              "picked_up": 0.0,
+              "displaced": 15.390959080261272,
+              "balance_error": 4.2e-05,
+              "breaks": 3,
+              "resumed": 0
+            },
+            {
+              "deposit": 50.2852,
+              "picked_up": 0.0,
+              "displaced": 13.337351307536624,
+              "balance_error": 2.979600037633645e-05,
+              "breaks": 0,
+              "resumed": 0
+            }
+          ]
+        },
+        "clustered": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 186.80788,
+              "picked_up": 0.0,
+              "displaced": 18.32425646184028,
+              "balance_error": 0.000146,
+              "breaks": 6,
+              "resumed": 5
+            },
+            {
+              "deposit": 77.48042,
+              "picked_up": 0.0,
+              "displaced": 14.52835438041732,
+              "balance_error": 0.000185,
+              "breaks": 3,
+              "resumed": 1
+            },
+            {
+              "deposit": 47.06258,
+              "picked_up": 0.0,
+              "displaced": 12.26671943836115,
+              "balance_error": 0.000117,
+              "breaks": 1,
+              "resumed": 0
+            }
+          ]
+        },
+        "matched": {
+          "pressure": 0.334,
+          "pulls": [
+            {
+              "deposit": 202.99281,
+              "picked_up": 0.0,
+              "displaced": 21.25757671614147,
+              "balance_error": 1.7e-05,
+              "breaks": 3,
+              "resumed": 3
+            },
+            {
+              "deposit": 83.62028,
+              "picked_up": 0.0,
+              "displaced": 17.115694730797156,
+              "balance_error": 5.3e-05,
+              "breaks": 3,
+              "resumed": 1
+            },
+            {
+              "deposit": 50.13251,
+              "picked_up": 0.0,
+              "displaced": 14.393825310160224,
+              "balance_error": 5.8e-05,
+              "breaks": 0,
+              "resumed": 0
+            }
+          ]
+        }
+      },
+      "Loaded": {
+        "stock": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 486.09562,
+              "picked_up": 0.0,
+              "displaced": 39.62979925065775,
+              "balance_error": 9.46931809266971e-05,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 233.94446,
+              "picked_up": 0.0,
+              "displaced": 34.98932635837623,
+              "balance_error": 0.00015772414280945668,
+              "breaks": 0,
+              "resumed": 0
+            },
+            {
+              "deposit": 156.08988,
+              "picked_up": 0.0,
+              "displaced": 33.49345777157299,
+              "balance_error": 0.00032992285537147836,
+              "breaks": 1,
+              "resumed": 1
+            }
+          ]
+        },
+        "clustered": {
+          "pressure": 0.32,
+          "pulls": [
+            {
+              "deposit": 475.2267,
+              "picked_up": 0.0,
+              "displaced": 34.724089116309436,
+              "balance_error": 4.658111902244855e-05,
+              "breaks": 4,
+              "resumed": 3
+            },
+            {
+              "deposit": 228.87667,
+              "picked_up": 0.0,
+              "displaced": 30.934680276397128,
+              "balance_error": 0.000141,
+              "breaks": 3,
+              "resumed": 2
+            },
+            {
+              "deposit": 143.8573,
+              "picked_up": 0.0,
+              "displaced": 28.82605717289034,
+              "balance_error": 6e-06,
+              "breaks": 1,
+              "resumed": 0
+            }
+          ]
+        },
+        "matched": {
+          "pressure": 0.325,
+          "pulls": [
+            {
+              "deposit": 485.74767,
+              "picked_up": 0.0,
+              "displaced": 36.205422673962126,
+              "balance_error": 0.000338,
+              "breaks": 4,
+              "resumed": 4
+            },
+            {
+              "deposit": 233.68061,
+              "picked_up": 0.0,
+              "displaced": 32.252340007284815,
+              "balance_error": 0.000525,
+              "breaks": 6,
+              "resumed": 4
+            },
+            {
+              "deposit": 146.92565,
+              "picked_up": 0.0,
+              "displaced": 30.008850734339795,
+              "balance_error": 0.000571,
+              "breaks": 2,
+              "resumed": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -74,6 +74,18 @@ A trailing-film feedback control produced clearer repeats. Holding loaded dose w
 
 The scan comparison measures sustained strong-to-pale transitions with a neighboring strong track continuing through the interruption. It samples by physical-image width and scores the body and ending separately. Six scans showed 58 high-contrast body breaks, of which 27 resumed on the same lane. The current brush and lateral trial scored zero at the corresponding high threshold for either simulated load. At a moderate contrast threshold the lighter trial gave 14 breaks against three for the current brush, and the heavier trial gave nine against zero. The scans had 85 at that threshold. Lowering the allowed contrast of a pale gap made those gains smaller. The demand redistribution left the corresponding counts unchanged in the two scans tested. None of the candidates recovered the rich broken endings. The inferred handle motions and paint charges are held fixed within each pair. [Registered native body and ending details](evidence/intermittent-body/scan-detail.png) · [Whole oil marks](evidence/intermittent-body/whole-oil-tracks.png) · [Per-mark comparison](evidence/intermittent-body/scan-breaks.json) · [Threshold sensitivity](evidence/intermittent-body/scan-thresholds.json) · [Demand redistribution on two scans](evidence/intermittent-body/scan-flow.json)
 
+## How much can optics recover from fixed paint?
+
+The same six oil marks were replayed at half, one, two and four times the standard optical attenuation. The five checked material planes, bristle states and paint ledger were identical across all four render settings within each run. At the heavier simulated load, four times the attenuation matched 65 of the 315 dark sites in the scanned last quarter of a brush width. The current renderer matched zero. Mean absolute ending contrast error went from 0.087 to 0.105 because more sites around the dark tracks became strong too. In the light replay none of the settings matched a dark site in that final interval. Across all settings and both loads, the engine scored zero high-contrast body breaks against 58 in the scans. [Native comparisons and simulated thickness](evidence/optical-limits/registered.png) · [Exact-state checks and per-mark scores](evidence/optical-limits/registered.json)
+
+At 50 µm material pitch, 313 of the 315 registered dark ending sites had some simulated paint at both charges. At the higher charge, the median simulated thickness at a dark site ranged from 0.003 to 0.603 µm across the five marks with any dark sites. The independently fitted cutoff that best aligned each ending’s dark mask matched 251 dark sites, while marking 1,007 sites dark altogether. All 39,726 pale reference sites in the sampled bodies also had some simulated paint on the 50 µm grid. Halving the material pitch on two of the loaded marks exposed some of those pale sites, with zero recovered high-contrast body breaks at all four optical settings. The scans give native color and shape. The pressure, charge and handle motions remain estimates. [Half-pitch comparison](evidence/optical-limits/half-pitch.png) · [Coverage and thickness values](evidence/optical-limits/half-pitch.json)
+
+A separate fixed-deposit control used the measured Delft lapis and lake paintout palette. Across 24 clean pulls on smooth and prepared ground, the finite-film response changed hiding and tail visibility and left the high-contrast neighboring-break count at zero. Matching first-pull body contrast required multiplying the nominal attenuation scale by 15.8 to 20.3, with those factors held for pulls two and three. The nominal physical conversion uses a 200 µm drawbar gap in place of a measured film thickness. With those optical factors frozen on an archived two-pigment crossing, the normalized dark-to-light backing difference fell from 0.063 to 0.009 in the clean tint body, and from 0.772 to 0.705 in the thin lift. These are changes to rendering on the same deposited paint. [Clean finite-film comparison](evidence/optical-limits/measured-film-coupons.png) · [Two-backing crossing](evidence/optical-limits/measured-film-crossing.png) · [Fixed-material receipts](evidence/optical-limits/measured-film-crossing.json)
+
+## Cluster the same free tip heights
+
+Rearranging the same recessions into neighboring bands kept the starting inventory identical. The loaded comparison matched the first two doses within 0.5% with a small pressure adjustment. In path-centered crops, the clustered profile gave one strong break on its first pull at standard sampling and four at 25 µm material pitch, against zero for the stock profile. Both profiles gave zero on that first pull at half movement steps. The clustered third pull deposited about 5.9% less across all three samplings. This fixed geometry does not yet give a dependable interrupted mark from a persistent load. A preliminary crop put its center below the path and overstated the first-pull gain. [Three loaded pulls at native size](evidence/optical-limits/tip-correlation.png) · [Loaded and wiped results across samplings](evidence/optical-limits/tip-correlation.json)
+
 ## Reproduce
 
 ```sh
@@ -109,4 +121,18 @@ python3 bench/film_release.py --active-receivers --grid --output /path/to/fine-m
 python3 bench/film_release_validation.py --mode film-flow --output /path/to/wet-control
 python3 bench/film_release_validation.py --mode film-flow --archive "/path/to/Counterweight - Stroke Record.zip" --output /path/to/painted-edge
 python3 bench/track_reference.py /path/to/RealBrush.zip --film-release film-slide --trace --native --output /path/to/oil-tracks
+```
+
+To measure optical gain with the same reconstructed mark and recheck two marks at a finer material pitch:
+
+```sh
+python3 bench/optical_limits.py /path/to/RealBrush.zip --output /path/to/optical-limits
+python3 bench/optical_limits.py /path/to/RealBrush.zip --mark oil0-02 --mark oil2-01 --charge .86 --finer-material --output /path/to/optical-half-pitch
+```
+
+To repeat the finite-film and bristle-profile controls:
+
+```sh
+python3 bench/fixed_film_validation.py --crossing --output /path/to/fixed-film
+python3 bench/tip_correlation.py --output /path/to/tip-correlation
 ```

@@ -1,0 +1,1704 @@
+{
+  "native": "2134bdc0f99346eb",
+  "scale_assumption": "40 um per native unit divided by the nominal 200 um applicator gap. Local dry thickness unknown.",
+  "renderer_equivalence": {
+    "crop": [
+      0,
+      0,
+      523,
+      99
+    ],
+    "max_display_code_delta": 0,
+    "unequal_codes": 0
+  },
+  "comparisons": [
+    {
+      "support": "prepared",
+      "paint": "Lapis",
+      "charge": 0.18,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.10323288931255918,
+          "material_sha256": "9366e93cfb2c85cc8c967ff4ec145a1c17d163a96df4a9ffb08dd7f3e02d51c2",
+          "measured_scale_matches_first_body": 17.432932889323354,
+          "initial_fit_mean_error": 6.948518316285401e-09,
+          "deposit": 53.0199,
+          "pressure_displaced": 28.565576700638932,
+          "balance": -2e-06,
+          "remaining": 193.49764,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.10323288931255918,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 429,
+                "0.4": 420,
+                "0.65": 413
+              }
+            },
+            "nominal": {
+              "body_mean": 0.0066385492677083725,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 69,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.10321382096746937,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 429,
+                "0.4": 422,
+                "0.65": 415
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.0012990285240039561,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.033161749640947535,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 416,
+                "0.4": 404,
+                "0.65": 85
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.04545852194558592,
+          "material_sha256": "8939ba9c258567ee65d7425462964f7207a1f315ef22c3853783ff425f508ce7",
+          "measured_scale_matches_first_body": 17.432932889323354,
+          "initial_fit_mean_error": null,
+          "deposit": 20.33679,
+          "pressure_displaced": 12.658149369177135,
+          "balance": 1e-06,
+          "remaining": 173.16085,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.04545852194558592,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 427,
+                "0.4": 417,
+                "0.65": 412
+              }
+            },
+            "nominal": {
+              "body_mean": 0.0022983053989473774,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.04494988535194294,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 427,
+                "0.4": 417,
+                "0.65": 412
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.0002574612296235484,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.013486714339119922,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 413,
+                "0.4": 404,
+                "0.65": null
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.0296993184738699,
+          "material_sha256": "c347a65facd0c7fc1326f8cde97b9ba440cf9ac1eaf4255b36a2ba123d3fea68",
+          "measured_scale_matches_first_body": 17.432932889323354,
+          "initial_fit_mean_error": null,
+          "deposit": 16.48146,
+          "pressure_displaced": 9.763865618514412,
+          "balance": 8e-06,
+          "remaining": 156.67938,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.0296993184738699,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 424,
+                "0.4": 414,
+                "0.65": 409
+              }
+            },
+            "nominal": {
+              "body_mean": 0.0012539315737323392,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.029261448765970394,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 424,
+                "0.4": 414,
+                "0.65": 409
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.00010761840906880818,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.008489557750903112,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 412,
+                "0.4": 398,
+                "0.65": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "paint": "Lapis",
+      "charge": 0.82,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.7479954536427252,
+          "material_sha256": "d6944db05619abb3da5293663ed09962757f8ae4c7c329f4574b3b8974b880a5",
+          "measured_scale_matches_first_body": 15.829124799552048,
+          "initial_fit_mean_error": -1.2687813910616796e-08,
+          "deposit": 370.35439,
+          "pressure_displaced": 69.9971121379654,
+          "balance": -2.1e-05,
+          "remaining": 1093.22088,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.7479954536427252,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 455,
+                "0.4": 449,
+                "0.65": 449
+              }
+            },
+            "nominal": {
+              "body_mean": 0.11511730756112529,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 387,
+                "0.4": 63,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.7480607036952582,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 455,
+                "0.4": 449,
+                "0.65": 445
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.030465552289421136,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.4321402805747487,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 449,
+                "0.4": 439,
+                "0.65": 419
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.620100382585663,
+          "material_sha256": "a8ff568249c97b34bc4365cbfcfdd47a21930e97297cbfa5ca9fc46c012bb2f2",
+          "measured_scale_matches_first_body": 15.829124799552048,
+          "initial_fit_mean_error": null,
+          "deposit": 225.07395,
+          "pressure_displaced": 64.96942296892334,
+          "balance": 3.3e-05,
+          "remaining": 868.14688,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.620100382585663,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 462,
+                "0.4": 439,
+                "0.65": 432
+              }
+            },
+            "nominal": {
+              "body_mean": 0.07229248457128758,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 251,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.6135761495458644,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 451,
+                "0.4": 439,
+                "0.65": 432
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.018748958063498466,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.2988060183584415,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 2,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 439,
+                "0.4": 429,
+                "0.65": 283
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.48758632642112776,
+          "material_sha256": "604643bea13f364ed9cb4c031dfcf8566708406e89665a35b0f707f3d7479969",
+          "measured_scale_matches_first_body": 15.829124799552048,
+          "initial_fit_mean_error": null,
+          "deposit": 150.62736,
+          "pressure_displaced": 58.13964558395238,
+          "balance": 3.6e-05,
+          "remaining": 717.51951,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.48758632642112776,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 453,
+                "0.4": 452,
+                "0.65": 429
+              }
+            },
+            "nominal": {
+              "body_mean": 0.046875915450256406,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 165,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.47457411540746663,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 453,
+                "0.4": 452,
+                "0.65": 429
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.011981840417388128,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.20516690915641816,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 431,
+                "0.4": 423,
+                "0.65": 165
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "paint": "Pink tint",
+      "charge": 0.18,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.13006763749507566,
+          "material_sha256": "e5491c1bbcad306f8a37ee9c8f587d8dd64b6d76d0a3b48440edc95feec81fc9",
+          "measured_scale_matches_first_body": 20.237166369483944,
+          "initial_fit_mean_error": -4.340989595563727e-09,
+          "deposit": 53.0199,
+          "pressure_displaced": 28.565576700638932,
+          "balance": -2e-06,
+          "remaining": 193.49764,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.13006763749507566,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 433,
+                "0.4": 427,
+                "0.65": 416
+              }
+            },
+            "nominal": {
+              "body_mean": 0.006042685853172932,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 85,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.12988118661803497,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 433,
+                "0.4": 427,
+                "0.65": 416
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.0006434470488060363,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.036045627224990745,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 417,
+                "0.4": 408,
+                "0.65": 91
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.05831921510002588,
+          "material_sha256": "bd34f2bbbebab1b9e8ee52bc6249e16ba3a15a0f5573985321c643561f27e313",
+          "measured_scale_matches_first_body": 20.237166369483944,
+          "initial_fit_mean_error": null,
+          "deposit": 20.33679,
+          "pressure_displaced": 12.658149369177135,
+          "balance": 1e-06,
+          "remaining": 173.16085,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.05831921510002588,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 428,
+                "0.4": 420,
+                "0.65": 412
+              }
+            },
+            "nominal": {
+              "body_mean": 0.0012515531228032648,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.05687011799340567,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 428,
+                "0.4": 420,
+                "0.65": 414
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.00010070479298353347,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.013855079512507704,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 414,
+                "0.4": 404,
+                "0.65": null
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.03806867253933623,
+          "material_sha256": "17056dafff8952c957bc91a17c50fc0d30dd5937175c2b072588ef188ab4f63b",
+          "measured_scale_matches_first_body": 20.237166369483944,
+          "initial_fit_mean_error": null,
+          "deposit": 16.48146,
+          "pressure_displaced": 9.763865618514412,
+          "balance": 8e-06,
+          "remaining": 156.67938,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.03806867253933623,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 426,
+                "0.4": 418,
+                "0.65": 412
+              }
+            },
+            "nominal": {
+              "body_mean": 0.0005240467981510221,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.036676095221729106,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 425,
+                "0.4": 418,
+                "0.65": 414
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 4.094024095352443e-05,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.007740540315126207,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 414,
+                "0.4": 402,
+                "0.65": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "support": "prepared",
+      "paint": "Pink tint",
+      "charge": 0.82,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.7992914468398291,
+          "material_sha256": "e4a75c4cf262cd79805e8d9909dead8153f6ca7d4028c9d87170d51d03f95a6c",
+          "measured_scale_matches_first_body": 16.91109384939936,
+          "initial_fit_mean_error": 1.7795643958429253e-08,
+          "deposit": 370.35439,
+          "pressure_displaced": 69.9971121379654,
+          "balance": -2.1e-05,
+          "remaining": 1093.22088,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.7992914468398291,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 456,
+                "0.4": 453,
+                "0.65": 449
+              }
+            },
+            "nominal": {
+              "body_mean": 0.12800508104117758,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 419,
+                "0.4": 71,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.7990975224652983,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 455,
+                "0.4": 451,
+                "0.65": 449
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.033379743987026464,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.47834326851655634,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 449,
+                "0.4": 442,
+                "0.65": 421
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.6909754706458471,
+          "material_sha256": "8e99e3563cac3e4f135a19018f61c771e78da4a6cffa33cc07e98733ae54ed50",
+          "measured_scale_matches_first_body": 16.91109384939936,
+          "initial_fit_mean_error": null,
+          "deposit": 225.07395,
+          "pressure_displaced": 64.96942296892334,
+          "balance": 3.3e-05,
+          "remaining": 868.14688,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.6909754706458471,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 462,
+                "0.4": 451,
+                "0.65": 439
+              }
+            },
+            "nominal": {
+              "body_mean": 0.08007652252304796,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 283,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.6783650681698938,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 462,
+                "0.4": 451,
+                "0.65": 439
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.020303501310146212,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.33331220137491263,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 2,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 439,
+                "0.4": 430,
+                "0.65": 414
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.5639820528291931,
+          "material_sha256": "7c036fc6fdefb7773680d5d722145ef009d083fed0bb801a69c239dce7aa8ebf",
+          "measured_scale_matches_first_body": 16.91109384939936,
+          "initial_fit_mean_error": null,
+          "deposit": 150.62736,
+          "pressure_displaced": 58.13964558395238,
+          "balance": 3.6e-05,
+          "remaining": 717.51951,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.5639820528291931,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 1,
+              "tail_last_x": {
+                "0.2": 453,
+                "0.4": 452,
+                "0.65": 431
+              }
+            },
+            "nominal": {
+              "body_mean": 0.051709410269592845,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 165,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.538815120314524,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 1,
+              "tail_last_x": {
+                "0.2": 453,
+                "0.4": 452,
+                "0.65": 430
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.012509908533996111,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.22902627941767156,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 432,
+                "0.4": 424,
+                "0.65": 280
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "paint": "Lapis",
+      "charge": 0.18,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.09326001838162379,
+          "material_sha256": "00cc193b843eaf88fc303bb8dc415941c0cb5bc4320d6ace6a1aaee9e5f799e0",
+          "measured_scale_matches_first_body": 17.49806883241204,
+          "initial_fit_mean_error": 7.07542001376904e-09,
+          "deposit": 51.95979,
+          "pressure_displaced": 27.514115946584358,
+          "balance": 5e-06,
+          "remaining": 194.55773,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.09326001838162379,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 432,
+                "0.4": 422,
+                "0.65": 415
+              }
+            },
+            "nominal": {
+              "body_mean": 0.005684306516191586,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 74,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.09323449716286093,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 432,
+                "0.4": 422,
+                "0.65": 415
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.0010549024910466243,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.028965659184526215,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 416,
+                "0.4": 407,
+                "0.65": 85
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.03969360302034885,
+          "material_sha256": "3369c4c0a68a63c0fc6085e6f0e661d1f6c2a36fee5cf64cfd5f594ab01d42ae",
+          "measured_scale_matches_first_body": 17.49806883241204,
+          "initial_fit_mean_error": null,
+          "deposit": 19.71792,
+          "pressure_displaced": 11.941879173431813,
+          "balance": 1e-05,
+          "remaining": 174.83981,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.03969360302034885,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 430,
+                "0.4": 417,
+                "0.65": 412
+              }
+            },
+            "nominal": {
+              "body_mean": 0.0018732006744501513,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.03921354707423631,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 430,
+                "0.4": 418,
+                "0.65": 413
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.000143589561287895,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.01141767761720679,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 414,
+                "0.4": 402,
+                "0.65": null
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.025067229595197665,
+          "material_sha256": "08d40c2d0a26d4eacbf50a6e65cd7a5c5bd9a1b9da22a976f69faa84d9b88a0d",
+          "measured_scale_matches_first_body": 17.49806883241204,
+          "initial_fit_mean_error": null,
+          "deposit": 16.06446,
+          "pressure_displaced": 9.232939230918003,
+          "balance": 1e-05,
+          "remaining": 158.77535,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.025067229595197665,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 423,
+                "0.4": 415,
+                "0.65": 410
+              }
+            },
+            "nominal": {
+              "body_mean": 0.0009320823713221188,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.024661096987331474,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 423,
+                "0.4": 417,
+                "0.65": 411
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 2.5918857022224968e-05,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.006936237174202779,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 414,
+                "0.4": 401,
+                "0.65": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "paint": "Lapis",
+      "charge": 0.82,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.7481956843882309,
+          "material_sha256": "c4e5884845755e11690763758af015c8dd8c78dd56e08d32af4c05bc3ac8fb6d",
+          "measured_scale_matches_first_body": 15.830426564739692,
+          "initial_fit_mean_error": -8.736883327919998e-09,
+          "deposit": 373.5897,
+          "pressure_displaced": 69.24474952453761,
+          "balance": -3.1e-05,
+          "remaining": 1089.98557,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.7481956843882309,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 1,
+              "tail_last_x": {
+                "0.2": 461,
+                "0.4": 458,
+                "0.65": 449
+              }
+            },
+            "nominal": {
+              "body_mean": 0.11601347365430811,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 387,
+                "0.4": 54,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.7482657196195771,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 1,
+              "tail_last_x": {
+                "0.2": 459,
+                "0.4": 458,
+                "0.65": 445
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.030730224291240095,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.43447075888526165,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 452,
+                "0.4": 434,
+                "0.65": 390
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.6267145582186252,
+          "material_sha256": "c2cfc6bf50fac8fdd3c7916c4006f684d240e700186ec1160e75ab8ca328e6a0",
+          "measured_scale_matches_first_body": 15.830426564739692,
+          "initial_fit_mean_error": null,
+          "deposit": 228.61526,
+          "pressure_displaced": 65.29177584056607,
+          "balance": -2.1e-05,
+          "remaining": 861.3703,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.6267145582186252,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 449,
+                "0.4": 440,
+                "0.65": 431
+              }
+            },
+            "nominal": {
+              "body_mean": 0.07365476461793294,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 269,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.6205568482444003,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 449,
+                "0.4": 440,
+                "0.65": 431
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.01911563064105786,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.30382062808513854,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 435,
+                "0.4": 424,
+                "0.65": 286
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.5058629578309994,
+          "material_sha256": "153023f891034dee19256a9155a77c931d1be0cf0865bca0015778f3e441d986",
+          "measured_scale_matches_first_body": 15.830426564739692,
+          "initial_fit_mean_error": null,
+          "deposit": 157.32291,
+          "pressure_displaced": 59.886181157399854,
+          "balance": 1.7e-05,
+          "remaining": 704.04736,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.5058629578309994,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 443,
+                "0.4": 435,
+                "0.65": 429
+              }
+            },
+            "nominal": {
+              "body_mean": 0.04957035842178247,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 151,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.49341154003090965,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 2,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 441,
+                "0.4": 435,
+                "0.65": 429
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.012719202514203064,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.21579949297543186,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 431,
+                "0.4": 422,
+                "0.65": 165
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "paint": "Pink tint",
+      "charge": 0.18,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.11847145188385427,
+          "material_sha256": "f35d4e5c393393daee6cb01903e28c5409b93158d3e9c679e89e3e9d86b802eb",
+          "measured_scale_matches_first_body": 20.338805143577932,
+          "initial_fit_mean_error": -7.749342112450819e-09,
+          "deposit": 51.95979,
+          "pressure_displaced": 27.514115946584358,
+          "balance": 5e-06,
+          "remaining": 194.55773,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.11847145188385427,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 433,
+                "0.4": 425,
+                "0.65": 416
+              }
+            },
+            "nominal": {
+              "body_mean": 0.005059862363478336,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 85,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.11824052315419538,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 433,
+                "0.4": 425,
+                "0.65": 416
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.00041189748001395696,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.03132107656317038,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 416,
+                "0.4": 408,
+                "0.65": 88
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.05135194749622013,
+          "material_sha256": "c1cd38e762f300a55de6e4121b6a62d78356582f9635460c30a9a2981e0ee50e",
+          "measured_scale_matches_first_body": 20.338805143577932,
+          "initial_fit_mean_error": null,
+          "deposit": 19.71792,
+          "pressure_displaced": 11.941879173431813,
+          "balance": 1e-05,
+          "remaining": 174.83981,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.05135194749622013,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 432,
+                "0.4": 421,
+                "0.65": 414
+              }
+            },
+            "nominal": {
+              "body_mean": 0.000789988512133244,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.0498895784888845,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 432,
+                "0.4": 421,
+                "0.65": 414
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 1.5696687518661725e-06,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.011554355110378717,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 414,
+                "0.4": 404,
+                "0.65": null
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.032321037555730486,
+          "material_sha256": "3a6e88f33570893334e0596f8ddde6ac58afb47cb8b0abd0ea70503d90d37026",
+          "measured_scale_matches_first_body": 20.338805143577932,
+          "initial_fit_mean_error": null,
+          "deposit": 16.06446,
+          "pressure_displaced": 9.232939230918003,
+          "balance": 1e-05,
+          "remaining": 158.77535,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.032321037555730486,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 427,
+                "0.4": 418,
+                "0.65": 413
+              }
+            },
+            "nominal": {
+              "body_mean": 0.00015067648623324313,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.030872221583812098,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 426,
+                "0.4": 419,
+                "0.65": 414
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.0,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.0061333400805661555,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 414,
+                "0.4": 402,
+                "0.65": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "support": "smooth",
+      "paint": "Pink tint",
+      "charge": 0.82,
+      "pulls": [
+        {
+          "pull": 1,
+          "body_current_contrast": 0.798803912411078,
+          "material_sha256": "c76213db3b4bf79a55f898bb3bb0c16ea98d1384883225a78f7d526c76618e50",
+          "measured_scale_matches_first_body": 16.92068590380033,
+          "initial_fit_mean_error": 3.773636847448358e-09,
+          "deposit": 373.5897,
+          "pressure_displaced": 69.24474952453761,
+          "balance": -3.1e-05,
+          "remaining": 1089.98557,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.798803912411078,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 5,
+              "tail_last_x": {
+                "0.2": 462,
+                "0.4": 458,
+                "0.65": 452
+              }
+            },
+            "nominal": {
+              "body_mean": 0.12915286031716902,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 390,
+                "0.4": 70,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.7985505983307862,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 4,
+              "tail_last_x": {
+                "0.2": 461,
+                "0.4": 458,
+                "0.65": 449
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.033660492128638225,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.480787242763212,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 455,
+                "0.4": 437,
+                "0.65": 419
+              }
+            }
+          }
+        },
+        {
+          "pull": 2,
+          "body_current_contrast": 0.6970080590776462,
+          "material_sha256": "0dba86dbba8d4bab4c4f66e5099030d09cbfb8bcc2245e58d380a0f3afac8bc1",
+          "measured_scale_matches_first_body": 16.92068590380033,
+          "initial_fit_mean_error": null,
+          "deposit": 228.61526,
+          "pressure_displaced": 65.29177584056607,
+          "balance": -2.1e-05,
+          "remaining": 861.3703,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.6970080590776462,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 449,
+                "0.4": 444,
+                "0.65": 435
+              }
+            },
+            "nominal": {
+              "body_mean": 0.08150610419578304,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 306,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.6852462031294275,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 449,
+                "0.4": 442,
+                "0.65": 432
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.02071326685200465,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.3389683738688573,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 2,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 437,
+                "0.4": 427,
+                "0.65": 414
+              }
+            }
+          }
+        },
+        {
+          "pull": 3,
+          "body_current_contrast": 0.5827735648571314,
+          "material_sha256": "248c279f91a2cd573830c71a870e7a3fbd7cbca12a5a357462cfe3cfd6fd66fe",
+          "measured_scale_matches_first_body": 16.92068590380033,
+          "initial_fit_mean_error": null,
+          "deposit": 157.32291,
+          "pressure_displaced": 59.886181157399854,
+          "balance": 1.7e-05,
+          "remaining": 704.04736,
+          "optical_readouts": {
+            "current": {
+              "body_mean": 0.5827735648571314,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 443,
+                "0.4": 438,
+                "0.65": 431
+              }
+            },
+            "nominal": {
+              "body_mean": 0.054714248246392906,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 165,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "matched": {
+              "body_mean": 0.5589603662154337,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 443,
+                "0.4": 436,
+                "0.65": 430
+              }
+            },
+            "nominal-quarter": {
+              "body_mean": 0.013458738152661489,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 0,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": null,
+                "0.4": null,
+                "0.65": null
+              }
+            },
+            "nominal-fivefold": {
+              "body_mean": 0.24092412256395307,
+              "body_asynchronous_breaks_at_065": 0,
+              "body_asynchronous_breaks_at_040": 1,
+              "last_quarter_strong_sites_at_065": 0,
+              "tail_last_x": {
+                "0.2": 433,
+                "0.4": 426,
+                "0.65": 414
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

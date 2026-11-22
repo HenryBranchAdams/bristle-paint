@@ -226,7 +226,8 @@ def summed_breaks(rows):
             for phase in ("body", "last_width")}
 
 
-def validate(archive, output, mode=None, selected=None, charges=LOADS, trace=False, native=False):
+def scan_fixtures(archive, selected, charges):
+    """Build matching studies on the shared native reference grid."""
     # The existing RealBrush helpers import the optional Matplotlib dependency.
     from ferrule_turn import source_image
     from group_release_replay import profile
@@ -239,20 +240,10 @@ def validate(archive, output, mode=None, selected=None, charges=LOADS, trace=Fal
     missing = set(selected or ()) - available
     if missing:
         raise ValueError(f"Unknown oil scan identifiers {sorted(missing)}")
-    context = nullcontext()
-    if mode:
-        from film_release import CORE_ABI, configure, hooks, select
-        from relief_displacement import kernel
-
-        context = kernel(CORE_ABI, hooks())
     starter = json.loads((ROOT / "studies/artist-oil.json").read_text())
     protocol = json.loads(OLD.read_text())
     scale = protocol["scale"] * protocol["native_units_per_source_pixel"]
-    rows, native_rows = [], []
-    output.mkdir(parents=True, exist_ok=True)
-    with ZipFile(archive) as source, np.load(GROUND) as cotton, context as lib:
-        if mode:
-            configure(lib)
+    with ZipFile(archive) as source, np.load(GROUND) as cotton:
         relief = prepare(cotton["plain_relief_um"])
         for series, mark in CONNECTED_MARKS:
             key = f"{series}-{mark:02d}"
@@ -270,6 +261,7 @@ def validate(archive, output, mode=None, selected=None, charges=LOADS, trace=Fal
             row = dict(mark=key, registration=registration, fitted_colors=params,
                        scan=regions(target, valid, stations, length, width), loads=[])
             points = (samples - low) * scale
+            studies = []
             for charge in charges:
                 doc = on_ground(gesture(base, charge, 2), relief, "cotton")
                 doc["canvas"]["ground_map"]["sample_id"] = PROFILE
@@ -277,6 +269,27 @@ def validate(archive, output, mode=None, selected=None, charges=LOADS, trace=Fal
                     doc[field] = starter[field]
                 profile(doc)
                 doc["actions"][0].update(tip_fraction=1, coat_fraction=.15)
+                studies.append((charge, doc))
+            yield row, studies, points, stations, length, width, observed, target, valid
+
+
+def validate(archive, output, mode=None, selected=None, charges=LOADS, trace=False, native=False):
+    from lift_path import image_contrast
+
+    context = nullcontext()
+    if mode:
+        from film_release import CORE_ABI, configure, hooks, select
+        from relief_displacement import kernel
+
+        context = kernel(CORE_ABI, hooks())
+    rows, native_rows = [], []
+    output.mkdir(parents=True, exist_ok=True)
+    with context as lib:
+        if mode:
+            configure(lib)
+        for row, studies, points, stations, length, width, observed, _, valid in scan_fixtures(archive, selected, charges):
+            key, params = row["mark"], row["fitted_colors"]
+            for charge, doc in studies:
                 case = dict(charge=charge, arms={})
                 panels = [(observed, valid)]
                 arms = (("current", "current"), ("trial", mode)) if mode else (("current", None),)
