@@ -9,7 +9,7 @@ lockfile and runner platform. Results always start in a fresh directory.
 
 | Selection | Registry and repository coverage | Planning budget (time / raw evidence) |
 | --- | --- | --- |
-| smoke (default) | Native mass gate and appearance capture, harness and policy tests, live Python/Node, viewer tests and build | 10 min / 10 MiB |
+| smoke (default) | Native mass gate and appearance capture, expected-failure evidence rehearsal, harness and policy tests, live Python/Node, viewer tests and build | 10 min / 10 MiB |
 | advisory (manual) | Smoke plus three render repetitions, median and range in seconds | 12 min / 12 MiB |
 | full (manual) | All registered cases, optional Cargo CPU relief, root unit tests and public regress | 58 min / 100 MiB |
 | failure-drill (manual) | Mass with an impossible zero bound in this process only. Expected red job with ledger and reason | 3 min / 2 MiB |
