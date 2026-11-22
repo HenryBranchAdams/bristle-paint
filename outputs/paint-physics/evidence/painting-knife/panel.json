@@ -1,0 +1,385 @@
+{
+  "format": "bristle-paint/2",
+  "seed": 2026,
+  "open_seconds": 4,
+  "canvas": {
+    "width": 160,
+    "height": 150,
+    "pixels_per_unit": 2,
+    "support": "primed_canvas",
+    "paper": "#e8dbca",
+    "ground_map": {
+      "sample_id": "Synthetic knife panel, corrugated swatch and smooth coupons",
+      "width": 16,
+      "height": 15,
+      "pitch_mm": [
+        1,
+        1
+      ],
+      "mm_per_unit": 0.2,
+      "datum_um": 0,
+      "full_indent_um": 500,
+      "paint_unit_um": 40,
+      "height_um_f32le": "AAAAAAAAAAAAAAAAAAAAAAAAEMFSannBAACQwVJqecEAABDBBENupwAAEEFSanlBAACQQVJqeUEAABBBS6PBKAAAAAAAAAAAAAAAAAAAAADlCQXBAW5mweUJhcEBbmbB5QkFwQwgXKflCQVBAW5mQeUJhUEBbmZB5QkFQejlsigAAAAAAAAAAAAAAAAAAAAAkqXLwP9cMMGSpUvB/1wwwZKly8D9eSinkqXLQP9cMEGSpUtB/1wwQZKly0Az7IgoAAAAAAAAAAAAAAAAAAAAAPhsXMDs5L7A+GzcwOzkvsD4bFzAkFu2pvhsXEDs5L5A+GzcQOzkvkD4bFxAOjQUKAAAAAAAAAAAAAAAAAAAAABY1x6mfY+JpljXnqZ9j4mmWNceprJog4xY1x4mfY+JJljXniZ9j4kmWNceJk2Y1Q0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  "brushes": {
+    "flat": 24
+  },
+  "tools": {
+    "knife": {
+      "kind": "knife",
+      "width": 24,
+      "depth": 14,
+      "capacity": 150
+    }
+  },
+  "wet_rework": {
+    "full_contact_depth": 0.75,
+    "pickup_layers": "workable",
+    "drying_clock": "deposition",
+    "contact_boundary": "lift_off"
+  },
+  "actions": [
+    {
+      "op": "load",
+      "tool": "knife",
+      "color": "#467477",
+      "amount": 0.85,
+      "tracer": 0
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          88,
+          122,
+          0.84,
+          90,
+          0
+        ],
+        [
+          320,
+          140,
+          122,
+          0.84,
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "load",
+      "tool": "knife",
+      "color": "#294a69",
+      "amount": 0.85,
+      "tracer": 1
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          18,
+          94,
+          0.84,
+          90,
+          0
+        ],
+        [
+          320,
+          69,
+          94,
+          0.84,
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "wait",
+      "seconds": 52
+    },
+    {
+      "op": "load",
+      "tool": "knife",
+      "color": "#bf7356",
+      "amount": 0.85,
+      "tracer": 0
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          18,
+          21,
+          0.84,
+          90,
+          0
+        ],
+        [
+          320,
+          64,
+          21,
+          0.84,
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "load",
+      "tool": "knife",
+      "color": "#bf7356",
+      "amount": 0.85,
+      "tracer": 0
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          96,
+          21,
+          0.42,
+          90,
+          0.72
+        ],
+        [
+          320,
+          142,
+          21,
+          0.42,
+          90,
+          0.72
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "load",
+      "tool": "knife",
+      "color": "#317b91",
+      "amount": 0.85,
+      "tracer": 1
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          18,
+          57,
+          0.84,
+          90,
+          0
+        ],
+        [
+          320,
+          52,
+          57,
+          0.84,
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "load",
+      "tool": "knife",
+      "color": "#bb6147",
+      "amount": 0.85,
+      "tracer": 0
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          54,
+          57,
+          0.84,
+          90,
+          0
+        ],
+        [
+          320,
+          82,
+          57,
+          0.84,
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          14,
+          57,
+          0.98,
+          90,
+          0.95
+        ],
+        [
+          320,
+          85,
+          57,
+          0.98,
+          90,
+          0.95
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          101,
+          57,
+          0.8,
+          90,
+          0
+        ],
+        [
+          320,
+          141,
+          57,
+          0.8,
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "load",
+      "tool": "knife",
+      "color": "#deaa65",
+      "amount": 0.85,
+      "tracer": 0
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          18,
+          94,
+          0.84,
+          90,
+          0
+        ],
+        [
+          320,
+          69,
+          94,
+          0.84,
+          90,
+          0
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          69,
+          94,
+          0.99,
+          90,
+          -0.99
+        ],
+        [
+          520,
+          18,
+          94,
+          0.99,
+          90,
+          -0.99
+        ]
+      ]
+    },
+    {
+      "op": "wipe",
+      "tool": "knife",
+      "fraction": 1
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          140,
+          122,
+          0.99,
+          90,
+          -0.99
+        ],
+        [
+          520,
+          88,
+          122,
+          0.99,
+          90,
+          -0.99
+        ]
+      ]
+    }
+  ]
+}

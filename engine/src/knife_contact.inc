@@ -10,12 +10,14 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     const double half_depth = std::max(.5 * double(pitch), .5 * tool.depth * (1. - .85 * edge));
     const double offset = .5 * tool.depth * .85 * pose.lean;
     const double cx = pose.x + offset * vx, cy = pose.y + offset * vy;
+    const double sweep_x = step.touchdown ? 0. : pose.x - step.previous.x;
+    const double sweep_y = step.touchdown ? 0. : pose.y - step.previous.y;
     const double rx = std::abs(ux) * half_width + std::abs(vx) * half_depth + pitch;
     const double ry = std::abs(uy) * half_width + std::abs(vy) * half_depth + pitch;
-    const int left = std::max(0, int(std::floor((cx - rx) / pitch)));
-    const int right = std::min(w, int(std::ceil((cx + rx) / pitch)));
-    const int top = std::max(0, int(std::floor((cy - ry) / pitch)));
-    const int bottom = std::min(h, int(std::ceil((cy + ry) / pitch)));
+    const int left = std::max(0, int(std::floor((std::min(cx, cx - sweep_x) - rx) / pitch)));
+    const int right = std::min(w, int(std::ceil((std::max(cx, cx - sweep_x) + rx) / pitch)));
+    const int top = std::max(0, int(std::floor((std::min(cy, cy - sweep_y) - ry) / pitch)));
+    const int bottom = std::min(h, int(std::ceil((std::max(cy, cy - sweep_y) + ry) / pitch)));
     if (left >= right || top >= bottom)
         return;
 
@@ -60,11 +62,19 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
         return std::clamp(.5 + (half_width - std::abs(local_x)) / pitch, 0., 1.) *
                std::clamp(.5 + (half_depth * (1. - .45 * cap) - std::abs(local_y)) / pitch, 0., 1.);
     };
+    const double sweep_a = sweep_x * ux + sweep_y * uy;
+    const double sweep_b = sweep_x * vx + sweep_y * vy;
+    // Approximate the bearing area over the advance instead of sampling
+    // just its endpoint, especially when a narrow edge crosses a cell.
+    const auto swept_coverage = [&](double a, double b) {
+        return .5 * (coverage(a + .2113 * sweep_a, b + .2113 * sweep_b) +
+                     coverage(a + .7887 * sweep_a, b + .7887 * sweep_b));
+    };
     for (int y = top; y < bottom; ++y) {
         for (int x = left; x < right; ++x) {
             const double px = (x + .5) * pitch - cx, py = (y + .5) * pitch - cy;
             const double a = px * ux + py * uy, b = px * vx + py * vy;
-            const double weight = coverage(a, b);
+            const double weight = swept_coverage(a, b);
             if (weight <= 0.)
                 continue;
             const Cell &cell = canvas[size_t(y) * w + x];
@@ -78,8 +88,10 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
             const double release = weight * release_rate * load_factor * gap * volume_per_um;
             const double target_a = a + pitch * (tx * ux + ty * uy);
             const double target_b = b + pitch * (tx * vx + ty * vy);
-            const double front = std::max(0., weight - coverage(target_a, target_b));
-            const double push = pressure * (.55 + .35 * edge) * push_rate * front * excess * volume_per_um;
+            const double front = std::max(0., weight - swept_coverage(target_a, target_b));
+            const double moving_depth = std::min(excess, coating);
+            const double push = pressure * (.28 + .20 * edge) * push_rate * front *
+                                moving_depth * volume_per_um;
             const double scrape = pressure * (.18 + .82 * edge) * scrape_rate * weight * excess * volume_per_um;
             if (release > 0. || scrape > 0. || push > 0.)
                 contacts.push_back({x, y, release, scrape, push});

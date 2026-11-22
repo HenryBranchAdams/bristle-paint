@@ -5,13 +5,16 @@ from hashlib import sha256
 import json
 from math import cos, pi
 from pathlib import Path
+import shutil
 import struct
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
-from engine import Engine, png
+from engine import ENGINE_ID, NATIVE_ID, Engine, png
 
 
 SIZE = (160, 150)
@@ -55,7 +58,7 @@ def panel():
         ("load-set-control", load("#467477")), ("set-control-bed", pull(88, 122, 140)),
         ("clean-before-undercoat", wipe()), ("load-undercoat", load("#294a69", 1)),
         ("undercoat", pull(18, 94, 69)), ("clean-before-set", wipe()),
-        ("set", dict(op="wait", seconds=20)),
+        ("set", dict(op="wait", seconds=52)),
         ("load-face", load("#bf7356")), ("face", pull(18, 21, 64)), ("clean-face", wipe()),
         ("load-light-edge", load("#bf7356")), ("light-edge", pull(96, 21, 142, .42, .72)),
         ("clean-light-edge", wipe()),
@@ -72,14 +75,14 @@ def panel():
     return doc, [label for label, _ in actions]
 
 
-def return_control(lifted):
+def return_control(lifted, *, straight=False):
     doc, _ = panel()
     # Hold the outward face for both controls, then turn the edge into the
     # same painted track. Keep the charge and the same action in both cases.
     path = [(0, 30, 84, .86, 90, 0), (130, 42, 84, .86, 90, 0),
             (156, 42, 84, 0 if lifted else .86, 90, -.93),
             (188, 42, 84, 0 if lifted else .86, 90, -.93),
-            (216, 42, 84, .95, 90, -.93), (346, 30, 84, .95, 90, -.93)]
+            (216, 42, 84, .95, 90, -.93), (346, 54 if straight else 30, 84, .95, 90, -.93)]
     doc["actions"] = [load("#396b87", 1), stroke(*path), pull(84, 84, 122), wipe()]
     return doc
 
@@ -93,12 +96,21 @@ def crop_summary(engine, crop):
                 peak_paint_um=max(paint), donor=sum(tracer) / engine.pixels_per_unit**2)
 
 
+def measured(engine, crop):
+    stats = engine.stats()
+    tracer = stats["tracer"]
+    donor_error = (tracer["supplied"] - tracer["wiped"]
+                   - engine.lib.bp_canvas_donor(engine.handle)
+                   - sum(tracer["on_brushes"].values()) - sum(tracer["on_tools"].values()))
+    return dict(**crop_summary(engine, crop), stats=stats, donor_error=donor_error)
+
+
 def run(out):
     out.mkdir(parents=True, exist_ok=True)
     doc, labels = panel()
     (out / "panel.json").write_text(json.dumps(doc, indent=2) + "\n")
     checkpoints = {
-        "undercoat": (24, 87, 39, 14),
+        "set": (24, 87, 39, 14),
         "face": (12, 8, 64, 27),
         "light-edge": (88, 8, 64, 27),
         "crossing-red": (9, 43, 82, 28),
@@ -110,31 +122,67 @@ def run(out):
         "set-control": (84, 105, 65, 34),
     }
     rows = {}
+    comparison = {}
+    crossing_before = None
     with Engine(doc) as eng:
         for label, action in zip(labels, doc["actions"], strict=True):
             eng.apply(action)
             if label in checkpoints:
                 crop = checkpoints[label]
-                rows[label] = dict(**crop_summary(eng, crop), stats=eng.stats(),
-                                   rgb_sha256=sha256(eng.pixels(crop, albedo=True)[2]).hexdigest(),
+                rgb = eng.pixels(crop, albedo=True)[2]
+                rows[label] = dict(**measured(eng, crop),
+                                   rgb_sha256=sha256(rgb).hexdigest(),
                                    height_sha256=sha256(eng.surface("free_surface_um", crop).tobytes()).hexdigest())
+                if label == "crossing-red":
+                    crossing_before = eng.surface("free_surface_um", crop)
+                if label == "crossing":
+                    crossing_after = eng.surface("free_surface_um", crop)
+                    gains = [b - a for a, b in zip(crossing_before, crossing_after, strict=True)]
+                    rows[label]["ridge_gain_um"] = max(gains)
+                    rows[label]["ridge_pixels_over_quarter_um"] = sum(gain > .25 for gain in gains)
+                if label in ("set", "fresh-upper", "scrape"):
+                    comparison[label] = rgb
         albedo = eng.pixels(albedo=True)
         (out / "panel.png").write_bytes(png(albedo))
         (out / "panel-rake.png").write_bytes(png(eng.pixels(light=RAKE)))
-    for lifted in (False, True):
-        name = "lifted" if lifted else "pressed"
-        doc = return_control(lifted)
+    for label in ("fresh-upper", "scrape"):
+        rows[label]["rgb_distance_from_set_undercoat"] = sum(
+            abs(a - b) for a, b in zip(comparison["set"], comparison[label], strict=True)
+        )
+    for name in ("pressed", "lifted", "straight"):
+        doc = return_control(name == "lifted", straight=name == "straight")
         (out / (name + ".json")).write_text(json.dumps(doc, indent=2) + "\n")
         with Engine(doc) as eng:
             eng.apply(doc["actions"][0])
             eng.apply(doc["actions"][1])
-            rows[name] = dict(stats=eng.stats(), **crop_summary(eng, (18, 68, 38, 33)))
+            rows[name] = measured(eng, (18, 68, 38, 33))
             eng.apply(doc["actions"][2])
             rows[name]["receiver"] = crop_summary(eng, (76, 68, 54, 33))
-    (out / "measurements.json").write_text(json.dumps(rows, indent=2) + "\n")
+    data = dict(engine=ENGINE_ID, kernel=NATIVE_ID, rows=rows)
+    (out / "measurements.json").write_text(json.dumps(data, indent=2) + "\n")
+
+
+def refine(out):
+    # Change only the movement subdivision, with an isolated kernel identity.
+    # This keeps the same material pitch, pose times and contact coefficients.
+    source = "std::ceil(sweep/.72)"
+    with TemporaryDirectory(prefix="bristle-knife-refinement-") as path:
+        trial = Path(path)
+        shutil.copytree(ROOT / "engine", trial / "engine", ignore=shutil.ignore_patterns("bin", "__pycache__"))
+        script = trial / "bench" / Path(__file__).name
+        script.parent.mkdir()
+        shutil.copyfile(__file__, script)
+        sampler = trial / "engine" / "src" / "wet_tool_engine.inc"
+        content = sampler.read_text()
+        if content.count(source) != 1:
+            raise RuntimeError("could not locate the knife movement step")
+        sampler.write_text(content.replace(source, "std::ceil(sweep/.36)"))
+        subprocess.run([sys.executable, str(script), str(out.resolve())], check=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    run(parser.parse_args().output)
+    parser.add_argument("--refine", action="store_true", help="halve the movement step in an isolated build")
+    args = parser.parse_args()
+    (refine if args.refine else run)(args.output)
