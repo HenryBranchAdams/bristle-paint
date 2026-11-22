@@ -193,7 +193,13 @@ def pixel_difference(before, after):
                 fraction_above_five=float((delta>5).mean()))
 
 
-def compare(doc, samples, strengths, *, crop, prefix=1, wipe=None, target=None):
+def configure_slope(brush, mm_per_unit, strength):
+    brush.lib.bp_trial_relief_shift(brush.handle, mm_per_unit, strength)
+
+
+def compare(doc, samples, strengths, *, crop, prefix=1, wipe=None, target=None,
+            configure=configure_slope, path_summary=None):
+    """Replay matched arms from one saved starting state, with the control first."""
     results, views = {}, []
     actions = doc["actions"][prefix:]
     picture_pass = len(actions) - 1 if wipe is None else 0
@@ -218,20 +224,22 @@ def compare(doc, samples, strengths, *, crop, prefix=1, wipe=None, target=None):
             for step in (step for scale, step in samples if scale == grid):
                 rows = results[f"{grid}/{step:g}"] = {}
                 original, original_images = [], []
-                for gain in strengths:
+                for arm, gain in enumerate(strengths):
                     with Engine(case) as brush:
                         checkpoint.seek(0)
                         native_stream(brush, checkpoint, writing=False)
                         brush.tracer_in_use = True
                         assert digest(brush, tool) == parent
-                        brush.lib.bp_trial_relief_shift(brush.handle, pitch * grid, gain)
+                        configure(brush, pitch * grid, gain)
                         report = []
                         for i, action in enumerate(case["actions"][prefix:]):
                             row, paths, fields = measures(brush, action, rect, step)
                             row["overlapping_neighbor_samples"] = overlaps(paths, radii)
+                            if path_summary is not None:
+                                row["motion"] = path_summary(paths, action, pitch, len(radii))
                             report.append(row)
                             rgb = image_at(brush, rect)
-                            if gain:
+                            if arm:
                                 row["rgb_delta"] = pixel_difference(original_images[i], rgb)
                                 row["path_change"] = difference(original[i], paths, pitch)
                             else:

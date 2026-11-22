@@ -26,6 +26,29 @@ Damping the recoil when the group had a fuller connecting film reduced the obvio
 
 Over Counterweight’s accumulated paint, the seven closing glints held about 598.63 units versus 598.94 with the current brush. Three narrow, wiped pulls from one charge laid down 106.31, 113.64 and 91.45 units against 108.38, 114.02 and 92.13. Those three pulls still had long parallel bands at native size, with a few more short breaks. The damped response remains experimental. Local relief and film alone may give too few ways for the loaded tips to stop and recover delivery on existing paint. [Matched native details](evidence/group-release/damped-passage.png) · [Passage measurements](evidence/group-release/damped-passage.json)
 
+### See what a tip paints after it catches and releases
+
+A temporary kernel lets an individual bearing tip stay where it is while the handle moves, then slide when its lag exceeds a limit. The limit rises on a local uphill grade and falls where wet paint cushions the firm surface. The matched sliding control uses the same lower resistance without the stronger static hold. The brush recalculates contact and transfer at the resulting sites. All arms use the same thin-film pressure sampling. The grip length and its dependence on grade, load and wet film are empirical settings.
+
+On the firm wipe over the modeled primer, the catch held individual tips still through 4.3–6.0% of supported body travel. Adjacent tips often kept moving. Halving the pull speed gave 4.3–5.9% at 50 µm. The smooth control gave the same marks across all arms. The light wipe rarely caught and its late thickness stayed below 1.9 µm at the 99th percentile. [Motion and paint at three samplings](evidence/tip-catch/coupons.json) · [Half-speed comparison](evidence/tip-catch/slowed.json)
+
+The direct-transfer trace looked at releases that moved at least 0.10 mm after a stationary step with an adjacent tip sliding. It counted paint in the middle of each resumed segment, close to its centerline. At 50 µm the same tip printed there on 99 of 162 releases. Other tips were the only direct source in 10 segments. With half movement steps those counts were 31 of 53 and three. This explains why many tracks stayed connected even when the tip paused. The contact and transfer trace uses the modeled tip paths. [Coordinate and pigment trace](evidence/tip-catch/resume.json)
+
+![Loaded, firmly wiped and lightly wiped pulls with the same gestures and native close-ups](evidence/tip-catch/Touch-and-release.png)
+
+On the firm wipe, the share of the late film at least 5 µm thick that connected for a brush width went from 92.4% to 91.3% at 50 µm, from 93.4% to 86.1% with half movement steps, and from 84.9% to 85.1% at 25 µm. Limiting direct delivery during motion above 50 mm/s barely changed the result. Typical release speeds were 31–32 mm/s. The chosen cap tests the fastest events, including some turns and lifts. In the tagged crossing, blue pickup, blue on both clean prints and total pressure relocation each changed by less than 0.5%. Three further pulls from one load over the water in *Thaw at Dusk II* retained their long visible bands. [Wet crossing and clean prints](evidence/tip-catch/Crossing.png) · [Wet ledgers](evidence/tip-catch/wet.json) · [Native painted passage](evidence/tip-catch/Painting-passage.png) · [Painting receipts](evidence/tip-catch/painting.json)
+
+**Keep oil-fast for painting.** The tested catch mostly changed the path and timing of already connected tracks. A timed contact view and a wet section across the first visible interruption can establish whether a real group lifts or sweeps the same section after a brief arrest. [Physical capture](Registered-capture.md#locate-the-first-break-in-a-thick-track)
+
+Run the comparisons from the repository root with NumPy and Pillow.
+
+```sh
+for comparison in coupons slowed resume wet painting
+do
+  PYTHONPATH=engine:bench python3 bench/tip_catch.py "$comparison" /tmp/bristle-tip-catch
+done
+```
+
 ## Keep speed and lean as separate controls
 
 Five matched timing changes kept path, pressure and total duration fixed. Varying speed alone shortened the standard prepared wipe's final thick run from 2.70 to 1.10 widths. At half the movement step it lengthened the same statistic from 1.73 to 2.70 widths. The constant-speed and varied-speed direct deposits had the same median before pressure transport at standard sampling, and the smooth result barely changed. Alternating lean interrupted substantially loaded tracks on both surfaces. Adding the timing changes to the lean gave little further improvement. [Timing and lean swatches](evidence/lean-and-speed/prepared.png) · [Finer movement](evidence/lean-and-speed/prepared-fine.json) · [Finer material pitch](evidence/lean-and-speed/prepared-grid.json) · [Direct exchange without pressure flow](evidence/lean-and-speed/prepared-exchange-only.json)
