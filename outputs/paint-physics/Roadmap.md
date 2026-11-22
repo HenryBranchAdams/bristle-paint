@@ -34,6 +34,23 @@ A fresh agent painted an original 91-stroke seascape using the guide and public 
 
 The blind follow-up changed a lift on the complete 376-action Thaw II journal and received both native full paintings and two local comparisons in one command. Both full views matched independent replay. A second blind follow-up restored the brush inventory after closing and used it for a new ice fleck. Both workflows report progress on stderr. Reuse these procedures when a material change affects a passage. [Whole-painting and resume trials](Agent-authoring-trial.md#review-the-whole-painting-during-revision)
 
+## Native painting tools
+
+The knife and pad are active in parallel. Each starts with one contact shape and works on the same wet layers as the flat. The first integration check switches among all three on one canvas. Each new tool needs a compact material study and a useful passage at painting size, with native detail and an FFrames replay that shows paint building or coming away. Use the linked issues for detailed acceptance criteria. [Shared tool contract](Tool-development.md)
+
+| Issue | Status and dependency | Choice it gives the painter |
+| --- | --- | --- |
+| [#2 Painting knife](https://github.com/HenryBranchAdams/bristle-paint/issues/2) | Active. Develop alongside #3 on the shared native transfer contract. | Spread a loaded film, push a wet ridge, scrape to an underlying color and carry recovered paint into a later mark. |
+| [#3 Canvas-wiping pad](https://github.com/HenryBranchAdams/bristle-paint/issues/3) | Active. Develop alongside #2 on the same contract. | Blot or drag to recover light, expose an existing underlayer or prepare a passage for repainting. |
+| [#4 Card, wedge and squeegee](https://github.com/HenryBranchAdams/bristle-paint/issues/4) | Follow-up after the knife demonstrates useful spreading and scraping. | Choose a broad stiff edge or a compliant edge to shape the front and residual paint film. |
+| [#5 Porous sponge](https://github.com/HenryBranchAdams/bristle-paint/issues/5) | Follow-up after both active tools establish reusable wet transfer and retention. | Dab or drag broken deposits with a coherent porous footprint and pressure-dependent pickup. |
+| [#6 Mechanically distinct brush profiles](https://github.com/HenryBranchAdams/bristle-paint/issues/6) | Brush follow-up. Compare a small set against the current flat, independently of knife and pad delivery. | Choose pressure response, splay and density for broken coverage, a firmer edge or gentler blending. |
+| [#7 Roller or brayer](https://github.com/HenryBranchAdams/bristle-paint/issues/7) | Deferred until the first two tools prove useful in paintings. | Roll broad films or broken coverage with a persistent circumferential load. |
+| [#8 Graphite and vine charcoal](https://github.com/HenryBranchAdams/bristle-paint/issues/8) | Deferred until there is a demonstrated need for native underdrawing and an oil compatibility study. | Lay visible dry drawing on the prepared ground or beneath paint. |
+| [#9 Removal of set paint](https://github.com/HenryBranchAdams/bristle-paint/issues/9) | Deferred. Assess retained layer order and stopping depth before adapting blade contact. | Reduce a set ridge or expose a recoverable lower layer for repainting. |
+
+Controlled wet brush blending remains active work. Lift and return already agree across one- and two-action encodings, and the short continuously pressed brush return still showed zero pickup in the saved control. Check local release, still-pressed returns and later prints as separate tests. [Brush return controls](Return-contact.md) · [Wet transfer and carry](Wet-return-carry.md)
+
 ## Checks for the behavior that changed
 
 - **Contact and displacement.** Check the footprint through an edge turn or reversal and lift. Refine movement sampling with overlapping tips. Check material pitch at fixed physical brush width when fine streaks or gaps change. [Sampling controls](Swept-pressure.md)

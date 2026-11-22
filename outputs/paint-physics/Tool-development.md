@@ -1,0 +1,22 @@
+# Knife and pad integration
+
+This is the shared interface for the first native [knife](https://github.com/HenryBranchAdams/bristle-paint/issues/2) and [pad](https://github.com/HenryBranchAdams/bristle-paint/issues/3). Both branches can implement contact against this interface while the coordination thread builds dispatch and material transfer.
+
+## Public action contract
+
+- Save an optional `tools` map alongside `brushes`. For each name save `kind` (`knife` or `pad`), `width` along the tool axis, `depth` across it and `capacity` in native paint volume. Width, depth and positions use saved material pixels. Names are unique across both maps. The first behavior for each kind is tied to the engine identity.
+- Use `{"op":"stroke","tool":"knife","points":[...]}` or the corresponding pad name. Poses retain `[ms,x,y,pressure,angle_deg,lean?]`, top-left origin, clockwise angle along the width axis, shortest angular interpolation and normalized pressure. Zero pressure releases contact. For the knife, flat face is lean zero and increasing absolute lean presents an edge. The pad may use signed lean to bias contact. A one-pose action can dab. A timed stationary hold can continue transferring paint.
+- Knife loading uses `{"op":"load","tool":"knife","color":"#c5a183","amount":0.6}`. Amount is a fraction of capacity. Replace and `mode:"topup"` use the same order as brush loading. An optional `tracer` tags the supplied volume. The pad starts clean and acquires paint through contact. `{"op":"wipe","tool":"pad","fraction":1}` cleans the tool into disposal. Canvas wiping is a pad stroke. Existing brush actions and the default brush keep their saved meanings.
+- Expose named retained capacity, volume and donor in observations. Balance supplied paint and donor against canvas, both kinds of live stores and disposal. Count direct redistribution separately from pickup and release. Journal actions and saved configuration reconstruct tool state from the start, including through an older or unavailable disk checkpoint. Add native cache support only with validated serialization or use verified replay for tool journals. RGB and free-surface height must be read together from the same in-progress sample.
+
+## Native ownership
+
+Coordination owns `engine/engine.py`, `engine/paint.py`, serialization, observation, and shared `bristle.cpp` dispatch and material helpers. Knife owns `engine/src/knife_contact.inc` and knife tests, study and recipe. Pad owns `engine/src/pad_contact.inc` and pad tests, study and recipe. The two includes live inside `Engine`. Ask coordination before changing a shared file. Keep temporary build adapters out of the tool PRs.
+
+The native entry points are `void knife_contact(WetTool &tool, const WetToolStep &step)` and `void pad_contact(WetTool &tool, const WetToolStep &step)`. `WetTool` has `double width, depth, capacity` and `RidgeFlow::Mixture retained` in native volume. `WetToolStep` has `Pose previous, pose`, `double time` (absolute native seconds), `double elapsed_ms, distance` for this advance and `bool touchdown`. The shared sampler calls at positive-pressure touchdown and positive-pressure advances. Native x, y, width, depth and distance use simulation length units. Per-cell requests below are native volume. Read `canvas`, `w`, `h`, `cell_area`, and `free_surface_um(cell)` to plan contact.
+
+- `tool_collect(tool, x, y, volume, time)` transfers accessible wet paint into the finite tool capacity and returns the volume transferred.
+- `tool_release(tool, x, y, volume, time)` places up to that retained volume on the upper canvas and returns the volume placed.
+- `tool_push(x, y, target_x, target_y, volume, time)` moves accessible wet paint within the canvas and returns the volume moved. Invalid targets leave the source alone.
+
+Keep writes behind these helpers so the tools share layer order, workability, optical and height state, and material accounting. Work from the top down and stop at a fixed layer. A contact can revisit accessible paint without inheriting the flat's active-pass protection. Compare a short continuous reversal against a lift and a modest step refinement. Treat coefficients as qualitative until measured. Run the project's brush regression and native replay checks before merging a shared change.
