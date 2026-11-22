@@ -46,9 +46,9 @@ The sixth pose coordinate controls lean across the ferrule. I kept the centerlin
 
 Even after aligning transverse sections by their paint centroid, the loaded direct profiles correlated at 0.95 and 0.91 with opposite lean sweeps, against 0.98 level. Lean is useful for steering the mark. It only modestly changes the pattern inside that band. The included public two-pull replay reproduced the native RGB digest. [Replayable wiped flat and level return](evidence/accepted-feed/lean-and-return.json) · [Whole marks](evidence/accepted-feed/Lean-and-return.png) · [Lean measurements](evidence/accepted-feed/lean.json) · [Fourfold knot subdivision](evidence/accepted-feed/lean-subdivision-4.json)
 
-## Next comparison
+## What changes when the ground steers each bristle
 
-Test lateral displacement of individual contacting tips separately from the common motion of the tuft. The current ground response samples a smoothed grade at the bundle center. Compare the common-grade response with hair-local contact on the same relief and its mirror, and use the smooth support as a zero-relief control. Register the actual tip paths and repeat at substeps that stabilize pressure displacement. A useful change should break or redirect particular loaded tracks while preserving the artist's ability to steer the band and carry paint through the next two contacts. The physical capture plan already calls for synchronized tip motion, relief and weighed pulls. Those measurements would distinguish local slip, changing contact and paint running out.
+Individual tip motion down the local slope changed some loaded grooves. The wiped tracks stayed thin and connected. A stronger response redirected the tips farther and weakened wet pickup, pressure relocation and both later blue prints. [Prepared-surface and painted comparisons](Prepared-canvas.md#test-how-the-surface-steers-individual-tips)
 
 To reproduce this comparison, run the following from the repository root with NumPy and Pillow. The film replay also uses FFmpeg. Use the original film and the authors' RealBrush ZIP for the reference checks.
 

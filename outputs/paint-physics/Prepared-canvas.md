@@ -66,6 +66,32 @@ In the normal recovery trial, the same medium wiped gesture lost contact repeate
 
 **Physical comparison still needed.** Register bare smooth and primed coupons, weigh the same brush before and after each pass, and repeat these four gestures at controlled speed and normal load. Record the actual commercial batch, preparation, warp direction and mounting. Capture whole marks, native details and wet heights in valleys and over crowns at matched times. Reserve fresh patches before fitting. This comparison can establish whether the effective support retains the right amount of weave through a thin film and whether the loaded body fills it enough. A timed uptake comparison and a stretched-versus-rigid contact test can then establish whether either effect matters at this scale. [Working-surface roadmap](Roadmap.md#the-working-surface-and-the-light-it-returns)
 
+### Test how the surface steers individual tips
+
+The brush already responds to broad grades across the tuft. A temporary kernel also lets each supported tip move down the local transverse slope of the firm surface. It averages across the tip and subtracts the wider grade so the new term responds to relief at the tip's scale. The change resolves contact again at the shifted position, with the same paint transfer rules and thin-film pressure sampling in all arms. The two sensitivities, 0.6 and 3.0 mm of displacement per unit slope and normalized indentation before the flex and footprint limits, are trial settings. A manufactured ripple reversed the direction of the shift when mirrored. At matched indentation the shift stayed the same after raising the whole surface. The flat control gave effectively zero tip motion from the new term.
+
+![Whole strokes and native late details from a firm wipe, an even wipe and a full charge on modeled prepared ground](evidence/individual-tip-relief/Individual-tip-relief.png)
+
+| Working-surface test | What the individual slope changed |
+| --- | --- |
+| Loaded turn and lift | At the lower sensitivity fewer of the strongest-color sites remained connected for a brush width in the late body. The connected share fell from 61–79% to 52–70% across the three samplings, while the body stayed covered. |
+| Firm wipe and two later pulls | The lower sensitivity shifted the 99th percentile of supported tip positions by about 0.056 mm. The thick late tracks stayed connected. With five times the sensitivity, some of the tracks narrowed and the two later marks lost paint. |
+| Light wipe | The prepared late body's 99th-percentile wet thickness stayed under 1.9 µm. The range of long visible tracks changed little. |
+| Tagged wet crossing | The larger response reduced blue pickup by 11–12%, pressure relocation by 18–19%, and blue on the second clean print by 14–15%. The lower response kept each blue pickup and print within 1.5% of the control. |
+| Three narrower pulls over the water in *Thaw at Dusk II* | After the third stroke the lower response changed fewer than 0.2% of pixels in the native crop by more than five RGB codes, at either movement step. The larger response visibly shifted some thin edges. |
+
+The coupon replays compare 50 and 25 µm material cells and a halved movement step, with neighboring contacts overlapping. The color comparison measures paths through the strongest quartile of ground-subtracted blue within each sampled late band. The material readout separately checks actual gaps, thickness and direct versus final tracks. The painted comparison starts from the same accumulated state after stroke 100 and uses three strokes from the same charge. [Coupon traces and material readouts](evidence/individual-tip-relief/coupons.json) · [Wet crossing and both prints](evidence/individual-tip-relief/Crossing.png) · [Wet paint and pigment receipts](evidence/individual-tip-relief/wet.json) · [Painted passage](evidence/individual-tip-relief/Three-narrow-pulls.png) · [Painted passage receipts](evidence/individual-tip-relief/painting.json)
+
+**Keep oil-fast for painting.** Local slope changed the loaded grooves in the coupon. The depleted tracks stayed thin and continuous, and the painted passage looked much the same. A useful follow-up is to measure whether particular tips pause against the surface and release during travel. Track their positions through a turn and unloading at two speeds on the same registered ground and smooth control. Compare where contact resumes with the height laid there. [Timing and capture procedure](Registered-capture.md#locate-the-first-break-in-a-thick-track)
+
+Run the comparison from the repository root with NumPy and Pillow.
+
+```sh
+PYTHONPATH=engine:bench python3 bench/local_tip_relief.py coupons /tmp/bristle-tip-relief
+PYTHONPATH=engine:bench python3 bench/local_tip_relief.py wet /tmp/bristle-tip-relief
+PYTHONPATH=engine:bench python3 bench/local_tip_relief.py painting /tmp/bristle-tip-relief
+```
+
 ## How the mounting changes approach and relief
 
 Del Sette and colleagues advanced a rear probe by 1 and 2 mm on a historical stretched canvas and saw maximum changes of about 0.9 and 1.5 mm on the front. They measured the moving surface relative to references fixed to the stretcher. Iaccarino Idelson also records force and deflection together and reports a stiffer response near the perimeter. These measurements establish a separate contribution from the moving support. The deflection of an artist’s primed canvas under this flat brush still needs its own force and motion readings. [Published maps in Figure 7](https://doi.org/10.1186/s40494-017-0135-4) · [Force and displacement apparatus](https://www.antonioiaccarinoidelson.com/research-project/paintings-mechanical-response-to-an-out-of-plane-force/)
