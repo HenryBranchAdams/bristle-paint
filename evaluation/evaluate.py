@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -172,8 +173,14 @@ def run(folder, selection):
 def read_receipt(directory):
     from jsonschema import Draft202012Validator
     path = directory / "result.json"
+    def finite_number(text):
+        value = float(text)
+        if not math.isfinite(value):
+            raise ValueError(f"non-finite number {text!r}")
+        return value
+
     try:
-        data = json.loads(path.read_bytes())
+        data = json.loads(path.read_bytes(), parse_float=finite_number, parse_constant=finite_number)
         validator = Draft202012Validator(json.loads((HERE / "result.schema.json").read_bytes()))
         problem = next(validator.iter_errors(data), None)
         if problem:

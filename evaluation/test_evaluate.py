@@ -52,7 +52,8 @@ class Outcomes(unittest.TestCase):
     def test_invalid_receipts(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            for index, contents in enumerate(('{', '{"version":1}')):
+            for index, contents in enumerate(('{', '{"version":1}', '{"duration_s":NaN}',
+                                               '{"duration_s":1e999}')):
                 (folder / "result.json").write_text(contents)
                 out = folder / str(index)
                 self.assertTrue(ev.compare(folder, folder, out))
