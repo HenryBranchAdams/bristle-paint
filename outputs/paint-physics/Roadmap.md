@@ -14,6 +14,8 @@ Experimental `brush_feed.tip_affinity` gives fuller later strokes from one charg
 
 Stopping pressure relay at dry cells under the brush restricted spill from the test plate and preserved wet crossing pickup. It left the late tracks continuous on prepared and smooth supports and made little visible difference in a new painted passage. The next crossing can compare the predicted front and side piles against separately registered relief. [Pressure boundary controls](Track-takeover.md#stop-pressure-at-dry-sites-inside-the-contact)
 
+Finer movement steps increased net relocation and widened the thin pressure fringe. Gross ejection grew much faster than either. A depth profile stabilized older-coat ejection and reduced pickup on a held-out painted edge passage. Retaining a thin source film reduced the fringe and weakened the dry-start front pile. Resolve geometric closing over the moving interval while holding brush transfer fixed. The physical comparison needs signed wet relief at the front and sides and a separate pigment balance through the brush. [Cadence, layered source and thin-film comparisons](Track-takeover.md#count-where-pressure-moves-the-paint)
+
 Judge the whole stroke and native detail against real oil. Look for substantial interrupted tracks as the brush depletes and an ending the artist can vary with lift. Check loaded coverage and groove variation, and match each pigment as well as total volume. A gain should survive finer sampling and preserve the next two pulls, pressure-pushed ridges and wet carry.
 
 ## Agent authoring milestone

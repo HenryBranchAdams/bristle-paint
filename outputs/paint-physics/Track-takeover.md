@@ -90,6 +90,26 @@ All three wiped pulls retained continuous paint through their central windows on
 
 On a separate three-pass water passage in *The Last Light on the Sound*, the first mark reproduced exactly. In the third view, only 9 of 11,819 pixels changed by at least five RGB codes at the usual movement step, and 6 at half the step. The painted tracks and edges read the same at native size. Keep this rule in the bench. The registered crossing can now test how much paint piles up in front and on both sides at one measured contact time. [Matched painted passage](evidence/pressure-contact/Sound.png) · [Native measurements](evidence/pressure-contact/painting.json) · [Registered wet relief](Registered-capture.md#compare-moving-wet-relief-ahead-of-and-beside-the-brush)
 
+### Count where pressure moves the paint
+
+The current oil-fast flat made a long pull and two later landings from one charge, on prepared cotton and on a smooth control. The transfer tape records pigment going between brush and canvas. Subtracting that exchange from the change in each material cell leaves its net pressure contribution. Adding the positive differences gives a lower bound on net relocation. Gross ejection also counts parcels moved repeatedly. Resting flow was off. The tagged crossing and receivers started from identical saved-state fingerprints within each sampling. The instrumented run matched the ordinary render, material, brush state and statistics at all seven crossing revisions. [Matched clean and wet receipts](evidence/pressure-cadence/results.json)
+
+| Loaded straight pull on prepared ground at 50 µm pitch | Usual movement step | Quarter movement step |
+| --- | ---: | ---: |
+| Gross laid by the brush, native volume | 783.29 | 786.23 |
+| Geometric closing volume | 279.52 | 338.85 |
+| Gross ejected by pressure | 162.36 | 330.83 |
+| Net pressure relocation | 46.54 | 57.78 |
+| Area started bare, missed by direct transfer, and left with at least 1 µm of paint | 5.14 mm² | 13.39 mm² |
+
+Same-cell return was under 1.2% of the gross ejection on that pull at either cadence. As movement steps got shorter, the solver saw more geometric closing and more liquid in closing cells. Reversing the order of the pressure and transfer operations at the usual step increased net relocation to 106.37 units, with virtually the same gross delivery from the brush. In the two-tip overlap, closing at 8.33 µm geometric sampling reached 28.23 of the continuous 31.81 units in 12 movements and 31.62 in 192. Fine material sampling leaves a temporal error when the tip crosses a region between resolved poses. [Overlap and order controls](evidence/pressure-cadence/results.json)
+
+**Choose which part of the wet layer leaves.** The trial takes the same closing volume from a no-slip velocity profile through the wet depth. It keeps lower paint and fresh paint distinct during transport. The five-unit column gives 0.176 tagged units in a 0.5-unit squeeze, matching the ideal profile. In the red-over-blue crossing at 50 µm, the existing solver ejected 7.04 native units from the older coat at the usual step and 0.28 at a quarter step. The depth trial gave 35.29 and 37.92. At the usual step the two later blue prints fell from 20.51 and 7.37 to 20.01 and 7.09. The first of three previously untested water glints with the 0.85 mm edge in *Thaw at Dusk II* picked up 6.7% less tagged donor; halving the movement step gave a 7.1% reduction. The passage’s final native crop changed by at least five RGB codes at 614 of 20,265 sites at the usual step. Set donor stayed on the canvas. [Native water passage](evidence/pressure-cadence/Thaw-II-edge.png) · [Depth and wet-crossing controls](evidence/pressure-cadence/results.json)
+
+**Leave a thin film in the source column.** Retaining up to 3 µm reduced the third firm-wiped pull’s pressure-only area with at least 1 µm of paint from 1.47 to 0.00 mm² at the usual step. At a quarter step it fell from 2.14 to 0.013 mm². This tightened the pale fringes on both grounds. The wet crossing's two prints stayed close to oil-fast. In the dry-start overlapping pair with continued supply, the same rule reduced the fine-cadence forward pile from 0.538 to 0.135 units. A 1 µm floor kept 0.281 units. Both floors are empirical. [Native wiped sequence](evidence/pressure-cadence/Wiped-pulls.png) · [Wet prints and front and side piles](evidence/pressure-cadence/results.json)
+
+Oil-fast remains the painting setup. The depth profile provides a more stable prediction for which layer supplies pressure, and the retained-film trial is useful for studying thin fringes. To choose between them, measure the profile just ahead of and behind a moving flat at a known force and speed, including a dry-start overlap and a tagged wet crossing. Capture the untouched thickness and color on the two receivers. In the numerical fixture, resolve the closing volume across a whole moving tip interval while keeping the delivery events fixed. [Pressure and pigment capture](Registered-capture.md#compare-moving-wet-relief-ahead-of-and-beside-the-brush)
+
 ## Replay
 
 The example holds a charge through all three marks. It exports an ordinary study whose only angle edit is in the first body.
@@ -126,3 +146,15 @@ python3 bench/curved_passage.py "/path/to/Counterweight - Stroke Record.zip" --o
 ```
 
 Run `python3 bench/pressure_contact.py controls --output /path/to/pressure-contact` for the confined and moving-tip controls. The same command accepts `clean`, `wet` or `painting` for the transfers and marked passages.
+
+Rebuild the cadence, pressure-layer and retained-film comparisons with the same native kernel and a C++17 compiler. The `set` case accepts either trial flag and verifies zero donor displacement, pickup and printing from set paint.
+
+```sh
+python3 bench/pressure_cadence.py clean work/cadence/order
+python3 bench/pressure_cadence.py clean work/cadence/profile --depth-profile
+python3 bench/pressure_cadence.py clean work/cadence/residual --residual-film
+python3 bench/pressure_cadence.py wet work/cadence/profile --depth-profile
+python3 bench/pressure_cadence.py wet work/cadence/residual --residual-film
+python3 bench/pressure_cadence.py painting work/cadence/profile --depth-profile
+python3 bench/pressure_cadence.py overlap work/cadence/overlap
+```
