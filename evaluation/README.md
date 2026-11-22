@@ -35,3 +35,5 @@ python ../crossing-old/evaluation/evaluate.py run ../crossing-old/work/reference
 python evaluation/evaluate.py run work/proposed milestone
 python evaluation/evaluate.py compare ../crossing-old/work/reference work/proposed work/engine-comparison
 ```
+
+For matched engine and browser-renderer comparisons, the visual-corpus selector captures registered intermediate and final states. The visual review guide includes the two comparison commands, controls, ballots and retained milestone evidence. [Visual review guide](VISUAL.md)

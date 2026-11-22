@@ -1,0 +1,63 @@
+# Matched visual review
+
+The v1 runner replays eight repository studies and captures 17 committed states. Each packet adds one independent repeat and one flat-height substitution. Open the common comparison's `report.md` to reach the anonymous packet, blank ballot, control images, reveal, and results. Give reviewers only the `review/` directory. It works offline.
+
+## Capture and compare
+
+From the topic checkout, install Python 3.10+, NumPy, Pillow and jsonschema 4.18+, the C++17 engine prerequisites, Node 20.19+ or 22.12+, and Chromium with WebGL2. Set `BRISTLE_CHROMIUM` to the browser executable, or install the browser expected by the viewer's pinned playwright-core. Use a fresh output directory for each run, comparison and tally.
+
+```sh
+npm ci --prefix integrations/web-viewer
+export BRISTLE_CHROMIUM="$(command -v chromium)"
+python evaluation/evaluate.py run work/native visual-corpus
+python -m unittest discover -s evaluation
+```
+
+**Fixed actions.** Install the same corpus and capture harness into a separate historical checkout. Source hashes and revision lists fix the study and checkpoints. One viewer checkout renders both engines. The receipt identifies the native library used on each side. Use a single ID such as `visual-tools` in both runs for a quick comparison.
+
+```sh
+topic=$(git rev-parse HEAD)
+git worktree add --detach ../visual-engine-old cc4fbcce264d2bfc87afc2e54a347244f6382614
+git -C ../visual-engine-old checkout "$topic" -- evaluation
+git -C ../visual-engine-old commit -m "Apply visual harness to historical engine"
+python ../visual-engine-old/evaluation/evaluate.py run work/historical visual-corpus
+python evaluation/visual_cases.py packet work/historical work/native work/engine-packet
+```
+
+**Fixed native.** Supply the same native receipt twice and select each viewer checkout. Both receive identical wire bytes, camera, viewport, DPR and light settings. Each viewer uses its own dependencies. The driver uses the public viewer API, the locked Three.js renderer and Chromium's ANGLE SwiftShader backend. Version, source digests and measured WebGL backend are in the reveal. To exercise the built-in flat diagnostic across the corpus, use `--flat` with a single receipt on both sides.
+
+```sh
+git worktree add --detach ../visual-viewer-old bdd714e421a2b7ee10f3a6cc83323779fe2ff8e2
+npm ci --prefix ../visual-viewer-old/integrations/web-viewer
+python evaluation/visual_cases.py packet work/native work/native work/renderer-packet \
+  --viewer ../visual-viewer-old/integrations/web-viewer --candidate-viewer integrations/web-viewer
+```
+
+## Corpus and native evidence
+
+| Case | Source and intent | Split |
+| --- | --- | --- |
+| visual-vessel | Original ochre vessel on the mapped viewer ground. Block-in, lit rim, turned wall and cast shadow. | Development |
+| visual-cutbank | *Cutbank at Dusk*. Broken bank and quieter sky. | Development |
+| visual-tools | Existing shared wire study. Brush, knife and pad boundaries at revisions 2, 3 and 4. | Development |
+| visual-cross | Legacy calibrated joined crossing. Depletion and broken coverage. | Development |
+| visual-sponge | Frozen public porous sponge panel. Pressure, rotation, drag, wet pickup and receiver print. | Development |
+| visual-profile | Frozen firm-sparse brush panel. Pressure ramp, fresh and set crossings, repeated prints. | Development |
+| visual-return | Frozen firm-sparse reversal with sustained contact, followed by prints. | Holdout |
+| visual-sound | *The Last Light on the Sound*. Layered water and shoreline. | Holdout |
+
+Use development IDs for iteration and reserve the two holdouts for validation. The three small compressed study documents freeze the outputs of `bench/porous_sponge.py:panel()`, `bench/brush_profiles.py:panel("firm-sparse-v1")`, and `bench/brush_profiles.py:reversal("firm-sparse-v1", False)`. The registry pins the actual source bytes, crop and revisions for each case. Each complete study contains its ground, tool definitions, seed or public seed default, material settings and actions. The vessel uses original gestures and the repository's synthetic ground. The corpus uses no external reference images.
+
+Each checkpoint retains a full browser BRSL snapshot with native unlit sRGB and float32 free-surface height, plus a public measurement ZIP with ground, paint amount, mobile inventory and available material fields. The full overview and 1:1 detail use wire RGB. The viewer displaces the surface and computes normals from measured heights at physical pitch for the 640 × 360 rake. The native crop uses full-canvas top-left coordinates. Ground-inclusive height is relative to the specimen datum. Subtract the colocated ground to get paint thickness in µm. The reveal records the location and value of the highest free-surface site and the ground there. The measurements preserve the complete planes for further inspection.
+
+## Ballots and promotion
+
+Open `review/index.html` and fill a copy of `review/ballot.json`. Each row takes left, right, tie or unable and a localized reason. Composition applies to paintings. Complete the reviewer ID and keep the packet and rubric versions. The coordinator can tally all submissions into a fresh results file and attach it to the same common report.
+
+```sh
+python evaluation/visual_cases.py tally work/engine-packet work/engine-packet/round-1.json reviewer-1.json reviewer-2.json
+```
+
+Tally verifies the image hashes and preserves each judgment, reviewer, case, revision, dimension, count and uncertainty. Left/right preferences become candidate-relative wins or losses after reveal. The initial zero-reviewer result records the absence of ballots. Pixel changes and native height deltas locate differences. Human reviewers decide their artistic significance.
+
+To promote a reviewed candidate, retain its v1 run directory, comparison directory, ballots and results together. Record the selected run path and commit in the review decision. Pass that saved run as the baseline in the next packet. Existing directories and results retain their identities. The optional FFrames CPU pipeline remains available through the shared relief case. These packets use the browser profile.
