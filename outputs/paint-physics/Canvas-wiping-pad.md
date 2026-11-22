@@ -64,3 +64,5 @@ ffmpeg -framerate 25 -pattern_type glob -i 'work/canvas-wiping-pad/preview/frame
   -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart work/canvas-wiping-pad/preview.mp4
 python3 tests/test_canvas_wiping_pad.py
 ```
+
+[FFrames lifting and set-only controls](evidence/canvas-wiping-pad/Pad-lift.mp4) · [Combined painting](Knife-pad-integration.md)

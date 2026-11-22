@@ -52,3 +52,5 @@ The normal kernel was `08b20e6b1eeb2fdc`. The half-step comparison changes the m
 | Straight continuation | 0.06 | 0.10 | 63.23 | 62.46 |
 
 Both returns cover 12 material pixels (1.2 mm) and use the same edge attitude on the inward leg. The receiver includes paint from the original charge as well as paint recovered on the turn. The contrast with straight continuation shows that the short pressed turn can access freshly deposited material from the same action. The small difference between pressed and lifted pickups depends on this gesture, including the pressure changes through the lift. Wet scraping on the test panel can leave closely spaced bands. Judge the coherence of the mark and where it exposes the lower color at painting size.
+
+[FFrames spread and scrape on the same native swatch](evidence/painting-knife/Knife-spread-and-scrape.mp4) · [Combined painting](Knife-pad-integration.md)

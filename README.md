@@ -6,6 +6,8 @@ The [agent guide](Agent-guide.md) starts with a background block-in and walks th
 
 Use `paint.py revise-stroke` to edit a saved stroke, replay later marks on a new journal and compare the native crop and carried paint. [Stroke revision example](Agent-guide.md#revise-a-gesture-from-feedback)
 
+A saved study can also add one rigid painting knife and one wiping-pad profile. Both work on the same native paint as the flat, keep their own loads, and show their changes in relief replay. [Tool setup and recipes](Agent-guide.md#spread-scrape-or-lift-with-a-second-tool)
+
 ## Start with the oil flat
 
 Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at each new landing. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.
