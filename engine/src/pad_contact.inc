@@ -1,0 +1,50 @@
+// A compliant oval pad. Touchdown supplies one brief dose. A hold adds a
+// time-dependent dose, and sliding adds a distance-dependent dose.
+void pad_contact(WetTool &tool, const WetToolStep &step) {
+    const Pose &pose = step.pose;
+    if (pose.pressure <= 0 || tool.capacity <= 0)
+        return;
+
+    const double theta = pose.angle * pi / 180.;
+    const double cs = std::cos(theta), sn = std::sin(theta);
+    const double spread = .55 + .45 * pose.pressure;
+    const double half_width = .5 * tool.width * spread;
+    const double half_depth = .5 * tool.depth * spread * (1. - .35 * std::abs(pose.lean));
+    const double bias = .18 * tool.depth * pose.lean;
+    const double center_x = pose.x - sn * bias, center_y = pose.y + cs * bias;
+    const double reach_x = std::hypot(cs * half_width, sn * half_depth);
+    const double reach_y = std::hypot(sn * half_width, cs * half_depth);
+    const int left = std::max(0, int(std::floor((center_x - reach_x) * pixels_per_unit)));
+    const int right = std::min(w, int(std::ceil((center_x + reach_x) * pixels_per_unit)));
+    const int top = std::max(0, int(std::floor((center_y - reach_y) * pixels_per_unit)));
+    const int bottom = std::min(h, int(std::ceil((center_y + reach_y) * pixels_per_unit)));
+
+    const double starting_load = tool.retained.amount;
+    const double saturation = std::clamp(starting_load / tool.capacity, 0., 1.);
+    const double dose = cell_area * pose.pressure *
+        ((step.touchdown ? .65 : 0.) + .004 * step.elapsed_ms +
+         3.4 * step.distance / tool.depth);
+    const double intake = dose * (1. - saturation);
+    // A loaded pad leaves a weak print where pickup fails to fill its demand.
+    // Bound this step's release by what the pad was carrying on entry.
+    const double print = dose * .10 * saturation * saturation;
+    double printable = starting_load;
+    for (int y = top; y < bottom; ++y) {
+        for (int x = left; x < right; ++x) {
+            const double dx = (x + .5) / pixels_per_unit - center_x;
+            const double dy = (y + .5) / pixels_per_unit - center_y;
+            const double u = (cs * dx + sn * dy) / half_width;
+            const double v = (-sn * dx + cs * dy) / half_depth;
+            const double weight = std::clamp(1. - u * u - v * v, 0., 1.);
+            if (weight == 0)
+                continue;
+
+            const double request = intake * weight;
+            const double collected = request > 0 ? tool_collect(tool, x, y, request, step.time) : 0.;
+            const double unfilled = request > 0 ? std::clamp(1. - collected / request, 0., 1.) : 1.;
+            const double offer = std::min(printable, print * weight * unfilled);
+            if (offer > 0)
+                printable -= tool_release(tool, x, y, offer, step.time);
+        }
+    }
+}
