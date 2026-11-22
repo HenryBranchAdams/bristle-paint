@@ -35,6 +35,7 @@ from restart import MIB, restore_checkpoint, save_checkpoint
 # their original chain roots, including when an artist forks or appends an action.
 STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
 RECENT_COMPATIBLE_ENGINES = (
+    "7d68293892a5c7a34cc6c2536d430daa0fd143a008854dda4edc3afad925809c",  # 299662a
     "b77d07d3aa46cb07aedd70d0e763716d041e8271aac16678497e6f5a949a9b6f",  # 1e09027
     "3058905bd79dcc69ed615b85c2adf7b6f0e9d6afad143fea80663baacdd5b652",  # 6629e56
     "ae6b50389f911ab36bfbb6eaa42ebb049951adef75f9a181f74716643df627d8",  # b665839
@@ -188,7 +189,13 @@ def verified_events(rows, start, digest):
         yield row
 
 
-def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, tip_profile=False):
+def tool_inventory(engine, name, bins, tip_profile):
+    if bins is not None or tip_profile is not False:
+        raise ValueError("bins and tip profiles require a brush")
+    return engine.wet_tool_inventory(name)
+
+
+def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, tip_profile=False, *, tool=None):
     actions = document.get("actions",[])
     if not isinstance(actions,list):
         raise ValueError("study actions must be an array")
@@ -198,7 +205,8 @@ def weigh_study(document, at=None, inventory_brush=None, bins=None, crop=None, t
         for action in actions[:stop]:
             engine.apply(action)
             chain = revision_id(chain,encode(action))
-        reading = weigh(engine,crop) if inventory_brush is None else brush_inventory(engine,inventory_brush,bins,tip_profile)
+        reading = (tool_inventory(engine,tool,bins,tip_profile) if tool is not None else
+                   weigh(engine,crop) if inventory_brush is None else brush_inventory(engine,inventory_brush,bins,tip_profile))
         return dict(revision=stop,revision_id=chain,**reading)
 
 
@@ -466,7 +474,10 @@ class Session:
                     action = json.loads(row["action"])
                     entry = dict(revision=revision, revision_id=row["digest"], op=action["op"])
                     if entry["op"] in ("load", "stroke", "wipe"):
-                        entry["brush"] = action.get("brush", default_brush)
+                        if "tool" in action:
+                            entry["tool"] = action["tool"]
+                        else:
+                            entry["brush"] = action.get("brush", default_brush)
                     if revision >= current-7:
                         recent.append(entry)
                     if revision == action_revision:
@@ -720,7 +731,7 @@ class Session:
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh", "inventory"):
             allowed = {"observe":("op","crop","view_divisor","light","paint_summary"), "measure":("op","crop","opaque_pair","layers"),
-                       "weigh":("op","crop"), "inventory":("op","brush","bins","tip_profile")}
+                       "weigh":("op","crop"), "inventory":("op","brush","tool","bins","tip_profile")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
             try:
@@ -759,8 +770,13 @@ class Session:
                 elif op == "weigh":
                     result = dict(revision=self.revision,revision_id=self.digest,**weigh(self.engine,crop))
                 elif op == "inventory":
-                    reading = brush_inventory(self.engine, message.get("brush",self.engine.default_brush), message.get("bins"),
-                                              message.get("tip_profile", False))
+                    bins, profile = message.get("bins"), message.get("tip_profile", False)
+                    if "tool" in message:
+                        if "brush" in message:
+                            raise ValueError("choose either a brush or a tool")
+                        reading = tool_inventory(self.engine, message["tool"], bins, profile)
+                    else:
+                        reading = brush_inventory(self.engine, message.get("brush", self.engine.default_brush), bins, profile)
                     result = dict(revision=self.revision,revision_id=self.digest,**reading)
                 else:
                     stats = self.engine.stats()
@@ -1082,7 +1098,9 @@ def main():
     carry.add_argument("--receiver",nargs=4,type=int,metavar=("X","Y","W","H"),help="also track source paint in this rectangle")
     inv=sub.add_parser("inventory",help="read paint in the tip, belly, outer coat and between hairs")
     inv.add_argument("study",type=Path)
-    inv.add_argument("--brush",required=True)
+    inventory_target = inv.add_mutually_exclusive_group(required=True)
+    inventory_target.add_argument("--brush")
+    inventory_target.add_argument("--tool")
     inv.add_argument("--at",type=int)
     inv.add_argument("--tip-profile",action="store_true",help="include free-tip recession in micrometers across the ferrule")
     inv.add_argument("--bins",type=int,help="group stores into equal intervals across the ferrule (1–128)")
@@ -1260,7 +1278,7 @@ def main():
     elif a.op=="carry":
         print(encode(carry_study(read(a.study),a.after,a.at,a.source,a.receiver,routes=a.routes,brush_store=a.brush_store)))
     elif a.op=="inventory":
-        print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins,tip_profile=a.tip_profile)))
+        print(encode(weigh_study(read(a.study),a.at,a.brush,a.bins,tip_profile=a.tip_profile,tool=a.tool)))
     elif a.op=="render":
         if a.study.resolve()==a.png.resolve() or (a.film_palette and a.film_palette.resolve()==a.png.resolve()):
             raise ValueError("use a separate destination for the rendered PNG")

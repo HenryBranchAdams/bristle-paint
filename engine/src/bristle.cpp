@@ -297,6 +297,13 @@ struct Brush {
 struct Pose {
     double ms, x, y, pressure, angle, lean;
 };
+#include "wet_tools.hpp"
+#if __has_include("knife_contact.inc")
+#define BRISTLE_KNIFE_CONTACT
+#endif
+#if __has_include("pad_contact.inc")
+#define BRISTLE_PAD_CONTACT
+#endif
 // Compression relaxes over time. Bent wet hairs can keep their broad contact
 // direction for part of a moving lift even as the ferrule rolls away.
 struct ContactHistory {
@@ -434,6 +441,7 @@ struct Engine {
     std::array<double,3> peeling_supply{}; // Exterior coat, tip and belly, in ledger volume units.
     double lift_film = 0, interhair_print = 0, edge_bead = 0, pickup_film = 0;
     std::vector<Cell> canvas;
+    std::vector<WetTool> wet_tools;
     std::vector<FilmPixel> film_pixels;
     struct TipReceiver {
         int ix,iy;
@@ -944,6 +952,7 @@ struct Engine {
         squeezed_donor+=(fresh.tag+older.tag)*cell_area;
         ridge.mark(x,y);
     }
+#include "wet_tool_engine.inc"
     void project_contact_gap(float t,float distance,float width) {
         auto &field=contact_gap;
         auto cell_at=[&](int i)->Cell& {return canvas[size_t(field.top+i/field.nx)*w+field.left+i%field.nx];};
@@ -3020,6 +3029,49 @@ void bp_wipe(Engine *e, int tool, float fraction) {
 }
 void bp_wipe_range(Engine *e, int tool, float fraction, float lo, float hi, float feather) {
     e->wipe(tool, fraction, lo, hi, feather);
+}
+int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capacity) {
+    bool available = false;
+#ifdef BRISTLE_KNIFE_CONTACT
+    available |= kind == 0;
+#endif
+#ifdef BRISTLE_PAD_CONTACT
+    available |= kind == 1;
+#endif
+    if (!available) return -1;
+    e->wet_tools.push_back({kind,width,depth,capacity,{}});
+    return int(e->wet_tools.size()-1);
+}
+void bp_wipe_wet_tool(Engine *e, int index, double fraction) {
+    auto &tool = e->wet_tools[index];
+    e->waste += tool.retained.amount*fraction;
+    e->wiped_tracer += tool.retained.tag*fraction;
+    RidgeFlow::Mixture remaining;
+    remaining.add_fraction(tool.retained,1.-fraction);
+    tool.retained = remaining;
+}
+void bp_load_wet_tool(Engine *e, int index, uint32_t tint, double amount, float tracer, int replace) {
+    auto &tool = e->wet_tools[index];
+    if (replace) bp_wipe_wet_tool(e,index,1.);
+    const double charge = std::min(tool.capacity*amount,tool.capacity-tool.retained.amount);
+    if (charge <= 0) return;
+    Color color = pigment(rgb(tint));
+    color.tracer = tracer;
+    Paint sample;
+    sample.add(1.,color);
+    tool.retained.add(sample,0.,charge,charge);
+    e->supplied += charge;
+    e->supplied_tracer += charge*tracer;
+}
+void bp_wet_tool_stats(const Engine *e, int index, double *out) {
+    const auto &tool = e->wet_tools[index];
+    out[0] = tool.retained.amount;
+    out[1] = tool.retained.tag;
+    out[2] = tool.capacity;
+}
+void bp_wet_tool_stroke(Engine *e, int index, const Pose *poses, int count, Observer observe,
+                        double interval) {
+    e->wet_tool_stroke(e->wet_tools[index],poses,count,observe,interval);
 }
 void bp_wait(Engine *e, double seconds) {
     e->ridge.advance(e->canvas, e->time + seconds, e->open_seconds);

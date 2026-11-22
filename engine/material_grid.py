@@ -21,6 +21,9 @@ def regrid(document, pixels_per_unit):
     canvas["pixels_per_unit"] = new
     if "brushes" in result:
         result["brushes"] = {name: width * new / old for name, width in result["brushes"].items()}
+    for tool in result.get("tools", {}).values():
+        for key in ("width", "depth"):
+            tool[key] *= new / old
     config_of(result)
     actions = result.get("actions", [])
     if not isinstance(actions, list):
@@ -29,7 +32,7 @@ def regrid(document, pixels_per_unit):
         if not isinstance(action, dict):
             raise ValueError("expected a stroke action object")
         if action.get("op") == "stroke":
-            fields(action, ("op", "brush", "points"), "stroke")
+            fields(action, ("op", "brush", "tool", "points"), "stroke")
             read_path(action["points"], config["canvas"])
             points = [
                 [pose[0], pose[1] * new / old, pose[2] * new / old, *pose[3:]]
