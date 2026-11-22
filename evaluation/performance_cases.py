@@ -3,11 +3,12 @@ import hashlib
 import json
 import math
 import os
-import subprocess
+from importlib.metadata import version
 from pathlib import Path
+import re
 import shutil
 import statistics
-import re
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import time
@@ -27,10 +28,12 @@ def validate(metrics, case):
     repeats = metrics.get("repeats", [])
     if not isinstance(repeats, list) or len(repeats) != case["samples"] or len(repeats) < 2:
         raise ValueError("incomplete performance repeats")
+    if not isinstance(metrics.get("summary_s"), dict) or not isinstance(metrics.get("dependencies"), dict):
+        raise ValueError("missing phase summary or dependency identity")
     for row in repeats:
         if not isinstance(row, dict) or not isinstance(row.get("seconds"), dict):
             raise ValueError("invalid performance repeat")
-        if not all(re.fullmatch(r"[0-9a-f]{64}", str(row.get(k))) for k in ("revision_id", "image_sha256")):
+        if not all(re.fullmatch(r"[0-9a-f]{64}", str(row.get(k))) for k in ("revision_id", "image_sha256", "replay_study_sha256")):
             raise ValueError("invalid performance output identity")
     for phase in PHASES:
         values = [row.get("seconds", {}).get(phase) for row in repeats]
@@ -46,6 +49,8 @@ def comparison(old, new):
     if old["workload"] != new["workload"]:
         return "incompatible_workload", "different performance profile"
     a, b = old["metrics"], new["metrics"]
+    if a["repeats"][0]["replay_study_sha256"] != b["repeats"][0]["replay_study_sha256"]:
+        return "incompatible_workload", "expanded study or action sequence changed"
     if a["dependencies"] != b["dependencies"]:
         return "incompatible_environment", "native benchmark dependencies changed"
     if a["repeats"][0]["image_sha256"] != b["repeats"][0]["image_sha256"]:
@@ -58,7 +63,8 @@ def comparison(old, new):
 def collect(case, folder, invoke):
     repeats = []
     for _ in range(case["samples"]):
-        log = invoke("evaluation/performance_cases.py", json.dumps(case), folder)
+        log = invoke("evaluation/performance_cases.py", json.dumps(case), folder,
+                     timeout=600 if case["quality"] == "settling-flow" else 120)
         repeats.append(json.loads(log.read_bytes()))
     metrics = dict(repeats=repeats, summary_s={p:summary([r["seconds"][p] for r in repeats]) for p in PHASES},
                    timer="perf_counter, wall seconds", cache="prebuilt native library; OS caches uncontrolled",
@@ -66,7 +72,6 @@ def collect(case, folder, invoke):
                    boundary="JSON-line write through reply; setup, startup, quit and equality checks excluded. "
                             "warm_edit includes all guarded actions; render starts after parsing, includes PNG write.",
                    rss="peak MiB, per named serve child; render covers entire separate sample driver lifetime")
-    from importlib.metadata import version
     metrics["dependencies"] = {name:version(name) for name in ("numpy", "Pillow")}
     metrics["build_flags_requested"] = "-std=c++17 -O3 -fno-fast-math -ffp-contract=off -fPIC (engine.compile_native)"
     validate(metrics, case)
@@ -147,12 +152,54 @@ def sample(case, dest, folder):
                               "render_driver":replay["peak_rss_mib"]})
 
 
+def validate_live(metrics, case):
+    windows = metrics.get("windows")
+    if (not isinstance(windows, list) or len(windows) != case.get("cycles", -1) + 1
+            or not all(metrics.get(k) for k in ("final", "display", "browser", "lock_sha256"))):
+        raise ValueError("missing sustained live evidence")
+    previous = 0
+    for index, window in enumerate(windows):
+        try:
+            rows = window["commitToAdmission"]
+            seen = [r["revision"] for r in rows]
+            last = window["revision"]
+            valid = (window["cycle"] == index and window["warmup"] is (index == 0)
+                     and previous < min(seen) and seen == sorted(set(seen)) and seen[-1] == last
+                     and window["committed"] == last - previous
+                     and window["unseenRevisions"] == last - previous - len(rows)
+                     and all(r["ms"] == (int(r["observedNs"])-int(r["commitNs"]))/1e6 >= 0 for r in rows)
+                     and summary([r["ms"] for r in rows]) == window["admission_ms"])
+        except (ValueError, TypeError, KeyError, IndexError) as exc:
+            raise ValueError("malformed admission samples") from exc
+        if not valid:
+            raise ValueError("inconsistent admission samples")
+        previous = last
+    if not isinstance(metrics["final"], dict) or metrics["final"].get("revision") != previous:
+        raise ValueError("final native validation is for a different revision")
+
+
+def compare_live(old, new):
+    if any(old[k] != new[k] for k in ("browser", "display", "lock_sha256")):
+        return "incompatible_environment", "viewer environment changed"
+    if old["final"] != new["final"]:
+        return "fail", "native-validated final surface changed"
+    medians = [[w["admission_ms"]["median"] for w in m["windows"] if not w["warmup"]] for m in (old, new)]
+    return "pass", f"Post-warmup per-window median commit to CPU admission (ms): {medians[0]} → {medians[1]}"
+
+
 def live_metrics(folder):
     raw = json.loads((folder / "receipt.json").read_bytes())
     if raw["nativeSurface"] != raw["finalSurface"]:
         raise ValueError("recovered browser surface differs from the native head")
     windows = raw["windows"]
+    previous = 0
+    encoded = {int(m[1]) for line in raw["bridge"] if (m := re.match(r"live-surface encode revision=(\d+)", line))}
     for w in windows:
+        events = [r for r in raw["applied"] if previous < r["revision"] <= w["revision"]]
+        w["peak_viewer_counts_at_apply"] = {key:max(e["resources"][key] for e in events)
+                                            for key in ("geometries", "textures", "programs", "triangles")}
+        w["commits_without_encoded_publication"] = sum(i not in encoded for i in range(previous+1, w["revision"]+1))
+        previous = w["revision"]
         w["admission_ms"] = summary([r["ms"] for r in w["commitToAdmission"]])
     shutil.copyfile(folder / "final-overview.png", folder / "render.png")
     if not any(w["unseenRevisions"] for w in windows):

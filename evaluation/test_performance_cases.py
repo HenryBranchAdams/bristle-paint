@@ -12,11 +12,23 @@ class PerformanceReceipts(unittest.TestCase):
             perf.validate({"repeats":[]}, {"samples":3})
 
     def test_environment_and_output_checks(self):
-        a = dict(dependencies={"numpy":"1"}, repeats=[dict(image_sha256="a")])
+        a = dict(dependencies={"numpy":"1"}, repeats=[dict(image_sha256="a", replay_study_sha256="study")])
         old = dict(workload={"quality":"oil-fast"}, metrics=a)
         for field, change, expected in (
             ("workload", {"quality":"settling-flow"}, "incompatible_workload"),
+            ("metrics", dict(a, repeats=[dict(image_sha256="a", replay_study_sha256="changed")]), "incompatible_workload"),
             ("metrics", dict(a, dependencies={}), "incompatible_environment"),
-            ("metrics", dict(a, repeats=[dict(image_sha256="b")]), "fail"),
+            ("metrics", dict(a, repeats=[dict(image_sha256="b", replay_study_sha256="study")]), "fail"),
         ):
             self.assertEqual(perf.comparison(old, dict(old, **{field:change}))[0], expected)
+
+    def test_live_stamps_must_agree_with_reported_latency(self):
+        samples = [dict(revision=1, commitNs="100000", observedNs="200000", ms=0.1)]
+        window = dict(cycle=0, warmup=True, revision=1, committed=1, unseenRevisions=0,
+                      admission_ms=perf.summary([0.1]), commitToAdmission=samples)
+        metrics = dict(final=dict(revision=1), browser="test", display={"dpr":1}, lock_sha256="x",
+                       windows=[window])
+        perf.validate_live(metrics, {"cycles":0})
+        samples[0]["observedNs"] = "50000"
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            perf.validate_live(metrics, {"cycles":0})

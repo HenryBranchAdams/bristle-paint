@@ -226,7 +226,8 @@ def read_receipt(directory):
             elif "render.png" not in case["artifacts"]:
                 raise ValueError("missing render.png manifest entry")
             if adapter == "live-performance":
-                if "receipt.json" not in case["artifacts"] or len(metrics.get("windows", [])) != case["workload"]["cycles"] + 1:
+                performance_cases.validate_live(metrics, case["workload"])
+                if "receipt.json" not in case["artifacts"]:
                     raise ValueError("missing sustained live evidence")
             if adapter == "native-performance":
                 performance_cases.validate(metrics, case["workload"])
@@ -271,14 +272,7 @@ def compare(base, candidate, output):
             elif adapter in ("render-time", "native-performance", "live-performance") and current["environment"] != previous["environment"]:
                 status = "incompatible_environment"
             elif adapter == "live-performance":
-                a, b = old["metrics"], r["metrics"]
-                if any(a[k] != b[k] for k in ("browser", "display", "lock_sha256")):
-                    status = "incompatible_environment"
-                elif a["final"] != b["final"]:
-                    status, detail = "fail", "native-validated final surface changed"
-                else:
-                    detail = "Post-warmup per-window median commit to CPU admission (ms): " + " → ".join(
-                        str([w["admission_ms"]["median"] for w in m["windows"] if not w["warmup"]]) for m in (a, b))
+                status, detail = performance_cases.compare_live(old["metrics"], r["metrics"])
             elif adapter == "native-performance":
                 status, detail = performance_cases.comparison(old, r)
             elif adapter == "render-time":
