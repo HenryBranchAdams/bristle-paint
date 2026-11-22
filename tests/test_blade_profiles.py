@@ -8,15 +8,22 @@ import unittest
 from test_relief_replay import cli, ROOT
 
 sys.path.insert(0, str(ROOT / "bench"))
-from blade_profiles import Engine, panel, run
+from blade_profiles import Engine, SLOPE, heights, panel, run, stroke
+from paint import session_binding, session_engine
 
 
 class BladeProfiles(unittest.TestCase):
     def test_matched_panel(self):
+        # Verify the library before the benchmark loads it in this process.
+        session_binding()
         with TemporaryDirectory() as temp:
             out = Path(temp)
             run(out)
-            rows = json.loads((out / "measurements.json").read_text())["profiles"]
+            measurements = json.loads((out / "measurements.json").read_text())
+        rows = measurements["profiles"]
+        for profile, controls in measurements["controls"].items():
+            for result in controls.values():
+                self.assertLess(result["mean_um"], rows[profile]["slope"]["mean_um"])
         knife, card, edge = (rows[p] for p in ("knife", "card", "compliant_edge"))
         for result in rows.values():
             set_coat = result["set"]
@@ -25,6 +32,9 @@ class BladeProfiles(unittest.TestCase):
                 self.assertEqual(set_coat[field], result["set-probe"][field])
             self.assertEqual(result["set-probe"]["stroke"]["picked_up"], 0)
             self.assertGreater(result["wet"]["stroke"]["picked_up"], 0)
+            self.assertGreater(result["wet"]["front_peak_gain_um"], 1)
+            self.assertGreater(result["return"]["stroke"]["picked_up"],
+                               result["wet"]["stroke"]["picked_up"])
             self.assertGreater(result["receiver"]["receiver_donor"], 1)
             self.assertEqual(result["discard"]["blade"]["load"], 0)
             for checkpoint in result.values():
@@ -37,9 +47,30 @@ class BladeProfiles(unittest.TestCase):
         self.assertGreater(edge["wet"]["stroke"]["displaced_volume"],
                            1.5 * knife["wet"]["stroke"]["displaced_volume"])
 
+    def test_aged_underpaint_support_is_independent_of_action_type(self):
+        for profile in ("card", "compliant_edge"):
+            doc, labels = panel(profile)
+            with self.subTest(profile=profile):
+                samples = []
+                for delay in (dict(op="wait", seconds=52),
+                              stroke("blade", [[0, 130, 20, 0, 90], [52000, 130, 20, 0, 90]])):
+                    with session_engine(doc) as engine:
+                        for label, action in zip(labels, doc["actions"], strict=True):
+                            if label == "set-probe":
+                                continue  # Leave both surfaces untouched until the loaded pull.
+                            engine.apply(delay if label == "set" else action)
+                            if label == "slope":
+                                samples.append((engine.stats(), heights(engine, SLOPE)))
+                                break
+                (wait_stats, wait_height), (hover_stats, hover_height) = samples
+                self.assertEqual(wait_stats["time_seconds"], hover_stats["time_seconds"])
+                self.assertAlmostEqual(wait_stats["last_stroke"]["deposited"],
+                                       hover_stats["last_stroke"]["deposited"], delta=.0001)
+                self.assertLess(max(abs(a - b) for a, b in zip(wait_height, hover_height, strict=True)), .0001)
+
     def test_explicit_profile_validation_and_journal_replay(self):
         doc, _ = panel("compliant_edge")
-        for fields in (dict(profile="other"), dict(profile_version=2), dict(kind="pad")):
+        for fields in (dict(profile="other"), dict(profile_version=2), dict(profile_flex_um=99), dict(kind="pad")):
             broken = dict(doc, tools={"blade": dict(doc["tools"]["blade"], **fields)})
             with self.assertRaises(ValueError):
                 Engine(broken)

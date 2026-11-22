@@ -65,8 +65,11 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
     // The support excludes mobile paint, so the blade cannot ride the bank
     // it is pushing. The rigid card translates with the supported center.
     // Each part of the yielding edge can deflect from that datum.
-    const auto support = [thickness](const Cell &cell) {
-        return cell.ground_um + thickness * cell.bound;
+    const float now = float(step.time);
+    const auto support = [&](const Cell &cell) {
+        if (paint_unit_um > 0.)
+            return firm_surface_um(cell, now);
+        return thickness * std::max(0., RidgeFlow::height(cell) - mobile_depth(cell, now));
     };
     const auto support_at = [&](double x, double y) {
         const double gx = std::clamp(x / pitch - .5, 0., double(w - 1));
@@ -81,7 +84,7 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
         return (1. - fy) * top_support + fy * bottom_support;
     };
     const double datum = profiled ? support_at(cx - .5 * sweep_x, cy - .5 * sweep_y) : 0.;
-    const double flex = 45. * pressure;
+    const double flex = tool.profile_flex_um * pressure;
     const auto coverage = [&](double local_x, double local_y) {
         // A slight taper rounds the blade ends. The subcell ramp keeps the
         // edge footprint from disappearing between two material rows.

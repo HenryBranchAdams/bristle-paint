@@ -269,13 +269,17 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
+PRE_KNIFE_PROFILES_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc941e71b90f1e"
+
+
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
     config = json.loads(row["config"])
     # The pre-profile kernel uses the unchanged rigid knife and pad paths.
     # Its history cannot name an explicit profile that it could not execute.
-    if row["engine"] == "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc941e71b90f1e" and all(
-            "profile" not in spec and "profile_version" not in spec for spec in config.get("tools", {}).values()):
+    if row["engine"] == PRE_KNIFE_PROFILES_ENGINE and all(
+            {"profile", "profile_version", "profile_flex_um"}.isdisjoint(spec)
+            for spec in config.get("tools", {}).values()):
         return config, row["engine"]
     if row["engine"] not in (ENGINE_ID,*RECENT_COMPATIBLE_ENGINES,STORE_ORIGIN_ENGINE,RANGE_WIPE_ENGINE,PRE_RANGE_WIPE_ENGINE,SWEPT_PRESSURE_ENGINE,RESOLVED_CONTACT_ENGINE,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
