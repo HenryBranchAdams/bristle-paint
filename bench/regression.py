@@ -388,6 +388,7 @@ def oil_journal(folder):
     # example. Opening it again must preserve the strokes already authored.
     from engine import config_of, reduce_view
     study=json.loads((ROOT/"studies/artist-flat.json").read_text())
+    study["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
     parent,branch=folder/"blank-oil.sqlite",folder/"oil-fork.sqlite"
     empty=cli("serve",parent,"--oil",requests=[dict(op="quit")])[0]
     assert empty["revision"]==0 and empty["supplied"]==0
@@ -413,8 +414,8 @@ def oil_journal(folder):
     assert responses[-2]["revision"]==len(exported["actions"])
     cli("export",fast,fast_doc)
     recipe=json.loads(fast_doc.read_text())
-    old_fast = {k: v for k, v in exported.items() if k != "leveling"}
-    assert recipe == dict(old_fast, wet_rework=dict(old_fast["wet_rework"], pressure_solver="fast"))
+    fast_config = {k: v for k, v in exported.items() if k != "leveling"}
+    assert recipe == dict(fast_config, wet_rework=dict(fast_config["wet_rework"], pressure_solver="fast"))
     with Engine(recipe) as fast_brush:
         for action in recipe["actions"]: fast_brush.apply(action)
         cell_heights=fast_brush.surface("amount",crop)
@@ -423,6 +424,9 @@ def oil_journal(folder):
         assert report["native_mobile_volume"]==math.fsum(fast_brush.surface("mobile",crop))/fast_brush.pixels_per_unit**2
     reopened=cli("serve",fast,requests=[dict(op="observe",crop=crop,paint_summary=True),dict(op="quit")])[-2]
     assert reopened["paint_summary"]==report and reopened["revision_id"]==responses[-2]["revision_id"]
+    old_ground = {k: v for k, v in exported["canvas"]["ground_map"].items() if k != "tip_transfer"}
+    old_canvas = dict(exported["canvas"], ground_map=old_ground)
+    old_fast = dict(fast_config, canvas=old_canvas)
     previous_fast_doc = folder/"prior-oil-fast.json"
     previous_fast_doc.write_text(json.dumps(old_fast))
     previous_fast = folder/"prior-oil-fast.sqlite"
@@ -432,7 +436,7 @@ def oil_journal(folder):
     cli("export",previous_fast,previous_fast_export)
     assert json.loads(previous_fast_export.read_text()) == old_fast
     # Reopening a prior starter with --oil must retain its saved setup.
-    previous=dict(exported)
+    previous=dict(exported, canvas=old_canvas)
     previous.pop("bundle_contact")
     old_file=folder/"prior-flat.json"
     old_file.write_text(json.dumps(previous))

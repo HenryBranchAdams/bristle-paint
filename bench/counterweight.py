@@ -237,6 +237,7 @@ def main():
     parser.add_argument("archive", type=Path, help="Counterweight - Stroke Record.zip")
     parser.add_argument("--output", type=Path, help="folder for images and receipts")
     parser.add_argument("--whole", action="store_true", help="replay the full 2400 × 2400 canvas")
+    parser.add_argument("--current-oil", action="store_true", help="use the saved local tip transfer and fast pressure solve")
     parser.add_argument("--first", type=int, default=PASSAGE[0])
     parser.add_argument("--last", type=int, default=PASSAGE[1])
     parser.add_argument("--deadline", type=float, default=75., help="wall seconds allowed in each arm after the prefix")
@@ -253,6 +254,9 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     crop = None if args.whole else CROP
     spec, actions, settings, roi = document(args.archive, crop)
+    if args.current_oil:
+        spec["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
+        spec["wet_rework"]["pressure_solver"] = "fast"
     last = args.last
     if timed:
         actions[args.first - 1] = {"op": "wait", "seconds": args.profile_wait}
@@ -264,6 +268,8 @@ def main():
         write_report(output / "prefix.json", dict(gesture_sha256=GESTURE_SHA, native_id=engine.NATIVE_ID,
                      platform=platform.platform(), revision=args.first - 1, last_action=last,
                      profile_wait_seconds=args.profile_wait,
+                     tip_transfer=spec["canvas"]["ground_map"].get("tip_transfer"),
+                     pressure_solver=spec["wet_rework"].get("pressure_solver"),
                      settings=settings, crop=crop, roi=ROI, prefix_s=prefix, start=start))
         print(f"Completed common prefix through action {args.first - 1}", flush=True)
         run_arm(paint, actions, args.first, last, roi, None, args.deadline, output)

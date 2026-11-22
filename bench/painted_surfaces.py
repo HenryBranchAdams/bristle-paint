@@ -97,22 +97,22 @@ def setup(support):
     return doc,load,path,next_strokes,width,span,rect,target
 
 
-def coat(brush,case):
+def coat(brush,case,rows):
     ground=np.asarray(brush.surface("ground_um")).reshape(brush.height,brush.width)
     field=np.zeros_like(ground)
     if case=="bare":
         height=0.
     elif case.startswith("thin"):
         height=6.
-        field[:100]=height
+        field[:rows]=height
     elif case=="built conforming":
         height=80.
-        field[:100]=height
+        field[:rows]=height
     else:
         height=80.
         # Fill to a plane with the same total dose as the conforming coat.
         # Peaks above the plane stay exposed. The real map has tall outliers.
-        exposed=ground[:100]
+        exposed=ground[:rows]
         low, high=float(exposed.min()), float(exposed.max())+height
         for _ in range(30):
             level=.5*(low+high)
@@ -121,8 +121,8 @@ def coat(brush,case):
                 low=level
             else:
                 high=level
-        field[:100]=np.maximum(0.,high-exposed)
-        assert abs(field[:100].mean(dtype=float)-height)<.001
+        field[:rows]=np.maximum(0.,high-exposed)
+        assert abs(field[:rows].mean(dtype=float)-height)<.001
     assert field.min()>=0
     unit_um=brush.config["canvas"]["ground_map"]["paint_unit_um"]
     return np.ascontiguousarray(field/unit_um,dtype=np.float32),height
@@ -166,12 +166,12 @@ def replay(context,case,value,wipe="Wipe left"):
     doc,load,path,next_strokes,width,span,rect,target=context
     with Engine(doc) as brush:
         lib=brush.lib
-        field,height=coat(brush,case)
+        field,height=coat(brush,case,rect[3])
         assert lib.seed_old_coat(brush.handle,field,field.size,case=="thin wet")
         brush.tracer_in_use=True
         before=np.asarray(brush.surface("tracer",rect)).reshape(rect[3],rect[2]).copy()
         backdrop=image_at(brush,rect).copy()
-        seeded=field[:100,:rect[2]]
+        seeded=field[:rect[3],:rect[2]]
         prior_height=np.asarray(brush.surface("free_surface_um",rect),dtype=float)
         existing=dict(mean_coat_um=float(seeded.mean(dtype=float)*doc["canvas"]["ground_map"]["paint_unit_um"]),
                       covered=float((seeded>0).mean()),relative_head_shift_um=height,

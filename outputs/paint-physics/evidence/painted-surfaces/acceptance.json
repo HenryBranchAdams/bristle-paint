@@ -1,0 +1,1831 @@
+{
+  "kernel": "f788d8ea2aacb042",
+  "brush_width_mm": 3,
+  "material_pitch_um": 50,
+  "travel_brush_widths": 4,
+  "pressure_displacement": false,
+  "resting_flow": false,
+  "notes": "Fresh and old are the native volumes of untagged and tagged paint. The shape probe sums the integrated tip footprint at each tap before the grain term. The pickup and wet-face interventions apply on the first pass. The two clean receivers use the stock transfer rule.",
+  "rows": [
+    {
+      "support": "smooth",
+      "thickness_um": 6.0,
+      "pressure": 0.58,
+      "case": "set",
+      "wet": false,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "356a64aec9cbb65ab183d408fc1d3efeaedf3a4142df558efe8733aaba5f690c",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1713.874265803664,
+        "open_demand": 329.38812908307114,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 312.2269033696256,
+        "potential_pickup": 0.0,
+        "from_tip": 61.886324490270454,
+        "tip_old": 0.0,
+        "from_skin": 82.88118456619787,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 144.76750905646827,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 144.76750905646827
+      },
+      "body_flank": {
+        "volume": 4.458346513769349,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 4.458346513769349
+      },
+      "landed": 159.8898,
+      "lift_film": 0.57734,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 41.38502502441406,
+        "mean": 1.705491304397583,
+        "covered_5um": 6429
+      },
+      "stock_after_lift": {
+        "tip": 99.64139974117279,
+        "belly": 663.4980115890503,
+        "skin": 11.669561326503754,
+        "pocket": 38.03680229187012
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.56723,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.7408,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 0.000135,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 6.0,
+      "pressure": 0.58,
+      "case": "set held",
+      "wet": false,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "356a64aec9cbb65ab183d408fc1d3efeaedf3a4142df558efe8733aaba5f690c",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1713.874265803664,
+        "open_demand": 329.38812908307114,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 312.2269033696256,
+        "potential_pickup": 0.0,
+        "from_tip": 61.886324490270454,
+        "tip_old": 0.0,
+        "from_skin": 82.88118456619787,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 144.76750905646827,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 144.76750905646827
+      },
+      "body_flank": {
+        "volume": 4.458346513769349,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 4.458346513769349
+      },
+      "landed": 159.8898,
+      "lift_film": 0.57734,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 41.38502502441406,
+        "mean": 1.705491304397583,
+        "covered_5um": 6429
+      },
+      "stock_after_lift": {
+        "tip": 99.64139974117279,
+        "belly": 663.4980115890503,
+        "skin": 11.669561326503754,
+        "pocket": 38.03680229187012
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.56723,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.7408,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 0.000135,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 6.0,
+      "pressure": 0.58,
+      "case": "wet",
+      "wet": true,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "356a64aec9cbb65ab183d408fc1d3efeaedf3a4142df558efe8733aaba5f690c",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1717.1052268808257,
+        "open_demand": 372.4069336340863,
+        "wet_boost_demand": 6.699676438892373,
+        "grain_demand": 327.58455435228575,
+        "potential_pickup": 113.38532918919206,
+        "from_tip": 50.698988208016374,
+        "tip_old": 0.09072587260412449,
+        "from_skin": 109.47250005379536,
+        "skin_old": 40.93946937789422
+      },
+      "body_tip": {
+        "volume": 160.1714882618125,
+        "prior_pigment": 41.030195250498515,
+        "fresh_pigment": 119.141293011314
+      },
+      "body_flank": {
+        "volume": 14.218984234308358,
+        "prior_pigment": 8.919958852278226,
+        "fresh_pigment": 5.299025382030135
+      },
+      "landed": 186.23842,
+      "lift_film": 0.76545,
+      "old_pickup": 122.54745535539023,
+      "old_reprint": 52.663754732108174,
+      "fresh_depth_um": {
+        "maximum": 39.760162353515625,
+        "mean": 1.4247963428497314,
+        "covered_5um": 6066
+      },
+      "stock_after_lift": {
+        "tip": 105.59204499998305,
+        "belly": 670.4599350118078,
+        "skin": 67.20077913999557,
+        "pocket": 65.79192991741002
+      },
+      "old_after_lift": {
+        "tip": 0.731627949673566,
+        "belly": 0.4430170231808006,
+        "skin": 57.42348754405975,
+        "pocket": 11.285578219845775
+      },
+      "prints": [
+        {
+          "deposit": 121.38038,
+          "old": 26.79826816235666
+        },
+        {
+          "deposit": 83.0867,
+          "old": 2.5410330980247022
+        }
+      ],
+      "max_native_balance": 0.000135,
+      "max_tracer_balance": 2.1288920898143715e-05
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 6.0,
+      "pressure": 0.58,
+      "case": "wet held",
+      "wet": true,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "356a64aec9cbb65ab183d408fc1d3efeaedf3a4142df558efe8733aaba5f690c",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1713.4949946740537,
+        "open_demand": 329.3671590028842,
+        "wet_boost_demand": 6.490082907847935,
+        "grain_demand": 316.10678191692574,
+        "potential_pickup": 399.6616331877856,
+        "from_tip": 62.015587381244806,
+        "tip_old": 0.0,
+        "from_skin": 83.9821230211371,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 145.99771040238193,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 145.99771040238193
+      },
+      "body_flank": {
+        "volume": 3.750525599783913,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 3.750525599783913
+      },
+      "landed": 159.73842,
+      "lift_film": 0.57467,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 38.57666778564453,
+        "mean": 1.7038763761520386,
+        "covered_5um": 6508
+      },
+      "stock_after_lift": {
+        "tip": 99.6550543308258,
+        "belly": 663.4904298782349,
+        "skin": 11.697938352823257,
+        "pocket": 38.153770089149475
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.63343,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.76855,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 8.9e-05,
+      "max_tracer_balance": 5.851006790180691e-09
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 6.0,
+      "pressure": 0.58,
+      "case": "wet without boost",
+      "wet": true,
+      "uptake": true,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "356a64aec9cbb65ab183d408fc1d3efeaedf3a4142df558efe8733aaba5f690c",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1717.1578719857503,
+        "open_demand": 372.45595435471853,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 321.80179873500833,
+        "potential_pickup": 113.35286107157417,
+        "from_tip": 50.60207928526819,
+        "tip_old": 0.07601705882411827,
+        "from_skin": 108.98135531492383,
+        "skin_old": 40.49875894212988
+      },
+      "body_tip": {
+        "volume": 159.58343460019313,
+        "prior_pigment": 40.57477600095439,
+        "fresh_pigment": 119.00865859923877
+      },
+      "body_flank": {
+        "volume": 14.354354099481288,
+        "prior_pigment": 9.047826363037398,
+        "fresh_pigment": 5.306527736443889
+      },
+      "landed": 185.73992,
+      "lift_film": 0.76793,
+      "old_pickup": 122.51264579241095,
+      "old_reprint": 52.297268777466726,
+      "fresh_depth_um": {
+        "maximum": 39.760162353515625,
+        "mean": 1.4233882427215576,
+        "covered_5um": 6065
+      },
+      "stock_after_lift": {
+        "tip": 105.63875254183222,
+        "belly": 670.5149306585081,
+        "skin": 67.44262826442719,
+        "pocket": 65.91206695325673
+      },
+      "old_after_lift": {
+        "tip": 0.740129971272836,
+        "belly": 0.4499711242351623,
+        "skin": 57.65230453014374,
+        "pocket": 11.372980530068162
+      },
+      "prints": [
+        {
+          "deposit": 121.51722,
+          "old": 26.91132234287483
+        },
+        {
+          "deposit": 83.131,
+          "old": 2.5595357439445583
+        }
+      ],
+      "max_native_balance": 0.000213,
+      "max_tracer_balance": 1.4470582790693243e-05
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 6.0,
+      "pressure": 0.58,
+      "case": "wet held without boost",
+      "wet": true,
+      "uptake": false,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "356a64aec9cbb65ab183d408fc1d3efeaedf3a4142df558efe8733aaba5f690c",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1713.8049052087756,
+        "open_demand": 329.5504763665257,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 312.4867238286845,
+        "potential_pickup": 399.7148751317652,
+        "from_tip": 61.55328884628272,
+        "tip_old": 0.0,
+        "from_skin": 83.51948481319572,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 145.07277365947846,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 145.07277365947846
+      },
+      "body_flank": {
+        "volume": 3.751195509214505,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 3.751195509214505
+      },
+      "landed": 158.75013,
+      "lift_film": 0.5767,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 38.57666778564453,
+        "mean": 1.6933348178863525,
+        "covered_5um": 6416
+      },
+      "stock_after_lift": {
+        "tip": 99.88990390300751,
+        "belly": 663.7544651031494,
+        "skin": 11.845742255449295,
+        "pocket": 38.49536085128784
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.94659,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.93728,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 8.3e-05,
+      "max_tracer_balance": 5.841684469487518e-09
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "set",
+      "wet": false,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "f1d6958a671a8fa3a338a6eabe16a1724665a66a17c8fae123f1390206658326",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1713.8276881967079,
+        "open_demand": 329.03665663130784,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 317.00247208754365,
+        "potential_pickup": 0.0,
+        "from_tip": 62.58678885448727,
+        "tip_old": 0.0,
+        "from_skin": 83.11229903568065,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 145.69908789016787,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 145.69908789016787
+      },
+      "body_flank": {
+        "volume": 4.882149825645584,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 4.882149825645584
+      },
+      "landed": 161.40993,
+      "lift_film": 0.58199,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 41.91006088256836,
+        "mean": 1.7217060327529907,
+        "covered_5um": 6528
+      },
+      "stock_after_lift": {
+        "tip": 99.3438503742218,
+        "belly": 663.0499181747437,
+        "skin": 11.397990345954895,
+        "pocket": 37.53387652337551
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.04485,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.4776,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 4.5e-05,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "set held",
+      "wet": false,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "f1d6958a671a8fa3a338a6eabe16a1724665a66a17c8fae123f1390206658326",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1713.8276881967079,
+        "open_demand": 329.03665663130784,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 317.00247208754365,
+        "potential_pickup": 0.0,
+        "from_tip": 62.58678885448727,
+        "tip_old": 0.0,
+        "from_skin": 83.11229903568065,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 145.69908789016787,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 145.69908789016787
+      },
+      "body_flank": {
+        "volume": 4.882149825645584,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 4.882149825645584
+      },
+      "landed": 161.40993,
+      "lift_film": 0.58199,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 41.91006088256836,
+        "mean": 1.7217060327529907,
+        "covered_5um": 6528
+      },
+      "stock_after_lift": {
+        "tip": 99.3438503742218,
+        "belly": 663.0499181747437,
+        "skin": 11.397990345954895,
+        "pocket": 37.53387652337551
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.04485,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.4776,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 4.5e-05,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet",
+      "wet": true,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "f1d6958a671a8fa3a338a6eabe16a1724665a66a17c8fae123f1390206658326",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1718.894487602629,
+        "open_demand": 415.8865018337183,
+        "wet_boost_demand": 49.30904186905968,
+        "grain_demand": 381.79832934812714,
+        "potential_pickup": 311.73657888193475,
+        "from_tip": 25.569387499316548,
+        "tip_old": 0.22470379119473227,
+        "from_skin": 145.91169380249488,
+        "skin_old": 97.72691339610543
+      },
+      "body_tip": {
+        "volume": 171.48108130181137,
+        "prior_pigment": 97.95161718730023,
+        "fresh_pigment": 73.52946411451111
+      },
+      "body_flank": {
+        "volume": 49.04853632451925,
+        "prior_pigment": 40.53084616033598,
+        "fresh_pigment": 8.51769016418327
+      },
+      "landed": 234.28769,
+      "lift_film": 1.44454,
+      "old_pickup": 331.21841652351,
+      "old_reprint": 145.21670864600407,
+      "fresh_depth_um": {
+        "maximum": 37.144996643066406,
+        "mean": 0.9500904679298401,
+        "covered_5um": 4116
+      },
+      "stock_after_lift": {
+        "tip": 118.38575282501915,
+        "belly": 684.6387965257745,
+        "skin": 116.17515593767166,
+        "pocket": 150.46654391288757
+      },
+      "old_after_lift": {
+        "tip": 1.5940782539073552,
+        "belly": 0.6756122248916654,
+        "skin": 113.03985506296158,
+        "pocket": 70.69218069314957
+      },
+      "prints": [
+        {
+          "deposit": 176.00414,
+          "old": 92.61929420124957
+        },
+        {
+          "deposit": 110.95323,
+          "old": 19.620679138018406
+        }
+      ],
+      "max_native_balance": 0.000101,
+      "max_tracer_balance": 3.815155089625932e-05
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet held",
+      "wet": true,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "f1d6958a671a8fa3a338a6eabe16a1724665a66a17c8fae123f1390206658326",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1712.7215879891367,
+        "open_demand": 328.929638082431,
+        "wet_boost_demand": 18.136404701170733,
+        "grain_demand": 328.9296381462907,
+        "potential_pickup": 623.7154937023712,
+        "from_tip": 63.229886165235854,
+        "tip_old": 0.0,
+        "from_skin": 85.77650718715334,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 149.0063933523892,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 149.0063933523892
+      },
+      "body_flank": {
+        "volume": 2.9939190948333634,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 2.9939190948333634
+      },
+      "landed": 161.57625,
+      "lift_film": 0.57279,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 34.89864730834961,
+        "mean": 1.723479986190796,
+        "covered_5um": 6728
+      },
+      "stock_after_lift": {
+        "tip": 99.03597903251648,
+        "belly": 662.8601922988892,
+        "skin": 11.210452198982239,
+        "pocket": 38.05266235768795
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.12216,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.52877,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 1.8e-05,
+      "max_tracer_balance": 6.060417945263907e-09
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet without boost",
+      "wet": true,
+      "uptake": true,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "f1d6958a671a8fa3a338a6eabe16a1724665a66a17c8fae123f1390206658326",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1718.844262126824,
+        "open_demand": 416.3442324437698,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 335.3288357589686,
+        "potential_pickup": 311.7412590108613,
+        "from_tip": 25.333363146300066,
+        "tip_old": 0.11040265052730812,
+        "from_skin": 141.5674416681163,
+        "skin_old": 93.45261277221546
+      },
+      "body_tip": {
+        "volume": 166.90080481441774,
+        "prior_pigment": 93.563015422744,
+        "fresh_pigment": 73.33778939167371
+      },
+      "body_flank": {
+        "volume": 50.289953823726904,
+        "prior_pigment": 41.747837257852915,
+        "fresh_pigment": 8.542116565873991
+      },
+      "landed": 230.55095,
+      "lift_film": 1.49236,
+      "old_pickup": 331.23526342528544,
+      "old_reprint": 141.65312233468265,
+      "fresh_depth_um": {
+        "maximum": 37.144996643066406,
+        "mean": 0.9482435584068298,
+        "covered_5um": 4107
+      },
+      "stock_after_lift": {
+        "tip": 118.46158014001776,
+        "belly": 684.7797064888291,
+        "skin": 116.81232261657715,
+        "pocket": 153.36638641357422
+      },
+      "old_after_lift": {
+        "tip": 1.634168249056529,
+        "belly": 0.7343458711839048,
+        "skin": 113.66338968276978,
+        "pocket": 73.55025614798069
+      },
+      "prints": [
+        {
+          "deposit": 171.49668,
+          "old": 88.06248481542339
+        },
+        {
+          "deposit": 112.90249,
+          "old": 21.54562191585086
+        }
+      ],
+      "max_native_balance": 0.000204,
+      "max_tracer_balance": 3.555167955937577e-05
+    },
+    {
+      "support": "smooth",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet held without boost",
+      "wet": true,
+      "uptake": false,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "f1d6958a671a8fa3a338a6eabe16a1724665a66a17c8fae123f1390206658326",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1713.5023215730805,
+        "open_demand": 329.41500969293804,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 317.54422468267626,
+        "potential_pickup": 624.8290360034155,
+        "from_tip": 61.791520426853694,
+        "tip_old": 0.0,
+        "from_skin": 84.63772391782199,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 146.42924434467588,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 146.42924434467588
+      },
+      "body_flank": {
+        "volume": 2.9944574091981178,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 2.9944574091981178
+      },
+      "landed": 158.80749,
+      "lift_film": 0.57955,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 34.89864730834961,
+        "mean": 1.6939465999603271,
+        "covered_5um": 6518
+      },
+      "stock_after_lift": {
+        "tip": 99.80962431430817,
+        "belly": 663.6462726593018,
+        "skin": 11.844673067331314,
+        "pocket": 38.62747560441494
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 95.92596,
+          "old": 0.0
+        },
+        {
+          "deposit": 72.93738,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 3.2e-05,
+      "max_tracer_balance": 6.24140739091672e-09
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "set",
+      "wet": false,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1687.9205021260086,
+        "open_demand": 324.23468448356994,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 314.94332976190174,
+        "potential_pickup": 0.0,
+        "from_tip": 61.36053810603755,
+        "tip_old": 0.0,
+        "from_skin": 83.01267104414444,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 144.37320915018194,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 144.37320915018194
+      },
+      "body_flank": {
+        "volume": 5.617258705840964,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 5.617258705840964
+      },
+      "landed": 159.95944,
+      "lift_film": 0.56279,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 41.08133316040039,
+        "mean": 1.7062339782714844,
+        "covered_5um": 6579
+      },
+      "stock_after_lift": {
+        "tip": 99.89794397354126,
+        "belly": 663.8023347854614,
+        "skin": 11.444014132022858,
+        "pocket": 37.631859824061394
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 94.04126,
+          "old": 0.0
+        },
+        {
+          "deposit": 70.61324,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 8.3e-05,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "set held",
+      "wet": false,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1687.9205021260086,
+        "open_demand": 324.23468448356994,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 314.94332976190174,
+        "potential_pickup": 0.0,
+        "from_tip": 61.36053810603755,
+        "tip_old": 0.0,
+        "from_skin": 83.01267104414444,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 144.37320915018194,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 144.37320915018194
+      },
+      "body_flank": {
+        "volume": 5.617258705840964,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 5.617258705840964
+      },
+      "landed": 159.95944,
+      "lift_film": 0.56279,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 41.08133316040039,
+        "mean": 1.7062339782714844,
+        "covered_5um": 6579
+      },
+      "stock_after_lift": {
+        "tip": 99.89794397354126,
+        "belly": 663.8023347854614,
+        "skin": 11.444014132022858,
+        "pocket": 37.631859824061394
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 94.04126,
+          "old": 0.0
+        },
+        {
+          "deposit": 70.61324,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 8.3e-05,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet",
+      "wet": true,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1696.0107114110485,
+        "open_demand": 410.18029520388114,
+        "wet_boost_demand": 48.7897876680042,
+        "grain_demand": 377.27148878787415,
+        "potential_pickup": 312.83879275681807,
+        "from_tip": 24.906605319483415,
+        "tip_old": 0.22521755031075763,
+        "from_skin": 144.05683430646712,
+        "skin_old": 95.92290804730368
+      },
+      "body_tip": {
+        "volume": 168.96343962594997,
+        "prior_pigment": 96.14812559761475,
+        "fresh_pigment": 72.81531402833524
+      },
+      "body_flank": {
+        "volume": 50.770086350363584,
+        "prior_pigment": 41.48655858196258,
+        "fresh_pigment": 9.283527768400996
+      },
+      "landed": 232.63452,
+      "lift_film": 1.46685,
+      "old_pickup": 331.62941161931224,
+      "old_reprint": 144.23775042075184,
+      "fresh_depth_um": {
+        "maximum": 36.11078643798828,
+        "mean": 0.9428988695144653,
+        "covered_5um": 4131
+      },
+      "stock_after_lift": {
+        "tip": 118.5900733098315,
+        "belly": 685.0794871756807,
+        "skin": 118.16827923059464,
+        "pocket": 149.8926067352295
+      },
+      "old_after_lift": {
+        "tip": 1.5724144820051151,
+        "belly": 0.6821888171398314,
+        "skin": 115.01481014490128,
+        "pocket": 70.12228494882584
+      },
+      "prints": [
+        {
+          "deposit": 175.75857,
+          "old": 94.21008325036011
+        },
+        {
+          "deposit": 110.97618,
+          "old": 20.555414760227208
+        }
+      ],
+      "max_native_balance": 9.3e-05,
+      "max_tracer_balance": 3.9852549377883406e-05
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet held",
+      "wet": true,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1686.630924998221,
+        "open_demand": 324.425201252871,
+        "wet_boost_demand": 13.18767071053884,
+        "grain_demand": 324.4252012019143,
+        "potential_pickup": 611.3214660473857,
+        "from_tip": 61.54022139669159,
+        "tip_old": 0.0,
+        "from_skin": 85.5578495245309,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 147.09807092122256,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 147.09807092122256
+      },
+      "body_flank": {
+        "volume": 3.3646477977083626,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 3.3646477977083626
+      },
+      "landed": 159.17313,
+      "lift_film": 0.55658,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 34.619667053222656,
+        "mean": 1.69784677028656,
+        "covered_5um": 6710
+      },
+      "stock_after_lift": {
+        "tip": 99.76416563987732,
+        "belly": 663.9172382354736,
+        "skin": 11.453849047422409,
+        "pocket": 38.42721253633499
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 94.37862,
+          "old": 0.0
+        },
+        {
+          "deposit": 70.80328,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 7.5e-05,
+      "max_tracer_balance": 6.666823537671007e-09
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet without boost",
+      "wet": true,
+      "uptake": true,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1696.0309849254422,
+        "open_demand": 410.81848927092807,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 331.0802417854656,
+        "potential_pickup": 312.83633614540025,
+        "from_tip": 24.680796471878025,
+        "tip_old": 0.11106137881990735,
+        "from_skin": 139.85048166084198,
+        "skin_old": 91.76318326237833
+      },
+      "body_tip": {
+        "volume": 164.53127813272158,
+        "prior_pigment": 91.87424464119916,
+        "fresh_pigment": 72.65703349152241
+      },
+      "body_flank": {
+        "volume": 52.06007914299765,
+        "prior_pigment": 42.758622821526494,
+        "fresh_pigment": 9.301456321471148
+      },
+      "landed": 229.11335,
+      "lift_film": 1.51492,
+      "old_pickup": 331.6298502911316,
+      "old_reprint": 140.8616143792321,
+      "fresh_depth_um": {
+        "maximum": 36.110782623291016,
+        "mean": 0.9413519501686096,
+        "covered_5um": 4120
+      },
+      "stock_after_lift": {
+        "tip": 118.66967754696088,
+        "belly": 685.2101660748012,
+        "skin": 120.05174994468689,
+        "pocket": 151.32040286064148
+      },
+      "old_after_lift": {
+        "tip": 1.6118418884143466,
+        "belly": 0.74221775168553,
+        "skin": 116.88861036300659,
+        "pocket": 71.5255925655365
+      },
+      "prints": [
+        {
+          "deposit": 171.62836,
+          "old": 90.03311447115107
+        },
+        {
+          "deposit": 117.3083,
+          "old": 26.8687608463837
+        }
+      ],
+      "max_native_balance": 0.000162,
+      "max_tracer_balance": 3.171321324657583e-05
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet held without boost",
+      "wet": true,
+      "uptake": false,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1686.9093477131628,
+        "open_demand": 324.699539462347,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 315.54347934009456,
+        "potential_pickup": 612.016058908599,
+        "from_tip": 60.45474171289588,
+        "tip_old": 0.0,
+        "from_skin": 84.7232070972878,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 145.1779488101837,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 145.1779488101837
+      },
+      "body_flank": {
+        "volume": 3.364965261638797,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 3.364965261638797
+      },
+      "landed": 157.11714,
+      "lift_film": 0.56076,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 34.619667053222656,
+        "mean": 1.675916314125061,
+        "covered_5um": 6540
+      },
+      "stock_after_lift": {
+        "tip": 100.37147283554077,
+        "belly": 664.486346244812,
+        "skin": 11.91879802942276,
+        "pocket": 38.841831028461456
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 94.99404,
+          "old": 0.0
+        },
+        {
+          "deposit": 71.1001,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 6.5e-05,
+      "max_tracer_balance": 6.6895609052153304e-09
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.58,
+      "case": "wet reduced skin",
+      "wet": true,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 0.35,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        28.0,
+        28.0,
+        28.0
+      ],
+      "body_probe": {
+        "shape": 1696.833601473607,
+        "open_demand": 408.2571271292791,
+        "wet_boost_demand": 49.11874705777282,
+        "grain_demand": 375.21398651654107,
+        "potential_pickup": 312.6094776337004,
+        "from_tip": 40.811363744258514,
+        "tip_old": 0.3378140872775297,
+        "from_skin": 108.93902652666497,
+        "skin_old": 67.24723422661222
+      },
+      "body_tip": {
+        "volume": 149.7503902709238,
+        "prior_pigment": 67.5850483138901,
+        "fresh_pigment": 82.1653419570337
+      },
+      "body_flank": {
+        "volume": 63.010804891435846,
+        "prior_pigment": 51.48841873994561,
+        "fresh_pigment": 11.522386151490231
+      },
+      "landed": 224.34715,
+      "lift_film": 1.48907,
+      "old_pickup": 331.5542502846159,
+      "old_reprint": 124.6419616955849,
+      "fresh_depth_um": {
+        "maximum": 35.79545593261719,
+        "mean": 1.0635219812393188,
+        "covered_5um": 4768
+      },
+      "stock_after_lift": {
+        "tip": 111.88531058348599,
+        "belly": 674.9787090159953,
+        "skin": 128.652064204216,
+        "pocket": 164.42653274536133
+      },
+      "old_after_lift": {
+        "tip": 1.625311841693474,
+        "belly": 0.6515509271703195,
+        "skin": 124.8550556898117,
+        "pocket": 79.7804026901722
+      },
+      "prints": [
+        {
+          "deposit": 181.88454,
+          "old": 105.44366739626179
+        },
+        {
+          "deposit": 114.76808,
+          "old": 24.890908956955233
+        }
+      ],
+      "max_native_balance": 6.4e-05,
+      "max_tracer_balance": 4.3344136628320484e-05
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.2,
+      "case": "set",
+      "wet": false,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        8.0,
+        11.171052631578947,
+        16.0
+      ],
+      "body_probe": {
+        "shape": 520.1493305471299,
+        "open_demand": 33.727422904860305,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 19.458175359920304,
+        "potential_pickup": 0.0,
+        "from_tip": 1.790385002626962,
+        "tip_old": 0.0,
+        "from_skin": 6.185634095706888,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 7.97601909833385,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 7.97601909833385
+      },
+      "body_flank": {
+        "volume": 0.014105615076609679,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 0.014105615076609679
+      },
+      "landed": 8.26517,
+      "lift_film": 0.0,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 9.643583297729492,
+        "mean": 0.08816178888082504,
+        "covered_5um": 167
+      },
+      "stock_after_lift": {
+        "tip": 70.79769456386566,
+        "belly": 387.01187086105347,
+        "skin": 48.093296110630035,
+        "pocket": 26.240611493587494
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 5.61223,
+          "old": 0.0
+        },
+        {
+          "deposit": 4.96571,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 0.000111,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.2,
+      "case": "set held",
+      "wet": false,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        8.0,
+        11.171052631578947,
+        16.0
+      ],
+      "body_probe": {
+        "shape": 520.1493305471299,
+        "open_demand": 33.727422904860305,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 19.458175359920304,
+        "potential_pickup": 0.0,
+        "from_tip": 1.790385002626962,
+        "tip_old": 0.0,
+        "from_skin": 6.185634095706888,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 7.97601909833385,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 7.97601909833385
+      },
+      "body_flank": {
+        "volume": 0.014105615076609679,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 0.014105615076609679
+      },
+      "landed": 8.26517,
+      "lift_film": 0.0,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 9.643583297729492,
+        "mean": 0.08816178888082504,
+        "covered_5um": 167
+      },
+      "stock_after_lift": {
+        "tip": 70.79769456386566,
+        "belly": 387.01187086105347,
+        "skin": 48.093296110630035,
+        "pocket": 26.240611493587494
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 5.61223,
+          "old": 0.0
+        },
+        {
+          "deposit": 4.96571,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 0.000111,
+      "max_tracer_balance": 0.0
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.2,
+      "case": "wet",
+      "wet": true,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        8.0,
+        11.131578947368421,
+        16.0
+      ],
+      "body_probe": {
+        "shape": 487.09826433367095,
+        "open_demand": 43.60512075426124,
+        "wet_boost_demand": 29.6868007952417,
+        "grain_demand": 42.24977033620225,
+        "potential_pickup": 49.854391730392464,
+        "from_tip": 2.029577978954519,
+        "tip_old": 0.03964996516794586,
+        "from_skin": 11.550113535436108,
+        "skin_old": 6.708297469855219
+      },
+      "body_tip": {
+        "volume": 13.579691514390632,
+        "prior_pigment": 6.747947435023161,
+        "fresh_pigment": 6.8317440793674695
+      },
+      "body_flank": {
+        "volume": 0.08909609776900082,
+        "prior_pigment": 0.07399493149638016,
+        "fresh_pigment": 0.015101166272620667
+      },
+      "landed": 14.27256,
+      "lift_film": 0.0,
+      "old_pickup": 51.60411962221775,
+      "old_reprint": 7.179003819208556,
+      "fresh_depth_um": {
+        "maximum": 7.338054180145264,
+        "mean": 0.07566457986831665,
+        "covered_5um": 44
+      },
+      "stock_after_lift": {
+        "tip": 71.03950342624844,
+        "belly": 387.12615112150394,
+        "skin": 77.22303685580846,
+        "pocket": 42.35153251886368
+      },
+      "old_after_lift": {
+        "tip": 0.46670450932204943,
+        "belly": 0.18237981081674093,
+        "skin": 31.391708368551917,
+        "pocket": 12.38432300585555
+      },
+      "prints": [
+        {
+          "deposit": 9.21474,
+          "old": 5.30775903349069
+        },
+        {
+          "deposit": 8.00484,
+          "old": 3.529403773151286
+        }
+      ],
+      "max_native_balance": 0.000155,
+      "max_tracer_balance": 1.227353367738715e-05
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.2,
+      "case": "wet held",
+      "wet": true,
+      "uptake": false,
+      "boost": true,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        8.0,
+        11.144736842105264,
+        16.0
+      ],
+      "body_probe": {
+        "shape": 520.9898132231639,
+        "open_demand": 33.06595269553269,
+        "wet_boost_demand": 21.52885841989167,
+        "grain_demand": 32.188336012971405,
+        "potential_pickup": 54.16070403490029,
+        "from_tip": 2.6528321233960175,
+        "tip_old": 0.0,
+        "from_skin": 8.083368766828507,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 10.736200890224518,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 10.736200890224518
+      },
+      "body_flank": {
+        "volume": 0.0049194265466345755,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 0.0049194265466345755
+      },
+      "landed": 11.1393,
+      "lift_film": 0.0,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 9.01602554321289,
+        "mean": 0.11881914734840393,
+        "covered_5um": 400
+      },
+      "stock_after_lift": {
+        "tip": 70.39606785774231,
+        "belly": 386.4889039993286,
+        "skin": 47.072935461997986,
+        "pocket": 25.311423361301422
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 5.1537,
+          "old": 0.0
+        },
+        {
+          "deposit": 4.65475,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 0.000101,
+      "max_tracer_balance": 1.7537331586936489e-09
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.2,
+      "case": "wet without boost",
+      "wet": true,
+      "uptake": true,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        8.0,
+        11.131578947368421,
+        16.0
+      ],
+      "body_probe": {
+        "shape": 485.32541519662743,
+        "open_demand": 43.848210067180744,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 23.685672989240587,
+        "potential_pickup": 50.1254186784082,
+        "from_tip": 1.5707669157099708,
+        "tip_old": 0.01511400138567755,
+        "from_skin": 8.507327300031227,
+        "skin_old": 4.35491380853425
+      },
+      "body_tip": {
+        "volume": 10.078094215741208,
+        "prior_pigment": 4.370027809919942,
+        "fresh_pigment": 5.708066405821268
+      },
+      "body_flank": {
+        "volume": 0.23106664139202257,
+        "prior_pigment": 0.20444074908771245,
+        "fresh_pigment": 0.026625892304310117
+      },
+      "landed": 10.70352,
+      "lift_film": 0.0,
+      "old_pickup": 51.88165722806607,
+      "old_reprint": 4.796965347820672,
+      "fresh_depth_um": {
+        "maximum": 7.356669902801514,
+        "mean": 0.06300322711467743,
+        "covered_5um": 36
+      },
+      "stock_after_lift": {
+        "tip": 71.24440864207757,
+        "belly": 387.43767177648203,
+        "skin": 79.34168462350499,
+        "pocket": 43.56304144859314
+      },
+      "old_after_lift": {
+        "tip": 0.5060363621737451,
+        "belly": 0.19799071088379883,
+        "skin": 33.23817016265821,
+        "pocket": 13.14249878746341
+      },
+      "prints": [
+        {
+          "deposit": 9.65591,
+          "old": 5.681879542914852
+        },
+        {
+          "deposit": 8.28837,
+          "old": 3.7592361374053476
+        }
+      ],
+      "max_native_balance": 0.0001,
+      "max_tracer_balance": 4.2436394167566505e-06
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.2,
+      "case": "wet held without boost",
+      "wet": true,
+      "uptake": false,
+      "boost": false,
+      "skin_multiplier": 1.0,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        8.0,
+        11.144736842105264,
+        16.0
+      ],
+      "body_probe": {
+        "shape": 519.4880903361534,
+        "open_demand": 33.63678551256443,
+        "wet_boost_demand": 0.0,
+        "grain_demand": 19.38633440907086,
+        "potential_pickup": 54.667838382647126,
+        "from_tip": 1.7845369592943472,
+        "tip_old": 0.0,
+        "from_skin": 6.155729852595237,
+        "skin_old": 0.0
+      },
+      "body_tip": {
+        "volume": 7.9402668118895825,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 7.9402668118895825
+      },
+      "body_flank": {
+        "volume": 0.00518557129285945,
+        "prior_pigment": 0.0,
+        "fresh_pigment": 0.00518557129285945
+      },
+      "landed": 8.22426,
+      "lift_film": 0.0,
+      "old_pickup": 0.0,
+      "old_reprint": 0.0,
+      "fresh_depth_um": {
+        "maximum": 8.767736434936523,
+        "mean": 0.08772539347410202,
+        "covered_5um": 157
+      },
+      "stock_after_lift": {
+        "tip": 70.799591422081,
+        "belly": 387.01378059387207,
+        "skin": 48.20782631635666,
+        "pocket": 26.163153111934662
+      },
+      "old_after_lift": {
+        "tip": 0.0,
+        "belly": 0.0,
+        "skin": 0.0,
+        "pocket": 0.0
+      },
+      "prints": [
+        {
+          "deposit": 5.61595,
+          "old": 0.0
+        },
+        {
+          "deposit": 4.96836,
+          "old": 0.0
+        }
+      ],
+      "max_native_balance": 5.7e-05,
+      "max_tracer_balance": 1.7962520360015333e-09
+    },
+    {
+      "support": "prepared",
+      "thickness_um": 20.0,
+      "pressure": 0.2,
+      "case": "wet reduced skin",
+      "wet": true,
+      "uptake": true,
+      "boost": true,
+      "skin_multiplier": 0.35,
+      "before_free_surface": "d4a3dad2c28412988ac4f4057340e9c5ce09f3df171a834082c22dec18371151",
+      "supported": [
+        8.0,
+        11.131578947368421,
+        16.0
+      ],
+      "body_probe": {
+        "shape": 483.0385942788678,
+        "open_demand": 43.45136422077419,
+        "wet_boost_demand": 29.658638052115684,
+        "grain_demand": 42.20425291144546,
+        "potential_pickup": 50.654906833099275,
+        "from_tip": 2.768512931258452,
+        "tip_old": 0.05056628006779856,
+        "from_skin": 4.7990574117548706,
+        "skin_old": 2.831338581531176
+      },
+      "body_tip": {
+        "volume": 7.567570343013319,
+        "prior_pigment": 2.8819048615989775,
+        "fresh_pigment": 4.685665481414342
+      },
+      "body_flank": {
+        "volume": 0.35129401429563867,
+        "prior_pigment": 0.3080768339027997,
+        "fresh_pigment": 0.04321718039283897
+      },
+      "landed": 8.24022,
+      "lift_film": 0.0,
+      "old_pickup": 52.426411666118724,
+      "old_reprint": 3.346774118816037,
+      "fresh_depth_um": {
+        "maximum": 6.408429145812988,
+        "mean": 0.05219680070877075,
+        "covered_5um": 2
+      },
+      "stock_after_lift": {
+        "tip": 70.73957229217507,
+        "belly": 386.72318118266054,
+        "skin": 81.43204248684924,
+        "pocket": 45.70001029968262
+      },
+      "old_after_lift": {
+        "tip": 0.500202869929744,
+        "belly": 0.1823615334279598,
+        "skin": 34.25889093859587,
+        "pocket": 14.138181374728447
+      },
+      "prints": [
+        {
+          "deposit": 10.01492,
+          "old": 5.984153897270297
+        },
+        {
+          "deposit": 8.58868,
+          "old": 4.019977946666744
+        }
+      ],
+      "max_native_balance": 7.6e-05,
+      "max_tracer_balance": 1.788599291785431e-06
+    }
+  ]
+}

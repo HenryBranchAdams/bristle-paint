@@ -1,0 +1,316 @@
+{
+  "native": "2134bdc0f99346eb",
+  "gesture_sha256": "f86187f0de8b5e43a84f837368a7f41363273cb408b777ee8b1420effa13ad1f",
+  "crop": [
+    1240,
+    420,
+    580,
+    600
+  ],
+  "actions": 487,
+  "action_seconds": {
+    "stroke": 103.61338333564345,
+    "wait": 0.6221683330368251,
+    "load": 0.004888299503363669
+  },
+  "tip_transfer": "local_relief",
+  "pressure_solver": "fast",
+  "end": {
+    "rgb_sha256": "73c204362a480d801b8d71e545a31c3e61461776d8805b257f18822749492d23",
+    "fields": {
+      "amount": "ae94c3ea6fd979064a20a9ddb76f99b00907a39eedffdfdf166234e248b07d1b",
+      "mobile": "fd72fcea9250528efcdcc4bfa692bcaaf137edd3d09a042e3e009a07cfe6349c",
+      "bound": "a6245560ff1893d7c08fca4f6a0af29612f1fc5f7be9d0fe989fbb9dd42dc630",
+      "free_surface_um": "a53f809cbb5802ee52fe2b9b52478c74cd2b7429fc44383e144479f630506ef5"
+    },
+    "paint_summary": {
+      "crop": [
+        0,
+        0,
+        580,
+        600
+      ],
+      "cells": 348000,
+      "positive_cells": 348000,
+      "native_volume": 23032.735118947458,
+      "native_mobile_volume": 1203.5022033498105,
+      "mean_thickness_um": 42.35905309231717,
+      "peak_thickness_um": 262.94593811035156
+    },
+    "inspection_s": 0.09992625005543232,
+    "peak_mib": 268.34375
+  },
+  "delta_vs_previous_tip_rule": {
+    "pixels_changed": 1395,
+    "max_channel": 30,
+    "mae_channel": 0.0026551724137931034,
+    "above5": 59,
+    "comparison_sha256": "14c566c4570feb3dce5bb30d9c10f01c622389d6d57446c3d4e926603b39c849"
+  },
+  "stats": {
+    "brushes": {
+      "flat104": {
+        "hairs": 191,
+        "load": 34838.93034,
+        "fill": 0.76,
+        "tip_color": "#263346",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat11": {
+        "hairs": 21,
+        "load": 1275.42101,
+        "fill": 0.84,
+        "tip_color": "#365770",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat122": {
+        "hairs": 224,
+        "load": 0.0,
+        "fill": 0.0,
+        "tip_color": null,
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat13": {
+        "hairs": 24,
+        "load": 1298.70559,
+        "fill": 0.751895,
+        "tip_color": "#f27e47",
+        "picked_up_coat": 62.89539,
+        "between_hairs": 33.99819,
+        "coat_color": "#ec693c"
+      },
+      "flat144": {
+        "hairs": 264,
+        "load": 73744.48961,
+        "fill": 0.99,
+        "tip_color": "#233647",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat15": {
+        "hairs": 28,
+        "load": 2047.9939,
+        "fill": 0.85,
+        "tip_color": "#2d3e4e",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat18": {
+        "hairs": 33,
+        "load": 2626.99656,
+        "fill": 0.84,
+        "tip_color": "#2c4b64",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat2": {
+        "hairs": 14,
+        "load": 0.0,
+        "fill": 0.0,
+        "tip_color": null,
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat21": {
+        "hairs": 39,
+        "load": 2800.07118,
+        "fill": 0.77206,
+        "tip_color": "#ec5f37",
+        "picked_up_coat": 92.11445,
+        "between_hairs": 48.28756,
+        "coat_color": "#ee6935"
+      },
+      "flat25": {
+        "hairs": 46,
+        "load": 4504.38626,
+        "fill": 0.830602,
+        "tip_color": "#f06b35",
+        "picked_up_coat": 45.03329,
+        "between_hairs": 21.71834,
+        "coat_color": "#e65834"
+      },
+      "flat2p5": {
+        "hairs": 14,
+        "load": 794.72268,
+        "fill": 0.848767,
+        "tip_color": "#fee0a6",
+        "picked_up_coat": 11.7466,
+        "between_hairs": 3.29921,
+        "coat_color": "#f8b87a"
+      },
+      "flat3": {
+        "hairs": 14,
+        "load": 734.62594,
+        "fill": 0.841764,
+        "tip_color": "#e7af7f",
+        "picked_up_coat": 0.26045,
+        "between_hairs": 0.08814,
+        "coat_color": "#bf5446"
+      },
+      "flat30": {
+        "hairs": 55,
+        "load": 6972.59199,
+        "fill": 0.9,
+        "tip_color": "#eb683a",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat36": {
+        "hairs": 66,
+        "load": 7632.16875,
+        "fill": 0.883049,
+        "tip_color": "#e55533",
+        "picked_up_coat": 6.09461,
+        "between_hairs": 1.8711,
+        "coat_color": "#da4932"
+      },
+      "flat3p75": {
+        "hairs": 14,
+        "load": 704.48938,
+        "fill": 0.791973,
+        "tip_color": "#f8ba7c",
+        "picked_up_coat": 6.92805,
+        "between_hairs": 2.65592,
+        "coat_color": "#f1a168"
+      },
+      "flat42": {
+        "hairs": 77,
+        "load": 9418.73676,
+        "fill": 0.822122,
+        "tip_color": "#97313d",
+        "picked_up_coat": 247.86053,
+        "between_hairs": 132.8065,
+        "coat_color": "#7d3441"
+      },
+      "flat4p5": {
+        "hairs": 14,
+        "load": 732.28109,
+        "fill": 0.734777,
+        "tip_color": "#f59452",
+        "picked_up_coat": 8.81423,
+        "between_hairs": 4.50229,
+        "coat_color": "#eb7244"
+      },
+      "flat50": {
+        "hairs": 92,
+        "load": 14543.2676,
+        "fill": 0.936696,
+        "tip_color": "#9e3337",
+        "picked_up_coat": 86.79491,
+        "between_hairs": 32.708,
+        "coat_color": "#552a3a"
+      },
+      "flat5p5": {
+        "hairs": 14,
+        "load": 0.0,
+        "fill": 0.0,
+        "tip_color": null,
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat60": {
+        "hairs": 110,
+        "load": 17717.13024,
+        "fill": 0.862526,
+        "tip_color": "#d64c34",
+        "picked_up_coat": 815.02045,
+        "between_hairs": 472.19756,
+        "coat_color": "#ba4335"
+      },
+      "flat6p5": {
+        "hairs": 14,
+        "load": 773.68443,
+        "fill": 0.783332,
+        "tip_color": "#e05536",
+        "picked_up_coat": 10.37211,
+        "between_hairs": 3.24171,
+        "coat_color": "#e76d41"
+      },
+      "flat72": {
+        "hairs": 132,
+        "load": 22322.83614,
+        "fill": 0.889972,
+        "tip_color": "#ba3b33",
+        "picked_up_coat": 396.30215,
+        "between_hairs": 209.04659,
+        "coat_color": "#6c2f3a"
+      },
+      "flat8": {
+        "hairs": 15,
+        "load": 623.07091,
+        "fill": 0.736384,
+        "tip_color": "#ab3e3b",
+        "picked_up_coat": 9.87928,
+        "between_hairs": 4.52748,
+        "coat_color": "#f47641"
+      },
+      "flat86": {
+        "hairs": 158,
+        "load": 26227.2485,
+        "fill": 0.76,
+        "tip_color": "#2a4e6b",
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      },
+      "flat9p5": {
+        "hairs": 18,
+        "load": 0.0,
+        "fill": 0.0,
+        "tip_color": null,
+        "picked_up_coat": 0.0,
+        "between_hairs": 0.0,
+        "coat_color": null
+      }
+    },
+    "time_seconds": 456.24804,
+    "supplied": 2813953.25921,
+    "wiped": 2558586.67641,
+    "on_paper": 23032.7347,
+    "balance_error": -0.000764,
+    "last_stroke": {
+      "deposited": 34.38708,
+      "picked_up": 17.32138,
+      "pickup_film_deposited": 0.0,
+      "lift_film_deposited": 1.18758,
+      "release_timing": {
+        "peeling_sheet": {
+          "volume": 1.1778474120775873,
+          "mean_ms": 152.606350089844,
+          "last_ms": 165.04,
+          "mean_center_clearance_um": -283.378298239044,
+          "volume_above_surface": 0.0
+        },
+        "pinned_foot": {
+          "volume": 2.2854685895801197e-05,
+          "mean_ms": 164.83603774311266,
+          "last_ms": 165.04,
+          "mean_center_clearance_um": -215.49871827696688,
+          "volume_above_surface": 0.0,
+          "volume_at_break": 0.0
+        }
+      },
+      "peeling_sheet_sources": {
+        "exterior": 0.2427866102950926,
+        "tip": 0.9350608017824951,
+        "belly": 0.0
+      },
+      "interhair_film_deposited": 0.00973,
+      "release_bead_deposited": 2e-05,
+      "displaced_volume": 5.881857021567896,
+      "displaced_donor": 0.0
+    }
+  }
+}

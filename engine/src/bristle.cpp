@@ -1601,9 +1601,10 @@ struct Engine {
                 }
                 expose(c, t, distance, width);
                 float exposed_tooth = surface_tooth(c);
+                const float tip_tooth = tip_relief_span > 0 ? local_tip_tooth(c) : exposed_tooth;
                 float tooth_range = .21f - .09f * dry;
-                float contact_grain = ease(.5f + (exposed_tooth - threshold) / tooth_range);
-                contact_grain = blend(contact_grain, .16f + .63f * exposed_tooth, skim);
+                float contact_grain = ease(.5f + (tip_tooth - threshold) / tooth_range);
+                contact_grain = blend(contact_grain, .16f + .63f * tip_tooth, skim);
                 // A wet bed can support the hair over a valley in the bare ground.
                 // Both previous wet strata support the brush. reachable() below limits
                 // which pigment it can actually draw through the current coat.
@@ -1617,7 +1618,7 @@ struct Engine {
                 if (skim > 0) {
                     // At light pressure the accessible fiber crowns fill first. Material
                     // refused at a coated crown stays on the hair for the next contact.
-                    float crown_capacity = .056f + .070f * exposed_tooth;
+                    float crown_capacity = .056f + .070f * tip_tooth;
                     float free = unit((crown_capacity - c.rubbed) / (.37f * crown_capacity));
                     demand *= blend(1.f, free, crown_contact);
                 }
@@ -1797,6 +1798,20 @@ struct Engine {
     }
     float surface_tooth(const Cell &c) const {
         return full_indent_um > 0 ? unit(float(.5 + free_surface_um(c) / full_indent_um)) : c.tooth;
+    }
+    int tip_relief_span = 0;
+    float local_tip_tooth(const Cell &c) const {
+        size_t i = size_t(&c - canvas.data());
+        int x = int(i % w), y = int(i / w);
+        int dx = std::min({tip_relief_span, x, w - 1 - x});
+        size_t dy = size_t(std::min({tip_relief_span, y, h - 1 - y})) * w;
+        double neighbors = free_surface_um(canvas[i - dx]) + free_surface_um(canvas[i + dx]) +
+                           free_surface_um(canvas[i - dy]) + free_surface_um(canvas[i + dy]);
+        double relief = (free_surface_um(c) - neighbors * .25) / 180.;
+        // A coat changes the receiver. Exclude paint from the current contact.
+        double existing = paint_unit_um * (double(c.bound) + RidgeFlow::lower(c) + RidgeFlow::undercoat(c));
+        double coat = existing / (20. + existing);
+        return unit(float(.5 + relief + .16 * coat));
     }
     double firm_surface_um(const Cell &c, float t) const {
         return c.ground_um + paint_unit_um * std::max(0., RidgeFlow::height(c) - mobile_depth(c, t));
@@ -2607,6 +2622,7 @@ void *bp_create(int w, int h, uint32_t seed, uint32_t paper, float open_seconds,
 void bp_destroy(Engine *e) {
     delete e;
 }
+void bp_tip_relief(Engine *e, int span) { e->tip_relief_span = span; }
 int bp_enable_leveling(Engine *e, double rate, double threshold) {
     try {
         e->ridge.configure(e->w, e->h, e->pitch, rate, threshold);

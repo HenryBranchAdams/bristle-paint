@@ -78,6 +78,8 @@ The starter saves a drying clock with the painting. Waiting reduces pickup from 
 
 The oil starter saves `canvas.ground_map.tuft_surface` as `"firm_at_touchdown"`. A set layer contributes to tuft drag on the next landing. Individual bristles also sample the wet and firm interfaces as they move. Keep the material pitch at 50 µm for this ground. Use `view_divisor` on observations when you need a smaller preview. [Operating and resolution checks](outputs/paint-physics/Firm-touchdown.md) [Buried-ground comparison and two clean prints](outputs/paint-physics/Support-handoff.md) · [Same brush on bare, wet and set panels](outputs/paint-physics/Coat-release.md#the-receiving-surface)
 
+New oil journals save `canvas.ground_map.tip_transfer` as `"local_relief"`. Direct tip transfer responds to local relief and the amount of paint already laid down. This preserves substantial paint while interrupting some tracks over set paint. Recipes without the field replay with their recorded transfer rule. [Repeated pulls, loaded marks and wet carry](outputs/paint-physics/Coated-surfaces.md#restore-substantial-local-tracks-on-existing-paint)
+
 Two experimental options improve numerical sampling of a moving bristle and wet pickup. The strongest visible discrepancy on the reference crossing is still the continuous red entry where the oil breaks into fine tracks. [Matched oil details, lift on two supports and replay settings](outputs/paint-physics/Swept-transfer.md)
 
 An experimental gap model preserves more exposed ground as the flat runs dry. On a loaded crossing it leaves a much smaller pile ahead of the brush at fine resolution. [Matched marks, native oil details and an experimental replay](outputs/paint-physics/Moving-gap.md)

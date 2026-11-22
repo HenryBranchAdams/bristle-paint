@@ -636,6 +636,7 @@ def serve(path, initial, oil=False, oil_fast=False):
     if oil or oil_fast:
         document = read(ROOT.parent/"studies"/"artist-flat.json")
         document["actions"] = []
+        document["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
         if oil_fast:
             document.pop("leveling")
             document["wet_rework"]["pressure_solver"] = "fast"
@@ -652,6 +653,8 @@ def serve(path, initial, oil=False, oil_fast=False):
     try:
         if document is not None:
             requested=config_of(document)
+            if (oil or oil_fast) and "tip_transfer" not in session.config["canvas"].get("ground_map", {}):
+                requested["canvas"]["ground_map"].pop("tip_transfer")
             if oil_fast and "pressure_solver" not in session.config.get("wet_rework", {}):
                 requested["wet_rework"].pop("pressure_solver")
             if oil and "bundle_contact" not in session.config:

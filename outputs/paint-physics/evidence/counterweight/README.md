@@ -139,6 +139,8 @@ Run again with `--first 467` in a second output directory to time the strokes af
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip"
 python3 bench/counterweight.py "/path/to/Counterweight - Stroke Record.zip" \
   --whole --deadline 120 --output /path/to/whole
+python3 bench/counterweight.py "/path/to/Counterweight - Stroke Record.zip" \
+  --current-oil --output /path/to/current-oil
 python3 bench/counterweight_journal.py "/path/to/Counterweight - Stroke Record.zip" --cached-preview
 python3 bench/counterweight_pressure.py "/path/to/Counterweight - Stroke Record.zip" \
   --output /path/to/pressure-profile
