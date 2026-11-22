@@ -2,7 +2,7 @@
 
 Bristle Paint is a headless oil-brush engine for an artist or agent to paint one stroke at a time. A stroke records handle position, elapsed time, pressure and brush rotation. Individual bristles carry paint, pick up wet color and leave it on the surface or on the next stroke. A journal can replay the mark and fork from the instant before it was made.
 
-The [agent guide](Agent-guide.md) walks through a wet crossing, two pulls from the same charge and a forked stroke edit. Use `paint.py context JOURNAL` to read the saved brush and canvas setup before asking for a render.
+The [agent guide](Agent-guide.md) starts with a background block-in and walks through a wet crossing, two pulls from the same charge and a forked stroke edit. Use `paint.py context JOURNAL` to read the saved brush and canvas setup before asking for a render.
 
 Use `paint.py revise-stroke` to edit a saved stroke, replay later marks on a new journal and compare the native crop and carried paint. [Stroke revision example](Agent-guide.md#revise-a-gesture-from-feedback)
 

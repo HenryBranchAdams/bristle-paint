@@ -10,6 +10,17 @@ Use `brushes_px` for the available brush names and widths. Paths and crops use m
 
 The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting.
 
+## Paint the background in value masses
+
+Decide which part of the background catches the light, which recedes, and where it needs to support the subject's edge. Name those shapes before writing the stroke routine. A quiet wall might need a cool shadow and one broad patch of reflected light. A court needs a receding plane and room for the cast shadow.
+
+1. **Lay in the big shapes first.** Use a broad flat and a few premixed colors. Overlap strokes within each shape and carry the same charge where the color belongs to the same mass. Spend the strongest contrasts and thickest paint where the scene needs them.
+2. **Join neighboring masses locally.** While the paint can still move, make a few broad passes through selected joins with a lightly charged brush. Wipe or reload when the carried paint would muddy the next color. Keep some edges soft and some firm. A thin film or an exposed bit of the prepared ground can give a quiet passage room.
+3. **Give directional marks a reason.** Follow a cloud belly, the turn of a surface, a reflection or the fall of a shadow. Save long parallel pulls for features that actually run that way. Group short marks around local planes or changes in light. A grid of shorter, jittered strokes can still show the original rows.
+4. **Look before adding detail.** Inspect the block-in at thumbnail size for large shapes and the subject's silhouette. Inspect a native-size quiet patch and one transition for repeated furrows, repeated endings and gaps. If rows or evenly spaced patches dominate, rework the underlying masses and joins while the painting is still easy to change.
+
+The same approach works with hand-placed gestures or procedural planning. [Oil-painting examples and settings to inspect](Backgrounds.md)
+
 ## Make a wet crossing and carry its paint
 
 These seven actions fit a fresh 600 × 300 `--oil-fast` journal. Blue is tagged so its pickup and release can be measured. Two clean pulls use the remaining red charge and the blue it picked up. Inspect the new passage before deciding whether to load again.
