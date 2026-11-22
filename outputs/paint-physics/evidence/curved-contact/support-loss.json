@@ -1,0 +1,879 @@
+{
+  "kernel": "2134bdc0f99346eb",
+  "results": {
+    "50um": {
+      "Loaded": {
+        "-0.82": [
+          {
+            "hair": 24,
+            "span_widths": 0.3214285714285718,
+            "start_ms": 435.5795700814151,
+            "end_ms": 474.27004627189126,
+            "native_sites": 21,
+            "prior_own": 0.01633070992287733,
+            "later_own": 0.060214038520331636,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.10342300268746529,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.10342300268746529,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.065880299034346,
+            "final_volume": 0.1693033017218113,
+            "bare_sites": 0,
+            "mean_um": 5.159719671521868,
+            "near_paper_sites": 0,
+            "strong_sites": 6
+          },
+          {
+            "hair": 25,
+            "span_widths": 0.2857142857142852,
+            "start_ms": 431.28062828247334,
+            "end_ms": 465.6721626740076,
+            "native_sites": 13,
+            "prior_own": 0.050818775357844626,
+            "later_own": 0.10428951556970045,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.26089682516772705,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.26089682516772705,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.05061752821188015,
+            "final_volume": 0.3115143533796072,
+            "bare_sites": 0,
+            "mean_um": 15.33609124330374,
+            "near_paper_sites": 0,
+            "strong_sites": 13
+          },
+          {
+            "hair": 27,
+            "span_widths": 0.8690476190476185,
+            "start_ms": 405.4869774888225,
+            "end_ms": 510.0945612630729,
+            "native_sites": 38,
+            "prior_own": 0.023576624731758533,
+            "later_own": 0.01487009359468594,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.0002791968204713946,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.0002791968204713946,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.11402331078120698,
+            "final_volume": 0.11430250760167837,
+            "bare_sites": 0,
+            "mean_um": 1.9250948648703725,
+            "near_paper_sites": 0,
+            "strong_sites": 0
+          }
+        ],
+        "0.82": [
+          {
+            "hair": 0,
+            "span_widths": 1.3095238095238093,
+            "start_ms": 378.2603460955245,
+            "end_ms": 535.8882120567238,
+            "native_sites": 98,
+            "prior_own": 0.21778602658484048,
+            "later_own": 0.015741287271319848,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.10352190134000566,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.10352190134000566,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.30979411171864185,
+            "final_volume": 0.4133160130586475,
+            "bare_sites": 0,
+            "mean_um": 2.699206615893208,
+            "near_paper_sites": 4,
+            "strong_sites": 4
+          },
+          {
+            "hair": 1,
+            "span_widths": 1.2380952380952388,
+            "start_ms": 381.12630729481896,
+            "end_ms": 530.1562896581347,
+            "native_sites": 41,
+            "prior_own": 0.1943184435233945,
+            "later_own": 0.05268044688233636,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.0,
+            "other_fraction": null,
+            "volume_by_route": {
+              "pickup": 0,
+              "tip": 0,
+              "flank": 0,
+              "peeling_sheet": 0,
+              "between_hairs": 0,
+              "foot": 0
+            },
+            "net_pressure_motion": 0.11933854047674686,
+            "final_volume": 0.11933854047674686,
+            "bare_sites": 0,
+            "mean_um": 1.8628455098809265,
+            "near_paper_sites": 1,
+            "strong_sites": 0,
+            "pressure_controls_at_same_sites": {
+              "disabled": {
+                "bare_sites": 41,
+                "final_volume": 0.0,
+                "stroke_displacement": 0.0,
+                "balance": 0.000116
+              },
+              "minimum_film_0.1_um": {
+                "bare_sites": 0,
+                "final_volume": 0.1166636508423835,
+                "stroke_displacement": 192.78703814518738,
+                "balance": 0.000103724888049328
+              },
+              "minimum_film_1_um": {
+                "bare_sites": 0,
+                "final_volume": 0.14488181518390775,
+                "stroke_displacement": 192.21315554683812,
+                "balance": 9e-06
+              }
+            }
+          },
+          {
+            "hair": 2,
+            "span_widths": 1.2142857142857149,
+            "start_ms": 383.9922684941135,
+            "end_ms": 530.1562896581347,
+            "native_sites": 53,
+            "prior_own": 0.22951617484222808,
+            "later_own": 0.20160679297636297,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.047848955490405964,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.047848955490405964,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.18318981410026242,
+            "final_volume": 0.23103876959066838,
+            "bare_sites": 0,
+            "mean_um": 2.789902123359014,
+            "near_paper_sites": 3,
+            "strong_sites": 1
+          }
+        ]
+      },
+      "Wipe left": {
+        "-0.82": [
+          {
+            "hair": 22,
+            "span_widths": 1.2142857142857149,
+            "start_ms": 383.9922684941135,
+            "end_ms": 530.1562896581347,
+            "native_sites": 47,
+            "prior_own": 0.1512643137474904,
+            "later_own": 0.15524657953550858,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.5761534756990955,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.5761534756990955,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.12150251129540945,
+            "final_volume": 0.6976559869945049,
+            "bare_sites": 0,
+            "mean_um": 9.499996418648578,
+            "near_paper_sites": 0,
+            "strong_sites": 28
+          },
+          {
+            "hair": 23,
+            "span_widths": 1.3333333333333333,
+            "start_ms": 375.39438489622995,
+            "end_ms": 535.8882120567238,
+            "native_sites": 106,
+            "prior_own": 0.27464696736098937,
+            "later_own": 0.10857367858146216,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.618568088938527,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.618568088938527,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.23184881421267223,
+            "final_volume": 0.8504169031511992,
+            "bare_sites": 0,
+            "mean_um": 5.134592622799693,
+            "near_paper_sites": 0,
+            "strong_sites": 33
+          },
+          {
+            "hair": 24,
+            "span_widths": 1.4523809523809532,
+            "start_ms": 369.6624624976409,
+            "end_ms": 544.4860956546074,
+            "native_sites": 115,
+            "prior_own": 0.17571924297017752,
+            "later_own": 0.001856943049221016,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.08485507146245456,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.08485507146245456,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.18973911406216554,
+            "final_volume": 0.2745941855246201,
+            "bare_sites": 0,
+            "mean_um": 1.5281763368326684,
+            "near_paper_sites": 15,
+            "strong_sites": 2
+          },
+          {
+            "hair": 24,
+            "span_widths": 0.21428571428571294,
+            "start_ms": 551.6509986528437,
+            "end_ms": 577.4446494464944,
+            "native_sites": 16,
+            "prior_own": 0.003349462024504035,
+            "later_own": 0.16645155405264994,
+            "own_in_core": 1.4090542555411645e-05,
+            "total_direct_in_core": 0.08656145332188882,
+            "other_fraction": 0.9998372192007565,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.08656145332188882,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.01013047431787871,
+            "final_volume": 0.09669192763976753,
+            "bare_sites": 0,
+            "mean_um": 3.867677105590701,
+            "near_paper_sites": 0,
+            "strong_sites": 0
+          },
+          {
+            "hair": 25,
+            "span_widths": 1.3571428571428579,
+            "start_ms": 369.6624624976409,
+            "end_ms": 533.0222508574293,
+            "native_sites": 82,
+            "prior_own": 0.2256115757599629,
+            "later_own": 0.013360102207975899,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.4888580869574674,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.4888580869574674,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.15593524408353338,
+            "final_volume": 0.6447933310410008,
+            "bare_sites": 0,
+            "mean_um": 5.032533315441957,
+            "near_paper_sites": 0,
+            "strong_sites": 26
+          },
+          {
+            "hair": 26,
+            "span_widths": 0.23809523809523844,
+            "start_ms": 369.6624624976409,
+            "end_ms": 398.32207449058615,
+            "native_sites": 9,
+            "prior_own": 0.22535450468812002,
+            "later_own": 0.0009524979832349345,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.0,
+            "other_fraction": null,
+            "volume_by_route": {
+              "pickup": 0,
+              "tip": 0,
+              "flank": 0,
+              "peeling_sheet": 0,
+              "between_hairs": 0,
+              "foot": 0
+            },
+            "net_pressure_motion": 0.005255982046946883,
+            "final_volume": 0.005255982046946883,
+            "bare_sites": 0,
+            "mean_um": 0.373758723338445,
+            "near_paper_sites": 9,
+            "strong_sites": 0,
+            "pressure_controls_at_same_sites": {
+              "disabled": {
+                "bare_sites": 9,
+                "final_volume": 0.0,
+                "stroke_displacement": 0.0,
+                "balance": 8e-06
+              },
+              "minimum_film_0.1_um": {
+                "bare_sites": 0,
+                "final_volume": 0.003934181586373597,
+                "stroke_displacement": 57.90583363704528,
+                "balance": 0.00010201061536463385
+              },
+              "minimum_film_1_um": {
+                "bare_sites": 9,
+                "final_volume": 0.0,
+                "stroke_displacement": 57.949479693225776,
+                "balance": 3.8e-05
+              }
+            }
+          },
+          {
+            "hair": 26,
+            "span_widths": 1.0357142857142856,
+            "start_ms": 405.4869774888225,
+            "end_ms": 530.1562896581347,
+            "native_sites": 23,
+            "prior_own": 0.0017021554231178015,
+            "later_own": 0.005480324578292804,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.17871786079254764,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.17871786079254764,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.030057051378518163,
+            "final_volume": 0.2087749121710658,
+            "bare_sites": 0,
+            "mean_um": 5.809388860412266,
+            "near_paper_sites": 0,
+            "strong_sites": 9
+          },
+          {
+            "hair": 27,
+            "span_widths": 1.7261904761904765,
+            "start_ms": 352.46669530187364,
+            "end_ms": 560.2488822507273,
+            "native_sites": 84,
+            "prior_own": 0.15795199402926835,
+            "later_own": 0.14270175771310784,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.0,
+            "other_fraction": null,
+            "volume_by_route": {
+              "pickup": 0,
+              "tip": 0,
+              "flank": 0,
+              "peeling_sheet": 0,
+              "between_hairs": 0,
+              "foot": 0
+            },
+            "net_pressure_motion": 0.066846785339294,
+            "final_volume": 0.066846785339294,
+            "bare_sites": 0,
+            "mean_um": 0.5093088406803352,
+            "near_paper_sites": 78,
+            "strong_sites": 0,
+            "pressure_controls_at_same_sites": {
+              "disabled": {
+                "bare_sites": 84,
+                "final_volume": 0.0,
+                "stroke_displacement": 0.0,
+                "balance": 8e-06
+              },
+              "minimum_film_0.1_um": {
+                "bare_sites": 0,
+                "final_volume": 0.06145845682476647,
+                "stroke_displacement": 57.90583363704528,
+                "balance": 0.00010201061536463385
+              },
+              "minimum_film_1_um": {
+                "bare_sites": 52,
+                "final_volume": 0.040007342535773205,
+                "stroke_displacement": 57.949479693225776,
+                "balance": 3.8e-05
+              }
+            }
+          }
+        ],
+        "0.82": []
+      }
+    },
+    "25um": {
+      "Loaded": {
+        "-0.82": [
+          {
+            "hair": 24,
+            "span_widths": 0.3214285714285718,
+            "start_ms": 435.5795700814151,
+            "end_ms": 474.27004627189126,
+            "native_sites": 94,
+            "prior_own": 0.017380964698957876,
+            "later_own": 0.06021068727916894,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.09960437289149547,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.09960437289149547,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.07119207506590476,
+            "final_volume": 0.17079644795740023,
+            "bare_sites": 0,
+            "mean_um": 4.651477731605794,
+            "near_paper_sites": 0,
+            "strong_sites": 28
+          },
+          {
+            "hair": 25,
+            "span_widths": 0.2857142857142852,
+            "start_ms": 431.28062828247334,
+            "end_ms": 465.6721626740076,
+            "native_sites": 50,
+            "prior_own": 0.053656334681872676,
+            "later_own": 0.10345245971870987,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.24470966144065617,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.24470966144065617,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.039748802570893776,
+            "final_volume": 0.28445846401154995,
+            "bare_sites": 0,
+            "mean_um": 14.564273357391357,
+            "near_paper_sites": 0,
+            "strong_sites": 50
+          },
+          {
+            "hair": 26,
+            "span_widths": 0.24999999999999953,
+            "start_ms": 431.28062828247334,
+            "end_ms": 461.37322087506584,
+            "native_sites": 28,
+            "prior_own": 0.1280897217217985,
+            "later_own": 0.09841388352012989,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.1269335853659559,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.1269335853659559,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.019188675118888554,
+            "final_volume": 0.14612226048484445,
+            "bare_sites": 0,
+            "mean_um": 13.35974953004292,
+            "near_paper_sites": 0,
+            "strong_sites": 28
+          },
+          {
+            "hair": 27,
+            "span_widths": 0.9285714285714283,
+            "start_ms": 398.32207449058615,
+            "end_ms": 510.0945612630729,
+            "native_sites": 156,
+            "prior_own": 0.0617797634498225,
+            "later_own": 0.01565520919838237,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.00017708961236584386,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.00017708961236584386,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.11690659767923117,
+            "final_volume": 0.11708368729159702,
+            "bare_sites": 0,
+            "mean_um": 1.9213733299133868,
+            "near_paper_sites": 21,
+            "strong_sites": 6
+          }
+        ],
+        "0.82": [
+          {
+            "hair": 0,
+            "span_widths": 1.3095238095238093,
+            "start_ms": 378.2603460955245,
+            "end_ms": 535.8882120567238,
+            "native_sites": 396,
+            "prior_own": 0.2130169915735166,
+            "later_own": 0.011333864595945438,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.10129410228421985,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.10129410228421985,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.23964084602027358,
+            "final_volume": 0.34093494830449345,
+            "bare_sites": 0,
+            "mean_um": 2.204023908231069,
+            "near_paper_sites": 93,
+            "strong_sites": 5
+          },
+          {
+            "hair": 1,
+            "span_widths": 1.2380952380952388,
+            "start_ms": 381.12630729481896,
+            "end_ms": 530.1562896581347,
+            "native_sites": 152,
+            "prior_own": 0.19371772349466096,
+            "later_own": 0.05274406315280185,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.0,
+            "other_fraction": null,
+            "volume_by_route": {
+              "pickup": 0,
+              "tip": 0,
+              "flank": 0,
+              "peeling_sheet": 0,
+              "between_hairs": 0,
+              "foot": 0
+            },
+            "net_pressure_motion": 0.0911891612704494,
+            "final_volume": 0.0911891612704494,
+            "bare_sites": 0,
+            "mean_um": 1.53581745297599,
+            "near_paper_sites": 46,
+            "strong_sites": 0,
+            "pressure_controls_at_same_sites": {
+              "disabled": {
+                "bare_sites": 152,
+                "final_volume": 0.0,
+                "stroke_displacement": 0.0,
+                "balance": 2.8e-05
+              },
+              "minimum_film_0.1_um": {
+                "bare_sites": 0,
+                "final_volume": 0.05092447392598842,
+                "stroke_displacement": 161.5368250659265,
+                "balance": 5.933380498390761e-05
+              },
+              "minimum_film_1_um": {
+                "bare_sites": 54,
+                "final_volume": 0.04341898716302239,
+                "stroke_displacement": 161.30818397298862,
+                "balance": 8.3e-05
+              }
+            }
+          },
+          {
+            "hair": 2,
+            "span_widths": 1.2142857142857149,
+            "start_ms": 386.858229693408,
+            "end_ms": 533.0222508574293,
+            "native_sites": 205,
+            "prior_own": 0.20061901457612355,
+            "later_own": 0.25159155717583076,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.04063492573966736,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.04063492573966736,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.10782706100091806,
+            "final_volume": 0.14846198674058542,
+            "bare_sites": 0,
+            "mean_um": 1.853964322223896,
+            "near_paper_sites": 73,
+            "strong_sites": 1
+          }
+        ]
+      },
+      "Wipe left": {
+        "-0.82": [
+          {
+            "hair": 22,
+            "span_widths": 1.2142857142857149,
+            "start_ms": 383.9922684941135,
+            "end_ms": 530.1562896581347,
+            "native_sites": 184,
+            "prior_own": 0.15096937243986305,
+            "later_own": 0.15496559184191117,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.5638777429638872,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.5638777429638872,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.09803557064798907,
+            "final_volume": 0.6619133136118762,
+            "bare_sites": 0,
+            "mean_um": 9.209228711121757,
+            "near_paper_sites": 0,
+            "strong_sites": 110
+          },
+          {
+            "hair": 23,
+            "span_widths": 1.3333333333333333,
+            "start_ms": 375.39438489622995,
+            "end_ms": 535.8882120567238,
+            "native_sites": 436,
+            "prior_own": 0.27277552236788966,
+            "later_own": 0.108771333523246,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.6217947336624075,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.6217947336624075,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.22720319360842223,
+            "final_volume": 0.8489979272708297,
+            "bare_sites": 0,
+            "mean_um": 4.984941958287441,
+            "near_paper_sites": 18,
+            "strong_sites": 134
+          },
+          {
+            "hair": 24,
+            "span_widths": 1.7261904761904754,
+            "start_ms": 369.6624624976409,
+            "end_ms": 577.4446494464944,
+            "native_sites": 530,
+            "prior_own": 0.172955685643241,
+            "later_own": 0.16542913920488028,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.06964494161958391,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.06964494161958391,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.20605293222750953,
+            "final_volume": 0.27569787384709343,
+            "bare_sites": 0,
+            "mean_um": 1.331672749148225,
+            "near_paper_sites": 194,
+            "strong_sites": 8
+          },
+          {
+            "hair": 25,
+            "span_widths": 1.3571428571428579,
+            "start_ms": 369.6624624976409,
+            "end_ms": 533.0222508574293,
+            "native_sites": 307,
+            "prior_own": 0.2237325978763307,
+            "later_own": 0.013688567491054723,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.4843067543055578,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.4843067543055578,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.14470511154521304,
+            "final_volume": 0.6290118658507708,
+            "bare_sites": 0,
+            "mean_um": 5.245180379732813,
+            "near_paper_sites": 9,
+            "strong_sites": 97
+          },
+          {
+            "hair": 26,
+            "span_widths": 0.23809523809523844,
+            "start_ms": 369.6624624976409,
+            "end_ms": 398.32207449058615,
+            "native_sites": 33,
+            "prior_own": 0.22460712412260986,
+            "later_own": 0.0012754216804751195,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.0,
+            "other_fraction": null,
+            "volume_by_route": {
+              "pickup": 0,
+              "tip": 0,
+              "flank": 0,
+              "peeling_sheet": 0,
+              "between_hairs": 0,
+              "foot": 0
+            },
+            "net_pressure_motion": 0.003060486607864732,
+            "final_volume": 0.003060486607864732,
+            "bare_sites": 0,
+            "mean_um": 0.23741956715556709,
+            "near_paper_sites": 33,
+            "strong_sites": 0,
+            "pressure_controls_at_same_sites": {
+              "disabled": {
+                "bare_sites": 33,
+                "final_volume": 0.0,
+                "stroke_displacement": 0.0,
+                "balance": 1.5048578802634438e-05
+              },
+              "minimum_film_0.1_um": {
+                "bare_sites": 0,
+                "final_volume": 0.0030140278649923857,
+                "stroke_displacement": 46.53553051083146,
+                "balance": 5.205619504522474e-05
+              },
+              "minimum_film_1_um": {
+                "bare_sites": 33,
+                "final_volume": 0.0,
+                "stroke_displacement": 46.29114788083526,
+                "balance": 5.879567856936774e-05
+              }
+            }
+          },
+          {
+            "hair": 26,
+            "span_widths": 1.0357142857142856,
+            "start_ms": 405.4869774888225,
+            "end_ms": 530.1562896581347,
+            "native_sites": 101,
+            "prior_own": 0.0022435361315729097,
+            "later_own": 0.005483611152065717,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.17428734043414085,
+            "other_fraction": 1.0,
+            "volume_by_route": {
+              "pickup": 0.0,
+              "tip": 0.17428734043414085,
+              "flank": 0.0,
+              "peeling_sheet": 0.0,
+              "between_hairs": 0.0,
+              "foot": 0.0
+            },
+            "net_pressure_motion": 0.042015224471931956,
+            "final_volume": 0.2163025649060728,
+            "bare_sites": 0,
+            "mean_um": 5.4825204570252115,
+            "near_paper_sites": 6,
+            "strong_sites": 34
+          },
+          {
+            "hair": 27,
+            "span_widths": 1.7261904761904765,
+            "start_ms": 352.46669530187364,
+            "end_ms": 560.2488822507273,
+            "native_sites": 305,
+            "prior_own": 0.16250646057847062,
+            "later_own": 0.14367840078954008,
+            "own_in_core": 0.0,
+            "total_direct_in_core": 0.0,
+            "other_fraction": null,
+            "volume_by_route": {
+              "pickup": 0,
+              "tip": 0,
+              "flank": 0,
+              "peeling_sheet": 0,
+              "between_hairs": 0,
+              "foot": 0
+            },
+            "net_pressure_motion": 0.05792580891193211,
+            "final_volume": 0.05792580891193211,
+            "bare_sites": 0,
+            "mean_um": 0.4861969534903154,
+            "near_paper_sites": 268,
+            "strong_sites": 0,
+            "pressure_controls_at_same_sites": {
+              "disabled": {
+                "bare_sites": 305,
+                "final_volume": 0.0,
+                "stroke_displacement": 0.0,
+                "balance": 1.5048578802634438e-05
+              },
+              "minimum_film_0.1_um": {
+                "bare_sites": 18,
+                "final_volume": 0.0368785033954282,
+                "stroke_displacement": 46.53553051083146,
+                "balance": 5.205619504522474e-05
+              },
+              "minimum_film_1_um": {
+                "bare_sites": 270,
+                "final_volume": 0.011393267411222041,
+                "stroke_displacement": 46.29114788083526,
+                "balance": 5.879567856936774e-05
+              }
+            }
+          }
+        ],
+        "0.82": []
+      }
+    }
+  }
+}
