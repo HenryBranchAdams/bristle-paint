@@ -9,6 +9,7 @@ from socketserver import ThreadingMixIn
 import sys
 from threading import Condition, Lock, Thread
 from time import perf_counter
+from typing import Optional
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
@@ -19,8 +20,8 @@ from native_surface import MAX_INT, Update, encode, extract, make_update
 class Publication:
     target: str
     full: bytes
-    base: str | None = None
-    patch: bytes | None = None
+    base: Optional[str] = None
+    patch: Optional[bytes] = None
 
     def select(self, after):
         if after == self.target:
@@ -64,7 +65,7 @@ class Server(ThreadingMixIn, HTTPServer):
                 self.clients.remove(request)
 
     def handle_error(self, request, address):
-        if not isinstance(sys.exception(), (BrokenPipeError, ConnectionResetError, TimeoutError)):
+        if not isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, TimeoutError)):
             super().handle_error(request, address)
 
     def server_close(self):
@@ -146,12 +147,16 @@ class LiveSurface:
         self.owner_layout = None
         self.owner_stamp = None
         self.previous = None
-        start = perf_counter()
         with session.db:
             session.db.execute("BEGIN")
+            start = perf_counter()
             session.sync()
+            restore_ms = elapsed(start)
+            start = perf_counter()
             initial = self.capture(session)
-        self.record("initial-restore-extract", revision=session.revision, ms=elapsed(start))
+            extract_ms = elapsed(start)
+        self.record("restore", revision=session.revision, ms=restore_ms)
+        self.record("extract", revision=session.revision, ms=extract_ms)
         self.publish(initial)
         self.server = Server(port, self)
         self.encoder = Thread(target=self.encode_pending, name="bristle-surface-encoder")
