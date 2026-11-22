@@ -1,0 +1,117 @@
+{
+  "format": "bristle-paint/2",
+  "seed": 2026,
+  "open_seconds": 12,
+  "canvas": {
+    "width": 160,
+    "height": 150,
+    "pixels_per_unit": 2,
+    "support": "primed_canvas",
+    "paper": "#e8dbca",
+    "ground_map": {
+      "sample_id": "Fixture ground with shallow relief",
+      "width": 16,
+      "height": 15,
+      "pitch_mm": [
+        1,
+        1
+      ],
+      "mm_per_unit": 0.2,
+      "datum_um": 20,
+      "full_indent_um": 500,
+      "paint_unit_um": 40,
+      "height_um_f32le": "AADAQQAA2EEAAPBBAAAEQgAAyEEAAOBBAAD4QQAACEIAANBBAADoQQAAAEIAAMBBAADYQQAA8EEAAARCAADIQQAA6EEAAABCAADAQQAA2EEAAPBBAAAEQgAAyEEAAOBBAAD4QQAACEIAANBBAADoQQAAAEIAAMBBAADYQQAA8EEAAAhCAADQQQAA6EEAAABCAADAQQAA2EEAAPBBAAAEQgAAyEEAAOBBAAD4QQAACEIAANBBAADoQQAAAEIAAMBBAADgQQAA+EEAAAhCAADQQQAA6EEAAABCAADAQQAA2EEAAPBBAAAEQgAAyEEAAOBBAAD4QQAACEIAANBBAADoQQAABEIAAMhBAADgQQAA+EEAAAhCAADQQQAA6EEAAABCAADAQQAA2EEAAPBBAAAEQgAAyEEAAOBBAAD4QQAACEIAANhBAADwQQAABEIAAMhBAADgQQAA+EEAAAhCAADQQQAA6EEAAABCAADAQQAA2EEAAPBBAAAEQgAAyEEAAOBBAAAAQgAAwEEAANhBAADwQQAABEIAAMhBAADgQQAA+EEAAAhCAADQQQAA6EEAAABCAADAQQAA2EEAAPBBAAAEQgAA0EEAAOhBAAAAQgAAwEEAANhBAADwQQAABEIAAMhBAADgQQAA+EEAAAhCAADQQQAA6EEAAABCAADAQQAA2EEAAPhBAAAIQgAA0EEAAOhBAAAAQgAAwEEAANhBAADwQQAABEIAAMhBAADgQQAA+EEAAAhCAADQQQAA6EEAAABCAADIQQAA4EEAAPhBAAAIQgAA0EEAAOhBAAAAQgAAwEEAANhBAADwQQAABEIAAMhBAADgQQAA+EEAAAhCAADQQQAA8EEAAARCAADIQQAA4EEAAPhBAAAIQgAA0EEAAOhBAAAAQgAAwEEAANhBAADwQQAABEIAAMhBAADgQQAA+EEAAMBBAADYQQAA8EEAAARCAADIQQAA4EEAAPhBAAAIQgAA0EEAAOhBAAAAQgAAwEEAANhBAADwQQAABEIAAMhBAADoQQAAAEIAAMBBAADYQQAA8EEAAARCAADIQQAA4EEAAPhBAAAIQgAA0EEAAOhBAAAAQgAAwEEAANhBAADwQQAACEIAANBBAADoQQAAAEIAAMBBAADYQQAA8EEAAARCAADIQQAA4EEAAPhBAAAIQgAA0EEAAOhBAAAAQgAAwEEAAOBBAAD4QQAACEIAANBBAADoQQAAAEIAAMBBAADYQQAA8EEAAARCAADIQQAA4EEAAPhBAAAIQgAA0EEAAOhB"
+    }
+  },
+  "brushes": {
+    "flat": 24
+  },
+  "tools": {
+    "knife": {
+      "kind": "knife",
+      "width": 24,
+      "depth": 14,
+      "capacity": 150
+    },
+    "pad": {
+      "kind": "pad",
+      "width": 16,
+      "depth": 12,
+      "capacity": 95
+    }
+  },
+  "wet_rework": {
+    "full_contact_depth": 0.75,
+    "pickup_layers": "workable",
+    "drying_clock": "deposition",
+    "contact_boundary": "lift_off"
+  },
+  "actions": [
+    {
+      "op": "load",
+      "color": "#913b29",
+      "amount": 0.9
+    },
+    {
+      "op": "stroke",
+      "points": [
+        [
+          0,
+          25,
+          57,
+          0.85,
+          90
+        ],
+        [
+          360,
+          105,
+          57,
+          0.85,
+          90
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "tool": "knife",
+      "points": [
+        [
+          0,
+          29,
+          57,
+          0.98,
+          90,
+          0.95
+        ],
+        [
+          390,
+          82,
+          57,
+          0.98,
+          90,
+          0.95
+        ]
+      ]
+    },
+    {
+      "op": "stroke",
+      "tool": "pad",
+      "points": [
+        [
+          0,
+          72,
+          58,
+          0.96,
+          90
+        ],
+        [
+          220,
+          103,
+          58,
+          0.96,
+          90
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+"""Read and exchange committed native surfaces. See integrations/web-viewer/SURFACE.md."""
+from dataclasses import dataclass
+import json
+from math import isfinite
+import re
+import struct
+
+from texture_replay import f32le, height_halo
+
+
+PREFIX = struct.Struct("<4sII")
+TILE = 32
+MAX_AXIS = 16384
+MAX_SITES = 4_194_304
+MAX_HEADER = 262_144
+MAX_FRAME = PREFIX.size + MAX_HEADER + 7 * MAX_SITES
+MAX_INT = (1 << 53) - 1
+MAX_TILES = 16_384
+TOKEN = re.compile(r"[A-Za-z0-9._:-]{1,128}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+
+
+class SurfaceError(ValueError):
+    """Malformed frame or invalid publication metadata."""
+
+
+class UnsupportedSurface(SurfaceError):
+    """Unsupported version or unavailable physical calibration."""
+
+
+class ResyncRequired(SurfaceError):
+    """A fresh full snapshot is needed."""
+
+
+@dataclass(frozen=True)
+class Layout:
+    engine: str
+    kernel: str
+    painting: str
+    epoch: str
+    canvas: tuple
+    view: tuple
+    pitch_um: float
+    datum_um: float
+
+    @property
+    def capture(self):
+        return height_halo(self.view, *self.canvas)
+
+
+@dataclass(frozen=True)
+class Stamp:
+    sequence: int
+    revision: int
+    digest: str
+    native_ms: float
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    layout: Layout
+    stamp: Stamp
+    rgb: bytes
+    height: bytes
+
+
+@dataclass(frozen=True)
+class Update:
+    layout: Layout
+    stamp: Stamp
+    base: int
+    tiles: tuple  # (tile index, RGB bytes, height bytes) in strictly increasing order
+
+
+def _require(condition, message):
+    if not condition:
+        raise SurfaceError(message)
+
+
+def _uint(value, maximum=MAX_INT):
+    return type(value) is int and 0 <= value <= maximum
+
+
+def _finite(value):
+    return type(value) in (int, float) and abs(value) <= 1.7976931348623157e308 and isfinite(value)
+
+
+def _layout(layout):
+    for token in (layout.engine, layout.kernel, layout.painting, layout.epoch):
+        _require(isinstance(token, str) and TOKEN.fullmatch(token), "invalid identity")
+    _require(type(layout.canvas) is tuple and len(layout.canvas) == 2
+             and all(_uint(n, MAX_AXIS) and n for n in layout.canvas), "invalid canvas")
+    _require(type(layout.view) is tuple and len(layout.view) == 4
+             and all(_uint(n, MAX_AXIS) for n in layout.view), "invalid view")
+    x, y, w, h = layout.view
+    width, height = layout.canvas
+    _require(w and h and x + w <= width and y + h <= height, "view outside canvas")
+    _, _, cw, ch = layout.capture
+    _require(cw * ch <= MAX_SITES, "capture exceeds site limit")
+    _require(_finite(layout.pitch_um) and layout.pitch_um > 0 and _finite(layout.datum_um),
+             "invalid physical calibration")
+
+
+def _stamp(stamp):
+    _require(_uint(stamp.sequence) and _uint(stamp.revision), "invalid sequence or revision")
+    _require(isinstance(stamp.digest, str) and DIGEST.fullmatch(stamp.digest), "invalid digest")
+    _require(_finite(stamp.native_ms) and stamp.native_ms >= 0, "invalid native time")
+
+
+def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None):
+    """Call on the live engine's owning thread at a serialized committed boundary."""
+    from engine import ENGINE_ID, NATIVE_ID
+
+    ground = engine.config["canvas"].get("ground_map")
+    if ground is None:
+        raise UnsupportedSurface("native surface needs a physically mapped ground")
+    layout = Layout(ENGINE_ID, NATIVE_ID, painting, epoch, (engine.width, engine.height),
+                    tuple(engine.rectangle(crop)), 1000 * ground["mm_per_unit"] / engine.pixels_per_unit,
+                    ground["datum_um"])
+    _layout(layout)
+    stamp = Stamp(sequence, revision, digest, 1000 * engine.stats()["time_seconds"])
+    _stamp(stamp)
+    capture = layout.capture
+    return Snapshot(layout, stamp, engine.pixels(capture, albedo=True)[2],
+                    f32le(engine.surface("free_surface_um", capture)))
+
+
+def _grid(layout):
+    _, _, w, h = layout.capture
+    return (w + TILE - 1) // TILE, (h + TILE - 1) // TILE
+
+
+def _region(layout, index):
+    """Capture-local rectangle, including clipped edge tiles."""
+    cols, rows = _grid(layout)
+    _require(_uint(index, cols * rows - 1), "tile outside capture")
+    _, _, w, h = layout.capture
+    x, y = (index % cols) * TILE, (index // cols) * TILE
+    return x, y, min(TILE, w - x), min(TILE, h - y)
+
+
+def _rows(region, width, channels):
+    x, y, w, h = region
+    for row in range(y, y + h):
+        start = channels * (row * width + x)
+        yield slice(start, start + channels * w)
+
+
+def make_update(base, target):
+    """Return a delta from a known base, or the target full snapshot."""
+    if base is None or base.layout.epoch != target.layout.epoch:
+        return target
+    _successor(base, target)
+    _require(target.stamp.sequence > base.stamp.sequence, "target must advance sequence")
+    _, _, width, height = target.layout.capture
+    cols, rows = _grid(target.layout)
+    if cols * rows > MAX_TILES:
+        return target
+    changed = []
+    size = 0
+    for index in range(cols * rows):
+        region = _region(target.layout, index)
+        slices = [list(_rows(region, width, n)) for n in (3, 4)]
+        if all(old[span] == new[span]
+               for old, new, spans in zip((base.rgb, base.height), (target.rgb, target.height), slices)
+               for span in spans):
+            continue
+        rgb, depth = (b"".join(field[span] for span in spans)
+                      for field, spans in zip((target.rgb, target.height), slices))
+        changed.append((index, rgb, depth))
+        size += len(rgb) + len(depth)
+    delta = Update(target.layout, target.stamp, base.stamp.sequence, tuple(changed))
+    if size + len(_header(delta)) >= 7 * width * height + len(_header(target)):
+        return target
+    return delta
+
+
+def _successor(current, incoming):
+    a, b = current.stamp, incoming.stamp
+    if incoming.layout != current.layout:
+        raise ResyncRequired("layout changed without a new epoch")
+    if (b.revision < a.revision or b.native_ms < a.native_ms
+            or (b.revision == a.revision and b.digest != a.digest)):
+        raise ResyncRequired("inconsistent committed history")
+
+
+def apply(current, frame, *, replace_epoch=False):
+    """Apply a validated frame atomically, retaining current on stale delivery."""
+    if current is not None and current.layout.epoch == frame.layout.epoch:
+        if frame.stamp.sequence <= current.stamp.sequence:
+            return current
+        _successor(current, frame)
+    elif current is not None and (not isinstance(frame, Snapshot) or not replace_epoch):
+        raise ResyncRequired("unexpected surface epoch")
+    if isinstance(frame, Snapshot):
+        return frame
+    if current is None or frame.base != current.stamp.sequence:
+        raise ResyncRequired("missing exact base sequence")
+    if not frame.tiles:
+        return Snapshot(frame.layout, frame.stamp, current.rgb, current.height)
+    width = current.layout.capture[2]
+    fields = bytearray(current.rgb), bytearray(current.height)
+    for index, rgb, depth in frame.tiles:
+        region = _region(frame.layout, index)
+        for n, dest, source in zip((3, 4), fields, (rgb, depth)):
+            stride = region[2] * n
+            for row, span in enumerate(_rows(region, width, n)):
+                dest[span] = source[row * stride:(row + 1) * stride]
+    return Snapshot(frame.layout, frame.stamp, bytes(fields[0]), bytes(fields[1]))
+
+
+def _header(frame):
+    l, s = frame.layout, frame.stamp
+    meta = dict(source=[l.engine, l.kernel, l.painting, l.epoch], canvas=l.canvas, view=l.view,
+                pitch_um=l.pitch_um, datum_um=l.datum_um,
+                target=[s.sequence, s.revision, s.digest, s.native_ms], phase="committed")
+    if isinstance(frame, Update):
+        meta.update(base=frame.base, tiles=[index for index, _, _ in frame.tiles])
+    return json.dumps(meta, separators=(",", ":"), allow_nan=False).encode("ascii")
+
+
+def _blocks(layout, stamp, base, indices):
+    _layout(layout)
+    _stamp(stamp)
+    if indices is None:
+        _, _, w, h = layout.capture
+        return [w * h]
+    _require(_uint(base) and base < stamp.sequence, "invalid base sequence")
+    _require(type(indices) is list and len(indices) <= MAX_TILES, "invalid tile list")
+    counts = []
+    previous = -1
+    for index in indices:
+        _, _, w, h = _region(layout, index)
+        _require(index > previous, "tiles must be unique and ordered")
+        counts.append(w * h)
+        previous = index
+    return counts
+
+
+def _height(data):
+    # Inspect IEEE 754 exponent bits, without altering float32 payloads.
+    _require(not any(bits & 0x7f800000 == 0x7f800000 for (bits,) in struct.iter_unpack("<I", data)),
+             "nonfinite height")
+
+
+def encode(frame):
+    """Encode one full snapshot or update, validating both planes."""
+    if isinstance(frame, Snapshot):
+        counts = _blocks(frame.layout, frame.stamp, None, None)
+        blocks = [(frame.rgb, frame.height)]
+    else:
+        counts = _blocks(frame.layout, frame.stamp, frame.base, [i for i, _, _ in frame.tiles])
+        blocks = [(rgb, depth) for _, rgb, depth in frame.tiles]
+    header = _header(frame)
+    _require(len(header) <= MAX_HEADER, "oversized metadata")
+    for count, (rgb, depth) in zip(counts, blocks, strict=True):
+        _require(type(rgb) is bytes and type(depth) is bytes and
+                 len(rgb) == 3 * count and len(depth) == 4 * count, "invalid plane lengths")
+        _height(depth)
+    return b"".join((PREFIX.pack(b"BRSL", 1, len(header)), header,
+                     *(field for pair in blocks for field in pair)))
+
+
+def _object(pairs):
+    result = dict(pairs)
+    _require(len(result) == len(pairs), "duplicate metadata key")
+    return result
+
+
+def decode(data):
+    """Validate one complete frame before copying any plane data."""
+    _require(PREFIX.size <= len(data) <= MAX_FRAME, "invalid frame length")
+    magic, version, length = PREFIX.unpack_from(data)
+    _require(magic == b"BRSL", "invalid surface magic")
+    if version != 1:
+        raise UnsupportedSurface("unsupported surface version")
+    offset = PREFIX.size + length
+    _require(0 < length <= MAX_HEADER and offset <= len(data), "invalid metadata length")
+    try:
+        meta = json.loads(bytes(data[PREFIX.size:offset]).decode("ascii"), object_pairs_hook=_object)
+        required = {"source", "canvas", "view", "pitch_um", "datum_um", "target", "phase"}
+        _require(type(meta) is dict and set(meta) in (required, required | {"base", "tiles"}),
+                 "invalid metadata keys")
+        if meta["phase"] != "committed":
+            raise UnsupportedSurface("unsupported observation phase")
+        _require(all(type(meta[k]) is list for k in ("source", "canvas", "view", "target")),
+                 "invalid metadata arrays")
+        layout = Layout(*meta["source"], tuple(meta["canvas"]), tuple(meta["view"]),
+                        meta["pitch_um"], meta["datum_um"])
+        stamp = Stamp(*meta["target"])
+    except SurfaceError:
+        raise
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise SurfaceError("invalid metadata") from exc
+    indices = meta.get("tiles")
+    _require("tiles" not in meta or type(indices) is list, "invalid tile list")
+    counts = _blocks(layout, stamp, meta.get("base"), indices)
+    _require(offset + 7 * sum(counts) == len(data), "invalid payload length")
+    view = memoryview(data)
+    planes = []
+    for count in counts:
+        split, end = offset + 3 * count, offset + 7 * count
+        _height(view[split:end])
+        planes.append((view[offset:split], view[split:end]))
+        offset = end
+    if indices is None:
+        return Snapshot(layout, stamp, *map(bytes, planes[0]))
+    return Update(layout, stamp, meta["base"],
+                  tuple((i, bytes(rgb), bytes(depth)) for i, (rgb, depth) in zip(indices, planes)))

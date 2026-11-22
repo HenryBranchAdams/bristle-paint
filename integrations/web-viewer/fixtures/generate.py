@@ -1,0 +1,96 @@
+"""Regenerate the brush/knife/pad wire fixture and print a measurement receipt."""
+import argparse
+from base64 import b64encode
+from hashlib import sha256
+import json
+from pathlib import Path
+import struct
+import sys
+from tempfile import TemporaryDirectory
+from time import perf_counter
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "engine"))
+
+from native_surface import apply, decode, encode, extract, make_update
+from paint import Session, new_session
+
+VIEW = (12, 40, 110, 40)
+PAINTING = "brush-knife-pad"
+EPOCH = "brush-knife-pad-v1"
+
+
+def study():
+    samples = [24 + (3 * x + 5 * y) % 11 for y in range(15) for x in range(16)]
+    ground = dict(sample_id="Fixture ground with shallow relief", width=16, height=15,
+                  pitch_mm=[1, 1], mm_per_unit=.2, datum_um=20, full_indent_um=500,
+                  paint_unit_um=40,
+                  height_um_f32le=b64encode(struct.pack("<240f", *samples)).decode())
+    return dict(format="bristle-paint/2", seed=2026, open_seconds=12,
+                canvas=dict(width=160, height=150, pixels_per_unit=2, support="primed_canvas",
+                            paper="#e8dbca", ground_map=ground),
+                brushes=dict(flat=24),
+                tools=dict(knife=dict(kind="knife", width=24, depth=14, capacity=150),
+                           pad=dict(kind="pad", width=16, depth=12, capacity=95)),
+                wet_rework=dict(full_contact_depth=.75, pickup_layers="workable",
+                                drying_clock="deposition", contact_boundary="lift_off"),
+                actions=[dict(op="load", color="#913b29", amount=.9),
+                         dict(op="stroke", points=[[0, 25, 57, .85, 90], [360, 105, 57, .85, 90]]),
+                         dict(op="stroke", tool="knife",
+                              points=[[0, 29, 57, .98, 90, .95], [390, 82, 57, .98, 90, .95]]),
+                         dict(op="stroke", tool="pad",
+                              points=[[0, 72, 58, .96, 90], [220, 103, 58, .96, 90]])])
+
+
+def generate(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    document = study()
+    (directory / "study.json").write_text(json.dumps(document, indent=2) + "\n")
+    measurements = []
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / "fixture.sqlite"
+        new_session(path, {**document, "actions": []})
+        session = Session(path)
+        try:
+            previous = reconstructed = None
+            for sequence, name in enumerate(("ground", "load", "brush", "knife", "pad")):
+                start = perf_counter()
+                if sequence:
+                    action = document["actions"][sequence - 1]
+                    if action["op"] == "stroke":
+                        action = {**action, "preview": False}
+                    result = session.handle(dict(id=name, **action))
+                action_ms = 1000 * (perf_counter() - start)
+                engine = session.engine
+                start = perf_counter()
+                target = extract(engine, painting=PAINTING, epoch=EPOCH, sequence=sequence,
+                                 revision=session.revision, digest=session.digest, crop=VIEW)
+                extraction_ms = 1000 * (perf_counter() - start)
+                start = perf_counter()
+                frame = make_update(previous, target)
+                comparison_ms = 1000 * (perf_counter() - start)
+                start = perf_counter()
+                data = encode(frame)
+                encoding_ms = 1000 * (perf_counter() - start)
+                (directory / f"{name}.brsl").write_bytes(data)
+                reconstructed = apply(reconstructed, decode(data))
+                assert reconstructed == target
+                direct = engine.surface("free_surface_um", target.layout.capture)
+                assert reconstructed.height == struct.pack(f"<{len(direct)}f", *direct)
+                assert reconstructed.rgb == engine.pixels(target.layout.capture, albedo=True)[2]
+                measurements.append(dict(frame=name, bytes=len(data), sha256=sha256(data).hexdigest(),
+                                         action_ms=round(action_ms, 3), extract_ms=round(extraction_ms, 3),
+                                         compare_ms=round(comparison_ms, 3), encode_ms=round(encoding_ms, 3),
+                                         canvas_amount=engine.canvas_amount(),
+                                         stroke=result.get("last_stroke") if sequence else None))
+                previous = target
+        finally:
+            session.close()
+    return measurements
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(generate(args.directory), indent=2))
