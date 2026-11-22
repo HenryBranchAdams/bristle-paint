@@ -86,6 +86,8 @@ The tool verifies the journal, forks before the stroke and replays every later a
 
 Use an `exponent` above 1 to release pressure earlier within the last `last_ms`. `turn-lift` changes the ferrule angle near release with `widths` and `degrees`. `taper` eases the pressure over a distance in brush widths. `set-pressure`, `retime` and `move-stroke` isolate other changes. Supply `--edit-file` for a saved JSON request, including `{"op":"stroke","points":[...]}` if you want to supply new poses for the same brush.
 
+Lean toward one edge near release to steer a tapered ending while holding the path and pressure envelope. On the matched wet crossing, a later lean split the thicker part of the ending into two tracks above a connected thin film and kept blue carry within 1.5% of the straight lift on both following prints. Try the timing on a scratch mark or fork. [Terminal lean comparison](outputs/paint-physics/Depletion-terminal-lean.md)
+
 In the reference run, `last_ms: 145` and `exponent: 2` kept blue pickup at about 112 native volume units. The two later prints went from 19.55 and 5.18 units of blue to 21.83 and 5.62. Looking at the edited stroke alone would miss that change in the charge it left for later marks.
 
 ## Choose how much to inspect
