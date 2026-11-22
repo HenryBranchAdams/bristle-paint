@@ -26,6 +26,25 @@ The starter embeds the exact 600 × 300 height samples on a 30 × 15 mm support,
 
 With the corner lift, the lightly loaded flat left about a third of the tail patch bare at seven positions across this weave. The loaded flat covered that entire patch at every position. At the original position it still transmitted 86% of the backing contrast. A fine visible pattern can persist after physical gaps close. [Paired grounds, registered heights, and the same brush across two prints](Corner-lift.md#what-the-receiving-surface-changes)
 
+## How two real grounds follow the fabric
+
+Campo-Frances and colleagues published cross-sections of two commercially prepared linens with exposed acrylic primer. I traced the outer profile and the buried primer interface together on the SEM images in Table 2. Each measurement spans 0.75 mm using the figure’s scale bar. The profiles were averaged onto 50 µm cells before removing a straight tilt from each interface. The buried line records the interface in the section after priming. It can include sizing and penetration into the fabric. [Materials and Table 2](https://www.mdpi.com/1996-1944/18/17/4041)
+
+| Linen section | Buried interface RMS | Exposed primer RMS | Share of RMS retained |
+| --- | ---: | ---: | ---: |
+| T3P, Claessens B166 | 11.84 µm | 11.73 µm | 99% |
+| T4P, Vicenç Piera T300S-P | 28.99 µm | 6.76 µm | 23% |
+
+Across both 25 and 50 µm sampling and three edge-detection windows, the two ranges were 93–99% and 22–25%. On matched-length row and column slices of the current cotton proxy, the median shares were 22% and 32%. The exposed RMS on both real cuts falls inside the proxy’s central 90% range. The first cut retains much more of its buried variation. The RMS ratio compares amplitudes, and locating individual peaks and valleys takes a spatial comparison. These are two local cuts on different fabrics, with one section per preparation. Selecting primer fill or a surface for full strokes requires registered two-dimensional bare scans across several weave repeats. [Reproducible profiles and proxy distributions](evidence/prepared-ground/primer-sections.json)
+
+Maor measured another part of the surface spectrum with 20 × 20 µm atomic force microscope scans of acrylic grounds cast on Mylar. One of the rougher grounds averaged 0.695 µm RMS and had isolated filler lumps beside smoother areas. The lateral window is smaller than a normal material cell. The proxy’s 50 µm tooth setting and the weave relief require measurements at their respective scales. [Maor thesis, methods and Figures 25–27](https://qspace.library.queensu.ca/items/c84e2003-f952-417b-9b3c-33d74513a040)
+
+From the repository root, rebuild the paired measurement from the original PDF. [Institutional PDF](https://upcommons.upc.edu/bitstreams/3f9d5e2d-26b2-4a0e-8f6d-04b517c32082/download)
+
+```sh
+python3 bench/primer_sections.py ground-interaction.pdf primer-sections.json
+```
+
 ## Matched surface comparison
 
 Each column in the plate uses the same 3 mm flat, pigment, pressure curve, rotation, seed, light and 550 ms horizontal stroke. Red is charged to 0.86 on the loaded and overpainting passes and 0.20 on the light pass. Overpainting repeats the gesture over the same blue deposit, with a wipe before loading red. The set arm waits 13 open times. Resting flow is disabled for all twelve coupon cases to isolate workability while starting the two overpaint passes with equal free-surface relief. The report records the whole-brush inventory and gross exchange for the last stroke. Heights and optical measurements use a fixed 8.4 × 2.6 mm body region. [Inputs, per-arm measurements and valley/crown results](evidence/prepared-ground/support-trials.json)
