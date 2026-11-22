@@ -1,4 +1,6 @@
 """Report native build identity, decoded image drift and physically targeted regressions."""
+from contextlib import closing
+import gzip
 import hashlib
 import json
 import math
@@ -6,6 +8,7 @@ import os
 from pathlib import Path
 import platform
 import shutil
+import sqlite3
 import struct
 import subprocess
 import sys
@@ -191,6 +194,57 @@ def cli(*args, requests=()):
     rows = [json.loads(line) for line in reply.stdout.splitlines()]
     if any(row.get("ok") is False for row in rows): raise AssertionError(rows)
     return rows
+
+
+def recent_journals(folder):
+    fixtures = ROOT / "tests/fixtures/recent-journals"
+    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148")
+    receipts = {}
+    for commit in commits:
+        original = folder / f"{commit}.sqlite"
+        original.write_bytes(gzip.decompress((fixtures / f"{commit}.sqlite.gz").read_bytes()))
+        with closing(sqlite3.connect(original)) as db:
+            meta = db.execute("SELECT config,engine,identity FROM meta").fetchone()
+            history = db.execute("SELECT * FROM events ORDER BY rev").fetchall()
+        final_revision, _, _, _, final_digest = history[-1]
+        legacy_config, legacy_engine, _ = meta
+        document = dict(json.loads(legacy_config), actions=[json.loads(row[2]) for row in history])
+        follow = {"op": "stroke", "points": [[0,49,51,.34,90],[125,84,50,.68,90],[160,90,50,0,90]]}
+        with Engine(document) as brush:
+            for action in document["actions"]:
+                brush.apply(action)
+            expected = brush.pixels()
+            original_stats = brush.stats()
+            brush.apply(follow)
+            appended = brush.pixels()
+            next_stats = brush.stats()
+        assert original_stats["brushes"]["flat"]["picked_up_coat"] > 0
+        quit_request = {"op": "quit"}
+        reopened = cli("serve", original, requests=[quit_request])[0]
+        assert reopened["revision_id"] == final_digest
+        assert all(reopened[key] == value for key, value in original_stats.items())
+        with closing(sqlite3.connect(original)) as db:
+            assert db.execute("SELECT config,engine,identity FROM meta").fetchone() == meta
+            assert db.execute("SELECT * FROM events ORDER BY rev").fetchall() == history
+        branch = folder / f"{commit}-continued.sqlite"
+        cli("fork", original, final_revision, branch)
+        before, received, _ = cli("serve", branch, requests=[
+            dict(follow, id="next-pull", if_revision=final_revision, if_revision_id=final_digest), quit_request])
+        assert before["revision_id"] == final_digest
+        assert received["revision"] == final_revision + 1
+        assert all(received[key] == value for key, value in next_stats.items())
+        initial = differences(expected, decode_engine_png(Path(reopened["image"]).read_bytes()))
+        after = differences(appended, decode_engine_png(Path(received["image"]).read_bytes()))
+        assert initial["different_pixels"] == after["different_pixels"] == 0
+        with closing(sqlite3.connect(branch)) as db:
+            assert db.execute("SELECT config,engine FROM meta").fetchone() == meta[:2]
+            rows = db.execute("SELECT * FROM events ORDER BY rev").fetchall()
+            assert rows[:-1] == history
+            assert json.loads(rows[-1][2]) == follow
+            assert received["revision_id"] == digest((final_digest+"\n"+rows[-1][2]).encode()) == rows[-1][-1]
+        receipts[commit] = dict(history_engine=legacy_engine, revision_id=final_digest,
+                                continued_revision_id=received["revision_id"], reopened=initial, continued=after)
+    return receipts
 
 
 def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None,swept_pressure_um=None,min_conducting_film_um=None):
@@ -1426,6 +1480,7 @@ def run(strict_reference=False,performance=False):
         receipt["ordered_layer_export"] = exported_layers(folder,ordered_aging=True)
         receipt["ordered_wait"] = ordered_wait_control()
         receipt["previous_journal"] = previous_journal(folder, archived_program, study_root/"studies/wet-crossing.json")
+        receipt["recent_journals"] = recent_journals(folder)
     receipt["two_clean_prints_donor_mg"]=public_reworking()
     receipt["passed"]=all(r["current_vs_archived_on_this_host"]["different_pixels"]==0 and
         (not strict_reference or r["stored_vs_current"]["different_pixels"]==0) for r in receipt["images"].values())

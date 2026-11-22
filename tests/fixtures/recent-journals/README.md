@@ -1,0 +1,7 @@
+# Journals written by recent released builds
+
+Each gzip file contains a SQLite journal created by that commit's CLI. The study uses the upper-left 96 × 64 cells of the `artist-flat` ground, a 20-pixel flat, and five commands sent to `serve`. The commands load and lay down tagged blue, wipe, load red, and cross the still-wet blue. The `22cf148` fixture has the saved fast pressure solve. The three earlier journals retain their original pressure settings.
+
+The regression opens and forks each fixture and paints a guarded follow-on stroke. It checks the original database rows, the fork's inherited settings and hashes, and the pixels and material statistics before and after continuation.
+
+For the compatibility decision, each original executable also authored a seven-action journal at 600 × 300 from its `artist-flat` study with resting flow disabled. The same wet crossing and two clean prints were rendered with both executables. The original and current builds then forked and appended the same wait. All four builds matched current output byte for byte in RGB and in 18 material export members, including ordered layer arrays, on the same Mac. Configuration, revision chain and material statistics also matched. The export metadata identifies each rendering executable. [Cross-build receipt](cross-build.json)
