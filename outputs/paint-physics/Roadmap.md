@@ -38,6 +38,8 @@ A fresh agent painted an original 91-stroke seascape using the guide and public 
 
 The blind follow-up changed a lift on the complete 376-action Thaw II journal and received both native full paintings and two local comparisons in one command. Both full views matched independent replay. A second blind follow-up restored the brush inventory after closing and used it for a new ice fleck. Both workflows report progress on stderr. Reuse these procedures when a material change affects a passage. [Whole-painting and resume trials](Agent-authoring-trial.md#review-the-whole-painting-during-revision)
 
+A fresh cloud artist used the public tools and oil-fast to paint *Last Tack*. It revised the gold lift at stroke 30 after feedback and left the other 60 actions intact. The two later prints used the same retained brush charge. Independent replay recovered the same revision chain and paired color and height across the changed passage. [Original painting and journal](../../paintings/last-tack/README.md) · [Guarded revision and relief replay](../../paintings/last-tack/revision-30/README.md)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)
@@ -46,9 +48,9 @@ The shared runner compares a native material check, matched RGB and height evide
 | --- | --- | --- |
 | [#13 Evaluation runner](https://github.com/HenryBranchAdams/bristle-paint/issues/13) | Complete. The shared registry and v1 receipts are on main. | List, run and compare versioned cases with identifiable inputs, executable, environment and evidence. |
 | [#14 Native correctness and replay](https://github.com/HenryBranchAdams/bristle-paint/issues/14) | Active with #15 and #16. | Bring existing paint accounting, historical journals and native state checks into the same reports. |
-| [#15 Visual corpus and review](https://github.com/HenryBranchAdams/bristle-paint/issues/15) | Active. | Compare matched whole paintings and native details with blinded, dimension-specific judgments. |
+| [#15 Visual corpus and review](https://github.com/HenryBranchAdams/bristle-paint/issues/15) | Complete. Both matched routes and their controls are reproducible. Human ballots are collected separately. | Compare matched whole paintings and native details with blinded, dimension-specific judgments. [Visual corpus and retained packets](../../evaluation/VISUAL.md) |
 | [#16 Performance](https://github.com/HenryBranchAdams/bristle-paint/issues/16) | Active. | Capture repeat timings and resource use for the same native, replay and live-viewer work. |
-| [#17 CI and baseline history](https://github.com/HenryBranchAdams/bristle-paint/issues/17) | Core workflow and reviewed crossing baseline integrated. Companion tiers are still being wired. | Run deterministic smoke checks and retain reviewable results. Keep visual and performance decisions tied to comparable evidence. |
+| [#17 CI and baseline history](https://github.com/HenryBranchAdams/bristle-paint/issues/17) | Complete. Success and a deliberately failed run both retained their receipts on main. | Run deterministic smoke checks and retain reviewable results. Keep visual and performance decisions tied to comparable evidence. [CI guide](../../evaluation/ci/README.md) · [Smoke run](https://github.com/HenryBranchAdams/bristle-paint/actions/runs/45082362177) · [Failure drill](https://github.com/HenryBranchAdams/bristle-paint/actions/runs/45082362201) |
 | [#18 Agent authoring pilot](https://github.com/HenryBranchAdams/bristle-paint/issues/18) | Active. Uses the shared runner and will link to the matched review packet. | Record original and targeted revision attempts separately from fixed-journal replay, with versioned briefs and native evidence. |
 
 ## Native painting tools

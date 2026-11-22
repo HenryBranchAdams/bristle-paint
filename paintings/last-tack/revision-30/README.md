@@ -36,3 +36,19 @@ python3 paint.py relief-replay capture reopened.sqlite final-journal --journal -
 [Paired color and height panel](passage.png) · [Native fields and timing](passage/manifest.json)
 
 The exact-head guard succeeded on the first edit. The public comparison receipt records absolute temporary paths and counts changed pixels only inside the requested crop (4,592 here). Comparing the two full PNGs separately located six additional pixels. The native receipt is retained as emitted; the links above point to the published images. The earlier baseline passage crop began at y=140, so this capture extends to y=100 to include the revised lift.
+
+## Independent native relief check
+
+An Apple Silicon run repeated the guarded edit and reproduced every published revision digest. Journal and exported-study capture matched byte for byte across 18 registered color and height samples for the edited stroke and two later landings. Its original diffuse replay differed from the Cloud painting at three of 180,000 pixels by one color level. [Sail relief replay](sail-relief.mp4)
+
+```sh
+python3 paint.py relief-replay capture reopened.sqlite passage-25ms --journal \
+  --after 29 --at 32 --crop 300 100 98 98 --every-ms 25
+python3 paint.py relief-replay render passage-25ms sail-relief.mp4 --cpu \
+  --long-edge 720 --fps 30 --speed .1 --hold 1.8 --tilt 12 --tilt-to 23 \
+  --camera-azimuth 112 --light 232 26 --light-to 218 32 --move-last 1.65
+python3 paint.py relief-replay still passage-25ms flat.png --cpu --flat \
+  --long-edge 720 --tilt 23 --camera-azimuth 112 --light 218 32
+```
+
+The 5.07-second video uses the saved 50 µm pitch and contemporaneous physical height at each sample. The camera and light move during the final hold. Matching lit and flat stills verified the appearance change from relief. The video ran through the software renderer on this host.
