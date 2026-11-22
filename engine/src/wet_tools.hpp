@@ -1,6 +1,7 @@
 struct WetTool {
     int kind;
     double width, depth, capacity;
+    uint32_t pattern_seed;
     RidgeFlow::Mixture retained{};
     int knife_profile = 0;
 };

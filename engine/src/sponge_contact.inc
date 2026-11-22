@@ -1,0 +1,99 @@
+// Pore profiles are generated in normalized material coordinates. Compression
+// stretches those coordinates and closes shallow cavities without reseeding.
+void sponge_contact(WetTool &tool, const WetToolStep &step) {
+    const Pose &pose = step.pose;
+    const double pressure = pose.pressure;
+    const double dose = (step.touchdown ? 1. : 0.) + .003 * step.elapsed_ms
+                        + 2.7 * step.distance / tool.depth;
+    if (dose <= 0.)
+        return;
+
+    struct Pore { double u, v, inverse_width, inverse_depth, recess; };
+    std::array<Pore, 23> pores;
+    uint32_t state = tool.pattern_seed;
+    auto sample = [&]() {
+        uint32_t bits = (state += 0x9e3779b9u);
+        bits = (bits ^ (bits >> 16)) * 0x21f0aaadu;
+        bits = (bits ^ (bits >> 15)) * 0x735a2d97u;
+        return (bits ^ (bits >> 15)) / 4294967296.;
+    };
+    for (size_t i = 0; i < pores.size(); ++i) {
+        const double u = 2. * sample() - 1.;
+        const double v = 2. * sample() - 1.;
+        const double scale = (i < 7 ? .26 : .105) * (.7 + .6 * sample());
+        pores[i] = {u, v, 1. / scale, 1. / (scale * (.65 + .85 * sample())),
+                    .62 + .54 * sample()};
+    }
+
+    const double theta = pose.angle * pi / 180.;
+    const double cs = std::cos(theta), sn = std::sin(theta);
+    const double spread = .64 + .36 * pressure;
+    const double half_width = .5 * tool.width * spread;
+    const double half_depth = .5 * tool.depth * spread;
+    const double reach_x = std::hypot(cs * half_width, sn * half_depth);
+    const double reach_y = std::hypot(sn * half_width, cs * half_depth);
+    const int left = std::max(0, int(std::floor((pose.x - reach_x) * pixels_per_unit)));
+    const int right = std::min(w, int(std::ceil((pose.x + reach_x) * pixels_per_unit)));
+    const int top = std::max(0, int(std::floor((pose.y - reach_y) * pixels_per_unit)));
+    const int bottom = std::min(h, int(std::ceil((pose.y + reach_y) * pixels_per_unit)));
+    if (left >= right || top >= bottom)
+        return;
+
+    const double starting_load = tool.retained.amount;
+    const double fill = std::clamp(starting_load / tool.capacity, 0., 1.);
+    const double print = 1.15 * dose * cell_area * pressure * fill;
+    const double intake = 1.35 * dose * cell_area * pressure * (1. - fill);
+    const int samples = std::min(8, std::max(1,
+        int(std::ceil(5. / (std::min(half_width, half_depth) * pixels_per_unit)))));
+    const double pitch = 1. / pixels_per_unit;
+    struct Site { int x, y; double release, collect; };
+    std::vector<Site> sites;
+    sites.reserve(size_t(right - left) * (bottom - top));
+    double offered = 0.;
+    for (int y = top; y < bottom; ++y) {
+        for (int x = left; x < right; ++x) {
+            const double height = free_surface_um(canvas[size_t(y)*w+x]);
+            const double relief = std::clamp(height / 210., -.32, .42);
+            double weight = 0.;
+            for (int row = 0; row < samples; ++row) {
+                for (int col = 0; col < samples; ++col) {
+                    const double dx = (x + (col + .5) / samples) * pitch - pose.x;
+                    const double dy = (y + (row + .5) / samples) * pitch - pose.y;
+                    const double u = (cs * dx + sn * dy) / half_width;
+                    const double v = (-sn * dx + cs * dy) / half_depth;
+                    const double radius2 = u*u + v*v;
+                    if (radius2 >= 1.)
+                        continue;
+                    // Erode the perimeter into unequal lobes. Keep the same
+                    // material outline as pressure expands the footprint.
+                    const double silhouette = u*(u*u - 3.*v*v) + .6*v*(3.*u*u - v*v);
+                    const double edge = 1. - radius2 - .13 * (1. + .8 * silhouette);
+                    if (edge <= 0.)
+                        continue;
+                    double recess = 0.;
+                    for (const auto &pore : pores) {
+                        const double a = (u - pore.u) * pore.inverse_width;
+                        const double b = (v - pore.v) * pore.inverse_depth;
+                        recess = std::max(recess, pore.recess * (1. - a*a - b*b));
+                    }
+                    const double bearing = .23 + .48 * pressure + relief - recess;
+                    weight += std::clamp(bearing * 2., 0., 1.) * std::min(1., edge * 4.);
+                }
+            }
+            weight /= samples * samples;
+            if (weight <= 0.)
+                continue;
+            // Partition this step into releasing lands and intake at weaker
+            // contacts. They cannot immediately collect this step's print.
+            const double release = weight * print * std::clamp((weight - .26) / .5, 0., 1.);
+            const double collect = release > 0. ? 0. : weight * intake;
+            sites.push_back({x, y, release, collect});
+            offered += release;
+        }
+    }
+    const double release_scale = offered > starting_load ? starting_load / offered : 1.;
+    for (const auto &site : sites)
+        tool_release(tool, site.x, site.y, site.release * release_scale, step.time);
+    for (const auto &site : sites)
+        tool_collect(tool, site.x, site.y, site.collect, step.time);
+}

@@ -34,7 +34,7 @@ from restart import MIB, restore_checkpoint, save_checkpoint
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
 STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
-# This kernel used width-only flats and the existing knife and pad mechanics.
+# First combined brush, knife and pad release.
 PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc941e71b90f1e"
 RECENT_COMPATIBLE_ENGINES = (
     "7d68293892a5c7a34cc6c2536d430daa0fd143a008854dda4edc3afad925809c",  # 299662a
@@ -275,11 +275,13 @@ def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
     config = json.loads(row["config"])
     if row["engine"] == PRE_TOOL_PROFILE_ENGINE:
-        has_profiles = "brush_profiles" in config or any(
-            "profile" in spec or "profile_version" in spec for spec in config.get("tools", {}).values()
+        has_new_tools = "brush_profiles" in config or any(
+            spec["kind"] not in ("knife", "pad") or
+            bool({"profile", "profile_version", "pattern_seed"}.intersection(spec))
+            for spec in config.get("tools", {}).values()
         )
-        if has_profiles:
-            raise ValueError("session configuration uses profiles unavailable in its saved kernel")
+        if has_new_tools:
+            raise ValueError("session configuration uses tools unavailable in its saved kernel")
         return config, row["engine"]
     if row["engine"] not in (ENGINE_ID,*RECENT_COMPATIBLE_ENGINES,STORE_ORIGIN_ENGINE,RANGE_WIPE_ENGINE,PRE_RANGE_WIPE_ENGINE,SWEPT_PRESSURE_ENGINE,RESOLVED_CONTACT_ENGINE,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
                              CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
