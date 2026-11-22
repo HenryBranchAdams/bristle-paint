@@ -58,6 +58,7 @@ The evaluation foundation landed at [926faf9](https://github.com/HenryBranchAdam
 | #15 Matched visual evidence | [Bristle Paint #15 · matched visual evidence](codex://threads/6b037358-f82c-83ea-a062-0087dc3130f7) | `roadmap/eval-visual` |
 | #16 Performance workloads | [Bristle Paint #16 · comparable performance workloads](codex://threads/6b037361-f7a8-83e8-9ed3-3d28db1dc0f0) | `roadmap/eval-performance` |
 | #17 CI and baseline history | [Bristle Paint #17 · evaluation CI and baseline history](codex://threads/6b037371-36d8-83e9-84be-29a900fb10ea) | `roadmap/eval-ci` |
+| #18 Opt-in authoring evaluation | [Bristle Paint #18 · authoring evaluation pilot](codex://threads/6b037561-4f04-83ea-a327-a3c0104c30f5) | `roadmap/eval-authoring` |
 
 The [Bristle Paint · blind authoring and revision trial](codex://threads/6b0374ef-6ef8-83e9-9261-7ecfa84c10df) uses `roadmap/blind-painting` and the integrated oil-fast build at `e5e7748`. The artist has the public guide and tools. The first result is an original painting from a blank canvas. Coordination will inspect it before choosing a targeted revision. Keep this trial separate from fixed-journal replay and the later repeatable #18 lane. [Evaluation sequencing](Roadmap.md#evaluation-and-release-checks)
 
