@@ -117,6 +117,15 @@ def measure(arrays,meta):
         signed_relief_volume_mm3=volume,positive_relief_volume_mm3=float(np.maximum(z,0).sum()*per_pixel),
         negative_relief_volume_mm3=float(np.minimum(z,0).sum()*per_pixel),
         p05_50_95_height_um=np.quantile(z,[.05,.50,.95]).tolist())
+    if "profile_registration" in meta:
+        registration = meta["profile_registration"]
+        origin = np.asarray(registration["origin_xy_mm"], dtype=float)
+        scan = registration["ground_scan_id"]
+        if origin.shape != (2,) or not np.isfinite(origin).all():
+            raise ValueError("profile origin must be a finite x,y pair in millimetres")
+        if not isinstance(scan, str) or not scan.strip():
+            raise ValueError("identify the bare ground scan used for the profile")
+        summary["profile_registration"] = dict(origin_xy_mm=origin.tolist(), ground_scan_id=scan)
     if "ground_texture" in meta:
         summary["ground_texture"]=ground_alignment.measure(registered,registered+above,valid,(px,py),meta["ground_texture"])
     check=("check_painted_xy","check_ground_xy")
