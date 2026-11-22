@@ -1,0 +1,9 @@
+{"op": "load", "brush": "flat", "color": "#76863a", "amount": 0.86, "tracer": 0, "tip_fraction": 1, "coat_fraction": 0.15, "id": "fresh-1", "if_revision": 0}
+{"op": "stroke", "brush": "flat", "points": [[0, 147, 35, 0.18, 0], [52, 147, 40, 0.63, 0], [152, 147, 56, 0.63, 0], [203, 147, 58, 0, 0]], "id": "fresh-2", "if_revision": 1}
+{"op": "wipe", "brush": "flat", "id": "fresh-3", "if_revision": 2}
+{"op": "load", "brush": "flat", "color": "#22499b", "amount": 0.72, "tracer": 0, "tip_fraction": 1, "coat_fraction": 0.15, "range": [0, 0.5], "id": "fresh-4", "if_revision": 3}
+{"op": "load", "brush": "flat", "color": "#ba4926", "amount": 0.72, "tracer": 0, "tip_fraction": 1, "coat_fraction": 0.15, "range": [0.5, 1], "id": "fresh-5", "if_revision": 4}
+{"op": "stroke", "brush": "flat", "points": [[0, 135, 95, 0.12, 90], [50, 138, 95, 0.62, 90], [200, 155, 95, 0.62, 90], [240, 155, 95, 0.58, 90], [276, 155, 95, 0.58, 90], [410, 135, 77, 0.58, 90], [460, 131, 78, 0, 90]], "id": "fresh-6", "if_revision": 5}
+{"op": "stroke", "brush": "flat", "points": [[0, 304, 207, 0.2, 90], [40, 312, 207, 0.62, 90], [210, 383, 207, 0.58, 90], [250, 395, 207, 0, 90]], "id": "fresh-7", "if_revision": 6}
+{"op": "stroke", "brush": "flat", "points": [[0, 455, 207, 0.2, 90], [40, 463, 207, 0.62, 90], [210, 534, 207, 0.58, 90], [250, 546, 207, 0, 90]], "id": "fresh-8", "if_revision": 7}
+{"op": "quit"}
