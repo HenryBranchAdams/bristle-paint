@@ -70,6 +70,7 @@ In the reference run, `last_ms: 145` and `exponent: 2` kept blue pickup at about
 | Did blue move onto the brush and into later marks? | `carry` with `after` set to the donor stroke’s revision. Bound the `source` or `receiver` to answer a location-specific question. |
 | Which bristles made the mark, and what sits underneath it? | `trace` or `measure` with `layers` on a small crop. These detailed reads can replay history and generate large files. |
 | What did the surface look like as the stroke formed? | `texture-replay` on a bounded revision interval and crop. It saves the pigment and surface height at each frame. |
+| How do I replay a painting as a lit 3D surface? | Use `relief-replay capture` from a saved study or journal, then `relief-replay render` for an MP4 or `relief-replay still` for a detail. [FFrames setup and close-up recipe](integrations/fframes/README.md) |
 
 A live `observe` with a crop and a brush `inventory` are the usual paint–inspect loop. `context` can read a saved journal before a preview is rendered. The first material operation after a cold reopen can reconstruct the painting, so keep the live process open while you work.
 

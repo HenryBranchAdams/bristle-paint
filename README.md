@@ -68,7 +68,14 @@ To keep a curved band broad, turn the ferrule with the bend so it stays broadsid
 
 To inspect whether a texture comes from paint relief, send `{"op":"observe","light":{"azimuth_deg":180,"elevation_deg":25,"ambient":0.4}}` on a mapped ground. Set azimuth to 0 to light the same stroke from the other side. Set ambient to 1 to inspect the pigment color alone. Save the lamp in `canvas.light` to use it for replay. [Prepared-canvas examples and photographed comparisons](outputs/paint-physics/Surface-light.md)
 
-To export textured motion from a saved painting, run `python3 paint.py texture-replay my-painting.sqlite passage.zip --journal --after 40 --at 48 --crop 120 160 320 240`. Choose an interval and crop inside the painting. The command replays the complete state up to revision 40, then saves synchronized native pigment color, free-surface height and directional PNGs. The height extends one material pixel past the crop where available, so an offline renderer can compute normals at its edges. [Format, bounds and Counterweight glints](outputs/paint-physics/Surface-light.md#export-a-textured-passage)
+Use `paint.py relief-replay` to capture a painting's native surface and render it in FFrames. The replay pairs every captured color frame with its contemporaneous height, and supports close-up crops, a smooth camera tilt and shifting light.
+
+```sh
+python3 paint.py relief-replay capture my-painting.sqlite work/surface --journal
+python3 paint.py relief-replay render work/surface work/relief.mp4 --long-edge 1920
+```
+
+The bounded `texture-replay` ZIP is also useful for material inspection and can be opened directly by the FFrames adapter. [FFrames setup and close-up recipe](integrations/fframes/README.md) · [Native fields and Counterweight glints](outputs/paint-physics/Surface-light.md#export-a-textured-passage)
 
 To leave a lighter passage and keep paint for the next one, ease pressure before reloading. In the earlier raw-cotton study, lowering the second pull from 0.58 to 0.20 let the third pull deposit 294 native volume units, up from 210 at steady pressure. [Four pulls from one load](outputs/paint-physics/Depletion-tracks.md)
 

@@ -1,0 +1,61 @@
+# FFrames relief replay
+
+Bristle Paint captures evolving pigment color and surface height from a saved painting. FFrames renders the paired fields as a lit 3D surface and writes an H.264 MP4 or a PNG. It can reframe and relight a capture without running the brush again.
+
+## Build
+
+Capture uses the usual Python and C++17 engine. Rendering also needs Rust 1.98, the locked FFrames 1.3.0 dependencies and the FFrames FFmpeg build prerequisites. The command uses `fframes-cargo` when it is on `PATH` and otherwise uses `cargo` with the pinned toolchain. For the H.264 build, install the system x264 development library and the FFmpeg build tools, including pkg-config, clang and an assembler such as nasm. The GPU path uses wgpu. Use `--cpu` to select software rendering.
+
+## Capture a painting
+
+Run these commands from the repository root. The first example uses the saved flat-brush study. Pass `--journal` for SQLite.
+
+```sh
+python3 paint.py relief-replay capture studies/artist-flat.json work/flat-surface
+python3 paint.py relief-replay capture painting.sqlite work/paint-surface --journal
+python3 paint.py relief-replay render work/flat-surface work/flat-replay.mp4
+python3 paint.py relief-replay still work/flat-surface work/flat-surface.png
+```
+
+The capture starts at the beginning and exercises the full journal by default. Use `--after` and `--at` to select a passage. It replays the earlier actions so the opening state includes the correct paint and brush load. Capture crops use native canvas coordinates. Paint still moves on the complete simulation surface. Journals are read in a consistent snapshot and their revision chain is verified. The capture records the saved history identity and the engine and kernel used to replay it. When a historical painting needs its exact original solver, use the matching build or its saved native fields.
+
+New captures require a mapped ground with a pitch and height datum. Each sample pairs the unlit native RGB with the ground-inclusive `free_surface_um`. `manifest.json` records the source, native clock, extent and tile index. `fields.bin` stores the losslessly compressed RGB and little-endian float32 heights in tiles. Identical tiles are reused across frames. A crop has neighboring samples for normals at its edges. Whole-painting captures use the native material grid and can take substantial time and disk space. Increase `--every-ms` or capture a smaller passage for a quick pass. A shorter interval records more real deposits during motion, which helps when a large mark otherwise appears all at once.
+
+## Compose a close-up
+
+```sh
+python3 paint.py relief-replay render work/paint-surface work/detail.mp4 \
+  --crop 240 160 448 260 --long-edge 1920 --fps 60 --speed 2 --hold 2.7 \
+  --tilt 7 --tilt-to 13 --light 217 43.3 --light-to 240.4 46 --move-last 5.5
+```
+
+The crop here is relative to the visible capture. Fit it to the passage you want to see. The default view is top-down at native size. `--long-edge` preserves the crop's aspect ratio, with even dimensions for video. An angled shot uses a perspective camera at a fixed distance fitted to the entire move. The 7°–13° tilt and gently moving key above come from the forge detail in *Where the Scale Breaks*. Omit `--light-to` to let the camera move under a fixed light. Zero degrees of light or camera azimuth points toward the right of the painting, and 90° points toward the bottom.
+
+Every captured state is shown in order, including states at the same timestamp and every completed stroke. A faster playback speed shortens the dwell of a state to a minimum of one output frame. `--hold` keeps the final surface on screen. The optional move can continue during that hold. Use `--from-sample` and `--to-sample` to preview a range without recapturing. Both are zero-based and inclusive.
+
+```sh
+python3 paint.py relief-replay still work/paint-surface work/detail.png \
+  --crop 240 160 448 260 --tilt 13 --light 240.4 46
+python3 paint.py relief-replay still work/paint-surface work/flat-control.png \
+  --crop 240 160 448 260 --tilt 13 --light 240.4 46 --flat
+```
+
+`--sample` selects a still from earlier in the replay. `--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
+
+## Existing captures and other FFrames projects
+
+`render` and `still` accept the public `texture-replay` ZIP, an extracted ZIP, or a tiled archive such as the one from *What the Wall Kept*. The early *Where the Scale Breaks* amount-field detail can also be rendered from its saved `native/` directory. That archive supplies its original display calibration for converting paint amount to height. Current mapped exports supply height directly in micrometres.
+
+For a custom FFrames composition, use `bristle-relief` as a path dependency and match the locked registry FFrames release. Open the tiled capture with `bristle_relief::Replay::open`. `samples()` provides the native time and revision for each state, and `view()` identifies the visible crop. Prepare a `Scene` with `scene(sample_index, false)` and add your camera and lamps. World coordinates are in metres, with row direction along positive Z. The adapter replaces only the changed tile meshes. Prepare requested scenes before a parallel FFrames frame callback and keep those batches small.
+
+## Verify
+
+```sh
+python3 tests/test_relief_replay.py
+cd integrations/fframes
+fframes-cargo test --release --locked
+```
+
+The capture test rebuilds color and height across tile seams and checks them against the native replay export at every sample. It also checks study/journal equality, an instantaneous dab after a wait and rejection of a broken journal. The Rust timing test checks that simultaneous and sub-frame states each receive a frame.
+
+On Apple Silicon, the reference close-up rendered all 186 states and 33 strokes of the original *Where the Scale Breaks* passage at 1920 × 1112 and 60 fps. The full *What the Wall Kept* capture kept its 2560 × 1440 material grid. Rendering its 5,799 states and 5,080 stroke endings at 1080p30 took 232 seconds and about 1.0 GiB peak resident memory.

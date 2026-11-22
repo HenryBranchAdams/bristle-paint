@@ -65,6 +65,8 @@ Resolved relief explained part of the weaker, broader highlight measured for Bur
 
 The public `texture-replay` command exports synchronized pigment, free-surface height and lighting from a saved study or journal. Counterweight and a whole *Thaw II* journal both verify the lighting of each frame from its own height. Use the export when a material change needs comparison under a side light. [Replay format and native passage](Surface-light.md#export-a-textured-passage)
 
+The FFrames adapter renders those same fields as native-height meshes for stills and whole-painting replays. It supports a fixed-distance camera tilt, moving raking light and a flat comparison for inspecting what the relief contributes. [FFrames integration](../../integrations/fframes/README.md)
+
 The importer also replays measured solid oil relief under the same loaded, light and overpainted marks as smooth and modeled primed controls. Two passes can conceal the backing and leave its relief visible. Using firm relief for direct grain acceptance shifts some groove details in a light pass and changes mean thickness by at most 0.07 µm on these supports. A measured exposed primer and registered wet passes on that same preparation are still needed to choose primer relief and tooth. [Measured oil comparisons and scan input](Measured-underpaint.md) · [Firm-relief comparison](Coat-supply.md#wet-ridges-contribute-little-to-the-direct-grain-gate-in-these-marks)
 
 ## Prioritized physical validation

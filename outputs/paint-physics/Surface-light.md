@@ -77,6 +77,8 @@ The bounded replay benchmark exports each native color frame and the free-surfac
 
 ## Export a textured passage
 
+Use the FFrames adapter for a lit, three-dimensional replay with an optional camera tilt. It can open the ZIP exported here or capture a whole painting with the same native height and color. [FFrames setup and close-up recipe](../../integrations/fframes/README.md)
+
 `texture-replay` reads a gesture study or the verified action chain from a journal. `--after` selects the painting state for the opening frame. `--at` selects the last action to replay. The complete canvas and history contribute to the material state. Only the requested rectangle is written. The lamp defaults to the saved canvas light when present. Pass azimuth, elevation and ambient to `--light` to relight the passage without changing its paint. The older standalone benchmark and its archive format remain available above.
 
 ```sh

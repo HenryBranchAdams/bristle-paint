@@ -39,6 +39,26 @@ def f32le(values):
     return values.tobytes()
 
 
+def observe_actions(brush, timed, after, interval, capture):
+    """Read both during native motion and after each visible action is finalized."""
+    elapsed = 0.
+    capture(after, 0., 0., "start")
+    for revision, (action, span) in enumerate(timed, after + 1):
+        operation = action["op"]
+
+        def observe(ms):
+            if ms == 0 and operation == "stroke":
+                capture(revision, elapsed, ms, "stroke-start", changed_only=True)
+            elif 0 < ms < span - 1e-8:
+                capture(revision, elapsed + ms, ms, operation)
+
+        interior = span > 0 and (operation == "stroke" or "leveling" in brush.config)
+        brush.apply(action, observer=observe if interior else None, interval_ms=interval)
+        elapsed += span
+        if operation == "stroke" or span > 0:
+            capture(revision, elapsed, span, operation + "-end")
+
+
 def write_replay(document, output, crop, interval, light, after, history):
     """Write an archive from the complete state, observing only the requested passage."""
     if output.exists():
@@ -62,13 +82,12 @@ def write_replay(document, output, crop, interval, light, after, history):
             brush.apply(action)
         start_ms = 1000 * brush.stats()["time_seconds"]
         frames = []
-        elapsed = 0.
         ground = brush.config["canvas"]["ground_map"]
         output.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output.parent, prefix=".texture-replay-") as temp:
             packed = Path(temp) / "replay.zip"
             with ZipFile(packed, "w") as archive:
-                def capture(revision, ms, phase, *, changed_only=False):
+                def capture(revision, time_ms, local_ms, phase, *, changed_only=False):
                     color = brush.pixels(rect, albedo=True)
                     heights = f32le(brush.surface("free_surface_um", halo))
                     albedo_hash, height_hash = sha256(color[2]).hexdigest(), sha256(heights).hexdigest()
@@ -83,28 +102,12 @@ def write_replay(document, output, crop, interval, light, after, history):
                     write_plane(archive, folder + "/free_surface_um", "<f4", *halo[2:], heights)
                     archive.writestr(entry(folder + "/directional.png"), png((*rect[2:], lit)))
                     frames.append(dict(folder=folder, revision=revision, phase=phase,
-                                       time_ms=round(elapsed + ms, 9), local_ms=round(ms, 9),
+                                       time_ms=round(time_ms, 9), local_ms=round(local_ms, 9),
                                        albedo_rgb_sha256=albedo_hash, height_f32le_sha256=height_hash,
                                        directional_rgb_sha256=sha256(lit).hexdigest()))
 
                 write_plane(archive, "ground_um", "<f4", *halo[2:], f32le(brush.surface("ground_um", halo)))
-                capture(after, 0., "start")
-                for revision, (action, span) in enumerate(timed, after + 1):
-                    operation = action["op"]
-
-                    def observe(ms):
-                        # Native stroke callbacks fire before the action is finalized.
-                        # Always read the terminal frame after apply returns.
-                        if ms == 0 and operation == "stroke":
-                            capture(revision, ms, "stroke-start", changed_only=True)
-                        elif 0 < ms < span - 1e-8:
-                            capture(revision, ms, operation)
-
-                    observe_interior = span > 0 and (operation == "stroke" or "leveling" in brush.config)
-                    brush.apply(action, observer=observe if observe_interior else None, interval_ms=interval)
-                    if operation == "stroke" or span > 0:
-                        capture(revision, span, operation + "-end")
-                    elapsed += span
+                observe_actions(brush, timed, after, interval, capture)
 
                 metadata = dict(format="bristle-texture-replay/1", engine=ENGINE_ID, kernel=NATIVE_ID,
                                 history=history, canvas_wh=[brush.width, brush.height], crop_xywh=list(rect),

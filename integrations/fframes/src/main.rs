@@ -1,0 +1,537 @@
+use bristle_relief::{Rect, Replay, Result, Sample, contains};
+use fframes::{
+    EncoderOptions, FFramesContext, FFramesLoggerVariant, FFramesMode, FrameScheduler,
+    RenderOptions, SegmentWriter, TimeBase, VideoSize, YuvMatrix, concatenator,
+    fframes_logger::make_logger,
+    three_d::{
+        Aabb, Camera, Light, Node, Pixels, Renderer, Rgb, Scene, Shadow, ToneMapping, Vec3, vec3,
+        vec4,
+    },
+};
+use serde::Deserialize;
+use serde_json::json;
+use std::{
+    fs,
+    ops::RangeInclusive,
+    path::{Path, PathBuf},
+    time::Instant,
+};
+
+#[derive(Deserialize)]
+struct ViewOptions {
+    source: PathBuf,
+    output: PathBuf,
+    crop: Option<Rect>,
+    long_edge: Option<u32>,
+    light: [f32; 2],
+    tilt: f32,
+    camera_azimuth: f32,
+    cpu: bool,
+    flat: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "relief_op", rename_all = "lowercase")]
+enum Command {
+    Render {
+        #[serde(flatten)]
+        view: ViewOptions,
+        #[serde(flatten)]
+        motion: Motion,
+        from_sample: usize,
+        to_sample: Option<usize>,
+        fps: usize,
+        speed: f64,
+        hold: f64,
+    },
+    Still {
+        #[serde(flatten)]
+        view: ViewOptions,
+        sample: Option<usize>,
+    },
+}
+
+#[derive(Default, Deserialize)]
+struct Motion {
+    tilt_to: Option<f32>,
+    light_to: Option<[f32; 2]>,
+    move_last: Option<f64>,
+}
+
+impl Motion {
+    fn progress(&self, frames: usize, fps: usize) -> Result<impl Fn(usize) -> f32> {
+        let last = frames - 1;
+        let span = match self.move_last {
+            Some(seconds) if seconds.is_finite() && seconds > 0. => {
+                (seconds * fps as f64).round() as usize
+            }
+            Some(_) => return Err("move-last needs a positive number of seconds".into()),
+            None => last,
+        };
+        let start = last.saturating_sub(span.max(1));
+        Ok(move |frame: usize| {
+            let t = frame.saturating_sub(start) as f32 / (last - start).max(1) as f32;
+            t * t * (3. - 2. * t)
+        })
+    }
+}
+
+const MACRO_FOV: f32 = 26.;
+
+struct Framing {
+    target: Vec3,
+    height: f32,
+    distance: f32,
+    far: f32,
+    tilts: [f32; 2],
+    direction: Vec3,
+}
+
+impl Framing {
+    fn camera(&self, progress: f32) -> Camera {
+        let mut camera = if self.tilts == [0., 0.] {
+            Camera::orthographic(self.height).position(self.target + Vec3::Y * self.distance)
+        } else {
+            let tilt = self.tilts[0] + (self.tilts[1] - self.tilts[0]) * progress;
+            let arm = Vec3::Y * tilt.cos() + self.direction * tilt.sin();
+            Camera::perspective(MACRO_FOV).position(self.target + arm * self.distance)
+        }
+        .look_at(self.target);
+        camera.up = vec3(0., 0., -1.);
+        camera.near = self.distance * 0.005;
+        camera.far = self.far;
+        camera
+    }
+
+    fn fit_motion(&mut self, aspect: f32, bounds: Aabb) -> Result<()> {
+        // Fit the whole tilt before rendering, so the camera distance never changes mid-shot.
+        for _ in 0..32 {
+            if (0..=64).all(|step| covers(&self.camera(step as f32 / 64.), aspect, bounds)) {
+                return Ok(());
+            }
+            self.distance *= 0.97;
+        }
+        Err(
+            "the tilt does not fit inside the capture; try a wider capture or a shallower tilt"
+                .into(),
+        )
+    }
+}
+
+fn covers(camera: &Camera, aspect: f32, bounds: Aabb) -> bool {
+    let inverse = camera.view_projection(aspect).inverse();
+    [-1., 1.].into_iter().all(|x| {
+        [-1., 1.].into_iter().all(|y| {
+            let near = inverse * vec4(x, y, 0., 1.);
+            let far = inverse * vec4(x, y, 1., 1.);
+            let origin = (near / near.w).truncate();
+            let ray = (far / far.w).truncate() - origin;
+            ray.y < 0.
+                && [bounds.min.y, bounds.max.y].into_iter().all(|height| {
+                    let t = (height - origin.y) / ray.y;
+                    let p = origin + ray * t;
+                    (0. ..=1.).contains(&t)
+                        && p.x >= bounds.min.x
+                        && p.x <= bounds.max.x
+                        && p.z >= bounds.min.z
+                        && p.z <= bounds.max.z
+                })
+        })
+    })
+}
+
+fn light_direction([azimuth, elevation]: [f32; 2]) -> Result<Vec3> {
+    if !azimuth.is_finite() || !(1.0..=90.0).contains(&elevation) {
+        return Err("light needs a finite azimuth and an elevation from 1 to 90 degrees".into());
+    }
+    let (azimuth, elevation) = (
+        azimuth.rem_euclid(360.).to_radians(),
+        elevation.to_radians(),
+    );
+    Ok(vec3(
+        azimuth.cos() * elevation.cos(),
+        elevation.sin(),
+        azimuth.sin() * elevation.cos(),
+    ))
+}
+
+struct View {
+    size: [u32; 2],
+    framing: Framing,
+    renderer: Renderer,
+    light: [Vec3; 2],
+    light_bounds: Aabb,
+    gpu: bool,
+    flat: bool,
+}
+
+impl View {
+    fn new(replay: &Replay, options: &ViewOptions, motion: &Motion, video: bool) -> Result<Self> {
+        let [x, y, w, h] = replay.view();
+        let crop = options.crop.unwrap_or([0, 0, w, h]);
+        if !contains([w, h], crop) {
+            return Err("the detail crop must be inside the captured view".into());
+        }
+        let [cx, cy, cw, ch] = crop;
+        let native = cw.max(ch) as u32;
+        let longer = options.long_edge.unwrap_or(native);
+        if !(2..=8192).contains(&longer) {
+            return Err("output long edge must be between 2 and 8192 pixels".into());
+        }
+        let step = if video { 2 } else { 1 };
+        let scaled = |n| {
+            ((n as f64 * f64::from(longer) / f64::from(native * step)).round() as u32).max(1) * step
+        };
+        let size = [scaled(cw), scaled(ch)];
+        let pitch = replay.pitch_m();
+        let [raster_w, raster_h] = replay.canvas_wh();
+        let center = |n, span: usize, full| (n as f32 + (span as f32 - full as f32) * 0.5) * pitch;
+        let mut bounds = replay.bounds(false);
+        bounds.min.y = bounds.min.y.min(0.);
+        bounds.max.y = bounds.max.y.max(0.);
+        let aspect = size[0] as f32 / size[1] as f32;
+        let height = (ch as f32).min(cw as f32 / aspect) * pitch;
+        let [a, b] = [options.tilt, motion.tilt_to.unwrap_or(options.tilt)];
+        if ![a, b]
+            .into_iter()
+            .all(|angle| (-45.0..=45.0).contains(&angle))
+            || !options.camera_azimuth.is_finite()
+        {
+            return Err(
+                "camera tilt must be between -45 and 45 degrees with a finite azimuth".into(),
+            );
+        }
+        let angle = options.camera_azimuth.rem_euclid(360.).to_radians();
+        let target = vec3(
+            center(x + cx, cw, raster_w),
+            (bounds.max.y + bounds.min.y) * 0.5,
+            center(y + cy, ch, raster_h),
+        );
+        let margin = (raster_w.max(raster_h) as f32 * pitch).max(1e-5);
+        let depth = bounds.max.y - bounds.min.y;
+        let distance = if a == 0. && b == 0. {
+            margin + depth
+        } else {
+            height / (2. * (MACRO_FOV * 0.5).to_radians().tan())
+        };
+        let mut framing = Framing {
+            target,
+            height,
+            distance,
+            far: distance + 2. * margin + depth,
+            tilts: [a.to_radians(), b.to_radians()],
+            direction: vec3(angle.cos(), 0., angle.sin()),
+        };
+        if a != 0. || b != 0. {
+            let mut edge = bounds;
+            edge.min.x += (x as f32 + 0.25) * pitch;
+            edge.min.z += (y as f32 + 0.25) * pitch;
+            edge.max.x = edge.min.x + (w as f32 - 0.5) * pitch;
+            edge.max.z = edge.min.z + (h as f32 - 0.5) * pitch;
+            framing.fit_motion(aspect, edge)?;
+        }
+
+        let light = [
+            light_direction(options.light)?,
+            light_direction(motion.light_to.unwrap_or(options.light))?,
+        ];
+        let mut light_bounds = bounds;
+        light_bounds.max.y = light_bounds.max.y.max(light_bounds.min.y + pitch * 0.1);
+        let mut renderer = Renderer::new(size[0], size[1]).tone_mapping(ToneMapping::Linear);
+        let gpu = !options.cpu && renderer.uses_gpu();
+        if !gpu {
+            renderer = renderer.cpu();
+        }
+        Ok(Self {
+            renderer,
+            size,
+            framing,
+            gpu,
+            light,
+            light_bounds,
+            flat: options.flat,
+        })
+    }
+
+    fn backend(&self) -> &'static str {
+        if self.gpu { "wgpu" } else { "cpu" }
+    }
+
+    fn moving(&self) -> bool {
+        self.framing.tilts[0] != self.framing.tilts[1] || self.light[0] != self.light[1]
+    }
+
+    fn pixels(&self, mut scene: Scene, progress: f32) -> Result<Pixels> {
+        scene.add(Node::light(Light::ambient(Rgb::WHITE, 2.35)));
+        let light = self.light[0].lerp(self.light[1], progress).normalize();
+        scene.add(Node::light(
+            Light::sun(Rgb::WHITE, 1.23, light).with_shadow(Shadow {
+                map_size: 1024,
+                softness: 2.,
+                strength: 0.23,
+                bias: 2.1,
+                bounds: Some(self.light_bounds),
+            }),
+        ));
+        let mut pixels = self
+            .renderer
+            .render_pixels(&scene, &self.framing.camera(progress));
+        for pixel in pixels.rgba.as_chunks_mut::<4>().0 {
+            let alpha = u16::from(pixel[3]);
+            if alpha == 255 {
+                continue;
+            }
+            if alpha == 0 || self.gpu {
+                return Err("the rendered view contains an uncovered pixel".into());
+            }
+            // The software rasterizer can miss individual subsamples along shared triangle edges.
+            // Normalize the samples still covered by the opaque paint surface.
+            for value in &mut pixel[..3] {
+                *value = ((u16::from(*value) * 255 + alpha / 2) / alpha).min(255) as u8;
+            }
+            pixel[3] = 255;
+        }
+        Ok(pixels)
+    }
+}
+
+/// Quantize dwell in native order. Sub-frame updates, including time ties, each get a frame.
+fn exposures(samples: &[Sample], fps: usize, speed: f64, hold: f64) -> Result<Vec<usize>> {
+    if samples.is_empty()
+        || !(1..=240).contains(&fps)
+        || !speed.is_finite()
+        || speed <= 0.
+        || !hold.is_finite()
+        || hold < 0.
+    {
+        return Err(
+            "choose a nonempty sample range, 1–240 fps, positive speed, and nonnegative hold"
+                .into(),
+        );
+    }
+    let start = samples[0].native_ms;
+    let quantize = |ms: f64| ((ms - start) / 1000. * fps as f64 / speed).round();
+    let mut dwell = samples
+        .windows(2)
+        .map(|pair| quantize(pair[1].native_ms) - quantize(pair[0].native_ms))
+        .collect::<Vec<_>>();
+    dwell.push((hold * fps as f64).round());
+    let total: f64 = dwell.iter().map(|&value| value.max(1.)).sum();
+    if !total.is_finite()
+        || dwell.iter().any(|value| !value.is_finite())
+        || total > f64::from(i32::MAX)
+    {
+        return Err("the selected replay is too long at this speed and frame rate".into());
+    }
+    Ok(dwell
+        .into_iter()
+        .map(|value| value.max(1.) as usize)
+        .collect())
+}
+
+struct Timeline {
+    samples: RangeInclusive<usize>,
+    exposures: Vec<usize>,
+    fps: usize,
+}
+
+fn film(
+    replay: &mut Replay,
+    view: &View,
+    timeline: &Timeline,
+    motion: &Motion,
+    scratch: &Path,
+    output: &Path,
+) -> Result<()> {
+    let [width, height] = view.size;
+    let total = timeline.exposures.iter().sum();
+    let fps = timeline.fps;
+    let progress = motion.progress(total, fps)?;
+    let logger = make_logger(FFramesLoggerVariant::Compact);
+    let options = RenderOptions {
+        video_encoder_options: EncoderOptions {
+            preferred_encoder: Some("libx264"),
+            color_matrix: YuvMatrix::Bt709,
+            codec_params: Some(&[("preset", "veryfast"), ("crf", "15"), ("threads", "6")]),
+            gop_size: (fps * 2) as i32,
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let writer = SegmentWriter::new(
+        scratch,
+        "mp4",
+        (width as i32, height as i32, fps as i32),
+        &options,
+        &logger,
+    );
+    let scheduler = FrameScheduler::new(total, 1, fps * 8);
+    let context = FFramesContext {
+        time_base: TimeBase {
+            fps,
+            sample_rate: 48_000,
+        },
+        duration_in_frames: total,
+        current_video_size: VideoSize::new_scaled(width as usize, height as usize, 1.),
+        mode: FFramesMode::Renderer,
+        scenes: None,
+        font_source: None,
+        media_source: None,
+        abort_signal: None,
+    };
+    let timer = Instant::now();
+    for (index, hold) in timeline.samples.clone().zip(&timeline.exposures) {
+        let scene = replay.scene(index, view.flat)?;
+        let mut last_pixels: Option<(f32, Pixels)> = None;
+        for _ in 0..*hold {
+            let claim = scheduler
+                .claim(0)
+                .ok_or("FFrames scheduler ended before the replay")?;
+            let position = if view.moving() {
+                progress(claim.frame)
+            } else {
+                0.
+            };
+            if last_pixels
+                .as_ref()
+                .is_none_or(|(previous, _)| *previous != position)
+            {
+                last_pixels = Some((position, view.pixels(scene.clone(), position)?));
+            }
+            writer
+                .submit(claim, &last_pixels.as_ref().unwrap().1.rgba)
+                .map_err(|e| format!("encoding frame {}: {e:?}", claim.frame))?;
+            if claim.frame > 0 && claim.frame % (fps * 10) == 0 {
+                eprintln!(
+                    "Frame {}/{} in {:.1}s",
+                    claim.frame,
+                    total,
+                    timer.elapsed().as_secs_f32()
+                );
+            }
+        }
+    }
+    let segments = writer
+        .finish()
+        .map_err(|e| format!("finishing the encoder: {e:?}"))?;
+    let staged = scratch.join("replay.mp4");
+    // SegmentWriter creates every segment with the same codec, dimensions and timebase.
+    unsafe {
+        concatenator::concat_video_files_with_audio(
+            &segments, &staged, None, &options, &context, &logger,
+        )
+    }
+    .map_err(|e| format!("finalizing the replay: {e:?}"))?;
+    fs::hard_link(staged, output)?;
+    Ok(())
+}
+
+fn destination(path: &Path, extension: &str) -> Result<()> {
+    if path.extension().is_none_or(|suffix| suffix != extension) || path.symlink_metadata().is_ok()
+    {
+        return Err(format!("choose a new .{extension} destination").into());
+    }
+    Ok(())
+}
+
+fn run(command: Command, scratch: &Path) -> Result<()> {
+    match command {
+        Command::Render {
+            view,
+            motion,
+            from_sample,
+            to_sample,
+            fps,
+            speed,
+            hold,
+        } => {
+            destination(&view.output, "mp4")?;
+            let mut replay = Replay::open(&view.source)?;
+            let end = to_sample.unwrap_or(replay.samples().len() - 1);
+            let samples = replay
+                .samples()
+                .get(from_sample..=end)
+                .ok_or("sample range is outside the capture")?;
+            let timeline = Timeline {
+                samples: from_sample..=end,
+                exposures: exposures(samples, fps, speed, hold)?,
+                fps,
+            };
+            let strokes = samples.iter().filter(|s| s.phase == "stroke-end").count();
+            let frame_count: usize = timeline.exposures.iter().sum();
+            let projection = View::new(&replay, &view, &motion, true)?;
+            let backend = projection.backend();
+            eprintln!(
+                "FFrames {backend}: {frame_count} frames from {} native samples",
+                timeline.exposures.len()
+            );
+            film(
+                &mut replay,
+                &projection,
+                &timeline,
+                &motion,
+                scratch,
+                &view.output,
+            )?;
+            println!(
+                "{}",
+                json!({
+                    "renderer": backend, "video": view.output, "size": projection.size, "fps": fps,
+                    "frames": frame_count, "from_sample": from_sample, "to_sample": end,
+                "samples": timeline.exposures.len(), "stroke_endings": strokes,
+                })
+            );
+        }
+        Command::Still { view, sample } => {
+            destination(&view.output, "png")?;
+            let mut replay = Replay::open(&view.source)?;
+            let index = sample.unwrap_or(replay.samples().len() - 1);
+            let projection = View::new(&replay, &view, &Motion::default(), false)?;
+            let pixels = projection.pixels(replay.scene(index, view.flat)?, 0.)?;
+            let staged = scratch.join("still.png");
+            image::save_buffer(
+                &staged,
+                &pixels.to_straight_rgba(),
+                projection.size[0],
+                projection.size[1],
+                image::ColorType::Rgba8,
+            )?;
+            fs::hard_link(staged, &view.output)?;
+            println!(
+                "{}",
+                json!({
+                    "renderer": projection.backend(), "image": view.output, "size": projection.size,
+                    "sample": index, "revision": replay.samples()[index].revision, "flat": view.flat,
+                })
+            );
+        }
+    }
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let scratch = std::env::args_os()
+        .nth(1)
+        .ok_or("invoke this renderer through paint.py relief-replay")?;
+    let command = serde_json::from_reader(std::io::stdin().lock())?;
+    run(command, Path::new(&scratch))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn exposure_keeps_time_ties_and_short_deposits() {
+        let samples: Vec<Sample> = [0, 0, 5, 45, 1000]
+            .iter()
+            .map(|time| {
+                serde_json::from_value(json!({
+                    "revision": 1, "phase": "stroke", "native_ms": time, "tiles": [],
+                }))
+                .unwrap()
+            })
+            .collect();
+        assert_eq!(exposures(&samples, 60, 3., 0.5).unwrap(), [1, 1, 1, 19, 30]);
+    }
+}

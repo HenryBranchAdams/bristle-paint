@@ -1,0 +1,325 @@
+//! Load evolving Bristle Paint relief as FFrames scenes, one native state at a time.
+use fframes::{
+    rayon::prelude::*,
+    three_d::{Aabb, Background, Geometry, Material, Node, Rgb, Scene, Texture, vec2, vec3},
+};
+use flate2::read::ZlibDecoder;
+use serde::Deserialize;
+use sha2::{Digest, Sha256};
+use std::{
+    error::Error,
+    fs::File,
+    io::{BufReader, Read, Seek, SeekFrom},
+    path::Path,
+    sync::{Arc, Mutex},
+};
+
+pub type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
+pub type Rect = [usize; 4];
+const TILE: usize = 160;
+
+#[derive(Deserialize)]
+pub struct Sample {
+    pub revision: usize,
+    pub phase: String,
+    pub native_ms: f64,
+    tiles: Vec<usize>,
+}
+
+#[derive(Deserialize, PartialEq)]
+struct Region {
+    vertices: Rect,
+    samples: Rect,
+}
+
+#[derive(Deserialize)]
+struct Field {
+    offset: u64,
+    size: usize,
+    sha256: String,
+}
+
+#[derive(Deserialize)]
+struct Manifest {
+    format: String,
+    canvas_wh: [usize; 2],
+    view_xywh: Option<Rect>,
+    pitch_um: f32,
+    datum_um: f32,
+    min_um: f32,
+    max_um: f32,
+    strokes: usize,
+    frames: Vec<Sample>,
+    regions: Vec<Region>,
+    fields: Vec<Field>,
+}
+
+fn registered_regions([w, h]: [usize; 2]) -> Vec<Region> {
+    let mut regions = Vec::new();
+    for y in (0..h - 1).step_by(TILE) {
+        for x in (0..w - 1).step_by(TILE) {
+            let right = (x + TILE).min(w - 1);
+            let bottom = (y + TILE).min(h - 1);
+            let left = x.saturating_sub(2);
+            let top = y.saturating_sub(2);
+            regions.push(Region {
+                vertices: [x, y, right - x + 1, bottom - y + 1],
+                samples: [left, top, w.min(right + 3) - left, h.min(bottom + 3) - top],
+            });
+        }
+    }
+    regions
+}
+
+pub fn contains([w, h]: [usize; 2], [x, y, cw, ch]: Rect) -> bool {
+    cw >= 2 && ch >= 2 && cw <= w && ch <= h && x <= w - cw && y <= h - ch
+}
+
+struct Archive {
+    manifest: Manifest,
+    fields: Mutex<File>,
+}
+
+impl Archive {
+    fn open(folder: &Path) -> Result<Self> {
+        let manifest: Manifest =
+            serde_json::from_reader(BufReader::new(File::open(folder.join("manifest.json"))?))?;
+        let fields = File::open(folder.join("fields.bin"))?;
+        let length = fields.metadata()?.len();
+        let [w, h] = manifest.canvas_wh;
+        let view = manifest.view_xywh.unwrap_or([0, 0, w, h]);
+        if manifest.format != "bristle-native-tile-replay/1"
+            || !(2..=4096).contains(&w)
+            || !(2..=4096).contains(&h)
+            || !contains([w, h], view)
+            || !(0.0..=1e9).contains(&manifest.pitch_um)
+            || manifest.pitch_um < 1e-9
+            || !manifest.datum_um.is_finite()
+            || !manifest.min_um.is_finite()
+            || !manifest.max_um.is_finite()
+            || manifest.min_um > manifest.max_um
+            || manifest.regions != registered_regions([w, h])
+            || manifest.frames.is_empty()
+            || manifest.fields.iter().any(|entry| {
+                entry.size == 0
+                    || entry.size > 2_000_000
+                    || entry.offset.saturating_add(entry.size as u64) > length
+            })
+        {
+            return Err("invalid native tile archive".into());
+        }
+        let frames = &manifest.frames;
+        if !matches!(frames[0].phase.as_str(), "blank" | "start")
+            || frames.iter().filter(|f| f.phase == "stroke-end").count() != manifest.strokes
+            || frames.iter().any(|f| {
+                !f.native_ms.is_finite()
+                    || f.native_ms < 0.
+                    || f.tiles.len() != manifest.regions.len()
+                    || f.tiles.iter().any(|&i| i >= manifest.fields.len())
+            })
+            || frames
+                .windows(2)
+                .any(|p| p[0].native_ms > p[1].native_ms || p[0].revision > p[1].revision)
+        {
+            return Err("invalid native replay sample order or tile references".into());
+        }
+        Ok(Self {
+            manifest,
+            fields: Mutex::new(fields),
+        })
+    }
+
+    fn tile(&self, slot: usize, field: usize, flat: bool) -> Result<Node> {
+        let region = &self.manifest.regions[slot];
+        let entry = &self.manifest.fields[field];
+        let [_, _, sw, sh] = region.samples;
+        let pixels = sw * sh;
+        let mut compressed = vec![0; entry.size];
+        {
+            let mut stream = self
+                .fields
+                .lock()
+                .map_err(|_| "could not read tile archive")?;
+            stream.seek(SeekFrom::Start(entry.offset))?;
+            stream.read_exact(&mut compressed)?;
+        }
+        let len = pixels * 7;
+        let mut data = Vec::with_capacity(len);
+        ZlibDecoder::new(compressed.as_slice())
+            .take(len as u64 + 1)
+            .read_to_end(&mut data)?;
+        if data.len() != len || format!("{:x}", Sha256::digest(&data)) != entry.sha256 {
+            return Err(format!("corrupt native tile {field} at slot {slot}").into());
+        }
+        let (rgb, height) = data.split_at(pixels * 3);
+        let mut texels = Vec::with_capacity(pixels * 4);
+        for pixel in rgb.as_chunks::<3>().0 {
+            texels.extend_from_slice(&[pixel[0], pixel[1], pixel[2], 255]);
+        }
+        let texture = Arc::new(Texture::from_rgba8(sw as u32, sh as u32, &texels, true));
+        // free_surface_um is already relative to the archived datum.
+        let heights: Vec<_> = height
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|&b| f32::from_le_bytes(b))
+            .collect();
+        if heights
+            .iter()
+            .any(|&z| !z.is_finite() || z < self.manifest.min_um || z > self.manifest.max_um)
+        {
+            return Err(format!("height outside the recorded range in tile {field}").into());
+        }
+        let mesh = geometry(
+            region,
+            self.manifest.canvas_wh,
+            self.manifest.pitch_um,
+            &heights,
+            flat,
+        );
+        let material = Material::standard(Rgb::WHITE)
+            .map(texture)
+            .metalness(0.)
+            .roughness(0.73)
+            .clearcoat(0.10);
+        Ok(Node::mesh(mesh, material).shadows(true, true))
+    }
+}
+
+fn geometry(
+    region: &Region,
+    [cw, ch]: [usize; 2],
+    pitch_um: f32,
+    heights: &[f32],
+    flat: bool,
+) -> Geometry {
+    let [x, y, w, h] = region.vertices;
+    let [sx, sy, sw, sh] = region.samples;
+    let left_pad = usize::from(x == 0);
+    let top_pad = usize::from(y == 0);
+    let columns = w + left_pad + usize::from(x + w == cw);
+    let rows = h + top_pad + usize::from(y + h == ch);
+    let pitch = pitch_um * 1e-6;
+    let elevation = |u, v| if flat { 0. } else { heights[v * sw + u] };
+    let mut positions = Vec::with_capacity(columns * rows);
+    let mut normals = Vec::with_capacity(columns * rows);
+    let mut uvs = Vec::with_capacity(columns * rows);
+    for j in 0..rows {
+        for i in 0..columns {
+            // Native pixels are samples at cell centers. Extend the outside edge by half a cell.
+            let (col, row) = (i as f32 - left_pad as f32, j as f32 - top_pad as f32);
+            let (cx, cy) = (col.clamp(0., (w - 1) as f32), row.clamp(0., (h - 1) as f32));
+            let (u, v) = (x + cx as usize - sx, y + cy as usize - sy);
+            let (a, b) = (u.saturating_sub(1), (u + 1).min(sw - 1));
+            let (c, d) = (v.saturating_sub(1), (v + 1).min(sh - 1));
+            let dx = (elevation(b, v) - elevation(a, v)) / (pitch_um * (b - a) as f32);
+            let dz = (elevation(u, d) - elevation(u, c)) / (pitch_um * (d - c) as f32);
+            positions.push(vec3(
+                (x as f32 + (cx + col) * 0.5 - (cw - 1) as f32 * 0.5) * pitch,
+                elevation(u, v) * 1e-6,
+                (y as f32 + (cy + row) * 0.5 - (ch - 1) as f32 * 0.5) * pitch,
+            ));
+            normals.push(vec3(-dx, 1., -dz).normalize());
+            uvs.push(vec2(
+                (u as f32 + 0.5) / sw as f32,
+                (v as f32 + 0.5) / sh as f32,
+            ));
+        }
+    }
+    let mut indices = Vec::with_capacity((columns - 1) * (rows - 1) * 6);
+    for j in 0..rows - 1 {
+        for i in 0..columns - 1 {
+            let a = (j * columns + i) as u32;
+            let b = a + columns as u32;
+            indices.extend_from_slice(&[a, b, a + 1, a + 1, b, b + 1]);
+        }
+    }
+    Geometry::new(positions, normals, uvs, indices)
+}
+
+/// Reusable adapter for FFrames projects. Its cache keeps the tiles of the current sample.
+pub struct Replay {
+    archive: Archive,
+    meshes: Vec<Option<(usize, Node)>>,
+    flat: bool,
+}
+
+impl Replay {
+    pub fn open(folder: impl AsRef<Path>) -> Result<Self> {
+        let archive = Archive::open(folder.as_ref())?;
+        let meshes = vec![None; archive.manifest.regions.len()];
+        Ok(Self {
+            archive,
+            meshes,
+            flat: false,
+        })
+    }
+
+    pub fn samples(&self) -> &[Sample] {
+        &self.archive.manifest.frames
+    }
+
+    pub fn canvas_wh(&self) -> [usize; 2] {
+        self.archive.manifest.canvas_wh
+    }
+
+    pub fn pitch_m(&self) -> f32 {
+        self.archive.manifest.pitch_um * 1e-6
+    }
+
+    /// The visible rectangle in the stored raster, excluding any captured halo.
+    pub fn view(&self) -> Rect {
+        let [w, h] = self.canvas_wh();
+        self.archive.manifest.view_xywh.unwrap_or([0, 0, w, h])
+    }
+
+    /// Bounds for the entire sequence in metres, for stable camera and shadow placement.
+    pub fn bounds(&self, flat: bool) -> Aabb {
+        let [w, h] = self.canvas_wh();
+        let x = w as f32 * self.pitch_m() * 0.5;
+        let z = h as f32 * self.pitch_m() * 0.5;
+        let [lo, hi] = if flat {
+            [0., 0.]
+        } else {
+            [
+                self.archive.manifest.min_um * 1e-6,
+                self.archive.manifest.max_um * 1e-6,
+            ]
+        };
+        Aabb {
+            min: vec3(-x, lo, -z),
+            max: vec3(x, hi, z),
+        }
+    }
+
+    /// Build the requested unlit scene before handing it to the caller's camera and lamps.
+    pub fn scene(&mut self, sample: usize, flat: bool) -> Result<Scene> {
+        let archive = &self.archive;
+        let ids = &archive
+            .manifest
+            .frames
+            .get(sample)
+            .ok_or("sample is outside the capture")?
+            .tiles;
+        if self.flat != flat {
+            self.meshes.fill(None);
+            self.flat = flat;
+        }
+        self.meshes
+            .par_iter_mut()
+            .zip(ids.par_iter())
+            .enumerate()
+            .try_for_each(|(slot, (mesh, &id))| -> Result<()> {
+                if mesh.as_ref().is_none_or(|(cached, _)| *cached != id) {
+                    *mesh = None;
+                    *mesh = Some((id, archive.tile(slot, id, flat)?));
+                }
+                Ok(())
+            })?;
+        let mut scene = Scene::new().background(Background::Transparent);
+        for loaded in self.meshes.iter().flatten() {
+            scene.add(loaded.1.clone());
+        }
+        Ok(scene)
+    }
+}

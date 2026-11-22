@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render a timed bristle painting or let an agent use the brush one stroke at a time."""
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -27,6 +28,7 @@ import finite_film
 import backings
 from film_view import FilmView
 from texture_replay import write_replay
+import relief_replay
 from restart import MIB, restore_checkpoint, save_checkpoint
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
@@ -280,13 +282,11 @@ def export_study(db, through):
     return config
 
 
-def replay_texture(source, output, from_journal, after, at, crop, interval, light):
+def replay_input(source, from_journal, after, at):
     if not source.is_file():
         raise ValueError("replay source does not exist")
-    if output.exists():
-        raise FileExistsError(f"destination already exists: {output}")
     if from_journal:
-        with closing(Session(source)) as session:
+        with closing(Session(source, read_only=True)) as session:
             session.db.execute("BEGIN")
             stop = head(session.db) if at is None else number(at, "end revision", 0, head(session.db), True)
             after = number(after, "start revision", 0, stop, True)
@@ -301,7 +301,11 @@ def replay_texture(source, output, from_journal, after, at, crop, interval, ligh
                 raise ValueError("stored gesture history failed its revision check")
             history_engine = session.history_engine
     else:
-        document = read(source)
+        if source.suffix == ".gz":
+            with gzip.open(source, "rt", encoding="utf-8") as stream:
+                document = json.load(stream)
+        else:
+            document = read(source)
         actions = document.get("actions", [])
         if not isinstance(actions, list):
             raise ValueError("study actions must be an array")
@@ -314,6 +318,13 @@ def replay_texture(source, output, from_journal, after, at, crop, interval, ligh
             keys.append(revision_id(keys[-1], encode(action)))
     history = dict(start_revision=after, end_revision=stop, start_revision_id=keys[after],
                    end_revision_id=keys[-1], history_engine=history_engine)
+    return document, history
+
+
+def replay_texture(source, output, from_journal, after, at, crop, interval, light):
+    if output.exists():
+        raise FileExistsError(f"destination already exists: {output}")
+    document, history = replay_input(source, from_journal, after, at)
     return write_replay(document, output, crop, interval, light, after, history)
 
 
@@ -1090,6 +1101,7 @@ def main():
     texture.add_argument("--every-ms", type=float, default=100, help="requested capture interval in the native motion")
     texture.add_argument("--light", nargs=3, type=float, metavar=("AZIMUTH", "ELEVATION", "AMBIENT"),
                          help="use this lamp instead of the saved or standard replay lamp")
+    relief_replay.add_cli(sub)
     m = sub.add_parser("measure", help="export paint amount, mobility, occupancy, support and appearance")
     m.add_argument("study", type=Path)
     m.add_argument("bundle", type=Path)
@@ -1256,6 +1268,12 @@ def main():
     elif a.op == "texture-replay":
         lamp = dict(zip(("azimuth_deg", "elevation_deg", "ambient"), a.light)) if a.light is not None else None
         print(encode(replay_texture(a.source, a.bundle, a.journal, a.after, a.at, a.crop, a.every_ms, lamp)))
+    elif a.op == "relief-replay":
+        if a.relief_op == "capture":
+            document, history = replay_input(a.source, a.journal, a.after, a.at)
+            print(encode(relief_replay.capture(document, history, a.output, a.crop, a.every_ms)))
+        else:
+            relief_replay.render(a)
     elif a.op == "measure":
         if a.study.resolve() == a.bundle.resolve():
             raise ValueError("use a separate destination for the measurement")
