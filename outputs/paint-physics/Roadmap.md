@@ -51,6 +51,16 @@ The knife and pad were built in parallel against one public and native contract.
 
 Controlled wet brush blending remains active work. Lift and return already agree across one- and two-action encodings, and the short continuously pressed brush return still showed zero pickup in the saved control. Check local release, still-pressed returns and later prints as separate tests. [Brush return controls](Return-contact.md) · [Wet transfer and carry](Wet-return-carry.md)
 
+## Interactive native surface
+
+The browser viewer has a separate delivery sequence. Keep the engine and FFrames on their existing paths. Use the same native RGB, physical height and crop conventions in all three paths.
+
+| Issue | Status and dependency | Checkpoint |
+| --- | --- | --- |
+| [#10 Native surface format](https://github.com/HenryBranchAdams/bristle-paint/issues/10) | Active in [the surface contract cloud thread](codex://threads/6b035b75-4030-83e9-b1a7-c15c864360e5). | One paired snapshot and atomic update format, with a deterministic brush, knife and pad fixture. |
+| [#11 Browser surface viewer](https://github.com/HenryBranchAdams/bristle-paint/issues/11) | Begin after #10 publishes the contract and fixture. | View the native surface with tilt and relighting, compare against FFrames, and test replacement and patches. |
+| [#12 Live session publication](https://github.com/HenryBranchAdams/bristle-paint/issues/12) | Begin after #10 publishes the contract. Develop alongside #11 and verify end to end with its viewer. | Use the same in-memory engine and publish complete state from committed actions, with bounded delivery and reconnection. |
+
 ## Checks for the behavior that changed
 
 - **Contact and displacement.** Check the footprint through an edge turn or reversal and lift. Refine movement sampling with overlapping tips. Check material pitch at fixed physical brush width when fine streaks or gaps change. [Sampling controls](Swept-pressure.md)
