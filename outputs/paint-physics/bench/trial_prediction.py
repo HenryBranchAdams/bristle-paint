@@ -13,6 +13,7 @@ import zipfile
 
 import numpy as np
 
+import contact_trials
 import volume_scale
 from score_landings import identity
 
@@ -102,7 +103,7 @@ def common(study, brush, include_response=False):
         for name in ("tip_recession_um","retained_bend_mm"):
             if brush in config.get(name,{}):
                 result[name] = config[name][brush]
-        for name in ("tuft_surface","tip_transfer"):
+        for name in ("tuft_surface","tip_transfer","surface_response"):
             if name in g:
                 result[name] = g[name]
     return result
@@ -276,7 +277,13 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
                 raise ValueError("a pull coupon must be clean before the selected release")
             previous = incoming["on_canvas"]["total_mg"] if weighed else brush.canvas_amount()*mg_per_volume
         action = study["actions"][rev-1]
-        brush.apply(action)
+        contact = contact_trials.clock(spec)
+        traces = {}
+        if contact is None:
+            brush.apply(action)
+        else:
+            traces["firm_contact"] = contact_trials.apply(brush, action, brush_name, pitch, contact)
+            contact["stroke_end_ms"] = float(action["points"][-1][0])
         chain = revision_id(parent,encode(action))
         stats = brush.stats()
         if weighed:
@@ -303,12 +310,14 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
                 brush.apply(dict(op="wait",seconds=float(t-times[j-1])))
             z[j] = np.asarray(brush.surface("amount",crop)).reshape(h,w)*scale["paint_unit_um"]
     np.savez_compressed(folder/member, sample_id=spec["sample_id"],pitch_xy_mm=[pitch,pitch],
-                        model_time_s=times,paint_height_um=z,time_origin="end_of_stroke")
+                        model_time_s=times,paint_height_um=z,time_origin="end_of_stroke",**traces)
     if not weighed:
         mg = float(z[0].sum(dtype=np.float64) * pitch**2 / 1000 * scale["density_mg_per_mm3"])
     result = dict(sample_id=spec["sample_id"],revision=rev,revision_id=chain,release_clock_s=release,
                 grid_pitch_mm=pitch,predicted_wet_mass_mg=mg,width=width,
                 predicted_on_brush_before_mg=before,predicted_on_brush_after_mg=after)
+    if contact is not None:
+        result["contact_trace"] = contact
     if weighed:
         result["brush_mass_roles"]={"before":"initial condition from loading history","after":"prediction after the held pull"}
     if crop is not None:

@@ -1,5 +1,9 @@
 # Flat oil brush engineering progress
 
+New oil journals use local relief for flank and lift transfer and signed grades for tuft drag. Moving the brush and ground together gave identical crossing pixels in the active-pressure test. The two clean prints stayed within 1% of the previous setup's blue dose at all tested samplings. A complete painting preserved the character of its reflection passage. [Working surface, release decision and exact journal checks](Surface-response.md)
+
+The frozen trial now pairs timed observations of firm-tip spans and measured force with the recorded replay poses. Manufactured controls recover a placed span error and reject a mismatched ground scan. [Contact capture and scoring](Registered-capture.md#compare-timed-contact-and-force)
+
 Combining refill with scumble improved variation at nearly equal total paint. A trial of slower normal bristle recovery caused repeated contact loss and more irregular edges, with weaker loaded body, lift and pickup. A pressure-off control on the third wiped pull showed that displaced paint fills much of the otherwise bare area. Most strong bands were already present in the direct delivery. The normal lag stays in the bench. [Successive pulls, two shoreline passages and wet carry](Normal-recovery.md)
 
 Biasing a partial charge toward the tips left fuller later passes from the same brush on both coupon supports and the Thaw II shoreline. The setting is saved per brush as an experiment. A passive label shows which paint stores supply the next two prints. In the wet-link trial most of the extra carry sat between the hairs. The current tip-refill experiment improved the first receiver and reduced the second receiver's blue on the controlled crossing. [Tip refill, individual stores and native marks](Tip-refill.md)

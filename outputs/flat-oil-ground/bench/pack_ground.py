@@ -42,7 +42,7 @@ def attach(study, heights, sample_id, pitch_mm, mm_per_unit, datum_um, full_inde
                   height_um_f32le=base64.b64encode(z.astype("<f4").tobytes(order="C")).decode("ascii"))
     if keep_contact:
         prior=study["canvas"].get("ground_map",{})
-        for key in ("contact_sampling","tuft_surface","tip_transfer"):
+        for key in ("contact_sampling","tuft_surface","tip_transfer","surface_response"):
             if key in prior:
                 ground[key]=prior[key]
     study = dict(study, canvas=dict(study["canvas"], ground_map=ground))

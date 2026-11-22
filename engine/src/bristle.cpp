@@ -420,6 +420,8 @@ struct Engine {
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
     GroundContact contact_ground;
     double full_indent_um = 0, paint_unit_um = 0;
+    bool relative_release = false;
+    double bed_reference_um = 0.;
     uint32_t seed, stroke_number = 0;
     double time = 0, supplied = 0, waste = 0, paper_paint = 0, transferred_out = 0, transferred_in = 0;
     float open_seconds;
@@ -482,18 +484,26 @@ struct Engine {
         int retained_rows = std::min(h, 2 * reach + 2);
         std::vector<float> bed_rows(size_t(w) * retained_rows);
         std::vector<float> columns(w);
-        std::vector<float> firm_row(from_firm ? w : 0);
+        const bool from_height = from_firm || relative_release;
+        std::vector<float> height_row(from_height ? w : 0);
         int newest_row = -1;
         auto horizontal = [&](int y) {
             float *row_average = bed_rows.data() + size_t(y % retained_rows) * w;
             if (y <= newest_row) return row_average;
             newest_row = y;
             const Cell *cells = &canvas[size_t(y) * w];
-            if (from_firm) {
+            if (relative_release) {
+                // Tuft drag responds to the difference between two averages.
+                // Retain the signed height until after taking that difference.
+                for (int x = 0; x < w; ++x) {
+                    double height = from_firm ? firm_surface_um(cells[x], float(time)) : cells[x].ground_um;
+                    height_row[x] = float((height - bed_reference_um) / full_indent_um);
+                }
+            } else if (from_firm) {
                 for (int x = 0; x < w; ++x)
-                    firm_row[x] = unit(float(.5 + firm_surface_um(cells[x], float(time)) / full_indent_um));
+                    height_row[x] = unit(float(.5 + firm_surface_um(cells[x], float(time)) / full_indent_um));
             }
-            auto tooth = [&](int x) { return from_firm ? firm_row[x] : cells[x].tooth; };
+            auto tooth = [&](int x) { return from_height ? height_row[x] : cells[x].tooth; };
             float row = 0;
             for (int k = -reach; k <= reach; ++k)
                 row += tooth(std::clamp(k, 0, w - 1));
@@ -527,6 +537,7 @@ struct Engine {
         ridge.ground_to_depth = 1. / thickness;
         const Color background = rgb(paper);
         contact_ground.initialize(source,nx,ny,w,h,pitch,datum,contact_sampling);
+        double total_height = 0.;
         // Samples are averages over rectangular cells. Integer overlap lengths give
         // the same integral on any native grid, even for non-integer scale ratios.
         for (int y = 0; y < h; ++y) {
@@ -551,10 +562,13 @@ struct Engine {
                 if (!contact_ground.limits.empty())
                     contact_ground.limits[size_t(y)*w+x] = {low,high};
                 cell.ground_um = float(total / (double(nx) * ny));
+                if (relative_release)
+                    total_height += cell.ground_um;
                 cell.tooth = unit(float(.5 + cell.ground_um / indentation));
                 cell.base = background;
             }
         }
+        bed_reference_um = total_height / canvas.size();
         average_bed(1.f);
     }
     int add_brush(float width, uint32_t id) {
@@ -1807,7 +1821,8 @@ struct Engine {
                 float coat_share = blend(skin_fraction, rim, wet_coat);
                 if (split_wet_film)
                     coat_share += (1.f-coat_share) * .5f * covered_flank;
-                TipReceiver site{ix,iy,demand,coat_share,exposed_tooth,pickup_shape,coating,sheet};
+                float release_tooth = relative_release ? tip_tooth : exposed_tooth;
+                TipReceiver site{ix,iy,demand,coat_share,release_tooth,pickup_shape,coating,sheet};
                 if (receiver_focus > 0) {
                     if (demand > 0) {
                         // Average the receiving bed along the tip's swept direction.
@@ -1861,10 +1876,13 @@ struct Engine {
         transferred_out += laid;
         transferred_in += picked;
     }
-    float bed_at(float x, float y) const {
+    const Cell &cell_at(float x, float y) const {
         int ix = std::clamp(int(x * pixels_per_unit), 0, w - 1);
         int iy = std::clamp(int(y * pixels_per_unit), 0, h - 1);
-        return canvas[size_t(iy) * w + ix].bed;
+        return canvas[size_t(iy) * w + ix];
+    }
+    float bed_at(float x, float y) const {
+        return cell_at(x, y).bed;
     }
     float mobile_depth(const Cell &c, float t) const {
         if (full_rework_depth>0)
@@ -1960,7 +1978,9 @@ struct Engine {
             float clean = 1.f / (1.f + 8.f * oil);
             float advancing = ease((forward + .12f) / .96f);
             float adhesion = .09f + .91f * clean * (.12f + .88f * advancing);
-            float share = adhesion * (.44f + .11f * a.skin_share + .10f * unit(bed_at(a.x, a.y)));
+            const Cell &anchor = cell_at(a.x, a.y);
+            float pinning_tooth = relative_release ? local_tip_tooth(anchor) : unit(anchor.bed);
+            float share = adhesion * (.44f + .11f * a.skin_share + .10f * pinning_tooth);
             foot.share = first ? share : blend(foot.share, share, response * (1.f - neck));
         }
         float dx = a.x - foot.x, dy = a.y - foot.y;
@@ -2036,7 +2056,7 @@ struct Engine {
                     weight *= unit(float(1. - (anchor_um - free_surface_um(c)) / foot_depth_um));
                 // A ridge that has filled to the neck's head accepts less
                 // oil. Neighboring, lower parts of the same foot can still fill.
-                float accessible = surface_tooth(c);
+                float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c);
                 float head = .43f + .085f * base + .14f * accessible;
                 float room = unit(1.f - mobile_depth(c, t) / head);
                 weight *= (.84f + .16f * accessible) * room;
@@ -2141,7 +2161,8 @@ struct Engine {
                     expose(c, t, distance, width);
                     // A lower patch can accept more of the hanging sheet.
                     float room = unit(1.f - c.pass.amount / .18f);
-                    float q = volume / count * weight * (.84f + .18f * surface_tooth(c)) * room * cell_area;
+                    float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c);
+                    float q = volume / count * weight * (.84f + .18f * accessible) * room * cell_area;
                     if (q > 0) {
                         film_pixels.push_back({size_t(row) * w + col, q});
                         total += q;
@@ -2705,6 +2726,12 @@ void *bp_create(int w, int h, uint32_t seed, uint32_t paper, float open_seconds,
 }
 void bp_destroy(Engine *e) {
     delete e;
+}
+void bp_relative_release(Engine *e, int span) {
+    if (e && e->full_indent_um == 0 && span > 0) {
+        e->relative_release = true;
+        e->tip_relief_span = span;
+    }
 }
 void bp_tip_relief(Engine *e, int span) { e->tip_relief_span = span; }
 void bp_scumble_relief(Engine *e, int enabled) { e->scumble_relief = enabled != 0; }

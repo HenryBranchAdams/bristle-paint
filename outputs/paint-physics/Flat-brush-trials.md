@@ -82,6 +82,8 @@ Each pull supplies a distinct `sample_id`, the `release_revision`, a clean `coup
 
 The observation manifest takes the same `successive_pulls` array with the run identities and per-pull observations. Use the same keys as the existing straight observation for balance readings, returned brush mass, registered coverage and timed profile files. A missing reading remains unscored. The report gives sample counts, mean deposit and returned mass, their sample standard deviations within each physical condition, and mean prediction residuals for the available readings. Record instrument uncertainty separately. A single repeat supplies no estimate of between-specimen variation.
 
+A held pull can also freeze a timed native contact trace. The comparison matches camera measurements of firm tip bounds to actual replay poses and carries normal and tangential force readings from the same clock. It reports pair offsets, disagreements about contact and span variation across repeats. The manufactured control recovers a 0.20 mm bound error and leaves a pre-stroke reading unpaired. [Timed observation format](Registered-capture.md#compare-timed-contact-and-force)
+
 Run the manufactured control with the research Python environment. It freezes two rough coupons and one smooth control using doses in milligrams, follows the same brush through each series, recovers known offsets and confirms the prior prediction survives a rejected rerun. The fixture supplies synthetic balance readings and ground fields to exercise the scorer. [Test and example manifests](bench/successive_pull_checks.py)
 
 ```sh

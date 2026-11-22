@@ -79,6 +79,7 @@ def run(source,ground,case,resting_flow=False):
         pre=[source["actions"][0],GESTURE,source["actions"][2]]
         if case=="set": pre.append(dict(op="wait",seconds=13*doc["open_seconds"]))
     doc["actions"]=[*pre,red,GESTURE]
+    paint_unit_um=doc["canvas"]["ground_map"]["paint_unit_um"]
     x,y,w,h=RECT
     def field(b,name): return np.array(b.surface(name,RECT),dtype=float).reshape(h,w)
     with Engine(doc) as b:
@@ -119,18 +120,21 @@ def run(source,ground,case,resting_flow=False):
     groups={}
     if z.std()>1e-9:
         for name,sel in (("valleys",z<=np.quantile(z,.25)),("crowns",z>=np.quantile(z,.75))):
-            groups[name]=dict(received_direct=float((direct[sel]>0).mean()),mean_red_um=float(40*red_depth[sel].mean()),
-                mean_total_um=float(40*depth[sel].mean()),bare=float(bare[sel].mean()))
+            groups[name]=dict(received_direct=float((direct[sel]>0).mean()),mean_red_um=float(paint_unit_um*red_depth[sel].mean()),
+                mean_total_um=float(paint_unit_um*depth[sel].mean()),bare=float(bare[sel].mean()))
     row=dict(ground=ground,case=case,roi=RECT,initial_load=initial,final_load=last["brushes"]["flat"]["load"],
         stroke=last["last_stroke"],brush_balance_error=last["balance_error"],deposited_at_fraction=float((direct>0).mean()),
+        true_gaps=float((depth==0).mean()), positive_below_one_um=float(((depth>0)&(paint_unit_um*depth<1.)).mean()),
         bare=float(bare.mean()),red_present=float((~no_red).mean()),paint_with_backing_visible=float((~bare&(optical>.05)).mean()),
         paint_obscuring_backing=float((~bare&(optical<=.05)).mean()),mean_backing_difference=float(optical.mean()),
-        mean_red_um=float(40*red_depth.mean()),mean_total_um=float(40*depth.mean()),initial_um=float(40*original["amount"].mean()),
+        mean_red_um=float(paint_unit_um*red_depth.mean()),mean_total_um=float(paint_unit_um*depth.mean()),
+        initial_um=float(paint_unit_um*original["amount"].mean()),
         ground_relief_um=relief(z),free_relief_before_um=relief(original["free_surface_um"]),free_relief_after_um=relief(free),
         firm_relief_before_um=relief(original["firm_surface_um"]),firm_relief_after_um=relief(firm),
         ground_free_correlation=correlation(z,free),
         ground_free_correlation_obscured=correlation(z[obscured],free[obscured]) if obscured.sum()>1 else None,
         terminal=dict(roi=TAIL,bare=float((tail<=1e-8).mean()),
+            true_gaps=float((tail==0).mean()), positive_below_one_um=float(((tail>0)&(paint_unit_um*tail<1.)).mean()),
             paint_with_backing_visible=float(((tail>1e-8)&(tail_optical>.05)).mean()),
             paint_obscuring_backing=float(((tail>1e-8)&(tail_optical<=.05)).mean())),quartiles=groups,material_sha256=pair["state"])
     return row,rgb

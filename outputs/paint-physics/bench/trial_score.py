@@ -9,6 +9,7 @@ import zipfile
 
 import numpy as np
 
+import contact_trials
 import score_landings
 import score_profile
 from trial_prediction import MATERIAL_KEYS, digest
@@ -202,7 +203,7 @@ def on_brush(row,straight):
     return values
 
 
-def pull_score(history, spec, recorded, expected, observation_path):
+def pull_score(history, spec, recorded, expected, observation_path, ground_scan_id):
     expected={**expected,"sample_id":spec["sample_id"]}
     identities(history,{"sample_id":spec["sample_id"]})
     width=None
@@ -222,8 +223,15 @@ def pull_score(history, spec, recorded, expected, observation_path):
         profiles.append(dict(file=file,sampling=sampling,**summary,samples=samples))
     if "registered_coverage" in recorded:
         width=width_score(history,spec["width"],observation_path(recorded["registered_coverage"]),expected)
-    return dict(sample_id=spec["sample_id"],mass=net_mass(recorded,spec["predicted_wet_mass_mg"]),
-                paint_on_brush=on_brush(recorded,spec),width_and_depletion=width,ridge_profiles=profiles)
+    result = dict(sample_id=spec["sample_id"],mass=net_mass(recorded,spec["predicted_wet_mass_mg"]),
+                  paint_on_brush=on_brush(recorded,spec),width_and_depletion=width,ridge_profiles=profiles)
+    if "registered_contact" in recorded:
+        if not ground_scan_id:
+            raise ValueError("identify the registered ground scan in the frozen contact trial")
+        capture = json.loads(observation_path(recorded["registered_contact"]).read_bytes())
+        identities(capture, dict(expected, ground_scan_id=ground_scan_id))
+        result["contact"] = contact_trials.score(history, spec, capture)
+    return result
 
 
 def by_specimen(observed, frozen):
@@ -240,7 +248,7 @@ def repeat_summary(runs):
     for run in runs:
         key=(run["support_id"],run["condition_id"])
         groups.setdefault(key,[]).append(run)
-    summaries=[]
+    summaries, contacts = [], []
     for (support,condition),group in groups.items():
         pulls=[]
         for stage in range(3):
@@ -254,9 +262,12 @@ def repeat_summary(runs):
                                      repeat_sd_mg=stdev(measured) if len(measured)>1 else None,
                                      mean_residual_mg=mean(r["residual_mg"] for r in matched) if matched else None)
             pulls.append(summary)
-        summaries.append(dict(support_id=support,condition_id=condition,
-                              sample_ids=[r["sample_id"] for r in group],pulls=pulls))
-    return summaries
+        identity = dict(support_id=support, condition_id=condition, sample_ids=[r["sample_id"] for r in group])
+        summaries.append(dict(**identity, pulls=pulls))
+        if any("contact" in pull for run in group for pull in run["pulls"]):
+            contacts.append(dict(**identity, pulls=[contact_trials.repeats([run["pulls"][i] for run in group])
+                                                   for i in range(3)]))
+    return summaries, contacts
 
 
 def score(prediction_path, observations_path):
@@ -291,7 +302,8 @@ def score(prediction_path, observations_path):
             measured_digests[name]=digest(path.read_bytes())
             return path
         with np.load(member("straight.npz"),allow_pickle=False) as history:
-            straight_score=pull_score(history,straight,recorded,expected,observation_path)
+            ground_scan_id = meta.get("ground_scans", {}).get("straight")
+            straight_score=pull_score(history,straight,recorded,expected,observation_path,ground_scan_id)
         frozen_runs=meta.get("successive_pulls",[])
         observed_runs=by_specimen(observations.get("successive_pulls",[]),frozen_runs)
         scored_runs=[]
@@ -305,7 +317,8 @@ def score(prediction_path, observations_path):
             pulls=[]
             for pull in run["pulls"]:
                 with np.load(member(pull["member"]),allow_pickle=False) as history:
-                    result=pull_score(history,pull,observed_pulls.get(pull["sample_id"],{}),support,observation_path)
+                    result=pull_score(history,pull,observed_pulls.get(pull["sample_id"],{}),support,observation_path,
+                                      run["ground_scan_id"])
                 pulls.append(result)
             scored_runs.append(dict(**run_identity,pulls=pulls))
         cross=meta["crossing"]
@@ -348,7 +361,10 @@ def score(prediction_path, observations_path):
                 observations_sha256=digest(observation_bytes),observed_files_sha256=measured_digests,
                 kernel=meta["kernel"],scale=meta["scale"],material=material,straight=straight_score,crossing=landings)
     if scored_runs:
-        result["successive_pulls"]=dict(runs=scored_runs,repeat_mass=repeat_summary(scored_runs))
+        mass, contact = repeat_summary(scored_runs)
+        result["successive_pulls"] = dict(runs=scored_runs, repeat_mass=mass)
+        if contact:
+            result["successive_pulls"]["repeat_contact"] = contact
     return result
 
 

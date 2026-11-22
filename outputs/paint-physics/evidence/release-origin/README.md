@@ -1,5 +1,7 @@
 # Release while shifting the height datum
 
+These are the original bench trials. New oil journals now save the tested local response, including the signed tuft bed. [Current validation and release details](../../Surface-response.md)
+
 Each pair gives the 3 mm flat the same charge, path, and clearance to the mapped surface. The wet crossing starts with the same tagged stripe. The profile uses the shipped local rule for direct tip transfer. Resting flow is off throughout. [Reproduce the comparison](../../../../bench/release_origin.py)
 
 In the exchange-only prepared crossing, adding 125 µm to the normal-coordinate heights changed flank delivery from 64.43 to 88.45 native units. Subtracting 125 µm changed delivery to 44.63. The largest decoded differences were 63 and 70 RGB codes. Correcting only the flank cut those maxima to 9 and 7. The moving sheet, pinned foot, and between-hair film each had their own remaining height dependence. With the broad bed compensated in the control, using the existing local relief term on all four routes gave identical decoded loaded-crossing pixels across the translations. [Paired exchange trials](exchange.json)

@@ -198,7 +198,7 @@ def cli(*args, requests=()):
 
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
-    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4")
+    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4", "7a98f47")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -673,6 +673,7 @@ def oil_journal(folder):
     from engine import config_of, reduce_view
     study=json.loads((ROOT/"studies/artist-flat.json").read_text())
     study["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
+    study["canvas"]["ground_map"]["surface_response"] = "local_relief"
     parent,branch=folder/"blank-oil.sqlite",folder/"oil-fork.sqlite"
     empty=cli("serve",parent,"--oil",requests=[dict(op="quit")])[0]
     assert empty["revision"]==0 and empty["supplied"]==0
@@ -708,7 +709,8 @@ def oil_journal(folder):
         assert report["native_mobile_volume"]==math.fsum(fast_brush.surface("mobile",crop))/fast_brush.pixels_per_unit**2
     reopened=cli("serve",fast,requests=[dict(op="observe",crop=crop,paint_summary=True),dict(op="quit")])[-2]
     assert reopened["paint_summary"]==report and reopened["revision_id"]==responses[-2]["revision_id"]
-    old_ground = {k: v for k, v in exported["canvas"]["ground_map"].items() if k != "tip_transfer"}
+    old_ground = {k: v for k, v in exported["canvas"]["ground_map"].items()
+                  if k not in ("tip_transfer", "surface_response")}
     old_canvas = dict(exported["canvas"], ground_map=old_ground)
     old_fast = dict(fast_config, canvas=old_canvas)
     previous_fast_doc = folder/"prior-oil-fast.json"
@@ -749,6 +751,7 @@ def oil_journal(folder):
     return dict(empty_revision=empty["revision"],replayed_revision_id=last["revision_id"],
                 support=exported["canvas"]["ground_map"]["sample_id"],
                 tuft_surface=exported["canvas"]["ground_map"]["tuft_surface"],
+                surface_response=exported["canvas"]["ground_map"]["surface_response"],
                 wet_tip_shape=exported["wet_tip_shape"],earlier_rgb=digest(original),current_rgb=digest(pixels[2]))
 
 

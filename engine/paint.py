@@ -33,6 +33,7 @@ from restart import MIB, restore_checkpoint, save_checkpoint
 # their original chain roots, including when an artist forks or appends an action.
 STORE_ORIGIN_ENGINE = "416a3691c63cc09bcf44b62d17f5706b75581cab9567143d780436a662c173c0"
 RECENT_COMPATIBLE_ENGINES = (
+    "9c1dc08383febbb4ba0734b92c0992c8185b52dbeaa980a820c7f1bdcc32143f",  # 7a98f47
     "d05228992f613f51ce4d263acd50613cede5545989abcf4d97e9fc25f2a1ce8d",  # d8686f4
     "9ca044e8cdfdf3f754a8e46acd8a8c555088b66ec51fac6d49135e03ef9cc609",  # 3401af7
     "850d769bde39d1023cfeb049c1af25600da453d3ce0d5b083a9b2fe6d723149d",  # e0a9c84
@@ -987,6 +988,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         document = read(ROOT.parent/"studies"/"artist-flat.json")
         document["actions"] = []
         document["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
+        document["canvas"]["ground_map"]["surface_response"] = "local_relief"
         if oil_fast:
             document.pop("leveling")
             document["wet_rework"]["pressure_solver"] = "fast"
@@ -1003,8 +1005,11 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
     try:
         if document is not None:
             requested=config_of(document)
-            if (oil or oil_fast) and "tip_transfer" not in session.config["canvas"].get("ground_map", {}):
-                requested["canvas"]["ground_map"].pop("tip_transfer")
+            if oil or oil_fast:
+                saved_ground = session.config["canvas"].get("ground_map", {})
+                for key in ("tip_transfer", "surface_response"):
+                    if key not in saved_ground:
+                        requested["canvas"]["ground_map"].pop(key)
             if oil_fast and "pressure_solver" not in session.config.get("wet_rework", {}):
                 requested["wet_rework"].pop("pressure_solver")
             if oil and "bundle_contact" not in session.config:

@@ -1,0 +1,24 @@
+{
+  "prior_engine": "9c1dc08383febbb4ba0734b92c0992c8185b52dbeaa980a820c7f1bdcc32143f",
+  "current_engine": "84444ff2ca73624488446a6a87d5295e389d2ddbb11545acfefb898925d6af5b",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "original_build_journals": {
+    "fixture": {
+      "before": "dd21b03194f407245857da709f636e7315e072b4fc91e1b64736a62cac5db03c",
+      "actions": 5,
+      "rgb_sha256": "9982e4b3a4160dd307c21444cb6a1b7e2e4dd0b58afa73678fbeaaa73c8569cf",
+      "identical_material_members": 18,
+      "exact_material_stats": true,
+      "fork_wait_revision_id": "49d15a3ba616720f8b3dd5cd0083e38a0791b389720dd07bc7ded669efbc25cc"
+    },
+    "wet-two-prints": {
+      "before": "6acd996a6f0023dbe7ad436f3f2ecb9102f50aa3ef7e113e3023237189058833",
+      "actions": 7,
+      "rgb_sha256": "4cfd50327c794087b99ef46ad2099f233812033b3148738b4be51265bafa1d76",
+      "identical_material_members": 18,
+      "exact_material_stats": true,
+      "fork_wait_revision_id": "15068bbc3eba893e30c17261f3dd7eed7ba6a3a0df91d8d0d9d007347ce92729"
+    }
+  }
+}

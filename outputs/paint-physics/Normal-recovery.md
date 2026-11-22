@@ -2,6 +2,8 @@
 
 Slower normal recovery made broken edges on the prepared-ground proxy. It also thinned loaded strokes, starved the lift and weakened wet pickup on both painted shorelines. Refill with scumble kept the added body of the refill trial and modestly shortened the strongest tracks. Oil-fast is the general-purpose setup.
 
+This study uses the oil-fast baseline before the local response for flank and lift. [Current surface handling](Surface-response.md)
+
 ## Three pulls from one charge
 
 The same 3 mm flat made three clean pulls without reloading. The edge-wiped sequence alternated the ferrule angle by up to 45° during each pull. The straight controls used either a loaded flat or the lightest even wipe. Each sequence started with the same load, wipe, ground, gestures and light across its four arms. Resting flow was off. Refill uses `tip_affinity: 2`. Scumble uses the existing `scumble_relief` transfer rule. The recovery trial lets a bearing tip stay deflected for a short time as the surface falls away or the handle unloads. The trial's exponential time constant is 60 ms, chosen from the order of the engine's lateral relaxation time. The paint could still reach a tip in a wet film. [Bench and sweep settings](../../bench/normal_relaxation.py)

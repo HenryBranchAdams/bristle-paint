@@ -206,9 +206,11 @@ def ground_values(data):
 def ground_config(ground, canvas_width, canvas_height, scale):
     fields(ground, ("sample_id", "width", "height", "pitch_mm", "mm_per_unit", "datum_um",
                     "full_indent_um", "paint_unit_um", "height_um_f32le", "contact_sampling", "tuft_surface",
-                    "tip_transfer"), "ground_map")
+                    "tip_transfer", "surface_response"), "ground_map")
     if "tip_transfer" in ground and ground["tip_transfer"] not in ("local_relief", "scumble_relief"):
         raise ValueError("ground_map.tip_transfer must be local_relief or scumble_relief")
+    if "surface_response" in ground and ground["surface_response"] != "local_relief":
+        raise ValueError("ground_map.surface_response must be local_relief")
     if ground.get("tuft_surface", "bare") not in ("bare", "firm_at_touchdown"):
         raise ValueError("ground_map.tuft_surface must be bare or firm_at_touchdown")
     if ground.get("contact_sampling", "cell") not in ("cell", "source_tip", "source_area"):
@@ -524,13 +526,19 @@ class Engine:
             try:
                 values = ground_values(g["height_um_f32le"])
                 buffer = (ct.c_float * len(values)).from_buffer(values)
+                relative_surface = "surface_response" in g
+                if relative_surface:
+                    set_response = self.lib.bp_relative_release
+                    set_response.argtypes = [ct.c_void_p, ct.c_int]
+                    set_response.restype = None
+                    set_response(self.handle, max(1, round(.10 * self.pixels_per_unit / g["mm_per_unit"])))
                 if not self.lib.bp_set_ground(self.handle, buffer, g["width"], g["height"], g["datum_um"],
                                               g["full_indent_um"], g["paint_unit_um"], color(c["canvas"]["paper"]),
                                               ("cell", "source_tip", "source_area").index(g.get("contact_sampling", "cell"))):
                     raise ValueError("could not set the measured ground")
                 if g.get("tuft_surface") == "firm_at_touchdown":
                     self.lib.bp_firm_tuft_bed(self.handle, 1)
-                if g.get("tip_transfer") in ("local_relief", "scumble_relief"):
+                if not relative_surface and g.get("tip_transfer") in ("local_relief", "scumble_relief"):
                     # Bind optional rules on demand for bench tools using historical libraries.
                     set_relief = self.lib.bp_tip_relief
                     set_relief.argtypes = [ct.c_void_p, ct.c_int]

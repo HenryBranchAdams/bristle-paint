@@ -129,3 +129,28 @@ Photograph the brush and the trace just behind it during a straight pull and one
 Include a short unloading and return on the same pose clock, ideally at two travel speeds. Measure how long a group stays clear after the surface falls away, and how far it travels before depositing again. Matched interrupted runs can give thickness just behind the remaining contacts while intact runs give the final gap. This can distinguish recovery set by elapsed time from transfer that resumes after the bristle has traveled across another crest. The numerical 60 ms recovery test made many contact losses and reduced pickup and lift. Its time constant is a sensitivity setting. [Numerical trace and tradeoffs](Normal-recovery.md)
 
 Karimov et al. ran six successive 80 mm pulls per charge while studying brush indentation. They used a pointed synthetic round and diluted acrylic. Their photograph-derived density combines sparse texture and transmission through thin paint. The sequence is a useful measurement precedent for depletion. For the oil flat, pair the image with brush weight and registered wet height to identify the amount and placement of paint separately. [Experiment and optical-density definition, pp. 577 and 579–581](https://pribor.ifmo.ru/file/article/22963.pdf)
+
+### Compare timed contact and force
+
+For a straight pull or any of the three successive pulls, add `"contact_trace": {"sample_ms": 4, "maximum_offset_ms": 3}` to the prediction design. Choose both numbers before scoring and keep the actual camera and load-cell logs with the specimen. The prediction saves firm tip centers' bounds and counts at actual replay pose times. It also records the counts of liquid bridges and immersed tips separately. Times use the same zero as the recorded stroke gesture.
+
+Put `"registered_contact": "coupon-contact.json"` on the corresponding observation. Register the camera to the same canvas axes and upper-left origin as the gesture. Record the extent of the firm tip centers in canvas millimetres. Use `null` for an observed clear contact, and leave the bounds out when the tips are obscured. Associate the calibrated force readings with each camera frame on the common clock. Use newtons, with positive normal force for compression. Keep a separate footprint mask if the visible area of wet paint is part of the comparison.
+
+```json
+{
+  "format": "bristle-contact-observations/1",
+  "basis": "firm_tip_centers",
+  "time_origin": "start_of_stroke",
+  "sample_id": "repeat-02-pull-1",
+  "ground_scan_id": "primed-coupon-02",
+  "support_id": "primed-canvas",
+  "brush_id": "flat-01",
+  "paint_lot": "paint-a-01",
+  "frames": [
+    {"stroke_ms": 62.1, "firm_tip_bounds_mm": [6.1, 11.5, 6.6, 14.0], "normal_force_n": 0.41},
+    {"stroke_ms": 208.2, "firm_tip_bounds_mm": null, "normal_force_n": 0.02}
+  ]
+}
+```
+
+The scorer pairs observations with the closest actual native pose and reports the time offset and both contact states. Frames outside the tolerance or the stroke stay unpaired. The score reports the four bound errors in millimetres when both sides show firm contact. Forces are observed values. Fitting an absolute force law requires force and indentation from the documented brush. Repeat spread uses the per-specimen mean span in each direction, so compare equivalent capture windows and note how many frames matched. [Scorer](bench/contact_trials.py) · [Manufactured displacement and timing checks](bench/successive_pull_checks.py) · [Control results](evidence/local-surface-response/timed-contact-control.json)

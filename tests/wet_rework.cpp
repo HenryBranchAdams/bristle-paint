@@ -528,6 +528,33 @@ static void firm_bed_control(int scale) {
     }
 }
 
+static void relative_bed_control(int scale) {
+    int w = 18 * scale, h = 10 * scale;
+    Engine centered(w, h, 11, 0xffffff, 60, false, scale);
+    Engine raised(w, h, 11, 0xffffff, 60, false, scale);
+    std::vector<float> ground(w * h);
+    for (int y = 0; y < h; ++y)
+        for (int x = 0; x < w; ++x)
+            ground[y * w + x] = float(5 * x) / scale + (x / scale % 2 ? -12.f : 12.f);
+    bp_relative_release(&centered, scale);
+    bp_relative_release(&raised, scale);
+    assert(bp_set_ground(&centered, ground.data(), w, h, 0., 500., 40., 0xffffff, 0));
+    assert(bp_set_ground(&raised, ground.data(), w, h, -500., 500., 40., 0xffffff, 0));
+    for (size_t i = 0; i < ground.size(); ++i) {
+        close_to(raised.canvas[i].ground_um - centered.canvas[i].ground_um, 500.);
+        close_to(raised.canvas[i].bed, centered.canvas[i].bed, 2e-6);
+        if (ground[i] < 34.f)
+            centered.canvas[i].bound = raised.canvas[i].bound = (34.f - ground[i]) / 40.f;
+    }
+    centered.average_bed(1.f, true);
+    raised.average_bed(1.f, true);
+    for (size_t i = 0; i < ground.size(); ++i) {
+        close_to(raised.canvas[i].bed, centered.canvas[i].bed, 2e-6);
+        close_to(raised.local_tip_tooth(raised.canvas[i]), centered.local_tip_tooth(centered.canvas[i]));
+    }
+    assert(centered.canvas[14 * scale].bed - centered.canvas[4 * scale].bed > .04f);
+}
+
 // A calibrated incline gives the same normal at all material pitches,
 // including crop and canvas edges. An opaque level fill hides the incline.
 static void surface_light_control(int scale) {
@@ -855,6 +882,7 @@ int main() {
     for (int steps : {1,60}) for (bool buried : {false,true}) traveling_age(buried,steps);
     for (int scale : {1,2,4}) surface_light_control(scale);
     for (int scale : {1,2,4}) firm_bed_control(scale);
+    for (int scale : {1,2,4}) relative_bed_control(scale);
     sliding_footprint_control();
     independent_optical_depths();
     pressure_pigment_control();

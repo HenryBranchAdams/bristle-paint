@@ -1,4 +1,4 @@
-"""Check continuous weighed pulls and repeat scoring on manufactured coupons."""
+"""Check continuous weighed pulls, timed contacts and repeat scoring on manufactured coupons."""
 from copy import deepcopy
 import io
 import json
@@ -18,7 +18,8 @@ from trial_checks import coupons, expect_failure, studies, write
 
 def weighed(study):
     study["pose_sampling"]="contact_clock"
-    study["canvas"]["ground_map"].update(tuft_surface="firm_at_touchdown",tip_transfer="local_relief")
+    study["canvas"]["ground_map"].update(tuft_surface="firm_at_touchdown",tip_transfer="local_relief",
+                                         surface_response="local_relief")
     study["wet_rework"]=dict(full_contact_depth=.75,pickup_layers="workable",squeeze_depth=.25,
                              squeeze_routing="pressure",pressure_solver="fast")
     for action in study["actions"]:
@@ -40,7 +41,7 @@ def pack_smooth(folder, study, ground, scan):
     expected=study["canvas"]["ground_map"]
     actual=json.loads(output.read_bytes())["canvas"]["ground_map"]
     assert actual["height_um_f32le"]!=expected["height_um_f32le"]
-    assert all(actual[k]==expected[k] for k in ("contact_sampling","tuft_surface","tip_transfer"))
+    assert all(actual[k]==expected[k] for k in ("contact_sampling","tuft_surface","tip_transfer","surface_response"))
     heights.unlink()
 
 
@@ -79,6 +80,7 @@ def fixture(folder):
             pulls.append(dict(sample_id=f"{name}-mark-{i+1}",release_revision=rev,
                               coupon_xywh_mm=[left,0,15,15],width=design["straight"]["width"],
                               times_since_release_s=[0.] if i<2 else [0.,.11,.33]))
+        pulls[0]["contact_trace"] = dict(sample_ms=8., maximum_offset_ms=2.)
         series.append(dict(sample_id=f"run-{name}",support_id=support,condition_id="one-full-charge",
                            study=f"{name}.json",ground_scan_id=scan,pulls=pulls))
     design["successive_pulls"]=series
@@ -109,6 +111,29 @@ def first_release_profile(folder, prediction, run, material):
     return path.name
 
 
+def contact_capture(folder, bundle, run, material, width):
+    pull = run["pulls"][0]
+    with ZipFile(bundle) as archive, np.load(io.BytesIO(archive.read(pull["member"])), allow_pickle=False) as history:
+        contacting = history["firm_contact"]
+        pressing = contacting[contacting[:, 1] > 0]
+        first, second, third = pressing[1:4]
+    left, top, _, bottom = first[4:]
+    measured_left = left + .2
+    offset = min(.25, (third[0] - second[0]) * .25)
+    capture = dict(format="bristle-contact-observations/1", time_origin="start_of_stroke", basis="firm_tip_centers",
+                   sample_id=pull["sample_id"], support_id=run["support_id"], ground_scan_id=run["ground_scan_id"],
+                   brush_id=material["brush_id"], paint_lot=material["paint_lot"], frames=[
+        dict(stroke_ms=-.3, normal_force_n=-.01),
+        dict(stroke_ms=first[0], firm_tip_bounds_mm=[measured_left, top, measured_left + width, bottom],
+             normal_force_n=.72, tangential_force_n=.14),
+        dict(stroke_ms=second[0] + offset, firm_tip_bounds_mm=None, normal_force_n=.91),
+        dict(stroke_ms=third[0], normal_force_n=.84),
+    ])
+    path = folder / f"{run['sample_id']}-contacts.json"
+    write(path, capture)
+    return path.name
+
+
 def verify(folder):
     design=fixture(folder)
     path=folder/"design.json"
@@ -133,6 +158,7 @@ def verify(folder):
                for p,mass,left in zip(run["pulls"],observed,after)]
         if i==1:
             del pulls[2]["paint_on_brush_after_mg"]
+        pulls[0]["registered_contact"] = contact_capture(folder, target, run, design["material"], 3. + .4 * i)
         measured.append({**{k:run[k] for k in ("sample_id","support_id","condition_id","ground_scan_id")},"pulls":pulls})
     obs=dict(format="flat-brush-observations/1",material=design["material"],successive_pulls=measured)
     measured[0]["pulls"][0]["registered_profiles"]=[first_release_profile(folder,target,meta["successive_pulls"][0],design["material"])]
@@ -150,6 +176,23 @@ def verify(folder):
     assert prepared["pulls"][2]["returned_brush_mass_mg"]["n"]==1
     assert prepared["pulls"][2]["returned_brush_mass_mg"]["repeat_sd_mg"] is None
     assert smooth["pulls"][0]["coupon_mass_mg"]["n"]==1
+
+    contact = result["runs"][0]["pulls"][0]["contact"]
+    assert (contact["matched"], contact["unmatched"], contact["paired_bounds"]) == (3, 1, 1)
+    assert contact["firm_contact_state"] == {"agrees": 1, "disagrees": 1}
+    assert 0. < contact["maximum_used_offset_ms"] <= .25
+    assert contact["frames"][1]["tangential_force_n"] == .14
+    assert "native_pressed" not in contact["frames"][0]
+    np.testing.assert_allclose(contact["bounds_rmse_mm"][:2], [.2, 0.], atol=1e-12)
+    repeated = result["repeat_contact"][0]["pulls"][0]["width_x_mm"]
+    assert repeated["n"] == 2
+    np.testing.assert_allclose([repeated["mean_mm"], repeated["repeat_sd_mm"]], [3.2, .4 / np.sqrt(2)], atol=1e-12)
+
+    registered = folder / measured[0]["pulls"][0]["registered_contact"]
+    capture = json.loads(registered.read_bytes())
+    write(registered, dict(capture, ground_scan_id="wrong-coupon"))
+    expect_failure(lambda:trial_score.score(target,observations), "ground_scan_id")
+    write(registered, capture)
 
     invalid=deepcopy(obs)
     invalid["successive_pulls"][0]["pulls"][1]["sample_id"]=measured[1]["pulls"][1]["sample_id"]
@@ -171,7 +214,8 @@ def verify(folder):
     failure=subprocess.run(command,text=True,capture_output=True)
     assert failure.returncode and "without reloading or wiping" in failure.stderr
     assert target.read_bytes()==frozen
-    return result["repeat_mass"]
+    return dict(repeat_mass=result["repeat_mass"], repeat_contact=result["repeat_contact"],
+                contact_control={k:v for k,v in contact.items() if k != "frames"})
 
 
 if __name__=="__main__":

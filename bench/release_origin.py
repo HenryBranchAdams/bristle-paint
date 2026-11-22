@@ -22,13 +22,13 @@ from wipe_delivery import frame
 OUT = ROOT / "outputs/paint-physics/evidence/release-origin"
 ROUTES = {"flank": 1, "sheet": 2, "foot": 4, "between": 8}
 ALL_ROUTES = sum(ROUTES.values())
-ORIGINAL, SUBTRACT_SHIFT, LOCAL_RELEASE, LOCAL_PINNING, SIGNED_BED = range(5)
+ORIGINAL, SUBTRACT_SHIFT, LOCAL_RELEASE, LOCAL_PINNING, SIGNED_BED, CONFIGURED = range(6)
 HOOKS = [
     ("struct Tables {",
      "static double origin_shift=0.; static int origin_mask=0, origin_mode=0;\n"
      "static bool origin_bed=true;\nstruct Tables {"),
-    ("firm_row[x] = unit(float(.5 + firm_surface_um(cells[x], float(time)) / full_indent_um));",
-     """firm_row[x] = origin_mode == 4
+    ("height_row[x] = unit(float(.5 + firm_surface_um(cells[x], float(time)) / full_indent_um));",
+     """height_row[x] = origin_mode == 4
                         ? float((firm_surface_um(cells[x], float(time)) - trial_bed_reference_um) / full_indent_um)
                         : unit(float(.5 + (firm_surface_um(cells[x], float(time)) -
                                           (origin_bed ? origin_shift : 0.)) / full_indent_um));"""),
@@ -36,9 +36,9 @@ HOOKS = [
      "(double(cell.ground_um)-(origin_bed ? origin_shift : 0.)) / indentation"),
     ("                a.nominal_approach = -gap;",
      "                gap += float(origin_shift / full_indent_um);\n                a.nominal_approach = -gap;"),
-    ("            auto tooth = [&](int x) { return from_firm ? firm_row[x] : cells[x].tooth; };",
+    ("            auto tooth = [&](int x) { return from_height ? height_row[x] : cells[x].tooth; };",
      """            auto tooth = [&](int x) {
-                if (from_firm) return firm_row[x];
+                if (from_height) return height_row[x];
                 if (origin_mode == 4 && full_indent_um > 0)
                     return float((double(cells[x].ground_um) - trial_bed_reference_um) / full_indent_um);
                 return cells[x].tooth;
@@ -61,19 +61,18 @@ HOOKS = [
     }
     int tip_relief_span = 0;"""),
     ("float gap = .018f + .075f * (1.f - exposed_tooth);",
-     "float gap = .018f + .075f * (1.f - trial_release_tooth(c, 1));"),
-    ("sheet *= .70f + .32f * exposed_tooth;", "sheet *= .70f + .32f * trial_release_tooth(c, 2);"),
-    ("float accessible = surface_tooth(c);", "float accessible = trial_release_tooth(c, 4);"),
-    ("float share = adhesion * (.44f + .11f * a.skin_share + .10f * unit(bed_at(a.x, a.y)));",
-     """float pinning_tooth = unit(bed_at(a.x, a.y));
+     "float gap = .018f + .075f * (1.f - (relative_release ? exposed_tooth : trial_release_tooth(c, 1)));"),
+    ("sheet *= .70f + .32f * exposed_tooth;",
+     "sheet *= .70f + .32f * (relative_release ? exposed_tooth : trial_release_tooth(c, 2));"),
+    ("float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c);\n                float head",
+     "float accessible = relative_release ? local_tip_tooth(c) : trial_release_tooth(c, 4);\n                float head"),
+    ("float pinning_tooth = relative_release ? local_tip_tooth(anchor) : unit(anchor.bed);",
+     """float pinning_tooth = relative_release ? local_tip_tooth(anchor) : unit(anchor.bed);
             if (origin_mode >= 3 && tip_relief_span > 0) {
-                int cx = std::clamp(int(a.x * pixels_per_unit),0,w-1);
-                int cy = std::clamp(int(a.y * pixels_per_unit),0,h-1);
-                pinning_tooth = local_tip_tooth(canvas[size_t(cy)*w+cx]);
-            }
-            float share = adhesion * (.44f + .11f * a.skin_share + .10f * pinning_tooth);"""),
-    ("float q = volume / count * weight * (.84f + .18f * surface_tooth(c)) * room * cell_area;",
-     "float q = volume / count * weight * (.84f + .18f * trial_release_tooth(c, 8)) * room * cell_area;"),
+                pinning_tooth = local_tip_tooth(anchor);
+            }"""),
+    ("float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c);\n                    float q = volume",
+     "float accessible = relative_release ? local_tip_tooth(c) : trial_release_tooth(c, 8);\n                    float q = volume"),
 ]
 SEED = 'extern "C" bool seed_old_coat' + SEED_SOURCE.split('extern "C" bool seed_old_coat',1)[1]
 ABI = """extern "C" void trial_release_origin(double shift, int mask, int mode, bool bed) {
@@ -98,7 +97,7 @@ def stripe(brush):
     return field
 
 
-def run(starter, support, fixture, shift, mask, mode, hold_bed, pressure):
+def run(starter, support, fixture, shift, mask, mode, hold_bed, pressure, *, surface_response=False):
     doc = geometry(starter, support, large=True)
     doc.pop("leveling", None)
     doc["wet_rework"].update(pressure_solver="fast")
@@ -107,6 +106,8 @@ def run(starter, support, fixture, shift, mask, mode, hold_bed, pressure):
     ground = doc["canvas"]["ground_map"]
     ground["datum_um"] -= shift
     ground["tip_transfer"] = "local_relief"
+    if surface_response:
+        ground["surface_response"] = "local_relief"
     wet = fixture == "loaded wet crossing"
     load = dict(doc["actions"][3], amount=.2 if fixture=="light lift" else .86, tracer=0. if wet else 1.)
     rect = (0, 0, 270, 115)
@@ -161,6 +162,8 @@ def arms(fixture, pressure):
         for mode in (LOCAL_PINNING, SIGNED_BED):
             for shift in (0, 125, -125, 500, -500):
                 yield shift, ALL_ROUTES, mode, False
+        for shift in (0, 125, -125, 500, -500):
+            yield shift, 0, CONFIGURED, False
         return
 
     for shift in (125, -125):
@@ -172,6 +175,8 @@ def arms(fixture, pressure):
     for mode, held in ((LOCAL_RELEASE, True), (LOCAL_RELEASE, False), (LOCAL_PINNING, False)):
         for shift in (0, 125, -125):
             yield shift, ALL_ROUTES, mode, held
+    for shift in (0, 125, -125, 500, -500):
+        yield shift, 0, CONFIGURED, False
 
 
 def collect(lib, doc, support, fixture, pressure):
@@ -179,8 +184,10 @@ def collect(lib, doc, support, fixture, pressure):
     references = {}
     rows = []
     for shift, mask, mode, hold_bed in arms(fixture, pressure):
-        lib.trial_release_origin(shift, mask, mode, hold_bed)
-        record, amount, rgb, positions = run(doc, support, fixture, shift, mask, mode, hold_bed, pressure)
+        configured = mode == CONFIGURED
+        lib.trial_release_origin(shift, mask, ORIGINAL if configured else mode, hold_bed)
+        record, amount, rgb, positions = run(doc, support, fixture, shift, mask, mode, hold_bed, pressure,
+                                             surface_response=configured)
         source = (ORIGINAL if mode == SUBTRACT_SHIFT else mode, hold_bed)
         if shift == 0:
             references[source] = record, amount, rgb, positions
@@ -195,7 +202,7 @@ def collect(lib, doc, support, fixture, pressure):
         )
         assert record["initial_stock_sha256"] == original["initial_stock_sha256"]
         if shift != 0 and ((mode == SUBTRACT_SHIFT and mask == ALL_ROUTES) or
-                           (mode == LOCAL_RELEASE and hold_bed) or mode == SIGNED_BED):
+                           (mode == LOCAL_RELEASE and hold_bed) or mode in (SIGNED_BED, CONFIGURED)):
             delta = record["relative_to_zero"]
             assert delta["max_rgb"] <= 1 and delta["max_depth_um"] < .001, (fixture, shift, mode, delta)
             assert delta["max_tip_shift_px"] < .0001 and delta["contacts_changed"] == 0, (fixture, shift, mode, delta)
@@ -231,6 +238,7 @@ def main():
             LOCAL_RELEASE: "Use the current tip relief term in the four release routes",
             LOCAL_PINNING: "Also use local relief at the pinned foot's attachment",
             SIGNED_BED: "Also average signed, unclipped height for the broad tuft-drag grade",
+            CONFIGURED: "Save local_relief as the surface_response in the real study configuration",
         },
         method="Translate the mapped support and bristle approach along the normal to keep physical clearance "
                "fixed. A compensated bed removes the known shift from the original bed reads to isolate transfer. "

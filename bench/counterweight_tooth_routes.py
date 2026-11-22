@@ -17,8 +17,10 @@ SCOPE_HOOKS = [
     (HOOKS[1][0], HOOKS[1][1].replace("const Cell &c)", "const Cell &c, int site)")
                                .replace("relative_tooth_scale>0", "(relative_scope & site) && relative_tooth_scale>0")),
     ("float exposed_tooth = surface_tooth(c);", "float exposed_tooth = surface_tooth(c, 1);"),
-    ("float accessible = surface_tooth(c);", "float accessible = surface_tooth(c, 2);"),
-    (".18f * surface_tooth(c)", ".18f * surface_tooth(c, 2)"),
+    ("float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c);\n                float head",
+     "float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c, 2);\n                float head"),
+    ("float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c);\n                    float q = volume",
+     "float accessible = relative_release ? local_tip_tooth(c) : surface_tooth(c, 2);\n                    float q = volume"),
 ]
 SCOPE_ABI = ABI.replace("e->surface_tooth(cell)", "e->surface_tooth(cell, 3)") + """
 extern "C" void bp_trial_grain_scope(Engine *e, int scope) { e->relative_scope = scope; }
