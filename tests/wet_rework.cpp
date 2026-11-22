@@ -797,8 +797,56 @@ static void receiving_film() {
     assert(press(.1f,.1)>0);
 }
 
+static void pressure_over_set_paint() {
+    auto press=[](bool limit,bool set,bool coat,bool duplicate,int steps) {
+        constexpr int n=32, edge=n/2;
+        Engine e(n,n,13,0xffffff,60,false,1);
+        e.paint_unit_um=40;
+        bp_rework_depth(&e,2);
+        bp_pressure_rim(&e,2);
+        bp_pressure_set_underpaint(&e,limit);
+        ++e.stroke_number;
+        for (int y=0;y<n;++y) for (int x=0;x<n;++x) {
+            Cell &c=e.canvas[size_t(y)*n+x];
+            if (x<edge) c.exposed.add(.1f,{0,0,1,1});
+            else {
+                if (set) c.bound=.5f;
+                else c.ground_um=20;
+                if (coat) c.exposed.add(1.5f,{1,0,0,0});
+            }
+        }
+        double started=bp_canvas_amount(&e), blue=bp_canvas_donor(&e);
+        std::vector<SqueezePatch::Tip> tips(duplicate ? 2 : 1,{edge-1.,edge,4.,0.});
+        for (int i=1;i<=steps;++i) {
+            for (auto &tip:tips) tip.depth=.25*i/steps;
+            e.squeeze(tips,0,0,8);
+        }
+        double expelled=e.squeezed_volume;
+        e.squeeze(tips,0,0,8);
+        close_to(e.squeezed_volume,expelled);
+        close_to(bp_canvas_amount(&e),started);
+        close_to(bp_canvas_donor(&e),blue);
+        double blue_beyond=0;
+        for (int y=0;y<n;++y) for (int x=edge;x<n;++x) {
+            const Cell &c=e.canvas[size_t(y)*n+x];
+            blue_beyond+=RidgeFlow::lower(c)*c.exposed.color.tracer;
+        }
+        return blue_beyond;
+    };
+    for (int steps : {1,16}) {
+        double stock=press(false,true,false,false,steps);
+        assert(stock>0);
+        double screened=press(true,true,false,false,steps);
+        assert(screened<.6*stock);
+        close_to(press(true,true,false,true,steps),screened);
+        close_to(press(true,true,true,false,steps),press(false,true,true,false,steps));
+        close_to(press(true,false,false,false,steps),press(false,false,false,false,steps));
+    }
+}
+
 int main() {
     receiving_film();
+    pressure_over_set_paint();
     suspended_coat_control();
     bundle_pair_control();
     idle_coat_observation();

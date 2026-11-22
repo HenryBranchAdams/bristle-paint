@@ -1,0 +1,3938 @@
+{
+  "thaw": {
+    "kernel": "10616e7625bcd596",
+    "prefix": 133,
+    "crop": [
+      155,
+      423,
+      331,
+      197
+    ],
+    "source_hash": "38a52b6aee306a2e9b2b28d4fa6ae4f31dd70604218776a15a8edac28c37b5a6",
+    "body_min_peak_fraction": 0.55,
+    "preparation_s": 50.25184066593647,
+    "samplings": {
+      "1.0": {
+        "Stock": [
+          {
+            "rgb_sha256": "80c30a3d5cfb5eafc8bcfbb7d4e0e5c58406065550e91288e73f2a2240981eaa",
+            "strong_resumptions": 0,
+            "balance_error": -0.001992,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.62527507671335,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.37832,
+              "picked_up": 22.95133,
+              "pickup_film_deposited": 16.04733,
+              "lift_film_deposited": 13.30332,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.109278055348078,
+                  "mean_ms": 304.89006109081805,
+                  "last_ms": 369.3937,
+                  "mean_center_clearance_um": -181.06771856204693,
+                  "volume_above_surface": 0.018287008029254502
+                },
+                "pinned_foot": {
+                  "volume": 0.4837922314886782,
+                  "mean_ms": 356.2268017414293,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -58.7906343196246,
+                  "volume_above_surface": 0.07750841609959025,
+                  "volume_at_break": 0.04788482893491164
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7301187457567875,
+                "tip": 8.379159309591309,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.19405,
+              "release_bead_deposited": 0.48379,
+              "displaced_volume": 25.14040969257897,
+              "displaced_donor": 5.538295585342383
+            },
+            "tagged_picked_up": 22.951325387061807,
+            "tagged_deposited": 7.326055198332311,
+            "timing_s": [
+              0.2408664170652628,
+              0.1351419580169022,
+              0.13396595895756036
+            ]
+          },
+          {
+            "rgb_sha256": "6c645e720130df45e8de1d4a60fb7e5150f8040bdd05ae39e5cf975de85c94a0",
+            "strong_resumptions": 0,
+            "balance_error": -0.001989,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 7.896615702854256,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.58845,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.27471,
+              "lift_film_deposited": 3.43759,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.5438801501877832,
+                  "mean_ms": 304.7974004280178,
+                  "last_ms": 417.93035294117647,
+                  "mean_center_clearance_um": -118.80028483463855,
+                  "volume_above_surface": 0.010752204904962894
+                },
+                "pinned_foot": {
+                  "volume": 0.37514657512474514,
+                  "mean_ms": 346.7132314769071,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -62.55656319138893,
+                  "volume_above_surface": 0.020231681784935063,
+                  "volume_at_break": 0.011117358684714418
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.40779325383805104,
+                "tip": 2.136086896349726,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.89371,
+              "release_bead_deposited": 0.37515,
+              "displaced_volume": 9.798258527737563,
+              "displaced_donor": 2.365148834870916
+            },
+            "tagged_picked_up": 2.531063607591477e-06,
+            "tagged_deposited": 7.728663476404587,
+            "timing_s": [
+              0.05648229201324284,
+              0.05576462496537715,
+              0.05538854200858623
+            ]
+          },
+          {
+            "rgb_sha256": "338cb6eda0790702affce19ab9c349d4d5ba7aaafebaf1efa66c176ae79f00fa",
+            "strong_resumptions": 0,
+            "balance_error": -0.001974,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.112532138823361,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 23.44396,
+              "picked_up": 0.02678,
+              "pickup_film_deposited": 0.00067,
+              "lift_film_deposited": 0.27064,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.18669927484968443,
+                  "mean_ms": 274.9087054223145,
+                  "last_ms": 347.7123888888889,
+                  "mean_center_clearance_um": -84.97761320334278,
+                  "volume_above_surface": 0.0001728425501654595
+                },
+                "pinned_foot": {
+                  "volume": 0.04903010112866468,
+                  "mean_ms": 303.6662149102674,
+                  "last_ms": 353.4727,
+                  "mean_center_clearance_um": -39.57457041029941,
+                  "volume_above_surface": 0.004317375914979493,
+                  "volume_at_break": 0.004262153644049249
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.02398293750244447,
+                "tip": 0.1627163373472398,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.08394,
+              "release_bead_deposited": 0.04903,
+              "displaced_volume": 6.322046191993849,
+              "displaced_donor": 0.9231739113346435
+            },
+            "tagged_picked_up": 0.004968687633398326,
+            "tagged_deposited": 2.7890530162632166,
+            "timing_s": [
+              0.0466427500359714,
+              0.045328791020438075,
+              0.0476084160618484
+            ]
+          }
+        ],
+        "Short tilt": [
+          {
+            "rgb_sha256": "80c30a3d5cfb5eafc8bcfbb7d4e0e5c58406065550e91288e73f2a2240981eaa",
+            "strong_resumptions": 0,
+            "balance_error": -0.001992,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.62527507671335,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.37832,
+              "picked_up": 22.95133,
+              "pickup_film_deposited": 16.04733,
+              "lift_film_deposited": 13.30332,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.109278055348078,
+                  "mean_ms": 304.89006109081805,
+                  "last_ms": 369.3937,
+                  "mean_center_clearance_um": -181.06771856204693,
+                  "volume_above_surface": 0.018287008029254502
+                },
+                "pinned_foot": {
+                  "volume": 0.4837922314886782,
+                  "mean_ms": 356.2268017414293,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -58.7906343196246,
+                  "volume_above_surface": 0.07750841609959025,
+                  "volume_at_break": 0.04788482893491164
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7301187457567875,
+                "tip": 8.379159309591309,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.19405,
+              "release_bead_deposited": 0.48379,
+              "displaced_volume": 25.14040969257897,
+              "displaced_donor": 5.538295585342383
+            },
+            "tagged_picked_up": 22.951325387061807,
+            "tagged_deposited": 7.326055198332311,
+            "timing_s": [
+              0.1371383749647066,
+              0.13336625008378178,
+              0.13608320895582438
+            ]
+          },
+          {
+            "rgb_sha256": "40c827e51a1c170b897521ec065941011105a86428e3da5efd3686b2653a2342",
+            "strong_resumptions": 2,
+            "balance_error": -0.001951,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 8.303739325714869,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 35.3201,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.26154,
+              "lift_film_deposited": 3.43908,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.5449287095115354,
+                  "mean_ms": 304.7937156701054,
+                  "last_ms": 417.93035294117647,
+                  "mean_center_clearance_um": -118.72363865998528,
+                  "volume_above_surface": 0.01084740533981526
+                },
+                "pinned_foot": {
+                  "volume": 0.37554172259478946,
+                  "mean_ms": 346.67393335459906,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -62.54909427490219,
+                  "volume_above_surface": 0.020939801452186657,
+                  "volume_at_break": 0.011318333294184413
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.408398533683718,
+                "tip": 2.136530175827819,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.89415,
+              "release_bead_deposited": 0.37554,
+              "displaced_volume": 10.496874460182687,
+              "displaced_donor": 2.4802605384705463
+            },
+            "tagged_picked_up": 2.7632767682916892e-06,
+            "tagged_deposited": 7.321539338762004,
+            "timing_s": [
+              0.061350459000095725,
+              0.06274399999529123,
+              0.06280600000172853
+            ]
+          },
+          {
+            "rgb_sha256": "67a83949cc7b64fcb6d72a77a3d06fbf71c960d37890e0146e105f8e677e3485",
+            "strong_resumptions": 0,
+            "balance_error": -0.001931,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.731187340108379,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 21.20162,
+              "picked_up": 0.0149,
+              "pickup_film_deposited": 0.00078,
+              "lift_film_deposited": 0.27246,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.18755289980603582,
+                  "mean_ms": 274.95107278182746,
+                  "last_ms": 347.7123888888889,
+                  "mean_center_clearance_um": -84.83333718585473,
+                  "volume_above_surface": 0.0004902006494392036
+                },
+                "pinned_foot": {
+                  "volume": 0.04944893977290121,
+                  "mean_ms": 303.71489023106415,
+                  "last_ms": 353.4727,
+                  "mean_center_clearance_um": -39.191655788493904,
+                  "volume_above_surface": 0.00490752554651408,
+                  "volume_at_break": 0.004538833554761368
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.02413818322185702,
+                "tip": 0.1634147165841788,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.08491,
+              "release_bead_deposited": 0.04945,
+              "displaced_volume": 6.428481099611556,
+              "displaced_donor": 0.9242440416051231
+            },
+            "tagged_picked_up": 0.003303296309440245,
+            "tagged_deposited": 2.5758558297653673,
+            "timing_s": [
+              0.05454758298583329,
+              0.05531770805828273,
+              0.05431458295788616
+            ]
+          }
+        ],
+        "Short tilt, no displacement": [
+          {
+            "rgb_sha256": "80c30a3d5cfb5eafc8bcfbb7d4e0e5c58406065550e91288e73f2a2240981eaa",
+            "strong_resumptions": 0,
+            "balance_error": -0.001992,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.62527507671335,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.37832,
+              "picked_up": 22.95133,
+              "pickup_film_deposited": 16.04733,
+              "lift_film_deposited": 13.30332,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.109278055348078,
+                  "mean_ms": 304.89006109081805,
+                  "last_ms": 369.3937,
+                  "mean_center_clearance_um": -181.06771856204693,
+                  "volume_above_surface": 0.018287008029254502
+                },
+                "pinned_foot": {
+                  "volume": 0.4837922314886782,
+                  "mean_ms": 356.2268017414293,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -58.7906343196246,
+                  "volume_above_surface": 0.07750841609959025,
+                  "volume_at_break": 0.04788482893491164
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7301187457567875,
+                "tip": 8.379159309591309,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.19405,
+              "release_bead_deposited": 0.48379,
+              "displaced_volume": 25.14040969257897,
+              "displaced_donor": 5.538295585342383
+            },
+            "tagged_picked_up": 22.951325387061807,
+            "tagged_deposited": 7.326055198332311,
+            "timing_s": [
+              0.13472375005949289
+            ]
+          },
+          {
+            "rgb_sha256": "f44f95f0f1467e97d51e8d98cd74701571ff6ca99cbbd4af677438039333d85c",
+            "strong_resumptions": 2,
+            "balance_error": -0.001994,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 8.292337062744293,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 35.33591,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.25288,
+              "lift_film_deposited": 3.37346,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.544058201849795,
+                  "mean_ms": 304.7841330120862,
+                  "last_ms": 417.93035294117647,
+                  "mean_center_clearance_um": -118.67906140246578,
+                  "volume_above_surface": 0.01350198271120862
+                },
+                "pinned_foot": {
+                  "volume": 0.374628324370633,
+                  "mean_ms": 347.10838631434376,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -61.9667455804119,
+                  "volume_above_surface": 0.022020245149178663,
+                  "volume_at_break": 0.011600595247728052
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.4079136698153471,
+                "tip": 2.136144532034445,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.8294,
+              "release_bead_deposited": 0.37463,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 2.794360142388541e-06,
+            "tagged_deposited": 7.332941278594689,
+            "timing_s": [
+              0.02711270796135068
+            ]
+          },
+          {
+            "rgb_sha256": "ed24e54c78d377b0664f07ee095c779391bce1b582b4b4788dd60d46e055bcd3",
+            "strong_resumptions": 1,
+            "balance_error": -0.002003,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.716333047689743,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 21.25428,
+              "picked_up": 0.00333,
+              "pickup_film_deposited": 0.00076,
+              "lift_film_deposited": 0.27038,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.18737616421788278,
+                  "mean_ms": 274.9312229153526,
+                  "last_ms": 347.7123888888889,
+                  "mean_center_clearance_um": -84.81507952986615,
+                  "volume_above_surface": 0.0003895735486587066
+                },
+                "pinned_foot": {
+                  "volume": 0.04928799158869879,
+                  "mean_ms": 303.80587842831056,
+                  "last_ms": 353.4727,
+                  "mean_center_clearance_um": -38.94501827322158,
+                  "volume_above_surface": 0.004851516099733999,
+                  "volume_at_break": 0.004515504881055676
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.024032998816690437,
+                "tip": 0.16334316540119254,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.08301,
+              "release_bead_deposited": 0.04929,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 0.0007548605691643245,
+            "tagged_deposited": 2.5767597742046697,
+            "timing_s": [
+              0.01698870793916285
+            ]
+          }
+        ],
+        "Short tilt, set underpaint": [
+          {
+            "rgb_sha256": "80c30a3d5cfb5eafc8bcfbb7d4e0e5c58406065550e91288e73f2a2240981eaa",
+            "strong_resumptions": 0,
+            "balance_error": -0.001992,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.62527507671335,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.37832,
+              "picked_up": 22.95133,
+              "pickup_film_deposited": 16.04733,
+              "lift_film_deposited": 13.30332,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.109278055348078,
+                  "mean_ms": 304.89006109081805,
+                  "last_ms": 369.3937,
+                  "mean_center_clearance_um": -181.06771856204693,
+                  "volume_above_surface": 0.018287008029254502
+                },
+                "pinned_foot": {
+                  "volume": 0.4837922314886782,
+                  "mean_ms": 356.2268017414293,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -58.7906343196246,
+                  "volume_above_surface": 0.07750841609959025,
+                  "volume_at_break": 0.04788482893491164
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7301187457567875,
+                "tip": 8.379159309591309,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.19405,
+              "release_bead_deposited": 0.48379,
+              "displaced_volume": 25.14040969257897,
+              "displaced_donor": 5.538295585342383
+            },
+            "tagged_picked_up": 22.951325387061807,
+            "tagged_deposited": 7.326055198332311,
+            "timing_s": [
+              0.14087866700720042,
+              0.13407137501053512,
+              0.15037008293438703
+            ]
+          },
+          {
+            "rgb_sha256": "5ab250e6da423f45eb3c6971b8791d6c899d29a3e42fdbeb8e69d7b13ad59b36",
+            "strong_resumptions": 2,
+            "balance_error": -0.002005,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 8.29854046852466,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 35.32366,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.25734,
+              "lift_film_deposited": 3.40595,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.544634880679308,
+                  "mean_ms": 304.7922472716903,
+                  "last_ms": 417.93035294117647,
+                  "mean_center_clearance_um": -118.75493897273891,
+                  "volume_above_surface": 0.010382613843810761
+                },
+                "pinned_foot": {
+                  "volume": 0.3761830110875053,
+                  "mean_ms": 346.75280959546274,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -62.51298426230486,
+                  "volume_above_surface": 0.02047755889725522,
+                  "volume_at_break": 0.011045711185943219
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.40819282564292547,
+                "tip": 2.136442055036382,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.86131,
+              "release_bead_deposited": 0.37618,
+              "displaced_volume": 8.055709598534456,
+              "displaced_donor": 1.8478573448239652
+            },
+            "tagged_picked_up": 2.795046597725559e-06,
+            "tagged_deposited": 7.326739870240652,
+            "timing_s": [
+              0.06109558290336281,
+              0.05719183397013694,
+              0.07347045792266726
+            ]
+          },
+          {
+            "rgb_sha256": "28acd9003c194afaff41c6401ebceec888b1276211376c34ea4f7146490ea1ba",
+            "strong_resumptions": 1,
+            "balance_error": -0.002018,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.721766071252934,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 21.25011,
+              "picked_up": 0.00383,
+              "pickup_film_deposited": 0.00077,
+              "lift_film_deposited": 0.27097,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.1874499171321487,
+                  "mean_ms": 274.9357712702071,
+                  "last_ms": 347.7123888888889,
+                  "mean_center_clearance_um": -84.87562151040088,
+                  "volume_above_surface": 0.0004128169923537161
+                },
+                "pinned_foot": {
+                  "volume": 0.0494457814593261,
+                  "mean_ms": 303.55751655784564,
+                  "last_ms": 353.4727,
+                  "mean_center_clearance_um": -39.488830475511705,
+                  "volume_above_surface": 0.004734616946734604,
+                  "volume_at_break": 0.0043958609985566
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.024064639103033084,
+                "tip": 0.16338527802911554,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.08352,
+              "release_bead_deposited": 0.04945,
+              "displaced_volume": 4.487075245485648,
+              "displaced_donor": 0.6186058923612033
+            },
+            "tagged_picked_up": 0.0008803461537373056,
+            "tagged_deposited": 2.5776551875912537,
+            "timing_s": [
+              0.04516262491233647,
+              0.04348458303138614,
+              0.04302979202475399
+            ]
+          }
+        ]
+      },
+      "0.5": {
+        "Stock": [
+          {
+            "rgb_sha256": "57a4c2c1e22e13ec18e90be623630d27d561612acc952e7fa15dd0ee87fc25af",
+            "strong_resumptions": 0,
+            "balance_error": -0.00197,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.791485072536272,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.95247,
+              "picked_up": 23.31196,
+              "pickup_film_deposited": 16.06085,
+              "lift_film_deposited": 13.64026,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.078047004988376,
+                  "mean_ms": 305.12916660837425,
+                  "last_ms": 370.93717692307695,
+                  "mean_center_clearance_um": -180.16532226800715,
+                  "volume_above_surface": 0.018703832118953993
+                },
+                "pinned_foot": {
+                  "volume": 0.560132847532941,
+                  "mean_ms": 354.21256519140553,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -68.3723096921254,
+                  "volume_above_surface": 0.054668275950461975,
+                  "volume_at_break": 0.018089218576278654
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7277990796735416,
+                "tip": 8.35024792531482,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.56221,
+              "release_bead_deposited": 0.56013,
+              "displaced_volume": 29.22877106010338,
+              "displaced_donor": 3.8789372868239345
+            },
+            "tagged_picked_up": 23.31195885999438,
+            "tagged_deposited": 7.520477905552868,
+            "timing_s": [
+              0.24819495796691626,
+              0.2767752499785274,
+              0.2512321659596637
+            ]
+          },
+          {
+            "rgb_sha256": "118c0df1d5cfea74c5099b77fcdcbd663ed2b40eb31d90d7a195b58612623bde",
+            "strong_resumptions": 0,
+            "balance_error": -0.001934,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 7.944611131359016,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.7809,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.29091,
+              "lift_film_deposited": 3.50821,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.509980688200235,
+                  "mean_ms": 305.78425075686846,
+                  "last_ms": 420.4787393939394,
+                  "mean_center_clearance_um": -117.73770416629444,
+                  "volume_above_surface": 0.011064959837022506
+                },
+                "pinned_foot": {
+                  "volume": 0.3983264632815917,
+                  "mean_ms": 343.1581034748361,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -64.12365947703918,
+                  "volume_above_surface": 0.013359581612803595,
+                  "volume_at_break": 0.0049073524080540665
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.4031990635060449,
+                "tip": 2.1067816246941926,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.99823,
+              "release_bead_deposited": 0.39833,
+              "displaced_volume": 15.830082020045612,
+              "displaced_donor": 3.9083142143967757
+            },
+            "tagged_picked_up": 2.4757730563082503e-06,
+            "tagged_deposited": 7.846880823646203,
+            "timing_s": [
+              0.13100279099307954,
+              0.12357766705099493,
+              0.11549654207192361
+            ]
+          },
+          {
+            "rgb_sha256": "dfa05480ec2f5e63032c1bdf1f62a778409bac4cf2db96116b817fdbfcaa7e20",
+            "strong_resumptions": 0,
+            "balance_error": -0.001922,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.1273790744374645,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 23.5818,
+              "picked_up": 0.05654,
+              "pickup_film_deposited": 0.00329,
+              "lift_film_deposited": 0.27353,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.1839671315540054,
+                  "mean_ms": 275.64053948573223,
+                  "last_ms": 350.4231235294117,
+                  "mean_center_clearance_um": -84.71131376006186,
+                  "volume_above_surface": 0.00026752587640013596
+                },
+                "pinned_foot": {
+                  "volume": 0.05361859727054252,
+                  "mean_ms": 301.1472409768561,
+                  "last_ms": 344.3239705882353,
+                  "mean_center_clearance_um": -44.065981425414485,
+                  "volume_above_surface": 0.002925436849182006,
+                  "volume_at_break": 0.0027440591147751547
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.02359436243026771,
+                "tip": 0.16037276912373757,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.08957,
+              "release_bead_deposited": 0.05362,
+              "displaced_volume": 10.568440775286895,
+              "displaced_donor": 1.5257306749503627
+            },
+            "tagged_picked_up": 0.010832822974334152,
+            "tagged_deposited": 2.828067017611236,
+            "timing_s": [
+              0.11431558302138001,
+              0.09462400001939386,
+              0.09481587493792176
+            ]
+          }
+        ],
+        "Short tilt": [
+          {
+            "rgb_sha256": "57a4c2c1e22e13ec18e90be623630d27d561612acc952e7fa15dd0ee87fc25af",
+            "strong_resumptions": 0,
+            "balance_error": -0.00197,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.791485072536272,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.95247,
+              "picked_up": 23.31196,
+              "pickup_film_deposited": 16.06085,
+              "lift_film_deposited": 13.64026,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.078047004988376,
+                  "mean_ms": 305.12916660837425,
+                  "last_ms": 370.93717692307695,
+                  "mean_center_clearance_um": -180.16532226800715,
+                  "volume_above_surface": 0.018703832118953993
+                },
+                "pinned_foot": {
+                  "volume": 0.560132847532941,
+                  "mean_ms": 354.21256519140553,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -68.3723096921254,
+                  "volume_above_surface": 0.054668275950461975,
+                  "volume_at_break": 0.018089218576278654
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7277990796735416,
+                "tip": 8.35024792531482,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.56221,
+              "release_bead_deposited": 0.56013,
+              "displaced_volume": 29.22877106010338,
+              "displaced_donor": 3.8789372868239345
+            },
+            "tagged_picked_up": 23.31195885999438,
+            "tagged_deposited": 7.520477905552868,
+            "timing_s": [
+              0.2493140830192715,
+              0.23863979196175933,
+              0.24456312495749444
+            ]
+          },
+          {
+            "rgb_sha256": "6b59342a16546c24b3bca46dbc005d98923ab50e6d381ca76773ca061c08411c",
+            "strong_resumptions": 2,
+            "balance_error": -0.001933,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 8.358313280524367,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 35.49232,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.27527,
+              "lift_film_deposited": 3.50939,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.509923124537651,
+                  "mean_ms": 305.77024676126183,
+                  "last_ms": 420.4787393939394,
+                  "mean_center_clearance_um": -117.69615572212673,
+                  "volume_above_surface": 0.011166954156962233
+                },
+                "pinned_foot": {
+                  "volume": 0.3960442832822082,
+                  "mean_ms": 343.10092676400353,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -64.0801500004499,
+                  "volume_above_surface": 0.013709590172084063,
+                  "volume_at_break": 0.0050795969066257385
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.4036118469840148,
+                "tip": 2.106311277553639,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.99946,
+              "release_bead_deposited": 0.39604,
+              "displaced_volume": 15.41271117211287,
+              "displaced_donor": 3.7866111302593892
+            },
+            "tagged_picked_up": 2.5699018424349394e-06,
+            "tagged_deposited": 7.433176315227659,
+            "timing_s": [
+              0.13393787504173815,
+              0.12310412502847612,
+              0.12622516695410013
+            ]
+          },
+          {
+            "rgb_sha256": "935265c04040e353c179eb20464f2972f7a6ac39ceedce87611d2e5433929e1d",
+            "strong_resumptions": 0,
+            "balance_error": -0.001971,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.7595868627418945,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 21.27654,
+              "picked_up": 0.029,
+              "pickup_film_deposited": 0.00368,
+              "lift_film_deposited": 0.27531,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.18441852463111216,
+                  "mean_ms": 275.6665635572491,
+                  "last_ms": 350.4231235294117,
+                  "mean_center_clearance_um": -84.60809009431031,
+                  "volume_above_surface": 0.000253030031262747
+                },
+                "pinned_foot": {
+                  "volume": 0.053405214316399,
+                  "mean_ms": 301.1555734134201,
+                  "last_ms": 341.27439411764703,
+                  "mean_center_clearance_um": -43.786737179350716,
+                  "volume_above_surface": 0.003021275662831613,
+                  "volume_at_break": 0.00293604966464045
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.02369842904970235,
+                "tip": 0.1607200955814099,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.09089,
+              "release_bead_deposited": 0.05341,
+              "displaced_volume": 9.663330320072403,
+              "displaced_donor": 1.383222055000961
+            },
+            "tagged_picked_up": 0.00702247229898207,
+            "tagged_deposited": 2.605752378650006,
+            "timing_s": [
+              0.11162424995563924,
+              0.10835812496952713,
+              0.10927558306138963
+            ]
+          }
+        ],
+        "Short tilt, no displacement": [
+          {
+            "rgb_sha256": "57a4c2c1e22e13ec18e90be623630d27d561612acc952e7fa15dd0ee87fc25af",
+            "strong_resumptions": 0,
+            "balance_error": -0.00197,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.791485072536272,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.95247,
+              "picked_up": 23.31196,
+              "pickup_film_deposited": 16.06085,
+              "lift_film_deposited": 13.64026,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.078047004988376,
+                  "mean_ms": 305.12916660837425,
+                  "last_ms": 370.93717692307695,
+                  "mean_center_clearance_um": -180.16532226800715,
+                  "volume_above_surface": 0.018703832118953993
+                },
+                "pinned_foot": {
+                  "volume": 0.560132847532941,
+                  "mean_ms": 354.21256519140553,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -68.3723096921254,
+                  "volume_above_surface": 0.054668275950461975,
+                  "volume_at_break": 0.018089218576278654
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7277990796735416,
+                "tip": 8.35024792531482,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.56221,
+              "release_bead_deposited": 0.56013,
+              "displaced_volume": 29.22877106010338,
+              "displaced_donor": 3.8789372868239345
+            },
+            "tagged_picked_up": 23.31195885999438,
+            "tagged_deposited": 7.520477905552868,
+            "timing_s": [
+              0.24919429200235754
+            ]
+          },
+          {
+            "rgb_sha256": "3de45b25edbe9adf913526477813cdab73ee722312b573a78962957b77b78e78",
+            "strong_resumptions": 1,
+            "balance_error": -0.001952,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 8.351911384263508,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 35.52473,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.27305,
+              "lift_film_deposited": 3.42983,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.5125373607320576,
+                  "mean_ms": 305.77609164135066,
+                  "last_ms": 420.4787393939394,
+                  "mean_center_clearance_um": -118.31077809264106,
+                  "volume_above_surface": 0.011648322617786429
+                },
+                "pinned_foot": {
+                  "volume": 0.40497254028491625,
+                  "mean_ms": 343.591244877835,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -64.42752112981385,
+                  "volume_above_surface": 0.013335236761577107,
+                  "volume_at_break": 0.004966117018284422
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.403345178754005,
+                "tip": 2.109192181978053,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.9173,
+              "release_bead_deposited": 0.40497,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 2.5877021014864e-06,
+            "tagged_deposited": 7.43957728166511,
+            "timing_s": [
+              0.05007574998307973
+            ]
+          },
+          {
+            "rgb_sha256": "a28aacafdd8c4e5df47e4b692fadca4fb2698bacb75ebe19768246ce31949884",
+            "strong_resumptions": 0,
+            "balance_error": -0.001919,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.745325837276972,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 21.3502,
+              "picked_up": 0.00273,
+              "pickup_film_deposited": 0.00341,
+              "lift_film_deposited": 0.27147,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.18441372945944565,
+                  "mean_ms": 275.653023555287,
+                  "last_ms": 350.4231235294117,
+                  "mean_center_clearance_um": -84.88922107492384,
+                  "volume_above_surface": 0.00020597469422100175
+                },
+                "pinned_foot": {
+                  "volume": 0.053646922641291894,
+                  "mean_ms": 301.2783487787052,
+                  "last_ms": 344.3239705882353,
+                  "mean_center_clearance_um": -43.81312070952126,
+                  "volume_above_surface": 0.003038364928215742,
+                  "volume_at_break": 0.002952342460048385
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.023585694125295285,
+                "tip": 0.16082803533415044,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.08706,
+              "release_bead_deposited": 0.05365,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 0.0006683214981343531,
+            "tagged_deposited": 2.607256007488544,
+            "timing_s": [
+              0.02696166606619954
+            ]
+          }
+        ],
+        "Short tilt, set underpaint": [
+          {
+            "rgb_sha256": "57a4c2c1e22e13ec18e90be623630d27d561612acc952e7fa15dd0ee87fc25af",
+            "strong_resumptions": 0,
+            "balance_error": -0.00197,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736546656117,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 15.791485072536272,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 82.95247,
+              "picked_up": 23.31196,
+              "pickup_film_deposited": 16.06085,
+              "lift_film_deposited": 13.64026,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.078047004988376,
+                  "mean_ms": 305.12916660837425,
+                  "last_ms": 370.93717692307695,
+                  "mean_center_clearance_um": -180.16532226800715,
+                  "volume_above_surface": 0.018703832118953993
+                },
+                "pinned_foot": {
+                  "volume": 0.560132847532941,
+                  "mean_ms": 354.21256519140553,
+                  "last_ms": 372.7379,
+                  "mean_center_clearance_um": -68.3723096921254,
+                  "volume_above_surface": 0.054668275950461975,
+                  "volume_at_break": 0.018089218576278654
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 2.7277990796735416,
+                "tip": 8.35024792531482,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 2.56221,
+              "release_bead_deposited": 0.56013,
+              "displaced_volume": 29.22877106010338,
+              "displaced_donor": 3.8789372868239345
+            },
+            "tagged_picked_up": 23.31195885999438,
+            "tagged_deposited": 7.520477905552868,
+            "timing_s": [
+              0.2511982918949798,
+              0.24416199990082532,
+              0.24832141597289592
+            ]
+          },
+          {
+            "rgb_sha256": "de9cc2f5fda2f67bbffc130ae57a9e99a7680880ddf1ce62b731b975a557b310",
+            "strong_resumptions": 2,
+            "balance_error": -0.001969,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 8.353296606168751,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 35.50879,
+              "picked_up": 0.0,
+              "pickup_film_deposited": 0.27476,
+              "lift_film_deposited": 3.46804,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 2.511548603013738,
+                  "mean_ms": 305.7883708712226,
+                  "last_ms": 420.4787393939394,
+                  "mean_center_clearance_um": -117.9218367148331,
+                  "volume_above_surface": 0.011850901926177488
+                },
+                "pinned_foot": {
+                  "volume": 0.4042049946158386,
+                  "mean_ms": 343.22575533441756,
+                  "last_ms": 423.1864,
+                  "mean_center_clearance_um": -64.49339408928681,
+                  "volume_above_surface": 0.01317750067914858,
+                  "volume_at_break": 0.004875857421666296
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.40360547494830157,
+                "tip": 2.1079431280654415,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.95649,
+              "release_bead_deposited": 0.4042,
+              "displaced_volume": 13.533390785865294,
+              "displaced_donor": 3.175725564332841
+            },
+            "tagged_picked_up": 2.5976289871748603e-06,
+            "tagged_deposited": 7.438193548494981,
+            "timing_s": [
+              0.11034866701811552,
+              0.10787933296523988,
+              0.10743712494149804
+            ]
+          },
+          {
+            "rgb_sha256": "5399c93f02994878d466a10550b2b22e4b7dd95a5537c046c8c88a20edbfebcf",
+            "strong_resumptions": 0,
+            "balance_error": -0.002048,
+            "supplied": 170570.47616,
+            "brush_tagged": {
+              "detail": 0.0,
+              "edge": 327.0736570497975,
+              "flat": 0.0,
+              "liner": 0.0,
+              "middle": 5.747733143165978,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 21.34711,
+              "picked_up": 0.0076,
+              "pickup_film_deposited": 0.00368,
+              "lift_film_deposited": 0.27235,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.18444572971159273,
+                  "mean_ms": 275.6563026265029,
+                  "last_ms": 350.4231235294117,
+                  "mean_center_clearance_um": -84.81639065140844,
+                  "volume_above_surface": 0.00022658594925104925
+                },
+                "pinned_foot": {
+                  "volume": 0.05387384690880026,
+                  "mean_ms": 301.15440653598125,
+                  "last_ms": 344.3239705882353,
+                  "mean_center_clearance_um": -43.89496606818151,
+                  "volume_above_surface": 0.0029759967528661946,
+                  "volume_at_break": 0.0028937599909113487
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.023616425284896735,
+                "tip": 0.160829304426696,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.0879,
+              "release_bead_deposited": 0.05387,
+              "displaced_volume": 7.65850536372673,
+              "displaced_donor": 1.0754590288693218
+            },
+            "tagged_picked_up": 0.0017959073114386058,
+            "tagged_deposited": 2.6073630127859526,
+            "timing_s": [
+              0.07995020807720721,
+              0.0802875409135595,
+              0.07947158301249146
+            ]
+          }
+        ]
+      }
+    },
+    "fixed_lanes": {
+      "1.0": [
+        [
+          {
+            "hair": 16,
+            "span_widths": 0.3404988580731951,
+            "start_ms": 127.373,
+            "resume_ms": 164.18366910381744,
+            "arms": {
+              "Stock": {
+                "sites": 8,
+                "sites_below_1um": 0,
+                "median_prior_um": 17.454402923583984,
+                "median_net_gain_um": 7.849933505058289,
+                "median_rgb_delta": 86.0,
+                "pressure_net_units": -0.004340150654446928,
+                "own_direct": 0.10039750280589033,
+                "other_hair_direct": 0.005693641949723327,
+                "other_hair_direct_during_loss": 0.003443459024382589,
+                "direct_during_loss_by_neighbor": {
+                  "15": 0.0009326900899189194,
+                  "17": 0.002289889626844399,
+                  "18": 0.00022087930761927055
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 8,
+                "sites_below_1um": 4,
+                "median_prior_um": 17.454402923583984,
+                "median_net_gain_um": 0.8821547031402588,
+                "median_rgb_delta": 19.0,
+                "pressure_net_units": 0.01360815870728782,
+                "own_direct": 0.0,
+                "other_hair_direct": 8.17932638854657e-05,
+                "other_hair_direct_during_loss": 7.960507898108204e-05,
+                "direct_during_loss_by_neighbor": {
+                  "15": 7.960507898108204e-05
+                },
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 8,
+                "sites_below_1um": 8,
+                "median_prior_um": 17.454402923583984,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 7.97067301050447e-10,
+                "own_direct": 0.0,
+                "other_hair_direct": 7.88952635186746e-05,
+                "other_hair_direct_during_loss": 7.68880212049794e-05,
+                "direct_during_loss_by_neighbor": {
+                  "15": 7.68880212049794e-05
+                },
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 8,
+                "sites_below_1um": 7,
+                "median_prior_um": 17.454402923583984,
+                "median_net_gain_um": 0.4451918601989746,
+                "median_rgb_delta": 11.5,
+                "pressure_net_units": 0.007136437962254938,
+                "own_direct": 0.0,
+                "other_hair_direct": 7.938042799526812e-05,
+                "other_hair_direct_during_loss": 7.727816320635128e-05,
+                "direct_during_loss_by_neighbor": {
+                  "15": 7.727816320635128e-05
+                },
+                "film_print": 0.0
+              }
+            }
+          },
+          {
+            "hair": 17,
+            "span_widths": 0.3682766358509729,
+            "start_ms": 127.373,
+            "resume_ms": 167.1866706175475,
+            "arms": {
+              "Stock": {
+                "sites": 3,
+                "sites_below_1um": 0,
+                "median_prior_um": 15.410659790039062,
+                "median_net_gain_um": 11.230188608169556,
+                "median_rgb_delta": 93.0,
+                "pressure_net_units": 6.400214422162126e-05,
+                "own_direct": 0.02757274513351149,
+                "other_hair_direct": 0.027693650283459402,
+                "other_hair_direct_during_loss": 0.00032809029668281336,
+                "direct_during_loss_by_neighbor": {
+                  "16": 0.0003280901346442988,
+                  "18": 1.6203851455065532e-10
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 3,
+                "sites_below_1um": 3,
+                "median_prior_um": 15.410659790039062,
+                "median_net_gain_um": 0.8101058006286621,
+                "median_rgb_delta": 22.0,
+                "pressure_net_units": 0.0027849780042782935,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.001156204042850384,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 3,
+                "sites_below_1um": 3,
+                "median_prior_um": 15.410659790039062,
+                "median_net_gain_um": 0.0073719024658203125,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 1.309108599301112e-09,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0011580834112645544,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 3,
+                "sites_below_1um": 3,
+                "median_prior_um": 15.410659790039062,
+                "median_net_gain_um": 0.672231912612915,
+                "median_rgb_delta": 17.0,
+                "pressure_net_units": 0.0015138681429442413,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0011558127206746094,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          },
+          {
+            "hair": 18,
+            "span_widths": 0.4444444444444448,
+            "start_ms": 122.14164828555752,
+            "resume_ms": 170.18967213127752,
+            "arms": {
+              "Stock": {
+                "sites": 18,
+                "sites_below_1um": 0,
+                "median_prior_um": 16.320432662963867,
+                "median_net_gain_um": 6.787362098693848,
+                "median_rgb_delta": 80.0,
+                "pressure_net_units": -0.01937747007156787,
+                "own_direct": 0.18760360538465903,
+                "other_hair_direct": 0.026992982834997292,
+                "other_hair_direct_during_loss": 0.016640899706317214,
+                "direct_during_loss_by_neighbor": {
+                  "16": 5.810177913190273e-05,
+                  "17": 0.01658279792718531
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 18,
+                "sites_below_1um": 15,
+                "median_prior_um": 16.320432662963867,
+                "median_net_gain_um": 0.08339345455169678,
+                "median_rgb_delta": 2.0,
+                "pressure_net_units": 0.009373540151096371,
+                "own_direct": 3.2862556003543375e-05,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 18,
+                "sites_below_1um": 18,
+                "median_prior_um": 16.320432662963867,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 0.0,
+                "pressure_net_units": -1.8971313409110735e-10,
+                "own_direct": 3.2743628791465085e-05,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 18,
+                "sites_below_1um": 16,
+                "median_prior_um": 16.320432662963867,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.008476660309225892,
+                "own_direct": 3.299051722827073e-05,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          }
+        ],
+        [
+          {
+            "hair": 16,
+            "span_widths": 0.287777777777778,
+            "start_ms": 109.28155070812657,
+            "resume_ms": 140.64696344387332,
+            "arms": {
+              "Stock": {
+                "sites": 6,
+                "sites_below_1um": 0,
+                "median_prior_um": 22.82345199584961,
+                "median_net_gain_um": 9.534013271331787,
+                "median_rgb_delta": 91.0,
+                "pressure_net_units": -0.004279498965388484,
+                "own_direct": 0.07332469976245193,
+                "other_hair_direct": 0.018929854182260897,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 6,
+                "sites_below_1um": 0,
+                "median_prior_um": 22.82345199584961,
+                "median_net_gain_um": 1.5172576904296875,
+                "median_rgb_delta": 38.0,
+                "pressure_net_units": 0.010628293564224123,
+                "own_direct": 0.0004090361771886819,
+                "other_hair_direct": 0.00316989927679856,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 6,
+                "sites_below_1um": 5,
+                "median_prior_um": 22.82345199584961,
+                "median_net_gain_um": 0.004367828369140625,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": -1.0345502232667059e-10,
+                "own_direct": 0.00041015928400156554,
+                "other_hair_direct": 0.003174810608243206,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 6,
+                "sites_below_1um": 3,
+                "median_prior_um": 22.82345199584961,
+                "median_net_gain_um": 0.5888462066650391,
+                "median_rgb_delta": 17.0,
+                "pressure_net_units": 0.005832514734606775,
+                "own_direct": 0.0004098400895600207,
+                "other_hair_direct": 0.0031698109070248393,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          },
+          {
+            "hair": 17,
+            "span_widths": 0.38888888888888895,
+            "start_ms": 101.28881724026677,
+            "resume_ms": 143.6745105075093,
+            "arms": {
+              "Stock": {
+                "sites": 3,
+                "sites_below_1um": 0,
+                "median_prior_um": 17.152339935302734,
+                "median_net_gain_um": 7.557653188705444,
+                "median_rgb_delta": 90.0,
+                "pressure_net_units": -0.00510890211400683,
+                "own_direct": 0.02614074533028088,
+                "other_hair_direct": 0.012882104425575469,
+                "other_hair_direct_during_loss": 0.008456646818103764,
+                "direct_during_loss_by_neighbor": {
+                  "18": 0.008456646818103764
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 3,
+                "sites_below_1um": 3,
+                "median_prior_um": 17.152339935302734,
+                "median_net_gain_um": 0.4381084442138672,
+                "median_rgb_delta": 12.0,
+                "pressure_net_units": 0.002552831545472145,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 3,
+                "sites_below_1um": 3,
+                "median_prior_um": 17.152339935302734,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 0.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 3,
+                "sites_below_1um": 3,
+                "median_prior_um": 17.152339935302734,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          }
+        ]
+      ],
+      "0.5": [
+        [
+          {
+            "hair": 16,
+            "span_widths": 0.3460544136287506,
+            "start_ms": 127.373,
+            "resume_ms": 164.78426940656345,
+            "arms": {
+              "Stock": {
+                "sites": 11,
+                "sites_below_1um": 0,
+                "median_prior_um": 17.471031188964844,
+                "median_net_gain_um": 8.362051248550415,
+                "median_rgb_delta": 87.0,
+                "pressure_net_units": -0.00048550827778792716,
+                "own_direct": 0.1307706621289526,
+                "other_hair_direct": 0.013460739761339324,
+                "other_hair_direct_during_loss": 0.004872126048309333,
+                "direct_during_loss_by_neighbor": {
+                  "15": 0.0013059432567388285,
+                  "17": 0.003475214784299574,
+                  "18": 9.096800727093068e-05
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 11,
+                "sites_below_1um": 5,
+                "median_prior_um": 17.471031188964844,
+                "median_net_gain_um": 1.1009860038757324,
+                "median_rgb_delta": 25.0,
+                "pressure_net_units": 0.02285147468658393,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0003099831649451927,
+                "other_hair_direct_during_loss": 0.00030904842171802435,
+                "direct_during_loss_by_neighbor": {
+                  "15": 0.00030904842171802435
+                },
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 11,
+                "sites_below_1um": 11,
+                "median_prior_um": 17.471031188964844,
+                "median_net_gain_um": 1.0728836059570312e-05,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": -7.596874110685214e-10,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.00029441045197485614,
+                "other_hair_direct_during_loss": 0.0002935780653196907,
+                "direct_during_loss_by_neighbor": {
+                  "15": 0.0002935780653196907
+                },
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 11,
+                "sites_below_1um": 7,
+                "median_prior_um": 17.471031188964844,
+                "median_net_gain_um": 0.7452630996704102,
+                "median_rgb_delta": 18.0,
+                "pressure_net_units": 0.01738872817144322,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.00029861675217223577,
+                "other_hair_direct_during_loss": 0.0002976819698669239,
+                "direct_during_loss_by_neighbor": {
+                  "15": 0.0002976819698669239
+                },
+                "film_print": 0.0
+              }
+            }
+          },
+          {
+            "hair": 17,
+            "span_widths": 0.3833333333333341,
+            "start_ms": 125.14464958461951,
+            "resume_ms": 166.58607031480147,
+            "arms": {
+              "Stock": {
+                "sites": 6,
+                "sites_below_1um": 0,
+                "median_prior_um": 15.395153045654297,
+                "median_net_gain_um": 10.67869246006012,
+                "median_rgb_delta": 90.5,
+                "pressure_net_units": -0.004337712552473998,
+                "own_direct": 0.051055000657015626,
+                "other_hair_direct": 0.05366152325486389,
+                "other_hair_direct_during_loss": 0.01388231625318475,
+                "direct_during_loss_by_neighbor": {
+                  "16": 0.0010924755850650275,
+                  "18": 0.012789840668119723
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 6,
+                "sites_below_1um": 4,
+                "median_prior_um": 15.395153045654297,
+                "median_net_gain_um": 0.7281202077865601,
+                "median_rgb_delta": 17.5,
+                "pressure_net_units": 0.006883783164569834,
+                "own_direct": 0.0,
+                "other_hair_direct": 3.947327738096362e-05,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 6,
+                "sites_below_1um": 6,
+                "median_prior_um": 15.395153045654297,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 0.5,
+                "pressure_net_units": 8.073399726526986e-10,
+                "own_direct": 0.0,
+                "other_hair_direct": 3.969216079013904e-05,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 6,
+                "sites_below_1um": 5,
+                "median_prior_um": 15.395153045654297,
+                "median_net_gain_um": 0.6194740533828735,
+                "median_rgb_delta": 15.0,
+                "pressure_net_units": 0.006649993421129707,
+                "own_direct": 0.0,
+                "other_hair_direct": 3.9637027688499415e-05,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          },
+          {
+            "hair": 18,
+            "span_widths": 0.4333333333333339,
+            "start_ms": 121.54104802574511,
+            "resume_ms": 168.3878712230395,
+            "arms": {
+              "Stock": {
+                "sites": 24,
+                "sites_below_1um": 0,
+                "median_prior_um": 16.470458984375,
+                "median_net_gain_um": 6.005423665046692,
+                "median_rgb_delta": 78.0,
+                "pressure_net_units": -0.037854588006698414,
+                "own_direct": 0.24444211138570138,
+                "other_hair_direct": 0.03757535277994975,
+                "other_hair_direct_during_loss": 0.028086767058393886,
+                "direct_during_loss_by_neighbor": {
+                  "16": 0.00012241881105268249,
+                  "17": 0.027964348247341203
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 24,
+                "sites_below_1um": 23,
+                "median_prior_um": 16.470458984375,
+                "median_net_gain_um": 0.22069156169891357,
+                "median_rgb_delta": 5.5,
+                "pressure_net_units": 0.012849964201450348,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 24,
+                "sites_below_1um": 24,
+                "median_prior_um": 16.470458984375,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 0.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 24,
+                "sites_below_1um": 22,
+                "median_prior_um": 16.470458984375,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.011269418522715569,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          }
+        ],
+        [
+          {
+            "hair": 16,
+            "span_widths": 0.29500000000000026,
+            "start_ms": 107.28336734116162,
+            "resume_ms": 139.43594461841892,
+            "arms": {
+              "Stock": {
+                "sites": 9,
+                "sites_below_1um": 0,
+                "median_prior_um": 21.787736892700195,
+                "median_net_gain_um": 9.42272663116455,
+                "median_rgb_delta": 91.0,
+                "pressure_net_units": 0.003094374069075201,
+                "own_direct": 0.11084396917408412,
+                "other_hair_direct": 0.019346877469264,
+                "other_hair_direct_during_loss": 9.391789390633676e-08,
+                "direct_during_loss_by_neighbor": {
+                  "15": 9.391789390633676e-08
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 9,
+                "sites_below_1um": 2,
+                "median_prior_um": 21.787736892700195,
+                "median_net_gain_um": 1.5307855606079102,
+                "median_rgb_delta": 39.0,
+                "pressure_net_units": 0.017201961164253987,
+                "own_direct": 0.0005880764156245277,
+                "other_hair_direct": 0.0037331959232247414,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 9,
+                "sites_below_1um": 8,
+                "median_prior_um": 21.787736892700195,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 9.579110837876215e-10,
+                "own_direct": 0.0005880825547137647,
+                "other_hair_direct": 0.003742924087205779,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 9,
+                "sites_below_1um": 6,
+                "median_prior_um": 21.787736892700195,
+                "median_net_gain_um": 0.11102676391601562,
+                "median_rgb_delta": 4.0,
+                "pressure_net_units": 0.006567204954627925,
+                "own_direct": 0.0005870211464298336,
+                "other_hair_direct": 0.0037314148777554124,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          },
+          {
+            "hair": 17,
+            "span_widths": 0.3833333333333336,
+            "start_ms": 99.47228690666226,
+            "resume_ms": 141.25247285660052,
+            "arms": {
+              "Stock": {
+                "sites": 4,
+                "sites_below_1um": 0,
+                "median_prior_um": 16.743383407592773,
+                "median_net_gain_um": 8.982560634613037,
+                "median_rgb_delta": 91.5,
+                "pressure_net_units": 0.00018514813436415478,
+                "own_direct": 0.03719648255332686,
+                "other_hair_direct": 0.01841628708066817,
+                "other_hair_direct_during_loss": 0.005266200306458135,
+                "direct_during_loss_by_neighbor": {
+                  "18": 0.005266200306458135
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 4,
+                "sites_below_1um": 4,
+                "median_prior_um": 16.743383407592773,
+                "median_net_gain_um": 0.6300550699234009,
+                "median_rgb_delta": 17.0,
+                "pressure_net_units": 0.004152147099375725,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 4,
+                "sites_below_1um": 4,
+                "median_prior_um": 16.743383407592773,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 0.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 4,
+                "sites_below_1um": 4,
+                "median_prior_um": 16.743383407592773,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 0.5,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          }
+        ]
+      ]
+    }
+  },
+  "thaw-ii": {
+    "kernel": "10616e7625bcd596",
+    "prefix": 161,
+    "crop": [
+      160,
+      455,
+      340,
+      176
+    ],
+    "source_hash": "6f3c2ed739fe07e1beaf105a35f58a9326e2d34f8d83a1d6e25b9800be73531a",
+    "body_min_peak_fraction": 0.55,
+    "preparation_s": 75.96655875002034,
+    "samplings": {
+      "1.0": {
+        "Stock": [
+          {
+            "rgb_sha256": "5ec689efc7a00f04e726897229b5db6947d63060743a4bea85230a9c787d8540",
+            "strong_resumptions": 0,
+            "balance_error": -0.01,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 81.34284150786502,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 116.96479,
+              "picked_up": 114.2381,
+              "pickup_film_deposited": 10.16417,
+              "lift_film_deposited": 12.26967,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.213032710317089,
+                  "mean_ms": 389.57065876471194,
+                  "last_ms": 503.35070625000003,
+                  "mean_center_clearance_um": -179.23132871057877,
+                  "volume_above_surface": 0.04097106902516864
+                },
+                "pinned_foot": {
+                  "volume": 0.1660163792830318,
+                  "mean_ms": 460.32161914865213,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -42.46722336971565,
+                  "volume_above_surface": 0.040228207504412694,
+                  "volume_at_break": 0.01692277700394129
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.7752098927317106,
+                "tip": 7.4378228175853724,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.05664,
+              "release_bead_deposited": 0.16602,
+              "displaced_volume": 35.70987200295881,
+              "displaced_donor": 16.820969116787303
+            },
+            "tagged_picked_up": 114.23810493661995,
+            "tagged_deposited": 32.895276935271205,
+            "timing_s": [
+              0.13339583401102573,
+              0.13157212501391768,
+              0.12997312506195158
+            ]
+          },
+          {
+            "rgb_sha256": "05cd3d7887c9167110595e4cb89a4b25e9c39236d241267105c6e037c9541802",
+            "strong_resumptions": 0,
+            "balance_error": -0.010017,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 50.99520704342713,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 51.41415,
+              "picked_up": 0.0009,
+              "pickup_film_deposited": 2.79317,
+              "lift_film_deposited": 1.15577,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.9584846120090951,
+                  "mean_ms": 282.5858037484367,
+                  "last_ms": 368.6265357142857,
+                  "mean_center_clearance_um": -109.35641340605203,
+                  "volume_above_surface": 0.0018502248643556436
+                },
+                "pinned_foot": {
+                  "volume": 0.14601503072071864,
+                  "mean_ms": 309.5453064814581,
+                  "last_ms": 357.37260714285713,
+                  "mean_center_clearance_um": -71.71770946774643,
+                  "volume_above_surface": 0.005715053724998143,
+                  "volume_at_break": 0.0041772858166950755
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.2892189103606549,
+                "tip": 0.6692657016484403,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.19729,
+              "release_bead_deposited": 0.14602,
+              "displaced_volume": 11.616575789579331,
+              "displaced_donor": 7.621632559021701
+            },
+            "tagged_picked_up": 0.0002432606437363121,
+            "tagged_deposited": 30.34789680246457,
+            "timing_s": [
+              0.054065832984633744,
+              0.05484587489627302,
+              0.05535970802884549
+            ]
+          },
+          {
+            "rgb_sha256": "ebb1069e05f1f360af4129ed2e4f31274b4bf0810e0a4ebd8045194c73d1292e",
+            "strong_resumptions": 0,
+            "balance_error": -0.010031,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 39.004081503313095,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 38.53702,
+              "picked_up": 1.7169,
+              "pickup_film_deposited": 0.02219,
+              "lift_film_deposited": 0.35103,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.29205144607663314,
+                  "mean_ms": 267.75496472967615,
+                  "last_ms": 339.36555384615383,
+                  "mean_center_clearance_um": -104.32104424148972,
+                  "volume_above_surface": 5.7926011609296206e-06
+                },
+                "pinned_foot": {
+                  "volume": 0.04969322731335524,
+                  "mean_ms": 302.8945967703494,
+                  "last_ms": 345.0844,
+                  "mean_center_clearance_um": -56.74328730492279,
+                  "volume_above_surface": 0.003279698583355639,
+                  "volume_at_break": 0.003044986631721258
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07520091577438986,
+                "tip": 0.2168505303022433,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.05898,
+              "release_bead_deposited": 0.04969,
+              "displaced_volume": 9.620202538769687,
+              "displaced_donor": 4.2678482228818835
+            },
+            "tagged_picked_up": 1.631106060086463,
+            "tagged_deposited": 13.622239593407146,
+            "timing_s": [
+              0.04807845794130117,
+              0.04858291707932949,
+              0.048838541959412396
+            ]
+          }
+        ],
+        "Short tilt": [
+          {
+            "rgb_sha256": "5ec689efc7a00f04e726897229b5db6947d63060743a4bea85230a9c787d8540",
+            "strong_resumptions": 0,
+            "balance_error": -0.01,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 81.34284150786502,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 116.96479,
+              "picked_up": 114.2381,
+              "pickup_film_deposited": 10.16417,
+              "lift_film_deposited": 12.26967,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.213032710317089,
+                  "mean_ms": 389.57065876471194,
+                  "last_ms": 503.35070625000003,
+                  "mean_center_clearance_um": -179.23132871057877,
+                  "volume_above_surface": 0.04097106902516864
+                },
+                "pinned_foot": {
+                  "volume": 0.1660163792830318,
+                  "mean_ms": 460.32161914865213,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -42.46722336971565,
+                  "volume_above_surface": 0.040228207504412694,
+                  "volume_at_break": 0.01692277700394129
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.7752098927317106,
+                "tip": 7.4378228175853724,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.05664,
+              "release_bead_deposited": 0.16602,
+              "displaced_volume": 35.70987200295881,
+              "displaced_donor": 16.820969116787303
+            },
+            "tagged_picked_up": 114.23810493661995,
+            "tagged_deposited": 32.895276935271205,
+            "timing_s": [
+              0.13243112491909415,
+              0.13314054196234792,
+              0.13071525003761053
+            ]
+          },
+          {
+            "rgb_sha256": "b1a23fa465cc1f1cce84a75cd99398c4e231b41570981eaffa0c6d9ab78731c4",
+            "strong_resumptions": 0,
+            "balance_error": -0.010001,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 51.45508304819532,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 49.41402,
+              "picked_up": 0.00144,
+              "pickup_film_deposited": 2.9158,
+              "lift_film_deposited": 1.17441,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.971856236894303,
+                  "mean_ms": 282.58987372306814,
+                  "last_ms": 368.6265357142857,
+                  "mean_center_clearance_um": -109.41516958964202,
+                  "volume_above_surface": 0.001637802002102545
+                },
+                "pinned_foot": {
+                  "volume": 0.14779037455195976,
+                  "mean_ms": 309.60091206046144,
+                  "last_ms": 357.37260714285713,
+                  "mean_center_clearance_um": -71.56546956521836,
+                  "volume_above_surface": 0.005705214203771902,
+                  "volume_at_break": 0.004158351537626004
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.2935271993616159,
+                "tip": 0.6783290375326856,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.20255,
+              "release_bead_deposited": 0.14779,
+              "displaced_volume": 12.4896326270854,
+              "displaced_donor": 8.42881187791411
+            },
+            "tagged_picked_up": 0.00024261880616017128,
+            "tagged_deposited": 29.888005668740632,
+            "timing_s": [
+              0.0619898330187425,
+              0.059975708019919693,
+              0.059707125066779554
+            ]
+          },
+          {
+            "rgb_sha256": "8542bca213c93fc809c93d07cafe1e164c14cbc0cb19d31adbf2d650f4ca0c3e",
+            "strong_resumptions": 0,
+            "balance_error": -0.010002,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 39.38912595995647,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.15295,
+              "picked_up": 1.75737,
+              "pickup_film_deposited": 0.02075,
+              "lift_film_deposited": 0.35063,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.29216706020526756,
+                  "mean_ms": 267.7533325564792,
+                  "last_ms": 339.36555384615383,
+                  "mean_center_clearance_um": -104.39796065188426,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.0505182454920714,
+                  "mean_ms": 303.00725887455894,
+                  "last_ms": 345.0844,
+                  "mean_center_clearance_um": -55.9076860606621,
+                  "volume_above_surface": 0.0036836354338447563,
+                  "volume_at_break": 0.0037461221145349555
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07639464620415184,
+                "tip": 0.2157724140011155,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.05846,
+              "release_bead_deposited": 0.05052,
+              "displaced_volume": 10.283154697914526,
+              "displaced_donor": 4.775612730325889
+            },
+            "tagged_picked_up": 1.6528908382888814,
+            "tagged_deposited": 13.71885504571955,
+            "timing_s": [
+              0.05563075002282858,
+              0.05413437495008111,
+              0.05401979200541973
+            ]
+          }
+        ],
+        "Short tilt, no displacement": [
+          {
+            "rgb_sha256": "5ec689efc7a00f04e726897229b5db6947d63060743a4bea85230a9c787d8540",
+            "strong_resumptions": 0,
+            "balance_error": -0.01,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 81.34284150786502,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 116.96479,
+              "picked_up": 114.2381,
+              "pickup_film_deposited": 10.16417,
+              "lift_film_deposited": 12.26967,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.213032710317089,
+                  "mean_ms": 389.57065876471194,
+                  "last_ms": 503.35070625000003,
+                  "mean_center_clearance_um": -179.23132871057877,
+                  "volume_above_surface": 0.04097106902516864
+                },
+                "pinned_foot": {
+                  "volume": 0.1660163792830318,
+                  "mean_ms": 460.32161914865213,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -42.46722336971565,
+                  "volume_above_surface": 0.040228207504412694,
+                  "volume_at_break": 0.01692277700394129
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.7752098927317106,
+                "tip": 7.4378228175853724,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.05664,
+              "release_bead_deposited": 0.16602,
+              "displaced_volume": 35.70987200295881,
+              "displaced_donor": 16.820969116787303
+            },
+            "tagged_picked_up": 114.23810493661995,
+            "tagged_deposited": 32.895276935271205,
+            "timing_s": [
+              0.13192083302419633
+            ]
+          },
+          {
+            "rgb_sha256": "bd23c2455abab10610eec005d06d55ef546831619b55d185fb2977cd7f6e3586",
+            "strong_resumptions": 1,
+            "balance_error": -0.010048,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 51.413142228844414,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 49.48883,
+              "picked_up": 0.00206,
+              "pickup_film_deposited": 2.7898,
+              "lift_film_deposited": 1.16051,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.9713730141302287,
+                  "mean_ms": 282.57553096762643,
+                  "last_ms": 368.6265357142857,
+                  "mean_center_clearance_um": -109.37003939745719,
+                  "volume_above_surface": 0.0015460194081486631
+                },
+                "pinned_foot": {
+                  "volume": 0.14716254979134646,
+                  "mean_ms": 310.1528379384625,
+                  "last_ms": 357.37260714285713,
+                  "mean_center_clearance_um": -71.120757420274,
+                  "volume_above_surface": 0.005910527626838302,
+                  "volume_at_break": 0.004502081104874378
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.2931830225745492,
+                "tip": 0.6781899915556783,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.18913,
+              "release_bead_deposited": 0.14716,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 0.0003732913189767784,
+            "tagged_deposited": 29.930089422470225,
+            "timing_s": [
+              0.023801916977390647
+            ]
+          },
+          {
+            "rgb_sha256": "fd0fe0d017afa12046d1a686956ae451cca0d9e5f332afe66a0763cdf3c24aca",
+            "strong_resumptions": 1,
+            "balance_error": -0.010038,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 39.34895976117801,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.22804,
+              "picked_up": 1.73501,
+              "pickup_film_deposited": 0.01788,
+              "lift_film_deposited": 0.34749,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.292065759658836,
+                  "mean_ms": 267.75953374752316,
+                  "last_ms": 339.36555384615383,
+                  "mean_center_clearance_um": -104.09428907367294,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.05030144297489869,
+                  "mean_ms": 303.33733408373286,
+                  "last_ms": 345.0844,
+                  "mean_center_clearance_um": -55.18821302636664,
+                  "volume_above_surface": 0.003887624290655367,
+                  "volume_at_break": 0.003963292270782404
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07627496578706348,
+                "tip": 0.21579079387177272,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.05542,
+              "release_bead_deposited": 0.0503,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 1.6823287519134076,
+            "tagged_deposited": 13.746522689779106,
+            "timing_s": [
+              0.01740516594145447
+            ]
+          }
+        ],
+        "Short tilt, set underpaint": [
+          {
+            "rgb_sha256": "5ec689efc7a00f04e726897229b5db6947d63060743a4bea85230a9c787d8540",
+            "strong_resumptions": 0,
+            "balance_error": -0.01,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 81.34284150786502,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 116.96479,
+              "picked_up": 114.2381,
+              "pickup_film_deposited": 10.16417,
+              "lift_film_deposited": 12.26967,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.213032710317089,
+                  "mean_ms": 389.57065876471194,
+                  "last_ms": 503.35070625000003,
+                  "mean_center_clearance_um": -179.23132871057877,
+                  "volume_above_surface": 0.04097106902516864
+                },
+                "pinned_foot": {
+                  "volume": 0.1660163792830318,
+                  "mean_ms": 460.32161914865213,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -42.46722336971565,
+                  "volume_above_surface": 0.040228207504412694,
+                  "volume_at_break": 0.01692277700394129
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.7752098927317106,
+                "tip": 7.4378228175853724,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.05664,
+              "release_bead_deposited": 0.16602,
+              "displaced_volume": 35.70987200295881,
+              "displaced_donor": 16.820969116787303
+            },
+            "tagged_picked_up": 114.23810493661995,
+            "tagged_deposited": 32.895276935271205,
+            "timing_s": [
+              0.13052591599989682,
+              0.13702041690703481,
+              0.14197854103986174
+            ]
+          },
+          {
+            "rgb_sha256": "65d895b038dff552df98dd2d9c6304f6fa4d8f2edf43164cd2648cd565ea0462",
+            "strong_resumptions": 0,
+            "balance_error": -0.010059,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 51.41406696878508,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 49.48954,
+              "picked_up": 0.0013,
+              "pickup_film_deposited": 2.87103,
+              "lift_film_deposited": 1.16221,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.9714094078199371,
+                  "mean_ms": 282.57739247175067,
+                  "last_ms": 368.6265357142857,
+                  "mean_center_clearance_um": -109.52850359079541,
+                  "volume_above_surface": 0.0015738426209263878
+                },
+                "pinned_foot": {
+                  "volume": 0.1482649267124998,
+                  "mean_ms": 309.7246863645095,
+                  "last_ms": 357.37260714285713,
+                  "mean_center_clearance_um": -71.58080998638935,
+                  "volume_above_surface": 0.006060763767891331,
+                  "volume_at_break": 0.00456683868469554
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.2932644270518441,
+                "tip": 0.6781449807680932,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.1908,
+              "release_bead_deposited": 0.14826,
+              "displaced_volume": 11.070444510232273,
+              "displaced_donor": 7.491391997010734
+            },
+            "tagged_picked_up": 0.00020711307347271032,
+            "tagged_deposited": 29.9290017042734,
+            "timing_s": [
+              0.053294708020985126,
+              0.05836641602218151,
+              0.06443708296865225
+            ]
+          },
+          {
+            "rgb_sha256": "a18a5c7e8607a4558af8986b7fea8517c7887d1183e9e1d229740e3ad28944f6",
+            "strong_resumptions": 2,
+            "balance_error": -0.010085,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 39.331054474883,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.21113,
+              "picked_up": 1.71679,
+              "pickup_film_deposited": 0.02017,
+              "lift_film_deposited": 0.34714,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.29211527621140954,
+                  "mean_ms": 267.7557753235513,
+                  "last_ms": 339.36555384615383,
+                  "mean_center_clearance_um": -104.23723637909042,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.05067737830455599,
+                  "mean_ms": 303.03945972125643,
+                  "last_ms": 345.0844,
+                  "mean_center_clearance_um": -55.62827926172873,
+                  "volume_above_surface": 0.003690177916723769,
+                  "volume_at_break": 0.003747546550584957
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07629675382922697,
+                "tip": 0.21581852238218255,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.05503,
+              "release_bead_deposited": 0.05068,
+              "displaced_volume": 8.185425826972967,
+              "displaced_donor": 3.7976853449185346
+            },
+            "tagged_picked_up": 1.6515791184202726,
+            "tagged_deposited": 13.734606391991923,
+            "timing_s": [
+              0.04395933297928423,
+              0.04776770807802677,
+              0.049600834026932716
+            ]
+          }
+        ]
+      },
+      "0.5": {
+        "Stock": [
+          {
+            "rgb_sha256": "02a7019a840e37c170d24dbbf31a1aa6135e798ba7a2e27db9d8594656c301f3",
+            "strong_resumptions": 0,
+            "balance_error": -0.010069,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 80.4650544948684,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 117.86828,
+              "picked_up": 113.71958,
+              "pickup_film_deposited": 10.15792,
+              "lift_film_deposited": 12.74178,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.14826003961255,
+                  "mean_ms": 389.8096465205005,
+                  "last_ms": 506.109303125,
+                  "mean_center_clearance_um": -177.1408316083124,
+                  "volume_above_surface": 0.04019945851300857
+                },
+                "pinned_foot": {
+                  "volume": 0.2067503316469094,
+                  "mean_ms": 456.7130631458196,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -53.106929756953924,
+                  "volume_above_surface": 0.03836122560545596,
+                  "volume_at_break": 0.008373035151578945
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.746825028706782,
+                "tip": 7.401435010905765,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.59352,
+              "release_bead_deposited": 0.20675,
+              "displaced_volume": 42.88454089035561,
+              "displaced_donor": 15.59326132831837
+            },
+            "tagged_picked_up": 113.71957966453266,
+            "tagged_deposited": 33.25457286011536,
+            "timing_s": [
+              0.2715115000028163,
+              0.2443177920067683,
+              0.24072445800993592
+            ]
+          },
+          {
+            "rgb_sha256": "ee1aaa012e4e8644108e22ba69fe69e8142bd13f3c87c05a369ba768ad3bb0c6",
+            "strong_resumptions": 0,
+            "balance_error": -0.010151,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 50.31186395317543,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 51.41344,
+              "picked_up": 0.01578,
+              "pickup_film_deposited": 2.65161,
+              "lift_film_deposited": 1.19821,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.9408114828654427,
+                  "mean_ms": 283.32706069233836,
+                  "last_ms": 371.44001785714283,
+                  "mean_center_clearance_um": -108.39126154096763,
+                  "volume_above_surface": 0.002261928241214208
+                },
+                "pinned_foot": {
+                  "volume": 0.15751988732560562,
+                  "mean_ms": 306.05044330795783,
+                  "last_ms": 348.9321607142857,
+                  "mean_center_clearance_um": -76.68024330175648,
+                  "volume_above_surface": 0.006216907786438242,
+                  "volume_at_break": 0.0046177606418496
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.28163933846474204,
+                "tip": 0.6591721444006996,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.2574,
+              "release_bead_deposited": 0.15752,
+              "displaced_volume": 17.329282456776944,
+              "displaced_donor": 11.390511179832519
+            },
+            "tagged_picked_up": 0.0001530235161525565,
+            "tagged_deposited": 30.153380938112413,
+            "timing_s": [
+              0.11070779105648398,
+              0.10926287493202835,
+              0.11012495798058808
+            ]
+          },
+          {
+            "rgb_sha256": "83e9ce760ec30a24749c3501fc9919e9747a40b68ff06cb17ffe3d299bf56ae6",
+            "strong_resumptions": 0,
+            "balance_error": -0.010207,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 38.50162113939723,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 38.51562,
+              "picked_up": 1.85515,
+              "pickup_film_deposited": 0.02067,
+              "lift_film_deposited": 0.36306,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.2873648038082563,
+                  "mean_ms": 268.36004920781704,
+                  "last_ms": 342.22497692307695,
+                  "mean_center_clearance_um": -103.05512680218999,
+                  "volume_above_surface": 0.0005833150443826176
+                },
+                "pinned_foot": {
+                  "volume": 0.05524515811686115,
+                  "mean_ms": 298.9569483854646,
+                  "last_ms": 342.22497692307695,
+                  "mean_center_clearance_um": -61.48582277052093,
+                  "volume_above_surface": 0.0022138307394925505,
+                  "volume_at_break": 0.0021736045928264502
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07343557358754241,
+                "tip": 0.21392923022071395,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.0757,
+              "release_bead_deposited": 0.05525,
+              "displaced_volume": 13.823566691574122,
+              "displaced_donor": 5.897742190069054
+            },
+            "tagged_picked_up": 1.696073765301401,
+            "tagged_deposited": 13.506336789866486,
+            "timing_s": [
+              0.10007033299189061,
+              0.09935383393894881,
+              0.0998947920743376
+            ]
+          }
+        ],
+        "Short tilt": [
+          {
+            "rgb_sha256": "02a7019a840e37c170d24dbbf31a1aa6135e798ba7a2e27db9d8594656c301f3",
+            "strong_resumptions": 0,
+            "balance_error": -0.010069,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 80.4650544948684,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 117.86828,
+              "picked_up": 113.71958,
+              "pickup_film_deposited": 10.15792,
+              "lift_film_deposited": 12.74178,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.14826003961255,
+                  "mean_ms": 389.8096465205005,
+                  "last_ms": 506.109303125,
+                  "mean_center_clearance_um": -177.1408316083124,
+                  "volume_above_surface": 0.04019945851300857
+                },
+                "pinned_foot": {
+                  "volume": 0.2067503316469094,
+                  "mean_ms": 456.7130631458196,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -53.106929756953924,
+                  "volume_above_surface": 0.03836122560545596,
+                  "volume_at_break": 0.008373035151578945
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.746825028706782,
+                "tip": 7.401435010905765,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.59352,
+              "release_bead_deposited": 0.20675,
+              "displaced_volume": 42.88454089035561,
+              "displaced_donor": 15.59326132831837
+            },
+            "tagged_picked_up": 113.71957966453266,
+            "tagged_deposited": 33.25457286011536,
+            "timing_s": [
+              0.23833866603672504,
+              0.23906658391933888,
+              0.2386258749756962
+            ]
+          },
+          {
+            "rgb_sha256": "b2ddf5f3c9b47ef90768f1ccba2fc7cc747feb78018d56dfccc61c2aa0dc3d37",
+            "strong_resumptions": 0,
+            "balance_error": -0.010138,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 50.758881114127504,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 49.43837,
+              "picked_up": 0.03553,
+              "pickup_film_deposited": 2.76175,
+              "lift_film_deposited": 1.21477,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.9537628229333402,
+                  "mean_ms": 283.3268634020485,
+                  "last_ms": 371.44001785714283,
+                  "mean_center_clearance_um": -108.45289721314379,
+                  "volume_above_surface": 0.002326339097879876
+                },
+                "pinned_foot": {
+                  "volume": 0.15931251436953175,
+                  "mean_ms": 306.0687584200382,
+                  "last_ms": 348.9321607142857,
+                  "mean_center_clearance_um": -76.6707835867709,
+                  "volume_above_surface": 0.006212130188941956,
+                  "volume_at_break": 0.004669696019846015
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.2857962533650251,
+                "tip": 0.6679665695683128,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.26101,
+              "release_bead_deposited": 0.15931,
+              "displaced_volume": 17.499062403593623,
+              "displaced_donor": 11.734837136014614
+            },
+            "tagged_picked_up": 0.00015106169352293246,
+            "tagged_deposited": 29.70635566408312,
+            "timing_s": [
+              0.11099904193542898,
+              0.11491633404511958,
+              0.11767712503205985
+            ]
+          },
+          {
+            "rgb_sha256": "a11a14fd32cfa2582d7c6889cee0f90eaa6e48be7abab3d6426fc0de6f7265f9",
+            "strong_resumptions": 0,
+            "balance_error": -0.010162,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 38.856599146187094,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.18959,
+              "picked_up": 1.87863,
+              "pickup_film_deposited": 0.01941,
+              "lift_film_deposited": 0.3634,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.2871166056223067,
+                  "mean_ms": 268.347249217734,
+                  "last_ms": 342.22497692307695,
+                  "mean_center_clearance_um": -103.20088079788391,
+                  "volume_above_surface": 0.00019091714349765582
+                },
+                "pinned_foot": {
+                  "volume": 0.05381030954009702,
+                  "mean_ms": 298.50172159667835,
+                  "last_ms": 336.50613076923077,
+                  "mean_center_clearance_um": -62.11997037523097,
+                  "volume_above_surface": 0.0021148539781279396,
+                  "volume_at_break": 0.0020924763339280616
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07443006875313711,
+                "tip": 0.21268653686916927,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.07628,
+              "release_bead_deposited": 0.05381,
+              "displaced_volume": 13.810802423419933,
+              "displaced_donor": 6.170571975299418
+            },
+            "tagged_picked_up": 1.7131360104408786,
+            "tagged_deposited": 13.615438374618211,
+            "timing_s": [
+              0.10595020791515708,
+              0.10848066699691117,
+              0.10799054196104407
+            ]
+          }
+        ],
+        "Short tilt, no displacement": [
+          {
+            "rgb_sha256": "02a7019a840e37c170d24dbbf31a1aa6135e798ba7a2e27db9d8594656c301f3",
+            "strong_resumptions": 0,
+            "balance_error": -0.010069,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 80.4650544948684,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 117.86828,
+              "picked_up": 113.71958,
+              "pickup_film_deposited": 10.15792,
+              "lift_film_deposited": 12.74178,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.14826003961255,
+                  "mean_ms": 389.8096465205005,
+                  "last_ms": 506.109303125,
+                  "mean_center_clearance_um": -177.1408316083124,
+                  "volume_above_surface": 0.04019945851300857
+                },
+                "pinned_foot": {
+                  "volume": 0.2067503316469094,
+                  "mean_ms": 456.7130631458196,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -53.106929756953924,
+                  "volume_above_surface": 0.03836122560545596,
+                  "volume_at_break": 0.008373035151578945
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.746825028706782,
+                "tip": 7.401435010905765,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.59352,
+              "release_bead_deposited": 0.20675,
+              "displaced_volume": 42.88454089035561,
+              "displaced_donor": 15.59326132831837
+            },
+            "tagged_picked_up": 113.71957966453266,
+            "tagged_deposited": 33.25457286011536,
+            "timing_s": [
+              0.24138891696929932
+            ]
+          },
+          {
+            "rgb_sha256": "6897bccd7dc39bbcffa6afd2a5a19eeee462da307ad4507bac9bb91d5647b593",
+            "strong_resumptions": 1,
+            "balance_error": -0.010127,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 50.711989195544064,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 49.5386,
+              "picked_up": 0.0392,
+              "pickup_film_deposited": 2.67132,
+              "lift_film_deposited": 1.18993,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.9547343149748405,
+                  "mean_ms": 283.32126568887327,
+                  "last_ms": 371.44001785714283,
+                  "mean_center_clearance_um": -109.13976140936073,
+                  "volume_above_surface": 0.002289537518316553
+                },
+                "pinned_foot": {
+                  "volume": 0.161733799990202,
+                  "mean_ms": 306.48230102091367,
+                  "last_ms": 348.9321607142857,
+                  "mean_center_clearance_um": -77.54303979124606,
+                  "volume_above_surface": 0.006208489852724597,
+                  "volume_at_break": 0.004687941516749561
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.28576987894349337,
+                "tip": 0.6689644360313479,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.2352,
+              "release_bead_deposited": 0.16173,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 0.00016402913476839932,
+            "tagged_deposited": 29.753250629126097,
+            "timing_s": [
+              0.03864675003569573
+            ]
+          },
+          {
+            "rgb_sha256": "89d42dd7036030b3d050c9f31d97505673c4fcce7f48a67dd1db48998ed75c61",
+            "strong_resumptions": 1,
+            "balance_error": -0.010159,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 38.75045406053413,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.27872,
+              "picked_up": 1.73896,
+              "pickup_film_deposited": 0.01538,
+              "lift_film_deposited": 0.35761,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.2873938975509816,
+                  "mean_ms": 268.3623998790445,
+                  "last_ms": 342.22497692307695,
+                  "mean_center_clearance_um": -103.71450051146965,
+                  "volume_above_surface": 0.0
+                },
+                "pinned_foot": {
+                  "volume": 0.05535701789511904,
+                  "mean_ms": 299.19081324537945,
+                  "last_ms": 336.50613076923077,
+                  "mean_center_clearance_um": -61.60149805781391,
+                  "volume_above_surface": 0.0023510330074714147,
+                  "volume_at_break": 0.0023510330074714147
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07431100613362478,
+                "tip": 0.21308289141735676,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.07022,
+              "release_bead_deposited": 0.05536,
+              "displaced_volume": 0.0,
+              "displaced_donor": 0.0
+            },
+            "tagged_picked_up": 1.6790950830091114,
+            "tagged_deposited": 13.64065065247696,
+            "timing_s": [
+              0.02907129202503711
+            ]
+          }
+        ],
+        "Short tilt, set underpaint": [
+          {
+            "rgb_sha256": "02a7019a840e37c170d24dbbf31a1aa6135e798ba7a2e27db9d8594656c301f3",
+            "strong_resumptions": 0,
+            "balance_error": -0.010069,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.18980802777696,
+              "flat": 80.4650544948684,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 117.86828,
+              "picked_up": 113.71958,
+              "pickup_film_deposited": 10.15792,
+              "lift_film_deposited": 12.74178,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 11.14826003961255,
+                  "mean_ms": 389.8096465205005,
+                  "last_ms": 506.109303125,
+                  "mean_center_clearance_um": -177.1408316083124,
+                  "volume_above_surface": 0.04019945851300857
+                },
+                "pinned_foot": {
+                  "volume": 0.2067503316469094,
+                  "mean_ms": 456.7130631458196,
+                  "last_ms": 508.8679,
+                  "mean_center_clearance_um": -53.106929756953924,
+                  "volume_above_surface": 0.03836122560545596,
+                  "volume_at_break": 0.008373035151578945
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 3.746825028706782,
+                "tip": 7.401435010905765,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 1.59352,
+              "release_bead_deposited": 0.20675,
+              "displaced_volume": 42.88454089035561,
+              "displaced_donor": 15.59326132831837
+            },
+            "tagged_picked_up": 113.71957966453266,
+            "tagged_deposited": 33.25457286011536,
+            "timing_s": [
+              0.23871633305680007,
+              0.23622824996709824,
+              0.23717045795638114
+            ]
+          },
+          {
+            "rgb_sha256": "189da81bb9ec36fbec6c0f380070e4d88d250d9263b55ce4597c60345ca7ffc2",
+            "strong_resumptions": 0,
+            "balance_error": -0.010127,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898044514983,
+              "flat": 50.71849450598464,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 49.51938,
+              "picked_up": 0.02778,
+              "pickup_film_deposited": 2.73196,
+              "lift_film_deposited": 1.19402,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.9543225548961601,
+                  "mean_ms": 283.32802855859023,
+                  "last_ms": 371.44001785714283,
+                  "mean_center_clearance_um": -108.9035836474371,
+                  "volume_above_surface": 0.0023663294308015432
+                },
+                "pinned_foot": {
+                  "volume": 0.16270614609015865,
+                  "mean_ms": 306.24385042808507,
+                  "last_ms": 348.9321607142857,
+                  "mean_center_clearance_um": -77.6148586964871,
+                  "volume_above_surface": 0.006104988045990467,
+                  "volume_at_break": 0.00453304874827154
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.2858368452162075,
+                "tip": 0.6684857096799522,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.2397,
+              "release_bead_deposited": 0.16271,
+              "displaced_volume": 15.966424558141407,
+              "displaced_donor": 10.578359420868695
+            },
+            "tagged_picked_up": 8.532801303557739e-05,
+            "tagged_deposited": 29.746667554266764,
+            "timing_s": [
+              0.09977754205465317,
+              0.09980141709093004,
+              0.09812558291014284
+            ]
+          },
+          {
+            "rgb_sha256": "4772b3355956818790cf51b83611a94ddab4adea6e2b925ae439a2ba7a019b39",
+            "strong_resumptions": 1,
+            "balance_error": -0.010185,
+            "supplied": 178671.36609,
+            "brush_tagged": {
+              "broad": 0.0,
+              "edge": 446.1898008752196,
+              "flat": 38.74561598318847,
+              "liner": 0.0,
+              "plane": 0.0,
+              "small": 0.0,
+              "wash": 0.0
+            },
+            "stroke": {
+              "deposited": 37.27782,
+              "picked_up": 1.75343,
+              "pickup_film_deposited": 0.01852,
+              "lift_film_deposited": 0.35753,
+              "release_timing": {
+                "peeling_sheet": {
+                  "volume": 0.2872112434021497,
+                  "mean_ms": 268.34031843625837,
+                  "last_ms": 342.22497692307695,
+                  "mean_center_clearance_um": -103.45829802072589,
+                  "volume_above_surface": 0.000136087512750619
+                },
+                "pinned_foot": {
+                  "volume": 0.05569935870533982,
+                  "mean_ms": 298.72717845967384,
+                  "last_ms": 336.50613076923077,
+                  "mean_center_clearance_um": -62.17896558398527,
+                  "volume_above_surface": 0.0022455719899880933,
+                  "volume_at_break": 0.002224709518486634
+                }
+              },
+              "peeling_sheet_sources": {
+                "exterior": 0.07430536405422782,
+                "tip": 0.21290587934792202,
+                "belly": 0.0
+              },
+              "interhair_film_deposited": 0.07032,
+              "release_bead_deposited": 0.0557,
+              "displaced_volume": 12.182831677947062,
+              "displaced_donor": 5.469153282728417
+            },
+            "tagged_picked_up": 1.6650924764442436,
+            "tagged_deposited": 13.637998297702808,
+            "timing_s": [
+              0.08194870792794973,
+              0.08144970901776105,
+              0.08001149992924184
+            ]
+          }
+        ]
+      }
+    },
+    "fixed_lanes": {
+      "1.0": [
+        [
+          {
+            "hair": 13,
+            "span_widths": 0.4583333333333341,
+            "start_ms": 110.87028509795394,
+            "resume_ms": 145.78019907713164,
+            "arms": {
+              "Stock": {
+                "sites": 7,
+                "sites_below_1um": 0,
+                "median_prior_um": 26.764209747314453,
+                "median_net_gain_um": 17.15118408203125,
+                "median_rgb_delta": 51.0,
+                "pressure_net_units": 0.0077967752095358805,
+                "own_direct": 0.06757094981503542,
+                "other_hair_direct": 0.11842323853646519,
+                "other_hair_direct_during_loss": 0.10169033980410802,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.024829332650469382,
+                  "14": 0.07686100715363864
+                },
+                "film_print": 7.2729878641144245e-06
+              },
+              "Short tilt": {
+                "sites": 7,
+                "sites_below_1um": 2,
+                "median_prior_um": 26.764209747314453,
+                "median_net_gain_um": 1.1418342590332031,
+                "median_rgb_delta": 12.0,
+                "pressure_net_units": 0.01158872189958578,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0014989753919678606,
+                "other_hair_direct_during_loss": 0.0014188238753547466,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.0014188238753547466
+                },
+                "film_print": 3.2413583931718343e-07
+              },
+              "Short tilt, no displacement": {
+                "sites": 7,
+                "sites_below_1um": 7,
+                "median_prior_um": 26.764209747314453,
+                "median_net_gain_um": 9.5367431640625e-06,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 1.2090161551075876e-09,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.001498850673982588,
+                "other_hair_direct_during_loss": 0.001417383369101799,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.001417383369101799
+                },
+                "film_print": 3.24142391881908e-07
+              },
+              "Short tilt, set underpaint": {
+                "sites": 7,
+                "sites_below_1um": 4,
+                "median_prior_um": 26.764209747314453,
+                "median_net_gain_um": 0.907595157623291,
+                "median_rgb_delta": 10.0,
+                "pressure_net_units": 0.015297796228737053,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.00151756803961689,
+                "other_hair_direct_during_loss": 0.0014366431619237119,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.0014366431619237119
+                },
+                "film_print": 3.241927113495287e-07
+              }
+            }
+          },
+          {
+            "hair": 13,
+            "span_widths": 0.931514525403503,
+            "start_ms": 219.53067777777778,
+            "resume_ms": 290.4814272727273,
+            "arms": {
+              "Stock": {
+                "sites": 15,
+                "sites_below_1um": 10,
+                "median_prior_um": 16.041826248168945,
+                "median_net_gain_um": 0.5925130844116211,
+                "median_rgb_delta": 8.0,
+                "pressure_net_units": 0.009732111116174433,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.00607467783007376,
+                "other_hair_direct_during_loss": 0.00607467783007376,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.00607467783007376
+                },
+                "film_print": 0.004448802774094444
+              },
+              "Short tilt": {
+                "sites": 15,
+                "sites_below_1um": 10,
+                "median_prior_um": 16.041826248168945,
+                "median_net_gain_um": 0.6400060653686523,
+                "median_rgb_delta": 8.0,
+                "pressure_net_units": 0.009689938861932819,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.007102066513201777,
+                "other_hair_direct_during_loss": 0.007102066513201777,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.007102066513201777
+                },
+                "film_print": 0.004512827396285883
+              },
+              "Short tilt, no displacement": {
+                "sites": 15,
+                "sites_below_1um": 12,
+                "median_prior_um": 16.041826248168945,
+                "median_net_gain_um": 0.22452116012573242,
+                "median_rgb_delta": 4.0,
+                "pressure_net_units": 3.48501983001015e-09,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.007090744153677164,
+                "other_hair_direct_during_loss": 0.007090744153677164,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.007090744153677164
+                },
+                "film_print": 0.004521719829087887
+              },
+              "Short tilt, set underpaint": {
+                "sites": 15,
+                "sites_below_1um": 5,
+                "median_prior_um": 16.041826248168945,
+                "median_net_gain_um": 1.7834913730621338,
+                "median_rgb_delta": 17.0,
+                "pressure_net_units": 0.025728689809207624,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.007271332038003564,
+                "other_hair_direct_during_loss": 0.007271332038003564,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.007271332038003564
+                },
+                "film_print": 0.00441737319318169
+              }
+            }
+          },
+          {
+            "hair": 14,
+            "span_widths": 1.2039204530705394,
+            "start_ms": 203.77691111111113,
+            "resume_ms": 295.476,
+            "arms": {
+              "Stock": {
+                "sites": 28,
+                "sites_below_1um": 16,
+                "median_prior_um": 32.450618743896484,
+                "median_net_gain_um": 0.9030246734619141,
+                "median_rgb_delta": 8.5,
+                "pressure_net_units": 0.04038630804603204,
+                "own_direct": 0.0,
+                "other_hair_direct": 4.7549125881118925e-06,
+                "other_hair_direct_during_loss": 4.7549125881118925e-06,
+                "direct_during_loss_by_neighbor": {
+                  "12": 4.7549125881118925e-06
+                },
+                "film_print": 0.0014467112585086002
+              },
+              "Short tilt": {
+                "sites": 28,
+                "sites_below_1um": 16,
+                "median_prior_um": 32.450618743896484,
+                "median_net_gain_um": 0.9069430828094482,
+                "median_rgb_delta": 8.5,
+                "pressure_net_units": 0.0413804273583942,
+                "own_direct": 0.0,
+                "other_hair_direct": 1.363757559147416e-05,
+                "other_hair_direct_during_loss": 1.363757559147416e-05,
+                "direct_during_loss_by_neighbor": {
+                  "12": 1.363757559147416e-05
+                },
+                "film_print": 0.001477421461611784
+              },
+              "Short tilt, no displacement": {
+                "sites": 28,
+                "sites_below_1um": 28,
+                "median_prior_um": 32.450618743896484,
+                "median_net_gain_um": 0.015074014663696289,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 4.797721010404987e-09,
+                "own_direct": 0.0,
+                "other_hair_direct": 1.341545757327367e-05,
+                "other_hair_direct_during_loss": 1.341545757327367e-05,
+                "direct_during_loss_by_neighbor": {
+                  "12": 1.341545757327367e-05
+                },
+                "film_print": 0.0014782437222094925
+              },
+              "Short tilt, set underpaint": {
+                "sites": 28,
+                "sites_below_1um": 27,
+                "median_prior_um": 32.450618743896484,
+                "median_net_gain_um": 0.015020370483398438,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.002546545323718533,
+                "own_direct": 0.0,
+                "other_hair_direct": 1.3944460590664676e-05,
+                "other_hair_direct_during_loss": 1.3944460590664676e-05,
+                "direct_during_loss_by_neighbor": {
+                  "12": 1.3944460590664676e-05
+                },
+                "film_print": 0.0014738096191198335
+              }
+            }
+          }
+        ],
+        [
+          {
+            "hair": 1,
+            "span_widths": 0.7772869950890782,
+            "start_ms": 202.95048571428572,
+            "resume_ms": 264.5767714285714,
+            "arms": {
+              "Stock": {
+                "sites": 6,
+                "sites_below_1um": 6,
+                "median_prior_um": 41.805057525634766,
+                "median_net_gain_um": 0.26894330978393555,
+                "median_rgb_delta": 2.0,
+                "pressure_net_units": 0.002916148573758696,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.00013938997686469
+              },
+              "Short tilt": {
+                "sites": 6,
+                "sites_below_1um": 6,
+                "median_prior_um": 41.805057525634766,
+                "median_net_gain_um": 0.25180816650390625,
+                "median_rgb_delta": 2.0,
+                "pressure_net_units": 0.0033866431207434725,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.00013935599825254386
+              },
+              "Short tilt, no displacement": {
+                "sites": 6,
+                "sites_below_1um": 6,
+                "median_prior_um": 41.805057525634766,
+                "median_net_gain_um": 0.014612674713134766,
+                "median_rgb_delta": 0.0,
+                "pressure_net_units": 3.787661850829238e-10,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0001402344492291152
+              },
+              "Short tilt, set underpaint": {
+                "sites": 6,
+                "sites_below_1um": 6,
+                "median_prior_um": 41.805057525634766,
+                "median_net_gain_um": 0.02823352813720703,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.0018906681919950707,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0001394399320226447
+              }
+            }
+          },
+          {
+            "hair": 13,
+            "span_widths": 0.4802124900183579,
+            "start_ms": 100.28268471562745,
+            "resume_ms": 138.3558,
+            "arms": {
+              "Stock": {
+                "sites": 8,
+                "sites_below_1um": 0,
+                "median_prior_um": 41.18692398071289,
+                "median_net_gain_um": 12.52556324005127,
+                "median_rgb_delta": 58.0,
+                "pressure_net_units": 0.006826698858162814,
+                "own_direct": 0.06741158425825233,
+                "other_hair_direct": 0.0795469940426301,
+                "other_hair_direct_during_loss": 0.06597583500160908,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.0014392923644663824,
+                  "14": 0.0645365426371427
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 8,
+                "sites_below_1um": 2,
+                "median_prior_um": 41.18692398071289,
+                "median_net_gain_um": 1.230381727218628,
+                "median_rgb_delta": 15.0,
+                "pressure_net_units": 0.015278659760970575,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 8,
+                "sites_below_1um": 8,
+                "median_prior_um": 41.18692398071289,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 0.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 8,
+                "sites_below_1um": 8,
+                "median_prior_um": 41.18692398071289,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          }
+        ]
+      ],
+      "0.5": [
+        [
+          {
+            "hair": 13,
+            "span_widths": 0.4583333333333341,
+            "start_ms": 110.87028509795394,
+            "resume_ms": 145.78019907713164,
+            "arms": {
+              "Stock": {
+                "sites": 14,
+                "sites_below_1um": 0,
+                "median_prior_um": 26.786489486694336,
+                "median_net_gain_um": 17.676141262054443,
+                "median_rgb_delta": 51.0,
+                "pressure_net_units": 0.02146071295294859,
+                "own_direct": 0.14135251240060023,
+                "other_hair_direct": 0.22989709219510907,
+                "other_hair_direct_during_loss": 0.1133125686705127,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.026762777521288587,
+                  "14": 0.08654979114922412
+                },
+                "film_print": 1.1145446156029177e-05
+              },
+              "Short tilt": {
+                "sites": 14,
+                "sites_below_1um": 0,
+                "median_prior_um": 26.786489486694336,
+                "median_net_gain_um": 1.8149995803833008,
+                "median_rgb_delta": 18.5,
+                "pressure_net_units": 0.03394806099546964,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0075690971048202,
+                "other_hair_direct_during_loss": 0.0024910310503722614,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.0024910310503722614
+                },
+                "film_print": 5.727020077509367e-07
+              },
+              "Short tilt, no displacement": {
+                "sites": 14,
+                "sites_below_1um": 11,
+                "median_prior_um": 26.786489486694336,
+                "median_net_gain_um": 0.00026702880859375,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 8.109137572823399e-09,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.007575633990272404,
+                "other_hair_direct_during_loss": 0.002477817091160475,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.002477817091160475
+                },
+                "film_print": 5.739128294794141e-07
+              },
+              "Short tilt, set underpaint": {
+                "sites": 14,
+                "sites_below_1um": 4,
+                "median_prior_um": 26.786489486694336,
+                "median_net_gain_um": 1.9809412956237793,
+                "median_rgb_delta": 18.0,
+                "pressure_net_units": 0.05060797724745359,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.007679497298892897,
+                "other_hair_direct_during_loss": 0.0025052801926583393,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.0025052801926583393
+                },
+                "film_print": 5.744064714383544e-07
+              }
+            }
+          },
+          {
+            "hair": 13,
+            "span_widths": 0.9446140859930523,
+            "start_ms": 218.29508823529412,
+            "resume_ms": 290.2435904761905,
+            "arms": {
+              "Stock": {
+                "sites": 26,
+                "sites_below_1um": 6,
+                "median_prior_um": 16.0496826171875,
+                "median_net_gain_um": 1.2583070993423462,
+                "median_rgb_delta": 13.0,
+                "pressure_net_units": 0.03336646608949965,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.013613721669484047,
+                "other_hair_direct_during_loss": 0.013591955349651297,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.013591955349651297
+                },
+                "film_print": 0.007779551207838929
+              },
+              "Short tilt": {
+                "sites": 26,
+                "sites_below_1um": 5,
+                "median_prior_um": 16.0496826171875,
+                "median_net_gain_um": 1.374998688697815,
+                "median_rgb_delta": 13.5,
+                "pressure_net_units": 0.03487383204942006,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.015636227279430495,
+                "other_hair_direct_during_loss": 0.015610558370128381,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.015610558370128381
+                },
+                "film_print": 0.007897426156226352
+              },
+              "Short tilt, no displacement": {
+                "sites": 26,
+                "sites_below_1um": 20,
+                "median_prior_um": 16.0496826171875,
+                "median_net_gain_um": 0.23046433925628662,
+                "median_rgb_delta": 3.5,
+                "pressure_net_units": -1.8702613332951265e-09,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.01560112409857439,
+                "other_hair_direct_during_loss": 0.015575240752590532,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.015575240752590532
+                },
+                "film_print": 0.007954059692215357
+              },
+              "Short tilt, set underpaint": {
+                "sites": 26,
+                "sites_below_1um": 9,
+                "median_prior_um": 16.0496826171875,
+                "median_net_gain_um": 2.9386669397354126,
+                "median_rgb_delta": 24.5,
+                "pressure_net_units": 0.07061862683373693,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.016048786572478387,
+                "other_hair_direct_during_loss": 0.01602296654039976,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.01602296654039976
+                },
+                "film_print": 0.007701415054358836
+              }
+            }
+          },
+          {
+            "hair": 14,
+            "span_widths": 1.0884616284219175,
+            "start_ms": 209.95485882352943,
+            "resume_ms": 292.8597952380952,
+            "arms": {
+              "Stock": {
+                "sites": 36,
+                "sites_below_1um": 3,
+                "median_prior_um": 30.50537872314453,
+                "median_net_gain_um": 1.2455201148986816,
+                "median_rgb_delta": 12.0,
+                "pressure_net_units": 0.06906386552436963,
+                "own_direct": 0.0,
+                "other_hair_direct": 2.536495702365471e-06,
+                "other_hair_direct_during_loss": 2.536495702365471e-06,
+                "direct_during_loss_by_neighbor": {
+                  "12": 2.536495702365471e-06
+                },
+                "film_print": 0.0021693031469831427
+              },
+              "Short tilt": {
+                "sites": 36,
+                "sites_below_1um": 1,
+                "median_prior_um": 30.50537872314453,
+                "median_net_gain_um": 1.314159631729126,
+                "median_rgb_delta": 12.5,
+                "pressure_net_units": 0.07235576215856943,
+                "own_direct": 0.0,
+                "other_hair_direct": 1.1539942187721586e-05,
+                "other_hair_direct_during_loss": 1.1539942187721586e-05,
+                "direct_during_loss_by_neighbor": {
+                  "12": 1.1539942187721586e-05
+                },
+                "film_print": 0.002211787779232483
+              },
+              "Short tilt, no displacement": {
+                "sites": 36,
+                "sites_below_1um": 36,
+                "median_prior_um": 30.50537872314453,
+                "median_net_gain_um": 0.021135807037353516,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": -1.1652642102719874e-08,
+                "own_direct": 0.0,
+                "other_hair_direct": 1.1741031488099463e-05,
+                "other_hair_direct_during_loss": 1.1741031488099463e-05,
+                "direct_during_loss_by_neighbor": {
+                  "12": 1.1741031488099463e-05
+                },
+                "film_print": 0.002233422990295582
+              },
+              "Short tilt, set underpaint": {
+                "sites": 36,
+                "sites_below_1um": 33,
+                "median_prior_um": 30.50537872314453,
+                "median_net_gain_um": 0.021097660064697266,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.011897584077249324,
+                "own_direct": 0.0,
+                "other_hair_direct": 1.1863179792959144e-05,
+                "other_hair_direct_during_loss": 1.1863179792959144e-05,
+                "direct_during_loss_by_neighbor": {
+                  "12": 1.1863179792959144e-05
+                },
+                "film_print": 0.002220936472892409
+              }
+            }
+          }
+        ],
+        [
+          {
+            "hair": 1,
+            "span_widths": 0.4663721970534472,
+            "start_ms": 224.5196857142857,
+            "resume_ms": 261.49545714285716,
+            "arms": {
+              "Stock": {
+                "sites": 9,
+                "sites_below_1um": 8,
+                "median_prior_um": 47.7104606628418,
+                "median_net_gain_um": 0.6443452835083008,
+                "median_rgb_delta": 4.0,
+                "pressure_net_units": 0.009853018069410009,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.00033891462840817126
+              },
+              "Short tilt": {
+                "sites": 9,
+                "sites_below_1um": 5,
+                "median_prior_um": 47.7104606628418,
+                "median_net_gain_um": 0.7647705078125,
+                "median_rgb_delta": 5.0,
+                "pressure_net_units": 0.011060426682898687,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.00034008683940101687
+              },
+              "Short tilt, no displacement": {
+                "sites": 9,
+                "sites_below_1um": 9,
+                "median_prior_um": 47.7104606628418,
+                "median_net_gain_um": 0.0189971923828125,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": -1.2352912457259252e-08,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.00034444896861794737
+              },
+              "Short tilt, set underpaint": {
+                "sites": 9,
+                "sites_below_1um": 9,
+                "median_prior_um": 47.7104606628418,
+                "median_net_gain_um": 0.04573822021484375,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.0007203932239707748,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.00034387006023561557
+              }
+            }
+          },
+          {
+            "hair": 13,
+            "span_widths": 0.4802124900183579,
+            "start_ms": 100.28268471562745,
+            "resume_ms": 138.3558,
+            "arms": {
+              "Stock": {
+                "sites": 12,
+                "sites_below_1um": 0,
+                "median_prior_um": 43.15117645263672,
+                "median_net_gain_um": 13.69823694229126,
+                "median_rgb_delta": 59.0,
+                "pressure_net_units": 0.01603388725977986,
+                "own_direct": 0.11149467521239131,
+                "other_hair_direct": 0.1247329308828646,
+                "other_hair_direct_during_loss": 0.09145237167737519,
+                "direct_during_loss_by_neighbor": {
+                  "12": 0.0015117572348302133,
+                  "14": 0.08994061444254497
+                },
+                "film_print": 0.0
+              },
+              "Short tilt": {
+                "sites": 12,
+                "sites_below_1um": 0,
+                "median_prior_um": 43.15117645263672,
+                "median_net_gain_um": 1.5973830223083496,
+                "median_rgb_delta": 19.0,
+                "pressure_net_units": 0.029945597052574158,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, no displacement": {
+                "sites": 12,
+                "sites_below_1um": 12,
+                "median_prior_um": 43.15117645263672,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              },
+              "Short tilt, set underpaint": {
+                "sites": 12,
+                "sites_below_1um": 12,
+                "median_prior_um": 43.15117645263672,
+                "median_net_gain_um": 0.0,
+                "median_rgb_delta": 1.0,
+                "pressure_net_units": 0.0,
+                "own_direct": 0.0,
+                "other_hair_direct": 0.0,
+                "other_hair_direct_during_loss": 0.0,
+                "direct_during_loss_by_neighbor": {},
+                "film_print": 0.0
+              }
+            }
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -115,6 +115,7 @@ def binding():
         "bp_swept_pressure": (None, [ptr, ct.c_double]),
         "bp_min_conducting_film": (None, [ptr, ct.c_double]),
         "bp_pressure_rim": (None, [ptr, integer]),
+        "bp_pressure_set_underpaint": (None, [ptr, integer]),
         "bp_gap_stats": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_sliding_contact": (None, [ptr, ct.c_int]),
         "bp_gap_pitch": (None, [ptr, ct.c_double]),
@@ -357,7 +358,7 @@ def config_of(document):
     if "wet_rework" in document:
         option=document["wet_rework"]
         fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","swept_pressure_um","min_conducting_film_um",
-                       "pressure_solver","pickup_layers","drying_clock","contact_boundary"),"wet_rework")
+                       "pressure_solver","pressure_relief","pickup_layers","drying_clock","contact_boundary"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
         if "contact_boundary" in option:
             if option["contact_boundary"] != "lift_off":
@@ -381,6 +382,10 @@ def config_of(document):
             if option["pressure_solver"] != "fast" or option.get("squeeze_routing") != "pressure":
                 raise ValueError("wet_rework.pressure_solver requires fast and pressure routing")
             config["wet_rework"]["pressure_solver"] = "fast"
+        if "pressure_relief" in option:
+            if option["pressure_relief"] != "set_underpaint" or option.get("squeeze_routing") != "pressure":
+                raise ValueError("wet_rework.pressure_relief requires set_underpaint and pressure routing")
+            config["wet_rework"]["pressure_relief"] = "set_underpaint"
         for name in ("swept_pressure_um","min_conducting_film_um"):
             if name in option and (option.get("squeeze_routing")!="pressure" or "ground_map" not in surface):
                 raise ValueError(f"{name} requires pressure routing and a physically scaled ground")
@@ -494,6 +499,8 @@ class Engine:
                 self.lib.bp_gap_pitch(self.handle,1000*mm/self.pixels_per_unit)
             if c["wet_rework"].get("squeeze_routing")=="pressure":
                 self.lib.bp_pressure_rim(self.handle,2 if c["wet_rework"].get("pressure_solver")=="fast" else 1)
+                if c["wet_rework"].get("pressure_relief")=="set_underpaint":
+                    self.lib.bp_pressure_set_underpaint(self.handle,1)
                 if "min_conducting_film_um" in c["wet_rework"]:
                     self.lib.bp_min_conducting_film(self.handle,c["wet_rework"]["min_conducting_film_um"])
                 if "swept_pressure_um" in c["wet_rework"]:

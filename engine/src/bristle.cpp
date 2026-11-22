@@ -397,6 +397,7 @@ struct Engine {
     bool split_at_lift = false;
     float squeeze_depth = -1;
     bool pressure_rim = false;
+    bool pressure_set_underpaint = false;
     double min_conducting_film_um=0;
     double gap_pixel_um=0;
     bool sliding_contact=false,layered_sliding=false,layered_pressure=false;
@@ -411,6 +412,10 @@ struct Engine {
     RimPressure rim_field;
     std::vector<DisplacedPaint> displacement_parcels;
     std::vector<double> pressure_receiving_fraction;
+    struct PressureSurface {
+        double firm_paint, remaining_workable, initial_workable;
+    };
+    std::vector<PressureSurface> pressure_surface;
     double squeezed_volume=0, squeezed_donor=0;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
     GroundContact contact_ground;
@@ -1287,19 +1292,46 @@ struct Engine {
             field.source[i]=p.older.amount+p.fresh.amount;
         }
         field.solve();
-        pressure_receiving_fraction.assign(batches.size(),-1.);
+        pressure_receiving_fraction.assign(batches.size(),pressure_set_underpaint ? 0. : -1.);
+        if (pressure_set_underpaint) {
+            pressure_surface.resize(batches.size());
+            for (int i=0;i<nx*ny;++i) {
+                const Cell &cell=canvas[size_t(y0+i/nx)*w+x0+i%nx];
+                double wet=mobile_depth(cell,t);
+                pressure_surface[i]={
+                    std::max(0.,RidgeFlow::height(cell)-wet),wet,
+                    wet+batches[i].fresh.amount+batches[i].older.amount
+                };
+            }
+        }
         field.route([&](int i,int j,double share) {
+            if (pressure_set_underpaint) {
+                // An exposed set coat can leave a step into the receiver.
+                // Its mobile film bridges part of that step. The remaining
+                // rise restricts a shallow parcel, which stays on the near side.
+                const auto &from=pressure_surface[i];
+                const auto &to=pressure_surface[j];
+                double rise=to.firm_paint-from.firm_paint-to.initial_workable;
+                if (rise>0) {
+                    double column=from.remaining_workable+batches[i].older.amount+batches[i].fresh.amount;
+                    if (column<=0) return;
+                    double passed=share*std::max(0.,1.-rise/column);
+                    pressure_receiving_fraction[i]+=share-passed;
+                    share=passed;
+                }
+            }
             batches[j].older.add_fraction(batches[i].older,share);
             batches[j].fresh.add_fraction(batches[i].fresh,share);
         },[&](int i,double share) {
-            pressure_receiving_fraction[i]=share;
+            if (pressure_set_underpaint) pressure_receiving_fraction[i]+=share;
+            else pressure_receiving_fraction[i]=share;
         });
         // Upstream parcels reach each cell before its receive callback. Apply
         // those independent canvas writes in row order, keeping old paint
         // below fresh paint at each cell.
         for (int i=0;i<nx*ny;++i) {
             double share=pressure_receiving_fraction[i];
-            if (share<0) continue;
+            if (share<0 || (pressure_set_underpaint && share==0)) continue;
             int x=x0+i%nx, y=y0+i/nx;
             receive_displacement(x,y,batches[i].older,share,false,t,distance,width);
             receive_displacement(x,y,batches[i].fresh,share,true,t,distance,width);
@@ -2675,6 +2707,7 @@ void bp_pressure_rim(Engine *e,int mode) {
     e->pressure_rim = mode!=0;
     e->rim_field.energy_cutoff = mode==2 ? 1e-12 : 1e-16;
 }
+void bp_pressure_set_underpaint(Engine *e,int enabled) { e->pressure_set_underpaint=enabled!=0; }
 void bp_squeeze_depth(Engine *e,float depth) { e->squeeze_depth=depth; }
 void bp_squeeze_stats(const Engine *e,double *out) {
     out[0]=e->squeezed_volume;

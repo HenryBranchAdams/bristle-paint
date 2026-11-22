@@ -198,7 +198,7 @@ def cli(*args, requests=()):
 
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
-    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148")
+    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -247,7 +247,7 @@ def recent_journals(folder):
     return receipts
 
 
-def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None,swept_pressure_um=None,min_conducting_film_um=None):
+def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False,routing=None,optical_depth_scale=None,footprint=None,wet_exchange=None,tuft_surface=None,light=None,drying_clock=None,swept_pressure_um=None,min_conducting_film_um=None,pressure_relief=None):
     folder.mkdir(exist_ok=True)
     from engine import config_of
     doc = json.loads((ROOT/"outputs/paint-physics/evidence"/study_name).read_text())
@@ -256,6 +256,14 @@ def squeeze_journal(folder,study_name="live-squeeze/enabled.json",workable=False
         doc["wet_rework"]["drying_clock"] = drying_clock
     if routing:
         doc["wet_rework"]["squeeze_routing"] = routing
+    if pressure_relief is not None:
+        doc["wet_rework"]["pressure_relief"] = pressure_relief
+        for overrides in ({"pressure_relief":"unsupported"},{"squeeze_routing":"gap"}):
+            try:
+                config_of(dict(doc,wet_rework={**doc["wet_rework"],**overrides}))
+            except ValueError:
+                continue
+            raise AssertionError("accepted an invalid pressure relief setting")
     if min_conducting_film_um is not None:
         doc["wet_rework"]["min_conducting_film_um"]=min_conducting_film_um
     if swept_pressure_um is not None:
@@ -1553,6 +1561,8 @@ def run(strict_reference=False,performance=False):
                 current_decoded_sha256=digest(current[2]))
         receipt["squeeze_journal"] = squeeze_journal(folder)
         receipt["pressure_journal"] = squeeze_journal(folder/"pressure","pressure-rim/pressure/enabled.json")
+        receipt["pressure_relief_journal"] = squeeze_journal(folder/"pressure-relief","pressure-rim/pressure/enabled.json",
+            pressure_relief="set_underpaint")
         receipt["swept_pressure_journal"] = squeeze_journal(folder/"swept-pressure","pressure-rim/pressure/enabled.json",swept_pressure_um=25)
         receipt["conducting_film_journal"] = squeeze_journal(folder/"conducting-film","pressure-rim/pressure/enabled.json",swept_pressure_um=25,min_conducting_film_um=.1)
         receipt["gap_journal"] = squeeze_journal(folder/"gap", "pressure-rim/pressure/enabled.json", routing="gap")

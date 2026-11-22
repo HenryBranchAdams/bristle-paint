@@ -38,6 +38,7 @@ NO_PUSH = "Pressure and tilt, no displacement"
 SHORT_TILT = "Short tilt"
 SHORT_PRESS = "Short tilt and press"
 SHORT_NO_PUSH = "Short tilt, no displacement"
+SHORT_SET_RELIEF = "Short tilt, set underpaint"
 ARMS = (STOCK, TILT, HINGE, HARD_HINGE, NO_PUSH, SHORT_TILT, SHORT_PRESS, SHORT_NO_PUSH)
 
 
@@ -258,10 +259,17 @@ def rock(action, width, tilt, compensate, short=False, reseat=False):
 def case_actions(commands, arm, width):
     if arm==STOCK:
         return commands
-    short=arm in (SHORT_TILT,SHORT_PRESS,SHORT_NO_PUSH)
+    short=arm in (SHORT_TILT,SHORT_PRESS,SHORT_NO_PUSH,SHORT_SET_RELIEF)
     tilt=.96 if arm==HARD_HINGE else (.9 if short else .78)
     return [commands[0],*(rock(command,width,tilt,arm in (HINGE,HARD_HINGE,NO_PUSH),short,arm==SHORT_PRESS)
                           for command in commands[1:])]
+
+
+def select_pressure(brush, arm):
+    if arm in (NO_PUSH,SHORT_NO_PUSH):
+        brush.config["wet_rework"]["squeeze_depth"]=0.
+    if arm==SHORT_SET_RELIEF:
+        brush.lib.bp_pressure_set_underpaint(brush.handle,1)
 
 
 def measure_arm(brush, actions, crop, arm, step, scales, directory, keep_tapes):
@@ -269,8 +277,8 @@ def measure_arm(brush, actions, crop, arm, step, scales, directory, keep_tapes):
     commands=case_actions(actions,arm,width)
     rows,frames=[],[]
     for i,action in enumerate(commands):
-        if arm in (NO_PUSH,SHORT_NO_PUSH) and i:
-            brush.config["wet_rework"]["squeeze_depth"]=0.
+        if i:
+            select_pressure(brush,arm)
         path=directory/f"tape-{i}.npz" if keep_tapes else None
         row,frame=audit_stroke(brush,action,crop,step,scales[i],path)
         scales[i]=row["scores"]["scale"]
@@ -288,8 +296,8 @@ def forked(brush, commands, crop, arm, step, scales, directory, keep_tapes, quie
                 gestures=case_actions(commands,arm,brush.config["brushes"][commands[0]["brush"]])
                 brush.lib.bp_audit_contact_step(brush.handle, step)
                 for i,action in enumerate(gestures):
-                    if arm in (NO_PUSH,SHORT_NO_PUSH) and i:
-                        brush.config["wet_rework"]["squeeze_depth"]=0.
+                    if i:
+                        select_pressure(brush,arm)
                     t=perf_counter()
                     brush.apply(action)
                     elapsed=perf_counter()-t
@@ -338,7 +346,7 @@ def run(case, output, arms, steps, keep_tapes):
                 else:
                     assert results["rows"][0]["rgb_sha256"]==rows[STOCK]["rows"][0]["rgb_sha256"]
                 timings=[[] for _ in results["rows"]]
-                for repetition in range(3 if arm in (STOCK,SHORT_TILT) else 1):
+                for repetition in range(3 if arm in (STOCK,SHORT_TILT,SHORT_SET_RELIEF) else 1):
                     reference,_=forked(brush,commands[prefix:prefix+3],crop,arm,step,scales,directory,False,quiet=True)
                     for timing,observed,ordinary in zip(timings,results["rows"],reference["rows"],strict=True):
                         assert observed["rgb_sha256"]==ordinary["rgb_sha256"] and observed["stats"]==ordinary["stats"]
@@ -365,6 +373,8 @@ def compare_lanes(output):
     for step, arms in result["samplings"].items():
         names=(STOCK,SHORT_TILT,SHORT_NO_PUSH)
         assert all(arm in arms for arm in names)
+        if SHORT_SET_RELIEF in arms:
+            names=(*names,SHORT_SET_RELIEF)
         marks=[]
         for index in (1,2):
             stroke=arms[SHORT_TILT]["rows"][index]
@@ -454,7 +464,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case",choices=CASES,default="thaw")
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--arms",nargs="+",choices=ARMS,default=ARMS)
+    parser.add_argument("--arms",nargs="+",choices=(*ARMS,SHORT_SET_RELIEF),default=ARMS)
     parser.add_argument("--standard-only",action="store_true")
     parser.add_argument("--keep-tapes",action="store_true")
     parser.add_argument("--controls",choices=ARMS[1:],help="test one frozen gesture on loaded and wet controls at two pitches")

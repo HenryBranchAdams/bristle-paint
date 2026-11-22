@@ -26,6 +26,8 @@ Load the flat once and keep using it across strokes. In the example, `amount: 0.
 
 To leave a lighter scumble over a set coat, try the saved partially wiped flat. It starts with the same total paint as a direct light load, carries less at the tips, and deposits about half as much through the same gesture. [Replay and settings](outputs/paint-physics/Feed-retention.md#wiping-to-the-same-load)
 
+For a scumble across raised dry paint, a pressure-routed study can set `wet_rework.pressure_relief` to `"set_underpaint"`. It leaves more of the set coat visible when a lifted row of bristles would otherwise be filled by shallow pressure flow. [Matched painting details and wet-paint tests](outputs/paint-physics/Set-underpaint-pressure.md)
+
 To keep one edge charged, wipe the other half of the flat. In a live journal send `{"op":"wipe","id":"wipe-left","brush":"flat","range":[0,0.5],"feather":0.08,"fraction":1}`. The range follows the ferrule as the brush turns. The fraction applies to the paint in those hairs. A second pull can use the charge that remains. [Two matched pulls and wet pickup](outputs/paint-physics/Selective-wipe.md)
 
 For a fuller wiped mark, retain more paint on the charged side and turn the ferrule through the pull. The medium-wipe example uses the standard flat and continues onto two clean lanes from the same charge. [Replayable study](studies/medium-wiped-flat.json) · [Matched straight and turning marks](outputs/paint-physics/Light-contact.md#put-enough-paint-in-the-late-band)
