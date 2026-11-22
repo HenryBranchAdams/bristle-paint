@@ -33,12 +33,10 @@ def height_halo(rect, width, height):
     return left, top, min(width, x + w + 1) - left, min(height, y + h + 1) - top
 
 
-def plane(archive, name, values, rect):
+def f32le(values):
     if sys.byteorder != "little":
         values.byteswap()
-    data = values.tobytes()
-    write_plane(archive, name, "<f4", rect[2], rect[3], data)
-    return sha256(data).hexdigest()
+    return values.tobytes()
 
 
 def write_replay(document, output, crop, interval, light, after, history):
@@ -70,22 +68,26 @@ def write_replay(document, output, crop, interval, light, after, history):
         with TemporaryDirectory(dir=output.parent, prefix=".texture-replay-") as temp:
             packed = Path(temp) / "replay.zip"
             with ZipFile(packed, "w") as archive:
-                def capture(revision, ms, phase):
+                def capture(revision, ms, phase, *, changed_only=False):
+                    color = brush.pixels(rect, albedo=True)
+                    heights = f32le(brush.surface("free_surface_um", halo))
+                    albedo_hash, height_hash = sha256(color[2]).hexdigest(), sha256(heights).hexdigest()
+                    if changed_only and (frames[-1]["albedo_rgb_sha256"], frames[-1]["height_f32le_sha256"]) == (
+                            albedo_hash, height_hash):
+                        return
                     if len(frames) >= MAX_FRAMES:
                         raise ValueError("frame limit reached; use a shorter passage or increase --every-ms")
                     folder = f"frames/{len(frames):04d}"
-                    color = brush.pixels(rect, albedo=True)
-                    topography = brush.surface("free_surface_um", halo)
                     lit = brush.illuminate(color[2], lamp, rect)
                     archive.writestr(entry(folder + "/albedo.png"), png(color))
-                    height = plane(archive, folder + "/free_surface_um", topography, halo)
+                    write_plane(archive, folder + "/free_surface_um", "<f4", *halo[2:], heights)
                     archive.writestr(entry(folder + "/directional.png"), png((*rect[2:], lit)))
                     frames.append(dict(folder=folder, revision=revision, phase=phase,
                                        time_ms=round(elapsed + ms, 9), local_ms=round(ms, 9),
-                                       albedo_rgb_sha256=sha256(color[2]).hexdigest(),
-                                       height_f32le_sha256=height, directional_rgb_sha256=sha256(lit).hexdigest()))
+                                       albedo_rgb_sha256=albedo_hash, height_f32le_sha256=height_hash,
+                                       directional_rgb_sha256=sha256(lit).hexdigest()))
 
-                plane(archive, "ground_um", brush.surface("ground_um", halo), halo)
+                write_plane(archive, "ground_um", "<f4", *halo[2:], f32le(brush.surface("ground_um", halo)))
                 capture(after, 0., "start")
                 for revision, (action, span) in enumerate(timed, after + 1):
                     operation = action["op"]
@@ -93,7 +95,9 @@ def write_replay(document, output, crop, interval, light, after, history):
                     def observe(ms):
                         # Native stroke callbacks fire before the action is finalized.
                         # Always read the terminal frame after apply returns.
-                        if 0 < ms < span - 1e-8:
+                        if ms == 0 and operation == "stroke":
+                            capture(revision, ms, "stroke-start", changed_only=True)
+                        elif 0 < ms < span - 1e-8:
                             capture(revision, ms, operation)
 
                     observe_interior = span > 0 and (operation == "stroke" or "leveling" in brush.config)

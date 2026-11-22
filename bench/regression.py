@@ -1471,6 +1471,21 @@ def surface_replay_control(folder):
         assert frames[-1]["revision"] == 7 and frames[-1]["local_ms"] == 0
         assert all(a["time_ms"] <= b["time_ms"] for a, b in zip(frames, frames[1:]))
         assert frames[-1]["time_ms"] == 520
+        starts = [frame for frame in frames if frame["phase"] == "stroke-start"]
+        assert len(starts) == 1 and starts[0]["revision"] == 5
+        assert starts[0]["time_ms"] == starts[0]["local_ms"] == frames[0]["time_ms"] == 0
+        assert starts[0]["albedo_rgb_sha256"] != frames[0]["albedo_rgb_sha256"]
+        with Engine(doc) as touching:
+            for action in actions[:4]:
+                touching.apply(action)
+
+            def touchdown(ms):
+                if ms == 0:
+                    stem = starts[0]["folder"]
+                    assert archive.read(stem + "/albedo.png") == png(touching.pixels(crop, albedo=True))
+                    assert archive.read(stem + "/free_surface_um.npy") == height_blob(touching, "free_surface_um")
+
+            touching.apply(actions[4], observer=touchdown, interval_ms=65)
         boundary = {frame["revision"]: frame for frame in frames
                     if frame["phase"] == "start" or frame["phase"].endswith("-end")}
         assert set(boundary) == {2, 5, 6, 7}
@@ -1500,7 +1515,7 @@ def surface_replay_control(folder):
     else:
         raise AssertionError("texture export accepted a damaged journal")
     return dict(frames=actual["frames"], crop=crop, height_crop=halo, checked_boundaries=list(boundary),
-                end_revision_id=actual["end_revision_id"], identical_study_and_journal=True)
+                end_revision_id=actual["end_revision_id"], touchdown_frame=True, identical_study_and_journal=True)
 
 
 def run(strict_reference=False,performance=False):

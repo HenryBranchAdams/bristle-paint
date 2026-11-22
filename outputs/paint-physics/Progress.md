@@ -1,6 +1,6 @@
 # Flat oil brush engineering progress
 
-Public `texture-replay` exports native pigment, evolving height and directional PNGs from a bounded passage in a study or verified journal. Recomputing the light on 71 Counterweight glint frames matched the original RGB exactly using each frame’s saved height. A fixed final height produced incorrect shading during the approach. [Replay format and native passage](Surface-light.md#export-a-textured-passage)
+Public `texture-replay` exports native pigment, evolving height and directional PNGs from a bounded passage in a study or verified journal. Recomputing the light on 78 Counterweight glint frames, including seven touchdowns, matched the original RGB exactly using each frame’s saved height. A fixed final height produced incorrect shading during the approach. [Replay format and native passage](Surface-light.md#export-a-textured-passage)
 
 Interrupting an individual liquid connection left the same lane printing from neighboring bristles. The narrower deposit reduced their contribution without a consistent increase in strong breaks. Sharing the cutoff within wet groups lowered first-pull delivery 10–13%. The relative release correction separately preserved wet carry and lift shape on prepared and smooth ground, with a 1.2% loss on the third wiped pull over Counterweight. [Direct deposit and wet carry](Group-contacts.md#neighboring-bristles-fill-in-an-interrupted-track) · [Corrected height and existing paint](evidence/release-origin/README.md#check-the-correction-at-the-original-height)
 
@@ -8,7 +8,7 @@ Changing optical attenuation at identical paint and bristle state darkened some 
 
 Cold exact retries and stale edit guards use the verified journal without native replay. The 487-action benchmark measured 1.7–1.9 ms for request handling in fresh session objects. New edits still reconstruct native paint state at first use. [Measured cold requests](evidence/counterweight/whole-current/cold-guard-timing.json)
 
-A same-build restart probe preserved the 487-action Counterweight region and replayed five saved continuation actions exactly. It opened that 580 × 600 region in about 0.48 s and used about 100 MB of storage. Full-canvas cost remains open. [Restart probe and receipts](evidence/counterweight/README.md#restore-an-action-boundary-in-a-restart-probe)
+A same-build restart probe preserved the 487-action Counterweight region and replayed five saved continuation actions exactly. It opened that 580 × 600 region in about 0.48 s and used about 100 MB of storage. Lossless block compression reduced the regional cache to 74.5 MB and scored the verified full painting at 1.02 GiB. The regional edits remained exact. Full-canvas restore latency and memory remain open. [Restart probe and receipts](evidence/counterweight/README.md#restore-an-action-boundary-in-a-restart-probe)
 
 Clustering the same free tip heights produced occasional strong interruptions at matched first-pull dose. The result depended on movement sampling and the third loaded pull lost about 5.9% of its paint. [Path-centered native coupons](Group-contacts.md#cluster-the-same-free-tip-heights)
 
