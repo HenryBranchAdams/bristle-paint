@@ -1,0 +1,908 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "arms": [
+    [
+      "Oil-fast",
+      0,
+      1.0
+    ],
+    [
+      "Tip preference at all times",
+      0,
+      2.0
+    ],
+    [
+      "Tip preference during firm contact",
+      1,
+      1.0
+    ],
+    [
+      "Feed on increasing contact",
+      2,
+      1.0
+    ],
+    [
+      "Feed above the previous contact peak",
+      3,
+      1.0
+    ]
+  ],
+  "preference_gain": 2.5,
+  "response_force": 0.2,
+  "prefix": 137,
+  "tagged_load_revision": 135,
+  "crop": [
+    542,
+    380,
+    160,
+    82
+  ],
+  "fixture": "thaw-ii-shoreline.json.gz",
+  "fixture_sha256": "6f3c2ed739fe07e1beaf105a35f58a9326e2d34f8d83a1d6e25b9800be73531a",
+  "results": {
+    "1": {
+      "Oil-fast": [
+        {
+          "laid": 13.28775,
+          "picked": 5.5846300972768184e-08,
+          "donor": 4.38662584151011,
+          "moved": 1.5836712688400314,
+          "lift": 0.57298,
+          "error": 0.012018,
+          "held": 174.49942043502608,
+          "remaining": 887.03458,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 90.24072479090046,
+          "strong_resumptions": 0,
+          "rgb_sha256": "4e94e8f383f1a234c7dd8da08fa80f1fc034ee2ce869378053d7f752c433187c",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012949853748068563,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315
+        },
+        {
+          "laid": 7.85894,
+          "picked": 4.2271241759560487e-05,
+          "donor": 2.423071266286613,
+          "moved": 0.8854928742211579,
+          "lift": 0.16765,
+          "error": 0.011991,
+          "held": 172.07638524519552,
+          "remaining": 883.2697,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.00495770964041,
+          "strong_resumptions": 0,
+          "rgb_sha256": "3e8a3ba6107242111dfd41736b1a9e46486bc87a9d1f93b8385e06ca6295047b",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.01291845854575513,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315
+        },
+        {
+          "laid": 20.39081,
+          "picked": 5.217445169257612e-09,
+          "donor": 5.697427418324987,
+          "moved": 2.4849150497512085,
+          "lift": 0.62241,
+          "error": 0.012072,
+          "held": 166.3789751217281,
+          "remaining": 870.39848,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.30455662242984,
+          "strong_resumptions": 0,
+          "rgb_sha256": "4d03a2cd87c5e2efaa8ad718011684a908ff05bbcd95239805597d239211be50",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.013005607608647551,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315
+        }
+      ],
+      "Tip preference at all times": [
+        {
+          "laid": 13.37431,
+          "picked": 5.584938192583477e-08,
+          "donor": 4.379631444763021,
+          "moved": 1.583713776351459,
+          "lift": 0.57305,
+          "error": 0.01203,
+          "held": 174.50641636333233,
+          "remaining": 886.94217,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 90.24072479090046,
+          "strong_resumptions": 0,
+          "rgb_sha256": "9139710efae5002ef3b1a275a9f3f33e87d328ad7fb6573e5a5241fba1744108",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012969671248356462,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 2
+          }
+        },
+        {
+          "laid": 7.99286,
+          "picked": 3.8393344896442985e-05,
+          "donor": 2.423571147548868,
+          "moved": 0.8864425333114578,
+          "lift": 0.16761,
+          "error": 0.012046,
+          "held": 172.08288853998113,
+          "remaining": 883.0173,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.00495770964041,
+          "strong_resumptions": 0,
+          "rgb_sha256": "d5efc98c644d7c5d37bafe58518037a4605937f746525d0ad4926a49b47c7a53",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012976095884368988,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 3
+          }
+        },
+        {
+          "laid": 20.93142,
+          "picked": 5.1499499344088345e-09,
+          "donor": 5.670472912284393,
+          "moved": 2.4832941559688355,
+          "lift": 0.62312,
+          "error": 0.012069,
+          "held": 166.41242802993705,
+          "remaining": 869.57211,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.30455662242984,
+          "strong_resumptions": 0,
+          "rgb_sha256": "8a0f0e9b74c7c0eebb3faaf01de9f1fa8ea59f61a5e3c3ab25469b57265c33ea",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012993985152206733,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 10,
+            "maximum_code_difference": 6
+          }
+        }
+      ],
+      "Tip preference during firm contact": [
+        {
+          "laid": 13.36013,
+          "picked": 5.5849491391678365e-08,
+          "donor": 4.380529114537552,
+          "moved": 1.583943996214631,
+          "lift": 0.57308,
+          "error": 0.012015,
+          "held": 174.5055190624706,
+          "remaining": 886.95578,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 90.24072479090046,
+          "strong_resumptions": 0,
+          "rgb_sha256": "ff9ff02b940fada68f2d0c5b31b06f0c89ce8912755fa5954a00d744c2b44b68",
+          "contact_exchange": {
+            "to_tip": 6.398470401763916,
+            "to_belly": 0.10695385932922363,
+            "to_tip_after_first_width": 3.639392852783203,
+            "net_donor_to_tip": 1.091593883011309
+          },
+          "measured_paint_error": -0.01294133239571238,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 1
+          }
+        },
+        {
+          "laid": 7.97708,
+          "picked": 4.1486813990691435e-05,
+          "donor": 2.423196554488269,
+          "moved": 0.8866970944874142,
+          "lift": 0.1677,
+          "error": 0.012016,
+          "held": 172.082369121756,
+          "remaining": 883.0523,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.00495770964041,
+          "strong_resumptions": 0,
+          "rgb_sha256": "167bf5fa446d679154dd1a4daebf7e9f8b663fe76cec8caa4f9dc02d465360bc",
+          "contact_exchange": {
+            "to_tip": 3.4683642387390137,
+            "to_belly": 0.2030181884765625,
+            "to_tip_after_first_width": 1.175689697265625,
+            "net_donor_to_tip": 0.5462419702586985
+          },
+          "measured_paint_error": -0.012950743273904664,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 2
+          }
+        },
+        {
+          "laid": 20.80262,
+          "picked": 5.14284098039236e-09,
+          "donor": 5.6723776534813375,
+          "moved": 2.4854880786609233,
+          "lift": 0.62274,
+          "error": 0.01203,
+          "held": 166.40999170223418,
+          "remaining": 869.75242,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.30455662242984,
+          "strong_resumptions": 0,
+          "rgb_sha256": "ed651c92a07c1fb2177decf955f4903566fc57ea13a8e2183e812aafe13db82c",
+          "contact_exchange": {
+            "to_tip": 8.885727643966675,
+            "to_belly": 0.1618046760559082,
+            "to_tip_after_first_width": 5.521382570266724,
+            "net_donor_to_tip": 1.549387219664698
+          },
+          "measured_paint_error": -0.012963589302671608,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 2
+          }
+        }
+      ],
+      "Feed on increasing contact": [
+        {
+          "laid": 13.595,
+          "picked": 5.603731785474037e-08,
+          "donor": 4.32957382663845,
+          "moved": 1.5855027907720096,
+          "lift": 0.57328,
+          "error": 0.011978,
+          "held": 174.55646447619574,
+          "remaining": 886.70521,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 90.24072479090046,
+          "strong_resumptions": 0,
+          "rgb_sha256": "53da372ac383e8092e9d6c94b556270cbceef7b9206c4ca5c2834f99a675f018",
+          "contact_exchange": {
+            "to_tip": 17.69246816635132,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 2.287437915802002,
+            "net_donor_to_tip": 3.1458983854914715
+          },
+          "measured_paint_error": -0.012903793725854484,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        },
+        {
+          "laid": 8.14624,
+          "picked": 3.9756610557034574e-05,
+          "donor": 2.3894002124253055,
+          "moved": 0.8891090749495136,
+          "lift": 0.16775,
+          "error": 0.011979,
+          "held": 172.1671028050966,
+          "remaining": 882.60618,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.00495770964041,
+          "strong_resumptions": 0,
+          "rgb_sha256": "6205506040657d193fb23a691530b55c0c097cc71d954a4938a25c263f0946a5",
+          "contact_exchange": {
+            "to_tip": 8.027446746826172,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 1.4979239370445894
+          },
+          "measured_paint_error": -0.01290940696526377,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        },
+        {
+          "laid": 21.10899,
+          "picked": 4.969523057432547e-09,
+          "donor": 5.505088807954436,
+          "moved": 2.4854145741619464,
+          "lift": 0.62297,
+          "error": 0.012011,
+          "held": 166.66202160289677,
+          "remaining": 868.98509,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.30455662242984,
+          "strong_resumptions": 0,
+          "rgb_sha256": "55a7286c8eebe0de214864d6583c645fb98bf0981bad1c1e659b04187a99e07d",
+          "contact_exchange": {
+            "to_tip": 11.041900634765625,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 2.042755365371704,
+            "net_donor_to_tip": 2.0764599113837976
+          },
+          "measured_paint_error": -0.01294404288091755,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        }
+      ],
+      "Feed above the previous contact peak": [
+        {
+          "laid": 13.595,
+          "picked": 5.603731785474037e-08,
+          "donor": 4.32957382663845,
+          "moved": 1.5855027907720096,
+          "lift": 0.57328,
+          "error": 0.011978,
+          "held": 174.55646447619574,
+          "remaining": 886.70521,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 90.24072479090046,
+          "strong_resumptions": 0,
+          "rgb_sha256": "53da372ac383e8092e9d6c94b556270cbceef7b9206c4ca5c2834f99a675f018",
+          "contact_exchange": {
+            "to_tip": 17.69246816635132,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 2.287437915802002,
+            "net_donor_to_tip": 3.1458983854914715
+          },
+          "measured_paint_error": -0.012903793725854484,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        },
+        {
+          "laid": 8.14571,
+          "picked": 3.975660948345016e-05,
+          "donor": 2.3897924408280184,
+          "moved": 0.8891082539577377,
+          "lift": 0.16775,
+          "error": 0.011966,
+          "held": 172.1667090295975,
+          "remaining": 882.60677,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.00495770964041,
+          "strong_resumptions": 0,
+          "rgb_sha256": "87ad88142847fa09258f52490fe4ea6cd63695ba9350b98aa4c553e03a7a0ac5",
+          "contact_exchange": {
+            "to_tip": 7.890644073486328,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 1.4691346199169286
+          },
+          "measured_paint_error": -0.012899247796667623,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        },
+        {
+          "laid": 21.07588,
+          "picked": 4.969515521901843e-09,
+          "donor": 5.506402226153292,
+          "moved": 2.4852517554314377,
+          "lift": 0.6229,
+          "error": 0.011947,
+          "held": 166.66030126425323,
+          "remaining": 869.02003,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.30455662242984,
+          "strong_resumptions": 0,
+          "rgb_sha256": "6d673df0c00ab55610659d5476400372814856e0db4b0065cf5c9f4cd3e0a611",
+          "contact_exchange": {
+            "to_tip": 9.365845441818237,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.3392980098724365,
+            "net_donor_to_tip": 1.762396124787781
+          },
+          "measured_paint_error": -0.012881852260761661,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        }
+      ]
+    },
+    "0.5": {
+      "Oil-fast": [
+        {
+          "laid": 13.66203,
+          "picked": 8.483428062614454e-08,
+          "donor": 4.510932683851312,
+          "moved": 1.6648430106776768,
+          "lift": 0.49866,
+          "error": 0.011982,
+          "held": 174.3751124899726,
+          "remaining": 886.54241,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 88.26973240125467,
+          "strong_resumptions": 0,
+          "rgb_sha256": "697439a4acb9716c4fd5d3379b2ab60293e2b28c4c677d96b3706f6d11452a43",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012914011314933305,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315
+        },
+        {
+          "laid": 8.17156,
+          "picked": 5.8212973902874725e-05,
+          "donor": 2.521766849985972,
+          "moved": 0.8976541885378289,
+          "lift": 0.13513,
+          "error": 0.011977,
+          "held": 171.85340548509578,
+          "remaining": 882.32102,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.09515752183458,
+          "strong_resumptions": 0,
+          "rgb_sha256": "bbb28fa74e65acd38bcbacc919b8c69b18564824152ab75cd6901f2c0d9b37f3",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012903542863568873,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315
+        },
+        {
+          "laid": 20.67651,
+          "picked": 2.2854235808492968e-08,
+          "donor": 5.767488371175317,
+          "moved": 2.62353190485234,
+          "lift": 0.58614,
+          "error": 0.012014,
+          "held": 166.08593032330396,
+          "remaining": 869.17691,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.90147939043662,
+          "strong_resumptions": 0,
+          "rgb_sha256": "01871f9f1ba90ae1e0620025ff7dd19712e484a5e42954a68d4928df91ebd27f",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012948213045092416,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315
+        }
+      ],
+      "Tip preference at all times": [
+        {
+          "laid": 13.75554,
+          "picked": 8.48490997822236e-08,
+          "donor": 4.504833704885964,
+          "moved": 1.6653546672637018,
+          "lift": 0.49885,
+          "error": 0.012005,
+          "held": 174.38120781745025,
+          "remaining": 886.44163,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 88.26973240125467,
+          "strong_resumptions": 0,
+          "rgb_sha256": "ceadd86048698e89794116b242d171c097fd3c7e6e07c6df603b455805572b79",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012939648589963326,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 2
+          }
+        },
+        {
+          "laid": 8.31464,
+          "picked": 5.887356401379407e-05,
+          "donor": 2.522709351198744,
+          "moved": 0.8997135075600808,
+          "lift": 0.13531,
+          "error": 0.011952,
+          "held": 171.8585465821469,
+          "remaining": 882.06178,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.09515752183458,
+          "strong_resumptions": 0,
+          "rgb_sha256": "d1455895f56247f4c79405962aad2f1a1842519453d5908c9e741e7b828b6fa8",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012875315915152896,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 3,
+            "maximum_code_difference": 6
+          }
+        },
+        {
+          "laid": 21.24347,
+          "picked": 2.2633941791392303e-08,
+          "donor": 5.743144995832083,
+          "moved": 2.6258793049578224,
+          "lift": 0.58698,
+          "error": 0.012014,
+          "held": 166.11541834339604,
+          "remaining": 868.32967,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.90147939043662,
+          "strong_resumptions": 0,
+          "rgb_sha256": "5d00dc16bad45f78bcad72fcfe857db0aff82607c9ad83a53576e42e213cece3",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          },
+          "measured_paint_error": -0.012946498121891636,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 13,
+            "maximum_code_difference": 6
+          }
+        }
+      ],
+      "Tip preference during firm contact": [
+        {
+          "laid": 13.74157,
+          "picked": 8.484962526982422e-08,
+          "donor": 4.505614771127747,
+          "moved": 1.6655526369197975,
+          "lift": 0.49882,
+          "error": 0.011997,
+          "held": 174.3804292402165,
+          "remaining": 886.45493,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 88.26973240125467,
+          "strong_resumptions": 0,
+          "rgb_sha256": "8786dfa2ec524f9753eca246ad0e3d06daf6b33e90606a2c8385429e0691ee5e",
+          "contact_exchange": {
+            "to_tip": 6.341113090515137,
+            "to_belly": 0.12012171745300293,
+            "to_tip_after_first_width": 3.4797627925872803,
+            "net_donor_to_tip": 1.0766866636324819
+          },
+          "measured_paint_error": -0.012928764615935506,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 1
+          }
+        },
+        {
+          "laid": 8.29435,
+          "picked": 5.828879794716597e-05,
+          "donor": 2.5221044786587465,
+          "moved": 0.8991159571354465,
+          "lift": 0.13524,
+          "error": 0.012033,
+          "held": 171.85839290289928,
+          "remaining": 882.09046,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.09515752183458,
+          "strong_resumptions": 0,
+          "rgb_sha256": "f85bcc912dc5454de21920c343d2105c8c04d5ad3fed56b218609c81958380ec",
+          "contact_exchange": {
+            "to_tip": 3.4495227336883545,
+            "to_belly": 0.15622615814208984,
+            "to_tip_after_first_width": 1.046971321105957,
+            "net_donor_to_tip": 0.5707874426328181
+          },
+          "measured_paint_error": -0.01296787402498012,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 2
+          }
+        },
+        {
+          "laid": 21.10454,
+          "picked": 2.281685965542936e-08,
+          "donor": 5.744318044458808,
+          "moved": 2.625801953949605,
+          "lift": 0.58663,
+          "error": 0.012035,
+          "held": 166.11407407155514,
+          "remaining": 868.49934,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.90147939043662,
+          "strong_resumptions": 0,
+          "rgb_sha256": "e60c9713c0609c1508d1f43842a6087b52c184c8cb4ffb32d23f0f9ab65e3191",
+          "contact_exchange": {
+            "to_tip": 9.076871395111084,
+            "to_belly": 0.15495085716247559,
+            "to_tip_after_first_width": 5.896848678588867,
+            "net_donor_to_tip": 1.5867607512587332
+          },
+          "measured_paint_error": -0.012969673802217585,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 2
+          }
+        }
+      ],
+      "Feed on increasing contact": [
+        {
+          "laid": 13.98577,
+          "picked": 8.526614474159416e-08,
+          "donor": 4.456609488696616,
+          "moved": 1.668311113199999,
+          "lift": 0.49912,
+          "error": 0.011999,
+          "held": 174.42944087345916,
+          "remaining": 886.18925,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 88.26973240125467,
+          "strong_resumptions": 0,
+          "rgb_sha256": "9671742b850b1500a88042bb3327395fc2a7d5f8687393c04a59519fd38c0579",
+          "contact_exchange": {
+            "to_tip": 17.35772705078125,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 1.1713569164276123,
+            "net_donor_to_tip": 3.1162523437446312
+          },
+          "measured_paint_error": -0.012924322394610499,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        },
+        {
+          "laid": 8.4769,
+          "picked": 5.8932755077341524e-05,
+          "donor": 2.4893421314894972,
+          "moved": 0.9024937871347443,
+          "lift": 0.13554,
+          "error": 0.012018,
+          "held": 171.9401595804295,
+          "remaining": 881.62537,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.09515752183458,
+          "strong_resumptions": 0,
+          "rgb_sha256": "1802fbfcf4ae8f0d08e8c23b87c8828635e52c62e447bd8d0a00763c7473325d",
+          "contact_exchange": {
+            "to_tip": 7.936462879180908,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 1.4917005259008556
+          },
+          "measured_paint_error": -0.012951841375979711,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 2,
+            "maximum_code_difference": 5
+          }
+        },
+        {
+          "laid": 21.42533,
+          "picked": 2.1551308582315452e-08,
+          "donor": 5.578682697731091,
+          "moved": 2.629372073142688,
+          "lift": 0.58686,
+          "error": 0.012016,
+          "held": 166.36147246387043,
+          "remaining": 867.70813,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.90147939043662,
+          "strong_resumptions": 0,
+          "rgb_sha256": "248c4640d75b41ef5b76f3f58ae99589ae9b32c86a3774f9ab2d374453abab64",
+          "contact_exchange": {
+            "to_tip": 11.617727518081665,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 2.4259541034698486,
+            "net_donor_to_tip": 2.172665480794524
+          },
+          "measured_paint_error": -0.01295095834757376,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 2,
+            "maximum_code_difference": 5
+          }
+        }
+      ],
+      "Feed above the previous contact peak": [
+        {
+          "laid": 13.98577,
+          "picked": 8.526614474159416e-08,
+          "donor": 4.456609488696616,
+          "moved": 1.668311113199999,
+          "lift": 0.49912,
+          "error": 0.011999,
+          "held": 174.42944087345916,
+          "remaining": 886.18925,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 88.26973240125467,
+          "strong_resumptions": 0,
+          "rgb_sha256": "9671742b850b1500a88042bb3327395fc2a7d5f8687393c04a59519fd38c0579",
+          "contact_exchange": {
+            "to_tip": 17.35772705078125,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 1.1713569164276123,
+            "net_donor_to_tip": 3.1162523437446312
+          },
+          "measured_paint_error": -0.012924322394610499,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 0,
+            "maximum_code_difference": 4
+          }
+        },
+        {
+          "laid": 8.47629,
+          "picked": 5.893275775566099e-05,
+          "donor": 2.489683672439885,
+          "moved": 0.9024874017367917,
+          "lift": 0.13553,
+          "error": 0.012002,
+          "held": 171.93981384990735,
+          "remaining": 881.62606,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 91.09515752183458,
+          "strong_resumptions": 0,
+          "rgb_sha256": "81ea73e2f56971f0d938f4e96203093229ea213f2efa5ca4294ee1a441155754",
+          "contact_exchange": {
+            "to_tip": 7.817061901092529,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 1.4666314517455015
+          },
+          "measured_paint_error": -0.01292915608973999,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 2,
+            "maximum_code_difference": 5
+          }
+        },
+        {
+          "laid": 21.38514,
+          "picked": 2.1559272314097415e-08,
+          "donor": 5.580125905733639,
+          "moved": 2.629040687601165,
+          "lift": 0.58678,
+          "error": 0.011972,
+          "held": 166.35967777221938,
+          "remaining": 867.75077,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 94.90147939043662,
+          "strong_resumptions": 0,
+          "rgb_sha256": "aa11d5b979c5311abb08edbcce0953080155cf8ba8db7a531d3b84683456b640",
+          "contact_exchange": {
+            "to_tip": 9.590479373931885,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.3853108882904053,
+            "net_donor_to_tip": 1.7951822596426088
+          },
+          "measured_paint_error": -0.012898070750452462,
+          "supplied_paint": 175962.51883,
+          "supplied_donor": 198.10518108308315,
+          "rgb_difference": {
+            "pixels": 13120,
+            "pixels_with_five_code_difference": 2,
+            "maximum_code_difference": 5
+          }
+        }
+      ]
+    }
+  }
+}

@@ -54,8 +54,10 @@ def check_ledger(brush):
     held = blue["on_brushes"]["flat"]
     on_canvas = float(surface(brush, "tracer").sum(dtype=float)/brush.pixels_per_unit**2)
     blue_error = blue["supplied"]-blue["wiped"]-on_canvas-sum(blue["on_brushes"].values())
-    assert max(abs(stats["balance_error"]), abs(blue_error)) < 3e-5*max(1,blue["supplied"])
-    return held, max(abs(stats["balance_error"]), abs(blue_error))
+    paint_error = abs(stats["balance_error"])
+    assert paint_error < 3e-5*max(1,stats["supplied"]), (paint_error, stats["supplied"])
+    assert abs(blue_error) < 3e-5*max(1,blue["supplied"]), (blue_error, blue["supplied"])
+    return held, max(paint_error, abs(blue_error))
 
 
 def pickup(lib, film, target, printer, slide, crowns, end_y=150, top_um=None, subdivide=False, fill=1., first_pressure=1.):

@@ -44,3 +44,36 @@ PYTHONPATH=engine:bench python3 bench/brush_store_followup.py work/tip-affinity/
 PYTHONPATH=engine:bench python3 bench/compressed_pockets.py work/pocket-storage --part clean
 PYTHONPATH=engine:bench python3 bench/compressed_pockets.py work/pocket-storage --part tagged
 ```
+
+## Replenish the tip as the bristles press
+
+In Moon and Ha’s water-withdrawal experiments, liquid drainage and changing separation between fibers occurred together. The bench tests a related question for the flat. Can changing firm contact bring its remaining interior charge forward while it paints? Holding the gesture and initial charge fixed, one version biases the normal internal exchange toward the tip whenever the hair has firm contact. Another transfers extra paint only as that contact strengthens. A third transfers extra paint at a new maximum within each uninterrupted firm contact. This distinguishes a new compression from repeated pressure changes below the old peak. All three use the same finite paint stores. The preference gain of 2.5 and the response to a 0.20 increase in firm support are empirical settings in the normalized contact model. Real oil feed under a working flat still needs measurement. [Fiber experiments](https://doi.org/10.1063/5.0233298) · [Trial source](../../bench/pressed_feed.py)
+
+| Third pull after an edge wipe, modeled prepared support at 50 µm | Oil-fast | Tip preference at all times | During firm contact | On each rise | Past the prior peak |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gross paint delivery, native volume | 69.59 | 90.70 | 91.48 | 95.67 | 82.90 |
+| Strong blue in the body | 7.3% | 15.4% | 15.9% | 16.6% | 12.2% |
+| Height correlation one third of a brush width apart | 0.678 | 0.708 | 0.697 | 0.718 | 0.692 |
+| Strong tracks that break and resume | 0 | 0 | 0 | 0 | 0 |
+
+The experiment feeding on each rise shifted 120.22 units into tips after the first brush width of the third prepared pull. Counting only new peaks brought that down to 29.81. Gross delivery still rose 19% over oil-fast. On smooth ground the two rising-contact versions gave essentially the same third deposit, about 79.22 units against 71.71. Most of their forward exchange occurred near the start there. The prepared-ground difference survived the 25 µm grid and a halved movement step. Small increases in local firm support can drive repeated exchanges in the model, especially on the textured ground. Stronger delivery made the thick lanes more persistent. The light even wipe stayed pale. [All charges and samplings](evidence/pressed-feed/clean.json) · [New-peak comparison and per-stroke exchange](evidence/pressed-feed/peak-clean.json)
+
+![The same three turns from one wiped charge, with matched detail underneath](evidence/pressed-feed/Three-pulls.png)
+
+On the first loaded prepared pull, feeding on each rise increased delivery by 7.4%. Feeding on new peaks limited that increase to 1.5%. In the wet crossing, blue pickup stayed within 1% of oil-fast and pressure relocation within 0.14% at the tested samplings. New peaks changed the two clean blue prints from 20.51 and 7.37 units to 21.06 and 6.99. Feeding on each rise gave 21.27 and 6.70. The set-undercoat controls delivered zero donor at pickup or on either print. The instrumented stock library reproduced all seven original wet-crossing revisions exactly. [Wet transfer and height controls](evidence/pressed-feed/wet.json) · [New-peak wet crossing](evidence/pressed-feed/peak-wet.json) · [Set undercoat](evidence/pressed-feed/set.json) · [New-peak set control](evidence/pressed-feed/peak-set.json)
+
+The held-out *Thaw at Dusk II* detail follows three small-flat strokes after two uses of a 0.25 top-up over accumulated paint. With the new-peak feed, the last stroke delivered 21.08 units against 20.39 in oil-fast, with a little less pigment from the tagged top-up. The largest color difference in the final native crop was four RGB codes. At half movement steps, two of 13,120 pixels reached a difference of five. The paint and tracer checks now scale each residual against its own supplied quantity. A separate reading of total paint on the canvas closed the 175,963-unit painting’s ledger to within 0.014 native units. [Held-out fixture, visible differences and balances](evidence/pressed-feed/painting.json)
+
+![Native painting detail after three more strokes from the same brush, with both feed settings](evidence/pressed-feed/Thaw-II-detail.png)
+
+The variants stay in the bench. A physical follow-up can give a partly wiped brush two rises to the same measured normal force, separated by a short partial unloading while selected bristles still touch. Record tip motion, paint delivered in each interval and inventory at lift. A fresh repeat on smooth and primed surfaces can distinguish renewed feed during compression from the same dose being placed in a changing footprint.
+
+```sh
+python3 bench/pressed_feed.py clean /tmp/bp-pressed-clean --fine
+python3 bench/pressed_feed.py clean /tmp/bp-pressed-peaks --fine --contact-peaks
+python3 bench/pressed_feed.py wet /tmp/bp-pressed-wet --fine
+python3 bench/pressed_feed.py wet /tmp/bp-pressed-peak-wet --fine --contact-peaks
+python3 bench/pressed_feed.py set /tmp/bp-pressed-set
+python3 bench/pressed_feed.py set /tmp/bp-pressed-peak-set --contact-peaks
+python3 bench/pressed_feed.py painting /tmp/bp-pressed-passage
+```

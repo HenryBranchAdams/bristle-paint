@@ -1,0 +1,251 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "arms": [
+    [
+      "Oil-fast",
+      0,
+      1.0
+    ],
+    [
+      "Feed on increasing contact",
+      2,
+      1.0
+    ],
+    [
+      "Feed above the previous contact peak",
+      3,
+      1.0
+    ]
+  ],
+  "preference_gain": 2.5,
+  "response_force": 0.2,
+  "results": {
+    "4/1": {
+      "Oil-fast": [
+        {
+          "laid": 378.8842,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 87.27693985223895,
+          "lift": 116.51752,
+          "error": 0.000215,
+          "held": 0.0,
+          "remaining": 1944.87301,
+          "losses": 15,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "dd8264a521c5507be60200bbeb209f390f53e86a92a891e68b6f93517565c8dc",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          }
+        },
+        {
+          "laid": 119.99747,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 24.697910001076554,
+          "lift": 13.59403,
+          "error": 0.000149,
+          "held": 0.0,
+          "remaining": 1824.87547,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "fae04e89b723cdc30c771f564d6ff04919ac822b4793ec67d65ed02bd4247e1a",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          }
+        },
+        {
+          "laid": 104.76638,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 24.45835863651367,
+          "lift": 13.85122,
+          "error": 0.000227,
+          "held": 0.0,
+          "remaining": 1720.10917,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "38e6dbda2238aaaa5a6d4aa59b49831ffa9e6c23d1152a2d2bfbf5f6c836b774",
+          "contact_exchange": {
+            "to_tip": 0.0,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 0.0,
+            "net_donor_to_tip": 0.0
+          }
+        }
+      ],
+      "Feed on increasing contact": [
+        {
+          "laid": 392.65948,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 87.65399808561092,
+          "lift": 115.23098,
+          "error": 4.956342553441573e-05,
+          "held": 0.0,
+          "remaining": 1931.09748,
+          "losses": 15,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "2d17e7d3cfbd24a9623dce01905d611d6bd94139d6ae341ae27dc3c27f35ad36",
+          "contact_exchange": {
+            "to_tip": 168.77659511566162,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 137.84879779815674,
+            "net_donor_to_tip": 0.0
+          },
+          "rgb_difference": {
+            "pixels": 151840,
+            "pixels_with_five_code_difference": 1497,
+            "maximum_code_difference": 56
+          }
+        },
+        {
+          "laid": 139.48577,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 25.194343733986216,
+          "lift": 13.48534,
+          "error": 0.000104,
+          "held": 0.0,
+          "remaining": 1791.61163,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "a7e09e0451d4d7c19b8a48d2724e068bba9a5c7f640e8fcce916df05b0dcdd18",
+          "contact_exchange": {
+            "to_tip": 136.98611688613892,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 43.600430488586426,
+            "net_donor_to_tip": 0.0
+          },
+          "rgb_difference": {
+            "pixels": 151840,
+            "pixels_with_five_code_difference": 3823,
+            "maximum_code_difference": 123
+          }
+        },
+        {
+          "laid": 124.58005,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 24.650657924106174,
+          "lift": 13.64151,
+          "error": 6.8e-05,
+          "held": 0.0,
+          "remaining": 1667.03162,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "d13b9720e32a36f646c8cbac812a670c88b90684bc15600c97f54742342743b7",
+          "contact_exchange": {
+            "to_tip": 129.95635652542114,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 40.81385803222656,
+            "net_donor_to_tip": 0.0
+          },
+          "rgb_difference": {
+            "pixels": 151840,
+            "pixels_with_five_code_difference": 7336,
+            "maximum_code_difference": 123
+          }
+        }
+      ],
+      "Feed above the previous contact peak": [
+        {
+          "laid": 384.3841,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 87.44933728591357,
+          "lift": 115.86311,
+          "error": 4.956342553441573e-05,
+          "held": 0.0,
+          "remaining": 1939.3729,
+          "losses": 15,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "00ed141e825527054db0859db4f42b3c163e26cb88e25df6b51efa09ba58e5de",
+          "contact_exchange": {
+            "to_tip": 51.24627494812012,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 30.77589750289917,
+            "net_donor_to_tip": 0.0
+          },
+          "rgb_difference": {
+            "pixels": 151840,
+            "pixels_with_five_code_difference": 197,
+            "maximum_code_difference": 56
+          }
+        },
+        {
+          "laid": 135.0014,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 25.07813361804251,
+          "lift": 13.53621,
+          "error": 0.000115,
+          "held": 0.0,
+          "remaining": 1804.37161,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "6edfc9b3945144997796aaa7eecacfbc16f00f117f77c384e429fb90b4cc183d",
+          "contact_exchange": {
+            "to_tip": 98.54591274261475,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 8.981882572174072,
+            "net_donor_to_tip": 0.0
+          },
+          "rgb_difference": {
+            "pixels": 151840,
+            "pixels_with_five_code_difference": 1655,
+            "maximum_code_difference": 123
+          }
+        },
+        {
+          "laid": 119.49335,
+          "picked": 0.0,
+          "donor": 0.0,
+          "moved": 24.55027452603057,
+          "lift": 13.74586,
+          "error": 0.000273,
+          "held": 0.0,
+          "remaining": 1684.87841,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 179.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "469e2ca8b2a2d5568324b3c658797eb1c0a7b9c4a6aa189b2e166d4026587d28",
+          "contact_exchange": {
+            "to_tip": 89.91430711746216,
+            "to_belly": 0.0,
+            "to_tip_after_first_width": 2.0045394897460938,
+            "net_donor_to_tip": 0.0
+          },
+          "rgb_difference": {
+            "pixels": 151840,
+            "pixels_with_five_code_difference": 4281,
+            "maximum_code_difference": 123
+          }
+        }
+      ]
+    }
+  }
+}
