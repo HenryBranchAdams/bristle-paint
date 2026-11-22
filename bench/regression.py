@@ -199,7 +199,7 @@ def cli(*args, requests=()):
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
     commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4", "7a98f47",
-               "153ca3c", "b665839", "6629e56", "1e09027")
+               "153ca3c", "b665839", "6629e56", "1e09027", "0f061e6")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -210,7 +210,10 @@ def recent_journals(folder):
         final_revision, _, _, _, final_digest = history[-1]
         legacy_config, legacy_engine, _ = meta
         document = dict(json.loads(legacy_config), actions=[json.loads(row[2]) for row in history])
-        follow = {"op": "stroke", "points": [[0,49,51,.34,90],[125,84,50,.68,90],[160,90,50,0,90]]}
+        if document.get("tools"):
+            follow = dict(op="stroke", tool="knife", points=[[0,79,63,.77,90], [210,102,65,.76,90]])
+        else:
+            follow = dict(op="stroke", points=[[0,49,51,.34,90],[125,84,50,.68,90],[160,90,50,0,90]])
         with Engine(document) as brush:
             for action in document["actions"]:
                 brush.apply(action)
@@ -219,7 +222,11 @@ def recent_journals(folder):
             brush.apply(follow)
             appended = brush.pixels()
             next_stats = brush.stats()
-        assert original_stats["brushes"]["flat"]["picked_up_coat"] > 0
+        if document.get("tools"):
+            assert all(tool["donor"] > 1 for tool in original_stats["tools"].values())
+            assert next_stats["tools"]["knife"]["load"] < original_stats["tools"]["knife"]["load"]
+        else:
+            assert original_stats["brushes"]["flat"]["picked_up_coat"] > 0
         quit_request = {"op": "quit"}
         reopened = cli("serve", original, requests=[quit_request])[0]
         assert reopened["revision_id"] == final_digest

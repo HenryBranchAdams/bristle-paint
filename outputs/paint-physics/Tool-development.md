@@ -36,3 +36,14 @@ Coordination shares the native foundation from `tools/shared-wet-tools`. Each de
 The production engine and the knife and pad regressions landed together at [0f061e6](https://github.com/HenryBranchAdams/bristle-paint/commit/0f061e6c029e077fecc6db6ed83a16004805ed0d). The pad cloud branch’s final commit labeled the four comparison views. The final knife cloud commit added an independent rendering of the same panel, which is linked below. The main study keeps the clip made on the combined kernel. The separate cloud workspaces shared the established contract and both supplied tests for retention, workability, and native replay.
 
 The Linux knife workspace reported one channel level of drift at seven pixels against the stored wet-crossing reference. Its same-host archived comparison matched. The strict stored-reference suite passed on the combined kernel on Apple Silicon. This is a platform-specific observation. [Cloud knife replay](https://github.com/HenryBranchAdams/bristle-paint/blob/07a583465eec142affebe986d0be90ab5f7add0e/outputs/paint-physics/evidence/painting-knife/panel-fframes.mp4) · [Combined native replay and material evidence](Knife-pad-integration.md)
+
+
+## Follow-up cloud work
+
+| Issue | Cloud thread | Working branch |
+| --- | --- | --- |
+| [#4 Blade profiles](https://github.com/HenryBranchAdams/bristle-paint/issues/4) | [Blade profiles and clearance](codex://threads/6b035846-8ba0-83ea-8619-c2a83ef980e0) | `tools/blade-profiles` |
+| [#5 Porous sponge](https://github.com/HenryBranchAdams/bristle-paint/issues/5) | [Porous sponge contact](codex://threads/6b03584d-9438-83ea-9406-cfc22bdb50c5) | `tools/porous-sponge` |
+| [#6 Brush profiles](https://github.com/HenryBranchAdams/bristle-paint/issues/6) | [Mechanically distinct flats](codex://threads/6b035856-4aec-83ea-ae42-1077969030f0) | `tools/brush-profiles` |
+
+The branches use `0e5252c` as their common base. Blade and sponge work share the existing wet-tool storage and transfer. Brush profiles extend the current width-based configuration with opt-in contact differences. Coordination owns the shared bindings, serialized settings, compatibility checks and combined replay. Review changes to the native dispatch and Python schema together before merging. Compare the original tool and brush in their unchanged configurations, including the journal written by the first combined runtime.

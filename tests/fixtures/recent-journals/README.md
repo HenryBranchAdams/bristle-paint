@@ -20,6 +20,8 @@ The `6629e56` fixture uses the optional relief fill before timed firm indentatio
 
 The `1e09027` fixture was written by the previous CLI with unconditional 50 µm swept pressure. The previous CLI also authored a crossing and two receivers in ordinary oil-fast. Both reopened and continued with matching RGB, all 18 material members, brush statistics and revision rows. [Previous and current builds](../../../outputs/paint-physics/evidence/thin-film-pressure/compatibility.json)
 
+The `0f061e6` fixture was written by the first combined knife and pad runtime. Its ten live actions use a flat, a set wait, a loaded knife pull, a cleanup and scrape, a pad drag, and another brushstroke. The knife and pad retain tagged paint. The guarded continuation prints part of the recovered knife load from the inherited journal.
+
 The regression opens and forks each fixture and paints a guarded follow-on stroke. It checks the original database rows, the fork's inherited settings and hashes, and the pixels and material statistics before and after continuation.
 
 For the compatibility decision, each original executable also authored a seven-action journal at 600 × 300 from its `artist-flat` study with resting flow disabled. The same wet crossing and two clean prints were rendered with both executables. The original and current builds then forked and appended the same wait. All four builds matched current output byte for byte in RGB and in 18 material export members, including ordered layer arrays, on the same Mac. Configuration, revision chain and material statistics also matched. The export metadata identifies each rendering executable. [Cross-build receipt](cross-build.json)
