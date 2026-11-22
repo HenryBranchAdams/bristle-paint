@@ -1,0 +1,2873 @@
+{
+  "kernel": "a4781c42874bc4cc",
+  "results": {
+    "4/1": {
+      "Oil-fast": [
+        {
+          "laid": 799.44659,
+          "pickup": 0.0,
+          "moved": 204.78229327200017,
+          "blue_picked": 0.0,
+          "blue_laid": 799.4465944281761,
+          "blue_held": 1524.3104826249182,
+          "held": 1524.31048,
+          "balance_error": 3.512449870868295e-05,
+          "positive_displaced": 55.82694181001563,
+          "positive_tagged_displaced": 55.82694181001563,
+          "signed_displacement": -4.999909628544685e-07,
+          "signed_tagged_displacement": -4.999909628544685e-07,
+          "new_five_um_mm2": 83.48000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 764.6686799721541,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 8.504459413713489,
+            "submicron": 0.048201705598813496,
+            "body_5um_fraction": 0.739247311827957,
+            "backing_visibility": 0.34491720065436926,
+            "free_relief_span_um": 16.79028161168098,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.7900641025641025,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9322515212981745,
+                "share_at_least_one": 0.8292089249492901,
+                "share_reaching_window_end": 0.9139959432048681
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9987829614604462,
+                "share_at_least_one": 0.9979716024340771,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2705128205128205,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.05,
+                "share_at_least_half": 0.7037914691943128,
+                "share_at_least_one": 0.6184834123222749,
+                "share_reaching_window_end": 0.5912322274881516
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.8933649289099526,
+                "share_at_least_one": 0.8507109004739336,
+                "share_reaching_window_end": 0.919431279620853
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708
+        },
+        {
+          "laid": 233.90982,
+          "pickup": 0.0,
+          "moved": 76.53855223994982,
+          "blue_picked": 0.0,
+          "blue_laid": 233.90981592870867,
+          "blue_held": 1290.4006782526499,
+          "held": 1290.40068,
+          "balance_error": 4.6559761813114164e-05,
+          "positive_displaced": 20.528774846341953,
+          "positive_tagged_displaced": 20.528774846341953,
+          "signed_displacement": -1.2117806580391743e-07,
+          "signed_tagged_displacement": -1.2117806580391743e-07,
+          "new_five_um_mm2": 28.292500000000004,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 233.90981592870867,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 3.0889044531634466,
+            "submicron": 0.24341861327400816,
+            "body_5um_fraction": 0.19410456062291434,
+            "backing_visibility": 0.6430034073867424,
+            "free_relief_span_um": 8.192676008492702,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.19583333333333333,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.325,
+                "share_at_least_half": 0.7823240589198036,
+                "share_at_least_one": 0.6333878887070377,
+                "share_reaching_window_end": 0.7332242225859247
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9590834697217676,
+                "share_at_least_one": 0.9198036006546645,
+                "share_reaching_window_end": 0.9590834697217676
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.258974358974359,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.7611386138613861,
+                "share_at_least_one": 0.573019801980198,
+                "share_reaching_window_end": 0.6918316831683168
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9579207920792079,
+                "share_at_least_one": 0.9579207920792079,
+                "share_reaching_window_end": 0.9777227722772277
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313
+        },
+        {
+          "laid": 28.04186,
+          "pickup": 0.0,
+          "moved": 15.517303446611846,
+          "blue_picked": 0.0,
+          "blue_laid": 28.04186350771796,
+          "blue_held": 1262.358771451903,
+          "held": 1262.35877,
+          "balance_error": 3.2670466225681594e-06,
+          "positive_displaced": 4.398583545273829,
+          "positive_tagged_displaced": 4.398583545273829,
+          "signed_displacement": 3.1405933409445197e-10,
+          "signed_tagged_displacement": 3.1405933409445197e-10,
+          "new_five_um_mm2": 0.005000000000000001,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 28.04186350771796,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.01918798665183537,
+            "thickness_um": 0.4104511098487651,
+            "submicron": 0.8371338524286244,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9322065548464316,
+            "free_relief_span_um": 1.468398817416164,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2567307692307692,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.875,
+                "share_at_least_half": 0.8401997503121099,
+                "share_at_least_one": 0.48564294631710364,
+                "share_reaching_window_end": 0.6903870162297129
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.968789013732834,
+                "share_at_least_one": 0.9101123595505618,
+                "share_reaching_window_end": 0.9700374531835206
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603
+        },
+        {
+          "laid": 197.42376,
+          "pickup": 0.0,
+          "moved": 109.83864201505226,
+          "blue_picked": 0.0,
+          "blue_laid": 197.42376163717302,
+          "blue_held": 1064.9348446880304,
+          "held": 1064.93484,
+          "balance_error": 0.000164,
+          "positive_displaced": 27.167577397334295,
+          "positive_tagged_displaced": 27.167577397334295,
+          "signed_displacement": -6.677044304126412e-07,
+          "signed_tagged_displacement": -6.677044304126412e-07,
+          "new_five_um_mm2": 19.175000000000004,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 197.39535833787738,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 2.4562843366669527,
+            "submicron": 0.2711345939933259,
+            "body_5um_fraction": 0.11104931405265109,
+            "backing_visibility": 0.6892741065119175,
+            "free_relief_span_um": 5.98367321267724,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.09807692307692308,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.45,
+                "share_at_least_half": 0.48366013071895425,
+                "share_at_least_one": 0.16666666666666666,
+                "share_reaching_window_end": 0.34967320261437906
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.7647058823529411,
+                "share_at_least_one": 0.5915032679738562,
+                "share_reaching_window_end": 0.7712418300653595
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.26634615384615384,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.65,
+                "share_at_least_half": 0.5523465703971119,
+                "share_at_least_one": 0.2430806257521059,
+                "share_reaching_window_end": 0.42478941034897716
+              },
+              "following": {
+                "median_widths": 1.975,
+                "share_at_least_half": 0.924187725631769,
+                "share_at_least_one": 0.8038507821901324,
+                "share_reaching_window_end": 0.9314079422382672
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118
+        },
+        {
+          "laid": 5.85538,
+          "pickup": 0.0,
+          "moved": 5.20458680192082,
+          "blue_picked": 0.0,
+          "blue_laid": 5.855375923508713,
+          "blue_held": 1059.079099259905,
+          "held": 1059.0791,
+          "balance_error": 0.000533,
+          "positive_displaced": 1.3531756296418973,
+          "positive_tagged_displaced": 1.3531756296418973,
+          "signed_displacement": -5.753356235871365e-09,
+          "signed_tagged_displacement": -5.753356235871365e-09,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 5.855375923508713,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0192806822395254,
+            "thickness_um": 0.0913195736708684,
+            "submicron": 0.9807193177604746,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9836629580015336,
+            "free_relief_span_um": 0.45868467813543246,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2669871794871795,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.8,
+                "share_at_least_half": 0.787515006002401,
+                "share_at_least_one": 0.3505402160864346,
+                "share_reaching_window_end": 0.6230492196878752
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.985594237695078,
+                "share_at_least_one": 0.9567827130852341,
+                "share_reaching_window_end": 0.9891956782713085
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb": "7e39b72c6173c876a94a1d94fb2f0840ce273062eba83fd90e8c9071b5d67c6b"
+        }
+      ],
+      "Relief fill": [
+        {
+          "laid": 799.68262,
+          "pickup": 0.0,
+          "moved": 204.80272976239235,
+          "blue_picked": 0.0,
+          "blue_laid": 799.6826245605384,
+          "blue_held": 1524.0743449293077,
+          "held": 1524.07434,
+          "balance_error": 7.4e-05,
+          "positive_displaced": 55.846277105339006,
+          "positive_tagged_displaced": 55.846277105339006,
+          "signed_displacement": -1.1727732940336466e-06,
+          "signed_tagged_displacement": -1.1727732940336466e-06,
+          "new_five_um_mm2": 83.49000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0012967659956599764,
+            "valleys": 764.6222377056029,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 8.506324766410305,
+            "submicron": 0.04810901001112347,
+            "body_5um_fraction": 0.739618094178717,
+            "backing_visibility": 0.34478979682436,
+            "free_relief_span_um": 16.78530415892601,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.7913461538461538,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9315512353179425,
+                "share_at_least_one": 0.8278655326042932,
+                "share_reaching_window_end": 0.9133252328878089
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9987849331713244,
+                "share_at_least_one": 0.9979748886188741,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.27147435897435895,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.05,
+                "share_at_least_half": 0.704840613931523,
+                "share_at_least_one": 0.6162927981109799,
+                "share_reaching_window_end": 0.5938606847697757
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.8937426210153483,
+                "share_at_least_one": 0.8512396694214877,
+                "share_reaching_window_end": 0.9197166469893743
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708,
+          "rgb_delta": {
+            "max_rgb_code": 10,
+            "pixels_above_five": 4,
+            "fraction_above_five": 1.0362694300518135e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9352,
+            "supported_positions": 9191,
+            "shift_p99_mm": 7.065088117798283e-05,
+            "shift_max_mm": 0.00010213722812324455
+          }
+        },
+        {
+          "laid": 234.99924,
+          "pickup": 0.0,
+          "moved": 76.65836463428613,
+          "blue_picked": 0.0,
+          "blue_laid": 234.99923568801526,
+          "blue_held": 1289.075091270873,
+          "held": 1289.07509,
+          "balance_error": 9.3e-05,
+          "positive_displaced": 20.58845882434513,
+          "positive_tagged_displaced": 20.58845882434513,
+          "signed_displacement": -1.4606502984904068e-07,
+          "signed_tagged_displacement": -1.4606502984904068e-07,
+          "new_five_um_mm2": 28.555000000000007,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 3.828575022268854e-05,
+            "valleys": 234.99919740226503,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 3.1024067304134912,
+            "submicron": 0.24332591768631814,
+            "body_5um_fraction": 0.196421950315165,
+            "backing_visibility": 0.6422279031140306,
+            "free_relief_span_um": 8.256250286102294,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.1987179487179487,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.325,
+                "share_at_least_half": 0.8,
+                "share_at_least_one": 0.6241935483870967,
+                "share_reaching_window_end": 0.7225806451612903
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9580645161290322,
+                "share_at_least_one": 0.9193548387096774,
+                "share_reaching_window_end": 0.9580645161290322
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.25961538461538464,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.737037037037037,
+                "share_at_least_one": 0.5740740740740741,
+                "share_reaching_window_end": 0.7012345679012346
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9567901234567902,
+                "share_at_least_one": 0.9567901234567902,
+                "share_reaching_window_end": 0.9790123456790123
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313,
+          "rgb_delta": {
+            "max_rgb_code": 11,
+            "pixels_above_five": 7,
+            "fraction_above_five": 1.8134715025906735e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9296,
+            "supported_positions": 9062,
+            "shift_p99_mm": 2.075419694326087e-05,
+            "shift_max_mm": 2.3834990466023725e-05
+          }
+        },
+        {
+          "laid": 28.04257,
+          "pickup": 0.0,
+          "moved": 15.530698403706435,
+          "blue_picked": 0.0,
+          "blue_laid": 28.042571399685475,
+          "blue_held": 1261.0326494678277,
+          "held": 1261.03265,
+          "balance_error": 3.832696279459924e-05,
+          "positive_displaced": 4.404921238971466,
+          "positive_tagged_displaced": 4.404921238971466,
+          "signed_displacement": -1.9762271818990484e-09,
+          "signed_tagged_displacement": -1.9762271818990484e-09,
+          "new_five_um_mm2": 0.005000000000000001,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 2.7829407471813283e-06,
+            "valleys": 28.042568616744727,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.01918798665183537,
+            "thickness_um": 0.41033629638386704,
+            "submicron": 0.8373192436040044,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.932217305011811,
+            "free_relief_span_um": 1.4737098127880017,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2567307692307692,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.875,
+                "share_at_least_half": 0.8401997503121099,
+                "share_at_least_one": 0.48564294631710364,
+                "share_reaching_window_end": 0.6903870162297129
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.968789013732834,
+                "share_at_least_one": 0.9101123595505618,
+                "share_reaching_window_end": 0.9700374531835206
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603,
+          "rgb_delta": {
+            "max_rgb_code": 32,
+            "pixels_above_five": 8,
+            "fraction_above_five": 2.072538860103627e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3869,
+            "shift_p99_mm": 9.18700758269676e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          }
+        },
+        {
+          "laid": 197.9599,
+          "pickup": 0.0,
+          "moved": 109.96083246799193,
+          "blue_picked": 0.0,
+          "blue_laid": 197.9598968710949,
+          "blue_held": 1063.0724714559483,
+          "held": 1063.07247,
+          "balance_error": 0.000245,
+          "positive_displaced": 27.242718953601667,
+          "positive_tagged_displaced": 27.242718953601667,
+          "signed_displacement": -3.210154990718195e-07,
+          "signed_tagged_displacement": -3.210154990718195e-07,
+          "new_five_um_mm2": 19.302500000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 6.840102585563868,
+            "valleys": 191.09140855440398,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 2.457476840048518,
+            "submicron": 0.2721542454579162,
+            "body_5um_fraction": 0.1117908787541713,
+            "backing_visibility": 0.6893618952372165,
+            "free_relief_span_um": 6.003084205836057,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.09807692307692308,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.45,
+                "share_at_least_half": 0.49019607843137253,
+                "share_at_least_one": 0.16666666666666666,
+                "share_reaching_window_end": 0.34967320261437906
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.7712418300653595,
+                "share_at_least_one": 0.5980392156862745,
+                "share_reaching_window_end": 0.7777777777777778
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2669871794871795,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.55,
+                "share_at_least_half": 0.524609843937575,
+                "share_at_least_one": 0.1836734693877551,
+                "share_reaching_window_end": 0.43217286914765907
+              },
+              "following": {
+                "median_widths": 1.975,
+                "share_at_least_half": 0.9147659063625451,
+                "share_at_least_one": 0.7995198079231692,
+                "share_reaching_window_end": 0.929171668667467
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118,
+          "rgb_delta": {
+            "max_rgb_code": 49,
+            "pixels_above_five": 56,
+            "fraction_above_five": 0.00014507772020725388
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9324,
+            "supported_positions": 9134,
+            "shift_p99_mm": 0.0010483854591979225,
+            "shift_max_mm": 0.0032184200910593177
+          }
+        },
+        {
+          "laid": 5.802,
+          "pickup": 0.0,
+          "moved": 5.153957776928762,
+          "blue_picked": 0.0,
+          "blue_laid": 5.802003970914315,
+          "blue_held": 1057.2702460528244,
+          "held": 1057.27025,
+          "balance_error": 0.000466,
+          "positive_displaced": 1.3441199993615534,
+          "positive_tagged_displaced": 1.3441199993615534,
+          "signed_displacement": -3.602352083298399e-09,
+          "signed_tagged_displacement": -3.602352083298399e-09,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.1249149486758361,
+            "valleys": 5.677089022238494,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0192806822395254,
+            "thickness_um": 0.09044663668887382,
+            "submicron": 0.9807193177604746,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9838343218719385,
+            "free_relief_span_um": 0.4575750575648271,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2685897435897436,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.85,
+                "share_at_least_half": 0.815035799522673,
+                "share_at_least_one": 0.34725536992840095,
+                "share_reaching_window_end": 0.6706443914081146
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9821002386634845,
+                "share_at_least_one": 0.9534606205250596,
+                "share_reaching_window_end": 0.9856801909307876
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb_delta": {
+            "max_rgb_code": 49,
+            "pixels_above_five": 61,
+            "fraction_above_five": 0.00015803108808290156
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3868,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          },
+          "rgb": "5fc5eeabae5d25b42e4f88edb2e678a871de01b5a40dbedeab7c33c59f9997a5"
+        }
+      ],
+      "Scumble": [
+        {
+          "laid": 799.55549,
+          "pickup": 0.0,
+          "moved": 204.79963181936913,
+          "blue_picked": 0.0,
+          "blue_laid": 799.5554888950257,
+          "blue_held": 1524.201603103429,
+          "held": 1524.2016,
+          "balance_error": 5.0352425660094013e-05,
+          "positive_displaced": 55.83551300622992,
+          "positive_tagged_displaced": 55.83551300622992,
+          "signed_displacement": -2.1884785983417032e-07,
+          "signed_tagged_displacement": -2.1884785983417032e-07,
+          "new_five_um_mm2": 83.49500000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 327.17452619098674,
+            "valleys": 0.0,
+            "crests": 437.60395023885593
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 8.508663338783295,
+            "submicron": 0.04810901001112347,
+            "body_5um_fraction": 0.739618094178717,
+            "backing_visibility": 0.34472416773274195,
+            "free_relief_span_um": 16.79011270403862,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.7913461538461538,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9315512353179425,
+                "share_at_least_one": 0.8278655326042932,
+                "share_reaching_window_end": 0.9133252328878089
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9987849331713244,
+                "share_at_least_one": 0.9979748886188741,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.27147435897435895,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.05,
+                "share_at_least_half": 0.704840613931523,
+                "share_at_least_one": 0.6162927981109799,
+                "share_reaching_window_end": 0.5938606847697757
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.8937426210153483,
+                "share_at_least_one": 0.8512396694214877,
+                "share_reaching_window_end": 0.9197166469893743
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708,
+          "rgb_delta": {
+            "max_rgb_code": 1,
+            "pixels_above_five": 0,
+            "fraction_above_five": 0.0
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9352,
+            "supported_positions": 9191,
+            "shift_p99_mm": 1.0071089769320745e-05,
+            "shift_max_mm": 1.9244382103926757e-05
+          }
+        },
+        {
+          "laid": 235.05799,
+          "pickup": 0.0,
+          "moved": 76.66097380672005,
+          "blue_picked": 0.0,
+          "blue_laid": 235.05798640302166,
+          "blue_held": 1289.1434914448412,
+          "held": 1289.14349,
+          "balance_error": 7.7e-05,
+          "positive_displaced": 20.589418953225312,
+          "positive_tagged_displaced": 20.589418953225312,
+          "signed_displacement": -1.227276058557436e-07,
+          "signed_tagged_displacement": -1.227276058557436e-07,
+          "new_five_um_mm2": 28.567500000000006,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 235.05798640302166
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 3.103088506100845,
+            "submicron": 0.24332591768631814,
+            "body_5um_fraction": 0.196421950315165,
+            "backing_visibility": 0.6421788636157775,
+            "free_relief_span_um": 8.257731116190552,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.1987179487179487,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.325,
+                "share_at_least_half": 0.8,
+                "share_at_least_one": 0.6241935483870967,
+                "share_reaching_window_end": 0.7225806451612903
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9580645161290322,
+                "share_at_least_one": 0.9193548387096774,
+                "share_reaching_window_end": 0.9580645161290322
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.25961538461538464,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.737037037037037,
+                "share_at_least_one": 0.5740740740740741,
+                "share_reaching_window_end": 0.7012345679012346
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9567901234567902,
+                "share_at_least_one": 0.9567901234567902,
+                "share_reaching_window_end": 0.9790123456790123
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313,
+          "rgb_delta": {
+            "max_rgb_code": 11,
+            "pixels_above_five": 3,
+            "fraction_above_five": 7.772020725388602e-06
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9296,
+            "supported_positions": 9062,
+            "shift_p99_mm": 1.9421267793819972e-05,
+            "shift_max_mm": 2.3834990466023725e-05
+          }
+        },
+        {
+          "laid": 28.05282,
+          "pickup": 0.0,
+          "moved": 15.533734785881736,
+          "blue_picked": 0.0,
+          "blue_laid": 28.052820697323753,
+          "blue_held": 1261.0907722011846,
+          "held": 1261.09077,
+          "balance_error": 2.6415753609398962e-05,
+          "positive_displaced": 4.406163980537033,
+          "positive_tagged_displaced": 4.406163980537033,
+          "signed_displacement": -1.2047269848380893e-08,
+          "signed_tagged_displacement": -1.2047269848380893e-08,
+          "new_five_um_mm2": 0.005000000000000001,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 28.052820697323753
+          },
+          "late": {
+            "gaps": 0.01918798665183537,
+            "thickness_um": 0.41047999124130957,
+            "submicron": 0.8371338524286244,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9321942929406487,
+            "free_relief_span_um": 1.474018348532991,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2567307692307692,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.875,
+                "share_at_least_half": 0.8401997503121099,
+                "share_at_least_one": 0.48564294631710364,
+                "share_reaching_window_end": 0.6903870162297129
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.968789013732834,
+                "share_at_least_one": 0.9101123595505618,
+                "share_reaching_window_end": 0.9700374531835206
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603,
+          "rgb_delta": {
+            "max_rgb_code": 32,
+            "pixels_above_five": 4,
+            "fraction_above_five": 1.0362694300518135e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3869,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 9.312862866007769e-06
+          }
+        },
+        {
+          "laid": 198.06082,
+          "pickup": 0.0,
+          "moved": 109.99372057869088,
+          "blue_picked": 0.0,
+          "blue_laid": 198.06081658545813,
+          "blue_held": 1063.0298782197888,
+          "held": 1063.02988,
+          "balance_error": 5.3e-05,
+          "positive_displaced": 27.25524920173415,
+          "positive_tagged_displaced": 27.25524920173415,
+          "signed_displacement": -5.920434218431581e-07,
+          "signed_tagged_displacement": -5.920434218431581e-07,
+          "new_five_um_mm2": 19.320000000000004,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 198.03243139146767
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 2.4597989845834403,
+            "submicron": 0.27196885428253614,
+            "body_5um_fraction": 0.11188357434186133,
+            "backing_visibility": 0.6891962219110334,
+            "free_relief_span_um": 6.009771892428398,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.09871794871794871,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.45,
+                "share_at_least_half": 0.487012987012987,
+                "share_at_least_one": 0.16558441558441558,
+                "share_reaching_window_end": 0.3474025974025974
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.7662337662337663,
+                "share_at_least_one": 0.5941558441558441,
+                "share_reaching_window_end": 0.7727272727272727
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2669871794871795,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.55,
+                "share_at_least_half": 0.524609843937575,
+                "share_at_least_one": 0.1836734693877551,
+                "share_reaching_window_end": 0.43217286914765907
+              },
+              "following": {
+                "median_widths": 1.975,
+                "share_at_least_half": 0.9147659063625451,
+                "share_at_least_one": 0.7995198079231692,
+                "share_reaching_window_end": 0.929171668667467
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118,
+          "rgb_delta": {
+            "max_rgb_code": 49,
+            "pixels_above_five": 52,
+            "fraction_above_five": 0.00013471502590673575
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9324,
+            "supported_positions": 9134,
+            "shift_p99_mm": 0.0010483854591979225,
+            "shift_max_mm": 0.0032184200910593177
+          }
+        },
+        {
+          "laid": 5.79804,
+          "pickup": 0.0,
+          "moved": 5.148295263253417,
+          "blue_picked": 0.0,
+          "blue_laid": 5.798037577049311,
+          "blue_held": 1057.2315583586014,
+          "held": 1057.23156,
+          "balance_error": 0.000335,
+          "positive_displaced": 1.343362562172224,
+          "positive_tagged_displaced": 1.343362562172224,
+          "signed_displacement": 1.0018652574217413e-12,
+          "signed_tagged_displacement": 1.0018652574217413e-12,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 5.798037577049311
+          },
+          "late": {
+            "gaps": 0.0192806822395254,
+            "thickness_um": 0.09038632835515473,
+            "submicron": 0.9807193177604746,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9838442125837927,
+            "free_relief_span_um": 0.4575127616155441,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.26794871794871794,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.85,
+                "share_at_least_half": 0.8169856459330144,
+                "share_at_least_one": 0.3480861244019139,
+                "share_reaching_window_end": 0.6722488038277512
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9844497607655502,
+                "share_at_least_one": 0.9557416267942583,
+                "share_reaching_window_end": 0.9880382775119617
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb_delta": {
+            "max_rgb_code": 49,
+            "pixels_above_five": 57,
+            "fraction_above_five": 0.0001476683937823834
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3868,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 8.897326499702913e-06
+          },
+          "rgb": "eea7440a899007f1480a03fd376829ecddae58a4595a837a1c09cdf1376a4aa7"
+        }
+      ],
+      "Combined": [
+        {
+          "laid": 799.68262,
+          "pickup": 0.0,
+          "moved": 204.8026120058976,
+          "blue_picked": 0.0,
+          "blue_laid": 799.6826258833638,
+          "blue_held": 1524.074348807335,
+          "held": 1524.07435,
+          "balance_error": 6.9e-05,
+          "positive_displaced": 55.84622192262711,
+          "positive_tagged_displaced": 55.84622192262711,
+          "signed_displacement": -1.3432933165802297e-06,
+          "signed_tagged_displacement": -1.3432933165802297e-06,
+          "new_five_um_mm2": 83.49000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 690.150089920399,
+            "crests": 74.47344198693287
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 8.506325635399964,
+            "submicron": 0.04810901001112347,
+            "body_5um_fraction": 0.739618094178717,
+            "backing_visibility": 0.3447893076585268,
+            "free_relief_span_um": 16.785638242959976,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.7913461538461538,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9315512353179425,
+                "share_at_least_one": 0.8278655326042932,
+                "share_reaching_window_end": 0.9133252328878089
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9987849331713244,
+                "share_at_least_one": 0.9979748886188741,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.27147435897435895,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.05,
+                "share_at_least_half": 0.704840613931523,
+                "share_at_least_one": 0.6162927981109799,
+                "share_reaching_window_end": 0.5938606847697757
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.8937426210153483,
+                "share_at_least_one": 0.8512396694214877,
+                "share_reaching_window_end": 0.9197166469893743
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708,
+          "rgb_delta": {
+            "max_rgb_code": 10,
+            "pixels_above_five": 4,
+            "fraction_above_five": 1.0362694300518135e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9352,
+            "supported_positions": 9191,
+            "shift_p99_mm": 7.065088117798283e-05,
+            "shift_max_mm": 0.00010213722812324455
+          }
+        },
+        {
+          "laid": 234.99917,
+          "pickup": 0.0,
+          "moved": 76.6581080411998,
+          "blue_picked": 0.0,
+          "blue_laid": 234.99917058314298,
+          "blue_held": 1289.0751597035307,
+          "held": 1289.07516,
+          "balance_error": 8.8e-05,
+          "positive_displaced": 20.58834977823218,
+          "positive_tagged_displaced": 20.58834977823218,
+          "signed_displacement": -4.648192741818491e-07,
+          "signed_tagged_displacement": -4.648192741818491e-07,
+          "new_five_um_mm2": 28.555000000000007,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 32.01757401413539,
+            "crests": 202.98159656900754
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 3.1024056200223966,
+            "submicron": 0.24332591768631814,
+            "body_5um_fraction": 0.196421950315165,
+            "backing_visibility": 0.6422293352314128,
+            "free_relief_span_um": 8.256315068528055,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.1987179487179487,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.325,
+                "share_at_least_half": 0.8,
+                "share_at_least_one": 0.6241935483870967,
+                "share_reaching_window_end": 0.7225806451612903
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9580645161290322,
+                "share_at_least_one": 0.9193548387096774,
+                "share_reaching_window_end": 0.9580645161290322
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.25961538461538464,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.737037037037037,
+                "share_at_least_one": 0.5740740740740741,
+                "share_reaching_window_end": 0.7012345679012346
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9567901234567902,
+                "share_at_least_one": 0.9567901234567902,
+                "share_reaching_window_end": 0.9790123456790123
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313,
+          "rgb_delta": {
+            "max_rgb_code": 11,
+            "pixels_above_five": 7,
+            "fraction_above_five": 1.8134715025906735e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9296,
+            "supported_positions": 9062,
+            "shift_p99_mm": 2.075419694326087e-05,
+            "shift_max_mm": 2.3834990466023725e-05
+          }
+        },
+        {
+          "laid": 28.04258,
+          "pickup": 0.0,
+          "moved": 15.530666539371689,
+          "blue_picked": 0.0,
+          "blue_laid": 28.042578507222967,
+          "blue_held": 1261.0327116920419,
+          "held": 1261.03271,
+          "balance_error": 4.336958272688207e-05,
+          "positive_displaced": 4.4049088048059675,
+          "positive_tagged_displaced": 4.4049088048059675,
+          "signed_displacement": -1.917123959582767e-08,
+          "signed_tagged_displacement": -1.917123959582767e-08,
+          "new_five_um_mm2": 0.005000000000000001,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 28.042578507222967
+          },
+          "late": {
+            "gaps": 0.01918798665183537,
+            "thickness_um": 0.41033637153882335,
+            "submicron": 0.8373192436040044,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9322171663719446,
+            "free_relief_span_um": 1.4737136338546406,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2567307692307692,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.875,
+                "share_at_least_half": 0.8401997503121099,
+                "share_at_least_one": 0.48564294631710364,
+                "share_reaching_window_end": 0.6903870162297129
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.968789013732834,
+                "share_at_least_one": 0.9101123595505618,
+                "share_reaching_window_end": 0.9700374531835206
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603,
+          "rgb_delta": {
+            "max_rgb_code": 32,
+            "pixels_above_five": 8,
+            "fraction_above_five": 2.072538860103627e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3869,
+            "shift_p99_mm": 9.18700758269676e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          }
+        },
+        {
+          "laid": 198.03347,
+          "pickup": 0.0,
+          "moved": 109.98953510239436,
+          "blue_picked": 0.0,
+          "blue_laid": 198.03346889362084,
+          "blue_held": 1062.9990528866247,
+          "held": 1062.99905,
+          "balance_error": 0.000148,
+          "positive_displaced": 27.25361508603533,
+          "positive_tagged_displaced": 27.25361508603533,
+          "signed_displacement": -4.945805303080419e-07,
+          "signed_tagged_displacement": -4.945805303080419e-07,
+          "new_five_um_mm2": 19.315000000000005,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 11.09023205515152,
+            "crests": 186.91485186664818
+          },
+          "late": {
+            "gaps": 0.0,
+            "thickness_um": 2.4594590394853686,
+            "submicron": 0.27196885428253614,
+            "body_5um_fraction": 0.11188357434186133,
+            "backing_visibility": 0.6892223129244734,
+            "free_relief_span_um": 6.008523120731115,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.09871794871794871,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.45,
+                "share_at_least_half": 0.487012987012987,
+                "share_at_least_one": 0.16558441558441558,
+                "share_reaching_window_end": 0.3474025974025974
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.7662337662337663,
+                "share_at_least_one": 0.5941558441558441,
+                "share_reaching_window_end": 0.7727272727272727
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2669871794871795,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.55,
+                "share_at_least_half": 0.524609843937575,
+                "share_at_least_one": 0.1836734693877551,
+                "share_reaching_window_end": 0.43217286914765907
+              },
+              "following": {
+                "median_widths": 1.975,
+                "share_at_least_half": 0.9147659063625451,
+                "share_at_least_one": 0.7995198079231692,
+                "share_reaching_window_end": 0.929171668667467
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118,
+          "rgb_delta": {
+            "max_rgb_code": 49,
+            "pixels_above_five": 56,
+            "fraction_above_five": 0.00014507772020725388
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9324,
+            "supported_positions": 9134,
+            "shift_p99_mm": 0.0010483854591979225,
+            "shift_max_mm": 0.0032184200910593177
+          }
+        },
+        {
+          "laid": 5.79624,
+          "pickup": 0.0,
+          "moved": 5.14652224847885,
+          "blue_picked": 0.0,
+          "blue_laid": 5.796235918154802,
+          "blue_held": 1057.202534639332,
+          "held": 1057.20253,
+          "balance_error": 0.00043,
+          "positive_displaced": 1.3429124966040926,
+          "positive_tagged_displaced": 1.3429124966040926,
+          "signed_displacement": -3.899064932033625e-09,
+          "signed_tagged_displacement": -3.899064932033625e-09,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 5.796235918154802
+          },
+          "late": {
+            "gaps": 0.0192806822395254,
+            "thickness_um": 0.09035794644935412,
+            "submicron": 0.9807193177604746,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9838509341668221,
+            "free_relief_span_um": 0.45745583621101105,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.26794871794871794,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.85,
+                "share_at_least_half": 0.8169856459330144,
+                "share_at_least_one": 0.3480861244019139,
+                "share_reaching_window_end": 0.6722488038277512
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9844497607655502,
+                "share_at_least_one": 0.9557416267942583,
+                "share_reaching_window_end": 0.9880382775119617
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb_delta": {
+            "max_rgb_code": 49,
+            "pixels_above_five": 61,
+            "fraction_above_five": 0.00015803108808290156
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3868,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          },
+          "rgb": "a853fb2653a173961b66bfe196af600a2f299facbd137f9dbb9a92980f2395c7"
+        }
+      ]
+    },
+    "8/1": {
+      "Oil-fast": [
+        {
+          "laid": 798.96578,
+          "pickup": 0.0,
+          "moved": 173.76197848060502,
+          "blue_picked": 0.0,
+          "blue_laid": 798.9657817475295,
+          "blue_held": 1524.7912111468613,
+          "held": 1524.79121,
+          "balance_error": 5.1e-05,
+          "positive_displaced": 66.1106535389624,
+          "positive_tagged_displaced": 66.1106535389624,
+          "signed_displacement": -5.9539311703105113e-08,
+          "signed_tagged_displacement": -5.9539311703105113e-08,
+          "new_five_um_mm2": 82.30812500000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 763.9745220134097,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0015294771968854283,
+            "thickness_um": 8.536553470909869,
+            "submicron": 0.06657860585836115,
+            "body_5um_fraction": 0.7205228031145717,
+            "backing_visibility": 0.35652632218652675,
+            "free_relief_span_um": 18.45826007425785,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.7987179487179488,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9518459069020867,
+                "share_at_least_one": 0.8547351524879615,
+                "share_reaching_window_end": 0.92776886035313
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 1.0,
+                "share_at_least_one": 1.0,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.26506410256410257,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.975,
+                "share_at_least_half": 0.7363966142684402,
+                "share_at_least_one": 0.4752116082224909,
+                "share_reaching_window_end": 0.7013301088270859
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9262394195888755,
+                "share_at_least_one": 0.8548972188633616,
+                "share_reaching_window_end": 0.9334945586457074
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708
+        },
+        {
+          "laid": 233.86566,
+          "pickup": 0.0,
+          "moved": 62.76761858814327,
+          "blue_picked": 0.0,
+          "blue_laid": 233.86565956262365,
+          "blue_held": 1290.9256674511166,
+          "held": 1290.92567,
+          "balance_error": 6.71877394324838e-05,
+          "positive_displaced": 24.120294487925293,
+          "positive_tagged_displaced": 24.120294487925293,
+          "signed_displacement": -7.178215821745937e-08,
+          "signed_tagged_displacement": -7.178215821745937e-08,
+          "new_five_um_mm2": 28.314375000000005,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 233.86565956262365,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.007855951056729699,
+            "thickness_um": 3.0972958337287975,
+            "submicron": 0.24870226177233964,
+            "body_5um_fraction": 0.20017612161661105,
+            "backing_visibility": 0.649940508215173,
+            "free_relief_span_um": 8.76024503037333,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.20608974358974358,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.1,
+                "share_at_least_half": 0.8258164852255054,
+                "share_at_least_one": 0.5412130637636081,
+                "share_reaching_window_end": 0.7433903576982893
+              },
+              "following": {
+                "median_widths": 1.825,
+                "share_at_least_half": 0.9346811819595645,
+                "share_at_least_one": 0.9035769828926905,
+                "share_reaching_window_end": 0.9564541213063764
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2548076923076923,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.8679245283018868,
+                "share_at_least_one": 0.5308176100628931,
+                "share_reaching_window_end": 0.6930817610062893
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9584905660377359,
+                "share_at_least_one": 0.9584905660377359,
+                "share_reaching_window_end": 0.9874213836477987
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313
+        },
+        {
+          "laid": 28.08294,
+          "pickup": 0.0,
+          "moved": 12.541927925247878,
+          "blue_picked": 0.0,
+          "blue_laid": 28.08294291122763,
+          "blue_held": 1262.8428402477916,
+          "held": 1262.84284,
+          "balance_error": 0.00018287483590029296,
+          "positive_displaced": 5.230190689779267,
+          "positive_tagged_displaced": 5.230190689779267,
+          "signed_displacement": -2.0806473211010257e-08,
+          "signed_tagged_displacement": -2.0806473211010257e-08,
+          "new_five_um_mm2": 0.10500000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 28.08294291122763,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.11028457545420838,
+            "thickness_um": 0.4112353469021042,
+            "submicron": 0.7383667037449018,
+            "body_5um_fraction": 0.0009269558769002596,
+            "backing_visibility": 0.9334863088111821,
+            "free_relief_span_um": 1.5585929274558967,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.25544871794871793,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.925,
+                "share_at_least_half": 0.8833124215809285,
+                "share_at_least_one": 0.44291091593475534,
+                "share_reaching_window_end": 0.7515683814303639
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9749058971141782,
+                "share_at_least_one": 0.8557089084065245,
+                "share_reaching_window_end": 0.9473023839397742
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603
+        },
+        {
+          "laid": 197.33086,
+          "pickup": 0.0,
+          "moved": 87.75337686976975,
+          "blue_picked": 0.0,
+          "blue_laid": 197.33085843814004,
+          "blue_held": 1065.511778004608,
+          "held": 1065.51178,
+          "balance_error": 2.5e-05,
+          "positive_displaced": 33.2372594156835,
+          "positive_tagged_displaced": 33.2372594156835,
+          "signed_displacement": -4.5598372055977165e-07,
+          "signed_tagged_displacement": -4.5598372055977165e-07,
+          "new_five_um_mm2": 19.671250000000004,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 197.30168047638497,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.00396273637374861,
+            "thickness_um": 2.4775999998037332,
+            "submicron": 0.31409899888765297,
+            "body_5um_fraction": 0.12423526140155729,
+            "backing_visibility": 0.7010783306216706,
+            "free_relief_span_um": 6.803013825789092,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.09391025641025641,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.475,
+                "share_at_least_half": 0.4948805460750853,
+                "share_at_least_one": 0.13993174061433447,
+                "share_reaching_window_end": 0.5255972696245734
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.6928327645051194,
+                "share_at_least_one": 0.6245733788395904,
+                "share_reaching_window_end": 0.8464163822525598
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.26153846153846155,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.625,
+                "share_at_least_half": 0.7058823529411765,
+                "share_at_least_one": 0.21200980392156862,
+                "share_reaching_window_end": 0.6041666666666666
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9313725490196079,
+                "share_at_least_one": 0.7549019607843137,
+                "share_reaching_window_end": 0.9546568627450981
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118
+        },
+        {
+          "laid": 5.8995,
+          "pickup": 0.0,
+          "moved": 4.540610845749653,
+          "blue_picked": 0.0,
+          "blue_laid": 5.899501449797255,
+          "blue_held": 1059.612001743652,
+          "held": 1059.612,
+          "balance_error": 0.0003,
+          "positive_displaced": 1.6300697016090606,
+          "positive_tagged_displaced": 1.6300697016090606,
+          "signed_displacement": -3.86324905399249e-09,
+          "signed_tagged_displacement": -3.86324905399249e-09,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 5.899501449797255,
+            "valleys": 0.0,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.1103540971449759,
+            "thickness_um": 0.09190661859574543,
+            "submicron": 0.8884640341119763,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.983510707189854,
+            "free_relief_span_um": 0.49110717624425876,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2689102564102564,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.675,
+                "share_at_least_half": 0.7556615017878426,
+                "share_at_least_one": 0.42908224076281287,
+                "share_reaching_window_end": 0.5458879618593564
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9845053635280095,
+                "share_at_least_one": 0.9833134684147795,
+                "share_reaching_window_end": 0.9892729439809297
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb": "0f49543ba9776616a3484972c6a24b82d92a4365aa4a8e489236a8bdf8bddd80"
+        }
+      ],
+      "Relief fill": [
+        {
+          "laid": 799.21829,
+          "pickup": 0.0,
+          "moved": 173.79206887325014,
+          "blue_picked": 0.0,
+          "blue_laid": 799.2182950574385,
+          "blue_held": 1524.5387323312461,
+          "held": 1524.53873,
+          "balance_error": 1.9e-05,
+          "positive_displaced": 66.13629654384837,
+          "positive_tagged_displaced": 66.13629654384837,
+          "signed_displacement": 1.0876972877937874e-07,
+          "signed_tagged_displacement": 1.0876972877937874e-07,
+          "new_five_um_mm2": 82.32437500000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0009449369641766204,
+            "valleys": 763.9384106289938,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.0015294771968854283,
+            "thickness_um": 8.53886890493591,
+            "submicron": 0.06669447534297368,
+            "body_5um_fraction": 0.7211948461253245,
+            "backing_visibility": 0.35637045168914666,
+            "free_relief_span_um": 18.454426333308216,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.798397435897436,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9526294660778803,
+                "share_at_least_one": 0.8550782818145323,
+                "share_reaching_window_end": 0.9285427539140907
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 1.0,
+                "share_at_least_one": 0.9995985547972702,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.26506410256410257,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.975,
+                "share_at_least_half": 0.7363966142684402,
+                "share_at_least_one": 0.4752116082224909,
+                "share_reaching_window_end": 0.7013301088270859
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9262394195888755,
+                "share_at_least_one": 0.8536880290205562,
+                "share_reaching_window_end": 0.9334945586457074
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708,
+          "rgb_delta": {
+            "max_rgb_code": 72,
+            "pixels_above_five": 44,
+            "fraction_above_five": 2.8497409326424872e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9352,
+            "supported_positions": 9191,
+            "shift_p99_mm": 7.34121739712847e-05,
+            "shift_max_mm": 0.0001055093130946299
+          }
+        },
+        {
+          "laid": 234.97062,
+          "pickup": 0.0,
+          "moved": 62.88565180025233,
+          "blue_picked": 0.0,
+          "blue_laid": 234.97062294252797,
+          "blue_held": 1289.5680101588441,
+          "held": 1289.56801,
+          "balance_error": 0.00012,
+          "positive_displaced": 24.201651496326836,
+          "positive_tagged_displaced": 24.201651496326836,
+          "signed_displacement": -2.2978848224219917e-07,
+          "signed_tagged_displacement": -2.2978848224219917e-07,
+          "new_five_um_mm2": 28.549375000000005,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 0.00012369624736519621,
+            "valleys": 234.97049924628064,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.007855951056729699,
+            "thickness_um": 3.1111359277819908,
+            "submicron": 0.24884130515387468,
+            "body_5um_fraction": 0.20253985910270672,
+            "backing_visibility": 0.6491944716321653,
+            "free_relief_span_um": 8.820879533328116,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.20833333333333334,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.1,
+                "share_at_least_half": 0.8215384615384616,
+                "share_at_least_one": 0.536923076923077,
+                "share_reaching_window_end": 0.7415384615384616
+              },
+              "following": {
+                "median_widths": 1.9125,
+                "share_at_least_half": 0.9384615384615385,
+                "share_at_least_one": 0.9061538461538462,
+                "share_reaching_window_end": 0.9538461538461539
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2548076923076923,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.8415094339622642,
+                "share_at_least_one": 0.5308176100628931,
+                "share_reaching_window_end": 0.680503144654088
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9584905660377359,
+                "share_at_least_one": 0.9584905660377359,
+                "share_reaching_window_end": 0.9861635220125786
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313,
+          "rgb_delta": {
+            "max_rgb_code": 73,
+            "pixels_above_five": 80,
+            "fraction_above_five": 5.1813471502590674e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9296,
+            "supported_positions": 9062,
+            "shift_p99_mm": 2.1375924264712374e-05,
+            "shift_max_mm": 2.4282578220885542e-05
+          }
+        },
+        {
+          "laid": 28.08396,
+          "pickup": 0.0,
+          "moved": 12.554323912007776,
+          "blue_picked": 0.0,
+          "blue_laid": 28.083964411155694,
+          "blue_held": 1261.4841502392155,
+          "held": 1261.48415,
+          "balance_error": 1.5e-05,
+          "positive_displaced": 5.239981964998917,
+          "positive_tagged_displaced": 5.239981964998917,
+          "signed_displacement": -2.6963991595074788e-09,
+          "signed_tagged_displacement": -2.6963991595074788e-09,
+          "new_five_um_mm2": 0.10500000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 1.7298073307688705e-06,
+            "valleys": 28.083962681348357,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.11028457545420838,
+            "thickness_um": 0.41110938910639894,
+            "submicron": 0.7382044864664442,
+            "body_5um_fraction": 0.000950129773822766,
+            "backing_visibility": 0.9335120457738628,
+            "free_relief_span_um": 1.5616932511329626,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.25544871794871793,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.925,
+                "share_at_least_half": 0.8833124215809285,
+                "share_at_least_one": 0.44291091593475534,
+                "share_reaching_window_end": 0.7515683814303639
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9749058971141782,
+                "share_at_least_one": 0.8557089084065245,
+                "share_reaching_window_end": 0.9473023839397742
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603,
+          "rgb_delta": {
+            "max_rgb_code": 73,
+            "pixels_above_five": 130,
+            "fraction_above_five": 8.419689119170984e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3869,
+            "shift_p99_mm": 9.312862866007769e-06,
+            "shift_max_mm": 1.0264300573023766e-05
+          }
+        },
+        {
+          "laid": 197.87925,
+          "pickup": 0.0,
+          "moved": 87.87324446536357,
+          "blue_picked": 0.0,
+          "blue_laid": 197.87925168878877,
+          "blue_held": 1063.6046512262217,
+          "held": 1063.60465,
+          "balance_error": 0.000263,
+          "positive_displaced": 33.346453390744436,
+          "positive_tagged_displaced": 33.346453390744436,
+          "signed_displacement": -3.7261918262032623e-07,
+          "signed_tagged_displacement": -3.7261918262032623e-07,
+          "new_five_um_mm2": 19.822500000000005,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 6.800323749182566,
+            "valleys": 191.04975827681395,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.00396273637374861,
+            "thickness_um": 2.4791895184155046,
+            "submicron": 0.3157675194660734,
+            "body_5um_fraction": 0.12513904338153503,
+            "backing_visibility": 0.7011306409369904,
+            "free_relief_span_um": 6.819027825444937,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0955128205128205,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.6,
+                "share_at_least_half": 0.5704697986577181,
+                "share_at_least_one": 0.14093959731543623,
+                "share_reaching_window_end": 0.5369127516778524
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.7986577181208053,
+                "share_at_least_one": 0.6174496644295302,
+                "share_reaching_window_end": 0.8557046979865772
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2618589743589744,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.675,
+                "share_at_least_half": 0.7074663402692778,
+                "share_at_least_one": 0.2741738066095471,
+                "share_reaching_window_end": 0.627906976744186
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9290085679314566,
+                "share_at_least_one": 0.7552019583843329,
+                "share_reaching_window_end": 0.9522643818849449
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118,
+          "rgb_delta": {
+            "max_rgb_code": 76,
+            "pixels_above_five": 270,
+            "fraction_above_five": 0.0001748704663212435
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9324,
+            "supported_positions": 9134,
+            "shift_p99_mm": 2.412626388678268e-05,
+            "shift_max_mm": 3.479539261166803e-05
+          }
+        },
+        {
+          "laid": 5.84471,
+          "pickup": 0.0,
+          "moved": 4.499897872562087,
+          "blue_picked": 0.0,
+          "blue_laid": 5.844707198244888,
+          "blue_held": 1057.759728549954,
+          "held": 1057.75973,
+          "balance_error": 0.000478,
+          "positive_displaced": 1.617015238329217,
+          "positive_tagged_displaced": 1.617015238329217,
+          "signed_displacement": -2.322842293511762e-09,
+          "signed_tagged_displacement": -2.322842293511762e-09,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.05629771998642607,
+            "valleys": 5.788409478258527,
+            "crests": 0.0
+          },
+          "late": {
+            "gaps": 0.1103540971449759,
+            "thickness_um": 0.09101285186453588,
+            "submicron": 0.8885335558027437,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9836757829468029,
+            "free_relief_span_um": 0.49022025167942024,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2689102564102564,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.675,
+                "share_at_least_half": 0.7568533969010727,
+                "share_at_least_one": 0.4302741358760429,
+                "share_reaching_window_end": 0.5458879618593564
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9845053635280095,
+                "share_at_least_one": 0.9833134684147795,
+                "share_reaching_window_end": 0.9892729439809297
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb_delta": {
+            "max_rgb_code": 76,
+            "pixels_above_five": 325,
+            "fraction_above_five": 0.00021049222797927462
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3868,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          },
+          "rgb": "1da02d827e6eadd815aa65731a13514591a4a24f492657f822339206e9625119"
+        }
+      ],
+      "Scumble": [
+        {
+          "laid": 799.08752,
+          "pickup": 0.0,
+          "moved": 173.7763884079482,
+          "blue_picked": 0.0,
+          "blue_laid": 799.0875208440278,
+          "blue_held": 1524.6695191077888,
+          "held": 1524.66952,
+          "balance_error": 5e-06,
+          "positive_displaced": 66.12033306904404,
+          "positive_tagged_displaced": 66.12033306904404,
+          "signed_displacement": -7.034200999456175e-08,
+          "signed_tagged_displacement": -7.034200999456175e-08,
+          "new_five_um_mm2": 82.33500000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 326.9763175974179,
+            "valleys": 0.0,
+            "crests": 437.1208114366047
+          },
+          "late": {
+            "gaps": 0.0015294771968854283,
+            "thickness_um": 8.541310215097822,
+            "submicron": 0.06669447534297368,
+            "body_5um_fraction": 0.721357063403782,
+            "backing_visibility": 0.35630323708606865,
+            "free_relief_span_um": 18.460121124982827,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.7990384615384616,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9518652226233454,
+                "share_at_least_one": 0.8543922984356197,
+                "share_reaching_window_end": 0.927797833935018
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 1.0,
+                "share_at_least_one": 1.0,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.26474358974358975,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.975,
+                "share_at_least_half": 0.7372881355932204,
+                "share_at_least_one": 0.47578692493946734,
+                "share_reaching_window_end": 0.7021791767554479
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9285714285714286,
+                "share_at_least_one": 0.8559322033898306,
+                "share_reaching_window_end": 0.9358353510895884
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708,
+          "rgb_delta": {
+            "max_rgb_code": 72,
+            "pixels_above_five": 8,
+            "fraction_above_five": 5.1813471502590676e-06
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9352,
+            "supported_positions": 9191,
+            "shift_p99_mm": 1.0687962132356187e-05,
+            "shift_max_mm": 1.984009342032752e-05
+          }
+        },
+        {
+          "laid": 235.03116,
+          "pickup": 0.0,
+          "moved": 62.88825549875261,
+          "blue_picked": 0.0,
+          "blue_laid": 235.03116524702216,
+          "blue_held": 1289.6384912844571,
+          "held": 1289.63849,
+          "balance_error": 0.00013578096877608914,
+          "positive_displaced": 24.20296546769197,
+          "positive_tagged_displaced": 24.20296546769197,
+          "signed_displacement": -8.0365109456082e-08,
+          "signed_tagged_displacement": -8.0365109456082e-08,
+          "new_five_um_mm2": 28.560625000000005,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 235.03116524702216
+          },
+          "late": {
+            "gaps": 0.007855951056729699,
+            "thickness_um": 3.11183493462213,
+            "submicron": 0.24879495736002966,
+            "body_5um_fraction": 0.20263255469039673,
+            "backing_visibility": 0.6491532850678127,
+            "free_relief_span_um": 8.82264131521806,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.20833333333333334,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.1,
+                "share_at_least_half": 0.8215384615384616,
+                "share_at_least_one": 0.536923076923077,
+                "share_reaching_window_end": 0.7415384615384616
+              },
+              "following": {
+                "median_widths": 1.9125,
+                "share_at_least_half": 0.9384615384615385,
+                "share_at_least_one": 0.9061538461538462,
+                "share_reaching_window_end": 0.9538461538461539
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2548076923076923,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.8415094339622642,
+                "share_at_least_one": 0.5308176100628931,
+                "share_reaching_window_end": 0.680503144654088
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9584905660377359,
+                "share_at_least_one": 0.9584905660377359,
+                "share_reaching_window_end": 0.9861635220125786
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313,
+          "rgb_delta": {
+            "max_rgb_code": 73,
+            "pixels_above_five": 44,
+            "fraction_above_five": 2.8497409326424872e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9296,
+            "supported_positions": 9062,
+            "shift_p99_mm": 1.9792361100880198e-05,
+            "shift_max_mm": 2.4282578220885542e-05
+          }
+        },
+        {
+          "laid": 28.09459,
+          "pickup": 0.0,
+          "moved": 12.556893424117147,
+          "blue_picked": 0.0,
+          "blue_laid": 28.094586032130447,
+          "blue_held": 1261.5439335118629,
+          "held": 1261.54393,
+          "balance_error": 0.00016402867800024978,
+          "positive_displaced": 5.241476253819629,
+          "positive_tagged_displaced": 5.241476253819629,
+          "signed_displacement": -1.1826941204162722e-08,
+          "signed_tagged_displacement": -1.1826941204162722e-08,
+          "new_five_um_mm2": 0.10500000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 28.094586032130447
+          },
+          "late": {
+            "gaps": 0.11028457545420838,
+            "thickness_um": 0.41125812913779,
+            "submicron": 0.7381813125695217,
+            "body_5um_fraction": 0.000950129773822766,
+            "backing_visibility": 0.9334914125055641,
+            "free_relief_span_um": 1.5622379422187784,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.25544871794871793,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.925,
+                "share_at_least_half": 0.8833124215809285,
+                "share_at_least_one": 0.44291091593475534,
+                "share_reaching_window_end": 0.7515683814303639
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9749058971141782,
+                "share_at_least_one": 0.8557089084065245,
+                "share_reaching_window_end": 0.9473023839397742
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603,
+          "rgb_delta": {
+            "max_rgb_code": 73,
+            "pixels_above_five": 94,
+            "fraction_above_five": 6.088082901554404e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3869,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          }
+        },
+        {
+          "laid": 197.98432,
+          "pickup": 0.0,
+          "moved": 87.90557315680712,
+          "blue_picked": 0.0,
+          "blue_laid": 197.98431829242057,
+          "blue_held": 1063.559317580136,
+          "held": 1063.55932,
+          "balance_error": 0.000139,
+          "positive_displaced": 33.36415951767949,
+          "positive_tagged_displaced": 33.36415951767949,
+          "signed_displacement": -3.009753379856761e-07,
+          "signed_tagged_displacement": -3.009753379856761e-07,
+          "new_five_um_mm2": 19.845000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 197.9551528990413
+          },
+          "late": {
+            "gaps": 0.00396273637374861,
+            "thickness_um": 2.4816862273705693,
+            "submicron": 0.31553578049684833,
+            "body_5um_fraction": 0.1253707823507601,
+            "backing_visibility": 0.700955565846768,
+            "free_relief_span_um": 6.828637329116463,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0955128205128205,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.6,
+                "share_at_least_half": 0.5704697986577181,
+                "share_at_least_one": 0.14093959731543623,
+                "share_reaching_window_end": 0.5369127516778524
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.7986577181208053,
+                "share_at_least_one": 0.6174496644295302,
+                "share_reaching_window_end": 0.8557046979865772
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2618589743589744,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.625,
+                "share_at_least_half": 0.7050183598531212,
+                "share_at_least_one": 0.211750305997552,
+                "share_reaching_window_end": 0.5997552019583844
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9290085679314566,
+                "share_at_least_one": 0.7527539779681762,
+                "share_reaching_window_end": 0.9522643818849449
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118,
+          "rgb_delta": {
+            "max_rgb_code": 76,
+            "pixels_above_five": 233,
+            "fraction_above_five": 0.00015090673575129533
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9324,
+            "supported_positions": 9134,
+            "shift_p99_mm": 2.373710508133552e-05,
+            "shift_max_mm": 3.479539261166803e-05
+          }
+        },
+        {
+          "laid": 5.84033,
+          "pickup": 0.0,
+          "moved": 4.4947330187268335,
+          "blue_picked": 0.0,
+          "blue_laid": 5.840325935932499,
+          "blue_held": 1057.7187823820104,
+          "held": 1057.71878,
+          "balance_error": 0.000348,
+          "positive_displaced": 1.615893402245028,
+          "positive_tagged_displaced": 1.615893402245028,
+          "signed_displacement": -4.925545665779296e-09,
+          "signed_tagged_displacement": -4.925545665779296e-09,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 5.840325935932499
+          },
+          "late": {
+            "gaps": 0.1103540971449759,
+            "thickness_um": 0.09093920219967219,
+            "submicron": 0.8885567296996663,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9836877204197514,
+            "free_relief_span_um": 0.49028184264898295,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2689102564102564,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.675,
+                "share_at_least_half": 0.7568533969010727,
+                "share_at_least_one": 0.4302741358760429,
+                "share_reaching_window_end": 0.5458879618593564
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9845053635280095,
+                "share_at_least_one": 0.9833134684147795,
+                "share_reaching_window_end": 0.9892729439809297
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb_delta": {
+            "max_rgb_code": 76,
+            "pixels_above_five": 295,
+            "fraction_above_five": 0.00019106217616580312
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3868,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          },
+          "rgb": "bda78b47005ae42941051282411ae37291883b82a751227cf4aa57c3b1be35a0"
+        }
+      ],
+      "Combined": [
+        {
+          "laid": 799.21829,
+          "pickup": 0.0,
+          "moved": 173.79196129841796,
+          "blue_picked": 0.0,
+          "blue_laid": 799.2182949794699,
+          "blue_held": 1524.5387400127947,
+          "held": 1524.53874,
+          "balance_error": 1.2e-05,
+          "positive_displaced": 66.13623018004631,
+          "positive_tagged_displaced": 66.13623018004631,
+          "signed_displacement": 1.7188203482731979e-07,
+          "signed_tagged_displacement": 1.7188203482731979e-07,
+          "new_five_um_mm2": 82.32437500000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 332,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 690.099782635359,
+            "crests": 73.83956916959951
+          },
+          "late": {
+            "gaps": 0.0015294771968854283,
+            "thickness_um": 8.538869724565206,
+            "submicron": 0.06669447534297368,
+            "body_5um_fraction": 0.7211948461253245,
+            "backing_visibility": 0.3563705053107805,
+            "free_relief_span_um": 18.45442642867565,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.798397435897436,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9526294660778803,
+                "share_at_least_one": 0.8550782818145323,
+                "share_reaching_window_end": 0.9285427539140907
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 1.0,
+                "share_at_least_one": 0.9995985547972702,
+                "share_reaching_window_end": 1.0
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.26506410256410257,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.975,
+                "share_at_least_half": 0.7363966142684402,
+                "share_at_least_one": 0.4752116082224909,
+                "share_reaching_window_end": 0.7013301088270859
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9262394195888755,
+                "share_at_least_one": 0.8536880290205562,
+                "share_reaching_window_end": 0.9334945586457074
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 7708,
+          "rgb_delta": {
+            "max_rgb_code": 72,
+            "pixels_above_five": 44,
+            "fraction_above_five": 2.8497409326424872e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9352,
+            "supported_positions": 9191,
+            "shift_p99_mm": 7.34121739712847e-05,
+            "shift_max_mm": 0.0001055093130946299
+          }
+        },
+        {
+          "laid": 234.97056,
+          "pickup": 0.0,
+          "moved": 62.88540285588999,
+          "blue_picked": 0.0,
+          "blue_laid": 234.970561220794,
+          "blue_held": 1289.5680888096258,
+          "held": 1289.56809,
+          "balance_error": 0.000102,
+          "positive_displaced": 24.201505473491775,
+          "positive_tagged_displaced": 24.201505473491775,
+          "signed_displacement": -2.1451973331032548e-07,
+          "signed_tagged_displacement": -2.1451973331032548e-07,
+          "new_five_um_mm2": 28.549375000000005,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 330,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 32.02132007865062,
+            "crests": 202.9492411421439
+          },
+          "late": {
+            "gaps": 0.007855951056729699,
+            "thickness_um": 3.1111348479662904,
+            "submicron": 0.24884130515387468,
+            "body_5um_fraction": 0.20253985910270672,
+            "backing_visibility": 0.6491950762332271,
+            "free_relief_span_um": 8.820904753264038,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.20833333333333334,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.1,
+                "share_at_least_half": 0.8215384615384616,
+                "share_at_least_one": 0.536923076923077,
+                "share_reaching_window_end": 0.7415384615384616
+              },
+              "following": {
+                "median_widths": 1.9125,
+                "share_at_least_half": 0.9384615384615385,
+                "share_at_least_one": 0.9061538461538462,
+                "share_reaching_window_end": 0.9538461538461539
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2548076923076923,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 1.375,
+                "share_at_least_half": 0.8415094339622642,
+                "share_at_least_one": 0.5308176100628931,
+                "share_reaching_window_end": 0.680503144654088
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9584905660377359,
+                "share_at_least_one": 0.9584905660377359,
+                "share_reaching_window_end": 0.9861635220125786
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8313,
+          "rgb_delta": {
+            "max_rgb_code": 73,
+            "pixels_above_five": 80,
+            "fraction_above_five": 5.1813471502590674e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9296,
+            "supported_positions": 9062,
+            "shift_p99_mm": 2.1375924264712374e-05,
+            "shift_max_mm": 2.4282578220885542e-05
+          }
+        },
+        {
+          "laid": 28.08397,
+          "pickup": 0.0,
+          "moved": 12.554297924026733,
+          "blue_picked": 0.0,
+          "blue_laid": 28.08397454625588,
+          "blue_held": 1261.4842124249853,
+          "held": 1261.48421,
+          "balance_error": 4e-06,
+          "positive_displaced": 5.239966981944223,
+          "positive_tagged_displaced": 5.239966981944223,
+          "signed_displacement": 1.204935667908913e-08,
+          "signed_tagged_displacement": 1.204935667908913e-08,
+          "new_five_um_mm2": 0.10500000000000002,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 28.08397454625588
+          },
+          "late": {
+            "gaps": 0.11028457545420838,
+            "thickness_um": 0.4111095126787678,
+            "submicron": 0.7382276603633667,
+            "body_5um_fraction": 0.000950129773822766,
+            "backing_visibility": 0.9335119123072436,
+            "free_relief_span_um": 1.5616940975189184,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.25544871794871793,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.925,
+                "share_at_least_half": 0.8833124215809285,
+                "share_at_least_one": 0.44291091593475534,
+                "share_reaching_window_end": 0.7515683814303639
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9749058971141782,
+                "share_at_least_one": 0.8557089084065245,
+                "share_reaching_window_end": 0.9473023839397742
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1603,
+          "rgb_delta": {
+            "max_rgb_code": 73,
+            "pixels_above_five": 130,
+            "fraction_above_five": 8.419689119170984e-05
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3869,
+            "shift_p99_mm": 9.312862866007769e-06,
+            "shift_max_mm": 1.0264300573023766e-05
+          }
+        },
+        {
+          "laid": 197.95652,
+          "pickup": 0.0,
+          "moved": 87.90148171385455,
+          "blue_picked": 0.0,
+          "blue_laid": 197.95652246938013,
+          "blue_held": 1063.5273729920175,
+          "held": 1063.52737,
+          "balance_error": 0.000322,
+          "positive_displaced": 33.36128728575462,
+          "positive_tagged_displaced": 33.36128728575462,
+          "signed_displacement": -3.26509084214166e-07,
+          "signed_tagged_displacement": -3.26509084214166e-07,
+          "new_five_um_mm2": 19.840625000000003,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 331,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 11.15398974378264,
+            "crests": 186.7733671439477
+          },
+          "late": {
+            "gaps": 0.00396273637374861,
+            "thickness_um": 2.4813394931308475,
+            "submicron": 0.3155821282906934,
+            "body_5um_fraction": 0.1253707823507601,
+            "backing_visibility": 0.7009833345016356,
+            "free_relief_span_um": 6.8272605437785385,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0955128205128205,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.6,
+                "share_at_least_half": 0.5704697986577181,
+                "share_at_least_one": 0.14093959731543623,
+                "share_reaching_window_end": 0.5369127516778524
+              },
+              "following": {
+                "median_widths": 1.475,
+                "share_at_least_half": 0.7986577181208053,
+                "share_at_least_one": 0.6174496644295302,
+                "share_reaching_window_end": 0.8557046979865772
+              }
+            },
+            "color_tracks": {
+              "coverage": 0.2618589743589744,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.625,
+                "share_at_least_half": 0.7050183598531212,
+                "share_at_least_one": 0.211750305997552,
+                "share_reaching_window_end": 0.5997552019583844
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9290085679314566,
+                "share_at_least_one": 0.7527539779681762,
+                "share_reaching_window_end": 0.9522643818849449
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 8118,
+          "rgb_delta": {
+            "max_rgb_code": 76,
+            "pixels_above_five": 274,
+            "fraction_above_five": 0.00017746113989637306
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9324,
+            "supported_positions": 9134,
+            "shift_p99_mm": 2.412626388678268e-05,
+            "shift_max_mm": 3.479539261166803e-05
+          }
+        },
+        {
+          "laid": 5.83843,
+          "pickup": 0.0,
+          "moved": 4.493286955080509,
+          "blue_picked": 0.0,
+          "blue_laid": 5.838433272407455,
+          "blue_held": 1057.6887672104515,
+          "held": 1057.68877,
+          "balance_error": 0.000495,
+          "positive_displaced": 1.6153019038080303,
+          "positive_tagged_displaced": 1.6153019038080303,
+          "signed_displacement": 3.819644184277493e-10,
+          "signed_tagged_displacement": 3.819644184277493e-10,
+          "new_five_um_mm2": 0.0,
+          "lost_five_um_mm2": 0.0,
+          "pressure_solves": 328,
+          "direct_volume_by_rule": {
+            "ordinary": 0.0,
+            "valleys": 0.0,
+            "crests": 5.838433272407455
+          },
+          "late": {
+            "gaps": 0.1103540971449759,
+            "thickness_um": 0.09090955411811247,
+            "submicron": 0.8885567296996663,
+            "body_5um_fraction": 0.0,
+            "backing_visibility": 0.9836930514351359,
+            "free_relief_span_um": 0.4900913313031195,
+            "height_ground_fit": null,
+            "thickness_tracks": {
+              "coverage": 0.0,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": null,
+              "following": null
+            },
+            "color_tracks": {
+              "coverage": 0.2689102564102564,
+              "sampled_sites": 3120,
+              "length_widths": 2.0,
+              "fixed": {
+                "median_widths": 0.675,
+                "share_at_least_half": 0.7568533969010727,
+                "share_at_least_one": 0.4302741358760429,
+                "share_reaching_window_end": 0.5458879618593564
+              },
+              "following": {
+                "median_widths": 2.0,
+                "share_at_least_half": 0.9845053635280095,
+                "share_at_least_one": 0.9833134684147795,
+                "share_reaching_window_end": 0.9892729439809297
+              }
+            }
+          },
+          "overlapping_neighbor_samples": 1601,
+          "rgb_delta": {
+            "max_rgb_code": 76,
+            "pixels_above_five": 337,
+            "fraction_above_five": 0.00021826424870466322
+          },
+          "path_change": {
+            "contact_changed": 0,
+            "positions": 9268,
+            "supported_positions": 3868,
+            "shift_p99_mm": 8.6316745750311e-06,
+            "shift_max_mm": 9.770392207996901e-06
+          },
+          "rgb": "e94f3f7cfe36bc192654f744e977088bff4c2db285f559c246905871e2e2e4c7"
+        }
+      ]
+    }
+  }
+}

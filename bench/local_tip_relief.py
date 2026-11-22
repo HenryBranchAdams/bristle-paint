@@ -198,7 +198,7 @@ def configure_slope(brush, mm_per_unit, strength):
 
 
 def compare(doc, samples, strengths, *, crop, prefix=1, wipe=None, target=None,
-            configure=configure_slope, path_summary=None):
+            configure=configure_slope, path_summary=None, read=measures):
     """Replay matched arms from one saved starting state, with the control first."""
     results, views = {}, []
     actions = doc["actions"][prefix:]
@@ -233,7 +233,7 @@ def compare(doc, samples, strengths, *, crop, prefix=1, wipe=None, target=None,
                         configure(brush, pitch * grid, gain)
                         report = []
                         for i, action in enumerate(case["actions"][prefix:]):
-                            row, paths, fields = measures(brush, action, rect, step)
+                            row, paths, fields = read(brush, action, rect, step)
                             row["overlapping_neighbor_samples"] = overlaps(paths, radii)
                             if path_summary is not None:
                                 row["motion"] = path_summary(paths, action, pitch, len(radii))

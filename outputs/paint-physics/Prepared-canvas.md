@@ -170,6 +170,29 @@ PYTHONPATH=engine python3 bench/coat_relief.py snapshot /tmp/relief-snapshot
 PYTHONPATH=engine python3 bench/coat_relief_workload.py /tmp/relief-workload
 ```
 
+### Fill valleys and scumble from one charge
+
+A temporary kernel tries both receiving rules at each tip. It subtracts the weaker preference from the stronger one. A loaded tip can favor low sites on the surface as it stood before the stroke. A lightly supplied tip can favor rises in the firm surface. The weighted requests keep the same total before the brush's finite stores and transfer limits apply. Each arm uses the ordinary oil-fast pressure solver. [Trial and measurements](../../bench/combined_relief.py)
+
+Five pulls shared a single charge. On the full-charge sequence, 91% of the first pull's direct deposit used the valley rule. The second used the crest rule for 84%, and the last three used it for at least 93%. Across 50 and 25 µm cells and a halved motion step, no pull on the modeled primer changed gross delivery by more than 0.4%. On the second pull, the share of strongest-color sites connecting for a brush width fell from 59–70% to 34–45%. At the firmer fourth landing it rose from 29–42% to 52–76%. The fourth pull let more of the light backing show at essentially the same mean film thickness. The same loaded sequence changed little on smooth ground. [Whole marks and native crops](evidence/combined-relief/loaded.png) · [Full-charge counts, gaps, thickness and backing](evidence/combined-relief/loaded.json) · [Partial charge](evidence/combined-relief/partial.json) · [Smooth control](evidence/combined-relief/smooth.json)
+
+On four measured patches of finished oil relief, the combination reduced the simulated loaded stroke's free-surface span by 6–13 µm at 50 µm pitch. It increased the light pass's remaining backing contrast by 3.5–5.1 percentage points. On the smooth control the same contrast changed by less than one percentage point. Relief also changed on the smooth panel after a prior coat. The four scan windows represent spatial variation across one aged painting. Repeat variation in the wet marks remains unmeasured. [Scan provenance](Measured-underpaint.md) · [Loaded, light, wet and set comparisons at both pitches](evidence/combined-relief/measured.json)
+
+Wet pickup and blue on both receiver prints stayed within 0.4% of oil-fast. At the registered time during the crossing, total pressure relocation in each of the front and side bands stayed within 1%. The first receiver print developed pale flecks. Across the three samplings they occupied 9.1–10.2% of the fixed body crop and still contained paint. Direct transfer left about 6.6 µm less paint at those sites, and pressure moved a small amount back. Relief fill alone gave the same pattern. Scumbling alone changed at most one sampled site by that criterion. A pale site had less than 40% remaining backing contrast with oil-fast and at least five percentage points more with the candidate. [Crossing and both prints](evidence/combined-relief/Wet-crossing.png) · [Fixed-crop backing and material readouts](evidence/combined-relief/receiver_detail.json) · [Timed pressure bands](evidence/combined-relief/timed_relief.json)
+
+Limiting the valley preference left each site with at least 75% of its original direct request before transfer limits. Pale flecks fell to 0.6–0.9% of the print crop at all three samplings. The second pull kept its shorter color tracks. The loaded relief span still fell by 2.4–4.5 µm on the four scanned surfaces at 50 µm. Wet pickup and both prints stayed within 0.4% of oil-fast, and total pressure relocation in each timed band stayed within 0.1%. The cap is a sensitivity control. A wet-height and backing comparison on the chosen prepared ground would show how much redistribution a loaded passage can tolerate.
+
+**Keep oil-fast for painting.** The combined rule and capped version each went through ten successive narrow-brush strokes over existing paint in *Thaw at Dusk II*. The long bands and similar endings persisted at native size. The capped version changed fewer than 0.5% of the final crop's pixels by more than five RGB codes at either movement step. The coupon effects still need confirmation on a prepared panel with documented relief, film thickness and backing. [Native painting comparison](evidence/combined-relief/Painting-passage.png) · [Paint and pickup by stroke](evidence/combined-relief/painting.json)
+
+Run these from the repository root with NumPy, Pillow and FFmpeg for the measured scan.
+
+```sh
+for comparison in loaded partial smooth wet timed_relief receiver_detail painting measured
+do
+  PYTHONPATH=engine:bench python3 bench/combined_relief.py "$comparison" /tmp/bristle-combined-relief
+done
+```
+
 ### Compare the same surface at release and after rest
 
 The registered scan readout separates the part of the wet surface that follows the bare weave from the height variation that falls elsewhere. I ran the same loaded model stroke with both transfer rules on the prepared proxy and the smooth control. Both arms used the same experimental capillary settings during the stroke and through a three-second rest. The reported patch is 3.5 × 1.8 mm at 50 µm material pitch. An exposed witness stayed bare at both times. [Registered scan readout](Registered-capture.md#measure-how-much-of-the-ground-pattern-survives)
