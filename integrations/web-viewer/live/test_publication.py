@@ -6,6 +6,7 @@ from socket import create_connection
 import struct
 import sys
 from tempfile import TemporaryDirectory
+from threading import Event
 from time import perf_counter, sleep
 import unittest
 from urllib.parse import urlsplit
@@ -29,6 +30,7 @@ class LiveTest(unittest.TestCase):
         self.assets.mkdir()
         (self.assets / "index.html").write_text("live test")
         self.study = json.loads((VIEWER / "fixtures/study.json").read_text())
+        self.study["leveling"] = dict(capillary_rate=.003, yield_threshold=0)
         self.session = self.open_session("study")
         self.bridge = LiveSurface(self.session, self.assets, 0, CROP)
         self.session.on_commit = self.bridge.committed
@@ -99,8 +101,10 @@ class LiveTest(unittest.TestCase):
         self.session.handle(dict(op="wait", id="rest", seconds=.1))
         rest = apply(pad, self.committed_frame(5, pad))
         self.assertGreater(rest.stamp.native_ms, pad.stamp.native_ms)
+        self.assertNotEqual(rest.height, pad.height)
         engine = self.session.engine
         before = (self.session.revision, self.session.digest, engine.stats(), engine.brush_inventory("flat"))
+        self.assertEqual(self.bridge.capture(self.session).height, rest.height)
         capture = rest.layout.capture
         direct_height = engine.surface("free_surface_um", capture)
         self.assertEqual(rest.height, struct.pack(f"<{len(direct_height)}f", *direct_height))
@@ -116,6 +120,34 @@ class LiveTest(unittest.TestCase):
         self.assertIsInstance(replaced, Snapshot)
         self.assertNotEqual(rest.layout.epoch, replaced.layout.epoch)
         self.assertEqual(apply(rest, replaced, replace_epoch=True), replaced)
+
+    def test_encoder_backlog_coalesces_to_latest(self):
+        entered = Event()
+        release = Event()
+        publish = self.bridge.publish
+
+        def delayed(target):
+            if target.stamp.revision == 1:
+                entered.set()
+                if not release.wait(5):
+                    raise RuntimeError("test timed out before releasing encoder")
+            publish(target)
+
+        self.bridge.publish = delayed
+        ground = self.committed_frame(0)
+        try:
+            self.perform(0)
+            self.assertTrue(entered.wait(2))
+            self.perform(1)
+            self.perform(2)
+            self.perform(3)
+            with self.bridge.condition:
+                pending, _ = self.bridge.pending
+                self.assertEqual(pending.stamp.revision, 4)
+            self.assertEqual(self.committed_frame(0), ground)
+        finally:
+            release.set()
+        self.assertIsInstance(self.committed_frame(4, ground), Snapshot)
 
     def test_slow_connections_leave_writer_and_cleanup_independent(self):
         clients = []
