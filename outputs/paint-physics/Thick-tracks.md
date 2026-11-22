@@ -66,6 +66,22 @@ At fixed charge, the 180 µm setup improved the light deposit on prepared ground
 
 Six gestures from *A Break in the Squall*, with their original two loads, produced similar silhouettes and a similar thick-to-thin transition at 500 and 180 µm. The 180 µm replay had slightly more irregular edges. Pickup rose 11% and pressure displacement rose 22% across those passes, while retained canvas paint fell 2%. The archive image locates the gestures within the painting. The paired tests accumulate their own paint on fresh prepared ground. [Actual gesture comparison](evidence/indent-sensitivity/Painting-passage.png) · [Per-stroke measurements](evidence/indent-sensitivity/painting-passage.json)
 
+## Vary the tip's delivery rate with bristle stiffness
+
+Wang and colleagues dipped composite synthetic brushes 10 mm and pressed them against paper at a 45° angle with a reported 30% deformation. Their stiffer brushes took up less and released faster. They also report that longer fibres extended the line for the same paint volume. This gives a direction for a component test. The reported comparisons use different composite brushes and several liquids. The paper identifies one as paint. The experiment leaves the rate law and release of individual bristles on a loaded oil flat open. [Wang et al., methods and Figures 1 and 5](https://www.researchgate.net/publication/348316910_Paint_release_control_of_brush)
+
+The numerical control scales the current interior-tip outlet by the reciprocal of each simulated bristle's existing flex coefficient. It keeps the capacity-weighted mean multiplier at one, with identical starting tip, belly and exterior stocks. The reverse arm favors the flexible tips. Contact geometry, pickup and pressure routing use the ordinary rules. The scale is empirical. It changes how soon individual reservoirs can spend paint during travel, without changing their capacities or their inlet from the belly.
+
+| Prepared ground, 50 µm | Share of first direct tip paint from the stiffer half | Third wiped deposit, native units | Strong blue in third body | Median thick path across late window |
+| --- | ---: | ---: | ---: | ---: |
+| Oil-fast | 37.7% | 69.59 | 7.3% | 2.00 widths |
+| Faster stiff tips | 49.2% | 67.31 | 8.4% | 2.00 widths |
+| Faster flexible tips | 28.3% | 67.10 | 5.7% | 2.00 widths |
+
+The faster stiff tips made a little more strong blue on the third wiped pull on both supports. The same color effect survived the 25 µm grid and the halved handle step. Thick paths still connected across all two-width windows, and the wiped pulls gained zero strong breaks that resumed along the same lane. Both rate changes left more paint in the belly after the third pull and weakened its total deposit. First-pull loaded delivery stayed within 1.2% on both supports. The tagged wet crossing changed pickup by less than 0.05%, displaced volume by less than 0.13%, and each of the two clean blue prints by less than 0.34% across the three samplings. [Native wiped turns and two receiver controls](evidence/stiffness-delivery/Three-pulls.png) · [Clean measurements](evidence/stiffness-delivery/clean.json) · [Wet measurements](evidence/stiffness-delivery/wet.json)
+
+The previously untested *Thaw at Dusk II* passage uses the 0.85 mm edge over accumulated paint. Two original strokes precede the three compared strokes from the same charge. Faster stiff tips cut the amount of the tagged charge reaching those three strokes by 11–17% at both motion steps. Gross deposit fell by just 3–4%, and at most three native pixels changed by five or more RGB codes across the comparison crop. Bulk pickup and clean-strip results can miss that change in which paint the brush delivers. Keep oil-fast. A physical follow-up can compare the same flat with two exposed bristle lengths and matched weighed charges, logging footprint and local release during each pull so stiffness and starting inventory can be evaluated independently. [Native painting comparison](evidence/stiffness-delivery/Thaw-II-passage.png) · [Paint and pigment in both replays](evidence/stiffness-delivery/painting.json)
+
 ```sh
 python3 bench/thick_track_sources.py
 python3 bench/rolling_withdrawal.py
@@ -80,4 +96,7 @@ python3 bench/rolling_withdrawal.py --fast --export /path/to/rolling-pulls.json
 python3 bench/indent_sensitivity.py
 python3 bench/indent_tooth_split.py
 python3 bench/indent_tooth_split.py --controls
+python3 bench/stiffness_delivery.py clean /path/to/results
+python3 bench/stiffness_delivery.py wet /path/to/results
+python3 bench/stiffness_delivery.py painting /path/to/results
 ```

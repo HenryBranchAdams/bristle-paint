@@ -81,6 +81,8 @@ def fixture(folder):
             pulls.append(dict(sample_id=f"{name}-mark-{i+1}",release_revision=rev,
                               coupon_xywh_mm=[left,0,15,15],width=design["straight"]["width"],
                               times_since_release_s=[0.] if i<2 else [0.,.11,.33]))
+        if name == "repeat":
+            pulls[1]["width"] = dict(pulls[1]["width"], start_xy_mm=[1.6,6.5], end_xy_mm=[13.6,6.5])
         pulls[0]["contact_trace"] = dict(sample_ms=8., maximum_offset_ms=2.)
         if name == "first":
             pulls[0]["contact_trace"]["include_firm_centers"] = True
@@ -149,6 +151,26 @@ def contact_capture(folder, bundle, run, material, width):
     return path.name
 
 
+def coverage_capture(folder, run, pull, material, painted_width, elapsed, cells, *, missing=False):
+    pitch = 15. / cells
+    edges = np.linspace(0., 15., cells+1)
+    center = pull["width"]["start_xy_mm"][1]
+    low, high = center-painted_width/2, center+painted_width/2
+    covered_y = np.maximum(0., np.minimum(edges[1:], high)-np.maximum(edges[:-1], low))
+    coverage = np.broadcast_to(np.clip(covered_y[:,None]/pitch, 0., 1.), (cells, cells))
+    valid = np.ones((cells, cells), dtype=bool)
+    if missing:
+        # Leave some of the first 2 mm interval unobserved.
+        valid[:, round(2./pitch)] = False
+    path = folder / f'{pull["sample_id"]}-coverage.npz'
+    np.savez_compressed(path, sample_id=pull["sample_id"], brush_id=material["brush_id"],
+                        paint_lot=material["paint_lot"], support_id=run["support_id"], time_origin="end_of_stroke",
+                        basis="wet_height_above_threshold", threshold_um=pull["width"]["threshold_um"],
+                        elapsed_s=elapsed, origin_xy_mm=[0.,0.], pitch_xy_mm=[pitch,pitch],
+                        covered_fraction=coverage, valid=valid)
+    return path.name
+
+
 def verify(folder):
     design=fixture(folder)
     path=folder/"design.json"
@@ -184,6 +206,12 @@ def verify(folder):
         if i==1:
             del pulls[2]["paint_on_brush_after_mg"]
         pulls[0]["registered_contact"] = contact_capture(folder, target, run, design["material"], 3. + .4 * i)
+        for j, pull in enumerate(pulls):
+            if i==2 and j>0:
+                continue
+            pull["registered_coverage"] = coverage_capture(
+                folder, run, run["pulls"][j], design["material"], 4.+i,
+                (.11 if i==0 else .33) if j==2 else 0., 150 if i==1 else 75, missing=(i==1 and j==0))
         measured.append({**{k:run[k] for k in ("sample_id","support_id","condition_id","ground_scan_id")},"pulls":pulls})
     obs=dict(format="flat-brush-observations/1",material=design["material"],successive_pulls=measured)
     observations_at_crossing = {phase: {place: dict(inventory[phase][place]) for place in ("brush", "canvas")}
@@ -227,6 +255,21 @@ def verify(folder):
     assert prepared["pulls"][2]["returned_brush_mass_mg"]["n"]==1
     assert prepared["pulls"][2]["returned_brush_mass_mg"]["repeat_sd_mg"] is None
     assert smooth["pulls"][0]["coupon_mass_mg"]["n"]==1
+
+    prepared_coverage, smooth_coverage = result["repeat_coverage"]
+    assert prepared_coverage["support_id"] == "prepared" and smooth_coverage["support_id"] == "smooth"
+    shared, = prepared_coverage["pulls"][0]
+    incomplete, paired, *_ = shared["bins"]
+    assert incomplete["sample_ids"] == ["first-mark-1"] and incomplete["n"] == 1
+    assert incomplete["repeat_sd_width_mm"] is None and incomplete["repeat_sd_gap_fraction"] is None
+    assert paired["n"] == 2 and paired["sample_ids"] == ["first-mark-1", "repeat-mark-1"]
+    np.testing.assert_allclose([paired["mean_width_mm"], paired["repeat_sd_width_mm"],
+                                paired["mean_gap_fraction"], paired["repeat_sd_gap_fraction"]],
+                               [4.5, 1./np.sqrt(2), 1.-4.5/8., 1./(8.*np.sqrt(2))], atol=1e-10, rtol=0.)
+    assert [r["start_xy_mm"][1] for r in prepared_coverage["pulls"][1]] == [7.5, 6.5]
+    assert [r["elapsed_s"] for r in prepared_coverage["pulls"][2]] == [.11, .33]
+    for separate in prepared_coverage["pulls"][1:] + smooth_coverage["pulls"]:
+        assert all(all(row["n"] == 1 for row in summary["bins"]) for summary in separate)
 
     contact = result["runs"][0]["pulls"][0]["contact"]
     assert (contact["matched"], contact["unmatched"], contact["paired_bounds"]) == (3, 1, 1)
@@ -285,6 +328,7 @@ def verify(folder):
     assert target.read_bytes()==frozen
     relief = verify_crossing_relief(folder, design, meta)
     return dict(repeat_mass=result["repeat_mass"], repeat_contact=result["repeat_contact"],
+                repeat_coverage=result["repeat_coverage"],
                 contact_control={k:v for k,v in contact.items() if k != "frames"},
                 crossing_control=crossing_score, relief_control=relief)
 

@@ -290,12 +290,43 @@ def by_specimen(observed, frozen):
     return observed_by_id
 
 
-def repeat_summary(runs):
+def coverage_repeats(pulls, corridors):
+    groups = {}
+    for pull in pulls:
+        scored = pull["width_and_depletion"]
+        if scored is None:
+            continue
+        spec = corridors[pull["sample_id"]]
+        key = (tuple(spec["start_xy_mm"]), tuple(spec["end_xy_mm"]), spec["width_mm"], spec["bins"],
+               scored["threshold_um"], scored["elapsed_s"])
+        groups.setdefault(key, []).append((pull["sample_id"], scored["bins"]))
+    comparisons = []
+    for (start, end, width, count, threshold, elapsed), group in groups.items():
+        bins = []
+        for index in range(count):
+            observed = [(sample, rows[index]) for sample, rows in group if rows[index]["scored_area_fraction"] == 1.]
+            widths = [row["measured_effective_width_mm"] for _, row in observed]
+            gaps = [row["measured_gap_fraction"] for _, row in observed]
+            residuals = [row["predicted_effective_width_mm"]-row["measured_effective_width_mm"]
+                         for _, row in observed]
+            bins.append(dict(distance_mm=group[0][1][index]["distance_mm"],
+                             sample_ids=[sample for sample, _ in observed], n=len(observed),
+                             mean_width_mm=mean(widths) if widths else None,
+                             repeat_sd_width_mm=stdev(widths) if len(widths)>1 else None,
+                             mean_gap_fraction=mean(gaps) if gaps else None,
+                             repeat_sd_gap_fraction=stdev(gaps) if len(gaps)>1 else None,
+                             mean_width_residual_mm=mean(residuals) if residuals else None))
+        comparisons.append(dict(start_xy_mm=start, end_xy_mm=end, width_mm=width, threshold_um=threshold,
+                                elapsed_s=elapsed, sample_ids=[sample for sample, _ in group], bins=bins))
+    return comparisons
+
+
+def repeat_summary(runs, corridors):
     groups={}
     for run in runs:
         key=(run["support_id"],run["condition_id"])
         groups.setdefault(key,[]).append(run)
-    summaries, contacts = [], []
+    summaries, contacts, coverage = [], [], []
     for (support,condition),group in groups.items():
         pulls=[]
         for stage in range(3):
@@ -314,7 +345,10 @@ def repeat_summary(runs):
         if any("contact" in pull for run in group for pull in run["pulls"]):
             contacts.append(dict(**identity, pulls=[contact_trials.repeats([run["pulls"][i] for run in group])
                                                    for i in range(3)]))
-    return summaries, contacts
+        measured = [coverage_repeats([run["pulls"][i] for run in group], corridors) for i in range(3)]
+        if any(measured):
+            coverage.append(dict(**identity, pulls=measured))
+    return summaries, contacts, coverage
 
 
 def score(prediction_path, observations_path):
@@ -421,10 +455,13 @@ def score(prediction_path, observations_path):
                 observations_sha256=digest(observation_bytes),observed_files_sha256=measured_digests,
                 kernel=meta["kernel"],scale=meta["scale"],material=material,straight=straight_score,crossing=landings)
     if scored_runs:
-        mass, contact = repeat_summary(scored_runs)
+        corridors = {p["sample_id"]: p["width"] for run in frozen_runs for p in run["pulls"]}
+        mass, contact, coverage = repeat_summary(scored_runs, corridors)
         result["successive_pulls"] = dict(runs=scored_runs, repeat_mass=mass)
         if contact:
             result["successive_pulls"]["repeat_contact"] = contact
+        if coverage:
+            result["successive_pulls"]["repeat_coverage"] = coverage
     return result
 
 
