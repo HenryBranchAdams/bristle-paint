@@ -7,6 +7,7 @@ struct BrushFeed {
     double wet_length_widths = 0;
     double recharge_seconds = 1;
     double tip_affinity = 1;
+    bool local_light_contact = false;
     bool active() const { return wet_length_widths > 0; }
 
     static double swept_volume(double tip_volume, double contact_travel, double wet_length) {

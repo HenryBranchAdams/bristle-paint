@@ -20,6 +20,8 @@ def footprint(xy, radius, width, height):
     """Visit the core of the projected path only, at native material sites."""
     lo = np.maximum(0, np.floor(xy.min(axis=0) - radius).astype(int))
     hi = np.minimum((width, height), np.ceil(xy.max(axis=0) + radius).astype(int)+1)
+    if (hi <= lo).any():
+        return np.empty(0, dtype=int), np.empty(0, dtype=int)
     y, x = np.mgrid[lo[1]:hi[1], lo[0]:hi[0]]
     points = np.column_stack([(x+.5).ravel(), (y+.5).ravel()])
     hit = np.any(np.sum((points[:, None] - xy[None])**2, axis=-1) <= radius**2, axis=1)

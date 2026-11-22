@@ -1,0 +1,649 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "gesture": {
+    "op": "stroke",
+    "brush": "flat",
+    "points": [
+      [
+        0.0,
+        56.0,
+        100.0,
+        0.04827586206896553,
+        90,
+        0.85
+      ],
+      [
+        28.782287822878228,
+        79.02583025830259,
+        100.0,
+        0.2,
+        90,
+        0.85
+      ],
+      [
+        460.51660516605165,
+        509.43173431734317,
+        100.0,
+        0.2,
+        90,
+        0.85
+      ],
+      [
+        487.0848708487085,
+        536.0,
+        100.0,
+        0.0,
+        90,
+        0.85
+      ]
+    ]
+  },
+  "arms": [
+    [
+      "Oil-fast",
+      0
+    ],
+    [
+      "Local demand",
+      1
+    ],
+    [
+      "Local demand and footprint",
+      2
+    ],
+    [
+      "Local print, separate pickup",
+      3
+    ]
+  ],
+  "results": {
+    "prepared/4/1": {
+      "Oil-fast": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 8.88009,
+          "active_donor": 8.88009084114357,
+          "tagged_on_brush": 237.52442514896393,
+          "balance_error": 1.1e-05,
+          "sites_printed_by_multiple_tips": 9258,
+          "opposite_events": 0,
+          "rgb_sha256": "b31d2e90d5eff653488958da05197cc24a9ab07378c6fcb9bd756025883e950b"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 39.93305,
+          "active_donor": 39.933051889859755,
+          "tagged_on_brush": 206.47151404619217,
+          "balance_error": 0.000108,
+          "sites_printed_by_multiple_tips": 2771,
+          "opposite_events": 0,
+          "rgb_sha256": "b8f16c9df20b016d57b7256f11bf423e23ebcf63c847c81211c9fa75e5170c44"
+        }
+      ],
+      "Local demand": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 39.77669,
+          "active_donor": 39.77669108684664,
+          "tagged_on_brush": 206.627841681242,
+          "balance_error": 6.169959192448005e-06,
+          "sites_printed_by_multiple_tips": 9559,
+          "opposite_events": 0,
+          "rgb_sha256": "6959795a601b32886c22b0ad2c23f7995012d5d3e9473f686baa8fc64ce2014a"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 39.77589,
+          "active_donor": 39.775888477226,
+          "tagged_on_brush": 206.62867331504822,
+          "balance_error": 0.000104,
+          "sites_printed_by_multiple_tips": 2773,
+          "opposite_events": 0,
+          "rgb_sha256": "92d2323ff57356a3dfd5e77cb8c8cbba0c24b5cd7cdb51273d52efafa36a1d4b"
+        }
+      ],
+      "Local demand and footprint": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.07708,
+          "active_donor": 40.0770811048761,
+          "tagged_on_brush": 206.32746198773384,
+          "balance_error": 1.644631885255876e-05,
+          "sites_printed_by_multiple_tips": 2830,
+          "opposite_events": 0,
+          "rgb_sha256": "f942ef33b48bf27e095dc459c9661af92e6cac02871e991376640983d3ee95e4"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.07708,
+          "active_donor": 40.0770811048761,
+          "tagged_on_brush": 206.32746198773384,
+          "balance_error": 8.5e-05,
+          "sites_printed_by_multiple_tips": 2830,
+          "opposite_events": 0,
+          "rgb_sha256": "f942ef33b48bf27e095dc459c9661af92e6cac02871e991376640983d3ee95e4"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.07708,
+          "active_donor": 40.0770811048761,
+          "tagged_on_brush": 206.32746198773384,
+          "balance_error": 1.644631885255876e-05,
+          "sites_printed_by_multiple_tips": 2830,
+          "opposite_events": 0,
+          "rgb_sha256": "f942ef33b48bf27e095dc459c9661af92e6cac02871e991376640983d3ee95e4"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.07708,
+          "active_donor": 40.0770811048761,
+          "tagged_on_brush": 206.32746198773384,
+          "balance_error": 8.5e-05,
+          "sites_printed_by_multiple_tips": 2830,
+          "opposite_events": 0,
+          "rgb_sha256": "f942ef33b48bf27e095dc459c9661af92e6cac02871e991376640983d3ee95e4"
+        }
+      ]
+    },
+    "prepared/4/0.5": {
+      "Oil-fast": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 8.88583,
+          "active_donor": 8.885827547549889,
+          "tagged_on_brush": 237.51875364780426,
+          "balance_error": 5.448901225690861e-05,
+          "sites_printed_by_multiple_tips": 9320,
+          "opposite_events": 0,
+          "rgb_sha256": "9a1726cdd66b68157f1a2feb655d8c599cea9ba35efcb77c9ed349e0b3b34dcc"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.12995,
+          "active_donor": 40.12994685228206,
+          "tagged_on_brush": 206.27459394931793,
+          "balance_error": 0.000116,
+          "sites_printed_by_multiple_tips": 2778,
+          "opposite_events": 0,
+          "rgb_sha256": "80e02f15e81cdde281699ca93243229cd9acce612878b563e362c5bd337d04cb"
+        }
+      ],
+      "Local demand": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 39.80023,
+          "active_donor": 39.80022692349063,
+          "tagged_on_brush": 206.60431987047195,
+          "balance_error": 2e-05,
+          "sites_printed_by_multiple_tips": 9631,
+          "opposite_events": 0,
+          "rgb_sha256": "b75faa484fc5869ee12d5f5697323ad8ef2b82266a34c3acda0063ce5ac00ca4"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 39.96894,
+          "active_donor": 39.96894274593245,
+          "tagged_on_brush": 206.43558430671692,
+          "balance_error": 0.000102,
+          "sites_printed_by_multiple_tips": 2778,
+          "opposite_events": 0,
+          "rgb_sha256": "fdb6473caca68f680f179514819ed8e1c9f8e01b6fb6a1b7b428307e443ae3a9"
+        }
+      ],
+      "Local demand and footprint": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.27227,
+          "active_donor": 40.27226767370711,
+          "tagged_on_brush": 206.13223254680634,
+          "balance_error": 2.7e-05,
+          "sites_printed_by_multiple_tips": 2833,
+          "opposite_events": 0,
+          "rgb_sha256": "267e72a67cb2401614a8ba9b940b2b8be0d8ae4cd16f91c627f96513eab395b5"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.27227,
+          "active_donor": 40.27226767370711,
+          "tagged_on_brush": 206.13223254680634,
+          "balance_error": 7.5e-05,
+          "sites_printed_by_multiple_tips": 2833,
+          "opposite_events": 0,
+          "rgb_sha256": "267e72a67cb2401614a8ba9b940b2b8be0d8ae4cd16f91c627f96513eab395b5"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.27227,
+          "active_donor": 40.27226767370711,
+          "tagged_on_brush": 206.13223254680634,
+          "balance_error": 2.7e-05,
+          "sites_printed_by_multiple_tips": 2833,
+          "opposite_events": 0,
+          "rgb_sha256": "267e72a67cb2401614a8ba9b940b2b8be0d8ae4cd16f91c627f96513eab395b5"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.27227,
+          "active_donor": 40.27226767370711,
+          "tagged_on_brush": 206.13223254680634,
+          "balance_error": 7.5e-05,
+          "sites_printed_by_multiple_tips": 2833,
+          "opposite_events": 0,
+          "rgb_sha256": "267e72a67cb2401614a8ba9b940b2b8be0d8ae4cd16f91c627f96513eab395b5"
+        }
+      ]
+    },
+    "prepared/8/1": {
+      "Oil-fast": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 8.87377,
+          "active_donor": 8.8737744881181,
+          "tagged_on_brush": 237.53074300289154,
+          "balance_error": 1e-05,
+          "sites_printed_by_multiple_tips": 36393,
+          "opposite_events": 0,
+          "rgb_sha256": "731eb49a3ecacf8700f3401fedf061f48d6856fa76b8865821e08702410f0fe8"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 39.8864,
+          "active_donor": 39.88640309958994,
+          "tagged_on_brush": 206.51812064647675,
+          "balance_error": 6.5e-05,
+          "sites_printed_by_multiple_tips": 10392,
+          "opposite_events": 0,
+          "rgb_sha256": "900c8503dbdaf96b496fd967550555f9c7bbceb3821b05546d745bc01fbb0313"
+        }
+      ],
+      "Local demand": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 39.75829,
+          "active_donor": 39.75829397591409,
+          "tagged_on_brush": 206.64623123407364,
+          "balance_error": 2e-06,
+          "sites_printed_by_multiple_tips": 37625,
+          "opposite_events": 0,
+          "rgb_sha256": "f264e4c09dfbc67548215ffe2b1ef57d131090dc4e93a9e6c8e388ce3c33a94d"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 39.72979,
+          "active_donor": 39.729794049081555,
+          "tagged_on_brush": 206.67477148771286,
+          "balance_error": 0.000107,
+          "sites_printed_by_multiple_tips": 10396,
+          "opposite_events": 0,
+          "rgb_sha256": "b047526fe08de14f05bf45276f08078189d5936a570b6b06bfc3944f7292ac86"
+        }
+      ],
+      "Local demand and footprint": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.02486,
+          "active_donor": 40.024860498932725,
+          "tagged_on_brush": 206.3796862065792,
+          "balance_error": 2.0077980167343412e-05,
+          "sites_printed_by_multiple_tips": 10709,
+          "opposite_events": 0,
+          "rgb_sha256": "cbb6601aa63bedf339d365cc294c7474b83224d7d6e5e53feaffa61617795127"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.02486,
+          "active_donor": 40.024860498932725,
+          "tagged_on_brush": 206.3796862065792,
+          "balance_error": 8.8e-05,
+          "sites_printed_by_multiple_tips": 10709,
+          "opposite_events": 0,
+          "rgb_sha256": "cbb6601aa63bedf339d365cc294c7474b83224d7d6e5e53feaffa61617795127"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.02486,
+          "active_donor": 40.024860498932725,
+          "tagged_on_brush": 206.3796862065792,
+          "balance_error": 2.0077980167343412e-05,
+          "sites_printed_by_multiple_tips": 10709,
+          "opposite_events": 0,
+          "rgb_sha256": "cbb6601aa63bedf339d365cc294c7474b83224d7d6e5e53feaffa61617795127"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.02486,
+          "active_donor": 40.024860498932725,
+          "tagged_on_brush": 206.3796862065792,
+          "balance_error": 8.8e-05,
+          "sites_printed_by_multiple_tips": 10709,
+          "opposite_events": 0,
+          "rgb_sha256": "cbb6601aa63bedf339d365cc294c7474b83224d7d6e5e53feaffa61617795127"
+        }
+      ]
+    },
+    "smooth/4/1": {
+      "Oil-fast": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 9.57264,
+          "active_donor": 9.572638615050092,
+          "tagged_on_brush": 236.83186519145966,
+          "balance_error": 2.3e-05,
+          "sites_printed_by_multiple_tips": 9151,
+          "opposite_events": 0,
+          "rgb_sha256": "5f72830419cb0ab358fec3049f80cd02210ab55ba42cb278011dc6a57e586bb1"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.35538,
+          "active_donor": 40.355378689738906,
+          "tagged_on_brush": 206.04914546012878,
+          "balance_error": 6.6e-05,
+          "sites_printed_by_multiple_tips": 2764,
+          "opposite_events": 0,
+          "rgb_sha256": "4f19a8eb5687990d2ffebfe3249dca6939d24e1bf6c4edba6c13545a4edcfdc7"
+        }
+      ],
+      "Local demand": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 41.23646,
+          "active_donor": 41.23645614800916,
+          "tagged_on_brush": 205.1680982708931,
+          "balance_error": 2.7581781864682853e-05,
+          "sites_printed_by_multiple_tips": 9466,
+          "opposite_events": 0,
+          "rgb_sha256": "c6d4ca5f30ae1143d339ff4912b813dbf2cf99f437dabd5a0c07691de01ae1f8"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.20688,
+          "active_donor": 40.20688197258919,
+          "tagged_on_brush": 206.19764053821564,
+          "balance_error": 6.4e-05,
+          "sites_printed_by_multiple_tips": 2766,
+          "opposite_events": 0,
+          "rgb_sha256": "9954129736064b65681a5939936b5e3551a097722a0c7f9abc2ea42e2be823e3"
+        }
+      ],
+      "Local demand and footprint": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.48709,
+          "active_donor": 40.48709370305829,
+          "tagged_on_brush": 205.9174487888813,
+          "balance_error": 1.6e-05,
+          "sites_printed_by_multiple_tips": 2824,
+          "opposite_events": 0,
+          "rgb_sha256": "1cac82c77edd27c64fc50c98634866370b8675e65bd002a206869096434131f0"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.48709,
+          "active_donor": 40.48709370305829,
+          "tagged_on_brush": 205.9174487888813,
+          "balance_error": 8.4e-05,
+          "sites_printed_by_multiple_tips": 2824,
+          "opposite_events": 0,
+          "rgb_sha256": "1cac82c77edd27c64fc50c98634866370b8675e65bd002a206869096434131f0"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.48709,
+          "active_donor": 40.48709370305829,
+          "tagged_on_brush": 205.9174487888813,
+          "balance_error": 1.6e-05,
+          "sites_printed_by_multiple_tips": 2824,
+          "opposite_events": 0,
+          "rgb_sha256": "1cac82c77edd27c64fc50c98634866370b8675e65bd002a206869096434131f0"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.48709,
+          "active_donor": 40.48709370305829,
+          "tagged_on_brush": 205.9174487888813,
+          "balance_error": 8.4e-05,
+          "sites_printed_by_multiple_tips": 2824,
+          "opposite_events": 0,
+          "rgb_sha256": "1cac82c77edd27c64fc50c98634866370b8675e65bd002a206869096434131f0"
+        }
+      ]
+    },
+    "smooth/4/0.5": {
+      "Oil-fast": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 9.58405,
+          "active_donor": 9.584050460822837,
+          "tagged_on_brush": 236.8204082250595,
+          "balance_error": 6.806295633055015e-05,
+          "sites_printed_by_multiple_tips": 9164,
+          "opposite_events": 0,
+          "rgb_sha256": "f8eca7e913533738727f37c3edc9c02e2a21fe70ed12ac6182418721c0e3c385"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.53088,
+          "active_donor": 40.53087720495947,
+          "tagged_on_brush": 205.87368094921112,
+          "balance_error": 0.000133,
+          "sites_printed_by_multiple_tips": 2781,
+          "opposite_events": 0,
+          "rgb_sha256": "b4c4b974027a530a42173495329690166b4e463a1c11a100c02487e9add7ec78"
+        }
+      ],
+      "Local demand": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 41.25206,
+          "active_donor": 41.252059551967996,
+          "tagged_on_brush": 205.15250262618065,
+          "balance_error": 3.6e-05,
+          "sites_printed_by_multiple_tips": 9480,
+          "opposite_events": 0,
+          "rgb_sha256": "7660972b437cc8ca66927ef449b55514e7e1ce94bd6819d2a1dfc72090ef16fc"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.38013,
+          "active_donor": 40.38013389339065,
+          "tagged_on_brush": 206.02437311410904,
+          "balance_error": 8.2e-05,
+          "sites_printed_by_multiple_tips": 2781,
+          "opposite_events": 0,
+          "rgb_sha256": "73c98a2dfcef3f7a102c28e25fb22d68c8329af0787315d7cd5a014525a0a212"
+        }
+      ],
+      "Local demand and footprint": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.66656,
+          "active_donor": 40.66656147318464,
+          "tagged_on_brush": 205.7379876077175,
+          "balance_error": 2.2435470498294308e-05,
+          "sites_printed_by_multiple_tips": 2841,
+          "opposite_events": 0,
+          "rgb_sha256": "30e3a331ec1de2b683cc27d628299185915a5c6c43c157e3b7f2889b3f33e33d"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.66656,
+          "active_donor": 40.66656147318464,
+          "tagged_on_brush": 205.7379876077175,
+          "balance_error": 0.000124,
+          "sites_printed_by_multiple_tips": 2841,
+          "opposite_events": 0,
+          "rgb_sha256": "30e3a331ec1de2b683cc27d628299185915a5c6c43c157e3b7f2889b3f33e33d"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.66656,
+          "active_donor": 40.66656147318464,
+          "tagged_on_brush": 205.7379876077175,
+          "balance_error": 2.2435470498294308e-05,
+          "sites_printed_by_multiple_tips": 2841,
+          "opposite_events": 0,
+          "rgb_sha256": "30e3a331ec1de2b683cc27d628299185915a5c6c43c157e3b7f2889b3f33e33d"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.66656,
+          "active_donor": 40.66656147318464,
+          "tagged_on_brush": 205.7379876077175,
+          "balance_error": 0.000124,
+          "sites_printed_by_multiple_tips": 2841,
+          "opposite_events": 0,
+          "rgb_sha256": "30e3a331ec1de2b683cc27d628299185915a5c6c43c157e3b7f2889b3f33e33d"
+        }
+      ]
+    },
+    "smooth/8/1": {
+      "Oil-fast": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 9.57157,
+          "active_donor": 9.571575692445997,
+          "tagged_on_brush": 236.8329300880432,
+          "balance_error": 2.2e-05,
+          "sites_printed_by_multiple_tips": 36022,
+          "opposite_events": 0,
+          "rgb_sha256": "fa98dc771488cae8e05487cc1eae2e0c2fd22dfb3af12085220fe9609f875e47"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.32209,
+          "active_donor": 40.322094034678194,
+          "tagged_on_brush": 206.08240261673927,
+          "balance_error": 3.8e-05,
+          "sites_printed_by_multiple_tips": 10351,
+          "opposite_events": 0,
+          "rgb_sha256": "07ca957c85b8d4b249745b6c893b9b1e26280323882ed7c808d2770324d91a56"
+        }
+      ],
+      "Local demand": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 41.22872,
+          "active_donor": 41.2287206595945,
+          "tagged_on_brush": 205.17581164836884,
+          "balance_error": 5.597709559879149e-06,
+          "sites_printed_by_multiple_tips": 37267,
+          "opposite_events": 0,
+          "rgb_sha256": "10209feca26b2e37cb4337ff4dd3dbd1a8ec32b960eb65dc22bbfc5a37bc2545"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.17302,
+          "active_donor": 40.17301549810355,
+          "tagged_on_brush": 206.2314930856228,
+          "balance_error": 5e-05,
+          "sites_printed_by_multiple_tips": 10353,
+          "opposite_events": 0,
+          "rgb_sha256": "942a898748c069e9ead035ff13aee82bdc1f9c7b1cd176c6c0f407f73bade3df"
+        }
+      ],
+      "Local demand and footprint": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.44257,
+          "active_donor": 40.44257042617424,
+          "tagged_on_brush": 205.96194317936897,
+          "balance_error": 1.3066186340893182e-05,
+          "sites_printed_by_multiple_tips": 10642,
+          "opposite_events": 0,
+          "rgb_sha256": "ba0992eb488a4f5add97065b8c13bff9e24e021364385f62278d174ea3db99e6"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.44257,
+          "active_donor": 40.44257042617424,
+          "tagged_on_brush": 205.96194317936897,
+          "balance_error": 5.6e-05,
+          "sites_printed_by_multiple_tips": 10642,
+          "opposite_events": 0,
+          "rgb_sha256": "ba0992eb488a4f5add97065b8c13bff9e24e021364385f62278d174ea3db99e6"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "incoming": 246.40453,
+          "opposite_contacts": 0,
+          "laid": 40.44257,
+          "active_donor": 40.44257042617424,
+          "tagged_on_brush": 205.96194317936897,
+          "balance_error": 1.3066186340893182e-05,
+          "sites_printed_by_multiple_tips": 10642,
+          "opposite_events": 0,
+          "rgb_sha256": "ba0992eb488a4f5add97065b8c13bff9e24e021364385f62278d174ea3db99e6"
+        },
+        {
+          "incoming": 867.8217,
+          "opposite_contacts": 0,
+          "laid": 40.44257,
+          "active_donor": 40.44257042617424,
+          "tagged_on_brush": 205.96194317936897,
+          "balance_error": 5.6e-05,
+          "sites_printed_by_multiple_tips": 10642,
+          "opposite_events": 0,
+          "rgb_sha256": "ba0992eb488a4f5add97065b8c13bff9e24e021364385f62278d174ea3db99e6"
+        }
+      ]
+    }
+  }
+}

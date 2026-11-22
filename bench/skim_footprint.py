@@ -34,14 +34,14 @@ HOOKS = [
     ("        EllipticFootprint tip_area, pickup_area, sheet_area, flank_area;", """        EllipticFootprint tip_area, pickup_area, sheet_area, flank_area, original_area;
         if (integrate_footprint && change != 0 && stripe == 0)
             original_area = EllipticFootprint::oriented(tip_along, original_across, ux, uy, half_dx, half_dy);"""),
-    ("pickup_shape = stripe == 0 ? shape : pickup_norm *",
+    ("pickup_shape = stripe == 0 && !separate_pickup ? shape : pickup_norm *",
      """float unchanged_shape = shape;
                     if (change != 0 && stripe == 0) {
                         float across = (ux * ry - uy * rx) / original_across;
                         unchanged_shape = (integrate_footprint ? original_area.mean<false>(rx, ry, pitch)
                                               : std::max(0.f, 1.f - dx * dx - across * across)) * pickup_norm;
                     }
-                    pickup_shape = stripe == 0 ? unchanged_shape : pickup_norm *"""),
+                    pickup_shape = stripe == 0 && !separate_pickup ? unchanged_shape : pickup_norm *"""),
     ("                if (skim > 0) {\n                    // At light pressure", """                if (change > 0 && skim_dose_gain != 1.f)
                     demand *= 1.f + light_contact * (skim_dose_gain - 1.f);
                 if (skim > 0) {

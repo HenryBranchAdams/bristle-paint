@@ -1,0 +1,23 @@
+{
+  "actions": 131,
+  "strokes": 91,
+  "pixels": [
+    600,
+    300
+  ],
+  "seconds_for_import_and_open": 66.40977933397517,
+  "revision_id": "96d7d3f320db85b2c7eb30856d672a7dd9527f22520824eb67b5732665973a5a",
+  "kernel": "dd558b7a64b09d0c",
+  "png_sha256": "dc501cfc102e58f12b5bdf36492c32e2133299ecb7ee6b06c057ad78cf2b5154",
+  "standalone_replay_matches": true,
+  "supplied": 71271.13248,
+  "wiped": 54682.84184,
+  "on_paper": 14415.61465,
+  "balance_error": -0.006203,
+  "source": "The Last Light on the Sound.study.json.gz",
+  "source_sha256": "ff5bb29d4f4c0b1ff9f098fd3f6937da891696825e9e13a989f99693fb6509e8",
+  "prior_png_sha256": "a853516d3b0a4ac9a7b26b9453151dad35049d3f38e54d4aa184e1ed1f31e0a8",
+  "changed_pixels": 3608,
+  "changed_pixels_by_at_least_five": 706,
+  "maximum_channel_delta": 91
+}

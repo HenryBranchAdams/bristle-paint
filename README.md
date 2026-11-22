@@ -16,6 +16,8 @@ python3 paint.py serve my-oil.sqlite --oil-fast
 
 Oil-fast runs pressure-driven displacement during contact with the faster pressure solver. Choose `--oil` for a study that needs resting capillary flow during pauses. The journal saves the chosen setup at creation and uses it when reopened or forked. [Timing, image differences and wet carry](outputs/paint-physics/evidence/counterweight/README.md#saved-fast-pressure)
 
+For a light edge mark, load the working part of the ferrule with `range` and lean onto that edge. New oil journals use the charge near each bristle to set its light-contact print. [Partial-load and wet-crossing evidence](outputs/paint-physics/Local-light-contact.md)
+
 For the usual paint–inspect–adjust loop, send `{"op":"observe","crop":[40,103,200,100],"paint_summary":true}`. This returns a preview, the amount and mobile volume in the crop, positive cell count and, on the mapped ground, mean and peak thickness. A trace of paint counts as a positive cell. Use the preview to judge coverage and opacity. Add `"preview":false` to strokes when you plan to inspect a group afterward. Use `measure --layers` on a bounded crop and revision when you need deposit order. [Timings on six gestures from *A Break in the Squall*](outputs/paint-physics/Field-checkpoint.md)
 
 To see the same flat load, wipe, cross wet blue and continue from the red charge, render the [example sequence](studies/artist-flat.json).

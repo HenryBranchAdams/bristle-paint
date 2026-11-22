@@ -198,7 +198,7 @@ def cli(*args, requests=()):
 
 def recent_journals(folder):
     fixtures = ROOT / "tests/fixtures/recent-journals"
-    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4", "7a98f47")
+    commits = ("103c61a", "1bc74b1", "4eb9aa2", "22cf148", "9932012", "e0a9c84", "3401af7", "d8686f4", "7a98f47", "153ca3c")
     receipts = {}
     for commit in commits:
         original = folder / f"{commit}.sqlite"
@@ -674,6 +674,7 @@ def oil_journal(folder):
     study=json.loads((ROOT/"studies/artist-flat.json").read_text())
     study["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
     study["canvas"]["ground_map"]["surface_response"] = "local_relief"
+    study["brush_feed"]["light_contact"] = "local"
     parent,branch=folder/"blank-oil.sqlite",folder/"oil-fork.sqlite"
     empty=cli("serve",parent,"--oil",requests=[dict(op="quit")])[0]
     assert empty["revision"]==0 and empty["supplied"]==0
@@ -712,7 +713,8 @@ def oil_journal(folder):
     old_ground = {k: v for k, v in exported["canvas"]["ground_map"].items()
                   if k not in ("tip_transfer", "surface_response")}
     old_canvas = dict(exported["canvas"], ground_map=old_ground)
-    old_fast = dict(fast_config, canvas=old_canvas)
+    old_feed = {k: v for k, v in exported["brush_feed"].items() if k != "light_contact"}
+    old_fast = dict(fast_config, canvas=old_canvas, brush_feed=old_feed)
     previous_fast_doc = folder/"prior-oil-fast.json"
     previous_fast_doc.write_text(json.dumps(old_fast))
     previous_fast = folder/"prior-oil-fast.sqlite"
@@ -722,7 +724,7 @@ def oil_journal(folder):
     cli("export",previous_fast,previous_fast_export)
     assert json.loads(previous_fast_export.read_text()) == old_fast
     # Reopening a prior starter with --oil must retain its saved setup.
-    previous=dict(exported, canvas=old_canvas)
+    previous=dict(exported, canvas=old_canvas, brush_feed=old_feed)
     previous.pop("bundle_contact")
     old_file=folder/"prior-flat.json"
     old_file.write_text(json.dumps(previous))
@@ -753,6 +755,35 @@ def oil_journal(folder):
                 tuft_surface=exported["canvas"]["ground_map"]["tuft_surface"],
                 surface_response=exported["canvas"]["ground_map"]["surface_response"],
                 wet_tip_shape=exported["wet_tip_shape"],earlier_rgb=digest(original),current_rgb=digest(pixels[2]))
+
+
+def local_edge_journal(folder):
+    load = dict(op="load", brush="flat", color="#9ec9fa", amount=.38, tracer=1, tip_fraction=1,
+                coat_fraction=.15, range=[.70,.96])
+    far = dict(load, color="#ab4f2b", amount=.95, tracer=0, tip_fraction=0, coat_fraction=0, range=[0,.22])
+    pull = dict(op="stroke", brush="flat", points=[
+        [0,28,50,.05,90,.85], [28.8,39.5,50,.20,90,.85],
+        [460.5,254.7,50,.20,90,.85], [487.1,268,50,0,90,.85],
+    ])
+    original, branch = folder/"edge.sqlite", folder/"edge-spare-paint.sqlite"
+    quit_request = dict(op="quit")
+    cli("serve",original,"--oil-fast",requests=[dict(load,id="working-edge",if_revision=0),quit_request])
+    cli("fork",original,1,branch)
+    mark = cli("serve",original,requests=[dict(pull,id="paint",if_revision=1),quit_request])[1]
+    charged, same = cli("serve",branch,requests=[
+        dict(far,id="opposite-edge",if_revision=1), dict(pull,id="paint",if_revision=2), quit_request])[1:3]
+    assert charged["brushes"]["flat"]["load"] > mark["brushes"]["flat"]["load"]
+    assert mark["tracer"]["last_deposited"] > 0
+    assert mark["last_stroke"]["deposited"] == same["last_stroke"]["deposited"]
+    image_hash = digest(Path(mark["image"]).read_bytes())
+    assert image_hash == digest(Path(same["image"]).read_bytes())
+    assert max(abs(row["balance_error"]) for row in (mark,same)) < .001
+    doc = folder/"edge-export.json"
+    cli("export",branch,doc)
+    assert json.loads(doc.read_text())["brush_feed"]["light_contact"] == "local"
+    replay = cli("render",doc,folder/"edge-replay.png")[0]
+    assert replay["image_sha256"] == image_hash
+    return dict(deposited=mark["last_stroke"]["deposited"],image_sha256=image_hash,replay_matches=True)
 
 
 def lift_off_control():
@@ -1804,6 +1835,7 @@ def run(strict_reference=False,performance=False):
         receipt["cached_preview_journal"] = cached_preview_journal(folder)
         receipt["revise_stroke"] = revise_stroke_journal(folder)
         receipt["oil_journal"] = oil_journal(folder)
+        receipt["local_edge_journal"] = local_edge_journal(folder)
         receipt["contact_clock"] = contact_clock_control(folder)
         receipt["lift_off"] = lift_off_control()
         receipt["shape_lift"] = shaped_release_control(folder)

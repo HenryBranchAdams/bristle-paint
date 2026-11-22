@@ -96,7 +96,7 @@ def summary(rows):
             + (r["strong_resumptions"],) for r in rows]
 
 
-def clean(output, arms, samples, *, configure=arm, read_stroke=measure):
+def clean(output, arms, samples, *, configure=arm, read_stroke=measure, refine_wipes=("Wipe left",)):
     cases = (("Wipe left", .58, "alternating angle", .36),
              ("Even", .20, "straight", .20),
              ("Loaded", .58, "straight", .86))
@@ -110,7 +110,7 @@ def clean(output, arms, samples, *, configure=arm, read_stroke=measure):
             modes = {}
             for wipe, pressure, path, charge in cases:
                 name = f"{wipe}-{pressure:g}-{path}"
-                if (grid, step) != SAMPLES[0] and wipe != "Wipe left":
+                if (grid, step) != SAMPLES[0] and wipe not in refine_wipes:
                     continue
                 with Engine(doc) as brush:
                     brush.apply(dict(doc["actions"][0], amount=charge))
@@ -145,9 +145,10 @@ def clean(output, arms, samples, *, configure=arm, read_stroke=measure):
 
 def compare(doc, prefix, crop, step, plate, arms, *, configure=arm, read_stroke=measure, compare_pixels=False):
     actions = doc["actions"]
-    if len(actions) != prefix + 3:
-        raise ValueError("Expected exactly three comparison strokes")
-    scales = [None] * 3
+    comparison = actions[prefix:]
+    if not comparison or any(action["op"] != "stroke" for action in comparison):
+        raise ValueError("Expected a sequence of comparison strokes from one brush state")
+    scales = [None] * len(comparison)
     rows, panels = {}, []
     with TemporaryDirectory(dir=plate.parent) as scratch, Engine(doc) as brush:
         for action in actions[:prefix]:
@@ -161,7 +162,7 @@ def compare(doc, prefix, crop, step, plate, arms, *, configure=arm, read_stroke=
                     assert digest(brush, "flat") == parent
                     configure(brush, step, *settings)
                     readings, frames = [], []
-                    for j, action in enumerate(actions[prefix:]):
+                    for j, action in enumerate(comparison):
                         reading, rgb = read_stroke(brush, action, crop, step, scales[j], None)
                         readings.append(reading)
                         frames.append(rgb)

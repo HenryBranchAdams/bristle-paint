@@ -1,0 +1,17 @@
+{
+  "prior_commit": "153ca3c",
+  "prior_engine": "84444ff2ca73624488446a6a87d5295e389d2ddbb11545acfefb898925d6af5b",
+  "current_kernel": "dd558b7a64b09d0c",
+  "preserved_revision_ids": [
+    "6b273456fee39dc61ca7df7f11651b1598f877abc80fa8870ac42c9693472bd9",
+    "4054d0249ab8b6bdc1fcda4d1ec727b640911c4a734b4de3c263cd20edbe66ce"
+  ],
+  "rgb_byte_identical": true,
+  "material_archive_members_equal": {
+    "reopened": 18,
+    "continued": 18
+  },
+  "raw_metadata_preserved": true,
+  "original_oil_fast_reopens": true,
+  "fixture_sha256": "201f72a3d72ab45cc03c7117cf4d0a6bde51fd939d72c28cb76288582c82e179"
+}

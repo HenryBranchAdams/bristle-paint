@@ -418,6 +418,7 @@ struct Engine {
     std::vector<PressureSurface> pressure_surface;
     double squeezed_volume=0, squeezed_donor=0;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
+    std::vector<float> light_contact_skims;
     GroundContact contact_ground;
     double full_indent_um = 0, paint_unit_um = 0;
     bool relative_release = false;
@@ -1479,7 +1480,8 @@ struct Engine {
     }
     void touch(Hair &a, float x, float y, float travel, float fed_travel, float contact, float distance,
                float width, float t, float skim, float peel, float pressure, float ux, float uy,
-               float ferrule_x, float ferrule_y, float segment_dx = 0, float segment_dy = 0) {
+               float ferrule_x, float ferrule_y, float segment_dx = 0, float segment_dy = 0,
+               float pickup_skim = -1.f) {
         if (travel <= .0001f)
             return;
         float cap = a.tip_capacity;
@@ -1557,9 +1559,16 @@ struct Engine {
         float film_head = skin_fill * contact * pressure_head;
         float flank_flux = film_head > .018f ? std::min(a.skin.amount, outside * split) : 0.f;
         float flank_norm = 3.f / (pi * flank_width * flank_length);
+        // Keep the leading pickup face independent of the narrower local print.
+        const bool separate_pickup = pickup_skim >= 0.f && pickup_skim != skim;
+        float pickup_radius = separate_pickup
+            ? a.radius * (.64f + .49f * contact) *
+              (1.f + 3.6f * pickup_skim + .53f * ease(skin_fill * 1.8f) * contact)
+            : radius;
         float extent = peel > 0 ? std::max({tip_along, sheet_x, sheet_y}) : tip_along;
         if (flank_flux > 0)
             extent = std::max({extent, flank_length, flank_width});
+        if (separate_pickup) extent = std::max(extent, pickup_radius);
         float half_dx = sweep_footprint ? .5f * segment_dx : 0.f;
         float half_dy = sweep_footprint ? .5f * segment_dy : 0.f;
         x -= half_dx;
@@ -1571,11 +1580,11 @@ struct Engine {
         float norm = 1.f / (pi * tip_along * tip_across * .5f + .15f);
         // The leading face can collect wet paint across the bristle's entire
         // diameter even when only one side of its coating prints behind it.
-        float pickup_norm = 1.f / (pi * radius * radius * .5f + .15f);
+        float pickup_norm = 1.f / (pi * pickup_radius * pickup_radius * .5f + .15f);
         EllipticFootprint tip_area, pickup_area, sheet_area, flank_area;
         if (integrate_footprint || !contact_ground.limits.empty()) {
             tip_area = EllipticFootprint::oriented(tip_along, tip_across, ux, uy, half_dx, half_dy);
-            pickup_area = EllipticFootprint::oriented(radius, radius, 1, 0, half_dx, half_dy);
+            pickup_area = EllipticFootprint::oriented(pickup_radius, pickup_radius, 1, 0, half_dx, half_dy);
             if (sheet_flux > 0)
                 sheet_area = EllipticFootprint::oriented(sheet_x, sheet_y, ux, uy, half_dx, half_dy);
             if (flank_flux > 0)
@@ -1656,7 +1665,7 @@ struct Engine {
                 if (integrate_pickup) {
                     if (room > 0 && available > 0 && pickup_shape > 0) {
                         double grip = draw * pickup_shape * pickup_grip * (1. - .985*peel);
-                        double film = radius * travel * contact * pickup_shape * wet_core * (1.-peel);
+                        double film = pickup_radius * travel * contact * pickup_shape * wet_core * (1.-peel);
                         entrained = float(cell_area * integrated_pickup(depth,grip,film));
                     }
                 } else {
@@ -1665,7 +1674,7 @@ struct Engine {
                     if (split_wet_film && available > 0 && wet_core > 0 && pickup_shape > 0) {
                         // The sliding wet diameter intercepts a fraction of the mobile bed.
                         // Equal partition is the symmetric liquid-bridge approximation.
-                        float swept = 2.f * radius * travel * contact * pickup_shape;
+                        float swept = 2.f * pickup_radius * travel * contact * pickup_shape;
                         float exchange = .5f * available * wet_core * (1.f - peel) * -std::expm1(-swept);
                         entrained = std::max(entrained, exchange);
                     }
@@ -1728,9 +1737,9 @@ struct Engine {
                 Cell &c = canvas[size_t(iy) * w + ix];
                 float pickup_shape = 0;
                 if (c.exposed.amount > 0 || c.pass.amount > 0 || (pickup_undercoat && c.buried.amount > 0)) {
-                    pickup_shape = stripe == 0 ? shape : pickup_norm *
+                    pickup_shape = stripe == 0 && !separate_pickup ? shape : pickup_norm *
                         (integrate_footprint ? pickup_area.mean<false>(rx, ry, pitch)
-                                             : std::max(0.f, 1.f - (rx * rx + ry * ry) / (radius * radius)));
+                                             : std::max(0.f, 1.f - (rx * rx + ry * ry) / (pickup_radius * pickup_radius)));
                 }
                 float sheet = 0;
                 if (sheet_flux > 0 && integrate_footprint) {
@@ -2325,6 +2334,22 @@ struct Engine {
     // exponential time constant. A first-order follower at constant speed
     // lags by speed*tau. Cap that distance at the fully sliding deflection.
     static constexpr float tip_relax_seconds = .0125f*1.55f/.32f;
+    void sample_light_charge(const Brush &brush, float pressure_factor) {
+        light_contact_skims.resize(brush.hairs.size());
+        // Freeze one reading per pose before any hair releases paint. Two
+        // neighboring hairs share this local estimate, including at an edge.
+        for (size_t i=0;i<brush.hairs.size();++i) {
+            float stock=0.f, capacity=0.f;
+            const size_t begin=i ? i-1 : i, end=std::min(i+2,brush.hairs.size());
+            for (size_t j=begin;j<end;++j) {
+                const Hair &a=brush.hairs[j];
+                stock+=a.tip.amount+a.belly.amount+a.skin.amount+a.pocket.amount;
+                capacity+=a.tip_capacity+a.belly_capacity;
+            }
+            light_contact_skims[i]=pressure_factor*ease((.22f-stock/capacity)/.15f);
+        }
+    }
+
     void sample(Brush &b, ContactHistory &history, const Pose &p, float distance, float delta, float dx,
                 float dy, float t, double start_ms, bool airborne) {
         current_pose_ms = start_ms + p.ms;
@@ -2340,13 +2365,17 @@ struct Engine {
         // The load shared across the tuft distinguishes a depleted brush from a fresh one
         // touching the sheet with the same light pressure.
         float skim = 0.f;
+        bool local_print = false;
         if (pressure > 0.f && pressure < .59f) {
             float total = 0, capacity = 0;
             for (const Hair &a : b.hairs) {
                 total += a.tip.amount + a.belly.amount + a.skin.amount + a.pocket.amount;
                 capacity += a.tip_capacity + a.belly_capacity;
             }
-            skim = ease((.59f - pressure) / .32f) * ease((.22f - total / capacity) / .15f);
+            float pressure_factor = ease((.59f - pressure) / .32f);
+            skim = pressure_factor * ease((.22f - total / capacity) / .15f);
+            local_print = contact_feed.local_light_contact;
+            if (local_print) sample_light_charge(b,pressure_factor);
         }
         float splay = .56f + .51f * std::sqrt(pressure);
         float dt = float(std::max(0., p.ms - history.previous_ms) * .001);
@@ -2380,9 +2409,10 @@ struct Engine {
         auto stamp=[&](const Sweep &s,int i) {
             Hair &a=*s.hair;
             float f=float(i)/s.hops;
+            float print_skim = local_print ? blend(light_contact_skims[a.ordinal],skim,s.peel) : skim;
             touch(a,blend(s.old_x,a.x,f),blend(s.old_y,a.y,f),s.travel/s.hops,s.fed/s.hops,
-                  s.force,distance,b.width,t,skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn,
-                  (a.x-s.old_x)/s.hops,(a.y-s.old_y)/s.hops);
+                  s.force,distance,b.width,t,print_skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn,
+                  (a.x-s.old_x)/s.hops,(a.y-s.old_y)/s.hops,skim);
         };
         auto exchange=[&](const Sweep &s) {
             for (int i=1;i<=s.hops;++i) stamp(s,i);
@@ -2798,6 +2828,9 @@ void bp_set_brush_feed(Engine *e, int tool, double length_widths, double seconds
 }
 void bp_set_tip_affinity(Engine *e, int tool, double affinity) {
     e->brushes[tool].feed.tip_affinity = affinity;
+}
+void bp_set_local_light_contact(Engine *e, int tool) {
+    e->brushes[tool].feed.local_light_contact = true;
 }
 void bp_bundle_contact(Engine *e, double rest_seconds) {
     e->resolved_bundles=true;

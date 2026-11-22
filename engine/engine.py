@@ -124,6 +124,7 @@ def binding():
         "bp_squeeze_stats": (None, [ptr, ct.POINTER(ct.c_double)]),
         "bp_set_brush_feed": (None, [ptr, integer, ct.c_double, ct.c_double]),
         "bp_set_tip_affinity": (None, [ptr, integer, ct.c_double]),
+        "bp_set_local_light_contact": (None, [ptr, integer]),
         "bp_charge_capacity": (integer, [ptr, integer, ct.c_double]),
         "bp_load_coated": (integer, [ptr, integer, u32, ct.c_double, number, number, integer, number, number,
                                      ct.c_double, ct.c_double, integer, ct.POINTER(ct.c_double)]),
@@ -269,10 +270,14 @@ def charge_config(profile, ground, brushes):
 def feed_config(spec, brushes):
     keys = ("wet_length_widths", "recharge_seconds")
     def parameters(value):
-        fields(value, (*keys, "tip_affinity"), "brush_feed")
+        fields(value, (*keys, "tip_affinity", "light_contact"), "brush_feed")
         result = {k: number(value.get(k), k, 1e-9, 1e9) for k in keys}
         if "tip_affinity" in value:
             result["tip_affinity"] = number(value["tip_affinity"],"tip_affinity",1e-9,1e9)
+        if "light_contact" in value:
+            if value["light_contact"] != "local":
+                raise ValueError("brush_feed.light_contact must be local")
+            result["light_contact"] = value["light_contact"]
         return result
     if isinstance(spec, dict) and "by_brush" in spec:
         fields(spec, ("by_brush",), "brush_feed")
@@ -588,6 +593,8 @@ class Engine:
                 self.lib.bp_set_brush_feed(self.handle, index, profile["wet_length_widths"], profile["recharge_seconds"])
                 if "tip_affinity" in profile:
                     self.lib.bp_set_tip_affinity(self.handle,index,profile["tip_affinity"])
+                if "light_contact" in profile:
+                    self.lib.bp_set_local_light_contact(self.handle,index)
             if self.charge and name in self.charge.get("capacity_mm3",{}):
                 target = self.charge["capacity_mm3"][name] / self.volume_unit_mm3
                 if not self.lib.bp_charge_capacity(self.handle,index,target):

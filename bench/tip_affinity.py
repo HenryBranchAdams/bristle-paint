@@ -36,7 +36,8 @@ def arm(brush,step,affinity):
 
 def sheet(path, panels):
     width,height=panels[0][1][0].shape[1::-1]
-    page=Image.new("RGB",(8+len(panels)*(width+8),8+3*(height+22)),"#f8f5ee")
+    rows = max(len(frames) for _,frames in panels)
+    page=Image.new("RGB",(8+len(panels)*(width+8),8+rows*(height+22)),"#f8f5ee")
     label=ImageDraw.Draw(page)
     for j,(name,frames) in enumerate(panels):
         for i,frame in enumerate(frames):

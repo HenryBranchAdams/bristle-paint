@@ -1,0 +1,303 @@
+{
+  "kernel": "dd558b7a64b09d0c",
+  "arms": [
+    [
+      "Oil-fast",
+      0
+    ],
+    [
+      "Local print, separate pickup",
+      3
+    ]
+  ],
+  "results": {
+    "4/1": {
+      "Oil-fast": [
+        {
+          "laid": 397.04536,
+          "picked": 72.88404831487141,
+          "donor": 39.533870312394065,
+          "moved": 97.07651852779198,
+          "lift": 158.67284,
+          "error": 4.9128702968914695e-05,
+          "held": 33.350176104797114,
+          "remaining": 1999.59565,
+          "losses": 18,
+          "body_losses": 0,
+          "scale": 178.14642119993306,
+          "strong_resumptions": 0,
+          "rgb_sha256": "dcbd6c9e3b8d9615502a088f8e79bddace42393f4f2342c54cc1bce30c2a8623"
+        },
+        {
+          "laid": 127.86386,
+          "picked": 0.0,
+          "donor": 20.509851977083585,
+          "moved": 25.3016712925899,
+          "lift": 13.49172,
+          "error": 4.953672491936345e-05,
+          "held": 12.840324447108049,
+          "remaining": 1871.73178,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 172.73599973550807,
+          "strong_resumptions": 0,
+          "rgb_sha256": "a47b3b0e7486725c37006d0e54616b2d4c48f857b47eb1c5228a0e32fb8c01f0"
+        },
+        {
+          "laid": 113.41235,
+          "picked": 0.0,
+          "donor": 7.36928740565208,
+          "moved": 24.884983995434684,
+          "lift": 13.71025,
+          "error": 5.054564318385246e-05,
+          "held": 5.471038047032984,
+          "remaining": 1758.31946,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 176.38308356900063,
+          "strong_resumptions": 0,
+          "rgb_sha256": "1c6190d62fc15f78682e7f0c2ffa55ac6a31d31f4e93ebe309fa92fdc57fc194"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "laid": 397.04536,
+          "picked": 72.88404831487141,
+          "donor": 39.533870312394065,
+          "moved": 97.07651852779198,
+          "lift": 158.67284,
+          "error": 4.9128702968914695e-05,
+          "held": 33.350176104797114,
+          "remaining": 1999.59565,
+          "losses": 18,
+          "body_losses": 0,
+          "scale": 178.14642119993306,
+          "strong_resumptions": 0,
+          "rgb_sha256": "dcbd6c9e3b8d9615502a088f8e79bddace42393f4f2342c54cc1bce30c2a8623"
+        },
+        {
+          "laid": 127.86386,
+          "picked": 0.0,
+          "donor": 20.509851977083585,
+          "moved": 25.3016712925899,
+          "lift": 13.49172,
+          "error": 4.953672491936345e-05,
+          "held": 12.840324447108049,
+          "remaining": 1871.73178,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 172.73599973550807,
+          "strong_resumptions": 0,
+          "rgb_sha256": "a47b3b0e7486725c37006d0e54616b2d4c48f857b47eb1c5228a0e32fb8c01f0"
+        },
+        {
+          "laid": 113.41235,
+          "picked": 0.0,
+          "donor": 7.36928740565208,
+          "moved": 24.884983995434684,
+          "lift": 13.71025,
+          "error": 5.054564318385246e-05,
+          "held": 5.471038047032984,
+          "remaining": 1758.31946,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 176.38308356900063,
+          "strong_resumptions": 0,
+          "rgb_sha256": "1c6190d62fc15f78682e7f0c2ffa55ac6a31d31f4e93ebe309fa92fdc57fc194"
+        }
+      ]
+    },
+    "4/0.5": {
+      "Oil-fast": [
+        {
+          "laid": 399.39968,
+          "picked": 73.51903378453387,
+          "donor": 40.05466014333884,
+          "moved": 114.84424652549146,
+          "lift": 160.07817,
+          "error": 0.000252,
+          "held": 33.464374714568315,
+          "remaining": 1997.8766,
+          "losses": 22,
+          "body_losses": 0,
+          "scale": 178.12663115308533,
+          "strong_resumptions": 0,
+          "rgb_sha256": "8b32369be495d6439a82a0fc9840e230b21c4f0c866794a5f8aec6641d75f87c"
+        },
+        {
+          "laid": 128.79434,
+          "picked": 0.0,
+          "donor": 20.486693260515185,
+          "moved": 39.0289235430397,
+          "lift": 13.80381,
+          "error": 0.000146,
+          "held": 12.97767851539502,
+          "remaining": 1869.08215,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 172.82549038558102,
+          "strong_resumptions": 0,
+          "rgb_sha256": "c4e89ac4a2e67eb04945a1e921d330b7191e53eba5ea8da56cc065f279737ccf"
+        },
+        {
+          "laid": 114.06864,
+          "picked": 0.0,
+          "donor": 7.392188813021558,
+          "moved": 38.71297770331066,
+          "lift": 14.03416,
+          "error": 0.000172,
+          "held": 5.585491352509691,
+          "remaining": 1755.01354,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 176.32653240491808,
+          "strong_resumptions": 0,
+          "rgb_sha256": "9c6a18980668d981ad61ee8f0589a03abc1eb2e229528779b3ffd0ac250b946a"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "laid": 399.39968,
+          "picked": 73.51903378453387,
+          "donor": 40.05466014333884,
+          "moved": 114.84424652549146,
+          "lift": 160.07817,
+          "error": 0.000252,
+          "held": 33.464374714568315,
+          "remaining": 1997.8766,
+          "losses": 22,
+          "body_losses": 0,
+          "scale": 178.12663115308533,
+          "strong_resumptions": 0,
+          "rgb_sha256": "8b32369be495d6439a82a0fc9840e230b21c4f0c866794a5f8aec6641d75f87c"
+        },
+        {
+          "laid": 128.79434,
+          "picked": 0.0,
+          "donor": 20.486693260515185,
+          "moved": 39.0289235430397,
+          "lift": 13.80381,
+          "error": 0.000146,
+          "held": 12.97767851539502,
+          "remaining": 1869.08215,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 172.82549038558102,
+          "strong_resumptions": 0,
+          "rgb_sha256": "c4e89ac4a2e67eb04945a1e921d330b7191e53eba5ea8da56cc065f279737ccf"
+        },
+        {
+          "laid": 114.06864,
+          "picked": 0.0,
+          "donor": 7.392188813021558,
+          "moved": 38.71297770331066,
+          "lift": 14.03416,
+          "error": 0.000172,
+          "held": 5.585491352509691,
+          "remaining": 1755.01354,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 176.32653240491808,
+          "strong_resumptions": 0,
+          "rgb_sha256": "9c6a18980668d981ad61ee8f0589a03abc1eb2e229528779b3ffd0ac250b946a"
+        }
+      ]
+    },
+    "8/1": {
+      "Oil-fast": [
+        {
+          "laid": 396.98174,
+          "picked": 71.9557279922861,
+          "donor": 39.13948479188452,
+          "moved": 96.32274587876799,
+          "lift": 158.43791,
+          "error": 0.00012431288121206308,
+          "held": 32.81625477714039,
+          "remaining": 1998.73106,
+          "losses": 20,
+          "body_losses": 0,
+          "scale": 178.2925614190118,
+          "strong_resumptions": 0,
+          "rgb_sha256": "1057eb8e5e1fb01a9b76c77af82c90b277e0b7ffdda65de7d0dc1d69ac5716ac"
+        },
+        {
+          "laid": 127.75184,
+          "picked": 0.0,
+          "donor": 20.200874420409168,
+          "moved": 21.68830218519084,
+          "lift": 13.54745,
+          "error": 0.00012400204886375832,
+          "held": 12.615380700218878,
+          "remaining": 1870.97925,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 173.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "0b7b0ec9f1025b36931749571963c5cb69432dc2db7969938fe20a6df0dca9de"
+        },
+        {
+          "laid": 113.32578,
+          "picked": 0.0,
+          "donor": 7.271369675989413,
+          "moved": 21.353589373268953,
+          "lift": 13.77083,
+          "error": 0.00012358143274227018,
+          "held": 5.344011455985399,
+          "remaining": 1757.65344,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 176.59828601673345,
+          "strong_resumptions": 0,
+          "rgb_sha256": "22a5592b4d1f8951698a6ca05f592c79ea7fa8ad8ff9f4dba42a875510b4e1ef"
+        }
+      ],
+      "Local print, separate pickup": [
+        {
+          "laid": 396.98174,
+          "picked": 71.9557279922861,
+          "donor": 39.13948479188452,
+          "moved": 96.32274587876799,
+          "lift": 158.43791,
+          "error": 0.00012431288121206308,
+          "held": 32.81625477714039,
+          "remaining": 1998.73106,
+          "losses": 20,
+          "body_losses": 0,
+          "scale": 178.2925614190118,
+          "strong_resumptions": 0,
+          "rgb_sha256": "1057eb8e5e1fb01a9b76c77af82c90b277e0b7ffdda65de7d0dc1d69ac5716ac"
+        },
+        {
+          "laid": 127.75184,
+          "picked": 0.0,
+          "donor": 20.200874420409168,
+          "moved": 21.68830218519084,
+          "lift": 13.54745,
+          "error": 0.00012400204886375832,
+          "held": 12.615380700218878,
+          "remaining": 1870.97925,
+          "losses": 0,
+          "body_losses": 0,
+          "scale": 173.0,
+          "strong_resumptions": 0,
+          "rgb_sha256": "0b7b0ec9f1025b36931749571963c5cb69432dc2db7969938fe20a6df0dca9de"
+        },
+        {
+          "laid": 113.32578,
+          "picked": 0.0,
+          "donor": 7.271369675989413,
+          "moved": 21.353589373268953,
+          "lift": 13.77083,
+          "error": 0.00012358143274227018,
+          "held": 5.344011455985399,
+          "remaining": 1757.65344,
+          "losses": 1,
+          "body_losses": 0,
+          "scale": 176.59828601673345,
+          "strong_resumptions": 0,
+          "rgb_sha256": "22a5592b4d1f8951698a6ca05f592c79ea7fa8ad8ff9f4dba42a875510b4e1ef"
+        }
+      ]
+    }
+  }
+}
