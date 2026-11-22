@@ -49,6 +49,17 @@ In a second part of the painting, two 60-pixel, 3 mm flat passes turned and tape
 
 A cold session now acknowledges an exact retry and rejects a stale revision or parent hash after checking the journal chain. In nine fresh sessions per request, handling the 487-action master took 1.84, 1.75 and 1.74 ms median, respectively. These figures exclude process startup and rendering. The regression forbids native allocation during those requests, checks a duplicate with its saved image, and rejects all shortcuts when a pending action breaks the chain. A new edit still uses native reconstruction. [Cold request measurements](whole-current/cold-guard-timing.json)
 
+## Restore an action boundary in a restart probe
+
+A same-build research probe saved the verified 487-action state from the 580 × 600 Counterweight region. It streamed about 151 MB of dense canvas, brush and curing data into a 99.9 MB compressed sidecar without a raw intermediate. It wrote the cache in 2.62 s and restored it in 0.48 s, including verification of the journal and compressed checksum. Five independent edits and five saved continuation actions left identical decoded RGB, material fields, brush state and paint ledgers. Applying the five saved actions took another 44 ms. Peak resident memory across the authoring and verification benchmark was 356 MiB. [Regional receipt](whole-current/restart-region.json)
+
+A smaller fixture kept two brushes and resting leveling active. It rejected truncated and oversize data, mismatched identity, invalid indices, broken checksums and damaged journal records on both sides of the checkpoint. Ordinary replay after a rejected cache recovered the same state. The sidecars apply to the exact instrumented binary and are local benchmark data. Full-canvas storage, timing and memory still need measuring. [Active-leveling and damaged-cache receipt](whole-current/restart-leveling.json)
+
+```sh
+python3 bench/restart_probe.py --leveling --output /path/to/small-restart-probe
+python3 bench/restart_probe.py --archive "/path/to/Counterweight - Stroke Record.zip" --output /path/to/regional-restart-probe
+```
+
 ## Keep ordered paint history local to the measured crop
 
 The engine now allocates an ordered diagnostic list only when the replay records a fixed paint layer inside a requested measurement crop. The optical and material state of curing paint is still maintained on every painted cell. At the measured Counterweight opening, 1,105,812 live curing entries used **50.6 MiB less stored payload**, at 288 bytes per entry instead of 336. The full native opening matched the archived shared region, six native fields, paint statistics and pressure operation counts. [Native opening comparison](native-scaling/curing-comparison.json)

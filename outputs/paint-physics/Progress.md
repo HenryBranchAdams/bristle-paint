@@ -1,5 +1,13 @@
 # Flat oil brush engineering progress
 
+Changing optical attenuation at identical paint and bristle state darkened some photographed-oil ending sites but recovered none of the high-contrast body breaks. Almost all scanned dark ending sites already had a very thin simulated deposit. Separate finite-film controls changed hiding while leaving those clean-pull break counts at zero. [Registered optics and measured-palette controls](Group-contacts.md#how-much-can-optics-recover-from-fixed-paint)
+
+Cold exact retries and stale edit guards use the verified journal without native replay. The 487-action benchmark measured 1.7–1.9 ms for request handling in fresh session objects. New edits still reconstruct native paint state at first use. [Measured cold requests](evidence/counterweight/whole-current/cold-guard-timing.json)
+
+A same-build restart probe preserved the 487-action Counterweight region and replayed five saved continuation actions exactly. It opened that 580 × 600 region in about 0.48 s and used about 100 MB of storage. Full-canvas cost remains open. [Restart probe and receipts](evidence/counterweight/README.md#restore-an-action-boundary-in-a-restart-probe)
+
+Clustering the same free tip heights produced occasional strong interruptions at matched first-pull dose. The result depended on movement sampling and the third loaded pull lost about 5.9% of its paint. [Path-centered native coupons](Group-contacts.md#cluster-the-same-free-tip-heights)
+
 Redistributing a matched amount of tagged blue among bristle groups increased strong visible blue over Counterweight’s underpaint. Prescribed gaps still looked geometric. Release triggered by wet-depth changes shortened thick coupon tracks while retaining wet pickup and carry, with little visible gain along an independent painted edge. Six oil scans provide a higher-contrast test for actual gaps beside continuous tracks. [Matched dose, film response and scan comparison](Group-contacts.md#can-interrupted-tracks-also-hold-strong-color)
 
 Allowing the loaded tip to supply the moving film recovered most of the loss in the exterior-only lift trial. Limiting new film where an active pass already left some reduced the thick caps of clean light pulls by 27–35% and kept their faint endpoint. Wet pickup and both clean receiver prints held up. The experimental rule still weakened later light pulls slightly and missed the same six scanned oil endings. [Connected tip, finite film and oil comparisons](Group-contacts.md#feed-the-moving-film-from-the-contacting-tip)
