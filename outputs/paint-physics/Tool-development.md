@@ -20,3 +20,12 @@ The native entry points are `void knife_contact(WetTool &tool, const WetToolStep
 - `tool_push(x, y, target_x, target_y, volume, time)` moves accessible wet paint within the canvas and returns the volume moved. Invalid targets leave the source alone.
 
 Keep writes behind these helpers so the tools share layer order, workability, optical and height state, and material accounting. Work from the top down and stop at a fixed layer. A contact can revisit accessible paint without inheriting the flat's active-pass protection. Compare a short continuous reversal against a lift and a modest step refinement. Treat coefficients as qualitative until measured. Run the project's brush regression and native replay checks before merging a shared change.
+
+## Parallel development
+
+| Issue | Cloud thread | Branch |
+| --- | --- | --- |
+| [#2 Painting knife](https://github.com/HenryBranchAdams/bristle-paint/issues/2) | [Painting knife](codex://threads/6b0350e4-8d8c-83ea-aca2-ee2e0abcb0e3) | `tools/painting-knife` |
+| [#3 Canvas-wiping pad](https://github.com/HenryBranchAdams/bristle-paint/issues/3) | [Canvas-wiping pad](codex://threads/6b0350eb-2958-83ea-a3bf-6eb5178ab0eb) | `tools/canvas-wiping-pad` |
+
+Coordination shares the native foundation from `tools/shared-wet-tools`. Each development branch can add and test its contact include independently. The combined study will exercise tool switching against one journal.

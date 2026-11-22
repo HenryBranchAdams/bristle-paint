@@ -27,7 +27,12 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "layers.hpp", SOURCE.parent / "aging.hpp", SOURCE.parent / "feed.hpp",
                                                 SOURCE.parent / "squeeze.hpp", SOURCE.parent / "pressure_rim.hpp", SOURCE.parent / "contact_gap.hpp",
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
-                                                SOURCE.parent / "checkpoint.hpp"))
+                                                SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
+                                                SOURCE.parent / "wet_tool_engine.inc"))
+for contact_source in ("knife_contact.inc", "pad_contact.inc"):
+    path = SOURCE.parent / contact_source
+    if path.is_file():
+        _KERNEL += b"\x00" + contact_source.encode() + b"\x00" + path.read_bytes()
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
 _BINDING = None
@@ -135,6 +140,11 @@ def binding():
         "bp_canvas_donor": (ct.c_double, [ptr]),
         "bp_wipe": (None, [ptr, integer, number]),
         "bp_wipe_range": (None, [ptr, integer, number, number, number, number]),
+        "bp_add_wet_tool": (integer, [ptr, integer, ct.c_double, ct.c_double, ct.c_double]),
+        "bp_load_wet_tool": (None, [ptr, integer, u32, ct.c_double, number, integer]),
+        "bp_wipe_wet_tool": (None, [ptr, integer, ct.c_double]),
+        "bp_wet_tool_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer, Observer, ct.c_double]),
+        "bp_wet_tool_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_wait": (None, [ptr, ct.c_double]),
         "bp_observe_wait": (None, [ptr, ct.c_double, Observer, ct.c_double]),
         "bp_stroke": (None, [ptr, integer, ct.POINTER(Pose), integer]),
@@ -300,7 +310,7 @@ def light_config(light, canvas):
 
 
 def config_of(document):
-    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "actions", "leveling", "footprint",
+    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "tools", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
@@ -335,6 +345,23 @@ def config_of(document):
     if scale != 1:
         surface["pixels_per_unit"] = scale
     config = dict(format=document["format"], canvas=surface, seed=seed, open_seconds=drying, brushes=dict(sorted(brushes.items())))
+    if "tools" in document:
+        tools = document["tools"]
+        if document["format"] != FORMAT or not isinstance(tools, dict) or len(tools) > 16:
+            raise ValueError("tools needs a current study and up to 16 named tools")
+        tools_config = {}
+        for name, spec in tools.items():
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name) or name in brushes:
+                raise ValueError("tool names must be unique across brushes and tools")
+            fields(spec, ("kind", "width", "depth", "capacity"), "tool")
+            if spec.get("kind") not in ("knife", "pad"):
+                raise ValueError("tool kind must be knife or pad")
+            tools_config[name] = dict(kind=spec["kind"],
+                                      width=number(spec["width"], "tool width in pixels", scale, 256*scale),
+                                      depth=number(spec["depth"], "tool depth in pixels", scale, 256*scale),
+                                      capacity=number(spec["capacity"], "tool capacity", 1e-6, 1e6))
+        if tools_config:
+            config["tools"] = dict(sorted(tools_config.items()))
     if "optical_depth_scale" in document:
         config["optical_depth_scale"] = number(document["optical_depth_scale"], "optical depth scale", 1e-6, 1e6)
     if "retained_bend_mm" in document:
@@ -617,6 +644,15 @@ class Engine:
                     self.close()
                     raise ValueError("the declared brush capacity exceeds the native reservoir precision")
         self.default_brush = "flat" if "flat" in self.brushes else next(iter(self.brushes))
+        self.tools = {}
+        for name, spec in c.get("tools", {}).items():
+            index = self.lib.bp_add_wet_tool(self.handle, int(spec["kind"] == "pad"),
+                                             spec["width"]/self.pixels_per_unit,
+                                             spec["depth"]/self.pixels_per_unit, spec["capacity"])
+            if index < 0:
+                self.close()
+                raise ValueError(f"this build does not include the {spec['kind']} contact model")
+            self.tools[name] = index
 
     def close(self):
         if getattr(self, "handle", None):
@@ -637,6 +673,11 @@ class Engine:
             raise ValueError("transfer events require a stroke")
         if transfer_crop is not None and transfer_sink is None:
             raise ValueError("a transfer crop requires an event sink")
+        if "tool" in action:
+            if transfer_sink is not None:
+                raise ValueError("per-bristle traces require a brush stroke")
+            self.apply_wet_tool(action, observer, interval_ms)
+            return
         if op == "wait":
             fields(action, ("op", "seconds"), "wait")
             seconds = number(action["seconds"], "seconds", 0, 86400)
@@ -688,31 +729,7 @@ class Engine:
             self.lib.bp_wipe_range(self.handle, tool, fraction, lo, hi, feather)
         elif op == "stroke":
             fields(action, ("op", "brush", "points"), "stroke")
-            points = action["points"]
-            if not isinstance(points, list) or not 1 <= len(points) <= 8192:
-                raise ValueError("a stroke needs one to 8192 timed poses")
-            vertices = []
-            lift_boundary = self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off"
-            previous = -1
-            for i, row in enumerate(points):
-                if not isinstance(row, (list, tuple)) or len(row) not in (5, 6):
-                    raise ValueError("pose is [ms,x,y,pressure,angle_degrees,optional_lean]")
-                ms = number(row[0], "time in ms", 0, 3600000)
-                if (i == 0 and ms != 0) or ms <= previous:
-                    raise ValueError("pose times start at zero and increase strictly")
-                previous = ms
-                x = number(row[1], "x", -4096, self.width+4096)
-                y = number(row[2], "y", -4096, self.height+4096)
-                pressure = number(row[3], "pressure", 0, 1)
-                angle = number(row[4], "angle", -36000, 36000)
-                lean = number(row[5], "lean", -1, 1) if len(row) == 6 else 0
-                vertices.append((ms, x / self.pixels_per_unit, y / self.pixels_per_unit, pressure, angle, lean))
-                while len(vertices)>=3 and redundant_pose(*vertices[-3:]):
-                    # An explicit zero can be a journal boundary, even in a stationary hover.
-                    if lift_boundary and vertices[-2][3] == 0:
-                        break
-                    vertices.pop(-2)
-            poses=(Pose*len(vertices))(*(Pose(*row) for row in vertices))
+            poses = self.stroke_poses(action["points"], self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off")
             depth=self.config.get("wet_rework",{}).get("squeeze_depth")
             if depth is not None:
                 if isinstance(depth,dict):
@@ -726,6 +743,69 @@ class Engine:
                 self.call_observed(self.lib.bp_observe_stroke, (self.handle, tool, poses, len(poses)), observer, interval_ms)
         else:
             raise ValueError("use load, wipe, stroke or wait")
+
+    def stroke_poses(self, points, lift_boundary):
+        if not isinstance(points, list) or not 1 <= len(points) <= 8192:
+            raise ValueError("a stroke needs one to 8192 timed poses")
+        vertices = []
+        previous = -1
+        for i, row in enumerate(points):
+            if not isinstance(row, (list, tuple)) or len(row) not in (5, 6):
+                raise ValueError("pose is [ms,x,y,pressure,angle_degrees,optional_lean]")
+            ms = number(row[0], "time in ms", 0, 3600000)
+            if (i == 0 and ms != 0) or ms <= previous:
+                raise ValueError("pose times start at zero and increase strictly")
+            previous = ms
+            x = number(row[1], "x", -4096, self.width+4096)
+            y = number(row[2], "y", -4096, self.height+4096)
+            pressure = number(row[3], "pressure", 0, 1)
+            angle = number(row[4], "angle", -36000, 36000)
+            lean = number(row[5], "lean", -1, 1) if len(row) == 6 else 0
+            vertices.append((ms, x / self.pixels_per_unit, y / self.pixels_per_unit, pressure, angle, lean))
+            while len(vertices)>=3 and redundant_pose(*vertices[-3:]):
+                if lift_boundary and vertices[-2][3] == 0:
+                    break
+                vertices.pop(-2)
+        return (Pose*len(vertices))(*(Pose(*row) for row in vertices))
+
+    def apply_wet_tool(self, action, observer, interval_ms):
+        name = action["tool"]
+        if not isinstance(name, str) or name not in self.tools:
+            raise ValueError("unknown wet tool")
+        index = self.tools[name]
+        op = action.get("op")
+        if op == "load":
+            fields(action, ("op", "tool", "color", "amount", "tracer", "mode"), "tool load")
+            if self.config["tools"][name]["kind"] != "knife":
+                raise ValueError("a wiping pad acquires its load from the canvas")
+            mode = action.get("mode", "replace")
+            if mode not in ("replace", "topup"):
+                raise ValueError("load mode must be replace or topup")
+            tracer = number(action.get("tracer", 0), "tracer", 0, 1)
+            amount = number(action.get("amount", 1), "amount", 0, 1)
+            self.lib.bp_load_wet_tool(self.handle, index, color(action["color"]), amount, tracer, mode == "replace")
+            self.tracer_in_use = self.tracer_in_use or tracer > 0
+        elif op == "wipe":
+            fields(action, ("op", "tool", "fraction"), "tool cleaning")
+            self.lib.bp_wipe_wet_tool(self.handle, index, number(action.get("fraction", 1), "fraction", 0, 1))
+        elif op == "stroke":
+            fields(action, ("op", "tool", "points"), "tool stroke")
+            poses = self.stroke_poses(action["points"], True)
+            native = self.lib.bp_wet_tool_stroke
+            args = (self.handle, index, poses, len(poses))
+            if observer is None:
+                native(*args, Observer(), 0.)
+            else:
+                self.call_observed(native, args, observer, interval_ms)
+        else:
+            raise ValueError("wet tool actions use load, wipe or stroke")
+
+    def wet_tool_inventory(self, name):
+        if not isinstance(name, str) or name not in self.tools:
+            raise ValueError("unknown wet tool")
+        v = (ct.c_double * 3)()
+        self.lib.bp_wet_tool_stats(self.handle, self.tools[name], v)
+        return dict(tool=name, kind=self.config["tools"][name]["kind"], load=v[0], donor=v[1], capacity=v[2])
 
     @staticmethod
     def call_observed(function, args, observer, interval_ms):
@@ -943,6 +1023,8 @@ class Engine:
             skin = ("#%02x%02x%02x" % (int(v[14]), int(v[15]), int(v[16]))) if v[13]>.00001 else None
             brushes[name] = dict(hairs=int(v[6]), load=round(v[0], 5), fill=round((v[0]-v[13])/v[1], 6), tip_color=tip,
                                  picked_up_coat=round(v[13], 5), between_hairs=round(v[17], 5), coat_color=skin)
+        tools = {name: self.wet_tool_inventory(name) for name in self.tools}
+        total += sum(tool["load"] for tool in tools.values())
         peeling = (ct.c_double * 3)()
         self.lib.bp_peeling_supply(self.handle, peeling)
         result = dict(brushes=brushes, time_seconds=round(v[7], 6), supplied=round(v[8], 5),
@@ -955,6 +1037,8 @@ class Engine:
                                      peeling_sheet_sources=dict(zip(("exterior","tip","belly"),peeling)),
                                      interhair_film_deposited=round(v[19], 5),
                                      release_bead_deposited=round(self.lib.bp_release_bead(self.handle), 5)))
+        if tools:
+            result["tools"] = tools
         if self.tracer_in_use or "leveling" in self.config:
             held = {}
             details = (ct.c_double * 8)()
@@ -963,10 +1047,12 @@ class Engine:
                 held[name] = details[2]
             result["tracer"] = dict(supplied=details[0], wiped=details[1], on_brushes=held,
                                     last_deposited=details[3], last_picked_up=details[4])
+            if tools:
+                result["tracer"]["on_tools"] = {name: v["donor"] for name, v in tools.items()}
             if "leveling" in self.config:
                 result["leveling"] = dict(steps=int(details[5]), volume_across_faces=details[6],
                                           limited_donors=int(details[7]))
-        if "squeeze_depth" in self.config.get("wet_rework",{}):
+        if tools or "squeeze_depth" in self.config.get("wet_rework",{}):
             displacement=(ct.c_double*2)()
             self.lib.bp_squeeze_stats(self.handle,displacement)
             result["last_stroke"]["displaced_volume"]=displacement[0]

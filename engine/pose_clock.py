@@ -162,7 +162,7 @@ def prepare_study(doc,hz):
         if not isinstance(action,dict):
             raise ValueError("each action must be an object")
         if action.get("op")=="stroke":
-            fields(action,("op","brush","points"),"stroke")
+            fields(action,("op","brush","tool","points"),"stroke")
             if "brush" in action and (not isinstance(action["brush"],str) or action["brush"] not in cfg["brushes"]):
                 raise ValueError("unknown brush")
             prepared,check=prepare_points(action["points"],cfg["canvas"],hz)
