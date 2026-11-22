@@ -24,7 +24,7 @@ For each of the two long brushes, the development fit relates film thickness to 
 | Shortened 76 mm brush, 6 tests | Earlier parent brush mean | 6.17 | 2.61 | 4.43 |
 | | Parent brush fit with the shortened brush’s measured contact area | 2.72 | 2.90 | 4.18 |
 
-The mean film bias on the 100 µm tests was −1.77 µm for the 76 mm head and +6.48 µm for the 102 mm head. On the thinnest coat, proportional retention produced three negative normal-force predictions. On the shortened brush, using its measured contact area still underpredicted normal force by roughly 4 N. These failures justify measuring bending resistance and starting load independently of deposit mass. The regressions are an offline benchmark. The production brush uses its existing mechanics and Henry’s preferred color response. [Per-condition inputs, coefficients, results and failures](evidence/flat-brush-trials/kuge-held-out.json)
+The mean film bias on the 100 µm tests was −1.77 µm for the 76 mm head and +6.48 µm for the 102 mm head. On the thinnest coat, proportional retention produced three negative normal-force predictions. On the shortened brush, using its measured contact area still underpredicted normal force by roughly 4 N. These failures justify measuring bending resistance and starting load independently of deposit mass. The regressions are an offline benchmark. [Per-condition inputs, coefficients, results and failures](evidence/flat-brush-trials/kuge-held-out.json)
 
 ## Four successive real strokes from one load
 

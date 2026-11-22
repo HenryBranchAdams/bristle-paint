@@ -11,10 +11,10 @@ Use `paint.py revise-stroke` to edit a saved stroke, replay later marks on a new
 Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at each new landing. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.
 
 ```sh
-python3 paint.py serve my-oil.sqlite --oil
+python3 paint.py serve my-oil.sqlite --oil-fast
 ```
 
-For a full painting, start with `python3 paint.py serve my-painting.sqlite --oil-fast`. It runs pressure-driven displacement during contact, uses a faster pressure solve and skips resting capillary flow. Choose `--oil` to study how ridges change during a pause. The journal saves these choices at creation and uses them when reopened or forked. [Timing, image differences and wet carry](outputs/paint-physics/evidence/counterweight/README.md#saved-fast-pressure)
+Oil-fast runs pressure-driven displacement during contact with the faster pressure solver. Choose `--oil` for a study that needs resting capillary flow during pauses. The journal saves the chosen setup at creation and uses it when reopened or forked. [Timing, image differences and wet carry](outputs/paint-physics/evidence/counterweight/README.md#saved-fast-pressure)
 
 For the usual paint–inspect–adjust loop, send `{"op":"observe","crop":[40,103,200,100],"paint_summary":true}`. This returns a preview, the amount and mobile volume in the crop, positive cell count and, on the mapped ground, mean and peak thickness. A trace of paint counts as a positive cell. Use the preview to judge coverage and opacity. Add `"preview":false` to strokes when you plan to inspect a group afterward. Use `measure --layers` on a bounded crop and revision when you need deposit order. [Timings on six gestures from *A Break in the Squall*](outputs/paint-physics/Field-checkpoint.md)
 
