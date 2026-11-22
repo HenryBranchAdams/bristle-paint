@@ -143,9 +143,11 @@ browser run also detected a changed image after the wait. Camera and light
 actions changed the screenshot while revision 5 and the session inventory
 remained fixed.
 
+[Ground overview](evidence/ground-overview.png) ·
 [Brush overview](evidence/revision-2-overview.png) ·
 [Knife overview](evidence/revision-3-overview.png) ·
 [Pad overview](evidence/revision-4-overview.png) ·
+[Wait overview](evidence/revision-5-overview.png) ·
 [Wait grazing](evidence/rest-grazing.png) ·
 [Wait with light moved](evidence/rest-grazing-light-110.png) ·
 [Raw measurements and journal digests](evidence/receipt.json)
