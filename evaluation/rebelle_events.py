@@ -7,7 +7,7 @@ import math
 from pathlib import Path, PureWindowsPath
 import re
 
-from paint_comparison import EXTERNAL_REASON, read_protocol, verified_file
+from paint_comparison import EXTERNAL_REASON, PROTOCOL, read_protocol, verified_file
 import evaluate as ev
 
 CASE = "visual-profile"
@@ -96,7 +96,8 @@ def export(output, version, preset, width, vendor_output):
         version=1, operation=OPERATION, status="unrun", reason=EXTERNAL_REASON,
         application="Rebelle Motion IO", target_version=version, preset=preset, size_px=width,
         output_dir=vendor_output, events_sha256=ev.sha((output / "events.json").read_bytes()),
-        frame_interval_ms=5, target=target(), exports=EXPORTS, fields=FIELDS,
+        protocol_sha256=ev.sha(PROTOCOL.read_bytes()), frame_interval_ms=5,
+        target=target(), exports=EXPORTS, fields=FIELDS,
         capabilities=CAPABILITIES,
         limits=["Frame indices encode command timing; application playback and oil timing are unverified.",
                 "Preset size is a command; measure visible width on the exported mark.",
@@ -110,6 +111,7 @@ def validate_export(directory):
     if (type(manifest["version"]) is not int or manifest["version"] != 1
             or manifest["status"] != "unrun" or manifest["operation"] != OPERATION
             or manifest["application"] != "Rebelle Motion IO" or manifest["target"] != target()
+            or manifest["protocol_sha256"] != ev.sha(PROTOCOL.read_bytes())
             or manifest["exports"] != EXPORTS or manifest["frame_interval_ms"] != 5):
         raise ValueError("incompatible Motion IO manifest")
     events = verified_file(directory, "events.json", manifest["events_sha256"])
@@ -136,7 +138,7 @@ def validate_capture(directory, fixture_dir, bristle_packet):
                   "export_settings", "material_limits"):
         if not isinstance(capture[field], str) or not capture[field].strip():
             raise ValueError(f"capture requires {field}")
-    if capture["exit_code"] != 0:
+    if type(capture["exit_code"]) is not int or capture["exit_code"] != 0:
         raise ValueError("application did not exit successfully")
     artifacts = capture["artifacts"]
     if set(artifacts) != {*EXPORTS.values(), "stdout.log"}:
@@ -155,9 +157,7 @@ def validate_capture(directory, fixture_dir, bristle_packet):
         image.load()
 
     packet = json.loads((bristle_packet / "comparison.json").read_bytes())
-    if packet["version"] != 1 or packet["protocol_sha256"] != ev.sha(
-        Path(__file__).with_name("paint_comparison.v1.json").read_bytes()
-    ):
+    if packet["version"] != 1 or packet["protocol_sha256"] != manifest["protocol_sha256"]:
         raise ValueError("Bristle packet uses a different comparison protocol")
     state = packet["baseline"]["states"][f"{CASE}-2"]
     if (state["source"]["sha256"], state["native"]["canvas"],

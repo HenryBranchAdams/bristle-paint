@@ -53,3 +53,15 @@ python evaluation/rebelle_events.py capture-check \
 ```
 
 The check emits a v1 partial-match receipt with width and scale results, source linkage and field limitations. A completed export by itself leaves appearance judgments pending. Rebelle, Painter and Fresco execution is pending an authorized installation. Ordinary Bristle evaluation runs independently.
+
+## First Bristle run
+
+All eight shared visual captures passed. The packet uses five checkpoints from four development cases and retains 18 PNG views. The native receipt was captured at `0776158cd26b8f47b36fd63c10981fb78631b256`. The packet uses the registered detail crops and the viewer from `58f495caebfc31b777ecb8db816b26416279d6a1`, Chromium 156.0.8078.79 and ANGLE SwiftShader. Each paired field stays linked to its native revision and digest. Review was local and unblinded. Separate smooth-ground and layer-order pairs are pending.
+
+| Companion | Observed in Bristle | Next experiment |
+| --- | --- | --- |
+| [#24](https://github.com/HenryBranchAdams/bristle-paint/issues/24) | The pressure-ramp overview (`visual-profile-2`) shows faint early contact, separated filaments between x≈85 and 210, and a localized terminal mark around x≈260. Pressure changes and release overlap with depletion. | Hold pressure through the body and trace charge and contact through release before changing deposition. |
+| [#25](https://github.com/HenryBranchAdams/bristle-paint/issues/25) | The `visual-sponge-30` overview shows a light broken print inside the lower teal donor rectangle and a broken teal print beyond its right edge. Those locations separate removal and redeposition visually. | Retain before, pickup, receiver and wiped control crops as individual checkpoints, with a donor-tracer ledger alongside them. |
+| [#26](https://github.com/HenryBranchAdams/bristle-paint/issues/26) | On frozen `visual-cross-8`, changing the rake azimuth from 315° to 270° or 0° changed 85,058 and 84,479 of 230,400 rendered pixels. The unlit overview and detail still come from the same BRSL bytes. | Check the fine crossing striations at 1:1 and at matched minified framing with identical unlit input. Localize differences to relief presentation or filtering before tuning color. |
+
+Native result SHA-256 is `5fb76b46c1c96916ba677f90e9481cab4976445f6714e674570402ca2dfa128e`. Packet comparison SHA-256 is `f40d17c85d33803612f69d47cfd206744bbe895ab7b9272ddbcf4514ab33469e`. External fixture events validated offline. Commercial evidence and matched review remain pending.
