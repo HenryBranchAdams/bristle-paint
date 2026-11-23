@@ -1,0 +1,182 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "parent": 82,
+  "replaced_action": 83,
+  "crop": {
+    "threshold": [
+      243,
+      404,
+      330,
+      316
+    ],
+    "corner": [
+      296,
+      493,
+      165,
+      148
+    ]
+  },
+  "guard_crops": {
+    "fruit": [
+      457,
+      494,
+      141,
+      83
+    ],
+    "knife": [
+      487,
+      579,
+      174,
+      39
+    ],
+    "courtyard": [
+      493,
+      15,
+      279,
+      371
+    ]
+  },
+  "variants": {
+    "original": {
+      "early_decoded_rgb_sha256": "aad4372e0be7a65fbc57eb590984d4b4994f2da2aaa99500747e4c194bfa8c56",
+      "whole_decoded_rgb_sha256": "d8d61983cfe17b45e095c079633ff9a596d58478edbbd04e014f6ddad6a8b28a",
+      "exact_early": {
+        "amount": true,
+        "supplied": true,
+        "on_paper": true
+      },
+      "exact_final": {
+        "amount": true,
+        "supplied": true,
+        "on_paper": true
+      },
+      "measured": {
+        "fruit": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "knife": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "courtyard": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "threshold": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "corner": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        }
+      },
+      "balance_error": -0.025332
+    },
+    "shared-tint": {
+      "early_decoded_rgb_sha256": "f0b32e9ba51ac293c9be33c45a38595c502cd426f8cc77f6c68e13e49e190cf6",
+      "whole_decoded_rgb_sha256": "51667791b686d0cdc83061f6ec59a24bdd3e248bb0ffca43d067139789e7cde5",
+      "exact_early": {
+        "amount": true,
+        "supplied": true,
+        "on_paper": true
+      },
+      "exact_final": {
+        "amount": true,
+        "supplied": true,
+        "on_paper": true
+      },
+      "measured": {
+        "fruit": {
+          "boundary_pixels_changed": 725,
+          "max_rgb_delta": 10,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "knife": {
+          "boundary_pixels_changed": 91,
+          "max_rgb_delta": 1,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "courtyard": {
+          "boundary_pixels_changed": 1150,
+          "max_rgb_delta": 1,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "threshold": {
+          "boundary_pixels_changed": 28345,
+          "max_rgb_delta": 16,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "corner": {
+          "boundary_pixels_changed": 7941,
+          "max_rgb_delta": 15,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        }
+      },
+      "balance_error": -0.025332
+    },
+    "split-charge": {
+      "early_decoded_rgb_sha256": "2a8a1a9c9478ce2d01b63b4db44171e0e0516e27eff4ebc326df25a8c4fc99b7",
+      "whole_decoded_rgb_sha256": "93ef39fb3b250bf3de33c1a83ca42ad3f2842ce887e4008583f706ef6ed32f2f",
+      "exact_early": {
+        "amount": true,
+        "supplied": true,
+        "on_paper": true
+      },
+      "exact_final": {
+        "amount": true,
+        "supplied": true,
+        "on_paper": true
+      },
+      "measured": {
+        "fruit": {
+          "boundary_pixels_changed": 395,
+          "max_rgb_delta": 3,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "knife": {
+          "boundary_pixels_changed": 57,
+          "max_rgb_delta": 1,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "courtyard": {
+          "boundary_pixels_changed": 1814,
+          "max_rgb_delta": 2,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "threshold": {
+          "boundary_pixels_changed": 21385,
+          "max_rgb_delta": 27,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "corner": {
+          "boundary_pixels_changed": 7856,
+          "max_rgb_delta": 27,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        }
+      },
+      "balance_error": -0.025332
+    }
+  }
+}

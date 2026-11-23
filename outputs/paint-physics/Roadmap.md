@@ -77,6 +77,8 @@ The pool replay compared stronger cast marks with a quieter tile-to-floor join. 
 
 Fresh ferry and kitchen paintings applied the light guidance without sharing a layout or kit. An independently reviewed sleeve fork clarified the coat. The brighter kitchen brief still needs a harder projected edge and clearer cut-fruit structure. Check material identity and edge shape while the paintings are still in broad planes. [Finished forks and blind judgments](../../evaluation/authoring/Quality-trials.md#two-new-briefs-with-light-crossing-materials)
 
+On the kitchen replay a bright edge line strengthened the large-scale light and looked like raised trim up close. Short brush and knife revisions of the board bevel were preferred at both scales. Changing the early stroke's color split shifted the light with the paint amount held exactly, though later painting softened the change. First test the edge where the receiving surface turns. [Native studies and verified journal](../../evaluation/authoring/Quality-trials.md#keep-the-cast-edge-on-the-receiving-plane)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

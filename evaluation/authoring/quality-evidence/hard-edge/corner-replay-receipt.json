@@ -1,0 +1,64 @@
+{
+  "revision": 992,
+  "revision_id": "a042a168171271c7fb93f92cc467f2bacc81b269d1d97f33b499e9d083bc9a3f",
+  "source_revision": 982,
+  "same_png_bytes": true,
+  "png_sha256": "58a29db7189ed110f28e836d238fc32cfaf50b4c64387613687a82876c0f28f5",
+  "review_decoded_rgb_sha256": "f966ad3805368758d4bdcbe5a3929f96e8a22cf458c13e7e92951cb458a0f09c",
+  "guards": {
+    "fruit": {
+      "crop": [
+        457,
+        494,
+        141,
+        83
+      ],
+      "exact_png_bytes": true,
+      "exact_amount_sum_and_peak_height": true
+    },
+    "knife": {
+      "crop": [
+        487,
+        579,
+        174,
+        39
+      ],
+      "exact_png_bytes": true,
+      "exact_amount_sum_and_peak_height": true
+    },
+    "courtyard": {
+      "crop": [
+        493,
+        15,
+        279,
+        371
+      ],
+      "exact_png_bytes": true,
+      "exact_amount_sum_and_peak_height": true
+    }
+  },
+  "preview": {
+    "revision": 982,
+    "revision_id": "314f6ef78e80b3ccc8c1052e21ee1e135e3e29d48eb0f686eca0a544429c5d17",
+    "rgb_change": {
+      "bounds_xyxy_exclusive": [
+        360,
+        533,
+        393,
+        565
+      ],
+      "changed_sites": 464
+    },
+    "guard": {
+      "amount_equal": true,
+      "crop": [
+        457,
+        494,
+        141,
+        83
+      ],
+      "free_surface_um_equal": true,
+      "rgb_equal": true
+    }
+  }
+}

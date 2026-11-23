@@ -82,6 +82,40 @@
     },
     "before-finish": {
       "parent_revision": 816
+    },
+    "edge-bright-line": {
+      "parent_revision": 982,
+      "action_suffix": "edge-bright-line.jsonl"
+    },
+    "edge-brush-side": {
+      "parent_revision": 982,
+      "action_suffix": "edge-brush-side.jsonl"
+    },
+    "edge-knife-side": {
+      "parent_revision": 982,
+      "action_suffix": "edge-knife-side.jsonl"
+    },
+    "edge-corner-only": {
+      "parent_revision": 982,
+      "action_suffix": "edge-corner-only.jsonl"
+    },
+    "edge-corner-knife": {
+      "parent_revision": 982,
+      "action_suffix": "edge-corner-knife.jsonl"
+    },
+    "edge-joined-shadow": {
+      "parent_revision": 982,
+      "action_suffix": "edge-joined-shadow.jsonl"
+    },
+    "edge-shared-tint": {
+      "parent_revision": 82,
+      "replace_until": 83,
+      "action_suffix": "edge-shared-tint.jsonl"
+    },
+    "edge-split-charge": {
+      "parent_revision": 82,
+      "replace_until": 83,
+      "action_suffix": "edge-split-charge.jsonl"
     }
   }
 }

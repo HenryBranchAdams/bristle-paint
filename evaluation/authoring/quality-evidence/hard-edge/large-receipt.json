@@ -1,0 +1,306 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "source_revision": 982,
+  "crop": {
+    "threshold": [
+      243,
+      404,
+      330,
+      316
+    ],
+    "corner": [
+      296,
+      493,
+      165,
+      148
+    ]
+  },
+  "guard_crops": {
+    "fruit": [
+      457,
+      494,
+      141,
+      83
+    ],
+    "knife": [
+      487,
+      579,
+      174,
+      39
+    ],
+    "courtyard": [
+      493,
+      15,
+      279,
+      371
+    ]
+  },
+  "artist_boundary_points": [
+    [
+      [
+        439,
+        419
+      ],
+      [
+        425,
+        442
+      ],
+      [
+        405,
+        471
+      ],
+      [
+        388,
+        495
+      ],
+      [
+        367,
+        525
+      ],
+      [
+        362,
+        537
+      ]
+    ],
+    [
+      [
+        390,
+        534
+      ],
+      [
+        386,
+        541
+      ],
+      [
+        377,
+        550
+      ],
+      [
+        370,
+        558
+      ],
+      [
+        361,
+        565
+      ]
+    ],
+    [
+      [
+        361,
+        566
+      ],
+      [
+        359,
+        574
+      ],
+      [
+        352,
+        584
+      ],
+      [
+        343,
+        594
+      ]
+    ],
+    [
+      [
+        344,
+        604
+      ],
+      [
+        305,
+        650
+      ],
+      [
+        266,
+        695
+      ],
+      [
+        240,
+        727
+      ]
+    ]
+  ],
+  "variants": {
+    "original": {
+      "rgb_sha256": "d8d61983cfe17b45e095c079633ff9a596d58478edbbd04e014f6ddad6a8b28a",
+      "measured": {
+        "fruit": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "knife": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "courtyard": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "threshold": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "corner": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        }
+      },
+      "on_paper": 95799.67918,
+      "balance_error": -0.025332
+    },
+    "bright-line": {
+      "rgb_sha256": "712f951f0d1c988fc501ea7a731a437286c332c00a6290574619ef6c0ac3c318",
+      "measured": {
+        "fruit": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "knife": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "courtyard": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "threshold": {
+          "boundary_pixels_changed": 7975,
+          "max_rgb_delta": 83,
+          "amount_delta": 1111.559555888176,
+          "max_native_height_delta_um": 128.0786895751953
+        },
+        "corner": {
+          "boundary_pixels_changed": 3742,
+          "max_rgb_delta": 64,
+          "amount_delta": -33.81245547533035,
+          "max_native_height_delta_um": 128.0786895751953
+        }
+      },
+      "on_paper": 95869.15412,
+      "balance_error": -0.02535
+    },
+    "brush-side": {
+      "rgb_sha256": "973a98750cf05d46eb8075abecfc073af4fc898b4b967f9d0c2961bbf7e48aab",
+      "measured": {
+        "fruit": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "knife": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "courtyard": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "threshold": {
+          "boundary_pixels_changed": 25439,
+          "max_rgb_delta": 60,
+          "amount_delta": 8270.672582387924,
+          "max_native_height_delta_um": 94.67662048339844
+        },
+        "corner": {
+          "boundary_pixels_changed": 9121,
+          "max_rgb_delta": 60,
+          "amount_delta": 1678.8186025619507,
+          "max_native_height_delta_um": 94.67662048339844
+        }
+      },
+      "on_paper": 96380.01437,
+      "balance_error": -0.025345
+    },
+    "knife-side": {
+      "rgb_sha256": "c8460f28697b882c6ab6cbf693e7ff66387fa7b908670a101decc988cd564442",
+      "measured": {
+        "fruit": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "knife": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "courtyard": {
+          "boundary_pixels_changed": 0,
+          "max_rgb_delta": 0,
+          "amount_delta": 0.0,
+          "max_native_height_delta_um": 0.0
+        },
+        "threshold": {
+          "boundary_pixels_changed": 25159,
+          "max_rgb_delta": 60,
+          "amount_delta": 8219.900018811226,
+          "max_native_height_delta_um": 94.67668151855469
+        },
+        "corner": {
+          "boundary_pixels_changed": 8841,
+          "max_rgb_delta": 60,
+          "amount_delta": 1628.0354245901108,
+          "max_native_height_delta_um": 94.67668151855469
+        }
+      },
+      "on_paper": 96376.84114,
+      "balance_error": -0.025368
+    }
+  },
+  "blind_review": {
+    "conditions": {
+      "A": "knife-side",
+      "B": "original",
+      "C": "bright-line",
+      "D": "brush-side"
+    },
+    "whole": [
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "native": [
+      [
+        "B"
+      ],
+      [
+        "C"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ]
+  }
+}
