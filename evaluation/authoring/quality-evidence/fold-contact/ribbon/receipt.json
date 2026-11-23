@@ -1,0 +1,202 @@
+{
+  "journal_integrity": "ok",
+  "source_prefix_through_544": true,
+  "baseline_matches_source_png": true,
+  "source_revision": 544,
+  "source_revision_id": "7e7b4c5638bdde4e86b2bee04ce7616cb2fef37176da53c4e940a8443eac8de1",
+  "candidate_revision": 559,
+  "candidate_revision_id": "8f2fd1ef242c4854b7e0a3d287d8dd2af614fcd4dcf910dcd5d9b2d379bc64cb",
+  "standard": {
+    "changed_pixels": 12147,
+    "max_channel_delta": 79,
+    "bounds_xyxy_exclusive": [
+      392,
+      518,
+      556,
+      689
+    ]
+  },
+  "crops": {
+    "fold": {
+      "standard": {
+        "changed_pixels": 12074,
+        "max_channel_delta": 79,
+        "bounds_xyxy_exclusive": [
+          0,
+          2,
+          159,
+          170
+        ]
+      },
+      "raking": {
+        "changed_pixels": 11972,
+        "max_channel_delta": 67,
+        "bounds_xyxy_exclusive": [
+          0,
+          2,
+          158,
+          171
+        ]
+      }
+    },
+    "catch": {
+      "standard": {
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "bounds_xyxy_exclusive": null
+      },
+      "raking": {
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "bounds_xyxy_exclusive": null
+      }
+    },
+    "lip": {
+      "standard": {
+        "changed_pixels": 1,
+        "max_channel_delta": 1,
+        "bounds_xyxy_exclusive": [
+          64,
+          20,
+          65,
+          21
+        ]
+      },
+      "raking": {
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "bounds_xyxy_exclusive": null
+      }
+    },
+    "board": {
+      "standard": {
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "bounds_xyxy_exclusive": null
+      },
+      "raking": {
+        "changed_pixels": 0,
+        "max_channel_delta": 0,
+        "bounds_xyxy_exclusive": null
+      }
+    },
+    "right-board": {
+      "standard": {
+        "changed_pixels": 12,
+        "max_channel_delta": 1,
+        "bounds_xyxy_exclusive": [
+          0,
+          71,
+          5,
+          84
+        ]
+      },
+      "raking": {
+        "changed_pixels": 8,
+        "max_channel_delta": 1,
+        "bounds_xyxy_exclusive": [
+          1,
+          67,
+          4,
+          82
+        ]
+      }
+    }
+  },
+  "actual_rear_seam": {
+    "changed_pixels": 0,
+    "max_channel_delta": 0,
+    "bounds_xyxy_exclusive": null
+  },
+  "balance_error_before": -0.018553,
+  "balance_error_after": -0.018573,
+  "render_png_sha256": "8b38f441d27742a49d68db7a46cf377f1f2f977ab4a8687fc456f0a6ba241576",
+  "replay_png_sha256": "8b38f441d27742a49d68db7a46cf377f1f2f977ab4a8687fc456f0a6ba241576",
+  "replay_png_byte_equal": true,
+  "replay_pixels": {
+    "changed_pixels": 0,
+    "max_channel_delta": 0,
+    "bounds_xyxy_exclusive": null
+  },
+  "native_verification": {
+    "parent_revision": 544,
+    "revision": 559,
+    "candidate_rgb_sha256": "31ba18db02a44d63ca3c1574a49d8fa1ce1743925db298b53bc061daf32d5199",
+    "candidate_rgb_exact": true,
+    "balance_error": -0.018573,
+    "native_regions": {
+      "fold": {
+        "xywh": [
+          397,
+          519,
+          166,
+          172
+        ],
+        "amount": {
+          "changed_sites": 15121,
+          "peak_abs": 1.585866093635559
+        },
+        "free_surface_um": {
+          "changed_sites": 15119,
+          "peak_abs": 63.43464279174805
+        }
+      },
+      "protected_catch": {
+        "xywh": [
+          389,
+          429,
+          160,
+          86
+        ],
+        "amount": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        },
+        "free_surface_um": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        }
+      },
+      "near_lip": {
+        "xywh": [
+          366,
+          498,
+          161,
+          21
+        ],
+        "amount": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        },
+        "free_surface_um": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        }
+      },
+      "protected_board": {
+        "xywh": [
+          108,
+          545,
+          283,
+          116
+        ],
+        "amount": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        },
+        "free_surface_um": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        }
+      }
+    }
+  },
+  "artist_choice": "r559 matte fold",
+  "blind_choice": {
+    "P": 559,
+    "Q": 544,
+    "shape": "Q",
+    "color": "P",
+    "tradeoff": "A widened blunt lower arm and a diffuse near crease cost more than the matte color gained. The original holds the near turn and tabletop contact better."
+  }
+}

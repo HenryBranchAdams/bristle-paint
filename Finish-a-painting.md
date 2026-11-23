@@ -41,6 +41,8 @@ When an object appears to float, follow the receiving edge into the contact and 
 
 When a folded form seems to stop against an edge it should pass under, try carrying the visible foreground plane across the fold so the eye can follow the overlap. Let the wider form reappear below. Check the native crop for the shape of that edge and inspect the whole before keeping an extra highlight. [Two music-box catch revisions](evaluation/authoring/Quality-trials.md#make-the-lid-visibly-cover-the-ribbon)
 
+If a long highlight makes cloth look tubular, name the crease, free edge and contact shadow that give the cloth its shape. Try a selective color revision or end a soft brush pass before the crease. Compare the native fold after the edit, including the width of the cloth and the shadow underneath. Raking light can show when the gloss comes with a rounded ridge. [Matched ribbon treatments and a larger cloth study](evaluation/authoring/Quality-trials.md#hold-the-turn-while-reducing-the-gloss)
+
 When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
 
 ## Compare and decide

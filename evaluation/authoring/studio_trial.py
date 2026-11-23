@@ -21,6 +21,17 @@ BRIEF = (
 )
 
 
+def mirrored_heightmap(ground, width, height):
+    """Extend or crop the saved grid while preserving its native cell pitch."""
+    source_width, source_height = ground["width"], ground["height"]
+    source = np.frombuffer(b64decode(ground["height_um_f32le"]), dtype="<f4")
+    source = source.reshape(source_height, source_width)
+    extension = np.pad(source, ((0, max(0, height - source_height)),
+                                (0, max(0, width - source_width))), mode="symmetric")
+    cells = extension[:height, :width].astype("<f4")
+    return b64encode(cells.tobytes()).decode("ascii")
+
+
 def make_study(output):
     with TemporaryDirectory() as scratch:
         folder = Path(scratch) / "prepared-portrait"
@@ -28,13 +39,9 @@ def make_study(output):
         document = json.loads((folder / "blank.json").read_bytes())
     canvas = document["canvas"]
     ground = canvas["ground_map"]
-    shape = (ground["height"], ground["width"])
-    original = np.frombuffer(b64decode(ground["height_um_f32le"]), dtype="<f4").reshape(shape)
     width, height = SIZE
-    extended = np.pad(original, ((0, height - shape[0]), (0, width - shape[1])),
-                      mode="symmetric")
     ground.update(width=width, height=height,
-                  height_um_f32le=b64encode(extended.astype("<f4").tobytes()).decode("ascii"),
+                  height_um_f32le=mirrored_heightmap(ground, width, height),
                   sample_id=ground["sample_id"] + " / mirror extended for larger trial")
     canvas.update(width=width, height=height)
     document["brushes"].update({"broad": 92})

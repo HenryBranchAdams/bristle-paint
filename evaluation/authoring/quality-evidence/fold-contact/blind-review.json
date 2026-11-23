@@ -1,0 +1,22 @@
+{
+  "source": "A Tune at First Light, revision 544, after the rear-catch revision",
+  "all_at_native_size_and_same_lighting": true,
+  "first_key": {
+    "A": "probe-fixed",
+    "B": "source",
+    "C": "probe-card",
+    "D": "probe-edge",
+    "E": "probe-firm",
+    "F": "probe-compliant"
+  },
+  "first_read": "B keeps the clearest crease, though its change in value is abrupt and some tubular relief remains. C and D keep the shape but add speckling and pitting. A, E and F are similarly rounded with a diffuse crease.",
+  "second_key": {
+    "G": "soft-light",
+    "H": "soft-early",
+    "I": "source",
+    "J": "soft-charge",
+    "K": "probe-compliant"
+  },
+  "second_read": "H best balances the local left crease with the toned-down upper face. G is close. I has the strongest hinge and a luminous rounded band. The improvement in H is modest, with rounded relief and lengthwise grooves left.",
+  "source_native_rgb": "75987b712b6680f783b503bb49471e2b168cc0ea86a5e30bd6bf3ba8e3984cd3"
+}

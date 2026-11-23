@@ -323,3 +323,34 @@ In a separate fork from *A Tune* revision 536, the artist carries the lid's lowe
 The artist of *Unwound* made a similar structural edit from revision 514. A flatter red fold runs under a short pale bevel and small dark seam in revision 546. The reader gave the new catch a slight edge at native size and found the whole paintings effectively tied. The pale edge can look like a chip in the wood, and the rounded cloth in the foreground remains. Peak surface change in the target was about 404 µm compared with 62 µm in the *A Tune* catch. The protected front board kept identical RGB, paint amount and surface height. Append either correction's action suffix to its matched-trial original to replay the respective corrected image byte for byte. [Native catch comparison](quality-evidence/music-box/baseline/rear-catch.png) · [Replayable correction](quality-evidence/music-box/baseline/rear-catch-actions.jsonl) · [Native verification](quality-evidence/music-box/baseline/rear-catch-receipt.json)
 
 Both successful local repairs put the lid edge visibly over the cloth. Earlier changes to sheen and edge detail left the contact ambiguous. Both artists still need better control of the wider cloth plane and of the repeated streaks in quiet wood and backgrounds. A useful next trial would keep the spatial relationships readable from the start and compare distinct native contact choices for a folded or turning surface before the artist repeats the marks.
+
+## Hold the turn while reducing the gloss
+
+![Matched native contacts across one ribbon fold](quality-evidence/fold-contact/same-load-contacts.png)
+
+Each pass starts from the same painted ribbon in *A Tune at First Light* at revision 544. A new tool receives 65 native volume units of the same muted rose. The moves share the same centerline, pressure timing and nominal width. Most tools follow the turn and one soft-brush arm holds a fixed ferrule angle. The actual footprints and transfer differ. The card and flexible edge added less than two units of fresh paint each and produced pitting on this worked surface. The full soft following pass deposited 28.58 units and picked up 178.04. It thinned the finish and softened the small crease. The blind reader preferred the original crease in this first comparison. [Matched native fields](quality-evidence/fold-contact/contact-measurements.json) · [Blind descriptions](quality-evidence/fold-contact/blind-review.json)
+
+![Shorter contact and other soft-brush controls in ordinary and raking light](quality-evidence/fold-contact/soft-pressure-and-charge.png)
+
+The next comparison holds the soft brush configuration fixed. Lowering commanded pressure to 65% reduces pickup and cuts deposition by more, so the net removal grows slightly. Tripling the charge adds more body and the rounded arm still reads softly through the bend. Bringing pressure to zero earlier nearly halves the mean surface change in the crop, from −10.71 to −5.95 µm, and retains more of the crease. The blind reader preferred that balance by a modest margin. Raking light still shows rounded relief and longitudinal grooves. [Exact test poses, charges and color edits](quality-evidence/fold-contact/replay-cases.json) · [Portable replay](fold_contact_replay.py)
+
+An independent artist tried the blade and two broader painted planes from the same journal. The blade again behaved mostly as a scraper. The chosen brush fork reads more matte and preserves the rear catch and main board exactly in RGB, paint amount and free-surface height. The blind reader preferred the original for the turn and weight on the tabletop. In the matte fork the lower arm widens into a blunt paddle and the corner is softer. [First native treatments](quality-evidence/fold-contact/ribbon/first-treatments.png) · [Author's fork against the original](quality-evidence/fold-contact/ribbon/native-comparison.png) · [Whole paintings and verification](quality-evidence/fold-contact/ribbon)
+
+The best balance in a further blind comparison came from a selective change to six earlier highlight loads. The shorter pale run leaves the width, crease and contact shadow intact and looks slightly less glossy up close. All paint amounts and height cells match the original across the full canvas. The first color version changed a seventh load that also painted part of the catch. The retained version keeps the catch and board exact in RGB. The whole views are effectively tied and the underlying relief still looks rounded. [Matched color and raking views](quality-evidence/fold-contact/muted-loads.png) · [Comparison with the matte repaint](quality-evidence/fold-contact/color-review.png)
+
+## The North Room
+
+![The North Room, a cold curtain billowing through an open window](quality-evidence/fold-contact/window/final.png)
+
+A fresh artist painted a winter-white curtain, a quiet old latch and a warm sill at 840 × 650. At the painted block-in the artist compared one broad turn using a split charge with two overlapping strokes. The single split charge made light, middle value and lavender underside turn together in a wider band. The overlapping strokes left a brighter narrow rail. The finished edit joins the light through the main sweep and holds the older metal and wood. The blind reader preferred the new crest at whole and native size. The gust reads at the intended looseness, and the cut near the right jamb remains conspicuous under close inspection. [Block-in](quality-evidence/fold-contact/window/block-in.png) · [Matched stroke choices](quality-evidence/fold-contact/window/two-handlings.png) · [Finish comparison](quality-evidence/fold-contact/window/finish-comparison.png) · [Native latch](quality-evidence/fold-contact/window/latch-native.png)
+
+Two exact-parent forks test the free tip at the jamb. One adds a conspicuous hook. The other gives the whole a more legible taper in the reader's view and leaves an angular dark join in the native crop. The artist retained revision 222 for its continuity. [Native tip forks](quality-evidence/fold-contact/window/tip-forks.png) · [Whole tip forks](quality-evidence/fold-contact/window/tip-forks-whole.png)
+
+Rebuild either study from its saved ground and native gestures. The comparison script uses NumPy and the regular `paint.py render` command accepts its output.
+
+```sh
+python3 evaluation/authoring/fold_contact_replay.py soft-early work/ribbon-early-lift.json
+python3 paint.py render work/ribbon-early-lift.json work/ribbon-early-lift.png
+python3 evaluation/authoring/fold_contact_replay.py window work/the-north-room.json
+python3 paint.py render work/the-north-room.json work/the-north-room.png
+```
