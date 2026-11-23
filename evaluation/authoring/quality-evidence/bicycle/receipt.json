@@ -1,0 +1,48 @@
+{
+  "brief": "Paint an original oil of a bicycle propped against the outside wall of a closed neighborhood bakery just after rain. Reflected storefront light and a small sign of the rain should share the scene. Choose your own viewpoint, composition, time of day, and style.",
+  "kit": "craft_trials.py laundromat",
+  "guide_commit": "8994039",
+  "native_kernel": "b5829fc333f6fc1a",
+  "blank_sha256": "a297bd2865f7bb08a57dab37fdb61d27fa415744e3e0f621539ac27cb5dba20e",
+  "authoring_minutes_target": 18,
+  "arms": {
+    "A": {
+      "title": "After the Last Loaf",
+      "amendment_sha256": null,
+      "actions": 396,
+      "operation_counts": {
+        "load": 193,
+        "stroke": 202,
+        "wipe": 1
+      },
+      "stroke_counts": {
+        "wide": 25,
+        "soft": 18,
+        "flat": 22,
+        "firm": 4,
+        "fine": 131,
+        "pad": 2
+      },
+      "revision_id": "a18579d146f0fc0b1d59f0e006010bd21706db13b1e7ae8b98e278695f1447f1",
+      "image_png_sha256": "2800785e23e23121d20523967070a0b259251d459bd61de240f7769dfcc151db"
+    },
+    "B": {
+      "title": "Last Light at the Bakery",
+      "amendment_sha256": "9d59304e626eaa389117254dbbe97993605133d89beaaa8fb7d19953bff5845a",
+      "actions": 740,
+      "operation_counts": {
+        "load": 332,
+        "stroke": 342,
+        "wipe": 66
+      },
+      "stroke_counts": {
+        "wide": 75,
+        "soft": 19,
+        "flat": 72,
+        "fine": 176
+      },
+      "revision_id": "4a295d9e7ef19b3b69295db2fb9156f166f6deef8b474a3ab48df3b5be4742f5",
+      "image_png_sha256": "8ca022e6c3812ac9af92934212ec5995b675eb4dd4b51b77ca9d1178978a97d4"
+    }
+  }
+}

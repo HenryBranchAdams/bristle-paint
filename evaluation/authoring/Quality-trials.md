@@ -32,6 +32,10 @@ Earlier branches with broad strokes close to the wick reached into the smoke des
 
 For a small accent, the repair artist compared a full-width load with a centered range (`[0.34, 0.66]`) at the same initial dose per loaded hair. On this path over painted ground the reduction in total charge and charged width brought the median bright core from 12.5 to 9 pixels. Peak contrast in the red channel was similar. Test the actual footprint before placing a narrow mark at a junction. [Matched swatches](quality-evidence/last-curl/charge-comparison.png) · [Measurements](quality-evidence/last-curl/charge-comparison.json)
 
+![Same wax pose with a single tone and a split charge in native color and relief](quality-evidence/last-curl/wax-tone.png)
+
+The wax at revision 207, the same new stroke loaded with one midtone, and the selected split charge appear from left to right. The middle condition uses `#74604f` for all four loads in the repair's final sequence. The two strokes use identical loading ranges, feather, timing, contact and film settings. Their native height matches exactly across the 80 × 86 wax crop at `[73,331,80,86]`. One tone smooths the joins and still reads as a flat strip. The feathered neighboring tones give the stroke an interior light-to-shadow turn. This comparison demonstrates control over color placement at an unchanged paint relief.
+
 Replay the selected repair with the original prepared support and its action suffix.
 
 ```sh
@@ -78,3 +82,32 @@ request = {"op": "stroke", "brush": "fine", "points": points}
 ```
 
 Send the request to the usual journal with its current revision guard and request ID. Use a brush in that journal. Charge and inspect it as usual. The helper keeps the chosen vertices and places pressure knots by distance. Give it enough vertices to describe the intended turn. Hold the ferrule with `ferrule_deg` if a moving orientation disrupts the mark. For deliberate pauses, continuous reversals or varying speed, author those poses explicitly. The artist still decides the geometry and paint handling.
+
+### Two rainy bicycle paintings
+
+![Two independent paintings from the same rainy bicycle brief](quality-evidence/bicycle/whole.png)
+
+Both paintings used the same prepared blank, native build and 18-minute time target. *After the Last Loaf* uses the released guide. *Last Light at the Bakery* adds the experimental quiet-form instructions. One artist placed the shop at left and made the spokes thin and evenly spaced in the dark. The other moved the warm shop light to the right, painted the tones of the bicycle against blue shadow, and gave the rain ring space away from the reflection. [Native bicycles](quality-evidence/bicycle/native-bicycles.png) · [Native pavement](quality-evidence/bicycle/native-pavement.png) · [Assignment and replay receipt](quality-evidence/bicycle/receipt.json)
+
+The baseline artist saw that isolated dashes divided the pavement and used two pad lifts and a cool glaze to quiet them. The other artist used a separate wiped-flat fork to drag through the wet reflection and a quieter paint value to resolve two similarly bright marks into one projecting sill. Both artists still saw coarse narrow accents and repeated background or pavement lines. The two journals used 202 and 342 strokes respectively, with different compositions and effort spent on revision. This pair shows useful independent choices and specific improvements within each painting. It leaves the effect of the new instructions on finished quality uncertain. [Sill before and after](quality-evidence/bicycle/quiet-sill.png)
+
+A reviewer saw the full paintings and matching native views before learning their assignments. They preferred B's light design and the link from window to pavement. A's thinner spokes, clearer hubs and tapered highlights gave its bicycle a stronger sense of structure close up. They found repeated stroke endings on different materials in both studies and judged that both needed further work. The next controlled edit holds B's composition and light while testing the front wheel's hub, fork overlap and tire contact. The figures and cloth on a roof and ice on a stone sill are separate new briefs testing whether the handling carries across subjects.
+
+Replay the paintings on the original trial blank.
+
+```sh
+python3 evaluation/authoring/craft_trials.py laundromat work/bicycle-replay
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+out = Path("work/bicycle-replay")
+evidence = Path("evaluation/authoring/quality-evidence/bicycle")
+blank = json.loads((out / "blank.json").read_bytes())
+for arm in ("A", "B"):
+    actions = list(map(json.loads, (evidence / f"{arm}-actions.jsonl").read_text().splitlines()))
+    (out / f"{arm}.json").write_text(json.dumps(dict(blank, actions=actions)))
+PY
+python3 paint.py render work/bicycle-replay/A.json work/bicycle-replay/after-the-last-loaf.png
+python3 paint.py render work/bicycle-replay/B.json work/bicycle-replay/last-light-at-the-bakery.png
+```
