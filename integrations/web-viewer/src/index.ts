@@ -21,6 +21,17 @@ export type CameraSettings = {
   /** Aim in native pixel coordinates measured from the canvas edges. */
   aim?: readonly [number, number]
 }
+/** A view relative to the fitted surface. A null aim follows the visible center. */
+export type CameraState = Readonly<{
+  version: 1
+  tilt: number
+  azimuth: number
+  zoom: number
+  aim: readonly [number, number] | null
+}>
+type CameraPose = Omit<CameraState, 'version'>
+type CameraListener = (camera: CameraState) => void
+
 export type LightSettings = { azimuth?: number; elevation?: number; key?: number; fill?: number }
 export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number }
 type Vec3 = readonly [number, number, number]
@@ -31,6 +42,9 @@ export interface SurfaceViewer {
   loadSnapshot(frame: BinaryFrame, options?: FrameOptions): DisplayedStamp
   applyUpdate(frame: BinaryFrame, options?: FrameOptions): DisplayedStamp
   setCamera(settings: CameraSettings): void
+  getCamera(): CameraState | null
+  restoreCamera(saved: CameraState): void
+  onCameraChange(listener: CameraListener): () => void
   setLight(settings: LightSettings): void
   setAppearance(id: string): void
   setDiagnostics(settings: { flat?: boolean; unlit?: boolean }): void
@@ -43,10 +57,28 @@ export interface SurfaceViewer {
 }
 
 const radians = Math.PI / 180
+const defaultCamera: CameraPose = { tilt: 14, azimuth: 90, zoom: 1, aim: null }
+
+function sameCamera(a: CameraState | null, b: CameraState) {
+  if (!a) return false
+  const azimuthDelta = Math.abs(a.azimuth - b.azimuth)
+  const close = (x: number, y: number) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x), Math.abs(y))
+  return close(a.tilt, b.tilt) && close(Math.min(azimuthDelta, 360 - azimuthDelta), 0)
+    && close(a.zoom, b.zoom) && (a.aim === null || b.aim === null ? a.aim === b.aim
+      : close(a.aim[0], b.aim[0]) && close(a.aim[1], b.aim[1]))
+}
 
 function bounded(value: number, min: number, max: number) {
   if (!Number.isFinite(value) || value < min || value > max) throw new RangeError('Invalid viewer setting')
   return value
+}
+
+function checkedAim(aim: CameraPose['aim']): CameraPose['aim'] {
+  if (aim === null) return null
+  if (!Array.isArray(aim) || aim.length !== 2 || !Number.isFinite(aim[0]) || !Number.isFinite(aim[1])) {
+    throw new RangeError('Invalid camera aim')
+  }
+  return [aim[0], aim[1]]
 }
 
 export function createViewer(host: HTMLElement, options: ViewerOptions = {}): SurfaceViewer {
@@ -89,9 +121,11 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   let unlit = false
   let disposed = false
   let request = 0
-  let cameraSettings: Required<Omit<CameraSettings, 'aim'>> & Pick<CameraSettings, 'aim'> = {
-    tilt: 14, azimuth: 90, zoom: 1,
-  }
+  let cameraSettings = defaultCamera
+  let fittedDistance = 0
+  let cameraRequest = 0
+  let lastCamera: CameraState | null = null
+  const cameraListeners = new Map<symbol, CameraListener>()
   let light: Required<LightSettings> = {
     azimuth: appearance.browser.direction[0], elevation: appearance.browser.direction[1],
     key: appearance.browser.key, fill: appearance.browser.fill,
@@ -118,39 +152,84 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     if (!disposed && !request) request = requestAnimationFrame(render)
   }
 
-  function placeCamera() {
+  function getCamera(): CameraState | null {
+    alive()
+    if (!state) return null
+    const [x, y, w, h] = state.layout.view
+    const pitch = state.layout.pitchUm * 1e-6
+    const { target } = controls
+    const dx = camera.position.x - target.x
+    const dy = camera.position.y - target.y
+    const dz = camera.position.z - target.z
+    return {
+      version: 1,
+      tilt: Math.atan2(Math.hypot(dx, dz), dy) / radians,
+      azimuth: (Math.atan2(dz, dx) / radians + 360) % 360,
+      zoom: fittedDistance / Math.hypot(dx, dy, dz),
+      aim: cameraSettings.aim === null ? null : [x + w / 2 + target.x / pitch, y + h / 2 + target.z / pitch],
+    }
+  }
+
+  function cameraMoved() {
+    redraw()
+    if (!disposed && state && cameraListeners.size && !cameraRequest) {
+      cameraRequest = requestAnimationFrame(() => {
+        cameraRequest = 0
+        const current = getCamera()
+        if (!current || sameCamera(lastCamera, current)) return
+        lastCamera = current
+        for (const token of [...cameraListeners.keys()]) {
+          // Give each listener its own snapshot, including the explicit aim tuple.
+          cameraListeners.get(token)?.({ ...current, aim: current.aim && [...current.aim] })
+        }
+      })
+    }
+  }
+
+  function onPointerMove(event: PointerEvent) {
+    // At the canvas's physical scale small dolly moves can fall below OrbitControls' change threshold.
+    if (event.buttons || event.pointerType === 'touch') cameraMoved()
+  }
+
+  function placeCamera(pose = cameraSettings) {
     if (!state) return
     const [x, y, w, h] = state.layout.view
     const pitch = state.layout.pitchUm * 1e-6
     const span = Math.hypot(w, h) * pitch
     const verticalFit = h * pitch / 2
     const horizontalFit = w * pitch / (2 * camera.aspect)
-    const distance = 1.18 * Math.max(verticalFit, horizontalFit) / Math.tan(camera.fov * radians / 2)
-    const { tilt, azimuth, zoom, aim } = cameraSettings
+    fittedDistance = 1.18 * Math.max(verticalFit, horizontalFit) / Math.tan(camera.fov * radians / 2)
+    controls.minDistance = span * 0.025
+    controls.maxDistance = Math.max(span, fittedDistance) * 10
+    const { tilt, azimuth, zoom, aim } = pose
     const a = azimuth * radians
-    const t = Math.max(0.01, tilt) * radians
+    const t = tilt * radians
+    const distance = Math.min(controls.maxDistance, Math.max(controls.minDistance, fittedDistance / zoom))
     controls.target.set(aim ? (aim[0] - x - w / 2) * pitch : 0, 0, aim ? (aim[1] - y - h / 2) * pitch : 0)
     camera.position.copy(controls.target).addScaledVector(
-      new Vector3(Math.cos(a) * Math.sin(t), Math.cos(t), Math.sin(a) * Math.sin(t)), distance / zoom,
+      new Vector3(Math.cos(a) * Math.sin(t), Math.cos(t), Math.sin(a) * Math.sin(t)), distance,
     )
-    controls.minDistance = span * 0.025
-    controls.maxDistance = Math.max(span, distance) * 10
     camera.near = span * 0.001
     camera.far = controls.maxDistance + span
     camera.updateProjectionMatrix()
     controls.update()
+    cameraMoved()
   }
 
   function resize() {
+    if (disposed) return
+    const previous = getCamera()
     const w = Math.max(1, host.clientWidth)
     const h = Math.max(1, host.clientHeight)
     const limit = context!.getParameter(context!.MAX_VIEWPORT_DIMS) as Int32Array
     const scale = Math.min(devicePixelRatio, Math.sqrt(maxDisplayPixels / w / h),
       limit[0] / w, limit[1] / h, maxDisplayPixels / w, maxDisplayPixels / h)
     renderer.setSize(Math.max(1, Math.floor(w * scale)), Math.max(1, Math.floor(h * scale)), false)
-    camera.aspect = w / h
-    camera.updateProjectionMatrix()
-    placeCamera()
+    if (camera.aspect !== w / h) {
+      camera.aspect = w / h
+      camera.updateProjectionMatrix()
+      if (previous) placeCamera(previous)
+    }
     redraw()
   }
 
@@ -275,7 +354,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       }
     }
     const resetCamera = !state || state.layout.source[3] !== next.layout.source[3]
-    if (resetCamera && state) cameraSettings = { tilt: 14, azimuth: 90, zoom: 1 }
+    if (resetCamera && state) cameraSettings = defaultCamera
     state = next
     if (import.meta.env?.MODE === 'receipt') {
       const testPage = globalThis as typeof globalThis & { __bristleReceipt?: (surface: Surface, full: boolean) => void }
@@ -289,7 +368,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
 
   const observer = new ResizeObserver(resize)
   observer.observe(host)
-  controls.addEventListener('change', redraw)
+  controls.addEventListener('change', cameraMoved)
+  canvas.addEventListener('pointermove', onPointerMove)
+  canvas.addEventListener('wheel', cameraMoved, { passive: true })
   resize()
   setLight(light)
   return {
@@ -297,14 +378,35 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     applyUpdate: (frame, settings) => accept(frame, false, settings?.replaceEpoch),
     setCamera(settings) {
       alive()
-      const next = { ...cameraSettings, ...settings }
-      bounded(next.tilt, 0, 88)
-      bounded(next.azimuth, -360, 360)
-      bounded(next.zoom, 0.1, 20)
-      if (next.aim && !next.aim.every(Number.isFinite)) throw new RangeError('Invalid camera aim')
-      cameraSettings = { ...next, aim: next.aim && [...next.aim] }
+      const { tilt, azimuth, zoom, aim } = settings
+      cameraSettings = {
+        tilt: 'tilt' in settings ? Math.max(0.01, bounded(tilt!, 0, 88)) : cameraSettings.tilt,
+        azimuth: 'azimuth' in settings ? bounded(azimuth!, -360, 360) : cameraSettings.azimuth,
+        zoom: 'zoom' in settings ? bounded(zoom!, 0.1, 20) : cameraSettings.zoom,
+        aim: 'aim' in settings ? checkedAim(aim ?? null) : cameraSettings.aim,
+      }
       placeCamera()
-      redraw()
+    },
+    getCamera,
+    restoreCamera(saved) {
+      alive()
+      if (saved?.version !== 1 || !Number.isFinite(saved.zoom) || saved.zoom <= 0) {
+        throw new RangeError('Invalid saved camera')
+      }
+      cameraSettings = {
+        tilt: bounded(saved.tilt, 0, 90),
+        azimuth: bounded(saved.azimuth, 0, 360),
+        zoom: saved.zoom,
+        aim: checkedAim(saved.aim),
+      }
+      placeCamera()
+    },
+    onCameraChange(listener) {
+      alive()
+      if (!cameraListeners.size) lastCamera = getCamera()
+      const token = Symbol()
+      cameraListeners.set(token, listener)
+      return () => { cameraListeners.delete(token) }
     },
     setLight,
     setAppearance,
@@ -330,7 +432,12 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       if (disposed) return
       disposed = true
       cancelAnimationFrame(request)
+      cancelAnimationFrame(cameraRequest)
+      cameraListeners.clear()
       observer.disconnect()
+      controls.removeEventListener('change', cameraMoved)
+      canvas.removeEventListener('pointermove', onPointerMove)
+      canvas.removeEventListener('wheel', cameraMoved)
       controls.dispose()
       scene.clear()
       mesh?.geometry.dispose()

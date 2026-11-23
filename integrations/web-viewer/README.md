@@ -67,6 +67,61 @@ The light uses the same azimuth convention, with elevation above the surface.
 raw Three.js counts, drawing-buffer dimensions, and the camera eye and target
 in metres.
 
+## Save and restore the interactive camera
+
+`getCamera()` reads the live orbit, including mouse, wheel and pinch changes.
+It returns a detached, JSON-serializable `CameraState` with `version: 1`,
+`tilt`, `azimuth`, `zoom` and `aim`. Before the first snapshot it returns
+`null`. Use `restoreCamera(saved)` before or after loading that snapshot.
+Restoration accepts the full gesture range, including zoom and tilt beyond
+the existing `setCamera()` authoring limits. An invalid payload or unknown
+version throws `RangeError` without changing the view.
+
+The camera is perspective with a north-up canvas and a target at world
+elevation zero. Tilt is in degrees from above the canvas. Azimuth starts to
+the right and turns toward the bottom, with values reported in [0°, 360°).
+Zoom is the ratio of fitted distance to live eye–target distance. On viewport
+resize or restoration onto another visible rectangle, the viewer recomputes
+the fit from the visible dimensions, physical pitch and viewport aspect.
+The relative zoom is clamped only if the new geometry reaches a dolly limit.
+A null aim follows the center of the visible rectangle. An explicit aim keeps
+its absolute, fractional coordinates from the original canvas edges,
+including on cropped views. An accepted replacement epoch resets to the
+default view. Apply a saved pose afterward if that replacement should use it.
+Ordinary paint patches retain the view.
+
+`onCameraChange(listener)` delivers the latest changed view at most once per
+animation frame. It includes programmatic changes and gestures. A fit-only
+resize with the same saved values is quiet. The listener receives no
+immediate event on subscription. Subscribe before loading the first snapshot
+to receive the initial view, or call `getCamera()` explicitly. Reapplying the
+same snapshot is quiet. The returned unsubscribe is idempotent, and disposal
+removes all listeners and queued delivery.
+
+```ts
+import { createViewer } from '@bristle-paint/web-viewer'
+import type { CameraState } from '@bristle-paint/web-viewer'
+
+const viewer = createViewer(host)
+const stored = localStorage.getItem('paint-camera')
+viewer.loadSnapshot(initialFrame)
+if (stored) {
+  try {
+    viewer.restoreCamera(JSON.parse(stored) as CameraState)
+  } catch (error) {
+    if (!(error instanceof SyntaxError || error instanceof RangeError)) throw error
+  }
+}
+const unsubscribe = viewer.onCameraChange(camera => updateCameraReadout(camera))
+
+function closeViewer() {
+  const latest = viewer.getCamera()
+  if (latest) localStorage.setItem('paint-camera', JSON.stringify(latest))
+  unsubscribe()
+  viewer.dispose()
+}
+```
+
 ## Physical surface and budgets
 
 World X points right, Z points down the canvas, and Y is elevation. World
@@ -106,7 +161,12 @@ Omit `BRISTLE_SWIFTSHADER` to use the browser's default graphics backend.
 The check captures the pad overview, grazing close-up, its flat-height
 control, and a 12°/318° north-up view. It checks pointer orbit, independent
 diagnostics, exact unlit sRGB readback, stale and replacement cursors, and
-resource counts across repeated updates and releases. `npm test` verifies
+resource counts across repeated updates and releases. The camera check
+exercises mouse orbit, wheel, two-finger pinch, resize, extent replacement,
+callback cleanup and JSON restoration into a new viewer. At the same
+viewport it requires eye and target agreement within 1 nm and a maximum
+rendered difference of one channel code. Start Vite with `--mode receipt`
+to also compare the captured viewer's native RGB and float32 heights. `npm test` verifies
 wire errors, the final engine digest, registration, physical scale, halo
 gradients, and exact patched positions and normals against full rebuilds.
 

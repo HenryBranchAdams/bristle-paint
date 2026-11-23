@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright-core'
+import { checkCamera } from './camera-check.mjs'
 
 const base = process.env.BRISTLE_VIEWER_URL ?? 'http://localhost:5173'
 const output = resolve(process.argv[2] ?? '/tmp/bristle-browser-evidence')
@@ -66,6 +67,7 @@ try {
   ))
   await phone.close()
   await desktop.bringToFront()
+  const camera = await checkCamera(desktop, fixtures)
   const receipt = await desktop.evaluate(async data => {
     const { createViewer } = await import('/src/index.ts')
     const host = document.createElement('div')
@@ -204,7 +206,7 @@ try {
   assert.deepEqual(consoleErrors, [])
   const { png, ...northUp } = receipt.northUp
   await writeFile(resolve(output, 'pad-north-up.png'), Buffer.from(png, 'base64'))
-  console.log(JSON.stringify({ chromium: browser.version(), mobile, ...receipt, northUp }, null, 2))
+  console.log(JSON.stringify({ chromium: browser.version(), mobile, camera, ...receipt, northUp }, null, 2))
 } finally {
   await browser.close()
 }

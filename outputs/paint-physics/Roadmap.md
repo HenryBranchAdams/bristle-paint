@@ -105,6 +105,7 @@ The browser viewer has a separate delivery sequence. Keep the engine and FFrames
 | [#10 Native surface format](https://github.com/HenryBranchAdams/bristle-paint/issues/10) | Complete. [Version 1 format and fixture](../../integrations/web-viewer/SURFACE.md) verified from a live engine. | One paired snapshot and atomic update format, with a deterministic brush, knife and pad fixture. |
 | [#11 Browser surface viewer](https://github.com/HenryBranchAdams/bristle-paint/issues/11) | Complete. [Native viewer and FFrames comparison](../../integrations/web-viewer/README.md#fframes-comparison). | View the native surface with tilt and relighting, compare against FFrames, and test replacement and patches. |
 | [#12 Live session publication](https://github.com/HenryBranchAdams/bristle-paint/issues/12) | Complete. The same viewer build opens a read-only [live session](../../integrations/web-viewer/live/README.md). | Use the same in-memory engine and publish complete state from committed actions, with bounded delivery and reconnection. |
+| [#29 Interactive camera state](https://github.com/HenryBranchAdams/bristle-paint/issues/29) | Complete. [Public save and restore API](../../integrations/web-viewer/README.md#save-and-restore-the-interactive-camera). | Save real orbit, wheel and pinch views and restore their projection without repeating the viewer's fitting math. |
 
 ## Checks for the behavior that changed
 
