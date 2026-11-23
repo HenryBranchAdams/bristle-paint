@@ -55,6 +55,8 @@ An agent starts with the capabilities of its actual journal, selects an artistic
 | [#32 Visual finishing loop](https://github.com/HenryBranchAdams/bristle-paint/issues/32) | Integrated thumbnail, full and native review with a worked guarded edit. [Finish workflow](../../Finish-a-painting.md) |
 | [#33 Fresh authoring trial](https://github.com/HenryBranchAdams/bristle-paint/issues/33) | Complete. Four original journals on two matched briefs. Both reviewers favored the guided street scene and split on the still life. A targeted cup-edge edit replayed without affecting the rest of the painting. [Trial and evidence](../../evaluation/authoring/Craft-trial.md) |
 
+The floodgate follow-up produced distinct layouts and handling from fog and sun briefs with the same kit. Both artists still reloaded frequently. The same-load water comparison gives artists an executable way to choose when the later marks should keep their strength or fade. [Contrasting briefs and eight matched pulls](../../evaluation/authoring/Craft-trial.md#test-whether-handling-follows-the-brief)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

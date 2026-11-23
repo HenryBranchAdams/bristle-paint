@@ -48,6 +48,8 @@ These seven actions fit a fresh 600 × 300 `--oil-fast` journal. Blue is tagged 
 
 If light pulls fade on one edge, check the stored charge before reloading. Positive lean favors the end of the brush range near 1 and negative lean favors the end near 0. Try the fuller edge on a test strip or a fork and check the next two pulls from the same brush. On a selectively topped-up brush, staying on the charged edge can give a stronger mark. [Compared pulls and a painted passage](outputs/paint-physics/Light-contact.md#put-the-other-edge-down-on-the-next-pull)
 
+For a family of related marks, try successive pulls from a single charge. Read the second or third pull in context and check `inventory` to see where the remaining paint sits in the brush. Keep a fading or mixed mark when it serves the passage. Top up when you need body, and reload when you want a clean color change or equally strong separate accents. [Eight matched water marks](evaluation/authoring/Craft-trial.md#eight-water-marks-from-one-charge)
+
 ## Spread, scrape or lift with a second tool
 
 Save a `tools` map in a study and start it with `serve JOURNAL --study STUDY`. The normal oil preset contains the flat. Use the same mapped oil settings when adding tools. On its 50 µm grid, one starting pair is a 48 × 28 px knife with 150 native volume units and a 38 × 22 px pad with 95 units. Width follows the pose angle and depth runs across it. Check `settings.tools` in `context` for the saved setup.

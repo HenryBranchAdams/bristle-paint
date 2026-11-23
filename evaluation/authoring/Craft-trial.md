@@ -43,7 +43,7 @@ All four published action lists reproduced their original journal digests on the
 
 ## Why the artists reached for flats
 
-The journals already contained alternatives, and both guided authors opened the tool map. All 1,441 strokes used flats. Of those strokes, 984 used the 8 px fine flat and 1,211 were the first stroke on that brush after a load. The five alternative contacts had nominal widths from 30 to 45 px. Two authors even wrote dispatch helpers for named tools. The action histories show how far a brush-first paint-loading routine got them on these small, detail-heavy pictures. They leave open where a different tool would have helped.
+The journals already contained alternatives, and both guided authors opened the tool map. All 1,441 strokes used flats. Of those strokes, 984 used the 8 px fine flat and 1,211 were the first stroke on that brush after a replacement load. The five alternative contacts had nominal widths from 30 to 45 px. Two authors even wrote dispatch helpers for named tools. The action histories show how far a brush-first paint-loading routine got them on these small, detail-heavy pictures. They leave open where a different tool would have helped.
 
 At revision 202 of *The Light Left on the Table*, long ridges draw the eye across the upper cloth. From the same saved head, a short soft-flat pass laid a veil that obscured several ridges and left a visible diagonal band. It added 2.40 µm of mean thickness in the crop. A clean pad following the same poses lowered the surface by 0.23 µm and left most of the ridges visible.
 
@@ -58,6 +58,18 @@ Generate the orange blank with `craft_trials.py` to repeat the comparison. Keep 
 Treat the uniform brush-first approach as a weakness of the original trial, alongside its gains in finish. For a follow-up, [prepare the two floodgate briefs](handling_trials.py) with the same blank, seed, native sampling, tool kit and edit budget. Small knife and pad contacts are available alongside the original kit. Give each author their own brief. The briefs share a motif and ask for different spatial and material effects. The choices of composition, mark and tool belong to each author.
 
 Compare views at thumbnail size for the arrangement of masses and the first read. In matched-scale native crops, look for different uses of edge, direction, coverage and paint body that support the two briefs. Examine the actions for a concrete link between a passage and its handling. Several pulls from one charge, a wet join, a lift or a local impasto accent matter when their consequences are visible. Success means the pictures call for recognizably different decisions and those decisions survive native replay. Tool-use counts describe the process.
+
+![The fog and sun interpretations of a floodgate on the same native setup](handling-evidence/paired-handling.png)
+
+*On the Turn of the Tide* puts a small gate and rust-colored latch in a wide light field. The rail and its reflection lose contrast into the mist. The author uses short horizontal interruptions to join the water and uses the small knife for a few local accents. *Slack Water at the Sluice* makes the structure much larger and drives the eye toward warm masonry with a diagonal cast shadow. The small knife reinforces the illuminated arris. The quiet areas still show banding, especially above the rail in the sun study.
+
+Two returning authors worked independently from their assigned brief on the same 480 × 300 blank, native build and contact kit. The newer guide, brief and available tool sizes changed together. The choices diverged visibly in layout, edges and local paint body. In the journals, 344 of 359 strokes were the first pull on that tool after a load. The remaining habit is to reset the load for each mark, even on runs that share a color and job.
+
+Both final journal digests matched after native replay on the coordinator's Mac. Each author verified byte-exact replay on their cloud host. The Mac PNG hashes differ from the originals. The comparison uses one host, matching scales and light, and equal-size native crops centered on each author's detail. Repeat by generating the appropriate blank with `handling_trials.py`, setting its `actions` to the published array, and running `paint.py render`. [Fog actions and receipt](handling-evidence/fog) · [Sun actions and receipt](handling-evidence/sun) · [Matched replay receipt](handling-evidence/comparison.json)
+
+### Eight water marks from one charge
+
+Eight water strokes in *Slack Water at the Sluice* used the same fine flat and green mixture. We replayed the passage from revision 300 with the exact same gestures, first with each original load and then with the initial charge only. The brush deposited paint on every pull. With one charge, the thinner later notes sit more quietly in the water. Total deposited volume was 82% of the original, and the brush still held paint after the eighth pull. The original is an option when the later accents need similar weight. The same-load version is an option when they should subside. [Matched native crops](handling-evidence/one-charge-water.png) · [Exact action edit and material receipt](handling-evidence/one-charge-water.json)
 
 ## Follow-up on the cup contour
 

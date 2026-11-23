@@ -1,0 +1,103 @@
+{
+  "light": {
+    "azimuth_deg": 240,
+    "elevation_deg": 26,
+    "ambient": 0.55
+  },
+  "comparison_sha256": "7229466da5a5848d4ee9ae2ea228c7d364732bdaad6094b5129d3093f97ee978",
+  "records": {
+    "fog": {
+      "title": "On the Turn of the Tide",
+      "blank_sha256": "5b3f5b43ceab96106def64ef3977621ef308959bbb1a3505a681516b9205a172",
+      "actions_sha256": "3d7006fd42aff28158e75b8b3db17710d1f909198da6b9db808125faa7a7f56d",
+      "revision": 289,
+      "revision_id": "b42d41a590636ceb41cc7c73d8dda4dc3dba71f700ff631fe85c10238588bb8e",
+      "kernel": "b5829fc333f6fc1a",
+      "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "actions": {
+        "operations": {
+          "load": 137,
+          "stroke": 152
+        },
+        "contacts": {
+          "wide": 39,
+          "soft": 8,
+          "flat": 3,
+          "fine": 93,
+          "detail_knife": 8,
+          "detail_pad": 1
+        },
+        "loads": {
+          "wide": 39,
+          "soft": 8,
+          "flat": 3,
+          "fine": 79,
+          "detail_knife": 8
+        },
+        "first_after_load": 137
+      },
+      "detail_xywh": [
+        224,
+        66,
+        210,
+        170
+      ],
+      "measured_detail_paint_um": {
+        "mean": 51.93135070800781,
+        "p95": 111.78789520263672,
+        "max": 265.8665771484375
+      },
+      "local_public_png_sha256": "ff0d6fabc5f9503b04b7867fc0632c4e6da7250b8ec338b3a5b22b508cc15ab5",
+      "cross_host_png_exact": false,
+      "author_receipt": "fog/receipt.json",
+      "published_commit": "3e94ed49bf532dc11277dd0171127b8e32effb33"
+    },
+    "sun": {
+      "title": "Slack Water at the Sluice",
+      "blank_sha256": "5b3f5b43ceab96106def64ef3977621ef308959bbb1a3505a681516b9205a172",
+      "actions_sha256": "3bed8b00e686005274b793db9eb005ceabc9e2258072a268ec3c435ae97391e5",
+      "revision": 414,
+      "revision_id": "597bf9bdcf337c488753491c481f56338c9cefdc620db86ba1763948d534d8e0",
+      "kernel": "b5829fc333f6fc1a",
+      "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "actions": {
+        "operations": {
+          "load": 207,
+          "stroke": 207
+        },
+        "contacts": {
+          "wide": 55,
+          "soft": 3,
+          "fine": 112,
+          "flat": 32,
+          "detail_knife": 5
+        },
+        "loads": {
+          "wide": 55,
+          "soft": 3,
+          "fine": 112,
+          "flat": 32,
+          "detail_knife": 5
+        },
+        "first_after_load": 207
+      },
+      "detail_xywh": [
+        230,
+        81,
+        210,
+        170
+      ],
+      "measured_detail_paint_um": {
+        "mean": 66.39988708496094,
+        "p95": 103.05842590332031,
+        "max": 181.7642364501953
+      },
+      "local_public_png_sha256": "4ed6eb358ec02a40c32f78a11ccdaa7607119f34f7242ba665c38b93306de9b7",
+      "cross_host_png_exact": false,
+      "author_receipt": "sun/receipt.json",
+      "published_commit": "9339962e124b1524fd20dc94ac464d0513f3ffbe"
+    }
+  },
+  "format": "bristle-paint-handling-comparison/1",
+  "render_host": "macOS"
+}

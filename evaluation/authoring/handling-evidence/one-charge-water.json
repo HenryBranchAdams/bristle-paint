@@ -1,0 +1,111 @@
+{
+  "source": "sun/actions.json",
+  "source_sha256": "3bed8b00e686005274b793db9eb005ceabc9e2258072a268ec3c435ae97391e5",
+  "original_revision_range_inclusive": [
+    301,
+    316
+  ],
+  "parent_revision": 300,
+  "omitted_load_revisions": [
+    303,
+    305,
+    307,
+    309,
+    311,
+    313,
+    315
+  ],
+  "brush": "fine",
+  "crop_xywh": [
+    0,
+    210,
+    480,
+    90
+  ],
+  "volume_units": "native volume",
+  "repeated": [
+    {
+      "deposited": 20.97104,
+      "picked_up": 15.8367,
+      "remaining": 625.9319427013397
+    },
+    {
+      "deposited": 28.47124,
+      "picked_up": 24.92606,
+      "remaining": 627.5211057662964
+    },
+    {
+      "deposited": 42.46179,
+      "picked_up": 34.58442,
+      "remaining": 623.1889262199402
+    },
+    {
+      "deposited": 51.2631,
+      "picked_up": 36.66417,
+      "remaining": 616.4673502445221
+    },
+    {
+      "deposited": 29.06934,
+      "picked_up": 22.66093,
+      "remaining": 624.6578996181488
+    },
+    {
+      "deposited": 41.62828,
+      "picked_up": 26.42488,
+      "remaining": 615.8628816604614
+    },
+    {
+      "deposited": 35.50118,
+      "picked_up": 26.53611,
+      "remaining": 622.1012370586395
+    },
+    {
+      "deposited": 34.73926,
+      "picked_up": 24.87809,
+      "remaining": 621.205105304718
+    }
+  ],
+  "single_charge": [
+    {
+      "deposited": 20.97104,
+      "picked_up": 15.8367,
+      "remaining": 625.9319427013397
+    },
+    {
+      "deposited": 23.70564,
+      "picked_up": 26.32841,
+      "remaining": 628.5547184944153
+    },
+    {
+      "deposited": 35.47344,
+      "picked_up": 36.03277,
+      "remaining": 629.1140711307526
+    },
+    {
+      "deposited": 42.55825,
+      "picked_up": 38.99946,
+      "remaining": 625.5552895069122
+    },
+    {
+      "deposited": 22.13547,
+      "picked_up": 26.86112,
+      "remaining": 630.2809295654297
+    },
+    {
+      "deposited": 32.11942,
+      "picked_up": 27.59756,
+      "remaining": 625.7590441703796
+    },
+    {
+      "deposited": 27.84086,
+      "picked_up": 30.08746,
+      "remaining": 628.0056612491608
+    },
+    {
+      "deposited": 27.05233,
+      "picked_up": 26.06389,
+      "remaining": 627.0172379016876
+    }
+  ],
+  "plate_sha256": "1e9001912d211adb06313a0161b2d642bb58c9d18c8739d98b38d07e4f661b4f"
+}
