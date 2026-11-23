@@ -4,7 +4,7 @@ Keep `current-v1` as the normal viewing and export profile. `studio-v2` is avail
 
 ![Matched browser and FFrames lighting profiles](evidence/studio-lighting/profiles.jpg)
 
-## One source and four views
+## One source and named views
 
 The visual runner captured *Cutbank at Dusk* at revision 51 and the brush–knife–pad coupon at revision 4, with paint still in place. The browser scene reads the existing wire snapshot. FFrames reads a one-sample tiled archive made directly from the same bytes. Both preserve native unlit RGB, physical surface height, pitch and datum. The coupon uses 100 µm pitch and the painting uses 50 µm. The highest site in the painting measured 739.49 µm above datum, with 682.02 µm from the underlying ground at that same site. The shader leaves that peak at its saved height. [Native hashes and results](evidence/studio-lighting/receipt.json)
 
@@ -12,6 +12,7 @@ The visual runner captured *Cutbank at Dusk* at revision 51 and the brush–knif
 | --- | --- |
 | `current-v1` | Existing browser and FFrames settings. A CPU still from the retained relief case matched the previous PNG byte for byte. |
 | `studio-v2` | A broad neutral environment, softer key and weaker relief shadows. Browser and FFrames use the same versioned procedural radiance recipe with different prefilters and gain. |
+| `motion-v1` | Current lighting with wider clearcoat highlights for moving close-ups. [Motion test](Output-fidelity.md#soft-highlights-in-moving-close-ups) |
 | `neutral-v1` | Unlit albedo viewed through the renderer. A separate light direction changed zero pixels in both scenes and both renderers. |
 | `raking-v1` | A low directional key that makes relief easier to see. The flat control, with the same lighting and color, changed 222,127 and 144,806 close-up pixels in the browser. The respective FFrames values were 115,575 and 84,308. |
 
@@ -19,7 +20,7 @@ The analytic panorama contains two broad white sources over a dim neutral room. 
 
 ## Motion, cost and color fidelity
 
-The browser compared five views with coordinated 8° to 16° tilt and changing key direction. Three cycles of snapshot replacement and neutral-to-original profile changes restored identical pixels. Each measured studio cycle retained 9 geometries, 7 textures and 5 shader programs. Current retained 1 geometry, 2 textures and 2 programs. On this SwiftShader run the warm render-call timings were close to the browser timer's resolution. They do not establish a throughput difference. The FFrames CPU detail stills used about 0.7–0.9 s per public CLI call, including startup and PNG writing.
+The browser compared five views with coordinated 8° to 16° tilt and changing key direction. Three cycles of snapshot replacement and neutral-to-original profile changes restored identical pixels. Each measured studio cycle retained 9 geometries, 7 textures and 5 shader programs. Current retained 1 geometry, 2 textures and 2 programs. The Soft highlights profile has the same resource counts as Current across three replacement cycles. Switching back to Current restores its exact rendered pixels. On this SwiftShader run the warm render-call timings were close to the browser timer's resolution. They do not establish a throughput difference. The FFrames CPU detail stills used about 0.7–0.9 s per public CLI call, including startup and PNG writing.
 
 Both FFrames sweeps decoded all 12 frames. The H.264 stream reported 4:2:0 and limited-range BT.709. The relight test establishes light independence. In a top-down 1:1 flat neutral still, rendered RGB differed from the direct native plane by a mean 0.52 code values on the painting and 1.80 on the coupon. Maximum channel differences were 64 and 79 at sharp transitions. The preview still goes through texture sampling and antialiasing. Issue [#26](https://github.com/HenryBranchAdams/bristle-paint/issues/26) should test the sample footprint and registration with known color steps, then check scale and video encoding separately.
 

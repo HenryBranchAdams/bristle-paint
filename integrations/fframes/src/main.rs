@@ -358,11 +358,16 @@ impl View {
 
     fn scene(&self, replay: &mut Replay, sample: usize) -> Result<Scene> {
         let mut scene = replay.scene_for_footprint(sample, self.flat, self.footprint)?;
-        if self.profile.unlit {
+        if self.profile.unlit || self.profile.clearcoat_roughness.is_some() {
             let nodes: Vec<_> = scene.nodes().map(|(id, _)| id).collect();
             for id in nodes {
                 if let Some(material) = scene.get_mut(id).and_then(Node::material_mut) {
-                    material.shading = Shading::Unlit;
+                    if self.profile.unlit {
+                        material.shading = Shading::Unlit;
+                    }
+                    if let Some(roughness) = self.profile.clearcoat_roughness {
+                        material.clearcoat_roughness = roughness;
+                    }
                 }
             }
         }

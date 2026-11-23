@@ -38,6 +38,7 @@ const displayed = viewer.applyUpdate(nextFrame)
 viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1 })
 viewer.setLight({ azimuth: 240.4, elevation: 46 })
 viewer.setDiagnostics({ flat: false, unlit: false })
+viewer.setAppearance('motion-v1')
 viewer.dispose()
 ```
 
@@ -51,6 +52,10 @@ displayed. On `ResyncRequired`, obtain a fresh full frame. Pass
 `{ replaceEpoch: true }` as the second argument only when a full frame
 comes from an authoritative selection or reconnect. Drop queued messages
 from the previous stream when selecting a new epoch.
+
+Use **Soft highlights** or `setAppearance('motion-v1')` to broaden narrow
+reflections when close detail is in motion. **Current** remains the default.
+[Matched motion test](../../outputs/paint-physics/Output-fidelity.md#soft-highlights-in-moving-close-ups)
 
 Camera tilt is in degrees away from top-down. Azimuth starts to the right and
 runs toward the bottom of the canvas. The render camera keeps canvas north

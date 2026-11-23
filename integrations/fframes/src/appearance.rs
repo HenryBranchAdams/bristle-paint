@@ -32,6 +32,8 @@ pub struct PaintMaterial {
 pub struct Profile {
     pub id: String,
     pub unlit: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clearcoat_roughness: Option<f32>,
     pub environment: Option<String>,
     pub environment_strength: f32,
     pub fframes: Lighting,

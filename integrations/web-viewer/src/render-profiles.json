@@ -31,6 +31,11 @@
       "fframes": { "direction": [240.4, 46], "key": 0.85, "fill": 1.5, "exposure": 1, "tone_mapping": "linear", "shadow": 0.16, "environment_strength": 0.18 }
     },
     {
+      "id": "motion-v1", "clearcoat_roughness": 0.22, "unlit": false, "environment": null, "environment_strength": 0,
+      "browser": { "direction": [240.4, 46], "key": 2.2, "fill": 0.75, "exposure": 1, "tone_mapping": "none", "shadow": 0 },
+      "fframes": { "direction": [217, 43], "key": 1.23, "fill": 2.35, "exposure": 1, "tone_mapping": "linear", "shadow": 0.23 }
+    },
+    {
       "id": "neutral-v1", "unlit": true, "environment": null, "environment_strength": 0,
       "browser": { "direction": [240.4, 46], "key": 0, "fill": 0, "exposure": 1, "tone_mapping": "none", "shadow": 0 },
       "fframes": { "direction": [217, 43], "key": 0, "fill": 0, "exposure": 1, "tone_mapping": "linear", "shadow": 0 }

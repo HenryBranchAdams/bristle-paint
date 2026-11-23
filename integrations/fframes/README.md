@@ -40,7 +40,7 @@ python3 paint.py relief-replay still work/paint-surface work/flat-control.png \
   --crop 240 160 448 260 --tilt 13 --light 240.4 46 --flat
 ```
 
-`--profile studio-v2` selects the soft studio comparison. `current-v1` is the default. Use `neutral-v1` to view unlit albedo or `raking-v1` for a lower key. `--light` overrides the named direction. Still and video receipts carry the profile and catalog hash. For delivery choose `--output-profile srgb-still-v1` to tag the rendered PNG. Pair `--output-profile native-grid-v1` with `--profile neutral-v1` for an exact unlit crop at native size. [Color and output contract](../../outputs/paint-physics/Output-fidelity.md) [Matched lighting study](../../outputs/paint-physics/Studio-lighting.md)
+`--profile studio-v2` selects the soft studio comparison. `--profile motion-v1` selects Soft highlights for moving close-ups. `current-v1` is the default. Use `neutral-v1` to view unlit albedo or `raking-v1` for a lower key. `--light` overrides the named direction. Still and video receipts carry the profile and catalog hash. For delivery choose `--output-profile srgb-still-v1` to tag the rendered PNG. Pair `--output-profile native-grid-v1` with `--profile neutral-v1` for an exact unlit crop at native size. [Color and output contract](../../outputs/paint-physics/Output-fidelity.md) [Matched lighting study](../../outputs/paint-physics/Studio-lighting.md)
 
 `--sample` selects a still from earlier in the replay. `--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
 

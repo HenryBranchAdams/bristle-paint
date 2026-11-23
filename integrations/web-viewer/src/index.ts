@@ -77,6 +77,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   const fill = new AmbientLight(0xffffff)
   scene.add(key, fill)
   const lit = new MeshPhysicalMaterial(appearanceCatalog.material)
+  const defaultClearcoatRoughness = lit.clearcoatRoughness
   const environments = new Map<string, DataTexture>()
   let appearance = appearanceCatalog.profiles[0]
   const unlitMaterial = new MeshBasicMaterial({ toneMapped: false })
@@ -198,6 +199,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       environments.set(environment, studioEnvironment(recipe))
     }
     appearance = selected
+    lit.clearcoatRoughness = selected.clearcoat_roughness ?? defaultClearcoatRoughness
     scene.environment = environment ? environments.get(environment)! : null
     scene.environmentIntensity = selected.environment_strength
     renderer.toneMapping = settings.tone_mapping === 'linear' ? LinearToneMapping : NoToneMapping

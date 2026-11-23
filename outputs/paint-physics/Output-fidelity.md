@@ -43,3 +43,24 @@ python evaluation/relief_scales.py work/lighting-native work/relief-scales
 ```
 
 Use `--cpu-only` on a system without a supported GPU. The report records the actual selected backend for each still.
+
+## Soft highlights in moving close-ups
+
+The test separated light motion from camera motion on *The Last Light on the Sound* and the brush/knife/pad coupon. It used uncompressed stills of one saved revision across nine evenly spaced poses, matching the native crop, pitch and datum. At each alternating midpoint it measured the largest absolute channel deviation from the neighboring frames' mean. This locates sharp changes in time, including curved highlights and visible edges. It is an inspection measure.
+
+On the painting, CPU rendering at twice the size followed by linear area reduction increased camera-only deviations of at least 16 codes from 27 to 76 sites in 345,600 comparisons. Neutral was exactly invariant to light, and flattening the geometry reduced the light-only peak deviation to one code. A separate controlled FFrames build that set clearcoat amount to zero largely eliminated the sharp deviations. The exposed highlight on existing relief was the stronger cause in this passage. In the neutral coupon, moving the camera still changes narrow color tracks at the sample scale.
+
+**Soft highlights** (`motion-v1`) keeps the ordinary light, paint color, native geometry and clearcoat amount. It broadens the highlight by setting clearcoat roughness to 0.22, a rendering choice tested on these views. Light-only peak deviation fell from 29 to 1.5 codes on CPU and 30 to 1.5 on Metal. Camera-only deviations of at least 16 codes fell from 27 to zero on CPU and 85 to 11 on Metal. The remaining Metal excursions are localized. The coupon rendered nearly identically under both FFrames profiles. Keep `current-v1` as the default and select Soft highlights for animated close-ups where isolated flashes distract from the texture.
+
+![Matched sweep moments under current and soft highlights](evidence/output-fidelity/paired-sweep.jpg)
+
+Both clips use the same 8°–16° tilt, moving key and 120 × 80 native crop. Each decodes to 24 frames at 480 × 320 in limited-range BT.709 H.264. The ridge and painted edges remain visible. On the Mac, median Metal still CLI times in the camera sweep were 0.71 s for Current and 0.73 s for Soft highlights. One earlier Metal `studio-v2` still differed at 317 pixels by at most seven codes. Five repeats matched the original baseline. The tested Current stills were exact across the change. [Current clip](evidence/output-fidelity/current-v1.mp4) · [Soft highlights clip](evidence/output-fidelity/motion-v1.mp4) · [Stills and timing receipt](evidence/output-fidelity/relief-motion.json) · [Encoded output and isolated control](evidence/output-fidelity/motion-verification.json)
+
+```sh
+python evaluation/relief_motion.py work/lighting-native work/relief-motion
+python paint.py relief-replay render CAPTURE work/soft-highlights.mp4 \
+  --profile motion-v1 --crop 240 175 120 80 --long-edge 480 --camera-azimuth 318 \
+  --tilt 8 --tilt-to 16 --light 225 39 --light-to 255 52 --fps 24 --hold 1
+```
+
+The motion diagnostic uses Metal when available. Use `--cpu-only` for the software comparison. The example crop is from the retained *Last Light* capture.

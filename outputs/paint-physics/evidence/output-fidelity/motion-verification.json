@@ -1,0 +1,371 @@
+{
+  "current-v1": {
+    "receipt": {
+      "appearance": {
+        "environment": null,
+        "environment_strength": 0.0,
+        "fframes": {
+          "direction": [
+            217.0,
+            43.0
+          ],
+          "exposure": 1.0,
+          "fill": 2.3499999046325684,
+          "key": 1.2300000190734863,
+          "shadow": 0.23000000417232513,
+          "tone_mapping": "linear"
+        },
+        "id": "current-v1",
+        "unlit": false
+      },
+      "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+      "duration_seconds": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "from_sample": 0,
+      "light_directions": [
+        [
+          225.0,
+          39.0
+        ],
+        [
+          255.0,
+          52.0
+        ]
+      ],
+      "minimum_extra_frames": 0,
+      "native_seconds": 0.0,
+      "output_encoding": {
+        "id": "h264-bt709-v1",
+        "matrix": "bt709",
+        "pixel_format": "yuv420p",
+        "range": "limited"
+      },
+      "registration": {
+        "crop_in_source_xywh": [
+          240,
+          175,
+          120,
+          80
+        ],
+        "crop_in_view_xywh": [
+          240,
+          175,
+          120,
+          80
+        ],
+        "datum_um": 0.0,
+        "pitch_um": 50.0,
+        "stored_raster_wh": [
+          600,
+          300
+        ],
+        "view_xywh": [
+          0,
+          0,
+          600,
+          300
+        ]
+      },
+      "renderer": "wgpu",
+      "samples": 1,
+      "size": [
+        480,
+        320
+      ],
+      "stroke_endings": 0,
+      "to_sample": 0,
+      "video": "current-v1.mp4"
+    },
+    "sha256": "9f4f0ebce4f89c94d420e286ac19bc9e84124f73696acedf18b7bd2bf8628992",
+    "probe": {
+      "codec_name": "h264",
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "color_range": "tv",
+      "nb_read_frames": "24"
+    }
+  },
+  "motion-v1": {
+    "receipt": {
+      "appearance": {
+        "clearcoat_roughness": 0.2199999988079071,
+        "environment": null,
+        "environment_strength": 0.0,
+        "fframes": {
+          "direction": [
+            217.0,
+            43.0
+          ],
+          "exposure": 1.0,
+          "fill": 2.3499999046325684,
+          "key": 1.2300000190734863,
+          "shadow": 0.23000000417232513,
+          "tone_mapping": "linear"
+        },
+        "id": "motion-v1",
+        "unlit": false
+      },
+      "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+      "duration_seconds": 1.0,
+      "fps": 24,
+      "frames": 24,
+      "from_sample": 0,
+      "light_directions": [
+        [
+          225.0,
+          39.0
+        ],
+        [
+          255.0,
+          52.0
+        ]
+      ],
+      "minimum_extra_frames": 0,
+      "native_seconds": 0.0,
+      "output_encoding": {
+        "id": "h264-bt709-v1",
+        "matrix": "bt709",
+        "pixel_format": "yuv420p",
+        "range": "limited"
+      },
+      "registration": {
+        "crop_in_source_xywh": [
+          240,
+          175,
+          120,
+          80
+        ],
+        "crop_in_view_xywh": [
+          240,
+          175,
+          120,
+          80
+        ],
+        "datum_um": 0.0,
+        "pitch_um": 50.0,
+        "stored_raster_wh": [
+          600,
+          300
+        ],
+        "view_xywh": [
+          0,
+          0,
+          600,
+          300
+        ]
+      },
+      "renderer": "wgpu",
+      "samples": 1,
+      "size": [
+        480,
+        320
+      ],
+      "stroke_endings": 0,
+      "to_sample": 0,
+      "video": "motion-v1.mp4"
+    },
+    "sha256": "552ec0f2c56e7fa0dae1621eddbcd660fd974a07331afd274c6cc0e6a58f7206",
+    "probe": {
+      "codec_name": "h264",
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "color_range": "tv",
+      "nb_read_frames": "24"
+    }
+  },
+  "isolation_without_clearcoat": {
+    "cpu-original-camera": {
+      "sample_sites": 345600,
+      "mean_code": 0.28930121660232544,
+      "p99_code": 0.5,
+      "sites_at_least_8": 117,
+      "sites_at_least_16": 27,
+      "max_code": 38.5,
+      "peak_location": {
+        "frame": 7,
+        "xy": [
+          108,
+          161
+        ]
+      }
+    },
+    "cpu-original-light": {
+      "sample_sites": 345600,
+      "mean_code": 0.24253472685813904,
+      "p99_code": 0.5,
+      "sites_at_least_8": 28,
+      "sites_at_least_16": 6,
+      "max_code": 29.0,
+      "peak_location": {
+        "frame": 5,
+        "xy": [
+          112,
+          44
+        ]
+      }
+    },
+    "cpu-rougher-camera": {
+      "sample_sites": 345600,
+      "mean_code": 0.28388309478759766,
+      "p99_code": 0.5,
+      "sites_at_least_8": 21,
+      "sites_at_least_16": 0,
+      "max_code": 12.0,
+      "peak_location": {
+        "frame": 3,
+        "xy": [
+          86,
+          224
+        ]
+      }
+    },
+    "cpu-rougher-light": {
+      "sample_sites": 345600,
+      "mean_code": 0.24139177799224854,
+      "p99_code": 0.5,
+      "sites_at_least_8": 0,
+      "sites_at_least_16": 0,
+      "max_code": 1.5,
+      "peak_location": {
+        "frame": 1,
+        "xy": [
+          134,
+          40
+        ]
+      }
+    },
+    "cpu-off-camera": {
+      "sample_sites": 345600,
+      "mean_code": 0.27399885654449463,
+      "p99_code": 0.5,
+      "sites_at_least_8": 0,
+      "sites_at_least_16": 0,
+      "max_code": 2.0,
+      "peak_location": {
+        "frame": 7,
+        "xy": [
+          62,
+          41
+        ]
+      }
+    },
+    "cpu-off-light": {
+      "sample_sites": 345600,
+      "mean_code": 0.23601852357387543,
+      "p99_code": 0.5,
+      "sites_at_least_8": 0,
+      "sites_at_least_16": 0,
+      "max_code": 1.0,
+      "peak_location": {
+        "frame": 1,
+        "xy": [
+          178,
+          40
+        ]
+      }
+    },
+    "wgpu-original-camera": {
+      "sample_sites": 345600,
+      "mean_code": 0.3461357057094574,
+      "p99_code": 1.5,
+      "sites_at_least_8": 247,
+      "sites_at_least_16": 85,
+      "max_code": 64.5,
+      "peak_location": {
+        "frame": 5,
+        "xy": [
+          87,
+          223
+        ]
+      }
+    },
+    "wgpu-original-light": {
+      "sample_sites": 345600,
+      "mean_code": 0.24242766201496124,
+      "p99_code": 0.5,
+      "sites_at_least_8": 24,
+      "sites_at_least_16": 7,
+      "max_code": 30.0,
+      "peak_location": {
+        "frame": 5,
+        "xy": [
+          112,
+          44
+        ]
+      }
+    },
+    "wgpu-rougher-camera": {
+      "sample_sites": 345600,
+      "mean_code": 0.33689960837364197,
+      "p99_code": 1.0,
+      "sites_at_least_8": 77,
+      "sites_at_least_16": 11,
+      "max_code": 22.5,
+      "peak_location": {
+        "frame": 1,
+        "xy": [
+          161,
+          45
+        ]
+      }
+    },
+    "wgpu-rougher-light": {
+      "sample_sites": 345600,
+      "mean_code": 0.2415436953306198,
+      "p99_code": 0.5,
+      "sites_at_least_8": 0,
+      "sites_at_least_16": 0,
+      "max_code": 1.5,
+      "peak_location": {
+        "frame": 1,
+        "xy": [
+          114,
+          44
+        ]
+      }
+    },
+    "wgpu-off-camera": {
+      "sample_sites": 345600,
+      "mean_code": 0.3207523226737976,
+      "p99_code": 1.0,
+      "sites_at_least_8": 7,
+      "sites_at_least_16": 1,
+      "max_code": 20.5,
+      "peak_location": {
+        "frame": 1,
+        "xy": [
+          161,
+          45
+        ]
+      }
+    },
+    "wgpu-off-light": {
+      "sample_sites": 345600,
+      "mean_code": 0.23596064746379852,
+      "p99_code": 0.5,
+      "sites_at_least_8": 0,
+      "sites_at_least_16": 0,
+      "max_code": 1.0,
+      "peak_location": {
+        "frame": 1,
+        "xy": [
+          84,
+          42
+        ]
+      }
+    }
+  },
+  "metal_studio_repeat": {
+    "changed_pixels": 317,
+    "mean_abs_channel": 0.0014236111111111112,
+    "max_channel": 7,
+    "first_pass_discrepancy": "One Metal studio-v2 fixed-camera light sweep frame at tilt 12, light 239.4/45.58.",
+    "repeated_baseline_matches": 5,
+    "baseline_sha256": "541473a29d5735d77614c76dac27e04da000ddd2a2d8cc85db6d805eebefa427"
+  }
+}

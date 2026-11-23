@@ -149,6 +149,13 @@ try {
         && now.programs <= baseline.programs + 1, 'GPU count grew across paired update cycles')
     }
     const afterCycles = viewer.metrics()
+    viewer.render()
+    const currentImage = canvas.toDataURL()
+    viewer.setAppearance('motion-v1')
+    viewer.render()
+    viewer.setAppearance('current-v1')
+    viewer.render()
+    check(canvas.toDataURL() === currentImage, 'Soft highlights left a material override in Current')
     viewer.setCamera({ tilt: 12, azimuth: 318, zoom: 1 })
     viewer.render()
     const northUp = { camera: viewer.metrics(), png: canvas.toDataURL().split(',')[1] }

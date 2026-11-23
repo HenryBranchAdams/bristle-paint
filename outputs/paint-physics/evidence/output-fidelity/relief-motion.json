@@ -1,0 +1,2504 @@
+{
+  "cases": {
+    "visual-sound": {
+      "native": {
+        "wire": "../../studio-lighting/native/visual-sound/131.brsl",
+        "measurement": "../../studio-lighting/native/visual-sound/131.zip",
+        "pitch_um": 50.0,
+        "datum_um": 0,
+        "canvas": [
+          600,
+          300
+        ],
+        "peak_xy": [
+          87,
+          119
+        ],
+        "peak_free_um": 805.1388549804688,
+        "ground_at_peak_um": 682.0221557617188
+      },
+      "revision": 131,
+      "revision_id": "963fdf30307c833a293e0d2e55c6a7a5b309b5f175745a3229a43ffd18b518f6",
+      "crop_xywh": [
+        240,
+        175,
+        120,
+        80
+      ],
+      "rgb_sha256": "df2f69f820cefb57a3e48bb04b335ebffbc5f566b77f03a4362edd77f660f9a9",
+      "height_sha256": "f132fba7cd8506f9a3ebe0858374f124f907da252268f802932dd6ce711efe64",
+      "arms": {
+        "cpu-current-light-1x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7629441249882802,
+            "mad": 0.050855666981078684,
+            "min": 0.7099524170625955,
+            "max": 12.265835124999285
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "be609626e2b75818ac32296b091f20f0a6c48ecbdde179763b03587e5507904b",
+              "wall_s": 12.265835124999285
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "d2194f4d2434ab50d56642492ff4ab96d0a0d5bd00559e9a0b816cda18d87e2d",
+              "wall_s": 0.9683175419922918
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "5ad187e3521bb6bc73fff05a7f44b3ed0d6ca49b1819bedab6bd438d5c23dd57",
+              "wall_s": 0.78794970898889
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "f71df6c62868283c1413bd6f1fd5aea208aab2e1e6811ba9ed6e4c66fb36f01d",
+              "wall_s": 0.7629441249882802
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "a170b45775a5a49fc138a739438086ef26d5a6488fc1e0c80296140fc177efdc",
+              "wall_s": 0.7492376250447705
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "d118fdfd79a59b52a0fe001f809a908194f5510e9be2680ada2205513a7f149b",
+              "wall_s": 0.7099524170625955
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "9520df2537b3f94477d19cea132b09eb694c4a8f3bd986747136b5eeb1b0ffff",
+              "wall_s": 0.8298705420456827
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "90b933a31415a39e91ba88341a7b6f0059d5b61265a74f9a241b3973cbd814e8",
+              "wall_s": 0.7170228329487145
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "90294fc6248dd313e283e0e0627dd08ede75b881a3e02490c5d6f18ddffacc2c",
+              "wall_s": 0.7120884580072016
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.24253472685813904,
+          "p99_code": 0.5,
+          "sites_at_least_8": 28,
+          "sites_at_least_16": 6,
+          "max_code": 29.0,
+          "peak_location": {
+            "frame": 5,
+            "xy": [
+              112,
+              44
+            ]
+          }
+        },
+        "cpu-current-light-2x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 2,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7442459169542417,
+            "mad": 0.01584450004156679,
+            "min": 0.7219978329958394,
+            "max": 0.8288532919250429
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "3954940715f137f2f38391036f859e86d08caddfde090a3c715285525c8feafe",
+              "wall_s": 0.775399083038792
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "a7f3f7e97647db76930a40f961d06d6452e5013f41808fb8fbfbe8de61984bc0",
+              "wall_s": 0.7219978329958394
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "54b83190406ae28adb6a64e10d3108c0cbe80ec00a6a669b5c9ae7779c040681",
+              "wall_s": 0.727691457956098
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "6749d2e668068203d0110b5b3f2f41ba968053699f5bb84a4da4ed8b3801a924",
+              "wall_s": 0.7492132079787552
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "ae758227b02449ffd700f83542e2237879a4493e9fffe1c0e238b18210fe447d",
+              "wall_s": 0.7284014169126749
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "200fcb5f65f7e502a78dcc406cc0b504f4dc767b76e814328005fa2c02380af8",
+              "wall_s": 0.7392673749709502
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "cbe845351dcb37cee794bd742defb56ed37357c2551a93826e79dbddc04ecdfa",
+              "wall_s": 0.8288532919250429
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "ec39056c6577bb520fda73fadc583fad312a036748d0ca0e9d0bb1f96584cdf5",
+              "wall_s": 0.7442459169542417
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "95b709ad26fff709c87fe8d8067ff90ba7866b29d9fc9699e3a9cf7eb75c1cb2",
+              "wall_s": 0.7461367920041084
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.24494068324565887,
+          "p99_code": 0.5,
+          "sites_at_least_8": 64,
+          "sites_at_least_16": 10,
+          "max_code": 33.5,
+          "peak_location": {
+            "frame": 7,
+            "xy": [
+              232,
+              175
+            ]
+          }
+        },
+        "cpu-studio-v2-light": {
+          "profile": "studio-v2",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7214347079861909,
+            "mad": 0.01216212403960526,
+            "min": 0.7008614588994533,
+            "max": 0.7676867499249056
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "313638dcd930aaf105e1b7865ccda7d8f2f4bfc9a7053f32f945b9e15aa753df",
+              "wall_s": 0.729839334031567
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "6a5df9c2a8d6f87f487e995d324cefa662fdb08878c0ea60798555211c186195",
+              "wall_s": 0.7092725839465857
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "717cc9addfe289673a8d3b5f650f91597f99eab602da4a3046da139fd507b8cd",
+              "wall_s": 0.7187127079814672
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "5ed06ebb7648024a73f7b73bc194b08b6472b1e7553cf4dc412483837b851b76",
+              "wall_s": 0.7214347079861909
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "93b788aae4e9d6a9698d3c5d25d6ac38cc691caf30bc980c07f859e1d658cd34",
+              "wall_s": 0.7102252499898896
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "058274dcd2fbbe2f948f44c6e7e8a922f1355eb31242d4a38a8c2e67d36a2504",
+              "wall_s": 0.7008614588994533
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "47c9b1987585a51340fac4c02e45a821c284345450da5d00e8e42260e2616b92",
+              "wall_s": 0.7388097079237923
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "94eeed69a5fff599852e4530196c25f3b2d18862c9e88a1413c8f9802e786c07",
+              "wall_s": 0.7364510420011356
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "b840de9866e83feb48c602aa0921b2a4b8101e7b57728026bae39975320f9d8a",
+              "wall_s": 0.7676867499249056
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.2118590921163559,
+          "p99_code": 0.5,
+          "sites_at_least_8": 19,
+          "sites_at_least_16": 4,
+          "max_code": 24.0,
+          "peak_location": {
+            "frame": 3,
+            "xy": [
+              112,
+              43
+            ]
+          }
+        },
+        "cpu-motion-v1-light": {
+          "profile": "motion-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.9221208749804646,
+            "mad": 0.15597875008825213,
+            "min": 0.7552765839500353,
+            "max": 1.857776917051524
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "ea113fdb2ce52a4277cd33a7dad9f369597233b5bc819b6017e5410eab11e0da",
+              "wall_s": 0.8084384159883484
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "b81e5017ea64f3081f29a0e56d176de8845254900f028e880c28ff46b3aded0e",
+              "wall_s": 1.2169534160057083
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "a0429c0849a77939d916ebfc2502cd886ca698c54eb703988f113571b8580e7f",
+              "wall_s": 1.857776917051524
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "cf21cd319fd5626c6fe9b57fb7f8a4a75e8d8574fef98d5a308277547b479766",
+              "wall_s": 1.402652750024572
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "286fa211b2c3ee745b56d6fccb66f8a78695fb1429133adfc06386413bc69c79",
+              "wall_s": 0.8609622080111876
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "9baea15d3f7e4117f348d8af8bfe75c73dd845ad44cd56642d87cde3270a6eb5",
+              "wall_s": 0.7552765839500353
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "c41786e80e18f6491d44ca2e889d92da3f379953f4481d1c4214551fe3c26e6a",
+              "wall_s": 0.9221208749804646
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "b74904de417538a74b0cb59af4e710bd5b4ad296710840cac93fa9d936595901",
+              "wall_s": 0.9590795420808718
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "bc71e7d0aa223f0de814daf041d4fe6ee53ad52fe4551ba39da87990d7955e02",
+              "wall_s": 0.7661421248922125
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.24139177799224854,
+          "p99_code": 0.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 1.5,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              134,
+              40
+            ]
+          }
+        },
+        "wgpu-current-v1-light": {
+          "profile": "current-v1",
+          "renderer": "wgpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.704527874942869,
+            "mad": 0.0043891670648008585,
+            "min": 0.6969694159924984,
+            "max": 0.7336223750608042
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "74a7301364ca4c1d5804e21fc153047710d9576e4fff026fc13670721ebbb349",
+              "wall_s": 0.7336223750608042
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "817d7a606660e04f362de5969fda4cc3c01d6d1b16d42d147f0c342ec7f04391",
+              "wall_s": 0.7102452920516953
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "4f4ab1d04e60e361a03da0f8a0af2c06285df66e85accf9a43d67a66d85e2449",
+              "wall_s": 0.7025160409975797
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "813bd059edd3e59d5d9c9a00c1b3812f6c700950dc1e4b4b9c14d7fab4b22473",
+              "wall_s": 0.704527874942869
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "465175867c6f3bad669a2c14bdf24eeaaac4206d073092c112d43e7d396024b7",
+              "wall_s": 0.7060555421048775
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "babb72aebf9ead6c97eca6c08f6be4371942c045426db1f6f66275772f28951e",
+              "wall_s": 0.7089170420076698
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "dc74ced1488063516f053c7f5d98756b007aa084a896cb6279c077ec42cb05f1",
+              "wall_s": 0.7025457910494879
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "a6ebbf11ec1aaae7290eeb2d16e6e334e62dac8f4faec6e1ab9697226ff44c50",
+              "wall_s": 0.6969694159924984
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "6acef72dbd78fc55d6180c6f582ee9162391b8263de5e336e156f2c24bdb9702",
+              "wall_s": 0.6984104580478743
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.24242766201496124,
+          "p99_code": 0.5,
+          "sites_at_least_8": 24,
+          "sites_at_least_16": 7,
+          "max_code": 30.0,
+          "peak_location": {
+            "frame": 5,
+            "xy": [
+              112,
+              44
+            ]
+          }
+        },
+        "wgpu-studio-v2-light": {
+          "profile": "studio-v2",
+          "renderer": "wgpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7149712500395253,
+            "mad": 0.01758633309509605,
+            "min": 0.6880200000014156,
+            "max": 0.8307206670287997
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "4d9def1ab93ffd022edf1049c312a4eefe202b4d872ecdf48089ac7915ffeb7c",
+              "wall_s": 0.7048568750033155
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "1df5fe64d270119bf234515efa91a286ca8cc0c44b5ced3fe25c337af0ae8e9b",
+              "wall_s": 0.7285853329813108
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "93793da48138fdf25837e263e96e2ef0cbf73ec267e74fc0034f903dd64c7344",
+              "wall_s": 0.7149712500395253
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "33c8e77d04f6a4a7ec04ef8e537245d3440c42a008b8a8e4e86a8703225ef451",
+              "wall_s": 0.7475787498988211
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "0748c60e14612b3bf08c76afc93ce00f442f7227e9b10b59813aa493dc4e9644",
+              "wall_s": 0.8307206670287997
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "876a43482e5dd1d436fab09162f3fbdf648076199769a2f99e81933c23eed334",
+              "wall_s": 0.698982417001389
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "5432438da42ca79498b0d3bdcf63b79cd867be4a95688e72448a3b17c077c998",
+              "wall_s": 0.6973849169444293
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "3349dcb527b3455b6eb603b7bdc926db00e9b2d50cde93ef37fb331c3b09418a",
+              "wall_s": 0.6880200000014156
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "419410312f8d8c5da4c5f80e01a68b7401ab98b65e59bdc5416dd473873c986f",
+              "wall_s": 0.7753472920740023
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.21292389929294586,
+          "p99_code": 0.5,
+          "sites_at_least_8": 20,
+          "sites_at_least_16": 5,
+          "max_code": 23.5,
+          "peak_location": {
+            "frame": 5,
+            "xy": [
+              112,
+              45
+            ]
+          }
+        },
+        "wgpu-motion-v1-light": {
+          "profile": "motion-v1",
+          "renderer": "wgpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.711984375026077,
+            "mad": 0.014797999989241362,
+            "min": 0.6845614170888439,
+            "max": 0.7571917499881238
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "e43bc20679968c8152acb1fe41a0a01c4188b2bd82efdd51d70aac2a278f66f4",
+              "wall_s": 0.7571917499881238
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "dd35c03e44946c65f478b6c9a632ee888cf24a2cdf1155d7af775ae3c67ab99d",
+              "wall_s": 0.7051051249727607
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "3a3504957aa8d4f43fa493e3e6d46dd12471896b1f94202503d1032e58b06648",
+              "wall_s": 0.7354778749868274
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "9f5517205f2d2ec4dabfefa80b95ae4bb28299dcfafbb1f5dec5017cb447daf3",
+              "wall_s": 0.6971863750368357
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "3e91c2e3344f2f89aaba264b6c5fe4df16b2b7760891ae01ebb73e6e92ec7a35",
+              "wall_s": 0.6845614170888439
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "4670c9e55a729f0f77088fbc741fbed26e71e04506acdedad2e690f808fb1808",
+              "wall_s": 0.7130497080506757
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "200305b9a295a12caf744d1bf8102c0a3d8350311ffc759996e6bd388c44d224",
+              "wall_s": 0.7028606670210138
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "4438eb37984616b50cc4f6c8ec2161a12aed87d8d544904fe2d74d80a6078c97",
+              "wall_s": 0.7365030000219122
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "0b0950b96ea6c93c4fd60dcbd1c52d23a4d04b24424150aa3f9d02d552404c17",
+              "wall_s": 0.711984375026077
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.2415436953306198,
+          "p99_code": 0.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 1.5,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              114,
+              44
+            ]
+          }
+        },
+        "neutral-light": {
+          "profile": "neutral-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.6846396659966558,
+            "mad": 0.004890333977527916,
+            "min": 0.6662002080120146,
+            "max": 0.8184707910986617
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "c9427e8986515ed6e83346072b496695553e06e203ac6792e3f7192a492e758d",
+              "wall_s": 0.682142083067447
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "c9427e8986515ed6e83346072b496695553e06e203ac6792e3f7192a492e758d",
+              "wall_s": 0.6846396659966558
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "c9427e8986515ed6e83346072b496695553e06e203ac6792e3f7192a492e758d",
+              "wall_s": 0.8184707910986617
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "c9427e8986515ed6e83346072b496695553e06e203ac6792e3f7192a492e758d",
+              "wall_s": 0.6895299999741837
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "c9427e8986515ed6e83346072b496695553e06e203ac6792e3f7192a492e758d",
+              "wall_s": 0.6662002080120146
+            }
+          ],
+          "sample_sites": 172800,
+          "mean_code": 0.0,
+          "p99_code": 0.0,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 0.0,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              60,
+              40
+            ]
+          }
+        },
+        "flat-light": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": true,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.7384093750733882,
+            "mad": 0.009679874987341464,
+            "min": 0.693838750012219,
+            "max": 0.8184832079568878
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "7c75659b45c5ecff0e60329f4863da17edba73fb78e303a188a65e92c2317d37",
+              "wall_s": 0.7480892500607297
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "1052fe3d0d5521a07395bf36a8826f8644e1b151a9fa1d5d35c33fef8e9848f7",
+              "wall_s": 0.8184832079568878
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "0d05c133629e99a2bf3876b3db38cb3304c2a020382f26e4fd8111754f5395d8",
+              "wall_s": 0.7384093750733882
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "e04c6aaebf17d4e123fce45f86c5458b4a08af47af99c7d4af62c2dbb80c510d",
+              "wall_s": 0.7341397081036121
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "6b27104b5daa0becb9a5028ed2f0198382d7c7c9aa4b7927a108f891ef094780",
+              "wall_s": 0.693838750012219
+            }
+          ],
+          "sample_sites": 172800,
+          "mean_code": 0.39423033595085144,
+          "p99_code": 0.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 1.0,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              281,
+              71
+            ]
+          }
+        },
+        "cpu-current-camera-1x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7353972080163658,
+            "mad": 0.053945416933856905,
+            "min": 0.6789685830008239,
+            "max": 2.3329333330038935
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "de45b34849f2efb1c81ba81ed1d35278673398cebe30a12b2f95231c6dbe6737",
+              "wall_s": 0.7121257079998031
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "6788e0cf174cd7c3f84d56c783222c9d734cf1071be51e3f864d1437f1e68f12",
+              "wall_s": 0.6789685830008239
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "5de0d861cd6846cd9c601347a7a8f31e955311951ba21b01e9bfacb101ac7d84",
+              "wall_s": 0.8186778329545632
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "2c7f2d196359a9d926e8fda1b4d4e7215eddef56ac1fa0360df9636c20238d54",
+              "wall_s": 0.7893426249502227
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "a170b45775a5a49fc138a739438086ef26d5a6488fc1e0c80296140fc177efdc",
+              "wall_s": 0.7353972080163658
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "b01785f9661db9278699ee7186e9d0e9171a745aa69bf6dc953d432e6d30415e",
+              "wall_s": 0.7190246250247583
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "beb378a3cefa2fe77bc06da4f05737901d95c33261969512cb5663ae1b5adeb2",
+              "wall_s": 0.6942492909729481
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "085dcb895c6cd97a73beb46e0acaabe99456d00c699941c7ce61c934ec952b87",
+              "wall_s": 2.3329333330038935
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "94fb676250e6dcdbef109c5751634a0dc1a8a2b6b240bef4359ac5c727901ff8",
+              "wall_s": 1.2897546249441803
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.28930121660232544,
+          "p99_code": 0.5,
+          "sites_at_least_8": 117,
+          "sites_at_least_16": 27,
+          "max_code": 38.5,
+          "peak_location": {
+            "frame": 7,
+            "xy": [
+              108,
+              161
+            ]
+          }
+        },
+        "cpu-current-camera-2x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 2,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7738416669890285,
+            "mad": 0.04015845793765038,
+            "min": 0.7313365000300109,
+            "max": 1.1890279169892892
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "36a243915854b003d4bdee9ed7bfbfae60778cac4a8d37baf76e465f6b86809a",
+              "wall_s": 0.947719041025266
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "56b465e984573271a356af08367628ff154a00ac5b6c4e8660f8ae89cacbed52",
+              "wall_s": 0.8265111249638721
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "7856d0c735d29cf750f8b8789d96576d55e64ad8acac5f6598db5bc7cda51dc3",
+              "wall_s": 0.7738416669890285
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "7dfd23b9893536a1790d99a73aa2bfdef4e4c8f72522e30f4dc74e2f90fb2ae4",
+              "wall_s": 0.8137000419665128
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "ae758227b02449ffd700f83542e2237879a4493e9fffe1c0e238b18210fe447d",
+              "wall_s": 1.1890279169892892
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "b1980879d9c85684f9e3427b0788f4f5eeca46eb67c1881fda966f27f0c0e884",
+              "wall_s": 0.7451347500318661
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "b948032cda5f6078926484d21c92b3f21d61c1f88d52a7465ad150589e0aa013",
+              "wall_s": 0.7336832090513781
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "6128f971eb8b37f25b8c9b56aeea27c07be84a418ab3a3c107a086cbab662a02",
+              "wall_s": 0.7313365000300109
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "91ef1eda0943882c1451ea3bf4f3594ebc871c12a012b45efa621cafb021f5f7",
+              "wall_s": 0.7527287090197206
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.29547742009162903,
+          "p99_code": 1.0,
+          "sites_at_least_8": 249,
+          "sites_at_least_16": 76,
+          "max_code": 40.0,
+          "peak_location": {
+            "frame": 7,
+            "xy": [
+              88,
+              222
+            ]
+          }
+        },
+        "cpu-studio-v2-camera": {
+          "profile": "studio-v2",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7086574590066448,
+            "mad": 0.014339626068249345,
+            "min": 0.6850969169754535,
+            "max": 0.8237261660397053
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "36fe2b375cc202ec4f3c37ce0c0a877bfbe22b5573cbac4ec63866366c66da6d",
+              "wall_s": 0.8237261660397053
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "accc8cb634340c75d3f4e95216497ae3ba4c417900c8f23905b073eb771405e0",
+              "wall_s": 0.7179431249387562
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "c045282392f9fc07399b5784b738641f404aa95d3f4c2335ad302cc94ffd2c2e",
+              "wall_s": 0.7051354999421164
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "43cf3b5d6f2da8c22b74849112ade7974e2fe7e7abf296efe949c7e8fd45e6f5",
+              "wall_s": 0.7086574590066448
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "93b788aae4e9d6a9698d3c5d25d6ac38cc691caf30bc980c07f859e1d658cd34",
+              "wall_s": 0.7113243329804391
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "89b12e8bea98c910e6ad89ddddf244e9289c6e94c9099c3a779f29cc91166b2d",
+              "wall_s": 0.6910232499940321
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "1417fa7be78809b3a4a1fafbd75425d57c6f0d87ba91014a554d4918f0abcfb7",
+              "wall_s": 0.7252357910620049
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "5e4b6b54423c6632799d5cb066b221c047526b5ae6c5a59ef9ad244bd275fe0e",
+              "wall_s": 0.6943178329383954
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "098564004957c7cd45f053fcb2c3006261b02be2b079c33f11b600cd90f340f7",
+              "wall_s": 0.6850969169754535
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.3561342656612396,
+          "p99_code": 1.5,
+          "sites_at_least_8": 107,
+          "sites_at_least_16": 14,
+          "max_code": 33.0,
+          "peak_location": {
+            "frame": 7,
+            "xy": [
+              108,
+              161
+            ]
+          }
+        },
+        "cpu-motion-v1-camera": {
+          "profile": "motion-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.6936953329714015,
+            "mad": 0.005642084055580199,
+            "min": 0.6878725420683622,
+            "max": 0.729337208904326
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "28039983cb4fe9686f5a05b6933da28d2af9d592423849f7f556d5b8760e3a1c",
+              "wall_s": 0.6925918749766424
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "dd1773b2639abcf603182fcd2aa7def8731c8a9c4cd7d7262258f0df467ea7a2",
+              "wall_s": 0.691995249944739
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "9a148312f141fbd17a14194294512ae22e0937d36143ea6ed9b56bd41541c8d3",
+              "wall_s": 0.7251142089953646
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "bf44eb115511e5a3056e156e04246f1a50dc368f8c3cef10e3db8a230d57e57a",
+              "wall_s": 0.6993374170269817
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "286fa211b2c3ee745b56d6fccb66f8a78695fb1429133adfc06386413bc69c79",
+              "wall_s": 0.729337208904326
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "60a8888b573855923d1655a9ca9b4e44277306faec9f0ed1afaa7086d327552b",
+              "wall_s": 0.6936953329714015
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "62b8f03851479440531b1788b8d8682a6155564c5643fb41333da659057e06fd",
+              "wall_s": 0.6931205840082839
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "7a06e455108a985eba9a9e189acfbb7c60335555646a9dbcad2f488b9196eda9",
+              "wall_s": 0.6878725420683622
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "60b5f30d52a9c672997f70e79ba26ece139458b0a9ffc058ceadffb058d47db7",
+              "wall_s": 0.7065965000074357
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.28388309478759766,
+          "p99_code": 0.5,
+          "sites_at_least_8": 21,
+          "sites_at_least_16": 0,
+          "max_code": 12.0,
+          "peak_location": {
+            "frame": 3,
+            "xy": [
+              86,
+              224
+            ]
+          }
+        },
+        "wgpu-current-v1-camera": {
+          "profile": "current-v1",
+          "renderer": "wgpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7118570830207318,
+            "mad": 0.017476707929745317,
+            "min": 0.6941429999424145,
+            "max": 0.7454934170236811
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "f94491a74f39cc4a873fa7a58111dab405742fb59033fc73871cb6dba541b6e0",
+              "wall_s": 0.7377020000712946
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "d0164069d0aa14f17606c8d5912168228118637116b69d53a886fedad77541e6",
+              "wall_s": 0.7454934170236811
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "275f44175aef92adbc7d607380df627ff5afb13b395379b5ff6710b5cb853734",
+              "wall_s": 0.7297118339920416
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "76a0363bf75e1ef4c9920cff7c0fa5539af5d71d720aaf307a0da5350c991991",
+              "wall_s": 0.7118570830207318
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "465175867c6f3bad669a2c14bdf24eeaaac4206d073092c112d43e7d396024b7",
+              "wall_s": 0.7050490410765633
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "12cc83dfa980cd7472eba91bee67936c8bf4f2537bf9b30f72d8a0fc3e5440b7",
+              "wall_s": 0.6943803750909865
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "942da80b35a986ca5100656ceabc195b049bcaccb6ad13e1c46abfde608fec1d",
+              "wall_s": 0.6956476659979671
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "56d4f7f6de25fb788a15371f7c13a98b2af566addc1180f5ce69282eeae13122",
+              "wall_s": 0.7167441250057891
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "18ab7b8cf74f39a9c0c61dc76a791d97d849b70c2478e81cecc4a3400eda40a0",
+              "wall_s": 0.6941429999424145
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.3461357057094574,
+          "p99_code": 1.5,
+          "sites_at_least_8": 247,
+          "sites_at_least_16": 85,
+          "max_code": 64.5,
+          "peak_location": {
+            "frame": 5,
+            "xy": [
+              87,
+              223
+            ]
+          }
+        },
+        "wgpu-studio-v2-camera": {
+          "profile": "studio-v2",
+          "renderer": "wgpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7064392499160022,
+            "mad": 0.0018550001550465822,
+            "min": 0.6857975419843569,
+            "max": 0.7361353329615667
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "885721f8eef4bdc3a895faee34746bfdc954c5ad8bbdb5012c8bb7a34bd1d38d",
+              "wall_s": 0.6857975419843569
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "2ffb9e4a396610c3fc8a3e599b0e784fbf41e562361f89d0f6bf0e94e1865d51",
+              "wall_s": 0.7080983750056475
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "04c3e9831d061f708c015e777185d76205b7709c532f7236da715367ab0555d3",
+              "wall_s": 0.7130542499944568
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "8855b2f2f15ebeadd1d34e62b60fb7ad1001f8516425117501dde4eb1634db31",
+              "wall_s": 0.6987597920233384
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "0748c60e14612b3bf08c76afc93ce00f442f7227e9b10b59813aa493dc4e9644",
+              "wall_s": 0.7047650000313297
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "522fdf40277070bde0b5edb56d146ac2b33cfe68c90b80f8e31881fbe580a3c4",
+              "wall_s": 0.7361353329615667
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "e56ffae4f77c40d4e4e3e1cbf781db6aaded827dbdac8c36ae5974eff85af094",
+              "wall_s": 0.7064392499160022
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "a67dadc6477dc6792792e359307e7b6d33e81718163ddd98df3ccb2a84b6b2e9",
+              "wall_s": 0.7082942500710487
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "a7134f3d9f5427a75991b7c63cbdee17243a8186781e346ddb3dadb69ac69bbe",
+              "wall_s": 0.7055575830163434
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.4324508011341095,
+          "p99_code": 2.5,
+          "sites_at_least_8": 236,
+          "sites_at_least_16": 69,
+          "max_code": 55.5,
+          "peak_location": {
+            "frame": 5,
+            "xy": [
+              87,
+              223
+            ]
+          }
+        },
+        "wgpu-motion-v1-camera": {
+          "profile": "motion-v1",
+          "renderer": "wgpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7303622500039637,
+            "mad": 0.018280458985827863,
+            "min": 0.7057503330288455,
+            "max": 0.8097515420522541
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "fecf27c2434769d06ff82ae66fe0133984a37e671519a31eec3581209365a79b",
+              "wall_s": 0.8097515420522541
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "6c91723a195259a51b037df590693c35b6b118f92dffe334c8da5375b63314d2",
+              "wall_s": 0.7203124579973519
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "2016e45e60f7ed0e1feab3270224eba38ad038f12f3a1b40d68784af73eda178",
+              "wall_s": 0.735494542052038
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "e643866984cb69776c220e8ba3064043d9f8290cf7475551d1bcf0a72a6b949a",
+              "wall_s": 0.7087041250197217
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "3e91c2e3344f2f89aaba264b6c5fe4df16b2b7760891ae01ebb73e6e92ec7a35",
+              "wall_s": 0.7486427089897916
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "ca153b671ad7528ca04c6de51b0fdb4824689ad59098df7b88a22c4bc5762e63",
+              "wall_s": 0.7226914999773726
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "3480809dbccab17258ccbd9f9b748199f0031bf391d8e4e4c2d2599718486581",
+              "wall_s": 0.7513338329736143
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "eca77598ee15243379f5b50dfdcf78e38ad103dd4b5140a09d4df727de8db9a3",
+              "wall_s": 0.7303622500039637
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "1faa88c5a475b13e8e6bd218f51515abaa5279bd055102de206cc4bc42ea8fac",
+              "wall_s": 0.7057503330288455
+            }
+          ],
+          "sample_sites": 345600,
+          "mean_code": 0.33689960837364197,
+          "p99_code": 1.0,
+          "sites_at_least_8": 77,
+          "sites_at_least_16": 11,
+          "max_code": 22.5,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              161,
+              45
+            ]
+          }
+        },
+        "neutral-camera": {
+          "profile": "neutral-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.6970633330056444,
+            "mad": 0.007219791994430125,
+            "min": 0.6770323331002146,
+            "max": 0.7042831250000745
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "8dddcc114cb947e1b2494d9fbab6d1889b1eb933f037cdba56eeeef3ca35402d",
+              "wall_s": 0.6989266249584034
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "a6e2aa3f7be96b3a8937fcc97f0e04826975a20e695c64019d75796cc1501cfd",
+              "wall_s": 0.6845518751069903
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "c9427e8986515ed6e83346072b496695553e06e203ac6792e3f7192a492e758d",
+              "wall_s": 0.7042831250000745
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "ce636c6ae3a92d2076f6eade27b225e00bc37cb5cecad270d9a525954eae9eb0",
+              "wall_s": 0.6970633330056444
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "b0e4f5e5e97aaa4887a0e1eafc0cc0d82aeae695f8601189ceca49d1a5e8706a",
+              "wall_s": 0.6770323331002146
+            }
+          ],
+          "sample_sites": 172800,
+          "mean_code": 0.29121527075767517,
+          "p99_code": 1.0,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 5.5,
+          "peak_location": {
+            "frame": 3,
+            "xy": [
+              63,
+              41
+            ]
+          }
+        },
+        "flat-camera": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": true,
+          "oversample": 1,
+          "output_wh": [
+            480,
+            320
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.687769207987003,
+            "mad": 0.006993957911618054,
+            "min": 0.680775250075385,
+            "max": 0.7356355839874595
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "91175c6b9d67203bb0e29742fe25680a018e3d14a0f2ce79d8c91fa3598e2191",
+              "wall_s": 0.680775250075385
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "25cb2fa6cf39544664907d7b78188097b6fe5fbd89d42c74b3a58b87cced9ff1",
+              "wall_s": 0.6840445830021054
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "0d05c133629e99a2bf3876b3db38cb3304c2a020382f26e4fd8111754f5395d8",
+              "wall_s": 0.687769207987003
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "bb07960a98b530d065b0139fe95cda672d78b8268144bd4dc77741432cf6070f",
+              "wall_s": 0.6951445420272648
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "654ece67a849b5629b01448dda1288a9bb2e6f7df72aee917ba7502f16065aa6",
+              "wall_s": 0.7356355839874595
+            }
+          ],
+          "sample_sites": 172800,
+          "mean_code": 0.30970486998558044,
+          "p99_code": 1.0,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 6.0,
+          "peak_location": {
+            "frame": 3,
+            "xy": [
+              62,
+              41
+            ]
+          }
+        }
+      }
+    },
+    "visual-tools": {
+      "native": {
+        "wire": "../../studio-lighting/native/visual-tools/4.brsl",
+        "measurement": "../../studio-lighting/native/visual-tools/4.zip",
+        "pitch_um": 100.0,
+        "datum_um": 20,
+        "canvas": [
+          160,
+          150
+        ],
+        "peak_xy": [
+          43,
+          65
+        ],
+        "peak_free_um": 85.80274963378906,
+        "ground_at_peak_um": 13.0
+      },
+      "revision": 4,
+      "revision_id": "440b6408caa7dd202e0cb5b3941dce075c0546df758500734db838333d2bf691",
+      "crop_xywh": [
+        45,
+        49,
+        50,
+        20
+      ],
+      "rgb_sha256": "7bc660d08719b4524e8d01c4dfaa957a8906d535058ec674fe2bb85d2a484d44",
+      "height_sha256": "620dfc0edcb8b8b979a24f6a79c0267e2e70081728e4d12608117171089bd66c",
+      "arms": {
+        "cpu-current-light-1x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.6740958750015125,
+            "mad": 0.008592040976509452,
+            "min": 0.6583524158922955,
+            "max": 0.704991832957603
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "9815ffd8b26287ecb57c12688ef40b50c8fa0245ce2e455d374cc39979f1e2ed",
+              "wall_s": 0.704991832957603
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "5cb0db082ac721a950177846f72c80879923acacc5041b1e21cea0f87c2f6018",
+              "wall_s": 0.6759211670141667
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "96ebb29a5968adbf741efa6b36d178d0de960b04d77e264f5824cb697ca68bef",
+              "wall_s": 0.6736892920453101
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "0f94f4be31898d2f5d0e5ba1cd410689704df4db442778fdf8c13ac71687359c",
+              "wall_s": 0.665503834025003
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "c5a2e0b98239a07f8007b55dc2ddf6c84b287568f437a4fd752530ff1578c674",
+              "wall_s": 0.6860465840436518
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "fb7cb4baf2dd37b15bf30672df07e98020cfc52bbe34e0a300a04ce29382b956",
+              "wall_s": 0.676358624943532
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "b5b36a1cd6f95f64f3f5ad17c675d3f1e3978af313f0067e6d7db252e58da978",
+              "wall_s": 0.6583524158922955
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "a5bdfff8232e7496ea6513ec178eebb05d93325aa04ad1a02c212a971f387ec6",
+              "wall_s": 0.6612402920145541
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "e74b9ef73f9b297007f287f85dfd000401535f347a15e56df6e35878c5397d24",
+              "wall_s": 0.6740958750015125
+            }
+          ],
+          "sample_sites": 36000,
+          "mean_code": 0.31494444608688354,
+          "p99_code": 0.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 1.0,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              123,
+              31
+            ]
+          }
+        },
+        "cpu-current-light-2x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 2,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 1.035817457945086,
+            "mad": 0.28660516696982086,
+            "min": 0.6920368750579655,
+            "max": 1.322422624914907
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "b8015c60c209180436415963ee7425fb9c928a55b62bf8be6fb3f4f9ada3c1fe",
+              "wall_s": 0.7369353339308873
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "cb0619d5ccdacfff0bf38592de432f380c5dba2b482872498223d3b36298dd0c",
+              "wall_s": 0.7427919169422239
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "d95a244b2f382def43b4901e20f897fae9de078e90742a201f702e9d24e8fa0b",
+              "wall_s": 1.322422624914907
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "8266803def24f55eb262b0061cc976d2225ac555ac806dd6ce3a3b71aad8f6bf",
+              "wall_s": 1.159444999997504
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "2d6ae56759afd5730b620711321a406535381b171282afcb51aff936423db839",
+              "wall_s": 1.2056576249888167
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "a4da1d2d3d745ade80b1a4ddf9d889a8da964bc2b6120a1fc2b48ef1039ce563",
+              "wall_s": 1.1952408750075847
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "28648f46a5249458013a5efad9c5d1e0bbc93fd5ea2ac65b76eb7ea31a4c2e0d",
+              "wall_s": 1.035817457945086
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "f94ef24b92db122ffc2f7cbd04b44651e5f32bffc0724465bcb702d922852cce",
+              "wall_s": 0.6920368750579655
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "887be812f09ed5dde7d5fa6e90f104ad146d17f2c25d420b118c5641400200f1",
+              "wall_s": 0.6983107919804752
+            }
+          ],
+          "sample_sites": 36000,
+          "mean_code": 0.3152500092983246,
+          "p99_code": 0.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 1.0,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              75,
+              22
+            ]
+          }
+        },
+        "cpu-motion-v1-light": {
+          "profile": "motion-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7030245839850977,
+            "mad": 0.016456000972539186,
+            "min": 0.6615896669682115,
+            "max": 0.9775999590056017
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "dea03589191f45f012d542e7c6e1e04858cca918192fa2a8656d36f1d732519f",
+              "wall_s": 0.9775999590056017
+            },
+            {
+              "tilt": 12,
+              "azimuth": 237.4,
+              "elevation": 44.74,
+              "sha256": "7cf16d7d06e5d4d91501824a5b817bdce99e88c1558ab319888706e9f817f9eb",
+              "wall_s": 0.7056394160026684
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "598ad43754123017eb81a7984fd66dfeeb1fc308eff6ae28381a84002ab8c806",
+              "wall_s": 0.7100309999659657
+            },
+            {
+              "tilt": 12,
+              "azimuth": 239.4,
+              "elevation": 45.58,
+              "sha256": "d31b58c669657407a4e16b3de8ec86360a6e0ca5505a159e6f993b7051496608",
+              "wall_s": 0.673657292034477
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "d9b787c1e1482170d57fac96d59506c990d3dfa64bfaab68d0d6d91024d1b509",
+              "wall_s": 0.7041425419738516
+            },
+            {
+              "tilt": 12,
+              "azimuth": 241.4,
+              "elevation": 46.42,
+              "sha256": "6ad0dac7521aa591e9487ecaec43ee0416b64abaebaf340f8cadb0662934839c",
+              "wall_s": 0.6865685830125585
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "dcffa666f82b97e7e00c43f0302a48cd81db21ee6f343eb99a472d8fbf0118ae",
+              "wall_s": 0.6808227080618963
+            },
+            {
+              "tilt": 12,
+              "azimuth": 243.4,
+              "elevation": 47.26,
+              "sha256": "89aef13746234184e8195df1929d87b6585214af93be8ab78001393807cbd118",
+              "wall_s": 0.6615896669682115
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "078d0276e803321105a560711d45f6dcf45046afe32d07a0f28d2f984f6190fa",
+              "wall_s": 0.7030245839850977
+            }
+          ],
+          "sample_sites": 36000,
+          "mean_code": 0.3154166638851166,
+          "p99_code": 0.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 1.0,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              123,
+              31
+            ]
+          }
+        },
+        "neutral-light": {
+          "profile": "neutral-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.6762869999511167,
+            "mad": 0.003977915970608592,
+            "min": 0.6723090839805081,
+            "max": 0.697983333026059
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "d76a1ca8c1e9e5f97f9dfb379c129eb047bc6e242a70164a72b335d36c86d08e",
+              "wall_s": 0.6751161660067737
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "d76a1ca8c1e9e5f97f9dfb379c129eb047bc6e242a70164a72b335d36c86d08e",
+              "wall_s": 0.697983333026059
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "d76a1ca8c1e9e5f97f9dfb379c129eb047bc6e242a70164a72b335d36c86d08e",
+              "wall_s": 0.6723090839805081
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "d76a1ca8c1e9e5f97f9dfb379c129eb047bc6e242a70164a72b335d36c86d08e",
+              "wall_s": 0.6803985830629244
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "d76a1ca8c1e9e5f97f9dfb379c129eb047bc6e242a70164a72b335d36c86d08e",
+              "wall_s": 0.6762869999511167
+            }
+          ],
+          "sample_sites": 18000,
+          "mean_code": 0.0,
+          "p99_code": 0.0,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 0.0,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              25,
+              10
+            ]
+          }
+        },
+        "flat-light": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": true,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.6681171250529587,
+            "mad": 0.007718916982412338,
+            "min": 0.6573463330278173,
+            "max": 0.6774961249902844
+          },
+          "frames": [
+            {
+              "tilt": 12,
+              "azimuth": 236.4,
+              "elevation": 44.32,
+              "sha256": "7d34f3392257b1946fd49f60e11971606c53676a37b0df4c4a8bce83deef6081",
+              "wall_s": 0.6774961249902844
+            },
+            {
+              "tilt": 12,
+              "azimuth": 238.4,
+              "elevation": 45.16,
+              "sha256": "cc71f21b34881aeb7dc59992d498e0d658f281d1e1ef94aa3a7e522ac0fb66a2",
+              "wall_s": 0.6758360420353711
+            },
+            {
+              "tilt": 12,
+              "azimuth": 240.4,
+              "elevation": 46.0,
+              "sha256": "583648c496eca6e98bc1f83445717929a9ac36738af9d5c090d0e56662824b77",
+              "wall_s": 0.6573463330278173
+            },
+            {
+              "tilt": 12,
+              "azimuth": 242.4,
+              "elevation": 46.84,
+              "sha256": "ff1f5e8244c45dfb1bc991b9c4d7d1daf60b0d1c938acc112acf8875e3d0ca97",
+              "wall_s": 0.6681171250529587
+            },
+            {
+              "tilt": 12,
+              "azimuth": 244.4,
+              "elevation": 47.68,
+              "sha256": "e3d056cde434ee945a538cf1b493cd929ec91ec0b250432c70877c3a2c9f2a8c",
+              "wall_s": 0.6671002919320017
+            }
+          ],
+          "sample_sites": 18000,
+          "mean_code": 0.4547777771949768,
+          "p99_code": 0.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 0.5,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              25,
+              10
+            ]
+          }
+        },
+        "cpu-current-camera-1x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7564210830023512,
+            "mad": 0.04240133403800428,
+            "min": 0.6974104170221835,
+            "max": 0.8249677499989048
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "65717436303602b4ca5074a861b96e4d1b8a4ab4fb1577f373348ac852feb230",
+              "wall_s": 0.6974104170221835
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "82234a9b7893b45add7f5d56b54a657184e1e415bcaa1359dd64da535024661d",
+              "wall_s": 0.722726000007242
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "7f684ce67bf331324b8d3d9d92b25b011133bc225e8f041aa75d3eef3ff1fb23",
+              "wall_s": 0.7125195830594748
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "6adb206ae41aa4b87312dcf471476fccae1487a7f3b21a2ecd4d30bff3908e9e",
+              "wall_s": 0.697932832990773
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "c5a2e0b98239a07f8007b55dc2ddf6c84b287568f437a4fd752530ff1578c674",
+              "wall_s": 0.7564210830023512
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "0006d45b56f3b355f90c359c9e72d49b28fde0b3ff44df0ab3552c0b6f187cad",
+              "wall_s": 0.7859322500880808
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "d79baf7741656bbccff8ead31e42fce6dd149c7c887f5907325ee042e2e6a40e",
+              "wall_s": 0.8249677499989048
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "f7947ba30a5ecb150b1e59c91a087f149b12213eed94a96f42364534a182e91b",
+              "wall_s": 0.7988224170403555
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "287f3419950a139a550055dc4f0d9207d4101ea4b39fe3728c2b8600b86c7633",
+              "wall_s": 0.7601002500159666
+            }
+          ],
+          "sample_sites": 36000,
+          "mean_code": 0.41818055510520935,
+          "p99_code": 2.0,
+          "sites_at_least_8": 2,
+          "sites_at_least_16": 0,
+          "max_code": 9.5,
+          "peak_location": {
+            "frame": 7,
+            "xy": [
+              30,
+              67
+            ]
+          }
+        },
+        "cpu-current-camera-2x": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 2,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.7111744160065427,
+            "mad": 0.02150079095736146,
+            "min": 0.6759667498990893,
+            "max": 0.7562747080810368
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "06242a92f2de1b0c2de5c4f156968995eed26bbc69adca76ba97e5d096ee9990",
+              "wall_s": 0.717370834085159
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "c847265d24f33f3417c8250385aba498a696f68a160c0ac31271d1bd6bf83904",
+              "wall_s": 0.7562747080810368
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "cd8a2c8a022d4c5afe47974bb89eb930b5174c900121706c9d7de014cafacc60",
+              "wall_s": 0.6896736250491813
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "c8a4e2b59726ec83ee545acaee48b39f9ccc9ce28e972e041296f5b03b0ab6c8",
+              "wall_s": 0.7403386250371113
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "2d6ae56759afd5730b620711321a406535381b171282afcb51aff936423db839",
+              "wall_s": 0.7111744160065427
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "fd07dcad7c003a092311a021ec61339e6ed2a18dde012a7ab602142f2b0bffb4",
+              "wall_s": 0.7307709590531886
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "9023835d80d618561f1e8065dcba3c17eb63ae306a084e44c0bd1b04f31622b7",
+              "wall_s": 0.7091766659868881
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "774422d4ae9ca4df88e47056516922b59785588d89eec7d0444a26eea1dc4d8f",
+              "wall_s": 0.6889137910911813
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "5f9674ecde716e34c50a1b2dfad0ca95d1ccce9a43deb31227ddaf0f164ceab9",
+              "wall_s": 0.6759667498990893
+            }
+          ],
+          "sample_sites": 36000,
+          "mean_code": 0.40530556440353394,
+          "p99_code": 1.5,
+          "sites_at_least_8": 0,
+          "sites_at_least_16": 0,
+          "max_code": 6.0,
+          "peak_location": {
+            "frame": 7,
+            "xy": [
+              30,
+              67
+            ]
+          }
+        },
+        "cpu-motion-v1-camera": {
+          "profile": "motion-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 9,
+            "median": 0.6851829999359325,
+            "mad": 0.012797499890439212,
+            "min": 0.6723855000454932,
+            "max": 0.8980610839789733
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "79ccf5714b2e770f1e4aef1b2b47d480491b322fe7ce3375365337554b90a14b",
+              "wall_s": 0.6742929579922929
+            },
+            {
+              "tilt": 10.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "a18e0cc820338a374471146ec9974c2d948a4aa661abec3affbcbf6038a98ca3",
+              "wall_s": 0.6851829999359325
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "d6782bc617c478d3f64d507b7a226b2376d4f1ba81d3d62bacc2cfa53376366d",
+              "wall_s": 0.6987178750569001
+            },
+            {
+              "tilt": 11.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "07acc5f0ccc11ee1e73896b2c2409d4f81c4aa88fc577df62422ea7881f7563f",
+              "wall_s": 0.6723855000454932
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "d9b787c1e1482170d57fac96d59506c990d3dfa64bfaab68d0d6d91024d1b509",
+              "wall_s": 0.7006345000118017
+            },
+            {
+              "tilt": 12.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "2758104beb51e6296d1a37010d7640739e7dbaf97225765077009195df2a41c4",
+              "wall_s": 0.6737657079938799
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "e26dfc84647b532700315c66e1f4f0dfac0ac3d57843727e367b24cc19e20934",
+              "wall_s": 0.8980610839789733
+            },
+            {
+              "tilt": 13.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "6b7a35c56f41a6b379712d1058286d54d8510ec27fc0d235e44ac23a9808a98f",
+              "wall_s": 0.7285683749942109
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "44b03511bcfcf390f63122ec6d60bde999da71481214b36b144b992ade56a9d6",
+              "wall_s": 0.681869792053476
+            }
+          ],
+          "sample_sites": 36000,
+          "mean_code": 0.418319433927536,
+          "p99_code": 2.0,
+          "sites_at_least_8": 2,
+          "sites_at_least_16": 0,
+          "max_code": 9.5,
+          "peak_location": {
+            "frame": 7,
+            "xy": [
+              30,
+              67
+            ]
+          }
+        },
+        "neutral-camera": {
+          "profile": "neutral-v1",
+          "renderer": "cpu",
+          "flat": false,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.6895934579661116,
+            "mad": 0.010391707881353796,
+            "min": 0.6711834170855582,
+            "max": 0.7019568330142647
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "453f7996f736f4bc8c6f04bd92523a68cbda4978ce91e9338668140a333ce7ed",
+              "wall_s": 0.6711834170855582
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "08abf711771290ddcb7247044c887d05119cdd9649860b450c5e57a02311bd9d",
+              "wall_s": 0.6895934579661116
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "d76a1ca8c1e9e5f97f9dfb379c129eb047bc6e242a70164a72b335d36c86d08e",
+              "wall_s": 0.6933105419157073
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "cbceb0ff106c6b590decb7ecf36a1b672774702e8b60af00cac8b30cac94dffc",
+              "wall_s": 0.7019568330142647
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "bb9b933f14a3c4ae8d6b55fa8789752fc85c91207258943bdffefd01cb52ada8",
+              "wall_s": 0.6792017500847578
+            }
+          ],
+          "sample_sites": 18000,
+          "mean_code": 0.6683055758476257,
+          "p99_code": 5.0,
+          "sites_at_least_8": 40,
+          "sites_at_least_16": 2,
+          "max_code": 21.5,
+          "peak_location": {
+            "frame": 3,
+            "xy": [
+              30,
+              68
+            ]
+          }
+        },
+        "flat-camera": {
+          "profile": "current-v1",
+          "renderer": "cpu",
+          "flat": true,
+          "oversample": 1,
+          "output_wh": [
+            200,
+            80
+          ],
+          "still_cli_s": {
+            "n": 5,
+            "median": 0.6833677910035476,
+            "mad": 0.0028544989181682467,
+            "min": 0.6805132920853794,
+            "max": 0.7033420410007238
+          },
+          "frames": [
+            {
+              "tilt": 10.4,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "58632ee7cf08734ceee609f4e35ee75b286e433bab8cbac15d2c99a8e12be4cf",
+              "wall_s": 0.6805132920853794
+            },
+            {
+              "tilt": 11.2,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "89b9eb9bced27be0f8b9e92080a5ca2a237222b0ef3f903392e9bc700f5637a8",
+              "wall_s": 0.6833677910035476
+            },
+            {
+              "tilt": 12.0,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "583648c496eca6e98bc1f83445717929a9ac36738af9d5c090d0e56662824b77",
+              "wall_s": 0.7033420410007238
+            },
+            {
+              "tilt": 12.8,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "e64e87b9e6c3186da1ff3417aabfcedfc3a1ad8fac1a4c6db673d969b75fc1e6",
+              "wall_s": 0.6809226250043139
+            },
+            {
+              "tilt": 13.6,
+              "azimuth": 240.4,
+              "elevation": 46,
+              "sha256": "be15e872ec635a7efb143945f6fac5dd85b18320e23027f449c2bbf0f6a7fc91",
+              "wall_s": 0.6972085420275107
+            }
+          ],
+          "sample_sites": 18000,
+          "mean_code": 0.655916690826416,
+          "p99_code": 5.0,
+          "sites_at_least_8": 15,
+          "sites_at_least_16": 0,
+          "max_code": 12.0,
+          "peak_location": {
+            "frame": 1,
+            "xy": [
+              30,
+              69
+            ]
+          }
+        }
+      }
+    }
+  },
+  "native_receipt_sha256": "e66ce8b4b3320dae3be41488bdb23a35ad1451a91b0ae4cc11096192d09574a1",
+  "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+  "observation": "Uncompressed stills at neighboring poses; midpoint residuals contain curvature as well as artifacts.",
+  "timing": "Fresh public still CLI through PNG writing; median is advisory."
+}

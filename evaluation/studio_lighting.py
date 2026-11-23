@@ -120,7 +120,7 @@ def study(output, native, *, browser_only=False):
                 stem = f"{profile['id']}-{name}"
                 job = dict(wire=str(wire), png=str(case_dir / f"web-{stem}.png"),
                            appearance=profile["id"], camera=camera, flat=False)
-                if name == "overview" and profile["id"] in ("current-v1", STUDIO):
+                if name == "overview" and profile["id"] in ("current-v1", STUDIO, "motion-v1"):
                     job["replacement"] = str(replacement)
                 jobs.append(job)
         for idx, (tilt, azimuth, elevation) in enumerate(SWEEP):
