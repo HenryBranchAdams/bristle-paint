@@ -1,0 +1,242 @@
+{
+  "inputs": {
+    "brief": "Paint an original small oil of a worn brass key and a short piece of blue thread on folded unbleached linen at the edge of a dark table. Late side light crosses the setting. Make it feel quiet and recently used. Choose your viewpoint, arrangement, palette, and way of handling the paint.",
+    "max_edit_actions": 420,
+    "authoring_minutes_target": 12,
+    "blank_sha256": "f3fa88338ce3e67f815a2b722565b426ee54a19108287029693d85b653cd6493",
+    "swatch_sheet_sha256": "126c3c1a322a68b9cf980766424ba7f4443054d82bb36f0696dbc49a7d51222e",
+    "swatch_actions_sha256": "ce144ef9d2eca8f0685dd93b2293be4991bb3bc436b731bbd8fb9e30a7767a07",
+    "relief_light": {
+      "azimuth_deg": 245,
+      "elevation_deg": 24,
+      "ambient": 0.53
+    }
+  },
+  "blind_order": {
+    "A": "standard",
+    "B": "relief"
+  },
+  "blinded_plates": {
+    "matched-paintings.png": "d979c3b4c5c041adde08482715600442ab1a37bd556c4f1984b030be14d664a9",
+    "native-details.png": "a3b5649004ce5d602e6c8edafa42bc3f826a70fc860e1c60fe4cbd5897f9cb9c"
+  },
+  "working_decisions_sha256": "bb281d99f022657c7dfe43978db59168570d1af075566445f2c4a1802249a220",
+  "arms": {
+    "standard": {
+      "final_revision": 406,
+      "final_revision_id": "2385efbf6a2f24b6cd88900b9d32fd3c4d25f666998695edeb5445bcdc17e5c5",
+      "engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "kernel": "b5829fc333f6fc1a",
+      "observations": 14,
+      "native_decision_crop": [
+        130,
+        93,
+        263,
+        119
+      ],
+      "first_full_view_revision": 136,
+      "focal_crop": [
+        159,
+        86,
+        204,
+        132
+      ],
+      "quiet_crop": [
+        0,
+        0,
+        204,
+        96
+      ],
+      "fields": {
+        "focal": {
+          "mean_um": 100.12958526611328,
+          "p95_um": 235.84707641601562,
+          "peak_um": 496.9303283691406,
+          "above_one_um_fraction": 1.0
+        },
+        "quiet": {
+          "mean_um": 59.37565231323242,
+          "p95_um": 86.94438171386719,
+          "peak_um": 127.63825225830078,
+          "above_one_um_fraction": 1.0
+        }
+      },
+      "counts": {
+        "operations": {
+          "load": 197,
+          "stroke": 202,
+          "wipe": 5,
+          "wait": 2
+        },
+        "strokes_by_contact": {
+          "wide": 86,
+          "soft": 20,
+          "flat": 24,
+          "fine": 47,
+          "firm": 10,
+          "detail_knife": 12,
+          "detail_pad": 3
+        },
+        "loads_by_mode": {
+          "replace": 197
+        },
+        "first_pull_after_load": 197
+      },
+      "decision_mean_paint_change_um": 11.704096794128418,
+      "decision_height_changed_pixels": 19248,
+      "decision_rgb_changed_pixels": 18208,
+      "finish": {
+        "title": "Left Within Reach",
+        "final_revision": 406,
+        "final_revision_id": "2385efbf6a2f24b6cd88900b9d32fd3c4d25f666998695edeb5445bcdc17e5c5",
+        "focal_crop": [
+          130,
+          93,
+          263,
+          119
+        ],
+        "quiet_crop": [
+          15,
+          9,
+          134,
+          65
+        ],
+        "intended_read": "A low bar of late light runs up the worn folds of warm linen to the brass key. The blue thread curls once into that light and runs off into the shadow, with a narrow line of walnut edge behind the cloth.",
+        "swatch_features": [
+          "Broad face and wide flat for overlapping warm and dark masses.",
+          "Light contact, narrow edge, partial charge and early moving lift for the thread and the glints.",
+          "Pad drag through a workable coat for the reduction of the first thread.",
+          "Firm and sparse flat and the prepared-ground scumble for intermittent light along the linen fold."
+        ],
+        "decision": {
+          "before_revision": 266,
+          "after_revision": 325,
+          "crop": [
+            130,
+            93,
+            263,
+            119
+          ],
+          "what_you_saw": "The thread was a nearly solid blue band with a rounded end. The brass was mostly one ochre value, and the bit merged into its soft shadow.",
+          "what_you_changed": "I lifted the near edge of the thread in three short pulls with the detail pad, joined the linen colors through that passage, then placed the blue again with a small charge on the edge of the fine flat and an earlier release. I used separate ochre and umber strokes on the key to turn the bow and shaft.",
+          "what_the_comparison_showed": "The broad blue band gave way to a broken, thinner curve with a narrow glint and a finer right tail. The closed bow and turned shaft became easier to separate from the linen. The key bit stayed soft and needed a later pass around the edge."
+        }
+      }
+    },
+    "relief": {
+      "final_revision": 324,
+      "final_revision_id": "aae0a95bc44346a6c4ab13651866807ef4e4c69cc8cc3ff7525973ec6da169c8",
+      "engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "kernel": "b5829fc333f6fc1a",
+      "observations": 29,
+      "native_decision_crop": [
+        187,
+        162,
+        86,
+        36
+      ],
+      "first_full_view_revision": 22,
+      "focal_crop": [
+        117,
+        87,
+        204,
+        132
+      ],
+      "quiet_crop": [
+        276,
+        40,
+        204,
+        96
+      ],
+      "fields": {
+        "focal": {
+          "mean_um": 115.28080749511719,
+          "p95_um": 282.93365478515625,
+          "peak_um": 577.0393676757812,
+          "above_one_um_fraction": 1.0
+        },
+        "quiet": {
+          "mean_um": 33.29584884643555,
+          "p95_um": 74.51557159423828,
+          "peak_um": 152.63504028320312,
+          "above_one_um_fraction": 1.0
+        }
+      },
+      "counts": {
+        "operations": {
+          "load": 144,
+          "stroke": 160,
+          "wait": 8,
+          "wipe": 12
+        },
+        "strokes_by_contact": {
+          "wide": 25,
+          "flat": 22,
+          "soft": 17,
+          "fine": 79,
+          "detail_knife": 11,
+          "detail_pad": 6
+        },
+        "loads_by_mode": {
+          "replace": 144
+        },
+        "first_pull_after_load": 144
+      },
+      "decision_mean_paint_change_um": 40.97313690185547,
+      "decision_height_changed_pixels": 3071,
+      "decision_rgb_changed_pixels": 2930,
+      "finish": {
+        "title": "Back at Dusk",
+        "final_revision": 324,
+        "final_revision_id": "aae0a95bc44346a6c4ab13651866807ef4e4c69cc8cc3ff7525973ec6da169c8",
+        "focal_crop": [
+          130,
+          101,
+          178,
+          105
+        ],
+        "quiet_crop": [
+          373,
+          37,
+          92,
+          102
+        ],
+        "intended_read": "A warm glint on the worn key catches the last light. The loose blue thread and the weight of linen folded over dark walnut suggest that someone was just here.",
+        "swatch_features": [
+          "Wide flat, broad face and firm contact informed the large walnut and linen masses.",
+          "The early moving lift informed the tapered edges of the drape and wood reflections.",
+          "Narrow ferrule edge and bearing on the cleaner edge informed the thin worn brass accents and the second blue stroke.",
+          "Pad drag and clean blade through wet paint informed lifting the first blue passage before repainting the cloth."
+        ],
+        "decision": {
+          "before_revision": 259,
+          "after_revision": 324,
+          "crop": [
+            187,
+            162,
+            86,
+            36
+          ],
+          "what_you_saw": "The full blue pull bunched into a wide raised loop, especially at the turn. It read as a ribbon in the native crop and drew attention away from the key.",
+          "what_you_changed": "Lifted workable blue with a clean detail pad and scraped the thicker turn with a wiped detail knife. Reconnected the surrounding linen in buff and drew a lighter single curve with part of the fine flat charged and its ferrule turned along the path.",
+          "what_the_comparison_showed": "The raised blue loop gave way to a lower, narrower curve, now a secondary accent beside the brass. The linen shows through most of the old footprint. Broken traces of the first blue remain visible at native size."
+        }
+      }
+    }
+  },
+  "guide_commit": "779035e320f94c69fe63a59a01696bfb8bec8742",
+  "source_evidence": {
+    "standard": {
+      "alder/actions.json": "979d481ec1ff9e6625f5a3d4fbfc8d628f9ed59e93605198a59b8119691b6091",
+      "alder/finish.json": "ee02af530e9280feb9a7e7d281724ce5faa978829a91512d6a68e0c41770778c",
+      "alder/requests.jsonl": "4f836c45bf46f52e687181c2c96f37c4eb583aea21211f3fdd9ae679eafe5b7a"
+    },
+    "relief": {
+      "willow/actions.json": "6a50d2ae1cae84a32e0c39d1583023055e69c83b5c8ccf545624aa641935d990",
+      "willow/finish.json": "9b4ba32cca9faeec4ea52aad3bf09805d66486f7d2b4f1b9a9ad8a904741fac8",
+      "willow/requests.jsonl": "9e78d6dbe4653bfd6103fbfcffb72ba3135122a9d65179a9c463cc0204e06733"
+    }
+  },
+  "cleanup_sha256": "fd656ab01bd94f4a1cb067a983786439002f44446114af19c52a675fb658229a",
+  "blind_reading_sha256": "ef265c1351077094481f73e2c0d172077e1a23a64100d6e76359e6a09a31176f"
+}

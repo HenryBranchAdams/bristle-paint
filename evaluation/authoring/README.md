@@ -2,7 +2,7 @@
 
 Run from the repository root with Python 3.11+, Git, a C++17 compiler, NumPy and Pillow. The explicit tests also use jsonschema. This lane runs on demand and uses no account credentials or model client. The artist can plan individual marks, generate paths procedurally, or use form-aware geometry. The unit of comparison is one newly started artist session on one task.
 
-For the larger matched original-painting trial with the museum atlas and finish guide, see [Fresh painting guidance trial](Craft-trial.md).
+For the larger matched original-painting trial with the museum atlas and finish guide, see [Fresh painting guidance trial](Craft-trial.md). The [matched preview trial](Preview-trial.md) compares painting with standard and native-relief previews while holding the brief and kit fixed.
 
 ## Give the artist a task
 
