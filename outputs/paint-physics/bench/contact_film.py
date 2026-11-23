@@ -8,12 +8,19 @@ from contact_trials import real, rectangle
 def freeze(raw, contact, crop, pitch_mm, stroke_end_ms):
     if not contact or not contact.get("include_firm_centers"):
         raise ValueError("contact_film needs a contact trace with include_firm_centers")
-    if not isinstance(raw, dict) or set(raw) != {"detection_um", "body_um", "release_window_s", "sites"}:
+    required = {"detection_um", "body_um", "release_window_s", "sites"}
+    if not isinstance(raw, dict) or set(raw) - {"height_uncertainty_um"} != required:
         raise ValueError("contact_film needs detection_um, body_um, release_window_s and sites")
     detection = real(raw["detection_um"], "detection_um")
     body = real(raw["body_um"], "body_um")
     if not 0 < detection < body:
         raise ValueError("contact_film needs positive detection below the body threshold")
+    uncertainty = {}
+    if "height_uncertainty_um" in raw:
+        bound = real(raw["height_uncertainty_um"], "height_uncertainty_um")
+        if bound < 0:
+            raise ValueError("contact_film height uncertainty must be nonnegative")
+        uncertainty["height_uncertainty_um"] = bound
     window = raw["release_window_s"]
     if not isinstance(window, list) or len(window) != 2:
         raise ValueError("give two times for the contact_film release window")
@@ -40,7 +47,7 @@ def freeze(raw, contact, crop, pitch_mm, stroke_end_ms):
         sites.append(dict(id=name, stroke_ms=time, bounds_mm=[x0, y0, x1, y1]))
         ids.add(name)
     return dict(detection_um=detection, body_um=body, release_window_s=[start, end], sites=sites,
-                contact_tolerance_ms=contact["maximum_offset_ms"])
+                contact_tolerance_ms=contact["maximum_offset_ms"], **uncertainty)
 
 
 def film_band(height, detection, body):
@@ -51,10 +58,16 @@ def film_band(height, detection, body):
     return "body"
 
 
+def film_interval(low, high, limits):
+    first, last = film_band(low, *limits), film_band(high, *limits)
+    return first if first == last else "crosses_band"
+
+
 def score(settings, contact, profiles):
     start, end = settings["release_window_s"]
     limits = settings["detection_um"], settings["body_um"]
     frames = contact["frames"] if contact is not None else []
+    uncertainty = settings.get("height_uncertainty_um")
     results = []
     for site in settings["sites"]:
         x0, y0, x1, y1 = site["bounds_mm"]
@@ -71,7 +84,7 @@ def score(settings, contact, profiles):
             _, frame, probe = min(views, key=lambda view: view[0])
             reading = dict(observed_occupied=probe["observed_occupied"], observed_stroke_ms=frame["stroke_ms"],
                            native_occupied=probe.get("native_occupied"), native_stroke_ms=frame.get("native_ms"))
-        observed, native = Counter(), Counter()
+        observed, native, bounded = Counter(), Counter(), Counter()
         excluded = 0
         for origin, pitch, samples in profiles:
             for sample in samples:
@@ -82,13 +95,17 @@ def score(settings, contact, profiles):
                 if "start_s" not in sample or not start <= sample["start_s"] <= sample["end_s"] <= end:
                     excluded += 1
                     continue
-                observed[film_band(real(sample["measured_um"], "observed film height"), *limits)] += 1
+                height = real(sample["measured_um"], "observed film height")
+                observed[film_band(height, *limits)] += 1
+                if uncertainty is not None:
+                    bounded[film_interval(height - uncertainty, height + uncertainty, limits)] += 1
                 if "model_low_um" not in sample:
                     native["unscored"] += 1
                     continue
-                low = film_band(sample["model_low_um"], *limits)
-                high = film_band(sample["model_high_um"], *limits)
-                native[low if low == high else "crosses_band"] += 1
-        results.append(dict(**site, contact=reading, observed_film=dict(observed),
-                            native_film=dict(native), samples_outside_acquisition_window=excluded))
+                native[film_interval(sample["model_low_um"], sample["model_high_um"], limits)] += 1
+        result = dict(**site, contact=reading, observed_film=dict(observed),
+                      native_film=dict(native), samples_outside_acquisition_window=excluded)
+        if uncertainty is not None:
+            result.update(height_uncertainty_um=uncertainty, observed_film_with_uncertainty=dict(bounded))
+        results.append(result)
     return results

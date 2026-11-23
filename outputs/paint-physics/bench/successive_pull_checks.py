@@ -130,7 +130,8 @@ def verify_contact_film(folder, design):
     ]
     sequence = design["successive_pulls"][0]
     pull = sequence["pulls"][0]
-    pull["contact_film"] = dict(detection_um=.5,body_um=5.,release_window_s=[0.,.01],sites=sites)
+    pull["contact_film"] = dict(detection_um=.5,body_um=5.,release_window_s=[0.,.01],
+                                height_uncertainty_um=.35,sites=sites)
     design_path, bundle = folder/"contact-film-design.json", folder/"contact-film-frozen.zip"
     write(design_path,design)
     run = pred.prediction(design_path,bundle)["successive_pulls"][0]
@@ -169,6 +170,10 @@ def verify_contact_film(folder, design):
         assert row["observed_film"] == {film_band:5}
         assert row["samples_outside_acquisition_window"] == 5
     assert [row["contact"]["native_occupied"] for row in at_sites] == [True,True,False]
+    assert [row["observed_film_with_uncertainty"] for row in at_sites] == [
+        {"crosses_band": 5}, {"thin_film": 5}, {"body": 5},
+    ]
+    assert all(row["height_uncertainty_um"] == .35 for row in at_sites)
     capture["frames"][1]["stroke_ms"] += 4.
     write(paths[0],capture)
     untimed = score()

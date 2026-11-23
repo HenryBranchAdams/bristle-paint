@@ -1,0 +1,992 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "peak_excess_um": 250,
+  "source": {
+    "format": "bristle-offline-ground-recipe/1",
+    "role": "mechanical ground height",
+    "height_sha256": "1081fbca35f53859ec82b5a0dfd1b75be25c91e4c55116c86e11f5eb38d636fd",
+    "config_sha256": "a886d886cd2c43d4b2d3643761d7401886f1b7e24c2a7b6bc8985a8071aa1649",
+    "canvas_xy": [
+      600,
+      300
+    ],
+    "paper": "#f1e9d9",
+    "origin_mm": [
+      0,
+      0
+    ],
+    "registration": "top-left outer edge; x right, y down; cell centers; row-major float32 LE",
+    "parameters": {
+      "sample_id": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+      "width": 600,
+      "height": 300,
+      "pitch_mm": [
+        0.05,
+        0.05
+      ],
+      "mm_per_unit": 0.2,
+      "datum_um": 0,
+      "full_indent_um": 500,
+      "paint_unit_um": 40,
+      "contact_sampling": "source_area"
+    },
+    "native_height": "ground plus paint thickness relative to datum",
+    "appearance_detail": null
+  },
+  "candidate": {
+    "format": "bristle-offline-ground-recipe/1",
+    "role": "mechanical ground height",
+    "height_sha256": "384b3f865095b1b9b699bb5b8e8a2d4bf2c0469827311ba0a767ad547ded05cf",
+    "config_sha256": "a5c632bb3403b739e7af04719721799735639cbaba04181dc09548dd18960d41",
+    "canvas_xy": [
+      600,
+      300
+    ],
+    "paper": "#f1e9d9",
+    "origin_mm": [
+      0,
+      0
+    ],
+    "registration": "top-left outer edge; x right, y down; cell centers; row-major float32 LE",
+    "parameters": {
+      "sample_id": "Prepared cotton Figure 5a proxy / isolated peak control 01",
+      "width": 600,
+      "height": 300,
+      "pitch_mm": [
+        0.05,
+        0.05
+      ],
+      "mm_per_unit": 0.2,
+      "datum_um": 0,
+      "full_indent_um": 500,
+      "paint_unit_um": 40,
+      "contact_sampling": "source_area"
+    },
+    "native_height": "ground plus paint thickness relative to datum",
+    "appearance_detail": null
+  },
+  "sites": [
+    [
+      70,
+      266
+    ],
+    [
+      70,
+      333
+    ],
+    [
+      95,
+      0
+    ],
+    [
+      95,
+      599
+    ],
+    [
+      118,
+      87
+    ],
+    [
+      118,
+      512
+    ],
+    [
+      119,
+      87
+    ],
+    [
+      119,
+      512
+    ],
+    [
+      122,
+      192
+    ],
+    [
+      122,
+      407
+    ],
+    [
+      123,
+      192
+    ],
+    [
+      123,
+      407
+    ],
+    [
+      124,
+      267
+    ],
+    [
+      124,
+      332
+    ],
+    [
+      155,
+      68
+    ],
+    [
+      155,
+      531
+    ],
+    [
+      263,
+      193
+    ],
+    [
+      263,
+      406
+    ]
+  ],
+  "source_max_um": 682.0221557617188,
+  "candidate_max_um": 266.1788024902344,
+  "slope_stock": {
+    "absolute_x": [
+      1.0454654693603515e-06,
+      0.0009412445068359375,
+      0.0044570975303649925,
+      0.04988061904907227,
+      0.30278134202957113,
+      0.6331989415645671,
+      1.6079047992847753,
+      6.668047533035279
+    ],
+    "absolute_y": [
+      1.8310546875e-06,
+      0.0014787188529968261,
+      0.00713030827045441,
+      0.07154367294162511,
+      0.3001749216318127,
+      0.635459639358526,
+      1.5413336191463698,
+      6.602183113098144
+    ],
+    "magnitude": [
+      0.0002997912121062143,
+      0.011748956286508822,
+      0.0272721640647771,
+      0.10364429140717005,
+      0.43806689082783534,
+      0.8826922161266755,
+      2.01123599530604,
+      6.697340825318127
+    ],
+    "rms": 0.2437890096195071,
+    "fraction_gt_one": 0.007377777777777777
+  },
+  "slope_candidate": {
+    "absolute_x": [
+      1.0454654693603515e-06,
+      0.0009412445068359375,
+      0.0044570975303649925,
+      0.04986843109130859,
+      0.3023239953517914,
+      0.6289832118764561,
+      1.503371474456922,
+      2.730384612083435
+    ],
+    "absolute_y": [
+      1.8310546875e-06,
+      0.0014787188529968261,
+      0.00713030827045441,
+      0.07153743267059326,
+      0.29978296184539494,
+      0.632626828384406,
+      1.5036277958822553,
+      2.664251127243042
+    ],
+    "magnitude": [
+      0.0002997912121062143,
+      0.011748956286508822,
+      0.027269848726026082,
+      0.10362209439729886,
+      0.4371793579500267,
+      0.8751391939423409,
+      1.8637465243026112,
+      3.4963454530633453
+    ],
+    "rms": 0.2306090753988317,
+    "fraction_gt_one": 0.0071222222222222225
+  },
+  "comparisons": {
+    "cutbank": {
+      "replaced_source_cells": 18,
+      "arms": {
+        "stock": {
+          "crop": [
+            59,
+            91,
+            57,
+            57
+          ],
+          "pitch_um": 50.0,
+          "gross": [],
+          "balance_error": -0.002096,
+          "tag_balance_error": -8.265768269666296e-05,
+          "tag": {
+            "supplied": 3069.4189849853515,
+            "wiped": 603.908629964754,
+            "on_brushes": {
+              "flat": 0.0,
+              "plane": 1707.0737137479457,
+              "rigger": 4.955685983413918,
+              "small": 0.0
+            },
+            "last_deposited": 0.9145903426154931,
+            "last_picked_up": 5.8595343714783565,
+            "on_tools": {
+              "knife": 17.261715959149686,
+              "rag": 14.214459808559216
+            }
+          },
+          "mean_paint_um": 49.95781707763672,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.0,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 1.0,
+            "5": 1.0
+          },
+          "site": {
+            "ground_um": {
+              "height_um": 682.0221557617188,
+              "prominence_um": 576.4585402011871
+            },
+            "free_surface_um": {
+              "height_um": 739.4890747070312,
+              "prominence_um": 580.1418924331665
+            }
+          },
+          "public_rgb_sha256": "7945172ee1e817914a138c89e9e841fc1701b599ebca248e177dd3068615cffe"
+        },
+        "peak-control": {
+          "crop": [
+            59,
+            91,
+            57,
+            57
+          ],
+          "pitch_um": 50.0,
+          "gross": [],
+          "balance_error": -0.00201,
+          "tag_balance_error": -0.0001334883523895769,
+          "tag": {
+            "supplied": 3069.4189849853515,
+            "wiped": 603.8931920972807,
+            "on_brushes": {
+              "flat": 0.0,
+              "plane": 1707.0722723868794,
+              "rigger": 4.9556635036763,
+              "small": 0.0
+            },
+            "last_deposited": 0.9145862858549906,
+            "last_picked_up": 5.859508133627401,
+            "on_tools": {
+              "knife": 17.259639488386323,
+              "rag": 14.212800064960353
+            }
+          },
+          "mean_paint_um": 49.971290588378906,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.0,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 1.0,
+            "5": 1.0
+          },
+          "site": {
+            "ground_um": {
+              "height_um": 54.131187438964844,
+              "prominence_um": 4.985757112503052
+            },
+            "free_surface_um": {
+              "height_um": 109.38388061523438,
+              "prominence_um": 5.777038097381592
+            }
+          },
+          "public_rgb_sha256": "5a79f8aede9f1220137d8dbaf2cc140520c336aa90530041c5c87c0a75238cd4"
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 18,
+        "amount": 179366,
+        "free_surface_um": 179351,
+        "tracer": 54100
+      }
+    },
+    "last-tack": {
+      "replaced_source_cells": 18,
+      "arms": {
+        "stock": {
+          "crop": [
+            300,
+            100,
+            98,
+            98
+          ],
+          "pitch_um": 50.0,
+          "gross": [],
+          "balance_error": 0.000191,
+          "tag_balance_error": -0.00013234837314257675,
+          "tag": {
+            "supplied": 874.0142078399658,
+            "wiped": 767.0811329145985,
+            "on_brushes": {
+              "flat": 0.0,
+              "liner": 0.0,
+              "plane": 3.582925135554388,
+              "sky": 0.0,
+              "small": 3.651370210065153
+            },
+            "last_deposited": 0.17004687464157306,
+            "last_picked_up": 1.9733088891131711
+          },
+          "mean_paint_um": 36.15142822265625,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.0,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 1.0,
+            "5": 1.0
+          },
+          "site": {
+            "ground_um": {
+              "height_um": 442.962646484375,
+              "prominence_um": 458.23542749881744
+            },
+            "free_surface_um": {
+              "height_um": 480.70184326171875,
+              "prominence_um": 463.11725175380707
+            }
+          },
+          "public_rgb_sha256": "f573cfed744f424214328a7b748633fd24bd8117b42c56ef8a329f03bd625071"
+        },
+        "peak-control": {
+          "crop": [
+            300,
+            100,
+            98,
+            98
+          ],
+          "pitch_um": 50.0,
+          "gross": [],
+          "balance_error": -0.000485,
+          "tag_balance_error": -0.00018357969125304407,
+          "tag": {
+            "supplied": 874.0142078399658,
+            "wiped": 767.0805938698502,
+            "on_brushes": {
+              "flat": 0.0,
+              "liner": 0.0,
+              "plane": 3.582499296878235,
+              "sky": 0.0,
+              "small": 3.651924664848714
+            },
+            "last_deposited": 0.17002137508701842,
+            "last_picked_up": 1.9728960228931296
+          },
+          "mean_paint_um": 36.15486145019531,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.0,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 1.0,
+            "5": 1.0
+          },
+          "site": {
+            "ground_um": {
+              "height_um": -15.40184211730957,
+              "prominence_um": -0.12906110286712646
+            },
+            "free_surface_um": {
+              "height_um": 19.21088218688965,
+              "prominence_um": 1.5638022422790527
+            }
+          },
+          "public_rgb_sha256": "cf3aaa665cbbe5ae8957843d8f66bc07ed70af6cfd0016950ecb2ef13ea0fa50"
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 18,
+        "amount": 179001,
+        "free_surface_um": 179006,
+        "tracer": 16114
+      }
+    },
+    "prepared-light-50um": {
+      "replaced_source_cells": 48,
+      "arms": {
+        "stock": {
+          "crop": [
+            76,
+            96,
+            132,
+            48
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 92.05019,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 3.23344,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 2.67875,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": -9e-06,
+          "tag_balance_error": -8.60567585903027e-06,
+          "tag": {
+            "supplied": 540.4086076021194,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 442.4462409218687
+            },
+            "last_deposited": 2.6787520627139667,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 0.16537055373191833,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.9957386363636364,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 0.004261363636363636,
+            "5": 0.0
+          }
+        },
+        "peak-control": {
+          "crop": [
+            76,
+            96,
+            132,
+            48
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 92.055,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 3.23124,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 2.67672,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": -2.3e-05,
+          "tag_balance_error": -2.3329803809701843e-05,
+          "tag": {
+            "supplied": 540.4086076021194,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 442.4456648732304
+            },
+            "last_deposited": 2.6767205761755233,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 0.1651892066001892,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.9960542929292929,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 0.003945707070707071,
+            "5": 0.0
+          }
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 48,
+        "amount": 47292,
+        "free_surface_um": 43054,
+        "tracer": 47292
+      }
+    },
+    "prepared-light-25um": {
+      "replaced_source_cells": 48,
+      "arms": {
+        "stock": {
+          "crop": [
+            152,
+            192,
+            264,
+            96
+          ],
+          "pitch_um": 25.0,
+          "gross": [
+            {
+              "deposited": 91.86158,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 3.2518,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 2.69397,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": 4e-06,
+          "tag_balance_error": 4.403510729389382e-06,
+          "tag": {
+            "supplied": 540.4086076021194,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 442.60125250664726
+            },
+            "last_deposited": 2.693971473076038,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 0.16688576340675354,
+          "exact_bare": 0.05109690656565657,
+          "positive_through_1um": 0.9398674242424242,
+          "thick_fractions": {
+            "0": 0.9489030934343434,
+            "1": 0.009035669191919192,
+            "5": 3.945707070707071e-05
+          }
+        },
+        "peak-control": {
+          "crop": [
+            152,
+            192,
+            264,
+            96
+          ],
+          "pitch_um": 25.0,
+          "gross": [
+            {
+              "deposited": 91.86955,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 3.2492,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 2.69177,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": 2.9e-05,
+          "tag_balance_error": 2.8719268385657415e-05,
+          "tag": {
+            "supplied": 540.4086076021194,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 442.5980655329623
+            },
+            "last_deposited": 2.691765981129304,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 0.16668103635311127,
+          "exact_bare": 0.05109690656565657,
+          "positive_through_1um": 0.9401830808080808,
+          "thick_fractions": {
+            "0": 0.9489030934343434,
+            "1": 0.008720012626262626,
+            "5": 3.945707070707071e-05
+          }
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 192,
+        "amount": 155167,
+        "free_surface_um": 146238,
+        "tracer": 155167
+      }
+    },
+    "prepared-loaded-50um": {
+      "replaced_source_cells": 48,
+      "arms": {
+        "stock": {
+          "crop": [
+            76,
+            96,
+            132,
+            48
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 362.69426,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 32.05896,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 26.93313,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": 3.3e-05,
+          "tag_balance_error": 3.2057053431344684e-05,
+          "tag": {
+            "supplied": 2323.757041454315,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 1902.0706654936075
+            },
+            "last_deposited": 26.93312673727059,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 1.6491069793701172,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.5178345959595959,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 0.48216540404040403,
+            "5": 0.07496843434343434
+          }
+        },
+        "peak-control": {
+          "crop": [
+            76,
+            96,
+            132,
+            48
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 362.70584,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 32.09482,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 26.96601,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": -0.000156,
+          "tag_balance_error": -0.00015628086947572228,
+          "tag": {
+            "supplied": 2323.757041454315,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 1901.990526214242
+            },
+            "last_deposited": 26.96600806982442,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 1.6527988910675049,
+          "exact_bare": 0.0,
+          "positive_through_1um": 0.5142045454545454,
+          "thick_fractions": {
+            "0": 1.0,
+            "1": 0.48579545454545453,
+            "5": 0.07512626262626262
+          }
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 48,
+        "amount": 46466,
+        "free_surface_um": 43162,
+        "tracer": 46466
+      }
+    },
+    "prepared-loaded-25um": {
+      "replaced_source_cells": 48,
+      "arms": {
+        "stock": {
+          "crop": [
+            152,
+            192,
+            264,
+            96
+          ],
+          "pitch_um": 25.0,
+          "gross": [
+            {
+              "deposited": 362.2823,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 32.09507,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 26.99598,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": -0.000135,
+          "tag_balance_error": -0.00013750121621569633,
+          "tag": {
+            "supplied": 2323.757041454315,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 1902.3838236778975
+            },
+            "last_deposited": 26.995981306167174,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 1.6486610174179077,
+          "exact_bare": 0.05251736111111111,
+          "positive_through_1um": 0.4668560606060606,
+          "thick_fractions": {
+            "0": 0.9474826388888888,
+            "1": 0.4806265782828283,
+            "5": 0.07508680555555555
+          }
+        },
+        "peak-control": {
+          "crop": [
+            152,
+            192,
+            264,
+            96
+          ],
+          "pitch_um": 25.0,
+          "gross": [
+            {
+              "deposited": 362.2928,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 32.13111,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 27.02514,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": 3e-06,
+          "tag_balance_error": -4.805087883141823e-07,
+          "tag": {
+            "supplied": 2323.757041454315,
+            "wiped": 0.0,
+            "on_brushes": {
+              "flat": 1902.3079854995012
+            },
+            "last_deposited": 27.025142376731726,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 1.6523844003677368,
+          "exact_bare": 0.052754103535353536,
+          "positive_through_1um": 0.46346275252525254,
+          "thick_fractions": {
+            "0": 0.9472458964646465,
+            "1": 0.4837831439393939,
+            "5": 0.07500789141414141
+          }
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 192,
+        "amount": 152557,
+        "free_surface_um": 145986,
+        "tracer": 152557
+      }
+    },
+    "wet": {
+      "replaced_source_cells": 18,
+      "arms": {
+        "stock": {
+          "crop": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 396.11205,
+              "picked_up": 70.50023
+            },
+            {
+              "deposited": 127.81688,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 113.26272,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": 0.000103,
+          "tag_balance_error": -3.5127055184602796e-05,
+          "tag": {
+            "supplied": 2234.5198316574097,
+            "wiped": 1828.3317771106958,
+            "on_brushes": {
+              "donor": 0.0,
+              "flat": 5.350069026424814
+            },
+            "last_deposited": 7.2590586608323555,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 3.459127187728882,
+          "exact_bare": 0.6776111111111112,
+          "positive_through_1um": 0.09557222222222223,
+          "thick_fractions": {
+            "0": 0.3223888888888889,
+            "1": 0.22681666666666667,
+            "5": 0.1888
+          }
+        },
+        "peak-control": {
+          "crop": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 396.20454,
+              "picked_up": 70.51933
+            },
+            {
+              "deposited": 127.79296,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 113.24114,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": -0.000161,
+          "tag_balance_error": -0.00015061351444956017,
+          "tag": {
+            "supplied": 2234.5198316574097,
+            "wiped": 1828.2615496143699,
+            "on_brushes": {
+              "donor": 0.0,
+              "flat": 5.340026477620284
+            },
+            "last_deposited": 7.256626868128929,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 3.4594764709472656,
+          "exact_bare": 0.6775944444444445,
+          "positive_through_1um": 0.0956,
+          "thick_fractions": {
+            "0": 0.32240555555555556,
+            "1": 0.22680555555555557,
+            "5": 0.18877777777777777
+          }
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 18,
+        "amount": 54406,
+        "free_surface_um": 51383,
+        "tracer": 53506
+      }
+    },
+    "set": {
+      "replaced_source_cells": 18,
+      "arms": {
+        "stock": {
+          "crop": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 378.56924,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 120.03531,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 104.80167,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": -0.000238,
+          "tag_balance_error": -2.5187255289438326e-05,
+          "tag": {
+            "supplied": 2234.5198316574097,
+            "wiped": 1828.3317771106958,
+            "on_brushes": {
+              "donor": 0.0,
+              "flat": 0.0
+            },
+            "last_deposited": 0.0,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 3.5896687507629395,
+          "exact_bare": 0.6842666666666667,
+          "positive_through_1um": 0.0947,
+          "thick_fractions": {
+            "0": 0.3157333333333333,
+            "1": 0.22103333333333333,
+            "5": 0.18337222222222221
+          }
+        },
+        "peak-control": {
+          "crop": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "pitch_um": 50.0,
+          "gross": [
+            {
+              "deposited": 378.69863,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 119.98672,
+              "picked_up": 0.0
+            },
+            {
+              "deposited": 104.77192,
+              "picked_up": 0.0
+            }
+          ],
+          "balance_error": -0.000118,
+          "tag_balance_error": -0.00013821120478496596,
+          "tag": {
+            "supplied": 2234.5198316574097,
+            "wiped": 1828.2615496143699,
+            "on_brushes": {
+              "donor": 0.0,
+              "flat": 0.0
+            },
+            "last_deposited": 0.0,
+            "last_picked_up": 0.0
+          },
+          "mean_paint_um": 3.590100049972534,
+          "exact_bare": 0.6842611111111111,
+          "positive_through_1um": 0.09475,
+          "thick_fractions": {
+            "0": 0.3157388888888889,
+            "1": 0.2209888888888889,
+            "5": 0.18334444444444445
+          }
+        }
+      },
+      "changed_native_cells": {
+        "ground_um": 18,
+        "amount": 52848,
+        "free_surface_um": 49324,
+        "tracer": 16348
+      }
+    }
+  }
+}

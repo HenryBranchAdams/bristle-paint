@@ -67,6 +67,22 @@ A physical comparison still needs the actual smooth and prepared coupons, prepar
 
 Each NPZ crop gives its canvas rectangle, pitch and datum alongside ground, native free surface, paint amount, tagged amount, thickness and backing fraction. The 25 µm results retain numerical summaries and can regenerate the full replays from the same source.
 
+## Suppress isolated peaks in the prepared proxy
+
+An experimental ground recipe replaces a source cell with its eight-neighbor median when it rises more than 250 µm above that median. Detection and replacement both read the original raster. On the reflected 600 × 300 proxy this changes 18 sites and lowers the maximum bare height from 682.02 to 266.18 µm. The recipe is specific to this digitized proxy. The cutoff is a sensitivity control and has no measured physical calibration.
+
+At the two reported sites, painted prominence relative to the mean of the eight surrounding cells drops from 580.14 to 5.78 µm in *Cutbank at Dusk* and from 463.12 to 1.56 µm in *Last Tack*. The visible needles disappear in the matched near-edge-on browser views. Lower peaks are still visible. The comparison changes the actual saved ground and replays the same gestures. The browser uses the ordinary paired native color and height, with tilt 80°, azimuth 90°, zoom 5 and the camera aimed at each reported site. [Grazing-angle comparison](evidence/prepared-peak-control/grazing-comparison.png) · [Viewer receipt](evidence/prepared-peak-control/viewer-receipt.json)
+
+In the matched three-pull sequence across the *Cutbank* peak lane, the light third pull deposited 2.679 versus 2.677 native units at 50 µm pitch and 2.694 versus 2.692 at 25 µm. The finer light crop had 5.11% bare area in both runs. In the wet crossing the tagged pickup changed from 70.500 to 70.519 units and the second clean print changed from 7.259 to 7.257. The set control retained zero tagged pickup. Changes to exact float fields can propagate beyond the reconstructed sites. Use the opt-in recipe where the proxy needles interfere with a relief view. Keep the released prepared ground as the default until registered real coupons constrain the surface. [Ground, paint and carry measurements](evidence/prepared-peak-control/report.json)
+
+Generate a portable blank with the current oil-fast controls and modeled peak repair. New journals created from this blank save the full experimental ground. Existing journals use their own saved raster.
+
+```sh
+PYTHONPATH=engine:bench python3 bench/prepared_peak_control.py work/peak-control-blank.json --starter
+python3 paint.py serve work/peak-control.sqlite --study work/peak-control-blank.json
+PYTHONPATH=engine:bench python3 bench/prepared_peak_control.py work/peak-control-comparison
+```
+
 ## Reproduce
 
 Run from the repository root with NumPy, Pillow, jsonschema and the local C++ engine prerequisites. Use a fresh output path. The audit writes lossless comparison PNGs, registered float fields for the pictured arms, public measurement ZIPs for the painting arms, and a JSON receipt. The retained evidence uses lossless panels and a subset of the full native fields. The command regenerates all of them.
