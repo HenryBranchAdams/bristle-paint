@@ -48,10 +48,10 @@ def motion(slide, end_y):
         [150, 112, end_y, .75, 0], [190, 112, end_y, 0, 0]])
 
 
-def check_ledger(brush):
+def check_ledger(brush, brush_name="flat"):
     stats = brush.stats()
     blue = stats["tracer"]
-    held = blue["on_brushes"]["flat"]
+    held = blue["on_brushes"][brush_name]
     on_canvas = float(surface(brush, "tracer").sum(dtype=float)/brush.pixels_per_unit**2)
     blue_error = blue["supplied"]-blue["wiped"]-on_canvas-sum(blue["on_brushes"].values())
     paint_error = abs(stats["balance_error"])

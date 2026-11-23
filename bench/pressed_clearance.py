@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from local_return import EXPORT, HOOKS, OUT, bind, kernel
+from material_grid import regrid
 from regression import cli, decode_engine_png
 from return_color import impression
 from return_contact import TURN, geometry, path
@@ -84,18 +85,21 @@ def snapshot(brush):
     return rgb, wet_um
 
 
-def run(lib, doc, gesture, state, rule, *, tag_boundary=False):
+def run(lib, doc, gesture, state, rule, *, tag_boundary=False, guard_scale=2, grid=None):
     enable, mask, gap = rule
-    with Engine(doc) as brush:
+    actions = boundary(doc, state, int(tag_boundary)) + loads(doc)
+    replay = dict(doc, actions=actions + [turn(gesture), impression(304), impression(455)])
+    if grid is not None:
+        replay = regrid(replay, grid)
+    actions = replay["actions"]
+    with Engine(replay) as brush:
         lib.trial_arrivals(brush.handle, False)
-        lib.trial_guard_scale(brush.handle, 2)
+        lib.trial_guard_scale(brush.handle, guard_scale)
         lib.trial_guard_parts(brush.handle, mask)
         lib.trial_return(brush.handle, False, True, gap)
-        for action in boundary(doc, state, int(tag_boundary)):
+        for action in actions[:-3]:
             brush.apply(action)
         before_return = surface(brush, "amount")
-        for action in loads(doc):
-            brush.apply(action)
         prefix = []
 
         def at_turn(ms):
@@ -109,6 +113,7 @@ def run(lib, doc, gesture, state, rule, *, tag_boundary=False):
                     check_ledger(brush)
                 else:
                     tagged = lib.trial_tag_active_pass(brush.handle)
+                    brush.tracer_in_use = True
                     assert tagged > 0 and check_ledger(brush)[0] == 0
                 after_rgb, after_relief = snapshot(brush)
                 assert prefix[-1] == hash_arrays(after_rgb, after_relief, surface(brush, "amount"),
@@ -117,7 +122,7 @@ def run(lib, doc, gesture, state, rule, *, tag_boundary=False):
                 lib.trial_return(brush.handle, enable, True, gap)
 
         blocks = []
-        brush.apply(turn(gesture), observer=at_turn, interval_ms=.1, transfer_sink=blocks.append)
+        brush.apply(actions[-3], observer=at_turn, interval_ms=.1, transfer_sink=blocks.append)
         assert len(prefix) == 2
         picks = np.frombuffer(b"".join(blocks), dtype=EVENT)
         picks = picks[(picks["kind"] == 0) & (picks["ms"] > TURN)]
@@ -128,12 +133,12 @@ def run(lib, doc, gesture, state, rule, *, tag_boundary=False):
         promotions = lib.trial_promotions(brush.handle)
         prints = []
         images = [snapshot(brush)]
-        for x in (304, 455):
+        for action in actions[-2:]:
             before = surface(brush, "amount")
             def clean(data):
                 events = np.frombuffer(data, dtype=EVENT)
                 assert not before[events["y"], events["x"]].any()
-            brush.apply(impression(x), transfer_sink=clean)
+            brush.apply(action, transfer_sink=clean)
             left, residual = check_ledger(brush)
             stats = brush.stats()["tracer"]
             prints.append(stats["last_deposited"] - stats["last_picked_up"])
@@ -166,7 +171,7 @@ def difference(shot, reference, box):
                 min_height_delta_um=float(dz.min()), max_height_delta_um=float(dz.max()))
 
 
-def plate(columns, title):
+def plate(columns, title, *, legend="Relief beside native RGB. Black = 0 µm, white = 100 µm above local ground."):
     panels = (("Whole return", WHOLE, 0), ("Native turn crop", DETAIL, 0),
               ("First print", BAND, 1), ("Second print", (467, 210, 527, 222), 2))
     image = Image.new("RGB", (176 * len(columns), 428), "#f9f6f1")
@@ -184,7 +189,7 @@ def plate(columns, title):
             if label != "Whole return":
                 image.paste(Image.fromarray(height), (x + rgb.shape[1] + 3, y + 15))
             y += rgb.shape[0] + 18
-    labels.text((4, 398), "Relief beside native RGB. Black = 0 µm, white = 100 µm above local ground.", fill="black")
+    labels.text((4, 398), legend, fill="black")
     return image
 
 
