@@ -8,12 +8,23 @@ import { join } from 'node:path'
 const [root, jobfile] = process.argv.slice(2)
 const jobs = JSON.parse(await readFile(jobfile))
 const profiles = jobs.some(job => job.appearance !== undefined)
+const usesFinish = job => job.finish !== undefined || job.coatRoughness !== undefined
+const finishJobs = jobs.some(usesFinish)
+const finishPath = join(root, '__finish_preview.mjs')
+const finishSource = new URL('./finish_preview.mjs', import.meta.url)
 const require = createRequire(join(root, 'package.json'))
 const { createServer } = await import(pathToFileURL(require.resolve('vite')))
 const { chromium } = require('playwright-core')
 const server = await createServer({
   root, mode: profiles ? 'receipt' : 'development', logLevel: 'error', server: { host: '127.0.0.1', port: 0 },
-  plugins: [{ name: 'visual-review-page', configureServer(server) {
+  plugins: [{ name: 'visual-review-page',
+    resolveId(id) {
+      if (finishJobs && id === '/__finish_preview.mjs') return finishPath
+    },
+    load(id) {
+      if (finishJobs && id === finishPath) return readFile(finishSource, 'utf8')
+    },
+    configureServer(server) {
     server.middlewares.use('/review.html', (_, res) => {
       res.setHeader('Content-Type', 'text/html')
       res.end('<div id="surface" style="width:640px;height:360px"></div>')
@@ -44,7 +55,18 @@ try {
     const transfer = async path => (await readFile(path)).toString('base64')
     const data = await transfer(job.wire)
     const replacement = job.replacement && await transfer(job.replacement)
-    const result = await page.evaluate(async ({ data, replacement, job, profile }) => {
+    let finish
+    if (job.finish) {
+      const bytes = await readFile(job.finish)
+      if (createHash('sha256').update(bytes).digest('hex') !== job.finishSha256) {
+        throw new Error('Finish bytes disagree with the study receipt')
+      }
+      finish = bytes.toString('base64')
+    }
+    if (usesFinish(job) && (job.replacement || job.appearance === undefined)) {
+      throw new Error('A finish prototype requires a single frozen native snapshot and a named appearance')
+    }
+    const result = await page.evaluate(async ({ data, replacement, finish, job, profile }) => {
       const { createViewer } = await import('/src/index.ts')
       let native
       globalThis.__bristleReceipt = surface => { native = surface }
@@ -59,8 +81,14 @@ try {
         return { rgb: await digest(native.rgb), height: await digest(native.heights),
           rev: native.stamp.revision, history: native.stamp.digest }
       }
+      let finishProbe
       try {
         const stamp = viewer.loadSnapshot(decode(data))
+        if (finish || job.coatRoughness !== undefined) {
+          const { installFinish } = await import('/__finish_preview.mjs')
+          if (native.stamp.digest !== job.finishRevision) throw new Error('Finish map has a different history')
+          finishProbe = installFinish(native, finish ? decode(finish) : null, job.coatRoughness)
+        }
         const before = native && await identity()
         if (job.appearance !== undefined) viewer.setAppearance(job.appearance)
         viewer.setCamera(job.camera ?? profile.camera)
@@ -96,12 +124,14 @@ try {
         }
         const after = await identity()
         if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error('View changed native state')
-        return { png, backend, native: after, stamp, resources: viewer.metrics(), samplesMs, replacements }
+        return { png, backend, native: after, stamp, resources: viewer.metrics(), samplesMs, replacements,
+          finishApplications: finishProbe?.count() }
       } finally {
+        finishProbe?.dispose()
         viewer.dispose()
         delete globalThis.__bristleReceipt
       }
-    }, { data, replacement, job, profile })
+    }, { data, replacement, finish, job, profile })
     const { png, backend, ...measurements } = result
     profile.backend = backend
     await writeFile(job.png, Buffer.from(png, 'base64'))
@@ -114,6 +144,7 @@ try {
     const catalog = await readFile(join(root, 'src/render-profiles.json'))
     profile.appearanceCatalogSha256 = createHash('sha256').update(catalog).digest('hex')
     profile.results = results
+    if (finishJobs) profile.finishDriverSha256 = createHash('sha256').update(await readFile(finishSource)).digest('hex')
   }
   console.log(JSON.stringify(profile))
 } finally {

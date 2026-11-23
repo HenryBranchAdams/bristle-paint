@@ -1,0 +1,3667 @@
+{
+  "native_receipt_sha256": "e66ce8b4b3320dae3be41488bdb23a35ad1451a91b0ae4cc11096192d09574a1",
+  "review": "local engineering inspection; human review pending",
+  "timing": "wall time from fresh public CLI through PNG or MP4 writing on shared host",
+  "cases": {
+    "visual-cutbank": {
+      "revision": 51,
+      "revision_id": "afe938864c01068415f2618e9eccb8c05f560ab49c537f18b8d8d372d0924fb4",
+      "native_rgb": "a4d9b0181d92f1367f953ac8878d916004a61e3a555ef0a21d8b3d4202d3fd92",
+      "native_height": "114c361809c713c7c2cfa767a7154fc273b080fa55c9281181afbefe4e1334fc",
+      "registration": {
+        "pitch_um": 50.0,
+        "datum_um": 0,
+        "canvas": [
+          600,
+          300
+        ],
+        "peak_xy": [
+          87,
+          119
+        ],
+        "peak_free_um": 739.4890747070312,
+        "ground_at_peak_um": 682.0221557617188
+      },
+      "views": {
+        "exact-crop": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-cutbank/exact-crop.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": false,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGB8",
+              "id": "native-grid-v1",
+              "sampling": "direct native tiles, unlit sRGB",
+              "transfer": "sRGB"
+            },
+            "sha256": "360918d1dac8a5a4f22bec690f78f6e724bdbe7c8e9a62cdeef8d0c80ba32a05"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "crop_in_view_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "native-tiles",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            128,
+            70
+          ],
+          "wall_s": 1.015005666995421,
+          "output_sha256": "2478a8766d267d96c56bb8dc0ef85241af9baea5b38810544e41ae62f3c65035"
+        },
+        "overview": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-cutbank/overview.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            420,
+            210
+          ],
+          "wall_s": 0.7386070410721004,
+          "output_sha256": "222389866648aadea843a68bc16f31b338c7dc46cdc06547741f03cca4371e76"
+        },
+        "crop-1x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-cutbank/crop-1x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "crop_in_view_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            128,
+            70
+          ],
+          "wall_s": 0.6894599579973146,
+          "output_sha256": "1b716780e06a5a97e82a92905d393e0c73f90e067b6c6188958ec5f078d7c0bb"
+        },
+        "crop-2x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-cutbank/crop-2x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "crop_in_view_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            256,
+            140
+          ],
+          "wall_s": 0.6782446670113131,
+          "output_sha256": "40f65f514b65b34c689be3211467d986e0087217d2b2fa66b705b54d16f67930"
+        },
+        "crop-4x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-cutbank/crop-4x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "crop_in_view_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            512,
+            280
+          ],
+          "wall_s": 0.6973471249220893,
+          "output_sha256": "f50ad3c7e69073016969cec7691b52fbdc1fefeab1ce7845c7140d5cd69d92ea"
+        },
+        "full-neutral": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": true,
+          "image": "visual-cutbank/full-neutral.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": null,
+              "encoding": "PNG/RGBA8",
+              "id": "legacy-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            600,
+            300
+          ],
+          "wall_s": 0.694920500041917,
+          "output_sha256": "4b50e4d935b57da2ca6c92c3d720891f2151ca6c1d32dd5e5cfaa186615701a3"
+        },
+        "crop-neutral": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": true,
+          "image": "visual-cutbank/crop-neutral.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": null,
+              "encoding": "PNG/RGBA8",
+              "id": "legacy-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "crop_in_view_xywh": [
+              125,
+              160,
+              128,
+              70
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            128,
+            70
+          ],
+          "wall_s": 0.6504353339551017,
+          "output_sha256": "785a2d8d0700f0bf976965acbb6acd5196dda0e8f073f2700923c38550920fac"
+        },
+        "neutral_crop_delta": {
+          "changed_sites": 581,
+          "mean_abs_code": 0.027046130952380953,
+          "max_code": 2
+        },
+        "delivery": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-cutbank/delivery.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 51,
+          "sample": 0,
+          "size": [
+            2160,
+            1080
+          ],
+          "wall_s": 1.3029985000612214,
+          "output_sha256": "2b1a3e5e4da7b61dc1e98c3901530c53262c6a901eb4e86295346443581b57c3"
+        },
+        "cpu-timing": {
+          "repeats": [
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-cutbank/cpu-4x-0.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "crop_in_view_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 51,
+              "sample": 0,
+              "size": [
+                512,
+                280
+              ],
+              "wall_s": 0.6781926250550896,
+              "output_sha256": "7710f4eb478318756d699a29775202c5aa2f96215f617eb24c5b0991e577ce51"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-cutbank/cpu-4x-1.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "crop_in_view_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 51,
+              "sample": 0,
+              "size": [
+                512,
+                280
+              ],
+              "wall_s": 0.6896778340451419,
+              "output_sha256": "7710f4eb478318756d699a29775202c5aa2f96215f617eb24c5b0991e577ce51"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-cutbank/cpu-4x-2.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "crop_in_view_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 51,
+              "sample": 0,
+              "size": [
+                512,
+                280
+              ],
+              "wall_s": 0.6759363749297336,
+              "output_sha256": "7710f4eb478318756d699a29775202c5aa2f96215f617eb24c5b0991e577ce51"
+            }
+          ],
+          "cli_wall_s": {
+            "n": 3,
+            "median": 0.6781926250550896,
+            "mad": 0.0022562501253560185,
+            "min": 0.6759363749297336,
+            "max": 0.6896778340451419
+          }
+        },
+        "automatic-timing": {
+          "repeats": [
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-cutbank/automatic-4x-0.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "crop_in_view_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 51,
+              "sample": 0,
+              "size": [
+                512,
+                280
+              ],
+              "wall_s": 0.6872398749692366,
+              "output_sha256": "25fbadc06c5fdd59d7ed25a26a3284f6966a46c9f12ebe9b49447f40666274c2"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-cutbank/automatic-4x-1.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "crop_in_view_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 51,
+              "sample": 0,
+              "size": [
+                512,
+                280
+              ],
+              "wall_s": 0.7030099170515314,
+              "output_sha256": "25fbadc06c5fdd59d7ed25a26a3284f6966a46c9f12ebe9b49447f40666274c2"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-cutbank/automatic-4x-2.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "crop_in_view_xywh": [
+                  125,
+                  160,
+                  128,
+                  70
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 51,
+              "sample": 0,
+              "size": [
+                512,
+                280
+              ],
+              "wall_s": 0.7090753340162337,
+              "output_sha256": "25fbadc06c5fdd59d7ed25a26a3284f6966a46c9f12ebe9b49447f40666274c2"
+            }
+          ],
+          "cli_wall_s": {
+            "n": 3,
+            "median": 0.7030099170515314,
+            "mad": 0.006065416964702308,
+            "min": 0.6872398749692366,
+            "max": 0.7090753340162337
+          }
+        },
+        "cpu_automatic_4x_delta": {
+          "changed_pixels": 81311,
+          "mean_abs_channel": 0.29648902529761906,
+          "max_channel": 59
+        }
+      },
+      "sweep": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 2.3499999046325684,
+            "key": 1.2300000190734863,
+            "shadow": 0.23000000417232513,
+            "tone_mapping": "linear"
+          },
+          "id": "current-v1",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "duration_seconds": 1.0,
+        "fps": 12,
+        "frames": 12,
+        "from_sample": 0,
+        "light_directions": [
+          [
+            225.0,
+            39.0
+          ],
+          [
+            255.0,
+            52.0
+          ]
+        ],
+        "minimum_extra_frames": 0,
+        "native_seconds": 0.0,
+        "output_encoding": {
+          "id": "h264-bt709-v1",
+          "matrix": "bt709",
+          "pixel_format": "yuv420p",
+          "range": "limited"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            125,
+            160,
+            128,
+            70
+          ],
+          "crop_in_view_xywh": [
+            125,
+            160,
+            128,
+            70
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "samples": 1,
+        "size": [
+          512,
+          280
+        ],
+        "stroke_endings": 0,
+        "to_sample": 0,
+        "video": "visual-cutbank/moving-rake.mp4",
+        "wall_s": 0.9343828340061009,
+        "output_sha256": "f7c9f6e184f1a6ab3a73ababe7b05e819b665ce2ba1bd04f296dbf5390b6ba52",
+        "decode": {
+          "stream": {
+            "codec_name": "h264",
+            "width": 512,
+            "height": 280,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "avg_frame_rate": "12/1"
+          },
+          "decoded_sha256": "7bebc7bd609a740eab27f6ec4574d0bc7adb0f21f8de5b221931e1863d8498e7",
+          "mean_adjacent_frame_delta": {
+            "n": 11,
+            "median": 0.7269996279761904,
+            "mad": 0.20621744791666674,
+            "min": 0.29372442336309523,
+            "max": 0.9899576822916667
+          }
+        }
+      }
+    },
+    "visual-tools": {
+      "revision": 4,
+      "revision_id": "440b6408caa7dd202e0cb5b3941dce075c0546df758500734db838333d2bf691",
+      "native_rgb": "7bc660d08719b4524e8d01c4dfaa957a8906d535058ec674fe2bb85d2a484d44",
+      "native_height": "620dfc0edcb8b8b979a24f6a79c0267e2e70081728e4d12608117171089bd66c",
+      "registration": {
+        "pitch_um": 100.0,
+        "datum_um": 20,
+        "canvas": [
+          160,
+          150
+        ],
+        "peak_xy": [
+          43,
+          65
+        ],
+        "peak_free_um": 85.80274963378906,
+        "ground_at_peak_um": 13.0
+      },
+      "views": {
+        "exact-crop": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-tools/exact-crop.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": false,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGB8",
+              "id": "native-grid-v1",
+              "sampling": "direct native tiles, unlit sRGB",
+              "transfer": "sRGB"
+            },
+            "sha256": "360918d1dac8a5a4f22bec690f78f6e724bdbe7c8e9a62cdeef8d0c80ba32a05"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "crop_in_view_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "datum_um": 20.0,
+            "pitch_um": 100.0,
+            "stored_raster_wh": [
+              160,
+              150
+            ],
+            "view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ]
+          },
+          "renderer": "native-tiles",
+          "revision": 4,
+          "sample": 0,
+          "size": [
+            50,
+            20
+          ],
+          "wall_s": 0.6416340419091284,
+          "output_sha256": "da93779b5246c0c74e4989d492246e664d08a6ae806af102cad04d018e4be9dd"
+        },
+        "overview": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-tools/overview.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              160,
+              150
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ],
+            "datum_um": 20.0,
+            "pitch_um": 100.0,
+            "stored_raster_wh": [
+              160,
+              150
+            ],
+            "view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 4,
+          "sample": 0,
+          "size": [
+            420,
+            394
+          ],
+          "wall_s": 0.6639871660154313,
+          "output_sha256": "712aa4e7b00e1884ade377e3fa93030291c2c405ac556dd46d9bd8f1f8bea33f"
+        },
+        "crop-1x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-tools/crop-1x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "crop_in_view_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "datum_um": 20.0,
+            "pitch_um": 100.0,
+            "stored_raster_wh": [
+              160,
+              150
+            ],
+            "view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 4,
+          "sample": 0,
+          "size": [
+            50,
+            20
+          ],
+          "wall_s": 0.6584080839529634,
+          "output_sha256": "99512738655a6242f45b459baf4da09ed46ff534eaa561a5101af3ea2ee83222"
+        },
+        "crop-2x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-tools/crop-2x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "crop_in_view_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "datum_um": 20.0,
+            "pitch_um": 100.0,
+            "stored_raster_wh": [
+              160,
+              150
+            ],
+            "view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 4,
+          "sample": 0,
+          "size": [
+            100,
+            40
+          ],
+          "wall_s": 0.6538840419379994,
+          "output_sha256": "476dfbb19a3f8e89b4ee87c02ac57ce0bf48ef28f6eb0edc609c497e5481d272"
+        },
+        "crop-4x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-tools/crop-4x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "crop_in_view_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "datum_um": 20.0,
+            "pitch_um": 100.0,
+            "stored_raster_wh": [
+              160,
+              150
+            ],
+            "view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 4,
+          "sample": 0,
+          "size": [
+            200,
+            80
+          ],
+          "wall_s": 0.6544512499822304,
+          "output_sha256": "a2473e37fe2ea167e4240661620dd5a458ee2f327550eac192fbfd35a74ce6e4"
+        },
+        "full-neutral": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": true,
+          "image": "visual-tools/full-neutral.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": null,
+              "encoding": "PNG/RGBA8",
+              "id": "legacy-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              160,
+              150
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ],
+            "datum_um": 20.0,
+            "pitch_um": 100.0,
+            "stored_raster_wh": [
+              160,
+              150
+            ],
+            "view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 4,
+          "sample": 0,
+          "size": [
+            160,
+            150
+          ],
+          "wall_s": 0.6549800829961896,
+          "output_sha256": "ff2ee3f6b767d475d3fc756cd2b16f9ef4f58848965b262c2add07652b8b7346"
+        },
+        "crop-neutral": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": true,
+          "image": "visual-tools/crop-neutral.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": null,
+              "encoding": "PNG/RGBA8",
+              "id": "legacy-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "crop_in_view_xywh": [
+              45,
+              49,
+              50,
+              20
+            ],
+            "datum_um": 20.0,
+            "pitch_um": 100.0,
+            "stored_raster_wh": [
+              160,
+              150
+            ],
+            "view_xywh": [
+              0,
+              0,
+              160,
+              150
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 4,
+          "sample": 0,
+          "size": [
+            50,
+            20
+          ],
+          "wall_s": 0.6400315000209957,
+          "output_sha256": "fa8f77397ad72bce1d38b73def9b4eee3754a5e6391e3dd61007cdbbbfce6686"
+        },
+        "neutral_crop_delta": {
+          "changed_sites": 584,
+          "mean_abs_code": 1.1493333333333333,
+          "max_code": 9
+        },
+        "cpu-timing": {
+          "repeats": [
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-tools/cpu-4x-0.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "crop_in_view_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "datum_um": 20.0,
+                "pitch_um": 100.0,
+                "stored_raster_wh": [
+                  160,
+                  150
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  160,
+                  150
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 4,
+              "sample": 0,
+              "size": [
+                200,
+                80
+              ],
+              "wall_s": 0.6772567079169676,
+              "output_sha256": "c5a2e0b98239a07f8007b55dc2ddf6c84b287568f437a4fd752530ff1578c674"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-tools/cpu-4x-1.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "crop_in_view_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "datum_um": 20.0,
+                "pitch_um": 100.0,
+                "stored_raster_wh": [
+                  160,
+                  150
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  160,
+                  150
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 4,
+              "sample": 0,
+              "size": [
+                200,
+                80
+              ],
+              "wall_s": 0.6638822089880705,
+              "output_sha256": "c5a2e0b98239a07f8007b55dc2ddf6c84b287568f437a4fd752530ff1578c674"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-tools/cpu-4x-2.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "crop_in_view_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "datum_um": 20.0,
+                "pitch_um": 100.0,
+                "stored_raster_wh": [
+                  160,
+                  150
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  160,
+                  150
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 4,
+              "sample": 0,
+              "size": [
+                200,
+                80
+              ],
+              "wall_s": 0.6475323749473318,
+              "output_sha256": "c5a2e0b98239a07f8007b55dc2ddf6c84b287568f437a4fd752530ff1578c674"
+            }
+          ],
+          "cli_wall_s": {
+            "n": 3,
+            "median": 0.6638822089880705,
+            "mad": 0.013374498928897083,
+            "min": 0.6475323749473318,
+            "max": 0.6772567079169676
+          }
+        },
+        "automatic-timing": {
+          "repeats": [
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-tools/automatic-4x-0.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "crop_in_view_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "datum_um": 20.0,
+                "pitch_um": 100.0,
+                "stored_raster_wh": [
+                  160,
+                  150
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  160,
+                  150
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 4,
+              "sample": 0,
+              "size": [
+                200,
+                80
+              ],
+              "wall_s": 0.6691119169117883,
+              "output_sha256": "092ad842ec64e2a91bcdff88f23598b4988566785140d71481efe3c1b6a272f2"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-tools/automatic-4x-1.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "crop_in_view_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "datum_um": 20.0,
+                "pitch_um": 100.0,
+                "stored_raster_wh": [
+                  160,
+                  150
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  160,
+                  150
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 4,
+              "sample": 0,
+              "size": [
+                200,
+                80
+              ],
+              "wall_s": 0.6855834580492228,
+              "output_sha256": "092ad842ec64e2a91bcdff88f23598b4988566785140d71481efe3c1b6a272f2"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-tools/automatic-4x-2.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "crop_in_view_xywh": [
+                  45,
+                  49,
+                  50,
+                  20
+                ],
+                "datum_um": 20.0,
+                "pitch_um": 100.0,
+                "stored_raster_wh": [
+                  160,
+                  150
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  160,
+                  150
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 4,
+              "sample": 0,
+              "size": [
+                200,
+                80
+              ],
+              "wall_s": 0.6611740840598941,
+              "output_sha256": "092ad842ec64e2a91bcdff88f23598b4988566785140d71481efe3c1b6a272f2"
+            }
+          ],
+          "cli_wall_s": {
+            "n": 3,
+            "median": 0.6691119169117883,
+            "mad": 0.0079378328518942,
+            "min": 0.6611740840598941,
+            "max": 0.6855834580492228
+          }
+        },
+        "cpu_automatic_4x_delta": {
+          "changed_pixels": 10841,
+          "mean_abs_channel": 1.1111041666666666,
+          "max_channel": 20
+        }
+      },
+      "sweep": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 2.3499999046325684,
+            "key": 1.2300000190734863,
+            "shadow": 0.23000000417232513,
+            "tone_mapping": "linear"
+          },
+          "id": "current-v1",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "duration_seconds": 1.0,
+        "fps": 12,
+        "frames": 12,
+        "from_sample": 0,
+        "light_directions": [
+          [
+            225.0,
+            39.0
+          ],
+          [
+            255.0,
+            52.0
+          ]
+        ],
+        "minimum_extra_frames": 0,
+        "native_seconds": 0.0,
+        "output_encoding": {
+          "id": "h264-bt709-v1",
+          "matrix": "bt709",
+          "pixel_format": "yuv420p",
+          "range": "limited"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            45,
+            49,
+            50,
+            20
+          ],
+          "crop_in_view_xywh": [
+            45,
+            49,
+            50,
+            20
+          ],
+          "datum_um": 20.0,
+          "pitch_um": 100.0,
+          "stored_raster_wh": [
+            160,
+            150
+          ],
+          "view_xywh": [
+            0,
+            0,
+            160,
+            150
+          ]
+        },
+        "renderer": "cpu",
+        "samples": 1,
+        "size": [
+          200,
+          80
+        ],
+        "stroke_endings": 0,
+        "to_sample": 0,
+        "video": "visual-tools/moving-rake.mp4",
+        "wall_s": 0.7150055420352146,
+        "output_sha256": "490b2988afe8aa702e426d0e4b5b2c0f4320f846cb978bee9cbbe88a9113b42b",
+        "decode": {
+          "stream": {
+            "codec_name": "h264",
+            "width": 200,
+            "height": 80,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "avg_frame_rate": "12/1"
+          },
+          "decoded_sha256": "7605bb26405c4f2fefa2986baccca176c38d7e5c17b1adab1b6ae85b813236d1",
+          "mean_adjacent_frame_delta": {
+            "n": 11,
+            "median": 3.3379583333333334,
+            "mad": 1.071895833333333,
+            "min": 1.2611875,
+            "max": 4.6235625
+          }
+        }
+      }
+    },
+    "visual-sound": {
+      "revision": 131,
+      "revision_id": "963fdf30307c833a293e0d2e55c6a7a5b309b5f175745a3229a43ffd18b518f6",
+      "native_rgb": "df2f69f820cefb57a3e48bb04b335ebffbc5f566b77f03a4362edd77f660f9a9",
+      "native_height": "f132fba7cd8506f9a3ebe0858374f124f907da252268f802932dd6ce711efe64",
+      "registration": {
+        "pitch_um": 50.0,
+        "datum_um": 0,
+        "canvas": [
+          600,
+          300
+        ],
+        "peak_xy": [
+          87,
+          119
+        ],
+        "peak_free_um": 805.1388549804688,
+        "ground_at_peak_um": 682.0221557617188
+      },
+      "views": {
+        "exact-crop": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-sound/exact-crop.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": false,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGB8",
+              "id": "native-grid-v1",
+              "sampling": "direct native tiles, unlit sRGB",
+              "transfer": "sRGB"
+            },
+            "sha256": "360918d1dac8a5a4f22bec690f78f6e724bdbe7c8e9a62cdeef8d0c80ba32a05"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "crop_in_view_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "native-tiles",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            120,
+            80
+          ],
+          "wall_s": 0.6777090829564258,
+          "output_sha256": "8d396b379d6f27b2c790b69d80eb3453787a8c34db8ab4bc0360e3422c2464e7"
+        },
+        "overview": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-sound/overview.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            420,
+            210
+          ],
+          "wall_s": 0.7200505420332775,
+          "output_sha256": "f72abd4209dbf4fed5d4d1a372d0c36dc6699c3ca0dfa7a376d3ec312b43e16b"
+        },
+        "crop-1x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-sound/crop-1x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "crop_in_view_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            120,
+            80
+          ],
+          "wall_s": 0.6713931660633534,
+          "output_sha256": "1173b0a3cc8a43eb6f3e3828e3c32fe9b00abd7dfffb5a8003955f9558efc70f"
+        },
+        "crop-2x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-sound/crop-2x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "crop_in_view_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            240,
+            160
+          ],
+          "wall_s": 0.692244666046463,
+          "output_sha256": "df03413b83c7abb6586274c0d408fcae56c1700c0f3ead23202c6b1e7225d16f"
+        },
+        "crop-4x": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-sound/crop-4x.png",
+          "light_directions": [
+            [
+              240.39999389648438,
+              46.0
+            ],
+            [
+              240.39999389648438,
+              46.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "crop_in_view_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            480,
+            320
+          ],
+          "wall_s": 0.7499494579387829,
+          "output_sha256": "1eccf31ddeedf71307450484753a6017ef6a79cc920224cd5beef7e2c4e6d1b3"
+        },
+        "full-neutral": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": true,
+          "image": "visual-sound/full-neutral.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": null,
+              "encoding": "PNG/RGBA8",
+              "id": "legacy-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            600,
+            300
+          ],
+          "wall_s": 0.7037393749924377,
+          "output_sha256": "71f1e83e25f5ba04644b23229dfaa795490ab2804d5ad2bb9ef4eabc187eede6"
+        },
+        "crop-neutral": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 0.0,
+              "key": 0.0,
+              "shadow": 0.0,
+              "tone_mapping": "linear"
+            },
+            "id": "neutral-v1",
+            "unlit": true
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": true,
+          "image": "visual-sound/crop-neutral.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": null,
+              "encoding": "PNG/RGBA8",
+              "id": "legacy-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "crop_in_view_xywh": [
+              240,
+              175,
+              120,
+              80
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            120,
+            80
+          ],
+          "wall_s": 0.6534665829967707,
+          "output_sha256": "845318c2717829bf487627736db14c1e4bd6c9661f566390522f9fc85ec6039a"
+        },
+        "neutral_crop_delta": {
+          "changed_sites": 723,
+          "mean_abs_code": 0.03079861111111111,
+          "max_code": 5
+        },
+        "delivery": {
+          "appearance": {
+            "environment": null,
+            "environment_strength": 0.0,
+            "fframes": {
+              "direction": [
+                217.0,
+                43.0
+              ],
+              "exposure": 1.0,
+              "fill": 2.3499999046325684,
+              "key": 1.2300000190734863,
+              "shadow": 0.23000000417232513,
+              "tone_mapping": "linear"
+            },
+            "id": "current-v1",
+            "unlit": false
+          },
+          "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+          "flat": false,
+          "image": "visual-sound/delivery.png",
+          "light_directions": [
+            [
+              217.0,
+              43.0
+            ],
+            [
+              217.0,
+              43.0
+            ]
+          ],
+          "output_profile": {
+            "settings": {
+              "antialias": true,
+              "color_tag": "sRGB",
+              "encoding": "PNG/RGBA8",
+              "id": "srgb-still-v1",
+              "sampling": "registered albedo filtering, antialiased",
+              "transfer": "sRGB"
+            },
+            "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+          },
+          "registration": {
+            "crop_in_source_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "crop_in_view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ],
+            "datum_um": 0.0,
+            "pitch_um": 50.0,
+            "stored_raster_wh": [
+              600,
+              300
+            ],
+            "view_xywh": [
+              0,
+              0,
+              600,
+              300
+            ]
+          },
+          "renderer": "cpu",
+          "revision": 131,
+          "sample": 0,
+          "size": [
+            2160,
+            1080
+          ],
+          "wall_s": 1.3474662910448387,
+          "output_sha256": "8a511e6d25564c8505e470f795528c9b094f1457c60f301fe575cbf5317554e2"
+        },
+        "cpu-timing": {
+          "repeats": [
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-sound/cpu-4x-0.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "crop_in_view_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 131,
+              "sample": 0,
+              "size": [
+                480,
+                320
+              ],
+              "wall_s": 0.7356156669557095,
+              "output_sha256": "a170b45775a5a49fc138a739438086ef26d5a6488fc1e0c80296140fc177efdc"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-sound/cpu-4x-1.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "crop_in_view_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 131,
+              "sample": 0,
+              "size": [
+                480,
+                320
+              ],
+              "wall_s": 0.7196787500288337,
+              "output_sha256": "a170b45775a5a49fc138a739438086ef26d5a6488fc1e0c80296140fc177efdc"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-sound/cpu-4x-2.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "crop_in_view_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "cpu",
+              "revision": 131,
+              "sample": 0,
+              "size": [
+                480,
+                320
+              ],
+              "wall_s": 0.6804573750123382,
+              "output_sha256": "a170b45775a5a49fc138a739438086ef26d5a6488fc1e0c80296140fc177efdc"
+            }
+          ],
+          "cli_wall_s": {
+            "n": 3,
+            "median": 0.7196787500288337,
+            "mad": 0.01593691692687571,
+            "min": 0.6804573750123382,
+            "max": 0.7356156669557095
+          }
+        },
+        "automatic-timing": {
+          "repeats": [
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-sound/automatic-4x-0.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "crop_in_view_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 131,
+              "sample": 0,
+              "size": [
+                480,
+                320
+              ],
+              "wall_s": 0.6799243340501562,
+              "output_sha256": "465175867c6f3bad669a2c14bdf24eeaaac4206d073092c112d43e7d396024b7"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-sound/automatic-4x-1.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "crop_in_view_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 131,
+              "sample": 0,
+              "size": [
+                480,
+                320
+              ],
+              "wall_s": 0.7110088339541107,
+              "output_sha256": "465175867c6f3bad669a2c14bdf24eeaaac4206d073092c112d43e7d396024b7"
+            },
+            {
+              "appearance": {
+                "environment": null,
+                "environment_strength": 0.0,
+                "fframes": {
+                  "direction": [
+                    217.0,
+                    43.0
+                  ],
+                  "exposure": 1.0,
+                  "fill": 2.3499999046325684,
+                  "key": 1.2300000190734863,
+                  "shadow": 0.23000000417232513,
+                  "tone_mapping": "linear"
+                },
+                "id": "current-v1",
+                "unlit": false
+              },
+              "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+              "flat": false,
+              "image": "visual-sound/automatic-4x-2.png",
+              "light_directions": [
+                [
+                  240.39999389648438,
+                  46.0
+                ],
+                [
+                  240.39999389648438,
+                  46.0
+                ]
+              ],
+              "output_profile": {
+                "settings": {
+                  "antialias": true,
+                  "color_tag": null,
+                  "encoding": "PNG/RGBA8",
+                  "id": "legacy-v1",
+                  "sampling": "registered albedo filtering, antialiased",
+                  "transfer": "sRGB"
+                },
+                "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+              },
+              "registration": {
+                "crop_in_source_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "crop_in_view_xywh": [
+                  240,
+                  175,
+                  120,
+                  80
+                ],
+                "datum_um": 0.0,
+                "pitch_um": 50.0,
+                "stored_raster_wh": [
+                  600,
+                  300
+                ],
+                "view_xywh": [
+                  0,
+                  0,
+                  600,
+                  300
+                ]
+              },
+              "renderer": "wgpu",
+              "revision": 131,
+              "sample": 0,
+              "size": [
+                480,
+                320
+              ],
+              "wall_s": 0.7217128749471158,
+              "output_sha256": "465175867c6f3bad669a2c14bdf24eeaaac4206d073092c112d43e7d396024b7"
+            }
+          ],
+          "cli_wall_s": {
+            "n": 3,
+            "median": 0.7110088339541107,
+            "mad": 0.010704040993005037,
+            "min": 0.6799243340501562,
+            "max": 0.7217128749471158
+          }
+        },
+        "cpu_automatic_4x_delta": {
+          "changed_pixels": 88560,
+          "mean_abs_channel": 0.3111176215277778,
+          "max_channel": 85
+        }
+      },
+      "sweep": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 2.3499999046325684,
+            "key": 1.2300000190734863,
+            "shadow": 0.23000000417232513,
+            "tone_mapping": "linear"
+          },
+          "id": "current-v1",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "duration_seconds": 1.0,
+        "fps": 12,
+        "frames": 12,
+        "from_sample": 0,
+        "light_directions": [
+          [
+            225.0,
+            39.0
+          ],
+          [
+            255.0,
+            52.0
+          ]
+        ],
+        "minimum_extra_frames": 0,
+        "native_seconds": 0.0,
+        "output_encoding": {
+          "id": "h264-bt709-v1",
+          "matrix": "bt709",
+          "pixel_format": "yuv420p",
+          "range": "limited"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            240,
+            175,
+            120,
+            80
+          ],
+          "crop_in_view_xywh": [
+            240,
+            175,
+            120,
+            80
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "samples": 1,
+        "size": [
+          480,
+          320
+        ],
+        "stroke_endings": 0,
+        "to_sample": 0,
+        "video": "visual-sound/moving-rake.mp4",
+        "wall_s": 1.0992117499699816,
+        "output_sha256": "3e6cba3985640142f0b7bae0a02bf6726a618334ad671bd67a0745d886ab2497",
+        "decode": {
+          "stream": {
+            "codec_name": "h264",
+            "width": 480,
+            "height": 320,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "color_transfer": "bt709",
+            "color_primaries": "bt709",
+            "avg_frame_rate": "12/1"
+          },
+          "decoded_sha256": "911a5d1b0fe7c735bb77a0a4268d2387f0b131e00df35d8f62caf75bd5500d56",
+          "mean_adjacent_frame_delta": {
+            "n": 11,
+            "median": 1.0179926215277777,
+            "mad": 0.22858506944444434,
+            "min": 0.3391384548611111,
+            "max": 1.298888888888889
+          }
+        }
+      }
+    }
+  }
+}

@@ -27,3 +27,19 @@ python paint.py relief-replay still CAPTURE RELIT.png --output-profile srgb-stil
 ```
 
 See [visual eval prerequisites](../../evaluation/VISUAL.md) for Chrome and the [FFrames integration guide](../../integrations/fframes/README.md) for the encoder. The chart is a renderer control. The saved painting and its journal are independent inputs.
+
+## Finished painting and tool detail across scales
+
+The follow-up retained *Cutbank at Dusk*, the brush/knife/pad coupon, and the held-out *The Last Light on the Sound*. It used the same color, heights, physical pitch and appearance profile for the overview, native and magnified crops, and a short moving light and camera test. The exact unlit proof croppings matched the stored RGB byte for byte. On the antialiased neutral path, the mean per-channel difference between a separate crop and the corresponding rectangle in the full neutral view was 0.027 for *Cutbank*, 1.149 for the coupon, and 0.031 for *Last Light*. The coupon was the most sensitive to crop rasterization. Use the exact proof for registered pixel measurements.
+
+![Fixed native paintings and tool coupon at overview, native crop, and fourfold output](evidence/output-fidelity/scene-scales.jpg)
+
+The 4× painted detail made the taper and mottled prepared relief easier to see. On the held-out scene, a straight edge between the blue and warm passages was already present in the native color, at about x=291. It is distinct from the adjacent x=320 tile boundary. Whole-painting deliveries at 2160 × 1080 used the original 600 × 300 material samples and the same 50 µm pitch. [Raw counts and digests](evidence/output-fidelity/scene-scales.json)
+
+Three repeated 4× stills were byte-stable for each case on each backend. CPU-to-Metal mean RGB differences ranged from 0.30 to 1.11 codes, with localized larger differences at steep or specular details. Median public-CLI times were 0.66–0.72 s on the CPU and 0.67–0.71 s with wgpu/Metal. The measurement includes process launch, cache use and writing a PNG, so it cannot determine steady-state GPU throughput. All three 12-frame sweeps decoded with the declared H.264/BT.709 settings. Human evaluation of highlight stability and visual preferences remains pending.
+
+```sh
+python evaluation/relief_scales.py work/lighting-native work/relief-scales
+```
+
+Use `--cpu-only` on a system without a supported GPU. The report records the actual selected backend for each still.
