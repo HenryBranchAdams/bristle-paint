@@ -12,11 +12,13 @@
     "depletion": {
       "procedure": "One loaded stroke without recharge; preserve direction and pressure ramp. Inspect body, tail, grain and coverage.",
       "bristle": ["visual-profile", 2],
+      "detail_xywh": [14, 8, 270, 49],
       "limitation": "The terminal taper also includes pressure release; isolate pressure from reservoir depletion with a constant-pressure repeat."
     },
     "wet-crossing": {
       "procedure": "Cross the same wet donor color with a wiped or low-load second color; retain the pre-crossing state and record elapsed time.",
       "bristle": ["visual-cross", 8],
+      "detail_xywh": [18, 20, 62, 40],
       "limitation": "Native source uses a calibrated 6 mg reload after wiping; comparable external load is qualitative."
     },
     "receiver": {
@@ -37,6 +39,7 @@
     "relight": {
       "procedure": "Freeze one native revision; capture neutral and raking lighting plus a three-position light sweep at fixed camera and geometry.",
       "bristle": ["visual-cross", 8],
+      "detail_xywh": [18, 20, 62, 40],
       "limitation": "Viewer material and export filtering affect appearance; no cross-render of unreconciled commercial fields."
     },
     "revision": {

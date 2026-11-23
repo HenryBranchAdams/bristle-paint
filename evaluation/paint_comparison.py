@@ -45,10 +45,15 @@ def packet(run, output, viewer=VIEWER):
     receipt = ev.read_receipt(run)
     records = {case["id"]: case for case in receipt["cases"]}
     needed = {}
+    crops = {}
     for op in protocol["operations"].values():
         if op["bristle"]:
             case, rev = op["bristle"]
             needed.setdefault(case, set()).update([rev, op.get("before", rev)])
+            if "detail_xywh" in op:
+                crop = op["detail_xywh"]
+                if crops.setdefault((case, rev), crop) != crop:
+                    raise ValueError("operations declare different crops for one checkpoint")
 
     output.mkdir(parents=True)
     (output / "images").mkdir()
@@ -78,7 +83,9 @@ def packet(run, output, viewer=VIEWER):
             key = f"{name}-{rev}"
             stem = output / "images" / key
             wire = folder / f"{rev}.brsl"
-            surface, native = prepare_side(wire, case, rev, stem, output)
+            crop = crops.get((name, rev), workload["detail_xywh"])
+            framing = dict(case, workload=dict(workload, detail_xywh=crop))
+            surface, native = prepare_side(wire, framing, rev, stem, output)
             images = {view: f"images/{key}.{view}.png" for view in ("overview", "detail", "rake")}
             if [name, rev] == protocol["operations"]["relight"]["bristle"]:
                 images.update({view: f"images/{key}.{view}.png" for view in LIGHTS})
@@ -91,7 +98,7 @@ def packet(run, output, viewer=VIEWER):
                 artifacts={item: case["artifacts"][item] for item in
                            ("source.json", f"{rev}.brsl", f"{rev}.zip")},
                 inputs={k: doc[k] for k in ("brushes", "tools", "brush_profiles") if k in doc},
-                actions=doc["actions"][:rev], images=images,
+                actions=doc["actions"][:rev], detail_xywh=crop, images=images,
             )
     profile = render(viewer, jobs, output, "bristle")
     for state in states.values():
