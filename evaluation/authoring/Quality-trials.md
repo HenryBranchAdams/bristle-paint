@@ -22,11 +22,41 @@ In each round read the images before looking up the conditions. Ask what leads, 
 - **Baseline.** An independent artist works from the current released guide on a rainy bicycle and bakery brief. Retain the result at its chosen finish before introducing new authoring guidance.
 - **Guidance trial.** A second independent artist gets the same bicycle brief, setup, time target and guide, with a [short amendment about quieter forms](Quiet-forms-candidate.md). The artists choose their own compositions, palette, strokes and finish. One result per condition can uncover useful differences and failure modes. Further matched and held-out runs are needed to measure repeatability.
 
+### Repairing The Last Curl
+
+![The Last Curl at native size before and after reworking the candle and saucer](quality-evidence/last-curl/compare-native.png)
+
+The original broad shapes left the rim broken into dabs and the body of the candle segmented into flat patches. The repair puts a muted, continuous arc across the brass and keeps local light at the near lip. One soft brush carries several related wax values across the ferrule, then lays them down in a continuous stroke along the candle. This makes the turn across the wax read more continuously. The contact shadows beneath the saucer and the spent match make both sit more firmly on the table. A hard vertical paint boundary remains on the candle's shadow side at native size. [Whole paintings](quality-evidence/last-curl/compare-full.png) · [Matched raking light](quality-evidence/last-curl/compare-rake.png)
+
+Earlier branches with broad strokes close to the wick reached into the smoke despite their commanded centerlines staying below it. Another branch lifted paint and overpainted the front of the candle, leaving a U-shaped mark that looked hollow. The selected revision 213 retains the first 111 actions and matches the original albedo and free-surface height across all 97,800 cells above row 326. The reconstructed painting also matches the selected journal's full PNG. Use exact state to check a protected passage where a soft contact extends beyond the handle's path. [Verification receipt](quality-evidence/last-curl/verification.json)
+
+For a small accent, the repair artist compared a full-width load with a centered range (`[0.34, 0.66]`) at the same initial dose per loaded hair. On this path over painted ground the reduction in total charge and charged width brought the median bright core from 12.5 to 9 pixels. Peak contrast in the red channel was similar. Test the actual footprint before placing a narrow mark at a junction. [Matched swatches](quality-evidence/last-curl/charge-comparison.png) · [Measurements](quality-evidence/last-curl/charge-comparison.json)
+
+Replay the selected repair with the original prepared support and its action suffix.
+
+```sh
+python3 evaluation/authoring/imagination_prompt.py work/last-curl-check
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+folder = Path("work/last-curl-check")
+evidence = Path("evaluation/authoring")
+blank = json.loads((folder / "blank.json").read_bytes())
+original = json.loads((evidence / "imagination-evidence/directed-actions.json").read_bytes())
+suffix = (evidence / "quality-evidence/last-curl/repair-actions.jsonl").read_text().splitlines()
+(folder / "repaired.json").write_text(json.dumps(dict(blank, actions=original + list(map(json.loads, suffix)))))
+PY
+python3 paint.py render work/last-curl-check/repaired.json work/last-curl-check/repaired.png
+```
+
 ### Shallow curved edge
 
 ![Four ways to handle a shallow curved edge in native color and raking light](quality-evidence/shallow-rims.png)
 
 In the first two panels the front arc uses one stroke at the same load, speed, pressure and path. Turning the ferrule produces little visual gain for this shallow arc. In the third panel the brush keeps the same initial charge but lifts twice inside the arc. The internal gaps and rounded ends remain visible under both views and break the shape into three marks. In the fourth panel a dimmer continuous turn carries the geometry and a shorter, lighter pull describes the near edge. That treatment changes paint, path and contact together. Try it in a passage where the edge needs to read in shadow.
+
+The native height confirms that the two visible interruptions in the third panel are gaps in the paint. Across the interior of the arc (`x=181…298`), the maximum thickness in the seven-pixel band about the commanded curve dropped below 1 µm in two runs, six and seven columns wide. Neither continuous bright stroke had such a gap. Median band maxima were about 68 µm in both bright versions and the muted treatment. Quiet color alone can therefore hide a substantial ridge in the standard view.
 
 ```sh
 python3 paint.py build
