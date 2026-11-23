@@ -1,0 +1,10 @@
+{
+  "provenance": "scripted-control",
+  "provider": "local",
+  "model": "deterministic-python",
+  "version": "1",
+  "sampling": {},
+  "utility_seed": null,
+  "prompt": "Thin the far end of the cool tide-line veil in Cutbank at Dusk, keeping the entrance of the existing pad lift unchanged. Inspect the final passage at native scale.",
+  "journal": "edit/revised.sqlite"
+}
