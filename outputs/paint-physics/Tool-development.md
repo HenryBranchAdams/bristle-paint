@@ -64,6 +64,14 @@ The [blind authoring and revision trial](codex://threads/6b0374ef-6ef8-83e9-9261
 
 All eleven branches in this round were reviewed. The four material branches supplied bounded studies, including [terminal lean](Depletion-terminal-lean.md), [pressed reversal](Pressed-clearance.md), [blade convergence](Blade-convergence.md) and [physical registration](Physical-validation.md). The terminal-lean integration includes a correction to isolate the comparison library. The visual branch's large comparison archive remains linked at its pinned cloud commit. The native, performance, CI and authoring branches are integrated. Their technical outcomes and independent review status are recorded on the [roadmap](Roadmap.md#evaluation-and-release-checks).
 
+## Appearance and material refinements
+
+| Issue | Cloud chat | Integrated branch |
+| --- | --- | --- |
+| [#23 Prepared ground](https://github.com/HenryBranchAdams/bristle-paint/issues/23) | [Registered prepared-ground audit](codex://threads/6b039f98-d250-83e9-9221-3775280f50c4?hostId=durable) | `codex/23-prepared-ground-audit` |
+| [#24 Subsequent pulls](https://github.com/HenryBranchAdams/bristle-paint/issues/24) | [Tip supply and pressure fill](codex://threads/6b039f92-4328-83e9-a2c0-9ef0b139e0ed?hostId=durable) | `issue-24-contact-delivery` |
+| [#27 Commercial comparison protocol](https://github.com/HenryBranchAdams/bristle-paint/issues/27) | [Matched Bristle ground and layer order](codex://threads/6b03982a-043c-83e9-a667-0c3fe95da0da?hostId=durable) | `codex/issue-27-controlled-pairs` |
+
 ## Earlier cloud work
 
 | Issue | Cloud thread | Working branch |
