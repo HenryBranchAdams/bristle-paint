@@ -1,13 +1,11 @@
 """Archive native attempt histories, make matched views, and check early guards."""
 import argparse
-from io import BytesIO
 import json
 from pathlib import Path
 import sys
 from zipfile import ZipFile
 
 import numpy as np
-from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -48,15 +46,18 @@ def checked_junction(study, finish, archive, observations):
     before, after = junction["before_revision"], junction["after_revision"]
     if not 0 < before <= after <= len(study["actions"]):
         raise ValueError("invalid checkpoint revisions")
+    def view_settings(revision, rectangle):
+        return {
+            (o["divisor"], json.dumps(o["light"], sort_keys=True))
+            for o in observations if o["revision"] == revision and o["crop"] == rectangle
+        }
+
     check = {
         "stroke_count": sum(a["op"] == "stroke" for a in study["actions"][before:after]),
         "before_revision": before, "after_revision": after, "crop": crop, "guard": guard,
         "matched_views_recorded": {
-            stage: {
-                "whole": any(o["revision"] == n and o.get("crop") is None for o in observations),
-                "crop": any(o["revision"] == n and o.get("crop") == crop for o in observations),
-            }
-            for stage, n in (("before", before), ("after", after))
+            "whole": bool(view_settings(before, None) & view_settings(after, None)),
+            "crop": bool(view_settings(before, crop) & view_settings(after, crop)),
         },
     }
     with Engine(study) as engine:
@@ -80,10 +81,11 @@ def checked_junction(study, finish, archive, observations):
 
 
 def differences(before, after):
-    return {
-        key: int(np.count_nonzero(np.any(d, axis=2) if d.ndim == 3 else d))
-        for key, a in before.items() if (d := a != after[key]) is not None
-    }
+    counts = {}
+    for key, values in before.items():
+        changed = values != after[key]
+        counts[key] = int(np.count_nonzero(changed.any(axis=2) if changed.ndim == 3 else changed))
+    return counts
 
 
 def read_requests(folder):
@@ -107,7 +109,13 @@ def collect(source, output):
     finish_path = source / "artist" / "finish.json"
     finish = pilot.read(finish_path) if finish_path.exists() else {}
     observations = read_requests(source)
-    receipt.update(finish=finish, observations=observations)
+    receipt.update(
+        finish=finish, observations=observations,
+        staged_inputs={
+            key: pilot.digest(source / "artist" / key)
+            for key in ("prompt.txt", "tools.txt", "brief.txt")
+        },
+    )
     if (source / "after.zip").exists():
         study = saved_study(source)
         start = initial_study()
