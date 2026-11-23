@@ -1,0 +1,32 @@
+{
+  "source_revision": 627,
+  "source_revision_id": "91c58ba188272693c4c99f1f17bbb77d2bd7c404842b864bf23c8c8f505191cd",
+  "source_exact_study_sha256": "e52feb9b978241aaf83a597b16c4e40f8a0bda1c6afcd129aad07988e9c51aa3",
+  "only_changed_setting": "canvas.paper",
+  "tints": {
+    "original": "#f1e9d9",
+    "neutral": "#65676b",
+    "cool_dark": "#404c5a"
+  },
+  "native_door_crop_xywh": [
+    116,
+    48,
+    360,
+    216
+  ],
+  "average_RGB_step_on_inset_door_crop": {
+    "original": {
+      "mean_abs_x_step": 1.4592402570480931,
+      "mean_abs_y_step": 1.6026655863043295
+    },
+    "neutral": {
+      "mean_abs_x_step": 0.6876865671641791,
+      "mean_abs_y_step": 0.7502441203357432
+    },
+    "cool_dark": {
+      "mean_abs_x_step": 0.6043739635157545,
+      "mean_abs_y_step": 0.6977894124490982
+    }
+  },
+  "native_door_height_exact_all_three": true
+}

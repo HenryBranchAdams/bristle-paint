@@ -176,6 +176,12 @@ The painter returned to the earlier can passage, tried two handle shapes and kep
 
 To reproduce the rerender, load the original B actions and apply `edits` from [changes.json](quality-evidence/daylight/can-structure/changes.json) in reverse order. Each entry replaces `actions[start:start + remove]` with the entry's new `actions`. The zero-based positions refer to the original list. Use the same `studio-blank.json` and render the patched document with the native CLI.
 
+### After the Shower
+
+The first fresh trial with the early structure check began with two yellow masses against wet tile. In the actual block-in, the upper ends were closed and the tipped shaft merged with the upright boot. The artist painted a slanted dark opening and the overlap together, then put a flatter opening and a distinct ground contact on the upright. The two readings persist through the finish. A late fold gave the tipped boot a dent, while a subsequent partial charge carried unwanted blue from the previous load into the yellow and was rejected. The door still has conspicuous regular tracks, and several wet floor glints and grout lines compete with the boots. [Early overlap and opening](quality-evidence/held-out/rain-boots/structure-comparison.png) · [Kept and rejected finish](quality-evidence/held-out/rain-boots/finish-comparison.png)
+
+Regenerate the shared 640 × 800 blank with `studio_trial.py`, then add the [preserved actions](quality-evidence/held-out/rain-boots/actions.jsonl). The final journal and its standalone replay match all saved material planes and rendered color. An independent artist on the same initial setup and brief uses the ordinary guide for the next comparison. [Journal and material receipt](quality-evidence/held-out/rain-boots/receipt.json)
+
 ### Quiet painted fields
 
 ![The same blue-gray brush field over light and toned ground, with a separate trial of four wet joins](quality-evidence/quiet-fields/quiet-fields.png)
@@ -185,3 +191,9 @@ The same five loaded brush pulls over two ground colors reproduce useful texture
 ```sh
 python3 evaluation/authoring/quiet_ground_study.py work/quiet-field
 ```
+
+![The same rain-boot painting replayed unchanged on three differently tinted grounds](quality-evidence/quiet-fields/boots/whole.png)
+
+Replaying *After the Shower* with only the prepared-ground color changed quieted the regular bright door tracks. The door crop retained identical free-surface values across the three versions. The neutral tint reduced adjacent display-value steps in both directions by about half. The two darker tints also darken visible gaps in the floor, where some reflection and grout marks remain broad. Keep the original for the authoring comparison and retain this experiment as a separate replay. To reproduce it, change only `canvas.paper` in the study before replaying its straight-through original actions. A new held-out subject uses the ground choice from the start. [Native door in albedo and raking light](quality-evidence/quiet-fields/boots/native-door.png) · [Tints and measurements](quality-evidence/quiet-fields/boots/receipt.json)
+
+Across these first seven original attempts, flats of different widths and profiles account for 1,758 of 1,771 retained strokes. The card produced distinctive frost on the ice, a pad helped remove competing reflection dashes, and a sponge left small texture in the clay. Recommend alternatives where a particular contact solves a visible problem in the painting.
