@@ -1,0 +1,228 @@
+{
+  "context": "Same Mach-O kernel and saved Cutbank source. Compensated variants are experimental.",
+  "start_revision_id": "837976fe6b87ea7c658280653d893528db1f8906cb46ba59afce6a4fb78b76d9",
+  "protected_xywh": [
+    75,
+    160,
+    66,
+    30
+  ],
+  "target_xywh": [
+    200,
+    161,
+    52,
+    23
+  ],
+  "candidates": [
+    {
+      "candidate": "released",
+      "edit": {
+        "op": "stroke",
+        "points": [
+          [
+            0,
+            98,
+            175,
+            0,
+            20,
+            0.1
+          ],
+          [
+            65,
+            117,
+            175,
+            0.65,
+            15,
+            0.08
+          ],
+          [
+            153,
+            154,
+            174,
+            0.81,
+            10,
+            0.05
+          ],
+          [
+            247,
+            190,
+            173,
+            0.69,
+            12,
+            0.18
+          ],
+          [
+            321,
+            225,
+            173,
+            0.49,
+            12,
+            0.18
+          ],
+          [
+            378,
+            248,
+            173,
+            0,
+            25,
+            0.32
+          ]
+        ]
+      },
+      "revision_42": "497cd755da44454dc6043deb1c60bdc43f2647d3d5032b4fd7b861318d7b23d5",
+      "target_mean_thickness_change_um": -5.953337669372559,
+      "tagged_canvas_change": -12.303729261970147,
+      "finished": {
+        "revision": 51,
+        "before_revision_id": "afe938864c01068415f2618e9eccb8c05f560ab49c537f18b8d8d372d0924fb4",
+        "after_revision_id": "5096f4e391c94a0ea94c863c198b0c9ad25165252949c9ce5ed9beed7bf3bd3d",
+        "changed_rgb_cells": 1518,
+        "rgb_cells_outside_envelope": 75,
+        "changed_rgb_cells_in_protected_crop": 70,
+        "max_rgb_change_in_protected_crop": 1,
+        "max_surface_change_in_protected_crop_um": 0.18243408203125,
+        "mean_target_surface_change_um": -5.9532341957092285
+      }
+    },
+    {
+      "candidate": "matched-duration",
+      "edit": {
+        "op": "stroke",
+        "points": [
+          [
+            0,
+            98,
+            175,
+            0,
+            20,
+            0.1
+          ],
+          [
+            65,
+            117,
+            175,
+            0.65,
+            15,
+            0.08
+          ],
+          [
+            153,
+            154,
+            174,
+            0.81,
+            10,
+            0.05
+          ],
+          [
+            247,
+            190,
+            173,
+            0.69,
+            12,
+            0.18
+          ],
+          [
+            286,
+            225,
+            173,
+            0.49,
+            12,
+            0.18
+          ],
+          [
+            320,
+            248,
+            173,
+            0,
+            25,
+            0.32
+          ]
+        ]
+      },
+      "revision_42": "867d75f71e3af28842c56ba3513c9c79a1655e4d9f060a63b53e81b05c8c29eb",
+      "target_mean_thickness_change_um": -5.800162315368652,
+      "tagged_canvas_change": -11.943271412106697,
+      "finished": {
+        "revision": 51,
+        "before_revision_id": "afe938864c01068415f2618e9eccb8c05f560ab49c537f18b8d8d372d0924fb4",
+        "after_revision_id": "32c1b5b1218109e6bcb966c0bc14fa76f267f46bfe4c21afe84337ece43c1b24",
+        "changed_rgb_cells": 1406,
+        "rgb_cells_outside_envelope": 4,
+        "changed_rgb_cells_in_protected_crop": 3,
+        "max_rgb_change_in_protected_crop": 1,
+        "max_surface_change_in_protected_crop_um": 0.041107177734375,
+        "mean_target_surface_change_um": -5.800139427185059
+      }
+    },
+    {
+      "candidate": "later-departure",
+      "edit": {
+        "op": "stroke",
+        "points": [
+          [
+            0,
+            98,
+            175,
+            0,
+            20,
+            0.1
+          ],
+          [
+            65,
+            117,
+            175,
+            0.65,
+            15,
+            0.08
+          ],
+          [
+            153,
+            154,
+            174,
+            0.81,
+            10,
+            0.05
+          ],
+          [
+            247,
+            190,
+            173,
+            0.69,
+            12,
+            0.18
+          ],
+          [
+            294,
+            213.17808219178082,
+            172.35616438356163,
+            0.2457534246575342,
+            20.36986301369863,
+            0.27013698630136984
+          ],
+          [
+            320,
+            248,
+            173,
+            0,
+            25,
+            0.32
+          ]
+        ]
+      },
+      "revision_42": "3c9fa8133bde243f58c11c00e84275ce529b1271534cb022cfe6c1cbe952183c",
+      "target_mean_thickness_change_um": -0.9852169752120972,
+      "tagged_canvas_change": -1.881340613530483,
+      "finished": {
+        "revision": 51,
+        "before_revision_id": "afe938864c01068415f2618e9eccb8c05f560ab49c537f18b8d8d372d0924fb4",
+        "after_revision_id": "06bde64c0c7578db5b8a0fb44a407234ae605c006b532b36bd7500e20533d7bf",
+        "changed_rgb_cells": 470,
+        "rgb_cells_outside_envelope": 2,
+        "changed_rgb_cells_in_protected_crop": 1,
+        "max_rgb_change_in_protected_crop": 1,
+        "max_surface_change_in_protected_crop_um": 0.00323486328125,
+        "mean_target_surface_change_um": -0.9852132797241211
+      }
+    }
+  ]
+}
