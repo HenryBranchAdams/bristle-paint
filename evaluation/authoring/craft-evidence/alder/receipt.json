@@ -1,0 +1,28 @@
+{
+  "title": "The Last Wedge of Light",
+  "brief_id": "orange",
+  "git_source": "639aeedee72d35a6bf5ca0094d19eea6ee338a54",
+  "native_kernel": "b5829fc333f6fc1a",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "cell_pitch_um": 50.0,
+  "final_journal_revision": 479,
+  "final_journal_digest": "8bf0bf993bac64827b6e931e7fa19aeccf499f4201b49dee01d6c160ef3c68f9",
+  "final_png_sha256": "95c7f47e7c52ed95cbc5840cb5de3568d2f82bb9c607d8c3e4f759e5d3940ba3",
+  "actions_sha256": "f2198d29abea9af4306773e6a6064e5cb45c2f52283176e81842a5acdabbec9c",
+  "blank_sha256": "20e786a3b8d832a877916216f77e7fda312f5d868e9385abe74c20909ca362ef",
+  "replay_png_sha256": "95c7f47e7c52ed95cbc5840cb5de3568d2f82bb9c607d8c3e4f759e5d3940ba3",
+  "replay_verification": "Byte-identical full-size PNG after joining actions.json to the frozen blank and running paint.py render.",
+  "authoring_seconds": 177,
+  "exceeded_budgets": [],
+  "earlier_whole_painting_observations": [
+    {
+      "revision": 96,
+      "pass_name": "block-in"
+    },
+    {
+      "revision": 352,
+      "pass_name": "subject pass"
+    }
+  ],
+  "description": "A cut blood orange and a curl of rind catch low side light beside a dented pewter cup. Marks in the green cloth follow its folds and cast shadows, with some of the wide brush furrows left visible. Broken pewter reflections and radial fruit membranes carry the brightest accents."
+}

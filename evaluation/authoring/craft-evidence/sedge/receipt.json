@@ -1,0 +1,24 @@
+{
+  "title": "The Light Left on the Table",
+  "brief_id": "orange",
+  "git_source": "86c1ece00dde7dccdbba9fa6a3f827eccc79e10b",
+  "native_kernel": "b5829fc333f6fc1a",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "final_journal_revision": 858,
+  "final_journal_digest": "c31c2ef2bd6e3dd2b1ee2c52bdd5b9fed9a7eaa68df411195486d37cbd8c568a",
+  "final_png_sha256": "c72c7a1ed4bb2bd7da91c8fc06ed644acb65d97b512cecb7cf038effd2861006",
+  "blank_sha256": "20e786a3b8d832a877916216f77e7fda312f5d868e9385abe74c20909ca362ef",
+  "actions_sha256": "63f9f8264bdf61c4e2a6469f78aa85f3a08b50614a8d18af92f973a949941b21",
+  "edit_actions": 858,
+  "authoring_seconds": 278,
+  "timing_basis": "Elapsed from generated brief to the final native observation, including planning and local build time.",
+  "exceeded_budgets": [],
+  "earlier_whole_painting_observation_revisions": [
+    110,
+    202,
+    250,
+    772
+  ],
+  "replay": "Replace the frozen blank study’s actions field with the entire array from actions.json and render at native size. The reconstructed 300 × 480 PNG matched the live journal observation byte for byte.",
+  "description": "A tilted cut orange catches warm light across its crimson flesh and amber peel. A dented pewter cup sits back in the green, with a pale broken rim and cool reflected shadows. Broad cloth folds carry the light out of the picture. The fruit and cup both retain visible brush ridges and angular joins."
+}

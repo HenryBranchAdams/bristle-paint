@@ -1,0 +1,399 @@
+{
+  "packet": "d8fdd69919e72825c973dab805c2e3d9",
+  "rubric": "visual/1",
+  "reviewers": 2,
+  "counts": [
+    {
+      "pair": "pair-001",
+      "dimension": "composition",
+      "outcome": "loss",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "composition",
+      "outcome": "tie",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "defects",
+      "outcome": "loss",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "defects",
+      "outcome": "win",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "edges",
+      "outcome": "loss",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "edges",
+      "outcome": "win",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "marks",
+      "outcome": "loss",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "marks",
+      "outcome": "win",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "material",
+      "outcome": "tie",
+      "n": 1
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "material",
+      "outcome": "win",
+      "n": 1
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "composition",
+      "outcome": "win",
+      "n": 2
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "defects",
+      "outcome": "win",
+      "n": 2
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "edges",
+      "outcome": "win",
+      "n": 2
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "marks",
+      "outcome": "win",
+      "n": 2
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "material",
+      "outcome": "win",
+      "n": 2
+    }
+  ],
+  "judgments": [
+    {
+      "pair": "pair-001",
+      "dimension": "material",
+      "choice": "tie",
+      "reason": "The left cut flesh and rind look juicier. The right cup has a more legible transition between cool body and dense side light, with concentrated raised tracks under rake. Each has a stronger material.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "tie",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "marks",
+      "choice": "right",
+      "reason": "The upper-right backdrop in the right image is a quiet mass, and the broad green bands turn through fewer distinct folds. Repeated teal arcs cross almost every level in the left cloth.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "edges",
+      "choice": "right",
+      "reason": "The right cup rim makes one more coherent ellipse and the right shadow edge partly dissolves. The left has a bright detached chip in its rim. The left fruit rim handles the change of direction better.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "composition",
+      "choice": "tie",
+      "reason": "The left rind makes a useful small interval apart from the objects. The right large objects connect more strongly along their diagonal, with more quiet above. Both serve the brief in different ways.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "tie",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "defects",
+      "choice": "right",
+      "reason": "The cloth in the left image has a conspicuous stack of narrow, parallel ridges in color. The right leaves some straight vertical cup tracks and the fruit has hard flecks, with less surface distraction around them.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "material",
+      "choice": "left",
+      "reason": "Copper lights break into small discontinuous shapes under the window. Light and relief over the left street work together, while repeated road grooves on the right show through its highlights.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "marks",
+      "choice": "left",
+      "reason": "The left reflection families vary in size, color and spacing across the warm patch. The right has larger evenly shaped foreground dashes and long parallel sky bands.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "edges",
+      "choice": "left",
+      "reason": "The washer drum reads within the lit glass, the teal side wall recedes, and the farther storefront softens. The right fascia and right wall have dark borders that pull attention from the room.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "composition",
+      "choice": "left",
+      "reason": "The warm center is balanced by a broad quiet sky and a broken, narrow reflection. The large pale crosswalk and warm lettering on the right are useful accents but compete with its window.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "defects",
+      "choice": "left",
+      "reason": "The top and bottom of the right picture have repeated straight track bands, especially in rake. The left still shows fine ridges and surface pits in the sky, with less interruption of the whole image.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "coordinator-model",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "material",
+      "choice": "right",
+      "reason": "In the raking view, the cup\u2019s vertical ridges catch light on one side and fall into shadow on the other. The ridges bend and bunch around the lower front, giving the pewter\u2019s dent more physical presence.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "marks",
+      "choice": "left",
+      "reason": "The orange shifts from short, firm pith dabs and tapered radial cuts to long, dry sweeps that follow the green cloth folds. Those changes in direction and paint load distinguish the cut fruit, rind, and fabric.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "loss",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "edges",
+      "choice": "left",
+      "reason": "The bright front-left lip of the cup turns sharply into the dark opening, while the lower-right wall softens into the green cloth. That shift gives the lip thickness and lets the cup turn into shadow.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "loss",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "composition",
+      "choice": "left",
+      "reason": "The opened half, upright cup, and small piece of rind at lower right form an uneven grouping across the folds. The stray rind and crumbs make the arrangement feel recently handled, and the bright left-facing surfaces carry the afternoon side light.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "loss",
+      "control": null
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "defects",
+      "choice": "left",
+      "reason": "The left cup has a small cool halo on its brightest lip. The right detail has a more disruptive stair-step along the cup\u2019s lower-right silhouette, where squared interruptions break the curve against the dark cloth.",
+      "case": "orange",
+      "revision": [
+        479,
+        858
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "loss",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "material",
+      "choice": "left",
+      "reason": "In the raking view, short ridges below the lit window catch narrow highlights and peter out across the roadway. The longer, shallower bands toward the right keep the asphalt distinct from the reflected light directly below the window.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "marks",
+      "choice": "left",
+      "reason": "Below the window, small staggered dabs widen and thin into broken horizontal strokes in the foreground. The changes in width and paint load make the reflection feel interrupted by wet pavement. The right reflection has several broader strokes of similar weight.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "edges",
+      "choice": "left",
+      "reason": "The dark washer door has a compact, legible edge within the lit pane, while the roofline and far-right corner dissolve into the predawn haze. The sharper edge inside the window makes the machine discoverable at a distance.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "composition",
+      "choice": "left",
+      "reason": "The warm window sits back across a broad, cool intersection. Its broken reflection leads from the foreground to the one readable machine, while the faint pole and receding side wall leave room for the predawn hush.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "win",
+      "control": null
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "defects",
+      "choice": "left",
+      "reason": "The right painting has ruler-straight dotted blue bands at the upper-right sky and along the bottom foreground. Their regular spacing pulls attention to the image boundaries. The left painting\u2019s most distracting flare is confined to the right wall.",
+      "case": "laundromat",
+      "revision": [
+        497,
+        852
+      ],
+      "split": "fresh-authoring",
+      "reviewer": "independent-cloud",
+      "outcome": "win",
+      "control": null
+    }
+  ]
+}

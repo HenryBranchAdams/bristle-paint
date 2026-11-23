@@ -2,6 +2,8 @@
 
 Run from the repository root with Python 3.11+, Git, a C++17 compiler, NumPy and Pillow. The explicit tests also use jsonschema. This lane runs on demand and uses no account credentials or model client. The artist can plan individual marks, generate paths procedurally, or use form-aware geometry. The unit of comparison is one newly started artist session on one task.
 
+For the larger matched original-painting trial with the museum atlas and finish guide, see [Fresh painting guidance trial](Craft-trial.md).
+
 ## Give the artist a task
 
 Choose `tasks/still-life.json`, `tasks/mist.json` or `tasks/band-release.json`. Each pins the support or source journal by SHA-256, a seed, allowed inputs and tools, budget, brief and rubric. All use a 160 × 96 native support with a 50 µm pitch. The original tasks start on a synthetic planar primed ground with the repository oil-fast settings and a 16 px flat. The revision starts on the same ground with one synthetic rust band. Its immutable journal pins a load and stroke at revision 2. The two rectangles use native x, y, width, height coordinates.

@@ -1,0 +1,32 @@
+{
+  "host": "macOS",
+  "author_branch_commit": "5e53a1975846d78001ba0e17b7a2d96c98354a86",
+  "source_revision": 858,
+  "final_revision": 860,
+  "original_digest_verified": true,
+  "final_journal_digest": "5cd42be562992bdf2005eb67c025f4e96afff4daffa7dfc6fe1b7f2d2c3072f0",
+  "unchanged_action_prefix_verified": true,
+  "rgb_changed_cells": 2301,
+  "height_changed_cells": 3141,
+  "max_absolute_height_change_um": 106.65242004394531,
+  "target_crop_xywh": [
+    203,
+    213,
+    77,
+    100
+  ],
+  "outside_target_rgb_changed_cells": 0,
+  "outside_target_height_changed_cells": 0,
+  "protected_crop_xywh": [
+    8,
+    366,
+    129,
+    34
+  ],
+  "protected_rgb_and_height_equal": true,
+  "local_preview_sha256": {
+    "before": "7e09da415a5714eb761c5e8ae01f2b8bfac14400b493d2b4f7744b1ebc6fa56b",
+    "after": "d10b7b698cd85069e4e2599a3f06487ec670e4e7177fccba54795e89fca656ca"
+  },
+  "cup_finish_plate_sha256": "096696261fa9c84c2a1c4567d867ba6826e7fa3c29bc3f3ec9e9555440fec714"
+}

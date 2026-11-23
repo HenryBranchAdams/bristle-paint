@@ -53,7 +53,7 @@ An agent starts with the capabilities of its actual journal, selects an artistic
 | [#30 Artist tool and technique map](https://github.com/HenryBranchAdams/bristle-paint/issues/30) | Integrated CLI and live discovery, plus native requests and contact choices by intent. [Tool options](../../Tool-capabilities.md) |
 | [#31 Museum oil reference atlas](https://github.com/HenryBranchAdams/bristle-paint/issues/31) | Integrated seven technique cards and four rights-verified offline previews. [Oil reference atlas](../../Oil-reference-atlas.md) |
 | [#32 Visual finishing loop](https://github.com/HenryBranchAdams/bristle-paint/issues/32) | Integrated thumbnail, full and native review with a worked guarded edit. [Finish workflow](../../Finish-a-painting.md) |
-| [#33 Fresh authoring trial](https://github.com/HenryBranchAdams/bristle-paint/issues/33) | Two briefs use the same native setup per pair. Fresh authors are testing the previous and integrated guidance with blinded comparisons. |
+| [#33 Fresh authoring trial](https://github.com/HenryBranchAdams/bristle-paint/issues/33) | Complete. Four original journals on two matched briefs. Both reviewers favored the guided street scene and split on the still life. A targeted cup-edge edit replayed without affecting the rest of the painting. [Trial and evidence](../../evaluation/authoring/Craft-trial.md) |
 
 ## Evaluation and release checks
 

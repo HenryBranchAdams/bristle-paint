@@ -29,6 +29,8 @@ Say where the problem is, what is visible and how a correction would help the br
 | Thin paint looks patchy, or thick paint dominates a quiet area. | Check whether the pale gaps expose ground or hold a thin film with `paint_summary` or `measure`. Try a continuous thin lay-in for color continuity or a light broken scumble for visible ground and relief. For a distracting ridge, thin a bounded wet area or revise the charge and overlap from an earlier head. Give thicker deposits a job such as turning a lit plane or setting a focal accent. |
 | A stripe, halo or ridge appears chiefly in a lit or reduced output. | Compare the same head in native color (use `"light":{"azimuth_deg":240,"elevation_deg":45,"ambient":1}` on mapped support), at native sampling, and with the intended presentation light. If the effect follows lighting or reduction, adjust presentation or sampling and compare again. If it persists in native color or measured height, work on the paint or the underlying plan. |
 
+Follow the primary contour at full view and native size. Keep purposeful lost edges or angular planes. When repeated landings break a curve in distracting steps, try one form-following path or a different contact on a small fork. Compare the cue that makes the object read and the neighboring shape you meant to preserve.
+
 When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
 
 ## Compare and decide
