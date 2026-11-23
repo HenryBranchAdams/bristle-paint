@@ -1,5 +1,6 @@
 """Build one randomized authoring round with the repository visual review framework."""
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import shutil
 
@@ -38,6 +39,7 @@ def packet(archive, coordinates, output):
     native.mkdir()
     briefs = pilot.read(HERE / "briefs.json")
     pairs = []
+    jobs = []
     for record in pilot.read(HERE / "assignments.json"):
         ids = [record[arm] for arm in ("baseline", "candidate")]
         stems = []
@@ -46,7 +48,7 @@ def packet(archive, coordinates, output):
             crop = coordinates[identifier]
             if crop[2:] != list(DETAIL_SIZE):
                 raise ValueError(f"native crop has unmatched dimensions for {identifier}")
-            views(archive / identifier, crop, stem)
+            jobs.append((archive / identifier, crop, stem))
             stems.append(stem)
         pair = {
             "case": record["brief"], "repetition": record["repetition"], "intent": briefs[record["brief"]],
@@ -54,6 +56,10 @@ def packet(archive, coordinates, output):
             "split": "authoring", "painting": True, "attempts": ids,
         }
         pairs.append((pair, stems))
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(views, *job) for job in jobs]
+        for future in futures:
+            future.result()
     visual_cases.make_review(pairs, review, output, "authoring-early-junction", [
         {"overview": "420 × 320 native", "detail": "160 × 120 native", "raking_light": RAKE}
     ], False)
