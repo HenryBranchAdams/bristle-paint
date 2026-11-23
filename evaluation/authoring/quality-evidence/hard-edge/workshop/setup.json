@@ -101,6 +101,46 @@
     "front-lip": {
       "parent_revision": 466,
       "action_suffix": "front-lip.jsonl"
+    },
+    "rag-turn": {
+      "parent_revision": 466,
+      "action_suffix": "rag-turn.jsonl"
+    },
+    "rag-combined": {
+      "parent_revision": 466,
+      "action_suffix": "rag-combined.jsonl"
+    },
+    "rag-contact": {
+      "parent_revision": 466,
+      "action_suffix": "rag-contact.jsonl"
+    },
+    "rag-lift-cutback": {
+      "parent_revision": 466,
+      "action_suffix": "rag-lift-cutback.jsonl"
+    },
+    "rag-cutback": {
+      "parent_revision": 466,
+      "action_suffix": "rag-cutback.jsonl"
+    },
+    "rag-lift": {
+      "parent_revision": 466,
+      "action_suffix": "rag-lift.jsonl"
+    },
+    "rag-restore-folds": {
+      "parent_revision": 373,
+      "action_suffix": "rag-restore-folds.jsonl"
+    },
+    "rag-restore-and-drape": {
+      "parent_revision": 373,
+      "action_suffix": "rag-restore-and-drape.jsonl"
+    },
+    "rag-loose-corner": {
+      "parent_revision": 466,
+      "action_suffix": "rag-loose-corner.jsonl"
+    },
+    "rag-light-underside": {
+      "parent_revision": 466,
+      "action_suffix": "rag-light-underside.jsonl"
     }
   }
 }

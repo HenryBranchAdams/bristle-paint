@@ -1,0 +1,216 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "source_revision": 466,
+  "crops": {
+    "cloth": [
+      493,
+      353,
+      284,
+      116
+    ],
+    "contact": [
+      512,
+      396,
+      243,
+      72
+    ]
+  },
+  "guard_crops": {
+    "steel": [
+      419,
+      470,
+      396,
+      92
+    ],
+    "vise": [
+      244,
+      163,
+      248,
+      280
+    ],
+    "window": [
+      611,
+      31,
+      281,
+      212
+    ]
+  },
+  "variants": {
+    "original": {
+      "hash": "30e57a1867ddcf0b9e5abe868bf44bd8c2f10c4ca3317165dadd3a26069d4f9c",
+      "guards": {
+        "steel": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "vise": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "window": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        }
+      },
+      "measured": {
+        "cloth": {
+          "net_native_volume": 0.0,
+          "max_abs_height_delta_um": 0.0,
+          "amount_changed_cells": 0,
+          "rms_height_change_um": 0.0
+        },
+        "contact": {
+          "net_native_volume": 0.0,
+          "max_abs_height_delta_um": 0.0,
+          "amount_changed_cells": 0,
+          "rms_height_change_um": 0.0
+        }
+      },
+      "balance_error": -0.002274,
+      "time_seconds": 164.788881
+    },
+    "contact": {
+      "hash": "ef5b9088bf0846c7d5225f60a4152dcdfe675e0ecf596e797fcba592e4314999",
+      "guards": {
+        "steel": {
+          "rgb": false,
+          "amount": false,
+          "free_height": false
+        },
+        "vise": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "window": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        }
+      },
+      "measured": {
+        "cloth": {
+          "net_native_volume": 1896.69032984972,
+          "max_abs_height_delta_um": 106.14017486572266,
+          "amount_changed_cells": 6244,
+          "rms_height_change_um": 11.621856689453125
+        },
+        "contact": {
+          "net_native_volume": 1896.8086460232735,
+          "max_abs_height_delta_um": 106.14017486572266,
+          "amount_changed_cells": 6171,
+          "rms_height_change_um": 15.947559356689453
+        }
+      },
+      "balance_error": -0.002274,
+      "time_seconds": 165.705881
+    },
+    "turn": {
+      "hash": "93944bdaec2d0e585f4eca7afe0020875e4ada394359928c5c571fc448ccb6c5",
+      "guards": {
+        "steel": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "vise": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "window": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        }
+      },
+      "measured": {
+        "cloth": {
+          "net_native_volume": 3370.7441849708557,
+          "max_abs_height_delta_um": 139.50389099121094,
+          "amount_changed_cells": 12050,
+          "rms_height_change_um": 15.394230842590332
+        },
+        "contact": {
+          "net_native_volume": 2775.83689647913,
+          "max_abs_height_delta_um": 139.50389099121094,
+          "amount_changed_cells": 9075,
+          "rms_height_change_um": 20.58232879638672
+        }
+      },
+      "balance_error": -0.002272,
+      "time_seconds": 166.353881
+    },
+    "combined": {
+      "hash": "40dc46fc4cc0da55eaebdfbfbbe01dccbbd06cedc9d83aefc588b4bf9d251e4c",
+      "guards": {
+        "steel": {
+          "rgb": false,
+          "amount": false,
+          "free_height": false
+        },
+        "vise": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "window": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        }
+      },
+      "measured": {
+        "cloth": {
+          "net_native_volume": 5284.331484854221,
+          "max_abs_height_delta_um": 139.93853759765625,
+          "amount_changed_cells": 16301,
+          "rms_height_change_um": 19.363693237304688
+        },
+        "contact": {
+          "net_native_volume": 4685.8652102947235,
+          "max_abs_height_delta_um": 139.93853759765625,
+          "amount_changed_cells": 13247,
+          "rms_height_change_um": 26.140260696411133
+        }
+      },
+      "balance_error": -0.002376,
+      "time_seconds": 167.270881
+    }
+  },
+  "blind_review": {
+    "conditions": {
+      "A": "turn",
+      "B": "original",
+      "C": "combined",
+      "D": "contact"
+    },
+    "whole": [
+      [
+        "B"
+      ],
+      [
+        "D",
+        "A"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "native": [
+      [
+        "B"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "C"
+      ]
+    ]
+  }
+}
