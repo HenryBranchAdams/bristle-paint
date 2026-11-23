@@ -15,11 +15,18 @@ def overall_ballot(path, expected):
         if row["choice"] not in {"left", "right", "tie"} or not row["reason"].strip():
             raise ValueError(f"invalid overall choice: {row}")
         losses = row["serious_loss"]
+        if (
+            isinstance(losses, dict)
+            and set(losses) == {"left", "right", "reason"}
+            and all(isinstance(losses[side], bool) for side in ("left", "right"))
+        ):
+            losses = {side: losses["reason"] for side in ("left", "right") if losses[side]}
         if not isinstance(losses, dict) or any(
-            side not in {"left", "right"} or not reason.strip()
+            side not in {"left", "right"} or not isinstance(reason, str) or not reason.strip()
             for side, reason in losses.items()
         ):
             raise ValueError(f"invalid serious-loss observations: {row}")
+        row["serious_loss"] = losses
     return {row["pair"]: row for row in rows}
 
 

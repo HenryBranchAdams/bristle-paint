@@ -1,6 +1,6 @@
 # Early junction authoring trial
 
-[Protocol and decision rule](SPEC.md) · [Exact shared instructions](baseline.txt) · [Only candidate addition](treatment.txt) · [Preflight](PREFLIGHT.md)
+[Results and recommendation](RESULTS.md) · [Protocol and decision rule](SPEC.md) · [Exact shared instructions](baseline.txt) · [Only candidate addition](treatment.txt) · [Preflight](PREFLIGHT.md)
 
 ## Reproduce a painting
 
