@@ -1,0 +1,124 @@
+{
+  "block-in": {
+    "revision": 122,
+    "measurement": {
+      "vise": {
+        "cells": 56448,
+        "crop": [
+          260,
+          170,
+          252,
+          224
+        ],
+        "mean_thickness_um": 37.96824766779128,
+        "native_mobile_volume": 2693.63164928928,
+        "native_volume": 3348.7994442991912,
+        "peak_thickness_um": 114.53128814697266,
+        "positive_cells": 56448
+      },
+      "cloth": {
+        "cells": 32944,
+        "crop": [
+          493,
+          353,
+          284,
+          116
+        ],
+        "mean_thickness_um": 36.96167151396167,
+        "native_mobile_volume": 1599.3322318354622,
+        "native_volume": 1902.602041181177,
+        "peak_thickness_um": 89.71848487854004,
+        "positive_cells": 32944
+      },
+      "wrench": {
+        "cells": 37050,
+        "crop": [
+          420,
+          453,
+          390,
+          95
+        ],
+        "mean_thickness_um": 37.75881850082382,
+        "native_mobile_volume": 1889.3461861377582,
+        "native_volume": 2185.881602274254,
+        "peak_thickness_um": 147.16577529907227,
+        "positive_cells": 37050
+      },
+      "edge": {
+        "cells": 30600,
+        "crop": [
+          520,
+          333,
+          153,
+          200
+        ],
+        "mean_thickness_um": 36.494297918054016,
+        "native_mobile_volume": 1460.6040619276464,
+        "native_volume": 1744.8836192069575,
+        "peak_thickness_um": 88.31602096557617,
+        "positive_cells": 30600
+      }
+    }
+  },
+  "selection": {
+    "revision": 466,
+    "measurement": {
+      "vise": {
+        "cells": 56448,
+        "crop": [
+          260,
+          170,
+          252,
+          224
+        ],
+        "mean_thickness_um": 56.22834372291946,
+        "native_mobile_volume": 1700.5610455320566,
+        "native_volume": 4959.339916361496,
+        "peak_thickness_um": 332.4497604370117,
+        "positive_cells": 56448
+      },
+      "cloth": {
+        "cells": 32944,
+        "crop": [
+          493,
+          353,
+          284,
+          116
+        ],
+        "mean_thickness_um": 70.85963782840356,
+        "native_mobile_volume": 1651.6623174518754,
+        "native_volume": 3647.4998572170734,
+        "peak_thickness_um": 230.5738639831543,
+        "positive_cells": 32944
+      },
+      "wrench": {
+        "cells": 37050,
+        "crop": [
+          420,
+          453,
+          390,
+          95
+        ],
+        "mean_thickness_um": 71.25446567216866,
+        "native_mobile_volume": 1856.1772392301355,
+        "native_volume": 4124.9655518028885,
+        "peak_thickness_um": 400.46680450439453,
+        "positive_cells": 37050
+      },
+      "edge": {
+        "cells": 30600,
+        "crop": [
+          520,
+          333,
+          153,
+          200
+        ],
+        "mean_thickness_um": 76.84720729815415,
+        "native_mobile_volume": 1798.5111705305753,
+        "native_volume": 3674.257098942995,
+        "peak_thickness_um": 329.40677642822266,
+        "positive_cells": 30600
+      }
+    }
+  }
+}

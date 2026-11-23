@@ -1,0 +1,38 @@
+{
+  "revision": 466,
+  "revision_id": "e270596991eda8e78ae7a1094c6a219359304bb905f989d39e5e28d9a6bbb64d",
+  "strokes": 243,
+  "native_size": [
+    900,
+    630
+  ],
+  "png_sha256": "7cee8ca2680fe80d16c30e4e403aaf30151cd1204a1178d4bc4f6d8be4d445dd",
+  "independent_replay_same_png": true,
+  "source_export_sha256": "249e1abe619715e4fb0e58d256277ccc32af84ca4621e99953293a2e24f50382",
+  "first_finished_revision": 476,
+  "rejected_front_lip": {
+    "revision": 480,
+    "revision_id": "26a81636b1b36757d728b1a33784e5c9c0f441fa20ba8422e48b20ed43b7a68f",
+    "independent_replay_same_png": true,
+    "png_sha256": "fcadf1207edc1cb965af006810b833ddb335decde7d6e8c6034403788a33dac0"
+  },
+  "blind_reviews": {
+    "first_finish": {
+      "conditions": {
+        "A": 476,
+        "B": 350
+      },
+      "whole": "A",
+      "bench_edge": "A",
+      "cloth": "B"
+    },
+    "front_lip": {
+      "conditions": {
+        "A": 466,
+        "B": 480
+      },
+      "whole": "A",
+      "native": "A"
+    }
+  }
+}

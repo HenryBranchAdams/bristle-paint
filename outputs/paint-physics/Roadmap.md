@@ -79,6 +79,8 @@ Fresh ferry and kitchen paintings applied the light guidance without sharing a l
 
 On the kitchen replay a bright edge line strengthened the large-scale light and looked like raised trim up close. Short brush and knife revisions of the board bevel were preferred at both scales. Changing the early stroke's color split shifted the light with the paint amount held exactly, though later painting softened the change. First test the edge where the receiving surface turns. [Native studies and verified journal](../../evaluation/authoring/Quality-trials.md#keep-the-cast-edge-on-the-receiving-plane)
 
+The fresh workshop trial recovered convincing separation between green casing and steel. The folded cloth and the bench light still need clearer darks and overlap. The artist rejected a measured preview that read as a separate paint stripe and kept a fork that better preserved the vise. [Fresh study and blind review](../../evaluation/authoring/Quality-trials.md#a-fresh-workshop-painting)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)
