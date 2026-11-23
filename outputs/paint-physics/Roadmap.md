@@ -63,6 +63,10 @@ The guarded live stroke preview lets an artist compare a contact on the existing
 
 Experimental ordered wet-coat optics remove the obvious notch and snow-dab halo in the saved replays. Their inspected material state and the tagged pigment on two clean prints match the current model. Keep the experiment opt-in while testing extended overpainting and whether removal should be modeled within the ordered buried coats. Resting flow needs a route for buried color before the two options can run together. [Ordered-coat replays and controls](../../evaluation/authoring/Quality-trials.md#keep-the-color-of-wet-coats-in-order)
 
+All 487 Counterweight actions on a matched 1440 × 1440 crop kept the same measured paint state with ordered optics. Peak RSS rose from 1,031 MiB to 1,518 MiB and action CPU time from 494 s to 579 s. Reduce the cost of the per-cell coat records before changing the default. [Larger replay and measurements](../../evaluation/authoring/Quality-trials.md#measure-ordered-coats-on-a-larger-passage)
+
+A matched finish replay retained the benefit of joining a perch to its supporting rim early. The toe, wood and bail still need better construction at native size. On the trombone, per-stroke pressure displacement now gives the artist a smaller contact footprint beside the glint while preserving the default ridge response on subsequent gestures. [Early support comparison](../../evaluation/authoring/Quality-trials.md#check-the-supporting-edge-before-detail) · [Fine contact control](../../evaluation/authoring/Quality-trials.md#keep-the-fine-mark-within-the-edge)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

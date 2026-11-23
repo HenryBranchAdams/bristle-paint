@@ -1,7 +1,7 @@
 """Change material sampling while preserving the physical canvas and timed poses."""
 from copy import deepcopy
 
-from engine import config_of, fields, number
+from engine import STROKE_FIELDS, config_of, fields, number
 from pose_clock import read_path
 
 
@@ -32,7 +32,7 @@ def regrid(document, pixels_per_unit):
         if not isinstance(action, dict):
             raise ValueError("expected a stroke action object")
         if action.get("op") == "stroke":
-            fields(action, ("op", "brush", "tool", "points"), "stroke")
+            fields(action, STROKE_FIELDS, "stroke")
             read_path(action["points"], config["canvas"])
             points = [
                 [pose[0], pose[1] * new / old, pose[2] * new / old, *pose[3:]]

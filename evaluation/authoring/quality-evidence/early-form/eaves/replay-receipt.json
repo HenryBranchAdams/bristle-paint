@@ -1,0 +1,35 @@
+{
+  "revision": 328,
+  "revision_id": "e059e1dc2a07987290bbf2b53d72643e5ddbf8854796e82b5208a98d14035eff",
+  "software": "python3 paint.py render in a separate process, starting from portable action study",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "normalized_setup_matches_shared_blank": true,
+  "replay_wall_seconds": 73.87,
+  "full_size": [
+    704,
+    544
+  ],
+  "native_rgb_sha256": "dc6de9267707bc33f9762cd263a77322f675ff47451f34a8a6583259b345fe7b",
+  "replayed_rgb_sha256": "dc6de9267707bc33f9762cd263a77322f675ff47451f34a8a6583259b345fe7b",
+  "exact_png_bytes": true,
+  "replay_delta": {
+    "changed_pixels": 0,
+    "bounds": null,
+    "max_channel_delta": 0
+  },
+  "early_pair_focal_delta": {
+    "changed_pixels": 7630,
+    "bounds": [
+      0,
+      83,
+      184,
+      147
+    ],
+    "max_channel_delta": 94
+  },
+  "early_pair_quiet_delta": {
+    "changed_pixels": 0,
+    "bounds": null,
+    "max_channel_delta": 0
+  }
+}

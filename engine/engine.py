@@ -23,6 +23,8 @@ GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 FORMAT = "bristle-paint/2"
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 LEGACY_FORMAT = "bristle-paint/1"
+BRUSH_STROKE_FIELDS = ("op", "brush", "points", "pressure_displacement")
+STROKE_FIELDS = (*BRUSH_STROKE_FIELDS, "tool")
 # Saved identifiers are immutable. Values are compliance, pressure splay and hair density.
 BRUSH_PROFILES = {
     "firm-sparse-v1": (.55, .65, .48),
@@ -788,19 +790,25 @@ class Engine:
             fraction = number(action.get("fraction", 1), "fraction", 0, 1)
             self.lib.bp_wipe_range(self.handle, tool, fraction, lo, hi, feather)
         elif op == "stroke":
-            fields(action, ("op", "brush", "points"), "stroke")
+            fields(action, BRUSH_STROKE_FIELDS, "stroke")
             poses = self.stroke_poses(action["points"], self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off")
-            depth=self.config.get("wet_rework",{}).get("squeeze_depth")
-            if depth is not None:
-                if isinstance(depth,dict):
-                    depth=depth["by_brush"].get(name,-1.)
-                self.lib.bp_squeeze_depth(self.handle,depth)
-            if transfer_sink is not None:
-                self.trace_pose_samples(tool, poses, transfer_sink, transfer_crop, observer, interval_ms)
-            elif observer is None:
-                self.lib.bp_stroke(self.handle, tool, poses, len(poses))
-            else:
-                self.call_observed(self.lib.bp_observe_stroke, (self.handle, tool, poses, len(poses)), observer, interval_ms)
+            displace = action.get("pressure_displacement", True)
+            if type(displace) is not bool:
+                raise ValueError("pressure_displacement must be true or false")
+            depth = self.config.get("wet_rework", {}).get("squeeze_depth", -1.)
+            if isinstance(depth, dict):
+                depth = depth["by_brush"].get(name, -1.)
+            self.lib.bp_squeeze_depth(self.handle, depth if displace else 0.)
+            try:
+                if transfer_sink is not None:
+                    self.trace_pose_samples(tool, poses, transfer_sink, transfer_crop, observer, interval_ms)
+                elif observer is None:
+                    self.lib.bp_stroke(self.handle, tool, poses, len(poses))
+                else:
+                    self.call_observed(self.lib.bp_observe_stroke, (self.handle, tool, poses, len(poses)), observer, interval_ms)
+            finally:
+                if not displace:
+                    self.lib.bp_squeeze_depth(self.handle, depth)
         else:
             raise ValueError("use load, wipe, stroke or wait")
 

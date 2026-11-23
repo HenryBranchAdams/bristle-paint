@@ -1,0 +1,35 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "kernel": "e957994e5e7f422d",
+  "cropped_support": [
+    475,
+    370,
+    1440,
+    1440
+  ],
+  "actions": 487,
+  "material_planes_exact": {
+    "amount": "2d2d7a0d8803dd27928486598ea2ba9a46c8b0095eeeb5c27aa6b23b5d240259",
+    "tracer": "788ae0147bdf979a6575938ca2d7d4403788588f7be2010f03776c968fd1ab49",
+    "bound": "d124804b5a4fe38dcfc6481497f60960dbf589c29faeb646701df5460429598c",
+    "buried": "936bc34ab61ee5f981d3e4de09e93e418d7c8a181bc0990bfc28d66dbb221c82",
+    "mobile": "3ddedd684653443dd19460fa0d93bd40428152fdc6ca52ab977108f3fe92da5d",
+    "free_surface_um": "35240e5c76693295ee7c2a3f1b5cea71bf112821b23ba6ab767ead65fb438a54",
+    "firm_surface_um": "490394da74020ada3f9bb518c26885ef7d7065c2b51da42756e4708dac7d36fe"
+  },
+  "global_material_stats_exact": true,
+  "aggregate": {
+    "painting_wall_seconds": 494.02921212499496,
+    "painting_cpu_seconds": 493.628754,
+    "painting_peak_mib": 1031.15625,
+    "whole_albedo_sha256": "ae637204d06fa5c6b0493d775006c6528356aa2f9713fb1d5a550ce4442b89e6",
+    "detail_albedo_sha256": "1915d3b20553e3bdc247915affba252e14fbb7d2b5d16fa04dc93623a0969ba1"
+  },
+  "ordered": {
+    "painting_wall_seconds": 579.7651758330176,
+    "painting_cpu_seconds": 579.276558,
+    "painting_peak_mib": 1518.40625,
+    "whole_albedo_sha256": "d8bdb236c26689a5cb0cc99803f83bb6b6764394017b3d44719de861c10047be",
+    "detail_albedo_sha256": "d1b5bfe1768c759d8c62fc94816de70ebdf610b9e7dac3f884be3a5392752187"
+  }
+}

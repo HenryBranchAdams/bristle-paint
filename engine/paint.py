@@ -41,6 +41,7 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 RECENT_COMPATIBLE_ENGINES = (
+    "77ee2b14f25f3006222b2a987f095f9aad46e097e5a3807d2699b495a9c622e8",  # 67da6e8
     "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",  # 42904b1
     "7d68293892a5c7a34cc6c2536d430daa0fd143a008854dda4edc3afad925809c",  # 299662a
     "b77d07d3aa46cb07aedd70d0e763716d041e8271aac16678497e6f5a949a9b6f",  # 1e09027
@@ -335,6 +336,7 @@ def capabilities(config=None, history_engine=None):
             wet_tool_action_schema="engine/engine.py#Engine.apply_wet_tool",
             session_request_schema="engine/paint.py#Session.handle",
             stroke_preview="preview-stroke",
+            brush_pressure_displacement="pressure_displacement",
         ),
     )
 
@@ -1061,7 +1063,7 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
         raise ValueError("stroke edit must be an object")
     op = edit.get("op")
     if op not in (*STROKE_EDITS, "stroke"):
-        raise ValueError("edit requires a stroke editor or an explicit stroke with points")
+        raise ValueError("edit requires a stroke editor, new points, or a pressure-displacement setting")
     if "stroke" in edit:
         raise ValueError("the revision tool reads the original stroke from the journal")
     with closing(Session(source_path, read_only=True)) as source:
@@ -1079,9 +1081,13 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
         if original["op"] != "stroke":
             raise ValueError("selected revision is not a stroke")
         if op == "stroke":
-            fields(edit, ("op", "points"), op)
-            replacement = dict(original, points=edit["points"])
-            edit_info = dict(op=op)
+            fields(edit, ("op", "points", "pressure_displacement"), op)
+            if "points" not in edit and "pressure_displacement" not in edit:
+                raise ValueError("set new points or pressure_displacement")
+            if "pressure_displacement" in edit and ("tool" in original or type(edit["pressure_displacement"]) is not bool):
+                raise ValueError("pressure_displacement must be true or false on a brush stroke")
+            replacement = dict(original, **edit)
+            edit_info = {key: value for key, value in edit.items() if key != "points"}
         else:
             if "tool" in original and op != "resample":
                 raise ValueError("revise a wet-tool stroke with explicit points or resample")

@@ -3,7 +3,7 @@ from bisect import bisect_left,bisect_right
 import math
 import sys
 
-from engine import config_of,fields,number,redundant_pose
+from engine import BRUSH_STROKE_FIELDS, STROKE_FIELDS, config_of,fields,number,redundant_pose
 
 MAX_POSES=8192
 
@@ -162,7 +162,7 @@ def prepare_study(doc,hz):
         if not isinstance(action,dict):
             raise ValueError("each action must be an object")
         if action.get("op")=="stroke":
-            fields(action,("op","brush","tool","points"),"stroke")
+            fields(action,STROKE_FIELDS,"stroke")
             if "brush" in action and (not isinstance(action["brush"],str) or action["brush"] not in cfg["brushes"]):
                 raise ValueError("unknown brush")
             prepared,check=prepare_points(action["points"],cfg["canvas"],hz)
@@ -176,7 +176,7 @@ def set_pressure(stroke, config, peak):
     """Set peak pressure, preserving relative pressure throughout all contact runs."""
     if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
         raise ValueError("provide a stroke to adjust")
-    fields(stroke, ("op", "brush", "points"), "stroke")
+    fields(stroke, BRUSH_STROKE_FIELDS, "stroke")
     if "brush" in stroke and (not isinstance(stroke["brush"], str) or stroke["brush"] not in config["brushes"]):
         raise ValueError("unknown brush")
     peak = number(peak, "peak pressure", 0, 1)
@@ -196,7 +196,7 @@ def move_stroke(stroke, config, by_widths):
     """Translate the commanded path in canvas axes, using this flat's width as the unit."""
     if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
         raise ValueError("provide a stroke to move")
-    fields(stroke, ("op", "brush", "points"), "stroke")
+    fields(stroke, BRUSH_STROKE_FIELDS, "stroke")
     brushes = config["brushes"]
     name = stroke.get("brush", "flat" if "flat" in brushes else next(iter(brushes)))
     if not isinstance(name, str) or name not in brushes:
@@ -238,7 +238,7 @@ def taper_stroke(stroke, config, widths, from_pressure=1.):
     """Limit pressure on the last contact run by path distance to lift-off."""
     if not isinstance(stroke,dict) or stroke.get("op")!="stroke":
         raise ValueError("provide a stroke to taper")
-    fields(stroke,("op","brush","points"),"stroke")
+    fields(stroke,BRUSH_STROKE_FIELDS,"stroke")
     widths=number(widths,"lift distance in brush widths",1e-8,1e6)
     from_pressure=number(from_pressure,"pressure at start of lift",1e-8,1.)
     brushes=config["brushes"]
@@ -279,7 +279,7 @@ def shape_lift(stroke, config, last_ms, exponent=1., hold_fraction=0.):
     """Bend the pressure curve in the final timed release, including a stationary lift."""
     if not isinstance(stroke,dict) or stroke.get("op")!="stroke":
         raise ValueError("provide a stroke with a final pressure release")
-    fields(stroke,("op","brush","points"),"stroke")
+    fields(stroke,BRUSH_STROKE_FIELDS,"stroke")
     if "brush" in stroke and (not isinstance(stroke["brush"],str) or stroke["brush"] not in config["brushes"]):
         raise ValueError("unknown brush")
     last_ms=number(last_ms,"release duration in ms",0,3600000)
@@ -359,7 +359,7 @@ def retime_stroke(stroke, config, start_ms, end_ms, speed):
     """Change the speed over an interval of the original stroke clock."""
     if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
         raise ValueError("provide a stroke to retime")
-    fields(stroke, ("op", "brush", "points"), "stroke")
+    fields(stroke, BRUSH_STROKE_FIELDS, "stroke")
     if "brush" in stroke and (not isinstance(stroke["brush"], str) or stroke["brush"] not in config["brushes"]):
         raise ValueError("unknown brush")
     original = stroke.get("points")

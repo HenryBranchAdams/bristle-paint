@@ -4,6 +4,49 @@ from bisect import bisect_right
 from math import atan2, degrees, hypot, isfinite
 
 
+def cubic_centerline(controls, *, tolerance_px=0.3):
+    """Sample a cubic curve from two ends and two artist-drawn tangent controls."""
+    controls = tuple((x, y) for x, y in controls)
+    if len(controls) != 4 or not all(isfinite(x) and isfinite(y) for x, y in controls):
+        raise ValueError("a cubic centerline needs four finite (x, y) positions")
+    if not isfinite(tolerance_px) or tolerance_px <= 0:
+        raise ValueError("tolerance_px must be finite and positive")
+
+    vertices = [controls[0]]
+
+    def split(a, b, c, d, depth):
+        if max(_chord_distance(b, a, d), _chord_distance(c, a, d)) <= tolerance_px:
+            if d != vertices[-1]:
+                vertices.append(d)
+            return
+        if depth >= 13:
+            raise ValueError("curve needs finer sampling than the native pose limit")
+        ab, bc, cd = _midpoint(a, b), _midpoint(b, c), _midpoint(c, d)
+        abc, bcd = _midpoint(ab, bc), _midpoint(bc, cd)
+        middle = _midpoint(abc, bcd)
+        split(a, ab, abc, middle, depth + 1)
+        split(middle, bcd, cd, d, depth + 1)
+
+    split(*controls, 0)
+    if not 2 <= len(vertices) <= 8192:
+        raise ValueError("curve must yield between two and 8192 positions")
+    return vertices
+
+
+def _midpoint(a, b):
+    return (a[0] / 2 + b[0] / 2, a[1] / 2 + b[1] / 2)
+
+
+def _chord_distance(point, start, end):
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    length = hypot(dx, dy)
+    if not length:
+        return hypot(point[0] - start[0], point[1] - start[1])
+    u = ((point[0] - start[0]) * (dx / length) + (point[1] - start[1]) * (dy / length)) / length
+    u = min(1., max(0., u))
+    return hypot(point[0] - start[0] - u * dx, point[1] - start[1] - u * dy)
+
+
 def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_offset_deg=0, lean=0):
     """Return [ms, x, y, pressure, angle, lean] for one moving brush gesture.
 

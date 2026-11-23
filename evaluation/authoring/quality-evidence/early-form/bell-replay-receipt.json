@@ -1,0 +1,20 @@
+{
+  "revision": 378,
+  "revision_id": "d90579040fe895d0b732f938be019dce0f48c2023fe4b715602dfea3d477050d",
+  "selected": "contact-only",
+  "native_preview_exact": true,
+  "protected_cup_raking_exact": true,
+  "cold_replay_exact": true,
+  "png_sha256": "4e641980c077ccc708f723fb70cf858415dc13397bfb6ffd572df482042c927f",
+  "protected_glint": {
+    "amount_equal": true,
+    "crop": [
+      632,
+      332,
+      11,
+      12
+    ],
+    "free_surface_um_equal": true,
+    "rgb_equal": true
+  }
+}

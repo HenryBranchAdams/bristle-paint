@@ -1,0 +1,110 @@
+{
+  "standard": {
+    "target": {
+      "changed_rgb_sites": 1183,
+      "changed_height_sites": 2011,
+      "rgb_max": 74,
+      "max_height_change_um": 119.35691833496094,
+      "max_amount_change": 2.9839231967926025
+    },
+    "glint": {
+      "changed_rgb_sites": 10,
+      "changed_height_sites": 22,
+      "rgb_max": 1,
+      "max_height_change_um": 0.01352691650390625,
+      "max_amount_change": 0.0003380775451660156
+    },
+    "last_stroke": {
+      "deposited": 9.7178,
+      "picked_up": 0.55497,
+      "pickup_film_deposited": 0.99469,
+      "lift_film_deposited": 0.0,
+      "release_timing": {
+        "peeling_sheet": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0
+        },
+        "pinned_foot": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0,
+          "volume_at_break": 0.0
+        }
+      },
+      "peeling_sheet_sources": {
+        "exterior": 0.0,
+        "tip": 0.0,
+        "belly": 0.0
+      },
+      "interhair_film_deposited": 0.0,
+      "release_bead_deposited": 0.0,
+      "displaced_volume": 0.5479382787240608,
+      "displaced_donor": 0.0
+    }
+  },
+  "no-pressure-displacement": {
+    "target": {
+      "changed_rgb_sites": 260,
+      "changed_height_sites": 337,
+      "rgb_max": 75,
+      "max_height_change_um": 124.53004455566406,
+      "max_amount_change": 3.1132514476776123
+    },
+    "glint": {
+      "changed_rgb_sites": 0,
+      "changed_height_sites": 0,
+      "rgb_max": 0,
+      "max_height_change_um": 0.0,
+      "max_amount_change": 0.0
+    },
+    "last_stroke": {
+      "deposited": 9.81847,
+      "picked_up": 0.50435,
+      "pickup_film_deposited": 1.00009,
+      "lift_film_deposited": 0.0,
+      "release_timing": {
+        "peeling_sheet": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0
+        },
+        "pinned_foot": {
+          "volume": 0.0,
+          "mean_ms": null,
+          "last_ms": null,
+          "mean_center_clearance_um": null,
+          "volume_above_surface": 0.0,
+          "volume_at_break": 0.0
+        }
+      },
+      "peeling_sheet_sources": {
+        "exterior": 0.0,
+        "tip": 0.0,
+        "belly": 0.0
+      },
+      "interhair_film_deposited": 0.0,
+      "release_bead_deposited": 0.0,
+      "displaced_volume": 0.0,
+      "displaced_donor": 0.0
+    }
+  },
+  "target": [
+    600,
+    267,
+    110,
+    105
+  ],
+  "glint": [
+    632,
+    332,
+    11,
+    12
+  ]
+}

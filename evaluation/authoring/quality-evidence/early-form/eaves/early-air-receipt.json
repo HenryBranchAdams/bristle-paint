@@ -1,0 +1,14 @@
+{
+  "early_revisions": [
+    117,
+    132
+  ],
+  "shared_finish_revisions": [
+    133,
+    328
+  ],
+  "contact_only_replaced": true,
+  "same_early_focal_depth_and_donor": true,
+  "final_whole_rgb_sha256": "85b69c27952d4be70c7cdd45bca2effe1fcfa47348edbc4a2c8ba411edc81fc3",
+  "final_quiet_rgb_sha256": "4ef1e2732bba35b8f4a28d4a16616844f5a84e8a3c3cb218ea6076a27f97a3ce"
+}

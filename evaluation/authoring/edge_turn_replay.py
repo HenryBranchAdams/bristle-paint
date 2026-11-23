@@ -8,11 +8,15 @@ from studio_trial import mirrored_heightmap
 
 
 EVIDENCE = EVIDENCE / "edge-turn"
-NEW_TRIALS = ("quilt", "stage")
+ORDERED_COAT_TRIALS = ("quilt", "stage")
+EARLY_FORM_TRIALS = ("morning-water", "eaves")
+TRIAL_FAMILY = {**dict.fromkeys(ORDERED_COAT_TRIALS, "ordered-coats"),
+                **dict.fromkeys(EARLY_FORM_TRIALS, "early-form")}
 
 
 def reproduce(name, variant="selected"):
-    folder = (EVIDENCE.parent / "ordered-coats" if name in NEW_TRIALS else EVIDENCE) / name
+    family = TRIAL_FAMILY.get(name, EVIDENCE.name)
+    folder = EVIDENCE.parent / family / name
     recipe = read(folder / "setup.json")
     variants = recipe["variants"]
     if variant != "selected" and variant not in variants:
@@ -30,16 +34,15 @@ def reproduce(name, variant="selected"):
     actions = read_actions(folder, "actions.jsonl")
     if variant != "selected":
         edit = variants[variant]
-        actions = actions[:edit["parent_revision"]]
-        if edit.get("action_suffix"):
-            actions.extend(read_actions(folder, edit["action_suffix"]))
+        replacement = read_actions(folder, edit["action_suffix"]) if edit.get("action_suffix") else []
+        actions = actions[:edit["parent_revision"]] + replacement + actions[edit.get("replace_until", len(actions)):]
     document["actions"] = actions
     return document
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=("window", "water", "rail", *NEW_TRIALS))
+    parser.add_argument("study", choices=("window", "water", "rail", *TRIAL_FAMILY))
     parser.add_argument("output", type=Path)
     parser.add_argument("--variant", default="selected")
     optics = parser.add_mutually_exclusive_group()

@@ -8,7 +8,7 @@ python3 paint.py serve painting.sqlite --oil-fast --context
 
 Use `brushes_px` for the available brush names and widths. Paths and crops use material pixels, with x increasing right and y increasing down. A point is `[ms, x, y, pressure, ferrule_angle_deg, optional_lean]`. Start the clock at zero. Pressure is 0 to 1 and lean is −1 to 1. At 90° the flat presents its broad face to a horizontal pull. Use `cell_pitch_um` when the saved support has a physical scale. A smaller preview leaves the path coordinates and simulation grid in material pixels.
 
-The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting. The optional [timed path helper](evaluation/authoring/Quality-trials.md#author-one-continuous-path) keeps a chosen relative ferrule angle as a curve turns.
+The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting. The optional [timed path helper](evaluation/authoring/Quality-trials.md#author-one-continuous-path) keeps a chosen relative ferrule angle as a curve turns. Its `cubic_centerline` helper samples a curve from your two ends and two tangent controls.
 
 ## Paint from imagination
 
@@ -18,7 +18,7 @@ For original work, use the brief, your imagination and what appears in your own 
 
 ## Finish from visual evidence
 
-- **Make the block-in earn its detail.** Open the actual thumbnail. Check where the eye lands, then find the silhouette, opening, overlap or contact the viewer needs to understand a main form. Check a quiet supporting form the same way. If two shapes merge, decide which edge passes in front or where their shared boundary meets the support. Try that change while the painting is still simple. [Early structure in the rain-boot trial](evaluation/authoring/Quality-trials.md#after-the-shower)
+- **Make the block-in earn its detail.** Open the actual thumbnail. Check where the eye lands, then find the silhouette, opening, overlap or contact the viewer needs to understand a main form. Check a quiet supporting form the same way. When a form bears weight or occludes another, follow the visible edge into and out of the contact. Try the stronger construction while the painting is still simple and inspect it again after finishing. [Matched bird and barrel trial](evaluation/authoring/Quality-trials.md#check-the-supporting-edge-before-detail)
 - **Check a key treatment before repeating it.** Decide whether this passage needs new paint, a wet join or paint lifted away. Open the same native crop in standard and raking light if body or texture drives the decision. Use the result to choose contact, pressure and charge for the next strokes. [Paired observation requests](Swatch-sheet.md#try-one-in-the-engine)
 - **Choose the last consequential edit from the whole.** Look at the full painting and a native detail together. Point to the specific edge, light or shape that weakens the intended read and name a passage worth keeping. Try the edit on a fork when two outcomes are plausible. Keep the version that reads better at the size the painting will be seen. [Finish a painting](Finish-a-painting.md)
 
@@ -155,6 +155,8 @@ Use `preview-stroke` to try a landing, lift, or new contact at the live head. Su
 Open `before_image` and `image` at native size. `rgb_change` counts the visible changes and gives their canvas bounds within the requested crop. The optional guard tests exact RGB, paint amount and, on a mapped ground, free-surface height. Use the same `light` setting for both views when checking relief. `trial_stats` includes simulated pickup, deposition and retained paint.
 
 The trial uses a temporary copy of the live native state, including the wet layers and held charge. This uses memory for a second canvas while the stroke runs. The reply identifies the source head. Send the chosen actions as normal guarded edits to add them to the journal.
+
+If a fine stroke shifts wet paint around a detail you want to keep, compare its usual contact with the same brush stroke and `"pressure_displacement": false`. The option keeps that stroke's bristle contact, pickup and deposition active while skipping pressure-driven redistribution. It is saved with the action. The next stroke uses its own setting. [Guarded bell example](evaluation/authoring/Quality-trials.md#keep-the-fine-mark-within-the-edge)
 
 ## Resume a long painting
 

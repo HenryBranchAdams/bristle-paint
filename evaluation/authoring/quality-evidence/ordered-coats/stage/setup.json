@@ -75,6 +75,10 @@
     },
     "before-bell": {
       "parent_revision": 374
+    },
+    "contact-only": {
+      "parent_revision": 376,
+      "action_suffix": "contact-only.jsonl"
     }
   }
 }

@@ -1,0 +1,87 @@
+{
+  "ground_source": "studies/artist-flat.json",
+  "configuration": {
+    "brush_feed": {
+      "light_contact": "local",
+      "recharge_seconds": 0.16,
+      "wet_length_widths": 1
+    },
+    "brush_profiles": {
+      "broad": "compliant-dense-v1",
+      "edge": "firm-sparse-v1"
+    },
+    "brushes": {
+      "broad": 112,
+      "edge": 24,
+      "fine": 8,
+      "flat": 43,
+      "small": 14,
+      "wide": 72
+    },
+    "bundle_contact": {
+      "drive": "previous_contact"
+    },
+    "canvas": {
+      "ground_map": {
+        "contact_sampling": "source_area",
+        "datum_um": 0,
+        "full_indent_um": 500,
+        "height": 544,
+        "mm_per_unit": 0.2,
+        "paint_unit_um": 40,
+        "pitch_mm": [
+          0.05,
+          0.05
+        ],
+        "sample_id": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief / symmetric extension",
+        "surface_response": "local_relief",
+        "tip_transfer": "local_relief",
+        "tuft_surface": "firm_at_touchdown",
+        "width": 704
+      },
+      "height": 544,
+      "paper": "#665c57",
+      "pixels_per_unit": 4,
+      "support": "primed_canvas",
+      "width": 704
+    },
+    "footprint": "cell_integral",
+    "format": "bristle-paint/2",
+    "open_seconds": 60,
+    "optical_depth_scale": 2.0,
+    "pose_sampling": "contact_clock",
+    "seed": 58714,
+    "wet_exchange": "coated_contact",
+    "wet_rework": {
+      "buried_optics": "ordered",
+      "contact_boundary": "lift_off",
+      "drying_clock": "deposition",
+      "full_contact_depth": 0.75,
+      "pickup_layers": "workable",
+      "pressure_solver": "fast",
+      "squeeze_depth": 0.25,
+      "squeeze_routing": "pressure"
+    },
+    "wet_tip_shape": "exterior_fraction"
+  },
+  "variants": {
+    "block": {
+      "parent_revision": 116
+    },
+    "after-perch": {
+      "parent_revision": 132
+    },
+    "before-last": {
+      "parent_revision": 288
+    },
+    "grip": {
+      "parent_revision": 328,
+      "action_suffix": "grip.jsonl"
+    },
+    "early-air": {
+      "parent_revision": 116,
+      "replace_until": 132,
+      "action_suffix": "early-air.jsonl"
+    }
+  }
+}

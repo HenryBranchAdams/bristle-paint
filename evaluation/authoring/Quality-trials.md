@@ -416,3 +416,39 @@ python3 paint.py render work/ordered-snow-dab.json work/ordered-snow-dab.png
 The reader asked for a more continuous bell rim turning into the bore. The brighter preview lightened the recess and reached the near-lip glint. The artist kept a shorter, darker pass from the same head. The reader preferred the quieter arc and more open bore at native size. The cup and near-lip glint stayed exact in RGB, amount and free-surface height. The old and revised finishes each replayed byte for byte. The bluish edge of the glint still reads abruptly, and the interior needs more depth. Neither new subject reached the reader's high finish bar at native size. [Bell comparison](quality-evidence/ordered-coats/stage/bell-blind.png) · [Native cup in raking light](quality-evidence/ordered-coats/stage/cup-raking.png) · [Replay and guard receipt](quality-evidence/ordered-coats/stage/replay-receipt.json)
 
 Recreate the actual artist selections with `quilt` and `stage`. Add `--ordered-buried` to switch the quilt replay, or `--aggregate-buried` to compare the stage painting with the earlier optics. For the archived artistic variants use `--variant bright-thread`, `--variant before-eyelid` or `--variant before-bell`.
+
+### Check the supporting edge before detail
+
+Two fresh artists received the same rain-barrel brief, paint engine, blank and guide. One also tried a specific early comparison of a focal overlap or supporting junction before adding detail. Both independently diagnosed a floating bird in their first painted block-in. Their finished pictures use different poses and light. The masked reader narrowly preferred *Before the Eaves Drip* for its quieter bail, large light masses and opening. *Morning Water* had the clearer leg silhouette. Both still lost believable toe grip, wood and metal definition at native scale. The two runs differed in choices and effort, so their final preference does not isolate the effect of the instruction. [Blind finish plate](quality-evidence/early-form/fresh-blind.png) · [Morning Water](quality-evidence/early-form/morning-water/selected.png) · [Before the Eaves Drip](quality-evidence/early-form/eaves/selected.png)
+
+Within *Before the Eaves Drip*, the original block-in ended at revision 116. The correction made the far rim disappear under both feet and reappear past them. The bail crop was exact. The reader preferred that connection early and preferred it again at revision 328 when both pictures received exactly the same finishing actions. In the control, only the eight early contact strokes ran at zero pressure, with the same travel, modeled time and loads. The control preserved the focal crop's amount, free surface and tracer during that interval. The corrected strip remains too evenly bright at native size and emphasizes the rounded toe dabs. This supports making the contact readable early and checking its final shape as a separate decision. [Early fork](quality-evidence/early-form/eaves/perch-comparison.png) · [Same-finish control](quality-evidence/early-form/eaves/same-finish.png) · [Control receipt](quality-evidence/early-form/eaves/early-air-receipt.json)
+
+Both author selections verified with byte-identical independent CLI replays. The two retained branches and the rejected late *Morning Water* branch can be reconstructed with the public renderer.
+
+```sh
+python3 evaluation/authoring/edge_turn_replay.py morning-water work/morning-water.json
+python3 evaluation/authoring/edge_turn_replay.py eaves work/eaves.json
+python3 evaluation/authoring/edge_turn_replay.py eaves work/eaves-control.json --variant early-air
+python3 paint.py render work/eaves-control.json work/eaves-control.png
+```
+
+### Keep the fine mark within the edge
+
+On the finished trombone, a polyline, a cubic with the same endpoints and a lighter cubic all disturbed the glint when pressure moved the wet paint. A higher, edge-turned cubic brought the mark in closer. With precisely that stroke and its load held fixed, turning off pressure-driven displacement shrank the changed color footprint from 1,183 pixels to 260. Color, paint amount and height stayed exact in the 11 × 12 glint crop. The blind reader slightly preferred the quieter edge into the bore. The original was close and the large highlight still reads softly. [Matched native detail](quality-evidence/early-form/bell-pressure.png) · [Pressure and glint receipt](quality-evidence/early-form/bell-pressure.json)
+
+The public brush action can save `"pressure_displacement": false` for a single mark. Brush contact, pickup and deposition continue. Omission or `true` uses the configured redistribution, and the following brush stroke can use it normally. Preview before changing a visible wet rim. This is useful near a small protected edge, and the pressure-driven ridge remains part of the ordinary brush. For a smooth path, `cubic_centerline` supplies a sampled centerline to `timed_path`. The new shape helper still leaves the choice of flow, charge, width and edge treatment with the artist.
+
+In a follow-up on *Before the Eaves Drip*, the artist compared the same claw stroke both ways. Skipping pressure-driven movement reduced the changed crop from 1,316 RGB sites to 566. Both previews held the eye and light. The artist kept the tighter mark and the blind reader preferred it at native size because the darker toe interrupts the highlight and hooks over the rim. The quiet bail matched in both lights. The new hook is still blunt and the second foot needs clearer construction. [Matched grip revision](quality-evidence/early-form/eaves/grip-blind.png) · [Replay and guard receipt](quality-evidence/early-form/eaves/grip-replay-receipt.json)
+
+Use `--variant grip` with `eaves` or `--variant contact-only` with `stage` to replay the two fine marks from their saved settings and movements. The independent render matched the committed paint in each. [Bell replay receipt](quality-evidence/early-form/bell-replay-receipt.json)
+
+### Measure ordered coats on a larger passage
+
+The matched *Counterweight* replay ran all 487 recorded actions on the same 1440 × 1440 prepared crop at native pitch. It used the fast pressure solver and local contact. Across both optics settings, the seven complete material planes and global material statistics matched exactly. This was a larger accumulated passage on a cropped support. [Viewing size and native comparison](quality-evidence/early-form/counterweight.png) · [Receipt](quality-evidence/early-form/counterweight.json)
+
+| Setting | Native action CPU time | Peak RSS during painting |
+| --- | ---: | ---: |
+| Aggregate wet coats | 494 s | 1,031 MiB |
+| Ordered wet coats | 579 s | 1,518 MiB |
+
+Ordered coats added 17% CPU time and 47% peak memory in this pair. Keep ordered coats opt-in for now. The additional per-cell state needs a more compact representation before it becomes a general painting default. Use the original [Counterweight gesture archive](../../outputs/paint-physics/evidence/counterweight/README.md) with the [paired benchmark](../../bench/ordered_coats.py) in an environment with NumPy and Pillow.

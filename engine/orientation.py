@@ -1,7 +1,7 @@
 """Edit in-plane ferrule rotation on an existing timed gesture."""
 import math
 
-from engine import fields, number
+from engine import BRUSH_STROKE_FIELDS, fields, number
 from pose_clock import MAX_POSES, interpolate, last_contact_distances, read_path
 
 
@@ -9,7 +9,7 @@ def orient_stroke(stroke, config, fraction):
     """Retain a fraction of each commanded in-plane turn about the initial orientation."""
     if not isinstance(stroke,dict) or stroke.get("op")!="stroke":
         raise ValueError("provide a stroke to orient")
-    fields(stroke,("op","brush","points"),"stroke")
+    fields(stroke,BRUSH_STROKE_FIELDS,"stroke")
     brushes = config["brushes"]
     name = stroke.get("brush","flat" if "flat" in brushes else next(iter(brushes)))
     if not isinstance(name,str) or name not in brushes:
@@ -31,7 +31,7 @@ def turn_lift_stroke(stroke, config, widths, degrees):
     """Add a signed in-plane turn over the closing travel of the last contact."""
     if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
         raise ValueError("provide a stroke to turn")
-    fields(stroke, ("op", "brush", "points"), "stroke")
+    fields(stroke, BRUSH_STROKE_FIELDS, "stroke")
     brushes = config["brushes"]
     name = stroke.get("brush", "flat" if "flat" in brushes else next(iter(brushes)))
     if not isinstance(name, str) or name not in brushes:

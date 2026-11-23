@@ -1,0 +1,33 @@
+{
+  "selected_pressure_displacement": false,
+  "native_focal_crop": [
+    292,
+    178,
+    206,
+    151
+  ],
+  "new_focal_pixels": {
+    "changed_pixels": 566,
+    "max_channel_delta": 47
+  },
+  "preview_on_off": {
+    "changed_pixels": 1186,
+    "max_channel_delta": 24
+  },
+  "commit_vs_preview": {
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "eye_rgb_equal": true,
+  "bail_standard_and_raking_rgb_equal": true,
+  "new_full_pixels": {
+    "changed_pixels": 566,
+    "max_channel_delta": 47
+  },
+  "replay_vs_commit": {
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "replayed_rgb_sha256": "c802ca281c24f1fd15821c5840a16eb14972230b2eee8eebc9ff54c6eef2a185",
+  "replay_wall_seconds": 72.72
+}
