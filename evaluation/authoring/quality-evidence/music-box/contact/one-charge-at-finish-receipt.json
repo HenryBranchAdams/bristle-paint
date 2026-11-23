@@ -1,0 +1,88 @@
+{
+  "source_sha256": "f48c78be68d4e99f6306283448b9725de3e0514232b0d9be2657b5e69d4671e9",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "kernel": "b5829fc333f6fc1a",
+  "through_source_revision": 538,
+  "omitted_source_revisions": [
+    172,
+    174
+  ],
+  "crop_xywh": [
+    112,
+    455,
+    262,
+    118
+  ],
+  "raking_light": {
+    "azimuth_deg": 245.0,
+    "elevation_deg": 24.0,
+    "ambient": 0.53
+  },
+  "native_crop_differences": {
+    "amount": {
+      "changed_sites": 22285,
+      "maximum_absolute_difference": 0.44170141220092773
+    },
+    "free_surface_um": {
+      "changed_sites": 22435,
+      "maximum_absolute_difference": 17.668045043945312
+    }
+  },
+  "original": {
+    "pulls_by_source_revision": {
+      "173": {
+        "brush": "firm",
+        "deposited": 20.32912,
+        "picked_up": 11.73957,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 301.28283
+      },
+      "175": {
+        "brush": "firm",
+        "deposited": 15.95184,
+        "picked_up": 6.63665,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 300.55719
+      }
+    },
+    "ledger": {
+      "supplied": 606442.68471,
+      "wiped": 533274.48616,
+      "on_paper": 55346.59732,
+      "balance_error": -0.018521,
+      "time_seconds": 49.926
+    },
+    "native_rgb_sha256": "50ae2190fb2454616cd1464add673f5942ae6dccc3941c8e8f677f6f82c2f4fa"
+  },
+  "carried": {
+    "pulls_by_source_revision": {
+      "173": {
+        "brush": "firm",
+        "deposited": 17.40464,
+        "picked_up": 12.30031,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 295.67089
+      },
+      "175": {
+        "brush": "firm",
+        "deposited": 11.80334,
+        "picked_up": 7.20313,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 291.07071
+      }
+    },
+    "ledger": {
+      "supplied": 605822.93996,
+      "wiped": 532662.90474,
+      "on_paper": 55338.434,
+      "balance_error": -0.018592,
+      "time_seconds": 49.926
+    },
+    "native_rgb_sha256": "2d2a560f1a024525e08332bf4d7ccaa304a0e61d1d05101234e7b3a4060af157"
+  },
+  "native_crop_reproduces_selected_author_png_exactly": false
+}

@@ -1,0 +1,109 @@
+{
+  "engine_pin": "7c3265d72ebd1c86128c860a8b956065f7e1f3fa",
+  "original_revision": 514,
+  "revision": 546,
+  "revision_id": "e19b4314906e47cf2164601086c12e021736ee08120f157f824922acc41c9546",
+  "chosen_journal_sha256": "310e18480fe51e1bfac5610ce9b74da04dead48d51a94a67221106de2675a0b6",
+  "selected": {
+    "path": "Unwound-at-First-Light-rear-catch.png",
+    "size": [
+      640,
+      800
+    ],
+    "png_sha256": "b3382bdee1d7da2bd29cd6f274ae5d12c5a4760d08f33266afe10b2afdfa5e38",
+    "rgb_sha256": "95bc89290a2867f5270230882500ffb132ad6ea488ee6055f1e86ed87acce009"
+  },
+  "export_sha256": "402ad6f8864f767ebcd83fe0420e7bc3bbcfe6d2f93da1441002650703eb1d6c",
+  "material_actions": {
+    "load": 265,
+    "stroke": 281
+  },
+  "replay": {
+    "path": "catch-independent-replay.png",
+    "size": [
+      640,
+      800
+    ],
+    "png_sha256": "b3382bdee1d7da2bd29cd6f274ae5d12c5a4760d08f33266afe10b2afdfa5e38",
+    "rgb_sha256": "95bc89290a2867f5270230882500ffb132ad6ea488ee6055f1e86ed87acce009"
+  },
+  "identical_png_bytes": true,
+  "rgb_comparison": {
+    "changed_pixels": 0,
+    "total_pixels": 512000
+  },
+  "matched_comparison": {
+    "native": {
+      "changed_pixels": 2716,
+      "total_pixels": 4830
+    },
+    "whole": {
+      "changed_pixels": 3046,
+      "total_pixels": 512000
+    },
+    "target": {
+      "changed_pixels": 2477,
+      "total_pixels": 42624
+    },
+    "support": {
+      "changed_pixels": 0,
+      "total_pixels": 32595
+    },
+    "rake": {
+      "changed_pixels": 2471,
+      "total_pixels": 42624
+    },
+    "difference_bounds_xyxy": [
+      461,
+      384,
+      526,
+      453
+    ]
+  },
+  "native_verification": {
+    "parent_revision": 514,
+    "revision": 546,
+    "candidate_rgb_sha256": "95bc89290a2867f5270230882500ffb132ad6ea488ee6055f1e86ed87acce009",
+    "candidate_rgb_exact": true,
+    "balance_error": -0.021955,
+    "native_regions": {
+      "target": {
+        "xywh": [
+          466,
+          393,
+          70,
+          69
+        ],
+        "amount": {
+          "changed_sites": 3292,
+          "peak_abs": 10.092429876327515
+        },
+        "free_surface_um": {
+          "changed_sites": 3292,
+          "peak_abs": 403.69718170166016
+        }
+      },
+      "protected_board": {
+        "xywh": [
+          98,
+          466,
+          205,
+          159
+        ],
+        "amount": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        },
+        "free_surface_um": {
+          "changed_sites": 0,
+          "peak_abs": 0.0
+        }
+      }
+    }
+  },
+  "blind_labels": {
+    "P": 546,
+    "Q": 514
+  },
+  "blind_observation": "The small lip overlaps the blunt fold. Slight native preference for P. Whole effectively tied; the pale edge can read as a chip, and the foreground remains rounded."
+}

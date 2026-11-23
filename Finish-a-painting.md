@@ -39,6 +39,8 @@ In a quiet form, check the turn, overlap or contact that makes it recognizable i
 
 When an object appears to float, follow the receiving edge into the contact and show where it disappears behind the object and where it emerges again. A small turn in the resting form and a tight shadow can help the contact read. Compare them at full size before deepening the whole shadow. [Two fresh studies of contact](evaluation/authoring/Quality-trials.md#fresh-trials-of-bearing-weight)
 
+When a folded form seems to stop against an edge it should pass under, try carrying the visible foreground plane across the fold so the eye can follow the overlap. Let the wider form reappear below. Check the native crop for the shape of that edge and inspect the whole before keeping an extra highlight. [Two music-box catch revisions](evaluation/authoring/Quality-trials.md#make-the-lid-visibly-cover-the-ribbon)
+
 When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
 
 ## Compare and decide

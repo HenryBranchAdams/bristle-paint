@@ -59,6 +59,8 @@ If light pulls fade on one edge, check the stored charge before reloading. Posit
 
 For a family of related marks, try successive pulls from a single charge. Read the second or third pull in context and check `inventory` to see where the remaining paint sits in the brush. Keep a fading or mixed mark when it serves the passage. Top up when you need body, and reload when you want a clean color change or equally strong separate accents. [Eight matched water marks](evaluation/authoring/Craft-trial.md#eight-water-marks-from-one-charge)
 
+To check a run you already painted, replay it with selected repeated loads omitted. Compare the native appearance, paint deposited and picked up, and the charge left on the brush. Inspect again at the finished head if other strokes cross the passage. [Replay a charge comparison](evaluation/authoring/Quality-trials.md#compare-loads-in-a-painted-passage)
+
 For a broad plane that turns gradually, try loading successive related values into overlapping ferrule ranges and feathering their joins. Use one connected pull along the form. Compare the first mark at native size to see which side takes the lighter paint and whether the color turn holds through the release. Adjust the charge or the pose when a band or ending reads through unintentionally. [Matched single-tone and split-charge wax](evaluation/authoring/Quality-trials.md#repairing-the-last-curl)
 
 ## Spread, scrape or lift with a second tool

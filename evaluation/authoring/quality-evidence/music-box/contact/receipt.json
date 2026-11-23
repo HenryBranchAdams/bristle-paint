@@ -1,0 +1,68 @@
+{
+  "title": "A Tune at First Light",
+  "kernel": "b5829fc333f6fc1a",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "head_revision": 536,
+  "head_digest": "fcdcb9155b157dc737efccfb96357cc4c2151a5125cf6c026d03bf11ed25879d",
+  "block_in_revision": 116,
+  "start_of_local_edit": 459,
+  "native_crop_changes": {
+    "contact": {
+      "xywh": [
+        389,
+        444,
+        160,
+        120
+      ],
+      "amount": {
+        "changed_sites": 9661,
+        "max_absolute_difference": 3.4807631969451904
+      },
+      "free_surface_um": {
+        "changed_sites": 9661,
+        "max_absolute_difference": 139.23053169250488
+      }
+    },
+    "support": {
+      "xywh": [
+        108,
+        545,
+        205,
+        116
+      ],
+      "amount": {
+        "changed_sites": 0,
+        "max_absolute_difference": 0.0
+      },
+      "free_surface_um": {
+        "changed_sites": 0,
+        "max_absolute_difference": 0.0
+      }
+    }
+  },
+  "ledger_by_revision": {
+    "116": {
+      "supplied": 295607.0535,
+      "wiped": 238248.00642,
+      "on_paper": 39428.59737,
+      "time_seconds": 21.592,
+      "balance_error": 0.001244
+    },
+    "536": {
+      "supplied": 605822.93996,
+      "wiped": 532662.90474,
+      "on_paper": 55338.434,
+      "time_seconds": 49.926,
+      "balance_error": -0.018592
+    }
+  },
+  "action_counts": {
+    "load": 238,
+    "stroke": 296,
+    "wipe": 2
+  },
+  "first_pulls_after_a_load": 238,
+  "png_sha256": "1f7084909a0e3c40431ffa962ac0fb0148883b441c08c1225b22b56917b77484",
+  "portable_replay_matches_bytes": true,
+  "archive_direct_replay_matches_rgb": true
+}
