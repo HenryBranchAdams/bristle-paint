@@ -303,6 +303,40 @@ def load_meta(db):
     return config, row["engine"]
 
 
+TOOL_MAP_GUIDE = "Tool-capabilities.md"
+
+
+def capabilities(config=None, history_engine=None):
+    """Describe released choices and, optionally, a journal's fixed setup."""
+    saved = None
+    if config is not None:
+        widths = config["brushes"]
+        profiles = config.get("brush_profiles", {})
+        saved = dict(
+            engine=history_engine,
+            format=config["format"],
+            default_brush="flat" if "flat" in widths else next(iter(widths)),
+            brushes={name: dict(width=width, profile=profiles.get(name))
+                     for name, width in widths.items()},
+            tools=config.get("tools", {}),
+            calibrated_charge="charge_calibration" in config,
+        )
+    return dict(
+        guide=TOOL_MAP_GUIDE,
+        saved_journal=saved,
+        fresh_study=dict(
+            format=runtime.FORMAT,
+            brush_profiles=sorted(runtime.BRUSH_PROFILES),
+            tool_kinds=list(runtime.WET_TOOL_KINDS),
+            knife_profiles=sorted(runtime.KNIFE_PROFILES),
+            study_schema="engine/engine.py#config_of",
+            action_schema="engine/engine.py#Engine.apply",
+            wet_tool_action_schema="engine/engine.py#Engine.apply_wet_tool",
+            session_request_schema="engine/paint.py#Session.handle",
+        ),
+    )
+
+
 def head(db):
     return db.execute("SELECT coalesce(max(rev),0) FROM events").fetchone()[0]
 
@@ -694,6 +728,9 @@ class Session:
         if op == "context":
             fields(message, ("op", "action_revision"), op)
             return self.context(message.get("action_revision"))
+        if op == "capabilities":
+            fields(message, ("op",), op)
+            return capabilities(self.config, self.history_engine)
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
@@ -1284,7 +1321,8 @@ def main():
     q.add_argument("study", type=Path)
     q.add_argument("output", type=Path)
     q.add_argument("--hz", type=float, default=120, help="sampling clock for timed handle poses")
-    s=sub.add_parser("serve",help="receive artist actions on stdin as JSON lines")
+    s=sub.add_parser("serve",help="receive artist actions on stdin as JSON lines",
+                     epilog='Send {"op":"capabilities"} for the saved tool setup and fresh-study choices.')
     s.add_argument("session",type=Path)
     start=s.add_mutually_exclusive_group()
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
@@ -1301,6 +1339,9 @@ def main():
     c = sub.add_parser("context", help="read saved setup, recent actions and one exact action without rendering")
     c.add_argument("session", type=Path)
     c.add_argument("--action", type=int, help="include the exact action and its parent at this revision")
+    caps = sub.add_parser("capabilities", help="find painting tools and techniques without replay",
+                          description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
+    caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     revise = sub.add_parser("revise-stroke", help="fork, edit one stroke, replay later actions and compare native crops")
     revise.add_argument("session", type=Path)
     revise.add_argument("destination", type=Path, help="new directory for the edited journal and comparison")
@@ -1405,6 +1446,13 @@ def main():
     elif a.op=="context":
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))
+    elif a.op=="capabilities":
+        if a.session is None:
+            result = capabilities()
+        else:
+            with closing(connect(a.session, read_only=True)) as db:
+                result = capabilities(*load_meta(db))
+        print(encode(result))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)
         print(encode(revise_stroke(a.session, a.destination, a.at, edit, a.crop, a.if_revision_id,
