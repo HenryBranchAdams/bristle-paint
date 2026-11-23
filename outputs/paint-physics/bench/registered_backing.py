@@ -81,16 +81,16 @@ def error_stats(observed, predicted, weights):
                 rmse=math.sqrt(float(np.average(error**2, weights=weights))))
 
 
-def capture_fields(capture):
+def capture_fields(capture, valid_key, names):
     shape = None
     fields = {}
     for arm in BACKINGS:
-        mask = capture[f"{arm}_valid"]
+        mask = capture[f"{arm}_{valid_key}"]
         if mask.ndim != 2 or not mask.size or mask.dtype != np.bool_ or (shape is not None and mask.shape != shape):
-            raise ValueError("both backings need boolean masks on the same nonempty registered raster")
+            raise ValueError(f"both backings need {valid_key} masks on the same nonempty registered raster")
         shape = mask.shape
         planes = {"valid": mask}
-        for name in ("thickness_um", "bare_y", "coated_y"):
+        for name in names:
             field = capture[f"{arm}_{name}"]
             if field.shape != shape or field.dtype.kind not in "iuf" or not np.isfinite(field[mask]).all():
                 raise ValueError(f"{arm} {name} needs finite readings at the valid registered sites")
@@ -101,23 +101,75 @@ def capture_fields(capture):
     return shape, fields
 
 
+def area_projection(bounds, source, detector):
+    mod, obs, overlap = shared_band(bounds, cell_edges(*source), cell_edges(*detector))
+
+    def integrate(field):
+        out = np.zeros(detector[2])
+        np.add.at(out, obs, field[mod] * overlap)
+        return out
+
+    return integrate
+
+
 def project(frozen, bounds, model_pitch, origin, pitch, shape):
     """Integrate the native material and linear reflectance onto detector cells."""
     model_z = frozen["thickness_um"]
-    mod, obs, overlap = shared_band(bounds, cell_edges(bounds[:2], model_pitch, model_z.shape),
-                                     cell_edges(origin, pitch, shape))
-    area = np.zeros(shape)
-    np.add.at(area, obs, overlap)
+    integrate = area_projection(bounds, (bounds[:2], model_pitch, model_z.shape), (origin, pitch, shape))
+    area = integrate(np.ones(model_z.shape))
 
     def average(native):
-        out = np.zeros(shape)
-        np.add.at(out, obs, native[mod] * overlap)
-        return out / area
+        return integrate(native) / area
 
     bare = average(frozen["bare_difference"])
     visibility = np.full(shape, np.nan)
     np.divide(average(frozen["coated_difference"]), bare, where=bare > 0, out=visibility)
     return area, average(model_z), average(model_z == 0), visibility
+
+
+def match_grid(bounds, origin, pitch, shape, name):
+    if (pitch <= 0).any() or not np.allclose([*origin, *([shape[1], shape[0]]*pitch)], bounds, atol=1e-9, rtol=0.):
+        raise ValueError(f"register the measured {name} planes to the frozen physical crop")
+
+
+def complete_area(covered, total):
+    return (total > 0) & np.isclose(covered, total, rtol=1e-8, atol=0.)
+
+
+def project_height_scans(frozen, spec, grids, fields, area):
+    """Score each scan on its own grid, then integrate valid heights onto the color detector."""
+    bounds = spec["crop_xywh_mm"]
+    height_grid, optical_grid = grids
+    shape = height_grid[2]
+    model = frozen["thickness_um"]
+    native_to_scan = area_projection(bounds, (bounds[:2], spec["pitch_xy_mm"], model.shape), height_grid)
+    model_area = native_to_scan(np.ones(model.shape))
+    model_height = native_to_scan(model) / model_area
+    onto_color = area_projection(bounds, height_grid, optical_grid)
+    detected = {}
+    optical_heights = []
+    scores = {}
+    condition = []
+    cutoff, tolerance = spec["detection_threshold_um"], spec["thickness_tolerance_um"]
+    for arm in BACKINGS:
+        valid, measured = (fields[arm][k] for k in ("valid", "thickness_um"))
+        height = np.full_like(area, np.nan)
+        covered = onto_color(valid)
+        np.divide(onto_color(np.where(valid, measured, 0.)), covered,
+                  where=complete_area(covered, area), out=height)
+        optical_heights.append(height)
+        weights = model_area[valid]
+        scores[f"{arm}_thickness_um"] = error_stats(measured[valid], model_height[valid], weights)
+        below = valid & (measured <= cutoff)
+        detected[arm] = onto_color(below)
+        condition.append(valid & (np.abs(measured - model_height) <= tolerance))
+    dark, light = (fields[arm] for arm in BACKINGS)
+    both = dark["valid"] & light["valid"]
+    observed_profile = both & (np.abs(dark["thickness_um"] - light["thickness_um"]) <= tolerance)
+    return optical_heights, scores, detected, {
+        "observed": complete_area(onto_color(observed_profile), area),
+        "model": complete_area(onto_color(observed_profile & condition[0] & condition[1]), area),
+    }
 
 
 def compare(spec, frozen, capture, expected):
@@ -143,9 +195,18 @@ def compare(spec, frozen, capture, expected):
         raise ValueError("use registered cell-area means for height and linear luminance")
     origin = vector(capture, "origin_xy_mm")
     pitch = vector(capture, "pitch_xy_mm")
-    shape, fields = capture_fields(capture)
-    if (pitch <= 0).any() or not np.allclose([*origin, *([shape[1], shape[0]]*pitch)], bounds, atol=1e-9, rtol=0.):
-        raise ValueError("register the measured backing planes to the frozen physical crop")
+    height_keys = {"height_origin_xy_mm", "height_pitch_xy_mm", "dark_height_valid", "light_height_valid"}
+    distinct = height_keys.intersection(capture)
+    if distinct and distinct != height_keys:
+        raise ValueError("supply the height scan origin, pitch and both valid masks together")
+    names = ("bare_y", "coated_y") if distinct else ("thickness_um", "bare_y", "coated_y")
+    shape, fields = capture_fields(capture, "valid", names)
+    match_grid(bounds, origin, pitch, shape, "backing")
+    if distinct:
+        height_origin = vector(capture, "height_origin_xy_mm")
+        height_pitch = vector(capture, "height_pitch_xy_mm")
+        height_shape, heights = capture_fields(capture, "height_valid", ("thickness_um",))
+        match_grid(bounds, height_origin, height_pitch, height_shape, "height")
     at = spec["model_elapsed_s"]
     windows = {key: vector(capture, key, nonnegative=True) for key in WINDOWS}
     if any(start > end for start, end in windows.values()):
@@ -161,13 +222,21 @@ def compare(spec, frozen, capture, expected):
                   minimum_bare_difference=spec["minimum_bare_difference"],
                   maximum_offset_s=spec["maximum_offset_s"],
                   dark_reflectance=spec["dark_reflectance"], light_reflectance=spec["light_reflectance"])
+    if distinct:
+        result["height_scan_pitch_xy_mm"] = height_pitch.tolist()
     if not result["time_paired"]:
         return result
 
     area, height, native_gap, visibility = project(frozen, bounds, spec["pitch_xy_mm"], origin, pitch, shape)
     dark, light = (fields[arm] for arm in BACKINGS)
-    lab_dark, lab_light = dark["thickness_um"], light["thickness_um"]
     valid = dark["valid"] & light["valid"]
+    if distinct:
+        projected, height_scores, below_area, profiles = project_height_scans(
+            frozen, spec, ((height_origin, height_pitch, height_shape), (origin, pitch, shape)), heights, area)
+        lab_dark, lab_light = projected
+        valid &= np.isfinite(lab_dark) & np.isfinite(lab_light)
+    else:
+        lab_dark, lab_light = dark["thickness_um"], light["thickness_um"]
     tolerance = spec["thickness_tolerance_um"]
     measured_matched = valid & (np.abs(lab_light-lab_dark) <= tolerance)
     observed_thickness = .5*(lab_dark+lab_light)
@@ -186,10 +255,12 @@ def compare(spec, frozen, capture, expected):
     def fraction(region, condition):
         return float(area[region & condition].sum()/area[region].sum()) if region.any() else None
 
+    if not distinct:
+        height_scores = {f"{arm}_thickness_um": measure(fields[arm]["valid"], fields[arm]["thickness_um"], height)
+                         for arm in BACKINGS}
     result.update(crop_area_mm2=float(area.sum()), both_fields_valid_mm2=float(area[valid].sum()),
                   observed_thickness_matched_mm2=float(area[measured_matched].sum()),
-                  dark_thickness_um=measure(dark["valid"], lab_dark, height),
-                  light_thickness_um=measure(light["valid"], lab_light, height),
+                  **height_scores,
                   model_exact_gap_fraction=float(np.average(native_gap[measured_matched], weights=area[measured_matched]))
                       if measured_matched.any() else None,
                   model_below_detection_fraction=fraction(measured_matched, height <= cutoff),
@@ -199,6 +270,25 @@ def compare(spec, frozen, capture, expected):
                   thickness_um=measure(measured_matched, observed_thickness, height),
                   backing_visibility=measure(optical, remaining, visibility),
                   backing_visibility_at_matched_model_thickness=measure(same_thickness, remaining, visibility))
+    if distinct:
+        result["height_profile_mismatch_mm2"] = float(area[measured_matched & ~profiles["observed"]].sum())
+        result["backing_visibility_at_matched_observed_height_profile"] = measure(
+            optical & profiles["observed"], remaining, visibility)
+        result["backing_visibility_at_matched_model_height_profile"] = measure(
+            same_thickness & profiles["model"], remaining, visibility)
+        result["some_height_below_detection_despite_detected_average"] = {
+            arm: fraction(measured_matched, (scanned > cutoff) & (below_area[arm] > 1e-8*area))
+            for arm, scanned in zip(BACKINGS, (lab_dark, lab_light), strict=True)
+        }
+        result["some_height_above_detection_despite_low_average"] = {
+            arm: fraction(measured_matched, (scanned <= cutoff) & (below_area[arm] < (1.-1e-8)*area))
+            for arm, scanned in zip(BACKINGS, (lab_dark, lab_light), strict=True)
+        }
+        matched_area = area[measured_matched].sum()
+        result["height_scan_below_detection_fraction"] = {
+            arm: float(below_area[arm][measured_matched].sum() / matched_area) if matched_area else None
+            for arm in BACKINGS
+        }
     return result
 
 
@@ -211,7 +301,8 @@ def repeats(pulls):
             continue
         key = (tuple(row["crop_xywh_mm"]), tuple(row["observation_pitch_xy_mm"]), *(row[name] for name in (
             "model_elapsed_s", "maximum_offset_s", "thickness_tolerance_um", "detection_threshold_um",
-            "minimum_bare_difference", "dark_reflectance", "light_reflectance")))
+            "minimum_bare_difference", "dark_reflectance", "light_reflectance")),
+               tuple(row.get("height_scan_pitch_xy_mm", ())))
         groups.setdefault(key, []).append((pull["sample_id"], row))
     results = []
     for key, samples in groups.items():
@@ -220,10 +311,13 @@ def repeats(pulls):
             raise ValueError("use independent physical backing fields across repeats")
         values = [row["backing_visibility"]["mean_observed"] for _, row in samples]
         thickness = [row["thickness_um"]["mean_observed"] for _, row in samples]
-        results.append(dict(crop_xywh_mm=key[0], observation_pitch_xy_mm=key[1], elapsed_s=key[2],
+        summary = dict(crop_xywh_mm=key[0], observation_pitch_xy_mm=key[1], elapsed_s=key[2],
                             sample_ids=[sample for sample, _ in samples],
                             n=len(values), mean_backing_visibility=mean(values),
                             repeat_sd_backing_visibility=stdev(values) if len(values) > 1 else None,
                             mean_thickness_um=mean(thickness),
-                            repeat_sd_thickness_um=stdev(thickness) if len(thickness) > 1 else None))
+                            repeat_sd_thickness_um=stdev(thickness) if len(thickness) > 1 else None)
+        if key[-1]:
+            summary["height_scan_pitch_xy_mm"] = key[-1]
+        results.append(summary)
     return results

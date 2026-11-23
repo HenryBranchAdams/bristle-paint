@@ -1,0 +1,115 @@
+{
+  "evidence": "manufactured heights and luminance on separate grids",
+  "crop_xywh_mm": [
+    0.0,
+    0.0,
+    4.0,
+    1.0
+  ],
+  "model_elapsed_s": 0.0,
+  "observation_pitch_xy_mm": [
+    1.0,
+    1.0
+  ],
+  "capture_windows_s": {
+    "dark_height_window_s": [
+      0.0,
+      0.0
+    ],
+    "dark_optics_window_s": [
+      0.0,
+      0.0
+    ],
+    "light_height_window_s": [
+      0.0,
+      0.0
+    ],
+    "light_optics_window_s": [
+      0.0,
+      0.0
+    ]
+  },
+  "maximum_used_offset_s": 0.0,
+  "time_paired": true,
+  "dark_field_id": "resolved-height-profile-dark",
+  "light_field_id": "resolved-height-profile-light",
+  "thickness_tolerance_um": 0.5,
+  "detection_threshold_um": 1.0,
+  "minimum_bare_difference": 0.05,
+  "maximum_offset_s": 0.01,
+  "dark_reflectance": 0.053,
+  "light_reflectance": 0.75,
+  "height_scan_pitch_xy_mm": [
+    0.5,
+    1.0
+  ],
+  "crop_area_mm2": 4.0,
+  "both_fields_valid_mm2": 3.0,
+  "observed_thickness_matched_mm2": 3.0,
+  "dark_thickness_um": {
+    "area_mm2": 4.0,
+    "mean_observed": 2.25,
+    "mean_predicted": 2.25,
+    "bias": 0.0,
+    "rmse": 0.0
+  },
+  "light_thickness_um": {
+    "area_mm2": 3.5,
+    "mean_observed": 2.142857142857143,
+    "mean_predicted": 2.142857142857143,
+    "bias": 0.0,
+    "rmse": 2.138089935299395
+  },
+  "model_exact_gap_fraction": 0.3333333333333333,
+  "model_below_detection_fraction": 0.0,
+  "observed_below_detection_fraction": 0.0,
+  "observed_disagree_on_detection_fraction": 0.0,
+  "thickness_um": {
+    "area_mm2": 3.0,
+    "mean_observed": 2.0,
+    "mean_predicted": 2.0,
+    "bias": 0.0,
+    "rmse": 0.0
+  },
+  "backing_visibility": {
+    "area_mm2": 3.0,
+    "mean_observed": 0.7333333333333333,
+    "mean_predicted": 0.6833333333333332,
+    "bias": -0.05000000000000001,
+    "rmse": 0.08660254037844388
+  },
+  "backing_visibility_at_matched_model_thickness": {
+    "area_mm2": 3.0,
+    "mean_observed": 0.7333333333333333,
+    "mean_predicted": 0.6833333333333332,
+    "bias": -0.05000000000000001,
+    "rmse": 0.08660254037844388
+  },
+  "height_profile_mismatch_mm2": 1.0,
+  "backing_visibility_at_matched_observed_height_profile": {
+    "area_mm2": 2.0,
+    "mean_observed": 0.675,
+    "mean_predicted": 0.675,
+    "bias": 0.0,
+    "rmse": 0.0
+  },
+  "backing_visibility_at_matched_model_height_profile": {
+    "area_mm2": 2.0,
+    "mean_observed": 0.675,
+    "mean_predicted": 0.675,
+    "bias": 0.0,
+    "rmse": 0.0
+  },
+  "some_height_below_detection_despite_detected_average": {
+    "dark": 0.6666666666666666,
+    "light": 0.6666666666666666
+  },
+  "some_height_above_detection_despite_low_average": {
+    "dark": 0.0,
+    "light": 0.0
+  },
+  "height_scan_below_detection_fraction": {
+    "dark": 0.3333333333333333,
+    "light": 0.3333333333333333
+  }
+}

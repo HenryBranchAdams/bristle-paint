@@ -66,7 +66,52 @@ def different_pitch():
     np.testing.assert_allclose(result["dark_thickness_um"]["rmse"],0.,atol=1e-12)
     np.testing.assert_allclose(result["backing_visibility_at_matched_model_thickness"]["area_mm2"],2.)
     np.testing.assert_allclose(result["backing_visibility_at_matched_model_thickness"]["rmse"],0.,atol=1e-12)
+    capture.update(height_origin_xy_mm=[0.,0.], height_pitch_xy_mm=[1.,1.],
+                   dark_height_valid=np.ones((1,2),bool),light_height_valid=np.ones((1,2),bool),
+                   dark_thickness_um=model["thickness_um"],light_thickness_um=model["thickness_um"])
+    separate = backing.compare(spec,model,capture,expect)
+    np.testing.assert_allclose(separate["backing_visibility_at_matched_model_height_profile"]["area_mm2"],2.)
+    np.testing.assert_allclose(separate["backing_visibility_at_matched_model_height_profile"]["rmse"],0.,atol=1e-12)
+    assert separate["dark_thickness_um"]["rmse"] == 0.
     return result
+
+
+def height_profile():
+    spec = backing.settings(dict(setting(),crop_xywh_mm=[0,0,4,1]))
+    spec.update(pitch_xy_mm=[.5,1.],time_origin="end_of_stroke",model_elapsed_s=0.)
+    model = dict(thickness_um=np.array([[0.,4.,4.,0.,2.,2.,3.,3.]]),
+                 bare_difference=np.ones((1,8)),
+                 coated_difference=np.array([[1.,.4,.4,1.,.65,.65,.5,.5]]))
+    means = dict(thickness_um=np.array([[2.,2.,2.,3.]]),
+                 bare_difference=np.ones((1,4)),coated_difference=np.array([[.7,.85,.65,.5]]))
+    expect = dict(sample_id="resolved-height-profile")
+    capture = make_capture(means,spec,expect)
+    capture.update(pitch_xy_mm=[1.,1.],height_origin_xy_mm=[0.,0.],height_pitch_xy_mm=[.5,1.],
+                   dark_thickness_um=model["thickness_um"],
+                   light_thickness_um=np.array([[0.,4.,0.,4.,2.,2.,3.,np.nan]]),
+                   dark_height_valid=np.ones((1,8),bool),
+                   light_height_valid=np.array([[True]*7+[False]]))
+    score = backing.compare(spec,model,capture,expect)
+    np.testing.assert_allclose(score["both_fields_valid_mm2"],3.)
+    np.testing.assert_allclose(score["observed_thickness_matched_mm2"],3.)
+    np.testing.assert_allclose(score["height_profile_mismatch_mm2"],1.)
+    assert score["observed_below_detection_fraction"]==0.
+    assert score["height_scan_below_detection_fraction"]=={"dark":1/3,"light":1/3}
+    assert score["some_height_below_detection_despite_detected_average"]=={"dark":2/3,"light":2/3}
+    below_mean = backing.compare(dict(spec,detection_threshold_um=2.1),model,capture,expect)
+    assert below_mean["observed_below_detection_fraction"] == 1.
+    assert below_mean["some_height_above_detection_despite_low_average"]=={"dark":2/3,"light":2/3}
+    assert score["dark_thickness_um"]["rmse"]==0.
+    assert score["light_thickness_um"]["area_mm2"]==3.5
+    for kind in ("observed","model"):
+        matched = score[f"backing_visibility_at_matched_{kind}_height_profile"]
+        np.testing.assert_allclose([matched["area_mm2"],matched["rmse"]],[2.,0.],rtol=0,atol=1e-12)
+    np.testing.assert_allclose(score["backing_visibility_at_matched_model_thickness"]["rmse"],.15/np.sqrt(3))
+    expect_failure(lambda:backing.compare(spec,model,dict(capture,height_origin_xy_mm=[.01,0]),expect),
+                   "height planes")
+    del capture["light_height_valid"]
+    expect_failure(lambda:backing.compare(spec,model,capture,expect),"both valid masks together")
+    return score
 
 
 def joined(folder):
@@ -169,5 +214,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as directory:
-        result = dict(noninteger_pitch=different_pitch(), joined=joined(Path(directory)))
+        result = dict(noninteger_pitch=different_pitch(), separate_height_grid=height_profile(),
+                      joined=joined(Path(directory)))
     store(args.output, result)

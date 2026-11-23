@@ -32,6 +32,7 @@ else
     echo "- Viewer tests/build: unrun (installation failed)" >> "$out/checks.md"
 fi
 if [[ $tier == full || $tier == companions ]]; then
+    check backing-registration 180 python outputs/paint-physics/bench/registered_backing_checks.py "$out/backing-registration.json"
     check authoring-pilot 180 python evaluation/authoring/test_pilot.py -v
     if [[ -n ${BRISTLE_CHROMIUM:-} && -x $BRISTLE_CHROMIUM ]]; then
         check authoring-browser 240 python evaluation/authoring/test_visual_review.py -v

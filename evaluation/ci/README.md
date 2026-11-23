@@ -11,8 +11,8 @@ lockfile and runner platform. Results always start in a fresh directory.
 | --- | --- | --- |
 | smoke (default) | Native mass gate and appearance capture, harness and policy tests, live Python/Node, viewer tests and build | 10 min / 10 MiB |
 | advisory (manual) | Smoke plus three render repetitions, median and range in seconds | 12 min / 12 MiB |
-| companions (manual) | Native RGB/height reconstruction, mixed-tool visual capture, optional Chrome recovery, compact serial performance and scripted authoring checks | 18 min / 30 MiB |
-| full (manual) | All registered cases, optional Chrome and Cargo, root unit tests, public regress and scripted authoring checks | 77 min / 150 MiB |
+| companions (manual) | Native RGB/height reconstruction, mixed-tool visual capture, optional Chrome recovery, compact serial performance, backing registration and scripted authoring checks | 18 min / 30 MiB |
+| full (manual) | All registered cases, optional Chrome and Cargo, root unit tests, public regress, backing registration and scripted authoring checks | 77 min / 150 MiB |
 | failure-drill (manual) | Mass with an impossible zero bound in this process only. Expected red job with ledger and reason | 3 min / 2 MiB |
 
 Times and sizes are planning budgets. The workflow bounds the collection and
@@ -50,8 +50,9 @@ export BRISTLE_CHROMIUM="$CHROMIUM" BRISTLE_VIEWER_PREPARED=1
 ```
 
 The authoring checks run a pinned scripted cohort, including failed and interrupted
-attempts and a synthetic tally control. Independently judged paintings and
-calibrated physical comparisons require separate evidence.
+attempts and a synthetic tally control. The backing registration check retains
+manufactured known-height, independent-grid, mask and timing controls.
+Independently judged paintings and calibrated physical comparisons require separate evidence.
 
 The job summary links to the whole artifact. Extract it and open
 `summary.md`, then `comparison/report.md` for the before/after images.

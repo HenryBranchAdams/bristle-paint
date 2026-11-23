@@ -1,0 +1,1887 @@
+{
+  "kernel": "b5829fc333f6fc1a",
+  "evidence": "synthetic box detectors reading native diffuse color and height",
+  "cases": {
+    "Smooth light": {
+      "native_pitch_um": 25,
+      "crop_xywh": [
+        152,
+        460,
+        256,
+        80
+      ],
+      "material_sha256": "9b10a303f5fb399b605198eb0c87bcead52fb8d93724a408532cf91c76993b33",
+      "native_exact_gap_fraction": 0.15830078125,
+      "native_at_most_cutoff_fraction": 0.917919921875,
+      "detectors": {
+        "50": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.8,
+          "both_fields_valid_mm2": 12.8,
+          "observed_thickness_matched_mm2": 12.8,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "model_exact_gap_fraction": 0.15830078124999988,
+          "model_below_detection_fraction": 0.9341796874999999,
+          "observed_below_detection_fraction": 0.9341796874999999,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.371851429994621,
+            "mean_predicted": 0.371851429994621,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.935928311260407,
+            "bias": 4.813857645835229e-18,
+            "rmse": 5.620161390291409e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.935928311260407,
+            "bias": 4.813857645835229e-18,
+            "rmse": 5.620161390291409e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.935928311260407,
+            "bias": 4.813857645835229e-18,
+            "rmse": 5.620161390291409e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.935928311260407,
+            "bias": 4.813857645835229e-18,
+            "rmse": 5.620161390291409e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.04550781249999984,
+            "light": 0.04550781249999984
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.1167968749999999,
+            "light": 0.1167968749999999
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.917919921875,
+            "light": 0.917919921875
+          }
+        },
+        "100": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.1,
+            0.1
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.8,
+          "both_fields_valid_mm2": 12.8,
+          "observed_thickness_matched_mm2": 12.8,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "model_exact_gap_fraction": 0.15830078124999988,
+          "model_below_detection_fraction": 0.9718749999999996,
+          "observed_below_detection_fraction": 0.9718749999999996,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.371851429994621,
+            "mean_predicted": 0.371851429994621,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9359283112604069,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.3817753325161494e-16,
+            "rmse": 5.868187744580405e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9359283112604069,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.3817753325161494e-16,
+            "rmse": 5.868187744580405e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9359283112604069,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.3817753325161494e-16,
+            "rmse": 5.868187744580405e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9359283112604069,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.3817753325161494e-16,
+            "rmse": 5.868187744580405e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.028125000000000375,
+            "light": 0.028125000000000375
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.36484374999999986,
+            "light": 0.36484374999999986
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.917919921875,
+            "light": 0.917919921875
+          }
+        },
+        "200": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.2,
+            0.2
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.799999999999994,
+          "both_fields_valid_mm2": 12.799999999999994,
+          "observed_thickness_matched_mm2": 12.799999999999994,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "model_exact_gap_fraction": 0.15830078124999994,
+          "model_below_detection_fraction": 1.0,
+          "observed_below_detection_fraction": 1.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.3718514299946212,
+            "mean_predicted": 0.3718514299946212,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.879640970121502e-16,
+            "rmse": 5.472847750039308e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.879640970121502e-16,
+            "rmse": 5.472847750039308e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.879640970121502e-16,
+            "rmse": 5.472847750039308e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.935928311260407,
+            "mean_predicted": 0.9359283112604072,
+            "bias": 2.879640970121502e-16,
+            "rmse": 5.472847750039308e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.5593750000000003,
+            "light": 0.5593750000000003
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.917919921875,
+            "light": 0.917919921875
+          }
+        },
+        "400": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.4,
+            0.4
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.79999999999998,
+          "both_fields_valid_mm2": 12.79999999999998,
+          "observed_thickness_matched_mm2": 12.79999999999998,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3718514299946209,
+            "mean_predicted": 0.3718514299946209,
+            "bias": 2.45531028607378e-19,
+            "rmse": 2.6747540481145318e-17
+          },
+          "model_exact_gap_fraction": 0.1583007812499999,
+          "model_below_detection_fraction": 1.0,
+          "observed_below_detection_fraction": 1.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.3718514299946216,
+            "mean_predicted": 0.3718514299946216,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9359283112604071,
+            "mean_predicted": 0.9359283112604049,
+            "bias": -2.4355517602714364e-15,
+            "rmse": 2.87189074796369e-15
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9359283112604071,
+            "mean_predicted": 0.9359283112604049,
+            "bias": -2.4355517602714364e-15,
+            "rmse": 2.87189074796369e-15
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9359283112604071,
+            "mean_predicted": 0.9359283112604049,
+            "bias": -2.4355517602714364e-15,
+            "rmse": 2.87189074796369e-15
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9359283112604071,
+            "mean_predicted": 0.9359283112604049,
+            "bias": -2.4355517602714364e-15,
+            "rmse": 2.87189074796369e-15
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.7249999999999999,
+            "light": 0.7249999999999999
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.9179199218750004,
+            "light": 0.9179199218750004
+          }
+        }
+      }
+    },
+    "Prepared light": {
+      "native_pitch_um": 25,
+      "crop_xywh": [
+        152,
+        460,
+        256,
+        80
+      ],
+      "material_sha256": "150bbcf8a66ced9418b60063e670fb65a6782aea2e08b21d05a41cf2552958b9",
+      "native_exact_gap_fraction": 0.010302734375,
+      "native_at_most_cutoff_fraction": 0.92119140625,
+      "detectors": {
+        "50": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.8,
+          "both_fields_valid_mm2": 12.8,
+          "observed_thickness_matched_mm2": 12.8,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "model_exact_gap_fraction": 0.010302734375000006,
+          "model_below_detection_fraction": 0.9390625,
+          "observed_below_detection_fraction": 0.9390625,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.3434911094825525,
+            "mean_predicted": 0.3434911094825525,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128377,
+            "bias": -7.155734338404508e-18,
+            "rmse": 6.091858837694527e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128377,
+            "bias": -7.155734338404508e-18,
+            "rmse": 6.091858837694527e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128377,
+            "bias": -7.155734338404508e-18,
+            "rmse": 6.091858837694527e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128377,
+            "bias": -7.155734338404508e-18,
+            "rmse": 6.091858837694527e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.03417968749999986,
+            "light": 0.03417968749999986
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.10820312499999991,
+            "light": 0.10820312499999991
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.92119140625,
+            "light": 0.92119140625
+          }
+        },
+        "100": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.1,
+            0.1
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.8,
+          "both_fields_valid_mm2": 12.8,
+          "observed_thickness_matched_mm2": 12.8,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "model_exact_gap_fraction": 0.010302734375000006,
+          "model_below_detection_fraction": 0.98203125,
+          "observed_below_detection_fraction": 0.98203125,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.3434911094825525,
+            "mean_predicted": 0.3434911094825525,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128377,
+            "bias": 2.0391674460107325e-16,
+            "rmse": 6.168282501340377e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128377,
+            "bias": 2.0391674460107325e-16,
+            "rmse": 6.168282501340377e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128377,
+            "bias": 2.0391674460107325e-16,
+            "rmse": 6.168282501340377e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128377,
+            "bias": 2.0391674460107325e-16,
+            "rmse": 6.168282501340377e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.01718750000000012,
+            "light": 0.01718750000000012
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.37578124999999996,
+            "light": 0.37578124999999996
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.92119140625,
+            "light": 0.92119140625
+          }
+        },
+        "200": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.2,
+            0.2
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.799999999999994,
+          "both_fields_valid_mm2": 12.799999999999994,
+          "observed_thickness_matched_mm2": 12.799999999999994,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "model_exact_gap_fraction": 0.010302734375000011,
+          "model_below_detection_fraction": 1.0,
+          "observed_below_detection_fraction": 1.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.34349110948255274,
+            "mean_predicted": 0.34349110948255274,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128378,
+            "bias": 2.112893193739752e-16,
+            "rmse": 5.04319649087539e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128378,
+            "bias": 2.112893193739752e-16,
+            "rmse": 5.04319649087539e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128378,
+            "bias": 2.112893193739752e-16,
+            "rmse": 5.04319649087539e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.9410568367128377,
+            "mean_predicted": 0.9410568367128378,
+            "bias": 2.112893193739752e-16,
+            "rmse": 5.04319649087539e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.6468750000000004,
+            "light": 0.6468750000000004
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.9211914062500001,
+            "light": 0.9211914062500001
+          }
+        },
+        "400": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.4,
+            0.4
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.79999999999998,
+          "both_fields_valid_mm2": 12.79999999999998,
+          "observed_thickness_matched_mm2": 12.79999999999998,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 0.3434911094825524,
+            "mean_predicted": 0.3434911094825524,
+            "bias": -4.323244991808185e-20,
+            "rmse": 2.5940841448963045e-17
+          },
+          "model_exact_gap_fraction": 0.010302734375000018,
+          "model_below_detection_fraction": 1.0,
+          "observed_below_detection_fraction": 1.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.34349110948255307,
+            "mean_predicted": 0.34349110948255307,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128351,
+            "bias": -2.6381674622655274e-15,
+            "rmse": 2.998758425804399e-15
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128351,
+            "bias": -2.6381674622655274e-15,
+            "rmse": 2.998758425804399e-15
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128351,
+            "bias": -2.6381674622655274e-15,
+            "rmse": 2.998758425804399e-15
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.9410568367128376,
+            "mean_predicted": 0.9410568367128351,
+            "bias": -2.6381674622655274e-15,
+            "rmse": 2.998758425804399e-15
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.875,
+            "light": 0.875
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.92119140625,
+            "light": 0.92119140625
+          }
+        }
+      }
+    },
+    "Prepared loaded": {
+      "native_pitch_um": 25,
+      "crop_xywh": [
+        152,
+        460,
+        256,
+        80
+      ],
+      "material_sha256": "a35ec663c952ed8458ae0fd7c2c018b1eca66e1d06d23214cc6985e51d4688f0",
+      "native_exact_gap_fraction": 0.0,
+      "native_at_most_cutoff_fraction": 0.00244140625,
+      "detectors": {
+        "50": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.8,
+          "both_fields_valid_mm2": 12.8,
+          "observed_thickness_matched_mm2": 12.8,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.001757812500000008,
+          "observed_below_detection_fraction": 0.001757812500000008,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.8,
+            "mean_observed": 9.192299465839824,
+            "mean_predicted": 9.192299465839824,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.30108545249884794,
+            "mean_predicted": 0.3010854524988479,
+            "bias": -9.550736937424593e-17,
+            "rmse": 1.3348154119679617e-15
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.30108545249884794,
+            "mean_predicted": 0.3010854524988479,
+            "bias": -9.550736937424593e-17,
+            "rmse": 1.3348154119679617e-15
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.30108545249884794,
+            "mean_predicted": 0.3010854524988479,
+            "bias": -9.550736937424593e-17,
+            "rmse": 1.3348154119679617e-15
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.30108545249884794,
+            "mean_predicted": 0.3010854524988479,
+            "bias": -9.550736937424593e-17,
+            "rmse": 1.3348154119679617e-15
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0015625000000000094,
+            "light": 0.0015625000000000094
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0001953124999999986,
+            "light": 0.0001953124999999986
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.002441406250000014,
+            "light": 0.002441406250000014
+          }
+        },
+        "100": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.1,
+            0.1
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.8,
+          "both_fields_valid_mm2": 12.8,
+          "observed_thickness_matched_mm2": 12.8,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.0,
+          "observed_below_detection_fraction": 0.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.8,
+            "mean_observed": 9.192299465839822,
+            "mean_predicted": 9.192299465839822,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.3010854524988476,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.2970588065284067e-16,
+            "rmse": 1.5294845480944056e-15
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.3010854524988476,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.2970588065284067e-16,
+            "rmse": 1.5294845480944056e-15
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.3010854524988476,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.2970588065284067e-16,
+            "rmse": 1.5294845480944056e-15
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.8,
+            "mean_observed": 0.3010854524988476,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.2970588065284067e-16,
+            "rmse": 1.5294845480944056e-15
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.007812499999999995,
+            "light": 0.007812499999999995
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.002441406250000014,
+            "light": 0.002441406250000014
+          }
+        },
+        "200": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.2,
+            0.2
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.799999999999994,
+          "both_fields_valid_mm2": 12.799999999999994,
+          "observed_thickness_matched_mm2": 12.799999999999994,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.0,
+          "observed_below_detection_fraction": 0.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 9.19229946583983,
+            "mean_predicted": 9.19229946583983,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.30108545249884755,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.685420024712726e-16,
+            "rmse": 7.946730186229317e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.30108545249884755,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.685420024712726e-16,
+            "rmse": 7.946730186229317e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.30108545249884755,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.685420024712726e-16,
+            "rmse": 7.946730186229317e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.799999999999994,
+            "mean_observed": 0.30108545249884755,
+            "mean_predicted": 0.30108545249884794,
+            "bias": 3.685420024712726e-16,
+            "rmse": 7.946730186229317e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.02812500000000005,
+            "light": 0.02812500000000005
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.002441406250000015,
+            "light": 0.002441406250000015
+          }
+        },
+        "400": {
+          "crop_xywh_mm": [
+            3.8000000000000003,
+            11.5,
+            6.4,
+            2.0
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.4,
+            0.4
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.025,
+            0.025
+          ],
+          "crop_area_mm2": 12.79999999999998,
+          "both_fields_valid_mm2": 12.79999999999998,
+          "observed_thickness_matched_mm2": 12.79999999999998,
+          "dark_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.800000000000004,
+            "mean_observed": 9.19229946583982,
+            "mean_predicted": 9.19229946583982,
+            "bias": -1.2495430037894056e-18,
+            "rmse": 4.79671430733153e-16
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.0,
+          "observed_below_detection_fraction": 0.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 9.192299465839838,
+            "mean_predicted": 9.192299465839838,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.3010854524988477,
+            "mean_predicted": 0.301085452498847,
+            "bias": -6.664807594702897e-16,
+            "rmse": 9.023390565296782e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.3010854524988477,
+            "mean_predicted": 0.301085452498847,
+            "bias": -6.664807594702897e-16,
+            "rmse": 9.023390565296782e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.3010854524988477,
+            "mean_predicted": 0.301085452498847,
+            "bias": -6.664807594702897e-16,
+            "rmse": 9.023390565296782e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.79999999999998,
+            "mean_observed": 0.3010854524988477,
+            "mean_predicted": 0.301085452498847,
+            "bias": -6.664807594702897e-16,
+            "rmse": 9.023390565296782e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0750000000000001,
+            "light": 0.0750000000000001
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.002441406250000018,
+            "light": 0.002441406250000018
+          }
+        }
+      }
+    },
+    "Last Tack paint stack": {
+      "native_pitch_um": 50,
+      "crop_xywh": [
+        300,
+        160,
+        104,
+        48
+      ],
+      "material_sha256": "6338008dd641de41b0b62d8c771b7db107d2d54a98a121b0a0c753a4aad1575d",
+      "native_exact_gap_fraction": 0.0,
+      "native_at_most_cutoff_fraction": 0.0,
+      "detectors": {
+        "50": {
+          "crop_xywh_mm": [
+            15.0,
+            8.0,
+            5.2,
+            2.4000000000000004
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "crop_area_mm2": 12.48,
+          "both_fields_valid_mm2": 12.48,
+          "observed_thickness_matched_mm2": 12.48,
+          "dark_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.0,
+          "observed_below_detection_fraction": 0.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -4.88238478314797e-20,
+            "rmse": 3.022158235679467e-18
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -4.88238478314797e-20,
+            "rmse": 3.022158235679467e-18
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -4.88238478314797e-20,
+            "rmse": 3.022158235679467e-18
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -4.88238478314797e-20,
+            "rmse": 3.022158235679467e-18
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.0,
+            "light": 0.0
+          }
+        },
+        "100": {
+          "crop_xywh_mm": [
+            15.0,
+            8.0,
+            5.2,
+            2.4000000000000004
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.1,
+            0.1
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "crop_area_mm2": 12.48,
+          "both_fields_valid_mm2": 12.48,
+          "observed_thickness_matched_mm2": 12.48,
+          "dark_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.0,
+          "observed_below_detection_fraction": 0.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -3.0951756707522045e-17,
+            "rmse": 3.549574947061049e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -3.0951756707522045e-17,
+            "rmse": 3.549574947061049e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -3.0951756707522045e-17,
+            "rmse": 3.549574947061049e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -3.0951756707522045e-17,
+            "rmse": 3.549574947061049e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.0,
+            "light": 0.0
+          }
+        },
+        "200": {
+          "crop_xywh_mm": [
+            15.0,
+            8.0,
+            5.2,
+            2.4000000000000004
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.2,
+            0.2
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "crop_area_mm2": 12.48,
+          "both_fields_valid_mm2": 12.48,
+          "observed_thickness_matched_mm2": 12.48,
+          "dark_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.0,
+          "observed_below_detection_fraction": 0.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.036932482198234924,
+            "bias": -2.485463980283752e-17,
+            "rmse": 3.161023225476277e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.036932482198234924,
+            "bias": -2.485463980283752e-17,
+            "rmse": 3.161023225476277e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.036932482198234924,
+            "bias": -2.485463980283752e-17,
+            "rmse": 3.161023225476277e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.48,
+            "mean_observed": 0.03693248219823495,
+            "mean_predicted": 0.036932482198234924,
+            "bias": -2.485463980283752e-17,
+            "rmse": 3.161023225476277e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.0,
+            "light": 0.0
+          }
+        },
+        "400": {
+          "crop_xywh_mm": [
+            15.0,
+            8.0,
+            5.2,
+            2.4000000000000004
+          ],
+          "model_elapsed_s": 0.0,
+          "observation_pitch_xy_mm": [
+            0.4,
+            0.4
+          ],
+          "capture_windows_s": {
+            "dark_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "dark_optics_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_height_window_s": [
+              0.0,
+              0.0
+            ],
+            "light_optics_window_s": [
+              0.0,
+              0.0
+            ]
+          },
+          "maximum_used_offset_s": 0.0,
+          "time_paired": true,
+          "dark_field_id": "simulated-dark",
+          "light_field_id": "simulated-light",
+          "thickness_tolerance_um": 0.1,
+          "detection_threshold_um": 1.0,
+          "minimum_bare_difference": 0.05,
+          "maximum_offset_s": 0.01,
+          "dark_reflectance": 0.053,
+          "light_reflectance": 0.75,
+          "height_scan_pitch_xy_mm": [
+            0.05,
+            0.05
+          ],
+          "crop_area_mm2": 12.479999999999995,
+          "both_fields_valid_mm2": 12.479999999999995,
+          "observed_thickness_matched_mm2": 12.479999999999995,
+          "dark_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "light_thickness_um": {
+            "area_mm2": 12.48,
+            "mean_observed": 31.08238691667047,
+            "mean_predicted": 31.08238691667047,
+            "bias": -7.116814260417345e-19,
+            "rmse": 1.6442299293593867e-15
+          },
+          "model_exact_gap_fraction": 0.0,
+          "model_below_detection_fraction": 0.0,
+          "observed_below_detection_fraction": 0.0,
+          "observed_disagree_on_detection_fraction": 0.0,
+          "thickness_um": {
+            "area_mm2": 12.479999999999995,
+            "mean_observed": 31.082386916670483,
+            "mean_predicted": 31.082386916670483,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "backing_visibility": {
+            "area_mm2": 12.479999999999995,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -2.7355254813478185e-18,
+            "rmse": 1.873267613079747e-16
+          },
+          "backing_visibility_at_matched_model_thickness": {
+            "area_mm2": 12.479999999999995,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -2.7355254813478185e-18,
+            "rmse": 1.873267613079747e-16
+          },
+          "height_profile_mismatch_mm2": 0.0,
+          "backing_visibility_at_matched_observed_height_profile": {
+            "area_mm2": 12.479999999999995,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -2.7355254813478185e-18,
+            "rmse": 1.873267613079747e-16
+          },
+          "backing_visibility_at_matched_model_height_profile": {
+            "area_mm2": 12.479999999999995,
+            "mean_observed": 0.03693248219823492,
+            "mean_predicted": 0.03693248219823492,
+            "bias": -2.7355254813478185e-18,
+            "rmse": 1.873267613079747e-16
+          },
+          "some_height_below_detection_despite_detected_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "some_height_above_detection_despite_low_average": {
+            "dark": 0.0,
+            "light": 0.0
+          },
+          "height_scan_below_detection_fraction": {
+            "dark": 0.0,
+            "light": 0.0
+          }
+        }
+      }
+    }
+  },
+  "plate_sha256": "9332d8d1924f9f6a57a525a85cbd9e16e90ea46e9693a09d8d8c6487cf509e74"
+}
