@@ -1,0 +1,248 @@
+{
+  "title": "A Clearing to the East",
+  "brief": "Paint a gull balancing on a rain-dark harbor rail as light opens over the water. Give the bird weight through its feet and communicate feather, rail and water with your own style and approach.",
+  "guide_commit": "b04a3d7",
+  "setup": "studio_trial.py",
+  "paper": "#656e77",
+  "seed": 83419,
+  "journal_revision": 621,
+  "journal_revision_id": "2342f8047710731e5ee51af9084bfb7b8c518c0c8893243bc1c139cbcdbef75b",
+  "separate_failed_branch_forks_at": 603,
+  "first_blind_read": {
+    "A": 469,
+    "B": 603,
+    "preferred": "B",
+    "observation": "B gives the gull more weight and the bill tapers. The toes still merge into the dark strip, and feather ends look patchy. The water and rail read similarly."
+  },
+  "later_blind_read": {
+    "label_key": {
+      "M": 603,
+      "N": 621
+    },
+    "native_preference": "N",
+    "whole": "tie",
+    "observation": "The forward toe gives a warmer tip and interrupts the glint. Its connection and curl remain unclear."
+  },
+  "standalone_exact": true,
+  "png_sha256": "64147c1ada58158a0d143b21de6dad5af0a7d6f3c87003db768d225ce95b98e2",
+  "decoded_rgb_sha256": "ca8a4850a52eab92cc89ce133295c206570f31acea4213b2ceb17cec415cc6bc",
+  "configuration_overrides": {
+    "brushes": {
+      "body": 40,
+      "broad": 92,
+      "filbert": 19,
+      "fine": 8,
+      "firm": 22,
+      "flat": 28,
+      "liner": 8,
+      "rigger": 8,
+      "small": 14,
+      "soft": 32,
+      "wash": 113,
+      "wide": 56
+    },
+    "brush_profiles": {
+      "body": "compliant-dense-v1",
+      "firm": "firm-sparse-v1",
+      "liner": "compliant-dense-v1",
+      "rigger": "firm-sparse-v1",
+      "small": "compliant-dense-v1",
+      "soft": "compliant-dense-v1",
+      "wash": "compliant-dense-v1"
+    }
+  },
+  "rejected_branch": {
+    "fork_revision": 603,
+    "last_revision": 709
+  },
+  "engine_native_id": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "context_kernel": "b5829fc333f6fc1a",
+  "selected_action_counts": {
+    "load": 295,
+    "stroke": 295,
+    "wait": 1,
+    "wipe": 30
+  },
+  "crops_xywh": {
+    "focal": [
+      269,
+      302,
+      211,
+      301
+    ],
+    "grip": [
+      269,
+      507,
+      149,
+      104
+    ],
+    "feathers": [
+      153,
+      375,
+      277,
+      159
+    ],
+    "water": [
+      448,
+      377,
+      192,
+      144
+    ],
+    "rail": [
+      21,
+      588,
+      215,
+      139
+    ]
+  },
+  "raking_light": {
+    "azimuth_deg": 315,
+    "elevation_deg": 17,
+    "ambient": 0.76
+  },
+  "quiet_water_469_to_603": {
+    "size_px": [
+      192,
+      144
+    ],
+    "changed_pixels": 9,
+    "max_abs_rgb_delta": 1,
+    "changed_bounds_relative_px": [
+      27,
+      0,
+      42,
+      1
+    ]
+  },
+  "whole_603_to_621": {
+    "size_px": [
+      640,
+      800
+    ],
+    "changed_pixels": 2379,
+    "max_abs_rgb_delta": 80,
+    "changed_bounds_relative_px": [
+      337,
+      555,
+      399,
+      609
+    ]
+  },
+  "grip_603_to_621": {
+    "size_px": [
+      149,
+      104
+    ],
+    "changed_pixels": 2379,
+    "max_abs_rgb_delta": 80,
+    "changed_bounds_relative_px": [
+      68,
+      48,
+      130,
+      102
+    ]
+  },
+  "quiet_water_603_to_621": {
+    "size_px": [
+      192,
+      144
+    ],
+    "changed_pixels": 0,
+    "max_abs_rgb_delta": 0,
+    "changed_bounds_relative_px": null
+  },
+  "reconstructed_final_material": {
+    "supplied": 465385.0425,
+    "on_paper": 76325.29271,
+    "wiped": 369590.39691,
+    "balance_error": -0.00284,
+    "time_seconds": 828.157262
+  },
+  "native_crop_changes": {
+    "head_and_foot": {
+      "revisions": [
+        469,
+        603
+      ],
+      "xywh": [
+        269,
+        302,
+        211,
+        301
+      ],
+      "fields": {
+        "amount": {
+          "changed_sites": 21604,
+          "max_absolute_difference": 7.789131045341492
+        },
+        "ground_um": {
+          "changed_sites": 0,
+          "max_absolute_difference": 0.0
+        },
+        "free_surface_um": {
+          "changed_sites": 21604,
+          "max_absolute_difference": 311.5652313232422
+        }
+      }
+    },
+    "perch_grip": {
+      "revisions": [
+        603,
+        621
+      ],
+      "xywh": [
+        269,
+        507,
+        149,
+        104
+      ],
+      "fields": {
+        "amount": {
+          "changed_sites": 3060,
+          "max_absolute_difference": 3.3306407928466797
+        },
+        "ground_um": {
+          "changed_sites": 0,
+          "max_absolute_difference": 0.0
+        },
+        "free_surface_um": {
+          "changed_sites": 3060,
+          "max_absolute_difference": 133.22564697265625
+        }
+      }
+    },
+    "protected_water": {
+      "revisions": [
+        603,
+        621
+      ],
+      "xywh": [
+        448,
+        377,
+        192,
+        144
+      ],
+      "fields": {
+        "amount": {
+          "changed_sites": 0,
+          "max_absolute_difference": 0.0
+        },
+        "ground_um": {
+          "changed_sites": 0,
+          "max_absolute_difference": 0.0
+        },
+        "free_surface_um": {
+          "changed_sites": 0,
+          "max_absolute_difference": 0.0
+        }
+      }
+    }
+  },
+  "archived_setup_and_actions_match_export": true,
+  "archived_actions_replay_exact_rgb": true,
+  "loading_pattern": {
+    "strokes": 295,
+    "first_strokes_after_a_load_on_the_same_brush": 295,
+    "loads_with_range": 30
+  }
+}

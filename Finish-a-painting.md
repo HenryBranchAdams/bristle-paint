@@ -37,6 +37,8 @@ If a bright rounded cap obscures an edge, open the saved crop just before and af
 
 In a quiet form, check the turn, overlap or contact that makes it recognizable in the whole. If a metal rim, shadow and puddle all start to look like the same rounded stroke, choose the cue that distinguishes each material in this light. Test the painted width on the actual underlying coat before repeating a fine accent. For a continuous bend, the optional [timed path helper](evaluation/authoring/Quality-trials.md#author-one-continuous-path) converts your centerline and pressure decisions to native poses.
 
+When an object appears to float, follow the receiving edge into the contact and show where it disappears behind the object and where it emerges again. A small turn in the resting form and a tight shadow can help the contact read. Compare them at full size before deepening the whole shadow. [Two fresh studies of contact](evaluation/authoring/Quality-trials.md#fresh-trials-of-bearing-weight)
+
 When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
 
 ## Compare and decide
