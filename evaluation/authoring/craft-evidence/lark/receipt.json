@@ -1,0 +1,23 @@
+{
+  "title": "First Load",
+  "brief_id": "laundromat",
+  "source_commit": "639aeedee72d35a6bf5ca0094d19eea6ee338a54",
+  "native_kernel": "b5829fc333f6fc1a",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "blank_sha256": "a297bd2865f7bb08a57dab37fdb61d27fa415744e3e0f621539ac27cb5dba20e",
+  "final_journal_revision": 497,
+  "final_journal_digest": "fa078c8667beb283d4ba10914814686db5a003642489edbc01854e9ada15f10c",
+  "edit_actions": 497,
+  "final_png_sha256": "857673e3d13e47c44e88b8512d6067c0b152149efe4ae2f6f0d4c0712133f115",
+  "actions_sha256": "c9be5083d4b9c658716e4130c45b97224c5aea62ce486e955af11d8601d34dc9",
+  "authoring_seconds": "unmeasured",
+  "live_session_elapsed_seconds": 203,
+  "exceeded_budgets": [],
+  "whole_painting_observation_revisions": [
+    58,
+    176,
+    416
+  ],
+  "replay_verified": "The frozen blank with its actions field replaced by the exact list in actions.json reproduced the live native PNG byte for byte.",
+  "description": "A small amber storefront sits across a violet-blue intersection. Broken mauve and amber strokes carry the window light across the wet asphalt. A single front-loader shows through the glass, and the sign is loosely painted."
+}
