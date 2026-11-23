@@ -1,6 +1,8 @@
 # Consistent quality in original paintings
 
-The first failure case is *The Last Curl*. The smoke leads, as requested. Underneath it, the wax ends in blunt marks, the saucer's rim and bowl merge into one brown patch, and their contact with the table is unclear. Resolve those shapes within the original shadow values. The smoke and the existing focal order give the repair a passage to protect. [Original painting and replay](Prompt-study.md)
+The guidance work is closed. Both blinded model reviewers favored the early junction check in three of four pairs, and the check was added to the artist guide. In the later trial, both blinded model reviewers preferred the ordinary finish at native size on both subjects. Keep the current workflow. Consistently strong native-size finish across subjects remains unproven. Resume controlled comparisons when a real painting exposes a reproducible defect and there is a specific change worth testing. [Early junction results](quality-evidence/early-junction/RESULTS.md) · [Stopping report](quality-evidence/native-finish/Results.md)
+
+The first failure case was *The Last Curl*. The smoke leads, as requested. In the original, the wax ends in blunt marks, the saucer's rim and bowl merge into one brown patch, and their contact with the table is unclear. The repair worked within the original shadow values and protected the smoke and the existing focal order. [Original painting and replay](Prompt-study.md)
 
 ## Work from what fails in the image
 
@@ -567,6 +569,8 @@ A long coral accent made the red strip easy to follow and gave it a tubular edge
 A guarded fork widened the bearing patch. The blind reader preferred that shape at both scales and still saw a cuff in the straight dark band below it. The artist kept the earlier finish for its more natural fall. The wiped preview thinned the target slightly. After the new contacts, the central crop's peak paint thickness rose from 171.31 to 191.79 µm, adding relief where the shape should feel compressed. The fringe, upper fold and canal crop PNGs matched in standard and raking light, and the fork replayed byte for byte. Check the shape of a bearing turn and the height of the paint used to show it. [Blind bearing comparison](quality-evidence/linen-contact/left-at-canal/bearing-blind.png) · [Raking comparison](quality-evidence/linen-contact/left-at-canal/bearing-comparison-rake.png) · [Guard and replay receipt](quality-evidence/linen-contact/left-at-canal/bearing-receipt.json)
 
 Rebuild `left-at-canal` with `edge_turn_replay.py`. Use `--variant block-in` or `before-finish` for early heads, `--variant long-highlight` for the tubular accent, `--variant round-stone` for the first finish, and `--variant bearing-patch` for the last fork.
+
+A separate cloud exploration started from `014b807` and reported five variants of this bearing patch. Three used 20%, 45% and 70% of the original loads. Two tested a closer red on the underside and then turned that stroke downhill. At 20% load the bearing-point peak fell while a nearby ridge grew. A closer red softened the cuff in standard light, and the raised edge persisted in raking light. The cloud chat records these five variants, which are absent from the archive on `main`. These are one artist's observations on one painting. [Cloud scarf exploration](codex://threads/6b043524-3958-83ea-b5d9-951a72e750fa?hostId=durable)
 
 ### Test the bearing fold before finishing
 

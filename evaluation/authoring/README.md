@@ -2,7 +2,9 @@
 
 Run from the repository root with Python 3.11+, Git, a C++17 compiler, NumPy and Pillow. The explicit tests also use jsonschema. This lane runs on demand and uses no account credentials or model client. The artist can plan individual marks, generate paths procedurally, or use form-aware geometry. The unit of comparison is one newly started artist session on one task.
 
-For the larger matched original-painting trial with the museum atlas and finish guide, see [Fresh painting guidance trial](Craft-trial.md). The [matched preview trial](Preview-trial.md) compares painting with standard and native-relief previews while holding the brief and kit fixed. In [the candle prompt study](Prompt-study.md) one author paints the same subject from imagination with two versions of a brief. The [ongoing quality trials](Quality-trials.md) use both whole paintings and native studies to test how well artists resolve quieter forms.
+For the larger matched original-painting trial with the museum atlas and finish guide, see [Fresh painting guidance trial](Craft-trial.md). The [matched preview trial](Preview-trial.md) compares painting with standard and native-relief previews while holding the brief and kit fixed. In [the candle prompt study](Prompt-study.md) one author paints the same subject from imagination with two versions of a brief. The [archived quality trials](Quality-trials.md) used whole paintings and native studies to test how well artists resolve quieter forms.
+
+The painting-quality guidance work is closed. Both blinded model reviewers favored the early junction check in three of four pairs. In the later trial, both blinded model reviewers preferred the ordinary finish at native size on both subjects. Keep the current artist workflow, including the early junction check. Consistently strong native-size finish across subjects remains unproven. Reopen this line when a real painting exposes a reproducible defect and there is a specific change worth comparing. [Early junction results](quality-evidence/early-junction/RESULTS.md) · [Stopping report](quality-evidence/native-finish/Results.md)
 
 ## Give the artist a task
 
