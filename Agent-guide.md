@@ -127,6 +127,27 @@ Lean toward one edge near release to steer a tapered ending while holding the pa
 
 In the reference run, `last_ms: 145` and `exponent: 2` kept blue pickup at about 112 native volume units. The two later prints went from 19.55 and 5.18 units of blue to 21.83 and 5.62. Looking at the edited stroke alone would miss that change in the charge it left for later marks.
 
+### Revise several strokes as one passage
+
+If a fold, silhouette or overlap takes more than one gesture, put the related stroke changes in one JSON file. Each `at` is an existing stroke revision in the source journal. Replace the example revisions and values with those you've inspected.
+
+```json
+[
+  {"at": 188, "edit": {"op": "set-pressure", "peak": 0.61}},
+  {"at": 190, "edit": {"op": "set-pressure", "peak": 0.56}}
+]
+```
+
+```sh
+python3 paint.py revise-strokes painting.sqlite softer-bearing \
+  --edits-file edits.json --crop 186 291 270 220 \
+  --guard-crop 487 199 231 309 --full --progress
+```
+
+Add `--if-revision-id` with the saved head digest to require that exact source. The fork replaces the listed gestures in journal order and replays the intervening and later actions. Open the native pairs after the first edit, after the final edit and at the finished head. An early improvement can disappear as the later paint crosses it. Use the full views to check that the revision still serves the painting.
+
+Repeat `--guard-crop` to compare several places you intend to preserve. The receipt reports exact comparison of finished RGB, paint amount and free height on a mapped support. A false result tells you to inspect the later paint in that region before keeping the fork. The receipt includes the edited strokes and up to two later strokes after the last edit on each brush or tool.
+
 ## Choose how much to inspect
 
 | Question | Tool |

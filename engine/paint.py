@@ -327,6 +327,7 @@ def capabilities(config=None, history_engine=None):
     return dict(
         guide=TOOL_MAP_GUIDE,
         saved_journal=saved,
+        revision_commands={"single_stroke": "revise-stroke", "stroke_group": "revise-strokes"},
         fresh_study=dict(
             format=runtime.FORMAT,
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
@@ -1053,13 +1054,14 @@ def revision_difference(original, revised):
                         if isinstance(value, (int, float))})
 
 
-def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, *, full=False, progress=False):
-    """Fork a verified journal, change one gesture and compare both replays."""
-    destination = destination.parent.resolve() / destination.name
-    if destination.exists() or destination.is_symlink():
-        raise FileExistsError(f"destination already exists: {destination}")
-    if crop is None:
-        raise ValueError("a native comparison crop is required")
+def revision_implement(action, default):
+    field = "tool" if "tool" in action else "brush"
+    return field, action.get(field, default)
+
+
+def replacement_stroke(source, original, edit):
+    if original["op"] != "stroke":
+        raise ValueError("selected revision is not a stroke")
     if not isinstance(edit, dict):
         raise ValueError("stroke edit must be an object")
     op = edit.get("op")
@@ -1067,8 +1069,41 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
         raise ValueError("edit requires a stroke editor, new points, or a pressure-displacement setting")
     if "stroke" in edit:
         raise ValueError("the revision tool reads the original stroke from the journal")
+    if op == "stroke":
+        fields(edit, ("op", "points", "pressure_displacement"), op)
+        if "points" not in edit and "pressure_displacement" not in edit:
+            raise ValueError("set new points or pressure_displacement")
+        if "pressure_displacement" in edit and ("tool" in original or type(edit["pressure_displacement"]) is not bool):
+            raise ValueError("pressure_displacement must be true or false on a brush stroke")
+        return dict(original, **edit), {key: value for key, value in edit.items() if key != "points"}
+    if "tool" in original and op != "resample":
+        raise ValueError("revise a wet-tool stroke with explicit points or resample")
+    details = source.handle(dict(edit, stroke=original))
+    replacement = details.pop("stroke")
+    details["op"] = op
+    return replacement, details
+
+
+def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, *, full=False, progress=False):
+    """Fork a verified journal, change one gesture and compare both replays."""
+    return revise_strokes(source_path, destination, [{"at": at, "edit": edit}], crop, expected_head,
+                          full=full, progress=progress, single=True)
+
+
+def revise_strokes(source_path, destination, edits, crop, expected_head=None, *, full=False, progress=False,
+                   guard_crops=(), single=False):
+    """Replace explicit saved stroke revisions in one guarded fork and replay."""
+    destination = destination.parent.resolve() / destination.name
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(f"destination already exists: {destination}")
+    if crop is None:
+        raise ValueError("a native comparison crop is required")
+    if not isinstance(edits, list) or not edits:
+        raise ValueError("provide a nonempty array of stroke revisions and edits")
     with closing(Session(source_path, read_only=True)) as source:
         source.validate_crop(crop)
+        for guard in guard_crops:
+            source.validate_crop(guard)
         with source.db:
             source.db.execute("BEGIN")
             events = source.db.execute("SELECT rev,request,action,stats,digest FROM events ORDER BY rev")
@@ -1077,44 +1112,42 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
         original_head = rows[-1]["digest"] if rows else source.root_digest
         if expected_head is not None and original_head != expected_head:
             raise ValueError("source revision id differs from the current painting")
-        number(at, "stroke revision", 1, end, True)
-        original = json.loads(rows[at-1]["action"])
-        if original["op"] != "stroke":
-            raise ValueError("selected revision is not a stroke")
-        if op == "stroke":
-            fields(edit, ("op", "points", "pressure_displacement"), op)
-            if "points" not in edit and "pressure_displacement" not in edit:
-                raise ValueError("set new points or pressure_displacement")
-            if "pressure_displacement" in edit and ("tool" in original or type(edit["pressure_displacement"]) is not bool):
-                raise ValueError("pressure_displacement must be true or false on a brush stroke")
-            replacement = dict(original, **edit)
-            edit_info = {key: value for key, value in edit.items() if key != "points"}
-        else:
-            if "tool" in original and op != "resample":
-                raise ValueError("revise a wet-tool stroke with explicit points or resample")
-            edit_info = source.handle(dict(edit, stroke=original))
-            replacement = edit_info.pop("stroke")
-            edit_info["op"] = op
         config, history_engine = source.config, source.history_engine
         root = source.root_digest
+        replacements, descriptions, implements = {}, {}, {}
+        default = "flat" if "flat" in config["brushes"] else next(iter(config["brushes"]))
+        for request in edits:
+            if not isinstance(request, dict) or set(request) != {"at", "edit"}:
+                raise ValueError("each revision edit requires at and edit")
+            at = number(request["at"], "stroke revision", 1, end, True)
+            if at in replacements:
+                raise ValueError(f"stroke revision {at} was selected twice")
+            original = json.loads(rows[at-1]["action"])
+            replacement, description = replacement_stroke(source, original, request["edit"])
+            replacements[at] = encode(replacement)
+            descriptions[at] = description
+            implements[at] = revision_implement(original, default)
 
+    at, last = min(replacements), max(replacements)
     parent = rows[at-2]["digest"] if at > 1 else root
-    default = "flat" if "flat" in config["brushes"] else next(iter(config["brushes"]))
-    field = "tool" if "tool" in original else "brush"
-    name = original.get(field, default)
-    tracked = {at: False}
-    adjusted_charge = False
+    field, name = implements[at]
+    tracked = {revision: (*implement, False) for revision, implement in implements.items()}
+    last_edit = {implements[revision]: revision for revision in sorted(implements)}
+    recharged = dict.fromkeys(last_edit, False)
+    later_strokes = dict.fromkeys(last_edit, 0)
     for row in rows[at:]:
+        if all(count == 2 for count in later_strokes.values()):
+            break
         action = json.loads(row["action"])
-        action_field = "tool" if "tool" in action else "brush"
-        if action_field != field or action.get(field, default) != name:
+        implement = revision_implement(action, default)
+        revision = row["rev"]
+        if implement not in last_edit or revision <= last_edit[implement] or later_strokes[implement] == 2:
             continue
         if action["op"] in ("load", "wipe"):
-            adjusted_charge = True
+            recharged[implement] = True
         if action["op"] == "stroke":
-            tracked[row["rev"]] = adjusted_charge
-            if len(tracked) == 3:
-                break
+            tracked[revision] = (*implement, recharged[implement])
+            later_strokes[implement] += 1
 
     def replay(stage, db=None):
         frames, strokes = {}, {}
@@ -1126,7 +1159,7 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
         with Engine(config) as painting:
             for row in rows:
                 revision = row["rev"]
-                body = encode(replacement) if db is not None and revision == at else row["action"]
+                body = replacements.get(revision, row["action"]) if db is not None else row["action"]
                 if revision == at:
                     incoming = revision_inventory(painting, field, name)
                 try:
@@ -1140,8 +1173,9 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
                     db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
                                (revision,row["request"],body,encode(stats),digest))
                 if revision in tracked:
-                    strokes[revision] = revision_stroke_stats(stats, revision_inventory(painting, field, name))
-                if revision in (at, end):
+                    actor, tool, _ = tracked[revision]
+                    strokes[revision] = revision_stroke_stats(stats, revision_inventory(painting, actor, tool))
+                if revision in (at, last, end):
                     material = paint_summary(painting, crop)
                     material["tagged_volume"] = math.fsum(painting.surface("tracer", crop))/painting.pixels_per_unit**2
                     frames[revision] = (painting.pixels(crop), material)
@@ -1152,7 +1186,12 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
                         next_notice = now + 2
             if full:
                 (stage/f"full-{side}.png").write_bytes(png(painting.pixels()))
-        return dict(incoming=incoming, frames=frames, strokes=strokes, digest=digest)
+            planes = ["amount"]
+            if "ground_map" in config["canvas"]:
+                planes.append("free_surface_um")
+            guards = [{"rgb": painting.pixels(guard)[2],
+                       **{key: painting.surface(key, guard) for key in planes}} for guard in guard_crops]
+        return dict(incoming=incoming, frames=frames, strokes=strokes, digest=digest, guards=guards)
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".bristle-revision-", dir=destination.parent) as scratch:
@@ -1187,18 +1226,30 @@ def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, 
                                changed_pixels=changed, paint=revision_difference(original_material,revised_material)))
 
         strokes = []
-        for revision, after_charge_action in tracked.items():
+        for revision, (actor, tool, after_charge_action) in sorted(tracked.items()):
             left, right = baseline["strokes"][revision], revised["strokes"][revision]
             strokes.append(dict(revision=revision, after_load_or_wipe=after_charge_action,
                                 transfer=revision_difference(left["transfer"],right["transfer"]),
-                                **{f"{field}_stores": {key: revision_difference(store, right["stores"][key])
-                                                       for key, store in left["stores"].items()}}))
-        report = dict(format="bristle-paint/revision-comparison/1", kernel=NATIVE_ID, history_engine=history_engine,
+                                **{f"{actor}_stores": {key: revision_difference(store, right["stores"][key])
+                                                        for key, store in left["stores"].items()}}))
+            if not single:
+                strokes[-1].update({actor: tool, "edited": revision in replacements})
+        report = dict(kernel=NATIVE_ID, history_engine=history_engine,
                       source=str(source_path.resolve()), source_revision_id=original_head, revised_journal=str(destination/journal),
-                      revised_revision_id=revised["digest"], end_revision=end, edited_revision=at, parent_revision=at-1,
-                      parent_revision_id=parent, edit=edit_info, crop=crop, frames=frames,
+                      revised_revision_id=revised["digest"], end_revision=end, parent_revision=at-1,
+                      parent_revision_id=parent, crop=crop, frames=frames,
                       strokes=strokes, report=str(destination/"comparison.json"))
-        report.update({field: name, f"incoming_{field}": baseline["incoming"]})
+        if single:
+            report.update(format="bristle-paint/revision-comparison/1", edited_revision=at, edit=descriptions[at],
+                          **{field: name, f"incoming_{field}": baseline["incoming"]})
+        else:
+            report.update(format="bristle-paint/group-revision-comparison/1", edited_revisions=sorted(replacements),
+                          edits=[dict(revision=revision, edit=descriptions[revision],
+                                      **{implements[revision][0]: implements[revision][1]})
+                                 for revision in sorted(replacements)],
+                          incoming={field: name, "stores": baseline["incoming"]},
+                          guards=[dict(crop=guard, **{f"{key}_equal": value == right[key] for key, value in left.items()})
+                                  for guard, left, right in zip(guard_crops, baseline["guards"], revised["guards"])])
         if full:
             report["full_images"] = {side: str(destination/f"full-{side}.png") for side in ("original", "revised")}
         (stage/"comparison.json").write_text(encode(report)+"\n")
@@ -1442,6 +1493,16 @@ def main():
     revise.add_argument("--if-revision-id", help="require this journal head digest")
     revise.add_argument("--full", action="store_true", help="also save both finished paintings at native size")
     revise.add_argument("--progress", action="store_true", help="report each replay's progress on stderr")
+    group = sub.add_parser("revise-strokes", help="replay one coordinated edit of several saved gestures")
+    group.add_argument("session", type=Path)
+    group.add_argument("destination", type=Path, help="new directory for the edited journal and comparison")
+    group.add_argument("--edits-file", required=True, type=Path, help="array of objects with at and edit fields")
+    group.add_argument("--crop", required=True, nargs=4, type=int, metavar=("X","Y","W","H"))
+    group.add_argument("--guard-crop", action="append", default=[], nargs=4, type=int, metavar=("X","Y","W","H"),
+                       help="compare exact RGB, amount and mapped free height at the finished head")
+    group.add_argument("--if-revision-id", help="require this journal head digest")
+    group.add_argument("--full", action="store_true", help="also save both finished paintings at native size")
+    group.add_argument("--progress", action="store_true", help="report each replay's progress on stderr")
     f=sub.add_parser("fork",help="branch a saved painting at a revision");f.add_argument("session",type=Path);f.add_argument("revision",type=int);f.add_argument("destination",type=Path)
     x=sub.add_parser("export",help="export a replayable document");x.add_argument("session",type=Path);x.add_argument("study",type=Path);x.add_argument("--at",type=int)
     sub.add_parser("build",help="compile the bundled C++ kernel for this computer")
@@ -1546,6 +1607,9 @@ def main():
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)
         print(encode(revise_stroke(a.session, a.destination, a.at, edit, a.crop, a.if_revision_id,
                                    full=a.full, progress=a.progress)))
+    elif a.op=="revise-strokes":
+        print(encode(revise_strokes(a.session, a.destination, read(a.edits_file), a.crop, a.if_revision_id,
+                                    full=a.full, progress=a.progress, guard_crops=a.guard_crop)))
     elif a.op=="fork":
         print(encode(fork(a.session,a.revision,a.destination)))
     elif a.op=="export":

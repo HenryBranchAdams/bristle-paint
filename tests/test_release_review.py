@@ -14,9 +14,9 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
-from engine import Engine, compile_native
+from engine import Engine, compile_native, png
 from paint import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
-                   new_session, revise_stroke)
+                   new_session, revise_stroke, revise_strokes)
 
 FIXTURE = ROOT / "tests/fixtures/pre-pad-allocation.sqlite.gz"
 VIEWER_STUDY = ROOT / "integrations/web-viewer/fixtures/study.json"
@@ -148,3 +148,41 @@ class ReleaseReview(unittest.TestCase):
         self.assertEqual(set(report["strokes"][0]["tool_stores"]), {"retained"})
         with closing(Session(Path(report["revised_journal"]), read_only=True)) as saved:
             self.assertEqual(saved.context()["revision_id"], report["revised_revision_id"])
+
+    def test_group_revision_keeps_the_source_and_replays_mixed_gestures_together(self):
+        study = json.loads(VIEWER_STUDY.read_text())
+        load, brush, knife, pad = study["actions"]
+        study["actions"] = [load, brush, knife, pad, brush, knife, pad, knife, brush]
+        journal = self.root / "original.sqlite"
+        new_session(journal, study)
+        with closing(Session(journal, read_only=True)) as source:
+            head = source.context()["revision_id"]
+        new_points = [point.copy() for point in knife["points"]]
+        new_points[0][3] *= .75
+        edits = [{"at": 5, "edit": {"op": "stroke", "pressure_displacement": False}},
+                 {"at": 3, "edit": {"op": "stroke", "points": new_points}}]
+        crop = [12, 40, 110, 40]
+        destination = self.root / "comparison"
+        with self.assertRaisesRegex(ValueError, "selected twice"):
+            revise_strokes(journal, destination, [edits[0], edits[0]], crop)
+        with self.assertRaisesRegex(ValueError, "source revision id differs"):
+            revise_strokes(journal, destination, edits, crop, "a stale revision")
+        self.assertFalse(destination.exists())
+        report = revise_strokes(journal, destination, edits, crop, head, full=True, guard_crops=[[0, 0, 3, 3]])
+        self.assertEqual(report["edited_revisions"], [3, 5])
+        self.assertEqual([frame["revision"] for frame in report["frames"]], [3, 5, 9])
+        self.assertEqual([stroke["revision"] for stroke in report["strokes"]], [3, 5, 6, 8, 9])
+        self.assertEqual(report["guards"], [dict(crop=[0, 0, 3, 3], rgb_equal=True, amount_equal=True,
+                                                 free_surface_um_equal=True)])
+        with closing(Session(journal, read_only=True)) as source:
+            self.assertEqual(source.context()["revision_id"], head)
+        expected = list(study["actions"])
+        expected[2] = dict(knife, points=new_points)
+        expected[4] = dict(brush, pressure_displacement=False)
+        with closing(Session(Path(report["revised_journal"]), read_only=True)) as revised:
+            self.assertEqual(export_study(revised.db, None)["actions"], expected)
+            self.assertEqual(revised.context()["revision_id"], report["revised_revision_id"])
+        with Engine(study) as engine:
+            for action in expected:
+                engine.apply(action)
+            self.assertEqual(Path(report["full_images"]["revised"]).read_bytes(), png(engine.pixels()))
