@@ -10,6 +10,10 @@ Use `brushes_px` for the available brush names and widths. Paths and crops use m
 
 The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting.
 
+## Finish from visual evidence
+
+Use [Finish a painting](Finish-a-painting.md) to judge the actual painting at thumbnail, full view and a selected native crop. Compare a candidate correction against the saved head and keep it if it serves the brief. Consult [Tool capabilities](Tool-capabilities.md) for engine behavior and the [Oil reference atlas](Oil-reference-atlas.md) for contrasting oil approaches. The capability guide and atlas are companion changes in issues #30 and #31.
+
 ## Paint the background in value masses
 
 Decide which part of the background catches the light, which recedes, and where it needs to support the subject's edge. Name those shapes before writing the stroke routine. A quiet wall might need a cool shadow and one broad patch of reflected light. A court needs a receding plane and room for the cast shadow.

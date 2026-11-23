@@ -1,0 +1,71 @@
+# Finish a painting
+
+Write one sentence about what the painting should make the viewer see or feel. Name the relationship that carries it: a light against a dark mass, a turn into space, a figure dissolving into air, or a rhythm of color. Name a passage you want to preserve. Open the actual block-in before adding detail. Start with [the background in value masses](Agent-guide.md#paint-the-background-in-value-masses) when the space around the subject carries that intent.
+
+## Look at three scales
+
+Use the live journal. Open the PNG at the `image` path in each response. Use the thumbnail for the first read, fit the full image to your viewer for the composition, and inspect the chosen native crop at 100%. Set the divisor to suit the canvas and replace the example rectangle with coordinates from your painting.
+
+```jsonl
+{"op":"observe","view_divisor":6}
+{"op":"observe"}
+{"op":"observe","crop":[200,161,52,23],"paint_summary":true}
+```
+
+- **Thumbnail** — Which mass or contrast claims attention first? Do the big values, focal hierarchy and depth read as intended?
+- **Full view** — Follow the light across the picture. Find where an overlap, plane change, join with the background or competing accent weakens that read. Locate the passage and the neighboring shape worth keeping.
+- **Native crop** — Choose a detail that could explain the problem or confirm an intentional effect. Look at the edge, direction and endings of marks, exposed ground, continuity of film and relief. Pair with a protected crop when changing a passage nearby.
+
+## Choose the highest-value correction
+
+Say where the problem is, what is visible and how a correction would help the brief. Choose one change whose effect you can judge. Use the scale at which the problem first appears to decide whether to rebuild a mass or adjust a local passage.
+
+| What you see | Choices to try |
+| --- | --- |
+| The thumbnail breaks into competing lights or disconnected darks. | Join neighboring values into a broad mass, or lower the contrast of a competing patch and reserve the clearest light–dark meeting for the focal area. Revisit the block-in if several masses need to move together. |
+| Foreground and distance sit on one plane, or the subject floats. | Clarify an overlap or place a cast or contact shadow that follows the receiving plane. Alternatively, quiet the distant background with closer values, softer joins or less prominent marks. |
+| A form looks cut out or flat in the full view. | Correct the light and shadow planes where the surface turns. Or let a similar background value take over part of the silhouette while keeping a firm edge at a contact, overlap or sharp turn. |
+| Evenly spaced tracks, endings or dabs call attention away from the passage. | Merge some runs into a quiet mass, or regroup and redirect marks where planes, light or movement change. Retain repetition that describes water, cloth or another deliberate rhythm. Inspect the endings and overlaps in the crop. |
+| Thin paint looks patchy, or thick paint dominates a quiet area. | Check whether the pale gaps expose ground or hold a thin film with `paint_summary` or `measure`. Try a continuous thin lay-in for color continuity or a light broken scumble for visible ground and relief. For a distracting ridge, thin a bounded wet area or revise the charge and overlap from an earlier head. Give thicker deposits a job such as turning a lit plane or setting a focal accent. |
+| A stripe, halo or ridge appears chiefly in a lit or reduced output. | Compare the same head in native color (use `"light":{"ambient":1}` on mapped support), at native sampling, and with the intended presentation light. If the effect follows lighting or reduction, adjust presentation or sampling and compare again. If it persists in native color or measured height, work on the paint or the underlying plan. |
+
+When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
+
+## Compare and decide
+
+Read the exact head with `context`. Preserve the current journal and try the correction on a fork.
+
+```sh
+python3 paint.py context painting.sqlite
+python3 paint.py fork painting.sqlite REVISION candidate.sqlite
+python3 paint.py serve candidate.sqlite --context
+```
+
+Replace `REVISION` with the saved revision number and check that the fork opened at the expected digest. Use a request ID and guard edits with `if_revision` and `if_revision_id`. For an earlier gesture, use [`revise-stroke`](Agent-guide.md#revise-a-gesture-from-feedback) to replay later actions and open its immediate and finished comparisons. Use bounded replay when timing or carry matters.
+
+Open the actual before and after images at matching scale, crop, lighting and sampling. Check the intended change at its relevant scale and the protected passage in context. Keep the candidate if the change helps the original intent and the tradeoff is worthwhile. If it costs a good passage or leaves the main problem in place, reject it and return to the baseline. Look again after any later marks that cross the edit.
+
+Deliver when the painting reads as intended at thumbnail and full view and the selected native detail supports that read. A spare dusk can finish with broad close values, a few lost edges and one small light. A strongly worked foreground can finish with dense directional marks and raised accents when they describe form and leave the distance quiet. If inspection reveals a consequential defect, work on that defect. If there is no worthwhile correction, record why the current head is ready and deliver it.
+
+### Finish record
+
+- **Intent and head** — Brief, intended read, journal revision and digest.
+- **Images opened** — Thumbnail, full view and selected crop paths, with crop coordinates and any relevant light or sampling settings.
+- **Highest-value correction** — What you saw, where, what you tried and what you protected. If ready as-is, give the visual reason.
+- **Comparison and decision** — Matched before and after paths, what changed, what held up, and keep or reject. Name the head you would deliver or continue from.
+
+### Worked evidence from Cutbank at Dusk
+
+At revision 51 the cool tide note ends abruptly in the broad dark water. The highest-value local change for this passage was to carry the lighter veil farther right while keeping the original lift entrance. Open the [finished before](evaluation/wet-recipes/evidence/finished-guard/before.png) and [finished after](evaluation/wet-recipes/evidence/finished-guard/after.png). The extension is subtle in the whole picture and visible just right of the earlier tip. Inspect the native target `[200,161,52,23]` and the protected entrance `[75,160,66,30]`.
+
+From the repository root, build and run the existing guarded example into a fresh directory. Run the observation requests above on both generated journals, adding the protected crop to each session.
+
+```sh
+python3 paint.py build
+python3 evaluation/wet-recipes/finished_guard.py work/finish-example
+python3 paint.py serve work/finish-example/original.sqlite --context
+# After inspecting and quitting the original session:
+python3 paint.py serve work/finish-example/revised.sqlite --context
+```
+
+For this intent, keep revision 52. The extension reads as part of the same passage and the entrance survives. The saved receipt corroborates the visual check: 945 target RGB cells changed, the target surface fell 9.07 µm on average, and the protected crop matched in all measured planes. The [receipt](evaluation/wet-recipes/evidence/finished-guard/receipt.json) identifies both heads. The [recipe and replay commands](evaluation/wet-recipes/README.md#lift-after-the-original-finishing-strokes) show how to reproduce the guarded edit and compare the native replay. This is a documented comparison of an existing painting.
