@@ -196,6 +196,8 @@ An unwiped narrow reload dragged old green into the stone from the uncharged sid
 
 To replay the selected study, build the 640 × 800 blank and set `canvas.paper` to `#807d80`. Add the [saved actions](quality-evidence/held-out/snowmelt/actions.jsonl). The export reproduced all 512,000 rendered pixels and the saved material planes byte for byte. [Verification receipt](quality-evidence/held-out/snowmelt/verification.json)
 
+Four local forks tested the meltwater through two adjacent stone edges. The brightest continuous route read as a single painted stripe. The selected revision breaks the lights at each lip, turns a dimmer wet color down the riser and lets the light widen again on the next tread. The improvement is local and the lowest bend remains slightly graphic. The door, rail and upper wall matched their original color, free surface and paint amount. Standalone replay matched all measured fields. Recreate this edit by appending its [action suffix](quality-evidence/held-out/snowmelt/melt-path/actions.jsonl) to the original Thaw Line study. [Matched native color and raking views](quality-evidence/held-out/snowmelt/melt-path/before-after-native.png) · [Four interpretations](quality-evidence/held-out/snowmelt/melt-path/branch-comparison-native.png) · [Replay receipt](quality-evidence/held-out/snowmelt/melt-path/receipt.json)
+
 ### Soundings
 
 ![Soundings, a wooden rowboat pulled partway onto a tidal slip](quality-evidence/held-out/soundings/Soundings.png)

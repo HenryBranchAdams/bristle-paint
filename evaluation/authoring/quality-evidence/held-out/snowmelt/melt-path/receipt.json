@@ -1,0 +1,197 @@
+{
+  "source": {
+    "journal": "/Users/henryadams/Documents/Codex/bristle-paint/work/quality-goal/held-out/snowmelt-steps/delivery/landing.sqlite",
+    "head": {
+      "revision": 847,
+      "revision_id": "1cd48e4e503923a6d97110205b62d9ade951d341a9208a0af562e723a2d4f9f7",
+      "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+      "kernel": "b5829fc333f6fc1a"
+    },
+    "source_measurement_head": {
+      "revision": 847,
+      "revision_id": "1cd48e4e503923a6d97110205b62d9ade951d341a9208a0af562e723a2d4f9f7"
+    }
+  },
+  "selected": "stone-break",
+  "candidates": {
+    "bright-spill": {
+      "head": {
+        "revision": 877,
+        "revision_id": "91721c7be1ce90ca1b80852e3485bb743e7ddaaddac221ac736ea5165d9ef181",
+        "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+        "kernel": "b5829fc333f6fc1a"
+      },
+      "added_actions": {
+        "wipe": 10,
+        "load": 10,
+        "stroke": 10
+      },
+      "journal": "/Users/henryadams/Documents/Codex/bristle-paint/work/quality-goal/melt-path-repair/bright-spill.sqlite",
+      "full_rgb": {
+        "changed_rgb_pixels": 21956,
+        "changed_rgb_bounds_xyxy_excluding_max": [
+          239,
+          475,
+          465,
+          657
+        ],
+        "max_absolute_channel_delta": 114
+      }
+    },
+    "connected": {
+      "head": {
+        "revision": 898,
+        "revision_id": "a8c51742602895c5b18b68a86092e35861c295db0f03cad6a1b52af6dfbfb4f0",
+        "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+        "kernel": "b5829fc333f6fc1a"
+      },
+      "added_actions": {
+        "wipe": 17,
+        "load": 17,
+        "stroke": 17
+      },
+      "journal": "/Users/henryadams/Documents/Codex/bristle-paint/work/quality-goal/melt-path-repair/connected.sqlite",
+      "full_rgb": {
+        "changed_rgb_pixels": 20534,
+        "changed_rgb_bounds_xyxy_excluding_max": [
+          247,
+          475,
+          465,
+          649
+        ],
+        "max_absolute_channel_delta": 68
+      }
+    },
+    "refracted": {
+      "head": {
+        "revision": 901,
+        "revision_id": "b2a69899c71df003a1831c509ddf1492f9d7aa95d9bf28d6a13c8d776d6328a1",
+        "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+        "kernel": "b5829fc333f6fc1a"
+      },
+      "added_actions": {
+        "wipe": 18,
+        "load": 18,
+        "stroke": 18
+      },
+      "journal": "/Users/henryadams/Documents/Codex/bristle-paint/work/quality-goal/melt-path-repair/refracted.sqlite",
+      "full_rgb": {
+        "changed_rgb_pixels": 19736,
+        "changed_rgb_bounds_xyxy_excluding_max": [
+          241,
+          479,
+          475,
+          649
+        ],
+        "max_absolute_channel_delta": 70
+      }
+    },
+    "stone-break": {
+      "head": {
+        "revision": 901,
+        "revision_id": "eac1e9de3a43b93c9dc983bab0bfcbc73220b019df84170f538a051e91813537",
+        "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+        "kernel": "b5829fc333f6fc1a"
+      },
+      "added_actions": {
+        "wipe": 18,
+        "load": 18,
+        "stroke": 18
+      },
+      "journal": "/Users/henryadams/Documents/Codex/bristle-paint/work/quality-goal/melt-path-repair/stone-break.sqlite",
+      "full_rgb": {
+        "changed_rgb_pixels": 18590,
+        "changed_rgb_bounds_xyxy_excluding_max": [
+          242,
+          485,
+          475,
+          646
+        ],
+        "max_absolute_channel_delta": 63
+      }
+    }
+  },
+  "target_crop_xywh": [
+    228,
+    477,
+    269,
+    175
+  ],
+  "raking_light": {
+    "azimuth_deg": 245,
+    "elevation_deg": 24,
+    "ambient": 0.53
+  },
+  "protected": {
+    "wall": {
+      "crop_xywh": [
+        14,
+        18,
+        238,
+        280
+      ],
+      "rgb": {
+        "changed_rgb_pixels": 0,
+        "changed_rgb_bounds_xyxy_excluding_max": null,
+        "max_absolute_channel_delta": 0
+      },
+      "changed_free_surface_height_cells": 0,
+      "changed_paint_amount_cells": 0
+    },
+    "door": {
+      "crop_xywh": [
+        278,
+        72,
+        268,
+        398
+      ],
+      "rgb": {
+        "changed_rgb_pixels": 0,
+        "changed_rgb_bounds_xyxy_excluding_max": null,
+        "max_absolute_channel_delta": 0
+      },
+      "changed_free_surface_height_cells": 0,
+      "changed_paint_amount_cells": 0
+    },
+    "rail": {
+      "crop_xywh": [
+        24,
+        320,
+        202,
+        418
+      ],
+      "rgb": {
+        "changed_rgb_pixels": 0,
+        "changed_rgb_bounds_xyxy_excluding_max": null,
+        "max_absolute_channel_delta": 0
+      },
+      "changed_free_surface_height_cells": 0,
+      "changed_paint_amount_cells": 0
+    }
+  },
+  "cold_replay": {
+    "method": "Exported journal and replayed the complete study with paint.py measure, without a checkpoint.",
+    "decoded_default_light_rgb": {
+      "changed_rgb_pixels": 0,
+      "changed_rgb_bounds_xyxy_excluding_max": null,
+      "max_absolute_channel_delta": 0
+    },
+    "changed_cells_per_native_field": {
+      "occupied": 0,
+      "amount": 0,
+      "mobile": 0,
+      "tooth": 0,
+      "tracer": 0,
+      "bound": 0,
+      "bound_tracer": 0,
+      "ground_um": 0,
+      "free_surface_um": 0,
+      "firm_surface_um": 0,
+      "buried": 0,
+      "buried_tracer": 0,
+      "mobile_tracer": 0
+    },
+    "rendered_rgb_sha256": "d1094e040643b9f5d90db88dc4a50d92b2ec45b7cdbcd35572a9175dce6e6fa1",
+    "replayed_rgb_sha256": "d1094e040643b9f5d90db88dc4a50d92b2ec45b7cdbcd35572a9175dce6e6fa1"
+  }
+}
