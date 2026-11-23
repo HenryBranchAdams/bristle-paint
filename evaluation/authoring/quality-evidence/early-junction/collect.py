@@ -43,6 +43,8 @@ def checked_junction(study, finish, archive, observations):
     if not junction:
         return None
     crop, guard = junction["crop"], junction["guard"]
+    if isinstance(guard, dict):
+        guard = guard["crop"]
     before, after = junction["before_revision"], junction["after_revision"]
     if not 0 < before <= after <= len(study["actions"]):
         raise ValueError("invalid checkpoint revisions")
@@ -138,10 +140,11 @@ def collect(source, output):
             final_png_sha256=pilot.digest(output / "finish.png"),
             actions_sha256=pilot.digest(output / "actions.jsonl"),
         )
-        try:
-            receipt["junction_check"] = checked_junction(study, finish, output, observations)
-        except (KeyError, TypeError, ValueError) as error:
-            receipt["junction_check_error"] = str(error)
+        if receipt["condition"] == "candidate":
+            try:
+                receipt["junction_check"] = checked_junction(study, finish, output, observations)
+            except (KeyError, TypeError, ValueError) as error:
+                receipt["junction_check_error"] = str(error)
     pilot.save(output / "receipt.json", receipt)
 
 
