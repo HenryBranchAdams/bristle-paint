@@ -58,6 +58,21 @@ Use a seeded sponge for irregular dabs and short foliage edges. Rotate the same 
 
 For distinct, stronger tracks use `"firm-sparse-v1"` in the study’s `brush_profiles` map. Use `"compliant-dense-v1"` for wider, lower-relief contact at moderate pressure. The profiles change capacity, so match the supplied paint when comparing the marks. [Profile settings and matched loads](outputs/paint-physics/Brush-profiles.md)
 
+## Choose a wet reworking recipe
+
+Use a fresh observation to name the working area and the neighboring shape to preserve. Check the saved head, tool width, retained load and age of the passage. Fork at that head, and inspect both rectangles after one pass.
+
+| Intended mark | Starting move |
+| --- | --- |
+| Lay in a mass | Load a flat on prepared ground. Lead in at low pressure, set the broad face across the pull and taper at the exit. |
+| Drag a wet edge | Wipe the flat into disposal, then use a short oblique pull with moderate pressure along the edge. Inspect the thinner edge and the paint carried out of it. |
+| Pick up and print | Touch the tagged wet donor with a clean sponge, lift to zero pressure, then make a new dab at a separate receiver. Try a second print before reloading or wiping. |
+| Lower a knife ridge | Clean the knife, angle the edge, and run a firm bounded pass across the fresh ridge. Check both lowering and the displaced paint beside the mark. |
+| Thin with a pad | Start with an empty pad and drag through the wet veil. Check the exposed underpainting. Place the next color with a separate charged brush. |
+| Scumble | On dry prepared relief or set paint, leave a small charge on the flat, then skim with light pressure. Inspect whether the underlying value still reads through the film. |
+
+A canvas lift is a `stroke` with a pad, sponge, blade or brush. A tool `wipe` discards its retained load. End the pickup gesture with zero pressure and start the receiving gesture separately when your intent is to lift and recontact. For a continuously pressed turn, keep its true pose history and check actual pickup before counting on carry. The saved oil-fast brush remains the general starting point. [Runnable recipes, controls and Cutbank revision](evaluation/wet-recipes/README.md) · [Pressed-return limits](outputs/paint-physics/Pressed-return-resolution.md)
+
 ## Revise a gesture from feedback
 
 Read saved setup and recent actions with `{"op":"context"}` in the live process. To recover the crossing above, send `{"op":"context","action_revision":5}` or run this from a new shell.
