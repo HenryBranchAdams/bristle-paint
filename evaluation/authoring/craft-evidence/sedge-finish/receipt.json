@@ -1,0 +1,44 @@
+{
+  "issue": 33,
+  "title": "The Light Left on the Table",
+  "brief_id": "orange",
+  "trial_type": "Critique follow-up",
+  "git_source": "86c1ece00dde7dccdbba9fa6a3f827eccc79e10b",
+  "original_trial_commit": "28dfce4c3175422c02916e70f5c1b086e143575f",
+  "native_kernel": "b5829fc333f6fc1a",
+  "source_revision": 858,
+  "source_digest": "c31c2ef2bd6e3dd2b1ee2c52bdd5b9fed9a7eaa68df411195486d37cbd8c568a",
+  "source_png_sha256": "c72c7a1ed4bb2bd7da91c8fc06ed644acb65d97b512cecb7cf038effd2861006",
+  "final_revision": 860,
+  "final_digest": "5cd42be562992bdf2005eb67c025f4e96afff4daffa7dfc6fe1b7f2d2c3072f0",
+  "final_png_sha256": "aec9d4daa7a14acebbdd584caf55b0bd14eeb85c1699deab7948a7326a197319",
+  "actions_sha256": "af7ecb7804ff31b05ae1e4d9d147bafd6c722dd3b557c10fbb1d6f50060c8f27",
+  "edit_actions": 2,
+  "crop_units": "Native canvas pixels as [x, y, width, height].",
+  "target_crop": [
+    203,
+    213,
+    77,
+    100
+  ],
+  "protected_crop": [
+    8,
+    366,
+    129,
+    34
+  ],
+  "changed_pixel_bounds": [
+    211,
+    231,
+    57,
+    70
+  ],
+  "chosen_tools": [
+    "fine brush (8 px)"
+  ],
+  "comparison": "Matched full 300 × 480 renders and unscaled crops from those renders under the default light.",
+  "target_observation": "At 858, stacked square ends interrupt the turn into the cup base. The short tapered pull links the turn at native size. At full view, the cup holds its volume and its lower edge still merges into shadow.",
+  "protected_observation": "The olive foreground fold below the fruit keeps its broad light and dark trough. Every pixel in the protected crop matched. The fruit also matched.",
+  "decision": "Keep the shorter and darker pull so the bend reads without a rim of light along the side. The earlier, longer fine-brush pass was rejected because its bright hook overemphasized the edge.",
+  "replay_verification": "On a fresh fork at revision 858, apply the two entries in actions.json in order. For a blank-study replay, append them to the original 858-action array. The fresh fork reproduced revision 860, its journal digest, and the full, target, and protected PNGs byte for byte."
+}
