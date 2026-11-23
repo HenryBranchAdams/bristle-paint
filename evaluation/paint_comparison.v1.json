@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "matching": {
+    "visible_width_relative_tolerance": 0.15,
+    "physical_scale_relative_tolerance": 0.05,
+    "tuned_attempt_limit": 3,
+    "coordinate_system": "canvas pixels, top-left origin, x right, y down",
+    "pressure_semantics": "Normalized device command; equal values do not imply equal force.",
+    "height_comparison": "Qualitative only until scale, units, datum and paper inclusion are independently reconciled."
+  },
+  "operations": {
+    "depletion": {
+      "procedure": "One loaded stroke without recharge; preserve direction and pressure ramp. Inspect body, tail, grain and coverage.",
+      "bristle": ["visual-profile", 2],
+      "limitation": "The terminal taper also includes pressure release; isolate pressure from reservoir depletion with a constant-pressure repeat."
+    },
+    "wet-crossing": {
+      "procedure": "Cross the same wet donor color with a wiped or low-load second color; retain the pre-crossing state and record elapsed time.",
+      "bristle": ["visual-cross", 8],
+      "limitation": "Native source uses a calibrated 6 mg reload after wiping; comparable external load is qualitative."
+    },
+    "receiver": {
+      "procedure": "Print on a clean receiver immediately after a wet crossing, without recharge; add a wiped receiver control.",
+      "bristle": ["visual-sponge", 30],
+      "limitation": "The porous tool is a native sponge; substitute tools require a partial match label."
+    },
+    "layer-order": {
+      "procedure": "Make thin-over-thick and thick-over-thin crossings with the same colors, register both crops and inspect flattening and edge transitions.",
+      "bristle": null,
+      "limitation": "No isolated paired order is scored in this packet; retain native-layers as an independent invariant check."
+    },
+    "ground": {
+      "procedure": "Repeat one mark with the same input on smooth and prepared ground. Retain a blank backing and register both crops.",
+      "bristle": null,
+      "limitation": "Prepared-ground evidence is available in visual-profile; a controlled smooth-ground mate remains pending."
+    },
+    "relight": {
+      "procedure": "Freeze one native revision; capture neutral and raking lighting plus a three-position light sweep at fixed camera and geometry.",
+      "bristle": ["visual-cross", 8],
+      "limitation": "Viewer material and export filtering affect appearance; no cross-render of unreconciled commercial fields."
+    },
+    "revision": {
+      "procedure": "Retain the local rim and wall crop before and after a targeted vessel passage; judge the revised edge in painting context.",
+      "bristle": ["visual-vessel", 16],
+      "before": 6,
+      "limitation": "This is an intermediate-to-final passage with multiple painted strokes, not an isolated single change."
+    }
+  }
+}

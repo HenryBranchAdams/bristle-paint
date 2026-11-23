@@ -38,13 +38,13 @@ try {
   }
   for (const job of JSON.parse(await readFile(jobfile))) {
     const data = (await readFile(job.wire)).toString('base64')
-    const { png, backend } = await page.evaluate(async ({ data, flat, profile }) => {
+    const { png, backend } = await page.evaluate(async ({ data, flat, profile, light }) => {
       const { createViewer } = await import('/src/index.ts')
       const viewer = createViewer(document.querySelector('#surface'))
       try {
         viewer.loadSnapshot(Uint8Array.from(atob(data), c => c.charCodeAt(0)))
         viewer.setCamera(profile.camera)
-        viewer.setLight(profile.light)
+        viewer.setLight(light ?? profile.light)
         viewer.setDiagnostics({ flat, unlit: false })
         viewer.render()
         const canvas = document.querySelector('canvas')
@@ -55,7 +55,7 @@ try {
       } finally {
         viewer.dispose()
       }
-    }, { data, flat: job.flat, profile })
+    }, { data, flat: job.flat, profile, light: job.light })
     profile.backend = backend
     await writeFile(job.png, Buffer.from(png, 'base64'))
   }
