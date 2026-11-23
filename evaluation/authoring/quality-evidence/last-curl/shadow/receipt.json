@@ -1,0 +1,22 @@
+{
+  "source_revision": 213,
+  "revision": 219,
+  "revision_id": "49e253855d2d458824024eb482a2fc95b5b522c566b4961b38c43ce666f7aa1f",
+  "strokes_added": 2,
+  "protected_crop": [
+    0,
+    0,
+    300,
+    326
+  ],
+  "protected_sites": 97800,
+  "protected_matches_original_albedo_directional_and_height": true,
+  "changed_bbox_since_source_inclusive": [
+    119,
+    337,
+    161,
+    405
+  ],
+  "exact_replay": true,
+  "image_png_sha256": "9e248ec06c71fee57fe23649a4eb841dc9705963e1c49a22a07147ec97046b11"
+}

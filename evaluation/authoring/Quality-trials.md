@@ -54,6 +54,8 @@ PY
 python3 paint.py render work/last-curl-check/repaired.json work/last-curl-check/repaired.png
 ```
 
+A later attempt to redraw the wax lip and drips added blocky value marks and reached the protected upper region. Two low-contrast pulls along the shadow boundary gave the candle a quieter turn while keeping the lit wax. Revision 219 keeps that edit. The upper 97,800 sites match the original in native albedo, directional color and free-surface height. The big front face still reads smoothly at native size. Append the [two-stroke finishing suffix](quality-evidence/last-curl/shadow/actions.jsonl) after the earlier repair actions to replay the current selection. [Whole comparison](quality-evidence/last-curl/shadow/whole.png) · [Native comparison](quality-evidence/last-curl/shadow/native.png) · [Replay receipt](quality-evidence/last-curl/shadow/receipt.json)
+
 ### Shallow curved edge
 
 ![Four ways to handle a shallow curved edge in native color and raking light](quality-evidence/shallow-rims.png)
