@@ -1,0 +1,17 @@
+{
+  "revision": 465,
+  "revision_id": "cfd03744da06e7dd8fb1719ee0271f8ad2e4b253ef8f5708d8a8260368f1be2a",
+  "checkpoint_status": null,
+  "journal_replayed": "cold-journal.png",
+  "pixel_format": "rgb24",
+  "canvas": [
+    640,
+    800
+  ],
+  "sha256": {
+    "the-back-step.png": "13ce04f39216476561d6ea0b736950596f8186d07534bf8028f03115da4032ae",
+    "cold-journal.png": "13ce04f39216476561d6ea0b736950596f8186d07534bf8028f03115da4032ae",
+    "cold-export.png": "13ce04f39216476561d6ea0b736950596f8186d07534bf8028f03115da4032ae"
+  },
+  "decoded_exact_match": true
+}

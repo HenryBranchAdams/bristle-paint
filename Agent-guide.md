@@ -18,7 +18,7 @@ For original work, use the brief, your imagination and what appears in your own 
 
 ## Finish from visual evidence
 
-- **Make the block-in earn its detail.** Open the actual thumbnail. Check where the eye lands and whether the largest shapes and value changes support the brief. Repair their relationship while the paint is easy to move.
+- **Make the block-in earn its detail.** Open the actual thumbnail. Check where the eye lands, then find the silhouette, opening, overlap or contact the viewer needs to understand a main form. Check a quiet supporting form the same way. If two shapes merge, decide which edge passes in front or where their shared boundary meets the support. Try that change while the painting is still simple. [Early structure in the rain-boot trial](evaluation/authoring/Quality-trials.md#after-the-shower)
 - **Check a key treatment before repeating it.** Decide whether this passage needs new paint, a wet join or paint lifted away. Open the same native crop in standard and raking light if body or texture drives the decision. Use the result to choose contact, pressure and charge for the next strokes. [Paired observation requests](Swatch-sheet.md#try-one-in-the-engine)
 - **Choose the last consequential edit from the whole.** Look at the full painting and a native detail together. Point to the specific edge, light or shape that weakens the intended read and name a passage worth keeping. Try the edit on a fork when two outcomes are plausible. Keep the version that reads better at the size the painting will be seen. [Finish a painting](Finish-a-painting.md)
 
