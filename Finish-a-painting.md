@@ -45,9 +45,11 @@ If a long highlight makes cloth look tubular, name the crease, free edge and con
 
 When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
 
+If a wet pass leaves a sharp color step, compare the native color and height immediately before and after the first stroke that produces it. A visible step with little change in height can come from the order of the wet coats. Try a guarded [live preview](Agent-guide.md#preview-a-stroke-on-the-current-paint) before adding another coat to hide it. [Curtain and snow-dab comparisons](evaluation/authoring/Quality-trials.md#a-wet-turn-and-two-fresh-paintings)
+
 ## Compare and decide
 
-Read the exact head with `context`. Preserve the current journal and try the correction on a fork.
+Read the exact head with `context`. Use a [live preview](Agent-guide.md#preview-a-stroke-on-the-current-paint) to compare a single landing, lift or crossing on the current paint. Preserve the journal and fork it for a correction involving a sequence of marks.
 
 ```sh
 python3 paint.py context painting.sqlite

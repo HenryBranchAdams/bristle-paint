@@ -7,8 +7,6 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import numpy as np
-
 from craft_trials import prepare, write_json
 
 
@@ -24,12 +22,19 @@ BRIEF = (
 def mirrored_heightmap(ground, width, height):
     """Extend or crop the saved grid while preserving its native cell pitch."""
     source_width, source_height = ground["width"], ground["height"]
-    source = np.frombuffer(b64decode(ground["height_um_f32le"]), dtype="<f4")
-    source = source.reshape(source_height, source_width)
-    extension = np.pad(source, ((0, max(0, height - source_height)),
-                                (0, max(0, width - source_width))), mode="symmetric")
-    cells = extension[:height, :width].astype("<f4")
-    return b64encode(cells.tobytes()).decode("ascii")
+    source = b64decode(ground["height_um_f32le"])
+
+    def reflected(index, size):
+        offset = index % (2 * size)
+        return min(offset, 2 * size - offset - 1)
+
+    columns = [4 * reflected(x, source_width) for x in range(width)]
+    row_bytes = 4 * source_width
+    rows = []
+    for y in range(source_height):
+        row = source[y * row_bytes:(y + 1) * row_bytes]
+        rows.append(b"".join(row[x:x + 4] for x in columns))
+    return b64encode(b"".join(rows[reflected(y, source_height)] for y in range(height))).decode("ascii")
 
 
 def make_study(output):

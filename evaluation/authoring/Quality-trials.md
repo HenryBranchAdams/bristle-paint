@@ -346,11 +346,41 @@ A fresh artist painted a winter-white curtain, a quiet old latch and a warm sill
 
 Two forks from revision 222 test the free tip at the jamb. One adds a conspicuous hook. The other gives the whole a more legible taper and leaves an angular dark join in the native crop. An additional pass from that second fork moved the dark cut inward and left a pale ledge. Both the artist and blind reader chose revision 226 for the way the long sweep turns back from the jamb. The local dark notch and a narrow ridge remain visible up close. The saved r226 export rendered byte for byte. [Native comparison](quality-evidence/fold-contact/window/final-tip-comparison.png) · [Whole comparison](quality-evidence/fold-contact/window/final-tip-whole.png) · [Replay and blind judgment](quality-evidence/fold-contact/window/selected-tip-receipt.json)
 
-Rebuild either study from its saved ground and native gestures. The comparison script uses NumPy and the regular `paint.py render` command accepts its output.
+Rebuild either study from its saved ground and native gestures. The regular `paint.py render` command accepts the replay script's output.
 
 ```sh
 python3 evaluation/authoring/fold_contact_replay.py soft-early work/ribbon-early-lift.json
 python3 paint.py render work/ribbon-early-lift.json work/ribbon-early-lift.png
 python3 evaluation/authoring/fold_contact_replay.py window-glaze work/the-north-room.json
 python3 paint.py render work/the-north-room.json work/the-north-room.png
+```
+
+## A wet turn and two fresh paintings
+
+The artists started from the same authoring guide and independently chose their marks. First Water studies a horse meeting the water in a stone trough. Last Car in the Snow studies warm glazing through moving snow. Each built a visible block-in, made a local comparison on the live paint and saved the alternate. A fresh reader saw the whole and native crops with anonymous labels.
+
+| Study | What held up | What still needs work |
+| --- | --- | --- |
+| [First Water](quality-evidence/edge-turn/water/selected.png) | The artist kept the earlier forehead release and the quieter trough side. The reader narrowly preferred the selected finish for the way it holds the stone together, and found the earlier finish's small reflected accent clearer at the muzzle. | At native size the forehead still turns through too few planes. The muzzle needs a more coherent break in the water, and the rim and inner wall need to describe the trough thickness. [Comparison](quality-evidence/edge-turn/water/blind.png) · [Earlier release and carried contact](quality-evidence/edge-turn/water/load-turn.png) |
+| [Last Car in the Snow](quality-evidence/edge-turn/rail/selected.png) | The canopy and curving rails make a strong entrance into the warm train. A narrower jamb softens the meeting with the glazing locally. The blind reader tied the two versions. | Glass, bumper and rear housing have similar edge softness. The bench feet and adjoining bank need a clearer meeting with the snow. The broad rectangular color patches persist when shading is disabled. [Comparison](quality-evidence/edge-turn/rail/blind.png) · [Native detail](quality-evidence/edge-turn/rail/native.png) |
+
+Neither painting met the reader's finish bar at native size. Both selected journals rendered byte for byte through a separate CLI process. Live previews of the selected and rejected horse contacts matched the committed native images, and the protected stone crop held in color, amount and relief. The selected train preview matched the committed crop, and the distant bench and rail held under both lights. [Horse replay](quality-evidence/edge-turn/water/replay-receipt.json) · [Train replay](quality-evidence/edge-turn/rail/replay-receipt.json)
+
+### Locate the step in The North Room
+
+The dark cut in the curtain first appears in the broad wet finishing stroke at revision 220. From revision 219, the live preview reproduced the original and compared an earlier lift, held angle, half-pixel shift and shorter turn against the same paint. They left the latch unchanged in color, paint amount and free-surface height. The previews returned in 1.8–2.0 seconds on this host at 840 × 650. Playing the last six actions after the earlier lifts and a zero-contact control showed the tradeoff. The original and moderate lift held the sweep best and retained the notch. The stronger alternatives interrupted the light passage. The selected curtain remains revision 226. [Stroke-by-stroke crop](quality-evidence/edge-turn/window/trace.png) · [Live previews](quality-evidence/edge-turn/window/live-previews.png) · [Finished comparison](quality-evidence/edge-turn/window/blind.png)
+
+The step persists in albedo. In a fixed 43 × 53 crop at `[662,231,43,53]`, 766 sites darkened by more than 24 sRGB levels on average across the channels while their free surface rose by a mean 0.061 µm. Instrumenting a private copy of the kernel reproduced the decoded crop exactly. At 457 of those sites, the layer regrouping itself darkened the point by more than 24 levels before any transfer, with unchanged paint depth to floating-point precision. A zero-time kernel probe reproduces the mechanism with three wet strata: contact folds the middle coat into the older buried reservoir and changes the composite RGB while keeping total paint and donor. This gives a bounded test for a future ordered-coat fix. [Measured sites](quality-evidence/edge-turn/window/contact-trace.csv) · [Kernel probe](quality-evidence/edge-turn/window/merge_probe.cpp)
+
+An independent train case needs its own diagnosis. Between revisions 408 and 409, a short move of the 8 px liner changes a 39 × 37 region in intrinsic color. Height changes above 2 µm occupy 9 × 7 pixels. The source could include work over a larger region during a stroke or material updates that change the optical stack. [Before, after and amplified delta](quality-evidence/edge-turn/rail/sky-microstroke.png) · [Measured patches](quality-evidence/edge-turn/rail/sky-receipt.json)
+
+Use the regular CLI to rebuild the selected paintings or pass `--variant` to repeat the control. A recipe records the support, settings and exact native actions.
+
+```sh
+python3 evaluation/authoring/edge_turn_replay.py water work/first-water.json
+python3 paint.py render work/first-water.json work/first-water.png
+python3 evaluation/authoring/edge_turn_replay.py rail work/train-snow-dab.json --variant sky-409
+python3 paint.py render work/train-snow-dab.json work/train-snow-dab.png
+python3 evaluation/authoring/edge_turn_replay.py window work/curtain-earlier-lift.json --variant earlier_lift
+python3 paint.py render work/curtain-earlier-lift.json work/curtain-earlier-lift.png
 ```

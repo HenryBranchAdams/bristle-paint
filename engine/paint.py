@@ -30,7 +30,7 @@ import backings
 from film_view import FilmView
 from texture_replay import write_replay
 import relief_replay
-from restart import MIB, restore_checkpoint, save_checkpoint
+from restart import MIB, native_stream, restore_checkpoint, save_checkpoint
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
@@ -333,6 +333,7 @@ def capabilities(config=None, history_engine=None):
             action_schema="engine/engine.py#Engine.apply",
             wet_tool_action_schema="engine/engine.py#Engine.apply_wet_tool",
             session_request_schema="engine/paint.py#Session.handle",
+            stroke_preview="preview-stroke",
         ),
     )
 
@@ -474,6 +475,26 @@ def fork(source, revision, destination):
     finally:
         src.close()
     return dict(session=str(destination.resolve()), revision=end)
+
+
+def preview_rgb_change(before, after, crop):
+    """Count changed RGB sites and bound them in material coordinates."""
+    left, top, width, height = crop
+    xmin, ymin, xmax, ymax = width, height, 0, 0
+    sites = 0
+    stride = 3 * width
+    for y in range(height):
+        start = y * stride
+        if before[start:start + stride] == after[start:start + stride]:
+            continue
+        for x in range(width):
+            pos = start + 3 * x
+            if before[pos:pos + 3] != after[pos:pos + 3]:
+                sites += 1
+                xmin, ymin = min(xmin, x), min(ymin, y)
+                xmax, ymax = max(xmax, x + 1), max(ymax, y + 1)
+    bounds = [left + xmin, top + ymin, left + xmax, top + ymax] if sites else None
+    return dict(changed_sites=sites, bounds_xyxy_exclusive=bounds)
 
 
 class Session:
@@ -721,6 +742,64 @@ class Session:
         self.verify_pending_history()
         return dict(revision=row["rev"], revision_id=row["digest"], image=str(target), **stats)
 
+    def preview_stroke(self, message):
+        """Try one stroke and its loading on an isolated copy of the live paint."""
+        fields(message, ("op", "actions", "crop", "light", "guard_crop",
+                         "if_revision", "if_revision_id"), "preview-stroke")
+        actions = message.get("actions")
+        if (not isinstance(actions, list) or not actions
+                or any(not isinstance(action, dict) for action in actions)
+                or any(action.get("op") not in ("load", "wipe") for action in actions[:-1])
+                or actions[-1].get("op") != "stroke"):
+            raise ValueError("preview actions must end in one stroke, optionally preceded by loads or wipes")
+        revision_guard = message.get("if_revision")
+        if revision_guard is not None:
+            number(revision_guard, "if_revision", 0, 2**53-1, True)
+        crop, guard = message.get("crop"), message.get("guard_crop")
+        self.validate_crop(crop)
+        self.validate_crop(guard)
+        light = message.get("light")
+        if light is not None:
+            light = light_config(light, self.config["canvas"])
+        guard_fields = ("amount", "free_surface_um") if "ground_map" in self.config["canvas"] else ("amount",)
+        with tempfile.TemporaryFile() as snapshot:
+            with self.db:
+                self.db.execute("BEGIN")
+                self.check_edit_head(revision_guard, message.get("if_revision_id"))
+                self.sync()
+                reference = self.engine
+                revision, digest, tagged = self.revision, self.digest, reference.tracer_in_use
+                rectangle = reference.rectangle(crop)
+                before = reference.pixels(crop, light=light)
+                paint_before = paint_summary(reference, crop)
+                if guard is not None:
+                    guard_rgb = reference.pixels(guard, light=light)[2]
+                    guard_state = {key: reference.surface(key, guard) for key in guard_fields}
+                native_stream(reference, snapshot, True)
+            snapshot.seek(0)
+            with session_engine(self.config) as trial:
+                native_stream(trial, snapshot, False)
+                trial.tracer_in_use = tagged
+                for action in actions:
+                    trial.apply(action)
+                after = trial.pixels(crop, light=light)
+                result = dict(revision=revision, revision_id=digest, crop=list(rectangle),
+                              rgb_change=preview_rgb_change(before[2], after[2], rectangle),
+                              paint_before=paint_before, paint_after=paint_summary(trial, crop),
+                              trial_stats=trial.stats())
+                if guard is not None:
+                    result["guard"] = dict(
+                        crop=guard,
+                        rgb_equal=guard_rgb == trial.pixels(guard, light=light)[2],
+                        **{key + "_equal": value == trial.surface(key, guard)
+                           for key, value in guard_state.items()},
+                    )
+        folder = self.previews / ("trial-" + uuid.uuid4().hex)
+        original, candidate = folder / "before.png", folder / "after.png"
+        atomic_write(original, png(before))
+        atomic_write(candidate, png(after))
+        return dict(result, before_image=str(original), image=str(candidate))
+
     def handle(self, message):
         if not isinstance(message, dict):
             raise ValueError("send one JSON object per line")
@@ -734,6 +813,8 @@ class Session:
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
+        if op == "preview-stroke":
+            return self.preview_stroke(message)
         if op == "turn-lift":
             fields(message, ("op","stroke","widths","degrees"), op)
             prepared, receipt = turn_lift_stroke(message.get("stroke"), self.config,

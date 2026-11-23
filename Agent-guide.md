@@ -144,6 +144,18 @@ A live `observe` with a crop and a brush `inventory` are the usual paint–inspe
 
 An edit receipt with `ok: true`, its revision and a `preview_error` means the stroke was saved. Observe the current painting or retry with the same request ID to recover the preview.
 
+### Preview a stroke on the current paint
+
+Use `preview-stroke` to try a landing, lift, or new contact at the live head. Supply one stroke with any preceding load or wipe actions as ordinary native action bodies. Set the expected revision to the head you inspected. Replace the coordinates below with the working crop and, if useful, a separate crop to check for spill.
+
+```jsonl
+{"op":"preview-stroke","if_revision":12,"actions":[{"op":"load","brush":"flat","color":"#ad6343","amount":0.55},{"op":"stroke","brush":"flat","points":[[0,80,100,0,85],[40,94,102,0.46,85],[176,143,116,0.42,102],[225,163,123,0,115]]}],"crop":[60,72,127,78],"guard_crop":[25,25,24,28]}
+```
+
+Open `before_image` and `image` at native size. `rgb_change` counts the visible changes and gives their canvas bounds within the requested crop. The optional guard tests exact RGB, paint amount and, on a mapped ground, free-surface height. Use the same `light` setting for both views when checking relief. `trial_stats` includes simulated pickup, deposition and retained paint.
+
+The trial uses a temporary copy of the live native state, including the wet layers and held charge. This uses memory for a second canvas while the stroke runs. The reply identifies the source head. Send the chosen actions as normal guarded edits to add them to the journal.
+
 ## Resume a long painting
 
 Enable a local checkpoint budget if you need to close a dense painting and keep painting later. For a new painting, add the same option to the `--oil-fast` command above.

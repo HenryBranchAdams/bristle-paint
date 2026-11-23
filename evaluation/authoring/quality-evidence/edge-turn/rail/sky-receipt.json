@@ -1,0 +1,326 @@
+{
+  "sky-409": {
+    "r_before": 408,
+    "r_after": 409,
+    "before_head": "353cdaeadde512d0da54c6dbc4ccc19e84503859e66dac062c225d5938cf8941",
+    "after_head": "ff53d90c84b3727973c9f8c77447c36328dadc861f274abeb6ba7ecd3f35b304",
+    "center_xy": [
+      144.72,
+      69.0
+    ],
+    "crop_xywh": [
+      117,
+      42,
+      60,
+      60
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      125,
+      50,
+      164,
+      87
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      140,
+      65,
+      149,
+      72
+    ],
+    "far_rgb_sites": 736,
+    "far_low_geom_rgb_sites": 683,
+    "far_low_geom_abs_rgb_ge_4_sites": 581,
+    "far_low_geom_abs_rgb_mean": 11.106881405563689,
+    "far_low_geom_abs_rgb_max": 22,
+    "far_low_geom_mean_height_delta_um": -0.005281810183078051,
+    "far_low_geom_mean_fixed_depth_delta": 0.0973769873380661,
+    "whole_crop_mean_height_delta_um": -0.0637931153178215
+  },
+  "sky-439": {
+    "r_before": 438,
+    "r_after": 439,
+    "before_head": "ec208218e8d54226f26579732540a5f9d23d32c9defb230f71072a6ab12f4d16",
+    "after_head": "cc8c06b7096d35b55c66213b3f54e821bdf6f7f4413be31ee577960e4382a6e1",
+    "center_xy": [
+      201.37,
+      36.33
+    ],
+    "crop_xywh": [
+      172,
+      9,
+      59,
+      61
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      180,
+      27,
+      222,
+      55
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      196,
+      32,
+      205,
+      40
+    ],
+    "far_rgb_sites": 138,
+    "far_low_geom_rgb_sites": 126,
+    "far_low_geom_abs_rgb_ge_4_sites": 67,
+    "far_low_geom_abs_rgb_mean": 3.574074074074074,
+    "far_low_geom_abs_rgb_max": 9,
+    "far_low_geom_mean_height_delta_um": -0.006418992765247822,
+    "far_low_geom_mean_fixed_depth_delta": 0.6971442103385925,
+    "whole_crop_mean_height_delta_um": -0.06625232100486755
+  },
+  "sky-453": {
+    "r_before": 452,
+    "r_after": 453,
+    "before_head": "535fd6a747181f0d02d6510f2ade219d82edb6a7a942f9301c7dda4307b761ad",
+    "after_head": "bc1254ff5c277b309a788310d962f8bdbd56737177e4e5eb0c9d2d3a4697c960",
+    "center_xy": [
+      235.19,
+      90.38
+    ],
+    "crop_xywh": [
+      208,
+      62,
+      63,
+      60
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      214,
+      70,
+      256,
+      106
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      228,
+      83,
+      242,
+      97
+    ],
+    "far_rgb_sites": 328,
+    "far_low_geom_rgb_sites": 295,
+    "far_low_geom_abs_rgb_ge_4_sites": 79,
+    "far_low_geom_abs_rgb_mean": 1.9887005649717515,
+    "far_low_geom_abs_rgb_max": 11,
+    "far_low_geom_mean_height_delta_um": 0.0014809106942266226,
+    "far_low_geom_mean_fixed_depth_delta": 0.2252105474472046,
+    "whole_crop_mean_height_delta_um": -0.15987063944339752
+  },
+  "sky-455": {
+    "r_before": 454,
+    "r_after": 455,
+    "before_head": "b07187bd0dd07a6684f409c4b20c8104841dfc766fe6af7ccd8bc3061204ce60",
+    "after_head": "b4ebda0f7a1b8ad65ba5b11cb1dc3495c315d3ae8f9bea874dcae0c8c221b3b5",
+    "center_xy": [
+      157.1,
+      99.63
+    ],
+    "crop_xywh": [
+      129,
+      71,
+      60,
+      61
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      137,
+      80,
+      177,
+      117
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      150,
+      95,
+      163,
+      104
+    ],
+    "far_rgb_sites": 580,
+    "far_low_geom_rgb_sites": 535,
+    "far_low_geom_abs_rgb_ge_4_sites": 337,
+    "far_low_geom_abs_rgb_mean": 8.913395638629284,
+    "far_low_geom_abs_rgb_max": 26,
+    "far_low_geom_mean_height_delta_um": 0.0035704069305211306,
+    "far_low_geom_mean_fixed_depth_delta": 0.34078797698020935,
+    "whole_crop_mean_height_delta_um": -0.12027338892221451
+  },
+  "sky-475": {
+    "r_before": 474,
+    "r_after": 475,
+    "before_head": "c40605da4b2411958b8648b32cc4d0ded51493d63a1d2dc51df72f12f53c95a6",
+    "after_head": "c91c4946f26a400e5836a7bf80bd578b470619faf4c6f47e6b0595e3104d7345",
+    "center_xy": [
+      168.65,
+      89.02
+    ],
+    "crop_xywh": [
+      141,
+      60,
+      60,
+      61
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      148,
+      68,
+      188,
+      106
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      161,
+      80,
+      175,
+      94
+    ],
+    "far_rgb_sites": 591,
+    "far_low_geom_rgb_sites": 519,
+    "far_low_geom_abs_rgb_ge_4_sites": 378,
+    "far_low_geom_abs_rgb_mean": 11.29800899165061,
+    "far_low_geom_abs_rgb_max": 27,
+    "far_low_geom_mean_height_delta_um": 0.012431161478161812,
+    "far_low_geom_mean_fixed_depth_delta": 0.09166554361581802,
+    "whole_crop_mean_height_delta_um": -0.2057095170021057
+  },
+  "sky-514": {
+    "r_before": 513,
+    "r_after": 514,
+    "before_head": "2880c8274a5037e9eaa052f9a4264e9556b48dfbb728448281b70eb9348c50ea",
+    "after_head": "7db8e3f53fbc7de89e6456c212e42f21d1f1ce8666415d487c5c64907dee485e",
+    "center_xy": [
+      196.29,
+      81.01
+    ],
+    "crop_xywh": [
+      169,
+      53,
+      60,
+      61
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      176,
+      60,
+      216,
+      98
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      191,
+      78,
+      200,
+      85
+    ],
+    "far_rgb_sites": 594,
+    "far_low_geom_rgb_sites": 588,
+    "far_low_geom_abs_rgb_ge_4_sites": 398,
+    "far_low_geom_abs_rgb_mean": 8.69671201814059,
+    "far_low_geom_abs_rgb_max": 24,
+    "far_low_geom_mean_height_delta_um": 0.01333924662321806,
+    "far_low_geom_mean_fixed_depth_delta": 0.23778298497200012,
+    "whole_crop_mean_height_delta_um": -0.045649610459804535
+  },
+  "sky-588": {
+    "r_before": 587,
+    "r_after": 588,
+    "before_head": "9176f678da58b9b9e920b32c1e035971dbbbac8477a503138a0d839d5694aaaf",
+    "after_head": "85d77e8b80c31abe290db2333f1ec19ac7b82aa7ba12b34499772c92788e32da",
+    "center_xy": [
+      222.95,
+      96.66
+    ],
+    "crop_xywh": [
+      194,
+      67,
+      60,
+      61
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      201,
+      76,
+      242,
+      114
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      214,
+      88,
+      229,
+      103
+    ],
+    "far_rgb_sites": 1004,
+    "far_low_geom_rgb_sites": 932,
+    "far_low_geom_abs_rgb_ge_4_sites": 749,
+    "far_low_geom_abs_rgb_mean": 7.67274678111588,
+    "far_low_geom_abs_rgb_max": 21,
+    "far_low_geom_mean_height_delta_um": 0.011676386930048466,
+    "far_low_geom_mean_fixed_depth_delta": 0.011340929195284843,
+    "whole_crop_mean_height_delta_um": -0.17424993216991425
+  },
+  "sky-615": {
+    "r_before": 614,
+    "r_after": 615,
+    "before_head": "3c716dc3c437970c44ef556ce05ea13600bcfa059e664243f113e52873056176",
+    "after_head": "52ebcaa6b77f48e08a326445e8bf2e061e1e9d24b7737c83af93bdcb37069282",
+    "center_xy": [
+      210.95,
+      83.49
+    ],
+    "crop_xywh": [
+      183,
+      54,
+      60,
+      61
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      190,
+      62,
+      231,
+      101
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      203,
+      75,
+      218,
+      89
+    ],
+    "far_rgb_sites": 975,
+    "far_low_geom_rgb_sites": 926,
+    "far_low_geom_abs_rgb_ge_4_sites": 720,
+    "far_low_geom_abs_rgb_mean": 8.704103671706264,
+    "far_low_geom_abs_rgb_max": 23,
+    "far_low_geom_mean_height_delta_um": 0.01809319108724594,
+    "far_low_geom_mean_fixed_depth_delta": 0.044971711933612823,
+    "whole_crop_mean_height_delta_um": -0.1954672783613205
+  },
+  "sky-653": {
+    "r_before": 652,
+    "r_after": 653,
+    "before_head": "f9f53986f5d91993a5463dec6b01653ae806dba598dabec8f0fe133321536387",
+    "after_head": "694a709f7846f7ef8ee8c5315da3712d59b43c9f5ebe6e8d50cd57ff97516feb",
+    "center_xy": [
+      179.06,
+      86.92
+    ],
+    "crop_xywh": [
+      152,
+      59,
+      60,
+      61
+    ],
+    "rgb_bounds_xyxy_exclusive": [
+      159,
+      67,
+      199,
+      104
+    ],
+    "height_change_gt_2_um_bounds_xyxy_exclusive": [
+      173,
+      81,
+      184,
+      90
+    ],
+    "far_rgb_sites": 685,
+    "far_low_geom_rgb_sites": 677,
+    "far_low_geom_abs_rgb_ge_4_sites": 379,
+    "far_low_geom_abs_rgb_mean": 7.644017725258493,
+    "far_low_geom_abs_rgb_max": 27,
+    "far_low_geom_mean_height_delta_um": 0.017706025391817093,
+    "far_low_geom_mean_fixed_depth_delta": 0.018822140991687775,
+    "whole_crop_mean_height_delta_um": -0.08366619795560837
+  }
+}

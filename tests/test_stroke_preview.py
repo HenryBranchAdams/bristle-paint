@@ -1,0 +1,100 @@
+"""Check a live preview against the subsequently committed native actions."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from test_relief_replay import cli
+
+
+class StrokePreview(unittest.TestCase):
+    def test_preview_preserves_head_and_material_and_matches_commit(self):
+        with TemporaryDirectory() as temp:
+            journal = Path(temp) / "painting.sqlite"
+
+            def serve(requests, *options):
+                commands = "".join(json.dumps(request) + "\n" for request in requests)
+                return [json.loads(line) for line in
+                        cli("serve", journal, "--context", *options, commands=commands).stdout.splitlines()]
+
+            donor = dict(op="stroke", brush="flat", points=[[0, 82, 85, .7, 90],
+                                                           [190, 151, 86, .7, 90],
+                                                           [225, 161, 87, 0, 90]])
+            crop = [64, 61, 126, 60]
+            guard = [17, 20, 12, 14]
+            _, _, painted = serve([
+                dict(op="load", id="donor", color="#274a87", amount=.88, tracer=1),
+                dict(donor, id="underpaint", preview=False),
+            ], "--oil-fast")
+            path = dict(op="stroke", brush="flat", points=[[0, 81, 98, 0, 98],
+                                                          [38, 95, 95, .57, 98],
+                                                          [205, 170, 83, .66, 90],
+                                                          [228, 180, 80, 0, 90]])
+            load = dict(op="load", color="#ad6343", amount=.79)
+            probe = dict(op="preview-stroke", actions=[load, path], crop=crop, guard_crop=guard,
+                         if_revision=2, if_revision_id=painted["revision_id"])
+            _, before, original_charge, stale, rejected, preview, held, after_charge, after = serve([
+                dict(op="observe", crop=crop), dict(op="inventory", brush="flat"),
+                dict(probe, if_revision=1),
+                dict(probe, actions=[load, dict(path, brush="missing")]),
+                probe, dict(probe, actions=[path]), dict(op="inventory", brush="flat"),
+                dict(op="observe", crop=crop),
+            ])
+            self.assertFalse(stale["ok"])
+            self.assertIn("expected revision 1", stale["error"])
+            self.assertFalse(rejected["ok"])
+            self.assertIn("unknown brush", rejected["error"])
+            self.assertEqual(original_charge, after_charge)
+            self.assertEqual(before, after)
+            self.assertEqual(after["revision"], 2)
+            self.assertEqual(preview["revision_id"], painted["revision_id"])
+            self.assertEqual(preview["guard"], dict(crop=guard, rgb_equal=True, amount_equal=True,
+                                                    free_surface_um_equal=True))
+            self.assertGreater(preview["rgb_change"]["changed_sites"], 0)
+            self.assertGreater(preview["trial_stats"]["last_stroke"]["picked_up"], 0)
+            self.assertGreater(held["trial_stats"]["last_stroke"]["deposited"], 0)
+            self.assertNotEqual(Path(held["image"]).read_bytes(), Path(preview["image"]).read_bytes())
+            self.assertEqual(Path(preview["before_image"]).read_bytes(), Path(before["image"]).read_bytes())
+            _, _, committed = serve([dict(load, id="next-color"), dict(path, id="mark", preview=crop)])
+            self.assertEqual(committed["revision"], 4)
+            self.assertEqual(Path(preview["image"]).read_bytes(), Path(committed["image"]).read_bytes())
+            for key, value in preview["trial_stats"].items():
+                self.assertEqual(value, committed[key], key)
+
+    def test_pad_trial_does_not_keep_the_pickup(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            study, journal = folder / "blank.json", folder / "paint.sqlite"
+            study.write_text(json.dumps({
+                "format": "bristle-paint/2", "seed": 17, "open_seconds": 60,
+                "canvas": {"width": 120, "height": 86, "paper": "#84766b"},
+                "brushes": {"flat": 16},
+                "tools": {"pad": {"kind": "pad", "width": 12, "depth": 10, "capacity": 50}},
+                "actions": [],
+            }))
+            lift = dict(op="stroke", tool="pad", points=[[0, 65, 42, .89, 90]])
+            crop = [49, 26, 38, 29]
+            requests = [
+                dict(op="load", id="blue", color="#376092", amount=.8),
+                dict(op="stroke", id="field", points=[[0, 27, 42, .6, 90], [220, 93, 42, .65, 90]],
+                     preview=False),
+                dict(op="preview-stroke", actions=[lift], guard_crop=[0, 0, 12, 14], crop=crop,
+                     if_revision=2),
+                dict(op="inventory", tool="pad"),
+                dict(lift, id="lift", preview=crop),
+            ]
+            replies = [json.loads(line) for line in cli(
+                "serve", journal, "--study", study, "--context",
+                commands="".join(json.dumps(request) + "\n" for request in requests),
+            ).stdout.splitlines()]
+            _, _, _, trial, inventory, committed = replies
+            self.assertTrue(all(row["ok"] for row in replies), replies)
+            self.assertGreater(trial["trial_stats"]["tools"]["pad"]["load"], 0)
+            self.assertEqual(inventory["load"], 0)
+            self.assertEqual(trial["guard"], {"crop": [0, 0, 12, 14], "rgb_equal": True, "amount_equal": True})
+            self.assertEqual(committed["tools"], trial["trial_stats"]["tools"])
+            self.assertEqual(Path(committed["image"]).read_bytes(), Path(trial["image"]).read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()
