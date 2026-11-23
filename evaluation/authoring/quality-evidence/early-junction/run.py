@@ -30,7 +30,7 @@ def initial_study():
         width=420, height=320,
         height_um_f32le=base64.b64encode(bytes(420 * 320 * 4)).decode("ascii"),
     )
-    study["brushes"] = {"broad": 96, "flat": 52, "mid": 28, "small": 14, "point": 7}
+    study["brushes"] = {"broad": 96, "flat": 52, "mid": 28, "small": 14, "point": 8}
     return study
 
 def stage(folder, brief, condition):
