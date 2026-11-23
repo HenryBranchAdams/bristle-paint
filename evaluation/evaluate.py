@@ -196,7 +196,11 @@ def cases_for(selection):
 
 
 def run(folder, selection):
-    cases = cases_for(selection)
+    return run_cases(folder, selection, cases_for(selection))
+
+
+def run_cases(folder, selection, cases):
+    """Execute an explicit case set using the standard v1 run receipt."""
     if not cases:
         raise SystemExit("unknown case or suite")
     changes = git("diff", "--binary", "HEAD")

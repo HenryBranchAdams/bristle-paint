@@ -21,6 +21,22 @@ python evaluation/paint_comparison.py work/paint-comparison/native work/paint-co
 
 Open the packet's `report.md` and `comparison.json`. The existing v1 receipt is the source for execution and artifact identity. The packet verifies files and native registration, references BRSL and measurement ZIPs, records input actions and renderer identity, and adds overview, 1:1 detail and raking views. The relight case also includes neutral and two additional raking azimuths on the same native state. Numerical height matching is disabled for commercial evidence. Bristle includes backing in unlit appearance and ground in its height, while Rebelle bump excludes paper texture. Subtraction of Bristle's colocated ground yields paint-only thickness in µm. Cross-render only if those fields, orientation, units and datum can be independently reconciled. Performance and physical validation belong to their existing receipts.
 
+## Controlled Bristle pairs in v2
+
+[Protocol v2](paint_comparison.v2.json) pins the four opt-in study documents and the v1 parent hash. The shared run receipt remains version 1. The default command above still builds v1 packets from existing visual receipts. Motion IO still uses its v1 depletion fixture and verification command.
+
+```sh
+BRISTLE_CHROMIUM=/usr/bin/chromium python evaluation/paint_comparison.py \
+  work/paint-comparison/native-v2 work/paint-comparison/packet-v2 --protocol-version 2 --capture
+```
+
+To render from that retained native receipt with another viewer checkout, omit `--capture` and use a fresh packet directory with `--viewer`. The run keeps each checkpoint's BRSL and measurement ZIP. The packet links both arms and both checkpoints with native unlit overviews, registered 1:1 crops and matched raking views. The comparison JSON retains input actions, archive and image hashes, camera/lighting, physical pitch, timing and regional field measurements.
+
+- **Smooth/prepared.** 140 × 120 px at 100 µm/px, detail `[16, 39, 110, 42]` in top-left native pixels. Both arms use the same primed-canvas backing, 1 mm sample grid, 26 px brush, seed, 0.5184 mg charge and 430 ms gesture. The synthetic smooth control has a zero-height mapped plane. The synthetic prepared proxy uses the ±7 µm analytical cosine relief from `bench/brush_profiles.py:study`, sampled on a 14 × 12 grid. The blank checkpoint follows loading and precedes contact. These are representative supported settings. The real-ground investigation is tracked in [#23](https://github.com/HenryBranchAdams/bristle-paint/issues/23).
+- **Layer order.** Same planar ground and resolution, detail `[44, 37, 52, 46]`. Reverse the horizontal red 0.5184 mg and vertical blue 0.2784 mg passes, each 430 ms with the same per-pass pressure commands and geometry across arms. Wipe the brush and wait 105 simulated seconds between passes. The archived base is model-set under the same age rule. The top coat is fresh. The packet checks ordered paint-only thickness on the intersection of the saved base footprints and separately records age-weighted mobility. Color, thickness and orientation stay attached to each pass. One color pair and waiting interval give no general layer-order or physical-curing claim.
+
+Native height summaries subtract each specimen's colocated ground. Mobility is the ratio of the model's age-weighted mobile depth to stored amount in the crop. These descriptive measurements are separate from visual preference, commercial matching and performance.
+
 ## Optional Motion IO fixture
 
 The exporter covers only the development pressure-ramp specimen. It schedules commands on a 5 ms timeline and retains the seed, pitch, path and source identity. It uses `NEW_ARTWORK`, `SET_RANDOM_SEED`, `SET_BRUSH`, `POINTER_PRESS/MOVE/RELEASE`, `SAVE` and `BOOKMARK`. Frame offsets describe fixture timing. Actual wall-clock timing and oil response are pending validation. Motion IO is a separate application. Its frame JSON and stdout completion protocol differ from Pro WebSocket messages. WebSocket file events require 8.3 or later and 8.4 uses loopback and restricts file paths. `rotate_multi_color_brush` is documented as Motion IO only. `show_wet` is WebSocket only. The documented fluid `SIMULATION` event applies to watercolor, inks and water. [JSON events](https://www.escapemotions.com/products/rebelle/motionio_doc/reference/json_events_reference/) · [Pro WebSocket manual](https://www.escapemotions.com/products/rebelle/manual/8.4/starting-painting/websocket/)
