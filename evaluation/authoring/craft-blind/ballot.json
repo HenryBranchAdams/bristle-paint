@@ -1,0 +1,67 @@
+{
+  "packet": "d8fdd69919e72825c973dab805c2e3d9",
+  "rubric": "visual/1",
+  "reviewer": "",
+  "rows": [
+    {
+      "pair": "pair-001",
+      "dimension": "material",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "marks",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "edges",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "composition",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-001",
+      "dimension": "defects",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "material",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "marks",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "edges",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "composition",
+      "choice": "",
+      "reason": ""
+    },
+    {
+      "pair": "pair-002",
+      "dimension": "defects",
+      "choice": "",
+      "reason": ""
+    }
+  ]
+}
