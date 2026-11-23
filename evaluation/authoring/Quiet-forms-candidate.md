@@ -1,0 +1,7 @@
+## Finish the quiet forms
+
+After the block-in, choose a secondary form whose failure would undermine the picture. In the full painting, trace where it turns, where it is interrupted by a nearer form and where it meets the surface holding it. Keep only the cues the scene needs. In shadow, a small value change and one firm junction may be enough. In a spare painting, a deliberate lost edge works when the rest of the shape tells the viewer where it goes.
+
+At native size, look for construction marks accidentally taking over this form. If fragments make a continuous edge read as individual stamps, try a single path that carries the turn, then lose it deliberately or reserve a shorter light for the part that catches it. If stacked bands interrupt a curved plane, try a stroke along the turn or a small wet join across those bands. Set down the actual contact before repeating a mark. Look at how the brush lands, travels and leaves, and use what the next pull from its charge actually gives you. If a mass floats, see where the contact shadow starts before adjusting the subject's contrast.
+
+At the end, open the whole, the focal passage and that secondary form. A recognized subject can still have an unresolved turn or junction. If a visible defect matters to the brief, try a local correction and compare the changed passage alongside its neighbor. Keep the result that helps the entire painting.

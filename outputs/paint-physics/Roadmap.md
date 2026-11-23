@@ -46,7 +46,7 @@ A fresh cloud artist used the public tools and oil-fast to paint *Last Tack*. It
 
 ## Agent painting craft
 
-An agent starts with the capabilities of its actual journal, selects an artistic principle from museum oil paintings and judges the work against the brief at three scales. The entry route is shared by original authoring and revision. There is room for different styles, quiet resolved areas, and deliberate procedural planning. [Agent entry route](../../Agent-guide.md#finish-from-visual-evidence)
+An agent starts an original painting from the brief and imagination, chooses tools from its actual journal and judges the work at three scales. The finish workflow is shared by original authoring and revision. There is room for different styles, quiet resolved areas and deliberate procedural planning. [Agent entry route](../../Agent-guide.md#paint-from-imagination)
 
 | Issue | Checkpoint |
 | --- | --- |
@@ -56,6 +56,8 @@ An agent starts with the capabilities of its actual journal, selects an artistic
 | [#33 Fresh authoring trial](https://github.com/HenryBranchAdams/bristle-paint/issues/33) | Complete. Four original journals on two matched briefs. Both reviewers favored the guided street scene and split on the still life. A targeted cup-edge edit replayed without affecting the rest of the painting. [Trial and evidence](../../evaluation/authoring/Craft-trial.md) |
 
 The floodgate follow-up produced distinct layouts and handling from fog and sun briefs with the same kit. Both artists still reloaded frequently. The same-load water comparison gives artists an executable way to choose when the later marks should keep their strength or fade. [Contrasting briefs and eight matched pulls](../../evaluation/authoring/Craft-trial.md#test-whether-handling-follows-the-brief)
+
+The active quality work starts with the candle and saucer in *The Last Curl*. Preserve the smoke while rebuilding the quiet objects' form, edges and contact. Carry techniques that survive the comparison into fresh paintings on different briefs. Review the whole and the weaker native passages before promoting a technique into the default guide. [Quality trial plan](../../evaluation/authoring/Quality-trials.md)
 
 ## Evaluation and release checks
 
