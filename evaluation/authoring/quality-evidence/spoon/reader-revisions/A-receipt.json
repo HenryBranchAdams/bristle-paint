@@ -1,0 +1,61 @@
+{
+  "original": {
+    "start_revision": 0,
+    "end_revision": 421,
+    "start_revision_id": "e2ebc2c7c12ada0861b01205f99a81269761b874727e8c04141833b5d7fc5102",
+    "end_revision_id": "c160e3ad21228f44a1900351c963791729fb5b412b28fb8421ee4269e4ea3c66",
+    "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528"
+  },
+  "reader_revision": {
+    "start_revision": 421,
+    "end_revision": 432,
+    "start_revision_id": "c160e3ad21228f44a1900351c963791729fb5b412b28fb8421ee4269e4ea3c66",
+    "end_revision_id": "6ba23f69372fdd7986e6fe308354afcf6387bc21dd8ad536c50dac1d56c3bc24",
+    "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528"
+  },
+  "added_actions": {
+    "load": 5,
+    "stroke": 5,
+    "wipe": 1
+  },
+  "revised_live_and_cold_rgb_match": true,
+  "cold_and_live_png_bytes_match": true,
+  "revised_rgb_sha256": "91e3ac76a1dcd373a59b37558658e970bf9d3f4a322dd49b55d4175fcf0bb83e",
+  "protected_bowl_crop": [
+    103,
+    371,
+    243,
+    481
+  ],
+  "protected_bowl_exact": true,
+  "quiet_cup_exact": true,
+  "difference_bounds_box": [
+    264,
+    490,
+    371,
+    581
+  ],
+  "changed_pixels": 5224,
+  "inspected_display_luma": {
+    "under_crest": {
+      "pixel_box": [
+        283,
+        508,
+        303,
+        522
+      ],
+      "original": 123.653,
+      "revised": 104.403
+    },
+    "behind_crest": {
+      "pixel_box": [
+        320,
+        539,
+        351,
+        552
+      ],
+      "original": 120.48,
+      "revised": 124.373
+    }
+  }
+}

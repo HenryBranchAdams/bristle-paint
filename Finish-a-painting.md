@@ -51,6 +51,8 @@ Replace `REVISION` with the saved revision number and check that the fork opened
 
 Open the actual before and after images at matching scale, crop, lighting and sampling. Put the two full paintings next to each other and see which delivers the brief. Use the native crops to explain a change in edge, paint body or texture and to check the protected passage. Keep the candidate when that tradeoff improves the whole. Return to the saved head when the original reads better. Look again after any later marks that cross the edit.
 
+If a reader's observation leads to a close call, let a fresh reader judge the same before and after without the version labels. Ask which visible edge, shadow or turn makes the form easier to understand at both scales. In the spoon studies, two strokes clarified the bowl's reflection in one painting, and the original shadow read better in the other after a new contact was tried. [Matched reader revisions](evaluation/authoring/Quality-trials.md#check-the-readers-correction)
+
 A recognizable block-in gives you enough to judge where the painting needs work. Deliver when the painting reads as intended at thumbnail and full view and the selected native detail supports that read. A spare dusk can finish with broad close values, a few lost edges and one small light. A strongly worked foreground can finish with dense directional marks and raised accents when they describe form and leave the distance quiet. If inspection reveals a consequential defect, work on that defect. If there is no worthwhile correction, record why the current head is ready and deliver it.
 
 ### Finish record
