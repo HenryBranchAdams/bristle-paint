@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "comparison": "fresh original authoring on the previous or integrated guide",
+  "base_guide_commit": "0d3edd834f3a15826022be4ae57256ff61b7b0cd",
+  "base_study": "studies/artist-flat.json",
+  "authoring_minutes_target": 25,
+  "max_edit_actions": 900,
+  "shared_prompt": "Make a finished, original oil painting on the supplied blank using Bristle Paint. Make your own visual decisions within the brief. Use native tool operations for every visible mark. Keep a replayable painting and deliver the final still.",
+  "briefs": {
+    "laundromat": {
+      "title_hint": "The laundromat before dawn",
+      "brief": "Paint a small laundromat seen from across an empty intersection just after rain. One working machine can be made out through the window. Aim for the particular hush of the hour before dawn. Decide yourself how recognizable or spare to make the street and how its light falls.",
+      "size": [480, 300],
+      "seed": 84217,
+      "details_xywh": [[128, 96, 224, 144], [16, 16, 128, 92]]
+    },
+    "orange": {
+      "title_hint": "An orange and a cup",
+      "brief": "Paint an opened blood orange and a dented pewter cup resting on deep green cloth in afternoon side light. Make the scene feel tactile and as though someone has just stepped away. Choose your own viewpoint, composition and treatment of color and marks.",
+      "size": [300, 480],
+      "seed": 84219,
+      "details_xywh": [[60, 144, 180, 192], [16, 352, 104, 104]]
+    }
+  }
+}
