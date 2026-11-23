@@ -40,6 +40,8 @@ python3 paint.py relief-replay still work/paint-surface work/flat-control.png \
   --crop 240 160 448 260 --tilt 13 --light 240.4 46 --flat
 ```
 
+`--profile studio-v2` selects the soft studio comparison. `current-v1` is the default. Use `neutral-v1` to view unlit albedo or `raking-v1` for a lower key. `--light` overrides the named direction. Still and video receipts carry the profile and catalog hash. [Matched lighting study](../../outputs/paint-physics/Studio-lighting.md)
+
 `--sample` selects a still from earlier in the replay. `--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
 
 ## Existing captures and other FFrames projects

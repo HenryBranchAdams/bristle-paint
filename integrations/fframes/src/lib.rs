@@ -1,5 +1,6 @@
 //! Load evolving Bristle Paint relief as FFrames scenes, one native state at a time.
 mod albedo;
+pub mod appearance;
 
 use albedo::{Albedo, Patch, shared_stride};
 use fframes::{
@@ -368,11 +369,12 @@ impl Replay {
 }
 
 fn paint_mesh(geometry: Arc<Geometry>, texture: Arc<Texture>) -> Node {
+    let paint = &appearance::catalog().material;
     let material = Material::standard(Rgb::WHITE)
         .map(texture)
-        .metalness(0.)
-        .roughness(0.73)
-        .clearcoat(0.10);
+        .metalness(paint.metalness)
+        .roughness(paint.roughness)
+        .clearcoat(paint.clearcoat);
     Node::mesh(geometry, material).shadows(true, true)
 }
 

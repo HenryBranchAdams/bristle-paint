@@ -1,0 +1,44 @@
+{
+  "format": "bristle-render-profiles/1",
+  "material": { "metalness": 0, "roughness": 0.73, "clearcoat": 0.10 },
+  "camera": { "perspective_fov_degrees": 26, "azimuth_zero": "+X / canvas right", "azimuth_90": "+Z / canvas down" },
+  "output": { "still_color": "sRGB", "browser_filter": "linear magnification and trilinear mip minification", "fframes_filter": "registered albedo mip levels, continuous at tile boundaries" },
+  "environments": {
+    "panels-v1": {
+      "provenance": "Bristle Paint procedural neutral studio, no external image",
+      "size": [128, 64],
+      "room": 0.055,
+      "panels": [
+        { "direction": [302, 58], "radiance": 2.6, "exponent": 11 },
+        { "direction": [112, 37], "radiance": 0.65, "exponent": 7 }
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "id": "current-v1", "unlit": false, "environment": null, "environment_strength": 0,
+      "browser": { "direction": [240.4, 46], "key": 2.2, "fill": 0.75, "exposure": 1, "tone_mapping": "none", "shadow": 0 },
+      "fframes": { "direction": [217, 43], "key": 1.23, "fill": 2.35, "exposure": 1, "tone_mapping": "linear", "shadow": 0.23 }
+    },
+    {
+      "id": "studio-v1", "unlit": false, "environment": "panels-v1", "environment_strength": 0.75,
+      "browser": { "direction": [240.4, 46], "key": 1.32, "fill": 0.6, "exposure": 1, "tone_mapping": "linear", "shadow": 0.16 },
+      "fframes": { "direction": [240.4, 46], "key": 0.85, "fill": 1.5, "exposure": 1, "tone_mapping": "linear", "shadow": 0.16 }
+    },
+    {
+      "id": "studio-v2", "unlit": false, "environment": "panels-v1", "environment_strength": 0.75,
+      "browser": { "direction": [240.4, 46], "key": 1.32, "fill": 0.6, "exposure": 1, "tone_mapping": "linear", "shadow": 0.16 },
+      "fframes": { "direction": [240.4, 46], "key": 0.85, "fill": 1.5, "exposure": 1, "tone_mapping": "linear", "shadow": 0.16, "environment_strength": 0.18 }
+    },
+    {
+      "id": "neutral-v1", "unlit": true, "environment": null, "environment_strength": 0,
+      "browser": { "direction": [240.4, 46], "key": 0, "fill": 0, "exposure": 1, "tone_mapping": "none", "shadow": 0 },
+      "fframes": { "direction": [217, 43], "key": 0, "fill": 0, "exposure": 1, "tone_mapping": "linear", "shadow": 0 }
+    },
+    {
+      "id": "raking-v1", "unlit": false, "environment": null, "environment_strength": 0,
+      "browser": { "direction": [315, 23], "key": 2.2, "fill": 0.75, "exposure": 1, "tone_mapping": "none", "shadow": 0 },
+      "fframes": { "direction": [315, 23], "key": 1.23, "fill": 2.35, "exposure": 1, "tone_mapping": "linear", "shadow": 0.23 }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { createViewer } from './index'
+import { appearanceCatalog, createViewer } from './index'
 import { connectLiveSurface } from './live-client'
 import ground from '../fixtures/ground.brsl?url&no-inline'
 import load from '../fixtures/load.brsl?url&no-inline'
@@ -21,12 +21,13 @@ async function start() {
   let viewer = createViewer(field('surface'))
   let shown = -1
 
+  const appearance = field<HTMLSelectElement>('appearance')
   const light = field<HTMLInputElement>('light')
   const flat = field<HTMLInputElement>('flat')
   const unlit = field<HTMLInputElement>('unlit')
   const overview = field<HTMLButtonElement>('overview')
   const closeup = field<HTMLButtonElement>('closeup')
-  const displayControls = [overview, closeup, light, flat, unlit]
+  const displayControls = [overview, closeup, appearance, light, flat, unlit]
   field('sample-control').hidden = live
 
   function configure() {
@@ -38,6 +39,7 @@ async function start() {
     if (target < shown) {
       viewer.dispose()
       viewer = createViewer(field('surface'))
+      viewer.setAppearance(appearance.value)
       configure()
       shown = -1
     }
@@ -51,6 +53,12 @@ async function start() {
 
   overview.onclick = () => viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1, aim: undefined })
   closeup.onclick = () => viewer.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: live ? undefined : [74, 60] })
+  appearance.onchange = () => {
+    const profile = appearanceCatalog.profiles.find(p => p.id === appearance.value)!
+    viewer.setAppearance(profile.id)
+    light.value = String((profile.browser.direction[0] + 360) % 360)
+    configure()
+  }
   light.oninput = flat.onchange = unlit.onchange = configure
   configure()
 

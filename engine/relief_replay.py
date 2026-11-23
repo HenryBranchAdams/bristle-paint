@@ -279,7 +279,9 @@ def add_cli(sub):
                             help="detail relative to the captured view")
         render.add_argument("--long-edge", type=int, help="output long edge in pixels (default: native dimensions)")
         render.add_argument("--light", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
-                            default=[217., 43.], help="raking light direction in degrees")
+                            help="override the appearance profile’s key direction in degrees")
+        render.add_argument("--profile", default="current-v1",
+                            help="current-v1, studio-v2, neutral-v1, or raking-v1")
         render.add_argument("--tilt", type=float, default=0, help="camera angle away from top-down in degrees")
         render.add_argument("--camera-azimuth", type=float, default=55, help="direction of camera tilt in degrees")
         render.add_argument("--cpu", action="store_true", help="use the software 3D renderer")

@@ -1,11 +1,12 @@
+use bristle_relief::appearance::{Profile, catalog, catalog_sha256, direction};
 use bristle_relief::{Rect, Replay, Result, Sample, contains};
 use fframes::{
     EncoderOptions, FFramesContext, FFramesLoggerVariant, FFramesMode, FrameScheduler,
     RenderOptions, SegmentWriter, TimeBase, VideoSize, YuvMatrix, concatenator,
     fframes_logger::make_logger,
     three_d::{
-        Aabb, Camera, Light, Node, Pixels, Renderer, Rgb, Scene, Shadow, ToneMapping, Vec3, vec3,
-        vec4,
+        Aabb, Camera, Environment, Light, Node, Pixels, Renderer, Rgb, Scene, Shading, Shadow,
+        ToneMapping, Vec3, vec3, vec4,
     },
 };
 use serde::Deserialize;
@@ -23,7 +24,8 @@ struct ViewOptions {
     output: PathBuf,
     crop: Option<Rect>,
     long_edge: Option<u32>,
-    light: [f32; 2],
+    light: Option<[f32; 2]>,
+    profile: Option<String>,
     tilt: f32,
     camera_azimuth: f32,
     cpu: bool,
@@ -76,8 +78,6 @@ impl Motion {
     }
 }
 
-const MACRO_FOV: f32 = 26.;
-
 struct Framing {
     target: Vec3,
     height: f32,
@@ -94,7 +94,8 @@ impl Framing {
         } else {
             let tilt = self.tilts[0] + (self.tilts[1] - self.tilts[0]) * progress;
             let arm = Vec3::Y * tilt.cos() + self.direction * tilt.sin();
-            Camera::perspective(MACRO_FOV).position(self.target + arm * self.distance)
+            Camera::perspective(catalog().camera.perspective_fov_degrees)
+                .position(self.target + arm * self.distance)
         }
         .look_at(self.target);
         camera.up = vec3(0., 0., -1.);
@@ -144,15 +145,7 @@ fn light_direction([azimuth, elevation]: [f32; 2]) -> Result<Vec3> {
     if !azimuth.is_finite() || !(1.0..=90.0).contains(&elevation) {
         return Err("light needs a finite azimuth and an elevation from 1 to 90 degrees".into());
     }
-    let (azimuth, elevation) = (
-        azimuth.rem_euclid(360.).to_radians(),
-        elevation.to_radians(),
-    );
-    Ok(vec3(
-        azimuth.cos() * elevation.cos(),
-        elevation.sin(),
-        azimuth.sin() * elevation.cos(),
-    ))
+    Ok(direction([azimuth.rem_euclid(360.), elevation]))
 }
 
 struct View {
@@ -160,6 +153,9 @@ struct View {
     framing: Framing,
     renderer: Renderer,
     light: [Vec3; 2],
+    directions: [[f32; 2]; 2],
+    profile: &'static Profile,
+    environment: Environment,
     light_bounds: Aabb,
     gpu: bool,
     flat: bool,
@@ -214,7 +210,11 @@ impl View {
         let distance = if a == 0. && b == 0. {
             margin + depth
         } else {
-            height / (2. * (MACRO_FOV * 0.5).to_radians().tan())
+            height
+                / (2.
+                    * (catalog().camera.perspective_fov_degrees * 0.5)
+                        .to_radians()
+                        .tan())
         };
         let mut framing = Framing {
             target,
@@ -235,13 +235,40 @@ impl View {
             framing.fit_motion(aspect, edge)?;
         }
 
+        let id = options.profile.as_deref().unwrap_or("current-v1");
+        let profile = catalog()
+            .profiles
+            .iter()
+            .find(|profile| profile.id == id)
+            .ok_or_else(|| format!("unknown appearance profile: {id}"))?;
+        let direction = options.light.unwrap_or(profile.fframes.direction);
+        let directions = [direction, motion.light_to.unwrap_or(direction)];
         let light = [
-            light_direction(options.light)?,
-            light_direction(motion.light_to.unwrap_or(options.light))?,
+            light_direction(directions[0])?,
+            light_direction(directions[1])?,
         ];
+        let environment = match &profile.environment {
+            Some(name) => catalog()
+                .environments
+                .get(name)
+                .ok_or("unknown bundled environment")?
+                .bake(
+                    profile
+                        .fframes
+                        .environment_strength
+                        .unwrap_or(profile.environment_strength),
+                ),
+            None => Environment::None,
+        };
         let mut light_bounds = bounds;
         light_bounds.max.y = light_bounds.max.y.max(light_bounds.min.y + pitch * 0.1);
-        let mut renderer = Renderer::new(size[0], size[1]).tone_mapping(ToneMapping::Linear);
+        let tone_mapping = match profile.fframes.tone_mapping.as_str() {
+            "linear" => ToneMapping::Linear,
+            _ => return Err("unsupported FFrames tone mapping in the appearance catalog".into()),
+        };
+        let mut renderer = Renderer::new(size[0], size[1])
+            .tone_mapping(tone_mapping)
+            .exposure(profile.fframes.exposure);
         let gpu = !options.cpu && renderer.uses_gpu();
         if !gpu {
             renderer = renderer.cpu();
@@ -253,6 +280,9 @@ impl View {
             gpu,
             footprint,
             light,
+            directions,
+            profile,
+            environment,
             light_bounds,
             flat: options.flat,
         })
@@ -263,7 +293,16 @@ impl View {
     }
 
     fn scene(&self, replay: &mut Replay, sample: usize) -> Result<Scene> {
-        replay.scene_for_footprint(sample, self.flat, self.footprint)
+        let mut scene = replay.scene_for_footprint(sample, self.flat, self.footprint)?;
+        if self.profile.unlit {
+            let nodes: Vec<_> = scene.nodes().map(|(id, _)| id).collect();
+            for id in nodes {
+                if let Some(material) = scene.get_mut(id).and_then(Node::material_mut) {
+                    material.shading = Shading::Unlit;
+                }
+            }
+        }
+        Ok(scene)
     }
 
     fn moving(&self) -> bool {
@@ -271,17 +310,25 @@ impl View {
     }
 
     fn pixels(&self, mut scene: Scene, progress: f32) -> Result<Pixels> {
-        scene.add(Node::light(Light::ambient(Rgb::WHITE, 2.35)));
-        let light = self.light[0].lerp(self.light[1], progress).normalize();
-        scene.add(Node::light(
-            Light::sun(Rgb::WHITE, 1.23, light).with_shadow(Shadow {
-                map_size: 1024,
-                softness: 2.,
-                strength: 0.23,
-                bias: 2.1,
-                bounds: Some(self.light_bounds),
-            }),
-        ));
+        let settings = &self.profile.fframes;
+        if !self.profile.unlit {
+            scene.environment = self.environment.clone();
+            scene.add(Node::light(Light::ambient(Rgb::WHITE, settings.fill)));
+            let light = self.light[0].lerp(self.light[1], progress).normalize();
+            let key = Light::sun(Rgb::WHITE, settings.key, light);
+            let key = if settings.shadow > 0. {
+                key.with_shadow(Shadow {
+                    map_size: 1024,
+                    softness: 2.,
+                    strength: settings.shadow,
+                    bias: 2.1,
+                    bounds: Some(self.light_bounds),
+                })
+            } else {
+                key
+            };
+            scene.add(Node::light(key));
+        }
         let mut pixels = self
             .renderer
             .render_pixels(&scene, &self.framing.camera(progress));
@@ -501,6 +548,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                 "samples": timeline.exposures.len(), "stroke_endings": strokes,
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
                     "minimum_extra_frames": extra_frames,
+                    "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
+                    "light_directions": projection.directions,
                 })
             );
         }
@@ -524,6 +573,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                 json!({
                     "renderer": projection.backend(), "image": view.output, "size": projection.size,
                     "sample": index, "revision": replay.samples()[index].revision, "flat": view.flat,
+                    "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
+                    "light_directions": projection.directions,
                 })
             );
         }

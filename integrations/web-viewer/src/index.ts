@@ -1,13 +1,16 @@
 import {
   AmbientLight, Color, DataTexture, DirectionalLight, LinearFilter, LinearMipmapLinearFilter,
-  Mesh, MeshBasicMaterial, MeshPhysicalMaterial, PerspectiveCamera, Scene, SRGBColorSpace,
+  LinearToneMapping, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NoToneMapping,
+  PCFShadowMap, PerspectiveCamera, Scene, SRGBColorSpace,
   Vector3, WebGLRenderer,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { appearanceCatalog, lightDirection, studioEnvironment } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { decodeFrame, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
 
+export { appearanceCatalog } from './appearance'
 export { ResyncRequired } from './surface'
 export type { BinaryFrame, Stamp } from './surface'
 
@@ -29,6 +32,7 @@ export interface SurfaceViewer {
   applyUpdate(frame: BinaryFrame, options?: FrameOptions): DisplayedStamp
   setCamera(settings: CameraSettings): void
   setLight(settings: LightSettings): void
+  setAppearance(id: string): void
   setDiagnostics(settings: { flat?: boolean; unlit?: boolean }): void
   render(): void
   metrics(): {
@@ -56,11 +60,12 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   if (!context) throw new Error('WebGL2 is required for the native surface viewer')
   const renderer = new WebGLRenderer({ canvas, context, antialias: true })
   renderer.outputColorSpace = SRGBColorSpace
+  renderer.shadowMap.type = PCFShadowMap
   host.append(canvas)
 
   const scene = new Scene()
   scene.background = new Color(0x222528)
-  const camera = new PerspectiveCamera(26, 1, 0.00001, 1)
+  const camera = new PerspectiveCamera(appearanceCatalog.camera.perspective_fov_degrees, 1, 0.00001, 1)
   camera.position.set(0, 1, 1)
   // Keep orbit math Y-up and render with the same canvas-north vector as FFrames.
   const renderCamera = camera.clone()
@@ -71,7 +76,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   const key = new DirectionalLight(0xffffff)
   const fill = new AmbientLight(0xffffff)
   scene.add(key, fill)
-  const lit = new MeshPhysicalMaterial({ metalness: 0, roughness: 0.73, clearcoat: 0.10 })
+  const lit = new MeshPhysicalMaterial(appearanceCatalog.material)
+  const environments = new Map<string, DataTexture>()
+  let appearance = appearanceCatalog.profiles[0]
   const unlitMaterial = new MeshBasicMaterial({ toneMapped: false })
 
   let state: Surface | undefined
@@ -84,7 +91,10 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   let cameraSettings: Required<Omit<CameraSettings, 'aim'>> & Pick<CameraSettings, 'aim'> = {
     tilt: 14, azimuth: 90, zoom: 1,
   }
-  let light: Required<LightSettings> = { azimuth: 240.4, elevation: 46, key: 2.2, fill: 0.75 }
+  let light: Required<LightSettings> = {
+    azimuth: appearance.browser.direction[0], elevation: appearance.browser.direction[1],
+    key: appearance.browser.key, fill: appearance.browser.fill,
+  }
 
   function alive() {
     if (disposed) throw new Error('Surface viewer is disposed')
@@ -146,15 +156,62 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   function setLight(settings: LightSettings) {
     alive()
     const next = { ...light, ...settings }
-    const a = bounded(next.azimuth, -360, 360) * radians
-    const e = bounded(next.elevation, 0, 90) * radians
+    bounded(next.azimuth, -360, 360)
+    bounded(next.elevation, 0, 90)
     bounded(next.key, 0, 20)
     bounded(next.fill, 0, 20)
     light = next
-    key.position.set(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e))
+    placeKey()
     key.intensity = light.key
     fill.intensity = light.fill
     redraw()
+  }
+
+  function placeKey() {
+    key.position.copy(lightDirection(light.azimuth, light.elevation))
+    if (!state || !key.castShadow) return
+    const span = Math.hypot(state.layout.view[2], state.layout.view[3]) * state.layout.pitchUm * 1e-6
+    key.position.multiplyScalar(span * 2)
+    const view = key.shadow.camera
+    view.left = view.bottom = -span
+    view.right = view.top = span
+    view.near = span * 0.25
+    view.far = span * 4
+    view.updateProjectionMatrix()
+    key.shadow.normalBias = state.layout.pitchUm * 0.35e-6
+  }
+
+  function applyDisplay() {
+    if (mesh) {
+      mesh.material = unlit || appearance.unlit ? unlitMaterial : lit
+      mesh.castShadow = mesh.receiveShadow = key.castShadow
+    }
+  }
+
+  function setAppearance(id: string) {
+    alive()
+    const selected = appearanceCatalog.profiles.find(p => p.id === id)
+    if (!selected) throw new RangeError(`Unknown appearance profile: ${id}`)
+    const { browser: settings, environment } = selected
+    if (environment && !environments.has(environment)) {
+      const recipe = appearanceCatalog.environments[environment as keyof typeof appearanceCatalog.environments]
+      environments.set(environment, studioEnvironment(recipe))
+    }
+    appearance = selected
+    scene.environment = environment ? environments.get(environment)! : null
+    scene.environmentIntensity = selected.environment_strength
+    renderer.toneMapping = settings.tone_mapping === 'linear' ? LinearToneMapping : NoToneMapping
+    renderer.toneMappingExposure = settings.exposure
+    key.castShadow = settings.shadow > 0
+    key.shadow.intensity = settings.shadow
+    key.shadow.mapSize.set(512, 512)
+    key.shadow.bias = -0.0001
+    renderer.shadowMap.enabled = key.castShadow
+    applyDisplay()
+    setLight({
+      azimuth: settings.direction[0], elevation: settings.direction[1],
+      key: settings.key, fill: settings.fill,
+    })
   }
 
   function uploadColor(texture: DataTexture, next: Surface, [x, y, w, h]: readonly number[]) {
@@ -206,6 +263,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       lit.needsUpdate = unlitMaterial.needsUpdate = true
       mesh = replacement
       scene.add(mesh)
+      applyDisplay()
       previous?.geometry.dispose()
       previousColor?.dispose()
     } else {
@@ -222,6 +280,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       testPage.__bristleReceipt?.(state, full)
     }
     if (resetCamera) placeCamera()
+    if (full) placeKey()
     if (frame.blocks.length) redraw()
     return displayed
   }
@@ -246,6 +305,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       redraw()
     },
     setLight,
+    setAppearance,
     setDiagnostics(settings) {
       alive()
       if (settings.flat !== undefined && settings.flat !== flat) {
@@ -253,7 +313,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
         if (state && mesh) refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]])
       }
       if (settings.unlit !== undefined) unlit = settings.unlit
-      if (mesh) mesh.material = unlit ? unlitMaterial : lit
+      applyDisplay()
       redraw()
     },
     render,
@@ -276,6 +336,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       lit.dispose()
       unlitMaterial.dispose()
       lit.map = unlitMaterial.map = null
+      for (const texture of environments.values()) texture.dispose()
+      environments.clear()
+      key.shadow.dispose()
       renderer.dispose()
       renderer.forceContextLoss()
       canvas.remove()

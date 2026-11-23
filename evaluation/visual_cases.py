@@ -84,7 +84,8 @@ def render(viewer, jobs, temp, label):
     ev.save(jobfile, jobs)
     receipt = subprocess.check_output(["node", driver, viewer, jobfile], text=True)
     result = json.loads(receipt)
-    paths = [viewer / "package-lock.json", *sorted((viewer / "src").glob("*.ts"))]
+    paths = [viewer / "package-lock.json", *sorted((viewer / "src").glob("*.ts")),
+             *sorted((viewer / "src").glob("render-profiles.json"))]
     result.update(
         viewer_commit=subprocess.check_output(
             ["git", "-C", viewer, "rev-parse", "HEAD"], text=True

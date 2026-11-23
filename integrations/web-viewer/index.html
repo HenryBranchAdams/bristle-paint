@@ -36,6 +36,14 @@
       </header>
       <section id="surface" aria-label="Paint inspection viewport"></section>
       <footer>
+        <label>Appearance
+          <select id="appearance" disabled>
+            <option value="current-v1">Current</option>
+            <option value="studio-v2">Studio</option>
+            <option value="neutral-v1">Neutral</option>
+            <option value="raking-v1">Raking</option>
+          </select>
+        </label>
         <label>Light direction <input id="light" type="range" min="0" max="360" step="0.1" value="240.4" disabled></label>
         <label><input id="flat" type="checkbox" disabled> Flat height</label>
         <label><input id="unlit" type="checkbox" disabled> Unlit color</label>

@@ -33,6 +33,10 @@ python evaluation/visual_cases.py packet work/native work/native work/renderer-p
   --viewer ../visual-viewer-old/integrations/web-viewer --candidate-viewer integrations/web-viewer
 ```
 
+## Studio lighting on a fixed native run
+
+Run `python evaluation/studio_lighting.py work/native work/studio` on a visual run containing `visual-cutbank` and `visual-tools`. It uses the exact same native snapshot in the browser and FFrames, retains the named profiles and hashes, checks neutral and flat controls, and shows a short light and camera sweep. `--browser-only` omits FFrames and video verification. [Profile comparison and findings](../outputs/paint-physics/Studio-lighting.md)
+
 ## Corpus and native evidence
 
 | Case | Source and intent | Split |
