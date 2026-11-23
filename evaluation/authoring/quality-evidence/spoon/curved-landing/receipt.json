@@ -1,0 +1,367 @@
+{
+  "crop": [
+    119,
+    428,
+    115,
+    60
+  ],
+  "protected_box_xyxy": [
+    360,
+    128,
+    516,
+    290
+  ],
+  "matched": {
+    "entry-102": {
+      "full": {
+        "cells": 220,
+        "cells_at_least_8": 0,
+        "max": 3
+      },
+      "protected_cup_rgb": {
+        "cells": 0,
+        "cells_at_least_8": 0,
+        "max": 0
+      },
+      "final_crop": {
+        "rgb": {
+          "cells": 191,
+          "cells_at_least_8": 0,
+          "max": 3
+        },
+        "amount": {
+          "changed": 6824,
+          "sum_change": 2.4548906683921814,
+          "peak_abs_change": 0.4969978332519531
+        },
+        "height": {
+          "changed": 6832,
+          "sum_change": 98.19563978910446,
+          "peak_abs_change": 19.8798828125
+        }
+      }
+    },
+    "entry-265": {
+      "full": {
+        "cells": 1013,
+        "cells_at_least_8": 85,
+        "max": 38
+      },
+      "protected_cup_rgb": {
+        "cells": 0,
+        "cells_at_least_8": 0,
+        "max": 0
+      },
+      "final_crop": {
+        "rgb": {
+          "cells": 903,
+          "cells_at_least_8": 59,
+          "max": 38
+        },
+        "amount": {
+          "changed": 3721,
+          "sum_change": -0.4641130566596985,
+          "peak_abs_change": 0.5133428573608398
+        },
+        "height": {
+          "changed": 3714,
+          "sum_change": -18.564748287200928,
+          "peak_abs_change": 20.53369140625
+        }
+      }
+    },
+    "entries": {
+      "full": {
+        "cells": 1052,
+        "cells_at_least_8": 87,
+        "max": 39
+      },
+      "protected_cup_rgb": {
+        "cells": 0,
+        "cells_at_least_8": 0,
+        "max": 0
+      },
+      "final_crop": {
+        "rgb": {
+          "cells": 925,
+          "cells_at_least_8": 62,
+          "max": 39
+        },
+        "amount": {
+          "changed": 6825,
+          "sum_change": 1.6186996102333069,
+          "peak_abs_change": 0.6761703491210938
+        },
+        "height": {
+          "changed": 6831,
+          "sum_change": 64.74782770872116,
+          "peak_abs_change": 27.04681396484375
+        }
+      }
+    },
+    "exits": {
+      "full": {
+        "cells": 1077,
+        "cells_at_least_8": 2,
+        "max": 8
+      },
+      "protected_cup_rgb": {
+        "cells": 0,
+        "cells_at_least_8": 0,
+        "max": 0
+      },
+      "final_crop": {
+        "rgb": {
+          "cells": 958,
+          "cells_at_least_8": 2,
+          "max": 8
+        },
+        "amount": {
+          "changed": 6769,
+          "sum_change": -0.15687841176986694,
+          "peak_abs_change": 0.45972728729248047
+        },
+        "height": {
+          "changed": 6766,
+          "sum_change": -6.2747949957847595,
+          "peak_abs_change": 18.389129638671875
+        }
+      }
+    },
+    "shorter-lead": {
+      "full": {
+        "cells": 1504,
+        "cells_at_least_8": 377,
+        "max": 115
+      },
+      "protected_cup_rgb": {
+        "cells": 0,
+        "cells_at_least_8": 0,
+        "max": 0
+      },
+      "final_crop": {
+        "rgb": {
+          "cells": 1397,
+          "cells_at_least_8": 328,
+          "max": 115
+        },
+        "amount": {
+          "changed": 3572,
+          "sum_change": -45.305186688899994,
+          "peak_abs_change": 3.1467976570129395
+        },
+        "height": {
+          "changed": 3556,
+          "sum_change": -1812.207445383072,
+          "peak_abs_change": 125.87188720703125
+        }
+      }
+    },
+    "air-265": {
+      "full": {
+        "cells": 2343,
+        "cells_at_least_8": 885,
+        "max": 115
+      },
+      "protected_cup_rgb": {
+        "cells": 0,
+        "cells_at_least_8": 0,
+        "max": 0
+      },
+      "final_crop": {
+        "rgb": {
+          "cells": 2106,
+          "cells_at_least_8": 832,
+          "max": 115
+        },
+        "amount": {
+          "changed": 3768,
+          "sum_change": -296.48679941892624,
+          "peak_abs_change": 3.159365653991699
+        },
+        "height": {
+          "changed": 3765,
+          "sum_change": -11859.472131252289,
+          "peak_abs_change": 126.37458801269531
+        }
+      }
+    }
+  },
+  "replay": {
+    "original": {
+      "decoded_rgb_sha256": "5ca31778e3e78c411ed41a0436b71dd6cc28ba62287d01374ec3f8c5b5e25d8a",
+      "simulated_seconds": 45.897295,
+      "supplied_native_volume": 402581.42917,
+      "on_paper_native_volume": 44845.1816,
+      "balance_error_native_volume": -0.061733
+    },
+    "entry-102": {
+      "decoded_rgb_sha256": "4e170839c9075dc747f6541e4efdf559fcd0cc7a71eedec13916da4b12c9ef87",
+      "simulated_seconds": 45.897295,
+      "supplied_native_volume": 402581.42917,
+      "on_paper_native_volume": 44845.33591,
+      "balance_error_native_volume": -0.061764
+    },
+    "entry-265": {
+      "decoded_rgb_sha256": "d42669a2e8aec108271f823af0dac3310b704eb1e5a5aac4a62cd8c625095b45",
+      "simulated_seconds": 45.897295,
+      "supplied_native_volume": 402581.42917,
+      "on_paper_native_volume": 44845.14964,
+      "balance_error_native_volume": -0.061792
+    },
+    "entries": {
+      "decoded_rgb_sha256": "b8d2bca834f037c1c40f5971d9b687bbb95d6fe1eac241f19fdbf590bf9090d1",
+      "simulated_seconds": 45.897295,
+      "supplied_native_volume": 402581.42917,
+      "on_paper_native_volume": 44845.28067,
+      "balance_error_native_volume": -0.061828
+    },
+    "exits": {
+      "decoded_rgb_sha256": "63137aa64741480bc29993a4baed333f52628b9730b4b1632241f404a2c8c1ea",
+      "simulated_seconds": 45.897295,
+      "supplied_native_volume": 402581.42917,
+      "on_paper_native_volume": 44845.1659,
+      "balance_error_native_volume": -0.061644
+    },
+    "shorter-lead": {
+      "decoded_rgb_sha256": "e7439f52181708d51116e297175af2326e1abde807fd851d05ddad9aee7b83d6",
+      "simulated_seconds": 45.897295,
+      "supplied_native_volume": 402581.42917,
+      "on_paper_native_volume": 44842.34848,
+      "balance_error_native_volume": -0.061789
+    },
+    "air-265": {
+      "decoded_rgb_sha256": "f119849bb8d27c2ca65914f8d0b40f9ca32e4c44641c18acece8f8f8225e2bfb",
+      "simulated_seconds": 45.897295,
+      "supplied_native_volume": 402581.42917,
+      "on_paper_native_volume": 44826.64104,
+      "balance_error_native_volume": -0.061842
+    }
+  },
+  "air_control": "Pose pressure zero at revision 265; the load and pose clock are retained.",
+  "comparison_threshold": "At least 8 levels in any 8-bit color channel.",
+  "probe_crop_lighting": {
+    "azimuth_deg": 320,
+    "elevation_deg": 22,
+    "ambient": 0.6
+  },
+  "source_revision_id": "0eea099bb014cf0471bffe9be248bd009e92afde0cda0007b2fa5022cf8b5406",
+  "blind_key": {
+    "A": "entries",
+    "B": "air-265",
+    "C": "original",
+    "D": "shorter-lead"
+  },
+  "blind_read": {
+    "native": "D softens the upper highlight into the turn. A and C have a bright rounded cap. B makes a gray notch.",
+    "whole": "All four read much the same.",
+    "raking": "Similar bristle relief. D carries texture through the bend without a separate raised line.",
+    "remaining": "The squared interior transitions and uniformly soft lower crescent make the reflection read as bands."
+  },
+  "public_revise_stroke": {
+    "kernel": "b5829fc333f6fc1a",
+    "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+    "source_revision_id": "0eea099bb014cf0471bffe9be248bd009e92afde0cda0007b2fa5022cf8b5406",
+    "parent_revision_id": "bb9c962f953ef1b2a671f93f9cfdff5697b55f310feace7fbc9d1c1f6f764269",
+    "revised_revision_id": "0801cc337c84b84bd16607cfa5849f67aa4e8b3da89623c0cf5c7d5a944d3c2d",
+    "edited_revision": 265,
+    "end_revision": 305,
+    "branch_png_exact_decoded": true,
+    "export_actions_match_saved_edit": true,
+    "journal_quick_check": "ok",
+    "stroke_transfer": [
+      {
+        "revision": 265,
+        "after_load_or_wipe": false,
+        "transfer": {
+          "change": {
+            "deposited": -6.33728,
+            "displaced": -0.6712614033074455,
+            "lift_film": 0.0,
+            "picked_up": -3.4963699999999998,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          },
+          "original": {
+            "deposited": 29.08551,
+            "displaced": 2.6903051770137836,
+            "lift_film": 0.0,
+            "picked_up": 10.64776,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          },
+          "revised": {
+            "deposited": 22.74823,
+            "displaced": 2.019043773706338,
+            "lift_film": 0.0,
+            "picked_up": 7.15139,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          }
+        }
+      },
+      {
+        "revision": 267,
+        "after_load_or_wipe": true,
+        "transfer": {
+          "change": {
+            "deposited": 0.005699999999997374,
+            "displaced": -0.0007654042232800862,
+            "lift_film": 0.0,
+            "picked_up": -0.0019299999999997652,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          },
+          "original": {
+            "deposited": 62.48297,
+            "displaced": 4.042139819625895,
+            "lift_film": 0.0,
+            "picked_up": 12.47906,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          },
+          "revised": {
+            "deposited": 62.48867,
+            "displaced": 4.041374415402615,
+            "lift_film": 0.0,
+            "picked_up": 12.47713,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          }
+        }
+      },
+      {
+        "revision": 269,
+        "after_load_or_wipe": true,
+        "transfer": {
+          "change": {
+            "deposited": 2.9999999995311555e-05,
+            "displaced": -7.168036606053363e-05,
+            "lift_film": 0.0,
+            "picked_up": -0.00018000000000029104,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          },
+          "original": {
+            "deposited": 71.14538,
+            "displaced": 5.48951507593388,
+            "lift_film": 1e-05,
+            "picked_up": 20.09697,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          },
+          "revised": {
+            "deposited": 71.14541,
+            "displaced": 5.48944339556782,
+            "lift_film": 1e-05,
+            "picked_up": 20.09679,
+            "tagged_deposited": 0,
+            "tagged_picked_up": 0
+          }
+        }
+      }
+    ],
+    "cold_png_exact_bytes": true,
+    "png_sha256": "c90c68fe4bc48988a0657af189a88417772dd5f36f9d9b6ca3921551356dd3f6"
+  }
+}
