@@ -9,6 +9,8 @@ Both commands return JSON. In an open `serve` session, send `{"op":"capabilities
 
 ## Choose the contact by the mark
 
+Start with the job and the area you want to affect. A narrow accent needs a different footprint from a lift across a broad veil. Size tools for the painting when you set up a fresh study. On a saved wet passage, try a small fork before applying a new contact across the whole area. Compare the edge and relief as well as the color.
+
 | Intent | First choice and when to switch |
 | --- | --- |
 | Lay in a mass or turn a form | Start with the ordinary flat. For a horizontal pull, angle near 90° to present the broad face. Rotate toward the narrow edge and use signed lean for a localized, tapered accent. Positive lean bears near ferrule-range 1. For stronger grouped tracks try `firm-sparse-v1`. For wider contact at moderate pressure with fewer high ridges try `compliant-dense-v1`. Compare with matched paint supplies because capacity changes. [Profile comparisons](outputs/paint-physics/Brush-profiles.md) |
@@ -47,6 +49,6 @@ Add these top-level fields to a current `bristle-paint/2` study that already def
 }
 ```
 
-Journal setup is fixed at creation. An ordinary oil starter has the flat alone. Keep archived journals on their saved setup and use a new study to compare contacts. The map reports configuration and leaves chain verification to `context`. Unknown kernel histories follow the existing compatibility check.
+Journal setup is fixed at creation. The ordinary `--oil-fast` starter has the flat alone. To use its exact settings as the base for a mixed kit, create a blank starter journal and run `python3 paint.py export STARTER.sqlite mixed-kit.json`. Add the tool definitions and choose their dimensions before opening a new journal with `--study mixed-kit.json`. The map reports configuration and leaves chain verification to `context`. Unknown kernel histories follow the existing compatibility check.
 
 Set paint limits wet pickup. Continuous pressed brush returns remain experimental, so verify actual pickup before relying on carry. A brayer, dry graphite or charcoal, and removal of set paint are deferred. [Wet recipe controls](evaluation/wet-recipes/README.md#diagnose-a-weak-result) · [Tool roadmap](outputs/paint-physics/Roadmap.md)

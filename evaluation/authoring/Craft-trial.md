@@ -41,6 +41,24 @@ The guided artists checked and revised specific passages before delivery. The st
 
 All four published action lists reproduced their original journal digests on the Mac. Each originating cloud reported byte-exact local replay. Three Mac PNG hashes differ from the published Linux hashes. The reviewer images were generated together on the Mac with identical native sampling and render settings. The independent reviewer received only the unlabeled whole paintings, paired native detail and raking views. Both recorded judgments are model reviews.
 
+## Why the artists reached for flats
+
+The journals already contained alternatives, and both guided authors opened the tool map. All 1,441 strokes used flats. Of those strokes, 984 used the 8 px fine flat and 1,211 were the first stroke on that brush after a load. The five alternative contacts had nominal widths from 30 to 45 px. Two authors even wrote dispatch helpers for named tools. The action histories show how far a brush-first paint-loading routine got them on these small, detail-heavy pictures. They leave open where a different tool would have helped.
+
+At revision 202 of *The Light Left on the Table*, long ridges draw the eye across the upper cloth. From the same saved head, a short soft-flat pass laid a veil that obscured several ridges and left a visible diagonal band. It added 2.40 µm of mean thickness in the crop. A clean pad following the same poses lowered the surface by 0.23 µm and left most of the ridges visible.
+
+The same firmer pad pass picked up 7.0 native volume units from the older cloth and 88.5 immediately after the new veil was laid. The fresh pass lifted much of the veil and brought back some of the underlying ridges. This comparison includes a change in both paint age and the amount available at the surface. The protected cup region matched in color and native height on every branch. For this passage, a broader painted value adjustment was more useful for hiding old ridges. The pad gave a controlled way to take back newly applied paint.
+
+![A flat adding a veil and a pad lifting older and newly applied paint](craft-evidence/contact-choice/cloth-tool-choice.png)
+
+Generate the orange blank with `craft_trials.py` to repeat the comparison. Keep the first 202 [original actions](craft-evidence/sedge/actions.json) and append the chosen state's `actions_after_parent` from the [contact comparison receipt](craft-evidence/contact-choice/receipt.json). The receipt records the crop, light and replay digests. This is a diagnostic on one existing passage. The guide now brings the decision about adding, moving or lifting paint ahead of stroke planning.
+
+## Test whether handling follows the brief
+
+Treat the uniform brush-first approach as a weakness of the original trial, alongside its gains in finish. For a follow-up, [prepare the two floodgate briefs](handling_trials.py) with the same blank, seed, native sampling, tool kit and edit budget. Small knife and pad contacts are available alongside the original kit. Give each author their own brief. The briefs share a motif and ask for different spatial and material effects. The choices of composition, mark and tool belong to each author.
+
+Compare views at thumbnail size for the arrangement of masses and the first read. In matched-scale native crops, look for different uses of edge, direction, coverage and paint body that support the two briefs. Examine the actions for a concrete link between a passage and its handling. Several pulls from one charge, a wet join, a lift or a local impasto accent matter when their consequences are visible. Success means the pictures call for recognizably different decisions and those decisions survive native replay. Tool-use counts describe the process.
+
 ## Follow-up on the cup contour
 
 After the reveal, the still-life author forked revision 858 to address the lower-right cup edge. The author rejected a longer stroke that introduced a bright hook and kept a short, tapered fine-flat pull. At native size it connects the lower turn and softens the isolated end of the earlier highlight. At full view the cup still merges into its shadow. Separate dabs remain visible higher on the cup.

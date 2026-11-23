@@ -1,6 +1,6 @@
 # Paint with Bristle Paint
 
-Keep one live journal open for a painting. Its brushes retain paint between strokes. Use `--oil-fast` for the general-purpose oil flat and `--context` to start with the saved setup and journal head. The process reads one JSON object per line and sends one response per request.
+Keep one live journal open for a painting. Its brushes and tools retain paint between strokes. `--oil-fast` starts with a single general-purpose oil flat. If the brief calls for spreading, scraping or lifting with a different contact, [size and save those tools](Tool-capabilities.md#configure-alternatives-on-a-fresh-study) in the study before opening the journal. Use `--context` to start with the saved setup and head. The process reads one JSON object per line and sends one response per request.
 
 ```sh
 python3 paint.py serve painting.sqlite --oil-fast --context
@@ -12,7 +12,8 @@ The saved width describes the nominal flat. For fine marks, make a short pull in
 
 ## Finish from visual evidence
 
-- **Choose the mark.** Run `python3 paint.py capabilities` or add the journal path for its saved collection of tools. [Tool capabilities](Tool-capabilities.md) shows how to deposit, move, lift and inspect paint, with alternatives for different effects.
+- **Choose what sets this painting apart.** Let the brief decide where the eye lands, which edges carry the subject, and how a large quiet area differs from the main accent. Before building a stroke routine, choose a handling for each. A lost edge in fog can grow out of a merged wet mass. A hard light on masonry can read through large, clipped planes with a local deposit that catches the light. Compare a second thumbnail arrangement when the most important relationship is still unclear.
+- **Choose what the paint should do.** Before planning a batch of marks, decide where to lay down color, move a wet coat or lift it to reveal the material below. Run `python3 paint.py capabilities` to see the options, or add the journal path for its saved tools. If the contact leaves the wrong edge or relief, compare a suitable alternative on a small fork while the passage is still workable. [Tool capabilities](Tool-capabilities.md) · [A flat and pad on the same wet cloth](evaluation/authoring/Craft-trial.md#why-the-artists-reached-for-flats)
 - **Choose what to study.** The [Oil reference atlas](Oil-reference-atlas.md) compares ways to turn a form, light a quiet passage or vary the direction and body of paint. Use its decisions in your own composition and subject.
 - **Judge the painting.** Use [Finish a painting](Finish-a-painting.md) to inspect the actual painting at thumbnail, full view and a selected native crop. Compare a candidate correction against the saved head and keep it if it serves the brief.
 

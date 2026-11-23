@@ -1,0 +1,421 @@
+{
+  "format": "bristle-paint-contact-choice/1",
+  "source": {
+    "brief_id": "orange",
+    "actions_file": "../sedge/actions.json",
+    "actions_sha256": "63f9f8264bdf61c4e2a6469f78aa85f3a08b50614a8d18af92f973a949941b21",
+    "initial_actions": 202,
+    "engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+    "kernel": "b5829fc333f6fc1a"
+  },
+  "target_xywh": [
+    9,
+    23,
+    165,
+    99
+  ],
+  "protected_xywh": [
+    131,
+    138,
+    134,
+    153
+  ],
+  "raking_light": {
+    "azimuth_deg": 240,
+    "elevation_deg": 26,
+    "ambient": 0.55
+  },
+  "plate_sha256": "194831695c1e07040ae7e4d36d5e88607152e79b8929a96144eb782223dd57f6",
+  "states": {
+    "before": {
+      "name": "Cloth at revision 202",
+      "actions_after_parent": [],
+      "revision": 202,
+      "revision_id": "05e6211cd7fddfe1b2dd2fe8bfd1dc1a3d01309751940868317ee1a80a8d4ce4",
+      "normal_png_sha256": "1d79d780736c33db377cec5927df97f25583996ef930b4ee5a56f23aed478bfc",
+      "native_rgb_sha256": "9d064bace4657de1411994c25bddaeb0d13a5a9fc674fafb0c687513c58d0aad",
+      "mean_target_thickness_um": 46.11333863367391,
+      "last_stroke_pickup": null,
+      "last_stroke_deposited": null,
+      "protected_color_and_native_height_exact": true
+    },
+    "flat-veil": {
+      "name": "Soft flat lays a veil",
+      "actions_after_parent": [
+        {
+          "op": "load",
+          "brush": "soft",
+          "color": "#29443b",
+          "amount": 0.62,
+          "tip_fraction": 1,
+          "coat_fraction": 0.21
+        },
+        {
+          "op": "stroke",
+          "brush": "soft",
+          "points": [
+            [
+              0,
+              20,
+              52,
+              0,
+              90
+            ],
+            [
+              45,
+              34,
+              55,
+              0.35,
+              90
+            ],
+            [
+              100,
+              54,
+              59,
+              0.61,
+              90
+            ],
+            [
+              163,
+              76,
+              66,
+              0.61,
+              90
+            ],
+            [
+              227,
+              101,
+              74,
+              0.61,
+              90
+            ],
+            [
+              292,
+              127,
+              83,
+              0.53,
+              90
+            ],
+            [
+              345,
+              146,
+              92,
+              0.29,
+              90
+            ],
+            [
+              390,
+              159,
+              96,
+              0,
+              90
+            ]
+          ]
+        }
+      ],
+      "revision": 204,
+      "revision_id": "4134cb0f6fb798332329b414ff4229dc06e9d30cdedbcb4b2a549d00ebfc5cec",
+      "normal_png_sha256": "1c89007d95d5169bdc04152b2c409b09d30c4817d6413aa0eb4240a94f4c70a1",
+      "native_rgb_sha256": "ae029a38b1a56adb8098b4f1992764dd18755aaf905e67ba0e30dd76bb8629b1",
+      "mean_target_thickness_um": 48.51261614180501,
+      "last_stroke_pickup": 102.78421,
+      "last_stroke_deposited": 164.02455,
+      "protected_color_and_native_height_exact": true
+    },
+    "pad-matched": {
+      "name": "Pad at matched pressure",
+      "actions_after_parent": [
+        {
+          "op": "stroke",
+          "tool": "pad",
+          "points": [
+            [
+              0,
+              20,
+              52,
+              0,
+              90
+            ],
+            [
+              45,
+              34,
+              55,
+              0.35,
+              90
+            ],
+            [
+              100,
+              54,
+              59,
+              0.61,
+              90
+            ],
+            [
+              163,
+              76,
+              66,
+              0.61,
+              90
+            ],
+            [
+              227,
+              101,
+              74,
+              0.61,
+              90
+            ],
+            [
+              292,
+              127,
+              83,
+              0.53,
+              90
+            ],
+            [
+              345,
+              146,
+              92,
+              0.29,
+              90
+            ],
+            [
+              390,
+              159,
+              96,
+              0,
+              90
+            ]
+          ]
+        }
+      ],
+      "revision": 203,
+      "revision_id": "44f6324f2d5626d1aa27c19e85da65d7acdce509e97d0f83258a1c44ffaa0961",
+      "normal_png_sha256": "30cb8c4588a9a28dfc407f4cb1fadd45168cb6a58593d44b4e7702f60190c509",
+      "native_rgb_sha256": "4fc14c08609509af359739d723c7806c2948664d05ce4c014b36192653b24c13",
+      "mean_target_thickness_um": 45.88587428237599,
+      "last_stroke_pickup": 5.82307,
+      "last_stroke_deposited": 0.0174,
+      "protected_color_and_native_height_exact": true
+    },
+    "pad-older": {
+      "name": "Pad on older cloth",
+      "actions_after_parent": [
+        {
+          "op": "stroke",
+          "tool": "pad",
+          "points": [
+            [
+              0,
+              20,
+              52,
+              0.0,
+              90
+            ],
+            [
+              45,
+              34,
+              55,
+              0.5249999999999999,
+              90
+            ],
+            [
+              100,
+              54,
+              59,
+              0.915,
+              90
+            ],
+            [
+              163,
+              76,
+              66,
+              0.915,
+              90
+            ],
+            [
+              227,
+              101,
+              74,
+              0.915,
+              90
+            ],
+            [
+              292,
+              127,
+              83,
+              0.795,
+              90
+            ],
+            [
+              345,
+              146,
+              92,
+              0.43499999999999994,
+              90
+            ],
+            [
+              390,
+              159,
+              96,
+              0.0,
+              90
+            ]
+          ]
+        }
+      ],
+      "revision": 203,
+      "revision_id": "b50dfec4dbc6edfac8b33dca8bb70b9fc4be923fed666716dcbc8cdd7c7ac164",
+      "normal_png_sha256": "5a334d8f42e7b3e5b64de16e59a724870e6b823979e5f530e5b4879b58d8a16b",
+      "native_rgb_sha256": "c3dbc9362f6a44ed08f9c91a38b7515991aa0b3f933f26b0c0bc201d37f1b322",
+      "mean_target_thickness_um": 45.84304518669725,
+      "last_stroke_pickup": 6.95029,
+      "last_stroke_deposited": 0.05147,
+      "protected_color_and_native_height_exact": true
+    },
+    "pad-after-veil": {
+      "name": "Pad just after the veil",
+      "actions_after_parent": [
+        {
+          "op": "load",
+          "brush": "soft",
+          "color": "#29443b",
+          "amount": 0.62,
+          "tip_fraction": 1,
+          "coat_fraction": 0.21
+        },
+        {
+          "op": "stroke",
+          "brush": "soft",
+          "points": [
+            [
+              0,
+              20,
+              52,
+              0,
+              90
+            ],
+            [
+              45,
+              34,
+              55,
+              0.35,
+              90
+            ],
+            [
+              100,
+              54,
+              59,
+              0.61,
+              90
+            ],
+            [
+              163,
+              76,
+              66,
+              0.61,
+              90
+            ],
+            [
+              227,
+              101,
+              74,
+              0.61,
+              90
+            ],
+            [
+              292,
+              127,
+              83,
+              0.53,
+              90
+            ],
+            [
+              345,
+              146,
+              92,
+              0.29,
+              90
+            ],
+            [
+              390,
+              159,
+              96,
+              0,
+              90
+            ]
+          ]
+        },
+        {
+          "op": "stroke",
+          "tool": "pad",
+          "points": [
+            [
+              0,
+              20,
+              52,
+              0.0,
+              90
+            ],
+            [
+              45,
+              34,
+              55,
+              0.5249999999999999,
+              90
+            ],
+            [
+              100,
+              54,
+              59,
+              0.915,
+              90
+            ],
+            [
+              163,
+              76,
+              66,
+              0.915,
+              90
+            ],
+            [
+              227,
+              101,
+              74,
+              0.915,
+              90
+            ],
+            [
+              292,
+              127,
+              83,
+              0.795,
+              90
+            ],
+            [
+              345,
+              146,
+              92,
+              0.43499999999999994,
+              90
+            ],
+            [
+              390,
+              159,
+              96,
+              0.0,
+              90
+            ]
+          ]
+        }
+      ],
+      "revision": 205,
+      "revision_id": "115b9b8e4368c80310a894110ffc58a07b7d22c4a6918de57d4d7e89fe581536",
+      "normal_png_sha256": "e48129755c02bf1d490c9804c3feeaf8760b3de353def9c7b1f5e58c67315e75",
+      "native_rgb_sha256": "02b388585ef5bc94f773f2f89cf847b45fd239cdb7cc38fa0713be3c5154ec74",
+      "mean_target_thickness_um": 45.06096477799726,
+      "last_stroke_pickup": 88.51149,
+      "last_stroke_deposited": 0.41348,
+      "protected_color_and_native_height_exact": true
+    }
+  }
+}
