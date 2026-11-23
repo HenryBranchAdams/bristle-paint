@@ -81,3 +81,12 @@ All eight shared visual captures passed. The packet uses five checkpoints from f
 | [#26](https://github.com/HenryBranchAdams/bristle-paint/issues/26) | On frozen `visual-cross-8`, changing the rake azimuth from 315° to 270° or 0° changed 85,058 and 84,479 of 230,400 rendered pixels. The unlit overview and detail still come from the same BRSL bytes. | Check the fine crossing striations at 1:1 and at matched minified framing with identical unlit input. Localize differences to relief presentation or filtering before tuning color. |
 
 Native result SHA-256 is `5fb76b46c1c96916ba677f90e9481cab4976445f6714e674570402ca2dfa128e`. Packet comparison SHA-256 is `f40d17c85d33803612f69d47cfd206744bbe895ab7b9272ddbcf4514ab33469e`. External fixture events validated offline. Commercial evidence and matched review remain pending.
+
+## Verified v2 capture
+
+The clean run at `f0449d80560b7df62d81c581a563dd71bd226e78` passed all eight shared receipt cases. The packet contains 42 PNG views, including 24 views of the four new arms. The earlier v1 receipt also regenerated as a v1 packet. The commercial arm remains unrun.
+
+- On the smooth and prepared specimens, respectively, 2,577 and 2,559 crop sites held paint. Crop-average paint thicknesses were 6.48 and 6.51 µm. The unlit details preserve the same broad break-up pattern with local differences in individual strands. Raking views also show the synthetic substrate.
+- Across the 408 sites shared by the isolated layer footprints, the thick and thin bases averaged 9.67 and 1.54 µm, respectively. Both bases had 0% age-weighted mobile amount in the crop before overlap. The final details show a localized change where the vertical blue and horizontal red strands cross. The measured base ordering does not depend on classifying the final color.
+
+Native receipt SHA-256 is `97d6eecb6e8aa2d8bb097db2cedc4b981aa21449227997da149bb9919580499e`. Packet manifest SHA-256 is `007c72ee260067bc489220c32303b985be0600f5d49d5af190ae61e559848bae`. The workspace evidence archive keeps the run and packet together with intact relative links.
