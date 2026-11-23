@@ -1,0 +1,102 @@
+{
+  "source_sha256": "0e5ca45fba43ca3bbde094976c20fa6048a7ae5c4bc2c4ad869f3fecd6070c52",
+  "through_source_revision": 422,
+  "omitted_source_revisions": [
+    411,
+    413,
+    415
+  ],
+  "crop_xywh": [
+    180,
+    380,
+    166,
+    123
+  ],
+  "raking_light": {
+    "azimuth_deg": 245.0,
+    "elevation_deg": 24.0,
+    "ambient": 0.53
+  },
+  "native_crop_differences": {
+    "amount": {
+      "changed_sites": 7306,
+      "maximum_absolute_difference": 1.1370330452919006
+    },
+    "free_surface_um": {
+      "changed_sites": 7319,
+      "maximum_absolute_difference": 45.4813232421875
+    }
+  },
+  "original": {
+    "pulls_by_source_revision": {
+      "412": {
+        "brush": "medium",
+        "deposited": 32.35822,
+        "picked_up": 23.40402,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 768.26344
+      },
+      "414": {
+        "brush": "medium",
+        "deposited": 22.92882,
+        "picked_up": 17.71266,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 772.00145
+      },
+      "416": {
+        "brush": "medium",
+        "deposited": 25.65865,
+        "picked_up": 19.37719,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 770.93617
+      }
+    },
+    "ledger": {
+      "supplied": 409761.52836,
+      "wiped": 362197.34083,
+      "on_paper": 29999.80071,
+      "balance_error": -0.03361,
+      "time_seconds": 25.21971
+    },
+    "native_rgb_sha256": "811d2268ed7c682bd70f2bc3e4a34795c95f133234faae2d340082a0ed419371"
+  },
+  "carried": {
+    "pulls_by_source_revision": {
+      "412": {
+        "brush": "medium",
+        "deposited": 27.32388,
+        "picked_up": 24.98305,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 766.02453
+      },
+      "414": {
+        "brush": "medium",
+        "deposited": 18.77986,
+        "picked_up": 19.39083,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 766.6355
+      },
+      "416": {
+        "brush": "medium",
+        "deposited": 20.89985,
+        "picked_up": 21.61673,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 767.35237
+      }
+    },
+    "ledger": {
+      "supplied": 407429.87559,
+      "wiped": 359886.77141,
+      "on_paper": 29984.68961,
+      "balance_error": -0.033451,
+      "time_seconds": 25.21971
+    },
+    "native_rgb_sha256": "6601bb6bb8b6956f5f79f39f481226aed09b0dd7777649e4e8f5cab9a6a5e9da"
+  }
+}

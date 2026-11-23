@@ -1,0 +1,95 @@
+{
+  "source_sha256": "639955393f586f7bb899280b6c876166b7b294d138fe0b2e085d85678af7559a",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "kernel": "b5829fc333f6fc1a",
+  "through_source_revision": 175,
+  "omitted_source_revisions": [
+    172,
+    174
+  ],
+  "crop_xywh": [
+    112,
+    455,
+    262,
+    118
+  ],
+  "raking_light": {
+    "azimuth_deg": 245.0,
+    "elevation_deg": 24.0,
+    "ambient": 0.53
+  },
+  "native_crop_differences": {
+    "amount": {
+      "changed_sites": 6551,
+      "maximum_absolute_difference": 0.4404693841934204
+    },
+    "free_surface_um": {
+      "changed_sites": 6565,
+      "maximum_absolute_difference": 17.6187744140625
+    }
+  },
+  "original": {
+    "pulls_by_source_revision": {
+      "173": {
+        "brush": "firm",
+        "deposited": 20.32912,
+        "picked_up": 11.73957,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 301.28283
+      },
+      "175": {
+        "brush": "firm",
+        "deposited": 15.95184,
+        "picked_up": 6.63665,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 300.55719
+      }
+    },
+    "ledger": {
+      "supplied": 318540.77624,
+      "wiped": 259963.08609,
+      "on_paper": 40823.4942,
+      "balance_error": 0.001521,
+      "time_seconds": 26.955
+    },
+    "native_rgb_sha256": "0c936bc9b977bf589ad6b07c642ac9cc6ef7ff2d2cdb1e820a04c408bc5c0039"
+  },
+  "carried": {
+    "pulls_by_source_revision": {
+      "173": {
+        "brush": "firm",
+        "deposited": 17.40464,
+        "picked_up": 12.30031,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 295.67089
+      },
+      "175": {
+        "brush": "firm",
+        "deposited": 11.80334,
+        "picked_up": 7.20313,
+        "tagged_deposited": 0,
+        "tagged_picked_up": 0,
+        "retained": 291.07071
+      }
+    },
+    "ledger": {
+      "supplied": 317921.03149,
+      "wiped": 259361.02805,
+      "on_paper": 40815.29398,
+      "balance_error": 0.001526,
+      "time_seconds": 26.955
+    },
+    "native_rgb_sha256": "e19e8c4b4318d4b70e1e2c1c1608c3c2f64f06511af337789ba2fa2680750356"
+  },
+  "source_173_reproduced_exactly": true,
+  "controlled_additions": {
+    "cloned_original_revision": 170,
+    "copies_inserted_before_original_revisions": [
+      172,
+      173
+    ]
+  }
+}
