@@ -93,6 +93,14 @@ The baseline artist saw that isolated dashes divided the pavement and used two p
 
 A reviewer saw the full paintings and matching native views before learning their assignments. They preferred B's light design and the link from window to pavement. A's thinner spokes, clearer hubs and tapered highlights gave its bicycle a stronger sense of structure close up. They found repeated stroke endings on different materials in both studies and judged that both needed further work. The next controlled edit holds B's composition and light while testing the front wheel's hub, fork overlap and tire contact. The figures and cloth on a roof and ice on a stone sill are separate new briefs testing whether the handling carries across subjects.
 
+#### Front-wheel correction
+
+![The same bicycle wheel before repair, after repainting, and after replaying a narrower initial contact, in native color and raking light](quality-evidence/bicycle/wheel/where-the-edit-happens.png)
+
+A native fork over the finished painting seats the tire and makes the fork pass in front of the spokes. Lacing stayed soft, and a heavier trial brought back thick ends. The rear wheel and frame crop remained exact under both lights, and the right-hand reflection and rain ring matched in standard light. The finest bare-ground probe reduced the median stroke width at half peak contrast from five pixels to three. The same kind of shallow contact on the actual wheel sometimes retrieved more paint than it deposited. [Narrow-contact swatches](quality-evidence/bicycle/wheel/FineProbe-standard.png) · [Fork replay receipt](quality-evidence/bicycle/wheel/Verification.json)
+
+Replaying the seven initial spoke gestures with a smaller charged range, lower pressure and leaning onto the loaded edge limited the old relief more than laying new paint on the finished wheel. At the 95th percentile in a 3,173-pixel interior ellipse, thickness was 148.17 µm in the original, 141.22 µm in the finished-paint repair and 128.26 µm when the thinner contacts were placed earlier. The earlier edit nearly loses the lower spokes and leaves the hub vague. Away from the 99 × 111 crop, 377 pixels changed by up to five RGB levels after the remaining strokes replayed. Changing where and how the contacts meet is a separate artistic problem. [Exact earlier-edit parameters](quality-evidence/bicycle/wheel/earlier-edit.json)
+
 Replay the paintings on the original trial blank.
 
 ```sh
@@ -111,6 +119,8 @@ PY
 python3 paint.py render work/bicycle-replay/A.json work/bicycle-replay/after-the-last-loaf.png
 python3 paint.py render work/bicycle-replay/B.json work/bicycle-replay/last-light-at-the-bakery.png
 ```
+
+For the finished-paint repair, append [these actions](quality-evidence/bicycle/wheel/repair-actions.jsonl) to B before rendering. The earlier edit can be reproduced by changing the loads immediately before the seven named stroke revisions and updating the pressure and lean of those same paths. Revisions in the receipt are one-based.
 
 ## Transfer to a new brief
 

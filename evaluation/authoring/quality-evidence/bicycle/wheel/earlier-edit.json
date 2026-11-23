@@ -1,0 +1,13 @@
+{
+  "source_revision": 740,
+  "source_revision_id": "4a295d9e7ef19b3b69295db2fb9156f166f6deef8b474a3ab48df3b5be4742f5",
+  "spoke_stroke_revisions": [367, 370, 373, 376, 379, 382, 385],
+  "change_preceding_load": {"range": [0.87, 1], "amount": 0.74},
+  "multiply_each_spoke_pose_pressure_by": 0.78,
+  "set_each_spoke_pose_lean_to": 0.90,
+  "retain_remaining_actions": true,
+  "native_crop_xywh": [202, 136, 99, 111],
+  "wheel_interior_ellipse": {"center_xy": [254, 193], "radii_xy": [29, 35], "sites": 3173},
+  "paint_thickness_p95_um": {"original": 148.17, "late_repaint": 141.22, "earlier_edit": 128.26},
+  "earlier_edit_outside_crop": {"changed_rgb_pixels": 377, "maximum_channel_delta": 5}
+}
