@@ -843,7 +843,7 @@ struct Engine {
     bool ordered_aging = true;
     bool ordered_buried_optics = false;
     CuringMap curing;
-    void seal(Cell &c, size_t i, const FixedCoat &coat) {
+    void seal(Cell &c, size_t i, const CoatOptics &coat) {
         c.base=coat.render(optical_depth_scale,c.base);
         for (const auto &slice : coat.recorded_slices())
             layers.bind(i,w,slice.amount,slice.donor);

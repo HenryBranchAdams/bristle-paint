@@ -72,7 +72,7 @@ struct LayerHistory {
                         kind[at]=0;
                     }
                     at=entries+bound_count;
-                    auto fixed_coat=[&](const FixedCoat &coat) {
+                    auto fixed_coat=[&](const CoatOptics &coat) {
                         for (const auto &slice : coat.recorded_slices()) {
                             amount[at]=slice.amount;
                             donor[at]=slice.amount*slice.donor;

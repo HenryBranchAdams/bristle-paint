@@ -1,0 +1,19 @@
+{
+  "revision": 331,
+  "revision_id": "740bb336cef324129f23f5a30d189376e3c7435b5867f74092779f982061577d",
+  "native_preview_exact": true,
+  "eye": {
+    "amount_equal": true,
+    "crop": [
+      317,
+      181,
+      49,
+      46
+    ],
+    "free_surface_um_equal": true,
+    "rgb_equal": true
+  },
+  "bail_raking_exact": true,
+  "independent_replay_equal": true,
+  "png_sha256": "cc5291aa4f7b0a6787bab00d2d1b655b8d4a7c4422932bebd15d380fedfff234"
+}

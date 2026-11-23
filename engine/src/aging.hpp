@@ -2,11 +2,19 @@
 // For repeated deposits within one stratum, fold older fixed colors into an
 // affine RGB coating. Keep the last color explicit so repeated aging of an
 // unmoved film evaluates its combined optical thickness just once.
-struct FixedCoat {
+struct CoatOptics {
     struct Slice { double amount; float donor; };
-    Color additive{}, transmission{1,1,1}, last{};
-    double amount=0, film=0, last_wet=-1;
-    float last_at=0, expires=0;
+    // These RGB operators never use tracer. Material and the optional layer
+    // observer keep their own tracer fractions.
+    struct RGB {
+        float r=0, g=0, b=0;
+        RGB() = default;
+        RGB(float r,float g,float b) : r(r),g(g),b(b) {}
+        RGB(Color color) : RGB(color.r,color.g,color.b) {}
+        operator Color() const { return {r,g,b}; }
+    };
+    RGB additive{}, transmission{1,1,1}, last{};
+    double amount=0, film=0;
     std::unique_ptr<std::vector<Slice>> history;
 
     const std::vector<Slice> &recorded_slices() const {
@@ -51,8 +59,7 @@ struct FixedCoat {
             else history->push_back({q,color.tracer});
         }
     }
-    void over(float scale,FixedCoat &&top) {
-        // A moving film from a newer pass demotes the old current pass.
+    void over(float scale,CoatOptics &&top) {
         fold_last(scale);
         top.additive=top.prefix(additive);
         top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
@@ -62,6 +69,17 @@ struct FixedCoat {
             top.history=std::move(history);
         }
         *this=std::move(top);
+    }
+};
+
+struct FixedCoat : CoatOptics {
+    double last_wet=-1;
+    float last_at=0, expires=0;
+
+    void over(float scale,FixedCoat &&top) {
+        last_at=top.last_at;
+        expires=top.expires;
+        CoatOptics::over(scale,std::move(top));
         last_wet=-1; // The transport kernel will also mix the mobile stores.
     }
 };
@@ -70,7 +88,7 @@ struct FixedCoat {
 // retain the layers inside it. Removing or setting part of that supply changes
 // each layer in the same proportion as the aggregate supply.
 struct BuriedCoat {
-    FixedCoat fixed;
+    CoatOptics fixed;
     Color color{};
     double wet=0, film=0;
 

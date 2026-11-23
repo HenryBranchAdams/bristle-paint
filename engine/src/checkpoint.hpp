@@ -99,7 +99,7 @@ bool valid_hair_flags(const Hair &hair) {
 bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     if (e.trace || e.tracking_origin || e.layers.width)
         return false;
-    std::array<uint32_t, 10> expected = {0x42525354, 4, uint32_t(e.w), uint32_t(e.h), e.seed,
+    std::array<uint32_t, 10> expected = {0x42525354, 5, uint32_t(e.w), uint32_t(e.h), e.seed,
         uint32_t(e.pixels_per_unit), uint32_t(e.brushes.size()), uint32_t(sizeof(Cell)),
         uint32_t(sizeof(Hair)), uint32_t(e.wet_tools.size())};
     auto header = expected;
@@ -147,16 +147,17 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     if (!out.ok || count > e.canvas.size())
         return false;
     if (sections) sections[3] = out.position;
-    const auto transfer_fixed = [&](FixedCoat &coat) {
+    const auto transfer_optics = [&](CoatOptics &coat) {
         if (coat.history) return false;
-        out.fields(coat.additive, coat.transmission, coat.last, coat.amount, coat.film,
-                   coat.last_wet, coat.last_at, coat.expires);
+        out.fields(coat.additive, coat.transmission, coat.last, coat.amount, coat.film);
         return out.ok;
     };
     const auto transfer_coat = [&](CuringCell &cell) {
         out.fields(cell.bound, cell.donor);
-        for (auto &coat : cell.strata)
-            if (!transfer_fixed(coat)) return false;
+        for (auto &coat : cell.strata) {
+            if (!transfer_optics(coat)) return false;
+            out.fields(coat.last_wet, coat.last_at, coat.expires);
+        }
         if (!e.ordered_buried_optics) return out.ok;
         uint32_t size=cell.buried ? uint32_t(cell.buried->size()) : 0;
         out.fields(size);
@@ -165,7 +166,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
             if (!out.writing) cell.buried=std::make_unique<std::vector<BuriedCoat>>(size);
             for (auto &coat : *cell.buried) {
                 out.fields(coat.color,coat.wet,coat.film);
-                if (!transfer_fixed(coat.fixed) || !std::isfinite(coat.wet) || coat.wet<0 ||
+                if (!transfer_optics(coat.fixed) || !std::isfinite(coat.wet) || coat.wet<0 ||
                     !std::isfinite(coat.film) || coat.film<0) return false;
             }
         }

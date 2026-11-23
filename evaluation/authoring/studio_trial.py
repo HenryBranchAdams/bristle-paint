@@ -19,7 +19,7 @@ BRIEF = (
 )
 
 
-def mirrored_heightmap(ground, width, height):
+def mirrored_heightmap(ground, width, height, *, origin=(0, 0)):
     """Extend or crop the saved grid while preserving its native cell pitch."""
     source_width, source_height = ground["width"], ground["height"]
     source = b64decode(ground["height_um_f32le"])
@@ -28,13 +28,14 @@ def mirrored_heightmap(ground, width, height):
         offset = index % (2 * size)
         return min(offset, 2 * size - offset - 1)
 
-    columns = [4 * reflected(x, source_width) for x in range(width)]
+    left, top = origin
+    columns = [4 * reflected(x, source_width) for x in range(left, left + width)]
     row_bytes = 4 * source_width
     rows = []
     for y in range(source_height):
         row = source[y * row_bytes:(y + 1) * row_bytes]
         rows.append(b"".join(row[x:x + 4] for x in columns))
-    return b64encode(b"".join(rows[reflected(y, source_height)] for y in range(height))).decode("ascii")
+    return b64encode(b"".join(rows[reflected(y, source_height)] for y in range(top, top + height))).decode("ascii")
 
 
 def make_study(output):

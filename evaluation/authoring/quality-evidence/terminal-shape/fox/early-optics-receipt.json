@@ -1,0 +1,334 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "heads": 132,
+  "focal_xywh": [
+    420,
+    292,
+    354,
+    230
+  ],
+  "support_xywh": [
+    645,
+    362,
+    229,
+    107
+  ],
+  "aggregate": {
+    "stats": {
+      "brushes": {
+        "bank": {
+          "hairs": 34,
+          "load": 3494.21724,
+          "fill": 0.593128,
+          "tip_color": "#92554a",
+          "picked_up_coat": 1337.89648,
+          "between_hairs": 817.17432,
+          "coat_color": "#93574d"
+        },
+        "body": {
+          "hairs": 24,
+          "load": 1570.4662,
+          "fill": 0.603383,
+          "tip_color": "#a76048",
+          "picked_up_coat": 568.65326,
+          "between_hairs": 321.89151,
+          "coat_color": "#a66049"
+        },
+        "edge": {
+          "hairs": 14,
+          "load": 885.32371,
+          "fill": 0.502896,
+          "tip_color": "#56566f",
+          "picked_up_coat": 411.54193,
+          "between_hairs": 236.16052,
+          "coat_color": "#56566f"
+        },
+        "field": {
+          "hairs": 74,
+          "load": 7858.46916,
+          "fill": 0.628162,
+          "tip_color": "#686b83",
+          "picked_up_coat": 1988.15833,
+          "between_hairs": 1232.11755,
+          "coat_color": "#696c83"
+        },
+        "plane": {
+          "hairs": 16,
+          "load": 1272.16956,
+          "fill": 0.556276,
+          "tip_color": "#94574a",
+          "picked_up_coat": 528.14484,
+          "between_hairs": 316.40379,
+          "coat_color": "#94574b"
+        },
+        "point": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "round": {
+          "hairs": 14,
+          "load": 891.72422,
+          "fill": 0.535687,
+          "tip_color": "#966661",
+          "picked_up_coat": 382.84476,
+          "between_hairs": 217.0083,
+          "coat_color": "#956661"
+        },
+        "small": {
+          "hairs": 14,
+          "load": 816.03173,
+          "fill": 0.55479,
+          "tip_color": "#98756d",
+          "picked_up_coat": 309.43289,
+          "between_hairs": 163.25833,
+          "coat_color": "#98756d"
+        },
+        "wash": {
+          "hairs": 112,
+          "load": 16544.47949,
+          "fill": 0.73169,
+          "tip_color": "#3e4859",
+          "picked_up_coat": 3782.74414,
+          "between_hairs": 2307.07146,
+          "coat_color": "#3f495a"
+        }
+      },
+      "time_seconds": 32.260537,
+      "supplied": 363095.82533,
+      "wiped": 261145.6204,
+      "on_paper": 68617.34047,
+      "balance_error": -0.016849,
+      "last_stroke": {
+        "deposited": 56.26685,
+        "picked_up": 13.95108,
+        "pickup_film_deposited": 22.74709,
+        "lift_film_deposited": 0.86031,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.8560372633489999,
+            "mean_ms": 61.596002329801294,
+            "last_ms": 77.813,
+            "mean_center_clearance_um": -195.78592592408575,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.39997437931417507,
+          "tip": 0.45606288403482387,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.00427,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      },
+      "tools": {
+        "blade": {
+          "tool": "blade",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1200.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 210.0
+        },
+        "spreader": {
+          "tool": "spreader",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 7200.0
+        }
+      }
+    },
+    "planes": {
+      "amount": "c888144c98ac25b7e208d71162e45641049639b2c6eb759fe83ab789cc10c414",
+      "tracer": "54f980b5b3be8ce80cb6490c527e38d681deade50f239f2cb7d23cf9d0108c37",
+      "bound": "68deebbd306ce67a0113b671c3613c4b30529ad3f2cec5eaeea68f67d31a4522",
+      "buried": "4dc2422553fa93f81edd5127952ca2ad50b72744647246598c9d117983aaefc2",
+      "mobile": "cbd430e246277765bbb4ad3af309aa09503660c68c27ddcacac1959cb0669318",
+      "free_surface_um": "9d4071dd3902b4a3ab583c3929b029505f782cecf2b65b9db501799670dc6ab6",
+      "firm_surface_um": "69f32656fb3c535660f59fc4d3c8dada700b109da901a743528ff84cd9303c2e"
+    },
+    "whole_rgb_sha256": "224decb077f5c63c5eddaf584420dd6c41e612287fefb964cc20fa27dd3c6950",
+    "focal_rgb_sha256": "b7459f9f9f0064195de2b1278da3f913176a4a92e0c6adee75e9488cd4c14367",
+    "support_rgb_sha256": "c11dcaac01c0fc1bdad1de70db953d14845a93a392c8194c7f192dcb47064ffd"
+  },
+  "ordered": {
+    "stats": {
+      "brushes": {
+        "bank": {
+          "hairs": 34,
+          "load": 3494.21724,
+          "fill": 0.593128,
+          "tip_color": "#92554a",
+          "picked_up_coat": 1337.89648,
+          "between_hairs": 817.17432,
+          "coat_color": "#93574d"
+        },
+        "body": {
+          "hairs": 24,
+          "load": 1570.4662,
+          "fill": 0.603383,
+          "tip_color": "#a76048",
+          "picked_up_coat": 568.65326,
+          "between_hairs": 321.89151,
+          "coat_color": "#a66049"
+        },
+        "edge": {
+          "hairs": 14,
+          "load": 885.32371,
+          "fill": 0.502896,
+          "tip_color": "#56566f",
+          "picked_up_coat": 411.54193,
+          "between_hairs": 236.16052,
+          "coat_color": "#56566f"
+        },
+        "field": {
+          "hairs": 74,
+          "load": 7858.46916,
+          "fill": 0.628162,
+          "tip_color": "#686b83",
+          "picked_up_coat": 1988.15833,
+          "between_hairs": 1232.11755,
+          "coat_color": "#696c83"
+        },
+        "plane": {
+          "hairs": 16,
+          "load": 1272.16956,
+          "fill": 0.556276,
+          "tip_color": "#94574a",
+          "picked_up_coat": 528.14484,
+          "between_hairs": 316.40379,
+          "coat_color": "#94574b"
+        },
+        "point": {
+          "hairs": 14,
+          "load": 0.0,
+          "fill": 0.0,
+          "tip_color": null,
+          "picked_up_coat": 0.0,
+          "between_hairs": 0.0,
+          "coat_color": null
+        },
+        "round": {
+          "hairs": 14,
+          "load": 891.72422,
+          "fill": 0.535687,
+          "tip_color": "#966661",
+          "picked_up_coat": 382.84476,
+          "between_hairs": 217.0083,
+          "coat_color": "#956661"
+        },
+        "small": {
+          "hairs": 14,
+          "load": 816.03173,
+          "fill": 0.55479,
+          "tip_color": "#98756d",
+          "picked_up_coat": 309.43289,
+          "between_hairs": 163.25833,
+          "coat_color": "#98756d"
+        },
+        "wash": {
+          "hairs": 112,
+          "load": 16544.47949,
+          "fill": 0.73169,
+          "tip_color": "#3e4859",
+          "picked_up_coat": 3782.74414,
+          "between_hairs": 2307.07146,
+          "coat_color": "#3f495a"
+        }
+      },
+      "time_seconds": 32.260537,
+      "supplied": 363095.82533,
+      "wiped": 261145.6204,
+      "on_paper": 68617.34047,
+      "balance_error": -0.016849,
+      "last_stroke": {
+        "deposited": 56.26685,
+        "picked_up": 13.95108,
+        "pickup_film_deposited": 22.74709,
+        "lift_film_deposited": 0.86031,
+        "release_timing": {
+          "peeling_sheet": {
+            "volume": 0.8560372633489999,
+            "mean_ms": 61.596002329801294,
+            "last_ms": 77.813,
+            "mean_center_clearance_um": -195.78592592408575,
+            "volume_above_surface": 0.0
+          },
+          "pinned_foot": {
+            "volume": 0.0,
+            "mean_ms": null,
+            "last_ms": null,
+            "mean_center_clearance_um": null,
+            "volume_above_surface": 0.0,
+            "volume_at_break": 0.0
+          }
+        },
+        "peeling_sheet_sources": {
+          "exterior": 0.39997437931417507,
+          "tip": 0.45606288403482387,
+          "belly": 0.0
+        },
+        "interhair_film_deposited": 0.00427,
+        "release_bead_deposited": 0.0,
+        "displaced_volume": 0.0,
+        "displaced_donor": 0.0
+      },
+      "tools": {
+        "blade": {
+          "tool": "blade",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 1200.0
+        },
+        "sponge": {
+          "tool": "sponge",
+          "kind": "sponge",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 210.0
+        },
+        "spreader": {
+          "tool": "spreader",
+          "kind": "knife",
+          "load": 0.0,
+          "donor": 0.0,
+          "capacity": 7200.0
+        }
+      }
+    },
+    "planes": {
+      "amount": "c888144c98ac25b7e208d71162e45641049639b2c6eb759fe83ab789cc10c414",
+      "tracer": "54f980b5b3be8ce80cb6490c527e38d681deade50f239f2cb7d23cf9d0108c37",
+      "bound": "68deebbd306ce67a0113b671c3613c4b30529ad3f2cec5eaeea68f67d31a4522",
+      "buried": "4dc2422553fa93f81edd5127952ca2ad50b72744647246598c9d117983aaefc2",
+      "mobile": "cbd430e246277765bbb4ad3af309aa09503660c68c27ddcacac1959cb0669318",
+      "free_surface_um": "9d4071dd3902b4a3ab583c3929b029505f782cecf2b65b9db501799670dc6ab6",
+      "firm_surface_um": "69f32656fb3c535660f59fc4d3c8dada700b109da901a743528ff84cd9303c2e"
+    },
+    "whole_rgb_sha256": "53dade131247a7aba4f29344fdbf7a49b9f021cf8829e58020d3d7cd88d8dd65",
+    "focal_rgb_sha256": "d8e3a9e75a19db0fd390655578c29ae3c5239d1b9168e5bcd6cfdd8906777c27",
+    "support_rgb_sha256": "9ab4abad1a24a8d40a6f9be13c09911156377e43873360216cf5d3e2fa898c45"
+  }
+}

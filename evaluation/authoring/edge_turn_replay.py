@@ -1,5 +1,7 @@
 """Rebuild portable studies for the edge-turn and ordered-coat authoring trials."""
 import argparse
+from base64 import b64encode
+from gzip import decompress
 import json
 from pathlib import Path
 
@@ -10,8 +12,10 @@ from studio_trial import mirrored_heightmap
 EVIDENCE = EVIDENCE / "edge-turn"
 ORDERED_COAT_TRIALS = ("quilt", "stage")
 EARLY_FORM_TRIALS = ("morning-water", "eaves")
+TERMINAL_SHAPE_TRIALS = ("stairs", "fox")
 TRIAL_FAMILY = {**dict.fromkeys(ORDERED_COAT_TRIALS, "ordered-coats"),
-                **dict.fromkeys(EARLY_FORM_TRIALS, "early-form")}
+                **dict.fromkeys(EARLY_FORM_TRIALS, "early-form"),
+                **dict.fromkeys(TERMINAL_SHAPE_TRIALS, "terminal-shape")}
 
 
 def reproduce(name, variant="selected"):
@@ -28,9 +32,13 @@ def reproduce(name, variant="selected"):
         return document
     document = recipe["configuration"]
     canvas = document["canvas"]
-    source = read(ROOT / recipe["ground_source"])["canvas"]["ground_map"]
     ground = canvas["ground_map"]
-    ground["height_um_f32le"] = mirrored_heightmap(source, ground["width"], ground["height"])
+    if "ground_file" in recipe:
+        cells = b64encode(decompress((folder / recipe["ground_file"]).read_bytes())).decode("ascii")
+    else:
+        source = read(ROOT / recipe["ground_source"])["canvas"]["ground_map"]
+        cells = mirrored_heightmap(source, ground["width"], ground["height"], origin=recipe.get("ground_origin", (0, 0)))
+    ground["height_um_f32le"] = cells
     actions = read_actions(folder, "actions.jsonl")
     if variant != "selected":
         edit = variants[variant]

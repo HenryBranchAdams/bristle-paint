@@ -82,6 +82,10 @@
       "parent_revision": 116,
       "replace_until": 132,
       "action_suffix": "early-air.jsonl"
+    },
+    "tapered-grip": {
+      "parent_revision": 328,
+      "action_suffix": "tapered-grip.jsonl"
     }
   }
 }
