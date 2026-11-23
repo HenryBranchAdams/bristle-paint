@@ -1,10 +1,21 @@
 """Check a live preview against the subsequently committed native actions."""
 import json
 from pathlib import Path
+import struct
 from tempfile import TemporaryDirectory
 import unittest
+import zlib
 
 from test_relief_replay import cli
+
+
+def rgb_rows(path):
+    # The engine's PNG writer emits unfiltered RGB in a single IDAT chunk.
+    data = Path(path).read_bytes()
+    width, height = struct.unpack_from(">II", data, 16)
+    scanlines = zlib.decompress(data[41:-12])
+    stride = 1 + width * 3
+    return [scanlines[y * stride + 1:(y + 1) * stride] for y in range(height)]
 
 
 class StrokePreview(unittest.TestCase):
@@ -33,17 +44,39 @@ class StrokePreview(unittest.TestCase):
             load = dict(op="load", color="#ad6343", amount=.79)
             probe = dict(op="preview-stroke", actions=[load, path], crop=crop, guard_crop=guard,
                          if_revision=2, if_revision_id=painted["revision_id"])
-            _, before, original_charge, stale, rejected, preview, held, after_charge, after = serve([
+            light_path = dict(path, points=[[ms, x, y, pressure * .7, angle]
+                                           for ms, x, y, pressure, angle in path["points"]])
+            variants = [dict(label="Fresh load", actions=[load, path]),
+                        dict(label="Lighter retained charge", actions=[light_path])]
+            compare = dict(probe, variants=variants, overlay=True)
+            del compare["actions"]
+            invalid_variant = dict(label="Bad brush", actions=[dict(path, brush="missing")])
+            saved = journal.read_bytes()
+            _, before, original_charge, stale, rejected, preview, held = serve([
                 dict(op="observe", crop=crop), dict(op="inventory", brush="flat"),
                 dict(probe, if_revision=1),
                 dict(probe, actions=[load, dict(path, brush="missing")]),
-                probe, dict(probe, actions=[path]), dict(op="inventory", brush="flat"),
+                probe, dict(probe, actions=[light_path], overlay=True),
+            ])
+            _, stale_batch, bad_batch, ambiguous, batch, plain_batch, after_charge, after = serve([
+                dict(compare, if_revision=1),
+                dict(compare, variants=[variants[0], invalid_variant]),
+                dict(compare, actions=[path]),
+                compare, dict(compare, variants=variants[:1], overlay=False),
+                dict(op="inventory", brush="flat"),
                 dict(op="observe", crop=crop),
             ])
             self.assertFalse(stale["ok"])
             self.assertIn("expected revision 1", stale["error"])
             self.assertFalse(rejected["ok"])
             self.assertIn("unknown brush", rejected["error"])
+            self.assertFalse(stale_batch["ok"])
+            self.assertIn("expected revision 1", stale_batch["error"])
+            self.assertFalse(bad_batch["ok"])
+            self.assertIn("unknown brush", bad_batch["error"])
+            self.assertFalse(ambiguous["ok"])
+            self.assertIn("either actions or variants", ambiguous["error"])
+            self.assertEqual(journal.read_bytes(), saved)
             self.assertEqual(original_charge, after_charge)
             self.assertEqual(before, after)
             self.assertEqual(after["revision"], 2)
@@ -55,6 +88,41 @@ class StrokePreview(unittest.TestCase):
             self.assertGreater(held["trial_stats"]["last_stroke"]["deposited"], 0)
             self.assertNotEqual(Path(held["image"]).read_bytes(), Path(preview["image"]).read_bytes())
             self.assertEqual(Path(preview["before_image"]).read_bytes(), Path(before["image"]).read_bytes())
+            self.assertTrue(batch["ok"], batch)
+            self.assertTrue(plain_batch["ok"], plain_batch)
+            self.assertNotIn("overlay_image", preview)
+            self.assertNotIn("overlay_image", plain_batch)
+            self.assertEqual(len(plain_batch["variants"]), 1)
+            self.assertEqual([item["label"] for item in batch["variants"]],
+                             [item["label"] for item in variants])
+            for key in ("revision", "revision_id", "crop", "paint_before"):
+                self.assertEqual(batch[key], preview[key], key)
+            self.assertEqual(Path(batch["before_image"]).read_bytes(), Path(before["image"]).read_bytes())
+            for item, single in zip(batch["variants"], [preview, held]):
+                self.assertEqual(Path(item["image"]).read_bytes(), Path(single["image"]).read_bytes())
+                for key in ("rgb_change", "guard", "paint_after", "trial_stats"):
+                    self.assertEqual(item[key], single[key], key)
+
+            baseline = rgb_rows(batch["before_image"])
+            fresh = rgb_rows(preview["image"])
+            retained = rgb_rows(held["image"])
+            divider = b"\x40" * 6
+            self.assertEqual(rgb_rows(batch["comparison_image"]),
+                             [divider.join(row) for row in zip(baseline, fresh, retained)])
+            overlay_rows = rgb_rows(batch["overlay_image"])
+            tinted_retained = rgb_rows(held["overlay_image"])
+            stride = crop[2] * 3
+            self.assertEqual([row[:stride] for row in overlay_rows], baseline)
+            self.assertEqual([row[-stride:] for row in overlay_rows], tinted_retained)
+            tinted_fresh = [row[stride + len(divider):2 * stride + len(divider)] for row in overlay_rows]
+            changed = 0
+            for original, candidate, tinted in zip(baseline, fresh, tinted_fresh):
+                for x in range(0, stride, 3):
+                    pixel = slice(x, x + 3)
+                    self.assertEqual(original[pixel] != candidate[pixel], candidate[pixel] != tinted[pixel])
+                    changed += original[pixel] != candidate[pixel]
+            self.assertEqual(changed, preview["rgb_change"]["changed_sites"])
+
             _, _, committed = serve([dict(load, id="next-color"), dict(path, id="mark", preview=crop)])
             self.assertEqual(committed["revision"], 4)
             self.assertEqual(Path(preview["image"]).read_bytes(), Path(committed["image"]).read_bytes())

@@ -24,6 +24,8 @@ Start with the job and the area you want to affect. A narrow accent needs a diff
 
 For a fine brush mark beside a wet edge, `pressure_displacement: false` skips the pressure-driven spread for that action. Compare it with the configured contact using `preview-stroke` before committing. [Fine contact in two paintings](evaluation/authoring/Quality-trials.md#keep-the-fine-mark-within-the-edge)
 
+To compare different paint loads or pressure profiles on the same saved canvas, pass named `variants` to `preview-stroke`. The comparison uses aligned native crops with optional overlays for changed pixels. [Preview request and outputs](Agent-guide.md#preview-a-stroke-on-the-current-paint)
+
 ## Charge one edge and make a trial pull
 
 Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --context` and send these lines. Timed poses are `[ms,x,y,pressure,angle_degrees,optional_lean]`. Pressure is 0–1, lean is −1 to 1, and the first pose starts at zero. Use a fresh head for these revision guards.

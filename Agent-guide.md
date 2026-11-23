@@ -179,6 +179,14 @@ Open `before_image` and `image` at native size. `rgb_change` counts the visible 
 
 The trial uses a temporary copy of the live native state, including the wet layers and held charge. This uses memory for a second canvas while the stroke runs. The reply identifies the source head. Send the chosen actions as normal guarded edits to add them to the journal.
 
+To compare paint loads or pressure profiles, send `variants` in place of `actions`. Name each alternative and give it its own load, wipe and stroke sequence. Each sequence starts from the same head with its original wet paint and retained charge.
+
+```jsonl
+{"op":"preview-stroke","if_revision":12,"crop":[60,72,127,78],"overlay":true,"variants":[{"label":"Light skim","actions":[{"op":"load","brush":"flat","color":"#ad6343","amount":0.25},{"op":"stroke","brush":"flat","points":[[0,80,100,0,85],[85,109,105,0.22,85],[225,163,123,0,115]]}]},{"label":"Fuller pass","actions":[{"op":"load","brush":"flat","color":"#ad6343","amount":0.55},{"op":"stroke","brush":"flat","points":[[0,80,100,0,85],[85,109,105,0.46,85],[225,163,123,0,115]]}]}]}
+```
+
+Open `comparison_image` for the original crop followed by the variants in request order. Every panel uses the same native scale, crop and light. The reply also includes the separate variant images and their paint, RGB-change and optional guard results. With `"overlay":true`, `overlay_image` tints the pixels whose rendered RGB differs from the original within the crop. The same flag works for a single `actions` preview. Send up to four variants and choose a smaller crop if the combined image exceeds 16,777,216 pixels.
+
 If a fine stroke shifts wet paint around a detail you want to keep, compare its usual contact with the same brush stroke and `"pressure_displacement": false`. The option keeps that stroke's bristle contact, pickup and deposition active while skipping pressure-driven redistribution. It is saved with the action. The next stroke uses its own setting. [Guarded bell example](evaluation/authoring/Quality-trials.md#keep-the-fine-mark-within-the-edge)
 
 ## Resume a long painting
