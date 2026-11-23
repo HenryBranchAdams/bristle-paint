@@ -1,0 +1,65 @@
+{
+  "crop": [
+    299,
+    157,
+    107,
+    60
+  ],
+  "pitch_um": 50.0,
+  "interval_ms": 25.0,
+  "samples": 5,
+  "compared_fields": 5,
+  "packed_sha256": "841fc4e057c88f71dc928d50396d0ffa2ed16a623d0f628a53b87ec98323106c",
+  "history": {
+    "start_revision": 31,
+    "end_revision": 33,
+    "start_revision_id": "cb54384c9aa3654d0343c373d3eda172da866c9e2d97d42145afd76352fcf6b1",
+    "end_revision_id": "09eafba69d7de231c125e329dca075b85f210b8d3429e9077726025633dc9af9",
+    "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528"
+  },
+  "timeline": [
+    [
+      31,
+      0.0,
+      "start",
+      "01de08bed861963a30033d4a7a2b64f4780db2c28c8f0e47edb4ab0e57ba6121",
+      "13d95f3f195f2311066a09d3b8b88ff026ec63f63f0127c913bbf91666530d43"
+    ],
+    [
+      32,
+      640.0,
+      "wait-end",
+      "01de08bed861963a30033d4a7a2b64f4780db2c28c8f0e47edb4ab0e57ba6121",
+      "3b549692356ed03f04109e63aaa53b89c8b0e3922a107250ea07f6c0be9e9336"
+    ],
+    [
+      33,
+      640.0,
+      "stroke-start",
+      "191040aba1106cf1049fcb3a9ce409d04807f8e501d1bdad31bd695c74adaa29",
+      "1c0bcfcc59b6b3812a05303ac93ca6ef2c0f97e4ed0d78556b0192d53f19b0ac"
+    ],
+    [
+      33,
+      667.714285714,
+      "stroke",
+      "6591f2a66050264e8c4c8c26305cd3e75b1cd5be3766535461bf10828cbaa974",
+      "33fcb4dffee99f4bd0de69d9cfb9b00bcac6819393e0c9299d2bf98404ea01a7"
+    ],
+    [
+      33,
+      690.0,
+      "stroke-end",
+      "1d99a93ebdd9a14822e31c4356ebd486d691cf56f6c79f35030d524df917bdfd",
+      "a85ae1fcac792fe657cefd6652cab3373e2aa9c5f43ecfc1e4a0c50bf2c96eb5"
+    ]
+  ],
+  "guarded_fork": {
+    "source_revision_id": "9aedc7f04bbeca90e38e1cd797b73711b87a487b2404c5fe40d89e6faa8f0101",
+    "copied_revisions": 31,
+    "prefix_revision_id": "cb54384c9aa3654d0343c373d3eda172da866c9e2d97d42145afd76352fcf6b1",
+    "wait_revision_id": "801cde2b91d64976c535a48e23c22a22d561b5737a1be0ffa4f110c26d286641",
+    "third_pull_revision_id": "09eafba69d7de231c125e329dca075b85f210b8d3429e9077726025633dc9af9",
+    "all_events_match_the_recaptured_study_journal": true
+  }
+}

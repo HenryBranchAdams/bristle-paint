@@ -310,6 +310,7 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
     width = ribbon(spec["width"])
     with Engine(study) as brush:
         parent = last_revision(brush,study["actions"][:rev-1])
+        stroke_start_clock = brush.stats()["time_seconds"]
         mg_per_volume = scale["mm3_per_volume_unit"] * scale["density_mg_per_mm3"]
         weighed = "charge_calibration" in study
         incoming = brush.weigh() if weighed else None
@@ -362,7 +363,8 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
                         model_time_s=times,paint_height_um=z,time_origin="end_of_stroke",**traces)
     if not weighed:
         mg = float(z[0].sum(dtype=np.float64) * pitch**2 / 1000 * scale["density_mg_per_mm3"])
-    result = dict(sample_id=spec["sample_id"],revision=rev,revision_id=chain,release_clock_s=release,
+    result = dict(sample_id=spec["sample_id"],revision=rev,revision_id=chain,
+                stroke_start_clock_s=stroke_start_clock,release_clock_s=release,
                 grid_pitch_mm=pitch,predicted_wet_mass_mg=mg,width=width,
                 predicted_on_brush_before_mg=before,predicted_on_brush_after_mg=after)
     if spec.get("require_profile_registration"):
@@ -425,7 +427,10 @@ def successive_fields(study,spec,brush_name,scale,folder,member_number,*,stiffne
     results=[]
     for i,(row,rev) in enumerate(zip(pulls,revisions),1):
         member=f"sequence-{member_number}-pull-{i}.npz"
-        results.append(straight_fields(study,row,rev,scale,folder,brush_name,member,stiffness=stiffness))
+        result=straight_fields(study,row,rev,scale,folder,brush_name,member,stiffness=stiffness)
+        if results:
+            result["since_previous_release_s"]=result["stroke_start_clock_s"]-results[-1]["release_clock_s"]
+        results.append(result)
     return {**{k:identity(spec,k) for k in ("sample_id","support_id","condition_id","ground_scan_id")},"pulls":results}
 
 

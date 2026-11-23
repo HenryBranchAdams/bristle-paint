@@ -198,11 +198,14 @@ def verify(folder):
         masses=[p["predicted_wet_mass_mg"] for p in run["pulls"]]
         np.testing.assert_allclose(masses,np.array(before)-after,atol=1e-6,rtol=0)
         assert run["pulls"][1]["release_clock_s"]>run["pulls"][0]["release_clock_s"]+.23
+        np.testing.assert_allclose([p["since_previous_release_s"] for p in run["pulls"][1:]],
+                                   [.23,0.],atol=1e-7,rtol=0)
         # Known synthetic balance readings and a staggered missing value.
         observed=[.18,.12,.07] if i==0 else [.22,.08,.05]
         pulls=[dict(sample_id=p["sample_id"],mass_before_mg=100.,mass_after_mg=100.+mass,
                     paint_on_brush_after_mg=left+.002)
                for p,mass,left in zip(run["pulls"],observed,after)]
+        pulls[1]["air_interval_s"] = .235
         if i==1:
             del pulls[2]["paint_on_brush_after_mg"]
         pulls[0]["registered_contact"] = contact_capture(folder, target, run, design["material"], 3. + .4 * i)
@@ -223,6 +226,19 @@ def verify(folder):
     observations=folder/"observations.json"
     write(observations,obs)
     score = trial_score.score(target,observations)
+    timed = score["successive_pulls"]["runs"][0]["pulls"]
+    assert "air_interval" not in timed[0]
+    np.testing.assert_allclose(timed[1]["air_interval"]["residual_s"],-.005,atol=1e-7,rtol=0)
+    assert timed[2]["air_interval"]["measured_s"] is None
+    invalid_interval = deepcopy(obs)
+    invalid_interval["successive_pulls"][0]["pulls"][0]["air_interval_s"] = .23
+    write(observations,invalid_interval)
+    expect_failure(lambda:trial_score.score(target,observations),"after a previous pull")
+    invalid_interval["successive_pulls"][0]["pulls"][0].pop("air_interval_s")
+    invalid_interval["successive_pulls"][0]["pulls"][1]["air_interval_s"] = -.001
+    write(observations,invalid_interval)
+    expect_failure(lambda:trial_score.score(target,observations),"nonnegative")
+    write(observations,obs)
     crossing_score = score["crossing"]["inventory"]
     changes = crossing_score["net_change"]
     np.testing.assert_allclose([changes["brush"]["donor_mg"]["residual_mg"],
@@ -329,6 +345,8 @@ def verify(folder):
     relief = verify_crossing_relief(folder, design, meta)
     return dict(repeat_mass=result["repeat_mass"], repeat_contact=result["repeat_contact"],
                 repeat_coverage=result["repeat_coverage"],
+                air_interval_control=dict(scored=timed[1]["air_interval"], missing=timed[2]["air_interval"],
+                                          first_pull_and_negative_intervals_rejected=True),
                 contact_control={k:v for k,v in contact.items() if k != "frames"},
                 crossing_control=crossing_score, relief_control=relief)
 

@@ -210,6 +210,21 @@ def on_brush(row,straight):
     return values
 
 
+def pull_interval(recorded, frozen):
+    predicted = frozen.get("since_previous_release_s")
+    measured = recorded.get("air_interval_s")
+    if measured is not None:
+        if predicted is None:
+            raise ValueError("freeze an interval after a previous pull before scoring air_interval_s")
+        measured = score_landings.number(measured, "air_interval_s")
+        if measured < 0:
+            raise ValueError("air_interval_s must be nonnegative")
+    if predicted is None:
+        return None
+    return dict(predicted_s=predicted, measured_s=measured,
+                residual_s=predicted-measured if measured is not None else None)
+
+
 def score_crossing_inventory(prediction, observations):
     phases = ("before", "release")
     places = ("brush", "canvas")
@@ -427,9 +442,13 @@ def score(prediction_path, observations_path):
             support={**expected,"support_id":run["support_id"]}
             pulls=[]
             for pull in run["pulls"]:
+                measured_pull=observed_pulls.get(pull["sample_id"],{})
                 with np.load(member(pull["member"]),allow_pickle=False) as history:
-                    result=pull_score(history,pull,observed_pulls.get(pull["sample_id"],{}),support,observation_path,
+                    result=pull_score(history,pull,measured_pull,support,observation_path,
                                       run["ground_scan_id"], member)
+                interval=pull_interval(measured_pull,pull)
+                if interval is not None:
+                    result["air_interval"]=interval
                 pulls.append(result)
             scored_runs.append(dict(**run_identity,pulls=pulls))
         cross=meta["crossing"]
