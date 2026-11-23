@@ -111,3 +111,23 @@ PY
 python3 paint.py render work/bicycle-replay/A.json work/bicycle-replay/after-the-last-loaf.png
 python3 paint.py render work/bicycle-replay/B.json work/bicycle-replay/last-light-at-the-bakery.png
 ```
+
+## Transfer to a new brief
+
+### Hold Fast
+
+![Hold Fast, a new oil of two people braced against a gust on a rooftop](quality-evidence/held-out/hold-fast/hold-fast.png)
+
+The artist chose a wind-filled sheet arcing between two figures at dusk. They loaded cream and lavender at the ferrule and used a broad connected pull to turn the cloth. A second split-charge pull bridges a squared landing in the crest. The matched center shows changes in the cloth while the nearby parapet crop stays exact in RGB. A muted continuous stroke around a turn also let the wall's coping read through shadow without competing with the sheet. The artist declined a busier variant after stronger paving seams and skyline lights took over. The close view still shows repeated sky bands and patchy marks in the figure's legs. [Cloth comparison](quality-evidence/held-out/hold-fast/comparison-crest-native.png) · [Parapet comparison](quality-evidence/held-out/hold-fast/comparison-parapet-native.png) · [Figure detail](quality-evidence/held-out/hold-fast/final-left-native.png)
+
+The 480 × 300 prepared blank is the `laundromat` setup above. Use the same replay steps with [the preserved Hold Fast actions](quality-evidence/held-out/hold-fast/actions.jsonl). All displayed pixels matched on the independent export replay. [Replay and native crop checks](quality-evidence/held-out/hold-fast/render-verification.json)
+
+### Harbor Thaw
+
+![Harbor Thaw, melting ice on a stone sill with a harbor light in the distance](quality-evidence/held-out/harbor-thaw/harbor-thaw.png)
+
+A different artist used the broad, split-charge pull to soften sky joins and a card to leave broken frost. An early top pass concealed the frost in bright dabs. A late wet rework gave the face a hard crosswise mark. The artist returned to the layer below the highlights, kept its frost and laid in muted ribs and narrower lights. The kept version also strengthened the difference between the harbor light and its reflection. The ice still has a few round highlights, and the sill has long tracks and squared joins that weaken the stone at native size. [Ice before and after](quality-evidence/held-out/harbor-thaw/facets-comparison-native.png) · [Harbor detail](quality-evidence/held-out/harbor-thaw/harbor-thaw-secondary.png) · [Stone sill detail](quality-evidence/held-out/harbor-thaw/harbor-thaw-sill.png)
+
+The 300 × 480 prepared blank is the `orange` setup. Follow the same replay steps with [the retained Harbor Thaw actions](quality-evidence/held-out/harbor-thaw/actions.jsonl). The compact reconstruction and the exported study both reproduced the selected revision 313 PNG byte for byte on the original kernel.
+
+Both new briefs produced original decisions about scale, color and composition. The same technique had a clear use on wax, cloth and a sky passage. The guide now makes it discoverable alongside native footprint checks, while repeated background marks and provisional secondary forms remain a visible quality limit. A larger daylight pair uses the same 640 × 800 setup and brief to test more room for fine marks and a more explicit local check for material differences.

@@ -33,6 +33,8 @@ Say where the problem is, what is visible and how a correction would help the br
 
 Follow the primary contour at full view and native size. Keep purposeful lost edges or angular planes. When repeated landings break a curve in distracting steps, try one form-following path or a different contact on a small fork. Compare the cue that makes the object read and the neighboring shape you meant to preserve.
 
+In a quiet form, check the turn, overlap or contact that makes it recognizable in the whole. If a metal rim, shadow and puddle all start to look like the same rounded stroke, choose the cue that distinguishes each material in this light. Test the painted width on the actual underlying coat before repeating a fine accent. For a continuous bend, the optional [timed path helper](evaluation/authoring/Quality-trials.md#author-one-continuous-path) converts your centerline and pressure decisions to native poses.
+
 When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
 
 ## Compare and decide
