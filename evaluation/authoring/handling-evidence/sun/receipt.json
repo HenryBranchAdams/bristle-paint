@@ -1,0 +1,22 @@
+{
+  "title": "Slack Water at the Sluice",
+  "brief_id": "sun",
+  "source_commit": "ddb39341482388ea8119b04a8c2bf91cbfe0ecaa",
+  "blank_sha256": "5b3f5b43ceab96106def64ef3977621ef308959bbb1a3505a681516b9205a172",
+  "actions_sha256": "3bed8b00e686005274b793db9eb005ceabc9e2258072a268ec3c435ae97391e5",
+  "final_journal_revision": 414,
+  "final_journal_digest": "597bf9bdcf337c488753491c481f56338c9cefdc620db86ba1763948d534d8e0",
+  "native_kernel": "b5829fc333f6fc1a",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "final_png_sha256": "b7595efeb21e8cbe2c089d730ed385c6a2e20c3c2818828181f3b8eff0cdb335",
+  "replay_verification": "Replaced the frozen blank’s empty actions field with the exact published array and rendered at native size. The 480 × 300 replay PNG matched the final live journal observation byte for byte.",
+  "native_detail": [
+    275,
+    84,
+    120,
+    164
+  ],
+  "edit_actions": 414,
+  "authoring_seconds": 226,
+  "visual_decision": "A diagonal cast shadow from the bridge cuts across the warm pier. Short knife deposits catch the light at the near arris. Broader, shallow courses across the lower pier connect the illuminated plane and quiet the vertical streaks."
+}
