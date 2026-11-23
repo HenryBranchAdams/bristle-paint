@@ -48,6 +48,7 @@ struct Manifest {
     format: String,
     canvas_wh: [usize; 2],
     view_xywh: Option<Rect>,
+    capture_xywh: Option<Rect>,
     pitch_um: f32,
     datum_um: f32,
     min_um: f32,
@@ -96,6 +97,9 @@ impl Archive {
             || !(2..=4096).contains(&w)
             || !(2..=4096).contains(&h)
             || !contains([w, h], view)
+            || manifest.capture_xywh.is_some_and(|[x, y, cw, ch]| {
+                [cw, ch] != [w, h] || x.checked_add(w).is_none() || y.checked_add(h).is_none()
+            })
             || !(0.0..=1e9).contains(&manifest.pitch_um)
             || manifest.pitch_um < 1e-9
             || !manifest.datum_um.is_finite()
@@ -133,7 +137,7 @@ impl Archive {
         })
     }
 
-    fn tile(&self, slot: usize, field: usize, flat: bool) -> Result<(Arc<Geometry>, Vec<u8>)> {
+    fn read_tile(&self, slot: usize, field: usize) -> Result<Vec<u8>> {
         let region = &self.manifest.regions[slot];
         let entry = &self.manifest.fields[field];
         let [_, _, sw, sh] = region.samples;
@@ -155,6 +159,14 @@ impl Archive {
         if data.len() != len || format!("{:x}", Sha256::digest(&data)) != entry.sha256 {
             return Err(format!("corrupt native tile {field} at slot {slot}").into());
         }
+        Ok(data)
+    }
+
+    fn tile(&self, slot: usize, field: usize, flat: bool) -> Result<(Arc<Geometry>, Vec<u8>)> {
+        let region = &self.manifest.regions[slot];
+        let [_, _, sw, sh] = region.samples;
+        let pixels = sw * sh;
+        let mut data = self.read_tile(slot, field)?;
         // free_surface_um is already relative to the archived datum.
         let heights: Vec<_> = data[pixels * 3..]
             .as_chunks::<4>()
@@ -270,6 +282,59 @@ impl Replay {
     pub fn view(&self) -> Rect {
         let [w, h] = self.canvas_wh();
         self.archive.manifest.view_xywh.unwrap_or([0, 0, w, h])
+    }
+
+    /// Physical registration of a render crop. Source coordinates require an archived origin.
+    pub fn registration(&self, crop: Option<Rect>) -> serde_json::Value {
+        let manifest = &self.archive.manifest;
+        let [x, y, w, h] = self.view();
+        let rect = crop.unwrap_or([0, 0, w, h]);
+        let source = manifest
+            .capture_xywh
+            .map(|[cx, cy, _, _]| [cx + x + rect[0], cy + y + rect[1], rect[2], rect[3]]);
+        serde_json::json!({
+            "pitch_um": manifest.pitch_um, "datum_um": manifest.datum_um,
+            "stored_raster_wh": manifest.canvas_wh, "view_xywh": self.view(),
+            "crop_in_view_xywh": rect, "crop_in_source_xywh": source,
+        })
+    }
+
+    /// Read the stored unlit RGB planes on the native grid, relative to the visible view.
+    pub fn native_rgb(&self, sample: usize, crop: Option<Rect>) -> Result<Vec<u8>> {
+        let [vx, vy, vw, vh] = self.view();
+        let rect = crop.unwrap_or([0, 0, vw, vh]);
+        if !contains([vw, vh], rect) {
+            return Err("the detail crop must be inside the captured view".into());
+        }
+        let [cx, cy, w, h] = rect;
+        let (x, y) = (vx + cx, vy + cy);
+        let ids = &self
+            .samples()
+            .get(sample)
+            .ok_or("sample is outside the capture")?
+            .tiles;
+        let [cw, ch] = self.canvas_wh();
+        let mut rgb = vec![0; w * h * 3];
+        for (slot, (&id, region)) in ids.iter().zip(&self.archive.manifest.regions).enumerate() {
+            let [tx, ty, tw, th] = region.vertices;
+            // Assign a shared row or column to the tile beginning there.
+            let x0 = x.max(tx);
+            let y0 = y.max(ty);
+            let x1 = (x + w).min(tx + tw - usize::from(tx + tw < cw));
+            let y1 = (y + h).min(ty + th - usize::from(ty + th < ch));
+            if x0 >= x1 || y0 >= y1 {
+                continue;
+            }
+            let data = self.archive.read_tile(slot, id)?;
+            let [sx, sy, stride, _] = region.samples;
+            let bytes = (x1 - x0) * 3;
+            for row in y0..y1 {
+                let src = ((row - sy) * stride + x0 - sx) * 3;
+                let dst = ((row - y) * w + x0 - x) * 3;
+                rgb[dst..dst + bytes].copy_from_slice(&data[src..src + bytes]);
+            }
+        }
+        Ok(rgb)
     }
 
     /// Bounds for the entire sequence in metres, for stable camera and shadow placement.

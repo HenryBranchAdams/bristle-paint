@@ -9,8 +9,9 @@ use fframes::{
         ToneMapping, Vec3, vec3, vec4,
     },
 };
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
+use sha2::{Digest, Sha256};
 use std::{
     fs,
     ops::RangeInclusive,
@@ -30,6 +31,59 @@ struct ViewOptions {
     camera_azimuth: f32,
     cpu: bool,
     flat: bool,
+    #[serde(default)]
+    output_profile: StillOutput,
+}
+
+#[derive(Clone, Copy, Default, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "kebab-case")]
+enum StillOutput {
+    #[default]
+    LegacyV1,
+    SrgbStillV1,
+    NativeGridV1,
+}
+
+impl StillOutput {
+    fn antialias(self) -> bool {
+        self != Self::NativeGridV1
+    }
+
+    fn receipt(self) -> serde_json::Value {
+        let settings = json!({
+            "id": self,
+            "antialias": self.antialias(),
+            "encoding": if self == Self::NativeGridV1 { "PNG/RGB8" } else { "PNG/RGBA8" },
+            "transfer": "sRGB",
+            "color_tag": if self == Self::LegacyV1 { None } else { Some("sRGB") },
+            "sampling": if self == Self::NativeGridV1 { "direct native tiles, unlit sRGB" }
+                else { "registered albedo filtering, antialiased" },
+        });
+        json!({"sha256": format!("{:x}", Sha256::digest(settings.to_string().as_bytes())),
+               "settings": settings})
+    }
+
+    fn write(self, path: &Path, pixels: &[u8], [width, height]: [u32; 2]) -> Result<()> {
+        if self == Self::LegacyV1 {
+            image::save_buffer(path, pixels, width, height, image::ColorType::Rgba8)?;
+        } else {
+            let mut encoder = png::Encoder::new(
+                std::io::BufWriter::new(fs::File::create(path)?),
+                width,
+                height,
+            );
+            let color = if self == Self::NativeGridV1 {
+                png::ColorType::Rgb
+            } else {
+                png::ColorType::Rgba
+            };
+            encoder.set_color(color);
+            encoder.set_depth(png::BitDepth::Eight);
+            encoder.set_source_srgb(png::SrgbRenderingIntent::RelativeColorimetric);
+            encoder.write_header()?.write_image_data(pixels)?;
+        }
+        Ok(())
+    }
 }
 
 #[derive(Deserialize)]
@@ -260,6 +314,16 @@ impl View {
                 ),
             None => Environment::None,
         };
+        if video && options.output_profile != StillOutput::LegacyV1 {
+            return Err("a still output profile cannot be used for video".into());
+        }
+        let native_grid = options.output_profile == StillOutput::NativeGridV1;
+        if native_grid && (!profile.unlit || a != 0. || b != 0. || longer != native) {
+            return Err(
+                "native-grid-v1 requires neutral-v1, a top-down view, and native output dimensions"
+                    .into(),
+            );
+        }
         let mut light_bounds = bounds;
         light_bounds.max.y = light_bounds.max.y.max(light_bounds.min.y + pitch * 0.1);
         let tone_mapping = match profile.fframes.tone_mapping.as_str() {
@@ -269,7 +333,7 @@ impl View {
         let mut renderer = Renderer::new(size[0], size[1])
             .tone_mapping(tone_mapping)
             .exposure(profile.fframes.exposure);
-        let gpu = !options.cpu && renderer.uses_gpu();
+        let gpu = !options.cpu && !native_grid && renderer.uses_gpu();
         if !gpu {
             renderer = renderer.cpu();
         }
@@ -550,6 +614,9 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "minimum_extra_frames": extra_frames,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "light_directions": projection.directions,
+                    "registration": replay.registration(view.crop),
+                    "output_encoding": {"id": "h264-bt709-v1", "matrix": "bt709",
+                                        "pixel_format": "yuv420p", "range": "limited"},
                 })
             );
         }
@@ -558,23 +625,25 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             let mut replay = Replay::open(&view.source)?;
             let index = sample.unwrap_or(replay.samples().len() - 1);
             let projection = View::new(&replay, &view, &Motion::default(), false)?;
-            let pixels = projection.pixels(projection.scene(&mut replay, index)?, 0.)?;
+            let (pixels, backend) = if view.output_profile == StillOutput::NativeGridV1 {
+                (replay.native_rgb(index, view.crop)?, "native-tiles")
+            } else {
+                let pixels = projection.pixels(projection.scene(&mut replay, index)?, 0.)?;
+                (pixels.to_straight_rgba(), projection.backend())
+            };
             let staged = scratch.join("still.png");
-            image::save_buffer(
-                &staged,
-                &pixels.to_straight_rgba(),
-                projection.size[0],
-                projection.size[1],
-                image::ColorType::Rgba8,
-            )?;
+            view.output_profile
+                .write(&staged, &pixels, projection.size)?;
             fs::hard_link(staged, &view.output)?;
             println!(
                 "{}",
                 json!({
-                    "renderer": projection.backend(), "image": view.output, "size": projection.size,
+                    "renderer": backend, "image": view.output, "size": projection.size,
                     "sample": index, "revision": replay.samples()[index].revision, "flat": view.flat,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "light_directions": projection.directions,
+                    "registration": replay.registration(view.crop),
+                    "output_profile": view.output_profile.receipt(),
                 })
             );
         }

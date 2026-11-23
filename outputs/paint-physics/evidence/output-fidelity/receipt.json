@@ -1,0 +1,856 @@
+{
+  "source": "synthetic output chart v1",
+  "native_rgb_sha256": "7e85e016e0440635a9c72700778eabf64fdc76d335dc9f390aafb9efe4fd4608",
+  "native_height_sha256": "943696a366338cdf1765680dd633ef600abb4a015c7c6bd3d41cd7d585bc98c8",
+  "checks": {
+    "relief-300": {
+      "receipt": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 0.0,
+            "key": 0.0,
+            "shadow": 0.0,
+            "tone_mapping": "linear"
+          },
+          "id": "neutral-v1",
+          "unlit": true
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "flat": true,
+        "image": "relief-300.png",
+        "light_directions": [
+          [
+            217.0,
+            43.0
+          ],
+          [
+            217.0,
+            43.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": null,
+            "encoding": "PNG/RGBA8",
+            "id": "legacy-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "revision": 0,
+        "sample": 0,
+        "size": [
+          300,
+          150
+        ],
+        "wall_s": 1.0646454590605572,
+        "output_sha256": "a9f26350ab2726bb02c57e25476193488d971d9db664c8303f396b6e8c489bc2"
+      },
+      "gray": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          32,
+          32,
+          32
+        ],
+        [
+          64,
+          64,
+          64
+        ],
+        [
+          96,
+          96,
+          96
+        ],
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          160,
+          160,
+          160
+        ],
+        [
+          188,
+          188,
+          188
+        ],
+        [
+          224,
+          224,
+          224
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "edge": [
+        0,
+        0,
+        34,
+        179,
+        255,
+        255,
+        255
+      ],
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR"
+      ]
+    },
+    "relief-600": {
+      "receipt": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 0.0,
+            "key": 0.0,
+            "shadow": 0.0,
+            "tone_mapping": "linear"
+          },
+          "id": "neutral-v1",
+          "unlit": true
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "flat": true,
+        "image": "relief-600.png",
+        "light_directions": [
+          [
+            217.0,
+            43.0
+          ],
+          [
+            217.0,
+            43.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": null,
+            "encoding": "PNG/RGBA8",
+            "id": "legacy-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "revision": 0,
+        "sample": 0,
+        "size": [
+          600,
+          300
+        ],
+        "wall_s": 0.6970955829601735,
+        "output_sha256": "d733bc198412be20b0c2aff1bb428b68ff04ea02cdb9ecbda00ce20a4aee9598"
+      },
+      "gray": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          32,
+          32,
+          32
+        ],
+        [
+          64,
+          64,
+          64
+        ],
+        [
+          96,
+          96,
+          96
+        ],
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          160,
+          160,
+          160
+        ],
+        [
+          188,
+          188,
+          188
+        ],
+        [
+          224,
+          224,
+          224
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "edge": [
+        0,
+        0,
+        105,
+        239,
+        255,
+        255,
+        255
+      ],
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR"
+      ]
+    },
+    "relief-1200": {
+      "receipt": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 0.0,
+            "key": 0.0,
+            "shadow": 0.0,
+            "tone_mapping": "linear"
+          },
+          "id": "neutral-v1",
+          "unlit": true
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "flat": true,
+        "image": "relief-1200.png",
+        "light_directions": [
+          [
+            217.0,
+            43.0
+          ],
+          [
+            217.0,
+            43.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": null,
+            "encoding": "PNG/RGBA8",
+            "id": "legacy-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "054570c2e829372d1afac31dbe5cea4ec0a3e7ebf1c953c95405d5d802c7d1b5"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "revision": 0,
+        "sample": 0,
+        "size": [
+          1200,
+          600
+        ],
+        "wall_s": 0.7192071250174195,
+        "output_sha256": "df4e1cde12563ed29b3e76c5a46b6125d652562c78b6109187fa885f863ba306"
+      },
+      "gray": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          32,
+          32,
+          32
+        ],
+        [
+          64,
+          64,
+          64
+        ],
+        [
+          96,
+          96,
+          96
+        ],
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          160,
+          160,
+          160
+        ],
+        [
+          188,
+          188,
+          188
+        ],
+        [
+          224,
+          224,
+          224
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "edge": [
+        0,
+        0,
+        137,
+        225,
+        255,
+        255,
+        255
+      ],
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR"
+      ]
+    },
+    "srgb-still-v1": {
+      "receipt": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 0.0,
+            "key": 0.0,
+            "shadow": 0.0,
+            "tone_mapping": "linear"
+          },
+          "id": "neutral-v1",
+          "unlit": true
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "flat": true,
+        "image": "srgb-still-v1.png",
+        "light_directions": [
+          [
+            217.0,
+            43.0
+          ],
+          [
+            217.0,
+            43.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGBA8",
+            "id": "srgb-still-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "revision": 0,
+        "sample": 0,
+        "size": [
+          600,
+          300
+        ],
+        "wall_s": 0.7059833749663085,
+        "output_sha256": "03f9b347fcd18aee8266dd2550d9423f9f0de1a657d213018ccf578cc4161bfa"
+      },
+      "decoded_delta": {
+        "changed_pixels": 0,
+        "mean_abs_channel": 0.0,
+        "max_channel": 0
+      },
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "sRGB"
+      ]
+    },
+    "native-grid-v1": {
+      "receipt": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 0.0,
+            "key": 0.0,
+            "shadow": 0.0,
+            "tone_mapping": "linear"
+          },
+          "id": "neutral-v1",
+          "unlit": true
+        },
+        "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "flat": true,
+        "image": "native-grid-v1.png",
+        "light_directions": [
+          [
+            217.0,
+            43.0
+          ],
+          [
+            217.0,
+            43.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": false,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGB8",
+            "id": "native-grid-v1",
+            "sampling": "direct native tiles, unlit sRGB",
+            "transfer": "sRGB"
+          },
+          "sha256": "360918d1dac8a5a4f22bec690f78f6e724bdbe7c8e9a62cdeef8d0c80ba32a05"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "native-tiles",
+        "revision": 0,
+        "sample": 0,
+        "size": [
+          600,
+          300
+        ],
+        "wall_s": 0.6577002090634778,
+        "output_sha256": "deb5bb18bc4b62c921bb47b4cf7a9dc927582fcf1a114c86057697b710a0ce47"
+      },
+      "decoded_delta": {
+        "changed_pixels": 0,
+        "mean_abs_channel": 0.0,
+        "max_channel": 0
+      },
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR",
+        "sRGB"
+      ]
+    },
+    "native-offset-crop": {
+      "appearance": {
+        "environment": null,
+        "environment_strength": 0.0,
+        "fframes": {
+          "direction": [
+            217.0,
+            43.0
+          ],
+          "exposure": 1.0,
+          "fill": 0.0,
+          "key": 0.0,
+          "shadow": 0.0,
+          "tone_mapping": "linear"
+        },
+        "id": "neutral-v1",
+        "unlit": true
+      },
+      "appearance_catalog_sha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+      "flat": false,
+      "image": "native-offset-crop.png",
+      "light_directions": [
+        [
+          217.0,
+          43.0
+        ],
+        [
+          217.0,
+          43.0
+        ]
+      ],
+      "output_profile": {
+        "settings": {
+          "antialias": false,
+          "color_tag": "sRGB",
+          "encoding": "PNG/RGB8",
+          "id": "native-grid-v1",
+          "sampling": "direct native tiles, unlit sRGB",
+          "transfer": "sRGB"
+        },
+        "sha256": "360918d1dac8a5a4f22bec690f78f6e724bdbe7c8e9a62cdeef8d0c80ba32a05"
+      },
+      "registration": {
+        "crop_in_source_xywh": [
+          154,
+          154,
+          27,
+          29
+        ],
+        "crop_in_view_xywh": [
+          154,
+          154,
+          27,
+          29
+        ],
+        "datum_um": 0.0,
+        "pitch_um": 50.0,
+        "stored_raster_wh": [
+          600,
+          300
+        ],
+        "view_xywh": [
+          0,
+          0,
+          600,
+          300
+        ]
+      },
+      "renderer": "native-tiles",
+      "revision": 0,
+      "sample": 0,
+      "size": [
+        27,
+        29
+      ],
+      "wall_s": 0.6574720420176163,
+      "output_sha256": "cd51ff477d9f786e78370fa453681af0cadb6bbf07deda7960ae35418221d0cd"
+    },
+    "browser": {
+      "gray": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          32,
+          32,
+          32
+        ],
+        [
+          64,
+          64,
+          64
+        ],
+        [
+          96,
+          96,
+          96
+        ],
+        [
+          128,
+          128,
+          128
+        ],
+        [
+          160,
+          160,
+          160
+        ],
+        [
+          188,
+          188,
+          188
+        ],
+        [
+          224,
+          224,
+          224
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ],
+      "metadata": {
+        "camera": {
+          "tilt": 12,
+          "azimuth": 318,
+          "zoom": 1
+        },
+        "aim": "center of full native canvas",
+        "fovDegrees": 26,
+        "light": {
+          "azimuth": 315,
+          "elevation": 23,
+          "key": 2.2,
+          "fill": 0.75
+        },
+        "material": "viewer MeshPhysicalMaterial",
+        "exposure": 1,
+        "filtering": "linear magnification, trilinear mip minification",
+        "size": [
+          640,
+          360
+        ],
+        "dpr": 1,
+        "overview": "native unlit sRGB",
+        "detail": "unfiltered 1:1 unlit native crop",
+        "browser": "157.0.8103.80",
+        "driver": "1.58.2",
+        "three": "0.182.0",
+        "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+        "appearanceCatalogSha256": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b",
+        "results": [
+          {
+            "image": "web-neutral.png",
+            "appearance": "neutral-v1",
+            "camera": {
+              "tilt": 0,
+              "azimuth": 90,
+              "zoom": 1
+            },
+            "lightOverride": null,
+            "flat": true,
+            "native": {
+              "rgb": "7e85e016e0440635a9c72700778eabf64fdc76d335dc9f390aafb9efe4fd4608",
+              "height": "943696a366338cdf1765680dd633ef600abb4a015c7c6bd3d41cd7d585bc98c8",
+              "rev": 0,
+              "history": "7e85e016e0440635a9c72700778eabf64fdc76d335dc9f390aafb9efe4fd4608"
+            },
+            "stamp": {
+              "sequence": 0,
+              "revision": 0,
+              "digest": "7e85e016e0440635a9c72700778eabf64fdc76d335dc9f390aafb9efe4fd4608",
+              "nativeMs": 0,
+              "epoch": "output-proof-v1"
+            },
+            "resources": {
+              "geometries": 1,
+              "textures": 1,
+              "triangles": 361802,
+              "programs": 1,
+              "width": 640,
+              "height": 360,
+              "eye": [
+                4.608821769814041e-22,
+                0.0431252560165064,
+                7.52677714590506e-06
+              ],
+              "target": [
+                0,
+                0,
+                0
+              ]
+            },
+            "samplesMs": [
+              0.2999999523162842,
+              0.10000002384185791,
+              0.20000004768371582
+            ],
+            "replacements": []
+          }
+        ],
+        "viewer_commit": "35464bac7f867c4f0476a685efa42e69bd1f310e",
+        "sources": {
+          "package-lock.json": "0f3e245d7b35bbb48c4bf70df3b0eb4a682220216e32b6964a5268f30b191cae",
+          "src/appearance.ts": "e0c11088cb82d399b95fa0199a856ff308d0d46e4d4d3c48f7afdfd2237ced4b",
+          "src/demo.ts": "7e50886a5fa486868c6ace43f4bdea4ba80f6214f76be3316888e485c924fe7e",
+          "src/index.ts": "7905c53727209975c55108f4b03a43dac08efd0e18fedde13ad1797b05ad409d",
+          "src/live-client.ts": "c17cd2a72b21e234caac29a21f8d71a4e28a0a3681ecfe6a7a8e954fcdc3ad0f",
+          "src/mesh.ts": "a06efac9bfbe012b6bf1fa8228c14073cc40b372475085be5ea77e7c96eea233",
+          "src/surface.ts": "cb9bb4c1ea81869bd259720a4bc3e8746d64358dc4837af49f79598d0d67b07b",
+          "src/render-profiles.json": "adedcd5461116b27e85aa06ba426c3d067c09ca892fa4d16803fc82180adfd0b"
+        },
+        "capture_driver_sha256": "75a45c76ef118898ba350fd4ec38b549d610b65a03028e6f7c56017e9d094b73"
+      },
+      "png_chunks": [
+        "IDAT",
+        "IEND",
+        "IHDR"
+      ]
+    }
+  }
+}

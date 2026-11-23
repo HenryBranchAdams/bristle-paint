@@ -299,6 +299,9 @@ def add_cli(sub):
                                 help="ease the camera and light over only the final seconds")
         else:
             render.add_argument("--sample", type=int, help="zero-based sample (default: final state)")
+            render.add_argument("--output-profile", choices=("legacy-v1", "srgb-still-v1", "native-grid-v1"),
+                                default="legacy-v1",
+                                help="preserve legacy PNG, tag a relit sRGB still, or write the unlit native grid directly")
 
 
 def render(args):
