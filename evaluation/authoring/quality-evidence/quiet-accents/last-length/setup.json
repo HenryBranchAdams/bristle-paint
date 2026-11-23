@@ -75,6 +75,40 @@
     "rejected-floor": {
       "parent_revision": 626,
       "action_suffix": "rejected-floor.jsonl"
+    },
+    "cast-soft": {
+      "parent_revision": 709,
+      "action_suffix": "cast-soft.jsonl"
+    },
+    "cast-stepped": {
+      "parent_revision": 709,
+      "action_suffix": "cast-stepped.jsonl"
+    },
+    "cast-stepped-shadow": {
+      "parent_revision": 709,
+      "action_suffix": "cast-stepped-shadow.jsonl"
+    },
+    "cast-muted": {
+      "parent_revision": 130,
+      "replace_until": 662,
+      "action_suffix": "cast-muted.jsonl"
+    },
+    "cast-shape": {
+      "parent_revision": 130,
+      "replace_until": 662,
+      "action_suffix": "cast-shape.jsonl"
+    },
+    "cast-joint": {
+      "parent_revision": 709,
+      "action_suffix": "cast-joint.jsonl"
+    },
+    "cast-joint-light": {
+      "parent_revision": 709,
+      "action_suffix": "cast-joint-light.jsonl"
+    },
+    "cast-cutback": {
+      "parent_revision": 709,
+      "action_suffix": "cast-cutback.jsonl"
     }
   },
   "ground_file": "prepared-ground.f32le.gz"

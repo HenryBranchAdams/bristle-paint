@@ -73,6 +73,8 @@ A three-way replay on stone and snow compared repeating bright dabs with exposin
 
 The matched pool brief produced two replayable originals. The blind reader preferred the guided painting's revealed basin, recessed window and rope fastening. Both still need more coherent cast light across the wall and dry basin, and stronger distinctions between materials at native size. Test the path of light across the receiving planes before adding more texture. [Fresh paintings and finished decisions](../../evaluation/authoring/Quality-trials.md#two-original-paintings-from-the-pool-brief)
 
+The pool replay compared stronger cast marks with a quieter tile-to-floor join. The brighter patches tended to read as paint stripes or reflections. A simplified joining seam and one faint directional mark gave the clearest dry floor in blind review, while the selected guard crops stayed exact. Check that the receiving surface reads before strengthening the cast light. [Failed light branches and useful contact change](../../evaluation/authoring/Quality-trials.md#separate-light-from-the-receiving-surface)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

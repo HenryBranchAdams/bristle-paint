@@ -1,0 +1,160 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "source_revision": 709,
+  "insert_after": 446,
+  "guard_crops": {
+    "window": [
+      747,
+      99,
+      208,
+      153
+    ],
+    "rope_light": [
+      487,
+      748,
+      115,
+      20
+    ],
+    "door": [
+      309,
+      270,
+      107,
+      250
+    ],
+    "anchor": [
+      1052,
+      556,
+      33,
+      34
+    ]
+  },
+  "detail_crops": {
+    "wall": [
+      481,
+      275,
+      368,
+      378
+    ],
+    "floor": [
+      284,
+      598,
+      442,
+      251
+    ]
+  },
+  "inserted_seconds": 5.765000000000001,
+  "variants": {
+    "original": {
+      "decoded_rgb_sha256": "29f1c89479e002794dde2b9457e30bb9269a3b539fcce99b5426d0bd9b03048f",
+      "guards": {
+        "window": {
+          "rgb_pixels_changed": 0,
+          "amount_mae": 0.0,
+          "max_height_um": 0.0
+        },
+        "rope_light": {
+          "rgb_pixels_changed": 0,
+          "amount_mae": 0.0,
+          "max_height_um": 0.0
+        },
+        "door": {
+          "rgb_pixels_changed": 0,
+          "amount_mae": 0.0,
+          "max_height_um": 0.0
+        },
+        "anchor": {
+          "rgb_pixels_changed": 0,
+          "amount_mae": 0.0,
+          "max_height_um": 0.0
+        }
+      },
+      "time_seconds": 403.54631,
+      "on_paper": 109903.86627,
+      "supplied": 862653.58715,
+      "wiped": 724643.54911,
+      "balance_error": -0.030593
+    },
+    "muted": {
+      "decoded_rgb_sha256": "8156f4a55c636660acb192d1fa05236dfe3c86ae3960c44e9be6700f3d681daf",
+      "guards": {
+        "window": {
+          "rgb_pixels_changed": 1934,
+          "amount_mae": 0.003192849922925234,
+          "max_height_um": 5.5721282958984375
+        },
+        "rope_light": {
+          "rgb_pixels_changed": 1756,
+          "amount_mae": 0.03000497631728649,
+          "max_height_um": 6.94403076171875
+        },
+        "door": {
+          "rgb_pixels_changed": 0,
+          "amount_mae": 3.979585017077625e-08,
+          "max_height_um": 1.52587890625e-05
+        },
+        "anchor": {
+          "rgb_pixels_changed": 100,
+          "amount_mae": 0.0038812479469925165,
+          "max_height_um": 1.8199310302734375
+        }
+      },
+      "time_seconds": 409.31131,
+      "on_paper": 109936.55042,
+      "supplied": 862653.58715,
+      "wiped": 724559.20995,
+      "balance_error": -0.03068
+    },
+    "shape": {
+      "decoded_rgb_sha256": "e026330bc90e85674705c6abefeaf27b3b010c48ec6e1e334ebb64a16e4d0de6",
+      "guards": {
+        "window": {
+          "rgb_pixels_changed": 1955,
+          "amount_mae": 0.0032164945732802153,
+          "max_height_um": 6.5521240234375
+        },
+        "rope_light": {
+          "rgb_pixels_changed": 2066,
+          "amount_mae": 0.24692051112651825,
+          "max_height_um": 49.64802551269531
+        },
+        "door": {
+          "rgb_pixels_changed": 0,
+          "amount_mae": 3.979585017077625e-08,
+          "max_height_um": 1.52587890625e-05
+        },
+        "anchor": {
+          "rgb_pixels_changed": 100,
+          "amount_mae": 0.0038810621481388807,
+          "max_height_um": 1.82012939453125
+        }
+      },
+      "time_seconds": 409.31131,
+      "on_paper": 111699.82434,
+      "supplied": 878956.94352,
+      "wiped": 739096.92408,
+      "balance_error": -0.030566
+    }
+  },
+  "blind_review": {
+    "conditions": {
+      "A": "muted",
+      "B": "shape",
+      "C": "original"
+    },
+    "whole": [
+      "C",
+      "A",
+      "B"
+    ],
+    "native": [
+      "C",
+      "A",
+      "B"
+    ]
+  },
+  "public_cli_replay": {
+    "variant": "cast-shape",
+    "matching_decoded_rgb": true,
+    "png_sha256": "1e179f0b2573f37b6588e26d6f9eff32fda87b52ef9ee1313435e4b20529f0cc"
+  }
+}
