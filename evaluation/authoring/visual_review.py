@@ -21,6 +21,13 @@ def arm(folder, side, packet):
             raise ValueError(f"unregistered attempt artifact: {name}")
         return path
 
+    def reopened_head(name):
+        head, measurement = map(json.loads, registered(f"{name}-reopen.out").read_bytes().splitlines())
+        if (not measurement["ok"]
+                or (head["revision"], head["revision_id"]) != (measurement["revision"], measurement["revision_id"])):
+            raise ValueError("reopened measurement disagrees with its journal head")
+        return head
+
     task_path = registered("artist/task.json")
     task = pilot.read(task_path)
     # Only the versioned public brief can supply text to the blinded packet.
@@ -37,8 +44,10 @@ def arm(folder, side, packet):
             or pilot.digest(registered("artist/" + task["fixture"])) != task["fixture_sha256"]):
         raise ValueError("task and registered start or budget disagree")
     if task["kind"] == "revision":
+        source_head = reopened_head("before")
         with ZipFile(registered("before.zip")) as source:
-            if json.loads(source.read("metadata.json"))["revision_id"] != task["revision_id"]:
+            if (source_head["revision_id"] != task["revision_id"]
+                    or json.loads(source.read("metadata.json"))["revision"] != source_head["revision"]):
                 raise ValueError("revision source differs from task")
             for name, member in [("before.png","appearance.png"), ("before.npy","free_surface_um.npy")]:
                 if (pilot.digest(registered(prefix + name)) != assigned["assets"][name]
@@ -47,10 +56,11 @@ def arm(folder, side, packet):
     study = registered("after.json")
     native = packet / side
     native.mkdir()
+    final_head = reopened_head("after")
     with ZipFile(registered("after.zip")) as archive:
         meta = json.loads(archive.read("metadata.json"))
         rev = meta["revision"]
-        if meta["revision_id"] != row["final_revision_id"]:
+        if final_head["revision_id"] != row["final_revision_id"] or final_head["revision"] != rev:
             raise ValueError("capture disagrees with sealed journal head")
         width, height = meta["canvas_size"]
         crop = task.get("target_xywh", [width//4, height//4, max(1,width//2), max(1,height//2)])
@@ -71,7 +81,8 @@ def arm(folder, side, packet):
     state, provenance = visual.prepare_side(wire, record, rev, stem, packet)
     provenance.update(attempt=row["attempt"], assignment=assignment, seal=pilot.digest(folder/"receipt.json"),
                       registered_final_assets={k:v for k,v in assigned["assets"].items() if k.startswith("after.")},
-                      revision=rev, revision_id=meta["revision_id"], wire_sha256=pilot.digest(wire))
+                      revision=rev, revision_id=meta["revision_id"], journal_revision_id=final_head["revision_id"],
+                      wire_sha256=pilot.digest(wire))
     return task, row["pins"], state, provenance, stem, wire
 
 

@@ -24,6 +24,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import evaluate as shared
+from paint import replay_input
 
 ROOT = shared.ROOT
 DIMS = ["material credibility", "mark and edge control", "form", "composition", "intended style"]
@@ -86,13 +87,18 @@ def capture(work, folder, journal, name):
     bundle = folder / (name + ".zip")
     invoke("export", "export", journal, export)
     invoke("measure", "measure", export, bundle)
+    saved_document, saved_history = replay_input(work / journal, True, 0, None)
+    exported_document, exported_history = replay_input(export, False, 0, None)
+    if (saved_history["end_revision_id"] != head["revision_id"]
+            or shared.engine.encode(saved_document) != shared.engine.encode(exported_document)):
+        raise ValueError("exported history differs from reopened journal")
     with zipfile.ZipFile(bundle) as replay, zipfile.ZipFile(measured["measurement"]) as native:
         for field in ["amount.npy", "appearance.png", "free_surface_um.npy"]:
             if replay.read(field) != native.read(field):
                 raise ValueError(f"reopen and exported replay differ in {field}")
         meta = json.loads(replay.read("metadata.json"))
-        if meta["revision_id"] != head["revision_id"]:
-            raise ValueError("exported history differs from reopened journal")
+        if meta["revision_id"] != exported_history["end_revision_id"]:
+            raise ValueError("measured replay differs from exported history")
         if meta["revision"] != head["revision"] or meta["kernel"] != shared.engine.NATIVE_ID:
             raise ValueError("capture revision or kernel mismatch")
     return head

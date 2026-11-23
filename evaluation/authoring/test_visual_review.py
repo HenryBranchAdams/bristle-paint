@@ -57,6 +57,10 @@ class Handoff(unittest.TestCase):
             evidence = read(packet/"comparison.json")
             self.assertEqual(sorted(v for g in evidence["cohort"]["groups"] for _,v in g["attempts"]),
                              ["complete","complete","error","failed"])
+            for attempt in read(packet/"reveal.json")["pairs"]["pair-001"]["evidence"]:
+                receipt = read(cohort/attempt["attempt"]/"receipt.json")
+                self.assertEqual(attempt["journal_revision_id"], receipt["final_revision_id"])
+                self.assertNotEqual(attempt["revision_id"], attempt["journal_revision_id"])
             public = (packet/"review/packet.json").read_text() + (packet/"review/index.html").read_text()
             for label in [first,second,"scripted-control","candidate_side","complete workflow","deterministic-python"]:
                 self.assertNotIn(label,public)
