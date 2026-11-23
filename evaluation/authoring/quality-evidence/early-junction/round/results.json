@@ -1,0 +1,898 @@
+{
+  "recommendation": "Adopt provisionally",
+  "counts": {
+    "candidate": 3,
+    "baseline": 1,
+    "tie": 0
+  },
+  "candidate_benefit_briefs": [
+    "breakwater",
+    "rail"
+  ],
+  "candidate_serious_losses": [],
+  "pairs": {
+    "pair-001": {
+      "brief": "breakwater",
+      "repetition": 1,
+      "attempts_baseline_then_candidate": [
+        "w7k3",
+        "f8d5"
+      ],
+      "candidate_side": "right",
+      "blinded_choices": [
+        "right",
+        "right"
+      ],
+      "outcome": "candidate",
+      "candidate_loss": {
+        "reviewers_reporting_serious_loss": [],
+        "author_window_closed_without_completion": false
+      }
+    },
+    "pair-002": {
+      "brief": "rail",
+      "repetition": 1,
+      "attempts_baseline_then_candidate": [
+        "h4q9",
+        "m6t2"
+      ],
+      "candidate_side": "left",
+      "blinded_choices": [
+        "right",
+        "right"
+      ],
+      "outcome": "baseline",
+      "candidate_loss": {
+        "reviewers_reporting_serious_loss": [],
+        "author_window_closed_without_completion": false
+      }
+    },
+    "pair-003": {
+      "brief": "rail",
+      "repetition": 2,
+      "attempts_baseline_then_candidate": [
+        "n3p6",
+        "v5s8"
+      ],
+      "candidate_side": "left",
+      "blinded_choices": [
+        "left",
+        "left"
+      ],
+      "outcome": "candidate",
+      "candidate_loss": {
+        "reviewers_reporting_serious_loss": [],
+        "author_window_closed_without_completion": false
+      }
+    },
+    "pair-004": {
+      "brief": "breakwater",
+      "repetition": 2,
+      "attempts_baseline_then_candidate": [
+        "c2j7",
+        "r9x4"
+      ],
+      "candidate_side": "right",
+      "blinded_choices": [
+        "right",
+        "right"
+      ],
+      "outcome": "candidate",
+      "candidate_loss": {
+        "reviewers_reporting_serious_loss": [],
+        "author_window_closed_without_completion": false
+      }
+    }
+  },
+  "dimension_tally": {
+    "packet": "068ca5c0fefbe7c3c4b5e97788939bc3",
+    "rubric": "visual/1",
+    "reviewers": 2,
+    "counts": [
+      {
+        "pair": "pair-001",
+        "dimension": "composition",
+        "outcome": "loss",
+        "n": 2
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "defects",
+        "outcome": "loss",
+        "n": 1
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "defects",
+        "outcome": "win",
+        "n": 1
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "edges",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "marks",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "material",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "composition",
+        "outcome": "loss",
+        "n": 2
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "defects",
+        "outcome": "loss",
+        "n": 2
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "edges",
+        "outcome": "loss",
+        "n": 2
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "marks",
+        "outcome": "loss",
+        "n": 2
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "material",
+        "outcome": "loss",
+        "n": 2
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "composition",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "defects",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "edges",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "marks",
+        "outcome": "loss",
+        "n": 1
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "marks",
+        "outcome": "win",
+        "n": 1
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "material",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "composition",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "defects",
+        "outcome": "win",
+        "n": 2
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "edges",
+        "outcome": "loss",
+        "n": 1
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "edges",
+        "outcome": "win",
+        "n": 1
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "marks",
+        "outcome": "loss",
+        "n": 1
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "marks",
+        "outcome": "win",
+        "n": 1
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "material",
+        "outcome": "win",
+        "n": 2
+      }
+    ],
+    "judgments": [
+      {
+        "pair": "pair-001",
+        "dimension": "material",
+        "choice": "right",
+        "reason": "The end stone has a dark, blunt body with short, broad planes. The turquoise fan around it becomes thin flecks and streaks. The raking view brings out the difference between those two stroke patterns. The left crest is luminous, but its round highlights echo the round highlights on the rocks.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "marks",
+        "choice": "right",
+        "reason": "Long rising strokes carry the swell in from the right, shortening and breaking into specks beside the end stone. On the left the sweeping strokes establish the approach, but the crests and foreground ripples repeat similar pale dashes.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "edges",
+        "choice": "right",
+        "reason": "The white fan partly erases the right edge of the end stone and the streak below it bends along the base. The left spray is clear, but a group of rounded light patches sits in front of the stone with little wrap around its underside.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "composition",
+        "choice": "left",
+        "reason": "The wave rises from the lower left into an uninterrupted diagonal that meets the tip of the low wall. The two rounded stones and larger mass at the right make a strong counterweight. On the right the bright gap in the clouds competes with the smaller impact below.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "defects",
+        "choice": "right",
+        "reason": "Square value changes cut through the left horizon above the crest and recur on the face of the big foreground stone. The right has a conspicuous break between cloud banks, but the broken brushwork beside the stone still reads as water scattering.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "material",
+        "choice": "right",
+        "reason": "The glove has a dark oval opening, a compressed band at the wrist and narrow lit ridges down the fingers. The enamel light spreads in a broad continuous arc around the near corner. Those different marks are especially legible in the raking view.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "marks",
+        "choice": "right",
+        "reason": "The orange marks change direction from the near-horizontal cuff lip to vertical, slightly bent strokes on the fingers. Broad strokes carry the glazed rim around the left corner. On the left the small round lights on the thumb and fingers read more as spots than as folds.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "edges",
+        "choice": "right",
+        "reason": "The pale front edge runs to either side of the cuff and a narrow dark contact immediately to its right sets the glove against the front of the sink. On the left the shadow below the glove spreads into a large stepped shape that makes the contact harder to place.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "composition",
+        "choice": "right",
+        "reason": "The open view of the basin puts the faucet in the back left and the glove on the front run just right of center. The diagonal band of light reaches toward both, and the glove has room beneath its fingers. The left crop crowds the lower right with the bright sink corner and floor marks.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "defects",
+        "choice": "right",
+        "reason": "The left has a conspicuous gray block beside the fingers and dense pale striations at the bottom right that draw attention away from the glove. A few abrupt changes interrupt the right wall band, but the dark basin and front panel keep the room quiet.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "material",
+        "choice": "left",
+        "reason": "The raking view reveals clustered, crumpled marks in the warm palm and at the finger roots. They differ from the long reflective sweeps of the pale rim. The right sink has a convincing enamel face, but the large, smooth hook of the cuff has little of the material character shown farther down the glove.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "marks",
+        "choice": "left",
+        "reason": "The long brown stroke down the back of the glove bends into short strokes and warm touches at the fingers. The diagonal wall light uses a softer, broader sweep. On the right the cuff and two dark tips are emphatic shapes that feel isolated from the marks down the wrist.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "edges",
+        "choice": "left",
+        "reason": "The cuff is visible just inside the basin, the front rim is interrupted by the palm, and the shadow under the fingers makes the weight legible. On the right a bright inner hook and a narrow dark bridge give an uncertain account of where the glove grips the rim.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "composition",
+        "choice": "left",
+        "reason": "The faucet, sweeping rim, and slant of light from the upper right lead to the glove, with enough dark room around the basin to establish a place. The broader right basin makes a strong arc, but its crop and the scattered fingertip marks weaken the main gesture.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "defects",
+        "choice": "left",
+        "reason": "The left rim blooms at its far curve, but the cuff, palm and hanging fingers still connect in the overview. The two dark spots below the right glove look detached and the strong dark patch near the wrist breaks up the drape.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "material",
+        "choice": "right",
+        "reason": "Broad violet-brown shadow planes and dry short ridges give the rocks weight. The long blue-green swell stays sleek even where its crest picks up a thick white lip. In the left overview the flattened pale rocks and pale patches in the water have a more similar handling.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "marks",
+        "choice": "right",
+        "reason": "The wide oblique strokes steepen as they approach the first rock and flatten into strokes that skim along its foot. Short choppy changes in the rock face oppose that flow. The left curl has energy, though the surrounding horizontal dabs make parts of the sea feel comparatively static.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "edges",
+        "choice": "left",
+        "reason": "The lip turns inward over a dark hollow and its pale foam spreads visibly over the foot of the end stone. The right has a sharp crest against the stone, but the four oval droplets at the seam read as a detached group and make that transition stiff.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "composition",
+        "choice": "right",
+        "reason": "A single rising diagonal pushes into the broad stone wall, and the dark blue and violet masses balance under the long gray strip of sky. The left has a decisive small curl, but the repeated horizontal patches in front divide attention across the lower half.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "defects",
+        "choice": "right",
+        "reason": "The detached beads at the right contact are a local disruption. On the left the rectangular tonal joins across the horizon and the frequent flat-ended ripples are visible well beyond the impact and make the surface feel more fragmented.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-1 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "material",
+        "choice": "right",
+        "reason": "The first stone on the left bank has a cream cap, an abrupt dark flank and short, broken ridges in raking light. The adjacent turquoise paint runs in longer curves with small churned flecks at the contact. On the left the pale dabs on the crest and the rounded dabs on the stones have a more similar body.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "marks",
+        "choice": "right",
+        "reason": "The small dabs just beyond the end stone vary in size and spacing, then lead into a crooked band of foam across the front. The evenly spaced white ovals climbing the left crest make that face look more patterned.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "edges",
+        "choice": "right",
+        "reason": "The dark underside of the projecting stone holds a defined edge over the water before dissolving at the foot into pale foam. The left spray has a similarly sharp profile but the blue ovals under the first two stones sit apart from their bases.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "composition",
+        "choice": "left",
+        "reason": "The rising diagonal from the lower left arrives at the first stone just off center, backed by a widening bank of stones on the right. These masses balance under a quiet sky. On the right the bright wedge in the cloud bank draws attention upward from the collision.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-001",
+        "dimension": "defects",
+        "choice": "left",
+        "reason": "The rectangular seams at the left horizon are visible, but the wave and water stay in the same subdued light. On the right the upper gray bands stop abruptly around a pale central wedge whose conspicuous stair-stepped boundary breaks the overcast atmosphere.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          264
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "material",
+        "choice": "right",
+        "reason": "The long pale stroke along the corner reads as a glaze highlight beside the broken ochre and brown on the turned cuff and knuckles. In raking light the cuff lip has a compact raised ridge and the front of the sink keeps broad, smoother bands.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "marks",
+        "choice": "right",
+        "reason": "Short ochre strokes follow the rolled cuff, cross the wrist and divide into tapered strokes down the hanging fingers. The small isolated lights on the left glove, especially along the knuckles and thumb, describe the bends less clearly.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "edges",
+        "choice": "right",
+        "reason": "The bright near rim is interrupted behind the wrist and returns on the other side, and the dark shape just right of the cuff anchors it against the sink. On the left the thumb and the squared shadow behind the lower fingers are harder to place against the front wall.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "composition",
+        "choice": "right",
+        "reason": "The slanted band of late light leads toward the tap and around the sink corner to the glove, with room around the hanging fingertips. The left glove also has a clear warm focus, but the front of the sink largely fills the frame and the upturned far-right rim pulls the eye away.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-002",
+        "dimension": "defects",
+        "choice": "right",
+        "reason": "There is a little stray ochre beside the right thumb, but the shadow under that glove follows the bend in the cloth. On the left the block behind the fingers and the bright comb of lines at the lower right break the quiet across the sink front.",
+        "case": "rail",
+        "revision": [
+          268,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "material",
+        "choice": "left",
+        "reason": "In raking light the broad ochre palm has a fine mottled grain against the smoother, sweeping ridges on the pale rim. The glove stays warm through its midtones while the ceramic catches a cold, wide reflection. The yellow sweep across the right cuff is closer to the intensity and continuity of the rim highlight.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "marks",
+        "choice": "right",
+        "reason": "The right palm has short lengthwise strokes that gather into the dark fold beneath the cuff, particularly in raking light. Across the left palm the broad flat brown patch leaves most of the bending to small dabs at its edges and fingers.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "edges",
+        "choice": "left",
+        "reason": "The cuff comes out of the bowl and the front lip disappears behind the broad palm before reappearing under the thumb. On the right the pale hooked cuff has a sharp contour, but the hanging finger ends separate from the body and weaken the drape.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "composition",
+        "choice": "left",
+        "reason": "The offset faucet, the near corner and the line of late light descending from the top right frame the hanging glove. On the right two long parallel bands of light along the basin stretch almost across the image and compete with the smaller glove.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-003",
+        "dimension": "defects",
+        "choice": "left",
+        "reason": "The dim patch below the left glove ties it to the sink front despite some blocky changes along the lip. Two circular dark tips on the right are isolated by pale streaks and the hooked highlight above them interrupts the continuity of the glove.",
+        "case": "rail",
+        "revision": [
+          270,
+          266
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "material",
+        "choice": "right",
+        "reason": "Short ochre scumbles follow the crowns of the rocks and descend into cool, broad faces. In raking light those ridges turn around the nearest stone while the turquoise striations sweep diagonally past it. The left stones have narrow pale caps with much less visible face beneath.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "marks",
+        "choice": "left",
+        "reason": "The foam curls around the dark pocket at the tip and breaks into strokes of different lengths that swing back down the wave. The white ovals at the right impact are more uniform and several sit away from the crest like dots.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "loss",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "edges",
+        "choice": "right",
+        "reason": "The projecting face interrupts the crest and casts a dark contour all the way down to the pale sweep at its foot. A dark cleft behind it separates it from the next stone. The left face is harder to follow through the pale marks across its base.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "composition",
+        "choice": "right",
+        "reason": "The wave climbs diagonally through open water to the split between the horizontal sky and the near mass of stone, putting the collision just past center. On the left the low ridge and incoming swell meet clearly, although the surrounding horizontal bands spread attention across the frame.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      },
+      {
+        "pair": "pair-004",
+        "dimension": "defects",
+        "choice": "right",
+        "reason": "The small spray dots are conspicuous but confined to the impact. The left central curl contains a dark slot with an abrupt end, and several flat bars at bottom left end squarely enough to interrupt the water\u2019s sweep.",
+        "case": "breakwater",
+        "revision": [
+          270,
+          268
+        ],
+        "split": "authoring",
+        "reviewer": "reader-2 (Codex model)",
+        "outcome": "win",
+        "control": null
+      }
+    ]
+  },
+  "overall": [
+    {
+      "pair-001": {
+        "pair": "pair-001",
+        "choice": "right",
+        "reason": "The surge visibly turns into a scattering fan along the end stone and sweeps past its base. The yielding water and blunt weight of the wall read together under a pale overcast sky. The left builds a stronger diagonal, but its actual impact is less continuous.",
+        "serious_loss": {}
+      },
+      "pair-002": {
+        "pair": "pair-002",
+        "choice": "right",
+        "reason": "The dark cuff, bent fingers and cool shadow fix the glove to a specific spot where someone could retrieve it. The open basin and muted band of light hold the quiet of the room around that small gesture.",
+        "serious_loss": {}
+      },
+      "pair-003": {
+        "pair": "pair-003",
+        "choice": "left",
+        "reason": "The broad palm slumps over the rim into a compact fall of fingers, and the warm light crossing the wall suggests an ordinary room at the end of the day. The relation between the cuff, rim and hanging weight is clearer here.",
+        "serious_loss": {
+          "right": "On the right the hooked cuff and detached-looking tips leave the glove in fragments, seriously weakening the brief\u2019s central gesture."
+        }
+      },
+      "pair-004": {
+        "pair": "pair-004",
+        "choice": "right",
+        "reason": "The broad swell visibly rises toward a dark wall with enough mass to resist it. The pale crest and the run of blue-green strokes past the foot carry the motion across the picture. The left foam wraps more naturally, but the rock is less weighty against the sea.",
+        "serious_loss": {}
+      }
+    },
+    {
+      "pair-001": {
+        "pair": "pair-001",
+        "choice": "right",
+        "reason": "The left set of masses is better balanced, but on the right the first stone holds its dark weight as the incoming water hits and spreads forward in turbulent foam. That joining of weight and motion carries the scene despite the distracting break in the clouds.",
+        "serious_loss": {}
+      },
+      "pair-002": {
+        "pair": "pair-002",
+        "choice": "right",
+        "reason": "The rolled cuff hangs convincingly over the cool glazed rim and the fingers bend with a loose downward pull. With the tap receding into the quiet band of light, the glove reads as something set down for the next shift.",
+        "serious_loss": {}
+      },
+      "pair-003": {
+        "pair": "pair-003",
+        "choice": "left",
+        "reason": "The glove keeps its weight as it folds across the front lip and hangs into the shadow. The tap and angled light give it the scale and quiet of a familiar workroom. On the right the sink is clear, but the glove loses the natural gesture that makes the room feel recently occupied.",
+        "serious_loss": {
+          "right": "On the right the long hooked cuff and separated round finger tips leave the central glove without a coherent hanging silhouette."
+        }
+      },
+      "pair-004": {
+        "pair": "pair-004",
+        "choice": "right",
+        "reason": "The stone has a broad, heavy face and the swell leads into it continuously from the lower left. The left painting has livelier foam marks, but the collision on the right makes the weight of the barrier and the movement of the water register together more forcefully.",
+        "serious_loss": {}
+      }
+    }
+  ]
+}

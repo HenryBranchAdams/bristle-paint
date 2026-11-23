@@ -1,0 +1,133 @@
+{
+  "attempt": "w7k3",
+  "brief": "breakwater",
+  "condition": "baseline",
+  "author_closed": true,
+  "author_seconds": 323.48,
+  "effort": {
+    "edits": 270,
+    "load": 48,
+    "stroke": 176,
+    "wipe": 46,
+    "reads": 9,
+    "budget_rejections": 1
+  },
+  "author_error": null,
+  "last_accepted_revision": 270,
+  "final_revision": 270,
+  "revision_id": "6a42fb85a10b9a86e7ad8e013ceb5d20d76b05c96b6a022b98ff53dd7cf865de",
+  "native_reopen_matches_export": true,
+  "recorded_requests": {
+    "author_requests": 279,
+    "protocol_or_command_errors": 0,
+    "inspections": 9
+  },
+  "finish": {
+    "title": "Where the Swell Turns",
+    "block_in_revision": 82,
+    "final_revision": 270,
+    "main_read": "A pale green swell climbs out of the dark left foreground, curls over a hollow and throws spray up against the first projecting stone. The stone's warm crown gives way to a dark, wet face. Foam swings around its foot and runs rightward beneath the low breakwater.",
+    "block_in_assessment": "At revision 82 the bright crest led directly into the notch beside the projecting stone. The round upper edge of the stone and the soft face made the projection ambiguous. I broke the crown into angular planes and took its left face down into the shadow at the waterline. I also kept the next stone low, with a quieter cap and a dark cleft marking where it meets the first stone.",
+    "correction_or_reason": "In the revision 248 whole and detail, bright spray dotted the leading face from x188 to x214, but the marks at its foot read as separate beads. I added a damp corner shadow and turned the lowest foam through green half-tones into a short rightward wash, then trimmed its edge with dark water. The dark hollow beneath the crest and the buff-gray cap on the second stone were worth keeping. The last dark marks took hold at revision 270. The studio declined a subsequent optional narrow wash highlight at the edit limit.",
+    "junction": {
+      "before_revision": 248,
+      "after_revision": 270,
+      "crop": [
+        155,
+        156,
+        151,
+        82
+      ],
+      "guard": "The dark green hollow just below the curl and the low buff cap of the second stone.",
+      "wrong_read": "The bottom of the spray hung as separate beads in front of the rock, leaving the contact and direction of the backwash ambiguous.",
+      "cue": "A dark wet corner descends from beneath the projection and meets a pale, broken horizontal wash that runs around its foot.",
+      "assessment": "In the matched native crops under the default light, the dark water cuts the wash into a leading white turn and a dimmer rightward trail. The projection is still visible through the spray and the next stone's quiet cap holds behind it."
+    }
+  },
+  "observations": [
+    {
+      "revision": 82,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 149,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 149,
+      "crop": [
+        155,
+        156,
+        151,
+        82
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 248,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 248,
+      "crop": [
+        155,
+        156,
+        151,
+        82
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 263,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 263,
+      "crop": [
+        155,
+        156,
+        151,
+        82
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 270,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 270,
+      "crop": [
+        155,
+        156,
+        151,
+        82
+      ],
+      "light": null,
+      "divisor": 1
+    }
+  ],
+  "staged_inputs": {
+    "prompt.txt": "1489db940477622e623668221d9dfbd3b387c75b6a257bf9d9198f4331350ae6",
+    "tools.txt": "2ed2ea598ac84aefb347a5ad81bcc70a2b8d3b392ca9176dffaaaa1fccb0bea3",
+    "brief.txt": "51a7eebdc38de1c86efd0b8ff4723cdad789f2034b641171eb6d26b76eb88a09"
+  },
+  "block_in_observed": true,
+  "engine": "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",
+  "kernel": "3a51ef54d1cefdb4",
+  "final_png_sha256": "425874696f6ebe56b5680a4be1011bf7633189d3e17e252d7717109fdd79a553",
+  "actions_sha256": "4204388cf9ca7bd2dd73c451db4c061c13ee4269d6778959fd04a50f3c5e627a"
+}

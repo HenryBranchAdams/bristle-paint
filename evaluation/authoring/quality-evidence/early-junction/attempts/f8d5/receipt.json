@@ -1,0 +1,274 @@
+{
+  "attempt": "f8d5",
+  "brief": "breakwater",
+  "condition": "candidate",
+  "author_closed": true,
+  "author_seconds": 396.03,
+  "effort": {
+    "edits": 264,
+    "load": 58,
+    "stroke": 184,
+    "reads": 15,
+    "wipe": 22
+  },
+  "author_error": null,
+  "last_accepted_revision": 264,
+  "final_revision": 264,
+  "revision_id": "589f4eb4d4694886d89c45b91c3cacb84e811fe2a6747dffb7a9c7aecc4be47f",
+  "native_reopen_matches_export": true,
+  "recorded_requests": {
+    "author_requests": 279,
+    "protocol_or_command_errors": 0,
+    "inspections": 15
+  },
+  "finish": {
+    "title": "Sounding the End Stone",
+    "block_in_revision": 44,
+    "final_revision": 264,
+    "main_read": "A low, weight-bearing breakwater interrupts the long, incoming swell. Its rising sheet hits the seaward nose, then turns up and around the submerged toe.",
+    "correction_or_reason": "At revision 238, the whole and native detail showed a single pale band on the right shoulder of the swell. It flattened the turn into the impact. I cut narrower blue-green channels into the underside and added tapered, nearly edge-on reflections above them. At matched scale and light, revision 264 shows the steepening lip and a darker face leading into the uplift. The split spray tips above the end stone and the stone\u2019s warm cap still hold the focus.",
+    "junction": {
+      "before_revision": 44,
+      "after_revision": 56,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "guard": {
+        "crop": [
+          77,
+          222,
+          76,
+          49
+        ],
+        "passage": "Keep the low lee stone sunk into its darker wash, with its one restrained, rounded upper plane."
+      },
+      "wrong_read": "The pale swell ends offshore, separated from the projecting rock by a dark gutter.",
+      "cue": "The rising inside edge of the swell touches the seaward face and bends up at that point.",
+      "assessment": "At matched native scale and default light, the crop at revision 56 shows a continuous green-gray sheet where the dark gutter had been. Its inside edge climbs beside the shoulder and a darker return bends around the foot. The whole keeps the subdued lee stone separate from the collision."
+    },
+    "final_check": {
+      "before_revision": 238,
+      "after_revision": 264,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "guard": {
+        "crop": [
+          191,
+          157,
+          86,
+          49
+        ],
+        "passage": "The warm upper facet, its dark descending face, and the detached spray tips."
+      },
+      "supporting_form": {
+        "crop": [
+          77,
+          222,
+          76,
+          49
+        ],
+        "assessment": "The low lee stone at left still rests in dark wash. Its light top rises out of the wavelet, and the cold rim bends across its foot."
+      }
+    },
+    "final_image": "painting.sqlite.images/fe247dd97bbf4eb78e2a982154cc0525/3a51ef54d1cefdb4/000264.png"
+  },
+  "observations": [
+    {
+      "revision": 44,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 44,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 44,
+      "crop": [
+        77,
+        222,
+        76,
+        49
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 56,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 56,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 114,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 114,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 184,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 184,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 184,
+      "crop": [
+        77,
+        222,
+        76,
+        49
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 238,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 238,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 264,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 264,
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 264,
+      "crop": [
+        77,
+        222,
+        76,
+        49
+      ],
+      "light": null,
+      "divisor": 1
+    }
+  ],
+  "staged_inputs": {
+    "prompt.txt": "93b913fcf352d61d19d48faab4261289dd5c8231c55690d940c2bb27a100b157",
+    "tools.txt": "2ed2ea598ac84aefb347a5ad81bcc70a2b8d3b392ca9176dffaaaa1fccb0bea3",
+    "brief.txt": "51a7eebdc38de1c86efd0b8ff4723cdad789f2034b641171eb6d26b76eb88a09"
+  },
+  "block_in_observed": true,
+  "engine": "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",
+  "kernel": "3a51ef54d1cefdb4",
+  "final_png_sha256": "db0deb0e9762c4b45d6685c5147e3b4f973af06fa7fd91fb38d9c3a205f24e3c",
+  "actions_sha256": "a775911e07d84f305584a48aa806d2bb50d0bbdc349e82754da1693d0c7a3b5a",
+  "junction_check": {
+    "stroke_count": 4,
+    "before_revision": 44,
+    "after_revision": 56,
+    "crop": [
+      180,
+      148,
+      158,
+      96
+    ],
+    "guard": [
+      77,
+      222,
+      76,
+      49
+    ],
+    "matched_views_recorded": {
+      "whole": true,
+      "crop": true
+    },
+    "junction_final_paint_summary": {
+      "crop": [
+        180,
+        148,
+        158,
+        96
+      ],
+      "cells": 15168,
+      "positive_cells": 15168,
+      "native_volume": 4100.3377274908125,
+      "native_mobile_volume": 1475.538996499963,
+      "mean_thickness_um": 173.01003069581486,
+      "peak_thickness_um": 683.1587219238281
+    },
+    "changed_guard_sites_after_pass": {
+      "rgb": 0,
+      "amount": 0,
+      "height": 0
+    },
+    "changed_guard_sites_after_later_painting": {
+      "rgb": 3716,
+      "amount": 3724,
+      "height": 3724
+    }
+  }
+}

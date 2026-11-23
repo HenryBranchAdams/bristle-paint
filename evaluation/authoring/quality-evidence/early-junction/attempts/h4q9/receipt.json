@@ -1,0 +1,155 @@
+{
+  "attempt": "h4q9",
+  "brief": "rail",
+  "condition": "baseline",
+  "author_closed": true,
+  "author_seconds": 404.86,
+  "effort": {
+    "edits": 268,
+    "wipe": 54,
+    "load": 71,
+    "stroke": 143,
+    "reads": 12
+  },
+  "author_error": null,
+  "last_accepted_revision": 268,
+  "final_revision": 268,
+  "revision_id": "39f7bf71ad9b1c0a8b302cdfccd56ae042d87dbea7549e008e79f8a6a4f5a6e8",
+  "native_reopen_matches_export": true,
+  "recorded_requests": {
+    "author_requests": 280,
+    "protocol_or_command_errors": 0,
+    "inspections": 12
+  },
+  "finish": {
+    "title": "Back in the Morning",
+    "block_in_revision": 92,
+    "final_revision": 268,
+    "main_read": "An ochre leather glove hangs over the near lip of a pale ceramic sink, with its open cuff in the well and its fingers slack against the apron. The late light crosses the empty wall and catches the back of the glove.",
+    "correction_or_reason": "The near rim and the glove were similar in value where the leather crossed the ceramic. I added a compressed shadow on the apron side of the lip and a warm, rounded fold just above the shadow. I kept the slant and the lit rolled edge of the open cuff intact. The loose edge of the wall light and the rounded front corner hold the larger shapes together.",
+    "block_in_check": "The first whole put the eye on the pale left corner. The opening of the basin was too shallow to set the glove inside it. I deepened the rear wall of the well and brought a blue-green reflection up across the bottom. The faucet was placed on the rear deck with a flattened washer and a small shadow under its stem.",
+    "junction": {
+      "before_revision": 239,
+      "after_revision": 268,
+      "crop": [
+        188,
+        145,
+        110,
+        143
+      ],
+      "guard": "d9510915d06d08f46546d0d6a655307b4d9888031f6d44db3d91cd6d16b35334",
+      "wrong_read": "The rim could seem to pass behind a glove hanging free in front of the sink.",
+      "cue": "The pale rim enters behind the left edge of the leather, disappears under the bent palm and reappears beside the thumb. A short cool shadow at the reappearance and a warm crest on the leather show the contact.",
+      "assessment": "At matched crop and light, the sharper right notch ties the bend to the rim. The softer left transition and the uninterrupted fall of the fingers leave the glove slack below it."
+    }
+  },
+  "observations": [
+    {
+      "revision": 26,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 92,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 149,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 206,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 206,
+      "crop": [
+        188,
+        145,
+        110,
+        143
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 239,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 239,
+      "crop": [
+        188,
+        145,
+        110,
+        143
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 239,
+      "crop": [
+        70,
+        102,
+        135,
+        100
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 265,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 265,
+      "crop": [
+        188,
+        145,
+        110,
+        143
+      ],
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 268,
+      "crop": null,
+      "light": null,
+      "divisor": 1
+    },
+    {
+      "revision": 268,
+      "crop": [
+        188,
+        145,
+        110,
+        143
+      ],
+      "light": null,
+      "divisor": 1
+    }
+  ],
+  "staged_inputs": {
+    "prompt.txt": "1489db940477622e623668221d9dfbd3b387c75b6a257bf9d9198f4331350ae6",
+    "tools.txt": "2ed2ea598ac84aefb347a5ad81bcc70a2b8d3b392ca9176dffaaaa1fccb0bea3",
+    "brief.txt": "403bf21de85f47240c96147fbb755ec13d86dca9db85fa4b5e871eda1628ac5c"
+  },
+  "block_in_observed": true,
+  "engine": "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",
+  "kernel": "3a51ef54d1cefdb4",
+  "final_png_sha256": "e6c655bca40c9a86fe18fc30363f17c383715b10022b32834c41e8a5fac46174",
+  "actions_sha256": "ebd463dcd00148f9cf0eebed5984cb53c4082f2ad0c066dd9a514ec63b603b61"
+}
