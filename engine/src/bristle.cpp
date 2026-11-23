@@ -841,6 +841,7 @@ struct Engine {
     }
     float optical_depth_scale = 1;
     bool ordered_aging = true;
+    bool ordered_buried_optics = false;
     CuringMap curing;
     void seal(Cell &c, size_t i, const FixedCoat &coat) {
         c.base=coat.render(optical_depth_scale,c.base);
@@ -867,7 +868,18 @@ struct Engine {
             coat.expires=at+12.f*open_seconds;
         double wet=t>=coat.expires ? 0 : RidgeFlow::mobile(initial,at,t,open_seconds);
         double fixed=initial-wet, thin=film*(fixed/initial);
-        coat.add(optical_depth_scale,fixed,thin,paint.color,layers.contains(int(i%w),int(i/w),1,1));
+        const bool record=layers.contains(int(i%w),int(i/w),1,1);
+        if (slot==0 && cell.buried) {
+            const double fraction=fixed/initial;
+            for (auto &layer : *cell.buried) {
+                const double portion=layer.wet*fraction, film_portion=layer.film*fraction;
+                layer.fixed.add(optical_depth_scale,portion,film_portion,layer.color,record);
+                layer.wet-=portion;
+                layer.film-=film_portion;
+            }
+        } else {
+            coat.add(optical_depth_scale,fixed,thin,paint.color,record);
+        }
         coat.last_wet=wet;
         coat.last_at=t;
         cell.bound+=fixed;
@@ -905,6 +917,8 @@ struct Engine {
                 size_t i=size_t(&c-canvas.data());
                 auto found=curing.find(i);
                 if (found!=curing.end()) {
+                    if (found->second.buried)
+                        for (const auto &layer : *found->second.buried) seal(c,i,layer.fixed);
                     for (auto &coat : found->second.strata) seal(c,i,coat);
                     curing.erase(found);
                 }
@@ -924,6 +938,23 @@ struct Engine {
         p.amount=float(total-take);
         roundoff=(total-take)-p.amount;
         budget-=take;
+    }
+    void scale_buried_optics(Cell &c,double before) {
+        if (!ordered_buried_optics || before<=0) return;
+        const double after=RidgeFlow::undercoat(c);
+        if (after==before) return;
+        auto found=curing.find(size_t(&c-canvas.data()));
+        if (found==curing.end() || !found->second.buried) return;
+        const double fraction=after/before;
+        for (auto &layer : *found->second.buried) {
+            layer.wet*=fraction;
+            layer.film*=fraction;
+        }
+    }
+    void lift_buried(Cell &c,double &budget,RidgeFlow::Mixture &parcel) {
+        const double before=RidgeFlow::undercoat(c);
+        lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
+        scale_buried_optics(c,before);
     }
     void receive_displacement(int x,int y,const RidgeFlow::Mixture &parcel,double share,
                               bool fresh,float t,float distance,float width,bool ordered_contact=false) {
@@ -951,7 +982,7 @@ struct Engine {
         double height=RidgeFlow::height(c);
         lift_wet(c.pass,c.pass_roundoff,c.pass_film,budget,c.contact==stroke_number ? fresh : older);
         lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,older);
-        lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,older);
+        lift_buried(c,budget,older);
         double moved=fresh.amount+older.amount;
         if (moved==0) return;
         c.rubbed*=float(std::max(0.,1.-moved/height));
@@ -1446,6 +1477,41 @@ struct Engine {
         wet.add(c.exposed,c.exposed_film,incoming,incoming);
         wet.store(c.buried,c.buried_roundoff,c.buried_film,c.buried_at,t,open_seconds);
     }
+    void preserve_buried_order(Cell &c,size_t i) {
+        auto result=curing.try_emplace(i);
+        CuringCell &cell=result.first->second;
+        if (result.second) {
+            cell.bound=c.bound;
+            cell.donor=c.bound_tracer;
+        }
+        auto &bands=cell.strata;
+        if (c.exposed.amount>0 || bands[1].present()) {
+            if (!cell.buried && (c.buried.amount>0 || bands[0].present())) {
+                cell.buried=std::make_unique<std::vector<BuriedCoat>>();
+                cell.buried->push_back({std::move(bands[0]),c.buried.color,RidgeFlow::undercoat(c),c.buried_film});
+                // FixedCoat's scalar fields survive its move.
+                bands[0]={};
+            }
+            if (cell.buried) {
+                auto &buried=*cell.buried;
+                auto live=std::find_if(buried.begin(),buried.end(),[](const BuriedCoat &layer){return layer.wet>0;});
+                for (auto it=buried.begin();it!=live;++it) seal(c,i,it->fixed);
+                buried.erase(buried.begin(),live);
+                if (buried.size()==CuringCell::max_buried_coats) {
+                    buried[0].add_on_top(optical_depth_scale,std::move(buried[1]));
+                    buried.erase(buried.begin()+1);
+                }
+                buried.push_back({std::move(bands[1]),c.exposed.color,RidgeFlow::lower(c),c.exposed_film});
+                bands[0].last_wet=bands[1].last_wet;
+                bands[0].last_at=bands[1].last_at;
+                bands[0].expires=bands[1].expires;
+            } else {
+                bands[0]=std::move(bands[1]);
+            }
+        }
+        bands[1]=std::move(bands[2]);
+        bands[2]={};
+    }
     std::pair<float,float> reachable(const Cell &c,float contact) const {
         if (full_rework_depth==0)
             return {c.exposed.amount,0};
@@ -1463,7 +1529,9 @@ struct Engine {
             size_t i=size_t(&c-canvas.data());
             auto fixed=curing.find(i);
             if (c.pass.amount > 0 || (fixed!=curing.end() && fixed->second.strata[2].amount>0)) {
-                if (fixed!=curing.end()) {
+                if (layered && ordered_buried_optics) {
+                    preserve_buried_order(c,i);
+                } else if (fixed!=curing.end()) {
                     auto &bands=fixed->second.strata;
                     seal(c,i,bands[0]);
                     bands[0]=std::move(bands[1]);
@@ -1719,10 +1787,12 @@ struct Engine {
                         float from_deep=drawn*(deep/depth), from_top=drawn-from_deep;
                         c.rubbed*=1.f-float(drawn/RidgeFlow::height(c));
                         if (from_deep>0) {
+                            const double before=RidgeFlow::undercoat(c);
                             float fraction=std::max(0.f,1.f-from_deep/c.buried.amount);
                             c.buried_film*=fraction;
                             c.buried_roundoff*=fraction;
                             c.buried.remove(from_deep);
+                            scale_buried_optics(c,before);
                         }
                         if (from_top>0 && c.exposed.amount>0) {
                             float fraction=std::max(0.f,1.f-from_top/c.exposed.amount);
@@ -2805,7 +2875,12 @@ struct Engine {
             auto found=curing.find(i);
             if (found!=curing.end()) {
                 const auto &coats=found->second.strata;
-                Color under=coats[0].render(optical_depth_scale,c.base,c.buried,c.buried_film);
+                Color under=c.base;
+                if (found->second.buried) {
+                    for (const auto &layer : *found->second.buried) under=layer.render(optical_depth_scale,under);
+                } else {
+                    under=coats[0].render(optical_depth_scale,under,c.buried,c.buried_film);
+                }
                 under=coats[1].render(optical_depth_scale,under,c.exposed,c.exposed_film);
                 return coats[2].render(optical_depth_scale,under,c.pass,c.pass_film);
             }
@@ -2909,6 +2984,7 @@ int bp_set_optical_depth(Engine *e,float value) {
 }
 void bp_deposition_clock(Engine *e) { e->deposition_clock=true; }
 void bp_legacy_aging(Engine *e) { e->ordered_aging=false; }
+void bp_ordered_buried_optics(Engine *e) { e->ordered_buried_optics=true; }
 void bp_rework_depth(Engine *e, float depth) {
     e->full_rework_depth = depth;
     e->ridge.demote_fixed_pass = [e](size_t i) {

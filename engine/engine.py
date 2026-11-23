@@ -134,6 +134,7 @@ def binding():
         "bp_split_at_lift": (None, [ptr, integer]),
         "bp_pickup_undercoat": (None, [ptr, integer]),
         "bp_rework_depth": (None, [ptr, number]),
+        "bp_ordered_buried_optics": (None, [ptr]),
         "bp_swept_pressure": (None, [ptr, ct.c_double]),
         "bp_min_conducting_film": (None, [ptr, ct.c_double]),
         "bp_pressure_rim": (None, [ptr, integer]),
@@ -443,8 +444,13 @@ def config_of(document):
         option=document["wet_rework"]
         fields(option,("full_contact_depth","squeeze_depth","squeeze_routing","swept_pressure_um","swept_pressure_scope",
                        "min_conducting_film_um",
-                       "pressure_solver","pressure_relief","pickup_layers","drying_clock","contact_boundary"),"wet_rework")
+                       "pressure_solver","pressure_relief","pickup_layers","drying_clock","contact_boundary",
+                       "buried_optics"),"wet_rework")
         config["wet_rework"]={"full_contact_depth":number(option["full_contact_depth"],"full_contact_depth",1e-8,1e6)}
+        if "buried_optics" in option:
+            if option["buried_optics"] != "ordered" or document["format"] != FORMAT or "leveling" in document:
+                raise ValueError("wet_rework.buried_optics requires ordered and bristle-paint/2 without resting leveling")
+            config["wet_rework"]["buried_optics"] = "ordered"
         if "contact_boundary" in option:
             if option["contact_boundary"] != "lift_off":
                 raise ValueError("wet_rework.contact_boundary must be lift_off")
@@ -576,6 +582,8 @@ class Engine:
             self.lib.bp_legacy_aging(self.handle)
         if "wet_rework" in c:
             self.lib.bp_rework_depth(self.handle,c["wet_rework"]["full_contact_depth"])
+            if "buried_optics" in c["wet_rework"]:
+                self.lib.bp_ordered_buried_optics(self.handle)
             if "contact_boundary" in c["wet_rework"]:
                 self.lib.bp_split_at_lift(self.handle, 1)
             if "drying_clock" in c["wet_rework"]:

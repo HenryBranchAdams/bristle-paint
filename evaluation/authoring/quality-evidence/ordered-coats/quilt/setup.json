@@ -1,0 +1,85 @@
+{
+  "ground_source": "studies/artist-flat.json",
+  "configuration": {
+    "brush_feed": {
+      "light_contact": "local",
+      "recharge_seconds": 0.16,
+      "wet_length_widths": 1
+    },
+    "brush_profiles": {
+      "mass": "compliant-dense-v1",
+      "wall": "compliant-dense-v1"
+    },
+    "brushes": {
+      "broad": 96,
+      "edge": 15,
+      "fine": 8,
+      "flat": 64,
+      "mass": 144,
+      "shape": 40,
+      "small": 26,
+      "wall": 235
+    },
+    "bundle_contact": {
+      "drive": "previous_contact"
+    },
+    "canvas": {
+      "ground_map": {
+        "contact_sampling": "source_area",
+        "datum_um": 0,
+        "full_indent_um": 500,
+        "height": 648,
+        "mm_per_unit": 0.2,
+        "paint_unit_um": 40,
+        "pitch_mm": [
+          0.05,
+          0.05
+        ],
+        "sample_id": "Medium cotton / effective acrylic ground 01 / assumed preparation on Figure 5a relief",
+        "surface_response": "local_relief",
+        "tip_transfer": "local_relief",
+        "tuft_surface": "firm_at_touchdown",
+        "width": 864
+      },
+      "height": 648,
+      "light": {
+        "ambient": 0.87,
+        "azimuth_deg": 242,
+        "elevation_deg": 52
+      },
+      "paper": "#493932",
+      "pixels_per_unit": 4,
+      "support": "primed_canvas",
+      "width": 864
+    },
+    "footprint": "cell_integral",
+    "format": "bristle-paint/2",
+    "open_seconds": 60,
+    "optical_depth_scale": 2.0,
+    "pose_sampling": "contact_clock",
+    "seed": 111923,
+    "wet_exchange": "coated_contact",
+    "wet_rework": {
+      "contact_boundary": "lift_off",
+      "drying_clock": "deposition",
+      "full_contact_depth": 0.75,
+      "pickup_layers": "workable",
+      "pressure_solver": "fast",
+      "squeeze_depth": 0.25,
+      "squeeze_routing": "pressure"
+    },
+    "wet_tip_shape": "exterior_fraction"
+  },
+  "variants": {
+    "block-in": {
+      "parent_revision": 104
+    },
+    "before-thread": {
+      "parent_revision": 381
+    },
+    "bright-thread": {
+      "parent_revision": 381,
+      "action_suffix": "bright-thread.jsonl"
+    }
+  }
+}

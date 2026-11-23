@@ -43,6 +43,8 @@ When a folded form seems to stop against an edge it should pass under, try carry
 
 If a long highlight makes cloth look tubular, name the crease, free edge and contact shadow that give the cloth its shape. Try a selective color revision or end a soft brush pass before the crease. Compare the native fold after the edit, including the width of the cloth and the shadow underneath. Raking light can show when the gloss comes with a rounded ridge. [Matched ribbon treatments and a larger cloth study](evaluation/authoring/Quality-trials.md#hold-the-turn-while-reducing-the-gloss)
 
+When bright dabs break up a rim, find where the same edge turns into the darker receiving plane. Try carrying just that segment in a middle value while protecting the strongest glint. At full size, check whether the opening still reads. At native size, check whether the rim and the interior belong to the same form. [A guarded bell-rim revision](evaluation/authoring/Quality-trials.md#fresh-painting-after-the-wet-coat-change)
+
 When a wet adjustment misses, check elapsed time, contact footprint and retained load with `inventory` before changing the composition. Use [the wet recipes](evaluation/wet-recipes/README.md) for comparable moves. Repeated passes can carry paint into neighboring shapes.
 
 If a wet pass leaves a sharp color step, compare the native color and height immediately before and after the first stroke that produces it. A visible step with little change in height can come from the order of the wet coats. Try a guarded [live preview](Agent-guide.md#preview-a-stroke-on-the-current-paint) before adding another coat to hide it. [Curtain and snow-dab comparisons](evaluation/authoring/Quality-trials.md#a-wet-turn-and-two-fresh-paintings)

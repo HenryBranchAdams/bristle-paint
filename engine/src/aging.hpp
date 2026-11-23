@@ -17,6 +17,9 @@ struct FixedCoat {
     static bool same(Color a,Color b) {
         return a.r==b.r && a.g==b.g && a.b==b.b;
     }
+    bool present() const {
+        return amount>0 || !same(transmission,{1,1,1});
+    }
     Color prefix(Color ground) const {
         return {additive.r+ground.r*transmission.r,additive.g+ground.g*transmission.g,
                 additive.b+ground.b*transmission.b};
@@ -63,8 +66,31 @@ struct FixedCoat {
     }
 };
 
+// The transport kernel retains one aggregate buried supply. Ordered optics
+// retain the layers inside it. Removing or setting part of that supply changes
+// each layer in the same proportion as the aggregate supply.
+struct BuriedCoat {
+    FixedCoat fixed;
+    Color color{};
+    double wet=0, film=0;
+
+    Color render(float scale,Color under) const {
+        return fixed.render(scale,under,{float(wet),color},float(film));
+    }
+
+    void add_on_top(float scale,BuriedCoat &&top) {
+        const double total=wet+top.wet;
+        if (top.wet>0) color=wet>0 ? mix(color,top.color,float(top.wet/total)) : top.color;
+        wet=total;
+        film+=top.film;
+        fixed.over(scale,std::move(top.fixed));
+    }
+};
+
 struct CuringCell {
     FixedCoat strata[3]; // Buried, exposed, current pass, in deposition order.
+    static constexpr unsigned max_buried_coats=8;
+    std::unique_ptr<std::vector<BuriedCoat>> buried;
     double bound=0,donor=0;
 };
 

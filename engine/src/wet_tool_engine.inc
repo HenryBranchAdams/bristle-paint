@@ -38,7 +38,7 @@
         if (strata >= 2)
             lift_wet(c.exposed,c.exposed_roundoff,c.exposed_film,budget,parcel);
         if (strata >= 3)
-            lift_wet(c.buried,c.buried_roundoff,c.buried_film,budget,parcel);
+            lift_buried(c,budget,parcel);
         if (parcel.amount > 0) {
             c.rubbed *= float(std::max(0.,1.-parcel.amount/height));
             ridge.mark(x,y);

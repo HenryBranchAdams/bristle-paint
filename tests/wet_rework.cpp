@@ -253,6 +253,77 @@ static void rework_aged_stack() {
     close_to(actual.r,expected.r,2e-6); close_to(actual.g,expected.g,2e-6); close_to(actual.b,expected.b,2e-6);
 }
 
+// Bookkeeping at a new contact must leave the light coat above the blue one.
+// The grouped paint remains available to a deeper pass and can age in place.
+static void ordered_buried_coat(int steps) {
+    Engine e(3,3,1,0xffffff,60,false,1);
+    bp_rework_depth(&e,8);
+    bp_ordered_buried_optics(&e);
+    assert(bp_record_layers(&e,1,1,1,1));
+    Cell &c=e.canvas[4];
+    Color blue=pigment(rgb(0x152438)), pale=pigment(rgb(0xdadfe1));
+    Color green=pigment(rgb(0x426d42));
+    blue.tracer=1;
+    c.buried.add(2,blue);
+    c.exposed.add(.83f,pale);
+    c.pass.add(.01f,blue);
+    c.buried_film=.2f;
+    c.exposed_film=.14f;
+    uint8_t before[3], after[3];
+    bp_albedo(&e,before,1,1,1,1);
+    ++e.stroke_number;
+    e.expose(c,0,0,8);
+    bp_albedo(&e,after,1,1,1,1);
+    assert(std::equal(before,before+3,after));
+    close_to(RidgeFlow::height(c),2.84);
+    close_to(bp_canvas_donor(&e),2.01);
+    close_to(e.reachable(c,1).second,2.83);
+    for (int i=0;i<steps;++i) bp_wait(&e,3./steps);
+    bp_albedo(&e,after,1,1,1,1);
+    assert(std::equal(before,before+3,after));
+
+    RidgeFlow::Mixture collected;
+    double remaining=.60;
+    e.lift_buried(c,remaining,collected);
+    close_to(remaining,0);
+    close_to(collected.amount,.60);
+    close_to(collected.tag,.60*2/2.83);
+    close_to(bp_canvas_donor(&e)+collected.tag,2.01);
+    close_to(RidgeFlow::height(c)+collected.amount,2.84);
+    c.pass.add(.4f,green);
+    c.pass_at=3;
+    float proportion=float(1.-.60/2.83);
+    Color expected=optics.coat(c.base,blue,2*proportion,.2f*proportion);
+    expected=optics.coat(expected,pale,.83f*proportion,.14f*proportion);
+    expected=optics.coat(expected,blue,.01f);
+    expected=optics.coat(expected,green,.4f);
+    for (double delay : {0.,800.}) {
+        for (int i=0;i<steps;++i) bp_wait(&e,delay/steps);
+        auto actual=e.surface_color(c,4);
+        close_to(actual.r,expected.r); close_to(actual.g,expected.g); close_to(actual.b,expected.b);
+        uint64_t offsets[2]; double amount[16],donor[16]; uint8_t kind[16];
+        int n=bp_read_layers(&e,1,1,1,1,offsets,amount,donor,kind,16);
+        double sum=0,tag=0;
+        assert(n>=4);
+        assert(donor[0]>0 && donor[n-1]==0);
+        for (int i=0;i<n;++i) { sum+=amount[i]; tag+=donor[i]; }
+        close_to(sum+collected.amount,3.24);
+        close_to(tag+collected.tag,2.01);
+    }
+    close_to(e.mobile_depth(c,803),0);
+
+    for (unsigned i=0;i<CuringCell::max_buried_coats+3;++i) {
+        c.pass.add(.13f,i%2 ? blue : pale);
+        c.pass_at=803;
+        ++e.stroke_number;
+        e.expose(c,803,0,8);
+    }
+    const auto &layers=e.curing.at(4).buried;
+    assert(layers && layers->size()==CuringCell::max_buried_coats);
+    close_to(RidgeFlow::height(c)+collected.amount,3.24+.13*(CuringCell::max_buried_coats+3));
+    close_to(bp_canvas_donor(&e)+collected.tag,2.01+.13*((CuringCell::max_buried_coats+3)/2));
+}
+
 // A fully confined 3-cell charge has enough space immediately beside it.
 // The outside canvas must receive nothing. An immobile undercoat stays fixed.
 static void confined_charge() {
@@ -892,6 +963,8 @@ int main() {
     confined_charge();
     gap_tip_controls();
     rework_aged_stack();
+    ordered_buried_coat(1);
+    ordered_buried_coat(60);
     for (bool reversed : {false,true})
         for (bool deep : {false,true})
             for (int updates : {1,60})

@@ -158,6 +158,8 @@ python3 paint.py render outputs/paint-physics/evidence/wet-rework/deep.json deep
 python3 paint.py measure outputs/paint-physics/evidence/wet-rework/deep.json underpaint.zip --at 9 --layers
 ```
 
+To try the experimental ordered appearance of buried wet coats, save `wet_rework.buried_optics: "ordered"` in a version-two study with resting leveling off. Each cell retains separate optical coats during contact while using the same aggregate paint supply for pickup and pressure-driven movement. [Matched curtain and snow-dab replays](evaluation/authoring/Quality-trials.md#keep-the-color-of-wet-coats-in-order)
+
 To find thin places on a saved stroke, use `backings --film-palette` with a matching two-paint palette and a crop. It reports material gaps, mean physical thickness when available, and how much backing contrast survives through the paint. The same observation is available inside a painting journal. [Nine-pass example, physical units and replay commands](outputs/paint-physics/Brush-hiding.md#what-the-agent-can-measure)
 
 For an experimental measured-paint replay, the lapis and red-lake study uses fitted optical coefficients from oil drawdowns. Supply its palette to see the thin layers over the prepared ground. [Render command, reference swatches and thickness assumptions](outputs/paint-physics/Flick-optics.md#using-the-measured-paint-study)

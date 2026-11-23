@@ -1,4 +1,4 @@
-"""Rebuild portable replay studies for the edge-turn authoring trials."""
+"""Rebuild portable studies for the edge-turn and ordered-coat authoring trials."""
 import argparse
 import json
 from pathlib import Path
@@ -8,10 +8,11 @@ from studio_trial import mirrored_heightmap
 
 
 EVIDENCE = EVIDENCE / "edge-turn"
+NEW_TRIALS = ("quilt", "stage")
 
 
 def reproduce(name, variant="selected"):
-    folder = EVIDENCE / name
+    folder = (EVIDENCE.parent / "ordered-coats" if name in NEW_TRIALS else EVIDENCE) / name
     recipe = read(folder / "setup.json")
     variants = recipe["variants"]
     if variant != "selected" and variant not in variants:
@@ -38,10 +39,18 @@ def reproduce(name, variant="selected"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=("window", "water", "rail"))
+    parser.add_argument("study", choices=("window", "water", "rail", *NEW_TRIALS))
     parser.add_argument("output", type=Path)
     parser.add_argument("--variant", default="selected")
+    optics = parser.add_mutually_exclusive_group()
+    optics.add_argument("--ordered-buried", action="store_true", help="replay with experimental ordered wet-coat optics")
+    optics.add_argument("--aggregate-buried", action="store_true", help="replay with aggregate wet-coat optics")
     args = parser.parse_args()
+    document = reproduce(args.study, args.variant)
+    if args.ordered_buried:
+        document["wet_rework"]["buried_optics"] = "ordered"
+    if args.aggregate_buried:
+        document["wet_rework"].pop("buried_optics", None)
     with args.output.open("x", encoding="utf-8") as stream:
-        json.dump(reproduce(args.study, args.variant), stream)
+        json.dump(document, stream)
         stream.write("\n")

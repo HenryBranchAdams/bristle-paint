@@ -1,0 +1,30 @@
+{
+  "74": {
+    "material_planes_equal": {
+      "amount": true,
+      "free_surface_um": true,
+      "firm_surface_um": true,
+      "tracer": true,
+      "bound": true,
+      "buried": true,
+      "mobile": true
+    },
+    "stats_equal": true,
+    "baseline": "6abda9f697d4cf0c4dd24761a73417f328609fe1bfb5ffe1386d9a4467b77d12",
+    "ordered": "6505ad83b1de75ff54e299ff84dea1db8bf706904d39b5118cfe84c9ffd570e6"
+  },
+  "104": {
+    "material_planes_equal": {
+      "amount": true,
+      "free_surface_um": true,
+      "firm_surface_um": true,
+      "tracer": true,
+      "bound": true,
+      "buried": true,
+      "mobile": true
+    },
+    "stats_equal": true,
+    "baseline": "3fc1aa13a08d061a36d94a4e800f4fb0fea1a3e75f5707ab6bdab7e0a57c9ad9",
+    "ordered": "eca065904d27f1dd1381989bcb4bf751566cef3700d7ca97c5e9bc2fe18d3663"
+  }
+}

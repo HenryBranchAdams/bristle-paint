@@ -49,8 +49,15 @@ struct LayerHistory {
                 uint64_t bound_count=head==empty ? 0 : deposits[head].count;
                 double lower=RidgeFlow::lower(cell), upper=RidgeFlow::upper(cell);
                 double buried=RidgeFlow::undercoat(cell);
-                uint64_t end=entries+bound_count+(buried>0)+(lower>0)+(upper>0);
+                uint64_t end=entries+bound_count+(lower>0)+(upper>0);
                 auto fixed=curing.find(size_t(row)*stride+col);
+                const auto *buried_coats=fixed==curing.end() ? nullptr : fixed->second.buried.get();
+                if (buried_coats) {
+                    for (const auto &coat : *buried_coats)
+                        end+=coat.fixed.recorded_slices().size()+(coat.wet>0);
+                } else {
+                    end+=(buried>0);
+                }
                 if (fixed!=curing.end())
                     for (const auto &coat : fixed->second.strata) end+=coat.recorded_slices().size();
                 if (offsets) {
@@ -65,23 +72,31 @@ struct LayerHistory {
                         kind[at]=0;
                     }
                     at=entries+bound_count;
-                    auto fixed_coat=[&](int slot) {
-                        if (fixed==curing.end()) return;
-                        for (const auto &slice : fixed->second.strata[slot].recorded_slices()) {
+                    auto fixed_coat=[&](const FixedCoat &coat) {
+                        for (const auto &slice : coat.recorded_slices()) {
                             amount[at]=slice.amount;
                             donor[at]=slice.amount*slice.donor;
                             kind[at++]=0;
                         }
                     };
-                    fixed_coat(0);
-                    if (buried>0) {
-                        amount[at]=buried; donor[at]=buried*cell.buried.color.tracer; kind[at++]=3;
+                    if (buried_coats) {
+                        for (const auto &coat : *buried_coats) {
+                            fixed_coat(coat.fixed);
+                            if (coat.wet>0) {
+                                amount[at]=coat.wet; donor[at]=coat.wet*coat.color.tracer; kind[at++]=3;
+                            }
+                        }
+                    } else {
+                        if (fixed!=curing.end()) fixed_coat(fixed->second.strata[0]);
+                        if (buried>0) {
+                            amount[at]=buried; donor[at]=buried*cell.buried.color.tracer; kind[at++]=3;
+                        }
                     }
-                    fixed_coat(1);
+                    if (fixed!=curing.end()) fixed_coat(fixed->second.strata[1]);
                     if (lower>0) {
                         amount[at]=lower; donor[at]=lower*cell.exposed.color.tracer; kind[at++]=1;
                     }
-                    fixed_coat(2);
+                    if (fixed!=curing.end()) fixed_coat(fixed->second.strata[2]);
                     if (upper>0) {
                         amount[at]=upper; donor[at]=upper*cell.pass.color.tracer; kind[at]=2;
                     }

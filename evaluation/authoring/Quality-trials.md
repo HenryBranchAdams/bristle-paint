@@ -384,3 +384,35 @@ python3 paint.py render work/train-snow-dab.json work/train-snow-dab.png
 python3 evaluation/authoring/edge_turn_replay.py window work/curtain-earlier-lift.json --variant earlier_lift
 python3 paint.py render work/curtain-earlier-lift.json work/curtain-earlier-lift.png
 ```
+
+### Keep the color of wet coats in order
+
+The experimental `wet_rework.buried_optics: "ordered"` removes the visible color jump when the wet coats are regrouped. Older fixed and wet colors retain their depth order in each cell. Pickup and pressure still use their existing aggregate buried supply. Within that supply, removal and aging reduce the wet slices proportionally. Fixed material stays in its own optical position. The eight-coat limit folds the two oldest records together when a deeper stack builds up. This can still mix older colors. A study must omit `leveling` because resting flow still routes aggregate color.
+
+![Matched native curtains and a snow dab with the current engine and ordered wet coats](quality-evidence/ordered-coats/native-comparison.png)
+
+| Replay | Measured appearance change | Blind reading |
+| --- | --- | --- |
+| The North Room, finishing stroke 220 and whole at 226 | In the 43 × 53 region around the notch, the number of sites darkened by more than 24 mean sRGB levels dropped from 766 to 4. | A held the rounded turn in the whole and in raking light. D had an angular bite and additional dark steps in the left field. Both retain broad feathering and fairly uniform grain. [Matched sheet](quality-evidence/ordered-coats/window-blind.png) · [Measurements](quality-evidence/ordered-coats/window-receipt.json) |
+| Last Car in the Snow, dab 409 and whole at 734 | More than 8 px from the dab, among sites with at most 0.25 µm of height change, sites changing by at least four RGB levels dropped from 581 to zero. | G preserved the snow field and canopy transitions. L had more abrupt edges, including the rectangular halo. Both remain loose and use similar marks across several depths of snow. [Matched sheet](quality-evidence/ordered-coats/rail-blind.png) · [Measurements](quality-evidence/ordered-coats/rail-receipt.json) |
+
+The saved gestures, support, lighting, and material sampling are identical within each comparison. At all six inspected revisions, global material statistics and the crop's amount, free and firm surface, tracer, bound, buried and mobile planes matched exactly. Whole-picture albedo also changes at sites that regrouped during earlier overpainting. The shallow, deep, set, wiped and absent pickup controls produced exactly the same tagged pigment on two clean prints with both settings. An older journal opened with its historical revision ID and the strict reference regression preserved all three archived pixel fixtures. [Two-print measurements](quality-evidence/ordered-coats/receiver-prints.json) · [Guarded checkpoint and native replay test](../../tests/test_ordered_buried.py)
+
+Recreate the two changed passages with `--ordered-buried`. Use `--at 220` for the curtain immediately after the stroke. Repeat either command without the option for the historical appearance.
+
+```sh
+python3 evaluation/authoring/edge_turn_replay.py window work/ordered-curtain.json --ordered-buried
+python3 paint.py render work/ordered-curtain.json work/ordered-curtain.png --at 220
+python3 evaluation/authoring/edge_turn_replay.py rail work/ordered-snow-dab.json --variant sky-409 --ordered-buried
+python3 paint.py render work/ordered-snow-dab.json work/ordered-snow-dab.png
+```
+
+### Fresh painting after the wet-coat change
+
+*Mending Light* was independently painted on the pinned earlier engine, then replayed with ordered wet-coat optics and the same gestures. The reader preferred the continuous wrist transitions and more coherent spool in the ordered view, both at block-in and after the finish. The focal pinch and seam read at presentation size. The needle and thread compete at native size, and the spool is still slightly blurred. The artist kept a muted thread pass over a brighter alternative and replayed the selected earlier-engine journal with every RGB channel matching. Both optics kept the same material fields in the native crop and the same global statistics. The 864 × 648 full replays took 171 s and 180 s under other local work. Treat that as a single timing comparison. Peak memory and larger painting sizes still need measurement. [Block-in comparison](quality-evidence/ordered-coats/quilt/block-blind.png) · [Finished engine comparison](quality-evidence/ordered-coats/quilt/finish-blind.png) · [Artist's thread comparison](quality-evidence/ordered-coats/quilt/thread-trials.png) · [Replay verification](quality-evidence/ordered-coats/quilt/replay-receipt.json) · [Material and timing receipt](quality-evidence/ordered-coats/quilt/finish-receipt.json)
+
+*After the Second Song* was independently painted from imagination using ordered coats from the start. Replaying the same 372 actions with aggregate optics reintroduced angular steps at the head, brass and background. The native paint planes and global statistics matched. In the artist's own finish tests, a guarded eyelid revision improved the gaze locally and kept the cup exactly unchanged. The blind reader tied the two wholes and slightly preferred the narrower lid. [Matched optics](quality-evidence/ordered-coats/stage/engine-comparison.png) · [Material receipt](quality-evidence/ordered-coats/stage/engine-receipt.json) · [Eyelid comparison](quality-evidence/ordered-coats/stage/eyelid-blind.png)
+
+The reader asked for a more continuous bell rim turning into the bore. The brighter preview lightened the recess and reached the near-lip glint. The artist kept a shorter, darker pass from the same head. The reader preferred the quieter arc and more open bore at native size. The cup and near-lip glint stayed exact in RGB, amount and free-surface height. The old and revised finishes each replayed byte for byte. The bluish edge of the glint still reads abruptly, and the interior needs more depth. Neither new subject reached the reader's high finish bar at native size. [Bell comparison](quality-evidence/ordered-coats/stage/bell-blind.png) · [Native cup in raking light](quality-evidence/ordered-coats/stage/cup-raking.png) · [Replay and guard receipt](quality-evidence/ordered-coats/stage/replay-receipt.json)
+
+Recreate the actual artist selections with `quilt` and `stage`. Add `--ordered-buried` to switch the quilt replay, or `--aggregate-buried` to compare the stage painting with the earlier optics. For the archived artistic variants use `--variant bright-thread`, `--variant before-eyelid` or `--variant before-bell`.
