@@ -41,9 +41,10 @@ def reproduce(name, variant="selected"):
     ground["height_um_f32le"] = cells
     actions = read_actions(folder, "actions.jsonl")
     if variant != "selected":
-        edit = variants[variant]
-        replacement = read_actions(folder, edit["action_suffix"]) if edit.get("action_suffix") else []
-        actions = actions[:edit["parent_revision"]] + replacement + actions[edit.get("replace_until", len(actions)):]
+        variant_plan = variants[variant]
+        for edit in variant_plan.get("edits", [variant_plan]):
+            replacement = read_actions(folder, edit["action_suffix"]) if edit.get("action_suffix") else []
+            actions = actions[:edit["parent_revision"]] + replacement + actions[edit.get("replace_until", len(actions)):]
     document["actions"] = actions
     return document
 

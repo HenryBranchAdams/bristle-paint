@@ -69,6 +69,8 @@ A matched finish replay retained the benefit of joining a perch to its supportin
 
 A narrow moving taper improved the claw at native size. The pressure curve alone and a smaller charge without changing the end path kept the rounded cap. Two independent stone and snow paintings exposed distinct brush-ending and shape problems after local corrections. Keep the small native controls and judge their benefit on the adjacent material and whole picture. [Matched taper and fresh finishes](../../evaluation/authoring/Quality-trials.md#carry-a-moving-taper-through-the-edge)
 
+A three-way replay on stone and snow compared repeating bright dabs with exposing the underlying plane and placing quieter accents along the form. The blind reader preferred the form-following marks at native size in both crops, with removal just as good in the whole stair painting. The longer stair accent still looks nearly ruled. Check the supporting plane before adding accents and inspect finished guard crops when revising an earlier load or stroke. [Matched shapes and replay](../../evaluation/authoring/Quality-trials.md#test-what-the-accent-contributes)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

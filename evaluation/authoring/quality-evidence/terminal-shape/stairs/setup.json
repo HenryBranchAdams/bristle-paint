@@ -71,6 +71,30 @@
     },
     "grounded-post": {
       "parent_revision": 300
+    },
+    "quiet-accents": {
+      "edits": [
+        {
+          "parent_revision": 300
+        },
+        {
+          "parent_revision": 244,
+          "replace_until": 248,
+          "action_suffix": "quiet-accents.jsonl"
+        }
+      ]
+    },
+    "plane-accents": {
+      "edits": [
+        {
+          "parent_revision": 300
+        },
+        {
+          "parent_revision": 244,
+          "replace_until": 248,
+          "action_suffix": "plane-accents.jsonl"
+        }
+      ]
     }
   },
   "ground_file": "prepared-ground.f32le.gz"

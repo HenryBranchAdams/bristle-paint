@@ -1,0 +1,4 @@
+{"amount":0.86,"brush":"rigger","coat_fraction":0.17,"color":"#eed2a5","op":"load","tip_fraction":1}
+{"brush":"rigger","op":"stroke","points":[[0,281,450,0,67.31,0.25],[11,286,451,0,64.746,0.25],[28,294,452,0,58.045,0.25],[70,314,452,0,62.911,0.25],[98,327,456,0,73.103,0.25]],"pressure_displacement":false}
+{"amount":0.86,"brush":"rigger","coat_fraction":0.17,"color":"#ebcfa4","op":"load","tip_fraction":1}
+{"brush":"rigger","op":"stroke","points":[[0,462,476,0,60.574,0.25],[52,487,478,0,61.947,0.25],[100,510,481,0,65.926,0.25],[136,527,485,0,69.241,0.25]],"pressure_displacement":false}

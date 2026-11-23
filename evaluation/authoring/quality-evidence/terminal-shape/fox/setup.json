@@ -106,6 +106,34 @@
       "parent_revision": 415,
       "replace_until": 421,
       "action_suffix": "spruce-air.jsonl"
+    },
+    "quiet-accents": {
+      "edits": [
+        {
+          "parent_revision": 415,
+          "replace_until": 421,
+          "action_suffix": "spruce-air.jsonl"
+        },
+        {
+          "parent_revision": 298,
+          "replace_until": 302,
+          "action_suffix": "quiet-accents.jsonl"
+        }
+      ]
+    },
+    "plane-accents": {
+      "edits": [
+        {
+          "parent_revision": 415,
+          "replace_until": 421,
+          "action_suffix": "spruce-air.jsonl"
+        },
+        {
+          "parent_revision": 298,
+          "replace_until": 302,
+          "action_suffix": "plane-accents.jsonl"
+        }
+      ]
     }
   },
   "ground_source": "studies/artist-flat.json",
