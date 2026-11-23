@@ -1,0 +1,69 @@
+{
+  "crop": [
+    419,
+    267,
+    129,
+    98
+  ],
+  "guard": [
+    296,
+    311,
+    96,
+    70
+  ],
+  "standard_light": null,
+  "rake_light": {
+    "azimuth_deg": 245,
+    "elevation_deg": 24,
+    "ambient": 0.53
+  },
+  "kernel": "3a51ef54d1cefdb4",
+  "engine": "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",
+  "parent_revision": 470,
+  "render_platform": "macOS-27.2.1-arm64-arm-64bit",
+  "arms": {
+    "parent": {
+      "head": 470,
+      "strokes": 0,
+      "png_sha256": "882c6ffc9adfed544f369e36bad8dbda4d9553fc7fb20419b5a3a0de25fd2221",
+      "material_delta_native": 0.0,
+      "max_free_height_delta_um": 0.0,
+      "balance_error": -0.010406,
+      "guard_equal": {
+        "rgb": true,
+        "amount": true,
+        "free_height": true
+      }
+    },
+    "ordinary": {
+      "head": 482,
+      "strokes": 6,
+      "png_sha256": "a3af1d0327f7989abffdfd5776cda78935c9f62278bcd144082f27c318c9062d",
+      "material_delta_native": 1303.7646777033806,
+      "max_free_height_delta_um": 142.91702270507812,
+      "balance_error": -0.010375,
+      "guard_equal": {
+        "rgb": true,
+        "amount": true,
+        "free_height": true
+      }
+    },
+    "targeted": {
+      "head": 488,
+      "strokes": 9,
+      "png_sha256": "f4202ede74fe34a27d61e563c54f3b3ae3ba8c39f2fdca148f87986e2c6821f5",
+      "material_delta_native": 824.8175796866417,
+      "max_free_height_delta_um": 184.0258026123047,
+      "balance_error": -0.010455,
+      "guard_equal": {
+        "rgb": true,
+        "amount": true,
+        "free_height": true
+      }
+    }
+  },
+  "blind_order": [
+    "ordinary",
+    "targeted"
+  ]
+}

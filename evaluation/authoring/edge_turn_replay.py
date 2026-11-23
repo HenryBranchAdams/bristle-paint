@@ -18,6 +18,7 @@ CAST_LIGHT_TRIALS = ("last-reach", "four-oclock")
 HARD_EDGE_TRIALS = ("workshop",)
 LINEN_CONTACT_TRIALS = ("left-at-canal",)
 EARLY_BEARING_TRIALS = ("greenhouse",)
+NATIVE_FINISH_TRIALS = ("colander", "orchard")
 TRIAL_FAMILY = {**dict.fromkeys(ORDERED_COAT_TRIALS, "ordered-coats"),
                 **dict.fromkeys(EARLY_FORM_TRIALS, "early-form"),
                 **dict.fromkeys(TERMINAL_SHAPE_TRIALS, "terminal-shape"),
@@ -25,7 +26,8 @@ TRIAL_FAMILY = {**dict.fromkeys(ORDERED_COAT_TRIALS, "ordered-coats"),
                 **dict.fromkeys(CAST_LIGHT_TRIALS, "cast-light"),
                 **dict.fromkeys(HARD_EDGE_TRIALS, "hard-edge"),
                 **dict.fromkeys(LINEN_CONTACT_TRIALS, "linen-contact"),
-                **dict.fromkeys(EARLY_BEARING_TRIALS, "early-bearing")}
+                **dict.fromkeys(EARLY_BEARING_TRIALS, "early-bearing"),
+                **dict.fromkeys(NATIVE_FINISH_TRIALS, "native-finish")}
 
 
 def reproduce(name, variant="selected"):

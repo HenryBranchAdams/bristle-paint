@@ -1,0 +1,35 @@
+{
+  "before_revision": 144,
+  "before_digest": "841fe47011ec48c7f34c6a0c20ec4556e6492b64635fbd9d01bb0cb713d73b98",
+  "after_revision": 150,
+  "after_digest": "b908184f67face966e786a05b4033da88d3e3e7c230b7ef1cd79740ac4839615",
+  "crop_xywh": [
+    462,
+    313,
+    165,
+    132
+  ],
+  "guard_xywh": [
+    229,
+    156,
+    246,
+    176
+  ],
+  "normal_light": "default bp_image, no custom light",
+  "added_strokes": 3,
+  "opened_views": [
+    "early-before.png",
+    "early-before-thumb.png",
+    "early-before-normal.png",
+    "early-after.png",
+    "early-after-normal.png"
+  ],
+  "target_delta": {
+    "changed_rgb_pixels": 7061,
+    "max_absolute_channel_delta": 75
+  },
+  "guard_delta": {
+    "changed_rgb_pixels": 0,
+    "max_absolute_channel_delta": 0
+  }
+}
