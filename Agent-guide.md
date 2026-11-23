@@ -8,7 +8,7 @@ python3 paint.py serve painting.sqlite --oil-fast --context
 
 Use `brushes_px` for the available brush names and widths. Paths and crops use material pixels, with x increasing right and y increasing down. A point is `[ms, x, y, pressure, ferrule_angle_deg, optional_lean]`. Start the clock at zero. Pressure is 0 to 1 and lean is −1 to 1. At 90° the flat presents its broad face to a horizontal pull. Use `cell_pitch_um` when the saved support has a physical scale. A smaller preview leaves the path coordinates and simulation grid in material pixels.
 
-The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting.
+The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting. The optional [timed path helper](evaluation/authoring/Quality-trials.md#author-one-continuous-path) keeps a chosen relative ferrule angle as a curve turns.
 
 ## Paint from imagination
 

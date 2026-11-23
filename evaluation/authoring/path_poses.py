@@ -4,15 +4,17 @@ from bisect import bisect_right
 from math import atan2, degrees, hypot, isfinite
 
 
-def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, lean=0):
+def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_offset_deg=0, lean=0):
     """Return [ms, x, y, pressure, angle, lean] for one moving brush gesture.
 
     Supply distinct consecutive (x, y) points in material pixels. Pressure
     knots are (fraction of travel, pressure) pairs from 0 to 1 in order.
     The brush moves at constant speed and passes through every supplied
-    vertex. By default the broad face follows the path. A numeric ferrule
-    angle holds the handle orientation. Use explicit native poses for a
-    dwell, variable speed, or a timed turn at a sharp reversal.
+    vertex. By default the broad face follows the path. A signed
+    ferrule_offset_deg rotates that following face toward a narrower
+    contact. A numeric ferrule_deg holds an absolute orientation instead.
+    Use explicit native poses for a dwell, variable speed, or a timed turn
+    at a sharp reversal.
     """
     points = [(x, y) for x, y in centerline]
     knots = [(fraction, value) for fraction, value in pressure]
@@ -22,6 +24,10 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, lean=0):
         raise ValueError("lean must be between -1 and 1")
     if ferrule_deg is not None and not -36_000 <= ferrule_deg <= 36_000:
         raise ValueError("ferrule_deg is outside the native angle range")
+    if not -180 <= ferrule_offset_deg <= 180:
+        raise ValueError("ferrule_offset_deg must be between -180 and 180")
+    if ferrule_deg is not None and ferrule_offset_deg:
+        raise ValueError("select either a fixed angle or a following offset")
     if len(points) < 2 or not all(isfinite(x) and isfinite(y) for x, y in points):
         raise ValueError("centerline needs two or more finite positions")
     if (len(knots) < 2 or knots[0][0] != 0 or knots[-1][0] != 1
@@ -55,7 +61,7 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, lean=0):
             dx, dy = right[0] - left[0], right[1] - left[1]
             if dx == dy == 0:
                 dx, dy = right[0] - x, right[1] - y
-            angle = degrees(atan2(dy, dx)) + 90
+            angle = degrees(atan2(dy, dx)) + 90 + ferrule_offset_deg
         (force,) = _interpolate(fields, values, fraction)
         time = duration_ms * fraction
         if poses and time <= poses[-1][0]:

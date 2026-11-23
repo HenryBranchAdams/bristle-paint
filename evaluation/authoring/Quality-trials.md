@@ -83,7 +83,19 @@ points = timed_path(line, duration_ms=290, pressure=[(0, 0), (.16, .38), (.74, .
 request = {"op": "stroke", "brush": "fine", "points": points}
 ```
 
-Send the request to the usual journal with its current revision guard and request ID. Use a brush in that journal. Charge and inspect it as usual. The helper keeps the chosen vertices and places pressure knots by distance. Give it enough vertices to describe the intended turn. Hold the ferrule with `ferrule_deg` if a moving orientation disrupts the mark. For deliberate pauses, continuous reversals or varying speed, author those poses explicitly. The artist still decides the geometry and paint handling.
+Send the request to the usual journal with its current revision guard and request ID. Use a brush in that journal. Charge and inspect it as usual. The helper keeps the chosen vertices and places pressure knots by distance. Give it enough vertices to describe the intended turn. Hold an absolute orientation with `ferrule_deg`. To keep the angle between the ferrule and travel as the path turns, use a signed `ferrule_offset_deg` from the default broad face, such as `-60` to approach the edge. For deliberate pauses, continuous reversals or varying speed, author those poses explicitly. The artist still decides the geometry and paint handling.
+
+### Follow a curved edge at a narrower angle
+
+![Matched curved strokes with four ferrule orientations over the same painted coat](quality-evidence/following-contact/following-contact.png)
+
+The four arms share the same 8-pixel flat, relative charge, pressure, lean, time and centerline over a ten-second-old coat. On this turn, the broad face left tracer above the measurement threshold in 1,323 cells. The −60° following offset reduced that to 1,040 cells and delivered about 9.5% more total tagged paint in the crop. Both signs narrowed the deposited footprint in this trial. The narrow pull can still leave a concentrated ridge and shift where the paint lands. Judge the native mark on that coat before placing a similar accent. [Measurements](quality-evidence/following-contact/measurements.json)
+
+```sh
+python3 evaluation/authoring/following_contact_study.py work/following-contact
+```
+
+The study writes four exact replay documents. The upper row shows albedo and the lower row shows raking light at the same scale. The signed offset is an authoring control that expands to ordinary native poses.
 
 ### Two rainy bicycle paintings
 
@@ -175,6 +187,14 @@ The blind reviews repeatedly point to openings, overlapping shapes and contact w
 The painter returned to the earlier can passage, tried two handle shapes and kept the one that leaves open air behind the handle. The far end disappears behind the rim and the nearer hinge meets the shoulder. One window reflection runs around the lip. The blind reader preferred the revision by a clear margin at both sizes. They still found a soft join where the handle reaches the foliage and abrupt transitions between the body reflections. The large wall crop matched. Small differences in the basil are concentrated on its left where the old handle passed beneath it. All 512,000 rendered pixels matched the revised journal on independent replay. [Matched native crop](quality-evidence/daylight/can-structure/matched-opening-and-handle.png) · [Protection and replay receipt](quality-evidence/daylight/can-structure/verification.json)
 
 To reproduce the rerender, load the original B actions and apply `edits` from [changes.json](quality-evidence/daylight/can-structure/changes.json) in reverse order. Each entry replaces `actions[start:start + remove]` with the entry's new `actions`. The zero-based positions refer to the original list. Use the same `studio-blank.json` and render the patched document with the native CLI.
+
+#### Light on the enamel shoulder
+
+![Three versions of the same enamel shoulder at native size](quality-evidence/daylight/shoulder/native.png)
+
+The can opening reads in revision 754, but a small rectangular glint beneath its rim looks detached. Two native forks covered the rectangle with the same underlying paint and followed the same new bright curve. The narrower ferrule angle tightened the curve and still left a pale hook that competed with the strong light beside the spout. In a separate fork a single broader pull carried two related green values across the shoulder. The blind reader narrowly preferred that treatment to the pale hook and the original rectangle. The blended transition still loses definition where it meets the darker body. [Whole painting comparison](quality-evidence/daylight/shoulder/whole.png)
+
+The two bright recipes change only the ferrule angle of their final stroke. The muted fork changes the charge and shape together. Each fork replayed byte for byte, and the selected muted turn preserved the nearby clay crop's albedo, raking color and native height. Load the reconstructed revision 754 and append the desired [action suffix](quality-evidence/daylight/shoulder). The [receipt](quality-evidence/daylight/shoulder/receipt.json) gives the reported blind order, render hashes and changed bounds.
 
 ### After the Shower
 

@@ -1,0 +1,27 @@
+{
+  "crop_xywh": [
+    119,
+    65,
+    215,
+    132
+  ],
+  "tracer_density_threshold": 0.02,
+  "arms": {
+    "following": {
+      "sites_above_tracer_threshold": 1323,
+      "tracer_volume_in_native_units": 38.70855626483017
+    },
+    "fixed": {
+      "sites_above_tracer_threshold": 1262,
+      "tracer_volume_in_native_units": 38.98016276931165
+    },
+    "negative": {
+      "sites_above_tracer_threshold": 1040,
+      "tracer_volume_in_native_units": 42.380068125515606
+    },
+    "positive": {
+      "sites_above_tracer_threshold": 1137,
+      "tracer_volume_in_native_units": 40.623306407372695
+    }
+  }
+}
