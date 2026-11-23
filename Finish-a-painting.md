@@ -1,6 +1,6 @@
 # Finish a painting
 
-Write one sentence about what the painting should make the viewer see or feel. Name the relationship that carries it: a light against a dark mass, a turn into space, a figure dissolving into air, or a rhythm of color. Name a passage you want to preserve. Open the actual block-in before adding detail. Start with [the background in value masses](Agent-guide.md#paint-the-background-in-value-masses) when the space around the subject carries that intent.
+Use the brief to say what the viewer should see or feel first and which relationship carries it. A light crossing a dark field, a turn into space or a rhythm of color can do this. Open the actual block-in before adding detail. Check whether the large value masses already carry that read and name a passage you want to preserve. [Working from imagination](Agent-guide.md#paint-from-imagination)
 
 ## Look at three scales
 
@@ -47,7 +47,7 @@ python3 paint.py serve candidate.sqlite --context
 
 Replace `REVISION` with the saved revision number and check that the fork opened at the expected digest. Use a request ID and guard edits with `if_revision` and `if_revision_id`. For an earlier gesture, use [`revise-stroke`](Agent-guide.md#revise-a-gesture-from-feedback) to replay later actions and open its immediate and finished comparisons. Use bounded replay when timing or carry matters.
 
-Open the actual before and after images at matching scale, crop, lighting and sampling. Check the intended change at its relevant scale and the protected passage in context. Keep the candidate if the change helps the original intent and the tradeoff is worthwhile. If it costs a good passage or leaves the main problem in place, reject it and return to the baseline. Look again after any later marks that cross the edit.
+Open the actual before and after images at matching scale, crop, lighting and sampling. Put the two full paintings next to each other and see which delivers the brief. Use the native crops to explain a change in edge, paint body or texture and to check the protected passage. Keep the candidate when that tradeoff improves the whole. Return to the saved head when the original reads better. Look again after any later marks that cross the edit.
 
 A recognizable block-in gives you enough to judge where the painting needs work. Deliver when the painting reads as intended at thumbnail and full view and the selected native detail supports that read. A spare dusk can finish with broad close values, a few lost edges and one small light. A strongly worked foreground can finish with dense directional marks and raised accents when they describe form and leave the distance quiet. If inspection reveals a consequential defect, work on that defect. If there is no worthwhile correction, record why the current head is ready and deliver it.
 

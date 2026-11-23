@@ -10,14 +10,17 @@ Use `brushes_px` for the available brush names and widths. Paths and crops use m
 
 The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting.
 
+## Paint from imagination
+
+For original work, use the brief, your imagination and what appears in your own journal. Let a detail of the prompt decide how the painting should feel or where the eye should go. If the layout is open, imagine two different arrangements of the large shapes and choose the one that does more for the brief. Use the [oil reference atlas](Oil-reference-atlas.md) for a requested study of real artwork. The [native swatches](Swatch-sheet.md) are a way to choose a contact or charge.
+
+**Work stroke by stroke.** Decide what each consequential mark does in its passage. Place it, then look before committing the rest of the passage. Choose its start, direction and release to describe a plane, an edge or a change in the light. Let related marks share a charge when you want the color or strength to change across them. Reach for a wipe, top-up or fresh load when you can name the effect it will give the next mark. Use form-aware paths and small batches for a family of marks you have already seen work in that passage.
+
 ## Finish from visual evidence
 
-- **Choose what sets this painting apart.** Let the brief decide where the eye lands, which edges carry the subject, and how a large quiet area differs from the main accent. Before building a stroke routine, choose a handling for each. A lost edge in fog can grow out of a merged wet mass. A hard light on masonry can read through large, clipped planes with a local deposit that catches the light. Compare a second thumbnail arrangement when the most important relationship is still unclear.
-- **Choose what the paint should do.** Before planning a batch of marks, decide where to lay down color, move a wet coat or lift it to reveal the material below. Use the [native swatch sheet](Swatch-sheet.md) to see which contacts and settings produce the body, edge or texture you want. Run `python3 paint.py capabilities` to see the options, or add the journal path for its saved tools. If the contact leaves the wrong edge or relief, compare a suitable alternative on a small fork while the passage is still workable. [Tool capabilities](Tool-capabilities.md)
-- **Choose what to study.** The [Oil reference atlas](Oil-reference-atlas.md) compares ways to turn a form, light a quiet passage or vary the direction and body of paint. Use its decisions in your own composition and subject.
-- **Judge the painting.** Use [Finish a painting](Finish-a-painting.md) to inspect the actual painting at thumbnail, full view and a selected native crop. Compare a candidate correction against the saved head and keep it if it serves the brief.
-
-Before repeating a treatment chosen for its paint body or texture, open one native crop in both the standard and raking views. Inspect the first mark and its surroundings, then choose pressure, charge and contact for the rest of the passage. [Paired observation requests](Swatch-sheet.md#try-one-in-the-engine)
+- **Make the block-in earn its detail.** Open the actual thumbnail. Check where the eye lands and whether the largest shapes and value changes support the brief. Repair their relationship while the paint is easy to move.
+- **Check a key treatment before repeating it.** Decide whether this passage needs new paint, a wet join or paint lifted away. Open the same native crop in standard and raking light if body or texture drives the decision. Use the result to choose contact, pressure and charge for the next strokes. [Paired observation requests](Swatch-sheet.md#try-one-in-the-engine)
+- **Choose the last consequential edit from the whole.** Look at the full painting and a native detail together. Point to the specific edge, light or shape that weakens the intended read and name a passage worth keeping. Try the edit on a fork when two outcomes are plausible. Keep the version that reads better at the size the painting will be seen. [Finish a painting](Finish-a-painting.md)
 
 ## Paint the background in value masses
 
@@ -28,7 +31,7 @@ Decide which part of the background catches the light, which recedes, and where 
 3. **Give directional marks a reason.** Follow a cloud belly, the turn of a surface, a reflection or the fall of a shadow. Save long parallel pulls for features that actually run that way. Group short marks around local planes or changes in light. A grid of shorter, jittered strokes can still show the original rows.
 4. **Look before adding detail.** Inspect the block-in at thumbnail size for large shapes and the subject's silhouette. Inspect a native-size quiet patch and one transition for repeated furrows, repeated endings and gaps. If rows or evenly spaced patches dominate, rework the underlying masses and joins while the painting is still easy to change.
 
-The same approach works with hand-placed gestures or procedural planning. [Oil-painting examples and settings to inspect](Backgrounds.md)
+The same approach works with hand-placed gestures or form-aware procedural planning.
 
 ## Make a wet crossing and carry its paint
 

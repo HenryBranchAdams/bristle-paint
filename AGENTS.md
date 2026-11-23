@@ -1,7 +1,7 @@
 # Bristle Paint
 
-For original painting and artistic revision, use [the artist entry route](Agent-guide.md#finish-from-visual-evidence). Use `python3 paint.py capabilities` to see available brushes, tools and profiles. Add a journal path to see its actual setup. When planning a passage, choose the contact after deciding whether to lay down color, move wet paint or lift it. Open the [native swatch sheet](Swatch-sheet.md) when choosing a mark for its texture or relief.
+For an original painting, [start from the brief and paint from imagination](Agent-guide.md#paint-from-imagination). Use reference artwork or photographs when the user requests a reference-led study. The [native swatch sheet](Swatch-sheet.md) shows how the tools handle paint.
 
-Use the [oil reference atlas](Oil-reference-atlas.md) to borrow a pictorial principle for your own design. Open the actual block-in before adding detail. Apply the [finish workflow](Finish-a-painting.md) before delivery. Judge the full painting and selected native detail, address the consequential defect you find, and compare the correction at matched scale and light.
+Make each consequential stroke a choice about form, light or paint. Open the actual block-in before planning detail. Use `python3 paint.py capabilities` with the journal path to see its tools. Apply the [finish workflow](Finish-a-painting.md) to the whole painting and a selected native detail. Compare a correction at matched scale and light.
 
-When authoring an original painting or a painted background revision, read [Paint the background in value masses](Agent-guide.md#paint-the-background-in-value-masses) before planning the strokes. Follow the user's brief for the ground, reference material and style.
+When the background carries the brief, [plan its main value masses](Agent-guide.md#paint-the-background-in-value-masses) before placing detail.
