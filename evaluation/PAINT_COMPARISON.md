@@ -21,6 +21,22 @@ python evaluation/paint_comparison.py work/paint-comparison/native work/paint-co
 
 Open the packet's `report.md` and `comparison.json`. The existing v1 receipt is the source for execution and artifact identity. The packet verifies files and native registration, references BRSL and measurement ZIPs, records input actions and renderer identity, and adds overview, 1:1 detail and raking views. The relight case also includes neutral and two additional raking azimuths on the same native state. Numerical height matching is disabled for commercial evidence. Bristle includes backing in unlit appearance and ground in its height, while Rebelle bump excludes paper texture. Subtraction of Bristle's colocated ground yields paint-only thickness in µm. Cross-render only if those fields, orientation, units and datum can be independently reconciled. Performance and physical validation belong to their existing receipts.
 
+## Controlled Bristle pairs in v2
+
+[Protocol v2](paint_comparison.v2.json) pins the four opt-in study documents and the v1 parent hash. The shared run receipt remains version 1. The default command above still builds v1 packets from existing visual receipts. Motion IO still uses its v1 depletion fixture and verification command.
+
+```sh
+BRISTLE_CHROMIUM=/usr/bin/chromium python evaluation/paint_comparison.py \
+  work/paint-comparison/native-v2 work/paint-comparison/packet-v2 --protocol-version 2 --capture
+```
+
+To render from that retained native receipt with another viewer checkout, omit `--capture` and use a fresh packet directory with `--viewer`. The run keeps each checkpoint's BRSL and measurement ZIP. The packet links both arms and both checkpoints with native unlit overviews, registered 1:1 crops and matched raking views. The comparison JSON retains input actions, archive and image hashes, camera/lighting, physical pitch, timing and regional field measurements.
+
+- **Smooth/prepared.** 140 × 120 px at 100 µm/px, detail `[16, 39, 110, 42]` in top-left native pixels. Both arms use the same primed-canvas backing, 1 mm sample grid, 26 px brush, seed, 0.5184 mg charge and 430 ms gesture. The synthetic smooth control has a zero-height mapped plane. The synthetic prepared proxy uses the ±7 µm analytical cosine relief from `bench/brush_profiles.py:study`, sampled on a 14 × 12 grid. The blank checkpoint follows loading and precedes contact. These are representative supported settings. The real-ground investigation is tracked in [#23](https://github.com/HenryBranchAdams/bristle-paint/issues/23).
+- **Layer order.** Same planar ground and resolution, detail `[44, 37, 52, 46]`. Reverse the horizontal red 0.5184 mg and vertical blue 0.2784 mg passes, each 430 ms with the same per-pass pressure commands and geometry across arms. Wipe the brush and wait 105 simulated seconds between passes. The archived base is model-set under the same age rule. The top coat is fresh. The packet checks ordered paint-only thickness on the intersection of the saved base footprints and separately records age-weighted mobility. Color, thickness and orientation stay attached to each pass. One color pair and waiting interval give no general layer-order or physical-curing claim.
+
+Native height summaries subtract each specimen's colocated ground. Mobility is the ratio of the model's age-weighted mobile depth to stored amount in the crop. These descriptive measurements are separate from visual preference, commercial matching and performance.
+
 ## Optional Motion IO fixture
 
 The exporter covers only the development pressure-ramp specimen. It schedules commands on a 5 ms timeline and retains the seed, pitch, path and source identity. It uses `NEW_ARTWORK`, `SET_RANDOM_SEED`, `SET_BRUSH`, `POINTER_PRESS/MOVE/RELEASE`, `SAVE` and `BOOKMARK`. Frame offsets describe fixture timing. Actual wall-clock timing and oil response are pending validation. Motion IO is a separate application. Its frame JSON and stdout completion protocol differ from Pro WebSocket messages. WebSocket file events require 8.3 or later and 8.4 uses loopback and restricts file paths. `rotate_multi_color_brush` is documented as Motion IO only. `show_wet` is WebSocket only. The documented fluid `SIMULATION` event applies to watercolor, inks and water. [JSON events](https://www.escapemotions.com/products/rebelle/motionio_doc/reference/json_events_reference/) · [Pro WebSocket manual](https://www.escapemotions.com/products/rebelle/manual/8.4/starting-painting/websocket/)
@@ -65,3 +81,12 @@ All eight shared visual captures passed. The packet uses five checkpoints from f
 | [#26](https://github.com/HenryBranchAdams/bristle-paint/issues/26) | On frozen `visual-cross-8`, changing the rake azimuth from 315° to 270° or 0° changed 85,058 and 84,479 of 230,400 rendered pixels. The unlit overview and detail still come from the same BRSL bytes. | Check the fine crossing striations at 1:1 and at matched minified framing with identical unlit input. Localize differences to relief presentation or filtering before tuning color. |
 
 Native result SHA-256 is `5fb76b46c1c96916ba677f90e9481cab4976445f6714e674570402ca2dfa128e`. Packet comparison SHA-256 is `f40d17c85d33803612f69d47cfd206744bbe895ab7b9272ddbcf4514ab33469e`. External fixture events validated offline. Commercial evidence and matched review remain pending.
+
+## Verified v2 capture
+
+The clean run at `f0449d80560b7df62d81c581a563dd71bd226e78` passed all eight shared receipt cases. The packet contains 42 PNG views, including 24 views of the four new arms. The earlier v1 receipt also regenerated as a v1 packet. The commercial arm remains unrun.
+
+- On the smooth and prepared specimens, respectively, 2,577 and 2,559 crop sites held paint. Crop-average paint thicknesses were 6.48 and 6.51 µm. The unlit details preserve the same broad break-up pattern with local differences in individual strands. Raking views also show the synthetic substrate.
+- Across the 408 sites shared by the isolated layer footprints, the thick and thin bases averaged 9.67 and 1.54 µm, respectively. Both bases had 0% age-weighted mobile amount in the crop before overlap. The final details show a localized change where the vertical blue and horizontal red strands cross. The measured base ordering does not depend on classifying the final color.
+
+Native receipt SHA-256 is `97d6eecb6e8aa2d8bb097db2cedc4b981aa21449227997da149bb9919580499e`. Packet manifest SHA-256 is `007c72ee260067bc489220c32303b985be0600f5d49d5af190ae61e559848bae`. The workspace evidence archive keeps the run and packet together with intact relative links.

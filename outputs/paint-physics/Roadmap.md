@@ -59,7 +59,7 @@ The shared runner compares a native material check, matched RGB and height evide
 
 ## Next refinement work
 
-The frozen #21 lighting experiment uses a native painting and tool coupon. Continue the registered material trial and wet reworking recipes in parallel. Independent implementations can run on isolated cloud branches. The coordinating chat owns delegation, monitoring through completion, review and integration to main.
+The frozen #21 lighting experiment uses a native painting and tool coupon. Continue the registered material trial and wet reworking recipes in parallel. The active goal authorizes the coordinating chat to create cloud chats as needed, delegate independent work on isolated branches, and monitor those chats through completion. The coordinating chat owns review, integration and verification on main.
 
 | Issue | Evidence on main and next decision |
 | --- | --- |
@@ -69,7 +69,7 @@ The frozen #21 lighting experiment uses a native painting and tool coupon. Conti
 | [#24 Loaded and depleted marks](https://github.com/HenryBranchAdams/bristle-paint/issues/24) | Charge, pressure and timing have been isolated across supports and finer sampling. The released flat still leaves long thin tracks from a light load. Use the weighed pulls with synchronized contact and wet height to choose the next delivery change. Preserve the loaded body and the next two prints. [Successive pulls](Successive-pull-pause.md) |
 | [#25 Intentional wet reworking](https://github.com/HenryBranchAdams/bristle-paint/issues/25) | Complete. Six wet recipes and two guarded Cutbank approaches are integrated. Editing the finished painting at revision 52 lowers the target relief by 9.07 µm and preserves the declared entrance exactly. Both sponge receiver prints survive checkpoint restore and cold replay. [Recipes and native evidence](../../evaluation/wet-recipes/README.md) |
 | [#26 Faithful preview and export](https://github.com/HenryBranchAdams/bristle-paint/issues/26) | Neutral interiors, tagged stills and exact native proofs pass. A finished scene, held-out painting and tool coupon were checked from overview to 4× native detail, with two 2160 px stills and decoded light sweeps. CPU and Metal repeats are stable within each backend. The neutral coupon crop remains sensitive to antialiasing. Independent visual sign-off is pending. [Output contract and verified controls](Output-fidelity.md) |
-| [#27 Commercial comparisons](https://github.com/HenryBranchAdams/bristle-paint/issues/27) | Protocol v1, native-linked Bristle packets and offline Rebelle Motion IO event validation are integrated. Capture and verify one external run when an authorized installation is available. The matched smooth/prepared and layer-order Bristle specimens are still pending. [Protocol and findings](../../evaluation/PAINT_COMPARISON.md) |
+| [#27 Commercial comparisons](https://github.com/HenryBranchAdams/bristle-paint/issues/27) | Protocol v2 adds matched Bristle smooth/prepared and layer-order specimens while retaining v1 and offline Rebelle Motion IO event validation. Capture and verify one external run with documented width, support, timing and available color or height exports when an authorized installation is available. [Protocol and findings](../../evaluation/PAINT_COMPARISON.md) |
 
 ## Native painting tools
 
