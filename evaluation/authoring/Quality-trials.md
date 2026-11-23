@@ -340,17 +340,17 @@ The best balance in a further blind comparison came from a selective change to s
 
 ## The North Room
 
-![The North Room, a cold curtain billowing through an open window](quality-evidence/fold-contact/window/final.png)
+![The North Room, a cold curtain billowing through an open window](quality-evidence/fold-contact/window/selected-tip.png)
 
 A fresh artist painted a winter-white curtain, a quiet old latch and a warm sill at 840 × 650. At the painted block-in the artist compared one broad turn using a split charge with two overlapping strokes. The single split charge made light, middle value and lavender underside turn together in a wider band. The overlapping strokes left a brighter narrow rail. The finished edit joins the light through the main sweep and holds the older metal and wood. The blind reader preferred the new crest at whole and native size. The gust reads at the intended looseness, and the cut near the right jamb remains conspicuous under close inspection. [Block-in](quality-evidence/fold-contact/window/block-in.png) · [Matched stroke choices](quality-evidence/fold-contact/window/two-handlings.png) · [Finish comparison](quality-evidence/fold-contact/window/finish-comparison.png) · [Native latch](quality-evidence/fold-contact/window/latch-native.png)
 
-Two exact-parent forks test the free tip at the jamb. One adds a conspicuous hook. The other gives the whole a more legible taper in the reader's view and leaves an angular dark join in the native crop. The artist retained revision 222 for its continuity. [Native tip forks](quality-evidence/fold-contact/window/tip-forks.png) · [Whole tip forks](quality-evidence/fold-contact/window/tip-forks-whole.png)
+Two forks from revision 222 test the free tip at the jamb. One adds a conspicuous hook. The other gives the whole a more legible taper and leaves an angular dark join in the native crop. An additional pass from that second fork moved the dark cut inward and left a pale ledge. Both the artist and blind reader chose revision 226 for the way the long sweep turns back from the jamb. The local dark notch and a narrow ridge remain visible up close. The saved r226 export rendered byte for byte. [Native comparison](quality-evidence/fold-contact/window/final-tip-comparison.png) · [Whole comparison](quality-evidence/fold-contact/window/final-tip-whole.png) · [Replay and blind judgment](quality-evidence/fold-contact/window/selected-tip-receipt.json)
 
 Rebuild either study from its saved ground and native gestures. The comparison script uses NumPy and the regular `paint.py render` command accepts its output.
 
 ```sh
 python3 evaluation/authoring/fold_contact_replay.py soft-early work/ribbon-early-lift.json
 python3 paint.py render work/ribbon-early-lift.json work/ribbon-early-lift.png
-python3 evaluation/authoring/fold_contact_replay.py window work/the-north-room.json
+python3 evaluation/authoring/fold_contact_replay.py window-glaze work/the-north-room.json
 python3 paint.py render work/the-north-room.json work/the-north-room.png
 ```

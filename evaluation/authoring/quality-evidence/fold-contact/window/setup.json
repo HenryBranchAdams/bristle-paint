@@ -88,6 +88,12 @@
       "parent_revision": 222,
       "head": 226,
       "action_suffix": "edge-glaze-actions.jsonl"
+    },
+    "window-join": {
+      "parent_revision": 222,
+      "head": 228,
+      "action_suffix": "upper-join-actions.jsonl"
     }
-  }
+  },
+  "selected_variant": "window-glaze"
 }
