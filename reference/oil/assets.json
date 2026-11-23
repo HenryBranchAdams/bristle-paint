@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "institution": "National Gallery of Art, Washington",
+  "rights": "Public domain, as stated on each object page",
+  "rights_policy": "https://www.nga.gov/artworks/free-images-and-open-access",
+  "checked": "2026-11-22",
+  "processing": "Verbatim JPEG at 768 pixels wide from the institution’s IIIF service. No further processing.",
+  "works": [
+    {
+      "file": "vermeer-1236.jpg",
+      "artist": "Johannes Vermeer",
+      "title": "Woman Holding a Balance",
+      "date": "c. 1664",
+      "medium": "Oil on canvas",
+      "accession": "1942.9.97",
+      "object_id": 1236,
+      "record": "https://www.nga.gov/artworks/1236-woman-holding-balance",
+      "image_url": "https://api.nga.gov/iiif/c948cf32-e6c7-41a0-a053-0ad0562960c4/full/768,/0/default.jpg",
+      "size_px": [
+        768,
+        869
+      ],
+      "bytes": 127931,
+      "sha256": "fd8234b8572810fb31e3c05c19399e251633cb0fa291f236129722336d721b15"
+    },
+    {
+      "file": "cezanne-45986.jpg",
+      "artist": "Paul Cézanne",
+      "title": "Still Life with Apples and Peaches",
+      "date": "c. 1905",
+      "medium": "Oil on canvas",
+      "accession": "1959.15.1",
+      "object_id": 45986,
+      "record": "https://www.nga.gov/artworks/45986-still-life-apples-and-peaches",
+      "image_url": "https://api.nga.gov/iiif/5c394976-ec50-4c25-9c36-a39365a5fffe/full/768,/0/default.jpg",
+      "size_px": [
+        768,
+        615
+      ],
+      "bytes": 130353,
+      "sha256": "d82b2247681d84aa3b04069f579cfebc35729a64cc2cd6423452315cb37ce6be"
+    },
+    {
+      "file": "van-gogh-163323.jpg",
+      "artist": "Vincent van Gogh",
+      "title": "Green Wheat Fields, Auvers",
+      "date": "1890",
+      "medium": "Oil on canvas",
+      "accession": "2013.122.1",
+      "object_id": 163323,
+      "record": "https://www.nga.gov/artworks/163323-green-wheat-fields-auvers",
+      "image_url": "https://api.nga.gov/iiif/b479275a-4f8a-4702-83c2-9dcc4cbe60ce/full/768,/0/default.jpg",
+      "size_px": [
+        768,
+        603
+      ],
+      "bytes": 191370,
+      "sha256": "5c567ef17fee1d739d8ce368f525c4a4ec06fe80e4c2f6ed8e964e0142d05bd6"
+    },
+    {
+      "file": "turner-1225.jpg",
+      "artist": "J. M. W. Turner",
+      "title": "Keelmen Heaving in Coals by Moonlight",
+      "date": "1835",
+      "medium": "Oil on canvas",
+      "accession": "1942.9.86",
+      "object_id": 1225,
+      "record": "https://www.nga.gov/artworks/1225-keelmen-heaving-coals-moonlight",
+      "image_url": "https://api.nga.gov/iiif/c1e33e8d-ffe4-4d20-a267-87ffcf94f7ce/full/768,/0/default.jpg",
+      "size_px": [
+        768,
+        570
+      ],
+      "bytes": 111113,
+      "sha256": "a0a21a947c67ac2db6c53bfb54cfcbde55602cc5b4eacdfae7ecba2c23d69ab7"
+    }
+  ]
+}

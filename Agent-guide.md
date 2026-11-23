@@ -12,7 +12,9 @@ The saved width describes the nominal flat. For fine marks, make a short pull in
 
 ## Finish from visual evidence
 
-Use [Finish a painting](Finish-a-painting.md) to judge the actual painting at thumbnail, full view and a selected native crop. Compare a candidate correction against the saved head and keep it if it serves the brief. Consult [Tool capabilities](Tool-capabilities.md) for engine behavior and the [Oil reference atlas](Oil-reference-atlas.md) for contrasting oil approaches. The capability guide and atlas are companion changes in issues #30 and #31.
+- **Choose the mark.** Run `python3 paint.py capabilities` or add the journal path for its saved collection of tools. [Tool capabilities](Tool-capabilities.md) shows how to deposit, move, lift and inspect paint, with alternatives for different effects.
+- **Choose what to study.** The [Oil reference atlas](Oil-reference-atlas.md) compares ways to turn a form, light a quiet passage or vary the direction and body of paint. Use its decisions in your own composition and subject.
+- **Judge the painting.** Use [Finish a painting](Finish-a-painting.md) to inspect the actual painting at thumbnail, full view and a selected native crop. Compare a candidate correction against the saved head and keep it if it serves the brief.
 
 ## Paint the background in value masses
 

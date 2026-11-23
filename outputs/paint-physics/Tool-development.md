@@ -72,6 +72,16 @@ All eleven branches in this round were reviewed. The four material branches supp
 | [#24 Subsequent pulls](https://github.com/HenryBranchAdams/bristle-paint/issues/24) | [Tip supply and pressure fill](codex://threads/6b039f92-4328-83e9-a2c0-9ef0b139e0ed?hostId=durable) | `issue-24-contact-delivery` |
 | [#27 Commercial comparison protocol](https://github.com/HenryBranchAdams/bristle-paint/issues/27) | [Matched Bristle ground and layer order](codex://threads/6b03982a-043c-83e9-a667-0c3fe95da0da?hostId=durable) | `codex/issue-27-controlled-pairs` |
 
+## Agent painting craft
+
+| Issue | Cloud chat | Integrated branch |
+| --- | --- | --- |
+| [#30 Tool discovery](https://github.com/HenryBranchAdams/bristle-paint/issues/30) | [Agent tool and technique map](codex://threads/6b03b12d-5eb4-83ea-a720-ab05d50200cf?hostId=durable) | `authoring/tool-map` |
+| [#31 Oil references](https://github.com/HenryBranchAdams/bristle-paint/issues/31) | [Museum-backed oil reference atlas](codex://threads/6b03b135-1284-83e9-8f09-cc6329a5b0dd?hostId=durable) | `authoring/oil-reference-atlas` |
+| [#32 Finish workflow](https://github.com/HenryBranchAdams/bristle-paint/issues/32) | [Finishing and revision workflow](codex://threads/6b03b127-0c3c-83e9-858e-b26c37e100f9?hostId=durable) | `authoring/finish-workflow` |
+
+The coordinator checked the CLI and live route, completed the atlas with public-domain museum previews and verified the finish guide's observation request. The independent artist comparisons use the frozen [#33 trial](https://github.com/HenryBranchAdams/bristle-paint/issues/33).
+
 ## Earlier cloud work
 
 | Issue | Cloud thread | Working branch |

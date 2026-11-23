@@ -44,6 +44,17 @@ The blind follow-up changed a lift on the complete 376-action Thaw II journal an
 
 A fresh cloud artist used the public tools and oil-fast to paint *Last Tack*. It revised the gold lift at stroke 30 after feedback and left the other 60 actions intact. The two later prints used the same retained brush charge. Independent replay recovered the same revision chain and paired color and height across the changed passage. [Original painting and journal](../../paintings/last-tack/README.md) · [Guarded revision and relief replay](../../paintings/last-tack/revision-30/README.md)
 
+## Agent painting craft
+
+An agent starts with the capabilities of its actual journal, selects an artistic principle from museum oil paintings and judges the work against the brief at three scales. The entry route is shared by original authoring and revision. There is room for different styles, quiet resolved areas, and deliberate procedural planning. [Agent entry route](../../Agent-guide.md#finish-from-visual-evidence)
+
+| Issue | Checkpoint |
+| --- | --- |
+| [#30 Artist tool and technique map](https://github.com/HenryBranchAdams/bristle-paint/issues/30) | Integrated CLI and live discovery, plus native requests and contact choices by intent. [Tool options](../../Tool-capabilities.md) |
+| [#31 Museum oil reference atlas](https://github.com/HenryBranchAdams/bristle-paint/issues/31) | Integrated seven technique cards and four rights-verified offline previews. [Oil reference atlas](../../Oil-reference-atlas.md) |
+| [#32 Visual finishing loop](https://github.com/HenryBranchAdams/bristle-paint/issues/32) | Integrated thumbnail, full and native review with a worked guarded edit. [Finish workflow](../../Finish-a-painting.md) |
+| [#33 Fresh authoring trial](https://github.com/HenryBranchAdams/bristle-paint/issues/33) | Two briefs use the same native setup per pair. Fresh authors are testing the previous and integrated guidance with blinded comparisons. |
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)
