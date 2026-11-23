@@ -1,0 +1,23 @@
+{
+  "title": "On the Turn of the Tide",
+  "brief_id": "fog",
+  "source_commit": "ddb39341482388ea8119b04a8c2bf91cbfe0ecaa",
+  "blank_sha256": "5b3f5b43ceab96106def64ef3977621ef308959bbb1a3505a681516b9205a172",
+  "actions_sha256": "3d7006fd42aff28158e75b8b3db17710d1f909198da6b9db808125faa7a7f56d",
+  "final_journal_revision": 289,
+  "final_journal_digest": "b42d41a590636ceb41cc7c73d8dda4dc3dba71f700ff631fe85c10238588bb8e",
+  "native_kernel": "b5829fc333f6fc1a",
+  "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",
+  "final_png_sha256": "742fdc112c39aa284295b24dc886365e99c3c58144b5a66e4bdf725138bfe22a",
+  "replay_verification": "Byte-identical 480 \u00d7 300 native PNG after replacing the frozen blank actions field with the published ordered JSON array and running paint.py render.",
+  "native_detail": [
+    264,
+    101,
+    130,
+    101
+  ],
+  "visual_decision": "The receding handrail loses contrast into the mist, while compact blue-green paint around the head beam holds a single warm rust latch. Short horizontal strokes cross the reflected piers to keep the water continuous.",
+  "authoring_seconds": 206.6,
+  "edit_actions": 289,
+  "exceeded_budget": false
+}
