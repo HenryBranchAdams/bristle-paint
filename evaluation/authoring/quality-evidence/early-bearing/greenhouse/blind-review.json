@@ -1,0 +1,14 @@
+{
+  "labels": {
+    "A": "selected",
+    "B": "bright-finish"
+  },
+  "whole": "A > B",
+  "native": "A > B",
+  "judgement": "A has quieter glass and foreground, cleaner clay planes, and more continuous cloth. Both cloths at native size look like stiff pouches. The apron needs a clearer bearing plane with folds visibly descending from it.",
+  "local_repaint": {
+    "labels": {"A": "local-apron", "B": "selected"},
+    "blind_preference": "A. Clearer bearing and calmer whole. The flap and segmented shadow still feel stiff and the relief is too uniform.",
+    "artist_preference": "B. The broader repaint leaves an oval in raking light that interrupts the continuity of the cloth."
+  }
+}

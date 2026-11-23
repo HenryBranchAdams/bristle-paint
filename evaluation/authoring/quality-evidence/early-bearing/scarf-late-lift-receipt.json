@@ -1,0 +1,109 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "source_variant": "early-milder",
+  "parent_revision": 375,
+  "source_head": 432,
+  "edits": [
+    376,
+    378,
+    384,
+    388,
+    390,
+    392
+  ],
+  "crop": [
+    251,
+    364,
+    115,
+    103
+  ],
+  "guard_crops": {
+    "fringe": [
+      292,
+      485,
+      85,
+      49
+    ],
+    "canal": [
+      487,
+      199,
+      231,
+      309
+    ],
+    "upper_fold": [
+      139,
+      252,
+      106,
+      75
+    ]
+  },
+  "variants": {
+    "milder": {
+      "decoded_sha": {
+        "whole": "5d6d67a34d7036e3b13dccef66ef3e2a044eac8f0478a4672f0b7c01932a7d1f",
+        "weight": "6f50c77c31fa8e40ea5d8b13832b138b5e50053f63c867095f2c6eec9c8fe3ca",
+        "weight-raking": "6a1219ed86b6f01636b7d3a08dab24ab651cfbb4aa214e4dc3be4b04227235fa",
+        "bearing": "d86555f0af80dc1aa104c32cb6416d9d1b57225ae5a1beb8fdd65a7dbce069c4",
+        "bearing-raking": "c198cfca36bdf9491d50f7af2e97f8ae51464810879085df9f2cd9f65d99cb68"
+      },
+      "guards_exact": {
+        "fringe": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "canal": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "upper_fold": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        }
+      },
+      "amount_delta_native": 0.0,
+      "height_area_mean_delta_um": 0.0,
+      "balance_error": -0.010168
+    },
+    "feather": {
+      "decoded_sha": {
+        "whole": "51a079a5bafd9985a1bd260bd1275d2dcf87a08f3e34866671cc0203aeb6544e",
+        "weight": "2cae47dc211e67ec8f341c451b9ba7a4cbabb31fe5df6a760f9302469373747f",
+        "weight-raking": "87cc83ce05cb5d411b04079b45088550faec487dfa781dc8a41cc2f174409da9",
+        "bearing": "500d6e64eda52ad717ce54867259fd5e16fe60e59482c8d5b9e51c213e4f12bf",
+        "bearing-raking": "f83ba00991655e7f71c43749a8d4c1d12b149df9a307cb07f947a2cd8a01041f"
+      },
+      "guards_exact": {
+        "fringe": {
+          "rgb": false,
+          "amount": false,
+          "free_height": false
+        },
+        "canal": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "upper_fold": {
+          "rgb": false,
+          "amount": false,
+          "free_height": false
+        }
+      },
+      "amount_delta_native": -88.14807638525963,
+      "height_area_mean_delta_um": -0.29767194390296936,
+      "balance_error": -0.009918
+    }
+  },
+  "blind_review": {
+    "labels": {
+      "A": "milder",
+      "B": "feather"
+    },
+    "whole": "A approximately B",
+    "native": "A slightly more continuous",
+    "raking": "B has a more visible transverse dark ledge"
+  }
+}

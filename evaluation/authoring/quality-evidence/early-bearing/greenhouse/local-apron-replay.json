@@ -1,0 +1,78 @@
+{
+  "head": {
+    "revision": 570,
+    "revision_id": "e55b0eda8d66ab0e471b5fc0690d4b539c95f0845e9ac53bedf5d95a91bdb455",
+    "kernel": "3a51ef54d1cefdb4",
+    "history_engine": "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",
+    "journal": "settled-apron.sqlite",
+    "crops": {
+      "contact": [
+        443,
+        365,
+        218,
+        219
+      ],
+      "pot": [
+        253,
+        306,
+        171,
+        105
+      ],
+      "glass": [
+        96,
+        61,
+        235,
+        172
+      ]
+    },
+    "standard": {
+      "azimuth_deg": 241,
+      "elevation_deg": 43,
+      "ambient": 0.79
+    },
+    "rake": {
+      "azimuth_deg": 245,
+      "elevation_deg": 24,
+      "ambient": 0.53
+    }
+  },
+  "study": "settled.study.json",
+  "replay": "settled-portable.png",
+  "byte_identical": true,
+  "sha256": "bc22fde0c3fd067be8620ab4ac1d112548b9d7b97c66f52f44092b5b82a1dfdd",
+  "replay_sha256": "bc22fde0c3fd067be8620ab4ac1d112548b9d7b97c66f52f44092b5b82a1dfdd",
+  "strokes": 285,
+  "balance_error_native": -0.024201,
+  "supplied_native": 555548.68983,
+  "footprint": {
+    "whole_rgb_change_bounds": [
+      466,
+      388,
+      152,
+      206
+    ],
+    "whole_changed_rgb_pixels": 14534,
+    "protected": {
+      "pot": {
+        "byte_identical": true,
+        "quiet_sha256": "26c097f29b87f3e8bd4017a485d3b260e91c398a4979a55f8ef2299780314410",
+        "settled_sha256": "26c097f29b87f3e8bd4017a485d3b260e91c398a4979a55f8ef2299780314410"
+      },
+      "pot-rake": {
+        "byte_identical": true,
+        "quiet_sha256": "3a32b4f2ccbc2aca29e36d445a2b8b8469e0836e4c20d99b45a9e44c1a76d7ef",
+        "settled_sha256": "3a32b4f2ccbc2aca29e36d445a2b8b8469e0836e4c20d99b45a9e44c1a76d7ef"
+      },
+      "glass": {
+        "byte_identical": true,
+        "quiet_sha256": "51910c2b4ffdcb6b08571d6ebebce3882e40dfed0ab9efaf18a13372486b427b",
+        "settled_sha256": "51910c2b4ffdcb6b08571d6ebebce3882e40dfed0ab9efaf18a13372486b427b"
+      },
+      "glass-rake": {
+        "byte_identical": true,
+        "quiet_sha256": "fe8ddd027ed53b6eb9237ec683784c43a9d4cb4c3708d490b2447b17f47ae196",
+        "settled_sha256": "fe8ddd027ed53b6eb9237ec683784c43a9d4cb4c3708d490b2447b17f47ae196"
+      }
+    }
+  }
+}

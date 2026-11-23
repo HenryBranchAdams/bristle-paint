@@ -17,13 +17,15 @@ QUIET_ACCENT_TRIALS = ("last-length", "whistle")
 CAST_LIGHT_TRIALS = ("last-reach", "four-oclock")
 HARD_EDGE_TRIALS = ("workshop",)
 LINEN_CONTACT_TRIALS = ("left-at-canal",)
+EARLY_BEARING_TRIALS = ("greenhouse",)
 TRIAL_FAMILY = {**dict.fromkeys(ORDERED_COAT_TRIALS, "ordered-coats"),
                 **dict.fromkeys(EARLY_FORM_TRIALS, "early-form"),
                 **dict.fromkeys(TERMINAL_SHAPE_TRIALS, "terminal-shape"),
                 **dict.fromkeys(QUIET_ACCENT_TRIALS, "quiet-accents"),
                 **dict.fromkeys(CAST_LIGHT_TRIALS, "cast-light"),
                 **dict.fromkeys(HARD_EDGE_TRIALS, "hard-edge"),
-                **dict.fromkeys(LINEN_CONTACT_TRIALS, "linen-contact")}
+                **dict.fromkeys(LINEN_CONTACT_TRIALS, "linen-contact"),
+                **dict.fromkeys(EARLY_BEARING_TRIALS, "early-bearing")}
 
 
 def reproduce(name, variant="selected"):

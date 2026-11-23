@@ -1,0 +1,78 @@
+{
+  "format": "bristle-paint/group-revision-comparison/1",
+  "kernel": "3a51ef54d1cefdb4",
+  "history_engine": "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",
+  "source_revision_id": "c591baa321ee570452b68bdb95e91a20cc432369e88ceb4f7a5052f81a43bb1c",
+  "revised_revision_id": "4ebd4673c90f7eae20288435dd40daed3393d0ee1a7a5c3013e638d7c20d772f",
+  "edited_revisions": [
+    188,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202
+  ],
+  "parent_revision": 187,
+  "end_revision": 432,
+  "crop": [
+    186,
+    291,
+    270,
+    220
+  ],
+  "guards": [
+    {
+      "amount_equal": false,
+      "crop": [
+        292,
+        485,
+        85,
+        49
+      ],
+      "free_surface_um_equal": false,
+      "rgb_equal": false
+    },
+    {
+      "amount_equal": false,
+      "crop": [
+        487,
+        199,
+        231,
+        309
+      ],
+      "free_surface_um_equal": false,
+      "rgb_equal": false
+    },
+    {
+      "amount_equal": false,
+      "crop": [
+        139,
+        252,
+        106,
+        75
+      ],
+      "free_surface_um_equal": false,
+      "rgb_equal": false
+    }
+  ],
+  "frames": [
+    {
+      "revision": 188,
+      "changed_pixels": 7964
+    },
+    {
+      "revision": 202,
+      "changed_pixels": 21153
+    },
+    {
+      "revision": 432,
+      "changed_pixels": 15481
+    }
+  ],
+  "revised_png_sha256": "64b86258b70be3209a4c6c646f235f7f55316d2bb9e5e16d3543557038f1113b",
+  "full_original_same_as_saved": true,
+  "exported_replay_same_png": true,
+  "archived_geometry_same_document": true
+}

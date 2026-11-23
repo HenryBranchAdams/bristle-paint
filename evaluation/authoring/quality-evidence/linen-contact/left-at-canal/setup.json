@@ -85,6 +85,39 @@
     "bearing-patch": {
       "parent_revision": 432,
       "action_suffix": "bearing-patch.jsonl"
+    },
+    "early-geometry": {
+      "parent_revision": 187,
+      "replace_until": 208,
+      "action_suffix": "early-geometry.jsonl"
+    },
+    "early-pressure": {
+      "parent_revision": 187,
+      "replace_until": 208,
+      "action_suffix": "early-pressure.jsonl"
+    },
+    "early-geometry-pressure": {
+      "parent_revision": 187,
+      "replace_until": 208,
+      "action_suffix": "early-geometry-pressure.jsonl"
+    },
+    "early-milder": {
+      "parent_revision": 187,
+      "replace_until": 208,
+      "action_suffix": "early-milder.jsonl"
+    },
+    "early-milder-late-lift": {
+      "edits": [
+        {
+          "parent_revision": 187,
+          "replace_until": 208,
+          "action_suffix": "early-milder.jsonl"
+        },
+        {
+          "parent_revision": 375,
+          "action_suffix": "early-milder-late-lift.jsonl"
+        }
+      ]
     }
   }
 }

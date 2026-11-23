@@ -1,0 +1,47 @@
+{
+  "revision": 544,
+  "revision_id": "d27596cdba5e15d8ac2c466fd80e1a6d1abd7e6cf9b9ecc6d42bb66d4bd8ba69",
+  "strokes": 272,
+  "native_size": [
+    840,
+    630
+  ],
+  "png_sha256": "0e54db5b791930f2b2038987976dcc4b9ea952b1032a12bf76c4a6f047e67b16",
+  "independent_replay_same_png": true,
+  "source_export_sha256": "61562efc99f0de3597e5828dfcb62ab25486485ac98630f162a82fbac038eb43",
+  "kernel": "3a51ef54d1cefdb4",
+  "history_engine": "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",
+  "inspected": {
+    "contact": [
+      443,
+      365,
+      218,
+      219
+    ],
+    "pot": [
+      253,
+      306,
+      171,
+      105
+    ],
+    "glass": [
+      96,
+      61,
+      235,
+      172
+    ]
+  },
+  "standard_light": {
+    "azimuth_deg": 241,
+    "elevation_deg": 43,
+    "ambient": 0.79
+  },
+  "rake_light": {
+    "azimuth_deg": 245,
+    "elevation_deg": 24,
+    "ambient": 0.53
+  },
+  "balance_error_native": -0.024269,
+  "supplied_native": 544328.46313,
+  "alternative_revision": 604
+}

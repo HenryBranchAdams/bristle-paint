@@ -85,6 +85,10 @@ Changing the rag's outline to let one corner extend away from the bearing fold w
 
 In an independent scarf painting, shorter lights and quieter stone wear beat a continuous bright stripe and round stone marks in the whole and native views. The scarf's contact with the stone still needs a clearer change of width and direction under its weight. Its relief and the stone's raised tracks still look similar up close. [Fresh dusk study and replay](../../evaluation/authoring/Quality-trials.md#a-fresh-scarf-and-stone-study)
 
+Redirecting eight early scarf strokes made the bearing plane clearer. The unchanged finish exaggerated the stronger turn into a cuff. A smaller path edit kept a slight native improvement with a tie in the whole. The group revision command now shows the finished effect and checks protected paint fields after the intervening strokes replay. [Early bearing trials and public replay](../../evaluation/authoring/Quality-trials.md#test-the-bearing-fold-before-finishing)
+
+A fresh greenhouse painting showed a clearer early apron fold where it crosses the bench edge. The quieter finish improved the composition and pot. The apron still looks stiff up close, and a localized revision split the judgments. Test whether the supporting plane and hanging folds remain distinct with closer values and less relief on broad cloth. [Greenhouse finishes and native comparisons](../../evaluation/authoring/Quality-trials.md#paint-an-apron-resting-on-a-table)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

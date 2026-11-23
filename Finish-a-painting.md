@@ -66,7 +66,7 @@ Replace `REVISION` with the saved revision number and check that the fork opened
 
 Open the actual before and after images at matching scale, crop, lighting and sampling. Put the two full paintings next to each other and see which delivers the brief. Use the native crops to explain a change in edge, paint body or texture and to check the protected passage. Keep the candidate when that tradeoff improves the whole. Return to the saved head when the original reads better. Look again after any later marks that cross the edit.
 
-When an early edit changes wet paint or the brush's charge, inspect later landings as well. A brush can encounter the changed paint again, and a top-up or a partial reload can carry that change forward. Check a crop you mean to preserve at the finished head.
+When an early edit changes wet paint or the brush's charge, inspect later landings as well. A brush can encounter the changed paint again, and a top-up or a partial reload can carry that change forward. Check a crop you mean to preserve at the finished head. For related edits to several earlier marks, use [`revise-strokes`](Agent-guide.md#revise-several-strokes-as-one-passage) to see how they work together through the finish.
 
 If a reader's observation leads to a close call, let a fresh reader judge the same before and after without the version labels. Ask which visible edge, shadow or turn makes the form easier to understand at both scales. In the spoon studies, two strokes clarified the bowl's reflection in one painting, and the original shadow read better in the other after a new contact was tried. [Matched reader revisions](evaluation/authoring/Quality-trials.md#check-the-readers-correction)
 

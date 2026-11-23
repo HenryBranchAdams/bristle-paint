@@ -1,0 +1,129 @@
+{
+  "kernel": "3a51ef54d1cefdb4",
+  "before_revision": 187,
+  "modeled_revision": 208,
+  "source_head": 432,
+  "edited_strokes": [
+    188,
+    190,
+    192,
+    194,
+    196,
+    198,
+    200,
+    202
+  ],
+  "crops": {
+    "weight": [
+      186,
+      291,
+      270,
+      220
+    ],
+    "bearing": [
+      251,
+      364,
+      115,
+      103
+    ]
+  },
+  "guard_crops": {
+    "fringe": [
+      292,
+      485,
+      85,
+      49
+    ],
+    "canal": [
+      487,
+      199,
+      231,
+      309
+    ],
+    "upper_fold": [
+      139,
+      252,
+      106,
+      75
+    ]
+  },
+  "variants": {
+    "original": {
+      "stage_decoded_sha": {
+        "weight": "9299c01a2d26fbe940c4edac5c84a94c832bbe7da2578aea0292159d83c89add",
+        "bearing": "8ac377a015c36ac53eb1320dabcf8c78d240c9e4fb63d8b010c7168353b4aff8",
+        "whole": "040fcf43f79199232628948d346e669b652e8772f7a60207b6e765308294f3e0"
+      },
+      "final_decoded_sha": {
+        "weight": "5666820ce432ea366d8366a52403494779b51d64391ee0db28dd82c060fa007e",
+        "bearing": "d19dc532f1221f4e3ed6c8218b7c70eb3a88ac7efe845cea8006e267432e9084",
+        "whole": "4b854c137acd5c7f2c3b7565ea230a3606ca4fa628d00eab916590f676e4d60d"
+      },
+      "guards_exact": {
+        "fringe": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "canal": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        },
+        "upper_fold": {
+          "rgb": true,
+          "amount": true,
+          "free_height": true
+        }
+      },
+      "amount_delta_native": 0.0,
+      "height_area_mean_delta_um": 0.0,
+      "height_peak_change_um": 0.0,
+      "balance_error": -0.009989
+    },
+    "milder": {
+      "stage_decoded_sha": {
+        "weight": "856b98263399d02a0b28aefbc0c8776f59f7aaf2472472302afcc7974e72da6c",
+        "bearing": "44dadaaec17015b2ca47bb1d73056eafc626b06dd668e1c99501e137a25b7ece",
+        "whole": "573074d0e92119e126fd4c4c0090fcca847fded8a5ec0b5db2d3c897022b7bfe"
+      },
+      "final_decoded_sha": {
+        "weight": "6f50c77c31fa8e40ea5d8b13832b138b5e50053f63c867095f2c6eec9c8fe3ca",
+        "bearing": "d86555f0af80dc1aa104c32cb6416d9d1b57225ae5a1beb8fdd65a7dbce069c4",
+        "whole": "5d6d67a34d7036e3b13dccef66ef3e2a044eac8f0478a4672f0b7c01932a7d1f"
+      },
+      "guards_exact": {
+        "fringe": {
+          "rgb": false,
+          "amount": false,
+          "free_height": false
+        },
+        "canal": {
+          "rgb": false,
+          "amount": false,
+          "free_height": false
+        },
+        "upper_fold": {
+          "rgb": false,
+          "amount": false,
+          "free_height": false
+        }
+      },
+      "amount_delta_native": -132.72352674603462,
+      "height_area_mean_delta_um": -0.448201060295105,
+      "height_peak_change_um": 55.26019287109375,
+      "balance_error": -0.010168
+    }
+  },
+  "blind_review": {
+    "labels": {
+      "A": "milder",
+      "B": "original"
+    },
+    "modeled_native": "A > B",
+    "finished_native": "A slightly clearer bearing; B cleaner continuous fabric",
+    "finished_whole": "A approximately B",
+    "preference": "A",
+    "visible_tradeoff": "A faint dark cross-band and a pale fleck remain at the right shoulder."
+  }
+}
