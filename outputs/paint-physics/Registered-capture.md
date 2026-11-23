@@ -260,6 +260,28 @@ The scorer pairs observations with the closest actual native pose and reports th
 
 To resolve a gap within the footprint, add `"include_firm_centers": true` to `contact_trace`. This stores the firm tip centers at each sampled pose. On a frame with a clear view, add `"firm_tip_probes": [{"bounds_mm": [6.2, 12.1, 6.5, 12.6], "occupied": false}]` to test a registered window. Include a window in a neighboring group that stayed in contact when it can be observed. `occupied` means at least one firm tip center is visible inside the region. The left and top edges are included and the right and bottom edges are excluded. Set windows wider than the registration error and keep frames with obscured tips free of a probe. The score gives matching and mismatched windows and counts unmatched ones separately. Use wet height or an independently recorded wet footprint to see whether a raised tip still connects through paint. [Refill investigation and manufactured inside-footprint test](Coated-refill.md#the-order-of-neighboring-transfers)
 
+### Compare firm contact and wet height at the same sites
+
+Add an optional `contact_film` block to a straight or successive-pull specimen with `contact_trace.include_firm_centers` enabled. Freeze the site windows and times before scoring the held captures. The rectangles use the same absolute canvas millimetres as the camera probes. Select the detection threshold from the instrument and the stationary bare witness. Give the body threshold in micrometres for the film thickness the trial is meant to distinguish. These example thresholds illustrate the format.
+
+```json
+{
+  "contact_film": {
+    "detection_um": 0.5,
+    "body_um": 5,
+    "release_window_s": [0, 0.02],
+    "sites": [
+      {"id": "gap", "stroke_ms": 320, "bounds_mm": [6.2, 12.1, 6.5, 12.6]},
+      {"id": "neighbor", "stroke_ms": 320, "bounds_mm": [6.2, 12.6, 6.5, 13.1]}
+    ]
+  }
+}
+```
+
+In the measured contact frames use the same `bounds_mm` as each planned site. The scorer uses the camera frame with the closest start-of-stroke time within the frozen contact tolerance. It reports observed and native firm-center occupancy and both times. Supply a registered post-release wet-height profile with scan lines crossing the same sites. Its origin and bare scan ID must match the specimen. Samples are selected by the center of each scan cell. Only use samples whose point time or entire acquisition interval is within the frozen post-release window. Record the measured discrepancy between the two instruments' coordinate systems and choose sites that can resolve it.
+
+For each site the report counts measured and predicted samples below detection, in the thin-film band, and at or above the body threshold. Counts describe the scanned sites. Read them alongside camera occupancy and the timing and registration evidence. A site can have observed film and no paired camera observation or no model height at the acquisition time. An interval whose predicted height crosses a threshold is reported separately. A single frame describes firm centers at that time. Film measured later can include contact at other times, a liquid bridge or paint displaced from a neighboring site. [Joined trial commands](Flat-brush-trials.md#three-pulls-from-one-weighed-charge)
+
 ### Fit a normal-force baseline
 
 Use the current engine to record a separate slow press, hold and unload with the documented flat on a rigid dry coupon. Tare the force sensor before touchdown. Synchronize measured ferrule travel, brush angle and normal force, and take a side view to locate where the unloaded brush first contacts the ground. Encode the approach from that point as measured travel divided by `full_indent_um`, in the same units. Keep the brush geometry and indentation scale identical for the press and the trials. Record the press as a stroke in its own study and store the force readings in the timed contact format above. Give the press a distinct specimen and ground scan ID.

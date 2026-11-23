@@ -13,6 +13,7 @@ import zipfile
 
 import numpy as np
 
+import contact_film
 import contact_trials
 import crossing_relief
 import registered_backing
@@ -324,6 +325,10 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
             previous = incoming["on_canvas"]["total_mg"] if weighed else brush.canvas_amount()*mg_per_volume
         action = study["actions"][rev-1]
         contact = contact_trials.clock(spec,stiffness)
+        joined = None
+        if "contact_film" in spec:
+            joined = contact_film.freeze(spec["contact_film"], contact, brush.rectangle(crop), pitch,
+                                         float(action["points"][-1][0]))
         traces = {}
         if contact is None:
             brush.apply(action)
@@ -367,10 +372,12 @@ def straight_fields(study,spec,rev,scale,folder,brush_name,member="straight.npz"
                 stroke_start_clock_s=stroke_start_clock,release_clock_s=release,
                 grid_pitch_mm=pitch,predicted_wet_mass_mg=mg,width=width,
                 predicted_on_brush_before_mg=before,predicted_on_brush_after_mg=after)
-    if spec.get("require_profile_registration"):
+    if spec.get("require_profile_registration") or joined is not None:
         result["require_profile_registration"] = True
     if contact is not None:
         result["contact_trace"] = contact
+    if joined is not None:
+        result["contact_film"] = joined
     if backing is not None:
         result["backing"] = backing
     if weighed:

@@ -41,6 +41,31 @@ The integration recognizes the original blade-profile runtime at `e9f62f0`. Both
 
 If a later rule clears the wet ridge, reversal and receiver checks, the minimum shipping contract is an explicit saved blade contact version that selects the new rule and any changed sampler, with version 1 retaining its current dispatch and sampling. Replay and continuation should select from that saved configuration. No new configuration is needed for this failed trial.
 
+## Swap push and scrape on the moving edge
+
+The ablations above showed that scrape and push affect each other. This trial keeps the same swept footprint, step, receiver reach and request formula at a given state. At each moving sample it lets the compliant edge push before collecting the requested scrape. Deposition stays first, the scraper keeps its original cell order, and stationary collection follows the released order. The rigid card still prepares each bank. At each pitch both arms begin with identical RGB and float height on the wet bank and set control. The set probe and loaded spread match across orderings.
+
+| Native pitch | Movement limit | Released front peak, µm | Push-first front peak, µm | Released print tag | Push-first print tag |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 µm | 0.72 | 1.595 | 1.595 | 24.244 | 11.062 |
+| 100 µm | 0.54 | 0.001 | 4.552 | 21.274 | 4.591 |
+| 100 µm | 0.36 | 1.715 | 0.206 | 16.129 | 1.873 |
+| 50 µm | 0.72 | 3.191 | 4.048 | 25.080 | 11.860 |
+| 50 µm | 0.36 | 1.774 | 0.409 | 18.135 | 1.861 |
+
+The push-first edge retains less pigment before turning and delivers 53–90% less to the clean receiver. At the finest movement step its reversal picks up no additional tag at either pitch. Its 100 µm front peak spans 0.21–4.55 µm across movement steps, compared with 0.00–1.71 µm for the released order. At the fine movement step the alternate bank looks smoother in raking light and the receiver fades to a small patch. The trial confirms the importance of ordering for this bank and shows why moving push earlier fails as a convergence fix. Keep the released order. All ten runs conserved paint and tag within 0.001 native volume units. The released journal and exported study matched at all 27 paired RGB and height samples across the advance, reversal and receiver. [Measurements](evidence/blade-order/measurements.json.gz) · [Forward bank and receiver](evidence/blade-order/forward-and-receiver.png) · [Public replay checks](evidence/blade-order/replay.json)
+
+The independent physical comparison still needs synchronized blade pose and force, wet height ahead of the moving blade and at the sides, and the mass carried into a clean receiver. Scalera and colleagues' robot trials repeat knife angle and height conditions on undiluted black tempera. Their setup offers a template for repeatable poses and visually distinct knife marks. The paper reports no pressure feedback. Use measured oil relief and carry to choose between numerical orders. [Scalera et al., §§5–5.1](https://www.mdpi.com/2218-6581/9/1/15)
+
+Reproduce a matched pair using the repository's isolated benchmark:
+
+```sh
+for rule in published push-before-scrape; do
+  python bench/blade_profiles.py "work/blade-order/$rule" --profile compliant_edge \
+    --refine --movement-step .54 --mechanism "$rule"
+done
+```
+
 ## Reproduce
 
 Run from the release-based topic checkout. The benchmark generates the studies, signed relief and native images. Each trial builds an isolated kernel. Python's compiler selection follows the existing engine setup.

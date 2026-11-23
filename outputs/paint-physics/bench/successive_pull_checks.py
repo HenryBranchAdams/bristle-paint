@@ -93,7 +93,7 @@ def fixture(folder):
     return design
 
 
-def first_release_profile(folder, prediction, run, material):
+def first_release_profile(folder, prediction, run, material, *, contact_control=False):
     first=run["pulls"][0]
     with ZipFile(prediction) as archive, np.load(io.BytesIO(archive.read(first["member"])),allow_pickle=False) as history:
         assert history["model_time_s"].tolist()==[0.]
@@ -103,6 +103,10 @@ def first_release_profile(folder, prediction, run, material):
     references[[0,-1]]=True
     ground=np.zeros(model.shape)
     actual=np.where(references,0.,model+1.3)
+    if contact_control:
+        actual[height//2:height//2+2,5:10] = .2
+        actual[height//2:height//2+2,10:15] = 1.2
+        actual[height//2:height//2+2,15:20] = 6.2
     fiducials=np.array([[0,0],[width-1,0],[0,height-1],[width-1,height-1]],float)
     arrays=dict(ground_um=ground,painted_um=actual,coupon=~references,stationary_reference=references,
                 painted_fiducials_xy=fiducials,ground_fiducials_xy=fiducials)
@@ -110,10 +114,78 @@ def first_release_profile(folder, prediction, run, material):
     meta=dict(sample_id=first["sample_id"],brush_id=material["brush_id"],paint_lot=material["paint_lot"],
               support_id=run["support_id"],phase="release",elapsed_since_release_s=0.,painted_pitch_xy_mm=[.2,.2],
               time_origin="end_of_stroke",sections=[middle,middle+1],section_times_s={str(middle):0.,str(middle+1):.05})
+    if contact_control:
+        meta["profile_registration"] = dict(origin_xy_mm=[0.,0.],ground_scan_id=run["ground_scan_id"])
     info,field,valid=capture_pair.measure(arrays,meta)
-    path=folder/"first-release.zip"
+    path=folder/("joined-contact-release.zip" if contact_control else "first-release.zip")
     capture_pair.write_pair(path,info,field,valid,meta)
     return path.name
+
+
+def verify_contact_film(folder, design):
+    design = deepcopy(design)
+    sites = [
+        dict(id=name, stroke_ms=29., bounds_mm=[float(i), 7.4, float(i+1), 7.8])
+        for i, name in ((1,"clear"), (2,"firm-thin"), (3,"film-without-visible-firm-tip"))
+    ]
+    sequence = design["successive_pulls"][0]
+    pull = sequence["pulls"][0]
+    pull["contact_film"] = dict(detection_um=.5,body_um=5.,release_window_s=[0.,.01],sites=sites)
+    design_path, bundle = folder/"contact-film-design.json", folder/"contact-film-frozen.zip"
+    write(design_path,design)
+    run = pred.prediction(design_path,bundle)["successive_pulls"][0]
+    assert run["pulls"][0]["require_profile_registration"]
+    assert run["pulls"][0]["contact_film"]["sites"]==sites
+    material = design["material"]
+    registered = first_release_profile(folder,bundle,run,material,contact_control=True)
+    identity = {k:run[k] for k in ("sample_id","support_id","condition_id","ground_scan_id")}
+    paths = folder/"site-contact.json", folder/"site-observations.json"
+    capture = dict(
+        format="bristle-contact-observations/1",time_origin="start_of_stroke",basis="firm_tip_centers",
+        **{**identity,"sample_id":pull["sample_id"]},
+        **{k:material[k] for k in ("brush_id","paint_lot")},
+        frames=[
+            dict(stroke_ms=9.,firm_tip_probes=[dict(bounds_mm=sites[0]["bounds_mm"],occupied=True)]),
+            dict(stroke_ms=29.,firm_tip_probes=[dict(bounds_mm=site["bounds_mm"],occupied=occupied)
+                                             for site,occupied in zip(sites,(False,True,False),strict=True)]),
+        ],
+    )
+    input_pull = dict(sample_id=pull["sample_id"],registered_contact=paths[0].name,registered_profiles=[registered])
+    observations=dict(format="flat-brush-observations/1",material=material,
+                      successive_pulls=[dict(**identity,pulls=[input_pull])])
+    write(paths[0],capture)
+    write(paths[1],observations)
+
+    def score():
+        result = trial_score.score(bundle,paths[1])
+        return result["successive_pulls"]["runs"][0]["pulls"][0]["contact_film"]
+
+    at_sites = score()
+    for row, observed, film_band in zip(at_sites,(False,True,False),("below_detection","thin_film","body"),strict=True):
+        assert row["contact"]["observed_occupied"] is observed
+        assert row["contact"]["observed_stroke_ms"]==29.
+        assert row["contact"]["native_stroke_ms"]==28.5
+        assert sum(row["native_film"].values()) == 5
+        assert row["observed_film"] == {film_band:5}
+        assert row["samples_outside_acquisition_window"] == 5
+    assert [row["contact"]["native_occupied"] for row in at_sites] == [True,True,False]
+    capture["frames"][1]["stroke_ms"] += 4.
+    write(paths[0],capture)
+    untimed = score()
+    assert all(row["contact"] is None and row["observed_film"]==reference["observed_film"]
+               for row,reference in zip(untimed,at_sites,strict=True))
+    input_pull["registered_profiles"] = [first_release_profile(folder,bundle,run,material)]
+    write(paths[1],observations)
+    expect_failure(score,"profile registration")
+    pull["contact_film"]["sites"][0]["bounds_mm"][0] = -1.
+    write(design_path,design)
+    before = bundle.read_bytes()
+    failure = subprocess.run([sys.executable,pred.__file__,str(design_path),str(bundle)],
+                             text=True,capture_output=True)
+    assert failure.returncode and "within the frozen coupon" in failure.stderr
+    assert bundle.read_bytes() == before
+    return dict(sites=at_sites, mistimed_contact_left_missing=True, unregistered_profile_rejected=True,
+                out_of_coupon_site_rejected=True)
 
 
 def contact_capture(folder, bundle, run, material, width):
@@ -336,17 +408,21 @@ def verify(folder):
 
     write(path,design)
     study_path=folder/design["successive_pulls"][0]["study"]
-    changed=json.loads(study_path.read_bytes())
+    original=study_path.read_bytes()
+    changed=json.loads(original)
     changed["actions"][2]=dict(op="wipe",brush="flat",fraction=.1)
     write(study_path,changed)
     failure=subprocess.run(command,text=True,capture_output=True)
     assert failure.returncode and "without reloading or wiping" in failure.stderr
     assert target.read_bytes()==frozen
+    study_path.write_bytes(original)
     relief = verify_crossing_relief(folder, design, meta)
+    joined_film = verify_contact_film(folder, design)
     return dict(repeat_mass=result["repeat_mass"], repeat_contact=result["repeat_contact"],
                 repeat_coverage=result["repeat_coverage"],
                 air_interval_control=dict(scored=timed[1]["air_interval"], missing=timed[2]["air_interval"],
                                           first_pull_and_negative_intervals_rejected=True),
+                contact_film_control=joined_film,
                 contact_control={k:v for k,v in contact.items() if k != "frames"},
                 crossing_control=crossing_score, relief_control=relief)
 

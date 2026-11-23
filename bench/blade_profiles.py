@@ -23,7 +23,7 @@ RECEIVER = (104, 63, 50, 32)
 SIDE_TOP = (20, 60, 63, 7)
 SIDE_BOTTOM = (20, 91, 63, 7)
 REGIONS = dict(bank=WET, front=FRONT, side_top=SIDE_TOP, side_bottom=SIDE_BOTTOM)
-MECHANISMS = ("published", "no-push", "no-scrape", "leading-entry")
+MECHANISMS = ("published", "no-push", "no-scrape", "leading-entry", "push-before-scrape")
 
 
 def stroke(tool, points):
@@ -254,6 +254,35 @@ def replace_once(path, source, replacement):
     path.write_text(current.replace(source, replacement))
 
 
+def reorder_scrape(path, probe):
+    collect = """    for (const Contact &site : contacts) {
+        if (site.scrape > 0.)
+            tool_collect(tool, site.x, site.y, site.scrape, step.time);
+    }
+    if (tx == 0 && ty == 0)
+        return;
+"""
+    replace_once(path, collect, f"""    const bool push_first = {probe} && (tx != 0 || ty != 0);
+    const auto scrape_sites = [&](const std::vector<Contact> &sites) {{
+        for (const Contact &site : sites) {{
+            if (site.scrape > 0.)
+                tool_collect(tool, site.x, site.y, site.scrape, step.time);
+        }}
+    }};
+    if (!push_first)
+        scrape_sites(contacts);
+    if (tx == 0 && ty == 0)
+        return;
+    const auto original_order = push_first ? contacts : std::vector<Contact>{{}};
+""")
+    end = """            tool_push(site.x, site.y, site.x + tx, site.y + ty, site.push, step.time);
+    }
+"""
+    replace_once(path, end, end + """    if (push_first)
+        scrape_sites(original_order);
+""")
+
+
 def refine(out, step, mechanism="published", scale=1, only=None):
     with TemporaryDirectory(prefix="bristle-blade-refine-") as path:
         trial = Path(path)
@@ -282,6 +311,8 @@ def refine(out, step, mechanism="published", scale=1, only=None):
             const double advancing = {probe} ? entered : push_rate * front;
             const double push = pressure""")
             replace_once(contact, "push_rate * front *", "advancing *")
+        if mechanism == "push-before-scrape":
+            reorder_scrape(contact, probe)
         command = [sys.executable, str(trial / "bench" / Path(__file__).name),
                    str(out.resolve()), "--pitch-scale", str(scale)]
         if only:

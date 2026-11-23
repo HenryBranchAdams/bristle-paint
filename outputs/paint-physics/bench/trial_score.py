@@ -9,6 +9,7 @@ import zipfile
 
 import numpy as np
 
+import contact_film
 import contact_trials
 import crossing_relief
 import registered_backing
@@ -285,6 +286,8 @@ def pull_score(history, spec, recorded, expected, observation_path, ground_scan_
     identities(history,{"sample_id":spec["sample_id"]})
     width=None
     profiles=[]
+    registered=[]
+    joined=spec.get("contact_film")
     for file in recorded.get("registered_profiles",[]):
         path=observation_path(file)
         with zipfile.ZipFile(path) as capture:
@@ -293,7 +296,7 @@ def pull_score(history, spec, recorded, expected, observation_path, ground_scan_
                 shape=np.load(mask,allow_pickle=False).shape
         identities(scan["identity"],expected)
         registration = scan.get("profile_registration")
-        if registration is None and spec.get("require_profile_registration"):
+        if registration is None and (spec.get("require_profile_registration") or joined is not None):
             raise ValueError("supply the profile registration for this frozen pull")
         if registration is not None:
             identities(registration, {"ground_scan_id": ground_scan_id})
@@ -307,6 +310,8 @@ def pull_score(history, spec, recorded, expected, observation_path, ground_scan_
         profiles_at_pitch=profile_grid(history,scan,shape,sampling)
         summary,samples=score_profile.compare(path,profiles_at_pitch)
         profiles.append(dict(file=file,sampling=sampling,**summary,samples=samples))
+        if joined is not None:
+            registered.append((origin,scan["painted_pitch_xy_mm"],samples))
     if "registered_coverage" in recorded:
         width=width_score(history,spec["width"],observation_path(recorded["registered_coverage"]),expected)
     result = dict(sample_id=spec["sample_id"],mass=net_mass(recorded,spec["predicted_wet_mass_mg"]),
@@ -317,6 +322,8 @@ def pull_score(history, spec, recorded, expected, observation_path, ground_scan_
         capture = json.loads(observation_path(recorded["registered_contact"]).read_bytes())
         identities(capture, dict(expected, ground_scan_id=ground_scan_id))
         result["contact"] = contact_trials.score(history, spec, capture)
+    if joined is not None:
+        result["contact_film"] = contact_film.score(joined,result.get("contact"),registered)
     backing = backing_score(spec, recorded, expected, observation_path, ground_scan_id, member)
     if backing is not None:
         result["registered_backing"] = backing
