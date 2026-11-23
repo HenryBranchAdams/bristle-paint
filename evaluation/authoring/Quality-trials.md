@@ -167,3 +167,21 @@ Both action lists are retained in the [daylight evidence folder](quality-evidenc
 ## Earlier structural decisions
 
 The blind reviews repeatedly point to openings, overlapping shapes and contact with a supporting plane. Local paint handling resolved part of each problem. Broad color and texture were already useful before the joins needed correction. The next candidate makes the [early structure check](Structure-candidate.md) explicit on the actual painted block-in. Test the can's opening and handle together in the existing daylight composition, then give the workflow to a new artist on an unrelated brief. Record whether overlapping forms read early and whether the improvement survives later paint and revision. Keep finished quality and material realism in the visual review.
+
+### The watering can's opening and handle
+
+![The same daylight painting with the original and the rebuilt opening and handle](quality-evidence/daylight/can-structure/matched-full.png)
+
+The painter returned to the earlier can passage, tried two handle shapes and kept the one that leaves open air behind the handle. The far end disappears behind the rim and the nearer hinge meets the shoulder. One window reflection runs around the lip. The blind reader preferred the revision by a clear margin at both sizes. They still found a soft join where the handle reaches the foliage and abrupt transitions between the body reflections. The large wall crop matched. Small differences in the basil are concentrated on its left where the old handle passed beneath it. All 512,000 rendered pixels matched the revised journal on independent replay. [Matched native crop](quality-evidence/daylight/can-structure/matched-opening-and-handle.png) · [Protection and replay receipt](quality-evidence/daylight/can-structure/verification.json)
+
+To reproduce the rerender, load the original B actions and apply `edits` from [changes.json](quality-evidence/daylight/can-structure/changes.json) in reverse order. Each entry replaces `actions[start:start + remove]` with the entry's new `actions`. The zero-based positions refer to the original list. Use the same `studio-blank.json` and render the patched document with the native CLI.
+
+### Quiet painted fields
+
+![The same blue-gray brush field over light and toned ground, with a separate trial of four wet joins](quality-evidence/quiet-fields/quiet-fields.png)
+
+The same five loaded brush pulls over two ground colors reproduce useful texture at a much lower contrast when the support is close to the blue-gray paint. The native height plane matches exactly between the first two panels. Average cross-track steps in display value in an inset crop fell from 2.57 to 0.17 RGB levels. Raking light still shows the underlying weave and tracks. Four wiped-brush passes after the toned version changed height at 22,311 sites and increased the measured steps to 0.26 levels. Inspect a join in-place before repeating it across a quiet field. This swatch tests the ground color and local contact at one paint handling. Test the choice in a whole painting before treating it as an authoring default. [Measurement receipt](quality-evidence/quiet-fields/receipt.json)
+
+```sh
+python3 evaluation/authoring/quiet_ground_study.py work/quiet-field
+```

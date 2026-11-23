@@ -1,0 +1,15 @@
+{
+  "crop_xywh": [
+    117,
+    92,
+    225,
+    127
+  ],
+  "mean_absolute_adjacent_x_step_average_rgb_on_inset_crop": {
+    "light": 2.566046999864554,
+    "tone": 0.16620953541920622,
+    "wet": 0.25641676825138837
+  },
+  "native_height_exact_when_only_ground_color_changes": true,
+  "sites_with_height_change_after_wet_joins": 22311
+}

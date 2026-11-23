@@ -33,6 +33,8 @@ Decide which part of the background catches the light, which recedes, and where 
 
 The same approach works with hand-placed gestures or form-aware procedural planning.
 
+If a thin quiet passage will expose prepared ground, choose its tone when creating the study and check a few native marks against it. A similar ground hue can keep fine gaps subdued while the same relief remains visible under raking light. [Toned-ground comparison](Backgrounds.md#work-that-way-in-bristle-paint)
+
 ## Make a wet crossing and carry its paint
 
 These seven actions fit a fresh 600 × 300 `--oil-fast` journal. Blue is tagged so its pickup and release can be measured. Two clean pulls use the remaining red charge and the blue it picked up. Inspect the new passage before deciding whether to load again.

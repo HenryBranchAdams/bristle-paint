@@ -1,0 +1,176 @@
+{
+  "source": {
+    "revision": 756,
+    "digest": "98102d5e4fef2c9b9dfc32cdd6dcd4135f27e68c5054c6461c99f5593166e418"
+  },
+  "candidate": {
+    "revision": 754,
+    "revision_id": "9326ab60af4cf2316d54a461253908ee73fac4f6fc32791de078fa1df75d1022",
+    "kernel": "b5829fc333f6fc1a",
+    "history_engine": "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528"
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "protected_crops": {
+    "wall": [
+      263,
+      55,
+      341,
+      197
+    ],
+    "basil": [
+      428,
+      265,
+      209,
+      280
+    ],
+    "clay": [
+      424,
+      550,
+      210,
+      151
+    ],
+    "table": [
+      0,
+      660,
+      405,
+      140
+    ]
+  },
+  "target_crop": [
+    100,
+    346,
+    355,
+    208
+  ],
+  "comparison_detail_xyxy": [
+    96,
+    325,
+    465,
+    568
+  ],
+  "changes_from_original": {
+    "full": {
+      "size": [
+        640,
+        800
+      ],
+      "changed_pixels": 77535,
+      "pixels_over_one_level": 41719,
+      "pixels_over_fifteen_levels": 21689,
+      "max_channel_difference": 153,
+      "changed_bounds": [
+        0,
+        255,
+        640,
+        800
+      ]
+    },
+    "target": {
+      "size": [
+        355,
+        208
+      ],
+      "changed_pixels": 50807,
+      "pixels_over_one_level": 39141,
+      "pixels_over_fifteen_levels": 21598,
+      "max_channel_difference": 153,
+      "changed_bounds": [
+        0,
+        0,
+        355,
+        208
+      ]
+    },
+    "raking": {
+      "size": [
+        355,
+        208
+      ],
+      "changed_pixels": 52097,
+      "pixels_over_one_level": 38995,
+      "pixels_over_fifteen_levels": 20311,
+      "max_channel_difference": 138,
+      "changed_bounds": [
+        0,
+        0,
+        355,
+        208
+      ]
+    },
+    "wall": {
+      "size": [
+        341,
+        197
+      ],
+      "changed_pixels": 0,
+      "pixels_over_one_level": 0,
+      "pixels_over_fifteen_levels": 0,
+      "max_channel_difference": 0,
+      "changed_bounds": null
+    },
+    "basil": {
+      "size": [
+        209,
+        280
+      ],
+      "changed_pixels": 11858,
+      "pixels_over_one_level": 2125,
+      "pixels_over_fifteen_levels": 584,
+      "max_channel_difference": 64,
+      "changed_bounds": [
+        0,
+        0,
+        209,
+        280
+      ]
+    },
+    "clay": {
+      "size": [
+        210,
+        151
+      ],
+      "changed_pixels": 2908,
+      "pixels_over_one_level": 20,
+      "pixels_over_fifteen_levels": 0,
+      "max_channel_difference": 8,
+      "changed_bounds": [
+        0,
+        0,
+        198,
+        151
+      ]
+    },
+    "table": {
+      "size": [
+        405,
+        140
+      ],
+      "changed_pixels": 3245,
+      "pixels_over_one_level": 15,
+      "pixels_over_fifteen_levels": 0,
+      "max_channel_difference": 9,
+      "changed_bounds": [
+        3,
+        0,
+        405,
+        140
+      ]
+    }
+  },
+  "independent_replay": {
+    "size": [
+      640,
+      800
+    ],
+    "changed_pixels": 0,
+    "pixels_over_one_level": 0,
+    "pixels_over_fifteen_levels": 0,
+    "max_channel_difference": 0,
+    "changed_bounds": null
+  },
+  "sha256": {
+    "The-Afternoon-Watering.json": "ef36c697ce574b35b18fab006d8783e53b0683ba3049713867f6224377c2cbb5",
+    "after-full.png": "62febb5dd71b38f68ea335ca6b77dc01a9f8bb23165e5a05a5e8a2681ef85177",
+    "independent-replay.png": "62febb5dd71b38f68ea335ca6b77dc01a9f8bb23165e5a05a5e8a2681ef85177"
+  }
+}
