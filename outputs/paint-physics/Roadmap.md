@@ -75,6 +75,8 @@ The matched pool brief produced two replayable originals. The blind reader prefe
 
 The pool replay compared stronger cast marks with a quieter tile-to-floor join. The brighter patches tended to read as paint stripes or reflections. A simplified joining seam and one faint directional mark gave the clearest dry floor in blind review, while the selected guard crops stayed exact. Check that the receiving surface reads before strengthening the cast light. [Failed light branches and useful contact change](../../evaluation/authoring/Quality-trials.md#separate-light-from-the-receiving-surface)
 
+Fresh ferry and kitchen paintings applied the light guidance without sharing a layout or kit. An independently reviewed sleeve fork clarified the coat. The brighter kitchen brief still needs a harder projected edge and clearer cut-fruit structure. Check material identity and edge shape while the paintings are still in broad planes. [Finished forks and blind judgments](../../evaluation/authoring/Quality-trials.md#two-new-briefs-with-light-crossing-materials)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

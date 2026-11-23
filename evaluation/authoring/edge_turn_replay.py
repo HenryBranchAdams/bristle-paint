@@ -14,10 +14,12 @@ ORDERED_COAT_TRIALS = ("quilt", "stage")
 EARLY_FORM_TRIALS = ("morning-water", "eaves")
 TERMINAL_SHAPE_TRIALS = ("stairs", "fox")
 QUIET_ACCENT_TRIALS = ("last-length", "whistle")
+CAST_LIGHT_TRIALS = ("last-reach", "four-oclock")
 TRIAL_FAMILY = {**dict.fromkeys(ORDERED_COAT_TRIALS, "ordered-coats"),
                 **dict.fromkeys(EARLY_FORM_TRIALS, "early-form"),
                 **dict.fromkeys(TERMINAL_SHAPE_TRIALS, "terminal-shape"),
-                **dict.fromkeys(QUIET_ACCENT_TRIALS, "quiet-accents")}
+                **dict.fromkeys(QUIET_ACCENT_TRIALS, "quiet-accents"),
+                **dict.fromkeys(CAST_LIGHT_TRIALS, "cast-light")}
 
 
 def reproduce(name, variant="selected"):
