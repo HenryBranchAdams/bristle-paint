@@ -1,0 +1,53 @@
+{
+  "revision": 432,
+  "revision_id": "c591baa321ee570452b68bdb95e91a20cc432369e88ceb4f7a5052f81a43bb1c",
+  "strokes": 216,
+  "native_size": [
+    720,
+    540
+  ],
+  "png_sha256": "fe4ffebb2d809c93b551e707805677bd48b997744469dc4222d10497d618b3b8",
+  "independent_replay_same_png": true,
+  "source_export_sha256": "5c5e9035330515ef21bfcc3e1f6f64b2ed2a98ab44b4da0005c27070012b6e2e",
+  "blind_review": {
+    "conditions": {
+      "A": 454,
+      "B": 214,
+      "C": 432
+    },
+    "whole": [
+      "C",
+      "A",
+      "B"
+    ],
+    "native": [
+      "C",
+      "A",
+      "B"
+    ],
+    "raking": [
+      "C",
+      "A",
+      "B"
+    ]
+  },
+  "native_crops": {
+    "cloth_and_support": [
+      186,
+      291,
+      270,
+      220
+    ],
+    "stone": [
+      75,
+      344,
+      144,
+      140
+    ]
+  },
+  "raking_light": {
+    "azimuth_deg": 245,
+    "elevation_deg": 22,
+    "ambient": 0.58
+  }
+}

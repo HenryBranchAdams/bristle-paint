@@ -83,6 +83,8 @@ The fresh workshop trial recovered convincing separation between green casing an
 
 Changing the rag's outline to let one corner extend away from the bearing fold was preferred to harder creases, more contact shadow or pad lifting alone. The test retained the exact protected steel, vise and window paint fields. The contact seam under the flap still looks stiff in raking light. [Cloth and contact comparisons](../../evaluation/authoring/Quality-trials.md#give-the-fabric-a-free-corner)
 
+In an independent scarf painting, shorter lights and quieter stone wear beat a continuous bright stripe and round stone marks in the whole and native views. The scarf's contact with the stone still needs a clearer change of width and direction under its weight. Its relief and the stone's raised tracks still look similar up close. [Fresh dusk study and replay](../../evaluation/authoring/Quality-trials.md#a-fresh-scarf-and-stone-study)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)
