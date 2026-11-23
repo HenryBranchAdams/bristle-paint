@@ -23,6 +23,12 @@ from shoreline_contact import crop_fields, image, read_study
 from wet_tile import ROOT
 
 PAUSES = (0.0, 0.16, 0.64)
+CHARGE_AND_PRESSURE = {
+    "light": (.20, .20),
+    "light-firm": (.20, .58),
+    "loaded-gentle": (.86, .20),
+    "loaded": (.86, .58),
+}
 COUPONS = [(0, 100 * i, 300, 100) for i in range(3)]
 PAINTING_CROP = (300, 158, 105, 58)
 
@@ -37,20 +43,24 @@ def stores(brush, name):
 
 def check_pause(brush, name, crop, seconds, clean):
     before = stores(brush, name)
-    rgb = np.frombuffer(brush.pixels()[2], np.uint8).reshape(-1, 3)
+    width, height, pixels = brush.pixels()
+    rgb = np.frombuffer(pixels, np.uint8).reshape(height, width, 3)
     initial = crop_fields(brush, crop)
     if seconds:
         brush.apply({"op": "wait", "seconds": seconds})
     after = stores(brush, name)
     final = crop_fields(brush, crop)
-    aged_rgb = np.frombuffer(brush.pixels()[2], np.uint8).reshape(-1, 3)
+    aged_rgb = np.frombuffer(brush.pixels()[2], np.uint8).reshape(rgb.shape)
     difference = np.abs(rgb.astype(np.int16) - aged_rgb)
     canvas_by_field = {
-        "rgb_changed_pixels": int((difference != 0).any(axis=1).sum()),
+        "rgb_changed_pixels": int((difference != 0).any(axis=2).sum()),
         "rgb_max_channel_change": int(difference.max()),
     }
     if clean:
-        assert canvas_by_field["rgb_changed_pixels"] == 0
+        x, y, w, h = crop
+        # Paint on the earlier coupons can age during the wait. The final
+        # receiving coupon is clean and should retain the same appearance.
+        assert not difference[y:y + h, x:x + w].any()
     for field, tolerance in (("amount", .000002), ("free_surface_um", .00005)):
         delta = float(np.max(np.abs(initial[field] - final[field])))
         assert delta <= (0 if clean else tolerance), (field, delta)
@@ -136,15 +146,9 @@ def main(out):
     out.mkdir(parents=True, exist_ok=False)
     cases = {}
     for support in ("smooth", "prepared"):
-        for name, charge, pressure in (("light", .2, .20), ("loaded", .86, .58)):
+        for name, (charge, pressure) in CHARGE_AND_PRESSURE.items():
             doc, _ = study(charge, support)
-            if support == "prepared":
-                oil_fast(doc)
-            else:
-                # Identical paint and solver with a flat support.
-                doc.pop("leveling", None)
-                doc.setdefault("brush_feed", {})["light_contact"] = "local"
-                doc["wet_rework"]["pressure_solver"] = "fast"
+            oil_fast(doc)
             doc["actions"] = [doc["actions"][0], *(gesture(a, pressure) for a in doc["actions"][1:4])]
             cases[f"{support}-{name}"] = (doc, COUPONS, True)
     painting = read_study(ROOT / "paintings/last-tack/revision-30/study.json.gz")

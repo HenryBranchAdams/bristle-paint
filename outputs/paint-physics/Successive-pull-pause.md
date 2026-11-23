@@ -1,18 +1,24 @@
 # Let the flat rest before its third pull
 
-Does time off the canvas give the depleted brush useful paint at the tips? Replay the first two marks from one charge, then make an identical third mark after 0, 160 or 640 ms of additional air time. The two nonzero intervals are one and four times the stock feed setting. Hold the gesture, pressure, brush, paint and prior action history fixed within each comparison. The smooth control and prepared cotton proxy use the same 3 mm flat. The lighter arm combines a 0.20 charge with a 0.20 command peak. The loaded arm uses 0.86 and 0.58. This compares rest within each arm. Separating load from pressure would require crossing those factors.
+Does time off the canvas give the depleted brush useful paint at the tips? Replay the first two marks from one charge, then make an identical third mark after 0, 160 or 640 ms of additional air time. The two nonzero intervals are one and four times the stock feed setting. Hold the gesture, pressure, brush, paint and prior action history fixed within each comparison. Both support proxies use the same 3 mm flat and oil-fast transfer settings. Cross the starting charge (0.20 and 0.86) with the command peak (0.20 and 0.58) on each support.
 
 ## The third mark
 
 | Receiving surface and handling | 0 ms | 160 ms | 640 ms | Change at 640 ms |
 | --- | ---: | ---: | ---: | ---: |
-| Smooth, light | 5.146 | 5.157 | 5.164 | +0.35% |
-| Prepared, light | 4.899 | 4.907 | 4.911 | +0.23% |
-| Smooth, loaded | 179.160 | 183.416 | 186.074 | +3.86% |
-| Prepared, loaded | 175.701 | 179.860 | 182.470 | +3.85% |
+| Smooth, light charge and gentle pressure | 5.156 | 5.168 | 5.175 | +0.35% |
+| Smooth, light charge and firm pressure | 11.439 | 11.539 | 11.597 | +1.38% |
+| Smooth, full charge and gentle pressure | 45.076 | 45.270 | 45.377 | +0.67% |
+| Smooth, full charge and firm pressure | 179.192 | 183.437 | 186.091 | +3.85% |
+| Prepared, light charge and gentle pressure | 4.899 | 4.907 | 4.911 | +0.23% |
+| Prepared, light charge and firm pressure | 12.415 | 12.533 | 12.605 | +1.53% |
+| Prepared, full charge and gentle pressure | 44.550 | 44.739 | 44.861 | +0.70% |
+| Prepared, full charge and firm pressure | 175.701 | 179.860 | 182.470 | +3.85% |
 | *Last Tack*, lower sail reflection | 8.218 | 8.179 | 8.100 | −1.44% |
 
-Values are gross deposits in native volume units at 50 µm. The clean tests agree in direction at 25 µm and with half movement steps at 50 µm. Across those samplings the light change stays below 0.4%. The loaded change is 3.8–4.2%. The prepared light pull's central band remains pale and parallel at both pitches. At 50 µm about 93% of the measured body contains a positive film below 1 µm and 0.02% is bare, at both 0 and 640 ms. About 27.5% of the top thickness quartile lies in runs at least a brush width long in both arms. The loaded body gains about 1.4 percentage points of coverage at 5 µm on the prepared panel. Rows show the three waits in order. [Light mark at 50 µm](evidence/successive-pull-pause/prepared-light-1x-detail.png) · [Light mark at 25 µm](evidence/successive-pull-pause/prepared-light-2x-detail.png) · [Loaded mark](evidence/successive-pull-pause/prepared-loaded-1x-detail.png)
+Values are gross deposits in native volume units at 50 µm. The clean tests agree in direction at 25 µm and with half movement steps at 50 µm. Across those samplings the pause changes the light-and-gentle run by less than 0.4%. The full-and-firm run gains 3.8–4.2%. A light charge with firmer pressure gains at most 1.6% from the pause, and a full charge with gentle pressure gains at most 0.8%. At a light charge, pressing firmer throughout the sequence has more effect than the pause. It raises the unpaused prepared third dose from 4.90 to 12.42, leaving the overall mark pale. At gentle pressure, a full starting charge raises that dose to 44.55 and gives a substantially stronger central band with a broken lower edge. The same dose ordering holds on smooth. [Light charge at firm pressure](evidence/successive-pull-pause/prepared-light-firm-1x-detail.png) · [Full charge at gentle pressure](evidence/successive-pull-pause/prepared-loaded-gentle-1x-detail.png)
+
+The prepared light-and-gentle pull remains pale and parallel at both pitches. At 50 µm about 93% of the measured body contains a positive film below 1 µm and 0.02% is bare, at both 0 and 640 ms. About 27.5% of the top thickness quartile lies in runs at least a brush width long in both arms. The full-and-firm body gains about 1.4 percentage points of coverage at 5 µm on the prepared panel. Rows show the three waits in order. [Light mark at 50 µm](evidence/successive-pull-pause/prepared-light-1x-detail.png) · [Light mark at 25 µm](evidence/successive-pull-pause/prepared-light-2x-detail.png) · [Loaded mark](evidence/successive-pull-pause/prepared-loaded-1x-detail.png)
 
 On the prepared panel the long pause raises the loaded tips from 197.01 to 238.32 volume units. The light tips go from 65.91 to 65.62 even with about 387 units in the bellies. Stored paint is conserved during the wait. The fraction of resolved hair samples bearing against the firm bed in the first quarter stays the same within each prepared arm at each sampling. At 50 µm it is about 32% in the light arm and 91% in the loaded arm. The light tips were already close to the model's idle equilibrium. Extra idle time supplies little leverage on its late marks.
 
@@ -35,4 +41,4 @@ python3 paint.py relief-replay capture work/pause/tack-export.json work/pause/st
 cmp work/pause/native/fields.bin work/pause/study/fields.bin
 ```
 
-All 15 original-pitch renders matched decoded RGB from the separately built contact audit. The largest measured absolute paint and pigment ledger residuals were 0.000372 and 0.000374 native volume units. The reopened 640 ms *Last Tack* fork and independently exported study reproduced all five timed color and height samples and identical packed fields. [Machine-readable study report](evidence/successive-pull-pause/report.json.gz) · [Replay verification](evidence/successive-pull-pause/replay.json)
+All 27 original-pitch renders matched decoded RGB from the separately built contact audit. The expanded comparison's maximum paint and pigment ledger residuals were each below 0.00212 native volume units. The reopened 640 ms *Last Tack* fork and independently exported study reproduced all five timed color and height samples and identical packed fields. [Machine-readable study report](evidence/successive-pull-pause/report.json.gz) · [Replay verification](evidence/successive-pull-pause/replay.json)
