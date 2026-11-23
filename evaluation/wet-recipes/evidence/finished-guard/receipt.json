@@ -1,0 +1,99 @@
+{
+  "source_head": "afe938864c01068415f2618e9eccb8c05f560ab49c537f18b8d8d372d0924fb4",
+  "output_head": "9c874b88d9ef6d412a76b11fbe242668e3b9ed35894b9618bc3a9e2b9eafd534",
+  "edit": {
+    "op": "stroke",
+    "tool": "rag",
+    "id": "thin-finished-edge",
+    "if_revision": 51,
+    "if_revision_id": "afe938864c01068415f2618e9eccb8c05f560ab49c537f18b8d8d372d0924fb4",
+    "preview": false,
+    "points": [
+      [
+        0,
+        218,
+        172,
+        0,
+        15,
+        0.06
+      ],
+      [
+        52,
+        222,
+        172,
+        0.46,
+        15,
+        0.06
+      ],
+      [
+        110,
+        235,
+        172,
+        0.53,
+        15,
+        0.06
+      ],
+      [
+        169,
+        245,
+        172,
+        0.39,
+        16,
+        0.12
+      ],
+      [
+        220,
+        253,
+        172,
+        0,
+        18,
+        0.24
+      ]
+    ]
+  },
+  "protected_rect": [
+    75,
+    160,
+    66,
+    30
+  ],
+  "target_rect": [
+    200,
+    161,
+    52,
+    23
+  ],
+  "protected_max": {
+    "free_surface_um": 0.0,
+    "amount": 0.0,
+    "tracer": 0.0,
+    "bound": 0.0,
+    "bound_tracer": 0.0,
+    "rgb": 0.0
+  },
+  "target_mean_relief_change_um": -9.06807804107666,
+  "target_rgb_cells": 945,
+  "whole_rgb_cells": 1402,
+  "tag_canvas_change_native": -20.159230958670378,
+  "tag_retained_on_pad_native": 20.15923096560617,
+  "tag_residual_native": 6.9357923848656355e-09,
+  "paint_ledger_residual_native": -0.002098,
+  "before_sha256": "493598baf7f7532961f93c94d7f509cef192721db178445e1de9c3037691a41e",
+  "after_sha256": "7bd9ad70399d3b03b6483056af12e654143e7e428e8cc906f07c7d47b5169112",
+  "reopened_native_fields_identical": true,
+  "reopened_retained_pad_identical": true,
+  "paired_replay": {
+    "samples": 12,
+    "pitch_um": 50.0,
+    "crop_xywh": [
+      190,
+      155,
+      77,
+      38
+    ],
+    "verified": "journal and study native field bytes and frame hashes match",
+    "final_albedo_sha256": "31a13ca062633f74f76ee49790d3d21c4f8692ea86d79eb9125e186c209cb01a",
+    "final_height_sha256": "8bfdc28e09f3b85b9f5f4835856672df1aa553c9030e31cddce5fbc82b413506"
+  },
+  "archive_sha256": "e38da06a7ebc7703ae383b21aba524776da14c1dc156ab26c34fc37f86cd4712"
+}

@@ -40,6 +40,21 @@ Mean thickness in the target fell from 53.91 to 47.96 µm. The native RGB change
 
 The original nine finishing actions also replay through revision 51. The effect survives. In that continuation, 70 protected RGB cells differ by at most one 8-bit level, the maximum protected height difference is 0.183 µm, and 75 changed RGB cells fall outside the revision-42 envelope. The exact preservation check applies at the revision-42 decision point. Inspect neighboring regions again when continuing with intersecting marks. [Finished original](evidence/finished-before.png) · [Finished revision](evidence/finished-after.png) · [Complete revised native journal](evidence/finished-revised.sqlite.gz) · [Finished RGB and height differences](evidence/finished-delta.npz)
 
+### Lift after the original finishing strokes
+
+A second guarded edit starts from the complete 51-action painting. The pad lifts the far end of the veil at revision 52 after recovering the original saved head. The target drops 9.07 µm on average and 945 target RGB cells change. The 66 × 30 entrance remains exact in RGB, physical height, total paint, tagged paint, bound paint and bound tag. The pad gains 20.159 tagged native units, matching the canvas loss to less than 0.000001 unit. A cold reopen recovers both native fields and retained pad inventory. Journal and exported study give identical registered native color and height through 12 replay frames.
+
+[Finished before](evidence/finished-guard/before.png) · [Finished after](evidence/finished-guard/after.png) · [Revised journal](evidence/finished-guard/revised.sqlite.gz) · [Exact gesture and checks](evidence/finished-guard/receipt.json)
+
+```sh
+python3 evaluation/wet-recipes/finished_guard.py work/finished-guard
+python3 paint.py export work/finished-guard/revised.sqlite work/finished-guard/study.json
+python3 paint.py relief-replay capture work/finished-guard/revised.sqlite work/finished-guard/journal-capture \
+  --journal --after 51 --at 52 --crop 190 155 77 38 --every-ms 20
+python3 paint.py relief-replay capture work/finished-guard/study.json work/finished-guard/study-capture \
+  --after 51 --at 52 --crop 190 155 77 38 --every-ms 20
+```
+
 ### Reproduce and review
 
 ```sh
