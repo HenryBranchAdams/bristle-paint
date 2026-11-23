@@ -16,6 +16,8 @@ Use the live journal. Open the PNG at the `image` path in each response. Use the
 - **Full view** — Follow the light across the picture. Find where an overlap, plane change, join with the background or competing accent weakens that read. Locate the passage and the neighboring shape worth keeping.
 - **Native crop** — Choose a detail that could explain the problem or confirm an intentional effect. Look at the edge, direction and endings of marks, exposed ground, continuity of film and relief. Pair with a protected crop when changing a passage nearby.
 
+When paint body or texture affects the decision, inspect the same native crop under the [raking light used in the swatch sheet](Swatch-sheet.md#try-one-in-the-engine). The standard view shows how the mark reads in the painting. The raking view reveals height variation from the paint and its ground.
+
 ## Choose the highest-value correction
 
 Say where the problem is, what is visible and how a correction would help the brief. Choose one change whose effect you can judge. Use the scale at which the problem first appears to decide whether to rebuild a mass or adjust a local passage.

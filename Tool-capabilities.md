@@ -7,6 +7,8 @@ python3 paint.py capabilities painting.sqlite
 
 Both commands return JSON. In an open `serve` session, send `{"op":"capabilities"}` for the same map with an `ok` field. The read uses saved setup only and skips replay and rendering. `saved_journal` lists the actual brush and tool names, nominal sizes in material pixels, saved profiles and journal engine identity. A null brush profile means the ordinary width-only flat. Use `context` for the verified head and `inventory` for retained paint. `fresh_study` lists current release options and points to their validators.
 
+Open the [native swatch sheet](Swatch-sheet.md) for paired standard and raking views with exact actions you can replay.
+
 ## Choose the contact by the mark
 
 Start with the job and the area you want to affect. A narrow accent needs a different footprint from a lift across a broad veil. Size tools for the painting when you set up a fresh study. On a saved wet passage, try a small fork before applying a new contact across the whole area. Compare the edge and relief as well as the color.

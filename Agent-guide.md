@@ -13,9 +13,11 @@ The saved width describes the nominal flat. For fine marks, make a short pull in
 ## Finish from visual evidence
 
 - **Choose what sets this painting apart.** Let the brief decide where the eye lands, which edges carry the subject, and how a large quiet area differs from the main accent. Before building a stroke routine, choose a handling for each. A lost edge in fog can grow out of a merged wet mass. A hard light on masonry can read through large, clipped planes with a local deposit that catches the light. Compare a second thumbnail arrangement when the most important relationship is still unclear.
-- **Choose what the paint should do.** Before planning a batch of marks, decide where to lay down color, move a wet coat or lift it to reveal the material below. Run `python3 paint.py capabilities` to see the options, or add the journal path for its saved tools. If the contact leaves the wrong edge or relief, compare a suitable alternative on a small fork while the passage is still workable. [Tool capabilities](Tool-capabilities.md) · [A flat and pad on the same wet cloth](evaluation/authoring/Craft-trial.md#why-the-artists-reached-for-flats)
+- **Choose what the paint should do.** Before planning a batch of marks, decide where to lay down color, move a wet coat or lift it to reveal the material below. Use the [native swatch sheet](Swatch-sheet.md) to see which contacts and settings produce the body, edge or texture you want. Run `python3 paint.py capabilities` to see the options, or add the journal path for its saved tools. If the contact leaves the wrong edge or relief, compare a suitable alternative on a small fork while the passage is still workable. [Tool capabilities](Tool-capabilities.md)
 - **Choose what to study.** The [Oil reference atlas](Oil-reference-atlas.md) compares ways to turn a form, light a quiet passage or vary the direction and body of paint. Use its decisions in your own composition and subject.
 - **Judge the painting.** Use [Finish a painting](Finish-a-painting.md) to inspect the actual painting at thumbnail, full view and a selected native crop. Compare a candidate correction against the saved head and keep it if it serves the brief.
+
+Before repeating a treatment chosen for its paint body or texture, open one native crop in both the standard and raking views. Inspect the first mark and its surroundings, then choose pressure, charge and contact for the rest of the passage. [Paired observation requests](Swatch-sheet.md#try-one-in-the-engine)
 
 ## Paint the background in value masses
 

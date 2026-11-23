@@ -67,6 +67,10 @@ Two returning authors worked independently from their assigned brief on the same
 
 Both final journal digests matched after native replay on the coordinator's Mac. Each author verified byte-exact replay on their cloud host. The Mac PNG hashes differ from the originals. The comparison uses one host, matching scales and light, and equal-size native crops centered on each author's detail. Repeat by generating the appropriate blank with `handling_trials.py`, setting its `actions` to the published array, and running `paint.py render`. [Fog actions and receipt](handling-evidence/fog) · [Sun actions and receipt](handling-evidence/sun) · [Matched replay receipt](handling-evidence/comparison.json)
 
+### Preview during authoring
+
+The six completed authoring runs used standard PNG previews for their whole views and working crops. One still-life artist also inspected an unlit rim crop. On these trials' saved setups, the default preview uses subtle shading from deposited paint amount. The raking images for comparison were made after authoring, using actual ground-inclusive free-surface height. Viewing native relief during authoring is an open variable in the choice of tools and settings. The [swatch sheet](../../Swatch-sheet.md) gives artists matched views before they choose a mark and a live request for checking the same light on their own passage.
+
 ### Eight water marks from one charge
 
 Eight water strokes in *Slack Water at the Sluice* used the same fine flat and green mixture. We replayed the passage from revision 300 with the exact same gestures, first with each original load and then with the initial charge only. The brush deposited paint on every pull. With one charge, the thinner later notes sit more quietly in the water. Total deposited volume was 82% of the original, and the brush still held paint after the eighth pull. The original is an option when the later accents need similar weight. The same-load version is an option when they should subside. [Matched native crops](handling-evidence/one-charge-water.png) · [Exact action edit and material receipt](handling-evidence/one-charge-water.json)
