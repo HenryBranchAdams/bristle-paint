@@ -307,6 +307,10 @@ def load_meta(db):
 
 
 TOOL_MAP_GUIDE = "Tool-capabilities.md"
+MAX_PREVIEW_VARIANTS = 4
+MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
+PREVIEW_DIVIDER_WIDTH = 2
+PREVIEW_DIVIDER = b"\x40\x40\x40" * PREVIEW_DIVIDER_WIDTH
 
 
 def capabilities(config=None, history_engine=None):
@@ -338,6 +342,7 @@ def capabilities(config=None, history_engine=None):
             wet_tool_action_schema="engine/engine.py#Engine.apply_wet_tool",
             session_request_schema="engine/paint.py#Session.handle",
             stroke_preview="preview-stroke",
+            stroke_preview_options=dict(max_variants=MAX_PREVIEW_VARIANTS, overlay=True),
             brush_pressure_displacement="pressure_displacement",
         ),
     )
@@ -482,8 +487,8 @@ def fork(source, revision, destination):
     return dict(session=str(destination.resolve()), revision=end)
 
 
-def preview_rgb_change(before, after, crop):
-    """Count changed RGB sites and bound them in material coordinates."""
+def preview_rgb_change(before, after, crop, overlay=None):
+    """Count changed RGB sites and optionally tint those sites in a copy of after."""
     left, top, width, height = crop
     xmin, ymin, xmax, ymax = width, height, 0, 0
     sites = 0
@@ -498,8 +503,22 @@ def preview_rgb_change(before, after, crop):
                 sites += 1
                 xmin, ymin = min(xmin, x), min(ymin, y)
                 xmax, ymax = max(xmax, x + 1), max(ymax, y + 1)
+                if overlay is not None:
+                    # Keep the tint visible even on paint close to the highlight color.
+                    highlight = (255, 54, 184) if after[pos + 1] >= 128 else (255, 224, 58)
+                    for channel, tint in enumerate(highlight):
+                        overlay[pos + channel] = (after[pos + channel] + 3 * tint) // 4
     bounds = [left + xmin, top + ymin, left + xmax, top + ymax] if sites else None
     return dict(changed_sites=sites, bounds_xyxy_exclusive=bounds)
+
+
+def preview_comparison(width, height, panels):
+    """Join already registered RGB crops at native scale."""
+    stride = width * 3
+    rows = (PREVIEW_DIVIDER.join(panel[start:start + stride] for panel in panels)
+            for start in range(0, height * stride, stride))
+    width = width * len(panels) + (len(panels) - 1) * PREVIEW_DIVIDER_WIDTH
+    return png((width, height, b"".join(rows)))
 
 
 class Session:
@@ -748,15 +767,35 @@ class Session:
         return dict(revision=row["rev"], revision_id=row["digest"], image=str(target), **stats)
 
     def preview_stroke(self, message):
-        """Try one stroke and its loading on an isolated copy of the live paint."""
-        fields(message, ("op", "actions", "crop", "light", "guard_crop",
+        """Try stroke and loading alternatives from one saved native state."""
+        fields(message, ("op", "actions", "variants", "overlay", "crop", "light", "guard_crop",
                          "if_revision", "if_revision_id"), "preview-stroke")
-        actions = message.get("actions")
-        if (not isinstance(actions, list) or not actions
-                or any(not isinstance(action, dict) for action in actions)
-                or any(action.get("op") not in ("load", "wipe") for action in actions[:-1])
-                or actions[-1].get("op") != "stroke"):
-            raise ValueError("preview actions must end in one stroke, optionally preceded by loads or wipes")
+        batch = "variants" in message
+        if batch:
+            if "actions" in message:
+                raise ValueError("preview-stroke accepts either actions or variants")
+            variants = message["variants"]
+            if not isinstance(variants, list) or not 1 <= len(variants) <= MAX_PREVIEW_VARIANTS:
+                raise ValueError(f"preview variants must be an array of 1 to {MAX_PREVIEW_VARIANTS} entries")
+            labels = set()
+            for variant in variants:
+                fields(variant, ("label", "actions"), "preview variant")
+                label = variant.get("label")
+                if not isinstance(label, str) or not label.strip() or label in labels:
+                    raise ValueError("preview variant labels must be nonempty and unique")
+                labels.add(label)
+        else:
+            variants = [dict(actions=message.get("actions"))]
+        for variant in variants:
+            actions = variant.get("actions")
+            if (not isinstance(actions, list) or not actions
+                    or any(not isinstance(action, dict) for action in actions)
+                    or any(action.get("op") not in ("load", "wipe") for action in actions[:-1])
+                    or actions[-1].get("op") != "stroke"):
+                raise ValueError("preview actions must end in one stroke, optionally preceded by loads or wipes")
+        overlay_requested = message.get("overlay", False)
+        if not isinstance(overlay_requested, bool):
+            raise ValueError("preview overlay must be a boolean")
         revision_guard = message.get("if_revision")
         if revision_guard is not None:
             number(revision_guard, "if_revision", 0, 2**53-1, True)
@@ -766,7 +805,13 @@ class Session:
         light = message.get("light")
         if light is not None:
             light = light_config(light, self.config["canvas"])
-        guard_fields = ("amount", "free_surface_um") if "ground_map" in self.config["canvas"] else ("amount",)
+        canvas = self.config["canvas"]
+        width, height = crop[2:] if crop is not None else (canvas["width"], canvas["height"])
+        comparison_width = width + len(variants) * (width + PREVIEW_DIVIDER_WIDTH)
+        if batch and comparison_width * height > MAX_PREVIEW_COMPARISON_PIXELS:
+            raise ValueError("preview comparison is too large; choose a smaller crop")
+        guard_fields = ("amount", "free_surface_um") if "ground_map" in canvas else ("amount",)
+        results, after_panels, overlay_panels = [], [], []
         with tempfile.TemporaryFile() as snapshot:
             with self.db:
                 self.db.execute("BEGIN")
@@ -781,29 +826,50 @@ class Session:
                     guard_rgb = reference.pixels(guard, light=light)[2]
                     guard_state = {key: reference.surface(key, guard) for key in guard_fields}
                 native_stream(reference, snapshot, True)
-            snapshot.seek(0)
-            with session_engine(self.config) as trial:
-                native_stream(trial, snapshot, False)
-                trial.tracer_in_use = tagged
-                for action in actions:
-                    trial.apply(action)
-                after = trial.pixels(crop, light=light)
-                result = dict(revision=revision, revision_id=digest, crop=list(rectangle),
-                              rgb_change=preview_rgb_change(before[2], after[2], rectangle),
-                              paint_before=paint_before, paint_after=paint_summary(trial, crop),
-                              trial_stats=trial.stats())
-                if guard is not None:
-                    result["guard"] = dict(
-                        crop=guard,
-                        rgb_equal=guard_rgb == trial.pixels(guard, light=light)[2],
-                        **{key + "_equal": value == trial.surface(key, guard)
-                           for key, value in guard_state.items()},
-                    )
+            for variant in variants:
+                snapshot.seek(0)
+                with session_engine(self.config) as trial:
+                    native_stream(trial, snapshot, False)
+                    trial.tracer_in_use = tagged
+                    for action in variant["actions"]:
+                        trial.apply(action)
+                    after = trial.pixels(crop, light=light)[2]
+                    overlay = bytearray(after) if overlay_requested else None
+                    result = dict(rgb_change=preview_rgb_change(before[2], after, rectangle, overlay),
+                                  paint_after=paint_summary(trial, crop), trial_stats=trial.stats())
+                    if guard is not None:
+                        result["guard"] = dict(
+                            crop=guard,
+                            rgb_equal=guard_rgb == trial.pixels(guard, light=light)[2],
+                            **{key + "_equal": value == trial.surface(key, guard)
+                               for key, value in guard_state.items()},
+                        )
+                if batch:
+                    result["label"] = variant["label"]
+                results.append(result)
+                after_panels.append(after)
+                if overlay is not None:
+                    overlay_panels.append(overlay)
+
         folder = self.previews / ("trial-" + uuid.uuid4().hex)
-        original, candidate = folder / "before.png", folder / "after.png"
+        original = folder / "before.png"
         atomic_write(original, png(before))
-        atomic_write(candidate, png(after))
-        return dict(result, before_image=str(original), image=str(candidate))
+        shared = dict(revision=revision, revision_id=digest, crop=list(rectangle),
+                      paint_before=paint_before, before_image=str(original))
+        for index, (result, after) in enumerate(zip(results, after_panels), 1):
+            candidate = folder / (f"variant-{index:02d}.png" if batch else "after.png")
+            atomic_write(candidate, png((width, height, after)))
+            result["image"] = str(candidate)
+        if overlay_requested:
+            target = folder / "overlay.png"
+            atomic_write(target, preview_comparison(width, height, [before[2], *overlay_panels]) if batch
+                         else png((width, height, overlay_panels[0])))
+            shared["overlay_image"] = str(target)
+        if not batch:
+            return dict(shared, **results[0])
+        comparison = folder / "comparison.png"
+        atomic_write(comparison, preview_comparison(width, height, [before[2], *after_panels]))
+        return dict(shared, variants=results, comparison_image=str(comparison))
 
     def handle(self, message):
         if not isinstance(message, dict):
