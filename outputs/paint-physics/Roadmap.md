@@ -71,6 +71,8 @@ A narrow moving taper improved the claw at native size. The pressure curve alone
 
 A three-way replay on stone and snow compared repeating bright dabs with exposing the underlying plane and placing quieter accents along the form. The blind reader preferred the form-following marks at native size in both crops, with removal just as good in the whole stair painting. The longer stair accent still looks nearly ruled. Check the supporting plane before adding accents and inspect finished guard crops when revising an earlier load or stroke. [Matched shapes and replay](../../evaluation/authoring/Quality-trials.md#test-what-the-accent-contributes)
 
+The matched pool brief produced two replayable originals. The blind reader preferred the guided painting's revealed basin, recessed window and rope fastening. Both still need more coherent cast light across the wall and dry basin, and stronger distinctions between materials at native size. Test the path of light across the receiving planes before adding more texture. [Fresh paintings and finished decisions](../../evaluation/authoring/Quality-trials.md#two-original-paintings-from-the-pool-brief)
+
 ## Evaluation and release checks
 
 The shared runner compares a native material check, matched RGB and height evidence and repeated timing. The paired input replayed identically on two native builds. A separate local run verified the optional FFrames still. Extend those reports through the existing regression, journal, render and workload runners. [List, run and compare](../../evaluation/README.md) · [Cloud work and branch ownership](Tool-development.md#remaining-roadmap)

@@ -480,3 +480,26 @@ On the spruce, remove the three final cream contacts and let the pale underpaint
 The blind reader put the form-following snow first at both scales. Its broken diagonal receded behind the fox and gave the cap more direction than removal alone. For the stair, removal and the form-following version tied at whole size. The thin lip read best at native size, with the longest section close to a ruled line. All variants still have unresolved secondary forms, including rounded snow clumps and weak separation between some stone risers. [Blind snow plate](quality-evidence/terminal-shape/fox/accents-blind.png) · [Blind stone plate](quality-evidence/terminal-shape/stairs/accents-blind.png)
 
 These are saved alternatives. The replacements changed 5,087 snow-crop pixels and 3,811 stone-crop pixels. In the omission control, the near paw changed in four finished RGB pixels, and the stair socket kept its RGB while changing in small amounts of paint. At the first affected landing in each guard, the previous replacement load had reset the measured brush stores to the same amounts across the two versions. The landing then left slightly different amounts in the stores. Check the finished guard even when the revised area seems isolated and the later load is unchanged. Replay `fox` or `stairs` with `--variant quiet-accents` or `--variant plane-accents`. The latter rebuilt through the public CLI with the same decoded pixels as the comparison. [Snow native receipt](quality-evidence/terminal-shape/fox/accents-receipt.json) · [Stone native receipt](quality-evidence/terminal-shape/stairs/accents-receipt.json)
+
+### Two original paintings from the pool brief
+
+Two fresh artists used the same engine and brief. Both painted from imagination using the public tools. Each chose the composition, canvas, brushes and working process. One used the published guide. The other also got the following direction.
+
+> When short repeated accents dominate a quiet secondary form, see it first as a connected light or shadow plane; let selected accents appear where material actually turns, overlaps or catches light. Quiet endpoints where texture needs to recede. Purposeful repetition is welcome when it describes the subject.
+
+Their brief was “A high window, just beyond reach, throws winter light onto the interior of an empty indoor public swimming pool. A sagging lane rope crosses the shallow end of the drained basin. Let the building feel inhabited by whatever has just left it.” *After the Whistle* used 406 strokes on 800 × 552. *After the Last Length*, the guided work, used 367 on 1152 × 864. Both final PNGs reproduced byte for byte after export, and the archived recipes rebuild the exported studies exactly. [After the Whistle](quality-evidence/quiet-accents/whistle/selected.png) · [After the Last Length](quality-evidence/quiet-accents/last-length/selected.png)
+
+A fresh reader preferred the guided painting in the whole and in both native details. Its recessed window and connected rope fitting read more clearly, and the exposed walls, corner, ladder and drain establish an empty basin. *After the Whistle* gave the light more prominence. Its floor stripes can look like reflections in water. The close-ups show form at each study's own native size under matched lighting. Differences in artist, brush kit and canvas size limit what this pair can establish about the instruction. [Whole](quality-evidence/quiet-accents/whole-blind.png) · [Window](quality-evidence/quiet-accents/window-blind.png) · [Anchorage](quality-evidence/quiet-accents/anchor-blind.png)
+
+The guided artist rejected a floor pass that joined the tile strokes and covered part of the rope. The selected fork leaves the rope continuous, cools the wall and reworks the attachment. Both paintings still show similar rounded brush landings across different materials, and the guided painting needs a clearer change in the shape of the winter light at each plane. The next comparison should use light and shadow across the wall, coping and dry floor to test whether a quiet passage can explain the space. [Native floor decision](quality-evidence/quiet-accents/last-length/floor-comparison.png)
+
+To rebuild the studies, run the commands below from the repository root. Use `--variant block-in` or `--variant before-finish` to see the earlier states. The `last-length` recipe also has `--variant rejected-floor`.
+
+```sh
+python3 evaluation/authoring/edge_turn_replay.py whistle work/whistle.json
+python3 evaluation/authoring/edge_turn_replay.py last-length work/last-length.json
+python3 paint.py render work/whistle.json work/whistle.png
+python3 paint.py render work/last-length.json work/last-length.png
+```
+
+[Whistle replay receipt](quality-evidence/quiet-accents/whistle/replay-receipt.json) · [Last Length replay receipt](quality-evidence/quiet-accents/last-length/replay-receipt.json)

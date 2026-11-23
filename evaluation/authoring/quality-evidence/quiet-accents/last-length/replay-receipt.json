@@ -1,0 +1,82 @@
+{
+  "source_head": {
+    "revision": 709,
+    "revision_id": "54e4e6ac5c42df644b01e27bd934aaa36ea4afd428668eca6ebc47cf82b41519"
+  },
+  "archived_study_equals_public_export": true,
+  "independent_png_bytes_match": true,
+  "png_sha256": "7af5780e8a5e92aabd30646a87b4eef02a7771ff49654a9c5f6c67bf5b94ec51",
+  "public_export_sha256": "b03c75d10b482b02250bbff0a0680c8765c73e6139da74f39252d51fe16c24d3",
+  "native_renders": {
+    "whole": {
+      "decoded_rgb_sha256": "9a14ee1f838d80891fa955bc04d333221dfb9b7278ffe9e5d7d9402a9b0ba5fc",
+      "crop": null,
+      "width": 1152,
+      "height": 864
+    },
+    "default": {
+      "decoded_rgb_sha256": "29f1c89479e002794dde2b9457e30bb9269a3b539fcce99b5426d0bd9b03048f",
+      "crop": null,
+      "width": 1152,
+      "height": 864
+    },
+    "window-standard": {
+      "decoded_rgb_sha256": "be56b371a4ca7a598394cc701a8b04573cc5389ff2a985de7408388201f62c16",
+      "crop": [
+        676,
+        55,
+        370,
+        267
+      ],
+      "width": 370,
+      "height": 267
+    },
+    "window-raking": {
+      "decoded_rgb_sha256": "fa084317bd298b0df0f8b0684c1b7a177a07532a3e86d68fd56cf4a9145ebbf4",
+      "crop": [
+        676,
+        55,
+        370,
+        267
+      ],
+      "width": 370,
+      "height": 267
+    },
+    "anchor-standard": {
+      "decoded_rgb_sha256": "554578a03cc36b4ce9f9ebb7cc5a017df83d3a8112a73f595ad52e338b4eea5d",
+      "crop": [
+        752,
+        442,
+        378,
+        298
+      ],
+      "width": 378,
+      "height": 298
+    },
+    "anchor-raking": {
+      "decoded_rgb_sha256": "c5c2f7c8d2d0d39f6a0a0b4979222912347b90ce493654ab524aa665caa8bb4a",
+      "crop": [
+        752,
+        442,
+        378,
+        298
+      ],
+      "width": 378,
+      "height": 298
+    }
+  },
+  "lights": {
+    "standard": {
+      "azimuth_deg": 240,
+      "elevation_deg": 45,
+      "ambient": 0.82
+    },
+    "raking": {
+      "azimuth_deg": 245,
+      "elevation_deg": 24,
+      "ambient": 0.53
+    }
+  },
+  "brush_count": 8,
+  "balance_error": -0.030593
+}
