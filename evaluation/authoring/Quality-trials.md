@@ -132,6 +132,10 @@ The artist chose a wind-filled sheet arcing between two figures at dusk. They lo
 
 The 480 × 300 prepared blank is the `laundromat` setup above. Use the same replay steps with [the preserved Hold Fast actions](quality-evidence/held-out/hold-fast/actions.jsonl). All displayed pixels matched on the independent export replay. [Replay and native crop checks](quality-evidence/held-out/hold-fast/render-verification.json)
 
+An independent reader observed that the sheet seemed to pass beside the right hand. A five-stroke repair concentrated the pale rim and the warm note at the grip. The reviewer saw both versions at matched scale without knowing their order and called this a tie. The accent changed, and the pinch still read unclearly. [First grip comparison](quality-evidence/held-out/hold-fast/grip/comparison-grip.png) · [First repair receipt](quality-evidence/held-out/hold-fast/grip/verification.json)
+
+The next fork moves the gripping silhouette inward, separates the wrist from the face and carries a pale wedge between two parts of the hand. The overlap is stronger at native size. The tension in the grip remains soft in the whole painting. Replay reproduced all 144,000 pixels, and the left figure and sheet crest matched their original RGB. Both repairs can be recreated by appending their separate action suffixes to the original Hold Fast study. [Three-way native comparison](quality-evidence/held-out/hold-fast/grip-structure/comparison-native.png) · [Structural repair receipt](quality-evidence/held-out/hold-fast/grip-structure/verification.json) · [Structural repair actions](quality-evidence/held-out/hold-fast/grip-structure/repair-actions.jsonl)
+
 ### Harbor Thaw
 
 ![Harbor Thaw, melting ice on a stone sill with a harbor light in the distance](quality-evidence/held-out/harbor-thaw/harbor-thaw.png)
@@ -140,4 +144,24 @@ A different artist used the broad, split-charge pull to soften sky joins and a c
 
 The 300 × 480 prepared blank is the `orange` setup. Follow the same replay steps with [the retained Harbor Thaw actions](quality-evidence/held-out/harbor-thaw/actions.jsonl). The compact reconstruction and the exported study both reproduced the selected revision 313 PNG byte for byte on the original kernel.
 
+An independent reader located the weakest visible join where the blue face turns into the side and meets the stone. A six-stroke fork darkens part of the contact, carries a continuous change of plane down toward the corner and reserves one short light at the wet tip. The blind comparison preferred the corrected corner slightly. The faces converge into the drip more clearly, and the transition from ice to pooled water remains soft. The distant harbor crop matched in albedo, raking color and free-surface height. The full portable replay matched byte for byte. [Matched native comparison](quality-evidence/held-out/harbor-thaw/corner/native-comparison.png) · [Replay receipt](quality-evidence/held-out/harbor-thaw/corner/receipt.json) · [Six-stroke repair actions](quality-evidence/held-out/harbor-thaw/corner/repair-actions.jsonl)
+
 Both new briefs produced original decisions about scale, color and composition. The same technique had a clear use on wax, cloth and a sky passage. The guide now makes it discoverable alongside native footprint checks, while repeated background marks and provisional secondary forms remain a visible quality limit. A larger daylight pair uses the same 640 × 800 setup and brief to test more room for fine marks and a more explicit local check for material differences.
+
+### Daylight and larger forms
+
+The two daylight artists start with the same 640 × 800 blank and a brief about a green enamel watering can, terracotta and basil. One uses the existing guide at `dcc8985`. The other also receives the [material finish amendment](Material-finish-candidate.md) and the optional timed path helper. Both have a 24-minute working target. The larger blank extends the same prepared height map by reflection at the original 50 µm pitch and adds a nominal 92-pixel flat. This pair can compare authors on a common larger setup. A separate matched comparison at two sizes would be needed to isolate the effect of canvas area.
+
+```sh
+python3 evaluation/authoring/studio_trial.py work/daylight-blank
+```
+
+![Two original daylight still lifes painted on the same 640 by 800 kit](quality-evidence/daylight/whole.png)
+
+The blind reader preferred A, *The Hour of Watering*, overall. The open handle, nested rim curves and separate pot establish the objects quickly. Repeated brush tracks make parts of the enamel look fluted, and the wall can compete with the plant. B, *The Afternoon Watering*, has a quieter wall and a more legible distinction between reflective enamel, matte clay and softer leaves at picture size. Its handle merges into the foliage and the opening breaks into segments at native size. The reviewer found remaining finish defects in both. The visual tradeoff resembles the bicycle pair. The added instructions gave the later artist useful material decisions and did not produce a clear advantage in finished quality across these independent assignments. [Native enamel](quality-evidence/daylight/enamel.png) · [Native clay and basil](quality-evidence/daylight/clay-and-plant.png) · [Assignments and replay hashes](quality-evidence/daylight/receipt.json)
+
+Both action lists are retained in the [daylight evidence folder](quality-evidence/daylight). Build the blank with `studio_trial.py`, use `studio-blank.json` in the earlier replay steps and load the desired A or B action list. Both portable studies matched all 512,000 rendered pixels on the original build.
+
+## Earlier structural decisions
+
+The blind reviews repeatedly point to openings, overlapping shapes and contact with a supporting plane. Local paint handling resolved part of each problem. Broad color and texture were already useful before the joins needed correction. The next candidate makes the [early structure check](Structure-candidate.md) explicit on the actual painted block-in. Test the can's opening and handle together in the existing daylight composition, then give the workflow to a new artist on an unrelated brief. Record whether overlapping forms read early and whether the improvement survives later paint and revision. Keep finished quality and material realism in the visual review.

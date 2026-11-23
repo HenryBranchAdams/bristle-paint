@@ -57,7 +57,7 @@ An agent starts an original painting from the brief and imagination, chooses too
 
 The floodgate follow-up produced distinct layouts and handling from fog and sun briefs with the same kit. Both artists still reloaded frequently. The same-load water comparison gives artists an executable way to choose when the later marks should keep their strength or fade. [Contrasting briefs and eight matched pulls](../../evaluation/authoring/Craft-trial.md#test-whether-handling-follows-the-brief)
 
-The active quality work starts with the candle and saucer in *The Last Curl*. Preserve the smoke while rebuilding the quiet objects' form, edges and contact. Carry techniques that survive the comparison into fresh paintings on different briefs. Review the whole and the weaker native passages before promoting a technique into the default guide. [Quality trial plan](../../evaluation/authoring/Quality-trials.md)
+The active quality work used *The Last Curl* to rebuild the candle and saucer while preserving the smoke's RGB and height. The native curved-edge and split-charge techniques now have replayable evidence across different forms. Blind bicycle and daylight comparisons still found coarse endings or weak joins at native size. The next test checks that openings, overlaps and physical support read in the painted block-in, then follows those shapes through the finish in fresh paintings. [Quality trials and replay evidence](../../evaluation/authoring/Quality-trials.md)
 
 ## Evaluation and release checks
 
