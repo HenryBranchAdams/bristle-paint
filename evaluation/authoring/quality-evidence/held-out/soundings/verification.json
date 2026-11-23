@@ -1,0 +1,109 @@
+{
+  "revision": 767,
+  "revision_id": "37d12103136500dfd6e60bff6f366c98601af899bba701599afe4fe7e0ca914a",
+  "kernel": "b5829fc333f6fc1a",
+  "actions": {
+    "load": 378,
+    "stroke": 388,
+    "wait": 1
+  },
+  "setup_only_change": {
+    "canvas.paper": "#778581"
+  },
+  "decoded_replay": {
+    "size": [
+      640,
+      800
+    ],
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "final_native_crops": {
+    "Soundings-hull-native.png": {
+      "crop": [
+        168,
+        264,
+        329,
+        344
+      ],
+      "size": [
+        329,
+        344
+      ],
+      "changed_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "Soundings-mooring-native.png": {
+      "crop": [
+        85,
+        473,
+        270,
+        187
+      ],
+      "size": [
+        270,
+        187
+      ],
+      "changed_pixels": 0,
+      "max_channel_delta": 0
+    },
+    "Soundings-water-contact-native.png": {
+      "crop": [
+        174,
+        254,
+        389,
+        389
+      ],
+      "size": [
+        389,
+        389
+      ],
+      "changed_pixels": 0,
+      "max_channel_delta": 0
+    }
+  },
+  "matched_early_contact": {
+    "size": [
+      389,
+      389
+    ],
+    "changed_pixels": 51102,
+    "max_channel_delta": 71
+  },
+  "matched_finish_mooring": {
+    "size": [
+      270,
+      187
+    ],
+    "changed_pixels": 24825,
+    "max_channel_delta": 103
+  },
+  "matched_finish_stern_with_lower_water": {
+    "size": [
+      184,
+      169
+    ],
+    "changed_pixels": 179,
+    "max_channel_delta": 27
+  },
+  "matched_finish_protected_stern": {
+    "crop": [
+      337,
+      254,
+      184,
+      155
+    ],
+    "size": [
+      184,
+      155
+    ],
+    "changed_pixels": 0,
+    "max_channel_delta": 0
+  },
+  "sha256": {
+    "Soundings.sqlite": "65e2a7ced1d0692f591c866c634bf478dd672185456a3f3fe0a52716cbe2424b",
+    "Soundings.json": "f6485935f89eb225e7bcb802a377e3f0f03f9250419c103f20fcab5b36a1e3e6",
+    "Soundings.png": "a92aed72bd5ce3d917b48784de052e3aa220e9713d0fa52cc0b59325d87df2a6",
+    "Soundings-independent-replay.png": "a92aed72bd5ce3d917b48784de052e3aa220e9713d0fa52cc0b59325d87df2a6"
+  }
+}

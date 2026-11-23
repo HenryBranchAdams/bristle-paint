@@ -22,6 +22,8 @@ For original work, use the brief, your imagination and what appears in your own 
 - **Check a key treatment before repeating it.** Decide whether this passage needs new paint, a wet join or paint lifted away. Open the same native crop in standard and raking light if body or texture drives the decision. Use the result to choose contact, pressure and charge for the next strokes. [Paired observation requests](Swatch-sheet.md#try-one-in-the-engine)
 - **Choose the last consequential edit from the whole.** Look at the full painting and a native detail together. Point to the specific edge, light or shape that weakens the intended read and name a passage worth keeping. Try the edit on a fork when two outcomes are plausible. Keep the version that reads better at the size the painting will be seen. [Finish a painting](Finish-a-painting.md)
 
+If you still have two plausible readings of an important connection, a fresh reader can see the brief and the actual painted block-in. Ask what reads first and which single relationship remains unclear. Use that observation to choose your own correction before committing the detailed marks. [Early reader trial](evaluation/authoring/Quality-trials.md#soundings)
+
 ## Paint the background in value masses
 
 Decide which part of the background catches the light, which recedes, and where it needs to support the subject's edge. Name those shapes before writing the stroke routine. A quiet wall might need a cool shadow and one broad patch of reflected light. A court needs a receding plane and room for the cast shadow.
@@ -51,7 +53,7 @@ These seven actions fit a fresh 600 × 300 `--oil-fast` journal. Blue is tagged 
 {"op":"inventory","brush":"flat","bins":8}
 ```
 
-`load` replaces the specified charge by default. Use `mode: "topup"` to add paint to the current charge. A `range` such as `[0,0.5]` follows the ferrule through rotation and works with `load` or `wipe`. Use a fractional wipe to trim a color or keep one edge charged. `inventory` reports the brush stores. Its bins help you find which side has paint left.
+`load` replaces the specified charge by default. Use `mode: "topup"` to add paint to the current charge. A `range` such as `[0,0.5]` follows the ferrule through rotation and works with `load` or `wipe`. A ranged replacement leaves older paint outside the charged area. When the next accent needs a clean color, wipe the whole brush before the partial load. Use a fractional wipe to trim a color or deliberately keep one edge charged. `inventory` reports the brush stores. Its bins help you find which side has paint left.
 
 If light pulls fade on one edge, check the stored charge before reloading. Positive lean favors the end of the brush range near 1 and negative lean favors the end near 0. Try the fuller edge on a test strip or a fork and check the next two pulls from the same brush. On a selectively topped-up brush, staying on the charged edge can give a stronger mark. [Compared pulls and a painted passage](outputs/paint-physics/Light-contact.md#put-the-other-edge-down-on-the-next-pull)
 

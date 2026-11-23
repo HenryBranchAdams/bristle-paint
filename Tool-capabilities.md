@@ -34,7 +34,7 @@ Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --
 {"op":"observe","crop":[45,55,155,90],"paint_summary":true}
 ```
 
-`load` defaults to replacement. Use `mode: "topup"` to add paint within remaining capacity. Brush ranges follow the ferrule as it turns. A fractional `wipe` sends retained paint to disposal. Lifting from the canvas uses a `stroke`. A named knife or sponge accepts a simple color load. A pad acquires paint from the canvas. Wet tools accept whole-store fractional wipes and a single retained mixture per tool. Ferrule ranges and tip/coat controls are brush-specific, as are per-bristle traces.
+`load` defaults to replacement within the specified range, with any feathering at its edges. Paint outside the charged area stays on the brush. Use `mode: "topup"` to add paint within remaining capacity. Brush ranges follow the ferrule as it turns. A fractional `wipe` sends retained paint to disposal. Lifting from the canvas uses a `stroke`. A named knife or sponge accepts a simple color load. A pad acquires paint from the canvas. Wet tools accept whole-store fractional wipes and a single retained mixture per tool. Ferrule ranges and tip/coat controls are brush-specific, as are per-bristle traces.
 
 ## Configure alternatives on a fresh study
 

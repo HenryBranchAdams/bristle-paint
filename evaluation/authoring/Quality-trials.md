@@ -186,6 +186,24 @@ Regenerate the shared 640 × 800 blank with `studio_trial.py`, then add the [pre
 
 An independent artist used the ordinary guide on the same brief and blank. They chose stronger perspective and more specific tread. The blind reviewer preferred *After the Shower* for the clarity of the two openings, separation and contact with the tile. They found conspicuous parallel tracks and repeated accent endings in both studies. This is one positive trial of the early structure check, with visible finish defects in both paintings. It supports putting the early check within reach in the default guide. The next tests include an unrelated composition and one blind first read of the painted block-in before the artist proceeds. [Native tipped boots](quality-evidence/held-out/rain-boots/paired/focal.png) · [Native upright boots](quality-evidence/held-out/rain-boots/paired/secondary.png) · [Native floor](quality-evidence/held-out/rain-boots/paired/floor.png) · [Assignments and exact control actions](quality-evidence/held-out/rain-boots/paired)
 
+### The Thaw Line
+
+![The Thaw Line, outdoor stone steps rising to an open green door](quality-evidence/held-out/snowmelt/the-thaw-line.png)
+
+The artist chose a gray-violet prepared tone and built the aperture, projecting lower edge of the door and rail joints into the actual block-in. At full view the doorway and rail make the depth easy to read. The blind reviewer found that several meltwater marks still float across weak tread and riser boundaries at native size. The wall gives the doorway space and retains some repeated brush sweeps when opened close. The next detail test follows one path of water through two stair edges while preserving the door and wall. [Native block-in comparison](quality-evidence/held-out/snowmelt/structure-native.png) · [Matched finish](quality-evidence/held-out/snowmelt/finish-native.png)
+
+An unwiped narrow reload dragged old green into the stone from the uncharged side of the fine flat. A clean repeat resolved the unwanted carry. Both this artist and the rain-boot artist caught that behavior in native comparison, so the guide now describes exactly what a ranged replacement leaves on the brush. On this brass mark, a 24% charged area gave a median visible span of 14 rows compared with 16.5 for the full charge. The finish keeps the thinner accent, together with actual paint on the prepared support. [Rejected green carry](quality-evidence/held-out/snowmelt/ferrule-carry-native.png) · [Measured native brass comparison](quality-evidence/held-out/snowmelt/fine-brush-native.png)
+
+To replay the selected study, build the 640 × 800 blank and set `canvas.paper` to `#807d80`. Add the [saved actions](quality-evidence/held-out/snowmelt/actions.jsonl). The export reproduced all 512,000 rendered pixels and the saved material planes byte for byte. [Verification receipt](quality-evidence/held-out/snowmelt/verification.json)
+
+### Soundings
+
+![Soundings, a wooden rowboat pulled partway onto a tidal slip](quality-evidence/held-out/soundings/Soundings.png)
+
+A fresh reader saw only the brief and the actual block-in at revision 188. The boat read, while the slip and water met so gradually that it looked fully ashore. The author let the water pass behind the hull and emerge beside the stern, then protected that relationship while refining the plank turns and the slack rope. A different blind reader preferred revision 250 over 188 for that contact and could still see it in the finished revision 767. The final reads as a coherent loose study. The bow has a soft sense of weight, and similar short marks at the waterline and rail weaken the material differences at native scale. [Early A/B](quality-evidence/held-out/soundings/block-in.png) · [Feedback received](quality-evidence/held-out/soundings/first-reader.json) · [Native hull](quality-evidence/held-out/soundings/Soundings-hull-native.png) · [Native mooring](quality-evidence/held-out/soundings/Soundings-mooring-native.png)
+
+Set `canvas.paper` to `#778581` on the same 640 × 800 blank and add the [saved actions](quality-evidence/held-out/soundings/actions.jsonl). The exported study reproduced the entire selected PNG byte for byte. All captured final crops register with the corresponding full view. [Replay verification](quality-evidence/held-out/soundings/verification.json)
+
 ### Quiet painted fields
 
 ![The same blue-gray brush field over light and toned ground, with a separate trial of four wet joins](quality-evidence/quiet-fields/quiet-fields.png)
