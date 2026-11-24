@@ -137,7 +137,10 @@ def compare(out):
         case = report["marks"][flick.number] = {}
         pictures = [flick.photo]
         for law in ("receding_contact", flick.doc["wet_exchange"]):
-            image, change, heights, row = flick.replay(law=law)
+            image, change, heights, ledger = flick.replay(law=law)
+            # Keep the archived four-lift receipt reproducible as the study gains measurements.
+            row = {key: ledger[key] for key in ("split_volume", "next_prints", "final_volume_residual",
+                                                "final_tracer_residual")}
             rendered = flick.contrast(change)
             for name, mask in flick.areas.items():
                 row[name] = dict(filmed_mean=float(flick.observed[mask].mean()), rendered_mean=float(rendered[mask].mean()),
