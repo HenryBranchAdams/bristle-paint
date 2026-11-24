@@ -59,6 +59,7 @@ class Capabilities(unittest.TestCase):
                 "flat": {"width": context["brushes_px"]["flat"], "profile": None},
             })
             self.assertEqual(setup["tools"], {})
+            self.assertEqual(setup["cell_pitch_um"], context["canvas"]["cell_pitch_um"])
 
             run = cli("serve", journal, "--context", commands=trial)
             replies = [json.loads(line) for line in run.stdout.splitlines()]
@@ -68,6 +69,33 @@ class Capabilities(unittest.TestCase):
             self.assertEqual(json.loads(cli("capabilities", journal).stdout), live)
             reopened = cli("serve", journal, "--context", commands=trial.splitlines()[-2] + "\n")
             self.assertEqual(json.loads(reopened.stdout.splitlines()[-1]), replies[-2])
+
+    def test_new_agent_can_run_the_discovered_examples(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            study, journal = folder / "small.json", folder / "paint.sqlite"
+            study.write_text(json.dumps(dict(format="bristle-paint/2", canvas=dict(width=73, height=41),
+                                            brushes={"small": 8}, actions=[])))
+
+            def serve(*requests, options=()):
+                lines = "".join(json.dumps(item) + "\n" for item in requests)
+                return [json.loads(line) for line in cli("serve", journal, *options, commands=lines).stdout.splitlines()]
+
+            ready, = serve(options=("--study", study))
+            _, catalog = serve(ready["discover"])
+            self.assertEqual(catalog["saved_journal"]["canvas_px"], [73, 41])
+            self.assertNotIn("capture-relief", catalog["painting_operations"])
+            _, *cards = serve(*(dict(catalog["describe"], operation=name) for name in catalog["painting_operations"]))
+            self.assertTrue(all(c["ok"] for c in cards))
+            stroke = next(c for c in cards if c["operation"] == "stroke")
+            self.assertEqual(json.loads(cli("capabilities", journal, "--operation", "stroke").stdout),
+                             {k: v for k, v in stroke.items() if k != "ok"})
+            self.assertTrue(all(0 <= x < 73 and 0 <= y < 41 for _, x, y, *_ in stroke["example"]["points"]))
+            _, *results = serve(*(c["example"] for c in cards if "example" in c))
+            self.assertTrue(all(row["ok"] for row in results), results)
+            _, error = serve(dict(catalog["describe"], operation="missing"))
+            self.assertFalse(error["ok"])
+            self.assertIn("preview-stroke", error["error"])
 
     def test_configured_study_and_archived_kernel(self):
         guide = (ROOT / "Tool-capabilities.md").read_text()

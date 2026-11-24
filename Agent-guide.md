@@ -177,7 +177,7 @@ Use `preview-stroke` to try a landing, lift, or new contact at the live head. Su
 
 Open `before_image` and `image` at native size. `rgb_change` counts the visible changes and gives their canvas bounds within the requested crop. The optional guard tests exact RGB, paint amount and, on a mapped ground, free-surface height. Use the same `light` setting for both views when checking relief. `trial_stats` includes simulated pickup, deposition and retained paint.
 
-The trial uses a temporary copy of the live native state, including the wet layers and held charge. This uses memory for a second canvas while the stroke runs. The reply identifies the source head. Send the chosen actions as normal guarded edits to add them to the journal.
+The trial uses a temporary copy of the wet layers and held charge. To keep it, send the returned `keep` object verbatim. For named alternatives, send `variants[i].keep` from the one you choose. The engine records the ordinary actions together and checks that the painting still matches the one you saw.
 
 To compare paint loads or pressure profiles, send `variants` in place of `actions`. Name each alternative and give it its own load, wipe and stroke sequence. Each sequence starts from the same head with its original wet paint and retained charge.
 

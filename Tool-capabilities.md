@@ -3,9 +3,12 @@
 ```sh
 python3 paint.py capabilities
 python3 paint.py capabilities painting.sqlite
+python3 paint.py capabilities painting.sqlite --operation stroke
 ```
 
-Both commands return JSON. In an open `serve` session, send `{"op":"capabilities"}` for the same map with an `ok` field. The read uses saved setup only and skips replay and rendering. `saved_journal` lists the actual brush and tool names, nominal sizes in material pixels, saved profiles and journal engine identity. A null brush profile means the ordinary width-only flat. Use `context` for the verified head and `inventory` for retained paint. `fresh_study` lists current release options and points to their validators.
+These commands return JSON. In an open `serve` session, send `{"op":"capabilities"}` for the same map with an `ok` field. The read uses saved setup only and skips replay and rendering. `saved_journal` lists the actual brush and tool names, nominal sizes in material pixels, saved profiles and journal engine identity. A null brush profile means the ordinary width-only flat. Use `context` for the verified head and `inventory` for retained paint. `fresh_study` lists current release options and points to their validators.
+
+Ask for an operation by name with `{"op":"capabilities","operation":"stroke"}`. Pose coordinates and examples use the journal's native pixels. A `preview-stroke` reply includes a `keep` request for each candidate. Send the chosen object verbatim to save its loads, wipes and stroke together. Another edit to the painting makes an unused choice stale. A retry of a saved choice returns its original revision. The local choice receipts live beside the previews and survive closing and reopening the journal.
 
 Open the [native swatch sheet](Swatch-sheet.md) for paired standard and raking views with exact actions you can replay.
 

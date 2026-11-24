@@ -314,26 +314,103 @@ MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
 PREVIEW_DIVIDER = b"\x40\x40\x40" * PREVIEW_DIVIDER_WIDTH
+# The released stroke editors and their example arguments.
+STROKE_EDIT_EXAMPLES = {
+    "shape-lift": dict(last_ms=75, exponent=2),
+    "turn-lift": dict(widths=.5, degrees=35),
+    "taper": dict(widths=1),
+    "set-pressure": dict(peak=.3),
+    "retime": dict(start_ms=0, end_ms=200, speed=.75),
+    "move-stroke": dict(by_widths=[0, .5]),
+    "orient": dict(rotation_fraction=.5),
+    "resample": dict(hz=60),
+}
+STROKE_EDITS = tuple(STROKE_EDIT_EXAMPLES)
 
 
-def capabilities(config=None, history_engine=None):
+def painting_requests(config):
+    """Small, runnable examples in this painting's coordinate system."""
+    canvas = config["canvas"]
+    w, h = canvas["width"], canvas["height"]
+    load = dict(op="load", color="#ad6343", amount=.8)
+    stroke = dict(op="stroke", points=[[0, w*.25, h*.5, .6, 80],
+                                       [200, w*.5, h*.5, .6, 90],
+                                       [280, w*.75, h*.5, 0, 105]])
+    pose = ["time_ms", "x_px", "y_px", "pressure", "ferrule_degrees", "optional_lean"]
+    cards = {
+        "context": dict(example=dict(op="context"),
+                        returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action."),
+        "load": dict(example=dict(load, id="load-1"),
+                     controls="Use a #rrggbb color and an amount from 0 to 1. Select a range across the brush "
+                              "from 0 to 1. The topup mode retains existing paint.",
+                     optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2)),
+        "stroke": dict(example=dict(stroke, id="stroke-1"), pose=pose, pressure_range=[0, 1], lean_range=[-1, 1],
+                       controls="Time starts at 0 and increases. Pixels run right and down. Zero pressure lifts "
+                                "the brush. At 0 degrees the ferrule spans left to right. Positive lean bears "
+                                "on the edge at ferrule range 1."),
+        "wipe": dict(example=dict(op="wipe", id="wipe-1", fraction=.5),
+                     controls="Remove a fraction from 0 to 1 of the paint held on the implement."),
+        "wait": dict(example=dict(op="wait", id="wait-1", seconds=10),
+                     controls="Advance the painting's drying clock in seconds."),
+        "inventory": dict(example=dict(op="inventory"),
+                          returns="Retained paint. Pass brush or tool to inspect another implement."),
+        "observe": dict(example=dict(op="observe", paint_summary=True),
+                        returns="A PNG of the current paint. A crop is [left, top, width, height] in native pixels."),
+        "measure": dict(example=dict(op="measure"),
+                        returns="A ZIP of native paint fields. Set crop to measure a region."),
+        "preview-stroke": dict(
+            example=dict(op="preview-stroke", variants=[dict(label="trial", actions=[load, stroke])]),
+            controls=f"Try 1 to {MAX_PREVIEW_VARIANTS} labeled variants. Each takes optional loads or wipes "
+                     "followed by one stroke. Omit edit IDs inside a trial.",
+            returns="Open comparison_image for the original and alternatives in order. Send a variant's keep object to paint it."),
+        "keep-preview": dict(
+            request_from="variants[].keep or the single trial's keep",
+            returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision."),
+    }
+    if "charge_calibration" in config:
+        cards["weigh"] = dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
+        cards["load"]["calibrated_dose"] = "A brush can take mass_mg in place of amount."
+    if "ground_map" in canvas:
+        cards["observe"]["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
+        if min(w, h) >= 2:
+            cards["capture-relief"] = dict(example=dict(op="capture-relief", output="work/my-surface"),
+                                           returns="Writes native color and physical height to a new directory for relighting.")
+    for name, parameters in STROKE_EDIT_EXAMPLES.items():
+        cards[name] = dict(example=dict(op=name, stroke=stroke, **parameters),
+                           returns="The edited stroke, ready to preview or paint.")
+    return cards
+
+
+def capabilities(config=None, history_engine=None, *, operation=None):
     """Describe released choices and, optionally, a journal's fixed setup."""
+    cards = painting_requests(config if config is not None else oil_starter())
+    if operation is not None:
+        if not isinstance(operation, str) or operation not in cards:
+            raise ValueError(f"choose a painting operation from {', '.join(cards)}")
+        return dict(operation=operation, **cards[operation])
     saved = None
     if config is not None:
+        canvas = config["canvas"]
         widths = config["brushes"]
         profiles = config.get("brush_profiles", {})
         saved = dict(
             engine=history_engine,
             format=config["format"],
             default_brush="flat" if "flat" in widths else next(iter(widths)),
+            canvas_px=[canvas["width"], canvas["height"]],
             brushes={name: dict(width=width, profile=profiles.get(name))
                      for name, width in widths.items()},
             tools=config.get("tools", {}),
             calibrated_charge="charge_calibration" in config,
         )
+        if "ground_map" in canvas:
+            saved["cell_pitch_um"] = 1000 * canvas["ground_map"]["mm_per_unit"] / canvas.get("pixels_per_unit", 1)
     return dict(
         guide=TOOL_MAP_GUIDE,
         saved_journal=saved,
+        painting_operations=list(cards),
+        describe=dict(op="capabilities", operation="stroke"),
+        edits="Give each direct edit its own id. Use brush or tool to name an implement, or omit both for the default flat.",
         revision_commands={"single_stroke": "revise-stroke", "stroke_group": "revise-strokes"},
         fresh_study=dict(
             format=runtime.FORMAT,
@@ -859,10 +936,14 @@ class Session:
         atomic_write(original, png(before))
         shared = dict(revision=revision, revision_id=digest, crop=list(rectangle),
                       paint_before=paint_before, before_image=str(original))
-        for index, (result, after) in enumerate(zip(results, after_panels), 1):
+        for index, (variant, result, after) in enumerate(zip(variants, results, after_panels), 1):
             candidate = folder / (f"variant-{index:02d}.png" if batch else "after.png")
             atomic_write(candidate, png((width, height, after)))
             result["image"] = str(candidate)
+            receipt = encode(dict(revision=revision, revision_id=digest, actions=variant["actions"])).encode()
+            token = hashlib.sha256(receipt).hexdigest()
+            atomic_write(self.previews / "choices" / (token + ".json"), receipt)
+            result["keep"] = dict(op="keep-preview", token=token)
         if overlay_requested:
             target = folder / "overlay.png"
             atomic_write(target, preview_comparison(width, height, [before[2], *overlay_panels]) if batch
@@ -882,13 +963,27 @@ class Session:
             fields(message, ("op", "action_revision"), op)
             return self.context(message.get("action_revision"))
         if op == "capabilities":
-            fields(message, ("op",), op)
-            return capabilities(self.config, self.history_engine)
+            fields(message, ("op", "operation"), op)
+            return capabilities(self.config, self.history_engine, operation=message.get("operation"))
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
         if op == "preview-stroke":
             return self.preview_stroke(message)
+        if op == "keep-preview":
+            fields(message, ("op", "token"), op)
+            token = message.get("token")
+            if not isinstance(token, str) or len(token) != 64 or any(c not in "0123456789abcdef" for c in token):
+                raise ValueError("send the keep object returned by preview-stroke")
+            try:
+                receipt = (self.previews / "choices" / (token + ".json")).read_bytes()
+            except FileNotFoundError:
+                raise ValueError("This journal has no stored copy of that preview. Preview the stroke again.") from None
+            if hashlib.sha256(receipt).hexdigest() != token:
+                raise ValueError("preview receipt differs from the original choice")
+            choice = json.loads(receipt)
+            result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
+            return result
         if op == "turn-lift":
             fields(message, ("op","stroke","widths","degrees"), op)
             prepared, receipt = turn_lift_stroke(message.get("stroke"), self.config,
@@ -1038,7 +1133,7 @@ class Session:
                 self.db.rollback()
                 raise
         if op not in ("load", "wipe", "stroke", "wait"):
-            raise ValueError(f"unknown operation {op!r}. Use 'observe' for the current painting or 'context' for the journal.")
+            raise ValueError(f"unknown operation {op!r}. Use 'observe' for the painting or 'capabilities' to discover operations.")
         request_id = message.get("id")
         if not isinstance(request_id, str) or not 1 <= len(request_id) <= 256:
             raise ValueError("give each edit a request id")
@@ -1057,14 +1152,7 @@ class Session:
                 self.validate_crop(preview)
             elif not isinstance(preview, bool):
                 raise ValueError("stroke preview must be true, false, or [x,y,width,height]")
-        body = encode(action)
-        with self.writer_access():
-            result, changed, stats = self._commit_action(action, body, request_id, guard, parent_guard)
-        if changed and self.on_commit is not None:
-            try:
-                self.on_commit(self)
-            except Exception as exc:
-                result["publication_error"] = str(exc)
+        result, stats = self._commit_actions([action], request_id, guard, parent_guard)
         if op == "stroke" and preview is not False:
             crop = preview if isinstance(preview, list) else None
             try:
@@ -1073,39 +1161,53 @@ class Session:
                 result["preview_error"] = str(exc)
         return result
 
-    def _commit_action(self, action, body, request_id, guard, parent_guard):
-        self.db.execute("BEGIN IMMEDIATE")
-        changed = False
-        stats = None
-        try:
-            prior = self.db.execute("SELECT * FROM events WHERE request=?", (request_id,)).fetchone()
-            if prior is not None:
-                self.verify_pending_history()
-                if prior["action"] != body:
-                    raise ValueError("request id already used for a different action")
-                result = dict(revision=prior["rev"], revision_id=prior["digest"], repeated=True, **json.loads(prior["stats"]))
-            else:
-                self.check_edit_head(guard, parent_guard)
-                self.sync()
-                changed = True
-                self.engine.apply(action)
-                stats = self.engine.stats()
-                revision = self.revision+1
-                digest=revision_id(self.digest,body)
-                self.db.execute("INSERT INTO events VALUES (?,?,?,?,?)", (revision,request_id,body,encode(stats),digest))
-                self.revision = revision
-                self.digest=digest
-                result = dict(revision=revision,revision_id=digest,repeated=False,**stats)
-            self.db.commit()
-        except BaseException:
-            self.db.rollback()
-            if changed:
-                self.reset()
-            raise
-        return result, changed, stats
-
-
-STROKE_EDITS = ("shape-lift", "turn-lift", "taper", "set-pressure", "retime", "move-stroke", "orient", "resample")
+    def _commit_actions(self, actions, request_id, guard, parent_guard):
+        """Store a direct edit or a preview's ordinary actions in one transaction."""
+        bodies = [encode(action) for action in actions]
+        if request_id is None:
+            expected = parent_guard
+            for body in bodies:
+                expected = revision_id(expected, body)
+        with self.writer_access():
+            self.db.execute("BEGIN IMMEDIATE")
+            changed = False
+            stats = None
+            try:
+                if request_id is None:
+                    prior = self.db.execute("SELECT * FROM events WHERE rev=? AND digest=?",
+                                            (guard + len(actions), expected)).fetchone()
+                else:
+                    prior = self.db.execute("SELECT * FROM events WHERE request=?", (request_id,)).fetchone()
+                if prior is not None:
+                    self.verify_pending_history()
+                    if prior["action"] != bodies[-1]:
+                        raise ValueError("request id already used for a different action")
+                    result = dict(revision=prior["rev"], revision_id=prior["digest"], repeated=True, **json.loads(prior["stats"]))
+                else:
+                    self.check_edit_head(guard, parent_guard)
+                    self.sync()
+                    changed = True
+                    for action, body in zip(actions, bodies):
+                        self.engine.apply(action)
+                        stats = self.engine.stats()
+                        self.revision += 1
+                        self.digest = revision_id(self.digest, body)
+                        edit_id = request_id if request_id is not None else uuid.uuid4().hex
+                        self.db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
+                                        (self.revision, edit_id, body, encode(stats), self.digest))
+                    result = dict(revision=self.revision, revision_id=self.digest, repeated=False, **stats)
+                self.db.commit()
+            except BaseException:
+                self.db.rollback()
+                if changed:
+                    self.reset()
+                raise
+        if changed and self.on_commit is not None:
+            try:
+                self.on_commit(self)
+            except Exception as exc:
+                result["publication_error"] = str(exc)
+        return result, stats
 
 
 def revision_inventory(engine, field, name):
@@ -1143,7 +1245,7 @@ def replacement_stroke(source, original, edit):
     if not isinstance(edit, dict):
         raise ValueError("stroke edit must be an object")
     op = edit.get("op")
-    if op not in (*STROKE_EDITS, "stroke"):
+    if op != "stroke" and op not in STROKE_EDITS:
         raise ValueError("edit requires a stroke editor, new points, or a pressure-displacement setting")
     if "stroke" in edit:
         raise ValueError("the revision tool reads the original stroke from the journal")
@@ -1428,7 +1530,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 session.checkpoint_status = None
             print(encode(response), flush=True)
 
-        send(dict(ok=True, session=str(path.resolve()), **ready))
+        send(dict(ok=True, session=str(path.resolve()), discover=dict(op="capabilities"), **ready))
         for line in sys.stdin:
             try:
                 msg = json.loads(line)
@@ -1593,6 +1695,7 @@ def main():
     caps = sub.add_parser("capabilities", help="find painting tools and techniques without replay",
                           description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
+    caps.add_argument("--operation", help="show the request and controls for one painting operation")
     revise = sub.add_parser("revise-stroke", help="fork, edit one stroke, replay later actions and compare native crops")
     revise.add_argument("session", type=Path)
     revise.add_argument("destination", type=Path, help="new directory for the edited journal and comparison")
@@ -1710,10 +1813,10 @@ def main():
             print(encode(session.context(a.action)))
     elif a.op=="capabilities":
         if a.session is None:
-            result = capabilities()
+            result = capabilities(operation=a.operation)
         else:
             with closing(connect(a.session, read_only=True)) as db:
-                result = capabilities(*load_meta(db))
+                result = capabilities(*load_meta(db), operation=a.operation)
         print(encode(result))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)

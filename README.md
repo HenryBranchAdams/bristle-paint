@@ -11,11 +11,9 @@ mkdir -p work
 python3 paint.py serve work/my-oil.sqlite
 ```
 
-Send one JSON action per line. Send `{"op":"quit"}` to close the session. To save the current color and physical relief for relighting, send `{"op":"capture-relief","output":"work/my-surface"}`. To resume, run `python3 paint.py serve work/my-oil.sqlite`. Use `python3 paint.py capabilities work/my-oil.sqlite` to see the tools saved with that painting.
+Send one JSON request per line. The opening reply includes `{"op":"capabilities"}`. Send it to see the installed tools and painting operations. Send `{"op":"capabilities","operation":"preview-stroke"}` for a runnable example scaled to this canvas. Its reply shows how to try alternatives on the wet painting and keep one. You can also send edits directly. Send `{"op":"quit"}` to close the session and run the same command to resume.
 
-For an original painting, start with the [agent guide](Agent-guide.md#paint-from-imagination). It covers the block-in, tool choices and how to judge a change. The [swatch sheet](Swatch-sheet.md) shows the marks each tool makes. For loading, wiping, wet pickup and optional ground settings, see the [oil flat operating guide](docs/oil-flat.md).
-
-Use the [tool capability map](Tool-capabilities.md) to choose a brush, knife or pad, and the [finish workflow](Finish-a-painting.md) to assess the whole painting and a native detail. For a reference-led study, use the [oil reference atlas](Oil-reference-atlas.md).
+To save native color and physical height for relighting, send `{"op":"capture-relief","output":"work/my-surface"}`. For examples of visible marks and the loads that made them, see the [swatch sheet](Swatch-sheet.md) and [oil flat operating guide](docs/oil-flat.md).
 
 ## Render a saved stroke
 
@@ -43,6 +41,5 @@ The studio flat prints some of its wet tip as the bristles lift. A vertical dab 
 | The CLI or brush simulation | [paint.py](paint.py) loads the active [engine](engine/). [studies](studies/) contains replayable inputs. |
 | A regression or visual change | Use the [evaluation runner](evaluation/README.md) to list cases and compare runs. [bench](bench/) contains the individual experiments. |
 | Viewing a painting | Open the [browser viewer](integrations/web-viewer/README.md) or connect a [live journal](integrations/web-viewer/live/README.md). |
-| Resuming an engineering thread | The [roadmap](outputs/paint-physics/Roadmap.md#next-refinement-work) links each issue to its evidence and next decision. The [painting guidance trial results](evaluation/authoring/Quality-trials.md) record which changes were adopted and why the trials stopped. |
 
-Use the ignored `work/` directory for local renders, comparisons and scratch journals. The tracked `outputs/` collection includes historical engine snapshots, replay inputs and evidence used by regression tests. For the regression command and source-image comparisons, see the [physics and evidence guide](docs/oil-flat.md#physics-and-evidence).
+Use the ignored `work/` directory for local renders, comparisons and scratch journals. The tracked `outputs/` collection includes historical engine snapshots, replay inputs and evidence used by regression tests. [Historical experiment index](outputs/paint-physics/Roadmap.md) · [Regression command and source-image comparisons](docs/oil-flat.md#physics-and-evidence)
