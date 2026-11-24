@@ -1,5 +1,6 @@
 """Capture registered native paint fields and hand them to the optional FFrames renderer."""
 from array import array
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 import math
@@ -100,9 +101,11 @@ def write_archive(destination, size, record):
                 view_xywh=manifest["view_xywh"], pitch_um=manifest["pitch_um"], **manifest["source"]["history"])
 
 
-def capture(document, history, destination, crop, interval):
+def capture(document, history, destination, crop, interval, *, current=None):
     number(interval, "capture interval in ms", .1, 3600000)
-    with Engine(document) as brush:
+    if current is not None and history["start_revision"] != history["end_revision"]:
+        raise ValueError("a live relief capture needs a single committed revision")
+    with (Engine(document) if current is None else nullcontext(current)) as brush:
         ground = brush.config["canvas"].get("ground_map")
         if ground is None:
             raise ValueError("relief replay needs a mapped support with physical height and pitch")
@@ -113,7 +116,7 @@ def capture(document, history, destination, crop, interval):
         halo = height_halo(rect, *canvas)
         view = [rect[0] - halo[0], rect[1] - halo[1], *rect[2:]]
         after = history["start_revision"]
-        actions = document["actions"]
+        actions = document["actions"] if current is None else []
         timed = [(action, action_duration(action)) for action in actions[after:]]
 
         def record(writer):

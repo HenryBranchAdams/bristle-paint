@@ -34,7 +34,9 @@ Each of the six upper panels covers 14 × 9 mm at 50 µm native spacing. The two
 
 **What is still missing in the brush?** Three registered cross-sections of Nic Thurman’s fourth oil stroke provide a separate photographic check. The fine bright and dark lines in the filmed stroke have a correlation of 0.46 between the first and last sections, after following their sideways travel. Using the recorded path and the prior fixed-angle reconstruction gives 0.87 on stock oil-fast and 0.84 with the new ground and pressure. Adding the change in shaft direction seen in the film gives 0.67. The real stroke carries distinct clumps of paint into a broken end. The simulated tracks remain more continuous and the end fades. The camera supplies projected shaft direction and photographed color. The individual bristle loads, axial brush rotation and wet height at these sites are unknown. [Registered oil close-up](evidence/flick-sections/Filmed-closeup.png) · [Registration and angle checks](Groove-direction.md) · [Swatch measurements](evidence/prepared-ground-audit/oil-surface-swatch.json)
 
-Run the swatches with NumPy, SciPy and Pillow. Add `--painting` to replay the full painting and save the revised editable study. The blank starter works with an ordinary painting journal. [Benchmark](../../bench/oil_surface_swatch.py)
+New studio journals use this prepared surface and one-cell pressure stepping. The newer brush lift is compared on four filmed strokes. [Studio oil comparison](../../paintings/lemon-in-blue/README.md)
+
+Run the historical controls with NumPy, SciPy and Pillow. Add `--painting` to replay the full painting and save the revised editable study. The blank starter works with an ordinary painting journal. [Benchmark](../../bench/oil_surface_swatch.py)
 
 ```sh
 python3 bench/oil_surface_swatch.py work/oil-surface-swatch
@@ -112,12 +114,11 @@ An experimental ground recipe replaces a source cell with its eight-neighbor med
 
 At the two reported sites, painted prominence relative to the mean of the eight surrounding cells drops from 580.14 to 5.78 µm in *Cutbank at Dusk* and from 463.12 to 1.56 µm in *Last Tack*. The visible needles disappear in the matched near-edge-on browser views. Lower peaks are still visible. The comparison changes the actual saved ground and replays the same gestures. The browser uses the ordinary paired native color and height, with tilt 80°, azimuth 90°, zoom 5 and the camera aimed at each reported site. [Grazing-angle comparison](evidence/prepared-peak-control/grazing-comparison.png) · [Viewer receipt](evidence/prepared-peak-control/viewer-receipt.json)
 
-In the matched three-pull sequence across the *Cutbank* peak lane, the light third pull deposited 2.679 versus 2.677 native units at 50 µm pitch and 2.694 versus 2.692 at 25 µm. The finer light crop had 5.11% bare area in both runs. In the wet crossing the tagged pickup changed from 70.500 to 70.519 units and the second clean print changed from 7.259 to 7.257. The set control retained zero tagged pickup. Changes to exact float fields can propagate beyond the reconstructed sites. Use the opt-in recipe where the proxy needles interfere with a relief view. Keep the released prepared ground as the default until registered real coupons constrain the surface. [Ground, paint and carry measurements](evidence/prepared-peak-control/report.json)
+In the matched three-pull sequence across the *Cutbank* peak lane, the light third pull deposited 2.679 versus 2.677 native units at 50 µm pitch and 2.694 versus 2.692 at 25 µm. The finer light crop had 5.11% bare area in both runs. In the wet crossing the tagged pickup changed from 70.500 to 70.519 units and the second clean print changed from 7.259 to 7.257. The set control retained zero tagged pickup. Changes to exact float fields can propagate beyond the reconstructed sites. This earlier recipe isolates the contribution of the largest individual needles. The studio ground now treats narrow crowns before priming. [Ground, paint and carry measurements](evidence/prepared-peak-control/report.json)
 
-Start a new oil-fast journal with `--ground-peak-control` to save the full experimental raster. The comparison script can also generate a portable blank. Existing journals use their own saved raster.
+The comparison script still generates the earlier 18-site repair for historical replays. Standard new journals use the preparation described above.
 
 ```sh
-python3 paint.py serve work/peak-control.sqlite --oil-fast --ground-peak-control
 PYTHONPATH=engine:bench python3 bench/prepared_peak_control.py work/peak-control-blank.json --starter
 PYTHONPATH=engine:bench python3 bench/prepared_peak_control.py work/peak-control-comparison
 ```

@@ -1,0 +1,184 @@
+{
+  "engine": "1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",
+  "film": "https://video.wixstatic.com/video/11ea1a_aeecef7542dc4d3187c85dac3ccd08a8/720p/mp4/file.mp4",
+  "marks": {
+    "1": {
+      "coated_contact": {
+        "split_volume": 2.3607,
+        "next_prints": [
+          97.72710038186054,
+          89.58460156735785
+        ],
+        "final_volume_residual": -1.9e-05,
+        "final_tracer_residual": -2.1085243247398466e-05,
+        "body": {
+          "filmed_mean": 0.5876383632408222,
+          "rendered_mean": 0.6839400756933217,
+          "mean_absolute_error": 0.2112417394602046,
+          "p90_thickness_um": 30.656322479248047
+        },
+        "terminal": {
+          "filmed_mean": -0.004836531636682302,
+          "rendered_mean": 0.06429965740700405,
+          "mean_absolute_error": 0.0918066719793778,
+          "p90_thickness_um": 1.5846542119979858
+        }
+      },
+      "receding_contact": {
+        "split_volume": 18.48714,
+        "next_prints": [
+          130.82088385423464,
+          115.68305763769311
+        ],
+        "final_volume_residual": -0.000132,
+        "final_tracer_residual": -0.0001296405363291342,
+        "body": {
+          "filmed_mean": 0.5876383632408222,
+          "rendered_mean": 0.752867121578234,
+          "mean_absolute_error": 0.2623452886416457,
+          "p90_thickness_um": 31.541927337646484
+        },
+        "terminal": {
+          "filmed_mean": -0.004836531636682302,
+          "rendered_mean": 0.09548920076154553,
+          "mean_absolute_error": 0.1150585124238006,
+          "p90_thickness_um": 2.272230386734009
+        }
+      }
+    },
+    "2": {
+      "coated_contact": {
+        "split_volume": 1.63725,
+        "next_prints": [
+          100.19582081307637,
+          90.40697890675375
+        ],
+        "final_volume_residual": -0.000263,
+        "final_tracer_residual": -0.000265732746129288,
+        "body": {
+          "filmed_mean": 0.6729739685106574,
+          "rendered_mean": 0.625730486749286,
+          "mean_absolute_error": 0.2439843883627995,
+          "p90_thickness_um": 28.337013244628906
+        },
+        "terminal": {
+          "filmed_mean": 0.4418088642171117,
+          "rendered_mean": 0.09778320556877258,
+          "mean_absolute_error": 0.36166174993391487,
+          "p90_thickness_um": 3.044729709625244
+        }
+      },
+      "receding_contact": {
+        "split_volume": 12.87128,
+        "next_prints": [
+          134.06308562532658,
+          117.30940088801523
+        ],
+        "final_volume_residual": 2e-06,
+        "final_tracer_residual": -1.9250774130341597e-06,
+        "body": {
+          "filmed_mean": 0.6729739685106574,
+          "rendered_mean": 0.6886652879497028,
+          "mean_absolute_error": 0.2426442340086973,
+          "p90_thickness_um": 28.33783721923828
+        },
+        "terminal": {
+          "filmed_mean": 0.4418088642171117,
+          "rendered_mean": 0.137993479601727,
+          "mean_absolute_error": 0.335051264428584,
+          "p90_thickness_um": 4.245151519775391
+        }
+      }
+    },
+    "3": {
+      "coated_contact": {
+        "split_volume": 1.82599,
+        "next_prints": [
+          98.1939966328423,
+          89.27012410628686
+        ],
+        "final_volume_residual": 1.1e-05,
+        "final_tracer_residual": 9.60456850407354e-06,
+        "body": {
+          "filmed_mean": 0.6173797388476288,
+          "rendered_mean": 0.6790892362201788,
+          "mean_absolute_error": 0.2537231563420054,
+          "p90_thickness_um": 29.48875617980957
+        },
+        "terminal": {
+          "filmed_mean": 0.0894734532655022,
+          "rendered_mean": 0.14198745868470639,
+          "mean_absolute_error": 0.16388272278180535,
+          "p90_thickness_um": 3.8423004150390625
+        }
+      },
+      "receding_contact": {
+        "split_volume": 12.54527,
+        "next_prints": [
+          132.0223202511483,
+          115.65325692646826
+        ],
+        "final_volume_residual": -0.000172,
+        "final_tracer_residual": -0.0001752982043967677,
+        "body": {
+          "filmed_mean": 0.6173797388476288,
+          "rendered_mean": 0.7187896439272585,
+          "mean_absolute_error": 0.2737047106354863,
+          "p90_thickness_um": 29.628925323486328
+        },
+        "terminal": {
+          "filmed_mean": 0.0894734532655022,
+          "rendered_mean": 0.1896615650744091,
+          "mean_absolute_error": 0.1922005279803445,
+          "p90_thickness_um": 5.0941925048828125
+        }
+      }
+    },
+    "4": {
+      "coated_contact": {
+        "split_volume": 2.24632,
+        "next_prints": [
+          92.26655835060649,
+          85.32245551852677
+        ],
+        "final_volume_residual": -0.00011,
+        "final_tracer_residual": -0.00010734464643746833,
+        "body": {
+          "filmed_mean": 0.8457065787095609,
+          "rendered_mean": 1.0444380534971986,
+          "mean_absolute_error": 0.29307830290981385,
+          "p90_thickness_um": 33.4137077331543
+        },
+        "terminal": {
+          "filmed_mean": 0.4643890147487171,
+          "rendered_mean": 0.23734606315594806,
+          "mean_absolute_error": 0.3988347126543067,
+          "p90_thickness_um": 5.794520378112793
+        },
+        "registered_groove_correlation": 0.6733888468378012
+      },
+      "receding_contact": {
+        "split_volume": 18.85952,
+        "next_prints": [
+          124.01721612306127,
+          109.86912726451857
+        ],
+        "final_volume_residual": 1e-06,
+        "final_tracer_residual": 5.820577143822447e-06,
+        "body": {
+          "filmed_mean": 0.8457065787095609,
+          "rendered_mean": 1.0816452195915418,
+          "mean_absolute_error": 0.3012093800831376,
+          "p90_thickness_um": 34.222084045410156
+        },
+        "terminal": {
+          "filmed_mean": 0.4643890147487171,
+          "rendered_mean": 0.32165194877248143,
+          "mean_absolute_error": 0.3492830921448056,
+          "p90_thickness_um": 9.886900901794434
+        },
+        "registered_groove_correlation": 0.6731682464316393
+      }
+    }
+  }
+}

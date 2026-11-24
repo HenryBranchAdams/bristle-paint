@@ -1,9 +1,9 @@
 # Paint with Bristle Paint
 
-Keep one live journal open for a painting. Its brushes and tools retain paint between strokes. `--oil-fast` starts with a single general-purpose oil flat. If the brief calls for spreading, scraping or lifting with a different contact, [size and save those tools](Tool-capabilities.md#configure-alternatives-on-a-fresh-study) in the study before opening the journal. Use `--context` to start with the saved setup and head. The process reads one JSON object per line and sends one response per request.
+Keep one live journal open for a painting. Its brushes and tools retain paint between strokes. A new journal starts with a single general-purpose oil flat. If the brief calls for spreading, scraping or lifting with a different contact, [size and save those tools](Tool-capabilities.md#configure-alternatives-on-a-fresh-study) in the study before opening the journal. Use `--context` to start with the saved setup and head. The process reads one JSON object per line and sends one response per request.
 
 ```sh
-python3 paint.py serve painting.sqlite --oil-fast --context
+python3 paint.py serve painting.sqlite --context
 ```
 
 Use `brushes_px` for the available brush names and widths. Paths and crops use material pixels, with x increasing right and y increasing down. A point is `[ms, x, y, pressure, ferrule_angle_deg, optional_lean]`. Start the clock at zero. Pressure is 0 to 1 and lean is −1 to 1. At 90° the flat presents its broad face to a horizontal pull. Use `cell_pitch_um` when the saved support has a physical scale. A smaller preview leaves the path coordinates and simulation grid in material pixels.
@@ -41,7 +41,7 @@ If a thin quiet passage will expose prepared ground, choose its tone when creati
 
 ## Make a wet crossing and carry its paint
 
-These seven actions fit a fresh 600 × 300 `--oil-fast` journal. Blue is tagged so its pickup and release can be measured. Two clean pulls use the remaining red charge and the blue it picked up. Inspect the new passage before deciding whether to load again.
+These seven actions fit a fresh 600 × 300 oil journal. Blue is tagged so its pickup and release can be measured. Two clean pulls use the remaining red charge and the blue it picked up. Inspect the new passage before deciding whether to load again.
 
 ```jsonl
 {"op":"load","id":"load-blue","if_revision":0,"brush":"flat","color":"#24548f","amount":0.86,"tracer":1,"tip_fraction":1,"coat_fraction":0.15}
@@ -191,7 +191,7 @@ If a fine stroke shifts wet paint around a detail you want to keep, compare its 
 
 ## Resume a long painting
 
-Enable a local checkpoint budget if you need to close a dense painting and keep painting later. For a new painting, add the same option to the `--oil-fast` command above.
+Enable a local checkpoint budget if you need to close a dense painting and keep painting later. For a new painting, add the same option to the journal command above.
 
 ```sh
 python3 paint.py serve painting.sqlite --context --checkpoint-mib 2048 --progress

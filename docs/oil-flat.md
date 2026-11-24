@@ -7,12 +7,12 @@ Run these examples from the repository root. For a first render or to find the a
 Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at each new landing. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.
 
 ```sh
-python3 paint.py serve my-oil.sqlite --oil-fast
+python3 paint.py serve my-oil.sqlite
 ```
 
-Oil-fast runs pressure-driven displacement during contact with the faster pressure solver. Choose `--oil` for a study that needs resting capillary flow during pauses. The journal saves the chosen setup at creation and uses it when reopened or forked. [Timing, image differences and wet carry](../outputs/paint-physics/evidence/counterweight/README.md#saved-fast-pressure)
+Fresh journals use the prepared cotton with narrow crowns reduced before priming. The pressure solver follows the brush at intervals of one material cell. On withdrawal, part of the oil connecting a wet tip to its last contact stays on the panel. `--oil-fast` also selects this setup. Choose `--oil` to add resting capillary flow during pauses. A saved journal carries its own original surface and brush law. [Ground and pressure evidence](../outputs/paint-physics/Prepared-ground-audit.md#a-quieter-ground-and-a-moving-brush) · [Four filmed lifts](../paintings/lemon-in-blue/README.md)
 
-For a new oil-fast study, add `--ground-peak-control` to suppress the documented needles in the modeled cotton ground. Add `--scumble-relief` to try finer broken color with a wiped flat. Both options can be saved together. Reopen with `serve` and the journal path. [Prepared ground comparison](../outputs/paint-physics/Prepared-ground-audit.md#suppress-isolated-peaks-in-the-prepared-proxy) · [Scumble comparisons](../outputs/paint-physics/Wipe-delivery.md#let-the-lightly-supplied-tip-print-on-local-rises)
+While painting, send `{"op":"capture-relief","output":"work/my-surface"}` to write the live color and height from the current revision. An optional `crop` uses native canvas coordinates. Each output uses a new directory. Render that capture under either light with `python3 paint.py relief-replay still work/my-surface work/my-oil.png --cpu --output-profile srgb-still-v1`. [FFrames renderer setup](../integrations/fframes/README.md)
 
 ### Loading, wiping and wet pickup
 
@@ -20,13 +20,13 @@ For a light edge mark, load the working part of the ferrule with `range` and lea
 
 For the usual paint–inspect–adjust loop, send `{"op":"observe","crop":[40,103,200,100],"paint_summary":true}`. This returns a preview, the amount and mobile volume in the crop, positive cell count and, on the mapped ground, mean and peak thickness. A trace of paint counts as a positive cell. Use the preview to judge coverage and opacity. Add `"preview":false` to strokes when you plan to inspect a group afterward. Use `measure --layers` on a bounded crop and revision when you need deposit order. [Timings on six gestures from *A Break in the Squall*](../outputs/paint-physics/Field-checkpoint.md)
 
-To see the same flat load, wipe, cross wet blue and continue from the red charge, render the [example sequence](../studies/artist-flat.json).
+To see the same flat load, wipe, cross wet blue and continue from the red charge, render the [example sequence](../studies/studio-oil.json).
 
 ```sh
-python3 paint.py render studies/artist-flat.json oil-flat.png
+python3 paint.py render studies/studio-oil.json oil-flat.png
 ```
 
-![A single flat lays down blue, wipes, crosses it with red and continues from the same load](../outputs/paint-physics/evidence/suspended-coat/Artist-flat.png)
+![A single flat lays down blue, wipes, crosses it with red and continues from the same load](../outputs/paint-physics/evidence/studio-oil/flat.png)
 
 Load the flat once and keep using it across strokes. In the example, `amount: 0.86` with `tip_fraction: 1` and `coat_fraction: 0.15` puts the red charge toward the tips with a small exterior coat. Press to about 0.78 for the body. Ease pressure to zero over the last three brush widths while moving for the example lift. Rotation is in degrees across the ferrule, so a 90° angle presents a broad face to a horizontal pull. A `wipe` empties paint from the brush before loading the next color. Use `inventory` to inspect the remaining paint. The red crossing and its next three strokes all share one load. The journal and its forks save the effective primer relief, physical pitch, contact settings and optical response. The cotton geometry comes from a published reconstruction. Primer fill and fine tooth are assumptions for this support. The starter doubles film attenuation to give a loaded band more body. Change the load when the next stroke needs a different amount of paint. [Matched marks, prepared-surface controls and limits](../outputs/paint-physics/Loaded-body.md) [Prepared support, operating checks and physical limits](../outputs/paint-physics/Prepared-canvas.md)
 

@@ -43,6 +43,7 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 RECENT_COMPATIBLE_ENGINES = (
+    "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",  # last coated-contact starter
     "f22973417e349783244c2291c12b7d24a641df8af094d07c540ce8068a6abf34",  # a716e4d
     "77ee2b14f25f3006222b2a987f095f9aad46e097e5a3807d2699b495a9c622e8",  # 67da6e8
     "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",  # 42904b1
@@ -967,9 +968,10 @@ class Session:
             sample_ms = float(number(message.get("sample_ms", 20), "bristle sample interval in ms", .1, 3600000))
             dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
-        if op in ("observe", "measure", "weigh", "inventory"):
+        if op in ("observe", "measure", "weigh", "inventory", "capture-relief"):
             allowed = {"observe":("op","crop","view_divisor","light","paint_summary"), "measure":("op","crop","opaque_pair","layers"),
-                       "weigh":("op","crop"), "inventory":("op","brush","tool","bins","tip_profile")}
+                       "weigh":("op","crop"), "inventory":("op","brush","tool","bins","tip_profile"),
+                       "capture-relief":("op","crop","output")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
             try:
@@ -986,7 +988,15 @@ class Session:
                             self.db.commit()
                             return cached
                 self.sync()
-                if op == "measure":
+                if op == "capture-relief":
+                    output = message.get("output")
+                    if not isinstance(output, str) or not output.strip():
+                        raise ValueError("capture-relief needs a new output directory")
+                    history = dict(start_revision=self.revision, end_revision=self.revision,
+                                   start_revision_id=self.digest, end_revision_id=self.digest,
+                                   history_engine=self.history_engine)
+                    result = relief_replay.capture(None, history, Path(output), crop, 100, current=self.engine)
+                elif op == "measure":
                     rect = self.engine.rectangle(crop)
                     suffix = "-".join(map(str, rect))
                     layers = message.get("layers",False)
@@ -1345,30 +1355,28 @@ def apply_prepared_peak_control(ground):
     ground.update(sample_id=recipe["sample_id"], height_um_f32le=base64.b64encode(height).decode("ascii"))
 
 
+def oil_starter(*, leveling=False, scumble=False):
+    document = read(ROOT.parent/"studies/studio-oil.json")
+    document["actions"] = []
+    if leveling:
+        document["leveling"] = read(ROOT.parent/"studies/prepared-oil-flat.json")["leveling"]
+        document["wet_rework"].pop("pressure_solver")
+    if scumble:
+        document["canvas"]["ground_map"]["tip_transfer"] = "scumble_relief"
+    return document
+
+
 def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False, *,
           live_assets=None, live_port=0, live_crop=None, live_metrics=False,
           ground_peak_control=False, scumble_relief=False):
     budget = None if checkpoint_mib is None else MIB * number(checkpoint_mib, "checkpoint budget in MiB", 1, 16384, True)
     if (ground_peak_control or scumble_relief) and not oil_fast:
         raise ValueError("--ground-peak-control and --scumble-relief require --oil-fast")
-    if oil or oil_fast:
-        document = read(ROOT.parent/"studies"/"artist-flat.json")
-        document["actions"] = []
-        document["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
-        document["canvas"]["ground_map"]["surface_response"] = "local_relief"
-        document["brush_feed"]["light_contact"] = "local"
-        if oil_fast:
-            document.pop("leveling")
-            document["wet_rework"]["pressure_solver"] = "fast"
-            if ground_peak_control:
-                apply_prepared_peak_control(document["canvas"]["ground_map"])
-            if scumble_relief:
-                document["canvas"]["ground_map"]["tip_transfer"] = "scumble_relief"
-    else:
-        document = read(initial) if initial is not None else None
-    if not path.exists():
-        if document is None:
-            raise ValueError("to start a session, use --oil for a blank oil painting or --study with a study JSON")
+    create = not path.exists()
+    document = read(initial) if initial is not None else None
+    if oil or oil_fast or (initial is None and create):
+        document = oil_starter(leveling=oil, scumble=scumble_relief)
+    if create:
         try:
             new_session(path, document)
         except FileExistsError:
@@ -1380,6 +1388,16 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             requested=config_of(document)
             if oil or oil_fast:
                 saved_ground = session.config["canvas"].get("ground_map", {})
+                if session.config.get("wet_exchange") == "coated_contact":
+                    # Explicitly reopening a pre-upgrade oil journal must verify its own starter.
+                    ground = requested["canvas"]["ground_map"]
+                    original = read(ROOT.parent/"studies/prepared-oil-flat.json")["canvas"]["ground_map"]
+                    for key in ("height_um_f32le", "sample_id"):
+                        ground[key] = original[key]
+                    if ground_peak_control:
+                        apply_prepared_peak_control(ground)
+                    requested["wet_exchange"] = "coated_contact"
+                    requested["wet_rework"].pop("swept_pressure_um")
                 for key in ("tip_transfer", "surface_response"):
                     if key == "tip_transfer" and scumble_relief:
                         continue
@@ -1556,9 +1574,9 @@ def main():
     start=s.add_mutually_exclusive_group()
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
-    start.add_argument("--oil-fast",action="store_true",help="start with the oil flat and pressure displacement, with resting leveling off")
+    start.add_argument("--oil-fast",action="store_true",help="use the standard oil flat, also the default for a new journal")
     s.add_argument("--ground-peak-control", action="store_true",
-                   help="with --oil-fast, use the opt-in prepared proxy with the isolated needles removed")
+                   help=argparse.SUPPRESS)
     s.add_argument("--scumble-relief", action="store_true",
                    help="with --oil-fast, favor local rises when releasing a lightly supplied tip")
     s.add_argument("--context", action="store_true", help="start with journal context instead of rendering a preview")

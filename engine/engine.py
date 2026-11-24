@@ -486,7 +486,9 @@ def config_of(document):
             config["wet_rework"]["min_conducting_film_um"]=number(option["min_conducting_film_um"],"minimum conducting film in µm",0,1e6)
         if "swept_pressure_um" in option:
             cell_um=1000*surface["ground_map"]["mm_per_unit"]/surface.get("pixels_per_unit",1)
-            config["wet_rework"]["swept_pressure_um"]=number(option["swept_pressure_um"],"swept pressure step in µm",max(.1,cell_um/64),1e6)
+            step = option["swept_pressure_um"]
+            config["wet_rework"]["swept_pressure_um"] = ("cell" if step == "cell" else
+                number(step, "swept pressure step in µm", max(.1, cell_um/64), 1e6))
         if "swept_pressure_scope" in option:
             if option["swept_pressure_scope"] != "thin_film" or "swept_pressure_um" not in option:
                 raise ValueError("wet_rework.swept_pressure_scope requires thin_film and a swept_pressure_um step")
@@ -514,8 +516,10 @@ def config_of(document):
             raise ValueError("wet_tip_shape must be exterior_fraction")
         config["wet_tip_shape"] = document["wet_tip_shape"]
     if "wet_exchange" in document:
-        if document["wet_exchange"] not in ("film_split", "coated_contact", "integrated_coated_contact"):
-            raise ValueError("wet_exchange must be film_split, coated_contact or integrated_coated_contact")
+        if document["wet_exchange"] not in ("film_split", "coated_contact", "integrated_coated_contact", "receding_contact"):
+            raise ValueError("unknown wet_exchange model")
+        if document["wet_exchange"] == "receding_contact" and "ground_map" not in surface:
+            raise ValueError("receding_contact requires a physically scaled ground")
         config["wet_exchange"] = document["wet_exchange"]
     if "pose_sampling" in document:
         if document["pose_sampling"] != "contact_clock":
@@ -604,7 +608,8 @@ class Engine:
                     self.lib.bp_min_conducting_film(self.handle,c["wet_rework"]["min_conducting_film_um"])
                 if "swept_pressure_um" in c["wet_rework"]:
                     pitch_um=1000*c["canvas"]["ground_map"]["mm_per_unit"]/self.pixels_per_unit
-                    self.lib.bp_swept_pressure(self.handle,c["wet_rework"]["swept_pressure_um"]/pitch_um)
+                    step = c["wet_rework"]["swept_pressure_um"]
+                    self.lib.bp_swept_pressure(self.handle, 1. if step == "cell" else step/pitch_um)
                     if "swept_pressure_scope" in c["wet_rework"]:
                         enable = self.lib.bp_swept_pressure_thin_film
                         enable.argtypes = (ct.c_void_p,)
@@ -620,6 +625,11 @@ class Engine:
                 self.lib.bp_coated_contact(self.handle, 2 if c["wet_exchange"] == "integrated_coated_contact" else 1)
         if "ground_map" in c["canvas"]:
             g = c["canvas"]["ground_map"]
+            if c.get("wet_exchange") == "receding_contact":
+                enable = self.lib.bp_receding_contact
+                enable.argtypes = [ct.c_void_p, ct.c_double]
+                enable.restype = None
+                enable(self.handle, 1000 * g["mm_per_unit"])
             try:
                 values = ground_values(g["height_um_f32le"])
                 buffer = (ct.c_float * len(values)).from_buffer(values)

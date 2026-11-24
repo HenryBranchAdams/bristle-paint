@@ -8,10 +8,10 @@ From the repository root, start a journal with the 3 mm flat on prepared cotton.
 
 ```sh
 mkdir -p work
-python3 paint.py serve work/my-oil.sqlite --oil-fast
+python3 paint.py serve work/my-oil.sqlite
 ```
 
-Send one JSON action per line. Send `{"op":"quit"}` to close the session. To resume, run `python3 paint.py serve work/my-oil.sqlite`. Use `python3 paint.py capabilities work/my-oil.sqlite` to see the tools saved with that painting.
+Send one JSON action per line. Send `{"op":"quit"}` to close the session. To save the current color and physical relief for relighting, send `{"op":"capture-relief","output":"work/my-surface"}`. To resume, run `python3 paint.py serve work/my-oil.sqlite`. Use `python3 paint.py capabilities work/my-oil.sqlite` to see the tools saved with that painting.
 
 For an original painting, start with the [agent guide](Agent-guide.md#paint-from-imagination). It covers the block-in, tool choices and how to judge a change. The [swatch sheet](Swatch-sheet.md) shows the marks each tool makes. For loading, wiping, wet pickup and optional ground settings, see the [oil flat operating guide](docs/oil-flat.md).
 
@@ -23,10 +23,10 @@ To see a flat lay down blue, wipe, cross it with red and continue from the same 
 
 ```sh
 mkdir -p work
-python3 paint.py render studies/artist-flat.json work/oil-flat.png
+python3 paint.py render studies/studio-oil.json work/oil-flat.png
 ```
 
-![A flat lays down blue, wipes, then crosses it with red](outputs/paint-physics/evidence/suspended-coat/Artist-flat.png)
+![A flat lays down blue, wipes, then crosses it with red](outputs/paint-physics/evidence/studio-oil/flat.png)
 
 ## Edit a stroke
 
@@ -34,7 +34,7 @@ Fork the journal at the revision before the mark you want to change. To try this
 
 ## Comparison with physical oil
 
-The real flat leaves a dark streak and a broken edge at lift. In the matched replay, the simulated brush carries the blue through the stroke, but its tracks repeat and the lift ends too evenly. [Scan, replay and lift comparisons](docs/oil-flat.md#comparison-with-physical-oil)
+The studio flat prints some of its wet tip as the bristles lift. A vertical dab and four filmed flicks show what this changes. Two filmed endings still need less paint, and the loaded brush leaves overly regular grooves. An original lemon painted from bare ground tests how these marks work together. [Filmed comparisons, painting and measurements](paintings/lemon-in-blue/README.md)
 
 ## Physics and evidence
 

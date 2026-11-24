@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 
 from engine import Engine, compile_native, png
+from material_grid import regrid
+import relief_replay
 from paint import (PRE_PAD_ALLOCATION_ENGINE, Session, export_study, measure,
                    new_session, revise_stroke, revise_strokes)
 
@@ -29,7 +31,7 @@ class ReleaseReview(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
-    def test_oil_fast_options_persist_and_stock_recipe_stays_distinct(self):
+    def test_new_journals_use_the_studio_surface_and_old_oil_journals_resume(self):
         def cli(*args, check=True):
             return subprocess.run([sys.executable, str(ROOT / "paint.py"), *map(str, args)],
                                   input="", capture_output=True, text=True, check=check)
@@ -38,7 +40,11 @@ class ReleaseReview(unittest.TestCase):
         custom = self.root / "custom.sqlite"
         self.assertNotEqual(cli("serve", custom, "--scumble-relief", check=False).returncode, 0)
         self.assertFalse(custom.exists())
-        cli("serve", stock, "--oil-fast", "--context")
+        cli("serve", stock, "--context")
+        fast = self.root / "fast.sqlite"
+        cli("serve", fast, "--oil-fast", "--ground-peak-control", "--context")
+        slow = self.root / "leveling.sqlite"
+        cli("serve", slow, "--oil", "--context")
         opened = cli("serve", custom, "--oil-fast", "--ground-peak-control", "--scumble-relief", "--context")
         self.assertEqual(cli("serve", custom, "--context").stdout, opened.stdout)
         mismatch = cli("serve", custom, "--oil-fast", "--context", check=False)
@@ -48,8 +54,28 @@ class ReleaseReview(unittest.TestCase):
             new_ground = b.config["canvas"]["ground_map"]
             self.assertEqual(ground["tip_transfer"], "local_relief")
             self.assertEqual(new_ground["tip_transfer"], "scumble_relief")
-            self.assertNotEqual(ground["height_um_f32le"], new_ground["height_um_f32le"])
+            self.assertEqual(ground["height_um_f32le"], new_ground["height_um_f32le"])
+            self.assertEqual(a.config["wet_exchange"], "receding_contact")
+            self.assertEqual(a.config["wet_rework"]["swept_pressure_um"], "cell")
+            with closing(Session(fast, read_only=True)) as explicit, closing(Session(slow, read_only=True)) as leveled:
+                self.assertEqual(a.root_digest, explicit.root_digest)
+                self.assertEqual(leveled.config["canvas"]["ground_map"], ground)
+                self.assertEqual(leveled.config["wet_exchange"], "receding_contact")
+                self.assertIn("leveling", leveled.config)
             self.assertNotEqual(a.root_digest, b.root_digest)
+        legacy = json.loads((ROOT/"studies/artist-flat.json").read_text())
+        legacy.pop("leveling")
+        legacy["wet_rework"]["pressure_solver"] = "fast"
+        legacy["brush_feed"]["light_contact"] = "local"
+        legacy["canvas"]["ground_map"].update(tip_transfer="local_relief", surface_response="local_relief")
+        self.assertNotEqual(legacy["canvas"]["ground_map"]["height_um_f32le"], ground["height_um_f32le"])
+        previous = self.root/"previous.sqlite"
+        new_session(previous, dict(legacy, actions=[]))
+        with closing(sqlite3.connect(previous)) as db:
+            db.execute("update meta set engine=?", ("277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",))
+            db.commit()
+        bare = cli("serve", previous, "--context")
+        self.assertEqual(cli("serve", previous, "--oil-fast", "--context").stdout, bare.stdout)
 
     def test_unknown_observation_does_not_ask_for_an_edit_id(self):
         study = json.loads(VIEWER_STUDY.read_text())
@@ -59,6 +85,47 @@ class ReleaseReview(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "unknown operation 'inspect'.*'observe'"):
                 session.handle({"op": "inspect"})
             self.assertEqual(session.context()["revision"], 0)
+
+    def test_receding_wet_contact_on_a_vertical_lift(self):
+        study = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        press = dict(op="stroke", points=[[0,100,80,0,90],[120,100,80,.75,90],
+                                         [220,100,80,.75,90],[300,100,80,0,90]])
+        deposited = []
+        for grid in (4, 8):
+            doc = regrid(dict(study, actions=[press]), grid)
+            with Engine(doc) as brush:
+                brush.apply(doc["actions"][0])
+                self.assertEqual(brush.canvas_amount(), 0)
+                brush.apply(dict(op="load", color="#ecad45", amount=.9, coat_fraction=.3, tracer=1))
+                brush.apply(dict(op="stroke", points=[[0,20,20,0,90],[140,80,20,0,90]]))
+                self.assertEqual(brush.canvas_amount(), 0)
+                brush.apply(doc["actions"][0])
+                stats = brush.stats()
+                self.assertGreater(stats["last_stroke"]["release_bead_deposited"], 0)
+                self.assertAlmostEqual(stats["on_paper"] + stats["tracer"]["on_brushes"]["flat"],
+                                       stats["tracer"]["supplied"], places=3)
+                self.assertLess(abs(stats["balance_error"]), .0002)
+                deposited.append(stats["on_paper"])
+        self.assertLess(abs(deposited[1]-deposited[0]), .03*deposited[0])
+
+    def test_live_relief_matches_a_cold_replay_without_reapplying_a_stroke(self):
+        doc = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        doc["actions"] = doc["actions"][:2]
+        journal = self.root/"wet.sqlite"
+        new_session(journal, doc)
+        crop = [75,48,115,90]
+        with closing(Session(journal)) as session:
+            session.sync()
+            request = dict(op="capture-relief", output=str(self.root/"live"), crop=crop)
+            with patch.object(Engine, "apply", side_effect=AssertionError("replayed an action")):
+                saved = session.handle(request)
+                with self.assertRaises(FileExistsError):
+                    session.handle(request)
+            self.assertEqual(saved["end_revision_id"], session.digest)
+            history = {k:saved[k] for k in ("start_revision","end_revision","start_revision_id","end_revision_id","history_engine")}
+        relief_replay.capture(doc, history, self.root/"cold", crop, 100)
+        for name in ("manifest.json","fields.bin"):
+            self.assertEqual((self.root/"live"/name).read_bytes(), (self.root/"cold"/name).read_bytes())
 
     def test_receipt_distinguishes_preview_failure_from_rollback(self):
         study = json.loads(VIEWER_STUDY.read_text())
