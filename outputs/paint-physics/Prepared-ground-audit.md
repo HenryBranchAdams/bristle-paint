@@ -20,6 +20,27 @@ python3 paint.py relief-replay still work/last-tack-surface/original work/last-t
   --cpu --long-edge 1200 --light 218 32 --output-profile srgb-still-v1
 ```
 
+## A quieter ground and a moving brush
+
+![Matched sail details, thin drags, loaded turns and a close-up of the stroke edge before and after refining the ground and pressure sampling.](evidence/prepared-ground-audit/oil-surface-swatch.jpg)
+
+Each of the six upper panels covers 14 × 9 mm at 50 µm native spacing. The two blue marks use the same 3 mm flat, blue paint and turning, lifting gesture. Only the load changes, from 0.16 to 0.90. The sail uses all 61 saved actions. The paired stills use the same front-on FFrames camera, exposure, material and lamp at 218° azimuth and 32° elevation. The bottom details hold the revised ground fixed and change the pressure calculation alone.
+
+**How much of the ground could this paint cover?** In the stock sky and water windows above, the mean film is 23.4 and 24.0 µm. Even allowing paint to travel anywhere within each window, bringing a level film up to the 99th-percentile ground height would take 56.5 and 65.4 µm respectively. The calculation fills hollows up to a common level until the measured volume is exhausted. This gives the minimum possible surface variance for a fixed, rigid bed and nonnegative paint. In the measured 3.5 mm oil-on-linen section from Duivenvoorden et al., the same calculation admits a level surface with the observed 91.5 µm mean coating. The real coating still has relief. That specimen was applied by drawdown and first imaged ten days later. [Measured ground and oil surfaces](Prepared-canvas.md#how-a-thick-coat-changes-the-ground-pattern)
+
+**Which peaks matter?** The new preparation suppresses narrow high points in the original cotton reconstruction, then applies the existing primer and tooth recipe. It uses a grayscale opening with a disk of 0.10 mm radius on the 50 µm grid. This radius is a trial choice. Broad relief, measured as RMS after Gaussian smoothing with a 0.20 mm standard deviation, is 6.56 µm on the stock ground, 6.68 µm on the new one and 1.64 µm on the quarter-height control. The highest prepared site falls from 682 to 57 µm. In the sky the revised painting still lays down a mean 23.5 µm of paint.
+
+**Where do the dots along a loaded edge come from?** A straight pull on smooth ground has a 0.142 mm repeat at both 50 and 25 µm material pitch. The nominal distance between brush updates is 0.144 mm. At 50 µm pitch the ripple in the 5–9 cycles/mm band measures 2.08 µm RMS. Sweeping only the tip footprint gives 1.21 µm, disabling pressure gives 0.67 µm, and solving pressure and exchanging paint along the travel at intervals of at most 50 µm gives 0.025 µm. The last change shifts total paint on the panel by 0.26%. On the finer grid, intervals of 50 and 25 µm give 0.56 and 0.020 µm RMS. The swatch uses the existing swept-pressure setting at one native cell. [How the pressure calculation works](Swept-pressure.md)
+
+**What is still missing in the brush?** Three registered cross-sections of Nic Thurman’s fourth oil stroke provide a separate photographic check. The fine bright and dark lines in the filmed stroke have a correlation of 0.46 between the first and last sections, after following their sideways travel. Using the recorded path and the prior fixed-angle reconstruction gives 0.87 on stock oil-fast and 0.84 with the new ground and pressure. Adding the change in shaft direction seen in the film gives 0.67. The real stroke carries distinct clumps of paint into a broken end. The simulated tracks remain more continuous and the end fades. The camera supplies projected shaft direction and photographed color. The individual bristle loads, axial brush rotation and wet height at these sites are unknown. [Registered oil close-up](evidence/flick-sections/Filmed-closeup.png) · [Registration and angle checks](Groove-direction.md) · [Swatch measurements](evidence/prepared-ground-audit/oil-surface-swatch.json)
+
+Run the swatches with NumPy, SciPy and Pillow. Add `--painting` to replay the full painting and save the revised editable study. The blank starter works with an ordinary painting journal. [Benchmark](../../bench/oil_surface_swatch.py)
+
+```sh
+python3 bench/oil_surface_swatch.py work/oil-surface-swatch
+python3 paint.py serve work/swatch-painting.sqlite --study work/oil-surface-swatch/blank.json
+```
+
 ## What the peaks are made of
 
 The largest saved *Cutbank* site, at (87, 119), maps directly to Figure 5a cell (87, 119). The sharp *Last Tack* sail site, at (332, 124), maps back to source cell (267, 124). Both peaks are present in the digitized, area-averaged figure before waviness subtraction and primer modeling. The registered stencils in the receipt show the raw digitization, high-pass cotton relief, modeled preparation, native ground, paint thickness and final surface. Local peak contrast subtracts the mean of the eight surrounding cells. Positive and negative heights are relative to the recorded datum. [Earlier Cutbank capture](../../integrations/web-viewer/README.md#apple-silicon-acceptance) · [Earlier sail capture](../../paintings/last-tack/revision-30/relief-peaks.json)
