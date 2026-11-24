@@ -2,6 +2,8 @@
 
 ![Four original oils painted from blank journals](gallery.jpg)
 
+Watch a brushmark and a moving-light detail from each painting, or play any journal from its first mark. [18-second relief reel](replay/four-surfaces.mp4) · [Complete replays and lighting comparison](replay/README.md)
+
 Three independent artists painted a rainy street, a split pomegranate and a heron in shallow water on commit `7cbc574`. A fourth painted a threaded needle on an intermediate build with smaller flats and spatial paths. Each artist chose the panel, kit, palette and composition, looked at the native result of a stroke, then decided what to paint next. The gallery shows the versions the artists accepted, with their chosen views.
 
 | Painting | Native panel | Physical size | Accepted strokes | First mark |

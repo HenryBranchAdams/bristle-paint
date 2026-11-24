@@ -1,5 +1,7 @@
 # Studio lighting on a fixed paint surface
 
+The FFrames results below used the original panorama adapter. A later test on the four studio commissions traced the pale bands on nearly level paint to the panorama’s pole. FFrames now evaluates the panel illumination analytically. The new comparison includes the old and corrected studio views on the same four surfaces. [Compare the paintings](../../paintings/studio-commissions/replay/README.md)
+
 Keep `current-v1` as the normal viewing and export profile. `studio-v2` is available for comparison in the browser and FFrames. It softens some of the hard reflections in the browser close-up while leaving the main color masses clear. In FFrames the stronger environment first made the quiet water and sky mottled. Reducing its gain from 0.75 to 0.18 softened that pattern, and at close range it still competes with the painted ridges. Keep the original FFrames light for a quiet surface. These are engineering observations from two native states. Independent visual judgments are pending.
 
 ![Matched browser and FFrames lighting profiles](evidence/studio-lighting/profiles.jpg)

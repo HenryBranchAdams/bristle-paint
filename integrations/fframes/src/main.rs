@@ -1,4 +1,4 @@
-use bristle_relief::appearance::{Profile, catalog, catalog_sha256, direction};
+use bristle_relief::appearance::{PANEL_MODEL, Profile, catalog, catalog_sha256, direction};
 use bristle_relief::{Rect, Replay, Result, Sample, contains};
 use fframes::{
     EncoderOptions, FFramesContext, FFramesLoggerVariant, FFramesMode, FrameScheduler,
@@ -94,8 +94,12 @@ enum Command {
         view: ViewOptions,
         #[serde(flatten)]
         motion: Motion,
-        from_sample: usize,
+        from_sample: Option<usize>,
         to_sample: Option<usize>,
+        after: Option<usize>,
+        at: Option<usize>,
+        #[serde(default)]
+        timing: Timing,
         fps: usize,
         speed: f64,
         hold: f64,
@@ -104,6 +108,7 @@ enum Command {
         #[serde(flatten)]
         view: ViewOptions,
         sample: Option<usize>,
+        at: Option<usize>,
     },
 }
 
@@ -221,7 +226,9 @@ impl View {
         let [x, y, w, h] = replay.view();
         let crop = options.crop.unwrap_or([0, 0, w, h]);
         if !contains([w, h], crop) {
-            return Err("the detail crop must be inside the captured view".into());
+            return Err(
+                format!("crop {crop:?} must fit within the {w} × {h} px capture view").into(),
+            );
         }
         let [cx, cy, cw, ch] = crop;
         let native = cw.max(ch) as u32;
@@ -306,7 +313,7 @@ impl View {
                 .environments
                 .get(name)
                 .ok_or("unknown bundled environment")?
-                .bake(
+                .environment(
                     profile
                         .fframes
                         .environment_strength
@@ -420,8 +427,28 @@ impl View {
     }
 }
 
-/// Quantize dwell in native order. Sub-frame updates, including time ties, each get a frame.
-fn exposures(samples: &[Sample], fps: usize, speed: f64, hold: f64) -> Result<Vec<usize>> {
+#[derive(Clone, Copy, Default, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "lowercase")]
+enum Timing {
+    #[default]
+    Painting,
+    Native,
+}
+
+struct ExposurePlan {
+    frames: Vec<usize>,
+    skipped_wait_ms: f64,
+    shortened_waits: usize,
+}
+
+/// Quantize the presentation clock. Every recorded sample, including time ties, gets a frame.
+fn exposures(
+    samples: &[Sample],
+    fps: usize,
+    speed: f64,
+    hold: f64,
+    timing: Timing,
+) -> Result<ExposurePlan> {
     if samples.is_empty()
         || !(1..=240).contains(&fps)
         || !speed.is_finite()
@@ -435,11 +462,30 @@ fn exposures(samples: &[Sample], fps: usize, speed: f64, hold: f64) -> Result<Ve
         );
     }
     let start = samples[0].native_ms;
-    let quantize = |ms: f64| ((ms - start) / 1000. * fps as f64 / speed).round();
-    let mut dwell = samples
-        .windows(2)
-        .map(|pair| quantize(pair[1].native_ms) - quantize(pair[0].native_ms))
-        .collect::<Vec<_>>();
+    let mut previous_frame = 0.;
+    let mut skipped_wait_ms = 0.;
+    let mut shortened_waits = 0;
+    let mut dwell = Vec::with_capacity(samples.len());
+    for pair in samples.windows(2) {
+        let (before, after) = (&pair[0], &pair[1]);
+        // A wait with no intermediate samples would hold one frozen image for the
+        // entire drying time. Preserve sampled leveling and the state at wait-end.
+        if timing == Timing::Painting
+            && after.phase == "wait-end"
+            && !(before.revision == after.revision && before.phase == "wait")
+        {
+            let idle_ms = after.native_ms - before.native_ms;
+            let excess = idle_ms - 250. * speed;
+            if excess > 0. {
+                skipped_wait_ms += excess;
+                shortened_waits += 1;
+            }
+        }
+        let clock_ms = after.native_ms - start - skipped_wait_ms;
+        let frame = (clock_ms / 1000. * fps as f64 / speed).round();
+        dwell.push(frame - previous_frame);
+        previous_frame = frame;
+    }
     dwell.push((hold * fps as f64).round());
     let total: f64 = dwell.iter().map(|&value| value.max(1.)).sum();
     if !total.is_finite()
@@ -448,10 +494,14 @@ fn exposures(samples: &[Sample], fps: usize, speed: f64, hold: f64) -> Result<Ve
     {
         return Err("the selected replay is too long at this speed and frame rate".into());
     }
-    Ok(dwell
-        .into_iter()
-        .map(|value| value.max(1.) as usize)
-        .collect())
+    Ok(ExposurePlan {
+        frames: dwell
+            .into_iter()
+            .map(|value| value.max(1.) as usize)
+            .collect(),
+        skipped_wait_ms,
+        shortened_waits,
+    })
 }
 
 struct Timeline {
@@ -477,7 +527,13 @@ fn film(
         video_encoder_options: EncoderOptions {
             preferred_encoder: Some("libx264"),
             color_matrix: YuvMatrix::Bt709,
-            codec_params: Some(&[("preset", "veryfast"), ("crf", "15"), ("threads", "6")]),
+            // The rasterizer produces sRGB codes. YUV still uses the BT.709 matrix and primaries.
+            codec_params: Some(&[
+                ("preset", "veryfast"),
+                ("crf", "15"),
+                ("threads", "6"),
+                ("color_trc", "iec61966-2-1"),
+            ]),
             gop_size: (fps * 2) as i32,
             ..Default::default()
         },
@@ -559,6 +615,25 @@ fn destination(path: &Path, extension: &str) -> Result<()> {
     Ok(())
 }
 
+fn select_sample(
+    replay: &Replay,
+    index: Option<usize>,
+    revision: Option<usize>,
+    default: usize,
+) -> Result<usize> {
+    match (index, revision) {
+        (Some(_), Some(_)) => {
+            Err("choose a sample index or a journal revision for this bound".into())
+        }
+        (Some(index), None) if index >= replay.samples().len() => {
+            Err(format!("sample {index} is outside 0–{}", replay.samples().len() - 1).into())
+        }
+        (Some(index), None) => Ok(index),
+        (None, Some(revision)) => replay.sample_at_revision(revision),
+        (None, None) => Ok(default),
+    }
+}
+
 fn run(command: Command, scratch: &Path) -> Result<()> {
     match command {
         Command::Render {
@@ -566,28 +641,44 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             motion,
             from_sample,
             to_sample,
+            after,
+            at,
+            timing,
             fps,
             speed,
             hold,
         } => {
             destination(&view.output, "mp4")?;
             let mut replay = Replay::open(&view.source)?;
-            let end = to_sample.unwrap_or(replay.samples().len() - 1);
-            let samples = replay
-                .samples()
-                .get(from_sample..=end)
-                .ok_or("sample range is outside the capture")?;
+            if after.zip(at).is_some_and(|(start, end)| start > end) {
+                return Err("the starting revision must not follow the ending revision".into());
+            }
+            let from_sample = select_sample(&replay, from_sample, after, 0)?;
+            let end = select_sample(&replay, to_sample, at, replay.samples().len() - 1)?;
+            if from_sample > end {
+                return Err(
+                    format!("starting sample {from_sample} follows ending sample {end}").into(),
+                );
+            }
+            let samples = &replay.samples()[from_sample..=end];
+            let plan = exposures(samples, fps, speed, hold, timing)?;
             let timeline = Timeline {
                 samples: from_sample..=end,
-                exposures: exposures(samples, fps, speed, hold)?,
+                exposures: plan.frames,
                 fps,
             };
-            let strokes = samples.iter().filter(|s| s.phase == "stroke-end").count();
+            // An opening journal state shows the existing painting before the first new gesture.
+            let strokes = samples
+                .iter()
+                .skip(usize::from(after.is_some()))
+                .filter(|s| s.phase == "stroke-end")
+                .count();
             let frame_count: usize = timeline.exposures.iter().sum();
             let native_seconds = (samples.last().unwrap().native_ms - samples[0].native_ms) / 1000.;
             let duration_seconds = frame_count as f64 / fps as f64;
-            let rounded =
-                (native_seconds * fps as f64 / speed).round() + (hold * fps as f64).round();
+            let play_seconds = (native_seconds - plan.skipped_wait_ms / 1000.) / speed;
+            let rounded = (play_seconds * fps as f64).round() + (hold * fps as f64).round();
+            let revision_range = [samples[0].revision, samples.last().unwrap().revision];
             let extra_frames = frame_count.saturating_sub(rounded as usize);
             let projection = View::new(&replay, &view, &motion, true)?;
             let backend = projection.backend();
@@ -599,6 +690,13 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             if extra_frames > 0 {
                 eprintln!(
                     "The one-frame-per-sample minimum adds {extra_frames} frames at {speed}×."
+                );
+            }
+            if plan.shortened_waits > 0 {
+                eprintln!(
+                    "Shortened {} unsampled drying waits by {:.2}s of native time.",
+                    plan.shortened_waits,
+                    plan.skipped_wait_ms / 1000.
                 );
             }
             film(
@@ -614,21 +712,25 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                 json!({
                     "renderer": backend, "video": view.output, "size": projection.size, "fps": fps,
                     "frames": frame_count, "from_sample": from_sample, "to_sample": end,
-                "samples": timeline.exposures.len(), "stroke_endings": strokes,
+                    "samples": timeline.exposures.len(), "stroke_endings": strokes,
+                    "sample_revision_range": revision_range, "timing": timing,
+                    "shortened_waits": plan.shortened_waits, "skipped_wait_seconds": plan.skipped_wait_ms / 1000.,
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
                     "minimum_extra_frames": extra_frames,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "light_directions": projection.directions,
+                    "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
-                    "output_encoding": {"id": "h264-bt709-v1", "matrix": "bt709",
+                    "output_encoding": {"id": "h264-srgb-bt709-v2", "matrix": "bt709",
+                                        "primaries": "bt709", "transfer": "iec61966-2-1",
                                         "pixel_format": "yuv420p", "range": "limited"},
                 })
             );
         }
-        Command::Still { view, sample } => {
+        Command::Still { view, sample, at } => {
             destination(&view.output, "png")?;
             let mut replay = Replay::open(&view.source)?;
-            let index = sample.unwrap_or(replay.samples().len() - 1);
+            let index = select_sample(&replay, sample, at, replay.samples().len() - 1)?;
             let projection = View::new(&replay, &view, &Motion::default(), false)?;
             let (pixels, backend) = if view.output_profile == StillOutput::NativeGridV1 {
                 (replay.native_rgb(index, view.crop)?, "native-tiles")
@@ -644,9 +746,11 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                 "{}",
                 json!({
                     "renderer": backend, "image": view.output, "size": projection.size,
-                    "sample": index, "revision": replay.samples()[index].revision, "flat": view.flat,
+                    "sample": index, "revision": replay.samples()[index].revision,
+                    "requested_revision": at, "flat": view.flat,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
                     "light_directions": projection.directions,
+                    "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
                     "output_profile": view.output_profile.receipt(),
                 })
@@ -660,6 +764,10 @@ fn main() -> Result<()> {
     let scratch = std::env::args_os()
         .nth(1)
         .ok_or("invoke this renderer through paint.py relief-replay")?;
+    if scratch == "--protocol-version" {
+        println!("bristle-relief-cli/2");
+        return Ok(());
+    }
     let command = serde_json::from_reader(std::io::stdin().lock())?;
     run(command, Path::new(&scratch))
 }
@@ -679,6 +787,40 @@ mod tests {
                 .unwrap()
             })
             .collect();
-        assert_eq!(exposures(&samples, 60, 3., 0.5).unwrap(), [1, 1, 1, 19, 30]);
+        assert_eq!(
+            exposures(&samples, 60, 3., 0.5, Timing::Painting)
+                .unwrap()
+                .frames,
+            [1, 1, 1, 19, 30]
+        );
+    }
+
+    #[test]
+    fn painting_time_shortens_only_an_unsampled_wait_at_the_selected_speed() {
+        let samples: Vec<Sample> = [
+            (3, "start", 0),
+            (4, "wait-end", 840000),
+            (5, "stroke-end", 840000),
+            (6, "wait", 841000),
+            (6, "wait-end", 842000),
+            (7, "wait-end", 842200),
+        ]
+        .iter()
+        .map(|(rev, phase, time)| {
+            serde_json::from_value(json!({
+                "revision": rev, "phase": phase, "native_ms": time, "tiles": [],
+            }))
+            .unwrap()
+        })
+        .collect();
+        let cut = exposures(&samples, 20, 2., 0., Timing::Painting).unwrap();
+        assert_eq!(cut.frames, [5, 1, 10, 10, 2, 1]);
+        assert_eq!(cut.shortened_waits, 1);
+        assert_eq!(cut.skipped_wait_ms, 839500.);
+        let native = exposures(&samples, 20, 2., 0., Timing::Native).unwrap();
+        assert_eq!(native.frames, [8400, 1, 10, 10, 2, 1]);
+        assert_eq!(native.skipped_wait_ms, 0.);
+        let passage = exposures(&samples[3..], 20, 2., 0., Timing::Painting).unwrap();
+        assert_eq!(passage.frames, [10, 2, 1]);
     }
 }

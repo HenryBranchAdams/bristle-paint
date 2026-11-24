@@ -69,13 +69,15 @@ def verify(source, output):
             raise ValueError(f"edge has a gap or reversal at {size}px")
         detail[stem] = dict(receipt=receipt, gray=gray, edge=edge, png_chunks=png_chunks(path))
 
-    for profile in ("srgb-still-v1", "native-grid-v1"):
+    if "sRGB" not in png_chunks(output / "relief-600.png"):
+        raise ValueError("the default relit still needs an sRGB tag")
+    for profile in ("legacy-v1", "srgb-still-v1", "native-grid-v1"):
         path = output / f"{profile}.png"
         report = fframes(["still", bundle, path, *settings, "--output-profile", profile], output, profile)
         expected = chart if profile == "native-grid-v1" else output / "relief-600.png"
         delta = difference(expected, path)
         chunks = png_chunks(path)
-        if delta["changed_pixels"] or "sRGB" not in chunks or "sRGB" in png_chunks(expected):
+        if delta["changed_pixels"] or ("sRGB" in chunks) != (profile != "legacy-v1"):
             raise ValueError(f"unexpected color tag or decoded change for {profile}")
         detail[profile] = dict(receipt=report, decoded_delta=delta, png_chunks=chunks)
     cropped = output / "native-offset-crop.png"
