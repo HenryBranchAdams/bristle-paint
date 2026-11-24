@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -27,6 +28,28 @@ class ReleaseReview(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
+
+    def test_oil_fast_options_persist_and_stock_recipe_stays_distinct(self):
+        def cli(*args, check=True):
+            return subprocess.run([sys.executable, str(ROOT / "paint.py"), *map(str, args)],
+                                  input="", capture_output=True, text=True, check=check)
+
+        stock = self.root / "stock.sqlite"
+        custom = self.root / "custom.sqlite"
+        self.assertNotEqual(cli("serve", custom, "--scumble-relief", check=False).returncode, 0)
+        self.assertFalse(custom.exists())
+        cli("serve", stock, "--oil-fast", "--context")
+        opened = cli("serve", custom, "--oil-fast", "--ground-peak-control", "--scumble-relief", "--context")
+        self.assertEqual(cli("serve", custom, "--context").stdout, opened.stdout)
+        mismatch = cli("serve", custom, "--oil-fast", "--context", check=False)
+        self.assertIn("differ from the existing session", mismatch.stderr)
+        with closing(Session(stock, read_only=True)) as a, closing(Session(custom, read_only=True)) as b:
+            ground = a.config["canvas"]["ground_map"]
+            new_ground = b.config["canvas"]["ground_map"]
+            self.assertEqual(ground["tip_transfer"], "local_relief")
+            self.assertEqual(new_ground["tip_transfer"], "scumble_relief")
+            self.assertNotEqual(ground["height_um_f32le"], new_ground["height_um_f32le"])
+            self.assertNotEqual(a.root_digest, b.root_digest)
 
     def test_unknown_observation_does_not_ask_for_an_edit_id(self):
         study = json.loads(VIEWER_STUDY.read_text())

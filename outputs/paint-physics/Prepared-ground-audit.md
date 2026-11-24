@@ -75,11 +75,11 @@ At the two reported sites, painted prominence relative to the mean of the eight 
 
 In the matched three-pull sequence across the *Cutbank* peak lane, the light third pull deposited 2.679 versus 2.677 native units at 50 µm pitch and 2.694 versus 2.692 at 25 µm. The finer light crop had 5.11% bare area in both runs. In the wet crossing the tagged pickup changed from 70.500 to 70.519 units and the second clean print changed from 7.259 to 7.257. The set control retained zero tagged pickup. Changes to exact float fields can propagate beyond the reconstructed sites. Use the opt-in recipe where the proxy needles interfere with a relief view. Keep the released prepared ground as the default until registered real coupons constrain the surface. [Ground, paint and carry measurements](evidence/prepared-peak-control/report.json)
 
-Generate a portable blank with the current oil-fast controls and modeled peak repair. New journals created from this blank save the full experimental ground. Existing journals use their own saved raster.
+Start a new oil-fast journal with `--ground-peak-control` to save the full experimental raster. The comparison script can also generate a portable blank. Existing journals use their own saved raster.
 
 ```sh
+python3 paint.py serve work/peak-control.sqlite --oil-fast --ground-peak-control
 PYTHONPATH=engine:bench python3 bench/prepared_peak_control.py work/peak-control-blank.json --starter
-python3 paint.py serve work/peak-control.sqlite --study work/peak-control-blank.json
 PYTHONPATH=engine:bench python3 bench/prepared_peak_control.py work/peak-control-comparison
 ```
 

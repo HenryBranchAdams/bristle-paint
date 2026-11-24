@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render a timed bristle painting or let an agent use the brush one stroke at a time."""
 import argparse
+import base64
 import fcntl
 import gzip
 import hashlib
@@ -9,6 +10,7 @@ import math
 import os
 from pathlib import Path
 import sqlite3
+import struct
 import sys
 import tempfile
 import uuid
@@ -1331,9 +1333,24 @@ def revise_strokes(source_path, destination, edits, crop, expected_head=None, *,
     return report
 
 
+def apply_prepared_peak_control(ground):
+    recipe = read(ROOT.parent / "studies/prepared-peak-control-v1.json")
+    height = bytearray(base64.b64decode(ground["height_um_f32le"], validate=True))
+    if hashlib.sha256(height).hexdigest() != recipe["source_sha256"]:
+        raise ValueError("the peak-control recipe requires the original oil-fast ground")
+    for index, value in recipe["height_edits"]:
+        struct.pack_into("<f", height, 4 * index, value)
+    if hashlib.sha256(height).hexdigest() != recipe["result_sha256"]:
+        raise ValueError("the peak-control recipe did not reproduce its registered raster")
+    ground.update(sample_id=recipe["sample_id"], height_um_f32le=base64.b64encode(height).decode("ascii"))
+
+
 def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False, *,
-          live_assets=None, live_port=0, live_crop=None, live_metrics=False):
+          live_assets=None, live_port=0, live_crop=None, live_metrics=False,
+          ground_peak_control=False, scumble_relief=False):
     budget = None if checkpoint_mib is None else MIB * number(checkpoint_mib, "checkpoint budget in MiB", 1, 16384, True)
+    if (ground_peak_control or scumble_relief) and not oil_fast:
+        raise ValueError("--ground-peak-control and --scumble-relief require --oil-fast")
     if oil or oil_fast:
         document = read(ROOT.parent/"studies"/"artist-flat.json")
         document["actions"] = []
@@ -1343,6 +1360,10 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         if oil_fast:
             document.pop("leveling")
             document["wet_rework"]["pressure_solver"] = "fast"
+            if ground_peak_control:
+                apply_prepared_peak_control(document["canvas"]["ground_map"])
+            if scumble_relief:
+                document["canvas"]["ground_map"]["tip_transfer"] = "scumble_relief"
     else:
         document = read(initial) if initial is not None else None
     if not path.exists():
@@ -1360,6 +1381,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             if oil or oil_fast:
                 saved_ground = session.config["canvas"].get("ground_map", {})
                 for key in ("tip_transfer", "surface_response"):
+                    if key == "tip_transfer" and scumble_relief:
+                        continue
                     if key not in saved_ground:
                         requested["canvas"]["ground_map"].pop(key)
                 if "light_contact" not in session.config.get("brush_feed", {}):
@@ -1534,6 +1557,10 @@ def main():
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
     start.add_argument("--oil-fast",action="store_true",help="start with the oil flat and pressure displacement, with resting leveling off")
+    s.add_argument("--ground-peak-control", action="store_true",
+                   help="with --oil-fast, use the opt-in prepared proxy with the isolated needles removed")
+    s.add_argument("--scumble-relief", action="store_true",
+                   help="with --oil-fast, favor local rises when releasing a lightly supplied tip")
     s.add_argument("--context", action="store_true", help="start with journal context instead of rendering a preview")
     s.add_argument("--checkpoint-mib", nargs="?", const=2048, type=int,
                    help="enable one local restart checkpoint with this disk budget (default 2048 MiB if supplied)")
@@ -1658,7 +1685,8 @@ def main():
         print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
         serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
-              live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics)
+              live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics,
+              ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief)
     elif a.op=="context":
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))

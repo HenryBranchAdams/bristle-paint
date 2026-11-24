@@ -31,9 +31,21 @@ Replay the three reflection marks at revisions 18–20 of the revised *Last Tack
 
 At 50 µm the three gross deposits are 63.02 / 30.84 / 10.98 for stock and 65.45 / 33.39 / 11.80 with affinity. The third dose rises 7.5–8.3% across the three samplings. In the fixed crop, integrating the third stroke's signed thickness change gives 5.66 and 7.42 µm·mm² at 50 µm. The increase also holds at 25 µm and half movement steps. By the third stroke the paired 50 µm crop differs by at least five codes in one RGB channel at 26 of 8,540 sites. The first stroke and return stay in place. The faint reflection strip strengthens slightly, with no clear improvement in its shape or breakup at painting size. The held-out result gives no reason to trade the loaded dose and the second receiver's blue carry for this setting. [Original painting and journal](../../paintings/last-tack/revision-30/README.md) · [Native 50 µm](evidence/depletion-delivery/last-tack-50um-native.png) · [Half movement steps](evidence/depletion-delivery/last-tack-50um-half-step-native.png) · [Native 25 µm](evidence/depletion-delivery/last-tack-25um-native.png) · [Stock whole painting](evidence/depletion-delivery/last-tack-stock.png) · [Affinity whole painting](evidence/depletion-delivery/last-tack-affinity.png)
 
-## Measurements still needed
+<a id="measurements-still-needed"></a>
+
+## Engineering follow-up and optional measurements
 
 A later control removed 18 extreme peaks from the 600 × 300 cotton proxy while preserving the remaining samples. A matched third pull across one of the documented needle sites kept essentially the same dose and coverage at 50 and 25 µm. The spike repair addresses a visible ground defect and gives little change in the weak late mark. The physical scorer now accepts a frozen height-uncertainty bound so ambiguous samples near the detection and body cutoffs are counted explicitly. [Peak and successive-pull control](Prepared-ground-audit.md#suppress-isolated-peaks-in-the-prepared-proxy) · [Contact and film score](Registered-capture.md#compare-firm-contact-and-wet-height-at-the-same-sites)
+
+### Selectable scumble relief
+
+Start a new journal with `python3 paint.py serve study.sqlite --oil-fast --scumble-relief` to use the existing scumble transfer rule. It favors local rises for lightly supplied tips. In a matched edge-wiped series with a firm first pull and two later pulls, the third mark gained a few stronger blue sites at 50 and 25 µm. The strong fractions remained below 0.1%. In the *Last Tack* reflections, scumble alone and scumble with the peak-controlled proxy each changed one of 8,540 pixels by five or more RGB codes in the checked crop. This gives the artist an optional handling choice. The richer dark broken tracks in the archived oil scans remain unresolved. Compare future transfer changes on an actual painted passage and preserve the loaded and carry controls. The physical protocol below is optional calibration research. [Matched reflection crop](evidence/oil-fast-options/reflection.png) · [Measurements](evidence/oil-fast-options/comparison.json)
+
+```sh
+PYTHONPATH=engine:bench python3 bench/oil_fast_options.py work/oil-fast-options
+```
+
+### Optional physical comparison
 
 Use the [registered three-pull capture](Flat-brush-trials.md#three-pulls-from-one-weighed-charge) on a documented flat with both prepared and smooth supports. Record loaded and lightly wiped starts, the tared brush and coupon masses before and after each pull, and actual air intervals. Synchronize the force and approach traces, full ferrule pose and speed, and under-tip or oblique images that resolve which loaded groups bear and clear the bed at the same sites through the final ramp. Record a bare-ground height map and a wet-height map at those sites during contact where accessible, at release and after a fixed rest. To discriminate the simulated connectors, report the height detection limit and repeatability below 1 µm, lateral registration and scan pitch around 25 µm or finer. Pair the thickness with diffuse color or backing visibility at the same age. Include matched repeats and a known blank where the measurement can distinguish bare ground from a film below detection.
 

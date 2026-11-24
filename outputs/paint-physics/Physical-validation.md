@@ -1,5 +1,7 @@
 # First registered comparison for the oil flat
 
+This protocol is optional for further research. Issues #23 and #24 use archived references and matched digital replays for engineering decisions. A physical run is useful when making a calibration claim about a particular brush, paint and prepared surface.
+
 Keep the published oil-fast configuration for painting. Use the existing bounded oil transfer and relief-fill alternatives as frozen predictions. The cheapest discriminating session is one force and approach calibration followed by aligned bare and wet measurements of a loaded body and a depleted track on each rigid support. Add matched dark/light readings once the wet-height capture resolves the thickness of the apparent gaps. A donor assay can follow the first crossing and two total weighings.
 
 ## What the existing evidence can score
