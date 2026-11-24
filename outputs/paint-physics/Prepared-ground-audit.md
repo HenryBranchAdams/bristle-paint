@@ -2,6 +2,24 @@
 
 The saved ground in *Cutbank at Dusk* and *Last Tack* is the same 600 × 300 raster in the prepared-oil starter. The audit reconstructs it byte for byte from the repository's 300 × 300 cotton relief and reflects the second half across the 15 mm boundary. The recipes in the receipt carry the float32 raster and configuration hashes, the lateral pitch, the vertical datum, the canvas axes, and the mechanical and appearance roles. The smooth control replaces the samples with zero at the same datum and retains the ground settings, paper color, seed, brush settings and action sequence.
 
+## What catches the light in Last Tack
+
+![The sail and sky rendered with full, ground-only and paint-only relief. Below, the simulated and measured oil surfaces are lit in gray at the same physical scale.](evidence/prepared-ground-audit/last-tack-surface-origins.jpg)
+
+The top row uses the finished revision 61 color in all three views. Only the height supplied to the renderer changes, from the native free surface to the bare ground and then to the difference between them (deposited paint thickness). The ground alone reproduces the distinctive pits in the sky and water. The paint alone shows finer tracks in the sail. At 50 µm spacing, the centered x and y slopes of the full surface correlate with the bare-ground slopes at 0.92 in the sky and 0.95 in the water. The native rectangles, given as x, y, width and height, are (48, 18, 198, 58) and (48, 225, 198, 55). The median deposited thickness is 22 and 23 µm respectively. [Revised painting and journal](../../paintings/last-tack/revision-30/README.md)
+
+The lower panels each span 30 × 15 mm. Both use uniform sRGB gray (156), the same material, the front-on camera and the same key light (218° azimuth, 32° elevation) in the CPU relief renderer with `current-v1`. The right panel uses the central 600 × 300 samples of Ji and colleagues’ measured finished oil on canvas paper, starting at (900, 1350) in `fgp1.png`. The 95th-percentile slope magnitudes are close in these particular areas (0.52 simulated, 0.54 measured). Where the real mark bends and tails off, the highlights follow it. In the simulation the repeating ground carries through much of the image. The measured sample has a different support and gesture, and the authors filtered out large-scale curvature. It provides a visual reference for relief at this scale. [Scan and physical units](Measured-underpaint.md) · [Ji et al.](https://hinczlab.org/PDF/Ji2021.pdf)
+
+A separate test scaled the starting ground heights about their datum to one quarter of their saved values, then replayed all 61 actions. Most of the pits receded. The broad color bands persisted even on a perfectly smooth control. Four sky passes and three main water passes cross the full width with the same 5.75 mm flat and constant pressure of 0.8. The quarter-height ground is an experimental sensitivity check. Choosing a physical ground amplitude requires a primed support of the intended kind at the intended scale. [Saved gestures](../../paintings/last-tack/revision-30/study.json.gz) · [Ground preparation](Prepared-canvas.md#provenance-and-scale)
+
+To revisit the finished painting, capture the last state once. A new light or crop only needs the second command and a new output filename.
+
+```sh
+python3 paint.py relief-replay capture paintings/last-tack/revision-30/study.json.gz work/last-tack-surface/original --after 61 --at 61
+python3 paint.py relief-replay still work/last-tack-surface/original work/last-tack-surface/still.png \
+  --cpu --long-edge 1200 --light 218 32 --output-profile srgb-still-v1
+```
+
 ## What the peaks are made of
 
 The largest saved *Cutbank* site, at (87, 119), maps directly to Figure 5a cell (87, 119). The sharp *Last Tack* sail site, at (332, 124), maps back to source cell (267, 124). Both peaks are present in the digitized, area-averaged figure before waviness subtraction and primer modeling. The registered stencils in the receipt show the raw digitization, high-pass cotton relief, modeled preparation, native ground, paint thickness and final surface. Local peak contrast subtracts the mean of the eight surrounding cells. Positive and negative heights are relative to the recorded datum. [Earlier Cutbank capture](../../integrations/web-viewer/README.md#apple-silicon-acceptance) · [Earlier sail capture](../../paintings/last-tack/revision-30/relief-peaks.json)

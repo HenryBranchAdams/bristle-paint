@@ -1,5 +1,11 @@
 # Bristle Paint development roadmap
 
+## A convincing oil surface comes first
+
+Judge the surface at the intended painting size and viewing distance. A thin drag can show the prepared canvas through its paint. Where a loaded flat presses, turns and lifts, the ridges should follow the gesture and end with it. Both passages should read as the same material under a second light. In the finished *Last Tack*, the prepared ground supplies most of the visible pits across the sky and sea. The entire simulated painting is 30 × 15 mm. [Same-scale comparison with measured oil](Prepared-ground-audit.md#what-catches-the-light-in-last-tack)
+
+Start with one small swatch containing bare primed support, a thin drag and a loaded turn ending in a lift. Use the existing filmed stroke to judge where tracks form and end, and the measured oil scan to judge the scale of relief. For a matched physical swatch, record the dimensions, brush width and light, and photograph the same area before and after painting. Judge a simulation against it at ordinary viewing size and close up, then move the light and check the same features again. Reuse the saved color and height while judging light, and replay the strokes when testing a change to the support or paint. [Filmed oil stroke](Groove-direction.md) · [Measured oil surface](Measured-underpaint.md) · [Rendering a saved capture](../../integrations/fframes/README.md)
+
 ## Current status
 
 **Use oil-fast for general painting.** Its 3 mm flat and saved 50 µm prepared ground give loaded bodies, wet crossing and carry from a single charge. The light flat still fades while touching bristles have paint. Its first straight wipe releases about 1.5% of the deposit during lift. [Successive pulls and release timing](Wipe-delivery.md) · [Operating guide](../../README.md#start-with-the-oil-flat)
