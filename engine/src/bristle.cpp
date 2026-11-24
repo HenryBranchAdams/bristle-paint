@@ -279,8 +279,10 @@ struct Hair {
     }
 };
 struct Brush {
+    static constexpr float standard_min_width = 2.f;
     float width;
     std::vector<Hair> hairs;
+    float fine_scale() const { return std::min(1.f, width / standard_min_width); }
     float exterior_fill = 0;
     double feed_time = 0;
     double firm_approach = 0;
@@ -597,10 +599,13 @@ struct Engine {
     }
     int add_brush(float width, uint32_t id, float compliance = 1.f,
                   float splay_response = 1.f, float density = 1.f) {
+        if (!(width >= .5f && width <= 256.f))
+            return -1;
         Brush b{width, {}};
+        const float fine_scale = b.fine_scale();
         b.splay_response = splay_response;
         const float legacy_count = std::max(14.f, std::ceil(width * 1.83f));
-        int n = int(std::ceil(legacy_count * density));
+        int n = int(std::ceil(legacy_count * density * fine_scale));
         b.hairs.reserve(n);
         for (int i = 0; i < n; ++i) {
             uint32_t key = hash32(seed + id * 0x9e3779b1u + uint32_t(i) * 1664525u);
@@ -628,6 +633,17 @@ struct Engine {
                                (30.f + 235.f * std::pow(unit(.43f * power + .57f * rnd(9)), 1.45f)) *
                                (.55f + .65f * a.radius);
             a.skin_capacity = (10.f + 32.f * affinity + 10.f * rnd(11)) * (.70f + .40f * a.radius);
+            if (fine_scale < 1.f) {
+                // Trim the number of modeled fibers across a detail flat, their
+                // contact diameter and their drag lag. Each fiber's reservoir
+                // and wetted outer area scale with the square of its diameter.
+                a.radius *= fine_scale;
+                a.flex *= fine_scale;
+                const float area = fine_scale * fine_scale;
+                a.tip_capacity *= area;
+                a.belly_capacity *= area;
+                a.skin_capacity *= area;
+            }
             a.phase = 2.f * pi * rnd(10);
             if (!b.hairs.empty()) {
                 float spacing = (a.u - b.hairs.back().u) * width * .5f;
@@ -1667,8 +1683,13 @@ struct Engine {
         if (flank_flux > 0)
             extent = std::max({extent, flank_length, flank_width});
         if (separate_pickup) extent = std::max(extent, pickup_radius);
-        float half_dx = sweep_footprint ? .5f * segment_dx : 0.f;
-        float half_dy = sweep_footprint ? .5f * segment_dy : 0.f;
+        // A fine sliding tip can fit between two cell centers. Integrate the
+        // swept contact over each receiving cell, even on a point-sampled study.
+        const bool fine = width < Brush::standard_min_width;
+        const bool integrate = integrate_footprint || fine;
+        const bool swept = sweep_footprint || fine;
+        float half_dx = swept ? .5f * segment_dx : 0.f;
+        float half_dy = swept ? .5f * segment_dy : 0.f;
         x -= half_dx;
         y -= half_dy;
         int x0 = std::max(0, int(std::floor((x - (extent + std::abs(half_dx))) * pixels_per_unit - .5f)));
@@ -1680,7 +1701,7 @@ struct Engine {
         // diameter even when only one side of its coating prints behind it.
         float pickup_norm = 1.f / (pi * pickup_radius * pickup_radius * .5f + .15f);
         EllipticFootprint tip_area, pickup_area, sheet_area, flank_area;
-        if (integrate_footprint || !contact_ground.limits.empty()) {
+        if (integrate || !contact_ground.limits.empty()) {
             tip_area = EllipticFootprint::oriented(tip_along, tip_across, ux, uy, half_dx, half_dy);
             pickup_area = EllipticFootprint::oriented(pickup_radius, pickup_radius, 1, 0, half_dx, half_dy);
             if (sheet_flux > 0)
@@ -1834,17 +1855,17 @@ struct Engine {
                 float rx = (ix + .5f) * pitch - x, ry = (iy + .5f) * pitch - y;
                 float dx = (ux * rx + uy * ry) / tip_along;
                 float dy = (ux * ry - uy * rx) / tip_across;
-                float shape = (integrate_footprint ? tip_area.mean<false>(rx, ry, pitch)
-                                                   : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
+                float shape = (integrate ? tip_area.mean<false>(rx, ry, pitch)
+                                         : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
                 Cell &c = canvas[size_t(iy) * w + ix];
                 float pickup_shape = 0;
                 if (c.exposed.amount > 0 || c.pass.amount > 0 || (pickup_undercoat && c.buried.amount > 0)) {
                     pickup_shape = stripe == 0 && !separate_pickup ? shape : pickup_norm *
-                        (integrate_footprint ? pickup_area.mean<false>(rx, ry, pitch)
-                                             : std::max(0.f, 1.f - (rx * rx + ry * ry) / (pickup_radius * pickup_radius)));
+                        (integrate ? pickup_area.mean<false>(rx, ry, pitch)
+                                   : std::max(0.f, 1.f - (rx * rx + ry * ry) / (pickup_radius * pickup_radius)));
                 }
                 float sheet = 0;
-                if (sheet_flux > 0 && integrate_footprint) {
+                if (sheet_flux > 0 && integrate) {
                     sheet = sheet_flux * sheet_norm * sheet_area.mean<true>(rx, ry, pitch) * cell_area;
                 } else if (sheet_flux > 0) {
                     float along = (ux * rx + uy * ry) / sheet_x;
@@ -1853,7 +1874,7 @@ struct Engine {
                     sheet = sheet_flux * sheet_norm * rim * rim * cell_area;
                 }
                 float coating = 0;
-                if (flank_flux > 0 && integrate_footprint) {
+                if (flank_flux > 0 && integrate) {
                     coating = flank_flux * flank_norm * flank_area.mean<true>(rx, ry, pitch) * cell_area;
                 } else if (flank_flux > 0) {
                     float along = (ux * rx + uy * ry) / flank_length;
@@ -2145,7 +2166,8 @@ struct Engine {
         double anchor_um = full_indent_um > 0 ? interfaces_at(x, y, t).second : 0;
         double foot_depth_um = foot.capacity * paint_unit_um / (pi * radius * radius);
         EllipticFootprint foot_area;
-        if (integrate_footprint || !contact_ground.limits.empty())
+        const bool integrate = integrate_footprint || brush.width < Brush::standard_min_width;
+        if (integrate || !contact_ground.limits.empty())
             foot_area = EllipticFootprint::oriented(radius, radius, 1, 0);
         int min_x = int(std::floor((x - radius) * pixels_per_unit));
         int max_x = int(std::ceil((x + radius) * pixels_per_unit));
@@ -2156,8 +2178,8 @@ struct Engine {
         for (int iy = min_y; iy <= max_y; ++iy)
             for (int ix = min_x; ix <= max_x; ++ix) {
                 float dx = (ix + .5f) * pitch - x, dy = (iy + .5f) * pitch - y;
-                float weight = integrate_footprint ? foot_area.mean<false>(dx, dy, pitch)
-                                                   : std::max(0.f, 1.f - (dx * dx + dy * dy) / (radius * radius));
+                float weight = integrate ? foot_area.mean<false>(dx, dy, pitch)
+                                         : std::max(0.f, 1.f - (dx * dx + dy * dy) / (radius * radius));
                 if (weight <= 0)
                     continue;
                 total += weight;
@@ -2628,6 +2650,7 @@ struct Engine {
         if (contact_clock) side_drive *= std::min(1.f,lag_limit);
         wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading, airborne ? dt : -1.f, dt);
         float broad_face = ease((std::abs(history.face) - .28f) / .58f);
+        const float max_tip_step = .78f * b.fine_scale();
         float surface_wet = ease(b.exterior_fill / .26f);
         // Rolling a cleanly loaded flat onto its edge presents little wetted
         // flank. A soaked tuft retains a connected film across its retreat.
@@ -2760,7 +2783,7 @@ struct Engine {
             if (a.mechanical_contact) b.firm_approach += firm_approach;
             float travel = entering ? .62f * std::sqrt(transfer_force) : std::hypot(a.x - old_x, a.y - old_y);
             // Rotating the brush also sweeps the outer hairs. Subdivide their own tracks.
-            int hops = std::max(1, int(std::ceil(travel / .78f)));
+            int hops = std::max(1, int(std::ceil(travel / max_tip_step)));
             if (swept_pressure)
                 hops=sweep_only_thin_film ? hops : std::max(hops,int(std::ceil(travel*pixels_per_unit/swept_pressure_px)));
             if (entering) {

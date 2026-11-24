@@ -57,11 +57,13 @@ class ReleaseReview(unittest.TestCase):
             self.assertEqual(ground["height_um_f32le"], new_ground["height_um_f32le"])
             self.assertEqual(a.config["wet_exchange"], "shared_receding_contact")
             self.assertEqual(a.config["wet_rework"]["swept_pressure_um"], "cell")
+            self.assertEqual(a.config["wet_rework"]["buried_optics"], "ordered")
             with closing(Session(fast, read_only=True)) as explicit, closing(Session(slow, read_only=True)) as leveled:
                 self.assertEqual(a.root_digest, explicit.root_digest)
                 self.assertEqual(leveled.config["canvas"]["ground_map"], ground)
                 self.assertEqual(leveled.config["wet_exchange"], "shared_receding_contact")
                 self.assertIn("leveling", leveled.config)
+                self.assertNotIn("buried_optics", leveled.config["wet_rework"])
             self.assertNotEqual(a.root_digest, b.root_digest)
         legacy = json.loads((ROOT/"studies/artist-flat.json").read_text())
         legacy.pop("leveling")
@@ -78,6 +80,7 @@ class ReleaseReview(unittest.TestCase):
         self.assertEqual(cli("serve", previous, "--oil-fast", "--context").stdout, bare.stdout)
         independent = self.root/"independent.sqlite"
         studio = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        studio["wet_rework"].pop("buried_optics")
         new_session(independent, dict(studio, wet_exchange="receding_contact", actions=[]))
         with closing(sqlite3.connect(independent)) as db:
             db.execute("update meta set engine=?", ("1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",))

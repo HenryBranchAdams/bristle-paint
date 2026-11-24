@@ -103,13 +103,11 @@ class Capabilities(unittest.TestCase):
 
     def test_configured_study_and_archived_kernel(self):
         guide = (ROOT / "Tool-capabilities.md").read_text()
-        additions = json.loads(guide.split("```json\n")[1].split("```")[0])
-        study = json.loads((ROOT / "studies/artist-flat.json").read_text())
-        study.update(additions, actions=[])
+        kit = json.loads(guide.split("```json\n")[1].split("```")[0])
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             source, journal = folder / "alt.json", folder / "alt.sqlite"
-            source.write_text(json.dumps(study))
+            source.write_text(json.dumps(kit))
             requests = [
                 dict(op="load", id="blade", if_revision=0, tool="blade", color="#cb945f"),
                 dict(op="stroke", id="plane", if_revision=1, tool="blade",
@@ -120,7 +118,7 @@ class Capabilities(unittest.TestCase):
                 dict(op="stroke", id="dab", if_revision=3, tool="dab",
                      points=[[0, 170, 90, .85, 90]], preview=False),
             ]
-            result = cli("serve", journal, "--study", source, "--context",
+            result = cli("serve", journal, "--setup", source, "--context",
                          commands="".join(json.dumps(request) + "\n" for request in requests))
             replies = [json.loads(line) for line in result.stdout.splitlines()]
             self.assertEqual([row["ok"] for row in replies], [True, True, True, False, True, True])

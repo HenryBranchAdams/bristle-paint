@@ -45,12 +45,14 @@ Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --
 
 `load` defaults to replacement within the specified range, with any feathering at its edges. Paint outside the charged area stays on the brush. Use `mode: "topup"` to add paint within remaining capacity. Brush ranges follow the ferrule as it turns. A fractional `wipe` sends retained paint to disposal. Lifting from the canvas uses a `stroke`. A named knife or sponge accepts a simple color load. A pad acquires paint from the canvas. Wet tools accept whole-store fractional wipes and a single retained mixture per tool. Ferrule ranges and tip/coat controls are brush-specific, as are per-bristle traces.
 
-## Configure alternatives on a fresh study
+## Choose a panel and tools before painting
 
-Add these top-level fields to a current `bristle-paint/2` study that already defines a brush named `flat`, then open a new journal with `python3 paint.py serve alternate.sqlite --study alternate.json --context`. Start with an empty `actions` list for a blank study. Width and depth are in material pixels and capacity is in native volume units. Use `"tool":"blade"`, `"tool":"lift"` or `"tool":"dab"` to target these names in a request.
+Save the example below as `kit.json` and run `python3 paint.py serve alternate.sqlite --setup kit.json`. The oil starter takes care of the cotton scan. Larger panels reflect the sample at its edges and keep the same physical scale. Choose a different part of the sample with `canvas.origin` in native pixels. On this starter, brushes accept widths from 2 to 1024 px and wet tools accept widths and depths from 4 to 1024 px. Tool capacity uses native volume units. Select a named implement in a request with `"brush":"detail"` or `"tool":"blade"`.
 
 ```json
 {
+  "canvas": {"width":420,"height":300,"paper":"#384542"},
+  "brushes": {"flat":60,"detail":2.5},
   "brush_profiles": {"flat": "firm-sparse-v1"},
   "tools": {
     "blade": {"kind":"knife","profile":"card","width":48,"depth":28,"capacity":150},
@@ -60,6 +62,6 @@ Add these top-level fields to a current `bristle-paint/2` study that already def
 }
 ```
 
-Journal setup is fixed at creation. The ordinary `--oil-fast` starter has the flat alone. To use its exact settings as the base for a mixed kit, create a blank starter journal and run `python3 paint.py export STARTER.sqlite mixed-kit.json`. Add the tool definitions and choose their dimensions before opening a new journal with `--study mixed-kit.json`. The map reports configuration and leaves chain verification to `context`. Unknown kernel histories follow the existing compatibility check.
+Resume a saved journal with `python3 paint.py serve alternate.sqlite`. To reopen an exported study including its actions and custom material settings, use `--study`. Send `{"op":"capabilities","operation":"stroke"}` for examples of timed poses and a cubic path. A path accepts four cubic control points or a polyline, and a pressure value or a sequence of [fraction of travel, pressure] pairs. It also works inside `preview-stroke`.
 
 Set paint limits wet pickup. Continuous pressed brush returns remain experimental, so verify actual pickup before relying on carry. A brayer, dry graphite or charcoal, and removal of set paint are deferred. [Wet recipe controls](evaluation/wet-recipes/README.md#diagnose-a-weak-result) · [Tool roadmap](outputs/paint-physics/Roadmap.md)

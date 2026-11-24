@@ -11,7 +11,15 @@ mkdir -p work
 python3 paint.py serve work/my-oil.sqlite
 ```
 
-Send one JSON request per line. The opening reply includes `{"op":"capabilities"}`. Send it to see the installed tools and painting operations. Send `{"op":"capabilities","operation":"preview-stroke"}` for a runnable example scaled to this canvas. Its reply shows how to try alternatives on the wet painting and keep one. You can also send edits directly. Send `{"op":"quit"}` to close the session and run the same command to resume.
+Send one JSON request per line. The opening reply includes `{"op":"capabilities"}`. Send it to see the installed tools and painting operations. Send `{"op":"capabilities","operation":"preview-stroke"}` for a runnable example scaled to this canvas. Its reply shows how to try alternatives on the wet painting and keep one. A direct `stroke` returns the native image by default. Open the path in its `image` field to judge the mark. Send `{"op":"quit"}` to close the session and run the same command to resume.
+
+Choose the size, ground color and brushes before the first mark with a small setup. This example opens a toned panel with a broad flat and a 2.5 px detail brush.
+
+```sh
+python3 paint.py serve work/small-panel.sqlite --setup '{"canvas":{"width":420,"height":300,"paper":"#384542"},"brushes":{"flat":60,"detail":2.5}}'
+```
+
+Send `{"op":"capabilities","operation":"stroke"}` for a cubic stroke you can reshape by moving four control points. Its pressure can change along the curve. The journal records the resulting timed brush poses.
 
 To save native color and physical height for relighting, send `{"op":"capture-relief","output":"work/my-surface"}`. For examples of visible marks and the loads that made them, see the [swatch sheet](Swatch-sheet.md) and [oil flat operating guide](docs/oil-flat.md).
 

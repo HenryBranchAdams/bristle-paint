@@ -701,6 +701,7 @@ def oil_journal(folder):
     study=json.loads((ROOT/"studies/studio-oil.json").read_text())
     study["leveling"] = artist["leveling"]
     study["wet_rework"].pop("pressure_solver")
+    study["wet_rework"].pop("buried_optics")
     parent,branch=folder/"blank-oil.sqlite",folder/"oil-fork.sqlite"
     empty=cli("serve",parent,"--oil",requests=[dict(op="quit")])[0]
     assert empty["revision"]==0 and empty["supplied"]==0
@@ -727,7 +728,8 @@ def oil_journal(folder):
     cli("export",fast,fast_doc)
     recipe=json.loads(fast_doc.read_text())
     fast_config = {k: v for k, v in exported.items() if k != "leveling"}
-    assert recipe == dict(fast_config, wet_rework=dict(fast_config["wet_rework"], pressure_solver="fast"))
+    assert recipe == dict(fast_config, wet_rework=dict(fast_config["wet_rework"], pressure_solver="fast",
+                                                      buried_optics="ordered"))
     with Engine(recipe) as fast_brush:
         for action in recipe["actions"]: fast_brush.apply(action)
         cell_heights=fast_brush.surface("amount",crop)

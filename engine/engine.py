@@ -22,6 +22,7 @@ WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
+MIN_BRUSH_WIDTH_UNITS = 0.5
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 LEGACY_FORMAT = "bristle-paint/1"
 BRUSH_STROKE_FIELDS = ("op", "brush", "points", "pressure_displacement")
@@ -354,7 +355,8 @@ def config_of(document):
     for name, width in brushes.items():
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
             raise ValueError("brush names accept letters, digits, dash and underscore")
-        number(width, "brush width in pixels", 2 * scale, 256 * scale)
+        number(width, f"brush width in pixels for {name!r} (requested {width!r})",
+               MIN_BRUSH_WIDTH_UNITS * scale, 256 * scale)
     surface = dict(width=w, height=h, paper=paper.lower())
     if "ground_map" in canvas:
         surface["ground_map"] = ground_config(canvas["ground_map"], w, h, scale)
@@ -388,8 +390,10 @@ def config_of(document):
             if kind != "sponge" and "pattern_seed" in spec:
                 raise ValueError("pattern_seed requires a sponge")
             tool = dict(kind=kind,
-                        width=number(spec["width"], "tool width in pixels", scale, 256*scale),
-                        depth=number(spec["depth"], "tool depth in pixels", scale, 256*scale),
+                        width=number(spec["width"], f"tool width in pixels for {name!r} (requested {spec['width']!r})",
+                                     scale, 256*scale),
+                        depth=number(spec["depth"], f"tool depth in pixels for {name!r} (requested {spec['depth']!r})",
+                                     scale, 256*scale),
                         capacity=number(spec["capacity"], "tool capacity", 1e-6, 1e6))
             if "profile" in spec:
                 profile = spec["profile"]

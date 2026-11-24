@@ -1,6 +1,6 @@
 # Paint with Bristle Paint
 
-Keep one live journal open for a painting. Its brushes and tools retain paint between strokes. A new journal starts with a single general-purpose oil flat. If the brief calls for spreading, scraping or lifting with a different contact, [size and save those tools](Tool-capabilities.md#configure-alternatives-on-a-fresh-study) in the study before opening the journal. Use `--context` to start with the saved setup and head. The process reads one JSON object per line and sends one response per request.
+Keep one live journal open for a painting. Its brushes and tools retain paint between strokes. A new journal starts with a single general-purpose oil flat. To choose a toned panel and your own brush or knife sizes before the first stroke, open the journal with `--setup kit.json`. Use `--context` to start with the saved setup and head. The process reads one JSON object per line and sends one response per request. [Example kit](Tool-capabilities.md#choose-a-panel-and-tools-before-painting)
 
 ```sh
 python3 paint.py serve painting.sqlite --context
@@ -8,7 +8,7 @@ python3 paint.py serve painting.sqlite --context
 
 Use `brushes_px` for the available brush names and widths. Paths and crops use material pixels, with x increasing right and y increasing down. A point is `[ms, x, y, pressure, ferrule_angle_deg, optional_lean]`. Start the clock at zero. Pressure is 0 to 1 and lean is −1 to 1. At 90° the flat presents its broad face to a horizontal pull. Use `cell_pitch_um` when the saved support has a physical scale. A smaller preview leaves the path coordinates and simulation grid in material pixels.
 
-The saved width describes the nominal flat. For fine marks, make a short pull in a scratch journal with the angle, pressure and partial charge you intend to use. Inspect it at native size to see the effective width before placing that brushwork in the painting. The optional [timed path helper](evaluation/authoring/Quality-trials.md#author-one-continuous-path) keeps a chosen relative ferrule angle as a curve turns. Its `cubic_centerline` helper samples a curve from your two ends and two tangent controls.
+The saved width describes the nominal flat. For a fine mark, try the angle, pressure and charge in `preview-stroke` and inspect the crop at native size. To draw a curve, send `{"op":"capabilities","operation":"stroke"}` and adapt its `path_example`. The four cubic controls set the ends and tangents. The ferrule turns with the curve, or you can hold it at a fixed angle. A committed stroke returns an `image` path you can open directly.
 
 ## Paint from imagination
 
@@ -191,7 +191,7 @@ If a fine stroke shifts wet paint around a detail you want to keep, compare its 
 
 ## Resume a long painting
 
-Enable a local checkpoint budget if you need to close a dense painting and keep painting later. For a new painting, add the same option to the journal command above.
+After 10 seconds of accumulated brush simulation or replay, closing the ordinary studio cleanly saves one local restart file of up to 64 MiB. The next session can recover the paint and brush stores from it. To choose a larger budget and save at a particular revision, start the manual checkpoint mode shown below.
 
 ```sh
 python3 paint.py serve painting.sqlite --context --checkpoint-mib 2048 --progress

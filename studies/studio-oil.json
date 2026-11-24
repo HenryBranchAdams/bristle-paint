@@ -49,6 +49,7 @@
     "drying_clock": "deposition",
     "contact_boundary": "lift_off",
     "pressure_solver": "fast",
+    "buried_optics": "ordered",
     "swept_pressure_um": "cell"
   },
   "actions": [
