@@ -1,15 +1,19 @@
 """Compare four filmed oil flicks with the standard brush at the same positions."""
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-from oil_surface_swatch import FILM, ROOT, Engine, ENGINE_ID, read, save
-from filmed_paths import setup
-from flick_orientation import registered_profile
-from lift_gesture_replay import receiver_actions
-from pressed_flank import path
+from filmed_mark import ROOT, receiver_actions, registered_path, registered_profile
+from engine import Engine, ENGINE_ID
+
+FILM = ROOT / "outputs/paint-physics/evidence/flick-sections"
+
+
+def read(path):
+    return json.loads(path.read_bytes())
 
 
 def windows(stroke, start, size, width):
@@ -56,6 +60,11 @@ def paint(doc, charge, motion, size, receivers):
 def compare(out):
     out.mkdir(parents=True, exist_ok=True)
     template = read(ROOT/"studies/studio-oil.json")
+    # The filmed replay uses a 50-pixel flat and the original charge and receiver gestures.
+    gesture_setup = read(ROOT/"studies/contact-clock-flat.json")
+    gesture_setup["brushes"] = {"flat": 50}
+    charge = dict(gesture_setup["actions"][3], amount=.86, tracer=1, color="#dfc2b3")
+    receivers = receiver_actions(gesture_setup)
     registration = read(FILM.parent/"flick-registration/comparison.json")
     orientations = read(FILM/"orientation.json")["results"]
     report = dict(engine=ENGINE_ID, film=registration["source"], marks={})
@@ -72,18 +81,16 @@ def compare(out):
             cx = (126,95,134,134)[index]
             axis = np.median(np.asarray(photo)[43:60,cx-7:cx+7], axis=(0,1))-paper
             measured = (np.asarray(photo)-paper) @ axis / (axis @ axis)
-            setup_doc = setup(mark["paper"])
-            stroke, start, _ = path(setup_doc, mark, "late")
+            stroke, start, _ = registered_path(gesture_setup, mark, "late")
             angles = next(v["angles_deg"] for v in rotation["views"] if v["mode"]=="shaft change")
             stroke["points"] = [[*p[:4], a] for p,a in zip(stroke["points"], angles, strict=True)]
-            areas = windows(stroke, start, (h,w), setup_doc["brushes"]["flat"])
-            charge = dict(setup_doc["actions"][3], amount=.86, tracer=1, color="#dfc2b3")
+            areas = windows(stroke, start, (h,w), gesture_setup["brushes"]["flat"])
             case = report["marks"][mark["mark"]] = {}
             pictures = [photo]
             for law in ("coated_contact","receding_contact"):
-                doc = dict(template, wet_exchange=law, seed=setup_doc["seed"], brushes=setup_doc["brushes"],
+                doc = dict(template, wet_exchange=law, seed=gesture_setup["seed"], brushes=gesture_setup["brushes"],
                            canvas=dict(template["canvas"], paper=mark["paper"]))
-                image, change, heights, row = paint(doc, charge, stroke, (w,h), receiver_actions(setup_doc))
+                image, change, heights, row = paint(doc, charge, stroke, (w,h), receivers)
                 rendered = change @ axis / (axis @ axis)
                 for name, mask in areas.items():
                     row[name] = dict(filmed_mean=float(measured[mask].mean()), rendered_mean=float(rendered[mask].mean()),
@@ -104,7 +111,7 @@ def compare(out):
     draw.text((17,808), "Nic Thurman, natural-bristle demonstration. Both replays use the same gesture and charge.",
               fill="#3e443d", font_size=12)
     sheet.save(out/"four-lifts.jpg", quality=95, subsampling=0)
-    save(out/"four-lifts.json", report)
+    (out/"four-lifts.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

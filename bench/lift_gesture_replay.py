@@ -10,16 +10,9 @@ from PIL import Image,ImageDraw
 
 from regression import cli
 from rework_trials import ROOT, save
+from filmed_mark import receiver_actions
 
 OUT=ROOT/"outputs/paint-physics/evidence/lift-supply"
-
-
-def receiver_actions(doc):
-    first, second=doc["actions"][5:7]
-    # Put the second landing on a separate row. The stock strokes on one
-    # row can overlap when the retained brush is heavily loaded.
-    second=dict(second,points=[[t,x,y+85,p,r] for t,x,y,p,r in second["points"]])
-    return [first,second]
 
 
 def main(studies):
