@@ -431,6 +431,11 @@ def painting_requests(config):
     return cards
 
 
+def physical_panel(canvas):
+    mm = canvas["ground_map"]["mm_per_unit"] / canvas.get("pixels_per_unit", 1)
+    return dict(cell_pitch_um=1000 * mm, canvas_mm=[canvas["width"] * mm, canvas["height"] * mm])
+
+
 def capabilities(config=None, history_engine=None, *, operation=None):
     """Describe released choices and, optionally, a journal's fixed setup."""
     cards = painting_requests(config if config is not None else oil_starter())
@@ -454,7 +459,7 @@ def capabilities(config=None, history_engine=None, *, operation=None):
             calibrated_charge="charge_calibration" in config,
         )
         if "ground_map" in canvas:
-            saved["cell_pitch_um"] = 1000 * canvas["ground_map"]["mm_per_unit"] / canvas.get("pixels_per_unit", 1)
+            saved.update(physical_panel(canvas))
     return dict(
         guide=TOOL_MAP_GUIDE,
         saved_journal=saved,
@@ -465,6 +470,7 @@ def capabilities(config=None, history_engine=None, *, operation=None):
         fresh_study=dict(
             format=runtime.FORMAT,
             studio_setup=dict(command="serve work/painting.sqlite --setup FILE", units="native canvas pixels",
+                              native_scale="20 px per millimetre on the starter cotton. A 420 × 300 panel is 21 × 15 mm.",
                               brush_width_px=[4 * runtime.MIN_BRUSH_WIDTH_UNITS, 1024],
                               wet_tool_width_and_depth_px=[4, 1024],
                               example={"canvas":{"width":420, "height":300, "paper":"#384542"},
@@ -720,7 +726,7 @@ class Session:
         ground = canvas.get("ground_map")
         if ground is not None:
             canvas["ground_map"] = {key: value for key, value in ground.items() if key != "height_um_f32le"}
-            canvas["cell_pitch_um"] = 1000 * ground["mm_per_unit"] / canvas["pixels_per_unit"]
+            canvas.update(physical_panel(canvas))
         brushes = self.config["brushes"]
         default_brush = "flat" if "flat" in brushes else next(iter(brushes))
         settings = {key: value for key, value in self.config.items()

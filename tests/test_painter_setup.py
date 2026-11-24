@@ -26,6 +26,8 @@ class PainterSetup(unittest.TestCase):
             start, = exchange(path, options=("--setup", config))
             self.assertEqual(start["revision"], 0)
             self.assertEqual(start["canvas"]["width"], 30)
+            self.assertEqual(start["canvas"]["canvas_mm"], [1.5, .9])
+            self.assertEqual(json.loads(cli("capabilities", path).stdout)["saved_journal"]["canvas_mm"], [1.5, .9])
             self.assertEqual(start["brushes_px"], setup["brushes"])
             self.assertEqual(exchange(path, options=("--setup", json.dumps(setup)))[0], start)
             self.assertEqual(exchange(path)[0], start)

@@ -13,7 +13,7 @@ python3 paint.py serve work/my-oil.sqlite
 
 Send one JSON request per line. The opening reply includes `{"op":"capabilities"}`. Send it to see the installed tools and painting operations. Send `{"op":"capabilities","operation":"preview-stroke"}` for a runnable example scaled to this canvas. Its reply shows how to try alternatives on the wet painting and keep one. A direct `stroke` returns the native image by default. Open the path in its `image` field to judge the mark. Send `{"op":"quit"}` to close the session and run the same command to resume.
 
-Choose the size, ground color and brushes before the first mark with a small setup. This example opens a toned panel with a broad flat and a 2.5 px detail brush.
+Choose the size, ground color and brushes before the first mark with a small setup. This example opens a 21 × 15 mm toned panel with a 3 mm broad flat and a 0.125 mm detail flat. The starter cotton has 20 native pixels per millimetre.
 
 ```sh
 python3 paint.py serve work/small-panel.sqlite --setup '{"canvas":{"width":420,"height":300,"paper":"#384542"},"brushes":{"flat":60,"detail":2.5}}'
