@@ -25,7 +25,7 @@ Strokes 2 and 4 gain body toward the end. Strokes 1 and 3 carry too much paint i
 
 ## Replay and relight
 
-From the repository root, run the gestures through a fresh standard journal. The last line below saves its native color and height while the paint is still in memory. Here that capture took 0.09 s. A separate cold replay produced byte-identical fields and manifest.
+For the original still and filmed comparison, run these commands from the root of the archived studio revision. The capture saves native color and height while the paint is still in memory. Here that took 0.09 s. A separate cold replay produced byte-identical fields and manifest. [Original studio and runner at bc0222a](https://github.com/HenryBranchAdams/bristle-paint/tree/bc0222abe3ba898b8edca0bc9f272105f3be7a10)
 
 ```sh
 mkdir -p work

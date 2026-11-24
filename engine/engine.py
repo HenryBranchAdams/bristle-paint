@@ -20,6 +20,7 @@ import zlib
 ROOT = Path(__file__).resolve().parent
 WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
+RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 LEGACY_FORMAT = "bristle-paint/1"
@@ -516,9 +517,9 @@ def config_of(document):
             raise ValueError("wet_tip_shape must be exterior_fraction")
         config["wet_tip_shape"] = document["wet_tip_shape"]
     if "wet_exchange" in document:
-        if document["wet_exchange"] not in ("film_split", "coated_contact", "integrated_coated_contact", "receding_contact"):
+        if document["wet_exchange"] not in ("film_split", "coated_contact", "integrated_coated_contact", *RECEDING_CONTACT):
             raise ValueError("unknown wet_exchange model")
-        if document["wet_exchange"] == "receding_contact" and "ground_map" not in surface:
+        if document["wet_exchange"] in RECEDING_CONTACT and "ground_map" not in surface:
             raise ValueError("receding_contact requires a physically scaled ground")
         config["wet_exchange"] = document["wet_exchange"]
     if "pose_sampling" in document:
@@ -625,8 +626,9 @@ class Engine:
                 self.lib.bp_coated_contact(self.handle, 2 if c["wet_exchange"] == "integrated_coated_contact" else 1)
         if "ground_map" in c["canvas"]:
             g = c["canvas"]["ground_map"]
-            if c.get("wet_exchange") == "receding_contact":
-                enable = self.lib.bp_receding_contact
+            if c.get("wet_exchange") in RECEDING_CONTACT:
+                enable = (self.lib.bp_shared_receding_contact if c["wet_exchange"] == "shared_receding_contact"
+                          else self.lib.bp_receding_contact)
                 enable.argtypes = [ct.c_void_p, ct.c_double]
                 enable.restype = None
                 enable(self.handle, 1000 * g["mm_per_unit"])
@@ -676,8 +678,8 @@ class Engine:
                                       settings.get("timestep_fraction", 1.))
         self.brushes = {}
         self.charge = c.get("charge_calibration")
-        if self.charge:
-            self.volume_unit_mm3 = self.charge["paint_unit_um"] / 1000 * self.charge["mm_per_unit"]**2
+        units = self.charge or c["canvas"].get("ground_map")
+        self.volume_unit_mm3 = units["paint_unit_um"] / 1000 * units["mm_per_unit"]**2 if units else None
         for name, width in c["brushes"].items():
             seed = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], "little")
             preset = c.get("brush_profiles", {}).get(name)
@@ -763,7 +765,7 @@ class Engine:
             raise ValueError("unknown brush")
         tool = self.brushes[name]
         if op == "load":
-            fields(action, ("op", "brush", "color", "donor_color", "amount", "mass_mg", "range", "mode", "feather", "tracer",
+            fields(action, ("op", "brush", "color", "donor_color", "amount", "mass_mg", "volume_mm3", "range", "mode", "feather", "tracer",
                             "tip_fraction", "coat_fraction"), "load")
             tint = color(action["color"])
             donor_tint = color(action["donor_color"]) if "donor_color" in action else tint
@@ -776,23 +778,31 @@ class Engine:
             tracer = number(action.get("tracer", 0), "tracer", 0, 1)
             tip_fraction = number(action["tip_fraction"], "tip_fraction", 0, 1) if "tip_fraction" in action else -1
             coat_fraction = number(action.get("coat_fraction", 0), "coat_fraction", 0, 1)
-            weighed = "mass_mg" in action
-            if weighed:
-                if not self.charge or "amount" in action:
-                    raise ValueError("mass_mg needs a charge calibration and a single dose")
-                mass = number(action["mass_mg"],"fresh paint mass in mg",0,1e15)
+            if len({"amount", "mass_mg", "volume_mm3"}.intersection(action)) > 1:
+                raise ValueError("supply a single dose using amount, volume_mm3 or mass_mg")
+            absolute = "mass_mg" in action or "volume_mm3" in action
+            if "mass_mg" in action:
+                if not self.charge:
+                    raise ValueError("mass_mg needs a charge calibration")
+                quantity = number(action["mass_mg"], "fresh paint mass in mg", 0, 1e15)
                 # Use the same passive volume fraction that will actually be stored by the native brush.
                 fraction = ct.c_float(tracer).value
                 density = (1-fraction)*self.charge["base_density_mg_per_mm3"] + fraction*self.charge["donor_density_mg_per_mm3"]
-                mg_per_unit = self.volume_unit_mm3*density
-                dose = mass/mg_per_unit
+                unit, per_native = "mg", self.volume_unit_mm3*density
+            elif "volume_mm3" in action:
+                if self.volume_unit_mm3 is None:
+                    raise ValueError("volume_mm3 needs physical length and paint depth in the study")
+                quantity = number(action["volume_mm3"], "fresh paint volume in mm³", 0, 1e15)
+                unit, per_native = "mm³", self.volume_unit_mm3
+            if absolute:
+                dose = quantity / per_native
             else:
                 dose = number(action.get("amount", 1), "amount", 0, 1)
             available = ct.c_double()
             if not self.lib.bp_load_mixture(self.handle,tool,tint,donor_tint,dose,lo,hi,mode=="replace",feather,tracer,
-                                           tip_fraction,coat_fraction,weighed,ct.byref(available)):
-                raise ValueError(f"cannot add {mass:g} mg within the available capacity and dosing precision "
-                                 f"({available.value*mg_per_unit:.9g} mg available)")
+                                           tip_fraction,coat_fraction,absolute,ct.byref(available)):
+                raise ValueError(f"cannot add {quantity:g} {unit} within the available capacity and dosing precision "
+                                 f"({available.value*per_native:.9g} {unit} available)")
             self.tracer_in_use = self.tracer_in_use or tracer > 0
         elif op == "wipe":
             fields(action, ("op", "brush", "fraction", "range", "feather"), "wipe")
@@ -1030,6 +1040,14 @@ class Engine:
         base_mg = (total-donor) * v * self.charge["base_density_mg_per_mm3"]
         return dict(volume_mm3=total*v,total_mg=base_mg+donor_mg,donor_mg=donor_mg,base_mg=base_mg)
 
+    def material_inventory(self, total, donor):
+        reading = dict(native_volume=total, native_donor_volume=donor)
+        if self.charge:
+            reading.update(self.material_mass(total, donor))
+        elif self.volume_unit_mm3 is not None:
+            reading["volume_mm3"] = total * self.volume_unit_mm3
+        return reading
+
     def tip_profile(self, name):
         """Free-tip recession in micrometers at each root position on a mapped ground."""
         if "ground_map" not in self.config["canvas"] or name not in self.brushes:
@@ -1050,13 +1068,12 @@ class Engine:
             index = HAIR_FIELDS.index(key)
             total = math.fsum(hairs[index::stride])
             donor = math.fsum(hairs[index+1::stride])
-            record = dict(native_volume=total,native_donor_volume=donor)
-            if self.charge:
-                record.update(self.material_mass(total,donor))
-            stores[key] = record
+            stores[key] = self.material_inventory(total, donor)
         tip = stores["tip"]["native_volume"]
         internal = tip + stores["belly"]["native_volume"]
-        return dict(brush=name,stores=stores,tip_fraction_of_internal_volume=tip/internal if internal else None)
+        total = self.material_inventory(math.fsum(s["native_volume"] for s in stores.values()),
+                                        math.fsum(s["native_donor_volume"] for s in stores.values()))
+        return dict(brush=name, stores=stores, total=total, tip_fraction_of_internal_volume=tip/internal if internal else None)
 
     def weigh(self):
         if not self.charge:

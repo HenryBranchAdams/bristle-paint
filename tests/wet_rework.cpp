@@ -942,7 +942,31 @@ static void pressure_over_set_paint() {
     }
 }
 
+// Two lifting tips compete for the same 0.07-volume wet cell. One offers
+// 0.04 and the other can offer the full 0.07. Each keeps its unaccepted oil.
+static void overlapping_receding_tips(bool reverse) {
+    Engine engine(9,9,7,0xffffff,60,false,1);
+    engine.paint_unit_um = 40;
+    bp_shared_receding_contact(&engine, 1000);
+    Cell &cell = engine.canvas[4*9+4];
+    cell.pass.add(.07f, {0,0,0,0});
+    Hair a{}, b{};
+    a.radius = b.radius = .4f;
+    a.tip.add(.08f,{1,0,0,1});
+    b.skin.add(.32f,{0,0,1,0});
+    std::vector<Engine::Opening> openings{{&a,4.5f,4.5f,1,0}, {&b,4.5f,4.5f,1,0}};
+    if (reverse) std::reverse(openings.begin(), openings.end());
+    engine.split_receding_beads(openings,3,0,0,.01f,0);
+    close_to(engine.edge_bead, .07);
+    close_to(RidgeFlow::height(cell), .14);
+    close_to(.08 - a.tip.amount, .07 * .04 / .11);
+    close_to(.32 - b.skin.amount, .07 * .07 / .11);
+    close_to(bp_canvas_donor(&engine), .08 - a.tip.amount);
+}
+
 int main() {
+    overlapping_receding_tips(false);
+    overlapping_receding_tips(true);
     receiving_film();
     pressure_over_set_paint();
     suspended_coat_control();

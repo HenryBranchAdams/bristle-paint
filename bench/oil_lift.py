@@ -87,7 +87,7 @@ def compare(out):
             areas = windows(stroke, start, (h,w), gesture_setup["brushes"]["flat"])
             case = report["marks"][mark["mark"]] = {}
             pictures = [photo]
-            for law in ("coated_contact","receding_contact"):
+            for law in ("receding_contact", template["wet_exchange"]):
                 doc = dict(template, wet_exchange=law, seed=gesture_setup["seed"], brushes=gesture_setup["brushes"],
                            canvas=dict(template["canvas"], paper=mark["paper"]))
                 image, change, heights, row = paint(doc, charge, stroke, (w,h), receivers)

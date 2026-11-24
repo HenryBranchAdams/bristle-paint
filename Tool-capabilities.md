@@ -29,6 +29,8 @@ For a fine brush mark beside a wet edge, `pressure_displacement: false` skips th
 
 To compare different paint loads or pressure profiles on the same saved canvas, pass named `variants` to `preview-stroke`. The comparison uses aligned native crops with optional overlays for changed pixels. [Preview request and outputs](Agent-guide.md#preview-a-stroke-on-the-current-paint)
 
+On a physically scaled canvas, set `volume_mm3` on a brush load to dispense a known volume. Read `inventory.total.volume_mm3` for the paint left on the brush and `observe` with `paint_summary: true` for the volume on the canvas or in a crop. [One load and three pulls](paintings/one-brushload/README.md)
+
 ## Charge one edge and make a trial pull
 
 Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --context` and send these lines. Timed poses are `[ms,x,y,pressure,angle_degrees,optional_lean]`. Pressure is 0–1, lean is −1 to 1, and the first pose starts at zero. Use a fresh head for these revision guards.

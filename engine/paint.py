@@ -43,6 +43,7 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 RECENT_COMPATIBLE_ENGINES = (
+    "1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",  # independent receding tips
     "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",  # last coated-contact starter
     "f22973417e349783244c2291c12b7d24a641df8af094d07c540ce8068a6abf34",  # a716e4d
     "77ee2b14f25f3006222b2a987f095f9aad46e097e5a3807d2699b495a9c622e8",  # 67da6e8
@@ -367,6 +368,8 @@ def painting_requests(config):
             request_from="variants[].keep or the single trial's keep",
             returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision."),
     }
+    if "ground_map" in canvas or "charge_calibration" in config:
+        cards["load"]["volume_dose"] = "Set volume_mm3 for a single brush dose in cubic millimetres. Read inventory.total.volume_mm3 after a pull."
     if "charge_calibration" in config:
         cards["weigh"] = dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
         cards["load"]["calibrated_dose"] = "A brush can take mass_mg in place of amount."
@@ -1490,6 +1493,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
             requested=config_of(document)
             if oil or oil_fast:
                 saved_ground = session.config["canvas"].get("ground_map", {})
+                if session.config.get("wet_exchange") == "receding_contact":
+                    requested["wet_exchange"] = "receding_contact"
                 if session.config.get("wet_exchange") == "coated_contact":
                     # Explicitly reopening a pre-upgrade oil journal must verify its own starter.
                     ground = requested["canvas"]["ground_map"]

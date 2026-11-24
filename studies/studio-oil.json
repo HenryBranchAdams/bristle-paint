@@ -40,7 +40,7 @@
     "drive": "previous_contact"
   },
   "wet_tip_shape": "exterior_fraction",
-  "wet_exchange": "receding_contact",
+  "wet_exchange": "shared_receding_contact",
   "wet_rework": {
     "full_contact_depth": 0.75,
     "pickup_layers": "workable",

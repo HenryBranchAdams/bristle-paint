@@ -54,6 +54,9 @@ class Capabilities(unittest.TestCase):
             self.assertEqual(journal.read_bytes(), before)
             self.assertEqual(list(folder.iterdir()), [journal])
             setup = live["saved_journal"]
+            load = json.loads(cli("capabilities", journal, "--operation", "load").stdout)
+            self.assertIn("volume_mm3", load["volume_dose"])
+            self.assertNotIn("calibrated_dose", load)
             self.assertEqual(setup["default_brush"], "flat")
             self.assertEqual(setup["brushes"], {
                 "flat": {"width": context["brushes_px"]["flat"], "profile": None},
@@ -87,6 +90,7 @@ class Capabilities(unittest.TestCase):
             self.assertNotIn("capture-relief", catalog["painting_operations"])
             _, *cards = serve(*(dict(catalog["describe"], operation=name) for name in catalog["painting_operations"]))
             self.assertTrue(all(c["ok"] for c in cards))
+            self.assertNotIn("volume_dose", next(c for c in cards if c["operation"] == "load"))
             stroke = next(c for c in cards if c["operation"] == "stroke")
             self.assertEqual(json.loads(cli("capabilities", journal, "--operation", "stroke").stdout),
                              {k: v for k, v in stroke.items() if k != "ok"})

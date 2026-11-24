@@ -32,7 +32,7 @@ Fork the journal at the revision before the mark you want to change. To try this
 
 ## Comparison with physical oil
 
-The studio flat prints some of its wet tip as the bristles lift. A vertical dab and four filmed flicks show what this changes. Two filmed endings still need less paint, and the loaded brush leaves overly regular grooves. An original lemon painted from bare ground tests how these marks work together. [Filmed comparisons, painting and measurements](paintings/lemon-in-blue/README.md)
+One 2 mm³ charge makes three progressively drier pulls. The studio flat now shares the receiving film among lifting tips, and the saved journal can report how much paint remains after each pass. The third pull still leaves a dark patch as pressure falls. Four filmed oil strokes and the same swatch under opposite lights show where the model succeeds and where it misses. [Three pulls, still and measurements](paintings/one-brushload/README.md) · [Lemon painted from bare ground](paintings/lemon-in-blue/README.md)
 
 ## Physics and evidence
 

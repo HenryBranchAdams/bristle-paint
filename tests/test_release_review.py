@@ -55,12 +55,12 @@ class ReleaseReview(unittest.TestCase):
             self.assertEqual(ground["tip_transfer"], "local_relief")
             self.assertEqual(new_ground["tip_transfer"], "scumble_relief")
             self.assertEqual(ground["height_um_f32le"], new_ground["height_um_f32le"])
-            self.assertEqual(a.config["wet_exchange"], "receding_contact")
+            self.assertEqual(a.config["wet_exchange"], "shared_receding_contact")
             self.assertEqual(a.config["wet_rework"]["swept_pressure_um"], "cell")
             with closing(Session(fast, read_only=True)) as explicit, closing(Session(slow, read_only=True)) as leveled:
                 self.assertEqual(a.root_digest, explicit.root_digest)
                 self.assertEqual(leveled.config["canvas"]["ground_map"], ground)
-                self.assertEqual(leveled.config["wet_exchange"], "receding_contact")
+                self.assertEqual(leveled.config["wet_exchange"], "shared_receding_contact")
                 self.assertIn("leveling", leveled.config)
             self.assertNotEqual(a.root_digest, b.root_digest)
         legacy = json.loads((ROOT/"studies/artist-flat.json").read_text())
@@ -76,6 +76,62 @@ class ReleaseReview(unittest.TestCase):
             db.commit()
         bare = cli("serve", previous, "--context")
         self.assertEqual(cli("serve", previous, "--oil-fast", "--context").stdout, bare.stdout)
+        independent = self.root/"independent.sqlite"
+        studio = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        new_session(independent, dict(studio, wet_exchange="receding_contact", actions=[]))
+        with closing(sqlite3.connect(independent)) as db:
+            db.execute("update meta set engine=?", ("1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",))
+            db.commit()
+        self.assertEqual(cli("serve", independent, "--oil-fast", "--context").stdout,
+                         cli("serve", independent, "--context").stdout)
+
+    def test_one_volume_dose_survives_a_rejected_load_and_three_pulls(self):
+        study = json.loads((ROOT/"studies/studio-oil.json").read_text())
+        actions = [json.loads(line) for line in (ROOT/"paintings/one-brushload/gestures.jsonl").read_text().splitlines()]
+        load, *pulls = actions
+        journal = self.root/"charge.sqlite"
+        new_session(journal, dict(study, actions=[]))
+        with closing(Session(journal)) as session:
+            def held():
+                inventory = session.handle({"op":"inventory", "bins":3})
+                self.assertAlmostEqual(inventory["total"]["volume_mm3"], sum(b["total"]["volume_mm3"] for b in inventory["across"]))
+                return inventory["total"]["volume_mm3"]
+            session.handle(load)
+            self.assertAlmostEqual(held(), 2., places=5)
+            for changes, message in (({"volume_mm3":200}, "mm³ available"), ({"volume_mm3":-1}, "volume"),
+                                     ({"mass_mg":3.2}, "single dose"), ({"amount":1}, "single dose")):
+                with self.assertRaisesRegex(ValueError, message):
+                    session.handle(dict(load, **changes, id="retry"))
+                self.assertAlmostEqual(held(), 2., places=5)
+                self.assertEqual(session.revision, 1)
+            previous, deposits = 0., []
+            for action in pulls:
+                session.handle(action)
+                if action["op"] == "stroke":
+                    paint = session.handle({"op":"observe", "view_divisor":8, "paint_summary":True})["paint_summary"]
+                    canvas = paint["volume_mm3"]
+                    self.assertAlmostEqual(canvas + held(), 2., places=5)
+                    deposits.append(canvas-previous)
+                    previous = canvas
+            self.assertGreater(deposits[0], deposits[1])
+            self.assertGreater(deposits[1], deposits[2])
+            self.assertGreater(deposits[2], 0)
+            self.assertGreater(held(), 0)
+            inventory = session.handle({"op":"inventory", "bins":3})
+        with closing(Session(journal)) as reopened:
+            self.assertEqual(reopened.handle({"op":"inventory", "bins":3}), inventory)
+
+        # A tracer mixture has the same occupied volume at either dose.
+        material = {"base_density_mg_per_mm3":1.6, "donor_density_mg_per_mm3":2.4}
+        mixture = dict(op="load",color="#2f3f71",donor_color="#edcf4a",tracer=.25,range=[.1,.9],mode="topup")
+        with Engine(dict(study,charge_calibration=material)) as by_mass, Engine(study) as by_volume:
+            by_mass.apply(dict(mixture, mass_mg=1.8))
+            by_volume.apply(dict(mixture, volume_mm3=1))
+            self.assertEqual(by_mass.hair_states("flat"), by_volume.hair_states("flat"))
+        bare = dict(format="bristle-paint/2", canvas=dict(width=20,height=20), brushes={"flat":8}, actions=[])
+        with Engine(bare) as unitless:
+            with self.assertRaisesRegex(ValueError,"physical length"):
+                unitless.apply(dict(mixture, volume_mm3=1))
 
     def test_unknown_observation_does_not_ask_for_an_edit_id(self):
         study = json.loads(VIEWER_STUDY.read_text())

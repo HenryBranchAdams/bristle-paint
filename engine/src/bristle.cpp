@@ -404,6 +404,7 @@ struct Engine {
     bool split_wet_film = false;
     bool coated_contact = false;
     double release_unit_um = 0;
+    bool share_receiving_film = false;
     bool inventory_tip_shape = false;
     bool integrate_pickup = false;
     float full_rework_depth = 0;
@@ -2189,14 +2190,16 @@ struct Engine {
         for (size_t j = begin; j < end; ++j)
             if (links[j - begin] > 0)
                 brush.hairs[j].wick_to_foot(oil, flux * links[j - begin], contact_feed.active());
-        deposit_foot(hair, oil, accepted, brush.width, distance, t, foot.breaking);
+        deposit_foot(hair, oil, accepted, film_pixels.data(), film_pixels.data()+film_pixels.size(),
+                     brush.width, distance, t, foot.breaking);
         foot.delivered += oil.amount;
     }
-    void deposit_foot(const Hair &hair, const Paint &oil, float accepted, float width,
-                      float distance, float t, bool breaking) {
+    void deposit_foot(const Hair &hair, const Paint &oil, float accepted,
+                      const FilmPixel *begin, const FilmPixel *end, float width, float distance, float t, bool breaking) {
         if (oil.amount <= 0)
             return;
-        for (FilmPixel pixel : film_pixels) {
+        for (auto tap = begin; tap != end; ++tap) {
+            const FilmPixel &pixel = *tap;
             if (pixel.weight <= 0) continue;
             Cell &c = canvas[pixel.index];
             expose(c, t, distance, width);
@@ -2224,11 +2227,10 @@ struct Engine {
         Hair *hair;
         float x, y, from_area, to_area;
     };
-    void split_receding_bead(const Opening &opening, float width, float distance, float t,
-                             float dt, float handle_slide) {
+    float prepare_receding_bead(const Opening &opening, float width, float t, float dt, float handle_slide) {
         Hair &hair = *opening.hair;
         const float available = hair.tip.amount + hair.skin.amount;
-        if (available <= 0) return;
+        if (available <= 0) return 0;
         const float radius = hair.radius;
         // One hemisphere bounds the liquid on each side of a fully wetted neck.
         const float cap = float((2.*pi/3.) * radius*radius*radius * release_unit_um/paint_unit_um);
@@ -2261,12 +2263,54 @@ struct Engine {
             pixel.weight = std::min(dose*pixel.weight/total, cell_area*mobile_depth(canvas[pixel.index],t));
             accepted += pixel.weight;
         }
-        if (accepted<=0) return;
+        return accepted;
+    }
+    void deposit_receding_bead(Hair &hair, float accepted, const FilmPixel *begin, const FilmPixel *end,
+                               float width, float distance, float t) {
+        const float available = hair.tip.amount + hair.skin.amount;
         float fraction = std::min(1.f, accepted/available);
         Paint oil;
         oil.add(hair.skin.remove(hair.skin.amount*fraction),hair.skin.color);
         oil.add(hair.tip.remove(hair.tip.amount*fraction),hair.tip.color);
-        deposit_foot(hair,oil,accepted,width,distance,t,!hair.down);
+        deposit_foot(hair,oil,accepted,begin,end,width,distance,t,!hair.down);
+    }
+    void split_receding_beads(const std::vector<Opening> &openings, float width, float distance, float t,
+                             float dt, float handle_slide) {
+        if (openings.empty()) return;
+        struct PendingBead { Hair *hair; size_t end; };
+        std::vector<PendingBead> beads;
+        std::vector<FilmPixel> taps;
+        std::unordered_map<size_t, double> demand;
+        for (const Opening &opening : openings) {
+            float accepted = prepare_receding_bead(opening, width, t, dt, handle_slide);
+            if (accepted <= 0) continue;
+            if (!share_receiving_film) { // Saved studies with independent tip release.
+                deposit_receding_bead(*opening.hair, accepted, film_pixels.data(), film_pixels.data()+film_pixels.size(),
+                                      width, distance, t);
+                continue;
+            }
+            for (FilmPixel tap : film_pixels) {
+                if (tap.weight <= 0) continue;
+                demand[tap.index] += tap.weight;
+                taps.push_back(tap);
+            }
+            beads.push_back({opening.hair, taps.size()});
+        }
+        // All opening tips see the same receiving film. Allocate it before any
+        // bridge deposits fresh paint that a neighboring tip could count again.
+        for (FilmPixel &tap : taps) {
+            double requested = demand.at(tap.index);
+            float wet_volume = cell_area * mobile_depth(canvas[tap.index], t);
+            if (requested > wet_volume) tap.weight *= wet_volume / requested;
+        }
+        size_t begin = 0;
+        for (const PendingBead &bead : beads) {
+            float accepted = 0;
+            for (size_t i = begin; i < bead.end; ++i) accepted += taps[i].weight;
+            if (accepted > 0)
+                deposit_receding_bead(*bead.hair, accepted, taps.data()+begin, taps.data()+bead.end, width, distance, t);
+            begin = bead.end;
+        }
     }
     void print_between(Hair &a, Hair &b, float side, float width, float pressure, float distance, float t,
                        float dt) {
@@ -2777,8 +2821,7 @@ struct Engine {
             for (size_t i = 1; i < b.hairs.size(); ++i)
                 print_between(b.hairs[i - 1], b.hairs[i], history.release_face >= 0 ? 1.f : -1.f, b.width,
                               pressure, distance, t, dt);
-        for (const auto &opening : openings)
-            split_receding_bead(opening, b.width, distance, t, dt, swept);
+        split_receding_beads(openings, b.width, distance, t, dt, swept);
         for (size_t i = 0; i < b.hairs.size(); ++i)
             print_foot(b, i, distance, t);
         for (Hair &a : b.hairs)
@@ -3045,6 +3088,10 @@ void bp_coated_contact(Engine *e, int mode) {
     e->integrate_pickup = mode == 2;
 }
 void bp_receding_contact(Engine *e, double unit_um) { e->release_unit_um = unit_um; }
+void bp_shared_receding_contact(Engine *e, double unit_um) {
+    e->release_unit_um = unit_um;
+    e->share_receiving_film = true;
+}
 // Optical prefixes can be folded into the backing once the brush has painted.
 int bp_set_optical_depth(Engine *e,float value) {
     if (!e || e->stroke_number || !std::isfinite(value) || value<=0) return 0;
