@@ -40,6 +40,8 @@ Fork the journal at the revision before the mark you want to change. To try this
 
 ## Comparison with physical oil
 
+Four artists started from blank journals and made 320 accepted strokes. Their finished paintings and recorded gestures show how detail flats handle a seed glint and a threaded needle, and why keeping wet coats in order matters on the heron’s neck and the rainy street. [Paintings, native journals and studio observations](paintings/studio-commissions/README.md)
+
 One 2 mm³ charge makes three progressively drier pulls. The studio flat now shares the receiving film among lifting tips, and the saved journal can report how much paint remains after each pass. The third pull still leaves a dark patch as pressure falls. Four filmed oil strokes and the same swatch under opposite lights show where the model succeeds and where it misses. [Three pulls, still and measurements](paintings/one-brushload/README.md) · [Lemon painted from bare ground](paintings/lemon-in-blue/README.md)
 
 ## Physics and evidence

@@ -383,8 +383,9 @@ def painting_requests(config):
         "context": dict(example=dict(op="context"),
                         returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action."),
         "load": dict(example=dict(load, id="load-1"),
-                     controls="Use a #rrggbb color and an amount from 0 to 1. Select a range across the brush "
-                              "from 0 to 1. The topup mode retains existing paint.",
+                     controls="Use a #rrggbb color and an amount from 0 to 1. The default replaces paint in the "
+                              "selected ferrule range (0 to 1). Use mode topup to add to the retained color, "
+                              "or stroke again with the same brush to carry its remaining paint.",
                      optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2)),
         "stroke": dict(example=dict(stroke, id="stroke-1"), pose=pose, pressure_range=[0, 1], lean_range=[-1, 1],
                        path_example=dict(op="stroke", id="curve-1", path=dict(
