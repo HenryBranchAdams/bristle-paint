@@ -51,7 +51,8 @@ One 2 mm³ charge makes three progressively drier pulls. The studio flat now sha
 | If you are working on… | Start here |
 | --- | --- |
 | The CLI or brush simulation | [paint.py](paint.py) loads the active [engine](engine/). [studies](studies/) contains replayable inputs. |
-| A regression or visual change | Use the [evaluation runner](evaluation/README.md) to list cases and compare runs. [bench](bench/) contains the individual experiments. |
+| Brush feel or oil texture | Run `python evaluation/evaluate.py oil work/oil-review` for the two filmed endings, cobalt pull and lemon rind. [Reading the comparison](evaluation/OIL.md) |
+| A release regression | Use the [evaluation runner](evaluation/README.md) to list cases and compare runs. |
 | Viewing a painting | Open the [browser viewer](integrations/web-viewer/README.md) or connect a [live journal](integrations/web-viewer/live/README.md). |
 
 Use the ignored `work/` directory for local renders, comparisons and scratch journals. The tracked `outputs/` collection includes historical engine snapshots, replay inputs and evidence used by regression tests. [Historical experiment index](outputs/paint-physics/Roadmap.md) · [Regression command and source-image comparisons](docs/oil-flat.md#physics-and-evidence)

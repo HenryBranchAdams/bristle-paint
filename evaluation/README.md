@@ -1,5 +1,7 @@
 # Crossing evaluation
 
+For daily changes to the studio flat, run `python evaluation/evaluate.py oil work/oil-review` in a fresh directory. The single contact sheet puts the sparse and full filmed endings beside the third cobalt pull and the lemon rind. Add `--study` to measure opacity, delivery and carry across all four registered flicks. [Oil review, requirements and reference results](OIL.md)
+
 From the repository root, use Python 3, Git and the usual native engine prerequisites. Choose fresh output directories. The runner preserves stdout, stderr, PNGs and completed repetitions in the case folder, including after errors.
 
 ```sh
