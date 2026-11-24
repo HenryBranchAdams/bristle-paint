@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finish a Bristle Painting"
+  short_description: "Critique and compare focused painting repairs"
+  default_prompt: "Use $bristle-finish to inspect this painting, compare the most worthwhile correction, and keep the stronger version."
