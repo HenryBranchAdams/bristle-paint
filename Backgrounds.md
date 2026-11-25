@@ -1,6 +1,27 @@
 # Paint the space around the subject
 
-Start with the [background workflow](Agent-guide.md#paint-the-background-in-value-masses). A good block-in already shows where the light is, how the space recedes, and where the subject will separate from it. Plan the large masses and their joins before deciding how many strokes to use. Use the native brush to leave the amount of texture each passage calls for.
+Look for a place where the background does some drawing. The wedge of wall inside a cup handle, the gap between branches and the bank that cuts off a reflection each give a mark a place to stop. A toned ground can already supply the value of the wall. An uninterrupted sky can call for a broad passage. Carry the idea into your own composition and palette.
+
+## Learn from painters at work
+
+When studying a new film, pause before the brush lands and again after it leaves. Find the shape that changed and a neighboring passage the painter kept. Use edited footage to read the order of the work. Take drying time, brush load and pressure from the painter’s account when those details matter.
+
+- **Start with the figure when it gives you a useful edge.** In Susan Delgado’s horned portrait, the face and shoulder already read while much of the left margin is still patchy. As she works up that margin, a small bird and pale ivy leaves emerge beside the connected brown shape. Try bringing the local wall color up to one side of a shoulder or into a handle opening. Where the subject and wall share a value, let the edge disappear. Delgado works in oil and acrylic. This clip shows the order and placement of the shapes. [Portrait film, 0:36–0:55](https://sdelgado.com/img/11d1c921-e778-4edd-a6ff-f7c7304257d9.mp4#t=36,55) · [Her account of underpainting](https://sdelgado.com/about.html)
+- **Pull light out of a painted field.** Gwak Minji’s *Blueprints* clip opens on blue. A cluster of lights appears at the lower right, then diagonal lights open on the left, leaving a connected dark shape between them. Gwak describes removing blue oil paint to expose the gesso. In Bristle, try a clean pad on a small part of a wet veil over a lighter ground. Inspect the light you recovered before extending it. With a flat alone, you can leave that shape open as you lay in the dark. [Studio time-lapse, 0:05–0:12](https://meenj04.com/img/works/fine-art/blueprint-studies-2024/process.mp4#t=5,12) · [Film file](https://raw.githubusercontent.com/st4rain/meenj04/ec69ee72d277375d842325a770cfffee941571e9/public/img/works/fine-art/blueprint-studies-2024/process.mp4) · [Artist’s note](https://github.com/st4rain/meenj04/blob/ec69ee72d277375d842325a770cfffee941571e9/app/works/fine-art/page.tsx#L261)
+- **Spend the next mark where a form needs it.** In Oleksandr Nazarchuk’s courtyard footage, he returns from the palette to the small red structure. The brush works across a crosspiece. The large pink shapes and orange sky beside it stay as they were through the shot. On a roofline or a bank, place the few marks that establish the overlap and look again before touching the open sky. [Courtyard film, 0:09–0:14](https://www.nazarchukart.com/images/fineart/Paintings/sashko-courtyard-web.m4v#t=9,14)
+- **Let a sweep earn its ending.** In MoMA’s oil demonstration, Corey D’Augustine takes blue across a yellow passage. The slower turning lift leaves a dark lip. A quicker crossing fades at the end. For a long fold or reflection, decide where that accent should collect or disappear and lift there. [MoMA demonstration, 8:55–9:02](https://www.youtube.com/watch?v=r7sJ_WNiSrs&t=535s) · [The two filmed releases beside the Bristle replays](outputs/bristle-paint-v4/Release-edge-replay.mp4)
+
+## Try it on a cup handle
+
+Leave the green-gray wall as toned ground. Place the cast shadow, then block the cup and handle as one piece of clay. Wipe a small flat, load the wall color and cut the opening into the handle with two overlapping marks. Compare the two thumbnails. Can you see where a finger would pass through? The opening picks up a little clay color along its edge. The wall outside the cup needs no further stroke.
+
+![Two native Bristle block-ins. A solid clay projection becomes a handle when green-gray wall color is painted into its center.](paintings/handle-opening/block-in.png)
+
+Replay both stages in a fresh journal. Each `observe` returns the image for that stage. [Panel and brushes](paintings/handle-opening/kit.json) · [Painting gestures](paintings/handle-opening/gestures.jsonl)
+
+```sh
+python3 paint.py serve work/handle-opening.sqlite --setup paintings/handle-opening/kit.json < paintings/handle-opening/gestures.jsonl
+```
 
 ## Match the marks to the space
 
