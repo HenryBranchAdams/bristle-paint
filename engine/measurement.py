@@ -40,6 +40,8 @@ def paint_summary(engine, crop=None):
     scale=engine.pixels_per_unit**2
     result=dict(crop=list(rect),cells=cells,positive_cells=sum(v>0 for v in amount),
                 native_volume=total/scale,native_mobile_volume=mobile/scale)
+    if engine.volume_unit_mm3 is not None:
+        result["volume_mm3"] = result["native_volume"] * engine.volume_unit_mm3
     ground=engine.config["canvas"].get("ground_map")
     if ground:
         unit=ground["paint_unit_um"]
@@ -73,12 +75,6 @@ def brush_inventory(engine, name, bins=None, tip_profile=False):
         index = min(bins-1, max(0, int(across*bins)))
         groups[index].append(start)
 
-    def reading(volume, donor):
-        values = dict(native_volume=volume, native_donor_volume=donor)
-        if engine.charge:
-            values.update(engine.material_mass(volume, donor))
-        return values
-
     bands = []
     for i, group in enumerate(groups):
         stores = {}
@@ -86,9 +82,9 @@ def brush_inventory(engine, name, bins=None, tip_profile=False):
             offset = HAIR_FIELDS.index(store)
             volume = math.fsum(hairs[start+offset] for start in group)
             donor = math.fsum(hairs[start+offset+1] for start in group)
-            stores[store] = reading(volume, donor)
-        totals = reading(math.fsum(s["native_volume"] for s in stores.values()),
-                         math.fsum(s["native_donor_volume"] for s in stores.values()))
+            stores[store] = engine.material_inventory(volume, donor)
+        totals = engine.material_inventory(math.fsum(s["native_volume"] for s in stores.values()),
+                                          math.fsum(s["native_donor_volume"] for s in stores.values()))
         bands.append(dict(range=[i/bins,(i+1)/bins], hairs=len(group), stores=stores, total=totals))
     return dict(result, across=bands)
 

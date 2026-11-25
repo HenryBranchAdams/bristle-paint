@@ -54,11 +54,15 @@ class Capabilities(unittest.TestCase):
             self.assertEqual(journal.read_bytes(), before)
             self.assertEqual(list(folder.iterdir()), [journal])
             setup = live["saved_journal"]
+            load = json.loads(cli("capabilities", journal, "--operation", "load").stdout)
+            self.assertIn("volume_mm3", load["volume_dose"])
+            self.assertNotIn("calibrated_dose", load)
             self.assertEqual(setup["default_brush"], "flat")
             self.assertEqual(setup["brushes"], {
                 "flat": {"width": context["brushes_px"]["flat"], "profile": None},
             })
             self.assertEqual(setup["tools"], {})
+            self.assertEqual(setup["cell_pitch_um"], context["canvas"]["cell_pitch_um"])
 
             run = cli("serve", journal, "--context", commands=trial)
             replies = [json.loads(line) for line in run.stdout.splitlines()]
@@ -69,15 +73,41 @@ class Capabilities(unittest.TestCase):
             reopened = cli("serve", journal, "--context", commands=trial.splitlines()[-2] + "\n")
             self.assertEqual(json.loads(reopened.stdout.splitlines()[-1]), replies[-2])
 
+    def test_new_agent_can_run_the_discovered_examples(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            study, journal = folder / "small.json", folder / "paint.sqlite"
+            study.write_text(json.dumps(dict(format="bristle-paint/2", canvas=dict(width=73, height=41),
+                                            brushes={"small": 8}, actions=[])))
+
+            def serve(*requests, options=()):
+                lines = "".join(json.dumps(item) + "\n" for item in requests)
+                return [json.loads(line) for line in cli("serve", journal, *options, commands=lines).stdout.splitlines()]
+
+            ready, = serve(options=("--study", study))
+            _, catalog = serve(ready["discover"])
+            self.assertEqual(catalog["saved_journal"]["canvas_px"], [73, 41])
+            self.assertNotIn("capture-relief", catalog["painting_operations"])
+            _, *cards = serve(*(dict(catalog["describe"], operation=name) for name in catalog["painting_operations"]))
+            self.assertTrue(all(c["ok"] for c in cards))
+            self.assertNotIn("volume_dose", next(c for c in cards if c["operation"] == "load"))
+            stroke = next(c for c in cards if c["operation"] == "stroke")
+            self.assertEqual(json.loads(cli("capabilities", journal, "--operation", "stroke").stdout),
+                             {k: v for k, v in stroke.items() if k != "ok"})
+            self.assertTrue(all(0 <= x < 73 and 0 <= y < 41 for _, x, y, *_ in stroke["example"]["points"]))
+            _, *results = serve(*(c["example"] for c in cards if "example" in c))
+            self.assertTrue(all(row["ok"] for row in results), results)
+            _, error = serve(dict(catalog["describe"], operation="missing"))
+            self.assertFalse(error["ok"])
+            self.assertIn("preview-stroke", error["error"])
+
     def test_configured_study_and_archived_kernel(self):
         guide = (ROOT / "Tool-capabilities.md").read_text()
-        additions = json.loads(guide.split("```json\n")[1].split("```")[0])
-        study = json.loads((ROOT / "studies/artist-flat.json").read_text())
-        study.update(additions, actions=[])
+        kit = json.loads(guide.split("```json\n")[1].split("```")[0])
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             source, journal = folder / "alt.json", folder / "alt.sqlite"
-            source.write_text(json.dumps(study))
+            source.write_text(json.dumps(kit))
             requests = [
                 dict(op="load", id="blade", if_revision=0, tool="blade", color="#cb945f"),
                 dict(op="stroke", id="plane", if_revision=1, tool="blade",
@@ -88,7 +118,7 @@ class Capabilities(unittest.TestCase):
                 dict(op="stroke", id="dab", if_revision=3, tool="dab",
                      points=[[0, 170, 90, .85, 90]], preview=False),
             ]
-            result = cli("serve", journal, "--study", source, "--context",
+            result = cli("serve", journal, "--setup", source, "--context",
                          commands="".join(json.dumps(request) + "\n" for request in requests))
             replies = [json.loads(line) for line in result.stdout.splitlines()]
             self.assertEqual([row["ok"] for row in replies], [True, True, True, False, True, True])

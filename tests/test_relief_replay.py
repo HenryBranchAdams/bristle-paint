@@ -2,7 +2,9 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import shutil
 import sqlite3
+import struct
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -38,6 +40,67 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    @unittest.skipUnless((shutil.which("bristle-relief") or shutil.which("fframes-cargo"))
+                         and shutil.which("ffmpeg") and shutil.which("ffprobe"),
+                         "needs an installed relief renderer and FFmpeg with zscale")
+    def test_render_revisions_timing_and_color_round_trip(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            size = 32
+            color = bytes([48, 64, 80]) * (size * size)
+            field = color + bytes(4 * size * size)
+            packed = zlib.compress(field)
+            rect = [0, 0, size, size]
+            states = [(10, "start", 0), (12, "stroke", 40), (12, "stroke-end", 100),
+                      (13, "wait-end", 840100), (15, "stroke-end", 840100)]
+            manifest = dict(format="bristle-native-tile-replay/1", canvas_wh=[size, size],
+                            revision=16, strokes=2, pitch_um=50, datum_um=0, min_um=0, max_um=0,
+                            regions=[dict(vertices=rect, samples=rect)],
+                            fields=[dict(offset=0, size=len(packed), sha256=sha256(field).hexdigest())],
+                            frames=[dict(revision=r, phase=p, native_ms=t, tiles=[0]) for r, p, t in states])
+            (folder / "manifest.json").write_text(json.dumps(manifest))
+            (folder / "fields.bin").write_bytes(packed)
+            still, video = folder / "still.png", folder / "replay.mp4"
+            common = ["--cpu", "--profile", "neutral-v1"]
+            photo = json.loads(cli("relief-replay", "still", folder, still, "--at", 16, *common).stdout)
+            self.assertEqual((photo["requested_revision"], photo["revision"], photo["sample"]), (16, 15, 4))
+            self.assertIn(b"sRGB", still.read_bytes())
+            report = json.loads(cli("relief-replay", "render", folder, video, "--after", 11, "--at", 16,
+                                    "--speed", 1, "--fps", 20, "--hold", .1, *common).stdout)
+            self.assertEqual((report["samples"], report["stroke_endings"], report["shortened_waits"]), (5, 2, 1))
+            self.assertEqual(report["frames"], 10)
+            stream = json.loads(subprocess.check_output([
+                "ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries",
+                "stream=color_space,color_primaries,color_transfer,color_range,nb_read_frames", "-of", "json", video,
+            ]))["streams"][0]
+            self.assertEqual(stream, dict(color_space="bt709", color_primaries="bt709", color_range="tv",
+                                          color_transfer="iec61966-2-1", nb_read_frames="10"))
+            container = video.read_bytes()
+            offset = container.index(b"colrnclx") + 8
+            self.assertEqual(struct.unpack_from(">HHHB", container, offset), (1, 13, 1, 0))
+            avc = subprocess.check_output(["ffmpeg", "-v", "error", "-i", video, "-c:v", "copy", "-f", "h264", "-"])
+            transfer = subprocess.check_output([
+                "ffprobe", "-v", "error", "-f", "h264", "-show_entries", "stream=color_transfer",
+                "-of", "default=nw=1:nk=1", "-",
+            ], input=avc)
+            self.assertEqual(transfer.strip(), b"iec61966-2-1")
+            decoded = subprocess.check_output([
+                "ffmpeg", "-v", "error", "-i", video, "-vf",
+                "zscale=transfer=iec61966-2-1:matrix=gbr:range=full,format=gbrp,format=rgb24",
+                "-frames:v", "1", "-f", "rawvideo", "-threads", "1", "-",
+            ])
+            self.assertEqual(len(decoded), len(color))
+            self.assertLessEqual(max(abs(a - b) for a, b in zip(color, decoded)), 2)
+            other = folder / "other.mp4"
+            passage = json.loads(cli("relief-replay", "render", folder, other, "--after", 12, "--at", 14,
+                                     "--hold", 0, *common).stdout)
+            self.assertEqual((passage["from_sample"], passage["to_sample"], passage["stroke_endings"]), (2, 3, 0))
+            for start, end in [(9, 10), (17, 17), (11, 10)]:
+                failed = cli("relief-replay", "render", folder, folder / "bad.mp4",
+                             "--after", start, "--at", end, *common, check=False)
+                self.assertNotEqual(failed.returncode, 0)
+                self.assertFalse((folder / "bad.mp4").exists())
+
     def test_crossing_registered_through_every_native_sample(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)

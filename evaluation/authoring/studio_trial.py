@@ -1,13 +1,16 @@
 """Recreate the larger daylight painting blank and its authoring brief."""
 
 import argparse
-from base64 import b64decode, b64encode
 from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import sys
 
-from craft_trials import prepare, write_json
+from craft_trials import ROOT, prepare, write_json
+
+sys.path.insert(0, str(ROOT / "engine"))
+from studio_setup import mirrored_heightmap
 
 
 SIZE = (640, 800)
@@ -17,25 +20,6 @@ BRIEF = (
     "the view, palette, and the distribution of quiet and active passages. Get enamel, "
     "clay and plant to read distinctly."
 )
-
-
-def mirrored_heightmap(ground, width, height, *, origin=(0, 0)):
-    """Extend or crop the saved grid while preserving its native cell pitch."""
-    source_width, source_height = ground["width"], ground["height"]
-    source = b64decode(ground["height_um_f32le"])
-
-    def reflected(index, size):
-        offset = index % (2 * size)
-        return min(offset, 2 * size - offset - 1)
-
-    left, top = origin
-    columns = [4 * reflected(x, source_width) for x in range(left, left + width)]
-    row_bytes = 4 * source_width
-    rows = []
-    for y in range(source_height):
-        row = source[y * row_bytes:(y + 1) * row_bytes]
-        rows.append(b"".join(row[x:x + 4] for x in columns))
-    return b64encode(b"".join(rows[reflected(y, source_height)] for y in range(top, top + height))).decode("ascii")
 
 
 def make_study(output):

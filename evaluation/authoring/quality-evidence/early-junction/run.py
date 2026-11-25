@@ -38,8 +38,9 @@ def stage(folder, brief, condition):
     artist.mkdir(parents=True)
     for name in ("inbox", "outbox"):
         (artist / name).mkdir()
-    for source in (HERE / "send.py", HERE / "tools.txt", AUTHORING / "path_poses.py"):
+    for source in (HERE / "send.py", HERE / "tools.txt"):
         shutil.copyfile(source, artist / source.name)
+    shutil.copyfile(pilot.ROOT / "engine/brush_path.py", artist / "path_poses.py")
     (artist / "brief.txt").write_text(pilot.read(HERE / "briefs.json")[brief] + "\n")
     prompt = (HERE / "baseline.txt").read_text()
     if condition == "candidate":

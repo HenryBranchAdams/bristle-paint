@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from filmed_paths import MARKS, frame, landmarks, movie, observe, setup
+from filmed_mark import registered_profile
 from flick_registration import FOURTH, OUT as REGISTERED
 from flick_sections import OUT, band, rms
 from flick_track_duration import contributions, traced_deposits
@@ -25,16 +26,6 @@ def angle_edit(stroke, begin, end, times, angles, direction):
         delta = np.interp(np.clip(t, begin, end), times, angles) - anchor
         points.append([t, x, y, pressure, float(angle + direction * delta)])
     return dict(stroke, points=points)
-
-
-def registered_profile(signal, sections, slide):
-    a, _, b = sections
-    lo = max(a["x0"], int(np.ceil(b["x0"]-slide+2)))
-    hi = min(a["x1"], int(np.floor(b["x1"]-1-slide-2))+1)
-    x = np.arange(lo, hi)
-    u = band(signal[a["y"], a["x0"]:a["x1"]])[x-a["x0"]]
-    v = band(signal[b["y"], b["x0"]:b["x1"]])
-    return float(np.corrcoef(u, np.interp(x+slide, np.arange(b["x0"], b["x1"]), v))[0, 1])
 
 
 def replay(starter, stroke, phys, track):

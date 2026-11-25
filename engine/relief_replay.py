@@ -1,5 +1,6 @@
 """Capture registered native paint fields and hand them to the optional FFrames renderer."""
 from array import array
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 import math
@@ -100,9 +101,11 @@ def write_archive(destination, size, record):
                 view_xywh=manifest["view_xywh"], pitch_um=manifest["pitch_um"], **manifest["source"]["history"])
 
 
-def capture(document, history, destination, crop, interval):
+def capture(document, history, destination, crop, interval, *, current=None):
     number(interval, "capture interval in ms", .1, 3600000)
-    with Engine(document) as brush:
+    if current is not None and history["start_revision"] != history["end_revision"]:
+        raise ValueError("a live relief capture needs a single committed revision")
+    with (Engine(document) if current is None else nullcontext(current)) as brush:
         ground = brush.config["canvas"].get("ground_map")
         if ground is None:
             raise ValueError("relief replay needs a mapped support with physical height and pitch")
@@ -113,7 +116,7 @@ def capture(document, history, destination, crop, interval):
         halo = height_halo(rect, *canvas)
         view = [rect[0] - halo[0], rect[1] - halo[1], *rect[2:]]
         after = history["start_revision"]
-        actions = document["actions"]
+        actions = document["actions"] if current is None else []
         timed = [(action, action_duration(action)) for action in actions[after:]]
 
         def record(writer):
@@ -232,7 +235,7 @@ def import_numbered(read, destination):
         if scale is not None:
             source.update(display_calibration=manifest["scale_provenance"], paint_depth_um_per_unit=scale)
         return dict(source=source, source_canvas_wh=[cw, ch], capture_xywh=list(halo), view_xywh=[left, top, w, h],
-                    pitch_um=pitch, datum_um=datum, revision=frames[-1]["revision"],
+                    pitch_um=pitch, datum_um=datum, revision=manifest["history"].get("end_revision", frames[-1]["revision"]),
                     start_time_ms=manifest["start_time_ms"], interval_ms=manifest["interval_ms"])
 
     return write_archive(destination, (sw, sh), record)
@@ -281,7 +284,7 @@ def add_cli(sub):
         render.add_argument("--light", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
                             help="override the appearance profile’s key direction in degrees")
         render.add_argument("--profile", default="current-v1",
-                            help="current-v1, studio-v2, neutral-v1, or raking-v1")
+                            help="current-v1 (default), motion-v1, studio-v2, studio-v1, neutral-v1, or raking-v1")
         render.add_argument("--tilt", type=float, default=0, help="camera angle away from top-down in degrees")
         render.add_argument("--camera-azimuth", type=float, default=55, help="direction of camera tilt in degrees")
         render.add_argument("--cpu", action="store_true", help="use the software 3D renderer")
@@ -290,24 +293,47 @@ def add_cli(sub):
             render.add_argument("--fps", type=int, default=60)
             render.add_argument("--speed", type=float, default=5, help="native time multiplier (default: 5×)")
             render.add_argument("--hold", type=float, default=1, help="seconds to hold the last state (default: 1)")
-            render.add_argument("--from-sample", type=int, default=0, help="first zero-based sample")
-            render.add_argument("--to-sample", type=int, help="last zero-based sample, inclusive")
+            render.add_argument("--timing", choices=("painting", "native"), default="painting",
+                                help="painting holds unsampled waits for up to 0.25 s of screen time; "
+                                     "native plays the recorded clock at the chosen speed")
+            start = render.add_mutually_exclusive_group()
+            start.add_argument("--from-sample", type=int, help="first zero-based sample")
+            start.add_argument("--after", type=int, help="open on the paint state at this journal revision")
+            end = render.add_mutually_exclusive_group()
+            end.add_argument("--to-sample", type=int, help="last zero-based sample, inclusive")
+            end.add_argument("--at", type=int, help="finish on the paint state at this journal revision")
             render.add_argument("--tilt-to", type=float, help="ease the camera tilt to this angle")
             render.add_argument("--light-to", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
                                 help="ease the key light to this direction")
             render.add_argument("--move-last", type=float, metavar="SECONDS",
                                 help="ease the camera and light over only the final seconds")
         else:
-            render.add_argument("--sample", type=int, help="zero-based sample (default: final state)")
+            state = render.add_mutually_exclusive_group()
+            state.add_argument("--sample", type=int, help="zero-based sample (default: final state)")
+            state.add_argument("--at", type=int, help="paint state at the end of this journal revision")
             render.add_argument("--output-profile", choices=("legacy-v1", "srgb-still-v1", "native-grid-v1"),
-                                default="legacy-v1",
-                                help="preserve legacy PNG, tag a relit sRGB still, or write the unlit native grid directly")
+                                default="srgb-still-v1",
+                                help="tag a relit sRGB still (default), preserve the legacy PNG, or write the unlit grid")
+
+
+def renderer_command(cpu):
+    wrapper = shutil.which("fframes-cargo")
+    if wrapper:
+        return [wrapper, "run", "--locked", "--release", "--"]
+    installed = shutil.which("bristle-relief")
+    if installed:
+        probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
+        if probe.returncode == 0 and probe.stdout.strip() == "bristle-relief-cli/2":
+            return [installed]
+    cargo = shutil.which("cargo")
+    if cargo:
+        features = ["--no-default-features"] if cpu else []
+        return [cargo, "run", "--locked", "--release", *features, "--"]
+    reason = "Rebuild the installed bristle-relief" if installed else "Install bristle-relief or the FFrames build tools"
+    raise RuntimeError(f"{reason} as described in integrations/fframes/README.md")
 
 
 def render(args):
-    driver = shutil.which("fframes-cargo") or shutil.which("cargo")
-    if driver is None:
-        raise RuntimeError("install the FFrames build prerequisites in integrations/fframes/README.md")
     options = dict(vars(args))
     options.pop("op")
     options["output"] = str(args.output.resolve())
@@ -317,10 +343,10 @@ def render(args):
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(f"destination already exists: {args.output}")
 
+    driver = renderer_command(args.cpu)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:
         options["source"] = str(prepare_source(source, Path(temp)))
-        run = subprocess.run([driver, "run", "--locked", "--release", "--", temp], cwd=ADAPTER,
-                             input=json.dumps(options), text=True)
+        run = subprocess.run([*driver, temp], cwd=ADAPTER, input=json.dumps(options), text=True)
         if run.returncode:
             raise RuntimeError(f"FFrames exited with status {run.returncode}")

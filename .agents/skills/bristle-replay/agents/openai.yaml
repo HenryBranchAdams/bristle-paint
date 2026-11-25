@@ -1,4 +1,6 @@
 interface:
   display_name: "Replay a Bristle Painting"
-  short_description: "Render native strokes with real paint relief"
-  default_prompt: "Use $bristle-replay to make a natural-paced replay from this painting’s native journal or capture."
+  short_description: "Render a still or movie from native paint"
+  default_prompt: "Use $bristle-replay to render a replay of this painting."
+policy:
+  allow_implicit_invocation: false

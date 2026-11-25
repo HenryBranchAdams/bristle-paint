@@ -13,7 +13,7 @@ from flick_registration import FOURTH, OUT as REGISTERED
 from flick_surface import DONOR
 from lift_gesture_replay import receiver_actions
 from live_squeeze import EVENT
-from pose_clock import move_stroke, shape_lift
+from filmed_mark import registered_path as path
 from prepared_ground import geometry
 from sliding_release import recovery_kernel
 from support_handoff import check_ledger, surface
@@ -38,23 +38,6 @@ def trial_kernel():
          "ease(skin_fill / .12f) * (1.f - flank_peel) * contact;"),
         ("std::expm1(-fed_travel * flank", "std::expm1(-((flank_mode & 1) ? travel : fed_travel) * flank"),
     ])
-
-
-def path(doc, mark, pressure, moving=True):
-    stroke, _ = move_stroke(mark["stroke"], doc,
-                            [v/doc["brushes"]["flat"] for v in mark["trials"][1]["offset_px"]])
-    points = stroke["points"]
-    begin = max(row[0] for row in points if row[3]==.76)
-    end,x,y,_,angle = points[-1]
-    if pressure=="held":
-        points = [[t,x,y,p if t<=begin else .76,a] for t,x,y,p,a in points]
-    if pressure=="late":
-        edited,_=shape_lift(stroke,doc,end-begin,hold_fraction=.5)
-        points=edited["points"]
-    if not moving:
-        x,y=next(row[1:3] for row in points if row[0]==begin)
-        points=[[t,old_x if t<=begin else x,old_y if t<=begin else y,p,a] for t,old_x,old_y,p,a in points]
-    return dict(stroke,points=[*points,[end+33.362,x,y,0,angle]]), begin, end
 
 
 def run(lib, doc, mark, phys, pressure, law=0, refinement=1, bed="bare", load=.86, moving=True):

@@ -4,7 +4,9 @@ Bristle Paint captures evolving pigment color and surface height from a saved pa
 
 ## Build
 
-Capture uses the usual Python and C++17 engine. Rendering also needs Rust 1.98, the locked FFrames 1.3.0 dependencies and the FFrames FFmpeg build prerequisites. The command uses `fframes-cargo` when it is on `PATH` and otherwise uses `cargo` with the pinned toolchain. For the H.264 build, install the system x264 development library and the FFmpeg build tools, including pkg-config, clang and an assembler such as nasm. The GPU path uses wgpu. Use `--cpu` to select software rendering.
+Capture uses the usual Python and C++17 engine. A rendering workstation can use an installed `bristle-relief` executable on `PATH` with its runtime libraries. To build it, install Rust 1.98, the system x264 development library and the FFrames FFmpeg prerequisites, including pkg-config, clang and nasm. From `integrations/fframes`, run `cargo install --path . --locked`. Add `--no-default-features` for a software-only build.
+
+The public command first honors an existing `fframes-cargo` wrapper, then checks an installed renderer for protocol compatibility. With plain Cargo it builds the locked adapter in the checkout. Passing `--cpu` uses the software renderer and skips the GPU build dependencies on the plain Cargo path.
 
 ## Capture a painting
 
@@ -31,7 +33,14 @@ python3 paint.py relief-replay render work/paint-surface work/detail.mp4 \
 
 The crop here is relative to the visible capture. Fit it to the passage you want to see. The default view is top-down at native size. `--long-edge` preserves the crop's aspect ratio, with even dimensions for video. An angled shot uses a perspective camera at a fixed distance fitted to the entire move. The 7°–13° tilt and gently moving key above come from the forge detail in *Where the Scale Breaks*. Omit `--light-to` to let the camera move under a fixed light. Zero degrees of light or camera azimuth points toward the right of the painting, and 90° points toward the bottom.
 
-Every captured state is shown in order, including states at the same timestamp and every completed stroke. A faster playback speed shortens the dwell of a state to a minimum of one output frame. Before rendering, FFrames reports the native duration, sample count, output duration and any frames added by that minimum. `--hold` keeps the final surface on screen. The optional move can continue during that hold. Use `--from-sample` and `--to-sample` to preview a range without recapturing. Both are zero-based and inclusive.
+Every captured state is shown in order, including states at the same timestamp and every completed stroke. The default `--timing painting` gives a drying wait with no intermediate samples up to a quarter second of screen time, subject to frame rounding. A wait with recorded leveling plays at the requested speed. Use `--timing native` to play all waits on the original clock at that speed. Each state gets at least one frame. The receipt reports both durations, any shortened waits and the extra frames needed to show every sample. `--hold` keeps the final surface on screen and the camera can keep moving during that hold.
+
+To see one artist's mark from an existing full capture, open on the preceding journal revision and finish on the stroke’s revision. A load or wipe can share its most recent visible state. For individual native samples, use the inclusive, zero-based `--from-sample` and `--to-sample` or `still --sample`.
+
+```sh
+python3 paint.py relief-replay render work/paint-surface work/one-stroke.mp4 --after 35 --at 36
+python3 paint.py relief-replay still work/paint-surface work/after-stroke.png --at 36
+```
 
 ```sh
 python3 paint.py relief-replay still work/paint-surface work/detail.png \
@@ -40,9 +49,9 @@ python3 paint.py relief-replay still work/paint-surface work/flat-control.png \
   --crop 240 160 448 260 --tilt 13 --light 240.4 46 --flat
 ```
 
-`--profile studio-v2` selects the soft studio comparison. `--profile motion-v1` selects Soft highlights for moving close-ups. `current-v1` is the default. Use `neutral-v1` to view unlit albedo or `raking-v1` for a lower key. `--light` overrides the named direction. Still and video receipts carry the profile and catalog hash. For delivery choose `--output-profile srgb-still-v1` to tag the rendered PNG. Pair `--output-profile native-grid-v1` with `--profile neutral-v1` for an exact unlit crop at native size. [Color and output contract](../../outputs/paint-physics/Output-fidelity.md) [Matched lighting study](../../outputs/paint-physics/Studio-lighting.md)
+`--profile studio-v2` selects the soft studio panels. `--profile motion-v1` selects Soft highlights for moving close-ups. `current-v1` is the default. Use `neutral-v1` to view unlit albedo or `raking-v1` for a lower key. `--light` overrides the named direction. Still and video receipts carry the profile, panel model and catalog hash. Relit PNGs carry an sRGB tag by default. `--output-profile legacy-v1` reproduces the earlier PNG encoding. Pair `--output-profile native-grid-v1` with `--profile neutral-v1` for an exact unlit crop at native size. [Color and output contract](../../outputs/paint-physics/Output-fidelity.md) · [Four painting replays](../../paintings/studio-commissions/replay/README.md)
 
-`--sample` selects a still from earlier in the replay. `--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
+`--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
 
 ## Existing captures and other FFrames projects
 

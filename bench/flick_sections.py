@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from filmed_paths import MARKS, movie, observe
+from filmed_mark import band, gaussian
 from flick_registration import FOURTH, OUT as REGISTERED
 from flick_surface import DONOR
 from lift_gesture_replay import receiver_actions
@@ -101,17 +102,6 @@ def run(phys, mark, support, law, select, refinement=1):
                  rms=float(np.mean((signal[phys[5]]-phys[4][phys[5]])**2)**.5))
         return row,dict(image=image,signal=signal,depth=depth*unit,direct=exchange*unit,
                         ground=ground,free=free,arrivals=arrivals)
-
-
-def gaussian(profile, sigma):
-    radius=int(4*sigma+.5)
-    offsets=np.arange(-radius,radius+1)
-    weights=np.exp(-.5*(offsets/sigma)**2)
-    return np.convolve(np.pad(profile,radius,mode="symmetric"),weights/weights.sum(),mode="valid")
-
-
-def band(profile):
-    return profile-gaussian(profile.astype(float),3.)
 
 
 def rms(values):

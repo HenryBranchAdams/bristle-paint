@@ -1,12 +1,10 @@
-use fframes::three_d::{Environment, EnvironmentMap, Vec3, vec3};
+use fframes::three_d::{Environment, Rgb, SoftBox, Studio, Vec3, vec3};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::{
-    collections::BTreeMap,
-    sync::{Arc, OnceLock},
-};
+use std::{collections::BTreeMap, f32::consts::TAU, sync::OnceLock};
 
 const CATALOG: &str = include_str!("../../web-viewer/src/render-profiles.json");
+pub const PANEL_MODEL: &str = "analytic-softboxes-v1";
 
 #[derive(Deserialize)]
 pub struct Catalog {
@@ -53,7 +51,6 @@ pub struct Lighting {
 
 #[derive(Deserialize)]
 pub struct EnvironmentRecipe {
-    size: [usize; 2],
     room: f32,
     panels: Vec<Panel>,
 }
@@ -81,31 +78,53 @@ pub fn direction([azimuth, elevation]: [f32; 2]) -> Vec3 {
 }
 
 impl EnvironmentRecipe {
-    pub fn bake(&self, intensity: f32) -> Environment {
-        let [width, height] = self.size;
-        let panels: Vec<_> = self
+    pub fn environment(&self, intensity: f32) -> Environment {
+        let room = Rgb::linear(self.room, self.room, self.room);
+        let softboxes = self
             .panels
             .iter()
-            .map(|panel| (direction(panel.direction), panel))
-            .collect();
-        let pixels = (0..height)
-            .flat_map(|row| {
-                let elevation = (0.5 - (row as f32 + 0.5) / height as f32) * 180.;
-                let panels = &panels;
-                (0..width).map(move |col| {
-                    let azimuth = ((col as f32 + 0.5) / width as f32 - 0.5) * 360.;
-                    let ray = direction([azimuth, elevation]);
-                    let mut value = self.room;
-                    for (axis, panel) in panels {
-                        value += panel.radiance * axis.dot(ray).max(0.).powf(panel.exponent);
-                    }
-                    Vec3::splat(value)
-                })
+            .map(|panel| {
+                // Match the integrated radiance of the catalog's cosine-power lobe.
+                // FFrames weights a square panel by 4 sin²(half angle) for diffuse light.
+                let solid_angle = TAU / (panel.exponent + 1.);
+                let width = 2. * (solid_angle / 4.).sqrt().asin().to_degrees();
+                let value = panel.radiance;
+                SoftBox::new(
+                    direction(panel.direction),
+                    width,
+                    width,
+                    Rgb::linear(value, value, value),
+                )
             })
             .collect();
-        Environment::map(
-            Arc::new(EnvironmentMap::from_linear(width, height, pixels)),
+        // Analytic diffuse lighting stays continuous as a normal crosses the panorama's pole.
+        Environment::Studio(Studio {
+            sky: room,
+            horizon: room,
+            ground: room,
+            softboxes,
             intensity,
-        )
+            rotation: 0.,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn studio_irradiance_is_continuous_across_an_almost_flat_paint_surface() {
+        let panels = &catalog().environments["panels-v1"];
+        let room = panels.environment(0.18);
+        let flat = room.irradiance(Vec3::Y);
+        // A 0.001 µm rise in one 50 µm cell. Only the slope's azimuth changes.
+        for azimuth in 0..8 {
+            let slope = direction([azimuth as f32 * 45., 0.]) * (0.001 / 50.);
+            let shaded = room.irradiance((Vec3::Y + slope).normalize());
+            assert!((shaded - flat).abs().max_element() < 0.00001);
+        }
+        let key = direction(panels.panels[0].direction);
+        assert!(room.irradiance(key).x > room.irradiance(-key).x + 0.02);
     }
 }

@@ -10,30 +10,34 @@ import uuid
 
 def main():
     argv = sys.argv[1:]
-    directory = Path(os.environ["BRISTLE_LOG"]) / f"{time.time_ns()}-{uuid.uuid4().hex}"
+    started = time.time_ns()
+    directory = Path(os.environ["BRISTLE_LOG"]) / f"{started}-{uuid.uuid4().hex}"
     directory.mkdir()
     (directory / "argv.json").write_text(json.dumps(argv))
     command = [sys.executable, os.environ["BRISTLE_CLI"], *argv]
     with (directory / "stderr").open("wb") as err, (directory / "stdout").open("wb") as out:
         if argv[:1] == ["serve"]:
-            with (directory / "stdin").open("wb") as history, subprocess.Popen(
+            with (directory / "stdin").open("wb") as history, (directory / "timing.jsonl").open("w") as timing, subprocess.Popen(
                 command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err
             ) as proc:
-                def response():
+                def response(start):
                     line = proc.stdout.readline()
+                    print(json.dumps(dict(start_ns=start, end_ns=time.time_ns(), bytes_out=len(line))),
+                          file=timing, flush=True)
                     out.write(line)
                     out.flush()
                     sys.stdout.buffer.write(line)
                     sys.stdout.buffer.flush()
                     return line
 
-                if response():
+                if response(started):
                     for line in sys.stdin.buffer:
+                        start = time.time_ns()
                         history.write(line)
                         history.flush()
                         proc.stdin.write(line)
                         proc.stdin.flush()
-                        answer = response()
+                        answer = response(start)
                         if not answer or json.loads(answer).get("closed"):
                             break
                 proc.stdin.close()

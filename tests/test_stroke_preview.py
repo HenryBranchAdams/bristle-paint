@@ -1,6 +1,7 @@
 """Check a live preview against the subsequently committed native actions."""
 import json
 from pathlib import Path
+import sqlite3
 import struct
 from tempfile import TemporaryDirectory
 import unittest
@@ -128,6 +129,51 @@ class StrokePreview(unittest.TestCase):
             self.assertEqual(Path(preview["image"]).read_bytes(), Path(committed["image"]).read_bytes())
             for key, value in preview["trial_stats"].items():
                 self.assertEqual(value, committed[key], key)
+
+    def test_keep_reopens_retries_and_rolls_back_a_partial_choice(self):
+        with TemporaryDirectory() as temp:
+            journal = Path(temp) / "painting.sqlite"
+
+            def serve(*requests):
+                commands = "".join(json.dumps(request) + "\n" for request in requests)
+                return [json.loads(line) for line in cli("serve", journal, "--context", commands=commands).stdout.splitlines()[1:]]
+
+            wipe = dict(op="wipe", fraction=.7)
+            load = dict(op="load", color="#b85332", range=[.6, 1])
+            mark = dict(op="stroke", points=[[0, 45, 70, .55, 90], [150, 117, 72, 0, 74]])
+            blue = dict(load, color="#376092")
+            actions = [wipe, load, mark]
+            compare, before = serve(dict(op="preview-stroke", variants=[
+                dict(label="warm", actions=actions), dict(label="cool", actions=[blue, mark]),
+            ]), dict(op="inventory"))
+            self.assertTrue(compare["ok"], compare)
+            warm, cool = compare["variants"]
+            choice = warm["keep"]
+
+            with sqlite3.connect(journal) as db:
+                db.execute("CREATE TRIGGER fail_mark BEFORE INSERT ON events WHEN NEW.rev=3 "
+                           "BEGIN SELECT RAISE(ABORT, 'interrupted after loading'); END")
+            failed, still_blank, inventory = serve(choice, dict(op="context"), dict(op="inventory"))
+            self.assertIn("interrupted after loading", failed["error"])
+            self.assertEqual(still_blank["revision"], 0)
+            self.assertEqual(inventory, before)
+            with sqlite3.connect(journal) as db:
+                db.execute("DROP TRIGGER fail_mark")
+
+            kept, observed, stale, next_edit = serve(choice, dict(op="observe"), cool["keep"],
+                                                    dict(op="wait", id="dry", seconds=1))
+            self.assertTrue(kept["ok"], kept)
+            self.assertFalse(kept["repeated"])
+            self.assertEqual(Path(observed["image"]).read_bytes(), Path(warm["image"]).read_bytes())
+            self.assertEqual(kept["brushes"], warm["trial_stats"]["brushes"])
+            self.assertFalse(stale["ok"])
+            self.assertEqual(next_edit["revision"], 4)
+            again, head = serve(choice, dict(op="context"))
+            self.assertEqual(again, dict(kept, repeated=True))
+            self.assertEqual(head["revision"], 4)
+            with sqlite3.connect(journal) as db:
+                saved = [json.loads(row[0]) for row in db.execute("SELECT action FROM events WHERE rev<=3 ORDER BY rev")]
+            self.assertEqual(saved, actions)
 
     def test_pad_trial_does_not_keep_the_pickup(self):
         with TemporaryDirectory() as temp:

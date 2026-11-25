@@ -1,0 +1,49 @@
+"""Choose a panel and brush kit for a blank oil journal."""
+from base64 import b64decode, b64encode
+
+from engine import fields, number
+
+
+def mirrored_heightmap(ground, width, height, *, origin=(0, 0)):
+    """Extend or crop the saved grid while preserving its native cell pitch."""
+    source_width, source_height = ground["width"], ground["height"]
+    source = b64decode(ground["height_um_f32le"])
+
+    def reflected(index, size):
+        offset = index % (2 * size)
+        return min(offset, 2 * size - offset - 1)
+
+    left, top = origin
+    columns = [4 * reflected(x, source_width) for x in range(left, left + width)]
+    row_bytes = 4 * source_width
+    rows = []
+    for y in range(source_height):
+        row = source[y * row_bytes:(y + 1) * row_bytes]
+        rows.append(b"".join(row[x:x + 4] for x in columns))
+    return b64encode(b"".join(rows[reflected(y, source_height)] for y in range(top, top + height))).decode("ascii")
+
+
+def apply_setup(document, setup):
+    """Customize a fresh studio document, keeping the physical spacing of its cotton scan."""
+    fields(setup, ("canvas", "brushes", "brush_profiles", "tools"), "studio setup")
+    panel = setup.get("canvas", {})
+    fields(panel, ("width", "height", "paper", "origin"), "studio canvas")
+    canvas = document["canvas"]
+    width = number(panel.get("width", canvas["width"]), "canvas width", 1, 4096, True)
+    height = number(panel.get("height", canvas["height"]), "canvas height", 1, 4096, True)
+    if width * height > 8388608:
+        raise ValueError("canvas exceeds 8,388,608 pixels")
+    origin = panel.get("origin", [0, 0])
+    if not isinstance(origin, list) or len(origin) != 2 or any(type(i) is not int for i in origin):
+        raise ValueError("canvas origin needs two integer pixel coordinates on the ground sample")
+    ground = canvas["ground_map"]
+    if (width, height) != (canvas["width"], canvas["height"]) or origin != [0, 0]:
+        data = mirrored_heightmap(ground, width, height, origin=origin)
+        ground.update(width=width, height=height, height_um_f32le=data,
+                      sample_id=f"{ground['sample_id']} / {width}x{height} from ({origin[0]}, {origin[1]}), mirrored at edges")
+        canvas.update(width=width, height=height)
+    if "paper" in panel:
+        canvas["paper"] = panel["paper"]
+    for key in ("brushes", "brush_profiles", "tools"):
+        if key in setup:
+            document[key] = setup[key]

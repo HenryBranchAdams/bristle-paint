@@ -46,6 +46,7 @@ struct Field {
 #[derive(Deserialize)]
 struct Manifest {
     format: String,
+    revision: Option<usize>,
     canvas_wh: [usize; 2],
     view_xywh: Option<Rect>,
     capture_xywh: Option<Rect>,
@@ -118,6 +119,9 @@ impl Archive {
         }
         let frames = &manifest.frames;
         if !matches!(frames[0].phase.as_str(), "blank" | "start")
+            || manifest
+                .revision
+                .is_some_and(|r| r < frames.last().unwrap().revision)
             || frames.iter().filter(|f| f.phase == "stroke-end").count() != manifest.strokes
             || frames.iter().any(|f| {
                 !f.native_ms.is_finite()
@@ -268,6 +272,25 @@ impl Replay {
 
     pub fn samples(&self) -> &[Sample] {
         &self.archive.manifest.frames
+    }
+
+    /// The last recorded material state at or before a committed journal revision.
+    /// Loads and wipes can advance the journal without adding a visible sample.
+    pub fn sample_at_revision(&self, revision: usize) -> Result<usize> {
+        let samples = self.samples();
+        let first = samples[0].revision;
+        let last = self
+            .archive
+            .manifest
+            .revision
+            .unwrap_or_else(|| samples.last().unwrap().revision);
+        if !(first..=last).contains(&revision) {
+            return Err(format!(
+                "revision {revision} is outside the captured range {first}–{last}"
+            )
+            .into());
+        }
+        Ok(samples.partition_point(|s| s.revision <= revision) - 1)
     }
 
     pub fn canvas_wh(&self) -> [usize; 2] {

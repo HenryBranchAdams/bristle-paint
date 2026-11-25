@@ -217,6 +217,7 @@ struct Hair {
         root_y = y;
     }
     int contact_kind() const { return mechanical_contact ? 1 : (immersed_only ? 3 : 2); }
+    float wetting_distance(float dt, float width) const { return dt * width * (5.f + 6.f * wick); }
     static constexpr float belly_mobility = .75f, skin_mobility = .038f, pocket_mobility = .012f;
     void draw_bridge(Paint &pool, float demand, bool tip_fed) {
         float outside = skin.remove(demand * .23f * unit(skin.amount / skin_capacity));
@@ -278,8 +279,10 @@ struct Hair {
     }
 };
 struct Brush {
+    static constexpr float standard_min_width = 2.f;
     float width;
     std::vector<Hair> hairs;
+    float fine_scale() const { return std::min(1.f, width / standard_min_width); }
     float exterior_fill = 0;
     double feed_time = 0;
     double firm_approach = 0;
@@ -402,6 +405,8 @@ struct Engine {
     bool firm_tuft_bed = false;
     bool split_wet_film = false;
     bool coated_contact = false;
+    double release_unit_um = 0;
+    bool share_receiving_film = false;
     bool inventory_tip_shape = false;
     bool integrate_pickup = false;
     float full_rework_depth = 0;
@@ -594,10 +599,13 @@ struct Engine {
     }
     int add_brush(float width, uint32_t id, float compliance = 1.f,
                   float splay_response = 1.f, float density = 1.f) {
+        if (!(width >= .5f && width <= 256.f))
+            return -1;
         Brush b{width, {}};
+        const float fine_scale = b.fine_scale();
         b.splay_response = splay_response;
         const float legacy_count = std::max(14.f, std::ceil(width * 1.83f));
-        int n = int(std::ceil(legacy_count * density));
+        int n = int(std::ceil(legacy_count * density * fine_scale));
         b.hairs.reserve(n);
         for (int i = 0; i < n; ++i) {
             uint32_t key = hash32(seed + id * 0x9e3779b1u + uint32_t(i) * 1664525u);
@@ -625,6 +633,17 @@ struct Engine {
                                (30.f + 235.f * std::pow(unit(.43f * power + .57f * rnd(9)), 1.45f)) *
                                (.55f + .65f * a.radius);
             a.skin_capacity = (10.f + 32.f * affinity + 10.f * rnd(11)) * (.70f + .40f * a.radius);
+            if (fine_scale < 1.f) {
+                // Trim the number of modeled fibers across a detail flat, their
+                // contact diameter and their drag lag. Each fiber's reservoir
+                // and wetted outer area scale with the square of its diameter.
+                a.radius *= fine_scale;
+                a.flex *= fine_scale;
+                const float area = fine_scale * fine_scale;
+                a.tip_capacity *= area;
+                a.belly_capacity *= area;
+                a.skin_capacity *= area;
+            }
             a.phase = 2.f * pi * rnd(10);
             if (!b.hairs.empty()) {
                 float spacing = (a.u - b.hairs.back().u) * width * .5f;
@@ -1664,8 +1683,13 @@ struct Engine {
         if (flank_flux > 0)
             extent = std::max({extent, flank_length, flank_width});
         if (separate_pickup) extent = std::max(extent, pickup_radius);
-        float half_dx = sweep_footprint ? .5f * segment_dx : 0.f;
-        float half_dy = sweep_footprint ? .5f * segment_dy : 0.f;
+        // A fine sliding tip can fit between two cell centers. Integrate the
+        // swept contact over each receiving cell, even on a point-sampled study.
+        const bool fine = width < Brush::standard_min_width;
+        const bool integrate = integrate_footprint || fine;
+        const bool swept = sweep_footprint || fine;
+        float half_dx = swept ? .5f * segment_dx : 0.f;
+        float half_dy = swept ? .5f * segment_dy : 0.f;
         x -= half_dx;
         y -= half_dy;
         int x0 = std::max(0, int(std::floor((x - (extent + std::abs(half_dx))) * pixels_per_unit - .5f)));
@@ -1677,7 +1701,7 @@ struct Engine {
         // diameter even when only one side of its coating prints behind it.
         float pickup_norm = 1.f / (pi * pickup_radius * pickup_radius * .5f + .15f);
         EllipticFootprint tip_area, pickup_area, sheet_area, flank_area;
-        if (integrate_footprint || !contact_ground.limits.empty()) {
+        if (integrate || !contact_ground.limits.empty()) {
             tip_area = EllipticFootprint::oriented(tip_along, tip_across, ux, uy, half_dx, half_dy);
             pickup_area = EllipticFootprint::oriented(pickup_radius, pickup_radius, 1, 0, half_dx, half_dy);
             if (sheet_flux > 0)
@@ -1831,17 +1855,17 @@ struct Engine {
                 float rx = (ix + .5f) * pitch - x, ry = (iy + .5f) * pitch - y;
                 float dx = (ux * rx + uy * ry) / tip_along;
                 float dy = (ux * ry - uy * rx) / tip_across;
-                float shape = (integrate_footprint ? tip_area.mean<false>(rx, ry, pitch)
-                                                   : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
+                float shape = (integrate ? tip_area.mean<false>(rx, ry, pitch)
+                                         : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
                 Cell &c = canvas[size_t(iy) * w + ix];
                 float pickup_shape = 0;
                 if (c.exposed.amount > 0 || c.pass.amount > 0 || (pickup_undercoat && c.buried.amount > 0)) {
                     pickup_shape = stripe == 0 && !separate_pickup ? shape : pickup_norm *
-                        (integrate_footprint ? pickup_area.mean<false>(rx, ry, pitch)
-                                             : std::max(0.f, 1.f - (rx * rx + ry * ry) / (pickup_radius * pickup_radius)));
+                        (integrate ? pickup_area.mean<false>(rx, ry, pitch)
+                                   : std::max(0.f, 1.f - (rx * rx + ry * ry) / (pickup_radius * pickup_radius)));
                 }
                 float sheet = 0;
-                if (sheet_flux > 0 && integrate_footprint) {
+                if (sheet_flux > 0 && integrate) {
                     sheet = sheet_flux * sheet_norm * sheet_area.mean<true>(rx, ry, pitch) * cell_area;
                 } else if (sheet_flux > 0) {
                     float along = (ux * rx + uy * ry) / sheet_x;
@@ -1850,7 +1874,7 @@ struct Engine {
                     sheet = sheet_flux * sheet_norm * rim * rim * cell_area;
                 }
                 float coating = 0;
-                if (flank_flux > 0 && integrate_footprint) {
+                if (flank_flux > 0 && integrate) {
                     coating = flank_flux * flank_norm * flank_area.mean<true>(rx, ry, pitch) * cell_area;
                 } else if (flank_flux > 0) {
                     float along = (ux * rx + uy * ry) / flank_length;
@@ -2142,7 +2166,8 @@ struct Engine {
         double anchor_um = full_indent_um > 0 ? interfaces_at(x, y, t).second : 0;
         double foot_depth_um = foot.capacity * paint_unit_um / (pi * radius * radius);
         EllipticFootprint foot_area;
-        if (integrate_footprint || !contact_ground.limits.empty())
+        const bool integrate = integrate_footprint || brush.width < Brush::standard_min_width;
+        if (integrate || !contact_ground.limits.empty())
             foot_area = EllipticFootprint::oriented(radius, radius, 1, 0);
         int min_x = int(std::floor((x - radius) * pixels_per_unit));
         int max_x = int(std::ceil((x + radius) * pixels_per_unit));
@@ -2153,8 +2178,8 @@ struct Engine {
         for (int iy = min_y; iy <= max_y; ++iy)
             for (int ix = min_x; ix <= max_x; ++ix) {
                 float dx = (ix + .5f) * pitch - x, dy = (iy + .5f) * pitch - y;
-                float weight = integrate_footprint ? foot_area.mean<false>(dx, dy, pitch)
-                                                   : std::max(0.f, 1.f - (dx * dx + dy * dy) / (radius * radius));
+                float weight = integrate ? foot_area.mean<false>(dx, dy, pitch)
+                                         : std::max(0.f, 1.f - (dx * dx + dy * dy) / (radius * radius));
                 if (weight <= 0)
                     continue;
                 total += weight;
@@ -2187,14 +2212,22 @@ struct Engine {
         for (size_t j = begin; j < end; ++j)
             if (links[j - begin] > 0)
                 brush.hairs[j].wick_to_foot(oil, flux * links[j - begin], contact_feed.active());
+        deposit_foot(hair, oil, accepted, film_pixels.data(), film_pixels.data()+film_pixels.size(),
+                     brush.width, distance, t, foot.breaking);
+        foot.delivered += oil.amount;
+    }
+    void deposit_foot(const Hair &hair, const Paint &oil, float accepted,
+                      const FilmPixel *begin, const FilmPixel *end, float width, float distance, float t, bool breaking) {
         if (oil.amount <= 0)
             return;
-        for (FilmPixel pixel : film_pixels) {
+        for (auto tap = begin; tap != end; ++tap) {
+            const FilmPixel &pixel = *tap;
+            if (pixel.weight <= 0) continue;
             Cell &c = canvas[pixel.index];
-            expose(c, t, distance, brush.width);
+            expose(c, t, distance, width);
             float q = oil.amount * (pixel.weight / accepted) / cell_area;
             if (trace)
-                trace->record(TransferKind::foot, int(pixel.index % w), int(pixel.index / w), int(i), int(i), -1,
+                trace->record(TransferKind::foot, int(pixel.index % w), int(pixel.index / w), hair.ordinal, hair.ordinal, -1,
                               double(q) * cell_area, double(q) * cell_area * oil.color.tracer);
             c.pass.add(q, oil.color);
             if (ridge.enabled())
@@ -2203,11 +2236,103 @@ struct Engine {
             date_deposit(c, q, t);
             c.rubbed *= optics.exp_minus(6.f * q);
         }
-        pinned_foot.record(oil.amount,current_pose_ms,hair.center_clearance_um,foot.breaking);
-        foot.delivered += oil.amount;
+        pinned_foot.record(oil.amount,current_pose_ms,hair.center_clearance_um,breaking);
         edge_bead += oil.amount;
         transferred_out += oil.amount;
         paper_paint += oil.amount;
+    }
+    // Split the small bead at a retreating tip over the ground it actually wetted.
+    // A rounded tip's projected contact area falls roughly linearly with indentation.
+    // The substrate keeps half of a fully released bridge; successive partial openings
+    // compose because the remaining inventory is proportional to 1 + contact area.
+    struct Opening {
+        Hair *hair;
+        float x, y, from_area, to_area;
+    };
+    float prepare_receding_bead(const Opening &opening, float width, float t, float dt, float handle_slide) {
+        Hair &hair = *opening.hair;
+        const float available = hair.tip.amount + hair.skin.amount;
+        if (available <= 0) return 0;
+        const float radius = hair.radius;
+        // One hemisphere bounds the liquid on each side of a fully wetted neck.
+        const float cap = float((2.*pi/3.) * radius*radius*radius * release_unit_um/paint_unit_um);
+        float dx = hair.down ? hair.x-opening.x : 0.f, dy = hair.down ? hair.y-opening.y : 0.f;
+        // A patch under a fast flick spends less time in reach of the coat.
+        // Compare its residence time over one tip diameter with the time the
+        // working film takes to wet that diameter. In a vertical lift it is full.
+        float slide = hair.down ? std::hypot(dx,dy) : handle_slide;
+        float wetted = slide>0 ? -std::expm1(-hair.wetting_distance(dt,width)/slide) : 1.f;
+        const float dose = wetted * (opening.from_area-opening.to_area) *
+                           std::min(cap, available/(1.f+opening.from_area));
+        float x = opening.x+.5f*dx, y = opening.y+.5f*dy;
+        auto patch = EllipticFootprint::oriented(radius,radius,1,0,.5f*dx,.5f*dy);
+        float ex=radius+.5f*std::abs(dx), ey=radius+.5f*std::abs(dy);
+        int x0=int(std::floor((x-ex)*pixels_per_unit)), x1=int(std::ceil((x+ex)*pixels_per_unit));
+        int y0=int(std::floor((y-ey)*pixels_per_unit)), y1=int(std::ceil((y+ey)*pixels_per_unit));
+        float total=0;
+        film_pixels.clear();
+        for (int iy=y0; iy<y1; ++iy) for (int ix=x0; ix<x1; ++ix) {
+            float weight=patch.mean<false>((ix+.5f)*pitch-x,(iy+.5f)*pitch-y,pitch);
+            total+=weight;
+            if (weight<=0 || ix<0 || ix>=w || iy<0 || iy>=h) continue;
+            film_pixels.push_back({size_t(iy)*w+ix, weight});
+        }
+        // The tip has already printed its first film. A bridge can split onto
+        // that wetted area only. The receiving half is bounded by the mobile
+        // oil already attached there; a fast dry skip cannot grow a full bead.
+        float accepted=0;
+        for (FilmPixel &pixel : film_pixels) {
+            pixel.weight = std::min(dose*pixel.weight/total, cell_area*mobile_depth(canvas[pixel.index],t));
+            accepted += pixel.weight;
+        }
+        return accepted;
+    }
+    void deposit_receding_bead(Hair &hair, float accepted, const FilmPixel *begin, const FilmPixel *end,
+                               float width, float distance, float t) {
+        const float available = hair.tip.amount + hair.skin.amount;
+        float fraction = std::min(1.f, accepted/available);
+        Paint oil;
+        oil.add(hair.skin.remove(hair.skin.amount*fraction),hair.skin.color);
+        oil.add(hair.tip.remove(hair.tip.amount*fraction),hair.tip.color);
+        deposit_foot(hair,oil,accepted,begin,end,width,distance,t,!hair.down);
+    }
+    void split_receding_beads(const std::vector<Opening> &openings, float width, float distance, float t,
+                             float dt, float handle_slide) {
+        if (openings.empty()) return;
+        struct PendingBead { Hair *hair; size_t end; };
+        std::vector<PendingBead> beads;
+        std::vector<FilmPixel> taps;
+        std::unordered_map<size_t, double> demand;
+        for (const Opening &opening : openings) {
+            float accepted = prepare_receding_bead(opening, width, t, dt, handle_slide);
+            if (accepted <= 0) continue;
+            if (!share_receiving_film) { // Saved studies with independent tip release.
+                deposit_receding_bead(*opening.hair, accepted, film_pixels.data(), film_pixels.data()+film_pixels.size(),
+                                      width, distance, t);
+                continue;
+            }
+            for (FilmPixel tap : film_pixels) {
+                if (tap.weight <= 0) continue;
+                demand[tap.index] += tap.weight;
+                taps.push_back(tap);
+            }
+            beads.push_back({opening.hair, taps.size()});
+        }
+        // All opening tips see the same receiving film. Allocate it before any
+        // bridge deposits fresh paint that a neighboring tip could count again.
+        for (FilmPixel &tap : taps) {
+            double requested = demand.at(tap.index);
+            float wet_volume = cell_area * mobile_depth(canvas[tap.index], t);
+            if (requested > wet_volume) tap.weight *= wet_volume / requested;
+        }
+        size_t begin = 0;
+        for (const PendingBead &bead : beads) {
+            float accepted = 0;
+            for (size_t i = begin; i < bead.end; ++i) accepted += taps[i].weight;
+            if (accepted > 0)
+                deposit_receding_bead(*bead.hair, accepted, taps.data()+begin, taps.data()+bead.end, width, distance, t);
+            begin = bead.end;
+        }
     }
     void print_between(Hair &a, Hair &b, float side, float width, float pressure, float distance, float t,
                        float dt) {
@@ -2525,6 +2650,7 @@ struct Engine {
         if (contact_clock) side_drive *= std::min(1.f,lag_limit);
         wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading, airborne ? dt : -1.f, dt);
         float broad_face = ease((std::abs(history.face) - .28f) / .58f);
+        const float max_tip_step = .78f * b.fine_scale();
         float surface_wet = ease(b.exterior_fill / .26f);
         // Rolling a cleanly loaded flat onto its edge presents little wetted
         // flank. A soaked tuft retains a connected film across its retreat.
@@ -2535,6 +2661,7 @@ struct Engine {
             int hops;
         };
         std::vector<Sweep> sweeps;
+        std::vector<Opening> openings;
         std::vector<SqueezePatch::Tip> solids;
         bool swept_pressure=swept_pressure_px>0 && squeeze_depth>0 && pressure_rim && gap_pixel_um==0;
         if (swept_pressure) next_solids.assign(b.hairs.size(),{});
@@ -2551,6 +2678,7 @@ struct Engine {
         };
         for (Hair &a : b.hairs) {
             bool prior_solid=a.down && (a.mechanical_contact || a.immersed_only);
+            float prior_overlap = a.tip_overlap, prior_approach = a.nominal_approach;
             a.peel_contact = 0;
             a.foot.demand = 0;
             float force = unit((pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
@@ -2624,6 +2752,11 @@ struct Engine {
                 transfer_force = unit(a.tip_overlap / (1.f - a.reach));
                 a.mechanical_contact = pressure > 0 && force > 0;
                 a.immersed_only = pressure > 0 && !a.mechanical_contact && transfer_force > 0;
+                if (release_unit_um>0 && prior_solid && (pressure<=0 || a.nominal_approach<prior_approach)) {
+                    float scale = float(full_indent_um/(a.radius*release_unit_um));
+                    float from = unit(prior_overlap*scale), to = pressure>0 ? unit(a.tip_overlap*scale) : 0.f;
+                    if (from>to) openings.push_back({&a,a.x,a.y,from,to});
+                }
             }
             float bridge_reach = .15f * peel * (.55f + .45f * a.flex) / (1.f + a.u * a.u);
             if (pressure <= 0 || (transfer_force <= 0 && (!a.down || gap >= bridge_reach))) {
@@ -2650,7 +2783,7 @@ struct Engine {
             if (a.mechanical_contact) b.firm_approach += firm_approach;
             float travel = entering ? .62f * std::sqrt(transfer_force) : std::hypot(a.x - old_x, a.y - old_y);
             // Rotating the brush also sweeps the outer hairs. Subdivide their own tracks.
-            int hops = std::max(1, int(std::ceil(travel / .78f)));
+            int hops = std::max(1, int(std::ceil(travel / max_tip_step)));
             if (swept_pressure)
                 hops=sweep_only_thin_film ? hops : std::max(hops,int(std::ceil(travel*pixels_per_unit/swept_pressure_px)));
             if (entering) {
@@ -2658,7 +2791,7 @@ struct Engine {
                 old_y = a.y;
             }
             float contact_peel = gap > 0 ? peel * unit(1.f - gap / bridge_reach) : peel;
-            if (!entering && unloading > 0)
+            if (!entering && unloading > 0 && release_unit_um==0)
                 stretch_foot(a, b.width, contact_peel, history.compression - pressure,
                              pressure + float(p.lean) * a.u * .56f, dt, travel, swept, history.sweep_x,
                              history.sweep_y,
@@ -2670,7 +2803,7 @@ struct Engine {
                 a.peel_contact = contact_peel;
             // Above the wick's finite delivery rate, a faster pass must
             // distribute the available oil over more newly swept canvas.
-            float fed_travel = std::min(travel, dt * b.width * (5.f + 6.f * a.wick));
+            float fed_travel = std::min(travel, a.wetting_distance(dt,b.width));
             float dir_x = swept > .0001f ? ux : -sn, dir_y = swept > .0001f ? uy : cs;
             if (!entering && travel > .0001f) {
                 dir_x = (a.x - old_x) / travel;
@@ -2711,6 +2844,7 @@ struct Engine {
             for (size_t i = 1; i < b.hairs.size(); ++i)
                 print_between(b.hairs[i - 1], b.hairs[i], history.release_face >= 0 ? 1.f : -1.f, b.width,
                               pressure, distance, t, dt);
+        split_receding_beads(openings, b.width, distance, t, dt, swept);
         for (size_t i = 0; i < b.hairs.size(); ++i)
             print_foot(b, i, distance, t);
         for (Hair &a : b.hairs)
@@ -2975,6 +3109,11 @@ void bp_inventory_tip_shape(Engine *e, int enabled) { e->inventory_tip_shape = e
 void bp_coated_contact(Engine *e, int mode) {
     e->coated_contact = mode != 0;
     e->integrate_pickup = mode == 2;
+}
+void bp_receding_contact(Engine *e, double unit_um) { e->release_unit_um = unit_um; }
+void bp_shared_receding_contact(Engine *e, double unit_um) {
+    e->release_unit_um = unit_um;
+    e->share_receiving_film = true;
 }
 // Optical prefixes can be folded into the backing once the brush has painted.
 int bp_set_optical_depth(Engine *e,float value) {

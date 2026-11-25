@@ -32,6 +32,8 @@ import backings
 from film_view import FilmView
 from texture_replay import write_replay
 import relief_replay
+from brush_path import cubic_centerline, timed_path
+from studio_setup import apply_setup
 from restart import MIB, native_stream, restore_checkpoint, save_checkpoint
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
@@ -43,6 +45,9 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 RECENT_COMPATIBLE_ENGINES = (
+    "e5d8f13cbde7e627be93761e67b9f3cbdafab1c4dea420177f75c0ec11455bf9",  # metered studio flat
+    "1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",  # independent receding tips
+    "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",  # last coated-contact starter
     "f22973417e349783244c2291c12b7d24a641df8af094d07c540ce8068a6abf34",  # a716e4d
     "77ee2b14f25f3006222b2a987f095f9aad46e097e5a3807d2699b495a9c622e8",  # 67da6e8
     "e15c1e728805ec99a3a602ffa0a4b44265eb33f04931dc4fbb0694a82fc99528",  # 42904b1
@@ -313,29 +318,166 @@ MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
 PREVIEW_DIVIDER = b"\x40\x40\x40" * PREVIEW_DIVIDER_WIDTH
+# The released stroke editors and their example arguments.
+STROKE_EDIT_EXAMPLES = {
+    "shape-lift": dict(last_ms=75, exponent=2),
+    "turn-lift": dict(widths=.5, degrees=35),
+    "taper": dict(widths=1),
+    "set-pressure": dict(peak=.3),
+    "retime": dict(start_ms=0, end_ms=200, speed=.75),
+    "move-stroke": dict(by_widths=[0, .5]),
+    "orient": dict(rotation_fraction=.5),
+    "resample": dict(hz=60),
+}
+STROKE_EDITS = tuple(STROKE_EDIT_EXAMPLES)
 
 
-def capabilities(config=None, history_engine=None):
+def expand_stroke_path(action):
+    """Resolve a journal author's spatial path to ordinary, replayable timed poses."""
+    if action.get("op") != "stroke" or "path" not in action:
+        return action
+    if "points" in action:
+        raise ValueError("give the stroke either a path or timed points")
+    path = action["path"]
+    fields(path, ("polyline", "cubic", "duration_ms", "pressure", "ferrule_deg", "ferrule_offset_deg", "lean"), "stroke path")
+    if ("cubic" in path) == ("polyline" in path):
+        raise ValueError("a stroke path needs one cubic or polyline")
+    xy = path.get("cubic", path.get("polyline"))
+    if not isinstance(xy, list) or not 2 <= len(xy) <= 8192:
+        raise ValueError("a stroke path needs 2 to 8192 positions")
+    for point in xy:
+        if not isinstance(point, list) or len(point) != 2:
+            raise ValueError("each path position is [x, y]")
+        for coordinate in point:
+            number(coordinate, "path coordinate", -8192, 8192)
+    centerline = cubic_centerline(xy) if "cubic" in path else xy
+    pressure = path.get("pressure")
+    if not isinstance(pressure, list):
+        force = number(pressure, "path pressure", 0, 1)
+        pressure = [(0, force), (1, force)]
+    else:
+        if not 2 <= len(pressure) <= 8192:
+            raise ValueError("give 2 to 8192 pressure knots from 0 to 1")
+        for knot in pressure:
+            if not isinstance(knot, list) or len(knot) != 2:
+                raise ValueError("a pressure knot is [fraction of travel, pressure]")
+            number(knot[0], "fraction of travel", 0, 1)
+            number(knot[1], "pressure", 0, 1)
+    angle = number(path["ferrule_deg"], "ferrule angle", -36000, 36000) if "ferrule_deg" in path else None
+    points = timed_path(centerline, duration_ms=number(path.get("duration_ms"), "duration in ms", 0, 3600000),
+                        pressure=pressure, ferrule_deg=angle, lean=number(path.get("lean", 0), "lean", -1, 1),
+                        ferrule_offset_deg=number(path.get("ferrule_offset_deg", 0), "ferrule offset", -180, 180))
+    return {**{key:value for key,value in action.items() if key != "path"}, "points":points}
+
+
+def painting_requests(config):
+    """Small, runnable examples in this painting's coordinate system."""
+    canvas = config["canvas"]
+    w, h = canvas["width"], canvas["height"]
+    load = dict(op="load", color="#ad6343", amount=.8)
+    stroke = dict(op="stroke", points=[[0, w*.25, h*.5, .6, 80],
+                                       [200, w*.5, h*.5, .6, 90],
+                                       [280, w*.75, h*.5, 0, 105]])
+    pose = ["time_ms", "x_px", "y_px", "pressure", "ferrule_degrees", "optional_lean"]
+    cards = {
+        "context": dict(example=dict(op="context"),
+                        returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action."),
+        "load": dict(example=dict(load, id="load-1"),
+                     controls="Use a #rrggbb color and an amount from 0 to 1. The default replaces paint in the "
+                              "selected ferrule range (0 to 1). Use mode topup to add to the retained color, "
+                              "or stroke again with the same brush to carry its remaining paint.",
+                     optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2)),
+        "stroke": dict(example=dict(stroke, id="stroke-1"), pose=pose, pressure_range=[0, 1], lean_range=[-1, 1],
+                       path_example=dict(op="stroke", id="curve-1", path=dict(
+                           cubic=[[w*.2,h*.6],[w*.35,h*.3],[w*.6,h*.3],[w*.8,h*.5]],
+                           duration_ms=350, pressure=[[0,0],[.2,.6],[.8,.55],[1,0]])),
+                       path_controls="A path accepts a polyline or four cubic controls, duration_ms, and constant pressure "
+                                     "or [travel fraction, pressure] knots. The ferrule follows the path broadside. "
+                                     "Set ferrule_deg for a fixed angle, or ferrule_offset_deg and lean. The journal saves timed points.",
+                       controls="Time starts at 0 and increases. Pixels run right and down. Zero pressure lifts "
+                                "the brush. At 0 degrees the ferrule spans left to right. Positive lean bears "
+                                "on the edge at ferrule range 1."),
+        "wipe": dict(example=dict(op="wipe", id="wipe-1", fraction=.5),
+                     controls="Remove a fraction from 0 to 1 of the paint held on the implement."),
+        "wait": dict(example=dict(op="wait", id="wait-1", seconds=10),
+                     controls="Advance the painting's drying clock in seconds."),
+        "inventory": dict(example=dict(op="inventory"),
+                          returns="Retained paint. Pass brush or tool to inspect another implement."),
+        "observe": dict(example=dict(op="observe", paint_summary=True),
+                        returns="A PNG of the current paint. A crop is [left, top, width, height] in native pixels."),
+        "measure": dict(example=dict(op="measure"),
+                        returns="A ZIP of native paint fields. Set crop to measure a region."),
+        "preview-stroke": dict(
+            example=dict(op="preview-stroke", variants=[dict(label="trial", actions=[load, stroke])]),
+            controls=f"Try 1 to {MAX_PREVIEW_VARIANTS} labeled variants. Each takes optional loads or wipes "
+                     "followed by one stroke. Omit edit IDs inside a trial.",
+            returns="Open comparison_image for the original and alternatives in order. Send a variant's keep object to paint it."),
+        "keep-preview": dict(
+            request_from="variants[].keep or the single trial's keep",
+            returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision."),
+    }
+    if "ground_map" in canvas or "charge_calibration" in config:
+        cards["load"]["volume_dose"] = "Set volume_mm3 for a single brush dose in cubic millimetres. Read inventory.total.volume_mm3 after a pull."
+    if "charge_calibration" in config:
+        cards["weigh"] = dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
+        cards["load"]["calibrated_dose"] = "A brush can take mass_mg in place of amount."
+    if "ground_map" in canvas:
+        cards["observe"]["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
+        if min(w, h) >= 2:
+            cards["capture-relief"] = dict(example=dict(op="capture-relief", output="work/my-surface"),
+                                           returns="Writes this revision's native color and physical height to a new directory.",
+                                           still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
+                                           journal_replay="For brush motion, use paint.py relief-replay capture JOURNAL CAPTURE --journal.")
+    for name, parameters in STROKE_EDIT_EXAMPLES.items():
+        cards[name] = dict(example=dict(op=name, stroke=stroke, **parameters),
+                           returns="The edited stroke, ready to preview or paint.")
+    return cards
+
+
+def physical_panel(canvas):
+    mm = canvas["ground_map"]["mm_per_unit"] / canvas.get("pixels_per_unit", 1)
+    return dict(cell_pitch_um=1000 * mm, canvas_mm=[canvas["width"] * mm, canvas["height"] * mm])
+
+
+def capabilities(config=None, history_engine=None, *, operation=None):
     """Describe released choices and, optionally, a journal's fixed setup."""
+    cards = painting_requests(config if config is not None else oil_starter())
+    if operation is not None:
+        if not isinstance(operation, str) or operation not in cards:
+            raise ValueError(f"choose a painting operation from {', '.join(cards)}")
+        return dict(operation=operation, **cards[operation])
     saved = None
     if config is not None:
+        canvas = config["canvas"]
         widths = config["brushes"]
         profiles = config.get("brush_profiles", {})
         saved = dict(
             engine=history_engine,
             format=config["format"],
             default_brush="flat" if "flat" in widths else next(iter(widths)),
+            canvas_px=[canvas["width"], canvas["height"]],
             brushes={name: dict(width=width, profile=profiles.get(name))
                      for name, width in widths.items()},
             tools=config.get("tools", {}),
             calibrated_charge="charge_calibration" in config,
         )
+        if "ground_map" in canvas:
+            saved.update(physical_panel(canvas))
     return dict(
         guide=TOOL_MAP_GUIDE,
         saved_journal=saved,
+        painting_operations=list(cards),
+        describe=dict(op="capabilities", operation="stroke"),
+        edits="Give each direct edit its own id. Use brush or tool to name an implement, or omit both for the journal's default brush.",
         revision_commands={"single_stroke": "revise-stroke", "stroke_group": "revise-strokes"},
         fresh_study=dict(
             format=runtime.FORMAT,
+            studio_setup=dict(command="serve work/painting.sqlite --setup FILE", units="native canvas pixels",
+                              native_scale="20 px per millimetre on the starter cotton. A 420 × 300 panel is 21 × 15 mm.",
+                              brush_width_px=[4 * runtime.MIN_BRUSH_WIDTH_UNITS, 1024],
+                              wet_tool_width_and_depth_px=[4, 1024],
+                              example={"canvas":{"width":420, "height":300, "paper":"#384542"},
+                                       "brushes":{"flat":60, "detail":2.5}}, optional=["brush_profiles","tools"]),
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
             tool_kinds=list(runtime.WET_TOOL_KINDS),
             knife_profiles=sorted(runtime.KNIFE_PROFILES),
@@ -456,6 +598,10 @@ def checkpoint_binary_identity():
     return local_observation_key()
 
 
+AUTO_CHECKPOINT_MIB = 64
+AUTO_CHECKPOINT_SECONDS = 10.
+
+
 def new_session(path, document):
     actions = document.get("actions", [])
     if not isinstance(actions, list):
@@ -524,7 +670,7 @@ def preview_comparison(width, height, panels):
 
 
 class Session:
-    def __init__(self, path, *, read_only=False, checkpoint_budget=None, progress=False):
+    def __init__(self, path, *, read_only=False, checkpoint_budget=None, auto_checkpoint=False, progress=False):
         self.path = path.resolve()
         self.db = connect(self.path, read_only=read_only)
         self.config,self.history_engine = load_meta(self.db)
@@ -533,6 +679,8 @@ class Session:
         self.checkpoint_path = self.path.with_name(self.path.name + ".checkpoint")
         self.checkpoint_budget = checkpoint_budget
         self.checkpoint_status = None
+        self.auto_checkpoint = auto_checkpoint
+        self.uncached_paint_seconds = 0.
         self.progress = progress
         self.on_commit = None
         self._live_writer = False
@@ -581,7 +729,7 @@ class Session:
         ground = canvas.get("ground_map")
         if ground is not None:
             canvas["ground_map"] = {key: value for key, value in ground.items() if key != "height_um_f32le"}
-            canvas["cell_pitch_um"] = 1000 * ground["mm_per_unit"] / canvas["pixels_per_unit"]
+            canvas.update(physical_panel(canvas))
         brushes = self.config["brushes"]
         default_brush = "flat" if "flat" in brushes else next(iter(brushes))
         settings = {key: value for key, value in self.config.items()
@@ -632,6 +780,15 @@ class Session:
             self.verify_pending_history()
             raise ValueError("parent revision id differs from the current painting")
 
+    def apply_paint(self, action):
+        engine = self.engine
+        if self.auto_checkpoint:
+            start = monotonic()
+            engine.apply(action)
+            self.uncached_paint_seconds += monotonic() - start
+        else:
+            engine.apply(action)
+
     def sync(self):
         cold = self._engine is None
         if cold and self.checkpoint_budget is not None:
@@ -643,7 +800,8 @@ class Session:
                     root=self.root_digest, events=self.pending_events(from_start=True),
                     create_engine=lambda: session_engine(self.config), binary_identity=checkpoint_binary_identity)
             except FileNotFoundError:
-                self.checkpoint_status = dict(status="missing")
+                if not self.auto_checkpoint:
+                    self.checkpoint_status = dict(status="missing")
             except (OSError, ValueError, EOFError, zlib.error) as exc:
                 self.checkpoint_status = dict(status="ignored", reason=str(exc))
             else:
@@ -654,7 +812,7 @@ class Session:
             print(f"Replaying saved painting {self.revision}/{end}", file=sys.stderr, flush=True)
             next_notice = monotonic() + 2
         for r in self.pending_events():
-            self.engine.apply(json.loads(r["action"]))
+            self.apply_paint(json.loads(r["action"]))
             self.revision = r["rev"]
             self.digest=r["digest"]
             if reporting and (self.revision == end or monotonic() >= next_notice):
@@ -662,12 +820,22 @@ class Session:
                 next_notice = monotonic() + 2
                 reporting = self.revision < end
 
-    def checkpoint(self):
+    def checkpoint(self, *, at_close=False):
+        if at_close and (not self.auto_checkpoint or self._engine is None or self.revision == 0
+                         or self.uncached_paint_seconds < AUTO_CHECKPOINT_SECONDS):
+            return None
         if self.checkpoint_budget is None:
             raise ValueError("enable a local disk budget with serve --checkpoint-mib")
         with self.db:
             self.db.execute("BEGIN")
-            self.sync()
+            if at_close:
+                # Another writer may have advanced since our last paint. Leave
+                # its cache alone and avoid replaying its edits during shutdown.
+                latest = self.db.execute("SELECT rev,digest FROM events ORDER BY rev DESC LIMIT 1").fetchone()
+                if latest is None or (latest["rev"], latest["digest"]) != (self.revision, self.digest):
+                    return None
+            else:
+                self.sync()
             if self.revision == 0:
                 raise ValueError("paint at least one action before saving a checkpoint")
             binary = local_observation_key()
@@ -675,9 +843,11 @@ class Session:
                 raise ValueError("could not verify the local kernel used by this session")
             if self.progress:
                 print(f"Saving local paint checkpoint at revision {self.revision}", file=sys.stderr, flush=True)
-            return save_checkpoint(self.checkpoint_path, self.engine, budget=self.checkpoint_budget,
-                                   binary=binary, identity=self.identity, root=self.root_digest,
-                                   revision=self.revision, revision_id=self.digest)
+            saved = save_checkpoint(self.checkpoint_path, self.engine, budget=self.checkpoint_budget,
+                                    binary=binary, identity=self.identity, root=self.root_digest,
+                                    revision=self.revision, revision_id=self.digest)
+            self.uncached_paint_seconds = 0.
+            return saved
 
     def reset(self):
         if self._engine is not None:
@@ -685,6 +855,7 @@ class Session:
             self._engine = None
         self.revision = 0
         self.digest = self.root_digest
+        self.uncached_paint_seconds = 0.
 
     def close(self):
         if self._engine is not None:
@@ -795,6 +966,7 @@ class Session:
                     or any(action.get("op") not in ("load", "wipe") for action in actions[:-1])
                     or actions[-1].get("op") != "stroke"):
                 raise ValueError("preview actions must end in one stroke, optionally preceded by loads or wipes")
+        variants = [dict(v, actions=[*v["actions"][:-1], expand_stroke_path(v["actions"][-1])]) for v in variants]
         overlay_requested = message.get("overlay", False)
         if not isinstance(overlay_requested, bool):
             raise ValueError("preview overlay must be a boolean")
@@ -858,10 +1030,14 @@ class Session:
         atomic_write(original, png(before))
         shared = dict(revision=revision, revision_id=digest, crop=list(rectangle),
                       paint_before=paint_before, before_image=str(original))
-        for index, (result, after) in enumerate(zip(results, after_panels), 1):
+        for index, (variant, result, after) in enumerate(zip(variants, results, after_panels), 1):
             candidate = folder / (f"variant-{index:02d}.png" if batch else "after.png")
             atomic_write(candidate, png((width, height, after)))
             result["image"] = str(candidate)
+            receipt = encode(dict(revision=revision, revision_id=digest, actions=variant["actions"])).encode()
+            token = hashlib.sha256(receipt).hexdigest()
+            atomic_write(self.previews / "choices" / (token + ".json"), receipt)
+            result["keep"] = dict(op="keep-preview", token=token)
         if overlay_requested:
             target = folder / "overlay.png"
             atomic_write(target, preview_comparison(width, height, [before[2], *overlay_panels]) if batch
@@ -881,13 +1057,29 @@ class Session:
             fields(message, ("op", "action_revision"), op)
             return self.context(message.get("action_revision"))
         if op == "capabilities":
-            fields(message, ("op",), op)
-            return capabilities(self.config, self.history_engine)
+            fields(message, ("op", "operation"), op)
+            return capabilities(self.config, self.history_engine, operation=message.get("operation"))
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
         if op == "preview-stroke":
             return self.preview_stroke(message)
+        if op == "keep-preview":
+            fields(message, ("op", "token"), op)
+            token = message.get("token")
+            if not isinstance(token, str) or len(token) != 64 or any(c not in "0123456789abcdef" for c in token):
+                raise ValueError("send the keep object returned by preview-stroke")
+            try:
+                receipt = (self.previews / "choices" / (token + ".json")).read_bytes()
+            except FileNotFoundError:
+                raise ValueError("This journal has no stored copy of that preview. Preview the stroke again.") from None
+            if hashlib.sha256(receipt).hexdigest() != token:
+                raise ValueError("preview receipt differs from the original choice")
+            choice = json.loads(receipt)
+            result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
+            return result
+        if op in STROKE_EDITS and isinstance(message.get("stroke"), dict):
+            message = dict(message, stroke=expand_stroke_path(message["stroke"]))
         if op == "turn-lift":
             fields(message, ("op","stroke","widths","degrees"), op)
             prepared, receipt = turn_lift_stroke(message.get("stroke"), self.config,
@@ -967,9 +1159,10 @@ class Session:
             sample_ms = float(number(message.get("sample_ms", 20), "bristle sample interval in ms", .1, 3600000))
             dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
-        if op in ("observe", "measure", "weigh", "inventory"):
+        if op in ("observe", "measure", "weigh", "inventory", "capture-relief"):
             allowed = {"observe":("op","crop","view_divisor","light","paint_summary"), "measure":("op","crop","opaque_pair","layers"),
-                       "weigh":("op","crop"), "inventory":("op","brush","tool","bins","tip_profile")}
+                       "weigh":("op","crop"), "inventory":("op","brush","tool","bins","tip_profile"),
+                       "capture-relief":("op","crop","output")}
             fields(message,allowed[op],op)
             self.db.execute("BEGIN")
             try:
@@ -986,7 +1179,15 @@ class Session:
                             self.db.commit()
                             return cached
                 self.sync()
-                if op == "measure":
+                if op == "capture-relief":
+                    output = message.get("output")
+                    if not isinstance(output, str) or not output.strip():
+                        raise ValueError("capture-relief needs a new output directory")
+                    history = dict(start_revision=self.revision, end_revision=self.revision,
+                                   start_revision_id=self.digest, end_revision_id=self.digest,
+                                   history_engine=self.history_engine)
+                    result = relief_replay.capture(None, history, Path(output), crop, 100, current=self.engine)
+                elif op == "measure":
                     rect = self.engine.rectangle(crop)
                     suffix = "-".join(map(str, rect))
                     layers = message.get("layers",False)
@@ -1028,7 +1229,7 @@ class Session:
                 self.db.rollback()
                 raise
         if op not in ("load", "wipe", "stroke", "wait"):
-            raise ValueError(f"unknown operation {op!r}. Use 'observe' for the current painting or 'context' for the journal.")
+            raise ValueError(f"unknown operation {op!r}. Use 'observe' for the painting or 'capabilities' to discover operations.")
         request_id = message.get("id")
         if not isinstance(request_id, str) or not 1 <= len(request_id) <= 256:
             raise ValueError("give each edit a request id")
@@ -1036,26 +1237,15 @@ class Session:
         if guard is not None:
             number(guard, "if_revision", 0, 2**53-1, True)
         parent_guard=message.get("if_revision_id")
-        action = {key:value for key,value in message.items() if key not in ("id","if_revision","if_revision_id")}
-        preview = True
-        view_divisor = 1
-        if op == "stroke":
-            view_divisor = number(action.pop("view_divisor",1), "view divisor", 1, 4096, True)
-        if op == "stroke" and "preview" in action:
-            preview = action.pop("preview")
-            if isinstance(preview, list):
-                self.validate_crop(preview)
-            elif not isinstance(preview, bool):
-                raise ValueError("stroke preview must be true, false, or [x,y,width,height]")
-        body = encode(action)
-        with self.writer_access():
-            result, changed, stats = self._commit_action(action, body, request_id, guard, parent_guard)
-        if changed and self.on_commit is not None:
-            try:
-                self.on_commit(self)
-            except Exception as exc:
-                result["publication_error"] = str(exc)
-        if op == "stroke" and preview is not False:
+        action = expand_stroke_path({key:value for key,value in message.items() if key not in ("id","if_revision","if_revision_id")})
+        view_divisor = number(action.pop("view_divisor", 1), "view divisor", 1, 4096, True)
+        preview = action.pop("preview", op == "stroke")
+        if isinstance(preview, list):
+            self.validate_crop(preview)
+        elif not isinstance(preview, bool):
+            raise ValueError("edit preview must be true, false, or [x,y,width,height]")
+        result, stats = self._commit_actions([action], request_id, guard, parent_guard)
+        if preview is not False:
             crop = preview if isinstance(preview, list) else None
             try:
                 result["image"] = self.image(result["revision"], crop, view_divisor, observation_stats=stats)
@@ -1063,39 +1253,53 @@ class Session:
                 result["preview_error"] = str(exc)
         return result
 
-    def _commit_action(self, action, body, request_id, guard, parent_guard):
-        self.db.execute("BEGIN IMMEDIATE")
-        changed = False
-        stats = None
-        try:
-            prior = self.db.execute("SELECT * FROM events WHERE request=?", (request_id,)).fetchone()
-            if prior is not None:
-                self.verify_pending_history()
-                if prior["action"] != body:
-                    raise ValueError("request id already used for a different action")
-                result = dict(revision=prior["rev"], revision_id=prior["digest"], repeated=True, **json.loads(prior["stats"]))
-            else:
-                self.check_edit_head(guard, parent_guard)
-                self.sync()
-                changed = True
-                self.engine.apply(action)
-                stats = self.engine.stats()
-                revision = self.revision+1
-                digest=revision_id(self.digest,body)
-                self.db.execute("INSERT INTO events VALUES (?,?,?,?,?)", (revision,request_id,body,encode(stats),digest))
-                self.revision = revision
-                self.digest=digest
-                result = dict(revision=revision,revision_id=digest,repeated=False,**stats)
-            self.db.commit()
-        except BaseException:
-            self.db.rollback()
-            if changed:
-                self.reset()
-            raise
-        return result, changed, stats
-
-
-STROKE_EDITS = ("shape-lift", "turn-lift", "taper", "set-pressure", "retime", "move-stroke", "orient", "resample")
+    def _commit_actions(self, actions, request_id, guard, parent_guard):
+        """Store a direct edit or a preview's ordinary actions in one transaction."""
+        bodies = [encode(action) for action in actions]
+        if request_id is None:
+            expected = parent_guard
+            for body in bodies:
+                expected = revision_id(expected, body)
+        with self.writer_access():
+            self.db.execute("BEGIN IMMEDIATE")
+            changed = False
+            stats = None
+            try:
+                if request_id is None:
+                    prior = self.db.execute("SELECT * FROM events WHERE rev=? AND digest=?",
+                                            (guard + len(actions), expected)).fetchone()
+                else:
+                    prior = self.db.execute("SELECT * FROM events WHERE request=?", (request_id,)).fetchone()
+                if prior is not None:
+                    self.verify_pending_history()
+                    if prior["action"] != bodies[-1]:
+                        raise ValueError("request id already used for a different action")
+                    result = dict(revision=prior["rev"], revision_id=prior["digest"], repeated=True, **json.loads(prior["stats"]))
+                else:
+                    self.check_edit_head(guard, parent_guard)
+                    self.sync()
+                    changed = True
+                    for action, body in zip(actions, bodies):
+                        self.apply_paint(action)
+                        stats = self.engine.stats()
+                        self.revision += 1
+                        self.digest = revision_id(self.digest, body)
+                        edit_id = request_id if request_id is not None else uuid.uuid4().hex
+                        self.db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
+                                        (self.revision, edit_id, body, encode(stats), self.digest))
+                    result = dict(revision=self.revision, revision_id=self.digest, repeated=False, **stats)
+                self.db.commit()
+            except BaseException:
+                self.db.rollback()
+                if changed:
+                    self.reset()
+                raise
+        if changed and self.on_commit is not None:
+            try:
+                self.on_commit(self)
+            except Exception as exc:
+                result["publication_error"] = str(exc)
+        return result, stats
 
 
 def revision_inventory(engine, field, name):
@@ -1133,11 +1337,12 @@ def replacement_stroke(source, original, edit):
     if not isinstance(edit, dict):
         raise ValueError("stroke edit must be an object")
     op = edit.get("op")
-    if op not in (*STROKE_EDITS, "stroke"):
+    if op != "stroke" and op not in STROKE_EDITS:
         raise ValueError("edit requires a stroke editor, new points, or a pressure-displacement setting")
     if "stroke" in edit:
         raise ValueError("the revision tool reads the original stroke from the journal")
     if op == "stroke":
+        edit = expand_stroke_path(edit)
         fields(edit, ("op", "points", "pressure_displacement"), op)
         if "points" not in edit and "pressure_displacement" not in edit:
             raise ValueError("set new points or pressure_displacement")
@@ -1345,41 +1550,61 @@ def apply_prepared_peak_control(ground):
     ground.update(sample_id=recipe["sample_id"], height_um_f32le=base64.b64encode(height).decode("ascii"))
 
 
+def oil_starter(*, leveling=False, scumble=False):
+    document = read(ROOT.parent/"studies/studio-oil.json")
+    document["actions"] = []
+    if leveling:
+        document["leveling"] = read(ROOT.parent/"studies/prepared-oil-flat.json")["leveling"]
+        document["wet_rework"].pop("pressure_solver")
+        document["wet_rework"].pop("buried_optics")
+    if scumble:
+        document["canvas"]["ground_map"]["tip_transfer"] = "scumble_relief"
+    return document
+
+
 def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mib=None, progress=False, *,
           live_assets=None, live_port=0, live_crop=None, live_metrics=False,
-          ground_peak_control=False, scumble_relief=False):
-    budget = None if checkpoint_mib is None else MIB * number(checkpoint_mib, "checkpoint budget in MiB", 1, 16384, True)
+          ground_peak_control=False, scumble_relief=False, studio_setup=None):
+    automatic = checkpoint_mib is None
+    mib = AUTO_CHECKPOINT_MIB if automatic else number(checkpoint_mib, "checkpoint budget in MiB", 0, 16384, True)
+    budget = mib * MIB if mib else None
     if (ground_peak_control or scumble_relief) and not oil_fast:
         raise ValueError("--ground-peak-control and --scumble-relief require --oil-fast")
-    if oil or oil_fast:
-        document = read(ROOT.parent/"studies"/"artist-flat.json")
-        document["actions"] = []
-        document["canvas"]["ground_map"]["tip_transfer"] = "local_relief"
-        document["canvas"]["ground_map"]["surface_response"] = "local_relief"
-        document["brush_feed"]["light_contact"] = "local"
-        if oil_fast:
-            document.pop("leveling")
-            document["wet_rework"]["pressure_solver"] = "fast"
-            if ground_peak_control:
-                apply_prepared_peak_control(document["canvas"]["ground_map"])
-            if scumble_relief:
-                document["canvas"]["ground_map"]["tip_transfer"] = "scumble_relief"
-    else:
-        document = read(initial) if initial is not None else None
-    if not path.exists():
-        if document is None:
-            raise ValueError("to start a session, use --oil for a blank oil painting or --study with a study JSON")
+    if studio_setup is not None and initial is not None:
+        raise ValueError("choose --setup for a blank studio or --study for a complete saved study")
+    create = not path.exists()
+    document = read(initial) if initial is not None else None
+    if oil or oil_fast or studio_setup is not None or (initial is None and create):
+        document = oil_starter(leveling=oil, scumble=scumble_relief)
+        if studio_setup is not None:
+            apply_setup(document, studio_setup)
+    if create:
         try:
             new_session(path, document)
         except FileExistsError:
             pass
-    session = Session(path, checkpoint_budget=budget, progress=progress)
+    session = Session(path, checkpoint_budget=budget, auto_checkpoint=automatic, progress=progress)
     bridge = None
     try:
         if document is not None:
             requested=config_of(document)
+            if (oil_fast or studio_setup is not None) and "buried_optics" not in session.config.get("wet_rework", {}):
+                # Saved studio journals retain the layer model under which the paint was applied.
+                requested["wet_rework"].pop("buried_optics", None)
             if oil or oil_fast:
                 saved_ground = session.config["canvas"].get("ground_map", {})
+                if session.config.get("wet_exchange") == "receding_contact":
+                    requested["wet_exchange"] = "receding_contact"
+                if session.config.get("wet_exchange") == "coated_contact":
+                    # Explicitly reopening a pre-upgrade oil journal must verify its own starter.
+                    ground = requested["canvas"]["ground_map"]
+                    original = read(ROOT.parent/"studies/prepared-oil-flat.json")["canvas"]["ground_map"]
+                    for key in ("height_um_f32le", "sample_id"):
+                        ground[key] = original[key]
+                    if ground_peak_control:
+                        apply_prepared_peak_control(ground)
+                    requested["wet_exchange"] = "coated_contact"
+                    requested["wet_rework"].pop("swept_pressure_um")
                 for key in ("tip_transfer", "surface_response"):
                     if key == "tip_transfer" and scumble_relief:
                         continue
@@ -1410,17 +1635,31 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 session.checkpoint_status = None
             print(encode(response), flush=True)
 
-        send(dict(ok=True, session=str(path.resolve()), **ready))
+        send(dict(ok=True, session=str(path.resolve()), discover=dict(op="capabilities"), **ready))
+        quit_requested = False
         for line in sys.stdin:
             try:
                 msg = json.loads(line)
                 if msg == {"op":"quit"}:
-                    print(encode(dict(ok=True,closed=True)), flush=True)
+                    quit_requested = True
                     break
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
                 response = dict(ok=False, error=str(exc))
             send(response)
+        # A quit acknowledgement guarantees that the next painter can already
+        # use a completed save. EOF also ends a healthy interactive session.
+        closed = dict(ok=True, closed=True)
+        try:
+            saved = session.checkpoint(at_close=True)
+            if saved is not None:
+                closed["checkpoint"] = saved
+        except (OSError, ValueError, sqlite3.Error, zlib.error) as exc:
+            closed["checkpoint_error"] = str(exc)
+            if progress:
+                print(f"Skipped automatic paint checkpoint: {exc}", file=sys.stderr, flush=True)
+        if quit_requested:
+            print(encode(closed), flush=True)
     finally:
         try:
             if bridge is not None:
@@ -1556,14 +1795,18 @@ def main():
     start=s.add_mutually_exclusive_group()
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
-    start.add_argument("--oil-fast",action="store_true",help="start with the oil flat and pressure displacement, with resting leveling off")
+    start.add_argument("--oil-fast",action="store_true",help="use the standard oil flat, also the default for a new journal")
+    s.add_argument("--setup", metavar="JSON_OR_FILE",
+                   help="choose a blank studio canvas (width, height, paper) and named brushes, brush_profiles or tools")
     s.add_argument("--ground-peak-control", action="store_true",
-                   help="with --oil-fast, use the opt-in prepared proxy with the isolated needles removed")
+                   help=argparse.SUPPRESS)
     s.add_argument("--scumble-relief", action="store_true",
                    help="with --oil-fast, favor local rises when releasing a lightly supplied tip")
     s.add_argument("--context", action="store_true", help="start with journal context instead of rendering a preview")
     s.add_argument("--checkpoint-mib", nargs="?", const=2048, type=int,
-                   help="enable one local restart checkpoint with this disk budget (default 2048 MiB if supplied)")
+                   help=f"set a manual checkpoint budget (2048 MiB with no value, 0 disables). "
+                        f"By default, cleanly closing a session after {AUTO_CHECKPOINT_SECONDS:g} seconds of "
+                        f"uncached paint work saves one local checkpoint up to {AUTO_CHECKPOINT_MIB} MiB")
     s.add_argument("--progress", action="store_true", help="report cold replay and checkpoint work on stderr")
     s.add_argument("--live-assets", type=Path, help="publish a read-only live surface with this viewer asset directory")
     s.add_argument("--live-port", type=int, default=0, help="localhost viewer port (default: choose a free port)")
@@ -1575,6 +1818,7 @@ def main():
     caps = sub.add_parser("capabilities", help="find painting tools and techniques without replay",
                           description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
+    caps.add_argument("--operation", help="show the request and controls for one painting operation")
     revise = sub.add_parser("revise-stroke", help="fork, edit one stroke, replay later actions and compare native crops")
     revise.add_argument("session", type=Path)
     revise.add_argument("destination", type=Path, help="new directory for the edited journal and comparison")
@@ -1684,18 +1928,23 @@ def main():
             raise ValueError("use a separate destination for the transfer trace")
         print(encode(trace_study(read(a.study), a.bundle, a.at, a.crop, a.sample_ms)))
     elif a.op=="serve":
+        setup = None
+        if a.setup is not None:
+            setup = json.loads(a.setup) if a.setup.lstrip().startswith("{") else read(Path(a.setup))
+            if not isinstance(setup, dict):
+                raise ValueError("--setup needs a JSON object")
         serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
               live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics,
-              ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief)
+              ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief, studio_setup=setup)
     elif a.op=="context":
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))
     elif a.op=="capabilities":
         if a.session is None:
-            result = capabilities()
+            result = capabilities(operation=a.operation)
         else:
             with closing(connect(a.session, read_only=True)) as db:
-                result = capabilities(*load_meta(db))
+                result = capabilities(*load_meta(db), operation=a.operation)
         print(encode(result))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)
