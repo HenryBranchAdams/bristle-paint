@@ -28,16 +28,9 @@ If you still have two plausible readings of an important connection, a fresh rea
 
 ## Paint the background in value masses
 
-Decide which part of the background catches the light, which recedes, and where it needs to support the subject's edge. Name those shapes before writing the stroke routine. A quiet wall might need a cool shadow and one broad patch of reflected light. A court needs a receding plane and room for the cast shadow.
+Start where the relationship is clearest. A cup on a quiet wall can begin with the cup. A break in a dark bank can begin with the dark, followed by a lift into the light beneath it. A long reflection may take the full reach of the flat. Choose the extent of the mark from the shape you can see. [Filmed examples and a replayable cup study](Backgrounds.md)
 
-1. **Lay in the big shapes first.** Use a broad flat and a few premixed colors. Overlap strokes within each shape and carry the same charge where the color belongs to the same mass. Spend the strongest contrasts and thickest paint where the scene needs them.
-2. **Join neighboring masses locally.** While the paint can still move, make a few broad passes through selected joins with a lightly charged brush. Wipe or reload when the carried paint would muddy the next color. Keep some edges soft and some firm. A thin film or an exposed bit of the prepared ground can give a quiet passage room.
-3. **Give directional marks a reason.** Follow a cloud belly, the turn of a surface, a reflection or the fall of a shadow. Save long parallel pulls for features that actually run that way. Group short marks around local planes or changes in light. A grid of shorter, jittered strokes can still show the original rows.
-4. **Look before adding detail.** Inspect the block-in at thumbnail size for large shapes and the subject's silhouette. Inspect a native-size quiet patch and one transition for repeated furrows, repeated endings and gaps. If rows or evenly spaced patches dominate, rework the underlying masses and joins while the painting is still easy to change.
-
-The same approach works with hand-placed gestures or form-aware procedural planning.
-
-If a thin quiet passage will expose prepared ground, choose its tone when creating the study and check a few native marks against it. A similar ground hue can keep fine gaps subdued while the same relief remains visible under raking light. [Toned-ground comparison](Backgrounds.md#work-that-way-in-bristle-paint)
+Play the opening of the block-in or look at its early revisions. At thumbnail size, find the shape that locates the subject in its space. At native size, look at one quiet area and the edge beside it. If the most legible feature is a row of brush endings, go back to the place where the light, plane or silhouette actually changes. Leave quiet paint alone once that relationship reads. [Inspect color and relief](Backgrounds.md#work-that-way-in-bristle-paint)
 
 ## Make a wet crossing and carry its paint
 

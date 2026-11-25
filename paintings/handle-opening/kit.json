@@ -1,0 +1,13 @@
+{
+  "canvas": {
+    "width": 248,
+    "height": 166,
+    "paper": "#75877a"
+  },
+  "brushes": {
+    "body": 43,
+    "flat": 22,
+    "small": 9,
+    "edge": 4
+  }
+}
