@@ -25,6 +25,8 @@ To save this revision's native color and physical height, send `{"op":"capture-r
 
 For examples of visible marks and the loads that made them, see the [swatch sheet](Swatch-sheet.md) and [oil flat operating guide](docs/oil-flat.md).
 
+To use an optional Codex skill, mention it by name. Each skill points to the journal or guide for current commands and settings. [$bristle-paint](.agents/skills/bristle-paint/SKILL.md) · [$bristle-finish](.agents/skills/bristle-finish/SKILL.md) · [$bristle-replay](.agents/skills/bristle-replay/SKILL.md) · [$bristle-evaluate](.agents/skills/bristle-evaluate/SKILL.md)
+
 ## Render a saved stroke
 
 To see a flat lay down blue, wipe, cross it with red and continue from the same load, render the bundled study.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Finish a Bristle Painting"
+  short_description: "Critique a painting or compare a correction"
+  default_prompt: "Use $bristle-finish to critique this painting."
+policy:
+  allow_implicit_invocation: false

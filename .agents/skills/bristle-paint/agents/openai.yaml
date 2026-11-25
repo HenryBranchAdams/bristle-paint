@@ -1,0 +1,6 @@
+interface:
+  display_name: "Paint with Bristle"
+  short_description: "Create and continue native oil paintings"
+  default_prompt: "Use $bristle-paint to paint from my brief."
+policy:
+  allow_implicit_invocation: false
