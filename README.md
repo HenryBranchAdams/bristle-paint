@@ -38,6 +38,8 @@ python3 paint.py render studies/studio-oil.json work/oil-flat.png
 
 ![A flat lays down blue, wipes, then crosses it with red](outputs/paint-physics/evidence/studio-oil/flat.png)
 
+For a complete painting, follow a red ferry from the first dark channel to the last cut in the ice. The study includes the editable journal and a 40-second relief film. [First Crossing](paintings/first-crossing/README.md)
+
 ## Edit a stroke
 
 Fork the journal at the revision before the mark you want to change. To try this with a saved wet crossing, follow the [worked fork example](docs/oil-flat.md#edit-a-stroke). To revise an earlier gesture and replay the later marks, use the [stroke revision workflow](Agent-guide.md#revise-a-gesture-from-feedback).
