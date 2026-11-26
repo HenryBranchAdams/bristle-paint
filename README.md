@@ -42,6 +42,8 @@ For a complete painting, follow a red ferry from the first dark channel to the l
 
 For a study of powdery wing scales, watch a porous sponge carry wet citron across a luna moth’s forewing. A low camera pass follows the twist in its tail. [Under the Porch Light](paintings/under-the-porch-light/README.md)
 
+For a study in scratched oil, follow a railway junction from a blue-gray ground to the narrow reflections on its four rails. Five painted pitches, a measured knife cut and the relief film accompany the journal. [Last Switch](paintings/last-switch/README.md)
+
 ## Edit a stroke
 
 Fork the journal at the revision before the mark you want to change. To try this with a saved wet crossing, follow the [worked fork example](docs/oil-flat.md#edit-a-stroke). To revise an earlier gesture and replay the later marks, use the [stroke revision workflow](Agent-guide.md#revise-a-gesture-from-feedback).
