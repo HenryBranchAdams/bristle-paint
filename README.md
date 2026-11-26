@@ -40,6 +40,8 @@ python3 paint.py render studies/studio-oil.json work/oil-flat.png
 
 For a complete painting, follow a red ferry from the first dark channel to the last cut in the ice. The study includes the editable journal and a 40-second relief film. [First Crossing](paintings/first-crossing/README.md)
 
+For a study of powdery wing scales, watch a porous sponge carry wet citron across a luna moth’s forewing. A low camera pass follows the twist in its tail. [Under the Porch Light](paintings/under-the-porch-light/README.md)
+
 ## Edit a stroke
 
 Fork the journal at the revision before the mark you want to change. To try this with a saved wet crossing, follow the [worked fork example](docs/oil-flat.md#edit-a-stroke). To revise an earlier gesture and replay the later marks, use the [stroke revision workflow](Agent-guide.md#revise-a-gesture-from-feedback).
