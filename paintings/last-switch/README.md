@@ -60,6 +60,6 @@ python3 paint.py fork work/last-switch/Last-Switch.sqlite 1604 work/last-switch/
 
 ## Watch the crossing appear
 
-The 75-second film opens close to the finished crossing, then returns to the bare panel. The rails appear at 0:25. The camera moves to the signal lens at 0:36 and follows the three knife cuts from 0:49. It ends with the entire panel in view.
+The 60-second film opens close to the finished crossing, then returns to the bare panel. The rails appear at 0:20. The camera moves to the signal lens at 0:29 and follows the three knife cuts from 0:39. It ends with the entire panel in view.
 
-The project contains all 2,597 paired pigment and surface-height samples, the camera and lighting edit, and the original stereo yard sound. Its `README.txt` includes the commands for rebuilding the 1800 × 1176 film at 24 fps. [Native relief replay guide](../../integrations/fframes/README.md)
+The project contains all 2,597 paired pigment and surface-height samples, the camera and lighting edit, and the original stereo yard sound. Its `README.txt` includes the commands for rebuilding the 1800 × 1176 film at 30 fps. [Native relief replay guide](../../integrations/fframes/README.md)
