@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "bench"))
 import oil_lift
 from engine import Engine, ENGINE_ID
 from paint import oil_starter
+from lift_transfers import trace_lift
 
 
 VISIBILITY_THRESHOLD = .12
@@ -76,7 +77,7 @@ def lemon():
                            opposite_light_rms_srgb=rms)
 
 
-def run(output):
+def run(output, *, trace_transfers=False):
     output.mkdir(parents=True, exist_ok=False)
     marks = list(oil_lift.registered_flicks())
     metrics = dict(engine=ENGINE_ID, flicks={})
@@ -93,7 +94,7 @@ def run(output):
     caption(447, 59, "Lemon in Blue  /  rind and cloth")
     baseline = {}
     for row, flick in enumerate(marks[:2]):
-        baseline[flick.number] = flick.replay()
+        baseline[flick.number] = trace_lift(flick, VISIBILITY_THRESHOLD) if trace_transfers else flick.replay()
         rgb, change, _, _ = baseline[flick.number]
         mask = flick.areas["terminal"]
         seen = coverage(flick.observed, mask)

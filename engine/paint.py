@@ -320,7 +320,7 @@ PREVIEW_DIVIDER_WIDTH = 2
 PREVIEW_DIVIDER = b"\x40\x40\x40" * PREVIEW_DIVIDER_WIDTH
 # The released stroke editors and their example arguments.
 STROKE_EDIT_EXAMPLES = {
-    "shape-lift": dict(last_ms=75, exponent=2),
+    "shape-lift": dict(last_ms=75, exponent=2, speed=1.5),
     "turn-lift": dict(widths=.5, degrees=35),
     "taper": dict(widths=1),
     "set-pressure": dict(peak=.3),
@@ -1103,9 +1103,10 @@ class Session:
                                              message.get("end_ms"), message.get("speed"))
             return dict(stroke=stroke, **receipt)
         if op == "shape-lift":
-            fields(message,("op","stroke","last_ms","exponent","hold_fraction"),op)
+            fields(message,("op","stroke","last_ms","exponent","hold_fraction","speed"),op)
             prepared,receipt=shape_lift(message.get("stroke"),self.config,message.get("last_ms"),
-                                        message.get("exponent",1.),message.get("hold_fraction",0.))
+                                        message.get("exponent",1.),message.get("hold_fraction",0.),
+                                        speed=message.get("speed",1.))
             return dict(stroke=prepared,**receipt)
         if op == "taper":
             fields(message,("op","stroke","widths","from_pressure"),op)
@@ -1772,10 +1773,11 @@ def main():
     speed.add_argument("--end-ms", type=float, required=True, help="end on the original stroke clock")
     speed.add_argument("--speed", type=float, required=True, help="speed multiplier, 0.5 takes twice as long")
     speed.add_argument("--at", type=int, help="stroke revision, defaults to the last stroke")
-    shape=sub.add_parser("shape-lift",help="reshape pressure during the last timed release")
+    shape=sub.add_parser("shape-lift",help="reshape pressure and speed during the last timed release")
     shape.add_argument("study",type=Path)
     shape.add_argument("output",type=Path)
     shape.add_argument("--last-ms",type=float,required=True,help="duration ending at the last commanded lift-off")
+    shape.add_argument("--speed",type=float,default=1.,help="release speed multiplier, 2 takes half as long")
     shape.add_argument("--hold-fraction",type=float,default=0.,help="hold starting pressure for this fraction of the interval, then complete the release")
     shape.add_argument("--exponent",type=float,default=1.,help="below 1 holds pressure longer, above 1 releases earlier")
     shape.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
@@ -1871,7 +1873,8 @@ def main():
         elif a.op=="retime":
             actions[at-1],receipt=retime_stroke(actions[at-1],config_of(doc),a.start_ms,a.end_ms,a.speed)
         elif a.op=="shape-lift":
-            actions[at-1],receipt=shape_lift(actions[at-1],config_of(doc),a.last_ms,a.exponent,a.hold_fraction)
+            actions[at-1],receipt=shape_lift(actions[at-1],config_of(doc),a.last_ms,a.exponent,a.hold_fraction,
+                                            speed=a.speed)
         elif a.op=="turn-lift":
             actions[at-1],receipt=turn_lift_stroke(actions[at-1],config_of(doc),a.widths,a.degrees)
         elif a.op=="orient":

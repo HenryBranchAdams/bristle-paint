@@ -35,16 +35,33 @@ The visibility threshold is 0.12 of the photographed body-to-paper color differe
 
 At the archived pressure, going from the lowest to highest load changed body-matched coverage on mark 2 from 26.4% to 27.1%. At the archived load of 0.86, delaying the lift raised that coverage from 26.9% to 55.5% and raised the median final simulated film on its photographed active sites from 0.43 to 2.99 µm. The same delay drove mark 1 from 11.2% to **64.8%**. Mark 2 still transferred 0.209 and 0.183 mm³ to the next two prints after the later lift. This narrows the next brush experiment to **where and when the wet tuft delivers its charge during withdrawal**. Raising the overall load, changing a single opacity rate, or delaying every lift would compromise the sparse ending. Actual starting load and normal pressure are unknown in the video. [All 36 replays, thicknesses and two-print carry](evidence/studio-oil/oil-study.json)
 
+## What an artist can change at lift
+
+The lift editor can change pressure and travel time together on the last release. The same two gestures were tried on each registered path, with its original charge, ground and ferrule angles. The quick gesture doubles withdrawal speed and keeps the authored pressure curve. The lingering gesture uses two-thirds speed and a pressure exponent of 0.5. The later two receiving strokes use the remaining brush load.
+
+| Visible area in the final third | Filmed oil | Original | Quick | Lingering |
+| --- | ---: | ---: | ---: | ---: |
+| 1, sparse | 7.74% | 31.16% | 18.84% | 65.42% |
+| 2, full | 91.60% | 36.16% | 28.08% | 64.96% |
+| 3, sparse | 36.92% | 47.03% | 37.38% | 73.49% |
+| 4, full | 56.70% | 51.12% | 46.47% | 77.35% |
+
+The quick gesture cleared the first sparse target of less than 25%. The lingering second gesture stopped one scored pixel short of the full target of more than 65%. The same edit overshot the fourth film. The artist can choose a different ending from the same load. Actual pressure in the footage is unknown. [Comparison images](evidence/studio-oil/lift-timing.jpg) · [Oil flat operating guide](../docs/oil-flat.md)
+
+The extended oil study also records direct native transfers at each registered ending. It groups sites by whether the photograph and the simulated stroke show paint there. On the original second mark, 716 photographed painted sites fell below the simulated visibility threshold. Every one received some paint directly from the brush. The receipt gives participating hair IDs as a count, the volume routed through each contact mechanism, pickup, the volume-weighted time of deposit from stroke onset, and the final film volume. Subsequent pressure movement can redistribute those deposits. [Four measured endings](evidence/studio-oil/oil-study.json)
+
+An isolated native trial let the moving flank leave a thicker film as contact opened. With the original gestures, it raised coverage on the full second mark from 36.16% to 71.44%. It also filled the sparse first mark from 31.16% to 52.84%. The trial failed the sparse target. The studio flat keeps its existing transfer rule.
+
 ## Reproduce the study
 
 ```sh
 python evaluation/evaluate.py oil work/oil-study --study
 ```
 
-This also writes `oil-appearance.png`, `oil-study.json`, and `frozen-films.npz`. Each `mark_N_um` array holds the baseline native thickness field at the registered film resolution before the two receiver prints. The four baseline replays supply every frozen-film view. Each delivery replay checks paint and tracer conservation after both prints. The larger release suite remains available through the [evaluation runner](README.md).
+This also writes `oil-appearance.png`, `lift-timing.jpg`, `oil-study.json`, and `frozen-films.npz`. Each `mark_N_um` array holds the baseline native thickness field at the registered film resolution before the two receiver prints. The four baseline replays supply every frozen-film view. Each delivery replay checks paint and tracer conservation after both prints. The larger release suite remains available through the [evaluation runner](README.md).
 
 ## Where a change belongs
 
 The filmed comparison starts with a camera crop and a timed gesture. Registration aligns them, the native engine updates the brush and canvas, and the review reads the resulting color, thickness and transfers. The cobalt and lemon cases enter the same engine through their saved journals.
 
-Two interfaces could serve the review. An exported replay bundle would give each command a file to reload, with a format for masks, gestures, engine versions and saved fields. The implemented interface gives both commands the same `FilmedFlick` from `registered_flicks()`. Each flick owns its registration and supplies `replay(*, law, load, release_exponent)`. The native engine owns the paint. The optional optical study consumes the daily review’s actual replay before trying other loads and lifts. This keeps camera alignment in one place and avoids a second replay format. [Shared filmed inputs](../bench/oil_lift.py) · [Daily review](oil_review.py) · [Optical and delivery study](oil_study.py)
+Two interfaces could serve the review. An exported replay bundle would give each command a file to reload, with a format for masks, gestures, engine versions and saved fields. Both commands use the same `FilmedFlick` from `registered_flicks()`. Each flick owns its camera alignment and replays the registered gesture and receiving strokes. The native engine owns the paint. The extended study observes the daily review’s baseline replay, then tries other loads and lifts. [Shared filmed inputs](../bench/oil_lift.py) · [Daily review](oil_review.py) · [Optical and delivery study](oil_study.py)
