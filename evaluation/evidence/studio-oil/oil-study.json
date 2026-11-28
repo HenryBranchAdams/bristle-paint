@@ -37,6 +37,102 @@
       "number": 1,
       "observed_coverage": 0.07741935483870968,
       "anchor_median_um": 34.731414794921875,
+      "terminal_transfers": {
+        "both_painted": {
+          "sites": 83,
+          "sites_with_direct_deposit": 83,
+          "hairs_in_deposit_events": 19,
+          "mean_deposit_time_ms": 566.3066468878965,
+          "final_film_mm3": 0.000579877645224333,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 4.746145016908316e-05,
+            "flank": 0.0,
+            "peeling_sheet": 0.0001635560235107819,
+            "between_hairs": 0.0001246713105068457,
+            "foot": 0.00024931293661589987
+          }
+        },
+        "missed_paint": {
+          "sites": 37,
+          "sites_with_direct_deposit": 37,
+          "hairs_in_deposit_events": 10,
+          "mean_deposit_time_ms": 571.4832988617234,
+          "final_film_mm3": 2.0233643723186112e-05,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 4.0441592835236413e-07,
+            "flank": 0.0,
+            "peeling_sheet": 9.980134033573097e-06,
+            "between_hairs": 3.047736681764946e-08,
+            "foot": 7.061913942789034e-06
+          }
+        },
+        "extra_paint": {
+          "sites": 400,
+          "sites_with_direct_deposit": 400,
+          "hairs_in_deposit_events": 19,
+          "mean_deposit_time_ms": 566.7850593372376,
+          "final_film_mm3": 0.0019535895138978964,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 0.00013228238201665936,
+            "flank": 0.0,
+            "peeling_sheet": 0.0006286947080720591,
+            "between_hairs": 0.0003285523418807056,
+            "foot": 0.0008798018123819761
+          }
+        },
+        "both_bare": {
+          "sites": 1030,
+          "sites_with_direct_deposit": 943,
+          "hairs_in_deposit_events": 18,
+          "mean_deposit_time_ms": 570.5309221649457,
+          "final_film_mm3": 0.0003274874386225901,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 9.801750979006572e-06,
+            "flank": 0.0,
+            "peeling_sheet": 0.000168996962593519,
+            "between_hairs": 3.955595699338677e-06,
+            "foot": 8.197933928878773e-05
+          }
+        }
+      },
+      "authored_lifts": {
+        "quick": {
+          "coverage": 0.18838709677419355,
+          "clock": {
+            "start_ms": 400.34799999999905,
+            "lift_off_ms": 492.09474999999907,
+            "start_pressure": 0.76,
+            "exponent": 1.0,
+            "original_lift_off_ms": 583.8414999999991,
+            "speed": 2.0,
+            "duration_ms": 525.456749999999
+          },
+          "next_prints_mm3": [
+            0.20941419311501627,
+            0.1837903885352519
+          ]
+        },
+        "lingering": {
+          "coverage": 0.6541935483870968,
+          "clock": {
+            "start_ms": 400.34799999999905,
+            "lift_off_ms": 675.5882499999991,
+            "start_pressure": 0.76,
+            "exponent": 0.5,
+            "original_lift_off_ms": 583.8414999999991,
+            "speed": 0.6666666666666666,
+            "duration_ms": 708.9502499999991
+          },
+          "next_prints_mm3": [
+            0.20006412112541047,
+            0.17893610815732308
+          ]
+        }
+      },
       "anchor_native_contrast": 0.9716419096036222,
       "minimum_rate_per_um": 0.03668658678383247,
       "matched_opaque_rgb": [
@@ -190,6 +286,102 @@
       "number": 2,
       "observed_coverage": 0.916,
       "anchor_median_um": 27.326045989990234,
+      "terminal_transfers": {
+        "both_painted": {
+          "sites": 429,
+          "sites_with_direct_deposit": 429,
+          "hairs_in_deposit_events": 21,
+          "mean_deposit_time_ms": 340.6814024603071,
+          "final_film_mm3": 0.0033586634936928752,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 0.00011974429342807199,
+            "flank": 5.056876061071154e-10,
+            "peeling_sheet": 0.0008239058765933887,
+            "between_hairs": 0.000575071957319922,
+            "foot": 0.0017710594083035016
+          }
+        },
+        "missed_paint": {
+          "sites": 716,
+          "sites_with_direct_deposit": 716,
+          "hairs_in_deposit_events": 21,
+          "mean_deposit_time_ms": 342.9921168544579,
+          "final_film_mm3": 0.00040667052882727156,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 1.5519308035713407e-05,
+            "flank": 0.0,
+            "peeling_sheet": 0.00019932290841629055,
+            "between_hairs": 2.0294223733379417e-06,
+            "foot": 0.00012743456114791863
+          }
+        },
+        "extra_paint": {
+          "sites": 23,
+          "sites_with_direct_deposit": 23,
+          "hairs_in_deposit_events": 20,
+          "mean_deposit_time_ms": 341.18843671211494,
+          "final_film_mm3": 0.0002204228693246842,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 8.084772384676099e-06,
+            "flank": 0.0,
+            "peeling_sheet": 4.230997473130359e-05,
+            "between_hairs": 3.655415982598046e-05,
+            "foot": 0.00012918198775051508
+          }
+        },
+        "both_bare": {
+          "sites": 82,
+          "sites_with_direct_deposit": 80,
+          "hairs_in_deposit_events": 20,
+          "mean_deposit_time_ms": 341.66335309588254,
+          "final_film_mm3": 3.0534719297584165e-05,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 3.43911539809505e-08,
+            "flank": 0.0,
+            "peeling_sheet": 1.663097638505932e-05,
+            "between_hairs": 0.0,
+            "foot": 3.0795007737310704e-06
+          }
+        }
+      },
+      "authored_lifts": {
+        "quick": {
+          "coverage": 0.2808,
+          "clock": {
+            "start_ms": 266.89900000000125,
+            "lift_off_ms": 308.60200000000077,
+            "start_pressure": 0.76,
+            "exponent": 1.0,
+            "original_lift_off_ms": 350.3050000000003,
+            "speed": 2.0,
+            "duration_ms": 341.9640000000008
+          },
+          "next_prints_mm3": [
+            0.21429454571815312,
+            0.18574613321646355
+          ]
+        },
+        "lingering": {
+          "coverage": 0.6496,
+          "clock": {
+            "start_ms": 266.89900000000125,
+            "lift_off_ms": 392.0079999999998,
+            "start_pressure": 0.76,
+            "exponent": 0.5,
+            "original_lift_off_ms": 350.3050000000003,
+            "speed": 0.6666666666666666,
+            "duration_ms": 425.36999999999983
+          },
+          "next_prints_mm3": [
+            0.20556055884405694,
+            0.18202956014238852
+          ]
+        }
+      },
       "anchor_native_contrast": 0.8728081769318883,
       "minimum_rate_per_um": 0.04911923122055537,
       "matched_opaque_rgb": [
@@ -343,6 +535,102 @@
       "number": 3,
       "observed_coverage": 0.36923076923076925,
       "anchor_median_um": 27.335119247436523,
+      "terminal_transfers": {
+        "both_painted": {
+          "sites": 443,
+          "sites_with_direct_deposit": 443,
+          "hairs_in_deposit_events": 20,
+          "mean_deposit_time_ms": 265.26554057350916,
+          "final_film_mm3": 0.0037241760498285302,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 0.00027860514282026806,
+            "flank": 3.06408148009754e-09,
+            "peeling_sheet": 0.000977094331244309,
+            "between_hairs": 0.0008316667485312502,
+            "foot": 0.001694504582680884
+          }
+        },
+        "missed_paint": {
+          "sites": 277,
+          "sites_with_direct_deposit": 274,
+          "hairs_in_deposit_events": 18,
+          "mean_deposit_time_ms": 272.2255229851635,
+          "final_film_mm3": 0.0001527440336423206,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 8.243163085817853e-06,
+            "flank": 0.0,
+            "peeling_sheet": 7.020644579540948e-05,
+            "between_hairs": 4.490704089310783e-06,
+            "foot": 4.941255904768247e-05
+          }
+        },
+        "extra_paint": {
+          "sites": 474,
+          "sites_with_direct_deposit": 474,
+          "hairs_in_deposit_events": 21,
+          "mean_deposit_time_ms": 265.4084576457552,
+          "final_film_mm3": 0.0037552102138102062,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 0.0002712203803891343,
+            "flank": 5.008358051766631e-09,
+            "peeling_sheet": 0.0009289925537251412,
+            "between_hairs": 0.0008760881510802222,
+            "foot": 0.0017239233342772667
+          }
+        },
+        "both_bare": {
+          "sites": 756,
+          "sites_with_direct_deposit": 662,
+          "hairs_in_deposit_events": 18,
+          "mean_deposit_time_ms": 273.9843153385944,
+          "final_film_mm3": 0.0002316535895488717,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 1.1082931886982983e-05,
+            "flank": 0.0,
+            "peeling_sheet": 0.00010232976280678002,
+            "between_hairs": 6.696740622039955e-06,
+            "foot": 7.705359639697739e-05
+          }
+        }
+      },
+      "authored_lifts": {
+        "quick": {
+          "coverage": 0.37384615384615383,
+          "clock": {
+            "start_ms": 133.44900000000052,
+            "lift_off_ms": 208.51450000000068,
+            "start_pressure": 0.76,
+            "exponent": 1.0,
+            "original_lift_off_ms": 283.58000000000084,
+            "speed": 2.0,
+            "duration_ms": 241.8765000000007
+          },
+          "next_prints_mm3": [
+            0.2124209965474222,
+            0.18390908242082296
+          ]
+        },
+        "lingering": {
+          "coverage": 0.7348717948717949,
+          "clock": {
+            "start_ms": 133.44900000000052,
+            "lift_off_ms": 358.645500000001,
+            "start_pressure": 0.76,
+            "exponent": 0.5,
+            "original_lift_off_ms": 283.58000000000084,
+            "speed": 0.6666666666666666,
+            "duration_ms": 392.007500000001
+          },
+          "next_prints_mm3": [
+            0.19993695509697818,
+            0.17802529019365768
+          ]
+        }
+      },
       "anchor_native_contrast": 1.0170203564698979,
       "minimum_rate_per_um": 0.03985943662017757,
       "matched_opaque_rgb": [
@@ -496,6 +784,102 @@
       "number": 4,
       "observed_coverage": 0.5669767441860465,
       "anchor_median_um": 32.64068603515625,
+      "terminal_transfers": {
+        "both_painted": {
+          "sites": 994,
+          "sites_with_direct_deposit": 994,
+          "hairs_in_deposit_events": 23,
+          "mean_deposit_time_ms": 392.3308407670288,
+          "final_film_mm3": 0.014895332486480476,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 0.001676078204071222,
+            "flank": 1.4822959106604308e-09,
+            "peeling_sheet": 0.0032865269563665408,
+            "between_hairs": 0.0016627784668628422,
+            "foot": 0.00819707337670409
+          }
+        },
+        "missed_paint": {
+          "sites": 225,
+          "sites_with_direct_deposit": 217,
+          "hairs_in_deposit_events": 20,
+          "mean_deposit_time_ms": 398.97294054033654,
+          "final_film_mm3": 0.00014122502139219255,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 3.2516997682092715e-06,
+            "flank": 0.0,
+            "peeling_sheet": 9.260094401033988e-05,
+            "between_hairs": 9.45534474655574e-07,
+            "foot": 8.829777379639838e-06
+          }
+        },
+        "extra_paint": {
+          "sites": 105,
+          "sites_with_direct_deposit": 105,
+          "hairs_in_deposit_events": 16,
+          "mean_deposit_time_ms": 405.72094069716536,
+          "final_film_mm3": 0.0004238524039089681,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 9.711669755094475e-05,
+            "flank": 0.0,
+            "peeling_sheet": 6.940583317580247e-05,
+            "between_hairs": 3.463559964855279e-06,
+            "foot": 0.00026574090043424197
+          }
+        },
+        "both_bare": {
+          "sites": 826,
+          "sites_with_direct_deposit": 742,
+          "hairs_in_deposit_events": 17,
+          "mean_deposit_time_ms": 405.3906402662343,
+          "final_film_mm3": 0.0002746551131825311,
+          "transfers_mm3": {
+            "pickup": 0.0,
+            "tip": 1.3285812741215048e-05,
+            "flank": 0.0,
+            "peeling_sheet": 0.00013542482387777046,
+            "between_hairs": 1.0990399079729099e-06,
+            "foot": 7.095952277873584e-05
+          }
+        }
+      },
+      "authored_lifts": {
+        "quick": {
+          "coverage": 0.4646511627906977,
+          "clock": {
+            "start_ms": 233.53700000000026,
+            "lift_off_ms": 325.2835,
+            "start_pressure": 0.76,
+            "exponent": 1.0,
+            "original_lift_off_ms": 417.02999999999975,
+            "speed": 2.0,
+            "duration_ms": 358.6455
+          },
+          "next_prints_mm3": [
+            0.1970348186444315,
+            0.1754271972979865
+          ]
+        },
+        "lingering": {
+          "coverage": 0.7734883720930232,
+          "clock": {
+            "start_ms": 233.53700000000026,
+            "lift_off_ms": 508.7764999999995,
+            "start_pressure": 0.76,
+            "exponent": 0.5,
+            "original_lift_off_ms": 417.02999999999975,
+            "speed": 0.6666666666666666,
+            "duration_ms": 542.1384999999996
+          },
+          "next_prints_mm3": [
+            0.18924995067954087,
+            0.16841968092260262
+          ]
+        }
+      },
       "anchor_native_contrast": 1.304572564612326,
       "minimum_rate_per_um": 0.02568356527499163,
       "matched_opaque_rgb": [

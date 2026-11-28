@@ -32,7 +32,7 @@ def windows(stroke, start, size, width):
             "terminal": lane & (y >= boundary) & (y <= last)}
 
 
-def paint(doc, charge, motion, size, receivers):
+def paint(doc, charge, motion, size, receivers, *, transfer_sink=None, transfer_crop=None):
     w, h = size
     rect = (0, 0, w, h)
     with Engine(doc) as brush:
@@ -41,7 +41,7 @@ def paint(doc, charge, motion, size, receivers):
             return np.frombuffer(brush.pixels(rect, light=light)[2], np.uint8).reshape(h, w, 3)
         bare = rgb()
         brush.apply(charge)
-        brush.apply(motion)
+        brush.apply(motion, transfer_sink=transfer_sink, transfer_crop=transfer_crop)
         after = rgb()
         film = np.asarray(brush.surface("amount", rect)).reshape(h,w) * doc["canvas"]["ground_map"]["paint_unit_um"]
         stats = brush.stats()
@@ -74,13 +74,14 @@ class FilmedFlick:
     charge: dict
     stroke: dict
     start: float
+    end: float
     areas: dict
     receivers: list
 
     def contrast(self, difference):
         return difference @ self.axis / (self.axis @ self.axis)
 
-    def replay(self, *, law=None, load=None, release_exponent=1.):
+    def replay(self, *, law=None, load=None, release_exponent=1., transfer_sink=None, transfer_crop=None):
         doc = self.doc if law is None else dict(self.doc, wet_exchange=law)
         charge = self.charge if load is None else dict(self.charge, amount=load)
         stroke = self.stroke
@@ -92,7 +93,8 @@ class FilmedFlick:
                     p = peak*(p/peak)**release_exponent
                 points.append([t, x, y, p, angle])
             stroke = dict(stroke, points=points)
-        return paint(doc, charge, stroke, self.photo.size, self.receivers)
+        return paint(doc, charge, stroke, self.photo.size, self.receivers,
+                     transfer_sink=transfer_sink, transfer_crop=transfer_crop)
 
 
 def registered_flicks():
@@ -115,14 +117,14 @@ def registered_flicks():
             anchor = np.s_[43:60, cx-7:cx+7]
             axis = np.median(np.asarray(photo)[anchor], axis=(0,1))-paper
             measured = (np.asarray(photo)-paper) @ axis / (axis @ axis)
-            stroke, start, _ = registered_path(gesture_setup, mark, "late")
+            stroke, start, end = registered_path(gesture_setup, mark, "late")
             angles = next(v["angles_deg"] for v in rotation["views"] if v["mode"]=="shaft change")
             stroke["points"] = [[*p[:4], a] for p,a in zip(stroke["points"], angles, strict=True)]
             areas = windows(stroke, start, (h,w), gesture_setup["brushes"]["flat"])
             doc = dict(template, seed=gesture_setup["seed"], brushes=gesture_setup["brushes"],
                        canvas=dict(template["canvas"], paper=mark["paper"]))
             yield FilmedFlick(mark["mark"], photo, paper, axis, measured, anchor, doc,
-                              charge, stroke, start, areas, receivers)
+                              charge, stroke, start, end, areas, receivers)
 
 
 def compare(out):

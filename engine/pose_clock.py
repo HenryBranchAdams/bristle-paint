@@ -275,8 +275,22 @@ def taper_stroke(stroke, config, widths, from_pressure=1.):
         input_poses=len(original),output_poses=len(output))
 
 
-def shape_lift(stroke, config, last_ms, exponent=1., hold_fraction=0.):
-    """Bend the pressure curve in the final timed release, including a stationary lift."""
+def shape_lift(stroke, config, last_ms, exponent=1., hold_fraction=0., *, speed=1.):
+    """Shape the final release, optionally changing how long that selected interval takes."""
+    shaped, receipt = _shape_lift_pressure(stroke, config, last_ms, exponent, hold_fraction)
+    rate = number(speed, "speed", 0, sys.float_info.max)
+    if rate == 1.:
+        return shaped, receipt
+    original_stop = receipt["lift_off_ms"]
+    timed, clock = retime_stroke(shaped, config, receipt["start_ms"], original_stop, rate)
+    if "release_start_ms" in receipt:
+        start = receipt["start_ms"]
+        receipt["release_start_ms"] = start + (receipt["release_start_ms"] - start) / rate
+    return timed, dict(receipt, original_lift_off_ms=original_stop, lift_off_ms=clock["new_end_ms"],
+                       speed=rate, duration_ms=clock["duration_ms"])
+
+
+def _shape_lift_pressure(stroke, config, last_ms, exponent, hold_fraction):
     if not isinstance(stroke,dict) or stroke.get("op")!="stroke":
         raise ValueError("provide a stroke with a final pressure release")
     fields(stroke,BRUSH_STROKE_FIELDS,"stroke")

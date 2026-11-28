@@ -375,7 +375,7 @@ if __name__ == "__main__":
     sub.add_parser("list")
     oil = sub.add_parser("oil", help="review the studio flat against film, cobalt and lemon rind")
     oil.add_argument("output", type=Path, help="fresh output directory")
-    oil.add_argument("--study", action="store_true", help="also run the frozen-film and load/pressure comparisons")
+    oil.add_argument("--study", action="store_true", help="compare film opacity, load, pressure, release timing and local transfers")
     runner = sub.add_parser("run")
     runner.add_argument("output", type=Path)
     runner.add_argument("selection", nargs="?", default="smoke")
