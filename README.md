@@ -11,7 +11,7 @@ mkdir -p work
 python3 paint.py serve work/my-oil.sqlite
 ```
 
-Send one JSON request per line. The opening reply includes `{"op":"capabilities"}`. Send it to see the installed tools and painting operations. Send `{"op":"capabilities","operation":"preview-stroke"}` for a runnable example scaled to this canvas. Its reply shows how to try alternatives on the wet painting and keep one. A direct `stroke` returns the native image by default. Open the path in its `image` field to judge the mark. Send `{"op":"quit"}` to close the session and run the same command to resume.
+Send one JSON request per line. The opening reply's `discover` field contains `{"op":"capabilities"}`. Send that object as the next request to see the installed tools and painting operations. Send `{"op":"capabilities","operation":"preview-stroke"}` for a runnable example scaled to this canvas. Its reply shows how to try alternatives on the wet painting and keep one. A direct `stroke` returns the native image by default. Open the path in its `image` field to judge the mark. Send `{"op":"quit"}` to close the session and run the same command to resume.
 
 Choose the size, ground color and brushes before the first mark with a small setup. This example opens a 21 × 15 mm toned panel with a 3 mm broad flat and a 0.125 mm detail flat. The starter cotton has 20 native pixels per millimetre.
 
@@ -55,6 +55,8 @@ Four artists started from blank journals and made 320 accepted strokes. Their fi
 One 2 mm³ charge makes three progressively drier pulls. The studio flat now shares the receiving film among lifting tips, and the saved journal can report how much paint remains after each pass. The third pull still leaves a dark patch as pressure falls. Four filmed oil strokes and the same swatch under opposite lights show where the model succeeds and where it misses. [Three pulls, still and measurements](paintings/one-brushload/README.md) · [Lemon painted from bare ground](paintings/lemon-in-blue/README.md)
 
 ## Physics and evidence
+
+For an issue-driven repository change, follow the [contribution and review route](CONTRIBUTING.md).
 
 | If you are working on… | Start here |
 | --- | --- |
