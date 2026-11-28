@@ -1,7 +1,7 @@
 """Turn an artist-drawn centerline and pressure profile into native brush poses."""
 
 from bisect import bisect_right
-from math import atan2, degrees, hypot, isfinite
+from math import atan2, degrees, hypot, isfinite, remainder
 
 
 def cubic_centerline(controls, *, tolerance_px=0.3):
@@ -47,7 +47,8 @@ def _chord_distance(point, start, end):
     return hypot(point[0] - start[0] - u * dx, point[1] - start[1] - u * dy)
 
 
-def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_offset_deg=0, lean=0):
+def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_offset_deg=0, lean=0,
+               _legacy_following=False):
     """Return [ms, x, y, pressure, angle, lean] for one moving brush gesture.
 
     Supply distinct consecutive (x, y) points in material pixels. Pressure
@@ -55,7 +56,8 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
     The brush moves at constant speed and passes through every supplied
     vertex. By default the broad face follows the path. A signed
     ferrule_offset_deg rotates that following face toward a narrower
-    contact. A numeric ferrule_deg holds an absolute orientation instead.
+    contact. Heading comes from the centreline, independently of pressure
+    sampling. A numeric ferrule_deg holds an absolute orientation instead.
     Use explicit native poses for a dwell, variable speed, or a timed turn
     at a sharp reversal.
     """
@@ -92,25 +94,42 @@ def timed_path(centerline, *, duration_ms, pressure, ferrule_deg=None, ferrule_o
         raise ValueError("path and pressure knots exceed the native pose limit")
 
     xy = [_interpolate(stations, points, fraction) for fraction in samples]
+    if ferrule_deg is None:
+        # Old journals store explicit poses. The legacy expansion is used only
+        # to recognize retries of the requests which originally wrote them.
+        headings = _headings(xy if _legacy_following else points, ferrule_offset_deg)
     values = [(value,) for _, value in knots]
     poses = []
     for i, (fraction, (x, y)) in enumerate(zip(samples, xy)):
         angle = ferrule_deg
         if angle is None:
-            # Estimate a heading across the vertex. At a reversal use the exit
-            # direction when the directions on either side cancel.
-            left = xy[max(0, i - 1)]
-            right = xy[min(len(xy) - 1, i + 1)]
-            dx, dy = right[0] - left[0], right[1] - left[1]
-            if dx == dy == 0:
-                dx, dy = right[0] - x, right[1] - y
-            angle = degrees(atan2(dy, dx)) + 90 + ferrule_offset_deg
+            if _legacy_following:
+                angle = headings[i]
+            else:
+                j = min(bisect_right(stations, fraction) - 1, len(stations) - 2)
+                q = (fraction - stations[j]) / (stations[j + 1] - stations[j])
+                # Match native shortest-turn interpolation, including across
+                # atan2's branch cut, without accumulating unbounded angles.
+                angle = headings[j + 1] if q == 1 else headings[j] + remainder(headings[j + 1] - headings[j], 360) * q
         (force,) = _interpolate(fields, values, fraction)
         time = duration_ms * fraction
         if poses and time <= poses[-1][0]:
             raise ValueError("consecutive pose times coincide at this duration")
         poses.append([time, x, y, force, angle, lean])
     return poses
+
+
+def _headings(points, offset):
+    angles = []
+    for i, (x, y) in enumerate(points):
+        # At a reversal use the exit when the directions on either side cancel.
+        left = points[max(0, i - 1)]
+        right = points[min(len(points) - 1, i + 1)]
+        dx, dy = right[0] - left[0], right[1] - left[1]
+        if dx == dy == 0:
+            dx, dy = right[0] - x, right[1] - y
+        angles.append(degrees(atan2(dy, dx)) + 90 + offset)
+    return angles
 
 
 def _interpolate(stations, values, fraction):

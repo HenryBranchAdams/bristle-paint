@@ -332,7 +332,7 @@ STROKE_EDIT_EXAMPLES = {
 STROKE_EDITS = tuple(STROKE_EDIT_EXAMPLES)
 
 
-def expand_stroke_path(action):
+def expand_stroke_path(action, *, _legacy_following=False):
     """Resolve a journal author's spatial path to ordinary, replayable timed poses."""
     if action.get("op") != "stroke" or "path" not in action:
         return action
@@ -366,7 +366,8 @@ def expand_stroke_path(action):
     angle = number(path["ferrule_deg"], "ferrule angle", -36000, 36000) if "ferrule_deg" in path else None
     points = timed_path(centerline, duration_ms=number(path.get("duration_ms"), "duration in ms", 0, 3600000),
                         pressure=pressure, ferrule_deg=angle, lean=number(path.get("lean", 0), "lean", -1, 1),
-                        ferrule_offset_deg=number(path.get("ferrule_offset_deg", 0), "ferrule offset", -180, 180))
+                        ferrule_offset_deg=number(path.get("ferrule_offset_deg", 0), "ferrule offset", -180, 180),
+                        _legacy_following=_legacy_following)
     return {**{key:value for key,value in action.items() if key != "path"}, "points":points}
 
 
@@ -1238,14 +1239,15 @@ class Session:
         if guard is not None:
             number(guard, "if_revision", 0, 2**53-1, True)
         parent_guard=message.get("if_revision_id")
-        action = expand_stroke_path({key:value for key,value in message.items() if key not in ("id","if_revision","if_revision_id")})
+        action = {key:value for key,value in message.items() if key not in ("id","if_revision","if_revision_id")}
         view_divisor = number(action.pop("view_divisor", 1), "view divisor", 1, 4096, True)
         preview = action.pop("preview", op == "stroke")
         if isinstance(preview, list):
             self.validate_crop(preview)
         elif not isinstance(preview, bool):
             raise ValueError("edit preview must be true, false, or [x,y,width,height]")
-        result, stats = self._commit_actions([action], request_id, guard, parent_guard)
+        result, stats = self._commit_actions([expand_stroke_path(action)], request_id, guard, parent_guard,
+                                            legacy_path=action if op == "stroke" and "path" in action else None)
         if preview is not False:
             crop = preview if isinstance(preview, list) else None
             try:
@@ -1254,7 +1256,7 @@ class Session:
                 result["preview_error"] = str(exc)
         return result
 
-    def _commit_actions(self, actions, request_id, guard, parent_guard):
+    def _commit_actions(self, actions, request_id, guard, parent_guard, *, legacy_path=None):
         """Store a direct edit or a preview's ordinary actions in one transaction."""
         bodies = [encode(action) for action in actions]
         if request_id is None:
@@ -1274,7 +1276,9 @@ class Session:
                 if prior is not None:
                     self.verify_pending_history()
                     if prior["action"] != bodies[-1]:
-                        raise ValueError("request id already used for a different action")
+                        if (legacy_path is None or
+                                prior["action"] != encode(expand_stroke_path(legacy_path, _legacy_following=True))):
+                            raise ValueError("request id already used for a different action")
                     result = dict(revision=prior["rev"], revision_id=prior["digest"], repeated=True, **json.loads(prior["stats"]))
                 else:
                     self.check_edit_head(guard, parent_guard)
