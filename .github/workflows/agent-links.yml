@@ -1,0 +1,23 @@
+name: Agent links
+# Linked targets can change anywhere; keep this cheap job unfiltered.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test the checker and check agent entrypoints
+        run: |
+          python3 -m unittest discover -s tools -p test_agent_links.py -v
+          python3 tools/check_agent_links.py

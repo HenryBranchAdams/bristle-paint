@@ -13,6 +13,17 @@ python3 paint.py --help
 python evaluation/evaluate.py list
 ```
 
+For a fast offline link check (Python 3.10+ and Git only), run:
+
+```sh
+python3 tools/check_agent_links.py
+python3 -m unittest discover -s tools -p test_agent_links.py -v
+```
+
+The [checker's explicit scope](tools/check_agent_links.py) is the three root entry docs, four skill bodies, PR template and evaluation README. It checks relative inline links/images to tracked files or directories and plain ATX (`#`-style) heading anchors, including punctuation removal and duplicate suffixes. It ignores top-level fenced/indented examples, single-line inline code and HTML comments. External and site-root URLs, ignored untracked outputs, and anchors on non-Markdown files report `SKIP`; they are not validated. A missing/untracked target or unmatched supported anchor fails with its source line. Exit 0 means no failures (possibly with skips), 1 means broken links, and 2 means an incomplete check. Reference links, link titles, nested labels, nested/escaped parentheses, multiline links, blockquoted fences, formatted/Setext headings and HTML IDs are unsupported; use the supported subset for checked links. This checks navigation, not instruction freshness or runtime compatibility; discovery stays with the existing [capability tests](tests/test_capabilities.py).
+
+The separate `Agent links` workflow runs on every PR and main push so deleting a linked target outside the entrypoint paths is caught. It installs no dependencies and does not invoke or depend on the engine evaluation job. Existing evaluation path filters and gates are unchanged.
+
 Choose the smallest evaluation that can test the issue's stop rule before editing. Use fresh output directories for each run and the same selection in both checkouts when comparing changes.
 
 | Change | Evidence route |
