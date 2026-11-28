@@ -56,6 +56,13 @@ Independently judged paintings and calibrated physical comparisons require separ
 
 The job summary links to the whole artifact. Extract it and open
 `summary.md`, then `comparison/report.md` for the before/after images.
+The summary records installed NumPy, Pillow and jsonschema distribution versions
+from the lane's Python process, using local metadata without importing those
+packages or making network requests. Missing or unreadable metadata is explicit
+and informational; workload
+checks still decide failures. The existing `candidate/result.json` environment
+records that process's Python version and executable. These summary fields do not
+change receipt schemas or comparison compatibility.
 Native stdout, stderr, matched PNG/height data, source/build manifests and
 every completed timing sample live under candidate/ and baseline/. A visual
 review row means capture succeeded and awaits human judgment. Missing baselines,

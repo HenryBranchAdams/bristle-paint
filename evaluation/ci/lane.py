@@ -4,6 +4,7 @@ import json
 import shutil
 import statistics
 from collections import Counter
+from importlib import metadata
 from pathlib import Path
 
 from history import HISTORY, ev, selected
@@ -13,11 +14,29 @@ SELECTIONS = {"smoke": "smoke", "advisory": "milestone", "companions": "companio
 INCOMPARABLE = {"missing_baseline", "incompatible_workload", "incompatible_environment"}
 
 
+def package_versions():
+    lines = ["", "Installed Python distribution metadata (not an import check):"]
+    for name in ("numpy", "Pillow", "jsonschema"):
+        try:
+            value = f"`{metadata.version(name)}`"
+        except metadata.PackageNotFoundError:
+            value = "not installed"
+        except Exception as exc:
+            # Informational evidence must not introduce a dependency gate.
+            value = f"unavailable ({type(exc).__name__}: {exc})"
+        lines.append(f"- {name}: {value}")
+    lines += ["", "The candidate receipt records this process's interpreter in "
+              "`candidate/result.json`: `environment.python` and `environment.executable` "
+              "(available after receipt creation)."]
+    return lines
+
+
 def collect(tier, out, baseline=None):
     out = out.resolve()
     out.mkdir(parents=True)
     summary = out / "summary.md"
     lines = [f"# Evaluation · {tier}", "", f"Reproduce: `python evaluation/ci/lane.py {tier} NEW_DIR`"]
+    lines += package_versions()
     summary.write_text("\n".join(lines + ["", "Started; awaiting completed receipts.\n"]))
     candidate = out / "candidate"
     try:

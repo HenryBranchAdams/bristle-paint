@@ -5,9 +5,36 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import lane
 from history import HISTORY, ev, load, propose, report, selected
 from lane import SELECTIONS
+
+
+class PackageEvidence(unittest.TestCase):
+    def test_missing_or_unreadable_metadata_is_explicit(self):
+        from importlib.metadata import PackageNotFoundError
+
+        with patch("lane.metadata.version", side_effect=["2.3.5", PackageNotFoundError("Pillow"),
+                                                        OSError("unreadable metadata")]):
+            text = "\n".join(lane.package_versions())
+        self.assertIn("numpy: `2.3.5`", text)
+        self.assertIn("Pillow: not installed", text)
+        self.assertIn("jsonschema: unavailable (OSError: unreadable metadata)", text)
+
+    def test_failed_lane_retains_versions_without_masking_failure(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "run"
+            with patch("lane.metadata.version", return_value="test-version"), \
+                 patch("lane.selected", side_effect=ValueError("baseline control")):
+                with self.assertRaisesRegex(ValueError, "baseline control"):
+                    lane.collect("smoke", out)
+            summary = (out / "summary.md").read_text()
+            for name in ("numpy", "Pillow", "jsonschema"):
+                self.assertIn(f"{name}: `test-version`", summary)
+            self.assertIn("environment.executable", summary)
+            self.assertIn("**Incomplete/error** baseline control", summary)
 
 
 class BaselineHistory(unittest.TestCase):
