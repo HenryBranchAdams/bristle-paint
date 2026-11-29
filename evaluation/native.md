@@ -3,15 +3,15 @@
 Run the bounded suite from the repository root with the public Python/C++17 runtime. Use a fresh directory each time. Node with TypeScript stripping (e.g. Node 24) runs the compact live viewer client. The Python live bridge tests require a loopback socket.
 
 ```sh
-python evaluation/evaluate.py run work/native native
-python -m unittest discover -s evaluation -p test_native_cases.py -v
+python3 evaluation/evaluate.py run work/native native
+python3 -m unittest discover -s evaluation -p test_native_cases.py -v
 ```
 
 For the extended suite install the locked viewer dependencies, then run all native cases. The original regression can take substantially longer than the bounded suite. FFrames adapter tests require its documented Rust toolchain and system dependencies. The receipt counts unavailable optional integrations separately.
 
 ```sh
 npm ci --prefix integrations/web-viewer
-python evaluation/evaluate.py run work/native-all native-all
+python3 evaluation/evaluate.py run work/native-all native-all
 ```
 
 For a baseline comparison, select the **same suite** in both checkouts and use the baseline and candidate directories with `compare`. Selecting `native-extended` alone runs the public regression, TypeScript viewer tests, live Chromium receipt and locked FFrames tests. The original `paint.py regress` and `--strict-reference` entry points still work.

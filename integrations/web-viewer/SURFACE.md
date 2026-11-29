@@ -132,14 +132,14 @@ Regenerate into a separate directory from the repository root:
 
 ```sh
 output_dir=$(mktemp -d)
-python integrations/web-viewer/fixtures/generate.py "$output_dir"
+python3 integrations/web-viewer/fixtures/generate.py "$output_dir"
 ```
 
 The script prints wire sizes, hashes and timings. The generated
 `fixtures/study.json` also feeds the existing FFrames capture path:
 
 ```sh
-python paint.py relief-replay capture integrations/web-viewer/fixtures/study.json /tmp/bristle-surface-replay --crop 12 40 110 40
+python3 paint.py relief-replay capture integrations/web-viewer/fixtures/study.json /tmp/bristle-surface-replay --crop 12 40 110 40
 ```
 
 For an exact comparison with the checked-in wire bytes, pack the
@@ -147,8 +147,8 @@ committed states directly. The default still shows the final pad state. This kee
 native platforms regenerate a few float-height bits differently.
 
 ```sh
-python integrations/web-viewer/fixtures/fframes_reference.py work/surface-wire-reference
-python paint.py relief-replay still work/surface-wire-reference work/surface-rake.png \
+python3 integrations/web-viewer/fixtures/fframes_reference.py work/surface-wire-reference
+python3 paint.py relief-replay still work/surface-wire-reference work/surface-rake.png \
   --cpu --long-edge 880 --tilt 12 --camera-azimuth 318 --light 315 32
 ```
 
@@ -194,7 +194,7 @@ Independent Node and Python readers produced this digest.
 Run the contract tests with:
 
 ```sh
-python -m unittest discover -s tests -p test_native_surface.py -v
+python3 -m unittest discover -s tests -p test_native_surface.py -v
 ```
 
 The reference compares the whole captured crop and copies the paired

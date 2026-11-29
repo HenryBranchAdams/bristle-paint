@@ -1,6 +1,17 @@
 """Offline check of relative inline links in the explicit agent entrypoint scope.
 
-See CONTRIBUTING.md for the supported Markdown subset and skipped targets.
+SCOPE lists the checked documents. Relative inline links and images must point
+to tracked files or directories. Markdown anchors use plain ATX headings with
+punctuation removed and numeric suffixes for duplicates. The checker ignores
+top-level fenced/indented examples, single-line inline code and HTML comments.
+Reference links, link titles, nested labels, nested/escaped parentheses,
+multiline links, blockquoted fences, formatted/Setext headings and HTML IDs
+are outside the supported subset.
+
+External and site-root URLs, ignored untracked outputs and non-Markdown
+anchors report SKIP. A missing target or unmatched supported anchor fails
+with its source line. Exit codes are 0 for no failures (possibly with skips),
+1 for broken links and 2 for an incomplete check.
 """
 from pathlib import Path
 import posixpath

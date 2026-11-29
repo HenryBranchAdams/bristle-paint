@@ -18,9 +18,6 @@ import sys
 import time
 import zipfile
 
-import numpy as np
-from PIL import Image
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import evaluate as shared
@@ -109,7 +106,7 @@ def region(array, xywh):
     return array[y:y+h, x:x+w]
 
 
-def evidence(folder, task, candidate):
+def evidence(folder, task, candidate, np, Image):
     review = folder / "review" / secrets.token_hex(8)
     review.mkdir(parents=True)
     packet = dict(version=1, assignment=review.name, brief=task["brief"], rubric=task["rubric"],
@@ -179,6 +176,10 @@ def collect_usage(work, row):
 
 
 def run(args):
+    # Require the capture dependencies before starting an artist's clock.
+    import numpy as np
+    from PIL import Image
+
     folder = args.cohort.resolve() / secrets.token_hex(10)
     folder.mkdir(parents=True)
     started = datetime.now(timezone.utc).isoformat()
@@ -260,7 +261,7 @@ def run(args):
         head = capture(work, folder, final, "after")
         row["final_journal"] = str(final.relative_to(folder))
         row["final_revision_id"] = head["revision_id"]
-        assignment, checks = evidence(folder, task, row)
+        assignment, checks = evidence(folder, task, row, np, Image)
         u = row["usage"]
         if task["kind"] == "original":
             exported = read(folder / "after.json")

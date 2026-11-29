@@ -29,6 +29,12 @@ class PilotTests(unittest.TestCase):
         jsonschema.validate(pilot.read(folder/"result.json"), pilot.read(HERE.parent/"result.schema.json"))
         return folder, receipt
 
+    def test_task_menu_without_site_packages(self):
+        menu = subprocess.run([sys.executable, "-I", "-S", HERE/"pilot.py", "run", "--help"],
+                              text=True, capture_output=True, check=True)
+        for task in (HERE/"tasks").glob("*.json"):
+            self.assertIn(task.stem, menu.stdout)
+
     def test_repeats_preservation_and_seal(self):
         first, a = self.attempt(CONTROL/"driver.py")
         second, b = self.attempt(CONTROL/"driver.py")

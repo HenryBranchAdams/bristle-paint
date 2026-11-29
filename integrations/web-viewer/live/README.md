@@ -15,7 +15,7 @@ npm ci
 npm run build
 cd ../..
 
-python paint.py serve /tmp/live-paint.sqlite --oil --context \
+python3 paint.py serve /tmp/live-paint.sqlite --oil --context \
   --live-assets integrations/web-viewer/dist --live-crop 12 40 110 40
 ```
 
@@ -77,7 +77,7 @@ and shutdown. The Node test exercises browser recovery and cancellation with a
 transport stub.
 
 ```sh
-python -m unittest discover -s integrations/web-viewer/live -v
+python3 -m unittest discover -s integrations/web-viewer/live -v
 node --test integrations/web-viewer/live/test_client.mjs
 ```
 

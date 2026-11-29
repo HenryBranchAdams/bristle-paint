@@ -376,14 +376,14 @@ def compare(base, candidate, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("list")
+    sub.add_parser("list", help="list case IDs, tiers and purposes")
     oil = sub.add_parser("oil", help="review the studio flat against film, cobalt and lemon rind")
     oil.add_argument("output", type=Path, help="fresh output directory")
     oil.add_argument("--study", action="store_true", help="compare film opacity, load, pressure, release timing and local transfers")
-    runner = sub.add_parser("run")
+    runner = sub.add_parser("run", help="capture the selected cases in a new directory")
     runner.add_argument("output", type=Path)
     runner.add_argument("selection", nargs="?", default="smoke")
-    comparer = sub.add_parser("compare")
+    comparer = sub.add_parser("compare", help="compare two retained runs and report missing or incompatible evidence")
     for arg in ("baseline","candidate","output"):
         comparer.add_argument(arg,type=Path)
     args = parser.parse_args()

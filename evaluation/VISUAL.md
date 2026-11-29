@@ -11,8 +11,8 @@ From the topic checkout, install Python 3.10+, NumPy, Pillow and jsonschema 4.18
 ```sh
 npm ci --prefix integrations/web-viewer
 export BRISTLE_CHROMIUM="$(command -v chromium)"
-python evaluation/evaluate.py run work/native visual-corpus
-python -m unittest discover -s evaluation
+python3 evaluation/evaluate.py run work/native visual-corpus
+python3 -m unittest discover -s evaluation
 ```
 
 **Fixed actions.** Install the same corpus and capture harness into a separate historical checkout. Source hashes and revision lists fix the study and checkpoints. One viewer checkout renders both engines. The receipt identifies the native library used on each side. Use a single ID such as `visual-tools` in both runs for a quick comparison.
@@ -22,8 +22,8 @@ topic=$(git rev-parse HEAD)
 git worktree add --detach ../visual-engine-old cc4fbcce264d2bfc87afc2e54a347244f6382614
 git -C ../visual-engine-old checkout "$topic" -- evaluation
 git -C ../visual-engine-old commit -m "Apply visual harness to historical engine"
-python ../visual-engine-old/evaluation/evaluate.py run work/historical visual-corpus
-python evaluation/visual_cases.py packet work/historical work/native work/engine-packet
+python3 ../visual-engine-old/evaluation/evaluate.py run work/historical visual-corpus
+python3 evaluation/visual_cases.py packet work/historical work/native work/engine-packet
 ```
 
 **Fixed native.** Supply the same native receipt twice and select each viewer checkout. Both receive identical recorded pigment and free-surface height, camera, viewport, DPR and light settings. A viewer with BRSL v2 support also receives the registered ground from the paired measurement. Historical viewers use the original v1 snapshot. Each viewer uses its own dependencies. The driver uses the public viewer API, the locked Three.js renderer and Chromium's ANGLE SwiftShader backend. Version, source digests and measured WebGL backend are in the reveal. To exercise the built-in flat diagnostic across the corpus, use `--flat` with a single receipt on both sides.
@@ -31,13 +31,13 @@ python evaluation/visual_cases.py packet work/historical work/native work/engine
 ```sh
 git worktree add --detach ../visual-viewer-old bdd714e421a2b7ee10f3a6cc83323779fe2ff8e2
 npm ci --prefix ../visual-viewer-old/integrations/web-viewer
-python evaluation/visual_cases.py packet work/native work/native work/renderer-packet \
+python3 evaluation/visual_cases.py packet work/native work/native work/renderer-packet \
   --viewer ../visual-viewer-old/integrations/web-viewer --candidate-viewer integrations/web-viewer
 ```
 
 ## Studio lighting on a fixed native run
 
-Run `python evaluation/studio_lighting.py work/native work/studio` on a visual run containing `visual-cutbank` and `visual-tools`. It uses the exact same native snapshot in the browser and FFrames, retains the named profiles and hashes, checks neutral and flat controls, and shows a short light and camera sweep. `--browser-only` omits FFrames and video verification. [Profile comparison and findings](../outputs/paint-physics/Studio-lighting.md)
+Run `python3 evaluation/studio_lighting.py work/native work/studio` on a visual run containing `visual-cutbank` and `visual-tools`. It uses the exact same native snapshot in the browser and FFrames, retains the named profiles and hashes, checks neutral and flat controls, and shows a short light and camera sweep. `--browser-only` omits FFrames and video verification. [Profile comparison and findings](../outputs/paint-physics/Studio-lighting.md)
 
 ## Corpus and native evidence
 
@@ -61,7 +61,7 @@ Each checkpoint retains a full browser BRSL snapshot with native unlit sRGB and 
 Open `review/index.html` and fill a copy of `review/ballot.json`. Each row takes left, right, tie or unable and a localized reason. Composition applies to paintings. Complete the reviewer ID and keep the packet and rubric versions. The coordinator can tally all submissions into a fresh results file and attach it to the same common report.
 
 ```sh
-python evaluation/visual_cases.py tally work/engine-packet work/engine-packet/round-1.json reviewer-1.json reviewer-2.json
+python3 evaluation/visual_cases.py tally work/engine-packet work/engine-packet/round-1.json reviewer-1.json reviewer-2.json
 ```
 
 Tally verifies the image hashes and preserves each judgment, reviewer, case, revision, dimension, count and uncertainty. Left/right preferences become candidate-relative wins or losses after reveal. The initial zero-reviewer result records the absence of ballots. Pixel changes and native height deltas locate differences. Human reviewers decide their artistic significance.
