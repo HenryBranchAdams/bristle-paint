@@ -2,15 +2,17 @@
 from contextlib import closing
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, TemporaryFile
 import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
 import paint
+from restart import HEADER_BYTES, capture_paint_state, restore_paint_state
 
 LOAD = dict(op="load", brush="small", amount=.83, color="#992734")
 STROKE = dict(op="stroke", brush="small", points=[[0, 7, 18, .6, 80], [160, 37, 13, .68, 65]])
@@ -54,6 +56,64 @@ class AutomaticCheckpoint(unittest.TestCase):
         self.assertEqual(self.cache.stat().st_ino, before.st_ino)
         self.assertEqual(self.cache.stat().st_mtime_ns, before.st_mtime_ns)
 
+    def test_restore_tracer_reporting_and_continue_from_checkpoint(self):
+        for tracer in (0, 1):
+            with self.subTest(tracer=tracer):
+                journal = self.directory / f"tracer-{tracer}.sqlite"
+                cold_journal = self.directory / f"cold-{tracer}.sqlite"
+                setup = json.loads(self.study.read_bytes())
+                paint.new_session(journal, dict(setup, actions=[dict(LOAD, tracer=tracer), STROKE]))
+                budget = 4 * paint.MIB
+                with closing(paint.Session(journal, checkpoint_budget=budget)) as session:
+                    self.assertEqual(session.checkpoint()["revision"], 2)
+                with closing(paint.Session(journal)) as session:
+                    suffix = session.handle(dict(op="wait", id="suffix", seconds=.1, if_revision=2))
+                shutil.copyfile(journal, cold_journal)
+                follow = dict(op="stroke", id="next", brush="small", preview=False, if_revision=3,
+                              if_revision_id=suffix["revision_id"], points=[[0, 15, 6, .5, 0], [105, 19, 25, .6, 0]])
+                with (closing(paint.Session(journal, checkpoint_budget=budget)) as resumed,
+                      closing(paint.Session(cold_journal)) as cold):
+                    resumed.sync()
+                    cold.sync()
+                    self.assertEqual(resumed.checkpoint_status, {"status": "restored", "revision": 2})
+                    self.assertEqual(resumed.digest, cold.digest)
+                    self.assertEqual(resumed.revision, 3)
+                    self.assert_paint_equal(resumed.engine, cold.engine, tracer)
+                    self.assertEqual(resumed.handle(follow), cold.handle(follow))
+                    self.assert_paint_equal(resumed.engine, cold.engine, tracer)
+                    material = resumed.handle({"op": "measure"})["measurement"]
+                    cold_material = cold.handle({"op": "measure"})["measurement"]
+                    self.assertEqual(Path(material).read_bytes(), Path(cold_material).read_bytes())
+
+    def test_stream_restore_replaces_tracer_reporting(self):
+        setup = json.loads(self.study.read_bytes())
+        follow = dict(STROKE, points=[[0, 15, 6, .5, 0], [105, 19, 25, .6, 0]])
+        for tracer in (0, 1):
+            with (self.subTest(tracer=tracer), TemporaryFile() as stream,
+                  paint.session_engine(setup) as source, paint.session_engine(setup) as target):
+                source.apply(dict(LOAD, tracer=tracer))
+                source.apply(STROKE)
+                target.apply(dict(LOAD, tracer=1-tracer))
+                self.assertEqual("tracer" in target.stats(), not tracer)
+                tracer_in_use = capture_paint_state(source, stream)
+                stream.seek(0)
+                restore_paint_state(target, stream, tracer_in_use)
+                self.assert_paint_equal(target, source, tracer)
+                source.apply(follow)
+                target.apply(follow)
+                self.assert_paint_equal(target, source, tracer)
+
+    def assert_paint_equal(self, resumed, direct, tracer):
+        self.assertNotIn("leveling", direct.config)
+        self.assertEqual(resumed.pixels(), direct.pixels())
+        self.assertEqual(resumed.brush_inventory("small"), direct.brush_inventory("small"))
+        direct_donor = direct.surface("tracer")
+        self.assertEqual(any(direct_donor), bool(tracer))
+        self.assertEqual(resumed.surface("tracer"), direct_donor)
+        direct_stats = direct.stats()
+        self.assertEqual("tracer" in direct_stats, bool(tracer))
+        self.assertEqual(resumed.stats(), direct_stats)
+
     def test_cheap_session_context_only_and_explicit_controls(self):
         initial = [dict(LOAD, id="load"), dict(STROKE, id="stroke", preview=False), QUIT]
         self.serve(initial, options=("--study", self.study))
@@ -87,6 +147,19 @@ class AutomaticCheckpoint(unittest.TestCase):
         _, reopened, _ = self.serve([INVENTORY, QUIT])
         self.assertEqual(reopened.pop("checkpoint_status")["status"], "ignored")
         self.assertEqual(inventory, reopened)
+
+    def test_exhausted_payload_budget_cleans_staging(self):
+        self.serve([dict(LOAD, id="load"), QUIT], options=("--study", self.study))
+        with closing(paint.Session(self.journal, checkpoint_budget=HEADER_BYTES + 1)) as session:
+            before = session.handle(INVENTORY)
+            with self.assertRaisesRegex(OSError, "checkpoint exceeds the disk budget"):
+                session.checkpoint()
+            self.assertEqual(session.handle(INVENTORY), before)
+        self.assertFalse(self.cache.exists())
+        self.assertFalse(list(self.directory.glob(".bristle-checkpoint-*")))
+        _, reopened, _ = self.serve([INVENTORY, QUIT])
+        reopened.pop("ok")
+        self.assertEqual(reopened, before)
 
     def test_older_open_session_leaves_newer_checkpoint_alone(self):
         self.serve([dict(LOAD, id="load"), QUIT], options=("--study", self.study))

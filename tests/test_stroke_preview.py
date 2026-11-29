@@ -124,11 +124,11 @@ class StrokePreview(unittest.TestCase):
                     changed += original[pixel] != candidate[pixel]
             self.assertEqual(changed, preview["rgb_change"]["changed_sites"])
 
-            _, _, committed = serve([dict(load, id="next-color"), dict(path, id="mark", preview=crop)])
-            self.assertEqual(committed["revision"], 4)
-            self.assertEqual(Path(preview["image"]).read_bytes(), Path(committed["image"]).read_bytes())
-            for key, value in preview["trial_stats"].items():
-                self.assertEqual(value, committed[key], key)
+            _, committed, observed = serve([batch["variants"][0]["keep"], dict(op="observe", crop=crop)])
+            self.assertEqual(Path(preview["image"]).read_bytes(), Path(observed["image"]).read_bytes())
+            self.assertIn("tracer", preview["trial_stats"])
+            self.assertEqual(committed, dict(preview["trial_stats"], ok=True, revision=4,
+                                             revision_id=observed["revision_id"], repeated=False))
 
     def test_keep_reopens_retries_and_rolls_back_a_partial_choice(self):
         with TemporaryDirectory() as temp:
@@ -162,10 +162,10 @@ class StrokePreview(unittest.TestCase):
 
             kept, observed, stale, next_edit = serve(choice, dict(op="observe"), cool["keep"],
                                                     dict(op="wait", id="dry", seconds=1))
-            self.assertTrue(kept["ok"], kept)
-            self.assertFalse(kept["repeated"])
             self.assertEqual(Path(observed["image"]).read_bytes(), Path(warm["image"]).read_bytes())
-            self.assertEqual(kept["brushes"], warm["trial_stats"]["brushes"])
+            self.assertNotIn("tracer", warm["trial_stats"])
+            self.assertEqual(kept, dict(warm["trial_stats"], ok=True, revision=3,
+                                       revision_id=observed["revision_id"], repeated=False))
             self.assertFalse(stale["ok"])
             self.assertEqual(next_edit["revision"], 4)
             again, head = serve(choice, dict(op="context"))
