@@ -81,3 +81,34 @@ Compare `work/tail24/receipt.json` with the committed receipt. The SQLite file h
 ## Local validation
 
 A fresh rerun of the reproduction block matched every reported measurement and every recorded hash except the SQLite container. The manifest, fields, measurement ZIPs, and stills matched byte-for-byte. The seven native-surface tests and eleven agent-link tests passed. The existing relief replay registration test passed. Its separate video round-trip test reached the decode step, where the local FFmpeg lacks `zscale`. This diagnostic uses PNG stills.
+
+## Can thin-film pressure make a useful broken tail?
+
+Keep oil-fast. On the fixed third pull, retaining 1 µm of wet paint in each source column before pressure redistribution exposes real gaps and removes much of the dot pattern. It leaves a run of pale parallel tracks. The same rule barely affects a saved painting passage and changes how much the loaded control can push. The registered scumble option adds a few taller peaks on prepared cotton, but combining the two does not restore substantial interrupted tracks. This is a bench result for [#24](https://github.com/HenryBranchAdams/bristle-paint/issues/24).
+
+The first two pulls remain unchanged. On the third, compare stock pressure and transfer, the existing scumble transfer, the 1 µm source-film floor, and both together. Each arm starts with matching native RGB and material/height planes, the complete statistics dictionary, and identical hair and brush inventories. The floor caps an outgoing pressure parcel at the wet depth present above 1 µm. It leaves direct brush demand and pickup rules in place. The 1 µm value comes from the earlier retained-film trial. It is an empirical bound. [Pressure source control](Track-takeover.md#count-where-pressure-moves-the-paint) · [Scumble transfer](Wipe-delivery.md#let-the-lightly-supplied-tip-print-on-local-rises)
+
+| Third-pull region | Sampling | Bare, stock → floor | At least 1 µm, stock → floor | Net paint, stock → floor (mm³) |
+| --- | --- | ---: | ---: | ---: |
+| Prepared straight lift | 50 µm | 5.93% → 38.94% | 4.23% → 5.81% | 0.001412 → 0.001445 |
+| Prepared straight lift | Half movement step | 1.10% → 39.80% | 2.97% → 5.89% | 0.001381 → 0.001445 |
+| Prepared straight lift | 25 µm | 14.59% → 40.01% | 5.07% → 5.60% | 0.001419 → 0.001429 |
+| Smooth curved lift | 50 µm | 23.99% → 53.70% | 3.43% → 3.88% | 0.001479 → 0.001535 |
+| Smooth curved lift | Half movement step | 4.67% → 35.98% | 2.72% → 3.34% | 0.001440 → 0.001509 |
+| Smooth curved lift | 25 µm | 42.23% → 53.67% | 4.02% → 4.45% | 0.001499 → 0.001542 |
+
+The smooth control uses a different finishing arc, roll and small lean. The measured regions are fixed rectangles in the native field and scaled with the material grid. In the prepared tail, the standard arm moves enough paint into lower sites to leave a positive submicron film across 89.84% of the sampled region. The floor leaves 55.24% in that interval while keeping the tagged deposit within 0.25%. Neither arm reaches 5 µm inside the measured tail at any sampling. Scumble with the floor reaches 5 µm on 0.20–0.33% of the prepared sites. Those sites raise the observed local peak to 11.91–15.26 µm and the whole band still looks pale. The difference in bare area between the two samplings of the smooth turn shows that gap counts remain sampling-sensitive. [Prepared tail, unlit above 18° native rake](evidence/depleted-tail/transport-prepared.png) · [Smooth turn at matched scale](evidence/depleted-tail/transport-smooth.png)
+
+The loaded first pull retains complete 1 µm body coverage. With the floor its gross pressure displacement falls from 58.05 to 41.79 native units at 50 µm. At 25 µm the highest rise in the loaded crop falls from 96.83 to 85.17 µm. For the archived wet crossing, tagged blue on the next two prints changes from 20.289 / 7.259 to 20.295 / 7.256 units at 50 µm. Across all three samplings, the floor changes tagged pickup and each receiver by less than 0.07%. The set copy has zero tagged pickup, deposit and displacement. The bench checks total and tagged ledgers after each measured action.
+
+Three saved reflections in *Last Tack* use one charge and include a reversal. Their whole 600 × 300 finish was pixel-identical with the floor on the measured passage at either movement step. The combined arm changed five whole-image sites by at least five codes at ordinary movement and six at half steps in the ordinary native view. The area near the boat and its reflection reads the same at painting size, and no new substantial track appears in the native crops. The current stop rule requires that a candidate help the painting passage; the additional uncovered area on two coupons does not clear that gate. A narrower next test should hold loaded behavior fixed and isolate a very light finish. In the saved *Buffer Beam* journal, a 94% wipe and a 0.26 dark-grey load precede three pulls at peak command pressures 0.32, 0.24 and 0.17. At the third pull, revision 7515, the saved brush reports 0.179806 fill. A trial selecting the 1 µm floor once at entry, only for peak command pressure at most 0.20 and incoming fill at most 0.25, preserves the preceding two pulls. It also keeps a loaded action on ordinary behavior through its exit ramp. Compare that short finish at its saved position before proposing a paint setting. A registered physical test could measure contact, wet film and appearance at the same sites on a good broken mark. This comparison isolates part of the loss of bare area, and it does not establish how pressure should distribute in a calibrated oil film. [Held-out whole and native crop](evidence/depleted-tail/transport-last-tack.png) · [Saved Buffer Beam studio](../../paintings/the-buffer-beam/README.md)
+
+Run the focused bench using Python with NumPy and Pillow. The include path lets the historical instrumented compiler resolve the active engine's `.inc` files.
+
+```sh
+CPLUS_INCLUDE_PATH="$PWD/engine/src" PYTHONPATH=engine:bench \
+  python3 bench/depleted_tail_transport.py work/depleted-tail-transport
+python3 evaluation/evaluate.py oil work/depleted-tail-oil
+```
+
+The [summary receipt](evidence/depleted-tail/transport.json) records the audited base, selected measurements and retained image hashes. The bench freezes each input and records its hash, native color and height, brush state, physical measurements and paired PNGs. It verifies that the ordinary-step instrumented stock arm matches the same fixture replayed by the released engine, including full RGB, free-surface height, amount, tracer, hair state and complete statistics. The four-arm images retain a matched native rake. The separate baseline FFrames pair above isolates presentation; this follow-up changes the native deposit within a temporary build. No human visual ballot or physical calibration was collected for this follow-up.
