@@ -309,6 +309,17 @@ class StudyDiscovery(unittest.TestCase):
             recovered = json.loads(cli(*command[2:]).stdout)
             self.assertEqual(recovered["input_schema"]["properties"]["kind"]["const"], "pad")
 
+    def test_saved_study_field_correction_keeps_the_journal(self):
+        with TemporaryDirectory() as temp:
+            journal = Path(temp) / "--my panel.sqlite"
+            exchange(journal, options=("--setup", '{"canvas":{"width":27,"height":14}}'))
+            bad = cli("capabilities", "--configuration", "study", "--field", "canvas.width.extra",
+                      "--", journal.name, cwd=journal.parent, check=False)
+            self.assertEqual(bad.returncode, 1, bad.stderr)
+            correction = shlex.split(bad.stderr.splitlines()[-1])
+            card = json.loads(cli(*correction[2:], cwd=journal.parent).stdout)
+            self.assertEqual((card["field"], card["saved_journal"]["value"]), ("canvas.width", 27))
+
     @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
     def test_study_schema_checks_material_prerequisites_and_bare_action_bodies(self):
         from jsonschema import Draft202012Validator

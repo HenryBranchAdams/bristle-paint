@@ -2208,7 +2208,7 @@ def main():
             else:
                 with closing(connect(a.session, read_only=True)) as db:
                     result = capabilities(*load_meta(db), **selectors)
-        except discovery.DiscoveryError as exc:
+        except (ConfigurationError, discovery.DiscoveryError) as exc:
             raise ValueError(exc.cli_message(a.session)) from exc
         print(encode(result))
     elif a.op=="revise-stroke":

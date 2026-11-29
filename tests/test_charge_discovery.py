@@ -273,3 +273,16 @@ class ChargeDiscovery(unittest.TestCase):
             self.assertEqual(command[:4], ["python3", "paint.py", "capabilities", str(journal)])
             self.assertEqual(json.loads(cli(*command[2:]).stdout), {k: v for k, v in stroke.items() if k != "ok"})
             self.assertEqual(stroke["example"]["tool"], "rag")
+
+    def test_cli_correction_can_select_a_pad_and_journal_named_like_options(self):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "--painter's wet panel.sqlite"
+            setup = dict(canvas=KIT["canvas"], tools={"--lift": KIT["tools"]["rag"]})
+            exchange(journal, options=("--setup", json.dumps(setup)))
+            error = cli("capabilities", "--tool=--lift", "--operation", "load", "--", journal.name,
+                        cwd=journal.parent, check=False)
+            self.assertEqual(error.returncode, 1, error.stderr)
+            correction = shlex.split(error.stderr.splitlines()[-1])
+            stroke = cli(*correction[2:], cwd=journal.parent, check=False)
+            self.assertEqual(stroke.returncode, 0, stroke.stderr)
+            self.assertEqual(json.loads(stroke.stdout)["example"]["tool"], "--lift")

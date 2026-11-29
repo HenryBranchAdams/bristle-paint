@@ -39,6 +39,21 @@ def lookup(**selectors):
     return dict(op="capabilities", **selectors)
 
 
+def lookup_command(request, journal=None):
+    command = ["python3", "paint.py", "capabilities"]
+    if journal is not None:
+        path = str(journal)
+        command.append("./" + path if path.startswith("-") else path)
+    for key, value in request.items():
+        if key != "op":
+            option = f"--{key}"
+            if value.startswith("-"):
+                command.append(f"{option}={value}")
+            else:
+                command.extend((option, value))
+    return shlex.join(command)
+
+
 class DiscoveryError(ValueError):
     def __init__(self, message, reason, field, recover=None, **details):
         super().__init__(message)
@@ -48,13 +63,7 @@ class DiscoveryError(ValueError):
         self.details = details
 
     def cli_message(self, journal):
-        command = ["python3", "paint.py", "capabilities"]
-        if journal is not None:
-            command.append(str(journal))
-        for key, value in self.recover.items():
-            if key != "op":
-                command.extend((f"--{key}", value))
-        return f"{self} ({self.reason}, field {self.field})\n{shlex.join(command)}"
+        return f"{self} ({self.reason}, field {self.field})\n{lookup_command(self.recover, journal)}"
 
 
 class StaleHead(ValueError):

@@ -1,9 +1,9 @@
 """Discover configuration for a new painting without creating a journal."""
 import json
 import re
-import shlex
 
 from engine import BRUSH_PROFILES, KNIFE_PROFILES, MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS
+from journal_discovery import lookup_command
 from studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
 
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
@@ -16,11 +16,13 @@ class ConfigurationError(ValueError):
         self.field = field
         self.recover = recover
         self.reason = reason
-        args = ["python3", "paint.py", "capabilities"]
-        for key in ("configuration", "field"):
-            if key in recover:
-                args.extend(("--" + key, recover[key]))
-        super().__init__(f"{message} (field {field})\n{shlex.join(args)}")
+        super().__init__(message)
+
+    def cli_message(self, journal):
+        return f"{super().__str__()} (field {self.field})\n{lookup_command(self.recover, journal)}"
+
+    def __str__(self):
+        return self.cli_message(None)
 
     def guidance(self):
         return dict(reason=self.reason, field=self.field, recover=self.recover)
