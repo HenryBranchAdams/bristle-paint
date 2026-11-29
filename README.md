@@ -11,9 +11,11 @@ mkdir -p work
 python3 paint.py serve work/my-oil.sqlite
 ```
 
-Send one JSON request per line. The opening reply's `discover` field contains `{"op":"capabilities"}`. Send that object as the next request to see the installed tools and painting operations. Send `{"op":"capabilities","operation":"preview-stroke"}` for a runnable example scaled to this canvas. Its reply shows how to try alternatives on the wet painting and keep one. A direct `stroke` returns the native image by default. Open the path in its `image` field to judge the mark. Send `{"op":"quit"}` to close the session and run the same command to resume.
+Send one JSON request per line. Start with the opening reply's `discover` request, `{"op":"capabilities"}`. Under `implements`, find the mark you want to make and send the named brush or tool's `lookup`. Under `directory`, you can also choose an operation by purpose. For example, `{"op":"capabilities","operation":"load","brush":"flat"}` gives the flat's supported doses, units and a ready-to-send example. The same description is available offline with `python3 paint.py capabilities work/my-oil.sqlite --operation load --brush flat`.
 
-Choose the size, ground color and brushes before the first mark with a small setup. This example opens a 21 × 15 mm toned panel with a 3 mm broad flat and a 0.125 mm detail flat. The starter cotton has 20 native pixels per millimetre.
+Send `{"op":"capabilities","operation":"preview-stroke"}` for a trial scaled to this canvas. After trying the mark, send its returned `keep` request to save it. A direct `stroke` returns the native image by default. Open the path in its `image` field to judge the mark. Send `{"op":"quit"}` to close the session and run the same command to resume.
+
+Before the first mark, run `python3 paint.py capabilities --configuration setup` to browse blank-kit settings. For a full study, use `--configuration study` and follow a field such as `--field open_seconds`. This example opens a 21 × 15 mm toned panel with a 3 mm broad flat and a 0.125 mm detail flat. The starter cotton has 20 native pixels per millimetre.
 
 ```sh
 python3 paint.py serve work/small-panel.sqlite --setup '{"canvas":{"width":420,"height":300,"paper":"#384542"},"brushes":{"flat":60,"detail":2.5}}'
