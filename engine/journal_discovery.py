@@ -40,11 +40,12 @@ def lookup(**selectors):
 
 
 class DiscoveryError(ValueError):
-    def __init__(self, message, reason, field, recover=None):
+    def __init__(self, message, reason, field, recover=None, **details):
         super().__init__(message)
         self.reason = reason
         self.field = field
         self.recover = lookup() if recover is None else recover
+        self.details = details
 
     def cli_message(self, journal):
         command = ["python3", "paint.py", "capabilities"]
@@ -109,7 +110,7 @@ def error_reply(request, exc, config):
     known = isinstance(op, str) and op in OPERATIONS
     result = dict(ok=False, error=error, reason="invalid_request", recover=lookup(operation=op) if known else lookup())
     if isinstance(exc, DiscoveryError):
-        result.update(reason=exc.reason, field=exc.field, recover=exc.recover)
+        result.update(reason=exc.reason, field=exc.field, recover=exc.recover, **exc.details)
     elif error == "unknown brush":
         result.update(reason="unknown_brush", field="brush", recover=lookup())
     elif error == "unknown wet tool":

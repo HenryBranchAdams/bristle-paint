@@ -1,4 +1,5 @@
 """Discover a guarded trial and keep its returned choice through the public journal."""
+from importlib.util import find_spec
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -78,3 +79,83 @@ class PreviewDiscovery(unittest.TestCase):
         self.assertEqual(accepted["revision"], 3)
         self.assertEqual(charge["load"], lift["trial_stats"]["tools"]["linen"]["load"])
         self.assertEqual(head["selected_action"]["action"], request["variants"][0]["actions"][0])
+        # The second, unkept pressure choice is now based on a superseded wet passage.
+        _, stale, after = serve(self.journal, trial["variants"][1]["keep"], dict(op="inventory", tool="linen"))
+        self.assertEqual(after, charge)
+        self.assertFalse(stale["ok"])
+        self.assertEqual((stale["reason"], stale["field"]), ("stale_preview", "token"))
+        self.assertEqual(stale["retry_preview"]["actions"], request["variants"][1]["actions"])
+        _, current, fresh = serve(self.journal, stale["recover"], stale["retry_preview"])
+        self.assertTrue(fresh["ok"], fresh)
+        self.assertEqual((current["revision_id"], fresh["revision_id"]), (accepted["revision_id"], accepted["revision_id"]))
+        self.assertNotEqual(fresh["keep"], trial["variants"][1]["keep"])
+        self.assertIn("guard_crop", stale["retry_note"])
+        guarded = dict(request, if_revision=2, if_revision_id=prepared["revision_id"])
+        _, expired, wrong_parent = serve(self.journal, guarded, dict(guarded, if_revision=3))
+        for error, field in ((expired, "if_revision"), (wrong_parent, "if_revision_id")):
+            self.assertEqual((error["reason"], error["field"]), ("stale_revision", field))
+            self.assertEqual(error["retry_preview"], request)
+            _, current, retried, still = serve(self.journal, error["recover"], error["retry_preview"],
+                                               dict(op="inventory", tool="linen"))
+            self.assertEqual(current["revision"], 3)
+            self.assertTrue(retried["variants"][1]["guard"]["amount_equal"])
+            self.assertEqual(still, charge)
+
+    @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
+    def test_trial_inputs_match_single_and_named_requests_in_this_kit(self):
+        from jsonschema import Draft202012Validator
+
+        kit = self.journal.with_suffix(".json")
+        roller = dict(kind="brayer", width=5, capacity=30, rolling=dict(version=1, radius_px=3,
+                                                                       sectors=8, compliance_um=100))
+        kit.write_text(json.dumps(dict(canvas=dict(width=48, height=35), brushes={"sash": 8},
+            tools={"wheel": roller, "linen": dict(kind="pad", width=8, depth=7, capacity=30)})))
+        ready, = serve(self.journal, options=("--setup", kit))
+        card = self.detail(dict(op="capabilities", operation="preview-stroke"))
+        schema = card["input_schema"]
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        self.assertEqual(schema["properties"].keys(), {"op", "actions", "variants", "overlay", "crop", "light",
+                                                       "guard_crop", "if_revision", "if_revision_id"})
+        self.assertTrue({"revision", "revision_id", "crop", "before_image", "paint_before", "comparison_image",
+                         "variants", "overlay_image", "image", "rgb_change", "paint_after", "guard", "trial_stats",
+                         "keep"} <= card["result_fields"].keys())
+        base = dict(op="preview-stroke")
+        mark = dict(op="stroke", brush="sash",
+                    path=dict(polyline=[[4, 12], [27, 12]], duration_ms=35, pressure=[[0, 1], [1, 0]]))
+        load = dict(op="load", brush="sash", color="#9ad401", tracer=.5, donor_color="#5190a0",
+                    tip_fraction=.7, coat_fraction=.1, range=[.2, .9], feather=.1)
+        wipe = dict(op="wipe", tool="linen", fraction=.5)
+        roll_load = dict(op="load", tool="wheel", color="#ad6343", amount=.7, sectors=[7, 8])
+        single = dict(base, actions=[load, wipe, roll_load, mark], overlay=True, crop=[0, 0, 20, 20],
+                      light=dict(azimuth_deg=-360, elevation_deg=90, ambient=1), guard_crop=[47, 34, 1, 1],
+                      if_revision=0, if_revision_id=ready["revision_id"])
+        variants = [dict(label=label, actions=[mark]) for label in ["one", "two", "three", "four"]]
+        valid = [single, dict(base, variants=variants), dict(base, actions=[mark], crop=None, guard_crop=None,
+                                                             light=None, if_revision=None, if_revision_id=None)]
+        invalid = [base, dict(single, variants=variants), dict(base, actions=[]), dict(base, actions=[load]),
+                   dict(base, actions=[mark, mark]), dict(base, actions=[dict(op="wait", seconds=0), mark]),
+                   dict(base, variants=[]), dict(base, variants=variants + [dict(label="five", actions=[mark])]),
+                   dict(base, variants=[variants[0], variants[0]]), dict(base, variants=[dict(label=" ", actions=[mark])]),
+                   dict(base, variants=[dict(variants[0], crop=single["crop"])]), dict(base, variants=[dict(actions=[mark])]),
+                   dict(base, actions=[dict(load, amount=.5, volume_mm3=.1), mark]),
+                   dict(base, actions=[dict(roll_load, sectors=[7, 9]), mark]),
+                   dict(base, actions=[dict(wipe, range=[0, 1]), mark]), dict(base, actions=[dict(mark, id="direct")]),
+                   dict(base, actions=[dict(mark, points=[[0, 4, 12, 1, 70]])]),
+                   dict(single, light=dict(single["light"], ambient=1.01)), dict(single, crop=[48, 0, 1, 1]),
+                   dict(single, guard_crop=[0, 0, 1, 0]), dict(single, overlay=1), dict(single, if_revision=-1)]
+        for cases, accepted in ((valid, True), (invalid, False)):
+            _, *replies = serve(self.journal, *cases)
+            for request, result in zip(cases, replies, strict=True):
+                with self.subTest(request=request):
+                    self.assertEqual(validator.is_valid(request), accepted)
+                    self.assertEqual(result["ok"], accepted, result)
+        for name in ("wheel", "linen"):
+            scoped = self.detail(dict(op="capabilities", operation="preview-stroke", tool=name))
+            scoped_schema = Draft202012Validator(scoped["input_schema"])
+            examples = [scoped["single_example"], scoped["example"]]
+            _, *outcomes = serve(self.journal, *examples)
+            for example, outcome in zip(examples, outcomes, strict=True):
+                validator.validate(example)
+                scoped_schema.validate(example)
+                self.assertTrue(outcome["ok"], outcome)

@@ -1,11 +1,55 @@
 """Help for trying paint actions and keeping an actual returned choice."""
-from journal_discovery import HEAD_FIELDS, lookup, request_schema
+from charge_discovery import charge_schema
+from gesture_discovery import stroke_schema
+from journal_discovery import HEAD_FIELDS, edit_fields, lookup, request_schema
+from passage_help import example_crop, region_field, surface_light_field
+
+
+def preview_schema(config, selector, max_variants, max_pixels, divider_width):
+    canvas = config["canvas"]
+    bodies = {"stroke": stroke_schema(config, selector), "wipe": charge_schema("wipe", config, selector)}
+    pad = "tool" in selector and config["tools"][selector["tool"]]["kind"] == "pad"
+    if not pad:
+        bodies["load"] = charge_schema("load", config, selector)
+    description = ("Try zero or more loads or wipes, then exactly one final stroke. Each item is a bare action. "
+                   "Direct edit IDs, revision guards and image controls belong outside the action bodies.")
+    if selector:
+        description += " These actions use the selected implement. Ask for preview-stroke without a selector to mix implements."
+    if pad:
+        description += " The pad picks up paint by stroking the wet canvas."
+    # JSON Schema counts the single stroke. The handler also checks its position in an unbounded sequence.
+    items = {"oneOf": [{"$ref": f"#/$defs/{name}"} for name in bodies]}
+    bodies["actions"] = dict(type="array", minItems=1, items=items, description=description,
+                             contains=dict(type="object", required=["op"], properties=dict(op=dict(const="stroke"))),
+                             minContains=1, maxContains=1)
+    actions = {"$ref": "#/$defs/actions"}
+    label = dict(type="string", minLength=1, pattern=r"\S",
+                 description="Name this choice. Include a non-whitespace character and use a distinct label for each variant.")
+    variant = dict(type="object", properties=dict(label=label, actions=actions), required=["label", "actions"],
+                   additionalProperties=False)
+    guards = edit_fields(canvas, preview_default=False)
+    props = dict(actions=actions,
+                 variants=dict(type="array", minItems=1, maxItems=max_variants, uniqueItems=True, items=variant,
+                               description=f"Compare named action sequences from the same head. With N alternatives "
+                                           f"the combined PNG must fit {max_pixels:,} pixels: "
+                                           f"(width + N × (width + {divider_width})) × height of the selected crop. "
+                                           "This comparison limit applies only to variants."),
+                 crop=region_field(canvas), light=surface_light_field(canvas),
+                 guard_crop=region_field(canvas, "Compare this separate rectangle before and after each trial. "
+                                                 "Omit or pass null to skip the guard readings."),
+                 overlay=dict(type="boolean", default=False, description="Also write a PNG tinting the changed RGB "
+                              "pixels in the trials. The before panel in a comparison retains its original colors."),
+                 if_revision=dict(guards["if_revision"], description="Require the head action count from context "
+                                  "at the start of the trial. Omit or pass null to use the current count."),
+                 if_revision_id=dict(guards["if_revision_id"], description="Require the exact head digest from context "
+                                     "at the start of the trial. Omit or pass null to use the current head."))
+    return request_schema("preview-stroke", props, oneOf=[{"required": ["actions"]}, {"required": ["variants"]}],
+                          **{"$defs": bodies})
 
 
 def trial_examples(canvas, actions, lifting):
     w, h = canvas["width"], canvas["height"]
-    width, height = max(1, w // 2), max(1, h // 2)
-    crop = [(w - width) // 2, (h - height) // 2, width, height]
+    crop = example_crop(canvas)
     view = dict(op="preview-stroke", crop=crop, guard_crop=[0, 0, max(1, w // 8), max(1, h // 8)])
     stroke = actions[-1]
     lighter = dict(stroke, points=[[t, x, y, pressure / 2, *angle] for t, x, y, pressure, *angle in stroke["points"]])
@@ -18,6 +62,38 @@ def trial_examples(canvas, actions, lifting):
                                    "workable paint inside the crop."]
         result["check_passage"] = dict(op="observe", crop=crop, paint_summary=True)
     return result
+
+
+def preview_detail(config, selector, actions, max_variants, max_pixels, divider_width):
+    canvas = config["canvas"]
+    lifting = "tool" in selector and config["tools"][selector["tool"]]["kind"] == "pad"
+    guard = "With guard_crop, rgb_equal and amount_equal report exact equality of the rendered pixels and paint amount."
+    if "ground_map" in canvas:
+        guard += " free_surface_um_equal compares the mapped free surface in micrometres."
+    results = dict(HEAD_FIELDS, crop="Rectangle viewed in native canvas pixels.",
+                   before_image="Original native-scale PNG of the crop, shared by all candidates.",
+                   paint_before="Original material summary inside the crop, including positive_cells, native_volume "
+                                "and the workable native_mobile_volume.",
+                   variants="Named results in request order. For a single actions request the candidate fields "
+                            "appear directly on the reply.",
+                   label="Name of this variant, copied from the request.",
+                   comparison_image="For variants, one PNG of the original followed by each candidate in request order.",
+                   overlay_image="Additional PNG when overlay is true, highlighting RGB changes within the viewed crop.",
+                   image="Candidate PNG under the same crop and light as before_image.",
+                   rgb_change="changed_sites counts altered RGB pixels inside the crop. bounds_xyxy_exclusive gives "
+                              "[left, top, right, bottom] in canvas pixels, or null when every pixel matches.",
+                   paint_after="Material summary after the trial in the same units and crop as paint_before.",
+                   guard=guard,
+                   trial_stats="Simulated last_stroke.picked_up and last_stroke.deposited in native volume units, "
+                               "retained brushes and configured tools, including each wet tool's load and donor volume.",
+                   keep="Ready-to-send request for this choice. Copy keep from a single trial or variants[i].keep "
+                        "from the selected named variant.")
+    return dict(**trial_examples(canvas, actions, lifting),
+                input_schema=preview_schema(config, selector, max_variants, max_pixels, divider_width),
+                effects="Reads the current head and simulates each candidate on a temporary copy of the same paint "
+                        "and retained charges. It may replay history, writes trial PNGs and local choice receipts, "
+                        "and leaves the revision intact. Keeping the chosen actions advances it.",
+                result_fields=results, read_head=dict(op="context"), keep_lookup=lookup(operation="keep-preview"))
 
 
 def keep_detail():

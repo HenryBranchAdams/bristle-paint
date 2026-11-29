@@ -617,8 +617,9 @@ def operation_detail(operation, config, selector):
     elif operation in ("load", "wipe"):
         card.update(charge_discovery.charge_detail(operation, config, selector))
     elif operation == "preview-stroke":
-        card.update(preview_discovery.trial_examples(config["canvas"], card["example"]["variants"][0]["actions"],
-                                                    card.get("family") == "pad"))
+        card.update(preview_discovery.preview_detail(config, selector, card["example"]["variants"][0]["actions"],
+                                                   MAX_PREVIEW_VARIANTS, MAX_PREVIEW_COMPARISON_PIXELS,
+                                                   PREVIEW_DIVIDER_WIDTH))
     elif operation == "keep-preview":
         card.update(preview_discovery.keep_detail())
     else:
@@ -1219,7 +1220,12 @@ class Session:
         with tempfile.TemporaryFile() as snapshot:
             with self.db:
                 self.db.execute("BEGIN")
-                self.check_edit_head(revision_guard, message.get("if_revision_id"))
+                try:
+                    self.check_edit_head(revision_guard, message.get("if_revision_id"))
+                except discovery.StaleHead as exc:
+                    retry = {k: v for k, v in message.items() if k not in ("if_revision", "if_revision_id")}
+                    raise discovery.DiscoveryError(str(exc), "stale_revision", exc.field, dict(op="context"),
+                                                   retry_preview=retry) from exc
                 self.sync()
                 reference = self.engine
                 revision, digest = self.revision, self.digest
@@ -1305,7 +1311,13 @@ class Session:
             if hashlib.sha256(receipt).hexdigest() != token:
                 raise ValueError("preview receipt differs from the original choice")
             choice = json.loads(receipt)
-            result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
+            try:
+                result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
+            except discovery.StaleHead as exc:
+                raise discovery.DiscoveryError(str(exc), "stale_preview", "token", dict(op="context"),
+                    retry_preview=dict(op="preview-stroke", actions=choice["actions"]),
+                    retry_note="The choice receipt stores the paint actions. Reapply your previous crop, guard_crop, "
+                               "light and overlay to compare the same view at the new head.") from exc
             return result
         if op in STROKE_EDITS:
             stroke = message.get("stroke")
