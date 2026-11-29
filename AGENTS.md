@@ -5,3 +5,17 @@ Start or resume a painting with `python3 paint.py serve work/painting.sqlite`. T
 The simulator lives in `engine/`. The [evaluation runner](evaluation/README.md) compares changes with saved cases. Keep scratch journals and renders in `work/`. Some tracked files under `outputs/` are regression inputs.
 
 For repository changes, follow the [issue, validation and review route](CONTRIBUTING.md).
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues. See [Issue tracker](docs/agents/issue-tracker.md).
+
+### Triage labels
+
+Use the repository's [triage label mapping](docs/agents/triage-labels.md).
+
+### Domain docs
+
+Bristle Paint uses a single-context layout. See [Domain docs](docs/agents/domain.md).
