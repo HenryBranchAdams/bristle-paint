@@ -3,6 +3,7 @@ import json
 from importlib.util import find_spec
 from pathlib import Path
 import shlex
+import subprocess
 from tempfile import TemporaryDirectory
 from typing import Any
 import unittest
@@ -283,6 +284,6 @@ class ChargeDiscovery(unittest.TestCase):
                         cwd=journal.parent, check=False)
             self.assertEqual(error.returncode, 1, error.stderr)
             correction = shlex.split(error.stderr.splitlines()[-1])
-            stroke = cli(*correction[2:], cwd=journal.parent, check=False)
+            stroke = subprocess.run(correction, cwd=journal.parent, text=True, capture_output=True)
             self.assertEqual(stroke.returncode, 0, stroke.stderr)
             self.assertEqual(json.loads(stroke.stdout)["example"]["tool"], "--lift")

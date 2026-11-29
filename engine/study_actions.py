@@ -1,15 +1,16 @@
 """Bare actions accepted when importing a study, before a live session exists."""
 from itertools import combinations
 
+from charge_discovery import ferrule_range
 from configuration_help import object_schema, quantity
+from gesture_discovery import position_from_start
 from study_materials import choice, pair
 
 
 def pose_schema(*, first=False):
     time = quantity("Elapsed time from the start of this stroke; pose times increase strictly.",
                     "milliseconds", 0, 3600000)
-    if first:
-        time["const"] = 0
+    time.update(position_from_start(first))
     return dict(
         type="array", minItems=5, maxItems=6, items=False,
         description="One timed pose [ms, x, y, pressure, ferrule angle, optional lean]. "
@@ -54,10 +55,7 @@ def action_schema(op):
                                               "knife, sponge, pad or brayer.")
         constraints.append({"not": {"required": ["brush", "tool"]}})
     if op in ("load", "wipe"):
-        props["range"] = pair("Part of the brush ferrule to treat. Give two strictly increasing fractions from "
-                              "edge 0 to edge 1. Omit for the full width. Brush only.",
-                              quantity("Start edge, inclusive.", "fraction of ferrule width", 0, 1, exclusiveMaximum=1),
-                              quantity("End edge.", "fraction of ferrule width", 0, 1, exclusiveMinimum=0), default=[0, 1])
+        props["range"] = ferrule_range()
         props["feather"] = quantity("Soften the ferrule-range edges. Brush only.", "fraction of ferrule width",
                                     0, .5, default=0)
     if op == "load":

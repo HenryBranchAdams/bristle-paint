@@ -106,7 +106,7 @@ def gesture_rejection(request, exc, config):
         field = error.partition(" fields: ")[2].split(", ", 1)[0]
         reason = "unsupported_implement" if field in ("tool", "pressure_displacement") else "unknown_field"
         return dict(result, reason=reason, field=prefix + field)
-    # These controls belong to the outer editor or direct-edit envelope.
+    # These controls belong to the outer editor.
     for label, field in EDIT_ERROR_FIELDS.items():
         if editing and error.startswith(label):
             return dict(result, reason="invalid_value" if field in request else "missing_field", field=field)
@@ -114,15 +114,6 @@ def gesture_rejection(request, exc, config):
         return dict(result, reason="invalid_value", field="last_ms" if request.get("last_ms") == 0 else "exponent")
     if error == "retime needs a positive speed and a nonempty interval":
         return dict(result, reason="invalid_value", field="speed" if request.get("speed") == 0 else "end_ms")
-    if not editing:
-        if error.startswith(("expected revision ", "parent revision id differs")):
-            field = "if_revision" if error.startswith("expected revision ") else "if_revision_id"
-            return dict(reason="stale_revision", field=field, recover=dict(op="context"))
-        for label, field in (("give each edit a request id", "id"), ("request id already used", "id"),
-                             ("if_revision must", "if_revision"), ("view divisor", "view_divisor"),
-                             ("edit preview", "preview"), ("crop ", "preview")):
-            if error.startswith(label):
-                return dict(result, reason="invalid_value" if field in request else "missing_field", field=field)
     if isinstance(exc, GestureValueError):
         return dict(result, reason="invalid_value", field=prefix + exc.field)
     if error.startswith("pressure_displacement must"):

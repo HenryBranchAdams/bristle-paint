@@ -2,6 +2,7 @@
 import gzip
 import json
 import shlex
+import subprocess
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -14,6 +15,50 @@ from test_setup_discovery import offline
 
 
 class StudyDiscovery(unittest.TestCase):
+    def assert_import_correction(self, document, field, expected_card):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "painting.sqlite"
+            source = Path(folder) / "study.json"
+            source.write_text(json.dumps(document))
+            rejected = cli("serve", journal, "--context", "--study", source, check=False)
+            self.assertEqual(rejected.returncode, 1, rejected.stderr)
+            self.assertIn(f"(field {field})", rejected.stderr)
+            self.assertFalse(journal.exists())
+            correction = subprocess.run(shlex.split(rejected.stderr.splitlines()[-1]), text=True, capture_output=True)
+            self.assertEqual(correction.returncode, 0, correction.stderr)
+            card = json.loads(correction.stdout)
+            self.assertEqual((card["configuration"], card["field"]), ("study", expected_card))
+
+    def test_invalid_pressure_in_a_later_imported_pose_points_to_its_tuple_component(self):
+        action = dict(op="stroke", points=[[0, 5, 5, .8, 90], [20, 8, 6, 2, 90]])
+        study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12}, actions=[action])
+        self.assert_import_correction(study, "actions.0.points.1.3", "actions.stroke.points.<item>.3")
+
+    def test_imported_charge_rejections_name_the_input_and_offer_a_supported_operation(self):
+        study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12}, brushes={"reed": 8},
+                     tools={"cloth": {"kind": "pad", "width": 4, "depth": 3, "capacity": 8}})
+        load = dict(op="load", color="#ad6343")
+        cases = [(dict(load, donor_color="#3187aa"), "tracer", "actions.load.tracer"),
+                 (dict(load, tool="cloth"), "tool", "actions.stroke"),
+                 (dict(load, tool="clot"), "tool", "actions.load.tool"),
+                 (dict(load, brush="reedd"), "brush", "actions.load.brush"),
+                 (dict(load, amount=.5, volume_mm3=1), "volume_mm3", "actions.load.volume_mm3")]
+        for action, field, card in cases:
+            with self.subTest(action=action):
+                self.assert_import_correction(dict(study, actions=[action]), f"actions.0.{field}", card)
+
+    def test_unconfigured_brush_in_material_settings_links_to_the_named_map(self):
+        study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12}, brushes={"reed": 8})
+        cases = [
+            (dict(brush_feed={"by_brush": {"reedd": {"wet_length_widths": 1, "recharge_seconds": .4}}}),
+             "brush_feed.by_brush"),
+            (dict(wet_rework={"full_contact_depth": .7, "squeeze_depth": {"by_brush": {"reedd": .5}}}),
+             "wet_rework.squeeze_depth.by_brush"),
+        ]
+        for fields, path in cases:
+            with self.subTest(field=path):
+                self.assert_import_correction(dict(study, **fields), path + ".reedd", path)
+
     def test_author_sets_drying_time_in_the_study_reached_from_a_blank_kit(self):
         fresh = json.loads(cli("capabilities").stdout)["fresh_study"]
         kit = offline(fresh["studio_setup"]["describe"])
@@ -317,8 +362,40 @@ class StudyDiscovery(unittest.TestCase):
                       "--", journal.name, cwd=journal.parent, check=False)
             self.assertEqual(bad.returncode, 1, bad.stderr)
             correction = shlex.split(bad.stderr.splitlines()[-1])
-            card = json.loads(cli(*correction[2:], cwd=journal.parent).stdout)
+            followed = subprocess.run(correction, cwd=journal.parent, text=True, capture_output=True)
+            self.assertEqual(followed.returncode, 0, followed.stderr)
+            card = json.loads(followed.stdout)
             self.assertEqual((card["field"], card["saved_journal"]["value"]), ("canvas.width", 27))
+
+    @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
+    def test_study_import_and_live_schema_agree_on_ferrule_ranges_and_later_pose_times(self):
+        from jsonschema import Draft202012Validator
+
+        study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12})
+        study_validator = Draft202012Validator(offline({"configuration": "study"})["input_schema"])
+        first = [0, 8, 8, .5, 90]
+        cases = [(dict(op="load", range=[.5, .5], color="#ab4211"), False),
+                 (dict(op="wipe", range=[.5, .5]), False),
+                 (dict(op="stroke", points=[first, [0, 10, 8, .5, 90]]), False),
+                 (dict(op="load", range=[0, 1], color="#ab4211"), True),
+                 (dict(op="wipe", range=[0, 1]), True),
+                 (dict(op="stroke", points=[first, [.01, 10, 8, .5, 90]]), True)]
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "study.json"
+            live = Path(folder) / "live.sqlite"
+            source.write_text(json.dumps(study))
+            exchange(live, options=("--study", source))
+            for i, (action, accepted) in enumerate(cases):
+                with self.subTest(action=action):
+                    document = dict(study, actions=[action])
+                    source.write_text(json.dumps(document))
+                    imported = cli("serve", Path(folder) / f"import-{i}.sqlite", "--context", "--study", source, check=False)
+                    self.assertEqual(imported.returncode, 0 if accepted else 1, imported.stderr)
+                    request = dict(action, id=f"direct-{i}", preview=False)
+                    _, card, reply = exchange(live, dict(op="capabilities", operation=action["op"]), request)
+                    self.assertEqual(reply["ok"], accepted, reply)
+                    self.assertEqual(Draft202012Validator(card["input_schema"]).is_valid(request), accepted)
+                    self.assertEqual(study_validator.is_valid(document), accepted)
 
     @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
     def test_study_schema_checks_material_prerequisites_and_bare_action_bodies(self):

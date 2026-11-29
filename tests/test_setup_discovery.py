@@ -21,6 +21,28 @@ def offline(request: dict[str, str], journal: Path | None = None) -> dict[str, A
 
 
 class SetupDiscovery(unittest.TestCase):
+    @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
+    def test_omitted_kit_brushes_reserve_the_starter_names(self):
+        from jsonschema import Draft202012Validator
+
+        schema = offline({"configuration": "setup"})["input_schema"]
+        validator = Draft202012Validator(schema)
+        pad = dict(kind="pad", width=4, depth=4, capacity=4)
+        cases = [
+            ({"brush_profiles": {"rake": "firm-sparse-v1"}}, False),
+            ({"tools": {"flat": pad}}, False),
+            ({"brush_profiles": {"flat": "firm-sparse-v1"}, "tools": {"lift": pad}}, True),
+            ({"brushes": {"rake": 8}, "brush_profiles": {"rake": "firm-sparse-v1"}, "tools": {"flat": pad}}, True),
+        ]
+        with TemporaryDirectory() as folder:
+            for i, (kit, supported) in enumerate(cases):
+                with self.subTest(kit=kit):
+                    kit = dict(kit, canvas={"width": 16, "height": 12})
+                    journal = Path(folder) / f"kit-{i}.sqlite"
+                    opened = cli("serve", journal, "--context", "--setup", json.dumps(kit), check=False)
+                    self.assertEqual(opened.returncode, 0 if supported else 1, opened.stderr)
+                    self.assertEqual(validator.is_valid(kit), supported)
+
     def test_follow_catalog_to_a_fresh_kit_then_reopen_its_named_implements(self):
         catalog = json.loads(cli("capabilities").stdout)
         studio = catalog["fresh_study"]["studio_setup"]

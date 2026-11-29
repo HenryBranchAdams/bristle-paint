@@ -1,13 +1,15 @@
 """Point a rejected study to a field description after the engine has rejected it."""
 import math
+import re
 
-from configuration_help import ConfigurationError, configuration_request
+from configuration_help import ConfigurationError, configuration_request, path_value
 from engine import KNIFE_PROFILES
+from journal_discovery import error_reply
 from setup_recovery import rejected_field
 from study_help import study_schema
 
 
-def action_rejection(action, index, error):
+def action_rejection(action, index, error, config):
     path = f"actions.{index}"
     alternatives = study_schema()["properties"]["actions"]["items"]["oneOf"]
     if not isinstance(action, dict):
@@ -18,6 +20,17 @@ def action_rejection(action, index, error):
             detail = f"actions.{op}"
             found = rejected_field(spec, action, path, detail)
             actual, route = found or (path, detail)
+            guidance = error_reply(action, error, config)
+            if "field" in guidance:
+                # The live validator numbers tuple components with brackets. The study directory uses dots.
+                field = re.sub(r"\[(\d+)\]", r".\1", guidance["field"])
+                if actual != f"{path}.{field}":
+                    actual = f"{path}.{field}"
+                    known = field.split(".", 1)[0] in spec["properties"] and guidance["reason"] != "unknown_field"
+                    route = f"{detail}.{field}" if known else detail
+            next_op = guidance["recover"].get("operation", op)
+            if next_op != op:
+                route = f"actions.{next_op}"
             return ConfigurationError(str(error), actual, configuration_request("study", route))
     return ConfigurationError(str(error), path + ".op", configuration_request("study", "actions"))
 
@@ -73,6 +86,14 @@ def related_study_field(document, message):
         for key in feed:
             if key != "by_brush":
                 return f"brush_feed.{key}", "brush_feed"
+    for path in ("brush_feed.by_brush", "wet_rework.squeeze_depth.by_brush"):
+        settings = document
+        for part in path.split("."):
+            settings = path_value(settings, part)
+        if isinstance(settings, dict):
+            for name in settings:
+                if name not in brushes:
+                    return f"{path}.{name}", path
 
     # Native errors include names for local rules and prose for relations across sections.
     aliases = {

@@ -36,6 +36,34 @@ class GestureDiscovery(unittest.TestCase):
         return live
 
     @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
+    def test_an_omitted_selector_uses_the_saved_default_brush(self):
+        from jsonschema import Draft202012Validator
+
+        self.start(brushes={"sash": 8, "trim": 5})
+        operations = ("load", "wipe", "stroke", "inventory", "preview-stroke", "move-stroke")
+        schemas = {}
+        for scope in ({}, {"brush": "sash"}, {"brush": "trim"}):
+            _, *cards = serve(self.journal, *(dict(op="capabilities", operation=op, **scope) for op in operations))
+            schemas[scope.get("brush")] = [Draft202012Validator(card["input_schema"]) for card in cards]
+        for name in (None, "sash", "trim", "missing"):
+            selector = {} if name is None else {"brush": name}
+            load = dict(op="load", color="#a45d35", **selector)
+            wipe = dict(op="wipe", **selector)
+            stroke = dict(op="stroke", points=[[0, 12, 12, .5, 90]], **selector)
+            edits = [dict(body, id=f"{name}-{body['op']}", preview=False) for body in (load, wipe, stroke)]
+            requests = [*edits, dict(op="inventory", **selector), dict(op="preview-stroke", actions=[load, wipe, stroke]),
+                        dict(op="move-stroke", stroke=stroke, by_widths=[0, 0])]
+            _, *replies = serve(self.journal, *requests)
+            for i, (request, reply) in enumerate(zip(requests, replies, strict=True)):
+                with self.subTest(name=name, op=request["op"]):
+                    self.assertEqual(reply["ok"], name != "missing", reply)
+                    if reply["ok"] and request["op"] == "inventory":
+                        self.assertEqual(reply["brush"], name or "sash")
+                    for scope, validators in schemas.items():
+                        matches = name != "missing" and (scope is None or scope == (name or "sash"))
+                        self.assertEqual(validators[i].is_valid(request), matches, scope)
+
+    @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
     def test_brush_stroke_contract_matches_timed_poses_and_spatial_paths(self):
         from jsonschema import Draft202012Validator
 
@@ -144,6 +172,32 @@ class GestureDiscovery(unittest.TestCase):
         image = Path(retry["image"]).read_bytes()
         self.assertEqual(struct.unpack(">II", image[16:24]), (4, 3))
         self.assertFalse(reused["ok"])
+
+    def test_stroke_edit_ids_and_head_guards_belong_to_direct_edits(self):
+        self.start()
+        stroke = dict(op="stroke", brush="sable", points=[[0, 4, 5, .5, 90]])
+        edit = dict(stroke, id="mark", preview=False)
+        orient = dict(op="orient", stroke=stroke, rotation_fraction=.5)
+        cases = [
+            (stroke, "missing_field", "id"),
+            (dict(edit, id=""), "invalid_value", "id"),
+            (dict(edit, points=[[0, 2, 5, .5, 90]]), "id_conflict", "id"),
+            (dict(edit, id="second", if_revision=0), "stale_revision", "if_revision"),
+            (dict(edit, id="second", if_revision_id="0" * 64), "stale_revision", "if_revision_id"),
+            (dict(orient, id="editor"), "unknown_field", "id"),
+            (dict(orient, stroke=dict(stroke, if_revision=0)), "unknown_field", "stroke.if_revision"),
+        ]
+        _, saved, *errors = serve(self.journal, edit, *(request for request, _, _ in cases))
+        _, *corrections = serve(self.journal, *(error["recover"] for error in errors))
+        for (request, reason, field), error, corrected in zip(cases, errors, corrections, strict=True):
+            with self.subTest(request=request):
+                self.assertFalse(error["ok"])
+                self.assertEqual((error["reason"], error["field"]), (reason, field))
+                self.assertTrue(corrected["ok"], corrected)
+                if reason == "stale_revision":
+                    self.assertEqual(corrected["revision_id"], saved["revision_id"])
+                else:
+                    self.assertEqual(corrected["operation"], request["op"])
 
     def test_editors_calculate_strokes_at_the_same_head_then_paint_the_results(self):
         self.start(tools={"pin": ROLLER})

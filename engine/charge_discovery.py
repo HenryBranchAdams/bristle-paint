@@ -7,7 +7,7 @@ from typing import Any
 
 from configuration_help import quantity
 from journal_discovery import (HEAD_FIELDS, MARKS, default_brush, edit_fields, implement_operations,
-                               lookup, name_field, request_schema)
+                               lookup, name_field, request_schema, required_selector)
 
 
 PROFILE_MARKS = {
@@ -85,16 +85,20 @@ def brush_doses(config: dict) -> list[str]:
     return forms
 
 
+def ferrule_range():
+    unit = "fraction of ferrule width"
+    return dict(type="array", minItems=2, maxItems=2, uniqueItems=True, items=False, default=[0, 1],
+                description="Region across the ferrule, from edge 0 to edge 1. The start must be below the end. "
+                            "Positive stroke lean bears toward edge 1. Omit for the full width.",
+                prefixItems=[quantity("Start across the ferrule.", unit, 0, 1, exclusiveMaximum=1),
+                             quantity("End across the ferrule.", unit, 0, 1, exclusiveMinimum=0)])
+
+
 def brush_fields(operation: str, config: dict) -> dict:
-    across = "fraction of ferrule width"
     props = dict(
-        range=dict(type="array", minItems=2, maxItems=2, uniqueItems=True, items=False, default=[0, 1],
-                   description="Region across the ferrule, from edge 0 to edge 1. The start must be below the end. "
-                               "Positive stroke lean bears toward edge 1. Omit for the full width.",
-                   prefixItems=[quantity("Start across the ferrule.", across, 0, 1, exclusiveMaximum=1),
-                                quantity("End across the ferrule.", across, 0, 1, exclusiveMinimum=0)]),
+        range=ferrule_range(),
         feather=quantity("Soften the coverage boundary at each interior end of the ferrule range. "
-                         "Zero gives a hard edge.", across, 0, .5, default=0))
+                         "Zero gives a hard edge.", "fraction of ferrule width", 0, .5, default=0))
     if operation == "wipe":
         return props
     props.update(
@@ -172,8 +176,6 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
         description = f"Name of a saved flat brush. Omit both selectors to use {default!r}."
         if "brush" in selector:
             props["brush"] = dict(const=selector["brush"], description=description)
-            if selector["brush"] != default:
-                required.append("brush")
         else:
             props["brush"] = dict(name_field(brushes, description), default=default)
         brush_only = brush_fields(operation, config)
@@ -187,7 +189,6 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
             name = selector["tool"]
             tools = {name: tools[name]}
             props["tool"] = dict(const=name, description="Select this saved wet tool.")
-            required.append("tool")
             if operation == "load" and tools[name]["kind"] == "pad":
                 constraints["not"] = {}
                 constraints["description"] = "A wiping pad acquires its charge from wet paint on the canvas during a stroke."
@@ -199,6 +200,7 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
                                    "then": {"properties": dict.fromkeys(["brush", *brush_only], False)}})
         if operation == "load":
             props.update(roller_fields(tools, bool(selector), conditions))
+    required.extend(required_selector(config, selector))
     if conditions:
         constraints["allOf"] = conditions
     if direct:

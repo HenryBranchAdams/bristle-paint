@@ -137,6 +137,11 @@ def tool_schemas(scale=None):
     return result
 
 
+def inherited_implement_names(brushes):
+    names = {"enum": list(brushes)}
+    return {"brush_profiles": {"propertyNames": names}, "tools": {"propertyNames": {"not": names}}}
+
+
 def setup_schema(starter):
     canvas = starter["canvas"]
     scale = canvas["pixels_per_unit"]
@@ -175,7 +180,9 @@ def setup_schema(starter):
          "tools": named_map("Map up to 16 chosen names to wet tools. Use the brush name character rules and "
                             "choose names distinct from all brushes. Browse a tool by kind, then use your own "
                             "tool name as the key in the kit.", {"oneOf": list(families.values())},
-                            maxProperties=16, default=starter.get("tools", {}))})
+                            maxProperties=16, default=starter.get("tools", {}))},
+        **{"if": {"not": {"required": ["brushes"]}},
+           "then": {"properties": inherited_implement_names(starter["brushes"])}})
 
 
 MISSING = object()

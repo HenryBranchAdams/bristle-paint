@@ -30,6 +30,10 @@ def value_fits(schema, value):
             return False
         if not schema.get("minimum", value) <= value <= schema.get("maximum", value):
             return False
+        if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
+            return False
+        if "exclusiveMaximum" in schema and value >= schema["exclusiveMaximum"]:
+            return False
     return value == schema.get("const", value) and ("enum" not in schema or value in schema["enum"])
 
 
@@ -75,16 +79,14 @@ def rejected_field(schema, value, path="", help_path=""):
                 found = rejected_field(child_schema, child, actual, appended(help_path, "<name>"))
             if found:
                 return found
-    elif "prefixItems" in schema:
-        for index, (child_schema, child) in enumerate(zip(schema["prefixItems"], value)):
-            found = rejected_field(child_schema, child, appended(path, index), appended(help_path, index))
-            if found:
-                return found
-    elif isinstance(schema.get("items"), dict):
+    elif schema.get("type") == "array":
+        prefix = schema.get("prefixItems", [])
         for index, child in enumerate(value):
-            found = rejected_field(schema["items"], child, appended(path, index), appended(help_path, "<item>"))
-            if found:
-                return found
+            child_schema, key = (prefix[index], index) if index < len(prefix) else (schema.get("items"), "<item>")
+            if isinstance(child_schema, dict):
+                found = rejected_field(child_schema, child, appended(path, index), appended(help_path, key))
+                if found:
+                    return found
     return None
 
 

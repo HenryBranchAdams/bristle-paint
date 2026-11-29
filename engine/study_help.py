@@ -2,7 +2,8 @@
 from functools import lru_cache
 
 from configuration_help import (
-    MISSING, configuration_card, configuration_request, named_map, object_schema, path_value, quantity, setup_example, tool_schemas,
+    MISSING, configuration_card, configuration_request, inherited_implement_names, named_map, object_schema,
+    path_value, quantity, setup_example, tool_schemas,
 )
 from engine import BRUSH_PROFILES, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
 from study_actions import actions_schema
@@ -48,8 +49,7 @@ def study_conditions():
             "properties": {"actions": {"items": {"not": {"required": ["tool"]}}}}}},
         {"if": {"not": {"required": ["brushes"]}}, "then": {
             "properties": {"actions": {"items": {"properties": {"brush": {"const": "flat"}}}},
-                           "tools": {"propertyNames": {"not": {"const": "flat"}}},
-                           "brush_profiles": {"propertyNames": {"const": "flat"}},
+                           **inherited_implement_names(("flat",)),
                            "retained_bend_mm": {"propertyNames": {"const": "flat"}},
                            "tip_recession_um": {"propertyNames": {"const": "flat"}},
                            "charge_calibration": {"properties": {"capacity_mm3": {"propertyNames": {"const": "flat"}}}},

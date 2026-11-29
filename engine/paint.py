@@ -832,7 +832,7 @@ def new_session(path, document):
                 try:
                     engine.apply(action)
                 except (KeyError, TypeError, ValueError) as error:
-                    raise action_rejection(action, rev - 1, error) from error
+                    raise action_rejection(action, rev - 1, error, engine.config) from error
                 body=encode(action)
                 digest=revision_id(digest,body)
                 db.execute("INSERT INTO events VALUES (?,?,?,?,?)",

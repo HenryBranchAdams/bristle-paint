@@ -1,5 +1,7 @@
 """Metadata for navigating a journal without opening the paint simulator."""
+from pathlib import Path
 import shlex
+import sys
 
 
 # Name, intended use, and conditions a painter should check before executing it.
@@ -40,7 +42,9 @@ def lookup(**selectors):
 
 
 def lookup_command(request, journal=None):
-    command = ["python3", "paint.py", "capabilities"]
+    entry = Path(__file__).resolve().parents[1] / "paint.py"
+    command = ["python3", "paint.py"] if Path.cwd() == entry.parent else [sys.executable, str(entry)]
+    command.append("capabilities")
     if journal is not None:
         path = str(journal)
         command.append("./" + path if path.startswith("-") else path)
@@ -175,6 +179,10 @@ def default_brush(config):
     return "flat" if "flat" in brushes else next(iter(brushes))
 
 
+def required_selector(config, selector):
+    return [] if selector.get("brush") == default_brush(config) else list(selector)
+
+
 def implement_operations(family, brush_edits):
     operations = ["stroke", "preview-stroke", "wipe", "inventory", "resample"]
     if family != "pad":
@@ -300,7 +308,8 @@ def inventory_detail(config, selector):
     if "brush" not in selector:
         props["tool"] = name_field(tools, "Wet tool to measure. Give its saved name in place of a brush.")
     for key, name in selector.items():
-        props[key] = dict(const=name, description=f"Select this saved {key}.")
+        description = props[key]["description"] if key == "brush" else "Select this saved tool."
+        props[key] = dict(const=name, description=description)
     brush_only = dict(bins=dict(type="null"), tip_profile=dict(const=False))
     conditions = {}
     if "tool" in selector:
@@ -324,6 +333,6 @@ def inventory_detail(config, selector):
         measured = [tools[selector["tool"]]] if "tool" in selector else tools.values()
         if any(spec["kind"] == "brayer" for spec in measured):
             result["phase_px"] = "Brayer rotation as native pixels of distance along the circumference."
-    return dict(input_schema=request_schema("inventory", props, selector, **conditions),
+    return dict(input_schema=request_schema("inventory", props, required_selector(config, selector), **conditions),
                 effects="Reads retained paint at the current revision. A cold session may restore a checkpoint or replay actions.",
                 result_fields=result)

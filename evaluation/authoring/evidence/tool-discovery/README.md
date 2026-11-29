@@ -20,6 +20,13 @@ The baseline agent previewed the full 120 × 86 panel. The candidate previewed t
 
 ## Reproduce and inspect
 
-1. Check out the appropriate `code_revision` from the comparison receipt. For a fresh journal, save `fixture.setup` as JSON and run `python3 paint.py serve passage.sqlite --setup kit.json`. Send the two `fixture.actions` in order, then send `{"op":"quit"}`.
-2. Copy the resulting journal for each attempt. To retain the wire exchange from the repository root, run `mkdir -p work/trial-log`, then `BRISTLE_LOG=work/trial-log BRISTLE_CLI=paint.py python3 evaluation/authoring/record.py serve passage.sqlite`. Start at the opening reply and use the shared brief's 30-request, ten-minute budget. The recorded fixture gives the expected opening digest. [Public session recorder](../../record.py)
+1. From the repository root, run `mkdir -p work/tool-discovery/seed`. Save `fixture.setup` from the comparison receipt as `work/tool-discovery/seed/kit.json`. Create the seed with `python3 paint.py serve work/tool-discovery/seed/passage.sqlite --setup work/tool-discovery/seed/kit.json`, send the two `fixture.actions` in order, then send `{"op":"quit"}`. A newly created journal has its own identity. Match the second action's revision digest to `fixture.revision_id` before copying the journal.
+2. For each attempt, check out its recorded `code_revision` in the same checkout. Set `attempt=baseline` for the baseline or `attempt=candidate` for the candidate. Run the following commands from the repository root. Each artist gets a fresh copy of the seed, its own image directory beside the journal, and its own session logs. Start at the opening reply and use the shared brief's 30-request, ten-minute budget. [Public session recorder](../../record.py)
+
+   ```sh
+   mkdir -p "work/tool-discovery/$attempt/log"
+   cp work/tool-discovery/seed/passage.sqlite "work/tool-discovery/$attempt/passage.sqlite"
+   BRISTLE_LOG="work/tool-discovery/$attempt/log" BRISTLE_CLI=paint.py python3 evaluation/authoring/record.py serve "work/tool-discovery/$attempt/passage.sqlite"
+   ```
+
 3. Read the [baseline transcript](baseline.jsonl) and the [candidate transcript](candidate.jsonl) as one request or reply per line. Each record retains its original UTF-8 byte count, including the line ending. Paths use `$ATTEMPT` and `$CHECKOUT` for the local directories. The receipts include SHA-256 hashes of the original transcripts and the preserved PNGs.

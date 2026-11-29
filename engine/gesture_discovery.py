@@ -1,7 +1,7 @@
 """Describe a journal's stroke geometry without simulating the stroke."""
 import sys
 
-from journal_discovery import HEAD_FIELDS, default_brush, edit_fields, lookup, name_field, request_schema
+from journal_discovery import HEAD_FIELDS, default_brush, edit_fields, lookup, name_field, request_schema, required_selector
 from pose_clock import MAX_POSES
 
 
@@ -15,9 +15,15 @@ def tuple_schema(components, description, *, required=None):
                 minItems=count if required is None else required, maxItems=count, description=description)
 
 
+def position_from_start(first):
+    """The first pose time or path fraction is zero, and later ones must be positive."""
+    return {"const": 0} if first else {"exclusiveMinimum": 0}
+
+
 def starts_at_zero():
     # Intersect with the tuple schema that "items" applies to every row.
-    return {"prefixItems": [{"prefixItems": [{"const": 0}]}], "items": {"prefixItems": [{"exclusiveMinimum": 0}]}}
+    return {"prefixItems": [{"prefixItems": [position_from_start(first=True)]}],
+            "items": {"prefixItems": [position_from_start(first=False)]}}
 
 
 BRAYER_MOTION = ("Use a 90 degree axle, zero lean and an integer native y pixel at every pose. While either "
@@ -117,9 +123,10 @@ def stroke_schema(config: dict, selector: dict | None = None, *, direct: bool = 
         if editor == "resample":
             props["tool"] = dict(examples=list(tools), description="Tool selector passed through by resampling. "
                 "Painting requires a saved tool name and permits only one implement selector.")
-    required = list(selector)
+    required = required_selector(config, selector)
     for key, name in selector.items():
-        props[key] = dict(const=name, description=f"Select this saved {key}.")
+        description = props[key]["description"] if key == "brush" else "Select this saved tool."
+        props[key] = dict(const=name, description=description)
     if direct:
         required.append("id")
         props.update(edit_fields(canvas, preview_default=True))
