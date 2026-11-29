@@ -1,6 +1,6 @@
 # Contributing
 
-Start with an existing [GitHub issue](https://github.com/HenryBranchAdams/bristle-paint/issues). Record its user-visible outcome, non-goals, owner and a testable stop rule: the behavior and evidence that will make this slice complete. Use the existing [Roadmap](outputs/paint-physics/Roadmap.md) for project direction and retained experiments. Keep each change small enough to demonstrate one outcome and review independently.
+Use [open GitHub issues](https://github.com/HenryBranchAdams/bristle-paint/issues?q=is%3Aissue+is%3Aopen) for current work and priorities. Start with an existing issue and record its user-visible outcome, non-goals, owner and a testable stop rule. Keep each change small enough to demonstrate one outcome and review independently. The [historical experiment index](outputs/paint-physics/Roadmap.md) records earlier decisions and evidence.
 
 ## Start and choose evidence
 

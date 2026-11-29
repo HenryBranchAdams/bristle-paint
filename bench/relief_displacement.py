@@ -59,12 +59,13 @@ def kernel(extra_source="", substitutions=(), *, header_overrides=None):
                          'static int relief_trial=0;\nextern "C" void trial_route(int on){relief_trial=on;}\n'+
                          source+'\n'+(BENCH/"relief_coupon.cpp").read_text()+extra_source)
         overrides = header_overrides or {}
-        for header in engine.SOURCE.parent.glob("*.hpp"):
-            destination = path / header.name
-            if header.name in overrides:
-                destination.write_text(overrides[header.name])
+        source_dir = engine.SOURCE.parent
+        for include_path in (*source_dir.glob("*.hpp"), *source_dir.glob("*.inc")):
+            destination = path / include_path.name
+            if include_path.name in overrides:
+                destination.write_text(overrides[include_path.name])
             else:
-                destination.symlink_to(header)
+                destination.symlink_to(include_path)
         (path/"relief_displacement.hpp").symlink_to(BENCH/"relief_displacement.hpp")
         with patch.object(engine,"SOURCE",trial),patch.object(engine,"ROOT",path),patch.object(engine,"_BINDING",None):
             engine.compile_native(path/"bin"/engine.native_name())

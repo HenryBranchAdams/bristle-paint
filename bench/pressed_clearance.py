@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from local_return import EXPORT, HOOKS, OUT, bind, kernel
+from local_return import EXPORT, HOOKS, OUT, REFINEMENT, bind, kernel
 from material_grid import regrid
 from regression import cli, decode_engine_png
 from return_color import impression
@@ -19,7 +19,6 @@ from wet_tile import Engine, NATIVE_ID, baseline, save
 from live_squeeze import EVENT
 
 EVIDENCE = OUT / "swept-clearance"
-REFINEMENT = (("sweep / .72", "sweep / .36"), ("travel / .78f", "travel / .39f"))
 RULES = {
     "starter": (False, 0, -1),
     "60 ms": (True, 0, 60),
