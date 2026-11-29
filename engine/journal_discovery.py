@@ -91,9 +91,11 @@ def directory():
     return {name: dict(**operation_summary(name), lookup=lookup(operation=name)) for name in OPERATIONS}
 
 
-COMMAND_HELP = {name: f"python3 paint.py {name} --help" for name in (
-    "fork", "revise-stroke", "revise-strokes", "export", "texture-replay", "relief-replay",
-)}
+COMMAND_HELP = {"all": "python3 paint.py --help"}
+COMMAND_HELP.update({name: f"python3 paint.py {name} --help" for name in (
+    "serve", "regrid", "render", "film", "fork", "revise-stroke", "revise-strokes", "export",
+    "texture-replay", "relief-replay",
+)})
 
 
 MARKS = {

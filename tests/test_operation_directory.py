@@ -38,10 +38,16 @@ class OperationDirectory(unittest.TestCase):
                     self.assertIn("prerequisites", entry)
                     self.assertTrue(detail["ok"], detail)
                     self.assertEqual(detail["operation"], name)
-            for name in ("fork", "revise-stroke", "revise-strokes", "relief-replay"):
+            for name in ("all", "serve", "render", "regrid", "film",
+                         "fork", "revise-stroke", "revise-strokes", "relief-replay"):
                 command = catalog["command_help"][name].split()
                 self.assertEqual(command[:2], ["python3", "paint.py"])
-                self.assertIn("usage:", cli(*command[2:]).stdout)
+                help_text = cli(*command[2:]).stdout
+                self.assertIn("usage:", help_text)
+                if name == "serve":
+                    self.assertIn("--checkpoint-mib", help_text)
+                if name == "all":
+                    self.assertIn("capabilities", help_text)
 
     def test_find_a_lifting_tool_and_read_its_retained_paint(self):
         with TemporaryDirectory() as folder:
