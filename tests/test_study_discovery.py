@@ -1,0 +1,289 @@
+"""Author a portable study from public discovery and inspect its saved setup."""
+import gzip
+import json
+import shlex
+from importlib.util import find_spec
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from test_painter_setup import exchange
+from test_relief_replay import ROOT, cli
+from test_setup_discovery import offline
+
+
+class StudyDiscovery(unittest.TestCase):
+    def test_author_sets_drying_time_in_the_study_reached_from_a_blank_kit(self):
+        fresh = json.loads(cli("capabilities").stdout)["fresh_study"]
+        kit = offline(fresh["studio_setup"]["describe"])
+        study = offline(kit["full_study"])
+        drying = offline(study["fields"]["open_seconds"])
+        self.assertEqual(drying["input_schema"]["default"], 12)
+        self.assertEqual(drying["input_schema"]["x-unit"], "seconds")
+        document = dict(study["example"], open_seconds=9)
+        with TemporaryDirectory() as temp:
+            source = Path(temp) / "study.json"
+            journal = Path(temp) / "painting.sqlite"
+            source.write_text(json.dumps(document))
+            ready, card = exchange(journal, study["fields"]["open_seconds"], options=("--study", source))
+            self.assertTrue(card.pop("ok"), card)
+            self.assertEqual(ready["settings"]["open_seconds"], 9)
+            self.assertEqual(card["saved_journal"]["engine"], ready["history_engine"])
+            self.assertEqual(card["saved_journal"]["value"], 9)
+            self.assertEqual(card, offline(study["fields"]["open_seconds"], journal))
+            self.assertIsNone(drying["saved_journal"])
+
+    def test_public_study_inputs_and_their_material_controls_are_browsable(self):
+        # Independently transcribed from the public study inputs (baseline 20fd797).
+        inventory = {
+            "": "format canvas seed open_seconds brushes brush_profiles tools actions leveling footprint "
+                "charge_calibration wet_exchange brush_feed wet_rework tip_recession_um retained_bend_mm "
+                "optical_depth_scale coat_extinction pose_sampling wet_tip_shape bundle_contact",
+            "canvas": "width height paper support pixels_per_unit ground_map light",
+            "canvas.ground_map": "sample_id width height pitch_mm mm_per_unit datum_um full_indent_um paint_unit_um "
+                                 "height_um_f32le contact_sampling tuft_surface tip_transfer surface_response",
+            "canvas.ground_map.pitch_mm": "0 1",
+            "canvas.light": "azimuth_deg elevation_deg ambient",
+            "charge_calibration": "mm_per_unit paint_unit_um base_density_mg_per_mm3 donor_density_mg_per_mm3 capacity_mm3",
+            "charge_calibration.capacity_mm3": "<name>",
+            "brush_feed": "wet_length_widths recharge_seconds tip_affinity light_contact by_brush",
+            "brush_feed.by_brush": "<name>",
+            "brush_feed.by_brush.<name>": "wet_length_widths recharge_seconds tip_affinity light_contact",
+            "wet_rework": "full_contact_depth squeeze_depth squeeze_routing swept_pressure_um swept_pressure_scope "
+                          "min_conducting_film_um pressure_solver pressure_relief pickup_layers drying_clock "
+                          "contact_boundary buried_optics",
+            "wet_rework.squeeze_depth": "by_brush",
+            "wet_rework.squeeze_depth.by_brush": "<name>",
+            "leveling": "capillary_rate yield_threshold curvature depth_to_length step_control timestep_fraction",
+            "bundle_contact": "drive rest_seconds",
+            "retained_bend_mm": "<name>",
+            "tip_recession_um": "<name>",
+            "tip_recession_um.<name>": "<item>",
+            "tip_recession_um.<name>.<item>": "0 1",
+            "brushes": "<name>", "brush_profiles": "<name>", "tools": "knife pad sponge brayer",
+            "tools.knife": "kind width depth capacity profile profile_version profile_flex_um",
+            "tools.pad": "kind width depth capacity pickup_allocation",
+            "tools.sponge": "kind width depth capacity pattern_seed",
+            "tools.brayer": "kind width capacity rolling",
+            "tools.brayer.rolling": "version radius_px sectors compliance_um",
+        }
+        root = offline({"configuration": "study"})
+        paths = dict.fromkeys(path for parent, children in inventory.items() for path in
+                              ([parent] + [f"{parent}.{name}" if parent else name for name in children.split()]))
+        requests = [{"op": "capabilities", "configuration": "study", **({"field": path} if path else {})}
+                    for path in paths]
+        with TemporaryDirectory() as temp:
+            journal = Path(temp) / "mapped.sqlite"
+            _, *replies = exchange(journal, *requests, options=("--setup", '{"canvas":{"width":8,"height":8}}'))
+        cards = dict(zip(paths, replies, strict=True))
+        for path, card in cards.items():
+            with self.subTest(path=path):
+                self.assertTrue(card["ok"], card)
+                self.assertTrue(card["input_schema"]["description"])
+                if path:
+                    self.assertTrue(card["omission"])
+                if path in inventory:
+                    fields = {f"{path}.{name}" if path else name for name in inventory[path].split()}
+                    self.assertEqual(set(card["fields"]), fields)
+        self.assertEqual(set(root["input_schema"]["required"]), {"format", "canvas"})
+        ground = cards["canvas.ground_map.height_um_f32le"]
+        self.assertEqual(ground["input_schema"]["contentEncoding"], "base64")
+        self.assertIn("float32", ground["input_schema"]["description"])
+        self.assertIn("export", ground["read_saved_command"])
+        self.assertFalse(ground["saved_journal"].get("value"))
+        self.assertNotIn("height_um_f32le", root["example"]["canvas"].get("ground_map", {}))
+        self.assertEqual(cards["canvas.paper"]["input_schema"]["default"], "#f5efe2")
+        self.assertEqual(cards["canvas.pixels_per_unit"]["input_schema"]["default"], 1)
+        self.assertEqual(cards["footprint"]["input_schema"]["default"], "center")
+
+    def test_swept_pressure_uses_the_chosen_grid_and_rejections_point_to_a_detail(self):
+        lookup = {"op": "capabilities", "configuration": "study", "field": "wet_rework.swept_pressure_um"}
+        step = offline(lookup)
+        self.assertIn("cell_pitch_um / 64", step["input_schema"]["description"])
+        rework = offline(dict(lookup, field="wet_rework"))["example"]
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            original = folder / "cotton.sqlite"
+            exchange(original, options=("--setup", '{"canvas":{"width":24,"height":12}}'))
+            source = folder / "study.json"
+            cli("export", original, source)
+            mapped = json.loads(source.read_text())
+            # Make a 200 µm cell with a 3.125 µm minimum numeric pressure step.
+            mapped["canvas"]["pixels_per_unit"] = 1
+            ground = mapped["canvas"]["ground_map"]
+            ground["pitch_mm"] = [ground["mm_per_unit"]] * 2
+            mapped["wet_rework"] = dict(rework, swept_pressure_um=3.125)
+            source.write_text(json.dumps(mapped))
+            journal = folder / "advanced.sqlite"
+            ready, saved = exchange(journal, lookup, options=("--study", source))
+            self.assertEqual(ready["settings"]["wet_rework"]["swept_pressure_um"], 3.125)
+            self.assertEqual(saved["saved_journal"]["value"], 3.125)
+            self.assertEqual(saved["saved_journal"]["cell_pitch_um"], 200)
+            self.assertEqual(saved["saved_journal"]["minimum_step_um"], 3.125)
+            for value in (dict(rework, swept_pressure_um=3.12), dict(full_contact_depth=1, swept_pressure_um=4),
+                          dict(full_contact_depth=1, swept_pressure_scope="thin_film")):
+                with self.subTest(value=value):
+                    target = folder / "invalid.sqlite"
+                    source.write_text(json.dumps(dict(mapped, wet_rework=value)))
+                    rejected = cli("serve", target, "--study", source, check=False)
+                    self.assertEqual(rejected.returncode, 1)
+                    field = "wet_rework." + ("swept_pressure_scope" if "swept_pressure_scope" in value
+                                             else "swept_pressure_um")
+                    self.assertIn(field, rejected.stderr)
+                    command = shlex.split(rejected.stderr.splitlines()[-1])
+                    self.assertEqual(command[:3], ["python3", "paint.py", "capabilities"])
+                    self.assertEqual(json.loads(cli(*command[2:]).stdout)["field"], field)
+                    self.assertFalse(target.exists())
+
+    def test_fresh_options_and_fixed_values_on_mapped_unscaled_calibrated_and_archived_journals(self):
+        control = {"configuration": "study", "field": "charge_calibration.mm_per_unit"}
+        fresh = offline(control)
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            for label in ("mapped", "unscaled", "calibrated", "archived"):
+                with self.subTest(label=label):
+                    journal = folder / f"{label}.sqlite"
+                    if label == "archived":
+                        fixture = ROOT / "tests/fixtures/pre-sponge-blade-profiles.sqlite.gz"
+                        journal.write_bytes(gzip.decompress(fixture.read_bytes()))
+                    elif label == "mapped":
+                        exchange(journal, options=("--setup", '{"canvas":{"width":8,"height":8}}'))
+                    else:
+                        study = dict(format="bristle-paint/2", canvas={"width": 10, "height": 10})
+                        if label == "calibrated":
+                            study["charge_calibration"] = dict(mm_per_unit=.04, paint_unit_um=20,
+                                                               base_density_mg_per_mm3=1.2)
+                        source = folder / f"{label}.json"
+                        source.write_text(json.dumps(study))
+                        exchange(journal, options=("--study", source))
+                    before = journal.read_bytes()
+                    neighbors = set(folder.iterdir())
+                    ready, one = exchange(journal, dict(control, op="capabilities"), options=("--checkpoint-mib", "0"))
+                    self.assertTrue(one.pop("ok"), one)
+                    self.assertEqual(one, offline(control, journal))
+                    self.assertEqual(one["input_schema"], fresh["input_schema"])
+                    self.assertEqual(one["saved_journal"]["engine"], ready["history_engine"])
+                    if label == "calibrated":
+                        self.assertEqual(one["saved_journal"]["value"], .04)
+                        self.assertNotIn("ground_map", ready["canvas"])
+                    if label == "unscaled":
+                        self.assertFalse(one["saved_journal"]["stored"])
+                    self.assertEqual(journal.read_bytes(), before)
+                    self.assertEqual(set(folder.iterdir()), neighbors)
+
+    def test_initial_actions_can_be_imported_from_their_cards_and_reject_journal_only_inputs(self):
+        lookup = {"op": "capabilities", "configuration": "study", "field": "actions"}
+        actions = offline(lookup)
+        fields = {
+            "load": "op brush tool color donor_color amount mass_mg volume_mm3 range mode feather tracer "
+                    "tip_fraction coat_fraction sectors",
+            "wipe": "op brush tool fraction range feather",
+            "stroke": "op brush tool points pressure_displacement",
+            "wait": "op seconds",
+        }
+        self.assertEqual(set(actions["fields"]), {f"actions.{name}" for name in fields})
+        with TemporaryDirectory() as temp:
+            source, journal = Path(temp) / "painting.json", Path(temp) / "actions.sqlite"
+            cards = {}
+            for op, inputs in fields.items():
+                card = offline(actions["fields"][f"actions.{op}"])
+                self.assertEqual(set(card["input_schema"]["properties"]), set(inputs.split()))
+                cards[op] = card
+            document = offline({"configuration": "study"})["example"]
+            document["actions"] = [cards[op]["example"] for op in ("load", "stroke", "wipe", "wait")]
+            source.write_text(json.dumps(document))
+            ready, *saved = exchange(journal, *({"op": "context", "action_revision": i} for i in range(1, 5)),
+                                     options=("--study", source))
+            self.assertEqual(ready["revision"], 4)
+            self.assertEqual([entry["selected_action"]["action"] for entry in saved], document["actions"])
+            for bad in ({"op": "stroke", "path": {"polyline": [[0, 0], [5, 6]]}},
+                        {"op": "wait", "seconds": 1, "id": "live"}):
+                with self.subTest(action=bad):
+                    source.write_text(json.dumps(dict(document, actions=[cards["load"]["example"], bad])))
+                    target = Path(temp) / "bad.sqlite"
+                    rejected = cli("serve", target, "--study", source, check=False)
+                    only = "path" if "path" in bad else "id"
+                    self.assertIn(f"(field actions.1.{only})", rejected.stderr)
+                    command = shlex.split(rejected.stderr.splitlines()[-1])
+                    self.assertEqual(json.loads(cli(*command[2:]).stdout)["field"], "actions." + bad["op"])
+                    self.assertFalse(target.exists())
+
+    def test_focus_on_an_authors_own_brush_tool_and_indexed_sample(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            journal = folder / "mapped.sqlite"
+            kit = dict(canvas={"width": 24, "height": 12}, brushes={"reed": 15},
+                       tools={"lift": {"kind": "pad", "width": 12, "depth": 6, "capacity": 10}})
+            exchange(journal, options=("--setup", json.dumps(kit)))
+            source = folder / "source.json"
+            cli("export", journal, source)
+            doc = json.loads(source.read_text())
+            doc["brush_feed"] = {"by_brush": {"reed": {"recharge_seconds": .52, "wet_length_widths": 2}}}
+            doc["tip_recession_um"] = {"reed": [[0, 0], [1, 63]]}
+            source.write_text(json.dumps(doc))
+            paths = {"brushes.reed": 15, "tools.lift.depth": 6, "brush_feed.by_brush.reed.recharge_seconds": .52,
+                     "tip_recession_um.reed.1.1": 63}
+            target = folder / "study.sqlite"
+            requests = [{"op": "capabilities", "configuration": "study", "field": path} for path in paths]
+            ready, *cards = exchange(target, *requests, options=("--study", source))
+            for request, card in zip(requests, cards, strict=True):
+                self.assertTrue(card.pop("ok"), card)
+                self.assertEqual(card, offline(request, target))
+                self.assertEqual(card["saved_journal"]["engine"], ready["history_engine"])
+                self.assertEqual(card["saved_journal"]["value"], paths[card["field"]])
+            self.assertEqual(offline(dict(requests[2]))["input_schema"], cards[2]["input_schema"])
+
+    @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
+    def test_study_schema_checks_material_prerequisites_and_bare_action_bodies(self):
+        from jsonschema import Draft202012Validator
+
+        card = offline({"configuration": "study"})
+        schema = card["input_schema"]
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        mapped = json.loads((ROOT / "studies/studio-oil.json").read_bytes())
+        flat = {"format": "bristle-paint/2", "canvas": {"width": 10, "height": 10}}
+        calibrated = dict(flat, charge_calibration={"base_density_mg_per_mm3": 1, "mm_per_unit": 1, "paint_unit_um": 40})
+        for doc in (card["example"], mapped, flat, dict(flat, format="bristle-paint/1"), calibrated,
+                    dict(calibrated, leveling={"curvature": "graph", "capillary_rate": 1, "yield_threshold": 0}),
+                    dict(flat, canvas=dict(flat["canvas"], pixels_per_unit=8), brushes={"wide": 2048}),
+                    dict(calibrated, actions=[{"op": "load", "color": "#887766", "mass_mg": .001}])):
+            validator.validate(doc)
+        invalid = [
+            dict(flat, canvas=dict(flat["canvas"], origin=[0, 0])),
+            dict(flat, canvas=dict(flat["canvas"], light=dict(azimuth_deg=0, elevation_deg=0, ambient=1))),
+            dict(flat, format="bristle-paint/1", tools={}),
+            dict(flat, charge_calibration={"base_density_mg_per_mm3": 1}),
+            dict(flat, canvas=dict(flat["canvas"], pixels_per_unit=8), brushes={"short": 3.99}),
+            dict(flat, wet_exchange="shared_receding_contact"),
+            dict(flat, wet_rework={"full_contact_depth": 1, "swept_pressure_scope": "thin_film"}),
+            dict(mapped, wet_rework={"full_contact_depth": 1, "squeeze_depth": 1, "squeeze_routing": "gap", "pressure_solver": "fast"}),
+            dict(mapped, leveling={"capillary_rate": 1, "yield_threshold": 0}, wet_rework={"full_contact_depth": 1, "buried_optics": "ordered"}),
+            dict(mapped, tip_recession_um={"flat": [[.2, 0], [1, 1]]}),
+            dict(flat, brush_feed={"by_brush": {"flat": {"wet_length_widths": 1, "recharge_seconds": 1}}, "tip_affinity": 2}),
+            dict(flat, leveling={"curvature": "graph", "capillary_rate": 1, "yield_threshold": 0}),
+            dict(flat, actions=[{"op": "stroke", "path": {"polyline": [[0, 0], [1, 1]]}}]),
+            dict(flat, actions=[{"op": "wait", "seconds": 1, "id": "journal"}]),
+            dict(flat, actions=[{"op": "stroke", "points": [[1, 0, 0, 0, 0]]}]),
+            dict(flat, actions=[{"op": "load", "color": "#887766", "brush": "unknown"}]),
+            dict(flat, actions=[{"op": "wipe", "tool": "missing"}]),
+            dict(flat, actions=[{"op": "load", "color": "#887766", "mass_mg": 1}]),
+            dict(flat, actions=[{"op": "load", "color": "#887766", "donor_color": "#123456"}]),
+            dict(calibrated, actions=[{"op": "load", "color": "#887766", "amount": 0, "mass_mg": 0}]),
+        ]
+        for i, doc in enumerate(invalid):
+            with self.subTest(case=i):
+                self.assertFalse(validator.is_valid(doc))
+
+    def test_a_tool_named_after_another_family_keeps_both_fresh_and_saved_lookups(self):
+        with TemporaryDirectory() as temp:
+            journal = Path(temp) / "families.sqlite"
+            kit = {"canvas": {"width": 8, "height": 8},
+                   "tools": {"pad": {"kind": "knife", "width": 4, "depth": 4, "capacity": 1, "profile": "card"}}}
+            _, directory = exchange(journal, {"op": "capabilities", "configuration": "study", "field": "tools"},
+                                    options=("--setup", json.dumps(kit)))
+            saved_tool = offline(directory["saved_journal"]["fields"]["pad"], journal)
+            pad_family = offline(directory["fields"]["tools.pad"], journal)
+            self.assertEqual(saved_tool["input_schema"]["properties"]["kind"]["const"], "knife")
+            self.assertEqual(saved_tool["saved_journal"]["value"]["profile"], "card")
+            self.assertEqual(pad_family["input_schema"]["properties"]["kind"]["const"], "pad")

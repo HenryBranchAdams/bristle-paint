@@ -34,7 +34,9 @@ from texture_replay import write_replay
 import relief_replay
 from brush_path import cubic_centerline, timed_path
 from studio_setup import apply_setup
-from configuration_help import ConfigurationError, configuration_request, setup_description, study_open_seconds
+from configuration_help import ConfigurationError, configuration_request, setup_description
+from study_help import study_description
+from study_recovery import action_rejection, study_rejection
 from setup_recovery import setup_rejection
 from restart import MIB, capture_paint_state, restore_checkpoint, restore_paint_state, save_checkpoint
 
@@ -539,10 +541,10 @@ def capabilities(config=None, history_engine=None, *, operation=None, configurat
         if operation is not None:
             raise ConfigurationError("Choose a configuration separately from a painting operation", "configuration",
                                      configuration_request("setup"), "incompatible_selectors")
-        if configuration == "study" and field == "open_seconds":
-            return study_open_seconds()
+        if configuration == "study":
+            return study_description(config, history_engine, field)
         if configuration != "setup":
-            raise ConfigurationError("Choose configuration setup for a fresh blank kit", "configuration",
+            raise ConfigurationError("Choose configuration setup for a blank kit or study for a portable painting", "configuration",
                                      configuration_request("setup"), "unknown_configuration")
         return setup_description(oil_starter(), field)
     if field is not None:
@@ -597,6 +599,7 @@ def capabilities(config=None, history_engine=None, *, operation=None, configurat
                                  "rolling":{"version":1, "radius_px":10.185916357881302,
                                             "sectors":64, "compliance_um":100}}),
             knife_profiles=sorted(runtime.KNIFE_PROFILES),
+            describe=configuration_request("study"),
             study_schema="engine/engine.py#config_of",
             action_schema="engine/engine.py#Engine.apply",
             wet_tool_action_schema="engine/engine.py#Engine.apply_wet_tool",
@@ -723,7 +726,10 @@ def new_session(path, document):
         with session_engine(document) as engine:
             digest=revision_id(ENGINE_ID,encode(engine.config))
             for rev, action in enumerate(actions, 1):
-                engine.apply(action)
+                try:
+                    engine.apply(action)
+                except (KeyError, TypeError, ValueError) as error:
+                    raise action_rejection(action, rev - 1, error) from error
                 body=encode(action)
                 digest=revision_id(digest,body)
                 db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
@@ -1652,6 +1658,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         raise ValueError("choose --setup for a blank studio or --study for a complete saved study")
     create = not path.exists()
     document = read(initial) if initial is not None else None
+    if initial is not None and not isinstance(document, dict):
+        raise ConfigurationError("The study must be a JSON object", "study", configuration_request("study"))
     if oil or oil_fast or studio_setup is not None or (initial is None and create):
         document = oil_starter(leveling=oil, scumble=scumble_relief)
         if studio_setup is not None:
@@ -1659,13 +1667,24 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
     if create:
         try:
             new_session(path, document)
+        except ConfigurationError:
+            raise
+        except (KeyError, TypeError, ValueError) as error:
+            if initial is not None:
+                raise study_rejection(document, error) from error
+            raise
         except FileExistsError:
             pass
     session = Session(path, checkpoint_budget=budget, auto_checkpoint=automatic, progress=progress)
     bridge = None
     try:
         if document is not None:
-            requested=config_of(document)
+            try:
+                requested=config_of(document)
+            except (KeyError, TypeError, ValueError) as error:
+                if initial is not None:
+                    raise study_rejection(document, error) from error
+                raise
             if (oil_fast or studio_setup is not None) and "buried_optics" not in session.config.get("wet_rework", {}):
                 # Saved studio journals retain the layer model under which the paint was applied.
                 requested["wet_rework"].pop("buried_optics", None)
@@ -1904,7 +1923,7 @@ def main():
                           description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
-    caps.add_argument("--configuration", help="describe creation settings for a fresh painting (setup)")
+    caps.add_argument("--configuration", help="describe creation settings for a fresh painting (setup or study)")
     caps.add_argument("--field", help="focus on a field path in the selected configuration")
     revise = sub.add_parser("revise-stroke", help="fork, edit one stroke, replay later actions and compare native crops")
     revise.add_argument("session", type=Path)
