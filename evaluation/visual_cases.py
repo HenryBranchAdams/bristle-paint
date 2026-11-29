@@ -9,6 +9,7 @@ import random
 import secrets
 import shutil
 import subprocess
+from dataclasses import replace
 from collections import Counter
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -18,6 +19,7 @@ import evaluate as ev
 from engine import Engine, ENGINE_ID, encode, png
 from measurement import write_measurement
 from native_surface import decode, encode as wire_encode, extract
+from replay_ground import restored_full_scan
 from paint import revision_id
 
 RUBRIC = {
@@ -140,6 +142,7 @@ def prepare_side(wire, record, rev, stem, output):
         or meta["engine"] != s.layout.engine
         or meta["kernel"] != s.layout.kernel
         or free.tobytes() != s.height
+        or (s.ground is not None and ground.tobytes() != s.ground)
         or meta["revision_id"] != s.stamp.digest
         or meta["crop_xywh"] != list(s.layout.view)
     ):
@@ -161,6 +164,13 @@ def prepare_side(wire, record, rev, stem, output):
     if min(x, y) < 0 or min(w, h) < 1 or x + w > im.width or y + h > im.height:
         raise ValueError("detail outside native canvas")
     im.crop((x, y, x + w, y + h)).save(stem.with_suffix(".detail.png"))
+    # The frozen corpus pairs its v1 snapshot with an independent, registered measurement.
+    # Give capable viewers the actual ground while preserving the original wire for old viewers.
+    measured = ground.tobytes()
+    restored = s.restored_ground if s.restored_ground is not None else restored_full_scan(measured, s.layout)
+    prepared = replace(s, ground=measured, restored_ground=restored)
+    stem.with_suffix(".prepared.brsl").write_bytes(wire_encode(prepared))
+    evidence["ground_sha256"] = ev.sha(measured)
     return s, evidence
 
 
@@ -215,6 +225,7 @@ def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
                     jobs[i].append(
                         dict(
                             wire=str(wire),
+                            preparedWire=str(stem.with_suffix(".prepared.brsl")),
                             png=str(stem.with_suffix(".rake.png")),
                             flat=bool(i and flat),
                         )

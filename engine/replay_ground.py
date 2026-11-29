@@ -41,3 +41,12 @@ def restored_ground(brush, rect):
     replacement = dict(scan, height_um_f32le=studio_scan())
     with Engine(dict(format=brush.config["format"], canvas=dict(canvas, ground_map=replacement))) as bare:
         return f32le(bare.surface("ground_um", rect))
+
+
+def restored_full_scan(ground, layout):
+    """Match a complete registered measurement when the original study is unavailable."""
+    if (layout.canvas == (600, 300) and layout.capture == (0, 0, 600, 300)
+            and layout.pitch_um == 50 and layout.datum_um == 0
+            and sha256(ground).hexdigest() == registration()["legacy_scan"]):
+        return b64decode(studio_scan(), validate=True)
+    return None

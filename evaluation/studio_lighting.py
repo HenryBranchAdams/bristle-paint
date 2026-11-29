@@ -28,6 +28,11 @@ def frozen_replay(directory, state):
     layout, stamp = state.layout, state.stamp
 
     def record(writer):
+        ground = {}
+        if state.ground is not None:
+            ground["ground_f32le"] = writer.ground(state.ground)
+        if state.restored_ground is not None:
+            ground["restored_ground_f32le"] = writer.ground(state.restored_ground)
         writer.frame(state.rgb, state.height, dict(
             revision=stamp.revision, native_ms=stamp.native_ms, local_ms=0, phase="start",
         ))
@@ -35,7 +40,7 @@ def frozen_replay(directory, state):
                                 history=dict(end_revision_id=stamp.digest)),
                     source_canvas_wh=list(layout.canvas), capture_xywh=list(layout.capture),
                     view_xywh=list(layout.view), revision=stamp.revision, datum_um=layout.datum_um,
-                    pitch_um=layout.pitch_um, start_time_ms=stamp.native_ms, interval_ms=100)
+                    pitch_um=layout.pitch_um, start_time_ms=stamp.native_ms, interval_ms=100, **ground)
 
     write_archive(directory, layout.canvas, record)
     frame = json.loads((directory / "manifest.json").read_bytes())["frames"][0]

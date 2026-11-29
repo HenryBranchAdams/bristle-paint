@@ -1,6 +1,6 @@
 import {
   AmbientLight, Color, DataTexture, DirectionalLight, LinearFilter, LinearMipmapLinearFilter,
-  LinearToneMapping, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NoToneMapping,
+  LinearToneMapping, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshPhysicalMaterial, NoToneMapping,
   PCFShadowMap, PerspectiveCamera, PMREMGenerator, Scene, SRGBColorSpace,
   Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
@@ -12,6 +12,7 @@ import type { BinaryFrame, Stamp, Surface } from './surface'
 
 export { appearanceCatalog } from './appearance'
 export { ResyncRequired } from './surface'
+export const maxSurfaceVersion = 2
 export type { BinaryFrame, Stamp } from './surface'
 
 export type CameraSettings = {
@@ -110,6 +111,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   const fill = new AmbientLight(0xffffff)
   scene.add(key, fill)
   const lit = new MeshPhysicalMaterial(appearanceCatalog.material)
+  const shadowDepth = new MeshDepthMaterial()
   const defaultClearcoatRoughness = lit.clearcoatRoughness
   const environments = new Map<string, WebGLRenderTarget>()
   let appearance = appearanceCatalog.profiles[0]
@@ -368,6 +370,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       const oil = next.ground ? nativeTexture(cw, ch) : undefined
       uploadFields(texture, oil, next, [0, 0, cw, ch])
       const replacement = new Mesh(geometry, unlit ? unlitMaterial : lit)
+      replacement.customDepthMaterial = shadowDepth
       replacement.frustumCulled = false
       const previous = mesh
       const previousColor = color
@@ -481,6 +484,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       color?.dispose()
       roughness?.dispose()
       lit.dispose()
+      shadowDepth.dispose()
       unlitMaterial.dispose()
       lit.map = unlitMaterial.map = null
       for (const target of environments.values()) target.dispose()
