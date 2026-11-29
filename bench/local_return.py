@@ -31,7 +31,8 @@ HOOKS=(
      "        if (guard_wet) guard_contacts(b,t,distance);\n        if (swept_pressure && sweep_only_thin_film) {"),
     ("                expose(c, t, distance, width);\n                float exposed_tooth",
      "                visit(c,t,distance,width,true);\n                expose(c, t, distance, width);\n                float exposed_tooth"),
-    ("            expose(c, t, distance, brush.width);","            visit(c,t,distance,brush.width,true);\n            expose(c, t, distance, brush.width);"),
+    ("            Cell &c = canvas[pixel.index];\n            expose(c, t, distance, width);",
+     "            Cell &c = canvas[pixel.index];\n            visit(c,t,distance,width,true);\n            expose(c, t, distance, width);"),
     ("                    expose(c, t, distance, width);\n                    // A lower patch",
      "                    visit(c,t,distance,width,true);\n                    expose(c, t, distance, width);\n                    // A lower patch"),
     ("                if (take > 0) {\n                    Color picked_color",
@@ -40,6 +41,7 @@ HOOKS=(
     # arrival as an exchange before storing the parcel, to protect new material.
     ("        if (fresh) expose(c,t,distance,width,ordered_contact);","        if(count_arrival) visit(c,t,distance,width,true);\n        if (fresh && (!preserve_touch || c.contact!=stroke_number)) expose(c,t,distance,width,ordered_contact);")
 )
+REFINEMENT = (("sweep / .72", "sweep / .36"), ("travel / max_tip_step", "travel / (.5f * max_tip_step)"))
 EXPORT="""
 extern "C" void trial_return(Engine *e,int active,int guard,double gap) {
     e->reopen=active; e->guard_wet=guard; e->gap_ms=gap;
@@ -195,7 +197,7 @@ def main():
     pictures={}
     previous=json.loads((OUT.parent/"return-contact/lift-off.json").read_text())
     for fine in (False,True):
-        steps=(("sweep / .72","sweep / .36"),("travel / .78f","travel / .39f")) if fine else ()
+        steps = REFINEMENT if fine else ()
         with kernel(EXPORT,HOOKS+steps) as lib:
             bind(lib)
             for support in ("smooth","prepared"):
