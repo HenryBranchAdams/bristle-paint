@@ -44,7 +44,11 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 # Published card and compliant-edge studies at e9f62f0.
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
-RECENT_COMPATIBLE_ENGINES = (
+# Record a superseded build in the group that matches the settings it could save.
+COAT_EXTINCTION_JOURNAL_ENGINES = (
+    "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062",  # d752085
+)
+RECENT_PRE_EXTINCTION_ENGINES = (
     "569ec3b5203ae2dd263751262db931f622b614a3489910b20fa2a4619242115e",  # RGB density coating
     "e5d8f13cbde7e627be93761e67b9f3cbdafab1c4dea420177f75c0ec11455bf9",  # metered studio flat
     "1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",  # independent receding tips
@@ -102,6 +106,21 @@ WORKABLE_REFERENCE_ENGINE = "11eaad93bb9859da313e52a64b09996735eec612cfc062ecfe9
 PRESSURE_REFERENCE_ENGINE = "6fcfc30be082e9dbe85e3b6612dfbf50eae4fe5161e24b2bff38e0403099db4a"
 SQUEEZE_REFERENCE_ENGINE = "45a924c47c7b1f8040745742ebd5623b06ff5ebdac39e1163f6dfa5e9e69a5a6"
 REWORK_REFERENCE_ENGINE = "4d148523de1227b19ad12348389ea8f1fa08069834b97ab2e736dde68e267586"
+
+PRE_EXTINCTION_JOURNAL_ENGINES = (
+    *RECENT_PRE_EXTINCTION_ENGINES, STORE_ORIGIN_ENGINE, PRE_TOOL_PROFILE_ENGINE,
+    BLADE_PROFILE_ENGINE, PRE_PAD_ALLOCATION_ENGINE, RANGE_WIPE_ENGINE, PRE_RANGE_WIPE_ENGINE,
+    SWEPT_PRESSURE_ENGINE, RESOLVED_CONTACT_ENGINE, PRIOR_BUNDLE_ENGINE, MIXED_LOAD_REFERENCE_ENGINE,
+    WET_TIP_REFERENCE_ENGINE, LIFT_BOUNDARY_REFERENCE_ENGINE, FIRM_TOUCHDOWN_REFERENCE_ENGINE,
+    TRAILING_COAT_REFERENCE_ENGINE, PEELING_SUPPLY_REFERENCE_ENGINE, DEPOSITION_CLOCK_REFERENCE_ENGINE,
+    SURFACE_LIGHT_REFERENCE_ENGINE, FIRM_TUFT_REFERENCE_ENGINE, SWEPT_TRANSFER_REFERENCE_ENGINE,
+    OPTICAL_DEPTH_REFERENCE_ENGINE, LAYERED_FLOW_REFERENCE_ENGINE, LAYERED_SLIDE_REFERENCE_ENGINE,
+    SLIDING_REFERENCE_ENGINE, GAP_REFERENCE_ENGINE, ORDERED_REFERENCE_ENGINE, COLOR_REFERENCE_ENGINE,
+    LAYER_REFERENCE_ENGINE, CHARGE_REFERENCE_ENGINE, CONTACT_REFERENCE_ENGINE, FEED_REFERENCE_ENGINE,
+    TIP_REFERENCE_ENGINE, DIP_REFERENCE_ENGINE, REWORK_REFERENCE_ENGINE, SQUEEZE_REFERENCE_ENGINE,
+    PRESSURE_REFERENCE_ENGINE, WORKABLE_REFERENCE_ENGINE, MATERIAL_GRID_REFERENCE_ENGINE,
+    TIP_PROFILE_REFERENCE_ENGINE, BEND_REFERENCE_ENGINE,
+)
 
 
 def read(path):
@@ -287,18 +306,19 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
                                  stream.getvalue() if trace_ms is not None else None, pair, layers)
 
 
-def load_meta(db):
-    row = db.execute("SELECT * FROM meta").fetchone()
-    config = json.loads(row["config"])
-    if "coat_extinction" in config and row["engine"] != ENGINE_ID:
+def validate_saved_setup(config, saved_engine):
+    if saved_engine == ENGINE_ID or saved_engine in COAT_EXTINCTION_JOURNAL_ENGINES:
+        return
+    if saved_engine not in PRE_EXTINCTION_JOURNAL_ENGINES:
+        raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
+    if "coat_extinction" in config:
         raise ValueError("session configuration uses coat_extinction unavailable in its saved kernel")
-    if row["engine"] == PRE_PAD_ALLOCATION_ENGINE:
+    if saved_engine == PRE_PAD_ALLOCATION_ENGINE:
         if any("pickup_allocation" in spec for spec in config.get("tools", {}).values()):
             raise ValueError("session configuration uses pad pickup unavailable in its saved kernel")
-        return config, row["engine"]
-    if row["engine"] in (PRE_TOOL_PROFILE_ENGINE, BLADE_PROFILE_ENGINE):
+    if saved_engine in (PRE_TOOL_PROFILE_ENGINE, BLADE_PROFILE_ENGINE):
         later_fields = {"pattern_seed", "pickup_allocation"}
-        if row["engine"] == PRE_TOOL_PROFILE_ENGINE:
+        if saved_engine == PRE_TOOL_PROFILE_ENGINE:
             later_fields.update(("profile", "profile_version", "profile_flex_um"))
         has_new_tools = "brush_profiles" in config or any(
             spec["kind"] not in ("knife", "pad") or
@@ -307,12 +327,12 @@ def load_meta(db):
         )
         if has_new_tools:
             raise ValueError("session configuration uses tools unavailable in its saved kernel")
-        return config, row["engine"]
-    if row["engine"] not in (ENGINE_ID,*RECENT_COMPATIBLE_ENGINES,STORE_ORIGIN_ENGINE,RANGE_WIPE_ENGINE,PRE_RANGE_WIPE_ENGINE,SWEPT_PRESSURE_ENGINE,RESOLVED_CONTACT_ENGINE,PRIOR_BUNDLE_ENGINE,MIXED_LOAD_REFERENCE_ENGINE,WET_TIP_REFERENCE_ENGINE,LIFT_BOUNDARY_REFERENCE_ENGINE,FIRM_TOUCHDOWN_REFERENCE_ENGINE,TRAILING_COAT_REFERENCE_ENGINE,PEELING_SUPPLY_REFERENCE_ENGINE,DEPOSITION_CLOCK_REFERENCE_ENGINE,SURFACE_LIGHT_REFERENCE_ENGINE,FIRM_TUFT_REFERENCE_ENGINE,SWEPT_TRANSFER_REFERENCE_ENGINE,OPTICAL_DEPTH_REFERENCE_ENGINE,LAYERED_FLOW_REFERENCE_ENGINE,LAYERED_SLIDE_REFERENCE_ENGINE,SLIDING_REFERENCE_ENGINE,GAP_REFERENCE_ENGINE,ORDERED_REFERENCE_ENGINE,COLOR_REFERENCE_ENGINE,LAYER_REFERENCE_ENGINE,CHARGE_REFERENCE_ENGINE,
-                             CONTACT_REFERENCE_ENGINE,FEED_REFERENCE_ENGINE,TIP_REFERENCE_ENGINE,DIP_REFERENCE_ENGINE,
-                             REWORK_REFERENCE_ENGINE,SQUEEZE_REFERENCE_ENGINE,PRESSURE_REFERENCE_ENGINE,WORKABLE_REFERENCE_ENGINE,
-                             MATERIAL_GRID_REFERENCE_ENGINE,TIP_PROFILE_REFERENCE_ENGINE,BEND_REFERENCE_ENGINE):
-        raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
+
+
+def load_meta(db):
+    row = db.execute("SELECT * FROM meta").fetchone()
+    config = json.loads(row["config"])
+    validate_saved_setup(config, row["engine"])
     return config, row["engine"]
 
 
@@ -465,6 +485,8 @@ def capabilities(config=None, history_engine=None, *, operation=None):
             tools=config.get("tools", {}),
             calibrated_charge="charge_calibration" in config,
         )
+        if "coat_extinction" in config:
+            saved["coat_extinction"] = config["coat_extinction"]
         if "ground_map" in canvas:
             saved.update(physical_panel(canvas))
     return dict(
@@ -611,7 +633,7 @@ def new_session(path, document):
     if not isinstance(actions, list):
         raise ValueError("study actions must be an array")
     with new_database(path) as db:
-        setup(db, document)
+        setup(db, document, ENGINE_ID)
         with session_engine(document) as engine:
             digest=revision_id(ENGINE_ID,encode(engine.config))
             for rev, action in enumerate(actions, 1):
