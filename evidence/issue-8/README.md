@@ -1,0 +1,9 @@
+# The Sailmaker’s Patch
+
+The tension folds meet at a brass reef point. A broken seam around the repair should remain legible beneath its amber dressing. The exposed stitches on the left and bottom establish the spacing that the eye follows through the top and right. The crop shows the seam before glazing, after glazing, and the same passage glazed without stitches, left to right. Each strip is a 122 × 95 native albedo crop starting at (100,45). The film shows all 65 completed strokes in order at 2× nearest-neighbor display size.
+
+Painted on engine revision `5d734ac5968c221d58716db0dfa030085749b3bd`. From that checkout, copy the evidence directory to `work/issue8`, then reopen with `python3 paint.py serve work/issue8/passage.sqlite --context`. To regenerate the study, native frames, and both controls, run `python3 work/issue8/passage.py` from the repository root with NumPy and Pillow installed.
+
+The 256 × 192 panel uses the prepared cotton scan at 50 µm pitch. Both grounds receive the same gestures. The smooth arm zeros the height raster. Each stitch has a fresh 0.18 charge on a 4 px liner, 0.42 pressure, and the line sets for 156 simulated seconds. Four warm 38 px flat passes use 0.26 charge and 0.38 pressure. The control omits the liner and advances its stroke time. Core sites darken by more than four encoded sRGB luma codes before glazing. Crossed sites also gain at least 1 µm during glazing in both arms. The reported height is the median before-glaze height difference across all core sites. The tracer is exclusive to the stitches. The bound tracer plane stays identical across glazing.
+
+The SQLite journal and its revision-197 fork cold-replayed to the same native appearance, free-surface height and bound tracer as the saved study. This demonstrates set oil crossing for this repair. The trial did not evaluate powder adhesion, wear or smearing.

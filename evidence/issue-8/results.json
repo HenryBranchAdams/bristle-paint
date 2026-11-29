@@ -1,0 +1,14 @@
+{
+  "prepared": {
+    "core": 1006,
+    "crossed": 361,
+    "median_darkening": 25.3736,
+    "height_um": 3.9325785636901855
+  },
+  "smooth": {
+    "core": 999,
+    "crossed": 369,
+    "median_darkening": 25.7674,
+    "height_um": 4.013280868530273
+  }
+}
