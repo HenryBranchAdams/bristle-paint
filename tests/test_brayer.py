@@ -153,6 +153,22 @@ class Brayer(unittest.TestCase):
             restore_paint_state(resumed, stream, False)
             self.assertEqual(resumed.wet_tool_inventory(ROLLER), before)
 
+    def test_contact_columns_stay_exact_on_a_scaled_material_grid(self):
+        for scale in (2, 7):
+            doc = setup()
+            canvas = doc["canvas"]
+            ground = canvas["ground_map"]
+            canvas["pixels_per_unit"] = scale
+            ground["pitch_mm"] = [canvas[dimension] * ground["mm_per_unit"] / (scale * ground[dimension])
+                                  for dimension in ("width", "height")]
+            with self.subTest(scale=scale), Engine(doc) as engine:
+                engine.apply(mark())
+                engine.apply(roll(14.5,144.5,83))
+                tagged = engine.surface("tracer", (0,83,260,1))
+                self.assertEqual([x for x, density in enumerate(tagged) if density > 0],
+                                 [*range(22,30), *range(86,94)])
+                self.assertEqual(engine.wet_tool_inventory(ROLLER)["phase_px"], 2.)
+
     def test_public_checkpoint_fork_and_native_capture(self):
         with TemporaryDirectory() as tmp:
             base = Path(tmp)
@@ -205,6 +221,25 @@ class Brayer(unittest.TestCase):
             old = cli("capabilities", journal, check=False)
             self.assertEqual(old.returncode, 1)
             self.assertIn("brayer unavailable in its saved kernel", old.stderr)
+
+    def test_public_stroke_preserves_small_contact_and_validates_every_pose(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            study = base / "study.json"
+            study.write_text(json.dumps(setup()))
+            active = dict(op="stroke", tool=ROLLER, id="light-contact", preview=False,
+                          points=[[0,24,40,0,90], [50,44,40,1e-9,90], [100,64,40,0,90]])
+            invalid = dict(op="stroke", tool=ROLLER, id="small-sideways", preview=False,
+                           points=[[0,24,40,.65,90], [50,44,40.00000002,.65,90], [100,64,40,.65,90]])
+            opened, contact, rejected, retained = serve(base / "roller.sqlite", active, invalid,
+                                                       inventory(), options=("--study", study))
+            self.assertTrue(opened["ok"])
+            self.assertTrue(contact["ok"], contact)
+            self.assertEqual(contact["tools"][ROLLER]["phase_px"], 40.)
+            self.assertFalse(rejected["ok"])
+            self.assertIn("integer y pixel", rejected["error"])
+            self.assertEqual(retained["revision_id"], contact["revision_id"])
+            self.assertEqual(retained["phase_px"], 40.)
 
     def test_limits_and_invalid_inputs(self):
         doc = setup()

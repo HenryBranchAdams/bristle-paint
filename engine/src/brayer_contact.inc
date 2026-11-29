@@ -36,12 +36,13 @@
             return std::min(phase + circumference,std::nextafter(circumference,0.));
         };
         if (observe) observe(0.);
-        double anchor_x = poses[0].x * pixels_per_unit;
+        // Brayer poses arrive in native pixels so half-site boundaries stay exact.
+        double anchor_x = poses[0].x;
         double anchor_phase = brayer.phase_px;
         double next = interval;
         for (int i = 1; i < count; ++i) {
             const Pose &a = poses[i-1], &b = poses[i];
-            const double x0 = a.x * pixels_per_unit, x1 = b.x * pixels_per_unit;
+            const double x0 = a.x, x1 = b.x;
             const double dx = x1 - x0;
             if (a.pressure <= 0. && b.pressure <= 0.) {
                 anchor_x = x1;
@@ -49,7 +50,7 @@
                 continue;
             }
             if (dx == 0.) continue;
-            const int first_y = int(std::lround(a.y * pixels_per_unit)) - brayer.width / 2;
+            const int first_y = int(a.y) - brayer.width / 2;
             const int step = dx > 0. ? 1 : -1;
             const auto boundary = [&](double x) {
                 return int(step > 0 ? std::ceil(x - .5) : std::floor(x - .5));

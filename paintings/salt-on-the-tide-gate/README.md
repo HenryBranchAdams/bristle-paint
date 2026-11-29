@@ -34,4 +34,4 @@ python3 paint.py relief-replay render work/tide-gate-capture work/tide-gate-roll
   --cpu --long-edge 720 --fps 30 --speed 1 --hold .7 --tilt 8 --light 315 24 --profile current-v1
 ```
 
-The study already defines the matching card (`blade`) and sponge. To replay either comparison, change the `tool` at revisions 23–25 to `blade` or `sponge` in a copy of the study. Render the same full painting and use raking light from azimuth 315° at elevation 24° for the native detail. [Brayer settings and motion](../../Tool-capabilities.md#roll-a-broad-oil-film-with-a-brayer) · [FFrames setup](../../integrations/fframes/README.md)
+The study already defines the matching card (`blade`) and sponge. To replay either comparison, change the `tool` at revisions 23–25 to `blade` or `sponge` in a copy of the study. Render the full painting. In the finished journal, request the raking crop with `{"op":"observe","crop":[34,126,410,76],"light":{"azimuth_deg":315,"elevation_deg":24,"ambient":0.35}}`. [Brayer settings and motion](../../Tool-capabilities.md#roll-a-broad-oil-film-with-a-brayer) · [FFrames setup](../../integrations/fframes/README.md)

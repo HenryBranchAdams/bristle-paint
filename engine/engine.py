@@ -875,7 +875,7 @@ class Engine:
         else:
             raise ValueError("use load, wipe, stroke or wait")
 
-    def stroke_poses(self, points, lift_boundary):
+    def stroke_poses(self, points, lift_boundary, *, native_pixels=False):
         if not isinstance(points, list) or not 1 <= len(points) <= 8192:
             raise ValueError("a stroke needs one to 8192 timed poses")
         vertices = []
@@ -892,8 +892,10 @@ class Engine:
             pressure = number(row[3], "pressure", 0, 1)
             angle = number(row[4], "angle", -36000, 36000)
             lean = number(row[5], "lean", -1, 1) if len(row) == 6 else 0
-            vertices.append((ms, x / self.pixels_per_unit, y / self.pixels_per_unit, pressure, angle, lean))
-            while len(vertices)>=3 and redundant_pose(*vertices[-3:]):
+            if not native_pixels:
+                x, y = x / self.pixels_per_unit, y / self.pixels_per_unit
+            vertices.append((ms, x, y, pressure, angle, lean))
+            while not native_pixels and len(vertices)>=3 and redundant_pose(*vertices[-3:]):
                 if lift_boundary and vertices[-2][3] == 0:
                     break
                 vertices.pop(-2)
@@ -903,8 +905,7 @@ class Engine:
         if len(poses) < 2:
             raise ValueError("a brayer stroke needs at least two timed poses")
         for pose in poses:
-            y = pose.y * self.pixels_per_unit
-            if pose.angle != 90 or pose.lean != 0 or abs(y-round(y)) > 1e-9:
+            if pose.angle != 90 or pose.lean != 0 or not pose.y.is_integer():
                 raise ValueError("brayer poses require a 90 degree axle, zero lean and an integer y pixel")
         for start, end in zip(poses, poses[1:]):
             if start.pressure <= 0 and end.pressure <= 0:
@@ -949,7 +950,8 @@ class Engine:
             self.lib.bp_wipe_wet_tool(self.handle, index, number(action.get("fraction", 1), "fraction", 0, 1))
         elif op == "stroke":
             fields(action, ("op", "tool", "points"), "tool stroke")
-            poses = self.stroke_poses(action["points"], True)
+            # Brayer contact addresses native columns and needs every original axle pose.
+            poses = self.stroke_poses(action["points"], True, native_pixels=brayer)
             if brayer:
                 self.validate_brayer_poses(poses)
             native = self.lib.bp_wet_tool_stroke
