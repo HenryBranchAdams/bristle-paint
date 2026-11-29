@@ -195,6 +195,9 @@ class StudyDiscovery(unittest.TestCase):
             ready, *saved = exchange(journal, *({"op": "context", "action_revision": i} for i in range(1, 5)),
                                      options=("--study", source))
             self.assertEqual(ready["revision"], 4)
+            activity = offline(lookup, journal)
+            self.assertNotIn("stored", activity["saved_journal"])
+            self.assertIn("action_revision", activity["saved_actions"])
             self.assertEqual([entry["selected_action"]["action"] for entry in saved], document["actions"])
             for bad in ({"op": "stroke", "path": {"polyline": [[0, 0], [5, 6]]}},
                         {"op": "wait", "seconds": 1, "id": "live"}):
@@ -232,6 +235,11 @@ class StudyDiscovery(unittest.TestCase):
                 self.assertEqual(card["saved_journal"]["engine"], ready["history_engine"])
                 self.assertEqual(card["saved_journal"]["value"], paths[card["field"]])
             self.assertEqual(offline(dict(requests[2]))["input_schema"], cards[2]["input_schema"])
+            bad = cli("capabilities", target, "--configuration", "study", "--field", "tools.lift.nope", check=False)
+            self.assertEqual(bad.returncode, 1)
+            command = shlex.split(bad.stderr.splitlines()[-1])
+            recovered = json.loads(cli(*command[2:]).stdout)
+            self.assertEqual(recovered["input_schema"]["properties"]["kind"]["const"], "pad")
 
     @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
     def test_study_schema_checks_material_prerequisites_and_bare_action_bodies(self):

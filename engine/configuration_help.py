@@ -240,6 +240,7 @@ def path_value(value, part):
 
 def configuration_card(configuration, schema, example, field, *, lifecycle, command, document=None):
     path = ""
+    detail = ""
     required = False
     if field is not None:
         if not isinstance(field, str):
@@ -249,13 +250,14 @@ def configuration_card(configuration, schema, example, field, *, lifecycle, comm
             if configuration == "study" and path == "tools" and part == "<kind>":
                 # A saved name may itself be a different family's name (e.g. a knife called pad).
                 document = None
-                path = "tools.<kind>"
+                path = detail = "tools.<kind>"
                 continue
             children = {key: (child, value, needed) for key, child, value, needed in child_fields(schema, example)}
             document = path_value(document, part)
             key = part
             if configuration == "study" and path == "tools" and isinstance(document, dict):
                 key = document.get("kind", part)
+                detail = "tools.<kind>"
             elif part not in children and configuration == "study":
                 if "<name>" in children and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", part):
                     key = "<name>"
@@ -265,9 +267,10 @@ def configuration_card(configuration, schema, example, field, *, lifecycle, comm
                     key = "<item>"
             if key not in children:
                 raise ConfigurationError(f"Unknown {configuration} field {field!r}", field,
-                                         configuration_request(configuration, path or None), "unknown_field")
+                                         configuration_request(configuration, detail or None), "unknown_field")
             schema, example, required = children[key]
             path = f"{path}.{part}" if path else part
+            detail = f"{detail}.{key}" if detail else key
     fields = {}
     for key, *_ in child_fields(schema, example):
         full = f"{path}.{key}" if path else key

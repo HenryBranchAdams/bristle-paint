@@ -24,7 +24,10 @@ def action_rejection(action, index, error):
 
 def study_rejection(document, error):
     schema = study_schema()
-    structural = rejected_field(schema, document)
+    if "actions" in document and not isinstance(document["actions"], list):
+        return ConfigurationError(str(error), "actions", configuration_request("study", "actions"))
+    # The import loop locates rejected action bodies; a configuration rejection only needs setup fields.
+    structural = rejected_field(schema, {key: value for key, value in document.items() if key != "actions"})
     if structural:
         actual, detail = structural
     else:

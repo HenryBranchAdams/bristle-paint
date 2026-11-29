@@ -156,6 +156,7 @@ def study_description(config, history_engine, field):
         card["lifecycle"] = "Supplied per imported action. Each accepted action advances the journal one revision."
         card["saved_actions"] = "Use context for the head, then context with action_revision to read an exact body."
         card["read_saved_command"] = EXPORT_STUDY
+        return card
     if field and (field.startswith("canvas.ground_map") or field.startswith("tip_recession_um")):
         card["read_saved_command"] = EXPORT_STUDY
     if config is not None and field:
