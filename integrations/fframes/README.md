@@ -23,6 +23,17 @@ The capture starts at the beginning and exercises the full journal by default. U
 
 New captures require a mapped ground with a pitch and height datum. Each sample pairs the unlit native RGB with the ground-inclusive `free_surface_um`. `manifest.json` records the source, native clock, extent and tile index. `fields.bin` stores the losslessly compressed RGB and little-endian float32 heights in tiles. Identical tiles are reused across frames. A crop has neighboring samples for normals at its edges. Whole-painting captures report revision progress, sample count, packed tile size and elapsed time on stderr. Increase `--every-ms` or capture a smaller passage for a quick pass. A shorter interval records more real deposits during motion, which helps when a large mark otherwise appears all at once.
 
+### Reuse a capture across edits
+
+Capture `--crop` uses coordinates on the original canvas. Render and still `--crop` use coordinates relative to the capture’s visible rectangle, excluding its halo. In this example the still takes its bounds from the capture and exports the entire detail as an exact native-color proof.
+
+```sh
+python3 paint.py relief-replay capture studies/artist-flat.json work/flat-detail --crop 165 55 160 90
+python3 paint.py relief-replay still work/flat-detail work/flat-detail-proof.png --profile neutral-v1 --output-profile native-grid-v1
+```
+
+A sample number belongs to one capture. The observer can omit a `stroke-start` if the paint fields in its capture are unchanged, so a macro and a full view can assign different numbers to the same stroke ending. For a cue at completion, use the journal revision and `stroke-end`. For contact within a stroke, keep the revision, phase and action-local time (`local_ms`), then resolve them against the target manifest, preserving order at time ties. If a featured contact needs a finer sample than the archive contains, recapture that passage with a shorter `--every-ms`. Keep the resulting frame map with the edit. The stock H.264 MP4 is a viewing copy. Keep the paired native fields for later renders.
+
 ## Compose a close-up
 
 ```sh
