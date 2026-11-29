@@ -15,6 +15,15 @@ from test_setup_discovery import offline
 
 
 class StudyDiscovery(unittest.TestCase):
+    def mapped_study(self, brush):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "mapped.sqlite"
+            exported = Path(folder) / "mapped.json"
+            kit = {"canvas": {"width": 24, "height": 12}, "brushes": {brush: 8}}
+            exchange(journal, options=("--setup", json.dumps(kit)))
+            cli("export", journal, exported)
+            return json.loads(exported.read_text())
+
     def assert_import_correction(self, document, field, expected_card):
         with TemporaryDirectory() as folder:
             journal = Path(folder) / "painting.sqlite"
@@ -74,19 +83,17 @@ class StudyDiscovery(unittest.TestCase):
                  (dict(load, tool="clot"), "tool", "actions.load.tool"),
                  (dict(load, brush="reedd"), "brush", "actions.load.brush"),
                  (dict(load, brush="reedd", range=[-.25, .75]), "brush", "actions.load.brush"),
+                 ({**load, "brush": "typo", "brush.note": "unused"}, "brush", "actions.load.brush"),
+                 (dict(op="wipe", tool="cloth", range=[-.25, .75]), "range", "actions.wipe"),
                  (dict(load, amount=.5, volume_mm3=1), "volume_mm3", "actions.load.volume_mm3")]
         for action, field, card in cases:
             with self.subTest(action=action):
-                self.assert_import_correction(dict(study, actions=[action]), f"actions.0.{field}", card)
+                message, _ = self.assert_import_correction(dict(study, actions=[action]), f"actions.0.{field}", card)
+                if action["op"] == "wipe":
+                    self.assertIn('Omit "range" when using tool "cloth"', message)
 
     def test_unconfigured_brush_in_material_settings_links_to_the_named_map(self):
-        with TemporaryDirectory() as folder:
-            journal = Path(folder) / "mapped.sqlite"
-            exported = Path(folder) / "mapped.json"
-            kit = {"canvas": {"width": 24, "height": 12}, "brushes": {"reed": 8}}
-            exchange(journal, options=("--setup", json.dumps(kit)))
-            cli("export", journal, exported)
-            study = json.loads(exported.read_text())
+        study = self.mapped_study("reed")
         cases = [
             (dict(brush_profiles={"reedd": "firm-sparse-v1"}), "brush_profiles"),
             (dict(retained_bend_mm={"reedd": .1}), "retained_bend_mm"),
@@ -101,6 +108,20 @@ class StudyDiscovery(unittest.TestCase):
         for fields, path in cases:
             with self.subTest(field=path):
                 self.assert_import_correction(dict(study, **fields), path + ".reedd", path)
+
+    def test_study_guidance_follows_the_native_rejection_when_other_settings_are_invalid(self):
+        light = dict(azimuth_deg=30, elevation_deg=45, ambient=.3)
+        canvas = dict(width=20, height=14, light=light)
+        for bad_profile in ("firm-sparse-v1", 12):
+            with self.subTest(profile=bad_profile):
+                document = dict(format="bristle-paint/2", canvas=canvas, brush_profiles={"reedd": bad_profile})
+                error, _ = self.assert_import_correction(document, "canvas.light", "canvas.light")
+                self.assertIn("surface lighting needs a ground_map", error)
+        study = self.mapped_study("flat")
+        document = dict(study, tip_recession_um={"flat": [[0, 0], [0, 20]]},
+                        charge_calibration={"base_density_mg_per_mm3": 1.2, "capacity_mm3": {"typo": 1}})
+        error, _ = self.assert_import_correction(document, "tip_recession_um", "tip_recession_um")
+        self.assertIn("tip profile positions must increase strictly", error)
 
     def test_author_sets_drying_time_in_the_study_reached_from_a_blank_kit(self):
         fresh = json.loads(cli("capabilities").stdout)["fresh_study"]

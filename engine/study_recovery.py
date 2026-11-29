@@ -10,6 +10,27 @@ from setup_recovery import rejected_field
 from study_help import study_schema
 
 
+def imported_action_field(action, spec, path, detail, guidance):
+    field = guidance.get("field")
+    if field is None:
+        return rejected_field(spec, action, path, detail) or (path, detail)
+    if guidance["reason"] == "unknown_field":
+        return f"{path}.{field}", detail
+    # Only validator-generated indices use brackets. Literal keys above keep their spelling.
+    field = re.sub(r"\[(\d+)\]", r".\1", field)
+    actual = f"{path}.{field}"
+    root = field.split(".", 1)[0]
+    properties = spec["properties"]
+    if root not in properties:
+        return actual, detail
+    if guidance["reason"] in ("invalid_value", "invalid_brayer_motion") and root in action:
+        # Refine a rejected value inside its own submitted field (e.g. a ferrule range endpoint).
+        nested = rejected_field(properties[root], action[root], f"{path}.{root}", f"{detail}.{root}")
+        if nested and (nested[0] == actual or nested[0].startswith(actual + ".")):
+            return nested
+    return actual, f"{detail}.{field}"
+
+
 def action_rejection(action, index, error, config):
     path = f"actions.{index}"
     alternatives = study_schema()["properties"]["actions"]["items"]["oneOf"]
@@ -19,40 +40,29 @@ def action_rejection(action, index, error, config):
     for spec in alternatives:
         if op == spec["properties"]["op"]["const"]:
             detail = f"actions.{op}"
-            found = rejected_field(spec, action, path, detail)
-            actual, route = found or (path, detail)
             guidance = error_reply(action, error, config)
-            if "field" in guidance:
-                # The live validator numbers tuple components with brackets. The study directory uses dots.
-                field = guidance["field"]
-                if guidance["reason"] != "unknown_field":
-                    field = re.sub(r"\[(\d+)\]", r".\1", field)
-                native_path = f"{path}.{field}"
-                if actual != native_path and not actual.startswith(native_path + "."):
-                    actual = native_path
-                    known = field.split(".", 1)[0] in spec["properties"] and guidance["reason"] != "unknown_field"
-                    route = f"{detail}.{field}" if known else detail
+            actual, route = imported_action_field(action, spec, path, detail, guidance)
             next_op = guidance["recover"].get("operation", op)
             message = str(error)
             if next_op != op:
                 route = f"actions.{next_op}"
                 if "tool" in action:
                     message += f'. Keep "tool": {json.dumps(action["tool"])} on the {next_op} example.'
+            elif guidance["reason"] == "unknown_field" and "tool" in action and guidance.get("field") in spec["properties"]:
+                message += f'. Omit {json.dumps(guidance["field"])} when using tool {json.dumps(action["tool"])}.'
             return ConfigurationError(message, actual, configuration_request("study", route))
     return ConfigurationError(str(error), path + ".op", configuration_request("study", "actions"))
 
 
 def study_rejection(document, error):
-    schema = study_schema()
     if "actions" in document and not isinstance(document["actions"], list):
         return ConfigurationError(str(error), "actions", configuration_request("study", "actions"))
+    message = str(error)
     # The import loop locates rejected action bodies; a configuration rejection only needs setup fields.
-    structural = rejected_field(schema, {key: value for key, value in document.items() if key != "actions"})
-    if structural:
-        actual, detail = structural
-    else:
-        actual, detail = related_study_field(document, str(error))
-    return ConfigurationError(str(error), actual or "study", configuration_request("study", detail or None))
+    setup = {key: value for key, value in document.items() if key != "actions"}
+    actual, detail = (native_study_constraint(setup, message) or rejected_field(study_schema(), setup)
+                      or related_study_field(setup, message))
+    return ConfigurationError(message, actual or "study", configuration_request("study", detail or None))
 
 
 def related_study_field(document, message):
@@ -93,17 +103,41 @@ def related_study_field(document, message):
         for key in feed:
             if key != "by_brush":
                 return f"brush_feed.{key}", "brush_feed"
-    for path in ("brush_profiles", "retained_bend_mm", "tip_recession_um", "charge_calibration.capacity_mm3",
-                 "brush_feed.by_brush", "wet_rework.squeeze_depth.by_brush"):
-        settings = document
-        for part in path.split("."):
-            settings = path_value(settings, part)
-        if isinstance(settings, dict):
-            for name in settings:
-                if name not in brushes:
-                    return f"{path}.{name}", path
+    key = message.split(" ", 1)[0].strip("'")
+    top = study_schema()["properties"]
+    if key in top:
+        return key, key
+    if key.startswith("ground_map."):
+        key = "canvas." + key
+    if "." in key and key.split(".", 1)[0] in top:
+        return key, key
+    for group in ("wet_rework", "leveling", "canvas", "brush_feed"):
+        if key in top[group]["properties"]:
+            return f"{group}.{key}", f"{group}.{key}"
+    return "", ""
 
-    # Native errors include names for local rules and prose for relations across sections.
+
+def native_study_constraint(document, message):
+    """Identify the relationship the validator rejected before considering any other malformed input."""
+    brush_maps = {
+        "brush_profiles must name configured brushes": "brush_profiles",
+        "retained_bend_mm requires a mapped ground and named brushes": "retained_bend_mm",
+        "tip_recession_um requires a mapped ground and named brushes": "tip_recession_um",
+        "capacity_mm3 must name configured brushes": "charge_calibration.capacity_mm3",
+        "unknown brush_feed.by_brush fields: ": "brush_feed.by_brush",
+        "squeeze_depth.by_brush must name configured brushes": "wet_rework.squeeze_depth.by_brush",
+    }
+    for prefix, path in brush_maps.items():
+        if message.startswith(prefix):
+            settings = document
+            for part in path.split("."):
+                settings = path_value(settings, part)
+            brushes = document.get("brushes", {"flat": None})
+            if isinstance(settings, dict) and isinstance(brushes, dict):
+                for name in settings:
+                    if name not in brushes:
+                        return f"{path}.{name}", path
+            return path, path
     aliases = {
         "swept pressure step": "wet_rework.swept_pressure_um",
         "gap routing needs": "wet_rework.squeeze_routing",
@@ -117,7 +151,6 @@ def related_study_field(document, message):
         "canvas exceeds": "canvas",
         "tip profile positions": "tip_recession_um",
         "the declared brush capacity": "charge_calibration.capacity_mm3",
-        "capacity_mm3 must name": "charge_calibration.capacity_mm3",
         "the slope scale": "leveling.depth_to_length",
         "graph curvature needs": "leveling.depth_to_length",
         "depth_to_length is used": "leveling.depth_to_length",
@@ -127,15 +160,4 @@ def related_study_field(document, message):
     for prefix, path in aliases.items():
         if message.startswith(prefix):
             return path, path
-    key = message.split(" ", 1)[0].strip("'")
-    top = study_schema()["properties"]
-    if key in top:
-        return key, key
-    if key.startswith("ground_map."):
-        key = "canvas." + key
-    if "." in key and key.split(".", 1)[0] in top:
-        return key, key
-    for group in ("wet_rework", "leveling", "canvas", "brush_feed"):
-        if key in top[group]["properties"]:
-            return f"{group}.{key}", f"{group}.{key}"
-    return "", ""
+    return None
