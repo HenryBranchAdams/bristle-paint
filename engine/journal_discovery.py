@@ -56,6 +56,52 @@ class DiscoveryError(ValueError):
         return f"{self} ({self.reason}, field {self.field})\n{shlex.join(command)}"
 
 
+class StaleHead(ValueError):
+    def __init__(self, message: str, field: str):
+        super().__init__(message)
+        self.field = field
+
+
+def session_rejection(request, exc):
+    """Identify session controls rejected before, or outside, the painting action."""
+    op, error = request["op"], str(exc)
+    field = None
+    if op in ("load", "wipe", "stroke", "wait"):
+        if isinstance(exc, StaleHead):
+            return dict(reason="stale_revision", field=exc.field, recover={"op": "context"})
+        if error == "request id already used for a different action":
+            return dict(reason="id_conflict", field="id")
+        if error == "give each edit a request id":
+            field = "id"
+        elif error.startswith(("edit preview ", "crop ")):
+            field = "preview"
+        elif error.startswith("view divisor must "):
+            field = "view_divisor"
+        elif error.startswith("if_revision must "):
+            field = "if_revision"
+        elif op == "wait" and (error.startswith("seconds must ") or isinstance(exc, KeyError) and exc.args == ("seconds",)):
+            field = "seconds"
+    elif op == "inventory":
+        if error == "choose either a brush or a tool":
+            return dict(reason="conflicting_selectors", field="tool")
+        if error == "bins and tip profiles require a brush":
+            field = "bins" if request.get("bins") is not None else "tip_profile"
+            return dict(reason="unsupported_implement", field=field)
+        if error.startswith("inventory bins must "):
+            field = "bins"
+        elif error.startswith(("tip_profile must ", "a tip profile requires ")):
+            field = "tip_profile"
+    elif op == "context" and (error.startswith("action revision must ") or error == "this journal has no saved actions"):
+        return dict(reason="invalid_value", field="action_revision", recover={"op": "context"})
+    elif op == "quit":
+        for key in request:
+            if key != "op":
+                return dict(reason="unknown_field", field=key)
+    if field is not None:
+        return dict(reason="invalid_value" if field in request else "missing_field", field=field)
+    return {}
+
+
 def error_reply(request, exc, config):
     """Preserve the validator's error text and point to an executable next request."""
     error = str(exc)
@@ -79,6 +125,8 @@ def error_reply(request, exc, config):
     elif known:
         from gesture_recovery import gesture_rejection
         result.update(gesture_rejection(request, exc, config))
+    if known:
+        result.update(session_rejection(request, exc))
     return result
 
 
@@ -91,9 +139,11 @@ def directory():
     return {name: dict(**operation_summary(name), lookup=lookup(operation=name)) for name in OPERATIONS}
 
 
-COMMAND_HELP = {name: f"python3 paint.py {name} --help" for name in (
-    "fork", "revise-stroke", "revise-strokes", "export", "texture-replay", "relief-replay",
-)}
+COMMAND_HELP = {"all": "python3 paint.py --help"}
+COMMAND_HELP.update({name: f"python3 paint.py {name} --help" for name in (
+    "serve", "regrid", "render", "film", "fork", "revise-stroke", "revise-strokes", "export",
+    "texture-replay", "relief-replay",
+)})
 
 
 MARKS = {
