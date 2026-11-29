@@ -17,7 +17,7 @@ from engine import Engine, NATIVE_ID
 from lift_gesture_replay import receiver_actions
 from material_grid import regrid
 from pose_clock import read_path
-from restart import native_stream
+from restart import capture_paint_state, restore_paint_state
 from second_pull import study
 from shoreline_contact import crop_fields, read_study
 from successive_pull_pause import exact_public_render, stores
@@ -121,13 +121,11 @@ def compare(out, name, doc, first, crops, label, pitch, step, enabled):
             action = actions[first + index]
             diagnostic = clean and index == 2
             if diagnostic:
-                native_stream(brush, checkpoint, True)
-                tagged = brush.tracer_in_use
+                tagged = capture_paint_state(brush, checkpoint)
                 entry = canvas_state(brush, tool)
                 no_push, counterfactual = mark(brush, action, crop, step, scale, clean, False, True)
                 checkpoint.seek(0)
-                native_stream(brush, checkpoint, False)
-                brush.tracer_in_use = tagged
+                restore_paint_state(brush, checkpoint, tagged)
                 assert canvas_state(brush, tool) == entry
             before = crop_fields(brush, crop, PLANES)
             row, maps = mark(brush, action, crop, step, scale, clean, name == "wet" and index == 0)

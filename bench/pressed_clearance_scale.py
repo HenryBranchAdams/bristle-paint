@@ -18,7 +18,7 @@ from pressed_clearance import (
     DETAIL, REFINEMENT, RULES, TAG_EXPORT, WHOLE, bind_diagnostics, difference,
     hash_arrays, plate, run, snapshot, study,
 )
-from restart import native_stream
+from restart import capture_paint_state, restore_paint_state
 from shoreline_contact import read_study
 from support_handoff import check_ledger, surface
 from wet_tile import Engine, NATIVE_ID, ROOT
@@ -148,11 +148,11 @@ def painting_run(lib, original, doc, out, refined):
         for action in actions[:29]:
             prefix.apply(action)
         assert expected == hash_arrays(*snapshot(prefix), surface(prefix, "amount"))
-        native_stream(prefix, checkpoint, True)
+        tracer = capture_paint_state(prefix, checkpoint)
         for label in ("starter", "swept", "open"):
             with Engine(doc) as brush:
                 checkpoint.seek(0)
-                native_stream(brush, checkpoint, False)
+                restore_paint_state(brush, checkpoint, tracer)
                 rows[label], frames[label] = painted_turn(lib, brush, actions[29], actions[30:], label)
     assert len({row["turn_prefix"] for row in rows.values()}) == 1
     x, y, w, h = PAINT_CROP

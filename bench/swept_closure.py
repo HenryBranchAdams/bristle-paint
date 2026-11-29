@@ -14,7 +14,7 @@ import numpy as np
 import pair_sweep as pairs
 import pressure_cadence as cadence
 from relief_displacement import kernel
-from restart import native_stream
+from restart import capture_paint_state, restore_paint_state
 
 
 MODES = ("Oil-fast", "Swept depth, end aperture", "Swept depth, averaged aperture", "Substepped pressure",
@@ -270,12 +270,11 @@ def painting(configure):
         for action in doc["actions"][:prefix]:
             stock.apply(action)
         parent = cadence.digest(stock, "small")
-        native_stream(stock, cache, writing=True)
+        tracer = capture_paint_state(stock, cache)
 
         def prepare(brush, _):
             cache.seek(0)
-            native_stream(brush, cache, writing=False)
-            brush.tracer_in_use = stock.tracer_in_use
+            restore_paint_state(brush, cache, tracer)
             assert cadence.digest(brush, "small")==parent
 
         doc["actions"] = followers

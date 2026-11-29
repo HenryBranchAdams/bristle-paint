@@ -17,7 +17,7 @@ from depletion_pressure_order import SAMPLINGS, inspect, instrument, oil_fast, w
 from engine import Engine, NATIVE_ID
 from material_grid import regrid
 from pose_clock import read_path
-from restart import native_stream
+from restart import capture_paint_state, restore_paint_state
 from second_pull import study
 from shoreline_contact import crop_fields, image, read_study
 from wet_tile import ROOT
@@ -116,14 +116,12 @@ def study_at_sampling(out, label, doc, crops, straight, movement, scale):
             for action, crop in zip(prefix[-2:], rects[:2], strict=True)
         ]
         start_rgb = sha256(brush.pixels()[2]).hexdigest()
-        native_stream(brush, checkpoint, True)
-        brush_tracer = brush.tracer_in_use
+        brush_tracer = capture_paint_state(brush, checkpoint)
         width, height = rects[-1][2:]
         plate = Image.new("RGB", (width, height * len(PAUSES)))
         for index, seconds in enumerate(PAUSES):
             checkpoint.seek(0)
-            native_stream(brush, checkpoint, False)
-            brush.tracer_in_use = brush_tracer
+            restore_paint_state(brush, checkpoint, brush_tracer)
             assert sha256(brush.pixels()[2]).hexdigest() == start_rgb
             pause = check_pause(brush, name, rects[-1], seconds, straight)
             final_row = measure(brush, final, rects[-1], movement, scale if straight else None)
