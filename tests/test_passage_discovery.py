@@ -194,3 +194,115 @@ class PassageDiscovery(unittest.TestCase):
             self.assertEqual(meta["original_revision_id"], stroke["revision_id"])
             self.assertTrue({"contrast_ratio.npy", "backing_difference.npy", "dark-coated.png",
                              "light-bare.png", "film-palette.json"}.issubset(archive.namelist()))
+
+    def test_recover_from_observation_typos_and_missing_paint_or_calibration(self):
+        self.open_study(mapped=True)
+        _, typo, bad_lamp, no_stroke, no_mass, head = serve(self.journal,
+            dict(op="observe", paint_sumary=True), dict(op="observe", light={"azimuth_degg": 32}),
+            dict(op="trace"), dict(op="weigh"), dict(op="context"))
+        cases = [(typo, "unknown_field", "paint_sumary"), (bad_lamp, "unknown_field", "light.azimuth_degg"),
+                 (no_stroke, "missing_prerequisite", "at"), (no_mass, "missing_prerequisite", "charge_calibration")]
+        for error, reason, field in cases:
+            self.assertFalse(error["ok"])
+            self.assertTrue(error["error"])
+            self.assertEqual((error["reason"], error.get("field")), (reason, field))
+        _, see, lamp, stroke, charge = serve(self.journal, *(error["recover"] for error, _, _ in cases))
+        self.assertEqual((see["operation"], lamp["operation"], stroke["operation"]), ("observe", "observe", "stroke"))
+        self.assertEqual((charge["configuration"], charge["field"]), ("study", "charge_calibration"))
+        _, view, before, saved, traced = serve(self.journal, dict(see["example"], light=lamp["light"]),
+                                               dict(op="context"), stroke["example"], dict(op="trace"))
+        self.assertEqual(view["revision_id"], head["revision_id"])
+        self.assertEqual(before["revision"], 0)
+        self.assertEqual((saved["revision"], traced["revision"]), (1, 1))
+
+    def test_capture_one_revision_in_a_fresh_directory(self):
+        directory = self.open_study(mapped=True)
+        card = self.card(directory, "capture-relief")
+        self.assertTrue(card["available"])
+        self.assertIn("fresh", " ".join(card["prerequisites"]))
+        self.assertEqual([item["minimum"] for item in card["input_schema"]["properties"]["crop"]["prefixItems"]],
+                         [0, 0, 2, 2])
+        self.assertFalse(self.card(directory, "weigh")["available"])
+        stem = self.folder / "surface"
+        request = dict(card["example"], crop=[7, 12, 5, 4], output=str(stem))
+        stroke = self.paint_passage()
+        _, captured, duplicate, narrow, head = serve(self.journal, request, request,
+            dict(request, crop=[7, 12, 1, 4], output=str(self.folder / "narrow")), dict(op="context"))
+        self.assertEqual(Path(captured["capture"]), stem.resolve())
+        self.assertEqual((captured["samples"], captured["pitch_um"]), (1, 1000))
+        self.assertEqual(captured["end_revision_id"], stroke["revision_id"])
+        self.assertEqual(captured["end_revision_id"], head["revision_id"])
+        self.assertEqual(captured["view_xywh"][2:], [5, 4])
+        self.assertTrue((stem / "fields.bin").stat().st_size)
+        manifest = json.loads((stem / "manifest.json").read_bytes())
+        self.assertEqual(manifest["revision"], 2)
+        self.assertEqual((duplicate["reason"], duplicate.get("field")), ("destination_exists", "output"))
+        self.assertEqual((narrow["reason"], narrow.get("field")), ("invalid_value", "crop"))
+        _, guide = serve(self.journal, duplicate["recover"])
+        self.assertEqual(guide["operation"], "capture-relief")
+
+    def test_rejected_reading_points_to_the_input_or_saved_setting(self):
+        directory = self.open_study()
+        stroke = self.paint_passage()
+        _, held = serve(self.journal, dict(op="inventory", brush="wash"))
+        palette = self.card(directory, "backings")["input_schema"]["properties"]["film_palette"]["examples"][0]
+        base = palette["native_pair"][1]
+        incomplete = dict(palette["paints"])
+        incomplete[base] = {key: value for key, value in incomplete[base].items() if key != "absorption"}
+        cases = [
+            (dict(op="observe", light={}), "missing_prerequisite", "light"),
+            (dict(op="observe", view_divisor=0), "invalid_value", "view_divisor"),
+            (dict(op="measure", opaque_pair=["TW", "missing"]), "invalid_value", "opaque_pair"),
+            (dict(op="measure", layers=1), "invalid_value", "layers"),
+            (dict(op="trace", at=1), "missing_prerequisite", "at"),
+            (dict(op="trace", sample_ms=0), "invalid_value", "sample_ms"),
+            (dict(op="carry"), "missing_field", "after"),
+            (dict(op="carry", after=2, at=1), "invalid_revision", "at"),
+            (dict(op="carry", after=1, source=[0, 0, 1, 1], brush_store=["wash", "tip"]),
+             "conflicting_fields", "brush_store"),
+            (dict(op="carry", after=1, brush_store=["typo", "tip"]), "unknown_brush", "brush_store[0]"),
+            (dict(op="carry", after=2, source=[0, 0, 1, 1], receiver=[47, 31, 4, 4]),
+             "invalid_value", "receiver"),
+            (dict(op="backings", dark=.5001, light=.5002), "invalid_value", "light"),
+            (dict(op="backings", film_palette=dict(palette, basis="sRGB")), "invalid_value", "film_palette.basis"),
+            (dict(op="backings", film_palette=dict(palette, paints=incomplete)),
+             "missing_field", f"film_palette.paints.{base}.absorption"),
+            (dict(op="backings", film_palette=dict(palette, backings={})), "missing_field", "film_palette.backings.white"),
+            (dict(op="backings", film_palette=dict(palette, coefficient_unit="per micrometre")),
+             "missing_prerequisite", "film_palette.coefficient_unit"),
+            (dict(op="capture-relief", output=str(self.folder / "capture")), "missing_prerequisite", "canvas.ground_map"),
+        ]
+        _, *errors = serve(self.journal, *(request for request, _, _ in cases))
+        for (request, reason, field), error in zip(cases, errors, strict=True):
+            with self.subTest(request=request["op"], field=field):
+                self.assertFalse(error["ok"])
+                self.assertEqual((error["reason"], error.get("field")), (reason, field))
+        _, *fixed, head, after = serve(self.journal, *(error["recover"] for error in errors),
+                                       dict(op="context"), dict(op="inventory", brush="wash"))
+        self.assertTrue(all(reply["ok"] for reply in fixed))
+        self.assertEqual(head["revision_id"], stroke["revision_id"])
+        self.assertEqual(held["stores"], after["stores"])
+
+    def test_describing_passage_readings_leaves_the_painted_journal_and_neighbors_intact(self):
+        directory = self.open_study(mapped=True, calibrated=True)
+        stroke = self.paint_passage()
+        neighbor = self.folder / "color-note.txt"
+        neighbor.write_text("Retain the warm edge.")
+
+        def files():
+            return {p.relative_to(self.folder): p.read_bytes() if p.is_file() else None
+                    for p in self.folder.rglob("*")}
+
+        before = files()
+        names = ("observe", "measure", "weigh", "trace", "carry", "backings", "capture-relief")
+        lines = "".join(json.dumps(directory["directory"][name]["lookup"]) + "\n" for name in names)
+        output = cli("serve", self.journal, "--context", "--progress", commands=lines)
+        ready, *descriptions = map(json.loads, output.stdout.splitlines())
+        self.assertEqual(ready["revision_id"], stroke["revision_id"])
+        self.assertNotIn("Replaying saved painting", output.stderr)
+        for name, card in zip(names, descriptions, strict=True):
+            self.assertTrue(card.pop("ok"), card)
+            self.assertTrue(card["effects"])
+            self.assertTrue(card["result_fields"])
+            self.assertEqual(card, json.loads(cli("capabilities", self.journal, "--operation", name).stdout))
+        self.assertEqual(files(), before)

@@ -3,7 +3,7 @@ from itertools import product
 
 from configuration_help import configuration_request, quantity
 from finite_film import PHYSICAL_UNIT
-from journal_discovery import HEAD_FIELDS, crop_schema, name_field, request_schema
+from journal_discovery import HEAD_FIELDS, crop_schema, default_brush, name_field, request_schema
 from oil_mixture import calibration
 from study_materials import light_schema, pair
 
@@ -11,9 +11,10 @@ from study_materials import light_schema, pair
 def surface_light_field(canvas):
     field = light_schema("Override the saved light for this view. Omit or pass null for the saved light, "
                          "or the native presentation when none is saved. An override needs a mapped ground.")
-    field["type"] = ["object", "null"]
+    field.update(type=["object", "null"], default=canvas.get("light"))
     if "ground_map" not in canvas:
         field["const"] = None
+        field["examples"] = [None]
     return field
 
 
@@ -85,7 +86,9 @@ def measure_detail(canvas):
                                    "and per-cell material arrays. metadata.json records the crop, units and revision."),
                 artifact_fields=dict(amount="Deposited depth per cell in native depth units.",
                                      occupied="True where any paint is present.", mobile="Workable depth in native units.",
-                                     ground_um="On mapped grounds, bare ground, free and firm surface elevations in µm.",
+                                     ground_um="Bare ground elevation in µm on a mapped canvas.",
+                                     free_surface_um="Ground plus paint elevation in µm on a mapped canvas.",
+                                     firm_surface_um="Ground plus the nonmobile paint elevation in µm on a mapped canvas.",
                                      layers="When requested, layer_offsets indexes the ordered layer_amount, "
                                             "layer_donor (native depth units) and layer_kind arrays.",
                                      opaque_mixture="Optional RGB8 PNG of the D65 opaque premixed paint color."))
@@ -170,15 +173,16 @@ def trace_detail(canvas, brush):
                 prerequisite_request=dict(op="context"),
                 effects="Replays through the selected stroke and writes a transfer ZIP in JOURNAL.images. "
                         "The crop limits transfer events and the final image. Bristle samples describe the whole brush.",
-                result_fields=dict(HEAD_FIELDS, trace="Local ZIP path. metadata.json describes transfers.bin, "
-                                   "hairs.npy, and the times in milliseconds in times.npy.",
+                result_fields=dict(HEAD_FIELDS, trace="Local ZIP path. metadata.json describes transfers.bin "
+                                   "(time in ms, native paint and donor volumes, canvas pixels, hair indices and "
+                                   "transfer kinds), hairs.npy (poses and stores) and times.npy (sample times in ms).",
                                    events="Count of recorded transfer events.", bristles="Number of sampled hairs.",
                                    samples="Number of sampled times during the stroke."))
 
 
 def carry_detail(config, brush):
     canvas, names = config["canvas"], config["brushes"]
-    example_brush = brush or ("flat" if "flat" in names else next(iter(names)))
+    example_brush = brush or default_brush(config)
     name = name_field(names, "Saved brush holding the source paint.")
     store = dict(type="string", enum=["tip", "belly", "skin", "pocket"],
                  description="Mark paint in the tips, internal belly, exterior skin or inter-hair pockets.")
