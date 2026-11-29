@@ -1,0 +1,111 @@
+{
+  "practice_only": true,
+  "real_cross_engine_painting_submissions": 0,
+  "rehearsal": "Two existing checkpoints of First Furrow, one original Bristle painting. Source checkpoint order is kept here. The reviewer page randomly assigns each displayed side on every rehearsal.",
+  "native_canvas": [
+    750,
+    480
+  ],
+  "lighting": {
+    "azimuth_deg": 305,
+    "elevation_deg": 39,
+    "ambient": 0.74
+  },
+  "uniform_lossless_embedding": true,
+  "history_checkpoint_revisions": [
+    12457,
+    13319,
+    14903,
+    17457,
+    19353
+  ],
+  "practice_arms": [
+    [
+      12457,
+      13319
+    ],
+    [
+      12457,
+      13319,
+      14903,
+      17457,
+      19353
+    ]
+  ],
+  "native_rectangles_xywh": [
+    [
+      236,
+      117,
+      116,
+      100
+    ],
+    [
+      116,
+      329,
+      154,
+      97
+    ],
+    [
+      427,
+      181,
+      136,
+      102
+    ]
+  ],
+  "source_records": [
+    {
+      "revision": 12457,
+      "revision_digest": "9823d9d7c479c0066f7ca1fb2cb2030784f00948b450b72af38fe541d59edc3f",
+      "png_sha256": "a1c1af0295c0283883db9a189fdbff6dc401fb1be45a63418f41c57d9ece29e2",
+      "rgb_sha256": "96289b74f1c18b624f65773c5a28ebdbe5b4053f92330fb418249094ba2eefad",
+      "file": "work/first-furrow-finish/First Furrow.sqlite.images/ab6d0579c5e34f799f5d2bf8bb6387b1/0485dcd215e0625f/012457-light-92d8789ce317a6ff.png"
+    },
+    {
+      "revision": 13319,
+      "revision_digest": "7e67d23a815f5a0795f5388cb82d49dd86d70b72dbed3759facd46d90ee3e36c",
+      "png_sha256": "f1457c140c88e91aa62883f5c66c6de1f384910d2907cae524d56ac77ee7df9e",
+      "rgb_sha256": "7931e4397a0c67c87b1bc57b0a84d6b4b9720420147d971f4a2e4aa0d8feec0f",
+      "file": "work/first-furrow-finish/First Furrow.sqlite.images/ab6d0579c5e34f799f5d2bf8bb6387b1/0485dcd215e0625f/013319-light-92d8789ce317a6ff.png"
+    },
+    {
+      "revision": 14903,
+      "revision_digest": "22fa5e5d83ddea1f861c6898f63f8ec84706be5d90e6051c2b4cee1f4b7017a3",
+      "png_sha256": "80b00211c1b43134ad8e9a33a7e6012bc693b713c19273f4d54827d42b342897",
+      "rgb_sha256": "cf678dbb9086831d449c3c03e90676a636d09cceb1a558f6dab8704b81bd55e2",
+      "file": "work/first-furrow-finish/First Furrow.sqlite.images/ab6d0579c5e34f799f5d2bf8bb6387b1/0485dcd215e0625f/014903-light-92d8789ce317a6ff.png"
+    },
+    {
+      "revision": 17457,
+      "revision_digest": "a8cd9efb587f070c0acf8971ff88da81ea992f34e698f0f36b6a26ac92f931b9",
+      "png_sha256": "d550ef805b5c76ff88d3b354b9fc127a0b7023fcd94138452ee9d2560a4736f3",
+      "rgb_sha256": "8783711b3d61b4eb1b1d6fda3762d562c768231156a0d6e7256b083e435d984c",
+      "file": "work/first-furrow-finish/First Furrow.sqlite.images/ab6d0579c5e34f799f5d2bf8bb6387b1/0485dcd215e0625f/017457-light-92d8789ce317a6ff.png"
+    },
+    {
+      "revision": 19353,
+      "revision_digest": "ae060b8d367fab6b22c36a53db40c05def4f78e0dd72c5e3179f795153954449",
+      "png_sha256": "f6818853d6fa9ee67f4ff36ec1e0848d4d50d1c3cacf8ccdc5b6deb507619b34",
+      "rgb_sha256": "fc15b856137761f251fb7b3b3313a1252563d0209e1351a50f16492c317456c7",
+      "file": "work/first-furrow-finish/First Furrow.sqlite.images/ab6d0579c5e34f799f5d2bf8bb6387b1/0485dcd215e0625f/019353-light-92d8789ce317a6ff.png"
+    }
+  ],
+  "scumble": {
+    "source": "outputs/paint-physics/evidence/feed-retention/wiped-on-set.json",
+    "study_sha256": "177bad7ede2c6e9a66f0b23deb09edb1c2f67dd7144f73d1da64531a0e0e7950",
+    "registered_crop_xywh": [
+      32,
+      58,
+      176,
+      80
+    ],
+    "full_png_sha256": [
+      "21350d49a9ef9731eeff4b7b5a20703921ce163410b1dff93ec8ec2e13fec1cc",
+      "dd5cfc99fe3bada19a436576e111d351c69f760f3f1a39ff5cd03711d94cf317"
+    ]
+  },
+  "identical_gesture": {
+    "source": "work/rebelle-8-wayfinder/captures/oil-flat-8.4.1.Mf8Mwr/comparison.png",
+    "sha256": "41302f9cb21f2df58ab3e01d893ca5b0e28b901204085f22e95d54bf5046423c"
+  },
+  "prototype_sha256": "ac84dae47d6b37af22aab1118c210849bebe0388d3117b7abd80413fe84e48fe"
+}
