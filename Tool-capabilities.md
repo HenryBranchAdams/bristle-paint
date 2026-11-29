@@ -12,6 +12,8 @@ These commands return JSON. In an open `serve` session, send `{"op":"capabilitie
 
 Ask for an operation by name with `{"op":"capabilities","operation":"stroke"}`. Pose coordinates and examples use the journal's native pixels. A `preview-stroke` reply includes a `keep` request for each candidate. Send the chosen object verbatim to save its loads, wipes and stroke together. Another edit to the painting makes an unused choice stale. A retry of a saved choice returns its original revision. The local choice receipts live beside the previews and survive closing and reopening the journal.
 
+The `directory` gives the purpose, prerequisites and next `lookup` for every live operation. The `implements` entries describe the marks each named brush or tool can make. For a pad saved as `lift`, send `{"op":"capabilities","tool":"lift"}` and follow `operations.inventory`. The focused card's `example` reads the paint held by that pad. Offline, `python3 paint.py capabilities painting.sqlite --operation inventory --tool lift` returns the same card. A rejected lookup includes a `recover` request you can send in the live session.
+
 Open the [native swatch sheet](Swatch-sheet.md) for paired standard and raking views with exact actions you can replay.
 
 ## Choose the contact by the mark

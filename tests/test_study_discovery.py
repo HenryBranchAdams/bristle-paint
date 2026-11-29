@@ -287,3 +287,16 @@ class StudyDiscovery(unittest.TestCase):
             self.assertEqual(saved_tool["input_schema"]["properties"]["kind"]["const"], "knife")
             self.assertEqual(saved_tool["saved_journal"]["value"]["profile"], "card")
             self.assertEqual(pad_family["input_schema"]["properties"]["kind"]["const"], "pad")
+
+    @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
+    def test_catalog_and_configuration_directories_accept_the_advertised_study_selectors(self):
+        from jsonschema import Draft202012Validator
+
+        session = json.loads(cli("capabilities", "--operation", "capabilities").stdout)
+        lookup = json.loads(cli("capabilities").stdout)["fresh_study"]["describe"]
+        study = offline(lookup)
+        schema = Draft202012Validator(session["input_schema"])
+        schema.validate(lookup)
+        schema.validate(study["fields"]["brush_feed"])
+        schema.validate(dict(lookup, field="wet_rework.swept_pressure_um"))
+        self.assertFalse(schema.is_valid(dict(lookup, operation="stroke")))
