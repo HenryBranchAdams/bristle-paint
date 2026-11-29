@@ -65,17 +65,16 @@ def authored_lifts(marks, baseline, out):
     y = 52
     for flick in marks:
         mask = flick.areas["terminal"]
-        rgb, change, _, _ = baseline[flick.number]
+        original = baseline[flick.number]
         views = [(flick.photo, coverage(flick.observed, mask)),
-                 (Image.fromarray(rgb), coverage(flick.contrast(change), mask))]
+                 (Image.fromarray(original.rgb), coverage(flick.contrast(original.color_change), mask))]
         edits = {}
         for name, speed, exponent in (("quick", 2., 1.), ("lingering", 2/3, .5)):
             motion, clock = shape_lift(flick.stroke, flick.doc, flick.end-flick.start, exponent, speed=speed)
-            rgb, change, _, ledger = replace(flick, stroke=motion).replay()
-            visible = coverage(flick.contrast(change), mask)
-            edits[name] = dict(coverage=visible, clock=clock,
-                               next_prints_mm3=[v*ledger["volume_unit_mm3"] for v in ledger["next_prints"]])
-            views.append((Image.fromarray(rgb), visible))
+            replay = replace(flick, stroke=motion).replay()
+            visible = coverage(flick.contrast(replay.color_change), mask)
+            edits[name] = dict(coverage=visible, clock=clock, next_prints_mm3=list(replay.next_prints_mm3))
+            views.append((Image.fromarray(replay.rgb), visible))
         readings[flick.number] = edits
         for col, (image, visible) in enumerate(views):
             x = 16+col*stride
@@ -93,12 +92,12 @@ def run(out):
     for flick in marks:
         if flick.number not in baseline:
             baseline[flick.number] = trace_lift(flick, VISIBILITY_THRESHOLD)
-        heads.append(float(np.median(baseline[flick.number][2][flick.anchor])))
+        heads.append(float(np.median(baseline[flick.number].thickness_um[flick.anchor])))
     # One rate across every mark, chosen before reading the terminal windows.
     rates = [minimum_body_rate(f, head) for f, head in zip(marks, heads, strict=True)]
     rate = max(card["rate_per_um"], *rates)
     np.savez_compressed(out/"frozen-films.npz", **{
-        f"mark_{flick.number}_um": baseline[flick.number][2] for flick in marks})
+        f"mark_{flick.number}_um": baseline[flick.number].thickness_um for flick in marks})
     timing = authored_lifts(marks, baseline, out)
     receipt = dict(engine=ENGINE_ID, drawdown=card, common_body_matched_rate_per_um=rate, marks=[])
     board = Image.new("RGB", (850, 490), "#faf8f1")
@@ -109,7 +108,7 @@ def run(out):
     for index, (flick, head) in enumerate(zip(marks, heads, strict=True)):
         print(f"Comparing nine loads and lifts on filmed mark {flick.number} …", flush=True)
         reference = baseline[flick.number]
-        native_anchor = float(np.median(flick.contrast(reference[1])[flick.anchor]))
+        native_anchor = float(np.median(flick.contrast(reference.color_change)[flick.anchor]))
         if native_anchor <= 0:
             raise ValueError(f"no native body contrast for mark {flick.number}")
         mask = flick.areas["terminal"]
@@ -118,21 +117,22 @@ def run(out):
         body_alpha = opacity(head, rate)
         endpoint = flick.paper + flick.axis/body_alpha
         result = dict(number=flick.number, observed_coverage=seen, anchor_median_um=head,
-                      terminal_transfers=reference[3]["terminal_transfers"], authored_lifts=timing[flick.number],
+                      terminal_transfers=reference.terminal_transfers, authored_lifts=timing[flick.number],
                       anchor_native_contrast=native_anchor, minimum_rate_per_um=rates[index],
                       matched_opaque_rgb=endpoint.tolist(), grid=[])
         receipt["marks"].append(result)
         for load in LOADS:
             for ramp in RAMPS:
                 archived = load == .86 and ramp == "archived"
-                image, change, height, ledger = reference if archived else flick.replay(load=load, release_exponent=RAMPS[ramp])
-                native = flick.contrast(change)
+                replay = reference if archived else flick.replay(load=load, release_exponent=RAMPS[ramp])
+                height = replay.thickness_um
+                native = flick.contrast(replay.color_change)
                 matched = opacity(height, rate)/body_alpha
                 item = dict(load=load, ramp=ramp, native=coverage(native, mask),
                             matched=coverage(matched, mask), matched_mae=float(np.mean(abs(matched[mask]-flick.observed[mask]))),
                             median_um_on_filmed_paint=float(np.median(height[observed_paint])),
-                            deposited_mm3=ledger["on_canvas_mm3"], held_mm3=ledger["on_brush_mm3"],
-                            next_prints_mm3=[v*ledger["volume_unit_mm3"] for v in ledger["next_prints"]])
+                            deposited_mm3=replay.on_canvas_mm3, held_mm3=replay.on_brush_mm3,
+                            next_prints_mm3=list(replay.next_prints_mm3))
                 result["grid"].append(item)
                 if archived:
                     raw = flick.paper + (np.array(card["opaque_rgb"])-flick.paper)*opacity(
@@ -150,7 +150,7 @@ def run(out):
                         tint = flick.paper + (np.array(card["opaque_rgb"])-flick.paper)*alpha[..., None]
                         result["drawdown_gap_sensitivity"][gap] = coverage(flick.contrast(tint-flick.paper), mask)
                     if index < 2:
-                        photos = (flick.photo, Image.fromarray(image), Image.fromarray(np.uint8(raw.round())),
+                        photos = (flick.photo, Image.fromarray(replay.rgb), Image.fromarray(np.uint8(raw.round())),
                                   Image.fromarray(matched_rgb(flick, matched)))
                         values = (seen, item["native"], result["fixed_film"]["drawdown"], item["matched"])
                         y = 61 + 211*index

@@ -26,13 +26,20 @@ class OilReview(unittest.TestCase):
     def test_film_trace_preserves_height_color_and_both_following_prints(self):
         flick = next(oil_lift.registered_flicks())
         regular, traced = flick.replay(), trace_lift(flick, .12)
-        for a, b in zip(regular[:3], traced[:3], strict=True):
-            np.testing.assert_array_equal(a, b)
-        ledger = dict(traced[3])
-        regions = ledger.pop("terminal_transfers")
-        self.assertEqual(regular[3], ledger)
+        np.testing.assert_equal(vars(regular), dict(vars(traced), terminal_transfers=None))
+        self.assertEqual(regular.next_prints_mm3, traced.next_prints_mm3)
+        regions = traced.terminal_transfers
         self.assertEqual(sum(region["sites"] for region in regions.values()), int(flick.areas["terminal"].sum()))
         self.assertGreater(regions["extra_paint"]["transfers_mm3"]["foot"], 0.)
+
+    def test_both_print_amounts_convert_from_native_volume_once(self):
+        replay = next(oil_lift.registered_flicks()).replay()
+        # The registered fixture uses a 0.2 mm unit and 40 µm of paint per unit.
+        self.assertAlmostEqual(replay.volume_unit_mm3, .0016)
+        self.assertEqual(len(replay.next_prints_native), 2)
+        self.assertTrue(all(volume > 0. for volume in replay.next_prints_native))
+        expected = tuple(volume * .0016 for volume in replay.next_prints_native)
+        np.testing.assert_allclose(replay.next_prints_mm3, expected, rtol=1e-12, atol=0.)
 
     def test_withdrawal_preserves_all_other_inputs_and_archived_gesture(self):
         flick = next(oil_lift.registered_flicks())
