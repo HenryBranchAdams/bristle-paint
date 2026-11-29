@@ -103,12 +103,43 @@ The loaded first pull retains complete 1 µm body coverage. With the floor its g
 
 Three saved reflections in *Last Tack* use one charge and include a reversal. Their whole 600 × 300 finish was pixel-identical with the floor on the measured passage at either movement step. The combined arm changed six whole-image sites by at least five codes at ordinary movement and five at half steps in the unlit native view. The area near the boat and its reflection reads the same at painting size, and no new substantial track appears in the native crops. The current stop rule requires that a candidate help the painting passage; the additional uncovered area on two coupons does not clear that gate. A narrower next test should hold loaded behavior fixed and isolate a very light finish. In the saved *Buffer Beam* journal, a 94% wipe and a 0.26 dark-grey load precede three pulls at peak command pressures 0.32, 0.24 and 0.17. At the third pull, revision 7515, the saved brush reports an incoming fill of 0.179806. A trial selecting the 1 µm floor once at entry, only for peak command pressure at most 0.20 and incoming fill at most 0.25, preserves the preceding two pulls. It also keeps a loaded action on ordinary behavior through its exit ramp. That short finish explicitly disables pressure displacement. It serves as a control for preserving the artist's setting. Use a saved later pull with measured pressure ejection when testing the floor's effect. A registered physical test could measure contact, wet film and appearance at the same sites on a good broken mark. This comparison isolates part of the loss of bare area, and it does not establish how pressure should distribute in a calibrated oil film. [Held-out whole and native crop](evidence/depleted-tail/transport-last-tack.png) · [Saved Buffer Beam studio](../../paintings/the-buffer-beam/README.md)
 
-Run the focused bench using Python with NumPy and Pillow. The include path lets the historical instrumented compiler resolve the active engine's `.inc` files.
+Run the focused bench using Python with NumPy and Pillow.
 
 ```sh
-CPLUS_INCLUDE_PATH="$PWD/engine/src" PYTHONPATH=engine:bench \
-  python3 bench/depleted_tail_transport.py work/depleted-tail-transport
+PYTHONPATH=engine:bench python3 bench/depleted_tail_transport.py work/depleted-tail-transport
 python3 evaluation/evaluate.py oil work/depleted-tail-oil
 ```
 
 The [summary receipt](evidence/depleted-tail/transport.json) records the audited base, selected measurements and retained image hashes. The bench freezes each input and records its hash, native color and height, brush state, physical measurements and paired PNGs. It verifies that the ordinary-step instrumented stock arm matches the same fixture replayed by the released engine, including full RGB, free-surface height, amount, tracer, hair state and complete statistics. The four-arm images retain a matched native rake. The separate baseline FFrames pair above isolates presentation; this follow-up changes the native deposit within a temporary build. No human visual ballot or physical calibration was collected for this follow-up.
+
+## Put the break at a deliberate release
+
+In *Salt on the Jamb*, two short pressure releases turn the continuous ochre highlight along the worn door jamb into three glints. The original painting was authored and frozen with the stock oil flat before the comparison. The raised shoulder, its two recesses and the later two chips were already present. Revision 183 loads the flat once. Revision 186 is the third pull of that charge, and revisions 187 and 188 use what remains.
+
+The transport controls were applied only to revision 186. Suppressing pressure displacement, holding back a 1 µm source film, and the set-underpaint control changed native paint distribution. The highlight still joined through both recesses at 50 µm with either movement step. In the authored comparison, six pressure values change around two complete releases at y=173 and y=206. The original poses, timing, angles, lean, pressure-displacement setting and later action bodies are held fixed. The 600 × 300 whole and matched standard and raking crops show the breaks, with the broad paint around the jamb intact. The guarded neighboring crop at (345, 135, 67, 85) matches exactly in RGB, paint amount and free-surface height. [Whole and matched crops](evidence/depleted-tail/salt-on-the-jamb-comparison.png)
+
+| Sampling | Mean added height at first recess, stock → edit | Mean added height at second recess, stock → edit |
+| --- | ---: | ---: |
+| 50 µm, ordinary movement | 15.78 → 0.62 µm | 10.40 → 0.60 µm |
+| 50 µm, half movement step | 16.43 → 0.84 µm | 10.46 → 0.80 µm |
+| 25 µm, ordinary movement | 15.84 → 0.71 µm | 10.49 → 0.67 µm |
+
+Recess measurements use the same physical bands within the crop. They cover x in [306, 323) and y in [169, 173) and [201, 205) at 50 µm. The mean deposited height falls in both bands at every sampling. At the ordinary 50 µm setting, every row in each four-row band has a maximum unlit red-channel gain below 15 codes against the shared entry. At half movement that holds for one and three rows respectively. At 25 µm, five of the eight finer rows in each band meet that threshold. The exact boundary of the glint depends on sampling. Both recesses retain a small positive mean added thickness, so the comparison shows a thin film through the breaks. The maximum total thickness in the wider target crop rises by 21.34 µm at 50 µm even as both recesses become thinner.
+
+At ordinary 50 µm sampling the focal pull deposits 25.399 → 19.128 native volume units. The two later prints deposit 4.112 → 4.595 and 7.936 → 8.581. They stay distinct, with a little more paint available from the same charge. The instrumented copy tags the common load and checks total and tagged conservation after each measured pull, including retained brush stores. The earlier loaded, wet-crossing and set controls establish the scope of the rejected transport change. Use the public pressure edit when the boundaries of a mark are intentional. The evidence supports this gesture-level control on a separate painting, with the standard brush and oil behavior still in use. [Native measurements and fingerprints](evidence/depleted-tail/salt-on-the-jamb-release.json)
+
+Reproduce the guarded edit from the repository root in a fresh output directory.
+
+```sh
+d=work/jamb-release
+e=outputs/paint-physics/evidence/depleted-tail
+mkdir -p "$d"
+printf '%s\n' '{"op":"quit"}' |
+  python3 paint.py serve "$d/source.sqlite" --study "$e/salt-on-the-jamb.study.json.gz" --context
+python3 paint.py revise-strokes "$d/source.sqlite" "$d/edited" \
+  --edits-file "$e/salt-on-the-jamb.edits.json" \
+  --crop 291 135 49 96 --guard-crop 345 135 67 85 --full \
+  --if-revision-id 89d9f9caf742048f1ab03cfb6b8345653b8145d9e7b4460066c01ec17a9a4c4f
+```
+
+The edited head at revision 188 is `0337aa95df2e1af09132c723fa226c88d035a11bbf2f893ce5966b74cceba476`. Use `paint.py measure` on the original and revised study at revisions 185, 186 and 188 to examine the amount and free-surface fields. Export the edited journal with `paint.py export "$d/edited/revised.sqlite" "$d/revised.study.json.gz"`. The alternate samplings use the existing `engine/material_grid.py` regrid and `bench/pressure_cadence.py` instrumentation on the last three measured pulls. The same six authored pressures are used at every sampling.
