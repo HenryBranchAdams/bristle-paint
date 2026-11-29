@@ -29,6 +29,8 @@ from orientation import orient_stroke, turn_lift_stroke
 from pose_clock import move_stroke, prepare_study, retime_stroke, set_pressure, shape_lift, taper_stroke
 import finite_film
 import journal_discovery as discovery
+import gesture_discovery
+from gesture_recovery import GestureValueError
 import backings
 from film_view import FilmView
 from texture_replay import write_replay
@@ -401,11 +403,15 @@ def expand_stroke_path(action, *, _legacy_following=False):
     xy = path.get("cubic", path.get("polyline"))
     if not isinstance(xy, list) or not 2 <= len(xy) <= 8192:
         raise ValueError("a stroke path needs 2 to 8192 positions")
-    for point in xy:
+    shape = "cubic" if "cubic" in path else "polyline"
+    for i, point in enumerate(xy):
         if not isinstance(point, list) or len(point) != 2:
-            raise ValueError("each path position is [x, y]")
-        for coordinate in point:
-            number(coordinate, "path coordinate", -8192, 8192)
+            raise GestureValueError("each path position is [x, y]", f"path.{shape}[{i}]")
+        for j, coordinate in enumerate(point):
+            try:
+                number(coordinate, "path coordinate", -8192, 8192)
+            except ValueError as exc:
+                raise GestureValueError(str(exc), f"path.{shape}[{i}][{j}]") from exc
     centerline = cubic_centerline(xy) if "cubic" in path else xy
     pressure = path.get("pressure")
     if not isinstance(pressure, list):
@@ -414,11 +420,14 @@ def expand_stroke_path(action, *, _legacy_following=False):
     else:
         if not 2 <= len(pressure) <= 8192:
             raise ValueError("give 2 to 8192 pressure knots from 0 to 1")
-        for knot in pressure:
+        for i, knot in enumerate(pressure):
             if not isinstance(knot, list) or len(knot) != 2:
-                raise ValueError("a pressure knot is [fraction of travel, pressure]")
-            number(knot[0], "fraction of travel", 0, 1)
-            number(knot[1], "pressure", 0, 1)
+                raise GestureValueError("a pressure knot is [fraction of travel, pressure]", f"path.pressure[{i}]")
+            for j, label in enumerate(("fraction of travel", "pressure")):
+                try:
+                    number(knot[j], label, 0, 1)
+                except ValueError as exc:
+                    raise GestureValueError(str(exc), f"path.pressure[{i}][{j}]") from exc
     angle = number(path["ferrule_deg"], "ferrule angle", -36000, 36000) if "ferrule_deg" in path else None
     points = timed_path(centerline, duration_ms=number(path.get("duration_ms"), "duration in ms", 0, 3600000),
                         pressure=pressure, ferrule_deg=angle, lean=number(path.get("lean", 0), "lean", -1, 1),
@@ -472,11 +481,13 @@ def brayer_example(operation, name, spec, canvas):
                              "those bins before loading. Topup keeps their existing paint.")
     if operation == "stroke":
         w, h = canvas["width"], canvas["height"]
+        row = h // 2
         return dict(example=dict(op="stroke", tool=name, id="brayer-stroke-1",
-                                 points=[[0, w*.2, h//2, .65, 90], [300, w*.8, h//2, .65, 90]]),
-                    controls="Roll horizontally at axle angle 90 on an integer y pixel with zero lean. Use "
-                             "two zero-pressure poses to reposition in the air. In-contact turning, sideways "
-                             "motion, slipping and stationary pressure holds are unsupported.")
+                                 points=[[0, w*.2, row, .65, 90], [300, w*.8, row, .65, 90]]),
+                    path_example=dict(op="stroke", tool=name, id="brayer-path-1",
+                                      path=dict(polyline=[[w*.2, row], [w*.8, row]], duration_ms=300,
+                                                pressure=.65, ferrule_deg=90)),
+                    controls=gesture_discovery.BRAYER_MOTION)
     if operation == "wipe":
         return dict(example=dict(op="wipe", tool=name, id="brayer-wipe-1", fraction=.5),
                     controls="Wipe that fraction from every sector. The cylinder keeps its phase.")
@@ -574,10 +585,13 @@ def operation_detail(operation, config, selector):
                 card.update(brayer_example(operation, name, config["tools"][name], config["canvas"]))
             card["example"].update(selector)
             if "path_example" in card:
+                card["path_example"].update(selector)
+            if operation == "stroke" and "tool" in selector:
+                card["controls"] = discovery.MARKS[family] + " " + (
+                    gesture_discovery.BRAYER_MOTION if family == "brayer" else gesture_discovery.TOOL_LEAN[family])
                 if family == "brayer":
-                    del card["path_example"]
-                else:
-                    card["path_example"].update(selector)
+                    card["lean_range"] = [0, 0]
+                    card["path_controls"] = "Use a polyline or four cubic controls that expand to valid axle poses. " + card["controls"]
             if "tool" in selector and operation == "load" and family != "brayer":
                 card["controls"] = "Choose a #rrggbb color, a fractional amount, optional tracer and replace or topup mode."
             if "tool" in selector:
@@ -606,7 +620,15 @@ def operation_detail(operation, config, selector):
         for name, spec in config.get("tools", {}).items():
             if spec["kind"] == "brayer":
                 card.setdefault("brayers", {})[name] = brayer_example(operation, name, spec, config["canvas"])
-    if operation == "inventory":
+    if operation == "stroke":
+        card.update(gesture_discovery.stroke_detail(config, selector))
+    elif operation in STROKE_EDITS:
+        required, optional = BRUSH_STROKE_EDITORS[operation][1:] if operation != "resample" else ((), ("hz",))
+        card.update(gesture_discovery.edit_detail(operation, config, selector, required, optional))
+        if operation == "move-stroke":
+            brush = selector.get("brush", discovery.default_brush(config))
+            card["example"]["by_widths"] = [0, min(.5, .25 * config["canvas"]["height"] / config["brushes"][brush])]
+    elif operation == "inventory":
         card.update(discovery.inventory_detail(config, selector))
     else:
         card.update(discovery.session_detail(operation, config))
@@ -1822,7 +1844,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                     break
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
-                response = discovery.error_reply(msg, exc)
+                response = discovery.error_reply(msg, exc, session.config)
                 if isinstance(exc, ConfigurationError):
                     response.update(exc.guidance())
             send(response)

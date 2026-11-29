@@ -46,7 +46,7 @@ class DiscoveryError(ValueError):
         self.recover = lookup() if recover is None else recover
 
 
-def error_reply(request, exc):
+def error_reply(request, exc, config):
     """Preserve the validator's error text and point to an executable next request."""
     error = str(exc)
     op = request.get("op") if isinstance(request, dict) else None
@@ -63,6 +63,9 @@ def error_reply(request, exc):
         result.update(reason="unknown_field", field=field)
     elif isinstance(request, dict) and not known:
         result.update(reason="unknown_operation", field="op")
+    if known:
+        from gesture_recovery import gesture_rejection
+        result.update(gesture_rejection(request, exc, config))
     return result
 
 
@@ -87,6 +90,11 @@ MARKS = {
     "sponge": "Pick up wet paint through the pores, dab or print the retained color.",
     "brayer": "Roll out a broad film and print paint held around the cylinder.",
 }
+
+
+def default_brush(config):
+    brushes = config["brushes"]
+    return "flat" if "flat" in brushes else next(iter(brushes))
 
 
 def implements(config):
