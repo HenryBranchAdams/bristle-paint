@@ -17,9 +17,10 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def cli(*args, check=True, commands=None):
+def cli(*args: object, check: bool = True, commands: str | None = None,
+        cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
     return subprocess.run([sys.executable, str(ROOT / "paint.py"), *map(str, args)],
-                          check=check, input=commands, text=True, capture_output=True)
+                          check=check, input=commands, text=True, capture_output=True, cwd=cwd)
 
 
 def fields(stream, manifest, frame):

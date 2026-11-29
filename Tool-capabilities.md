@@ -4,11 +4,15 @@
 python3 paint.py capabilities
 python3 paint.py capabilities painting.sqlite
 python3 paint.py capabilities painting.sqlite --operation stroke
+python3 paint.py capabilities --configuration setup --field tools.brayer.rolling
+python3 paint.py capabilities --configuration study --field wet_rework.swept_pressure_um
 ```
 
 These commands return JSON. In an open `serve` session, send `{"op":"capabilities"}` for the same map with an `ok` field. The read uses saved setup only and skips replay and rendering. `saved_journal` lists the actual brush and tool names, nominal sizes in material pixels, saved profiles and journal engine identity. A null brush profile means the ordinary width-only flat. Use `context` for the verified head and `inventory` for retained paint. `fresh_study` lists current release options and points to their validators.
 
 Ask for an operation by name with `{"op":"capabilities","operation":"stroke"}`. Pose coordinates and examples use the journal's native pixels. A `preview-stroke` reply includes a `keep` request for each candidate. Send the chosen object verbatim to save its loads, wipes and stroke together. Another edit to the painting makes an unused choice stale. A retry of a saved choice returns its original revision. The local choice receipts live beside the previews and survive closing and reopening the journal.
+
+The `directory` gives the purpose, prerequisites and next `lookup` for every live operation. The `implements` entries describe the marks each named brush or tool can make. For a pad saved as `lift`, send `{"op":"capabilities","tool":"lift"}` and follow `operations.inventory`. The focused card's `example` reads the paint held by that pad. Offline, `python3 paint.py capabilities painting.sqlite --operation inventory --tool lift` returns the same card. A rejected lookup includes a `recover` request you can send in the live session.
 
 Open the [native swatch sheet](Swatch-sheet.md) for paired standard and raking views with exact actions you can replay.
 
@@ -45,9 +49,13 @@ Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --
 
 `load` defaults to replacement within the specified range, with any feathering at its edges. Paint outside the charged area stays on the brush. Use `mode: "topup"` to add paint within remaining capacity. Brush ranges follow the ferrule as it turns. A fractional `wipe` sends retained paint to disposal. Lifting from the canvas uses a `stroke`. A named knife or sponge accepts a simple color load. A pad acquires paint from the canvas. Wet tools accept whole-store fractional wipes. A knife, pad or sponge retains one mixture, while the brayer carries paint in separate bins around and across its cylinder. Ferrule ranges and tip/coat controls are brush-specific, as are per-bristle traces.
 
+For a brush named `flat`, send `{"op":"capabilities","operation":"load","brush":"flat"}` to see the dose units available on this painting. Its `edge_example` charges one side of the ferrule. Send `read_charge` with `"bins":4` to inspect the distribution. A named brayer's load description includes a `sector_example` for a single angular sector. Give each new edit a fresh ID.
+
 ## Choose a panel and tools before painting
 
-Save the example below as `kit.json` and run `python3 paint.py serve alternate.sqlite --setup kit.json`. The oil starter takes care of the cotton scan. Larger panels reflect the sample at its edges and keep the same physical scale. Choose a different part of the sample with `canvas.origin` in native pixels. On this starter, brushes accept widths from 2 to 1024 px and wet tools accept widths and depths from 4 to 1024 px. Tool capacity uses native volume units. Select a named implement in a request with `"brush":"detail"` or `"tool":"blade"`.
+Before opening a journal, run `python3 paint.py capabilities --configuration setup` for the complete blank-kit schema and an executable example. Each field lookup also works in a live session. For example, send `{"op":"capabilities","configuration":"setup","field":"tools.brayer.rolling"}` for the cylinder settings. Send `{"op":"context"}` to inspect the kit already saved in the journal.
+
+Save the example below as `kit.json` and run `python3 paint.py serve alternate.sqlite --setup kit.json`. The oil starter takes care of the cotton scan. Larger panels reflect the sample at its edges and keep the same physical scale. Choose a different part of the sample with `canvas.origin` in native pixels. On this starter, brushes accept widths from 2 to 1024 px. Knives, pads and sponges accept widths and depths from 4 to 1024 px. A brayer takes an integer axle width from 1 to 160 px and a rolling configuration. Tool capacity uses native volume units. Select a named implement in a request with `"brush":"detail"` or `"tool":"blade"`.
 
 ```json
 {
@@ -61,6 +69,8 @@ Save the example below as `kit.json` and run `python3 paint.py serve alternate.s
   }
 }
 ```
+
+For a portable painting, follow the blank kit’s `full_study` request or run `python3 paint.py capabilities --configuration study`. Save the returned `example` as a JSON file and open it with `--study`. Its `fields` lead to settings such as `open_seconds`, `brush_feed.by_brush.<name>.recharge_seconds` and `canvas.ground_map.height_um_f32le`. With a journal, a focused lookup includes its saved engine and setting. Use `export` to read the full sampled ground. The study’s initial strokes take timed `points`.
 
 Resume a saved journal with `python3 paint.py serve alternate.sqlite`. To reopen an exported study including its actions and custom material settings, use `--study`. Send `{"op":"capabilities","operation":"stroke"}` for examples of timed poses and a cubic path. A path accepts four cubic control points or a polyline, and a pressure value or a sequence of [fraction of travel, pressure] pairs. It also works inside `preview-stroke`.
 

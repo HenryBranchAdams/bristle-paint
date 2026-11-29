@@ -28,12 +28,22 @@ from stroke_trace import select_stroke, write_trace
 from orientation import orient_stroke, turn_lift_stroke
 from pose_clock import move_stroke, prepare_study, retime_stroke, set_pressure, shape_lift, taper_stroke
 import finite_film
+import journal_discovery as discovery
+import charge_discovery
+import gesture_discovery
+import preview_discovery
+from gesture_recovery import GestureValueError
+import passage_help
 import backings
 from film_view import FilmView
 from texture_replay import write_replay
 import relief_replay
 from brush_path import cubic_centerline, timed_path
 from studio_setup import apply_setup
+from configuration_help import ConfigurationError, configuration_request, setup_description
+from study_help import study_description
+from study_recovery import action_rejection, study_rejection
+from setup_recovery import setup_rejection
 from restart import MIB, capture_paint_state, restore_checkpoint, restore_paint_state, save_checkpoint
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
@@ -398,11 +408,15 @@ def expand_stroke_path(action, *, _legacy_following=False):
     xy = path.get("cubic", path.get("polyline"))
     if not isinstance(xy, list) or not 2 <= len(xy) <= 8192:
         raise ValueError("a stroke path needs 2 to 8192 positions")
-    for point in xy:
+    shape = "cubic" if "cubic" in path else "polyline"
+    for i, point in enumerate(xy):
         if not isinstance(point, list) or len(point) != 2:
-            raise ValueError("each path position is [x, y]")
-        for coordinate in point:
-            number(coordinate, "path coordinate", -8192, 8192)
+            raise GestureValueError("each path position is [x, y]", f"path.{shape}[{i}]")
+        for j, coordinate in enumerate(point):
+            try:
+                number(coordinate, "path coordinate", -8192, 8192)
+            except ValueError as exc:
+                raise GestureValueError(str(exc), f"path.{shape}[{i}][{j}]") from exc
     centerline = cubic_centerline(xy) if "cubic" in path else xy
     pressure = path.get("pressure")
     if not isinstance(pressure, list):
@@ -411,11 +425,14 @@ def expand_stroke_path(action, *, _legacy_following=False):
     else:
         if not 2 <= len(pressure) <= 8192:
             raise ValueError("give 2 to 8192 pressure knots from 0 to 1")
-        for knot in pressure:
+        for i, knot in enumerate(pressure):
             if not isinstance(knot, list) or len(knot) != 2:
-                raise ValueError("a pressure knot is [fraction of travel, pressure]")
-            number(knot[0], "fraction of travel", 0, 1)
-            number(knot[1], "pressure", 0, 1)
+                raise GestureValueError("a pressure knot is [fraction of travel, pressure]", f"path.pressure[{i}]")
+            for j, label in enumerate(("fraction of travel", "pressure")):
+                try:
+                    number(knot[j], label, 0, 1)
+                except ValueError as exc:
+                    raise GestureValueError(str(exc), f"path.pressure[{i}][{j}]") from exc
     angle = number(path["ferrule_deg"], "ferrule angle", -36000, 36000) if "ferrule_deg" in path else None
     points = timed_path(centerline, duration_ms=number(path.get("duration_ms"), "duration in ms", 0, 3600000),
                         pressure=pressure, ferrule_deg=angle, lean=number(path.get("lean", 0), "lean", -1, 1),
@@ -442,88 +459,163 @@ def calculate_stroke_edit(stroke, config, request):
                      **{name: request[name] for name in optional if name in request})
 
 
-def painting_requests(config):
-    """Small, runnable examples in this painting's coordinate system."""
+def painting_operations(config):
+    # Retain the original ordered, setup-dependent list for existing clients.
+    names = ["context", "load", "stroke", "wipe", "wait", "inventory", "observe", "measure",
+             "preview-stroke", "keep-preview"]
+    if "charge_calibration" in config:
+        names.append("weigh")
+    if passage_help.supports_relief(config["canvas"]):
+        names.append("capture-relief")
+    return names + list(STROKE_EDIT_EXAMPLES)
+
+
+def example_stroke(canvas):
+    w, h = canvas["width"], canvas["height"]
+    return dict(op="stroke", points=[[0, w*.25, h*.5, .6, 80], [200, w*.5, h*.5, .6, 90],
+                                     [280, w*.75, h*.5, 0, 105]])
+
+
+def brayer_example(operation, name, spec, canvas):
+    if operation == "load":
+        return dict(example=dict(op="load", color="#ad6343", amount=.8, tool=name, id="brayer-load-1",
+                                 sectors=[0, spec["rolling"]["sectors"]]),
+                    controls="A sector span includes the first index and excludes the end. Omit sectors for the "
+                             "whole cylinder. Amount is a fraction of each selected bin's capacity. Replace clears "
+                             "those bins before loading. Topup keeps their existing paint.")
+    if operation == "stroke":
+        w, h = canvas["width"], canvas["height"]
+        row = h // 2
+        return dict(example=dict(op="stroke", tool=name, id="brayer-stroke-1",
+                                 points=[[0, w*.2, row, .65, 90], [300, w*.8, row, .65, 90]]),
+                    path_example=dict(op="stroke", tool=name, id="brayer-path-1",
+                                      path=dict(polyline=[[w*.2, row], [w*.8, row]], duration_ms=300,
+                                                pressure=.65, ferrule_deg=90)),
+                    controls=gesture_discovery.BRAYER_MOTION)
+    if operation == "wipe":
+        return dict(example=dict(op="wipe", tool=name, id="brayer-wipe-1", fraction=.5),
+                    controls="Wipe that fraction from every sector. The cylinder keeps its phase.")
+    return dict(example=dict(op="inventory", tool=name),
+                returns="Total retained paint, tagged paint, capacity and phase in native pixels along the circumference.")
+
+
+def proposed_stroke(config, selector):
+    """A bare gesture in this journal's coordinates, suitable for an editor or trial."""
+    if "tool" in selector:
+        name = selector["tool"]
+        spec = config["tools"][name]
+        if spec["kind"] == "brayer":
+            stroke = brayer_example("stroke", name, spec, config["canvas"])["example"]
+            del stroke["id"]
+            return stroke
+    return dict(example_stroke(config["canvas"]), **selector)
+
+
+def painting_request(operation, config):
+    """The original example fields, generated only for the requested operation."""
     canvas = config["canvas"]
     w, h = canvas["width"], canvas["height"]
-    load = dict(op="load", color="#ad6343", amount=.8)
-    stroke = dict(op="stroke", points=[[0, w*.25, h*.5, .6, 80],
-                                       [200, w*.5, h*.5, .6, 90],
-                                       [280, w*.75, h*.5, 0, 105]])
-    pose = ["time_ms", "x_px", "y_px", "pressure", "ferrule_degrees", "optional_lean"]
-    cards = {
-        "context": dict(example=dict(op="context"),
-                        returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action."),
-        "load": dict(example=dict(load, id="load-1"),
-                     controls="Use a #rrggbb color and an amount from 0 to 1. The default replaces paint in the "
-                              "selected ferrule range (0 to 1). Use mode topup to add to the retained color, "
-                              "or stroke again with the same brush to carry its remaining paint.",
-                     optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2)),
-        "stroke": dict(example=dict(stroke, id="stroke-1"), pose=pose, pressure_range=[0, 1], lean_range=[-1, 1],
-                       path_example=dict(op="stroke", id="curve-1", path=dict(
-                           cubic=[[w*.2,h*.6],[w*.35,h*.3],[w*.6,h*.3],[w*.8,h*.5]],
-                           duration_ms=350, pressure=[[0,0],[.2,.6],[.8,.55],[1,0]])),
-                       path_controls="A path accepts a polyline or four cubic controls, duration_ms, and constant pressure "
-                                     "or [travel fraction, pressure] knots. The ferrule follows the path broadside. "
-                                     "Set ferrule_deg for a fixed angle, or ferrule_offset_deg and lean. The journal saves timed points.",
-                       controls="Time starts at 0 and increases. Pixels run right and down. Zero pressure lifts "
-                                "the brush. At 0 degrees the ferrule spans left to right. Positive lean bears "
-                                "on the edge at ferrule range 1."),
-        "wipe": dict(example=dict(op="wipe", id="wipe-1", fraction=.5),
-                     controls="Remove a fraction from 0 to 1 of the paint held on the implement."),
-        "wait": dict(example=dict(op="wait", id="wait-1", seconds=10),
-                     controls="Advance the painting's drying clock in seconds."),
-        "inventory": dict(example=dict(op="inventory"),
-                          returns="Retained paint. Pass brush or tool to inspect another implement."),
-        "observe": dict(example=dict(op="observe", paint_summary=True),
-                        returns="A PNG of the current paint. A crop is [left, top, width, height] in native pixels."),
-        "measure": dict(example=dict(op="measure"),
-                        returns="A ZIP of native paint fields. Set crop to measure a region."),
-        "preview-stroke": dict(
-            example=dict(op="preview-stroke", variants=[dict(label="trial", actions=[load, stroke])]),
-            controls=f"Try 1 to {MAX_PREVIEW_VARIANTS} labeled variants. Each takes optional loads or wipes "
-                     "followed by one stroke. Omit edit IDs inside a trial.",
-            returns="Open comparison_image for the original and alternatives in order. Send a variant's keep object to paint it."),
-        "keep-preview": dict(
-            request_from="variants[].keep or the single trial's keep",
-            returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision."),
-    }
-    if "ground_map" in canvas or "charge_calibration" in config:
-        cards["load"]["volume_dose"] = "Set volume_mm3 for a single brush dose in cubic millimetres. Read inventory.total.volume_mm3 after a pull."
-    if "charge_calibration" in config:
-        cards["weigh"] = dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
-        cards["load"]["calibrated_dose"] = "A brush can take mass_mg in place of amount."
-    for name, spec in config.get("tools", {}).items():
-        if spec["kind"] == "brayer":
-            cards["load"].setdefault("brayers", {})[name] = dict(
-                example=dict(load, tool=name, id="brayer-load-1", sectors=[0, spec["rolling"]["sectors"]]),
-                controls="A sector span includes the first index and excludes the end. Omit sectors for the "
-                         "whole cylinder. Amount is a fraction of each selected bin's capacity. Replace clears "
-                         "those bins before loading. Topup keeps their existing paint.")
-            cards["stroke"].setdefault("brayers", {})[name] = dict(
-                example=dict(op="stroke", tool=name, id="brayer-stroke-1",
-                             points=[[0, w*.2, h//2, .65, 90], [300, w*.8, h//2, .65, 90]]),
-                controls="Roll horizontally at axle angle 90 on an integer y pixel with zero lean. Use "
-                         "two zero-pressure poses to reposition in the air. In-contact turning, sideways "
-                         "motion, slipping and stationary pressure holds are unsupported.")
-            cards["wipe"].setdefault("brayers", {})[name] = dict(
-                example=dict(op="wipe", tool=name, id="brayer-wipe-1", fraction=.5),
-                controls="Wipe that fraction from every sector. The cylinder keeps its phase.")
-            cards["inventory"].setdefault("brayers", {})[name] = dict(
-                example=dict(op="inventory", tool=name),
-                returns="Total retained paint, tagged paint, capacity and phase in native pixels along the circumference.")
-    if "ground_map" in canvas:
-        cards["observe"]["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
-        if min(w, h) >= 2:
-            cards["capture-relief"] = dict(example=dict(op="capture-relief", output="work/my-surface"),
-                                           returns="Writes the recorded color, physical height and prepared ground for a fresh-oil Studio view.",
-                                           still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
-                                           journal_replay="python3 paint.py relief-replay capture JOURNAL CAPTURE --journal",
-                                           movie_command="python3 paint.py relief-replay render CAPTURE MOVIE.mp4")
-    for name, parameters in STROKE_EDIT_EXAMPLES.items():
-        cards[name] = dict(example=dict(op=name, stroke=stroke, **parameters),
-                           returns="The edited stroke, ready to preview or paint.")
-    return cards
+    if operation == "context":
+        return dict(example=dict(op="context"),
+                    returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action.")
+    if operation == "load":
+        card = dict(example=dict(op="load", color="#ad6343", amount=.8, id="load-1"),
+                    controls="Use a #rrggbb color and an amount from 0 to 1. The default replaces paint in the "
+                             "selected ferrule range (0 to 1). Use mode topup to add to the retained color, "
+                             "or stroke again with the same brush to carry its remaining paint.",
+                    optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2))
+        if "ground_map" in canvas or "charge_calibration" in config:
+            card["volume_dose"] = "Set volume_mm3 for a single brush dose in cubic millimetres. Read inventory.total.volume_mm3 after a pull."
+        if "charge_calibration" in config:
+            card["calibrated_dose"] = "A brush can take mass_mg in place of amount."
+        return card
+    if operation == "stroke":
+        return dict(example=dict(example_stroke(canvas), id="stroke-1"),
+                    pose=["time_ms", "x_px", "y_px", "pressure", "ferrule_degrees", "optional_lean"],
+                    pressure_range=[0, 1], lean_range=[-1, 1],
+                    path_example=dict(op="stroke", id="curve-1", path=dict(
+                        cubic=[[w*.2,h*.6],[w*.35,h*.3],[w*.6,h*.3],[w*.8,h*.5]],
+                        duration_ms=350, pressure=[[0,0],[.2,.6],[.8,.55],[1,0]])),
+                    path_controls="A path accepts a polyline or four cubic controls, duration_ms, and constant pressure "
+                                  "or [travel fraction, pressure] knots. The ferrule follows the path broadside. "
+                                  "Set ferrule_deg for a fixed angle, or ferrule_offset_deg and lean. The journal saves timed points.",
+                    controls="Time starts at 0 and increases. Pixels run right and down. Zero pressure lifts "
+                             "the brush. At 0 degrees the ferrule spans left to right. Positive lean bears "
+                             "on the edge at ferrule range 1.")
+    if operation == "wipe":
+        return dict(example=dict(op="wipe", id="wipe-1", fraction=.5),
+                    controls="Remove a fraction from 0 to 1 of the paint held on the implement.")
+    if operation == "wait":
+        return dict(example=dict(op="wait", id="wait-1", seconds=10),
+                    controls="Advance the painting's drying clock in seconds.")
+    if operation == "inventory":
+        return dict(example=dict(op="inventory"), returns="Retained paint. Pass brush or tool to inspect another implement.")
+    if operation in STROKE_EDIT_EXAMPLES:
+        return dict(example=dict(op=operation, stroke=example_stroke(canvas), **STROKE_EDIT_EXAMPLES[operation]),
+                    returns="The edited stroke, ready to preview or paint.")
+    return {}
+
+
+def operation_detail(operation, config, selector):
+    if not isinstance(operation, str) or operation not in discovery.OPERATIONS:
+        raise discovery.DiscoveryError(f"choose a painting operation from {', '.join(discovery.OPERATIONS)}",
+                                       "unknown_operation", "operation")
+    card = dict(operation=operation, **discovery.operation_summary(operation), **painting_request(operation, config))
+    if selector:
+        family = config["tools"][selector["tool"]]["kind"] if "tool" in selector else "flat"
+        if operation not in discovery.implement_operations(family, BRUSH_STROKE_EDITORS):
+            if family == "pad" and operation == "load":
+                raise discovery.DiscoveryError("a wiping pad acquires its load from the canvas", "unsupported_implement", "tool",
+                                               discovery.lookup(operation="stroke", **selector))
+            raise discovery.DiscoveryError(f"{operation} does not select a {family}", "unsupported_implement", "operation",
+                                           discovery.lookup(**selector))
+        card.update(selector, family=family)
+        if operation in ("load", "stroke", "wipe", "inventory"):
+            if family == "brayer":
+                name = selector["tool"]
+                card.update(brayer_example(operation, name, config["tools"][name], config["canvas"]))
+            card["example"].update(selector)
+            if "path_example" in card:
+                card["path_example"].update(selector)
+            if operation == "stroke" and "tool" in selector:
+                card["controls"] = discovery.MARKS[family] + " " + (
+                    gesture_discovery.BRAYER_MOTION if family == "brayer" else gesture_discovery.TOOL_LEAN[family])
+                if family == "brayer":
+                    card["lean_range"] = [0, 0]
+                    card["path_controls"] = "Use a polyline or four cubic controls that expand to valid axle poses. " + card["controls"]
+            if "tool" in selector and operation == "load" and family != "brayer":
+                card["controls"] = "Choose a #rrggbb color, a fractional amount, optional tracer and replace or topup mode."
+            if "tool" in selector:
+                for key in ("optional_brush_fields", "volume_dose", "calibrated_dose"):
+                    card.pop(key, None)
+        elif operation in STROKE_EDITS:
+            card["example"]["stroke"] = proposed_stroke(config, selector)
+    elif operation in ("load", "stroke", "wipe", "inventory"):
+        for name, spec in config.get("tools", {}).items():
+            if spec["kind"] == "brayer":
+                card.setdefault("brayers", {})[name] = brayer_example(operation, name, spec, config["canvas"])
+    if operation == "stroke":
+        card.update(gesture_discovery.stroke_detail(config, selector))
+    elif operation in STROKE_EDITS:
+        required, optional = BRUSH_STROKE_EDITORS[operation][1:] if operation != "resample" else ((), ("hz",))
+        card.update(gesture_discovery.edit_detail(operation, config, selector, required, optional))
+        if operation == "move-stroke":
+            brush = selector.get("brush", discovery.default_brush(config))
+            card["example"]["by_widths"] = [0, min(.5, .25 * config["canvas"]["height"] / config["brushes"][brush])]
+    elif operation == "inventory":
+        card.update(discovery.inventory_detail(config, selector))
+    elif operation in ("load", "wipe"):
+        card.update(charge_discovery.charge_detail(operation, config, selector))
+    elif operation == "preview-stroke":
+        card.update(preview_discovery.preview_detail(config, selector, proposed_stroke(config, selector),
+                                                     MAX_PREVIEW_VARIANTS, MAX_PREVIEW_COMPARISON_PIXELS,
+                                                     PREVIEW_DIVIDER_WIDTH))
+    elif operation == "keep-preview":
+        card.update(preview_discovery.keep_detail())
+    else:
+        card.update(discovery.session_detail(operation, config))
+    card.update(passage_help.reading_detail(operation, config, selector))
+    return card
 
 
 def physical_panel(canvas):
@@ -531,13 +623,37 @@ def physical_panel(canvas):
     return dict(cell_pitch_um=1000 * mm, canvas_mm=[canvas["width"] * mm, canvas["height"] * mm])
 
 
-def capabilities(config=None, history_engine=None, *, operation=None):
+def capabilities(config=None, history_engine=None, *, operation=None, brush=None, tool=None, configuration=None, field=None):
     """Describe released choices and, optionally, a journal's fixed setup."""
-    cards = painting_requests(config if config is not None else oil_starter())
+    if configuration is not None:
+        if any(value is not None for value in (operation, brush, tool)):
+            raise ConfigurationError("Choose a configuration separately from a painting operation", "configuration",
+                                     configuration_request("setup"), "incompatible_selectors")
+        if configuration == "study":
+            return study_description(config, history_engine, field)
+        if configuration != "setup":
+            raise ConfigurationError("Choose configuration setup for a blank kit or study for a portable painting", "configuration",
+                                     configuration_request("setup"), "unknown_configuration")
+        return setup_description(oil_starter(), field)
+    if field is not None:
+        raise ConfigurationError("Choose a configuration to describe a field", "field",
+                                 configuration_request("setup"), "missing_configuration")
+    setup = config if config is not None else oil_starter()
+    if brush is not None and tool is not None:
+        raise discovery.DiscoveryError("choose either a brush or a tool", "conflicting_selectors", "tool")
+    selector = {}
+    if brush is not None:
+        if not isinstance(brush, str) or brush not in setup["brushes"]:
+            raise discovery.DiscoveryError("unknown brush", "unknown_brush", "brush")
+        selector = dict(brush=brush)
+    if tool is not None:
+        if not isinstance(tool, str) or tool not in setup.get("tools", {}):
+            raise discovery.DiscoveryError("unknown wet tool", "unknown_tool", "tool")
+        selector = dict(tool=tool)
     if operation is not None:
-        if not isinstance(operation, str) or operation not in cards:
-            raise ValueError(f"choose a painting operation from {', '.join(cards)}")
-        return dict(operation=operation, **cards[operation])
+        return operation_detail(operation, setup, selector)
+    if selector:
+        return charge_discovery.implement_card(setup, selector, BRUSH_STROKE_EDITORS)
     saved = None
     if config is not None:
         canvas = config["canvas"]
@@ -546,7 +662,7 @@ def capabilities(config=None, history_engine=None, *, operation=None):
         saved = dict(
             engine=history_engine,
             format=config["format"],
-            default_brush="flat" if "flat" in widths else next(iter(widths)),
+            default_brush=discovery.default_brush(config),
             canvas_px=[canvas["width"], canvas["height"]],
             brushes={name: dict(width=width, profile=profiles.get(name))
                      for name, width in widths.items()},
@@ -560,16 +676,23 @@ def capabilities(config=None, history_engine=None, *, operation=None):
     return dict(
         guide=TOOL_MAP_GUIDE,
         saved_journal=saved,
-        painting_operations=list(cards),
+        painting_operations=painting_operations(setup),
+        directory=discovery.directory(),
+        implements=charge_discovery.implements(setup),
+        command_help=discovery.COMMAND_HELP,
         describe=dict(op="capabilities", operation="stroke"),
         edits="Give each direct edit its own id. Use brush or tool to name an implement, or omit both for the journal's default brush.",
         revision_commands={"single_stroke": "revise-stroke", "stroke_group": "revise-strokes"},
         fresh_study=dict(
             format=runtime.FORMAT,
+            implement_families=charge_discovery.fresh_implement_families(),
             studio_setup=dict(command="serve work/painting.sqlite --setup FILE", units="native canvas pixels",
+                              describe=configuration_request("setup"),
+                              describe_command="python3 paint.py capabilities --configuration setup",
                               native_scale="20 px per millimetre on the starter cotton. A 420 × 300 panel is 21 × 15 mm.",
                               brush_width_px=[4 * runtime.MIN_BRUSH_WIDTH_UNITS, 1024],
                               wet_tool_width_and_depth_px=[4, 1024],
+                              wet_tool_width_and_depth_kinds=["knife", "pad", "sponge"],
                               example={"canvas":{"width":420, "height":300, "paper":"#384542"},
                                        "brushes":{"flat":60, "detail":2.5}}, optional=["brush_profiles","tools"]),
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
@@ -579,6 +702,7 @@ def capabilities(config=None, history_engine=None, *, operation=None):
                                  "rolling":{"version":1, "radius_px":10.185916357881302,
                                             "sectors":64, "compliance_um":100}}),
             knife_profiles=sorted(runtime.KNIFE_PROFILES),
+            describe=configuration_request("study"),
             study_schema="engine/engine.py#config_of",
             action_schema="engine/engine.py#Engine.apply",
             wet_tool_action_schema="engine/engine.py#Engine.apply_wet_tool",
@@ -705,7 +829,10 @@ def new_session(path, document):
         with session_engine(document) as engine:
             digest=revision_id(ENGINE_ID,encode(engine.config))
             for rev, action in enumerate(actions, 1):
-                engine.apply(action)
+                try:
+                    engine.apply(action)
+                except (KeyError, TypeError, ValueError) as error:
+                    raise action_rejection(action, rev - 1, error, engine.config) from error
                 body=encode(action)
                 digest=revision_id(digest,body)
                 db.execute("INSERT INTO events VALUES (?,?,?,?,?)",
@@ -761,6 +888,58 @@ def preview_comparison(width, height, panels):
             for start in range(0, height * stride, stride))
     width = width * len(panels) + (len(panels) - 1) * PREVIEW_DIVIDER_WIDTH
     return png((width, height, b"".join(rows)))
+
+
+def prepare_preview_variants(message, config):
+    batch = "variants" in message
+    if batch:
+        if "actions" in message:
+            raise preview_discovery.trial_error("preview-stroke accepts either actions or variants",
+                                                "variants", "conflicting_fields")
+        variants = message["variants"]
+        if not isinstance(variants, list) or not 1 <= len(variants) <= MAX_PREVIEW_VARIANTS:
+            raise preview_discovery.trial_error(f"preview variants must be an array of 1 to {MAX_PREVIEW_VARIANTS} entries",
+                                                "variants")
+        labels = set()
+        for index, variant in enumerate(variants):
+            path = f"variants[{index}]"
+            try:
+                fields(variant, ("label", "actions"), "preview variant")
+            except ValueError as exc:
+                if str(exc).startswith("unknown preview variant fields: "):
+                    field = discovery.unknown_field(exc, variant, path)
+                    raise preview_discovery.trial_error(exc, field, "unknown_field") from exc
+                raise preview_discovery.trial_error(exc, path) from exc
+            label = variant.get("label")
+            if not isinstance(label, str) or not label.strip() or label in labels:
+                raise preview_discovery.trial_error("preview variant labels must be nonempty and unique", path + ".label",
+                                                    "invalid_value" if "label" in variant else "missing_field")
+            labels.add(label)
+    else:
+        variants = [message]
+    prepared = []
+    sequence_rule = "preview actions must end in one stroke, optionally preceded by loads or wipes"
+    for index, variant in enumerate(variants):
+        path = f"variants[{index}].actions" if batch else "actions"
+        actions = variant.get("actions")
+        if not isinstance(actions, list) or not actions:
+            raise preview_discovery.trial_error(sequence_rule, path, "invalid_value" if "actions" in variant else "missing_field")
+        for i, action in enumerate(actions):
+            if not isinstance(action, dict):
+                raise preview_discovery.trial_error(sequence_rule, f"{path}[{i}]")
+            allowed = ("stroke",) if i == len(actions) - 1 else ("load", "wipe")
+            if action.get("op") not in allowed:
+                raise preview_discovery.trial_error(sequence_rule, f"{path}[{i}].op",
+                                                    "invalid_value" if "op" in action else "missing_field")
+        prepared.append(dict(label=variant.get("label"), authored=actions, path=path))
+    for entry in prepared:
+        actions = entry["authored"]
+        try:
+            stroke = expand_stroke_path(actions[-1])
+        except (ValueError, TypeError, KeyError) as exc:
+            raise preview_discovery.nested_error(exc, actions[-1], f"{entry['path']}[{len(actions) - 1}]", config) from exc
+        entry["actions"] = [*actions[:-1], stroke]
+    return prepared
 
 
 class Session:
@@ -869,10 +1048,10 @@ class Session:
         actual, digest = (row["rev"], row["digest"]) if row is not None else (self.revision, self.digest)
         if revision is not None and revision != actual:
             self.verify_pending_history()
-            raise ValueError(f"expected revision {revision}, current revision is {actual}")
+            raise discovery.StaleHead(f"expected revision {revision}, current revision is {actual}", "if_revision")
         if parent is not None and parent != digest:
             self.verify_pending_history()
-            raise ValueError("parent revision id differs from the current painting")
+            raise discovery.StaleHead("parent revision id differs from the current painting", "if_revision_id")
 
     def apply_paint(self, action):
         engine = self.engine
@@ -1038,32 +1217,10 @@ class Session:
         fields(message, ("op", "actions", "variants", "overlay", "crop", "light", "guard_crop",
                          "if_revision", "if_revision_id"), "preview-stroke")
         batch = "variants" in message
-        if batch:
-            if "actions" in message:
-                raise ValueError("preview-stroke accepts either actions or variants")
-            variants = message["variants"]
-            if not isinstance(variants, list) or not 1 <= len(variants) <= MAX_PREVIEW_VARIANTS:
-                raise ValueError(f"preview variants must be an array of 1 to {MAX_PREVIEW_VARIANTS} entries")
-            labels = set()
-            for variant in variants:
-                fields(variant, ("label", "actions"), "preview variant")
-                label = variant.get("label")
-                if not isinstance(label, str) or not label.strip() or label in labels:
-                    raise ValueError("preview variant labels must be nonempty and unique")
-                labels.add(label)
-        else:
-            variants = [dict(actions=message.get("actions"))]
-        for variant in variants:
-            actions = variant.get("actions")
-            if (not isinstance(actions, list) or not actions
-                    or any(not isinstance(action, dict) for action in actions)
-                    or any(action.get("op") not in ("load", "wipe") for action in actions[:-1])
-                    or actions[-1].get("op") != "stroke"):
-                raise ValueError("preview actions must end in one stroke, optionally preceded by loads or wipes")
-        variants = [dict(v, actions=[*v["actions"][:-1], expand_stroke_path(v["actions"][-1])]) for v in variants]
+        variants = prepare_preview_variants(message, self.config)
         overlay_requested = message.get("overlay", False)
         if not isinstance(overlay_requested, bool):
-            raise ValueError("preview overlay must be a boolean")
+            raise preview_discovery.trial_error("preview overlay must be a boolean", "overlay")
         revision_guard = message.get("if_revision")
         if revision_guard is not None:
             number(revision_guard, "if_revision", 0, 2**53-1, True)
@@ -1077,13 +1234,18 @@ class Session:
         width, height = crop[2:] if crop is not None else (canvas["width"], canvas["height"])
         comparison_width = width + len(variants) * (width + PREVIEW_DIVIDER_WIDTH)
         if batch and comparison_width * height > MAX_PREVIEW_COMPARISON_PIXELS:
-            raise ValueError("preview comparison is too large; choose a smaller crop")
+            raise preview_discovery.trial_error("preview comparison is too large; choose a smaller crop", "crop", "comparison_size")
         guard_fields = ("amount", "free_surface_um") if "ground_map" in canvas else ("amount",)
         results, after_panels, overlay_panels = [], [], []
         with tempfile.TemporaryFile() as snapshot:
             with self.db:
                 self.db.execute("BEGIN")
-                self.check_edit_head(revision_guard, message.get("if_revision_id"))
+                try:
+                    self.check_edit_head(revision_guard, message.get("if_revision_id"))
+                except discovery.StaleHead as exc:
+                    retry = {k: v for k, v in message.items() if k not in ("if_revision", "if_revision_id")}
+                    raise discovery.DiscoveryError(str(exc), "stale_revision", exc.field, dict(op="context"),
+                                                   retry_preview=retry) from exc
                 self.sync()
                 reference = self.engine
                 revision, digest = self.revision, self.digest
@@ -1098,8 +1260,12 @@ class Session:
                 snapshot.seek(0)
                 with session_engine(self.config) as trial:
                     restore_paint_state(trial, snapshot, tracer_in_use)
-                    for action in variant["actions"]:
-                        trial.apply(action)
+                    for i, action in enumerate(variant["actions"]):
+                        try:
+                            trial.apply(action)
+                        except (ValueError, TypeError, KeyError) as exc:
+                            path = f"{variant['path']}[{i}]"
+                            raise preview_discovery.nested_error(exc, variant["authored"][i], path, self.config) from exc
                     after = trial.pixels(crop, light=light)[2]
                     overlay = bytearray(after) if overlay_requested else None
                     result = dict(rgb_change=preview_rgb_change(before[2], after, rectangle, overlay),
@@ -1150,8 +1316,8 @@ class Session:
             fields(message, ("op", "action_revision"), op)
             return self.context(message.get("action_revision"))
         if op == "capabilities":
-            fields(message, ("op", "operation"), op)
-            return capabilities(self.config, self.history_engine, operation=message.get("operation"))
+            fields(message, ("op", "operation", "brush", "tool", "configuration", "field"), op)
+            return capabilities(self.config, self.history_engine, **{k: v for k, v in message.items() if k != "op"})
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
@@ -1161,15 +1327,24 @@ class Session:
             fields(message, ("op", "token"), op)
             token = message.get("token")
             if not isinstance(token, str) or len(token) != 64 or any(c not in "0123456789abcdef" for c in token):
-                raise ValueError("send the keep object returned by preview-stroke")
+                raise discovery.DiscoveryError("send the keep object returned by preview-stroke",
+                    "invalid_value" if "token" in message else "missing_field", "token", discovery.lookup(operation="keep-preview"))
             try:
                 receipt = (self.previews / "choices" / (token + ".json")).read_bytes()
             except FileNotFoundError:
-                raise ValueError("This journal has no stored copy of that preview. Preview the stroke again.") from None
+                raise discovery.DiscoveryError("This journal has no stored copy of that preview. Preview the stroke again.",
+                    "missing_preview", "token", discovery.lookup(operation="preview-stroke")) from None
             if hashlib.sha256(receipt).hexdigest() != token:
-                raise ValueError("preview receipt differs from the original choice")
+                raise discovery.DiscoveryError("preview receipt differs from the original choice", "changed_preview",
+                                               "token", discovery.lookup(operation="preview-stroke"))
             choice = json.loads(receipt)
-            result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
+            try:
+                result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
+            except discovery.StaleHead as exc:
+                raise discovery.DiscoveryError(str(exc), "stale_preview", "token", dict(op="context"),
+                    retry_preview=dict(op="preview-stroke", actions=choice["actions"]),
+                    retry_note="The choice receipt stores the paint actions. Reapply your previous crop, guard_crop, "
+                               "light and overlay to compare the same view at the new head.") from exc
             return result
         if op in STROKE_EDITS:
             stroke = message.get("stroke")
@@ -1633,6 +1808,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         raise ValueError("choose --setup for a blank studio or --study for a complete saved study")
     create = not path.exists()
     document = read(initial) if initial is not None else None
+    if initial is not None and not isinstance(document, dict):
+        raise ConfigurationError("The study must be a JSON object", "study", configuration_request("study"))
     if oil or oil_fast or studio_setup is not None or (initial is None and create):
         document = oil_starter(leveling=oil, scumble=scumble_relief)
         if studio_setup is not None:
@@ -1640,13 +1817,24 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
     if create:
         try:
             new_session(path, document)
+        except ConfigurationError:
+            raise
+        except (KeyError, TypeError, ValueError) as error:
+            if initial is not None:
+                raise study_rejection(document, error) from error
+            raise
         except FileExistsError:
             pass
     session = Session(path, checkpoint_budget=budget, auto_checkpoint=automatic, progress=progress)
     bridge = None
     try:
         if document is not None:
-            requested=config_of(document)
+            try:
+                requested=config_of(document)
+            except (KeyError, TypeError, ValueError) as error:
+                if initial is not None:
+                    raise study_rejection(document, error) from error
+                raise
             if (oil_fast or studio_setup is not None) and "buried_optics" not in session.config.get("wet_rework", {}):
                 # Saved studio journals retain the layer model under which the paint was applied.
                 requested["wet_rework"].pop("buried_optics", None)
@@ -1697,6 +1885,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         send(dict(ok=True, session=str(path.resolve()), discover=dict(op="capabilities"), **ready))
         quit_requested = False
         for line in sys.stdin:
+            msg = None
             try:
                 msg = json.loads(line)
                 if msg == {"op":"quit"}:
@@ -1704,7 +1893,10 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                     break
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
-                response = dict(ok=False, error=str(exc))
+                if isinstance(exc, ConfigurationError):
+                    response = dict(ok=False, error=exc.cli_message(path), **exc.guidance())
+                else:
+                    response = discovery.error_reply(msg, exc, session.config)
             send(response)
         # A quit acknowledgement guarantees that the next painter can already
         # use a completed save. EOF also ends a healthy interactive session.
@@ -1883,6 +2075,11 @@ def main():
                           description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
+    implement = caps.add_mutually_exclusive_group()
+    implement.add_argument("--brush", help="look up a brush by its saved name")
+    implement.add_argument("--tool", help="look up a wet tool by its saved name")
+    caps.add_argument("--configuration", help="describe creation settings for a fresh painting (setup or study)")
+    caps.add_argument("--field", help="focus on a field path in the selected configuration")
     revise = sub.add_parser("revise-stroke", help="fork, edit one stroke, replay later actions and compare native crops")
     revise.add_argument("session", type=Path)
     revise.add_argument("destination", type=Path, help="new directory for the edited journal and comparison")
@@ -1985,21 +2182,35 @@ def main():
     elif a.op=="serve":
         setup = None
         if a.setup is not None:
-            setup = json.loads(a.setup) if a.setup.lstrip().startswith("{") else read(Path(a.setup))
-            if not isinstance(setup, dict):
-                raise ValueError("--setup needs a JSON object")
-        serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
-              live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics,
-              ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief, studio_setup=setup)
+            try:
+                setup = json.loads(a.setup) if a.setup.lstrip().startswith(("{", "[")) else read(Path(a.setup))
+                if not isinstance(setup, dict):
+                    raise ValueError("--setup needs a JSON object")
+            except (ValueError, OSError) as error:
+                raise ConfigurationError(str(error), "setup", configuration_request("setup")) from error
+        try:
+            serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
+                  live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics,
+                  ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief, studio_setup=setup)
+        except (KeyError, TypeError, ValueError) as error:
+            if setup is not None:
+                rejection = setup_rejection(setup, oil_starter(leveling=a.oil), error)
+                if rejection is not None:
+                    raise rejection from error
+            raise
     elif a.op=="context":
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))
     elif a.op=="capabilities":
-        if a.session is None:
-            result = capabilities(operation=a.operation)
-        else:
-            with closing(connect(a.session, read_only=True)) as db:
-                result = capabilities(*load_meta(db), operation=a.operation)
+        selectors = dict(operation=a.operation, brush=a.brush, tool=a.tool, configuration=a.configuration, field=a.field)
+        try:
+            if a.session is None:
+                result = capabilities(**selectors)
+            else:
+                with closing(connect(a.session, read_only=True)) as db:
+                    result = capabilities(*load_meta(db), **selectors)
+        except (ConfigurationError, discovery.DiscoveryError) as exc:
+            raise ValueError(exc.cli_message(a.session)) from exc
         print(encode(result))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)
