@@ -101,6 +101,8 @@ To slow down one part of a stroke, run `python3 paint.py retime studies/artist-f
 
 To change just the pressure, run `python3 paint.py set-pressure studies/artist-flat.json lighter.json --at 5 --peak 0.31`. This scales one stroke’s pressure profile, including its lift. The path, roll, lean and timing stay fixed. A journal can preview the edit before a fork. [Brush inventory and matched receiver prints](../outputs/paint-physics/Print-pressure.md)
 
+When a light pull joins highlights that should read as separate marks, try a brief full release at each intended break. Taper into and out of it at neighboring poses. Edit only those pressures in a journal fork, with the pressure-displacement setting and the rest of the gesture held fixed. Compare the breaks and later prints from that charge. The shorter contact can leave more paint available for those prints. [Matched painting and replay](../outputs/paint-physics/Depleted-tail-diagnostic.md#put-the-break-at-a-deliberate-release)
+
 After a wet pickup, a light first landing can save color for the following stroke. On the same loaded-blue pickup, changing the first peak pressure from 0.31 to 0.93 moved most of the visible blue into that first print. Both paths and the second pressure curve stayed fixed. [Matched pressure edits and two clean prints](../outputs/paint-physics/Support-handoff.md#directing-the-next-print)
 
 ### Drying, ground and experimental contact settings
