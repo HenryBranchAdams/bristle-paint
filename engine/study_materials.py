@@ -53,7 +53,7 @@ def ground_schema():
                 "full_indent_um", "paint_unit_um", "height_um_f32le"))
 
 
-def canvas_schema():
+def light_schema(description):
     light = {
         "azimuth_deg": quantity("Light direction in the canvas plane, from positive x toward positive y.",
                                 "degrees", -360, 360),
@@ -62,6 +62,10 @@ def canvas_schema():
         "ambient": quantity("Fraction of ambient illumination. At 1, relief shading disappears.",
                             "fraction", 0, 1),
     }
+    return object_schema(description, light, light, examples=[dict(azimuth_deg=218, elevation_deg=32, ambient=.55)])
+
+
+def canvas_schema():
     return object_schema(
         "The fixed material grid, support and optional physical ground and lighting. Width × height must be "
         "at most 8,388,608 native pixels. Canvas x increases right and y increases down.",
@@ -75,9 +79,8 @@ def canvas_schema():
                                      "brush and the pitch used for pressure sampling.", "pixels / material unit",
                                      1, 8, integer=True, default=1),
          "ground_map": ground_schema(),
-         "light": object_schema("Default raking light for viewing this mapped surface. Requires ground_map. "
-                                "Omit to use the standard view.", light, light,
-                                examples=[dict(azimuth_deg=218, elevation_deg=32, ambient=.55)])},
+         "light": light_schema("Default raking light for viewing this mapped surface. Requires ground_map. "
+                               "Omit to use the standard view.")},
         ("width", "height"), dependentRequired={"light": ["ground_map"]})
 
 
