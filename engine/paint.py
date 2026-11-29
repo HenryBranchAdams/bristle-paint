@@ -45,6 +45,7 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 RECENT_COMPATIBLE_ENGINES = (
+    "569ec3b5203ae2dd263751262db931f622b614a3489910b20fa2a4619242115e",  # RGB density coating
     "e5d8f13cbde7e627be93761e67b9f3cbdafab1c4dea420177f75c0ec11455bf9",  # metered studio flat
     "1a2ce3e5f8300e70a024e3d6fac79b462ac06076c858a4fc35c4f505fb866585",  # independent receding tips
     "277fc1f111aaf09ee2b00f0b84df6ace2f51cc75f8f5f897fc28232a16e8ad70",  # last coated-contact starter

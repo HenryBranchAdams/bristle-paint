@@ -32,24 +32,24 @@ struct CoatOptics {
         return {additive.r+ground.r*transmission.r,additive.g+ground.g*transmission.g,
                 additive.b+ground.b*transmission.b};
     }
-    Color render(float scale,Color ground,const Paint &wet={},float wet_film=0) const {
+    Color render(CoatingResponse response,Color ground,const Paint &wet={},float wet_film=0) const {
         Color under=prefix(ground);
         if (amount && same(last,wet.color))
-            return optics.coat(under,last,float(amount+wet.amount),float(film+wet_film),scale);
-        return optics.coat(optics.coat(under,last,float(amount),float(film),scale),wet.color,wet.amount,wet_film,scale);
+            return optics.coat(under,last,float(amount+wet.amount),float(film+wet_film),response);
+        return optics.coat(optics.coat(under,last,float(amount),float(film),response),wet.color,wet.amount,wet_film,response);
     }
-    void fold_last(float scale) {
+    void fold_last(CoatingResponse response) {
         if (!amount) return;
-        auto white=optics.coat({1,1,1},last,float(amount),float(film),scale);
-        auto black=optics.coat({},last,float(amount),float(film),scale);
-        additive=optics.coat(additive,last,float(amount),float(film),scale);
+        auto white=optics.coat({1,1,1},last,float(amount),float(film),response);
+        auto black=optics.coat({},last,float(amount),float(film),response);
+        additive=optics.coat(additive,last,float(amount),float(film),response);
         transmission={transmission.r*(white.r-black.r),transmission.g*(white.g-black.g),
                       transmission.b*(white.b-black.b)};
         amount=film=0;
     }
-    void add(float scale,double q,double thin,Color color,bool record) {
+    void add(CoatingResponse response,double q,double thin,Color color,bool record) {
         if (q<=0) return;
-        if (amount && !same(color,last)) fold_last(scale);
+        if (amount && !same(color,last)) fold_last(response);
         last=color;
         amount+=q;
         film+=thin;
@@ -59,8 +59,8 @@ struct CoatOptics {
             else history->push_back({q,color.tracer});
         }
     }
-    void over(float scale,CoatOptics &&top) {
-        fold_last(scale);
+    void over(CoatingResponse response,CoatOptics &&top) {
+        fold_last(response);
         top.additive=top.prefix(additive);
         top.transmission={transmission.r*top.transmission.r,transmission.g*top.transmission.g,
                           transmission.b*top.transmission.b};
@@ -76,10 +76,10 @@ struct FixedCoat : CoatOptics {
     double last_wet=-1;
     float last_at=0, expires=0;
 
-    void over(float scale,FixedCoat &&top) {
+    void over(CoatingResponse response,FixedCoat &&top) {
         last_at=top.last_at;
         expires=top.expires;
-        CoatOptics::over(scale,std::move(top));
+        CoatOptics::over(response,std::move(top));
         last_wet=-1; // The transport kernel will also mix the mobile stores.
     }
 };
@@ -92,16 +92,16 @@ struct BuriedCoat {
     Color color{};
     double wet=0, film=0;
 
-    Color render(float scale,Color under) const {
-        return fixed.render(scale,under,{float(wet),color},float(film));
+    Color render(CoatingResponse response,Color under) const {
+        return fixed.render(response,under,{float(wet),color},float(film));
     }
 
-    void add_on_top(float scale,BuriedCoat &&top) {
+    void add_on_top(CoatingResponse response,BuriedCoat &&top) {
         const double total=wet+top.wet;
         if (top.wet>0) color=wet>0 ? mix(color,top.color,float(top.wet/total)) : top.color;
         wet=total;
         film+=top.film;
-        fixed.over(scale,std::move(top.fixed));
+        fixed.over(response,std::move(top.fixed));
     }
 };
 

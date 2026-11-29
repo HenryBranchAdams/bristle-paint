@@ -124,6 +124,7 @@ def binding():
         "bp_contact_clock": (None, [ptr, integer]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
+        "bp_uniform_extinction": (integer, [ptr]),
         "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_deposition_clock": (None, [ptr]),
         "bp_legacy_aging": (None, [ptr]),
@@ -332,7 +333,7 @@ def light_config(light, canvas):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "tools", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "coat_extinction", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -414,6 +415,10 @@ def config_of(document):
             tools_config[name] = tool
         if tools_config:
             config["tools"] = dict(sorted(tools_config.items()))
+    if "coat_extinction" in document:
+        if document["coat_extinction"] != "uniform-rgb-v1" or document["format"] != FORMAT:
+            raise ValueError("coat_extinction requires uniform-rgb-v1 and bristle-paint/2")
+        config["coat_extinction"] = document["coat_extinction"]
     if "optical_depth_scale" in document:
         config["optical_depth_scale"] = number(document["optical_depth_scale"], "optical depth scale", 1e-6, 1e6)
     if "retained_bend_mm" in document:
@@ -582,6 +587,8 @@ class Engine:
                                          self.pixels_per_unit)
         if not self.handle:
             raise MemoryError("could not allocate the canvas")
+        if "coat_extinction" in c and not self.lib.bp_uniform_extinction(self.handle):
+            raise ValueError("could not set coat extinction before painting")
         if "optical_depth_scale" in c:
             if not self.lib.bp_set_optical_depth(self.handle, c["optical_depth_scale"]):
                 raise ValueError("could not set optical depth before painting")
