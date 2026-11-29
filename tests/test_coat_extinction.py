@@ -1,14 +1,19 @@
-"""Check the thin-film hue, material fields and cured single-pigment coating."""
+"""Check thin-film hue, material fields and saved coat response."""
+from contextlib import closing
+import gzip
 import json
 from pathlib import Path
-import sqlite3
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-from engine import ENGINE_ID, Engine, config_of
-from paint import load_meta, setup
+from engine import Engine, config_of, encode, png
+import paint
+
+from test_relief_replay import cli
 
 
 class CoatExtinction(unittest.TestCase):
@@ -46,21 +51,89 @@ class CoatExtinction(unittest.TestCase):
         self.assertLessEqual(max_excess(wet), 1)
         self.assertLessEqual(max_excess(overpainted), 1)
 
-    def test_saved_kernel_must_support_coat_extinction(self):
-        previous_engine = "569ec3b5203ae2dd263751262db931f622b614a3489910b20fa2a4619242115e"
-        study = dict(format="bristle-paint/2", canvas=dict(width=48, height=64))
-        uniform = dict(study, coat_extinction="uniform-rgb-v1")
-        with sqlite3.connect(":memory:") as db:
-            db.row_factory = sqlite3.Row
-            setup(db, uniform)
-            self.assertEqual(load_meta(db), (config_of(uniform), ENGINE_ID))
+    def test_compatible_build_reopens_and_continues_coat_extinction_journal(self):
+        actions = [dict(op="load", color="#2c509a", amount=.83),
+                   dict(op="stroke", points=[[0, 5, 12, .75, 90], [180, 51, 14, .65, 90],
+                                             [220, 58, 14, 0, 100]])]
+        next_stroke = dict(op="stroke", points=[[0, 6, 26, .67, 85], [150, 54, 26, .55, 85],
+                                                [190, 60, 25, 0, 95]])
+        study = dict(format="bristle-paint/2", canvas=dict(width=72, height=40),
+                     brushes={"flat": 12}, coat_extinction="uniform-rgb-v1", actions=actions)
+        # Use the released extinction-capable identity even when the running
+        # engine has since changed. Only the writing identity is simulated here.
+        author = paint.COAT_EXTINCTION_JOURNAL_ENGINES[0]
+        with TemporaryDirectory() as temp, Engine(study) as direct:
+            source, branch = (Path(temp) / name for name in ("source.sqlite", "fork.sqlite"))
+            with patch.object(paint, "ENGINE_ID", author):
+                paint.new_session(source, study)
+            before = source.read_bytes()
 
-            db.execute("UPDATE meta SET engine=?", (previous_engine,))
-            with self.assertRaisesRegex(ValueError, "coat_extinction.*saved kernel"):
-                load_meta(db)
+            for action in actions:
+                direct.apply(action)
+            self.assertGreater(direct.stats()["last_stroke"]["deposited"], 0)
+            # Force a distinct running identity even while the native code is
+            # unchanged. Both replay paths run the same kernel on this host.
+            with patch.object(paint, "ENGINE_ID", "a" * 64):
+                with closing(paint.Session(source)) as reopened:
+                    saved = reopened.handle({"op": "capabilities"})["saved_journal"]
+                    self.assertEqual(saved["engine"], author)
+                    self.assertNotEqual(saved["engine"], paint.ENGINE_ID)
+                    self.assertEqual(saved["coat_extinction"], study["coat_extinction"])
+                    self.assertEqual(saved["canvas_px"], [72, 40])
+                    self.assertEqual(saved["brushes"], {"flat": {"width": 12, "profile": None}})
+                    observed = reopened.handle({"op": "observe"})
+                    self.assertEqual(observed["revision"], len(actions))
+                    revision_id = observed["revision_id"]
+                    self.assertEqual(Path(observed["image"]).read_bytes(), png(direct.pixels()))
+                    self.assertEqual(observed["brushes"], direct.stats()["brushes"])
 
-            db.execute("UPDATE meta SET config=?", (json.dumps(config_of(study)),))
-            self.assertEqual(load_meta(db), (config_of(study), previous_engine))
+                self.assertEqual(paint.fork(source, len(actions), branch)["revision"], len(actions))
+                with closing(paint.Session(branch)) as forked:
+                    self.assertEqual(forked.history_engine, author)
+                    self.assertEqual(forked.context()["revision_id"], revision_id)
+                    appended = forked.handle(dict(next_stroke, id="next-pull", if_revision=len(actions),
+                                                  if_revision_id=revision_id))
+                    self.assertEqual(appended["revision"], len(actions) + 1)
+                    self.assertEqual(appended["revision_id"], paint.revision_id(revision_id, encode(next_stroke)))
+                    direct.apply(next_stroke)
+                    self.assertGreater(direct.stats()["last_stroke"]["deposited"], 0)
+                    self.assertEqual(Path(appended["image"]).read_bytes(), png(direct.pixels()))
+                    self.assertEqual(appended["brushes"], direct.stats()["brushes"])
+            self.assertEqual(source.read_bytes(), before)
+
+    def test_released_journals_cannot_claim_later_settings(self):
+        fixtures = ROOT / "tests/fixtures"
+        cases = (
+            ("recent-journals/103c61a.sqlite.gz", {"coat_extinction": "uniform-rgb-v1"}, "coat_extinction"),
+            ("pre-sponge-defaults.sqlite.gz", {"brush_profiles": {"flat": "firm-sparse-v1"}}, "tools"),
+        )
+        with TemporaryDirectory() as temp:
+            source, altered = (Path(temp) / name for name in ("original.sqlite", "altered.sqlite"))
+            for name, later_settings, setting in cases:
+                with self.subTest(fixture=name):
+                    archive = gzip.decompress((fixtures / name).read_bytes())
+                    source.write_bytes(archive)
+                    original = json.loads(cli("context", source).stdout)
+                    self.assertGreater(original["revision"], 0)
+                    self.assertEqual(source.read_bytes(), archive)
+
+                    altered.write_bytes(archive)
+                    with closing(paint.connect(altered)) as db:
+                        config, saved_engine = paint.load_meta(db)
+                        self.assertEqual(saved_engine, original["history_engine"])
+                        self.assertTrue(later_settings.keys().isdisjoint(config))
+                        db.execute("UPDATE meta SET config=?", (encode({**config, **later_settings}),))
+                    rejected = cli("capabilities", altered, check=False)
+                    self.assertEqual(rejected.returncode, 1)
+                    self.assertIn(f"{setting} unavailable in its saved kernel", rejected.stderr)
+
+            altered.write_bytes(archive)
+            with closing(paint.connect(altered)) as db:
+                db.execute("UPDATE meta SET engine=?", ("0" * 64,))
+            rejected = cli("capabilities", altered, check=False)
+            self.assertEqual(rejected.returncode, 1)
+            self.assertIn("session belongs to another kernel build; export the gesture document to rerender",
+                          rejected.stderr)
 
     def test_unknown_response_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "coat_extinction"):
