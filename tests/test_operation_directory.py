@@ -150,6 +150,32 @@ class OperationDirectory(unittest.TestCase):
                     if reason == "stale_revision":
                         self.assertEqual(next_reply["revision_id"], head["revision_id"])
 
+    def test_unknown_fields_keep_their_spelling_in_direct_and_nested_requests(self):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "painting.sqlite"
+            stroke = dict(op="stroke", points=[[0, 4, 4, .5, 90]])
+            path = dict(polyline=[[4, 4], [9, 4]], pressure=.5, duration_ms=30)
+            invalid_path = dict(op="stroke", path={**path, "pressure, unused": 1})
+            cases = [
+                ({"op": "wipe", "id": "wipe", "fraction": .5, "fraction, unused": .2}, "fraction, unused"),
+                ({"op": "observe", "crop, unused": 1, "crop": [0, 0, 4, 4]}, "crop, unused"),
+                (dict(invalid_path, id="stroke"), "path.pressure, unused"),
+                (dict(op="orient", stroke=invalid_path, rotation_fraction=.5), "stroke.path.pressure, unused"),
+                (dict(op="observe", light={"ambient, unused": .5}), "light.ambient, unused"),
+                (dict(op="preview-stroke", variants=[{"label": "lift", "label, unused": 1, "actions": [stroke]}]),
+                 "variants[0].label, unused"),
+                (dict(op="preview-stroke", actions=[{"op": "wipe", "fraction, unused": .2}, stroke]),
+                 "actions[0].fraction, unused"),
+            ]
+            _, *errors, head = serve(journal, *(req for req, _ in cases), dict(op="context"))
+            self.assertEqual(head["revision"], 0)
+            _, *recovered = serve(journal, *(error["recover"] for error in errors))
+            for (_, field), error, card in zip(cases, errors, recovered, strict=True):
+                with self.subTest(field=field):
+                    self.assertFalse(error["ok"])
+                    self.assertEqual((error["reason"], error["field"]), ("unknown_field", field))
+                    self.assertTrue(card["ok"], card)
+
     def test_session_cards_lead_from_discovery_through_one_wait_to_checkpoint_and_close(self):
         with TemporaryDirectory() as folder:
             journal = Path(folder) / "painting.sqlite"

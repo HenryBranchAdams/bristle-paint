@@ -7,7 +7,7 @@ from typing import Any
 
 from configuration_help import quantity
 from journal_discovery import (HEAD_FIELDS, MARKS, default_brush, edit_fields, implement_operations,
-                               lookup, name_field, request_schema, required_selector)
+                               lookup, name_field, request_schema, required_selector, unknown_field)
 
 
 PROFILE_MARKS = {
@@ -264,7 +264,8 @@ def charge_failure(request: dict, exc: Exception) -> tuple[str, str] | None:
         return "missing_field", "color"
     if error.startswith(("unknown load fields: ", "unknown wipe fields: ", "unknown tool load fields: ",
                          "unknown tool cleaning fields: ")):
-        return "unknown_field", error.partition(" fields: ")[2].split(", ", 1)[0]
+        field = unknown_field(error, request)
+        return ("unknown_field", field) if field is not None else None
     if error == "color must be #rrggbb":
         base_color = request.get("color")
         return "invalid_value", ("donor_color" if isinstance(base_color, str) and

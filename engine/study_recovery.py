@@ -1,4 +1,5 @@
 """Point a rejected study to a field description after the engine has rejected it."""
+import json
 import math
 import re
 
@@ -23,15 +24,21 @@ def action_rejection(action, index, error, config):
             guidance = error_reply(action, error, config)
             if "field" in guidance:
                 # The live validator numbers tuple components with brackets. The study directory uses dots.
-                field = re.sub(r"\[(\d+)\]", r".\1", guidance["field"])
-                if actual != f"{path}.{field}":
-                    actual = f"{path}.{field}"
+                field = guidance["field"]
+                if guidance["reason"] != "unknown_field":
+                    field = re.sub(r"\[(\d+)\]", r".\1", field)
+                native_path = f"{path}.{field}"
+                if actual != native_path and not actual.startswith(native_path + "."):
+                    actual = native_path
                     known = field.split(".", 1)[0] in spec["properties"] and guidance["reason"] != "unknown_field"
                     route = f"{detail}.{field}" if known else detail
             next_op = guidance["recover"].get("operation", op)
+            message = str(error)
             if next_op != op:
                 route = f"actions.{next_op}"
-            return ConfigurationError(str(error), actual, configuration_request("study", route))
+                if "tool" in action:
+                    message += f'. Keep "tool": {json.dumps(action["tool"])} on the {next_op} example.'
+            return ConfigurationError(message, actual, configuration_request("study", route))
     return ConfigurationError(str(error), path + ".op", configuration_request("study", "actions"))
 
 
@@ -86,7 +93,8 @@ def related_study_field(document, message):
         for key in feed:
             if key != "by_brush":
                 return f"brush_feed.{key}", "brush_feed"
-    for path in ("brush_feed.by_brush", "wet_rework.squeeze_depth.by_brush"):
+    for path in ("brush_profiles", "retained_bend_mm", "tip_recession_um", "charge_calibration.capacity_mm3",
+                 "brush_feed.by_brush", "wet_rework.squeeze_depth.by_brush"):
         settings = document
         for part in path.split("."):
             settings = path_value(settings, part)

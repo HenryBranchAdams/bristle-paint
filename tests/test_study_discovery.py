@@ -28,11 +28,42 @@ class StudyDiscovery(unittest.TestCase):
             self.assertEqual(correction.returncode, 0, correction.stderr)
             card = json.loads(correction.stdout)
             self.assertEqual((card["configuration"], card["field"]), ("study", expected_card))
+            return rejected.stderr, card
 
     def test_invalid_pressure_in_a_later_imported_pose_points_to_its_tuple_component(self):
         action = dict(op="stroke", points=[[0, 5, 5, .8, 90], [20, 8, 6, 2, 90]])
         study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12}, actions=[action])
         self.assert_import_correction(study, "actions.0.points.1.3", "actions.stroke.points.<item>.3")
+
+    def test_imported_ferrule_range_identifies_the_rejected_endpoint(self):
+        study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12})
+        cases = [(dict(op="wipe", range=[-.25, .75]), 0),
+                 (dict(op="load", color="#336699", range=[.5, 1.2]), 1)]
+        for action, endpoint in cases:
+            with self.subTest(action=action):
+                self.assert_import_correction(dict(study, actions=[action]), f"actions.0.range.{endpoint}",
+                                              f"actions.{action['op']}.range.{endpoint}")
+
+    def test_an_unknown_imported_key_keeps_its_literal_spelling(self):
+        for key in ("range[0]", "bad[0]", "fraction, unused"):
+            with self.subTest(key=key):
+                study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12},
+                             actions=[{"op": "wipe", key: .2, "fraction": .5}])
+                self.assert_import_correction(study, f"actions.0.{key}", "actions.wipe")
+
+    def test_follow_the_study_stroke_correction_with_the_original_pad(self):
+        study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12},
+                     tools={"linen": {"kind": "pad", "width": 4, "depth": 3, "capacity": 8}})
+        invalid = dict(study, actions=[dict(op="load", color="#ad6343", tool="linen")])
+        message, card = self.assert_import_correction(invalid, "actions.0.tool", "actions.stroke")
+        self.assertIn('"tool": "linen"', message)
+        stroke = dict(card["example"], tool="linen")
+        with TemporaryDirectory() as folder:
+            source = Path(folder) / "corrected.json"
+            source.write_text(json.dumps(dict(study, actions=[stroke])))
+            _, head = exchange(Path(folder) / "corrected.sqlite", dict(op="context", action_revision=1),
+                               options=("--study", source))
+            self.assertEqual((head["revision"], head["selected_action"]["action"]), (1, stroke))
 
     def test_imported_charge_rejections_name_the_input_and_offer_a_supported_operation(self):
         study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12}, brushes={"reed": 8},
@@ -42,14 +73,26 @@ class StudyDiscovery(unittest.TestCase):
                  (dict(load, tool="cloth"), "tool", "actions.stroke"),
                  (dict(load, tool="clot"), "tool", "actions.load.tool"),
                  (dict(load, brush="reedd"), "brush", "actions.load.brush"),
+                 (dict(load, brush="reedd", range=[-.25, .75]), "brush", "actions.load.brush"),
                  (dict(load, amount=.5, volume_mm3=1), "volume_mm3", "actions.load.volume_mm3")]
         for action, field, card in cases:
             with self.subTest(action=action):
                 self.assert_import_correction(dict(study, actions=[action]), f"actions.0.{field}", card)
 
     def test_unconfigured_brush_in_material_settings_links_to_the_named_map(self):
-        study = dict(format="bristle-paint/2", canvas={"width": 24, "height": 12}, brushes={"reed": 8})
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "mapped.sqlite"
+            exported = Path(folder) / "mapped.json"
+            kit = {"canvas": {"width": 24, "height": 12}, "brushes": {"reed": 8}}
+            exchange(journal, options=("--setup", json.dumps(kit)))
+            cli("export", journal, exported)
+            study = json.loads(exported.read_text())
         cases = [
+            (dict(brush_profiles={"reedd": "firm-sparse-v1"}), "brush_profiles"),
+            (dict(retained_bend_mm={"reedd": .1}), "retained_bend_mm"),
+            (dict(tip_recession_um={"reedd": [[0, 0], [1, 20]]}), "tip_recession_um"),
+            (dict(charge_calibration={"base_density_mg_per_mm3": 1.2, "capacity_mm3": {"reedd": 1}}),
+             "charge_calibration.capacity_mm3"),
             (dict(brush_feed={"by_brush": {"reedd": {"wet_length_widths": 1, "recharge_seconds": .4}}}),
              "brush_feed.by_brush"),
             (dict(wet_rework={"full_contact_depth": .7, "squeeze_depth": {"by_brush": {"reedd": .5}}}),
@@ -366,6 +409,19 @@ class StudyDiscovery(unittest.TestCase):
             self.assertEqual(followed.returncode, 0, followed.stderr)
             card = json.loads(followed.stdout)
             self.assertEqual((card["field"], card["saved_journal"]["value"]), ("canvas.width", 27))
+
+            request = dict(op="capabilities", configuration="study", field="canvas.width.extra")
+            session = cli("serve", "--context", "--", journal.name, cwd=journal.parent, commands=json.dumps(request) + "\n")
+            _, error = map(json.loads, session.stdout.splitlines())
+            self.assertFalse(error["ok"])
+            message, command = error["error"].split("\n", 1)
+            self.assertIn("Unknown study field 'canvas.width.extra'", message)
+            _, live = exchange(journal, error["recover"])
+            self.assertTrue(live.pop("ok"))
+            self.assertEqual(live, card)
+            from_message = subprocess.run(shlex.split(command), cwd=journal.parent, text=True, capture_output=True)
+            self.assertEqual(from_message.returncode, 0, from_message.stderr)
+            self.assertEqual(json.loads(from_message.stdout), card)
 
     @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
     def test_study_import_and_live_schema_agree_on_ferrule_ranges_and_later_pose_times(self):

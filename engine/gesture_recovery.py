@@ -1,6 +1,6 @@
 """Attribute a rejected gesture to the field the painter can correct."""
 from gesture_discovery import EDIT_READINGS, points_schema
-from journal_discovery import lookup
+from journal_discovery import lookup, unknown_field
 from pose_clock import MAX_POSES
 
 
@@ -46,7 +46,7 @@ def path_field(path, error):
     if not isinstance(path, dict):
         return "path"
     if error.startswith("unknown stroke path fields: "):
-        return "path." + error.partition(" fields: ")[2].split(", ", 1)[0]
+        return unknown_field(error, path, "path")
     if error.startswith(("a stroke path needs one cubic", "give the stroke either")):
         return "path"
     if error.startswith(("pressure knot", "give 2 to 8192 pressure knots", "path pressure")):
@@ -96,16 +96,16 @@ def gesture_rejection(request, exc, config):
         recovery = lookup(**selector)
     result = dict(recover=recovery)
     if error.startswith(f"unknown {op} fields: "):
-        return dict(result, reason="unknown_field", field=error.partition(" fields: ")[2].split(", ", 1)[0])
+        return dict(result, reason="unknown_field", field=unknown_field(error, request))
     if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
         return dict(result, reason="invalid_value" if "stroke" in request else "missing_field", field="stroke")
     if error in ("unknown brush", "unknown wet tool"):
         key = "brush" if error == "unknown brush" else "tool"
         return dict(reason=f"unknown_{key}", field=prefix + key, recover=lookup())
     if error.startswith(("unknown stroke fields: ", "unknown tool stroke fields: ")):
-        field = error.partition(" fields: ")[2].split(", ", 1)[0]
+        field = unknown_field(error, stroke)
         reason = "unsupported_implement" if field in ("tool", "pressure_displacement") else "unknown_field"
-        return dict(result, reason=reason, field=prefix + field)
+        return dict(result, reason=reason, field=prefix + field if field is not None else None)
     # These controls belong to the outer editor.
     for label, field in EDIT_ERROR_FIELDS.items():
         if editing and error.startswith(label):

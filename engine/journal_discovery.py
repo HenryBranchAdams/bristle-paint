@@ -76,6 +76,17 @@ class StaleHead(ValueError):
         self.field = field
 
 
+def unknown_field(message, value, parent=""):
+    """Match the validator's comma-separated list against complete keys in the submitted object."""
+    names = str(message).partition(" fields: ")[2]
+    if isinstance(value, dict):
+        matches = (key for key in value if names == key or names.startswith(key + ", "))
+        key = max(matches, key=len, default=None)
+        if key is not None:
+            return f"{parent}.{key}" if parent else key
+    return parent or None
+
+
 def session_rejection(request, exc):
     """Identify session controls rejected before, or outside, the painting action."""
     op, error = request["op"], str(exc)
@@ -131,8 +142,7 @@ def error_reply(request, exc, config):
     elif error == "unknown wet tool":
         result.update(reason="unknown_tool", field="tool", recover=lookup())
     elif error.startswith(f"unknown {op} fields: ") and isinstance(request, dict):
-        field = error.partition(" fields: ")[2].split(", ", 1)[0]
-        result.update(reason="unknown_field", field=field)
+        result.update(reason="unknown_field", field=unknown_field(error, request))
     elif isinstance(request, dict) and not known:
         result.update(reason="unknown_operation", field="op")
     if op in ("load", "wipe"):
@@ -146,6 +156,8 @@ def error_reply(request, exc, config):
         result.update(gesture_rejection(request, exc, config))
     if known:
         result.update(session_rejection(request, exc))
+    if result.get("field") is None:
+        result.pop("field", None)
     return result
 
 

@@ -906,9 +906,9 @@ def prepare_preview_variants(message, config):
             try:
                 fields(variant, ("label", "actions"), "preview variant")
             except ValueError as exc:
-                extra = str(exc).partition(" fields: ")[2]
-                if extra:
-                    raise preview_discovery.trial_error(exc, path + "." + extra.split(", ", 1)[0], "unknown_field") from exc
+                if str(exc).startswith("unknown preview variant fields: "):
+                    field = discovery.unknown_field(exc, variant, path)
+                    raise preview_discovery.trial_error(exc, field, "unknown_field") from exc
                 raise preview_discovery.trial_error(exc, path) from exc
             label = variant.get("label")
             if not isinstance(label, str) or not label.strip() or label in labels:
@@ -1893,9 +1893,10 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                     break
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
-                response = discovery.error_reply(msg, exc, session.config)
                 if isinstance(exc, ConfigurationError):
-                    response.update(exc.guidance())
+                    response = dict(ok=False, error=exc.cli_message(path), **exc.guidance())
+                else:
+                    response = discovery.error_reply(msg, exc, session.config)
             send(response)
         # A quit acknowledgement guarantees that the next painter can already
         # use a completed save. EOF also ends a healthy interactive session.
