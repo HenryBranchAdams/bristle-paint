@@ -2,7 +2,7 @@
 mod albedo;
 pub mod appearance;
 
-use albedo::{Albedo, Patch, shared_stride};
+use albedo::RegisteredMap;
 use fframes::{
     rayon::prelude::*,
     three_d::{Aabb, Background, Geometry, Material, Node, Rgb, Scene, Texture, vec2, vec3},
@@ -58,6 +58,7 @@ struct Manifest {
     frames: Vec<Sample>,
     regions: Vec<Region>,
     fields: Vec<Field>,
+    ground_f32le: Option<Field>,
 }
 
 fn registered_regions([w, h]: [usize; 2]) -> Vec<Region> {
@@ -114,6 +115,11 @@ impl Archive {
                     || entry.size > 2_000_000
                     || entry.offset.saturating_add(entry.size as u64) > length
             })
+            || manifest.ground_f32le.as_ref().is_some_and(|field| {
+                field.size == 0
+                    || field.size > w * h * 8 + 1024
+                    || field.offset.saturating_add(field.size as u64) > length
+            })
         {
             return Err("invalid native tile archive".into());
         }
@@ -141,11 +147,7 @@ impl Archive {
         })
     }
 
-    fn read_tile(&self, slot: usize, field: usize) -> Result<Vec<u8>> {
-        let region = &self.manifest.regions[slot];
-        let entry = &self.manifest.fields[field];
-        let [_, _, sw, sh] = region.samples;
-        let pixels = sw * sh;
+    fn read_field(&self, entry: &Field, len: usize) -> Result<Vec<u8>> {
         let mut compressed = vec![0; entry.size];
         {
             let mut stream = self
@@ -155,18 +157,28 @@ impl Archive {
             stream.seek(SeekFrom::Start(entry.offset))?;
             stream.read_exact(&mut compressed)?;
         }
-        let len = pixels * 7;
         let mut data = Vec::with_capacity(len);
         ZlibDecoder::new(compressed.as_slice())
             .take(len as u64 + 1)
             .read_to_end(&mut data)?;
         if data.len() != len || format!("{:x}", Sha256::digest(&data)) != entry.sha256 {
-            return Err(format!("corrupt native tile {field} at slot {slot}").into());
+            return Err("native field failed its size or hash check".into());
         }
         Ok(data)
     }
 
-    fn tile(&self, slot: usize, field: usize, flat: bool) -> Result<(Arc<Geometry>, Vec<u8>)> {
+    fn read_tile(&self, slot: usize, field: usize) -> Result<Vec<u8>> {
+        let [_, _, sw, sh] = self.manifest.regions[slot].samples;
+        self.read_field(&self.manifest.fields[field], sw * sh * 7)
+    }
+
+    fn tile(
+        &self,
+        slot: usize,
+        field: usize,
+        flat: bool,
+        ground: Option<&[f32]>,
+    ) -> Result<PaintTile> {
         let region = &self.manifest.regions[slot];
         let [_, _, sw, sh] = region.samples;
         let pixels = sw * sh;
@@ -191,9 +203,40 @@ impl Archive {
             &heights,
             flat,
         );
+        let roughness = ground.map(|prepared| {
+            let [left, top, _, _] = region.samples;
+            let stride = self.manifest.canvas_wh[0];
+            let mut rgb = Vec::with_capacity(pixels * 3);
+            for (row, surface) in heights.chunks_exact(sw).enumerate() {
+                let start = (top + row) * stride + left;
+                for (&height, &base) in surface.iter().zip(&prepared[start..start + sw]) {
+                    rgb.extend_from_slice(&[0, fresh_oil_roughness(height - base), 0]);
+                }
+            }
+            rgb
+        });
         data.truncate(pixels * 3);
-        Ok((Arc::new(mesh), data))
+        Ok(PaintTile {
+            geometry: Arc::new(mesh),
+            color: data,
+            roughness,
+        })
     }
+}
+
+struct PaintTile {
+    geometry: Arc<Geometry>,
+    color: Vec<u8>,
+    roughness: Option<Vec<u8>>,
+}
+
+fn fresh_oil_roughness(thickness_um: f32) -> u8 {
+    // The loaded endpoint uses sqrt(alpha) from the archived smooth-board oil fit.
+    // The transition from rough primer to continuous oil is a visual estimate.
+    let t = (thickness_um / 80.).clamp(0., 1.);
+    let coverage = t * t * (3. - 2. * t);
+    let alpha = 0.85_f32.powi(2) + (0.1033 - 0.85_f32.powi(2)) * coverage;
+    (255. * alpha.sqrt()).round() as u8
 }
 
 fn geometry(
@@ -248,9 +291,8 @@ fn geometry(
 pub struct Replay {
     archive: Archive,
     meshes: Vec<Option<(usize, Arc<Geometry>)>>,
-    albedo: Albedo,
-    patches: Vec<Patch>,
-    shared: Option<(usize, Arc<Texture>)>,
+    albedo: RegisteredMap,
+    oil: Option<(Vec<f32>, RegisteredMap)>,
     flat: bool,
 }
 
@@ -258,20 +300,50 @@ impl Replay {
     pub fn open(folder: impl AsRef<Path>) -> Result<Self> {
         let archive = Archive::open(folder.as_ref())?;
         let meshes = vec![None; archive.manifest.regions.len()];
-        let albedo = Albedo::new(archive.manifest.canvas_wh);
-        let patches = archive.manifest.regions.iter().map(Patch::tile).collect();
+        let albedo =
+            RegisteredMap::new(archive.manifest.canvas_wh, &archive.manifest.regions, true);
         Ok(Self {
             archive,
             meshes,
             albedo,
-            patches,
-            shared: None,
+            oil: None,
             flat: false,
         })
     }
 
     pub fn samples(&self) -> &[Sample] {
         &self.archive.manifest.frames
+    }
+
+    /// Use the registered ground to derive the paint finish when the capture provides it.
+    pub fn enable_fresh_oil(&mut self) -> Result<()> {
+        let manifest = &self.archive.manifest;
+        if self.oil.is_none()
+            && let Some(field) = &manifest.ground_f32le
+        {
+            let [w, h] = manifest.canvas_wh;
+            let data = self.archive.read_field(field, w * h * 4)?;
+            let ground: Vec<_> = data
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .map(|&b| f32::from_le_bytes(b))
+                .collect();
+            if ground.iter().any(|h| !h.is_finite()) {
+                return Err("nonfinite prepared ground".into());
+            }
+            self.oil = Some((ground, RegisteredMap::new([w, h], &manifest.regions, false)));
+            self.meshes.fill(None);
+        }
+        Ok(())
+    }
+
+    pub fn ground_sha256(&self) -> Option<&str> {
+        self.archive
+            .manifest
+            .ground_f32le
+            .as_ref()
+            .map(|f| f.sha256.as_str())
     }
 
     /// The last recorded material state at or before a committed journal revision.
@@ -403,54 +475,36 @@ impl Replay {
             self.meshes.fill(None);
             self.flat = flat;
         }
+        let ground = self.oil.as_ref().map(|(ground, _)| ground.as_slice());
         let changed: Vec<_> = self
             .meshes
             .par_iter()
             .zip(ids.par_iter())
             .enumerate()
             .filter(|(_, (mesh, id))| mesh.as_ref().is_none_or(|(cached, _)| *cached != **id))
-            .map(|(slot, (_, &id))| {
-                let (geometry, rgb) = archive.tile(slot, id, flat)?;
-                Ok((slot, id, geometry, rgb))
-            })
+            .map(|(slot, (_, &id))| Ok((slot, id, archive.tile(slot, id, flat, ground)?)))
             .collect::<Result<_>>()?;
-        let mut color_changes = Vec::new();
-        for (slot, id, geometry, rgb) in changed {
-            self.meshes[slot] = Some((id, geometry));
-            if let Some(rect) = self.albedo.update(&archive.manifest.regions[slot], &rgb) {
-                color_changes.push(rect);
+        for (slot, id, tile) in changed {
+            self.meshes[slot] = Some((id, tile.geometry));
+            let region = &archive.manifest.regions[slot];
+            self.albedo.update(region, &tile.color);
+            if let (Some((_, map)), Some(roughness)) = (&mut self.oil, tile.roughness) {
+                map.update(region, &roughness);
             }
         }
-        if !color_changes.is_empty() {
-            self.shared = None;
-            for patch in &mut self.patches {
-                if color_changes.iter().any(|&rect| patch.covers_change(rect)) {
-                    patch.texture = None;
-                }
-            }
-        }
-        let shared = shared_stride(footprint).map(|stride| {
-            if self
-                .shared
-                .as_ref()
-                .is_none_or(|(cached, _)| *cached != stride)
-            {
-                self.shared = Some((stride, self.albedo.shared_texture(stride)));
-            }
-            &self.shared.as_ref().expect("loaded shared albedo").1
-        });
-        if shared.is_none() {
-            self.patches.par_iter_mut().for_each(|patch| {
-                if patch.texture.is_none() {
-                    patch.texture = Some(self.albedo.patch_texture(patch));
-                }
-            });
-        }
+        let colors = self.albedo.textures(footprint);
+        let finishes = self.oil.as_mut().map(|(_, map)| map.textures(footprint));
         let mut scene = Scene::new().background(Background::Transparent);
-        for (mesh, patch) in self.meshes.iter().zip(&self.patches) {
+        for (slot, (mesh, color)) in self.meshes.iter().zip(colors).enumerate() {
             let geometry = Arc::clone(&mesh.as_ref().expect("loaded replay mesh").1);
-            let texture = shared.or(patch.texture.as_ref()).expect("loaded albedo");
-            scene.add(paint_mesh(geometry, Arc::clone(texture)));
+            let mut node = paint_mesh(geometry, color);
+            if let Some(maps) = &finishes {
+                let material = node.material_mut().expect("paint mesh");
+                material.metal_rough_map = Some(Arc::clone(&maps[slot]));
+                material.roughness = 1.;
+                material.clearcoat = 0.;
+            }
+            scene.add(node);
         }
         Ok(scene)
     }
@@ -468,6 +522,7 @@ fn paint_mesh(geometry: Arc<Geometry>, texture: Arc<Texture>) -> Node {
 
 #[cfg(test)]
 mod tests {
+    use super::albedo::{Patch, Raster};
     use super::*;
     use fframes::three_d::{Camera, Light, Renderer, ToneMapping};
 
@@ -478,7 +533,7 @@ mod tests {
         let pitch_um = 50.;
         let pitch = pitch_um * 1e-6;
         for shift in [0, 16] {
-            let mut albedo = Albedo::new(canvas);
+            let mut albedo = Raster::new(canvas, true);
             let mut geometry_tiles = Vec::new();
             for region in &regions {
                 let [left, _, w, h] = region.samples;

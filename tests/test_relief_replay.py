@@ -85,6 +85,31 @@ class ReliefReplay(unittest.TestCase):
             ], input=avc)
             self.assertEqual(transfer.strip(), b"iec61966-2-1")
 
+            # A flat free surface with primer on the left and a deep paint deposit on
+            # the right. Both halves have exactly the same color, height and normal.
+            def fresh_sides(name):
+                path = folder / name
+                receipt = json.loads(cli("relief-replay", "still", folder, path, "--cpu",
+                                         "--finish", "fresh-oil-v1",
+                                         "--light", 0, 85).stdout)
+                pixels = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path, "-pix_fmt",
+                                                  "rgb24", "-f", "rawvideo", "-"])
+                centers = [(size // 2 * size + x) * 3 for x in (size // 4, size * 3 // 4)]
+                return receipt, [pixels[i:i + 3] for i in centers]
+
+            fallback, sides = fresh_sides("ambiguous.png")
+            self.assertEqual(fallback["appearance"]["id"], "studio-v2")
+            self.assertIsNone(fallback["ground_f32le_sha256"])
+            self.assertEqual(sides[0], sides[1])
+            ground = struct.pack("<" + "f" * size, *([0.] * (size // 2) + [-100.] * (size // 2))) * size
+            ground_bytes = zlib.compress(ground)
+            manifest["ground_f32le"] = dict(offset=len(packed), size=len(ground_bytes), sha256=sha256(ground).hexdigest())
+            (folder / "fields.bin").write_bytes(packed + ground_bytes)
+            (folder / "manifest.json").write_text(json.dumps(manifest))
+            registered, sides = fresh_sides("fresh.png")
+            self.assertEqual(registered["ground_f32le_sha256"], sha256(ground).hexdigest())
+            self.assertNotEqual(sides[0], sides[1])
+
             def max_rgb_error(matrix, input_range):
                 decoded = subprocess.check_output([
                     "ffmpeg", "-v", "error", "-i", video, "-vf",
@@ -140,6 +165,11 @@ class ReliefReplay(unittest.TestCase):
 
             with ZipFile(bundle) as reference, (capture / "fields.bin").open("rb") as stream:
                 expected = json.loads(reference.read("manifest.json"))
+                ground = manifest["ground_f32le"]
+                stream.seek(ground["offset"])
+                raw = zlib.decompress(stream.read(ground["size"]))
+                self.assertEqual(sha256(raw).hexdigest(), ground["sha256"])
+                self.assertEqual(reference.read("ground_um.npy")[-len(raw):], raw)
                 self.assertEqual(manifest["source"]["history"], expected["history"])
                 self.assertEqual(len(frames), len(expected["frames"]))
                 _, _, w, h = manifest["view_xywh"]

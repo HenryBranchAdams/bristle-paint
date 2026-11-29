@@ -1,4 +1,5 @@
 use crate::{Rect, Region};
+use fframes::rayon::prelude::*;
 use fframes::three_d::{Rgb, Texture, vec2};
 use std::sync::Arc;
 
@@ -44,18 +45,20 @@ impl Patch {
     }
 }
 
-pub(crate) struct Albedo {
+pub(crate) struct Raster {
     width: usize,
     height: usize,
     pixels: Vec<[u8; 4]>,
+    srgb: bool,
 }
 
-impl Albedo {
-    pub fn new([width, height]: [usize; 2]) -> Self {
+impl Raster {
+    pub fn new([width, height]: [usize; 2], srgb: bool) -> Self {
         Self {
             width,
             height,
             pixels: vec![[0, 0, 0, 255]; width * height],
+            srgb,
         }
     }
 
@@ -109,7 +112,13 @@ impl Albedo {
     fn reduce(&self, stride: usize) -> Self {
         let width = self.width.div_ceil(stride);
         let height = self.height.div_ceil(stride);
-        let linear: [f32; 256] = std::array::from_fn(|i| Rgb::srgb8(i as u8, 0, 0).r());
+        let linear: [f32; 256] = std::array::from_fn(|i| {
+            if self.srgb {
+                Rgb::srgb8(i as u8, 0, 0).r()
+            } else {
+                i as f32 / 255.
+            }
+        });
         let mut pixels = Vec::with_capacity(width * height);
         for y in (0..self.height).step_by(stride) {
             let bottom = self.height.min(y + stride);
@@ -124,7 +133,11 @@ impl Albedo {
                     }
                 }
                 let n = ((bottom - y) * (right - x)) as f32;
-                let [r, g, b] = Rgb::linear(sum[0] / n, sum[1] / n, sum[2] / n).to_srgb8();
+                let [r, g, b] = if self.srgb {
+                    Rgb::linear(sum[0] / n, sum[1] / n, sum[2] / n).to_srgb8()
+                } else {
+                    sum.map(|x| (255. * x / n).round() as u8)
+                };
                 pixels.push([r, g, b, 255]);
             }
         }
@@ -132,6 +145,7 @@ impl Albedo {
             width,
             height,
             pixels,
+            srgb: self.srgb,
         }
     }
 
@@ -162,10 +176,65 @@ impl Albedo {
         // Geometry UVs are native pixel centers. FFrames applies this transform before
         // sampling and uses the same scale when computing the texture footprint.
         let scale = vec2(1. / width as f32, 1. / height as f32);
-        let mut texture =
-            Texture::from_rgba8(width as u32, height as u32, pixels.as_flattened(), true);
+        let mut texture = Texture::from_rgba8(
+            width as u32,
+            height as u32,
+            pixels.as_flattened(),
+            self.srgb,
+        );
         texture.repeat = scale / stride as f32;
         texture.offset = -vec2(left as f32, top as f32) * scale;
         Arc::new(texture)
+    }
+}
+
+/// Both pigment and roughness use the canvas's tile boundaries and mip footprints.
+pub(crate) struct RegisteredMap {
+    raster: Raster,
+    patches: Vec<Patch>,
+    shared: Option<(usize, Arc<Texture>)>,
+}
+
+impl RegisteredMap {
+    pub fn new(size: [usize; 2], regions: &[Region], srgb: bool) -> Self {
+        let raster = Raster::new(size, srgb);
+        Self {
+            raster,
+            patches: regions.iter().map(Patch::tile).collect(),
+            shared: None,
+        }
+    }
+
+    pub fn update(&mut self, region: &Region, rgb: &[u8]) {
+        if let Some(rect) = self.raster.update(region, rgb) {
+            self.shared = None;
+            for patch in &mut self.patches {
+                if patch.covers_change(rect) {
+                    patch.texture = None;
+                }
+            }
+        }
+    }
+
+    pub fn textures(&mut self, footprint: f32) -> Vec<Arc<Texture>> {
+        if let Some(stride) = shared_stride(footprint) {
+            if self
+                .shared
+                .as_ref()
+                .is_none_or(|(cached, _)| *cached != stride)
+            {
+                self.shared = Some((stride, self.raster.shared_texture(stride)));
+            }
+            return vec![Arc::clone(&self.shared.as_ref().unwrap().1); self.patches.len()];
+        }
+        self.patches
+            .par_iter_mut()
+            .map(|patch| {
+                if patch.texture.is_none() {
+                    patch.texture = Some(self.raster.patch_texture(patch));
+                }
+                Arc::clone(patch.texture.as_ref().unwrap())
+            })
+            .collect()
     }
 }

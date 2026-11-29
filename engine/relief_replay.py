@@ -47,6 +47,14 @@ class TileWriter:
         self.low = math.inf
         self.high = -math.inf
 
+    def ground(self, heights):
+        if len(heights) != self.width * self.height * 4:
+            raise ValueError("prepared ground must cover the captured surface")
+        packed = zlib.compress(heights, 1)
+        field = dict(offset=self.stream.tell(), size=len(packed), sha256=sha256(heights).hexdigest())
+        self.stream.write(packed)
+        return field
+
     def frame(self, rgb, heights, metadata, *, changed_only=False):
         albedo_hash = sha256(rgb).hexdigest()
         surface_hash = sha256(heights).hexdigest()
@@ -121,6 +129,7 @@ def capture(document, history, destination, crop, interval, *, current=None):
 
         def record(writer):
             end = history["end_revision"]
+            prepared_ground = writer.ground(f32le(brush.surface("ground_um", halo)))
             began = last_report = monotonic()
             print(f"Capturing {rect[2]} × {rect[3]} native sites from revision {after} through {end}.",
                   file=sys.stderr, flush=True)
@@ -151,6 +160,7 @@ def capture(document, history, destination, crop, interval, *, current=None):
             report(end, done=True)
             return dict(source=dict(engine=ENGINE_ID, kernel=NATIVE_ID, history=history), source_canvas_wh=canvas,
                         capture_xywh=list(halo), view_xywh=view, revision=history["end_revision"],
+                        ground_f32le=prepared_ground,
                         datum_um=ground["datum_um"], pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,
                         start_time_ms=start_ms, interval_ms=interval)
 
@@ -205,15 +215,26 @@ def import_numbered(read, destination):
     numpy_descriptor = descriptor[:-1] + b", }"
     height_size = len(header) + sw * sh * 4
 
+    def native_plane(data):
+        if (len(data) != height_size or not data.startswith(header[:10])
+                or data[10:len(header)].strip() not in (descriptor, numpy_descriptor)):
+            raise ValueError("invalid native height plane in texture replay")
+        return data[len(header):]
+
     def record(writer):
+        ground = {}
+        if not from_amount:
+            try:
+                original_ground = read("ground_um.npy", height_size)
+            except (FileNotFoundError, KeyError):
+                pass
+            else:
+                ground["ground_f32le"] = writer.ground(native_plane(original_ground))
         for frame in frames:
             base = frame["folder"]
             color = read_native_png(read(base + "/albedo.png", (w * 3 + 1) * h * 2 + 1024), w, h)
-            data = read(base + "/" + depth_field, height_size)
-            depth = data[len(header):]
-            if (len(data) != height_size or not data.startswith(header[:10])
-                    or data[10:len(header)].strip() not in (descriptor, numpy_descriptor)
-                    or sha256(depth).hexdigest() != frame["height_f32le_sha256"]
+            depth = native_plane(read(base + "/" + depth_field, height_size))
+            if (sha256(depth).hexdigest() != frame["height_f32le_sha256"]
                     or sha256(color).hexdigest() != frame["albedo_rgb_sha256"]):
                 raise ValueError(f"texture replay failed its native field check: {base}")
             if scale is not None:
@@ -236,7 +257,7 @@ def import_numbered(read, destination):
             source.update(display_calibration=manifest["scale_provenance"], paint_depth_um_per_unit=scale)
         return dict(source=source, source_canvas_wh=[cw, ch], capture_xywh=list(halo), view_xywh=[left, top, w, h],
                     pitch_um=pitch, datum_um=datum, revision=manifest["history"].get("end_revision", frames[-1]["revision"]),
-                    start_time_ms=manifest["start_time_ms"], interval_ms=manifest["interval_ms"])
+                    start_time_ms=manifest["start_time_ms"], interval_ms=manifest["interval_ms"], **ground)
 
     return write_archive(destination, (sw, sh), record)
 
@@ -283,8 +304,10 @@ def add_cli(sub):
         render.add_argument("--long-edge", type=int, help="output long edge in pixels (default: native dimensions)")
         render.add_argument("--light", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
                             help="override the appearance profile’s key direction in degrees")
-        render.add_argument("--profile", default="current-v1",
-                            help="current-v1 (default), motion-v1, studio-v2, studio-v1, neutral-v1, or raking-v1")
+        render.add_argument("--finish", choices=("profile", "fresh-oil-v1"), default="profile",
+                            help="use the profile material or a fresh unvarnished oil finish")
+        render.add_argument("--profile",
+                            help="lighting profile (default: studio-v2 for fresh oil, otherwise current-v1)")
         render.add_argument("--tilt", type=float, default=0, help="camera angle away from top-down in degrees")
         render.add_argument("--camera-azimuth", type=float, default=55, help="direction of camera tilt in degrees")
         render.add_argument("--cpu", action="store_true", help="use the software 3D renderer")
@@ -316,14 +339,17 @@ def add_cli(sub):
                                 help="tag a relit sRGB still (default), preserve the legacy PNG, or write the unlit grid")
 
 
-def renderer_command(cpu):
+def renderer_command(cpu, finish):
     wrapper = shutil.which("fframes-cargo")
     if wrapper:
         return [wrapper, "run", "--locked", "--release", "--"]
     installed = shutil.which("bristle-relief")
     if installed:
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
-        if probe.returncode == 0 and probe.stdout.strip() == "bristle-relief-cli/2":
+        supported = {"bristle-relief-cli/3"}
+        if finish == "profile":
+            supported.add("bristle-relief-cli/2")
+        if probe.returncode == 0 and probe.stdout.strip() in supported:
             return [installed]
     cargo = shutil.which("cargo")
     if cargo:
@@ -343,7 +369,7 @@ def render(args):
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(f"destination already exists: {args.output}")
 
-    driver = renderer_command(args.cpu)
+    driver = renderer_command(args.cpu, args.finish)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:
         options["source"] = str(prepare_source(source, Path(temp)))

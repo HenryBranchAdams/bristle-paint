@@ -27,12 +27,22 @@ struct ViewOptions {
     long_edge: Option<u32>,
     light: Option<[f32; 2]>,
     profile: Option<String>,
+    #[serde(default)]
+    finish: Finish,
     tilt: f32,
     camera_azimuth: f32,
     cpu: bool,
     flat: bool,
     #[serde(default)]
     output_profile: StillOutput,
+}
+
+#[derive(Clone, Copy, Default, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "kebab-case")]
+enum Finish {
+    #[default]
+    Profile,
+    FreshOilV1,
 }
 
 #[derive(Clone, Copy, Default, Deserialize, Serialize, PartialEq)]
@@ -214,6 +224,7 @@ struct View {
     light: [Vec3; 2],
     directions: [[f32; 2]; 2],
     profile: &'static Profile,
+    finish: Finish,
     environment: Environment,
     light_bounds: Aabb,
     gpu: bool,
@@ -296,7 +307,10 @@ impl View {
             framing.fit_motion(aspect, edge)?;
         }
 
-        let id = options.profile.as_deref().unwrap_or("current-v1");
+        let id = options.profile.as_deref().unwrap_or(match options.finish {
+            Finish::Profile => "current-v1",
+            Finish::FreshOilV1 => "studio-v2",
+        });
         let profile = catalog()
             .profiles
             .iter()
@@ -353,6 +367,7 @@ impl View {
             light,
             directions,
             profile,
+            finish: options.finish,
             environment,
             light_bounds,
             flat: options.flat,
@@ -364,15 +379,24 @@ impl View {
     }
 
     fn scene(&self, replay: &mut Replay, sample: usize) -> Result<Scene> {
+        let fresh = self.finish == Finish::FreshOilV1 && !self.profile.unlit;
+        if fresh {
+            replay.enable_fresh_oil()?;
+        }
         let mut scene = replay.scene_for_footprint(sample, self.flat, self.footprint)?;
-        if self.profile.unlit || self.profile.clearcoat_roughness.is_some() {
+        if fresh || self.profile.unlit || self.profile.clearcoat_roughness.is_some() {
             let nodes: Vec<_> = scene.nodes().map(|(id, _)| id).collect();
             for id in nodes {
                 if let Some(material) = scene.get_mut(id).and_then(Node::material_mut) {
                     if self.profile.unlit {
                         material.shading = Shading::Unlit;
                     }
-                    if let Some(roughness) = self.profile.clearcoat_roughness {
+                    if fresh {
+                        material.clearcoat = 0.;
+                        if material.metal_rough_map.is_none() {
+                            material.roughness = 0.55;
+                        }
+                    } else if let Some(roughness) = self.profile.clearcoat_roughness {
                         material.clearcoat_roughness = roughness;
                     }
                 }
@@ -718,6 +742,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
                     "minimum_extra_frames": extra_frames,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
+                    "finish": view.finish, "ground_f32le_sha256": replay.ground_sha256(),
                     "light_directions": projection.directions,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
@@ -749,6 +774,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "sample": index, "revision": replay.samples()[index].revision,
                     "requested_revision": at, "flat": view.flat,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
+                    "finish": view.finish, "ground_f32le_sha256": replay.ground_sha256(),
                     "light_directions": projection.directions,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
@@ -765,7 +791,7 @@ fn main() -> Result<()> {
         .nth(1)
         .ok_or("invoke this renderer through paint.py relief-replay")?;
     if scratch == "--protocol-version" {
-        println!("bristle-relief-cli/2");
+        println!("bristle-relief-cli/3");
         return Ok(());
     }
     let command = serde_json::from_reader(std::io::stdin().lock())?;

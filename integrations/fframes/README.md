@@ -2,6 +2,8 @@
 
 Bristle Paint captures evolving pigment color and surface height from a saved painting. FFrames renders the paired fields as a lit 3D surface and writes an H.264 MP4 or a PNG. It can reframe and relight a capture without running the brush again.
 
+For a movie of freshly laid, unvarnished oil, pass `--finish fresh-oil-v1`. It uses Studio lighting by default. Use `--profile raking-v1` with that same finish for a hard-light inspection. New captures save the prepared ground once, so the renderer can distinguish exposed canvas from a loaded ridge in every subsequent frame. On a capture with only combined height it uses a uniform oil finish and retains the recorded relief. [Matched film and material evidence](../../outputs/paint-physics/Fresh-oil-replay.md)
+
 ## Build
 
 Capture uses the usual Python and C++17 engine. A rendering workstation can use an installed `bristle-relief` executable on `PATH` with its runtime libraries. To build it, install Rust 1.98, the system x264 development library and the FFrames FFmpeg prerequisites, including pkg-config, clang and nasm. From `integrations/fframes`, run `cargo install --path . --locked`. Add `--no-default-features` for a software-only build.
