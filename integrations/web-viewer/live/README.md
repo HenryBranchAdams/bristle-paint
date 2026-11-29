@@ -40,7 +40,7 @@ rejected until the live owner closes.
 
 ## Transport and recovery
 
-- `GET /surface` returns the latest complete binary frame. Supply
+- `GET /surface` returns the latest complete binary frame. The viewer requests `Accept: application/vnd.bristle.surface.v2` for a registered ground on full snapshots. Clients without this media type receive the v1 wire format. Supply
   `?after=<epoch>.<sequence>` for a confirmed displayed base. The server offers
   its retained patch if that exact base matches, returns HTTP 204 if the
   displayed state is current, and otherwise serves a complete frame.

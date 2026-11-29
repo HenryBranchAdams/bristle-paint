@@ -6,6 +6,7 @@ import re
 import struct
 
 from texture_replay import f32le, height_halo
+from replay_ground import restored_ground
 
 
 PREFIX = struct.Struct("<4sII")
@@ -13,7 +14,7 @@ TILE = 32
 MAX_AXIS = 16384
 MAX_SITES = 4_194_304
 MAX_HEADER = 262_144
-MAX_FRAME = PREFIX.size + MAX_HEADER + 7 * MAX_SITES
+MAX_FRAME = PREFIX.size + MAX_HEADER + 15 * MAX_SITES
 MAX_INT = (1 << 53) - 1
 MAX_TILES = 16_384
 TOKEN = re.compile(r"[A-Za-z0-9._:-]{1,128}")
@@ -62,6 +63,8 @@ class Snapshot:
     stamp: Stamp
     rgb: bytes
     height: bytes
+    ground: bytes | None = None
+    restored_ground: bytes | None = None
 
 
 @dataclass(frozen=True)
@@ -107,7 +110,7 @@ def _stamp(stamp):
     _require(_finite(stamp.native_ms) and stamp.native_ms >= 0, "invalid native time")
 
 
-def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None):
+def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None, include_ground=False):
     """Call on the live engine's owning thread at a serialized committed boundary."""
     from engine import ENGINE_ID, NATIVE_ID
 
@@ -122,7 +125,9 @@ def extract(engine, *, painting, epoch, sequence, revision, digest, crop=None):
     _stamp(stamp)
     capture = layout.capture
     return Snapshot(layout, stamp, engine.pixels(capture, albedo=True)[2],
-                    f32le(engine.surface("free_surface_um", capture)))
+                    f32le(engine.surface("free_surface_um", capture)),
+                    f32le(engine.surface("ground_um", capture)) if include_ground else None,
+                    restored_ground(engine, capture) if include_ground else None)
 
 
 def _grid(layout):
@@ -152,6 +157,8 @@ def make_update(base, target):
         return target
     _successor(base, target)
     _require(target.stamp.sequence > base.stamp.sequence, "target must advance sequence")
+    if base.ground != target.ground or base.restored_ground != target.restored_ground:
+        return target
     if base.rgb == target.rgb and base.height == target.height:
         return Update(target.layout, target.stamp, base.stamp.sequence, ())
     _, _, width, height = target.layout.capture
@@ -199,7 +206,7 @@ def apply(current, frame, *, replace_epoch=False):
     if current is None or frame.base != current.stamp.sequence:
         raise ResyncRequired("missing exact base sequence")
     if not frame.tiles:
-        return Snapshot(frame.layout, frame.stamp, current.rgb, current.height)
+        return Snapshot(frame.layout, frame.stamp, current.rgb, current.height, current.ground, current.restored_ground)
     width = current.layout.capture[2]
     fields = bytearray(current.rgb), bytearray(current.height)
     for index, rgb, depth in frame.tiles:
@@ -208,7 +215,7 @@ def apply(current, frame, *, replace_epoch=False):
             stride = region[2] * n
             for row, span in enumerate(_rows(region, width, n)):
                 dest[span] = source[row * stride:(row + 1) * stride]
-    return Snapshot(frame.layout, frame.stamp, bytes(fields[0]), bytes(fields[1]))
+    return Snapshot(frame.layout, frame.stamp, bytes(fields[0]), bytes(fields[1]), current.ground, current.restored_ground)
 
 
 def _header(frame):
@@ -218,6 +225,8 @@ def _header(frame):
                 target=[s.sequence, s.revision, s.digest, s.native_ms], phase="committed")
     if isinstance(frame, Update):
         meta.update(base=frame.base, tiles=[index for index, _, _ in frame.tiles])
+    elif frame.restored_ground is not None:
+        meta["restored_ground"] = True
     return json.dumps(meta, separators=(",", ":"), allow_nan=False).encode("ascii")
 
 
@@ -239,6 +248,13 @@ def _blocks(layout, stamp, base, indices):
     return counts
 
 
+def wire_header(frame):
+    header = _header(frame)
+    _require(len(header) <= MAX_HEADER, "oversized metadata")
+    prepared = isinstance(frame, Snapshot) and frame.ground is not None
+    return PREFIX.pack(b"BRSL", 2 if prepared else 1, len(header)) + header
+
+
 def _height(data):
     # Inspect IEEE 754 exponent bits, without altering float32 payloads.
     _require(not any(bits & 0x7f800000 == 0x7f800000 for (bits,) in struct.iter_unpack("<I", data)),
@@ -253,14 +269,19 @@ def encode(frame):
     else:
         counts = _blocks(frame.layout, frame.stamp, frame.base, [i for i, _, _ in frame.tiles])
         blocks = [(rgb, depth) for _, rgb, depth in frame.tiles]
-    header = _header(frame)
-    _require(len(header) <= MAX_HEADER, "oversized metadata")
     for count, (rgb, depth) in zip(counts, blocks, strict=True):
         _require(type(rgb) is bytes and type(depth) is bytes and
                  len(rgb) == 3 * count and len(depth) == 4 * count, "invalid plane lengths")
         _height(depth)
-    return b"".join((PREFIX.pack(b"BRSL", 1, len(header)), header,
-                     *(field for pair in blocks for field in pair)))
+    ground = frame.ground if isinstance(frame, Snapshot) else None
+    restored = frame.restored_ground if isinstance(frame, Snapshot) else None
+    _require(restored is None or ground is not None, "restoration needs a prepared ground")
+    for plane in (ground, restored):
+        if plane is not None:
+            _require(type(plane) is bytes and len(plane) == 4 * counts[0], "invalid ground length")
+            _height(plane)
+    return b"".join((wire_header(frame),
+                     *(field for pair in blocks for field in pair), ground or b"", restored or b""))
 
 
 def _object(pairs):
@@ -274,13 +295,16 @@ def decode(data):
     _require(PREFIX.size <= len(data) <= MAX_FRAME, "invalid frame length")
     magic, version, length = PREFIX.unpack_from(data)
     _require(magic == b"BRSL", "invalid surface magic")
-    if version != 1:
+    if version not in (1, 2):
         raise UnsupportedSurface("unsupported surface version")
     offset = PREFIX.size + length
     _require(0 < length <= MAX_HEADER and offset <= len(data), "invalid metadata length")
     try:
         meta = json.loads(bytes(data[PREFIX.size:offset]).decode("ascii"), object_pairs_hook=_object)
         required = {"source", "canvas", "view", "pitch_um", "datum_um", "target", "phase"}
+        if version == 2 and "restored_ground" in meta:
+            _require(meta["restored_ground"] is True, "invalid restored ground")
+            required.add("restored_ground")
         _require(type(meta) is dict and set(meta) in (required, required | {"base", "tiles"}),
                  "invalid metadata keys")
         if meta["phase"] != "committed":
@@ -297,7 +321,9 @@ def decode(data):
     indices = meta.get("tiles")
     _require("tiles" not in meta or type(indices) is list, "invalid tile list")
     counts = _blocks(layout, stamp, meta.get("base"), indices)
-    _require(offset + 7 * sum(counts) == len(data), "invalid payload length")
+    _require(version == 1 or indices is None, "prepared ground requires a snapshot")
+    channels = 7 if version == 1 else (15 if "restored_ground" in meta else 11)
+    _require(offset + channels * sum(counts) == len(data), "invalid payload length")
     view = memoryview(data)
     planes = []
     for count in counts:
@@ -306,6 +332,13 @@ def decode(data):
         planes.append((view[offset:split], view[split:end]))
         offset = end
     if indices is None:
-        return Snapshot(layout, stamp, *map(bytes, planes[0]))
+        ground = restored = None
+        if version == 2:
+            _height(view[offset:])
+            end = offset + counts[0] * 4
+            ground = bytes(view[offset:end])
+            if "restored_ground" in meta:
+                restored = bytes(view[end:])
+        return Snapshot(layout, stamp, *map(bytes, planes[0]), ground, restored)
     return Update(layout, stamp, meta["base"],
                   tuple((i, bytes(rgb), bytes(depth)) for i, (rgb, depth) in zip(indices, planes)))

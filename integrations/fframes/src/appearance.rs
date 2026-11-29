@@ -7,6 +7,35 @@ const CATALOG: &str = include_str!("../../web-viewer/src/render-profiles.json");
 pub const PANEL_MODEL: &str = "analytic-softboxes-v1";
 
 #[derive(Deserialize)]
+pub struct FreshOil {
+    pub studio: String,
+    pub primer_roughness: f32,
+    pub loaded_alpha: f32,
+    pub loaded_depth_um: f32,
+    pub unregistered_roughness: f32,
+    pub legacy_scan: String,
+    pub studio_scan: String,
+}
+
+pub fn fresh_oil() -> &'static FreshOil {
+    static FINISH: OnceLock<FreshOil> = OnceLock::new();
+    FINISH.get_or_init(|| {
+        serde_json::from_str(include_str!("../../web-viewer/src/fresh-oil.json"))
+            .expect("bundled fresh-oil finish")
+    })
+}
+
+impl FreshOil {
+    pub fn roughness_byte(&self, thickness_um: f32) -> u8 {
+        // Smooth coverage from rough primer to the measured smooth-board oil endpoint.
+        let t = (thickness_um / self.loaded_depth_um).clamp(0., 1.);
+        let coverage = t * t * (3. - 2. * t);
+        let primer = self.primer_roughness.powi(2);
+        (255. * (primer + (self.loaded_alpha - primer) * coverage).sqrt()).round() as u8
+    }
+}
+
+#[derive(Deserialize)]
 pub struct Catalog {
     pub material: PaintMaterial,
     pub camera: Camera,

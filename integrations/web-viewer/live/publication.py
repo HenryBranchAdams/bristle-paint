@@ -13,7 +13,9 @@ from typing import Optional
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
-from native_surface import MAX_INT, Update, encode, extract, make_update
+from native_surface import MAX_INT, PREFIX, Update, encode, extract, make_update, wire_header
+from replay_ground import restored_ground
+from texture_replay import f32le
 
 
 @dataclass(frozen=True)
@@ -22,11 +24,22 @@ class Publication:
     full: bytes
     base: Optional[str] = None
     patch: Optional[bytes] = None
+    ground: Optional[bytes] = None
+    restored: Optional[bytes] = None
+    prepared_header: Optional[bytes] = None
 
-    def select(self, after):
+    def select(self, after, prepared=False):
         if after == self.target:
             return None
-        return self.patch if after == self.base and self.patch is not None else self.full
+        if after == self.base and self.patch is not None:
+            return self.patch
+        if prepared and self.ground is not None:
+            # A v2 full snapshot appends the immutable ground on the same capture grid.
+            _, _, size = PREFIX.unpack_from(self.full)
+            end = PREFIX.size + size
+            return b"".join((self.prepared_header, memoryview(self.full)[end:],
+                             self.ground, self.restored or b""))
+        return self.full
 
 
 def cursor(snapshot):
@@ -97,9 +110,10 @@ class Handler(BaseHTTPRequestHandler):
             if error or publication is None:
                 self.send_error(503, "Surface unavailable")
                 return
-            data = publication.select(after)
+            data = publication.select(after, self.headers.get("Accept") == "application/vnd.bristle.surface.v2")
             self.send_response(204 if data is None else 200)
             self.send_header("Cache-Control", "no-store")
+            self.send_header("Vary", "Accept")
             if data is not None:
                 self.send_header("Content-Type", "application/octet-stream")
                 self.send_header("Content-Length", str(len(data)))
@@ -145,6 +159,8 @@ class LiveSurface:
         self.pending = None
         self.latest = None
         self.owner_layout = None
+        self.owner_ground = None
+        self.owner_restored = None
         self.owner_stamp = None
         self.previous = None
         self.lease = session.writer_access(live=True)
@@ -194,8 +210,11 @@ class LiveSurface:
                               or (target.stamp.revision == stamp.revision and target.stamp.digest != stamp.digest)):
             target = replace(target, layout=replace(target.layout, epoch=uuid4().hex),
                              stamp=replace(target.stamp, sequence=0))
+        if self.owner_layout != target.layout:
+            self.owner_ground = f32le(session.engine.surface("ground_um", target.layout.capture))
+            self.owner_restored = restored_ground(session.engine, target.layout.capture)
         self.owner_layout, self.owner_stamp = target.layout, target.stamp
-        return target
+        return replace(target, ground=self.owner_ground, restored_ground=self.owner_restored)
 
     def committed(self, session):
         start = perf_counter()
@@ -218,9 +237,10 @@ class LiveSurface:
         update = make_update(previous, target)
         compare_ms = elapsed(start)
         start = perf_counter()
-        full = encode(target)
+        full = encode(replace(target, ground=None, restored_ground=None))
         patch = encode(update) if isinstance(update, Update) else None
-        publication = Publication(cursor(target), full, cursor(previous) if patch is not None else None, patch)
+        publication = Publication(cursor(target), full, cursor(previous) if patch is not None else None,
+                                  patch, target.ground, target.restored_ground, wire_header(target))
         with self.condition:
             self.latest = publication
             self.previous = target

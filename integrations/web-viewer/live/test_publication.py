@@ -44,10 +44,10 @@ class LiveTest(unittest.TestCase):
         self.addCleanup(session.close)
         return session
 
-    def request(self, path="/surface", method="GET"):
+    def request(self, path="/surface", method="GET", headers=None):
         with_connection = HTTPConnection("127.0.0.1", self.port, timeout=2)
         try:
-            with_connection.request(method, path)
+            with_connection.request(method, path, headers=headers or {})
             response = with_connection.getresponse()
             return response.status, response.read()
         finally:
@@ -90,6 +90,12 @@ class LiveTest(unittest.TestCase):
     def test_commits_recovery_and_observation(self):
         ground = self.committed_frame(0)
         self.assertIsInstance(ground, Snapshot)
+        self.assertIsNone(ground.ground)
+        status, data = self.request(headers={"Accept": "application/vnd.bristle.surface.v2"})
+        self.assertEqual(status, 200)
+        registered = decode(data)
+        self.assertEqual(registered.ground, ground.height)
+        self.assertEqual((registered.rgb, registered.height), (ground.rgb, ground.height))
         self.assertEqual(self.request("/"), (200, b"live test"))
         self.assertEqual(self.request("/surface", "POST")[0], 501)
         self.perform(0)

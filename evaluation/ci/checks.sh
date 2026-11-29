@@ -21,6 +21,7 @@ check() {
 }
 check harness 180 python -m unittest discover -s evaluation
 check ci-policy 120 python -m unittest discover -s evaluation/ci
+check replay-ground 120 python tests/test_relief_replay.py ReliefReplay.test_legacy_repair_uses_the_whole_scan_before_cropping
 check live-python 240 python -m unittest discover -s integrations/web-viewer/live -v
 check live-node 60 node --test integrations/web-viewer/live/test_client.mjs
 viewer=integrations/web-viewer

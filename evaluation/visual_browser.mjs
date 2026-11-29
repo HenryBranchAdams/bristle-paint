@@ -40,7 +40,9 @@ try {
   })
   const page = await browser.newPage({ viewport: { width: 660, height: 380 }, deviceScaleFactor: 1 })
   await page.goto(server.resolvedUrls.local[0] + 'review.html')
+  const prepared = await page.evaluate(async () => (await import('/src/index.ts')).maxSurfaceVersion >= 2)
   const profile = {
+    preparedGround: prepared,
     camera: { tilt: 12, azimuth: 318, zoom: 1 },
     aim: 'center of full native canvas', fovDegrees: 26,
     light: { azimuth: 315, elevation: 23, key: 2.2, fill: 0.75 },
@@ -53,7 +55,7 @@ try {
   const results = []
   for (const job of jobs) {
     const transfer = async path => (await readFile(path)).toString('base64')
-    const data = await transfer(job.wire)
+    const data = await transfer(prepared && job.preparedWire ? job.preparedWire : job.wire)
     const replacement = job.replacement && await transfer(job.replacement)
     let finish
     if (job.finish) {

@@ -1,6 +1,7 @@
 import { appearanceCatalog, createViewer } from './index'
 import { connectLiveSurface } from './live-client'
-import ground from '../fixtures/ground.brsl?url&no-inline'
+import { freshOil } from './appearance'
+import ground from '../fixtures/ground-prepared.brsl?url&no-inline'
 import load from '../fixtures/load.brsl?url&no-inline'
 import brush from '../fixtures/brush.brsl?url&no-inline'
 import knife from '../fixtures/knife.brsl?url&no-inline'
@@ -39,7 +40,7 @@ async function start() {
     if (target < shown) {
       viewer.dispose()
       viewer = createViewer(field('surface'))
-      viewer.setAppearance(appearance.value)
+      chooseAppearance()
       configure()
       shown = -1
     }
@@ -53,12 +54,15 @@ async function start() {
 
   overview.onclick = () => viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1, aim: undefined })
   closeup.onclick = () => viewer.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: live ? undefined : [74, 60] })
-  appearance.onchange = () => {
-    const profile = appearanceCatalog.profiles.find(p => p.id === appearance.value)!
-    viewer.setAppearance(profile.id)
+  function chooseAppearance() {
+    const fresh = appearance.value === 'fresh-oil-v1' || appearance.value === 'raking-v1'
+    const id = appearance.value === 'fresh-oil-v1' ? freshOil.studio : appearance.value
+    const profile = appearanceCatalog.profiles.find(p => p.id === id)!
+    viewer.setAppearance(profile.id, fresh ? 'fresh-oil-v1' : 'profile')
     light.value = String((profile.browser.direction[0] + 360) % 360)
     configure()
   }
+  appearance.onchange = chooseAppearance
   light.oninput = flat.onchange = unlit.onchange = configure
   configure()
 

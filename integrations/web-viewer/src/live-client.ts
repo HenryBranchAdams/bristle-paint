@@ -1,4 +1,5 @@
 /** Transport for the session owner's read-only /surface endpoint. */
+import { maxFrameBytes } from "./surface.ts";
 export interface LiveStamp {
   epoch: string;
   sequence: number;
@@ -21,7 +22,6 @@ export interface LiveOptions {
   intervalMs?: number;
 }
 
-const MAX_FRAME_BYTES = 29_622_284;
 const REQUEST_TIMEOUT_MS = 3_000;
 
 /** Poll sequentially. Closing aborts the sole request and cancels any retry. */
@@ -47,11 +47,12 @@ export function connectLiveSurface(options: LiveOptions): () => void {
       const endpoint = after ? `/surface?after=${encodeURIComponent(after.epoch)}.${after.sequence}` : "/surface";
       const response = await fetch(endpoint, {
         cache: "no-store", redirect: "error", signal: controller.signal,
+        headers: { Accept: "application/vnd.bristle.surface.v2" },
       });
       if (response.status !== 204 || !after) {
         if (response.status !== 200) throw new Error(`Surface HTTP ${response.status}`);
         const length = Number(response.headers.get("Content-Length"));
-        if (!Number.isSafeInteger(length) || length < 12 || length > MAX_FRAME_BYTES) {
+        if (!Number.isSafeInteger(length) || length < 12 || length > maxFrameBytes) {
           throw new Error("Invalid surface response size");
         }
         const bytes = await response.arrayBuffer();

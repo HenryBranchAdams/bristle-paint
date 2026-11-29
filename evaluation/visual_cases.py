@@ -9,6 +9,7 @@ import random
 import secrets
 import shutil
 import subprocess
+from dataclasses import replace
 from collections import Counter
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -85,7 +86,7 @@ def render(viewer, jobs, temp, label):
     receipt = subprocess.check_output(["node", driver, viewer, jobfile], text=True)
     result = json.loads(receipt)
     paths = [viewer / "package-lock.json", *sorted((viewer / "src").glob("*.ts")),
-             *sorted((viewer / "src").glob("render-profiles.json"))]
+             *sorted((viewer / "src").glob("*.json"))]
     result.update(
         viewer_commit=subprocess.check_output(
             ["git", "-C", viewer, "rev-parse", "HEAD"], text=True
@@ -107,6 +108,7 @@ def snapshots_match(a, b):
 
 
 def prepare_side(wire, record, rev, stem, output):
+    from replay_ground import restored_full_scan
     import numpy as np
     from PIL import Image
 
@@ -140,6 +142,7 @@ def prepare_side(wire, record, rev, stem, output):
         or meta["engine"] != s.layout.engine
         or meta["kernel"] != s.layout.kernel
         or free.tobytes() != s.height
+        or (s.ground is not None and ground.tobytes() != s.ground)
         or meta["revision_id"] != s.stamp.digest
         or meta["crop_xywh"] != list(s.layout.view)
     ):
@@ -161,7 +164,17 @@ def prepare_side(wire, record, rev, stem, output):
     if min(x, y) < 0 or min(w, h) < 1 or x + w > im.width or y + h > im.height:
         raise ValueError("detail outside native canvas")
     im.crop((x, y, x + w, y + h)).save(stem.with_suffix(".detail.png"))
-    return s, evidence
+    # The frozen corpus pairs its v1 snapshot with an independent, registered measurement.
+    # Give capable viewers the actual ground while preserving the original wire for old viewers.
+    measured = ground.tobytes()
+    restored = s.restored_ground if s.restored_ground is not None else restored_full_scan(measured, s.layout)
+    prepared = replace(s, ground=measured, restored_ground=restored)
+    payload = wire_encode(prepared)
+    stem.with_suffix(".prepared.brsl").write_bytes(payload)
+    evidence["ground_sha256"] = ev.sha(measured)
+    evidence["prepared_wire_sha256"] = ev.sha(payload)
+    evidence["restored_ground_sha256"] = ev.sha(restored) if restored is not None else None
+    return prepared, evidence
 
 
 def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
@@ -215,6 +228,7 @@ def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
                     jobs[i].append(
                         dict(
                             wire=str(wire),
+                            preparedWire=str(stem.with_suffix(".prepared.brsl")),
                             png=str(stem.with_suffix(".rake.png")),
                             flat=bool(i and flat),
                         )
@@ -271,6 +285,11 @@ def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
         ]
         if route == "fixed-actions" and profiles[0] != profiles[1]:
             raise ValueError("fixed-actions renderer profiles differ")
+        for info, _ in pairs:
+            info["wire_version"] = [2 if profile["preparedGround"] else 1 for profile in profiles]
+            for side, version in enumerate(info["wire_version"]):
+                if version == 2:
+                    info["wire_sha256"][side] = info["evidence"][side]["prepared_wire_sha256"]
         same = stems[0].with_suffix(".rake.png").read_bytes()
         if (
             same != tie_stem.with_suffix(".rake.png").read_bytes()
@@ -287,6 +306,7 @@ def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
                         flat_height=[False, kind == "flat-height"],
                         evidence=[original["evidence"][0]] * 2,
                         wire_sha256=[original["wire_sha256"][0]] * 2,
+                        wire_version=[original["wire_version"][0]] * 2,
                         changed_rgb_sites=0,
                         max_height_delta_um=0,
                     ),

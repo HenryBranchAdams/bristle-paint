@@ -4,6 +4,8 @@ The v1 runner replays eight repository studies and captures 17 committed states.
 
 ## Capture and compare
 
+For an oil replay, judge the encoded default Studio movie first. Freeze color, combined height, prepared ground, scale and timing. Inspect the same thin and loaded passages under moving raking light, then use the native-grid unlit view to check pigment registration. [Matched movie and capture recipe](../outputs/paint-physics/Fresh-oil-replay.md)
+
 From the topic checkout, install Python 3.10+, NumPy, Pillow and jsonschema 4.18+, the C++17 engine prerequisites, Node 20.19+ or 22.12+, and Chromium with WebGL2. Set `BRISTLE_CHROMIUM` to the browser executable, or install the browser expected by the viewer's pinned playwright-core. Use a fresh output directory for each run, comparison and tally.
 
 ```sh
@@ -24,7 +26,7 @@ python ../visual-engine-old/evaluation/evaluate.py run work/historical visual-co
 python evaluation/visual_cases.py packet work/historical work/native work/engine-packet
 ```
 
-**Fixed native.** Supply the same native receipt twice and select each viewer checkout. Both receive identical wire bytes, camera, viewport, DPR and light settings. Each viewer uses its own dependencies. The driver uses the public viewer API, the locked Three.js renderer and Chromium's ANGLE SwiftShader backend. Version, source digests and measured WebGL backend are in the reveal. To exercise the built-in flat diagnostic across the corpus, use `--flat` with a single receipt on both sides.
+**Fixed native.** Supply the same native receipt twice and select each viewer checkout. Both receive identical recorded pigment and free-surface height, camera, viewport, DPR and light settings. A viewer with BRSL v2 support also receives the registered ground from the paired measurement. Historical viewers use the original v1 snapshot. Each viewer uses its own dependencies. The driver uses the public viewer API, the locked Three.js renderer and Chromium's ANGLE SwiftShader backend. Version, source digests and measured WebGL backend are in the reveal. To exercise the built-in flat diagnostic across the corpus, use `--flat` with a single receipt on both sides.
 
 ```sh
 git worktree add --detach ../visual-viewer-old bdd714e421a2b7ee10f3a6cc83323779fe2ff8e2

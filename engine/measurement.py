@@ -13,6 +13,12 @@ from engine import ENGINE_ID, HAIR_FIELDS, NATIVE_ID, encode, number, png
 import oil_mixture
 
 
+def f32le(values):
+    if sys.byteorder != "little":
+        values.byteswap()
+    return values.tobytes()
+
+
 CONTACT_COLUMNS = (
     "revision", "brush", "stroke_ms", "pressed_tips", "bridge_only_tips",
     "centroid_x_px", "centroid_y_px", "min_x_px", "min_y_px", "max_x_px", "max_y_px",

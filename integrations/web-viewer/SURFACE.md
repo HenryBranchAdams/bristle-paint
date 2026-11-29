@@ -1,4 +1,6 @@
-# Bristle native surface, version 1
+# Bristle native surface
+
+Version 1 carries native pigment and combined height. Version 2 is a full snapshot with the same native fields followed by the recorded prepared ground, as one little-endian finite float32 per capture site including the halo. When metadata contains `"restored_ground":true`, a second ground plane follows in the same format. This display substrate comes from a registered replacement for an identified source canvas. Paint thickness is the recorded height minus recorded ground. Both grounds persist across v1 patches and are replaced by each new full snapshot. Use `extract(..., include_ground=True)` to write v2. A v1-only client can continue to request v1. The maximum v2 payload is 15 bytes per capture site plus the prefix and bounded metadata.
 
 The Python reference lives in `engine/native_surface.py`. With `engine/` on
 `sys.path`, import `native_surface`. Call `extract` on the owning thread of the
@@ -26,7 +28,7 @@ A message is exactly one frame. Offsets start at byte zero.
 | Offset | Type | Meaning |
 | --- | --- | --- |
 | 0 | 4 bytes | ASCII `BRSL` |
-| 4 | uint32 LE | Version, currently 1 |
+| 4 | uint32 LE | 1 or 2 |
 | 8 | uint32 LE | ASCII JSON metadata length H, 1 through 262,144 |
 | 12 | H bytes | Metadata object |
 | 12 + H | bytes | Full block or zero or more tile blocks |
@@ -37,7 +39,7 @@ Integer fields are nonnegative decimal integers without fractions or exponents
 and at most 9,007,199,254,740,991, unless a smaller limit is noted.
 Use checked arithmetic and validate before allocating field buffers or applying
 data. The ASCII metadata and total frame limits can be enforced before reading
-payload bytes. Maximum frame size is 29,622,284 bytes.
+payload bytes. The v1 frame limit is 29,622,284 bytes. The v2 limit is 63,176,716 bytes including both ground planes.
 
 | Key | Value |
 | --- | --- |

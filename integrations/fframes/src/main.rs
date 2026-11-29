@@ -1,5 +1,5 @@
 use bristle_relief::appearance::{PANEL_MODEL, Profile, catalog, catalog_sha256, direction};
-use bristle_relief::{Rect, Replay, Result, Sample, contains};
+use bristle_relief::{Finish, Rect, Replay, Result, Sample, contains};
 use fframes::{
     EncoderOptions, FFramesContext, FFramesLoggerVariant, FFramesMode, FrameScheduler,
     RenderOptions, SegmentWriter, TimeBase, VideoSize, YuvMatrix, concatenator,
@@ -27,6 +27,7 @@ struct ViewOptions {
     long_edge: Option<u32>,
     light: Option<[f32; 2]>,
     profile: Option<String>,
+    finish: Option<Finish>,
     tilt: f32,
     camera_azimuth: f32,
     cpu: bool,
@@ -214,6 +215,7 @@ struct View {
     light: [Vec3; 2],
     directions: [[f32; 2]; 2],
     profile: &'static Profile,
+    finish: Finish,
     environment: Environment,
     light_bounds: Aabb,
     gpu: bool,
@@ -222,7 +224,12 @@ struct View {
 }
 
 impl View {
-    fn new(replay: &Replay, options: &ViewOptions, motion: &Motion, video: bool) -> Result<Self> {
+    fn new(
+        replay: &mut Replay,
+        options: &ViewOptions,
+        motion: &Motion,
+        video: bool,
+    ) -> Result<Self> {
         let [x, y, w, h] = replay.view();
         let crop = options.crop.unwrap_or([0, 0, w, h]);
         if !contains([w, h], crop) {
@@ -245,6 +252,26 @@ impl View {
         let pitch = replay.pitch_m();
         let [raster_w, raster_h] = replay.canvas_wh();
         let center = |n, span: usize, full| (n as f32 + (span as f32 - full as f32) * 0.5) * pitch;
+        // Older clients send a named appearance with no finish.
+        let finish = options.finish.unwrap_or(if options.profile.is_some() {
+            Finish::Profile
+        } else {
+            Finish::default()
+        });
+        let id = options.profile.as_deref().unwrap_or(match finish {
+            Finish::Profile => "current-v1",
+            Finish::FreshOilV1 => &bristle_relief::appearance::fresh_oil().studio,
+        });
+        let profile = catalog()
+            .profiles
+            .iter()
+            .find(|profile| profile.id == id)
+            .ok_or_else(|| format!("unknown appearance profile: {id}"))?;
+        replay.set_finish(if profile.unlit {
+            Finish::Profile
+        } else {
+            finish
+        })?;
         let mut bounds = replay.bounds(false);
         bounds.min.y = bounds.min.y.min(0.);
         bounds.max.y = bounds.max.y.max(0.);
@@ -296,12 +323,6 @@ impl View {
             framing.fit_motion(aspect, edge)?;
         }
 
-        let id = options.profile.as_deref().unwrap_or("current-v1");
-        let profile = catalog()
-            .profiles
-            .iter()
-            .find(|profile| profile.id == id)
-            .ok_or_else(|| format!("unknown appearance profile: {id}"))?;
         let direction = options.light.unwrap_or(profile.fframes.direction);
         let directions = [direction, motion.light_to.unwrap_or(direction)];
         let light = [
@@ -353,6 +374,7 @@ impl View {
             light,
             directions,
             profile,
+            finish,
             environment,
             light_bounds,
             flat: options.flat,
@@ -649,7 +671,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             hold,
         } => {
             destination(&view.output, "mp4")?;
-            let mut replay = Replay::open(&view.source)?;
+            let mut replay = Replay::open_with_finish(&view.source, Finish::Profile)?;
             if after.zip(at).is_some_and(|(start, end)| start > end) {
                 return Err("the starting revision must not follow the ending revision".into());
             }
@@ -680,7 +702,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
             let rounded = (play_seconds * fps as f64).round() + (hold * fps as f64).round();
             let revision_range = [samples[0].revision, samples.last().unwrap().revision];
             let extra_frames = frame_count.saturating_sub(rounded as usize);
-            let projection = View::new(&replay, &view, &motion, true)?;
+            let projection = View::new(&mut replay, &view, &motion, true)?;
             let backend = projection.backend();
             eprintln!(
                 "FFrames {backend}: {native_seconds:.2}s native over {} samples. \
@@ -718,6 +740,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
                     "minimum_extra_frames": extra_frames,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
+                    "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
+                    "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
                     "light_directions": projection.directions,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
@@ -729,9 +753,9 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
         }
         Command::Still { view, sample, at } => {
             destination(&view.output, "png")?;
-            let mut replay = Replay::open(&view.source)?;
+            let mut replay = Replay::open_with_finish(&view.source, Finish::Profile)?;
             let index = select_sample(&replay, sample, at, replay.samples().len() - 1)?;
-            let projection = View::new(&replay, &view, &Motion::default(), false)?;
+            let projection = View::new(&mut replay, &view, &Motion::default(), false)?;
             let (pixels, backend) = if view.output_profile == StillOutput::NativeGridV1 {
                 (replay.native_rgb(index, view.crop)?, "native-tiles")
             } else {
@@ -749,6 +773,8 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "sample": index, "revision": replay.samples()[index].revision,
                     "requested_revision": at, "flat": view.flat,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
+                    "finish": projection.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
+                    "restored_ground_f32le_sha256": replay.restored_ground_sha256(),
                     "light_directions": projection.directions,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
@@ -766,6 +792,14 @@ fn main() -> Result<()> {
         .ok_or("invoke this renderer through paint.py relief-replay")?;
     if scratch == "--protocol-version" {
         println!("bristle-relief-cli/2");
+        return Ok(());
+    }
+    if scratch == "--replay-features" {
+        println!("fresh-oil-restoration-v1");
+        return Ok(());
+    }
+    if scratch == "--supported-finishes" {
+        println!("profile\nfresh-oil-v1");
         return Ok(());
     }
     let command = serde_json::from_reader(std::io::stdin().lock())?;

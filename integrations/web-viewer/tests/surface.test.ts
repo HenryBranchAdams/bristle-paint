@@ -3,10 +3,30 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { createGeometry, refreshRelief } from '../src/mesh'
+import { oilRoughnessByte } from '../src/appearance'
 import { decodeFrame, reconstruct, ResyncRequired } from '../src/surface'
 
 const fixture = (name: string) => readFileSync(new URL(`../fixtures/${name}.brsl`, import.meta.url))
 const messages = ['ground', 'load', 'brush', 'knife', 'pad'].map(name => decodeFrame(fixture(name)))
+
+test('registered ground survives the patches, including the crop halo; old full frames retain their shape', () => {
+  const frame = decodeFrame(fixture('ground-prepared'))
+  let surface = reconstruct(undefined, frame)
+  assert.deepEqual(surface.ground, surface.heights)
+  for (const patch of messages.slice(1)) surface = reconstruct(surface, patch)
+  assert.equal(surface.ground, frame.ground)
+  assert.equal(oilRoughnessByte(0), 217)
+  assert.equal(oilRoughnessByte(100), 82)
+  assert.ok(surface.heights.some((h, i) => oilRoughnessByte(h - surface.ground![i]) < 217))
+  const old = reconstruct(undefined, messages[0])
+  assert.equal(old.ground, undefined)
+  assert.deepEqual(createGeometry(old, false, true).getAttribute('position').array,
+    createGeometry(old, false).getAttribute('position').array)
+  const raw = fixture('ground-prepared')
+  assert.throws(() => decodeFrame(raw.subarray(0, -4)), /payload length/)
+  raw.writeFloatLE(NaN, raw.length - 4)
+  assert.throws(() => decodeFrame(raw), /Nonfinite ground/)
+})
 
 test('reconstructs all five paired engine states and matches the contract receipt', () => {
   const [ground, load, ...patches] = messages
@@ -44,7 +64,7 @@ test('rejects malformed frames before reconstructing', () => {
   badHeight.writeUInt32LE(0x7fc00000, badHeight.length - 4)
   assert.throws(() => decodeFrame(badHeight), /Nonfinite height/)
   const badVersion = Buffer.from(raw)
-  badVersion.writeUInt32LE(2, 4)
+  badVersion.writeUInt32LE(3, 4)
   assert.throws(() => decodeFrame(badVersion), /Unsupported/)
 })
 

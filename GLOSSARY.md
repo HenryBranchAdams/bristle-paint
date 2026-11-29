@@ -1,6 +1,6 @@
 # Bristle Paint
 
-These terms describe the saved painting and the state an artist resumes.
+These terms describe the saved painting, the state an artist resumes, and the surface seen in a replay.
 
 ## Language
 
@@ -23,3 +23,25 @@ A point in a **journal** after a specific number of accepted **actions**. Revisi
 **Checkpoint**
 
 A local copy of the canvas material and tool state at a saved **revision** that speeds reopening. The **journal** can recreate the painting by replay when a checkpoint is unavailable.
+
+## Painting surface
+
+**Prepared ground**
+
+The surface that receives the first paint. On primed cotton, its relief includes the weave that shows through the primer.
+
+**Paint thickness**
+
+The depth of deposited paint above the **prepared ground** at a particular place, measured perpendicular to the canvas plane.
+
+**Free surface**
+
+The outer surface of the painting at a **revision**. It follows the top of the paint where paint is present and the **prepared ground** where it is exposed.
+
+**Surface finish**
+
+The way the exposed material reflects light at the **free surface**. A glossy passage gives a tighter reflection of the same light source than a matte passage.
+
+**Restored replay**
+
+A view of an existing painting with a corrected **prepared ground** beneath the recorded pigment and **paint thickness** of each **revision**.

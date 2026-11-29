@@ -57,7 +57,11 @@ def renderer_build(adapter, binary, driver=None, log=""):
     if adapter == "relief":
         crate = ROOT / "integrations/fframes"
         sources = [crate / "Cargo.toml", crate / "rust-toolchain.toml", *sorted((crate / "src").rglob("*.rs"))]
-        sources.append(ROOT / "engine/relief_replay.py")
+        inputs = (ROOT / name for name in (
+            "engine/relief_replay.py", "engine/replay_ground.py", "studies/studio-oil.json",
+            "integrations/web-viewer/src/fresh-oil.json", "integrations/web-viewer/src/render-profiles.json",
+        ))
+        sources.extend(path for path in inputs if path.is_file())
         # Cargo's Running line identifies its selected executable even with a custom target directory.
         match = re.search(r"^\s*Running `([^`]+)`", log, re.MULTILINE)
         executable = crate / shlex.split(match[1])[0] if match else None
