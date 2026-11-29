@@ -4,11 +4,7 @@ Run these examples from the repository root. For a first render or to find the a
 
 ## Start with the oil flat
 
-Start a blank painting from the repository root. This saves the recommended 3 mm flat and its 30 × 15 mm effective primed-cotton ground in the journal. The material grid samples the ground at 50 µm. The flat reads the firm surface under accumulated paint at each new landing. Send one JSON action per line. Reopen an existing painting with `python3 paint.py serve my-oil.sqlite`. The bundled C++17 renderer builds on first use.
-
-```sh
-python3 paint.py serve my-oil.sqlite
-```
+For a new journal or a saved painting, follow the [canvas and kit quick start](../README.md#start-with-the-oil-flat). The standard 3 mm flat works on a 30 × 15 mm primed-cotton ground sampled at 50 µm. It reads the firm surface under accumulated paint at each new landing.
 
 Fresh journals use the prepared cotton with narrow crowns reduced before priming. The pressure solver follows the brush at intervals of one material cell. As neighboring tips lift from the same patch, they share the mobile film there. The oil they leave comes out of their individual brush stores. `--oil-fast` also selects this setup. Choose `--oil` to add resting capillary flow during pauses. A saved journal carries its own original surface and brush law. [Ground and pressure evidence](../outputs/paint-physics/Prepared-ground-audit.md#a-quieter-ground-and-a-moving-brush) · [Four filmed lifts and a measured-volume study](../paintings/one-brushload/README.md)
 
@@ -50,7 +46,7 @@ To find how much of an earlier stroke the flat carries forward, run `python3 pai
 
 To follow paint that was on the brush immediately after a load, wipe or pickup, add `--brush-store flat skin` to the carry query. Choose `tip`, `belly`, `skin` (the exterior) or `pocket` (between hairs). The trace includes paint still on the brush, its destination on the canvas and any later wipe. [Worked edge-wipe example](../outputs/paint-physics/Coat-access.md#replay-the-measurements)
 
-For a two-paint load, set `color` to the base paint, `donor_color` to the second paint and `tracer` to the second paint’s **volume fraction**. For example, `{"op":"load","brush":"flat","color":"#dea6ab","donor_color":"#212647","tracer":0.5,"amount":0.86,"tip_fraction":1,"coat_fraction":0.15}` loads an even mixture by volume. Use `mode: "topup"` with a `range` across the ferrule to load neighboring bands separately. Putting one color toward the tips brings it out earlier in a run of strokes. A painting journal records these choices with the brush and support. [Replay a split load and two prints](../outputs/paint-physics/Mixed-load.md)
+For a two-paint load, set `color` to the base paint, `donor_color` to the second paint and `tracer` to the second paint’s **volume fraction**. For example, `{"op":"load","id":"mix-load-1","brush":"flat","color":"#dea6ab","donor_color":"#212647","tracer":0.5,"amount":0.86,"tip_fraction":1,"coat_fraction":0.15}` loads an even mixture by volume. Use `mode: "topup"` with a `range` across the ferrule to load neighboring bands separately. Putting one color toward the tips brings it out earlier in a run of strokes. A painting journal records these choices with the brush and support. [Replay a split load and two prints](../outputs/paint-physics/Mixed-load.md)
 
 The oil flat prints a broader band while the tips and belly supply most of the paint. A thin exterior coat can leave narrower tracks after pickup. New journals save `wet_tip_shape: "exterior_fraction"` with the brush setup. [Registered oil close-up and contact profiles](../outputs/paint-physics/Wet-tip-width.md)
 

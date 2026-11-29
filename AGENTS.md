@@ -1,6 +1,8 @@
 # Bristle Paint
 
-Start or resume a painting with `python3 paint.py serve work/painting.sqlite`. The opening reply's `discover` field contains `{"op":"capabilities"}`. Send that JSON object to see the painting's tools and ask for examples in its own coordinates.
+For a new painting, [choose the canvas and kit](README.md#start-with-the-oil-flat) before creating the journal. For a saved painting, reopen its journal with `python3 paint.py serve JOURNAL --context`. Send the opening reply’s `discover` request for tools and examples on that canvas.
+
+For an original brief, use [Paint from imagination](Agent-guide.md#paint-from-imagination) to choose the first arrangement, judge the block-in and decide when to replenish a charge.
 
 The simulator lives in `engine/`. The [evaluation runner](evaluation/README.md) compares changes with saved cases. Keep scratch journals and renders in `work/`. Some tracked files under `outputs/` are regression inputs.
 
@@ -8,16 +10,4 @@ For an oil replay, use the fresh-oil Studio movie from `paint.py relief-replay r
 
 For repository changes, follow the [issue, validation and review route](CONTRIBUTING.md).
 
-## Agent skills
-
-### Issue tracker
-
-Issues and specs live in GitHub Issues. See [Issue tracker](docs/agents/issue-tracker.md).
-
-### Triage labels
-
-Use the repository's [triage label mapping](docs/agents/triage-labels.md).
-
-### Domain docs
-
-When reviewing architecture or changing painting terminology, start with the [domain guide](docs/agents/domain.md) for the journal vocabulary and relevant decisions.
+When changing painting terminology or architecture, start with the [domain guide](docs/agents/domain.md).

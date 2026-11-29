@@ -33,6 +33,8 @@ class PainterSetup(unittest.TestCase):
             self.assertEqual(exchange(path)[0], start)
             mismatch = cli("serve", path, "--setup", "{}", check=False)
             self.assertNotEqual(mismatch.returncode, 0)
+            self.assertIn("Reopen without creation options to resume", mismatch.stderr)
+            self.assertIn("choose a new journal path for this setup", mismatch.stderr)
             self.assertEqual(exchange(path)[0], start)
             cli("export", path, study)
             doc = json.loads(study.read_bytes())

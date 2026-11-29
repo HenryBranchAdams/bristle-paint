@@ -77,7 +77,7 @@ A recognizable block-in gives you enough to judge where the painting needs work.
 ### Finish record
 
 - **Intent and head** — Brief, intended read, journal revision and digest.
-- **Images opened** — Thumbnail, full view and selected crop paths, with crop coordinates and any relevant light or sampling settings.
+- **Visual decision** — Link the whole and native views that decided the next mark or justified keeping this head. Name the shape, edge or value relationship visible in them.
 - **Highest-value correction** — What you saw, where, what you tried and what you protected. If ready as-is, give the visual reason.
 - **Comparison and decision** — Matched before and after paths, what changed, what held up, and keep or reject. Name the head you would deliver or continue from.
 

@@ -68,6 +68,10 @@ For a hard moving-light inspection, add `--finish fresh-oil-v1 --profile raking-
 
 `--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
 
+### Vertical delivery
+
+For a vertical production brief without a specified delivery size, aim for 1440 × 2560 at 60 fps. Choose a 9:16 view and use `--long-edge 2560 --fps 60`. Capture enough native samples to show the pressure, travel and release at the intended speed. Before committing to a long render, time an 8–12 second segment at delivery settings on the machine you will use. Watch it at phone size and normal speed. Hold the camera through contact, then move when the move reveals another part of the painting.
+
 ## Existing captures and other FFrames projects
 
 `render` and `still` accept the public `texture-replay` ZIP, an extracted ZIP, or a tiled archive such as the one from *What the Wall Kept*. The early *Where the Scale Breaks* amount-field detail can also be rendered from its saved `native/` directory. That archive supplies its original display calibration for converting paint amount to height. Current mapped exports supply height directly in micrometres.
