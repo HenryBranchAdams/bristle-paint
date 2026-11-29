@@ -70,7 +70,7 @@ For a hard moving-light inspection, add `--finish fresh-oil-v1 --profile raking-
 
 ### Vertical delivery
 
-For a vertical production brief without a specified delivery size, aim for 1440 × 2560 at 60 fps. Choose a 9:16 view and use `--long-edge 2560 --fps 60`. Capture enough native samples to show the pressure, travel and release at the intended speed. Before committing to a long render, time an 8–12 second segment at delivery settings on the machine you will use. Watch it at phone size and normal speed. Hold the camera through contact, then move when the move reveals another part of the painting.
+Keep the aspect ratio and frame rate specified in the brief. For a 9:16 film without specified pixel dimensions, a 1440 × 2560 delivery uses a 9:16 view and `--long-edge 2560`. When the brief leaves the frame rate open, use `--fps 60` as a starting point. Capture enough native samples to show the pressure, travel and release at the intended speed. Before committing to a long render, time an 8–12 second segment at delivery settings on the machine you will use. Watch it at phone size and normal speed. Hold the camera through contact, then move when the move reveals another part of the painting.
 
 ## Existing captures and other FFrames projects
 

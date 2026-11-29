@@ -1,6 +1,6 @@
 # Contributing
 
-Use [open GitHub issues](https://github.com/HenryBranchAdams/bristle-paint/issues?q=is%3Aissue+is%3Aopen) for current work and priorities. Start with an existing issue and record its user-visible outcome, non-goals, owner and a testable stop rule. Keep each change small enough to demonstrate one outcome and review independently. The [historical experiment index](outputs/paint-physics/Roadmap.md) records earlier decisions and evidence.
+Start with an [open GitHub issue](https://github.com/HenryBranchAdams/bristle-paint/issues?q=is%3Aissue+is%3Aopen) and record its user-visible outcome, non-goals, owner and a testable stop rule. Use the [issue tracker guide](docs/agents/issue-tracker.md) to find or file an issue and the [triage mapping](docs/agents/triage-labels.md) to assign its role. Keep each change small enough to demonstrate one outcome and review independently. The [historical experiment index](outputs/paint-physics/Roadmap.md) records earlier decisions and evidence.
 
 ## Start and choose evidence
 
