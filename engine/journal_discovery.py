@@ -1,0 +1,254 @@
+"""Metadata for navigating a journal without opening the paint simulator."""
+
+
+# Name, intended use, and conditions a painter should check before executing it.
+OPERATIONS = {
+    "capabilities": ("Find tools, operations and their request fields.", ""),
+    "context": ("Read the verified head, saved setup and recent actions.", ""),
+    "load": ("Charge a brush, knife, sponge or brayer with paint.", "Choose an implement that accepts a load."),
+    "stroke": ("Lay, move, lift or print paint along a gesture.", "Use a fresh edit ID."),
+    "wipe": ("Discard paint held on an implement.", "Use a fresh edit ID."),
+    "wait": ("Advance the drying clock and record the elapsed time.", "Use a fresh edit ID."),
+    "preview-stroke": ("Try a gesture or compare alternatives on the current paint.", "End each trial with one stroke."),
+    "keep-preview": ("Commit the actions in a chosen trial.", "Use the keep request returned for that trial."),
+    "inventory": ("Read retained paint on an implement.", ""),
+    "observe": ("View the painting or a crop and optionally summarize its paint.", ""),
+    "weigh": ("Measure wet paint mass on the canvas and implements.", "Requires saved charge_calibration."),
+    "measure": ("Export native material fields at the current revision.", ""),
+    "trace": ("Export bristle positions and material transfers for a saved stroke.", "Select a saved brush stroke."),
+    "carry": ("Follow paint from a canvas region or brush store across later actions.", "Choose a source revision."),
+    "backings": ("Compare the same paint on dark and light neutral backings.", ""),
+    "capture-relief": ("Export the current color and physical relief.",
+                       "Use a mapped ground, at least 2 × 2 native pixels and a new output directory."),
+    "orient": ("Adjust the amount of ferrule rotation.", "Provide a proposed brush stroke."),
+    "turn-lift": ("Turn the flat as it lifts off the canvas.", "Provide a brush stroke with travel in its final contact run."),
+    "taper": ("Ease pressure into the end of a brush mark.", "Provide a brush stroke with travel in its final contact run."),
+    "shape-lift": ("Reshape the pressure and speed of a release.", "Provide a brush stroke ending in a pressure release."),
+    "retime": ("Change speed over a timed interval.", "Provide a proposed brush stroke and an interval within it."),
+    "set-pressure": ("Scale a brush gesture to a target peak pressure.", "Provide a proposed brush stroke."),
+    "move-stroke": ("Translate a proposed gesture in brush widths.", "Provide a proposed brush stroke."),
+    "resample": ("Put a proposed gesture on a common clock.", "Provide a proposed stroke."),
+    "checkpoint": ("Save a local restart file at the current revision.",
+                   "Record at least one action and allow a nonzero checkpoint disk budget."),
+    "quit": ("Close this live session and acknowledge shutdown.", ""),
+}
+
+
+def lookup(**selectors):
+    return dict(op="capabilities", **selectors)
+
+
+class DiscoveryError(ValueError):
+    def __init__(self, message, reason, field, recover=None):
+        super().__init__(message)
+        self.reason = reason
+        self.field = field
+        self.recover = lookup() if recover is None else recover
+
+
+def error_reply(request, exc):
+    """Preserve the validator's error text and point to an executable next request."""
+    error = str(exc)
+    op = request.get("op") if isinstance(request, dict) else None
+    known = isinstance(op, str) and op in OPERATIONS
+    result = dict(ok=False, error=error, reason="invalid_request", recover=lookup(operation=op) if known else lookup())
+    if isinstance(exc, DiscoveryError):
+        result.update(reason=exc.reason, field=exc.field, recover=exc.recover)
+    elif error == "unknown brush":
+        result.update(reason="unknown_brush", field="brush", recover=lookup())
+    elif error == "unknown wet tool":
+        result.update(reason="unknown_tool", field="tool", recover=lookup())
+    elif error.startswith(f"unknown {op} fields: ") and isinstance(request, dict):
+        field = error.partition(" fields: ")[2].split(", ", 1)[0]
+        result.update(reason="unknown_field", field=field)
+    elif isinstance(request, dict) and not known:
+        result.update(reason="unknown_operation", field="op")
+    return result
+
+
+def operation_summary(operation):
+    purpose, prerequisite = OPERATIONS[operation]
+    return dict(purpose=purpose, prerequisites=[prerequisite] if prerequisite else [])
+
+
+def directory():
+    return {name: dict(**operation_summary(name), lookup=lookup(operation=name)) for name in OPERATIONS}
+
+
+COMMAND_HELP = {name: f"python3 paint.py {name} --help" for name in (
+    "fork", "revise-stroke", "revise-strokes", "export", "texture-replay", "relief-replay",
+)}
+
+
+MARKS = {
+    "flat": "Lay color with the face or edge of a flat brush and drag workable paint.",
+    "knife": "Lay a plane of paint, skim a ridge or scrape wet paint with the blade.",
+    "pad": "Lift a wet veil with a blot or drag. The pad acquires paint by touching the canvas.",
+    "sponge": "Pick up wet paint through the pores, dab or print the retained color.",
+    "brayer": "Roll out a broad film and print paint held around the cylinder.",
+}
+
+
+def implements(config):
+    entries = {name: dict(family="flat", purpose=MARKS["flat"], lookup=lookup(brush=name))
+               for name in config["brushes"]}
+    for name, spec in config.get("tools", {}).items():
+        family = spec["kind"]
+        entries[name] = dict(family=family, purpose=MARKS[family], lookup=lookup(tool=name))
+    return entries
+
+
+def implement_operations(family, brush_edits):
+    operations = ["stroke", "preview-stroke", "wipe", "inventory", "resample"]
+    if family != "pad":
+        operations.insert(0, "load")
+    if family == "flat":
+        operations.extend(brush_edits)
+        operations.extend(("trace", "carry"))
+    return operations
+
+
+def implement_card(config, selector, brush_edits):
+    if "tool" in selector:
+        settings = config["tools"][selector["tool"]]
+        family = settings["kind"]
+    else:
+        name = selector["brush"]
+        family = "flat"
+        settings = dict(width=config["brushes"][name], profile=config.get("brush_profiles", {}).get(name))
+    return dict(**selector, family=family, purpose=MARKS[family], settings=settings,
+                operations={op: lookup(operation=op, **selector) for op in implement_operations(family, brush_edits)})
+
+
+DRAFT = "https://json-schema.org/draft/2020-12/schema"
+HEAD_FIELDS = dict(revision="Number of accepted actions at this revision.",
+                   revision_id="Digest of the exact journal history through this revision.")
+
+
+def request_schema(operation, properties=None, required=(), **constraints):
+    """Schema of one JSON line at the serve interface."""
+    return {"$schema": DRAFT, "type": "object", "properties": {"op": {"const": operation}, **(properties or {})},
+            "required": ["op", *required], "additionalProperties": False, **constraints}
+
+
+def name_field(names, description):
+    choices = dict(enum=list(names)) if names else {"not": {}}
+    return dict(type="string", description=description, **choices)
+
+
+def crop_schema(canvas):
+    w, h = canvas["width"], canvas["height"]
+    dimensions = [("Left x from the canvas origin", 0, w - 1), ("Top y from the canvas origin", 0, h - 1),
+                  ("Width", 1, w), ("Height", 1, h)]
+    return dict(type="array", minItems=4, maxItems=4, items=False,
+                prefixItems=[dict(type="integer", minimum=low, maximum=high, description=f"{label} in native pixels.")
+                             for label, low, high in dimensions],
+                description="[left, top, width, height] in native pixels, x right and y down. The crop must fit inside the canvas.")
+
+
+def edit_fields(canvas, *, preview_default):
+    return dict(
+        id=dict(type="string", minLength=1, maxLength=256,
+                description="Unique ID for this edit. Resend the same ID and action to retrieve its original receipt."),
+        if_revision=dict(type=["integer", "null"], minimum=0, maximum=2**53-1,
+                         description="Require this head action count before a new edit. Omit for no count guard."),
+        if_revision_id=dict(type=["string", "null"], pattern="^[0-9a-f]{64}$",
+                            description="Require the exact current head digest from context. Omit for no digest guard."),
+        preview=dict(anyOf=[dict(type="boolean"), crop_schema(canvas)], default=preview_default,
+                     description="Save an image of the committed result. True shows the canvas and a rectangle selects a crop."),
+        view_divisor=dict(type="integer", minimum=1, maximum=4096, default=1,
+                          description="Reduce preview dimensions by this factor. One outputs native pixels."),
+    )
+
+
+def session_detail(operation, config):
+    if operation == "capabilities":
+        properties = dict(operation=dict(enum=[None, *OPERATIONS],
+                                         description="Operation to inspect. Omit for the directory or a named implement's operations."),
+                          brush=name_field(config["brushes"], "Focus on a brush by its saved name. Omit for general help."),
+                          tool=name_field(config.get("tools", {}), "Focus on a wet tool by its saved name. Omit for general help."))
+        return dict(example=lookup(), input_schema=request_schema(operation, properties, **{"not": {"required": ["brush", "tool"]}}),
+                    effects="Reads setup metadata. Discovery needs no paint simulation, render or replay.",
+                    result_fields=dict(directory="Public live operations with purpose, prerequisites and a lookup.",
+                                       implements="Names, mark choices and lookups for this setup.", saved_journal="Fixed setup and saved engine identity, or null offline without a journal.",
+                                       fresh_study="Choices for creating a study.", command_help="Help commands for offline work.",
+                                       operations="On an implement, its applicable operation lookups.",
+                                       input_schema="On a focused operation, the request's JSON Schema.",
+                                       example="A situated request where the operation permits one.",
+                                       effects="What execution does to the journal or local files.", result_fields="Meaning of the main receipt fields."))
+    if operation == "context":
+        fields = dict(action_revision=dict(type=["integer", "null"], minimum=1,
+                                           description="One-based revision of the complete saved action to include, up to the current head. Omit for recent summaries only."))
+        return dict(input_schema=request_schema(operation, fields),
+                    effects="Verifies the journal's history and reads its setup. No simulation or image generation is needed.",
+                    result_fields=dict(HEAD_FIELDS, context_version="Context receipt version.", history_engine="Original journal engine identity.",
+                                       kernel="Native kernel source identity.", canvas="Native pixel dimensions, support and any physical scale.",
+                                       brushes_px="Saved flat brush widths in native pixels.", default_brush="Brush used when a painting request omits both selectors.",
+                                       tip_profiles="Brush names with explicit saved tip recession profiles.", settings="Saved study and tool settings.",
+                                       recent_actions="Summaries of the last eight accepted actions.",
+                                       selected_action="Requested complete action with its revision and parent, or null when omitted."))
+    if operation == "wait":
+        fields = dict(edit_fields(config["canvas"], preview_default=False),
+                      seconds=dict(type="number", minimum=0, maximum=86400,
+                                   description="Elapsed simulated seconds. Wet paint sets according to the saved study."))
+        return dict(input_schema=request_schema(operation, fields, ("id", "seconds")),
+                    effects="Records one action and advances the drying clock. Zero seconds also records an action. "
+                            "The same ID and action reuse the saved revision. A requested image is written after commit.",
+                    result_fields=dict(HEAD_FIELDS, repeated="True when the ID already saved this action.",
+                                       brushes="Retained brush charges.", on_paper="Paint on the canvas in native volume units.",
+                                       image="Local PNG path when a preview succeeds.",
+                                       preview_error="Image failure after saving the edit. The revision remains committed."))
+    if operation == "checkpoint":
+        return dict(example=dict(op=operation), input_schema=request_schema(operation),
+                    effects="May replay to the current head, then writes or replaces the local JOURNAL.checkpoint file within the disk budget. "
+                            "The journal revision stays at the saved head. Set the budget with serve --checkpoint-mib (0 disables it).",
+                    result_fields=dict(HEAD_FIELDS, checkpoint="Local restart file path.", bytes="Total checkpoint file size in bytes."))
+    if operation == "quit":
+        return dict(example=dict(op=operation), input_schema=request_schema(operation),
+                    effects="Closes the live session. With default automatic checkpointing, enough uncached painting work can write a local checkpoint before acknowledgement.",
+                    result_fields=dict(closed="True when the session has finished.", checkpoint="Automatic save receipt, when a checkpoint was written.",
+                                       checkpoint_error="Reason an attempted automatic checkpoint could not be saved."))
+    return {}
+
+
+def inventory_detail(config, selector):
+    brushes, tools = config["brushes"], config.get("tools", {})
+    default = "flat" if "flat" in brushes else next(iter(brushes))
+    props = dict(bins={"type": ["integer", "null"], "minimum": 1, "maximum": 128,
+                       "description": "Number of equal bands across the ferrule. Omit for whole-brush totals."},
+                 tip_profile=dict(type="boolean", default=False,
+                                  description="Include free-tip recession in micrometres across a brush on a mapped ground."))
+    if "ground_map" not in config["canvas"]:
+        props["tip_profile"]["const"] = False
+    if "tool" not in selector:
+        props["brush"] = name_field(brushes, f"Brush to measure. Omit both selectors to read {default!r}.")
+    if "brush" not in selector:
+        props["tool"] = name_field(tools, "Wet tool to measure. Give its saved name in place of a brush.")
+    for key, name in selector.items():
+        props[key] = dict(const=name, description=f"Select this saved {key}.")
+    brush_only = dict(bins=dict(type="null"), tip_profile=dict(const=False))
+    conditions = {}
+    if "tool" in selector:
+        props["bins"] = dict(type="null", description="Omit for a wet tool. Ferrule bands apply to brushes.")
+        props["tip_profile"] = dict(const=False, default=False, description="Omit for a wet tool. Tip profiles apply to brushes.")
+    elif not selector:
+        conditions = {"not": {"required": ["brush", "tool"]}, "if": {"required": ["tool"]},
+                      "then": {"properties": brush_only}}
+    result = dict(HEAD_FIELDS)
+    if "tool" not in selector:
+        result.update(brush="Measured brush name.", stores="Paint in tip, belly, skin (outer coat) and pocket stores.",
+                      total="Sum over stores in native_volume and native_donor_volume. Physical scale adds volume_mm3. "
+                            "Charge calibration also adds total_mg, base_mg and donor_mg.",
+                      tip_fraction_of_internal_volume="Tip volume divided by tip plus belly volume, or null when empty.",
+                      across="One row per requested bin with range across the ferrule (0–1), hair count, stores and total.")
+        if "ground_map" in config["canvas"]:
+            result["tip_recession_um"] = "With tip_profile, maps the brush name to [fraction across ferrule, recession in µm] pairs."
+    if "brush" not in selector and tools:
+        result.update(tool="Measured wet tool name.", kind="Saved tool family.", load="Retained paint in native volume units.",
+                      donor="Retained tagged paint in native volume units.", capacity="Full capacity in native volume units.")
+        measured = [tools[selector["tool"]]] if "tool" in selector else tools.values()
+        if any(spec["kind"] == "brayer" for spec in measured):
+            result["phase_px"] = "Brayer rotation as native pixels of distance along the circumference."
+    return dict(input_schema=request_schema("inventory", props, selector, **conditions),
+                effects="Reads retained paint at the current revision. A cold session may restore a checkpoint or replay actions.",
+                result_fields=result)

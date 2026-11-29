@@ -28,6 +28,7 @@ from stroke_trace import select_stroke, write_trace
 from orientation import orient_stroke, turn_lift_stroke
 from pose_clock import move_stroke, prepare_study, retime_stroke, set_pressure, shape_lift, taper_stroke
 import finite_film
+import journal_discovery as discovery
 import backings
 from film_view import FilmView
 from texture_replay import write_replay
@@ -442,88 +443,172 @@ def calculate_stroke_edit(stroke, config, request):
                      **{name: request[name] for name in optional if name in request})
 
 
-def painting_requests(config):
-    """Small, runnable examples in this painting's coordinate system."""
+def painting_operations(config):
+    # Retain the original ordered, setup-dependent list for existing clients.
+    names = ["context", "load", "stroke", "wipe", "wait", "inventory", "observe", "measure",
+             "preview-stroke", "keep-preview"]
+    if "charge_calibration" in config:
+        names.append("weigh")
+    canvas = config["canvas"]
+    if "ground_map" in canvas and min(canvas["width"], canvas["height"]) >= 2:
+        names.append("capture-relief")
+    return names + list(STROKE_EDIT_EXAMPLES)
+
+
+def example_stroke(canvas):
+    w, h = canvas["width"], canvas["height"]
+    return dict(op="stroke", points=[[0, w*.25, h*.5, .6, 80], [200, w*.5, h*.5, .6, 90],
+                                     [280, w*.75, h*.5, 0, 105]])
+
+
+def brayer_example(operation, name, spec, canvas):
+    if operation == "load":
+        return dict(example=dict(op="load", color="#ad6343", amount=.8, tool=name, id="brayer-load-1",
+                                 sectors=[0, spec["rolling"]["sectors"]]),
+                    controls="A sector span includes the first index and excludes the end. Omit sectors for the "
+                             "whole cylinder. Amount is a fraction of each selected bin's capacity. Replace clears "
+                             "those bins before loading. Topup keeps their existing paint.")
+    if operation == "stroke":
+        w, h = canvas["width"], canvas["height"]
+        return dict(example=dict(op="stroke", tool=name, id="brayer-stroke-1",
+                                 points=[[0, w*.2, h//2, .65, 90], [300, w*.8, h//2, .65, 90]]),
+                    controls="Roll horizontally at axle angle 90 on an integer y pixel with zero lean. Use "
+                             "two zero-pressure poses to reposition in the air. In-contact turning, sideways "
+                             "motion, slipping and stationary pressure holds are unsupported.")
+    if operation == "wipe":
+        return dict(example=dict(op="wipe", tool=name, id="brayer-wipe-1", fraction=.5),
+                    controls="Wipe that fraction from every sector. The cylinder keeps its phase.")
+    return dict(example=dict(op="inventory", tool=name),
+                returns="Total retained paint, tagged paint, capacity and phase in native pixels along the circumference.")
+
+
+def painting_request(operation, config):
+    """The original example fields, generated only for the requested operation."""
     canvas = config["canvas"]
     w, h = canvas["width"], canvas["height"]
-    load = dict(op="load", color="#ad6343", amount=.8)
-    stroke = dict(op="stroke", points=[[0, w*.25, h*.5, .6, 80],
-                                       [200, w*.5, h*.5, .6, 90],
-                                       [280, w*.75, h*.5, 0, 105]])
-    pose = ["time_ms", "x_px", "y_px", "pressure", "ferrule_degrees", "optional_lean"]
-    cards = {
-        "context": dict(example=dict(op="context"),
-                        returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action."),
-        "load": dict(example=dict(load, id="load-1"),
-                     controls="Use a #rrggbb color and an amount from 0 to 1. The default replaces paint in the "
-                              "selected ferrule range (0 to 1). Use mode topup to add to the retained color, "
-                              "or stroke again with the same brush to carry its remaining paint.",
-                     optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2)),
-        "stroke": dict(example=dict(stroke, id="stroke-1"), pose=pose, pressure_range=[0, 1], lean_range=[-1, 1],
-                       path_example=dict(op="stroke", id="curve-1", path=dict(
-                           cubic=[[w*.2,h*.6],[w*.35,h*.3],[w*.6,h*.3],[w*.8,h*.5]],
-                           duration_ms=350, pressure=[[0,0],[.2,.6],[.8,.55],[1,0]])),
-                       path_controls="A path accepts a polyline or four cubic controls, duration_ms, and constant pressure "
-                                     "or [travel fraction, pressure] knots. The ferrule follows the path broadside. "
-                                     "Set ferrule_deg for a fixed angle, or ferrule_offset_deg and lean. The journal saves timed points.",
-                       controls="Time starts at 0 and increases. Pixels run right and down. Zero pressure lifts "
-                                "the brush. At 0 degrees the ferrule spans left to right. Positive lean bears "
-                                "on the edge at ferrule range 1."),
-        "wipe": dict(example=dict(op="wipe", id="wipe-1", fraction=.5),
-                     controls="Remove a fraction from 0 to 1 of the paint held on the implement."),
-        "wait": dict(example=dict(op="wait", id="wait-1", seconds=10),
-                     controls="Advance the painting's drying clock in seconds."),
-        "inventory": dict(example=dict(op="inventory"),
-                          returns="Retained paint. Pass brush or tool to inspect another implement."),
-        "observe": dict(example=dict(op="observe", paint_summary=True),
-                        returns="A PNG of the current paint. A crop is [left, top, width, height] in native pixels."),
-        "measure": dict(example=dict(op="measure"),
-                        returns="A ZIP of native paint fields. Set crop to measure a region."),
-        "preview-stroke": dict(
-            example=dict(op="preview-stroke", variants=[dict(label="trial", actions=[load, stroke])]),
-            controls=f"Try 1 to {MAX_PREVIEW_VARIANTS} labeled variants. Each takes optional loads or wipes "
-                     "followed by one stroke. Omit edit IDs inside a trial.",
-            returns="Open comparison_image for the original and alternatives in order. Send a variant's keep object to paint it."),
-        "keep-preview": dict(
-            request_from="variants[].keep or the single trial's keep",
-            returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision."),
-    }
-    if "ground_map" in canvas or "charge_calibration" in config:
-        cards["load"]["volume_dose"] = "Set volume_mm3 for a single brush dose in cubic millimetres. Read inventory.total.volume_mm3 after a pull."
-    if "charge_calibration" in config:
-        cards["weigh"] = dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
-        cards["load"]["calibrated_dose"] = "A brush can take mass_mg in place of amount."
-    for name, spec in config.get("tools", {}).items():
-        if spec["kind"] == "brayer":
-            cards["load"].setdefault("brayers", {})[name] = dict(
-                example=dict(load, tool=name, id="brayer-load-1", sectors=[0, spec["rolling"]["sectors"]]),
-                controls="A sector span includes the first index and excludes the end. Omit sectors for the "
-                         "whole cylinder. Amount is a fraction of each selected bin's capacity. Replace clears "
-                         "those bins before loading. Topup keeps their existing paint.")
-            cards["stroke"].setdefault("brayers", {})[name] = dict(
-                example=dict(op="stroke", tool=name, id="brayer-stroke-1",
-                             points=[[0, w*.2, h//2, .65, 90], [300, w*.8, h//2, .65, 90]]),
-                controls="Roll horizontally at axle angle 90 on an integer y pixel with zero lean. Use "
-                         "two zero-pressure poses to reposition in the air. In-contact turning, sideways "
-                         "motion, slipping and stationary pressure holds are unsupported.")
-            cards["wipe"].setdefault("brayers", {})[name] = dict(
-                example=dict(op="wipe", tool=name, id="brayer-wipe-1", fraction=.5),
-                controls="Wipe that fraction from every sector. The cylinder keeps its phase.")
-            cards["inventory"].setdefault("brayers", {})[name] = dict(
-                example=dict(op="inventory", tool=name),
-                returns="Total retained paint, tagged paint, capacity and phase in native pixels along the circumference.")
-    if "ground_map" in canvas:
-        cards["observe"]["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
-        if min(w, h) >= 2:
-            cards["capture-relief"] = dict(example=dict(op="capture-relief", output="work/my-surface"),
-                                           returns="Writes the recorded color, physical height and prepared ground for a fresh-oil Studio view.",
-                                           still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
-                                           journal_replay="python3 paint.py relief-replay capture JOURNAL CAPTURE --journal",
-                                           movie_command="python3 paint.py relief-replay render CAPTURE MOVIE.mp4")
-    for name, parameters in STROKE_EDIT_EXAMPLES.items():
-        cards[name] = dict(example=dict(op=name, stroke=stroke, **parameters),
-                           returns="The edited stroke, ready to preview or paint.")
-    return cards
+    if operation == "context":
+        return dict(example=dict(op="context"),
+                    returns="Canvas, brush sizes and recent edits. Set action_revision for one exact action.")
+    if operation == "load":
+        card = dict(example=dict(op="load", color="#ad6343", amount=.8, id="load-1"),
+                    controls="Use a #rrggbb color and an amount from 0 to 1. The default replaces paint in the "
+                             "selected ferrule range (0 to 1). Use mode topup to add to the retained color, "
+                             "or stroke again with the same brush to carry its remaining paint.",
+                    optional_brush_fields=dict(range=[.7, 1], feather=.1, tip_fraction=1, coat_fraction=.2))
+        if "ground_map" in canvas or "charge_calibration" in config:
+            card["volume_dose"] = "Set volume_mm3 for a single brush dose in cubic millimetres. Read inventory.total.volume_mm3 after a pull."
+        if "charge_calibration" in config:
+            card["calibrated_dose"] = "A brush can take mass_mg in place of amount."
+        return card
+    if operation == "stroke":
+        return dict(example=dict(example_stroke(canvas), id="stroke-1"),
+                    pose=["time_ms", "x_px", "y_px", "pressure", "ferrule_degrees", "optional_lean"],
+                    pressure_range=[0, 1], lean_range=[-1, 1],
+                    path_example=dict(op="stroke", id="curve-1", path=dict(
+                        cubic=[[w*.2,h*.6],[w*.35,h*.3],[w*.6,h*.3],[w*.8,h*.5]],
+                        duration_ms=350, pressure=[[0,0],[.2,.6],[.8,.55],[1,0]])),
+                    path_controls="A path accepts a polyline or four cubic controls, duration_ms, and constant pressure "
+                                  "or [travel fraction, pressure] knots. The ferrule follows the path broadside. "
+                                  "Set ferrule_deg for a fixed angle, or ferrule_offset_deg and lean. The journal saves timed points.",
+                    controls="Time starts at 0 and increases. Pixels run right and down. Zero pressure lifts "
+                             "the brush. At 0 degrees the ferrule spans left to right. Positive lean bears "
+                             "on the edge at ferrule range 1.")
+    if operation == "wipe":
+        return dict(example=dict(op="wipe", id="wipe-1", fraction=.5),
+                    controls="Remove a fraction from 0 to 1 of the paint held on the implement.")
+    if operation == "wait":
+        return dict(example=dict(op="wait", id="wait-1", seconds=10),
+                    controls="Advance the painting's drying clock in seconds.")
+    if operation == "inventory":
+        return dict(example=dict(op="inventory"), returns="Retained paint. Pass brush or tool to inspect another implement.")
+    if operation == "observe":
+        card = dict(example=dict(op="observe", paint_summary=True),
+                    returns="A PNG of the current paint. A crop is [left, top, width, height] in native pixels.")
+        if "ground_map" in canvas:
+            card["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
+        return card
+    if operation == "measure":
+        return dict(example=dict(op="measure"), returns="A ZIP of native paint fields. Set crop to measure a region.")
+    if operation == "preview-stroke":
+        load = dict(op="load", color="#ad6343", amount=.8)
+        return dict(example=dict(op="preview-stroke", variants=[dict(label="trial", actions=[load, example_stroke(canvas)])]),
+                    controls=f"Try 1 to {MAX_PREVIEW_VARIANTS} labeled variants. Each takes optional loads or wipes "
+                             "followed by one stroke. Omit edit IDs inside a trial.",
+                    returns="Open comparison_image for the original and alternatives in order. Send a variant's keep object to paint it.")
+    if operation == "keep-preview":
+        return dict(request_from="variants[].keep or the single trial's keep",
+                    returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision.")
+    if operation == "weigh" and "charge_calibration" in config:
+        return dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
+    if operation == "capture-relief" and "ground_map" in canvas and min(w, h) >= 2:
+        return dict(example=dict(op="capture-relief", output="work/my-surface"),
+                    returns="Writes the recorded color, physical height and prepared ground for a fresh-oil Studio view.",
+                    still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
+                    journal_replay="python3 paint.py relief-replay capture JOURNAL CAPTURE --journal",
+                    movie_command="python3 paint.py relief-replay render CAPTURE MOVIE.mp4")
+    if operation in STROKE_EDIT_EXAMPLES:
+        return dict(example=dict(op=operation, stroke=example_stroke(canvas), **STROKE_EDIT_EXAMPLES[operation]),
+                    returns="The edited stroke, ready to preview or paint.")
+    return {}
+
+
+def operation_detail(operation, config, selector):
+    if not isinstance(operation, str) or operation not in discovery.OPERATIONS:
+        raise discovery.DiscoveryError(f"choose a painting operation from {', '.join(discovery.OPERATIONS)}",
+                                       "unknown_operation", "operation")
+    card = dict(operation=operation, **discovery.operation_summary(operation), **painting_request(operation, config))
+    if selector:
+        family = config["tools"][selector["tool"]]["kind"] if "tool" in selector else "flat"
+        if operation not in discovery.implement_operations(family, BRUSH_STROKE_EDITORS):
+            if family == "pad" and operation == "load":
+                raise discovery.DiscoveryError("a wiping pad acquires its load from the canvas", "unsupported_implement", "tool",
+                                               discovery.lookup(operation="stroke", **selector))
+            raise discovery.DiscoveryError(f"{operation} does not select a {family}", "unsupported_implement", "operation",
+                                           discovery.lookup(**selector))
+        card.update(selector, family=family)
+        if operation in ("load", "stroke", "wipe", "inventory"):
+            if family == "brayer":
+                name = selector["tool"]
+                card.update(brayer_example(operation, name, config["tools"][name], config["canvas"]))
+            card["example"].update(selector)
+            if "path_example" in card:
+                if family == "brayer":
+                    del card["path_example"]
+                else:
+                    card["path_example"].update(selector)
+            if "tool" in selector and operation == "load" and family != "brayer":
+                card["controls"] = "Choose a #rrggbb color, a fractional amount, optional tracer and replace or topup mode."
+            if "tool" in selector:
+                for key in ("optional_brush_fields", "volume_dose", "calibrated_dose"):
+                    card.pop(key, None)
+        elif operation == "preview-stroke" or operation in STROKE_EDITS:
+            stroke = dict(example_stroke(config["canvas"]), **selector)
+            if family == "brayer":
+                name = selector["tool"]
+                stroke = brayer_example("stroke", name, config["tools"][name], config["canvas"])["example"]
+                del stroke["id"]
+            if operation == "preview-stroke":
+                actions = card["example"]["variants"][0]["actions"]
+                actions[-1] = stroke
+                if family == "pad":
+                    del actions[0]
+                else:
+                    actions[0].update(selector)
+            else:
+                card["example"]["stroke"] = stroke
+        elif operation == "carry":
+            card["example"] = dict(op="carry", brush_store=[selector["brush"], "tip"], after=0)
+        elif operation == "trace":
+            card["prerequisites"] = [f"Use context to find a saved brush stroke by {selector['brush']!r}; pass its revision as at."]
+    elif operation in ("load", "stroke", "wipe", "inventory"):
+        for name, spec in config.get("tools", {}).items():
+            if spec["kind"] == "brayer":
+                card.setdefault("brayers", {})[name] = brayer_example(operation, name, spec, config["canvas"])
+    if operation == "inventory":
+        card.update(discovery.inventory_detail(config, selector))
+    else:
+        card.update(discovery.session_detail(operation, config))
+    return card
 
 
 def physical_panel(canvas):
@@ -531,13 +616,24 @@ def physical_panel(canvas):
     return dict(cell_pitch_um=1000 * mm, canvas_mm=[canvas["width"] * mm, canvas["height"] * mm])
 
 
-def capabilities(config=None, history_engine=None, *, operation=None):
+def capabilities(config=None, history_engine=None, *, operation=None, brush=None, tool=None):
     """Describe released choices and, optionally, a journal's fixed setup."""
-    cards = painting_requests(config if config is not None else oil_starter())
+    setup = config if config is not None else oil_starter()
+    if brush is not None and tool is not None:
+        raise discovery.DiscoveryError("choose either a brush or a tool", "conflicting_selectors", "tool")
+    selector = {}
+    if brush is not None:
+        if not isinstance(brush, str) or brush not in setup["brushes"]:
+            raise discovery.DiscoveryError("unknown brush", "unknown_brush", "brush")
+        selector = dict(brush=brush)
+    if tool is not None:
+        if not isinstance(tool, str) or tool not in setup.get("tools", {}):
+            raise discovery.DiscoveryError("unknown wet tool", "unknown_tool", "tool")
+        selector = dict(tool=tool)
     if operation is not None:
-        if not isinstance(operation, str) or operation not in cards:
-            raise ValueError(f"choose a painting operation from {', '.join(cards)}")
-        return dict(operation=operation, **cards[operation])
+        return operation_detail(operation, setup, selector)
+    if selector:
+        return discovery.implement_card(setup, selector, BRUSH_STROKE_EDITORS)
     saved = None
     if config is not None:
         canvas = config["canvas"]
@@ -560,7 +656,10 @@ def capabilities(config=None, history_engine=None, *, operation=None):
     return dict(
         guide=TOOL_MAP_GUIDE,
         saved_journal=saved,
-        painting_operations=list(cards),
+        painting_operations=painting_operations(setup),
+        directory=discovery.directory(),
+        implements=discovery.implements(setup),
+        command_help=discovery.COMMAND_HELP,
         describe=dict(op="capabilities", operation="stroke"),
         edits="Give each direct edit its own id. Use brush or tool to name an implement, or omit both for the journal's default brush.",
         revision_commands={"single_stroke": "revise-stroke", "stroke_group": "revise-strokes"},
@@ -1150,8 +1249,8 @@ class Session:
             fields(message, ("op", "action_revision"), op)
             return self.context(message.get("action_revision"))
         if op == "capabilities":
-            fields(message, ("op", "operation"), op)
-            return capabilities(self.config, self.history_engine, operation=message.get("operation"))
+            fields(message, ("op", "operation", "brush", "tool"), op)
+            return capabilities(self.config, self.history_engine, **{k: v for k, v in message.items() if k != "op"})
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
@@ -1697,6 +1796,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         send(dict(ok=True, session=str(path.resolve()), discover=dict(op="capabilities"), **ready))
         quit_requested = False
         for line in sys.stdin:
+            msg = None
             try:
                 msg = json.loads(line)
                 if msg == {"op":"quit"}:
@@ -1704,7 +1804,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                     break
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
-                response = dict(ok=False, error=str(exc))
+                response = discovery.error_reply(msg, exc)
             send(response)
         # A quit acknowledgement guarantees that the next painter can already
         # use a completed save. EOF also ends a healthy interactive session.
@@ -1883,6 +1983,9 @@ def main():
                           description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
+    implement = caps.add_mutually_exclusive_group()
+    implement.add_argument("--brush", help="look up a brush by its saved name")
+    implement.add_argument("--tool", help="look up a wet tool by its saved name")
     revise = sub.add_parser("revise-stroke", help="fork, edit one stroke, replay later actions and compare native crops")
     revise.add_argument("session", type=Path)
     revise.add_argument("destination", type=Path, help="new directory for the edited journal and comparison")
@@ -1995,11 +2098,12 @@ def main():
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))
     elif a.op=="capabilities":
+        selectors = dict(operation=a.operation, brush=a.brush, tool=a.tool)
         if a.session is None:
-            result = capabilities(operation=a.operation)
+            result = capabilities(**selectors)
         else:
             with closing(connect(a.session, read_only=True)) as db:
-                result = capabilities(*load_meta(db), operation=a.operation)
+                result = capabilities(*load_meta(db), **selectors)
         print(encode(result))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)
