@@ -42,12 +42,12 @@ def fields(stream, manifest, frame):
 class ReliefReplay(unittest.TestCase):
     @unittest.skipUnless((shutil.which("bristle-relief") or shutil.which("fframes-cargo"))
                          and shutil.which("ffmpeg") and shutil.which("ffprobe"),
-                         "needs an installed relief renderer and FFmpeg with zscale")
+                         "needs an installed relief renderer, FFmpeg and FFprobe")
     def test_render_revisions_timing_and_color_round_trip(self):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             size = 32
-            color = bytes([48, 64, 80]) * (size * size)
+            color = bytes([32, 96, 192]) * (size * size)
             field = color + bytes(4 * size * size)
             packed = zlib.compress(field)
             rect = [0, 0, size, size]
@@ -84,13 +84,19 @@ class ReliefReplay(unittest.TestCase):
                 "-of", "default=nw=1:nk=1", "-",
             ], input=avc)
             self.assertEqual(transfer.strip(), b"iec61966-2-1")
-            decoded = subprocess.check_output([
-                "ffmpeg", "-v", "error", "-i", video, "-vf",
-                "zscale=transfer=iec61966-2-1:matrix=gbr:range=full,format=gbrp,format=rgb24",
-                "-frames:v", "1", "-f", "rawvideo", "-threads", "1", "-",
-            ])
-            self.assertEqual(len(decoded), len(color))
-            self.assertLessEqual(max(abs(a - b) for a, b in zip(color, decoded)), 2)
+
+            def max_rgb_error(matrix, input_range):
+                decoded = subprocess.check_output([
+                    "ffmpeg", "-v", "error", "-i", video, "-vf",
+                    f"scale=in_color_matrix={matrix}:in_range={input_range}:out_range=pc,format=rgb24",
+                    "-frames:v", "1", "-f", "rawvideo", "-threads", "1", "-",
+                ])
+                self.assertEqual(len(decoded), len(color))
+                return max(abs(a - b) for a, b in zip(color, decoded, strict=True))
+
+            self.assertLessEqual(max_rgb_error("bt709", "tv"), 2, "BT.709 limited-range decode")
+            self.assertGreater(max_rgb_error("bt601", "tv"), 2, "wrong matrix control")
+            self.assertGreater(max_rgb_error("bt709", "pc"), 2, "wrong input range control")
             other = folder / "other.mp4"
             passage = json.loads(cli("relief-replay", "render", folder, other, "--after", 12, "--at", 14,
                                      "--hold", 0, *common).stdout)
