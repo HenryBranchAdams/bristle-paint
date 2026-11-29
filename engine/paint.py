@@ -1018,10 +1018,10 @@ class Session:
         actual, digest = (row["rev"], row["digest"]) if row is not None else (self.revision, self.digest)
         if revision is not None and revision != actual:
             self.verify_pending_history()
-            raise ValueError(f"expected revision {revision}, current revision is {actual}")
+            raise discovery.StaleHead(f"expected revision {revision}, current revision is {actual}", "if_revision")
         if parent is not None and parent != digest:
             self.verify_pending_history()
-            raise ValueError("parent revision id differs from the current painting")
+            raise discovery.StaleHead("parent revision id differs from the current painting", "if_revision_id")
 
     def apply_paint(self, action):
         engine = self.engine

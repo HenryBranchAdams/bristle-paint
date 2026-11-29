@@ -118,6 +118,38 @@ class OperationDirectory(unittest.TestCase):
             self.assertEqual(rejected.returncode, 1)
             self.assertIn("unknown brush", rejected.stderr)
 
+    def test_direct_guards_and_session_fields_recover_at_the_same_head(self):
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "painting.sqlite"
+            wait = dict(op="wait", id="dry", seconds=0)
+            _, accepted = serve(journal, wait)
+            cases = [
+                (dict(op="wait", seconds=0), "missing_field", "id"),
+                (dict(wait, id=""), "invalid_value", "id"),
+                (dict(wait, seconds=1), "id_conflict", "id"),
+                (dict(wait, id="second", if_revision=0), "stale_revision", "if_revision"),
+                (dict(wait, id="second", if_revision_id="0" * 64), "stale_revision", "if_revision_id"),
+                (dict(wait, id="second", if_revision=-1), "invalid_value", "if_revision"),
+                (dict(wait, id="second", preview=[0, 0, 0, 2]), "invalid_value", "preview"),
+                (dict(wait, id="second", view_divisor=0), "invalid_value", "view_divisor"),
+                (dict(op="wait", id="second"), "missing_field", "seconds"),
+                (dict(op="wait", id="second", seconds=-1), "invalid_value", "seconds"),
+                (dict(op="context", action_revision=200), "invalid_value", "action_revision"),
+                (dict(op="inventory", brush="flat", bins=129), "invalid_value", "bins"),
+                (dict(op="inventory", tip_profile="yes"), "invalid_value", "tip_profile"),
+                (dict(op="quit", close=True), "unknown_field", "close"),
+            ]
+            _, *errors, head = serve(journal, *(q for q, _, _ in cases), {"op": "context"})
+            self.assertEqual(head["revision_id"], accepted["revision_id"])
+            _, *recovered = serve(journal, *(e["recover"] for e in errors))
+            for (request, reason, field), error, next_reply in zip(cases, errors, recovered, strict=True):
+                with self.subTest(request=request):
+                    self.assertFalse(error["ok"])
+                    self.assertEqual((error["reason"], error.get("field")), (reason, field))
+                    self.assertTrue(next_reply["ok"], next_reply)
+                    if reason == "stale_revision":
+                        self.assertEqual(next_reply["revision_id"], head["revision_id"])
+
     def test_session_cards_lead_from_discovery_through_one_wait_to_checkpoint_and_close(self):
         with TemporaryDirectory() as folder:
             journal = Path(folder) / "painting.sqlite"
