@@ -29,6 +29,7 @@ from orientation import orient_stroke, turn_lift_stroke
 from pose_clock import move_stroke, prepare_study, retime_stroke, set_pressure, shape_lift, taper_stroke
 import finite_film
 import journal_discovery as discovery
+import charge_discovery
 import backings
 from film_view import FilmView
 from texture_replay import write_replay
@@ -608,6 +609,8 @@ def operation_detail(operation, config, selector):
                 card.setdefault("brayers", {})[name] = brayer_example(operation, name, spec, config["canvas"])
     if operation == "inventory":
         card.update(discovery.inventory_detail(config, selector))
+    elif operation in ("load", "wipe"):
+        card.update(charge_discovery.charge_detail(operation, config, selector))
     else:
         card.update(discovery.session_detail(operation, config))
     return card
@@ -648,7 +651,7 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
     if operation is not None:
         return operation_detail(operation, setup, selector)
     if selector:
-        return discovery.implement_card(setup, selector, BRUSH_STROKE_EDITORS)
+        return charge_discovery.implement_card(setup, selector, BRUSH_STROKE_EDITORS)
     saved = None
     if config is not None:
         canvas = config["canvas"]
@@ -657,7 +660,7 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
         saved = dict(
             engine=history_engine,
             format=config["format"],
-            default_brush="flat" if "flat" in widths else next(iter(widths)),
+            default_brush=discovery.default_brush(config),
             canvas_px=[canvas["width"], canvas["height"]],
             brushes={name: dict(width=width, profile=profiles.get(name))
                      for name, width in widths.items()},
@@ -673,13 +676,14 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
         saved_journal=saved,
         painting_operations=painting_operations(setup),
         directory=discovery.directory(),
-        implements=discovery.implements(setup),
+        implements=charge_discovery.implements(setup),
         command_help=discovery.COMMAND_HELP,
         describe=dict(op="capabilities", operation="stroke"),
         edits="Give each direct edit its own id. Use brush or tool to name an implement, or omit both for the journal's default brush.",
         revision_commands={"single_stroke": "revise-stroke", "stroke_group": "revise-strokes"},
         fresh_study=dict(
             format=runtime.FORMAT,
+            implement_families=charge_discovery.fresh_implement_families(),
             studio_setup=dict(command="serve work/painting.sqlite --setup FILE", units="native canvas pixels",
                               describe=configuration_request("setup"),
                               describe_command="python3 paint.py capabilities --configuration setup",
@@ -1822,7 +1826,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                     break
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
-                response = discovery.error_reply(msg, exc)
+                response = discovery.error_reply(msg, exc, session.config)
                 if isinstance(exc, ConfigurationError):
                     response.update(exc.guidance())
             send(response)
@@ -2131,11 +2135,14 @@ def main():
             print(encode(session.context(a.action)))
     elif a.op=="capabilities":
         selectors = dict(operation=a.operation, brush=a.brush, tool=a.tool, configuration=a.configuration, field=a.field)
-        if a.session is None:
-            result = capabilities(**selectors)
-        else:
-            with closing(connect(a.session, read_only=True)) as db:
-                result = capabilities(*load_meta(db), **selectors)
+        try:
+            if a.session is None:
+                result = capabilities(**selectors)
+            else:
+                with closing(connect(a.session, read_only=True)) as db:
+                    result = capabilities(*load_meta(db), **selectors)
+        except discovery.DiscoveryError as exc:
+            raise ValueError(exc.cli_message(a.session)) from exc
         print(encode(result))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)

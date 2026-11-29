@@ -48,6 +48,8 @@ Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --
 
 `load` defaults to replacement within the specified range, with any feathering at its edges. Paint outside the charged area stays on the brush. Use `mode: "topup"` to add paint within remaining capacity. Brush ranges follow the ferrule as it turns. A fractional `wipe` sends retained paint to disposal. Lifting from the canvas uses a `stroke`. A named knife or sponge accepts a simple color load. A pad acquires paint from the canvas. Wet tools accept whole-store fractional wipes. A knife, pad or sponge retains one mixture, while the brayer carries paint in separate bins around and across its cylinder. Ferrule ranges and tip/coat controls are brush-specific, as are per-bristle traces.
 
+For a brush named `flat`, send `{"op":"capabilities","operation":"load","brush":"flat"}` to see the dose units available on this painting. Its `edge_example` charges one side of the ferrule. Send `read_charge` with `"bins":4` to inspect the distribution. A named brayer's load description includes a `sector_example` for a single angular sector. Give each new edit a fresh ID.
+
 ## Choose a panel and tools before painting
 
 Before opening a journal, run `python3 paint.py capabilities --configuration setup` for the complete blank-kit schema and an executable example. Each field lookup also works in a live session. For example, send `{"op":"capabilities","configuration":"setup","field":"tools.brayer.rolling"}` for the cylinder settings. Send `{"op":"context"}` to inspect the kit already saved in the journal.

@@ -1,4 +1,5 @@
 """Metadata for navigating a journal without opening the paint simulator."""
+import shlex
 
 
 # Name, intended use, and conditions a painter should check before executing it.
@@ -45,8 +46,17 @@ class DiscoveryError(ValueError):
         self.field = field
         self.recover = lookup() if recover is None else recover
 
+    def cli_message(self, journal):
+        command = ["python3", "paint.py", "capabilities"]
+        if journal is not None:
+            command.append(str(journal))
+        for key, value in self.recover.items():
+            if key != "op":
+                command.extend((f"--{key}", value))
+        return f"{self} ({self.reason}, field {self.field})\n{shlex.join(command)}"
 
-def error_reply(request, exc):
+
+def error_reply(request, exc, config):
     """Preserve the validator's error text and point to an executable next request."""
     error = str(exc)
     op = request.get("op") if isinstance(request, dict) else None
@@ -63,6 +73,9 @@ def error_reply(request, exc):
         result.update(reason="unknown_field", field=field)
     elif isinstance(request, dict) and not known:
         result.update(reason="unknown_operation", field="op")
+    if op in ("load", "wipe"):
+        from charge_discovery import charge_rejection
+        result.update(charge_rejection(request, exc, config))
     return result
 
 
@@ -89,13 +102,9 @@ MARKS = {
 }
 
 
-def implements(config):
-    entries = {name: dict(family="flat", purpose=MARKS["flat"], lookup=lookup(brush=name))
-               for name in config["brushes"]}
-    for name, spec in config.get("tools", {}).items():
-        family = spec["kind"]
-        entries[name] = dict(family=family, purpose=MARKS[family], lookup=lookup(tool=name))
-    return entries
+def default_brush(config):
+    brushes = config["brushes"]
+    return "flat" if "flat" in brushes else next(iter(brushes))
 
 
 def implement_operations(family, brush_edits):
@@ -106,18 +115,6 @@ def implement_operations(family, brush_edits):
         operations.extend(brush_edits)
         operations.extend(("trace", "carry"))
     return operations
-
-
-def implement_card(config, selector, brush_edits):
-    if "tool" in selector:
-        settings = config["tools"][selector["tool"]]
-        family = settings["kind"]
-    else:
-        name = selector["brush"]
-        family = "flat"
-        settings = dict(width=config["brushes"][name], profile=config.get("brush_profiles", {}).get(name))
-    return dict(**selector, family=family, purpose=MARKS[family], settings=settings,
-                operations={op: lookup(operation=op, **selector) for op in implement_operations(family, brush_edits)})
 
 
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
@@ -132,7 +129,7 @@ def request_schema(operation, properties=None, required=(), **constraints):
 
 
 def name_field(names, description):
-    choices = dict(enum=list(names)) if names else {"not": {}}
+    choices: dict = dict(enum=list(names)) if names else {"not": {}}
     return dict(type="string", description=description, **choices)
 
 
@@ -225,7 +222,7 @@ def session_detail(operation, config):
 
 def inventory_detail(config, selector):
     brushes, tools = config["brushes"], config.get("tools", {})
-    default = "flat" if "flat" in brushes else next(iter(brushes))
+    default = default_brush(config)
     props = dict(bins={"type": ["integer", "null"], "minimum": 1, "maximum": 128,
                        "description": "Number of equal bands across the ferrule. Omit for whole-brush totals."},
                  tip_profile=dict(type="boolean", default=False,
