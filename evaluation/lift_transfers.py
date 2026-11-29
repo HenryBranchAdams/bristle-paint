@@ -1,4 +1,6 @@
 """Relate direct brush transfers to the photographed ending of one registered stroke."""
+from dataclasses import replace
+
 import numpy as np
 
 from engine import TRANSFER_FLOATS, TRANSFER_INTS, TRANSFER_KINDS
@@ -36,16 +38,15 @@ def trace_lift(flick, threshold):
         blocks.append(records[window[records["y"], records["x"]]])
 
     replay = flick.replay(transfer_sink=collect, transfer_crop=crop)
-    _, change, height, ledger = replay
     events = np.concatenate(blocks) if blocks else np.empty(0, dtype=EVENT)
     real = flick.observed > threshold
-    native = flick.contrast(change) > threshold
+    native = flick.contrast(replay.color_change) > threshold
     canvas = flick.doc["canvas"]
     pitch = canvas["ground_map"]["mm_per_unit"] / canvas["pixels_per_unit"]
     regions = {"both_painted": real & native, "missed_paint": real & ~native,
                "extra_paint": ~real & native, "both_bare": ~real & ~native}
-    ledger["terminal_transfers"] = {
-        name: measure_region(events, window & mask, height, pitch * pitch, ledger["volume_unit_mm3"])
+    terminal_transfers = {
+        name: measure_region(events, window & mask, replay.thickness_um, pitch * pitch, replay.volume_unit_mm3)
         for name, mask in regions.items()
     }
-    return replay
+    return replace(replay, terminal_transfers=terminal_transfers)

@@ -32,6 +32,27 @@ def windows(stroke, start, size, width):
             "terminal": lane & (y >= boundary) & (y <= last)}
 
 
+@dataclass(frozen=True)
+class LiftReplay:
+    """Measurements of the lift and the paint left on the following prints."""
+
+    rgb: np.ndarray
+    color_change: np.ndarray
+    thickness_um: np.ndarray
+    on_canvas_mm3: float
+    on_brush_mm3: float
+    volume_unit_mm3: float
+    next_prints_native: tuple[float, ...]
+    split_volume_native: float
+    final_volume_residual_native: float
+    final_tracer_residual_native: float
+    terminal_transfers: dict | None = None
+
+    @property
+    def next_prints_mm3(self) -> tuple[float, ...]:
+        return tuple(volume * self.volume_unit_mm3 for volume in self.next_prints_native)
+
+
 def paint(doc, charge, motion, size, receivers, *, transfer_sink=None, transfer_crop=None):
     w, h = size
     rect = (0, 0, w, h)
@@ -46,9 +67,8 @@ def paint(doc, charge, motion, size, receivers, *, transfer_sink=None, transfer_
         film = np.asarray(brush.surface("amount", rect)).reshape(h,w) * doc["canvas"]["ground_map"]["paint_unit_um"]
         stats = brush.stats()
         unit = brush.volume_unit_mm3
-        transfer = dict(on_canvas_mm3=brush.canvas_amount()*unit,
-                        on_brush_mm3=brush.brush_inventory("flat")["total"]["volume_mm3"],
-                        volume_unit_mm3=unit)
+        on_canvas_mm3 = brush.canvas_amount() * unit
+        on_brush_mm3 = brush.brush_inventory("flat")["total"]["volume_mm3"]
         carry = []
         for action in receivers:
             before = brush.canvas_amount()
@@ -57,9 +77,12 @@ def paint(doc, charge, motion, size, receivers, *, transfer_sink=None, transfer_
         final = brush.stats()
         residual = final["tracer"]["supplied"] - final["tracer"]["on_brushes"]["flat"] - final["on_paper"]
         assert abs(residual) < .001 and abs(final["balance_error"]) < .001
-        return after, after.astype(float)-bare, film, dict(
-            **transfer, split_volume=stats["last_stroke"]["release_bead_deposited"], next_prints=carry,
-            final_volume_residual=final["balance_error"], final_tracer_residual=residual)
+        return LiftReplay(
+            rgb=after, color_change=after.astype(float)-bare, thickness_um=film,
+            on_canvas_mm3=on_canvas_mm3, on_brush_mm3=on_brush_mm3, volume_unit_mm3=unit,
+            next_prints_native=tuple(carry), split_volume_native=stats["last_stroke"]["release_bead_deposited"],
+            final_volume_residual_native=final["balance_error"], final_tracer_residual_native=residual,
+        )
 
 
 @dataclass
@@ -139,22 +162,23 @@ def compare(out):
         case = report["marks"][flick.number] = {}
         pictures = [flick.photo]
         for law in ("receding_contact", flick.doc["wet_exchange"]):
-            image, change, heights, ledger = flick.replay(law=law)
+            replay = flick.replay(law=law)
             # Keep the archived four-lift receipt reproducible as the study gains measurements.
-            row = {key: ledger[key] for key in ("split_volume", "next_prints", "final_volume_residual",
-                                                "final_tracer_residual")}
-            rendered = flick.contrast(change)
+            row = dict(split_volume=replay.split_volume_native, next_prints=list(replay.next_prints_native),
+                       final_volume_residual=replay.final_volume_residual_native,
+                       final_tracer_residual=replay.final_tracer_residual_native)
+            rendered = flick.contrast(replay.color_change)
             for name, mask in flick.areas.items():
                 row[name] = dict(filmed_mean=float(flick.observed[mask].mean()), rendered_mean=float(rendered[mask].mean()),
                                  mean_absolute_error=float(abs(rendered[mask]-flick.observed[mask]).mean()),
-                                 p90_thickness_um=float(np.percentile(heights[mask],90)))
+                                 p90_thickness_um=float(np.percentile(replay.thickness_um[mask],90)))
             if flick.number == 4:
                 strips = read(FILM/"sections.json")["windows_y_x0_x1"]
                 slide = read(FILM/"closeup.json")["persistence"][-1]["translation_px"]
                 sections = [dict(y=y,x0=l,x1=r) for y,l,r in strips]
                 row["registered_groove_correlation"] = registered_profile(rendered,sections,slide)
             case[law] = row
-            pictures.append(Image.fromarray(image))
+            pictures.append(Image.fromarray(replay.rgb))
         for col, pic in enumerate(pictures):
             # Each row retains the camera aspect ratio and has a common magnification.
             pic.thumbnail((194,168))

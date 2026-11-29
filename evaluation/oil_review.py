@@ -94,15 +94,15 @@ def run(output, *, trace_transfers=False):
     caption(447, 59, "Lemon in Blue  /  rind and cloth")
     baseline = {}
     for row, flick in enumerate(marks[:2]):
-        baseline[flick.number] = trace_lift(flick, VISIBILITY_THRESHOLD) if trace_transfers else flick.replay()
-        rgb, change, _, _ = baseline[flick.number]
+        replay = trace_lift(flick, VISIBILITY_THRESHOLD) if trace_transfers else flick.replay()
+        baseline[flick.number] = replay
         mask = flick.areas["terminal"]
         seen = coverage(flick.observed, mask)
-        native = coverage(flick.contrast(change), mask)
+        native = coverage(flick.contrast(replay.color_change), mask)
         metrics["flicks"][flick.number] = dict(observed_terminal_coverage=seen, native_terminal_coverage=native)
         y = 88 + row*210
         board.paste(flick.photo, (18, y))
-        board.paste(Image.fromarray(rgb), (230, y))
+        board.paste(Image.fromarray(replay.rgb), (230, y))
         caption(18, y+173, f"Mark {flick.number}   {seen:.1%} covered")
         caption(230, y+173, f"{native:.1%} covered")
     print("Replaying the cobalt pulls and the 74-stroke lemon …", flush=True)
