@@ -355,6 +355,16 @@ MAX_PREVIEW_VARIANTS = 4
 MAX_PREVIEW_COMPARISON_PIXELS = 4096 ** 2
 PREVIEW_DIVIDER_WIDTH = 2
 PREVIEW_DIVIDER = b"\x40\x40\x40" * PREVIEW_DIVIDER_WIDTH
+BRUSH_STROKE_EDITORS = {
+    "taper": (taper_stroke, ("widths",), ("from_pressure",)),
+    "orient": (orient_stroke, ("rotation_fraction",), ()),
+    "turn-lift": (turn_lift_stroke, ("widths", "degrees"), ()),
+    "shape-lift": (shape_lift, ("last_ms",), ("exponent", "hold_fraction", "speed")),
+    "retime": (retime_stroke, ("start_ms", "end_ms", "speed"), ()),
+    "move-stroke": (move_stroke, ("by_widths",), ()),
+    "set-pressure": (set_pressure, ("peak",), ()),
+}
+STROKE_EDITS = (*BRUSH_STROKE_EDITORS, "resample")
 # The released stroke editors and their example arguments.
 STROKE_EDIT_EXAMPLES = {
     "shape-lift": dict(last_ms=75, exponent=2, speed=1.5),
@@ -366,7 +376,6 @@ STROKE_EDIT_EXAMPLES = {
     "orient": dict(rotation_fraction=.5),
     "resample": dict(hz=60),
 }
-STROKE_EDITS = tuple(STROKE_EDIT_EXAMPLES)
 
 
 def expand_stroke_path(action, *, _legacy_following=False):
@@ -406,6 +415,24 @@ def expand_stroke_path(action, *, _legacy_following=False):
                         ferrule_offset_deg=number(path.get("ferrule_offset_deg", 0), "ferrule offset", -180, 180),
                         _legacy_following=_legacy_following)
     return {**{key:value for key,value in action.items() if key != "path"}, "points":points}
+
+
+def calculate_stroke_edit(stroke, config, request):
+    """Return the changed stroke and its readings without painting."""
+    op = request["op"]
+    if op == "resample":
+        fields(request, ("op", "stroke", "hz"), op)
+        if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
+            raise ValueError("provide one proposed stroke to resample")
+        prepared, readings = prepare_study(dict(config, actions=[stroke]), request.get("hz", 120))
+        geometry = {key: value for key, value in readings["strokes"][0].items() if key != "revision"}
+        return prepared["actions"][0], dict(hz=readings["hz"], geometry=geometry)
+
+    transform, required, optional = BRUSH_STROKE_EDITORS[op]
+    fields(request, ("op", "stroke", *required, *optional), op)
+    # Forward only supplied optional arguments so each transform owns its defaults.
+    return transform(stroke, config, *(request.get(name) for name in required),
+                     **{name: request[name] for name in optional if name in request})
 
 
 def painting_requests(config):
@@ -1113,48 +1140,12 @@ class Session:
             choice = json.loads(receipt)
             result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])
             return result
-        if op in STROKE_EDITS and isinstance(message.get("stroke"), dict):
-            message = dict(message, stroke=expand_stroke_path(message["stroke"]))
-        if op == "turn-lift":
-            fields(message, ("op","stroke","widths","degrees"), op)
-            prepared, receipt = turn_lift_stroke(message.get("stroke"), self.config,
-                                                 message.get("widths"), message.get("degrees"))
-            return dict(stroke=prepared, **receipt)
-        if op == "orient":
-            fields(message,("op","stroke","rotation_fraction"),op)
-            prepared, receipt = orient_stroke(message.get("stroke"),self.config,message.get("rotation_fraction"))
-            return dict(stroke=prepared,**receipt)
-        if op == "move-stroke":
-            fields(message, ("op", "stroke", "by_widths"), op)
-            stroke, receipt = move_stroke(message.get("stroke"), self.config, message.get("by_widths"))
-            return dict(stroke=stroke, **receipt)
-        if op == "set-pressure":
-            fields(message, ("op", "stroke", "peak"), op)
-            stroke, receipt = set_pressure(message.get("stroke"), self.config, message.get("peak"))
-            return dict(stroke=stroke, **receipt)
-        if op == "retime":
-            fields(message, ("op","stroke","start_ms","end_ms","speed"), op)
-            stroke, receipt = retime_stroke(message.get("stroke"), self.config, message.get("start_ms"),
-                                             message.get("end_ms"), message.get("speed"))
-            return dict(stroke=stroke, **receipt)
-        if op == "shape-lift":
-            fields(message,("op","stroke","last_ms","exponent","hold_fraction","speed"),op)
-            prepared,receipt=shape_lift(message.get("stroke"),self.config,message.get("last_ms"),
-                                        message.get("exponent",1.),message.get("hold_fraction",0.),
-                                        speed=message.get("speed",1.))
-            return dict(stroke=prepared,**receipt)
-        if op == "taper":
-            fields(message,("op","stroke","widths","from_pressure"),op)
-            prepared,receipt=taper_stroke(message.get("stroke"),self.config,message.get("widths"),message.get("from_pressure",1.))
-            return dict(stroke=prepared,**receipt)
-        if op == "resample":
-            fields(message, ("op", "stroke", "hz"), op)
+        if op in STROKE_EDITS:
             stroke = message.get("stroke")
-            if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
-                raise ValueError("provide one proposed stroke to resample")
-            prepared, receipt = prepare_study(dict(self.config, actions=[stroke]), message.get("hz", 120))
-            return dict(stroke=prepared["actions"][0], hz=receipt["hz"],
-                        geometry={k:v for k,v in receipt["strokes"][0].items() if k != "revision"})
+            if isinstance(stroke, dict):
+                stroke = expand_stroke_path(stroke)
+            prepared, readings = calculate_stroke_edit(stroke, self.config, message)
+            return dict(stroke=prepared, **readings)
         if op in ("trace", "backings", "carry"):
             allowed = {
                 "trace": ("op", "at", "crop", "sample_ms"),
@@ -1370,7 +1361,7 @@ def revision_implement(action, default):
     return field, action.get(field, default)
 
 
-def replacement_stroke(source, original, edit):
+def replacement_stroke(config, original, edit):
     if original["op"] != "stroke":
         raise ValueError("selected revision is not a stroke")
     if not isinstance(edit, dict):
@@ -1390,10 +1381,8 @@ def replacement_stroke(source, original, edit):
         return dict(original, **edit), {key: value for key, value in edit.items() if key != "points"}
     if "tool" in original and op != "resample":
         raise ValueError("revise a wet-tool stroke with explicit points or resample")
-    details = source.handle(dict(edit, stroke=original))
-    replacement = details.pop("stroke")
-    details["op"] = op
-    return replacement, details
+    replacement, readings = calculate_stroke_edit(expand_stroke_path(original), config, edit)
+    return replacement, dict(readings, op=op)
 
 
 def revise_stroke(source_path, destination, at, edit, crop, expected_head=None, *, full=False, progress=False):
@@ -1435,7 +1424,7 @@ def revise_strokes(source_path, destination, edits, crop, expected_head=None, *,
             if at in replacements:
                 raise ValueError(f"stroke revision {at} was selected twice")
             original = json.loads(rows[at-1]["action"])
-            replacement, description = replacement_stroke(source, original, request["edit"])
+            replacement, description = replacement_stroke(config, original, request["edit"])
             replacements[at] = encode(replacement)
             descriptions[at] = description
             implements[at] = revision_implement(original, default)
@@ -1815,15 +1804,19 @@ def main():
     shape.add_argument("study",type=Path)
     shape.add_argument("output",type=Path)
     shape.add_argument("--last-ms",type=float,required=True,help="duration ending at the last commanded lift-off")
-    shape.add_argument("--speed",type=float,default=1.,help="release speed multiplier, 2 takes half as long")
-    shape.add_argument("--hold-fraction",type=float,default=0.,help="hold starting pressure for this fraction of the interval, then complete the release")
-    shape.add_argument("--exponent",type=float,default=1.,help="below 1 holds pressure longer, above 1 releases earlier")
+    shape.add_argument("--speed", type=float, default=argparse.SUPPRESS,
+                       help="release speed multiplier, 2 takes half as long")
+    shape.add_argument("--hold-fraction", type=float, default=argparse.SUPPRESS,
+                       help="hold starting pressure for this fraction of the interval, then complete the release")
+    shape.add_argument("--exponent", type=float, default=argparse.SUPPRESS,
+                       help="below 1 holds pressure longer, above 1 releases earlier")
     shape.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
     taper=sub.add_parser("taper",help="ease the final contact pressure over a distance in brush widths")
     taper.add_argument("study",type=Path)
     taper.add_argument("output",type=Path)
     taper.add_argument("--widths",type=float,required=True)
-    taper.add_argument("--from-pressure",type=float,default=1.,help="normalized pressure ceiling at the start of the lift")
+    taper.add_argument("--from-pressure", type=float, default=argparse.SUPPRESS,
+                       help="normalized pressure ceiling at the start of the lift")
     taper.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
     q = sub.add_parser("resample", help="prepare timed stroke gestures on a common clock for replay")
     q.add_argument("study", type=Path)
@@ -1901,29 +1894,16 @@ def main():
         print(encode(result))
         if not result["passed"]:
             sys.exit(1)
-    elif a.op in ("taper","orient","turn-lift","shape-lift","retime","move-stroke","set-pressure"):
-        if a.study.resolve()==a.output.resolve():
+    elif a.op in BRUSH_STROKE_EDITORS:
+        if a.study.resolve() == a.output.resolve():
             raise ValueError("use a separate destination for the revised study")
-        doc=read(a.study)
-        actions=doc.get("actions",[])
-        at=select_stroke(actions,a.at)
-        if a.op=="move-stroke":
-            actions[at-1],receipt=move_stroke(actions[at-1],config_of(doc),a.by_widths)
-        elif a.op=="set-pressure":
-            actions[at-1],receipt=set_pressure(actions[at-1],config_of(doc),a.peak)
-        elif a.op=="retime":
-            actions[at-1],receipt=retime_stroke(actions[at-1],config_of(doc),a.start_ms,a.end_ms,a.speed)
-        elif a.op=="shape-lift":
-            actions[at-1],receipt=shape_lift(actions[at-1],config_of(doc),a.last_ms,a.exponent,a.hold_fraction,
-                                            speed=a.speed)
-        elif a.op=="turn-lift":
-            actions[at-1],receipt=turn_lift_stroke(actions[at-1],config_of(doc),a.widths,a.degrees)
-        elif a.op=="orient":
-            actions[at-1],receipt=orient_stroke(actions[at-1],config_of(doc),a.rotation_fraction)
-        else:
-            actions[at-1],receipt=taper_stroke(actions[at-1],config_of(doc),a.widths,a.from_pressure)
+        doc = read(a.study)
+        actions = doc.get("actions", [])
+        at = select_stroke(actions, a.at)
+        request = {key: value for key, value in vars(a).items() if key not in ("study", "output", "at")}
+        actions[at - 1], readings = calculate_stroke_edit(actions[at - 1], config_of(doc), request)
         write_study(a.output, encode(doc))
-        print(encode(dict(study=str(a.output.resolve()),revision=at,**receipt)))
+        print(encode(dict(study=str(a.output.resolve()), revision=at, **readings)))
     elif a.op=="regrid":
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the regridded study")
