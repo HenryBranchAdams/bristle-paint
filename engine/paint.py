@@ -124,8 +124,22 @@ PRE_EXTINCTION_JOURNAL_ENGINES = (
 
 
 def read(path):
-    with Path(path).open() as stream:
+    with Path(path).open("rb") as stream:
+        # Older exports can contain plain JSON under a .gz name.
+        if stream.peek(2)[:2] == b"\x1f\x8b":
+            try:
+                with gzip.GzipFile(fileobj=stream, mode="rb") as compressed:
+                    return json.load(compressed)
+            except (gzip.BadGzipFile, EOFError, zlib.error) as error:
+                raise ValueError(f"invalid gzip document: {error}") from error
         return json.load(stream)
+
+
+def write_study(path, text):
+    data = (text + "\n").encode()
+    if path.name.endswith(".gz"):
+        data = gzip.compress(data, mtime=0)
+    atomic_write(path, data)
 
 
 def render(document, destination, frames=None, through=None, motion=None, fps=24, film_palette=None, view_divisor=1):
@@ -548,11 +562,7 @@ def replay_input(source, from_journal, after, at):
                 raise ValueError("stored gesture history failed its revision check")
             history_engine = session.history_engine
     else:
-        if source.suffix == ".gz":
-            with gzip.open(source, "rt", encoding="utf-8") as stream:
-                document = json.load(stream)
-        else:
-            document = read(source)
+        document = read(source)
         actions = document.get("actions", [])
         if not isinstance(actions, list):
             raise ValueError("study actions must be an array")
@@ -1872,7 +1882,10 @@ def main():
     group.add_argument("--full", action="store_true", help="also save both finished paintings at native size")
     group.add_argument("--progress", action="store_true", help="report each replay's progress on stderr")
     f=sub.add_parser("fork",help="branch a saved painting at a revision");f.add_argument("session",type=Path);f.add_argument("revision",type=int);f.add_argument("destination",type=Path)
-    x=sub.add_parser("export",help="export a replayable document");x.add_argument("session",type=Path);x.add_argument("study",type=Path);x.add_argument("--at",type=int)
+    x = sub.add_parser("export", help="export a replayable document")
+    x.add_argument("session", type=Path)
+    x.add_argument("study", type=Path, help="destination study, compressed when its name ends in .gz")
+    x.add_argument("--at", type=int)
     sub.add_parser("build",help="compile the bundled C++ kernel for this computer")
     rg=sub.add_parser("regress",help="report this build, wet-paint checks and decoded reference-pixel differences")
     rg.add_argument("--strict-reference",action="store_true",help="also fail on any stored-reference RGB drift")
@@ -1910,20 +1923,20 @@ def main():
             actions[at-1],receipt=orient_stroke(actions[at-1],config_of(doc),a.rotation_fraction)
         else:
             actions[at-1],receipt=taper_stroke(actions[at-1],config_of(doc),a.widths,a.from_pressure)
-        atomic_write(a.output,(encode(doc)+"\n").encode())
+        write_study(a.output, encode(doc))
         print(encode(dict(study=str(a.output.resolve()),revision=at,**receipt)))
     elif a.op=="regrid":
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the regridded study")
         doc = regrid(read(a.study), a.pixels_per_unit)
-        atomic_write(a.output, (encode(doc)+"\n").encode())
+        write_study(a.output, encode(doc))
         print(encode(dict(study=str(a.output.resolve()), pixels_per_unit=a.pixels_per_unit,
                           width=doc["canvas"]["width"], height=doc["canvas"]["height"])))
     elif a.op=="resample":
         if a.study.resolve()==a.output.resolve():
             raise ValueError("use a separate destination for the prepared study")
         doc,receipt=prepare_study(read(a.study),a.hz)
-        atomic_write(a.output,(encode(doc)+"\n").encode())
+        write_study(a.output, encode(doc))
         print(encode(dict(study=str(a.output.resolve()),**receipt)))
     elif a.op=="weigh":
         print(encode(weigh_study(read(a.study),a.at,crop=a.crop)))
@@ -1996,7 +2009,7 @@ def main():
         try:
             db.execute("BEGIN")
             doc=export_study(db,a.at)
-            atomic_write(a.study,(json.dumps(doc,indent=2)+"\n").encode())
+            write_study(a.study, json.dumps(doc, indent=2))
             print(encode(dict(study=str(a.study.resolve()),revision=len(doc["actions"]))))
         finally:
             db.close()
