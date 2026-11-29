@@ -4,18 +4,20 @@ from importlib.util import find_spec
 from pathlib import Path
 import shlex
 from tempfile import TemporaryDirectory
+from typing import Any
 import unittest
 
 from test_painter_setup import exchange
 from test_relief_replay import cli
 
 
-def offline(request, journal=None):
-    args = [] if journal is None else [journal]
-    for key in ("configuration", "field"):
-        if key in request:
-            args.extend(("--" + key, request[key]))
-    return json.loads(cli("capabilities", *args).stdout)
+def offline(request: dict[str, str], journal: Path | None = None) -> dict[str, Any]:
+    args: list[str | Path] = [] if journal is None else [journal]
+    for key, value in request.items():
+        if key != "op":
+            args.extend(("--" + key, value))
+    card: dict[str, Any] = json.loads(cli("capabilities", *args).stdout)
+    return card
 
 
 class SetupDiscovery(unittest.TestCase):
@@ -167,6 +169,7 @@ class SetupDiscovery(unittest.TestCase):
         schema = card["input_schema"]
         Draft202012Validator.check_schema(schema)
         validator = Draft202012Validator(schema)
+        valid: dict[str, Any]
         for valid in ({}, card["example"], {"tools": {}}, {"canvas": {"origin": [-9, 7]}}):
             validator.validate(valid)
         knife = card["example"]["tools"]["blade"]

@@ -54,7 +54,11 @@ class PreviewDiscovery(unittest.TestCase):
         _, catalog = serve(self.journal, ready["discover"])
         brush = self.detail(catalog["implements"]["sash"]["lookup"])
         wall = self.detail(brush["operations"]["preview-stroke"])
-        _, donor = serve(self.journal, wall["single_example"])
+        passage = wall["single_example"]
+        # Begin the same brushstroke in the neighboring crop, then lay paint through the pad's working area.
+        stroke = passage["actions"][-1]
+        stroke["points"] = [[0, 3, 3, .8, 90], *[[ms + 120, *pose] for ms, *pose in stroke["points"]]]
+        _, donor = serve(self.journal, passage)
         _, prepared = serve(self.journal, donor["keep"])
         self.assertEqual(prepared["revision"], 2)
 
@@ -64,8 +68,12 @@ class PreviewDiscovery(unittest.TestCase):
         self.assertGreaterEqual(len(request["variants"]), 2)
         for variant in request["variants"]:
             self.assertEqual([action["tool"] for action in variant["actions"]], ["linen"])
-        _, wet, trial, still_empty = serve(self.journal, card["check_passage"], request, dict(op="inventory", tool="linen"))
+        read_guard = dict(op="observe", crop=request["guard_crop"], paint_summary=True)
+        _, wet, neighbor, trial, still_empty = serve(self.journal, card["check_passage"], read_guard,
+                                                     request, dict(op="inventory", tool="linen"))
         self.assertGreater(wet["paint_summary"]["native_mobile_volume"], 0)
+        self.assertGreater(neighbor["paint_summary"]["native_volume"], 0)
+        protected_rgb = Path(neighbor["image"]).read_bytes()
         self.assertEqual((trial["revision"], still_empty["load"]), (2, 0))
         self.assertTrue(Path(trial["comparison_image"]).is_file())
         self.assertTrue(Path(trial["overlay_image"]).is_file())
@@ -74,9 +82,12 @@ class PreviewDiscovery(unittest.TestCase):
         self.assertGreater(lift["trial_stats"]["tools"]["linen"]["load"], 0)
         self.assertEqual(lift["guard"], dict(crop=request["guard_crop"], rgb_equal=True,
                                              amount_equal=True, free_surface_um_equal=True))
-        _, accepted, charge, head = serve(self.journal, lift["keep"], dict(op="inventory", tool="linen"),
-                                           dict(op="context", action_revision=3))
+        _, accepted, charge, head, after_keep = serve(self.journal, lift["keep"], dict(op="inventory", tool="linen"),
+                                                      dict(op="context", action_revision=3), read_guard)
         self.assertEqual(accepted["revision"], 3)
+        for field in ("native_volume", "positive_cells", "mean_thickness_um", "peak_thickness_um"):
+            self.assertEqual(after_keep["paint_summary"][field], neighbor["paint_summary"][field], field)
+        self.assertEqual(Path(after_keep["image"]).read_bytes(), protected_rgb)
         self.assertEqual(charge["load"], lift["trial_stats"]["tools"]["linen"]["load"])
         self.assertEqual(head["selected_action"]["action"], request["variants"][0]["actions"][0])
         # The second, unkept pressure choice is now based on a superseded wet passage.

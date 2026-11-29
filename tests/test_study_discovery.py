@@ -5,6 +5,7 @@ import shlex
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Any
 import unittest
 
 from test_painter_setup import exchange
@@ -95,6 +96,73 @@ class StudyDiscovery(unittest.TestCase):
         self.assertEqual(cards["canvas.paper"]["input_schema"]["default"], "#f5efe2")
         self.assertEqual(cards["canvas.pixels_per_unit"]["input_schema"]["default"], 1)
         self.assertEqual(cards["footprint"]["input_schema"]["default"], "center")
+
+        limits = [
+            ("integer", 0, 2**32 - 1, "seed tools.sponge.pattern_seed"),
+            ("integer", 1, 4096, "canvas.width canvas.height"),
+            ("integer", 1, 8, "canvas.pixels_per_unit"),
+            ("integer", 1, 8192, "canvas.ground_map.width canvas.ground_map.height"),
+            ("number", .05, 86400, "open_seconds"),
+            ("number", 1e-6, 1e6, "optical_depth_scale canvas.ground_map.mm_per_unit charge_calibration.mm_per_unit "
+                                  "bundle_contact.rest_seconds"),
+            ("number", 1e-9, 1e6, "canvas.ground_map.pitch_mm.0 canvas.ground_map.pitch_mm.1"),
+            ("number", -1e7, 1e7, "canvas.ground_map.datum_um tip_recession_um.<name>.<item>.1"),
+            ("number", .001, 1e7, "canvas.ground_map.full_indent_um canvas.ground_map.paint_unit_um "
+                                  "charge_calibration.paint_unit_um"),
+            ("number", -360, 360, "canvas.light.azimuth_deg"),
+            ("number", 0, 90, "canvas.light.elevation_deg"),
+            ("number", 0, 1, "canvas.light.ambient tip_recession_um.<name>.<item>.0"),
+            ("number", 0, 1e4, "retained_bend_mm.<name>"),
+            ("number", 1e-6, 1e4, "charge_calibration.base_density_mg_per_mm3 charge_calibration.donor_density_mg_per_mm3"),
+            ("number", 1e-12, 1e12, "charge_calibration.capacity_mm3.<name>"),
+            ("number", 1e-9, 1e9, "brush_feed.wet_length_widths brush_feed.recharge_seconds brush_feed.tip_affinity "
+                                  "brush_feed.by_brush.<name>.wet_length_widths brush_feed.by_brush.<name>.recharge_seconds "
+                                  "brush_feed.by_brush.<name>.tip_affinity"),
+            ("number", 1e-8, 1e6, "wet_rework.full_contact_depth"),
+            ("number", 0, 1e6, "wet_rework.squeeze_depth wet_rework.squeeze_depth.by_brush.<name> wet_rework.min_conducting_film_um"),
+            ("number", .1, 1e6, "wet_rework.swept_pressure_um"),
+            ("number", 1e-12, 100, "leveling.capillary_rate"),
+            ("number", 0, 1e12, "leveling.yield_threshold"),
+            ("number", 1e-12, 1e10, "leveling.depth_to_length"),
+            ("number", 1e-6, 1, "leveling.timestep_fraction"),
+            ("number", .5, 2048, "brushes.<name>"),
+            ("number", 1, 2048, "tools.knife.width tools.knife.depth tools.pad.width tools.pad.depth tools.sponge.width tools.sponge.depth"),
+            ("number", 1e-6, 1e6, "tools.knife.capacity tools.pad.capacity tools.sponge.capacity tools.brayer.capacity"),
+            ("integer", 1, 160, "tools.brayer.width"),
+            ("number", 1, 128, "tools.brayer.rolling.radius_px"),
+            ("integer", 2, 256, "tools.brayer.rolling.sectors"),
+            ("number", 1, 1000, "tools.brayer.rolling.compliance_um"),
+        ]
+        for kind, low, high, names in limits:
+            for path in names.split():
+                with self.subTest(path=path):
+                    schema = cards[path]["input_schema"]
+                    numeric = next(item for item in schema.get("oneOf", [schema]) if item.get("type") == kind)
+                    self.assertEqual((numeric["minimum"], numeric["maximum"]), (low, high))
+                    self.assertFalse({"exclusiveMinimum", "exclusiveMaximum"} & numeric.keys())
+        choices = {
+            "format": "bristle-paint/1 bristle-paint/2", "canvas.support": "paper primed_canvas",
+            "footprint": "center cell_integral swept_cell_integral",
+            "wet_exchange": "film_split coated_contact integrated_coated_contact receding_contact shared_receding_contact",
+            "coat_extinction": "uniform-rgb-v1", "pose_sampling": "contact_clock", "wet_tip_shape": "exterior_fraction",
+            "canvas.ground_map.contact_sampling": "cell source_tip source_area",
+            "canvas.ground_map.tuft_surface": "bare firm_at_touchdown",
+            "canvas.ground_map.tip_transfer": "local_relief scumble_relief fill_relief",
+            "canvas.ground_map.surface_response": "local_relief",
+            "brush_profiles.<name>": "firm-sparse-v1 compliant-dense-v1", "tools.knife.profile": "card compliant_edge",
+            "tools.pad.pickup_allocation": "proportional", "brush_feed.light_contact": "local",
+            "brush_feed.by_brush.<name>.light_contact": "local", "bundle_contact.drive": "previous_contact",
+            "wet_rework.squeeze_routing": "pressure gap sliding-gap layered-slide layered-flow",
+            "wet_rework.swept_pressure_scope": "thin_film", "wet_rework.pressure_solver": "fast",
+            "wet_rework.pressure_relief": "set_underpaint", "wet_rework.pickup_layers": "workable",
+            "wet_rework.drying_clock": "deposition", "wet_rework.contact_boundary": "lift_off",
+            "wet_rework.buried_optics": "ordered", "leveling.curvature": "small_slope graph",
+            "leveling.step_control": "global_peak face_mobility",
+        }
+        for path, alternatives in choices.items():
+            with self.subTest(path=path):
+                schema = cards[path]["input_schema"]
+                self.assertCountEqual(schema.get("enum", [schema.get("const")]), alternatives.split())
 
     def test_swept_pressure_uses_the_chosen_grid_and_rejections_point_to_a_detail(self):
         lookup = {"op": "capabilities", "configuration": "study", "field": "wet_rework.swept_pressure_um"}
@@ -208,7 +276,7 @@ class StudyDiscovery(unittest.TestCase):
                     only = "path" if "path" in bad else "id"
                     self.assertIn(f"(field actions.1.{only})", rejected.stderr)
                     command = shlex.split(rejected.stderr.splitlines()[-1])
-                    self.assertEqual(json.loads(cli(*command[2:]).stdout)["field"], "actions." + bad["op"])
+                    self.assertEqual(json.loads(cli(*command[2:]).stdout)["field"], f"actions.{bad['op']}")
                     self.assertFalse(target.exists())
 
     def test_focus_on_an_authors_own_brush_tool_and_indexed_sample(self):
@@ -250,7 +318,7 @@ class StudyDiscovery(unittest.TestCase):
         Draft202012Validator.check_schema(schema)
         validator = Draft202012Validator(schema)
         mapped = json.loads((ROOT / "studies/studio-oil.json").read_bytes())
-        flat = {"format": "bristle-paint/2", "canvas": {"width": 10, "height": 10}}
+        flat: dict[str, Any] = {"format": "bristle-paint/2", "canvas": {"width": 10, "height": 10}}
         calibrated = dict(flat, charge_calibration={"base_density_mg_per_mm3": 1, "mm_per_unit": 1, "paint_unit_um": 40})
         for doc in (card["example"], mapped, flat, dict(flat, format="bristle-paint/1"), calibrated,
                     dict(calibrated, leveling={"curvature": "graph", "capillary_rate": 1, "yield_threshold": 0}),
