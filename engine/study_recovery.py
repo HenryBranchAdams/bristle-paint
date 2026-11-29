@@ -7,7 +7,7 @@ from configuration_help import ConfigurationError, configuration_request, path_v
 from engine import KNIFE_PROFILES
 from journal_discovery import error_reply
 from setup_recovery import rejected_field
-from study_help import study_schema
+from study_help import study_description, study_schema
 
 
 def imported_action_field(action, spec, path, detail, guidance):
@@ -117,6 +117,15 @@ def related_study_field(document, message):
     return "", ""
 
 
+def rejected_study_value(document, path):
+    """Refine an error only inside the value identified by the native validator."""
+    value = document
+    for part in path.split("."):
+        value = path_value(value, part)
+    schema = study_description(None, None, path)["input_schema"]
+    return rejected_field(schema, value, path, path) or (path, path)
+
+
 def native_study_constraint(document, message):
     """Identify the relationship the validator rejected before considering any other malformed input."""
     brush_maps = {
@@ -129,9 +138,14 @@ def native_study_constraint(document, message):
     }
     for prefix, path in brush_maps.items():
         if message.startswith(prefix):
-            settings = document
-            for part in path.split("."):
-                settings = path_value(settings, part)
+            names = path.split(".")
+            parent = document
+            for part in names[:-1]:
+                parent = path_value(parent, part)
+            key = names[-1]
+            if key == "by_brush" and isinstance(parent, dict) and parent.keys() != {key}:
+                return rejected_study_value(document, ".".join(names[:-1]))
+            settings = path_value(parent, key)
             brushes = document.get("brushes", {"flat": None})
             if isinstance(settings, dict) and isinstance(brushes, dict):
                 for name in settings:
@@ -159,5 +173,7 @@ def native_study_constraint(document, message):
     }
     for prefix, path in aliases.items():
         if message.startswith(prefix):
+            if " must be between " in message or message.endswith(" must be an integer"):
+                return rejected_study_value(document, path)
             return path, path
     return None

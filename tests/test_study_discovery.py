@@ -123,6 +123,40 @@ class StudyDiscovery(unittest.TestCase):
         error, _ = self.assert_import_correction(document, "tip_recession_um", "tip_recession_um")
         self.assertIn("tip profile positions must increase strictly", error)
 
+    def test_compound_squeeze_depth_rejection_locates_its_missing_map_or_unknown_sibling(self):
+        base = dict(format="bristle-paint/2", canvas={"width": 20, "height": 14})
+        owner = "wet_rework.squeeze_depth"
+        cases = [({"by_brush": {"flat": 1}, "unused": 2}, owner + ".unused", owner),
+                 ({}, owner + ".by_brush", owner + ".by_brush"),
+                 ({"by_brush": {}}, owner + ".by_brush", owner + ".by_brush")]
+        for depth, actual, help_field in cases:
+            with self.subTest(depth=depth):
+                study = dict(base, wet_rework={"full_contact_depth": .5, "squeeze_depth": depth})
+                message, _ = self.assert_import_correction(study, actual, help_field)
+                self.assertIn("squeeze_depth.by_brush must name configured brushes", message)
+
+    def test_rejected_sample_spacing_identifies_a_bad_axis_or_the_physical_area_mismatch(self):
+        study = self.mapped_study("flat")
+        ground = study["canvas"]["ground_map"]
+        pitch = ground["pitch_mm"]
+        pair = "canvas.ground_map.pitch_mm"
+        cases = [([0, pitch[1]], pair + ".0", "ground_map sample pitch"),
+                 ([pitch[0], 0], pair + ".1", "ground_map sample pitch"),
+                 ([2 * pitch[0], 0], pair, "same physical area")]
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "reference.sqlite"
+            source = Path(folder) / "valid.json"
+            source.write_text(json.dumps(study))
+            exchange(journal, options=("--study", source))
+            for values, field, wording in cases:
+                with self.subTest(pitch=values):
+                    invalid = dict(study, canvas=dict(study["canvas"], ground_map=dict(ground, pitch_mm=values)))
+                    message, card = self.assert_import_correction(invalid, field, field)
+                    self.assertIn(wording, message)
+                    _, live = exchange(journal, dict(op="capabilities", configuration="study", field=field))
+                    self.assertTrue(live["ok"], live)
+                    self.assertEqual(live["input_schema"], card["input_schema"])
+
     def test_author_sets_drying_time_in_the_study_reached_from_a_blank_kit(self):
         fresh = json.loads(cli("capabilities").stdout)["fresh_study"]
         kit = offline(fresh["studio_setup"]["describe"])
