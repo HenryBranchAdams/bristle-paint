@@ -61,19 +61,24 @@
         return parcel.amount;
     }
 
-    double tool_release(WetTool &tool, int x, int y, double volume, double now) {
-        if (!tool_site(x,y) || volume <= 0 || tool.retained.amount <= 0) return 0;
-        double fraction = std::min(volume/tool.retained.amount,1.);
+    double tool_release(RidgeFlow::Mixture &retained, bool ordered_contact,
+                        int x, int y, double volume, double now) {
+        if (!tool_site(x,y) || volume <= 0 || retained.amount <= 0) return 0;
+        double fraction = std::min(volume/retained.amount,1.);
         RidgeFlow::Mixture parcel, remainder;
-        parcel.add_fraction(tool.retained,fraction);
-        remainder.add_fraction(tool.retained,1.-fraction);
-        tool.retained = remainder;
+        parcel.add_fraction(retained,fraction);
+        remainder.add_fraction(retained,1.-fraction);
+        retained = remainder;
         parcel.wet = parcel.amount;
         parcel.workable_until = deposition_clock ? float(now) + 12.f * open_seconds : 0.f;
-        tool_place(x,y,parcel,now,tool.kind == 2);
+        tool_place(x,y,parcel,now,ordered_contact);
         transferred_out += parcel.amount;
         deposited_tracer += parcel.tag;
         return parcel.amount;
+    }
+
+    double tool_release(WetTool &tool, int x, int y, double volume, double now) {
+        return tool_release(tool.retained,tool.kind == 2,x,y,volume,now);
     }
 
     double tool_push(int x, int y, int target_x, int target_y, double volume, double now) {
@@ -96,6 +101,9 @@
 #ifdef BRISTLE_SPONGE_CONTACT
 #include "sponge_contact.inc"
 #endif
+#ifdef BRISTLE_BRAYER_CONTACT
+#include "brayer_contact.inc"
+#endif
 
     void wet_tool_stroke(WetTool &tool, const Pose *poses, int count, Observer observe, double interval) {
         ++stroke_number;
@@ -105,6 +113,12 @@
         moving_film = pinned_foot = {};
         gap_status.fill(0);
         peeling_supply.fill(0);
+#ifdef BRISTLE_BRAYER_CONTACT
+        if (tool.kind == brayer_kind) {
+            brayer_stroke(tool,poses,count,observe,interval);
+            return;
+        }
+#endif
         auto advance = [&](const Pose &previous, const Pose &pose) {
             const double now = start + pose.ms*.001;
             ridge.advance(canvas,now,open_seconds);

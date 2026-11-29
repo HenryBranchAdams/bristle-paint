@@ -45,6 +45,8 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 # Record a superseded build in the group that matches the settings it could save.
+# A compatible build that supported brayers belongs in BRAYER_JOURNAL_ENGINES.
+BRAYER_JOURNAL_ENGINES = ()
 COAT_EXTINCTION_JOURNAL_ENGINES = (
     "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062",  # d752085
 )
@@ -321,7 +323,12 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine == ENGINE_ID or saved_engine in COAT_EXTINCTION_JOURNAL_ENGINES:
+    if saved_engine in (ENGINE_ID, *BRAYER_JOURNAL_ENGINES):
+        return
+    if saved_engine in (*COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
+        if any(spec["kind"] == "brayer" for spec in config.get("tools", {}).values()):
+            raise ValueError("session configuration uses a brayer unavailable in its saved kernel")
+    if saved_engine in COAT_EXTINCTION_JOURNAL_ENGINES:
         return
     if saved_engine not in PRE_EXTINCTION_JOURNAL_ENGINES:
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
@@ -486,13 +493,32 @@ def painting_requests(config):
     if "charge_calibration" in config:
         cards["weigh"] = dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
         cards["load"]["calibrated_dose"] = "A brush can take mass_mg in place of amount."
+    for name, spec in config.get("tools", {}).items():
+        if spec["kind"] == "brayer":
+            cards["load"].setdefault("brayers", {})[name] = dict(
+                example=dict(load, tool=name, id="brayer-load-1", sectors=[0, spec["rolling"]["sectors"]]),
+                controls="A sector span includes the first index and excludes the end. Omit sectors for the "
+                         "whole cylinder. Amount is a fraction of each selected bin's capacity. Replace clears "
+                         "those bins before loading. Topup keeps their existing paint.")
+            cards["stroke"].setdefault("brayers", {})[name] = dict(
+                example=dict(op="stroke", tool=name, id="brayer-stroke-1",
+                             points=[[0, w*.2, h//2, .65, 90], [300, w*.8, h//2, .65, 90]]),
+                controls="Roll horizontally at axle angle 90 on an integer y pixel with zero lean. Use "
+                         "two zero-pressure poses to reposition in the air. In-contact turning, sideways "
+                         "motion, slipping and stationary pressure holds are unsupported.")
+            cards["wipe"].setdefault("brayers", {})[name] = dict(
+                example=dict(op="wipe", tool=name, id="brayer-wipe-1", fraction=.5),
+                controls="Wipe that fraction from every sector. The cylinder keeps its phase.")
+            cards["inventory"].setdefault("brayers", {})[name] = dict(
+                example=dict(op="inventory", tool=name),
+                returns="Total retained paint, tagged paint, capacity and phase in native pixels along the circumference.")
     if "ground_map" in canvas:
         cards["observe"]["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
         if min(w, h) >= 2:
             cards["capture-relief"] = dict(example=dict(op="capture-relief", output="work/my-surface"),
                                            returns="Writes this revision's native color and physical height to a new directory.",
                                            still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
-                                           journal_replay="For brush motion, use paint.py relief-replay capture JOURNAL CAPTURE --journal.")
+                                           journal_replay="For stroke motion, use paint.py relief-replay capture JOURNAL CAPTURE --journal.")
     for name, parameters in STROKE_EDIT_EXAMPLES.items():
         cards[name] = dict(example=dict(op=name, stroke=stroke, **parameters),
                            returns="The edited stroke, ready to preview or paint.")
@@ -547,6 +573,10 @@ def capabilities(config=None, history_engine=None, *, operation=None):
                                        "brushes":{"flat":60, "detail":2.5}}, optional=["brush_profiles","tools"]),
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
             tool_kinds=list(runtime.WET_TOOL_KINDS),
+            brayer=dict(condition="Configure explicitly on a mapped ground without resting leveling.",
+                        example={"kind":"brayer", "width":40, "capacity":240,
+                                 "rolling":{"version":1, "radius_px":10.185916357881302,
+                                            "sectors":64, "compliance_um":100}}),
             knife_profiles=sorted(runtime.KNIFE_PROFILES),
             study_schema="engine/engine.py#config_of",
             action_schema="engine/engine.py#Engine.apply",

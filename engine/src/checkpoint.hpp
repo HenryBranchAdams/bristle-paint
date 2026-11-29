@@ -99,7 +99,9 @@ bool valid_hair_flags(const Hair &hair) {
 bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     if (e.trace || e.tracking_origin || e.layers.width)
         return false;
-    std::array<uint32_t, 10> expected = {0x42525354, 5, uint32_t(e.w), uint32_t(e.h), e.seed,
+    const bool has_brayer = std::any_of(e.wet_tools.begin(),e.wet_tools.end(),
+                                       [](const WetTool &tool) { return tool.kind == brayer_kind; });
+    std::array<uint32_t, 10> expected = {0x42525354, has_brayer ? 6u : 5u, uint32_t(e.w), uint32_t(e.h), e.seed,
         uint32_t(e.pixels_per_unit), uint32_t(e.brushes.size()), uint32_t(sizeof(Cell)),
         uint32_t(sizeof(Hair)), uint32_t(e.wet_tools.size())};
     auto header = expected;
@@ -132,14 +134,26 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         if (!out.ok || (!out.writing && !std::all_of(brush.hairs.begin(), brush.hairs.end(), valid_hair_flags)))
             return false;
     }
-    for (auto &tool : e.wet_tools) {
-        auto &r = tool.retained;
+    const auto transfer_mixture = [&](RidgeFlow::Mixture &r, double capacity) {
         out.fields(r.amount, r.wet, r.film, r.red, r.green, r.blue, r.tag, r.workable_until);
-        if (!out.ok || !std::isfinite(r.amount) || r.amount < 0 || r.amount > tool.capacity + 1.e-10 ||
-            !std::isfinite(r.wet) || !std::isfinite(r.film) || !std::isfinite(r.red) ||
-            !std::isfinite(r.green) || !std::isfinite(r.blue) || !std::isfinite(r.tag) ||
-            !std::isfinite(r.workable_until))
+        return out.ok && std::isfinite(r.amount) && r.amount >= 0 && r.amount <= capacity + 1.e-10 &&
+            std::isfinite(r.wet) && std::isfinite(r.film) && std::isfinite(r.red) &&
+            std::isfinite(r.green) && std::isfinite(r.blue) && std::isfinite(r.tag) &&
+            std::isfinite(r.workable_until);
+    };
+    for (auto &tool : e.wet_tools) {
+        if (tool.kind == brayer_kind) {
+            auto &brayer = tool.brayer;
+            out.fields(brayer.phase_px);
+            if (!out.ok || !std::isfinite(brayer.phase_px) || brayer.phase_px < 0. ||
+                brayer.phase_px >= brayer.circumference_px)
+                return false;
+            const double capacity = tool.bin_capacity();
+            for (auto &bin : brayer.bins)
+                if (!transfer_mixture(bin,capacity)) return false;
+        } else if (!transfer_mixture(tool.retained,tool.capacity)) {
             return false;
+        }
     }
     if (sections) sections[2] = out.position;
     uint64_t count = e.curing.size();

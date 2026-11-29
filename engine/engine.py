@@ -18,7 +18,7 @@ import tempfile
 import zlib
 
 ROOT = Path(__file__).resolve().parent
-WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2}
+WET_TOOL_KINDS = {"knife": 0, "pad": 1, "sponge": 2, "brayer": 3}
 GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
@@ -40,7 +40,7 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
                                                 SOURCE.parent / "wet_tool_engine.inc"))
-for contact_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc"):
+for contact_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc"):
     path = SOURCE.parent / contact_source
     if path.is_file():
         _KERNEL += b"\x00" + contact_source.encode() + b"\x00" + path.read_bytes()
@@ -192,6 +192,13 @@ def binding():
     for key, (result, args) in declarations.items():
         function = getattr(lib, key)
         function.restype, function.argtypes = result, args
+    if hasattr(lib, "bp_add_brayer"):
+        lib.bp_add_brayer.restype = integer
+        lib.bp_add_brayer.argtypes = [ptr, integer, integer, ct.c_double, ct.c_double, ct.c_double]
+        lib.bp_load_brayer.restype = None
+        lib.bp_load_brayer.argtypes = [ptr, integer, u32, ct.c_double, number, integer, integer, integer]
+        lib.bp_brayer_phase.restype = ct.c_double
+        lib.bp_brayer_phase.argtypes = [ptr, integer]
     _BINDING = lib
     return lib
 
@@ -383,11 +390,30 @@ def config_of(document):
         for name, spec in tools.items():
             if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name) or name in brushes:
                 raise ValueError("tool names must be unique across brushes and tools")
-            fields(spec, ("kind", "width", "depth", "capacity", "profile", "profile_version",
-                          "profile_flex_um", "pattern_seed", "pickup_allocation"), "tool")
+            if not isinstance(spec, dict):
+                raise ValueError("tool must be an object")
             kind = spec.get("kind")
             if kind not in tuple(WET_TOOL_KINDS):
-                raise ValueError("tool kind must be knife, pad or sponge")
+                raise ValueError("tool kind must be knife, pad, sponge or brayer")
+            if kind == "brayer":
+                fields(spec, ("kind", "width", "capacity", "rolling"), "brayer")
+                if "ground_map" not in surface:
+                    raise ValueError("a brayer requires a mapped ground")
+                if "leveling" in document:
+                    raise ValueError("a brayer requires a study without resting leveling")
+                rolling = spec.get("rolling")
+                fields(rolling, ("version", "radius_px", "sectors", "compliance_um"), "brayer rolling")
+                tools_config[name] = dict(kind=kind,
+                    width=number(spec.get("width"), "brayer width in pixels", 1, 160, True),
+                    capacity=number(spec.get("capacity"), "tool capacity", 1e-6, 1e6),
+                    rolling=dict(
+                        version=number(rolling.get("version"), "brayer rolling version", 1, 1, True),
+                        radius_px=number(rolling.get("radius_px"), "brayer radius in pixels", 1, 128),
+                        sectors=number(rolling.get("sectors"), "brayer sectors", 2, 256, True),
+                        compliance_um=number(rolling.get("compliance_um"), "brayer compliance in µm", 1, 1000)))
+                continue
+            fields(spec, ("kind", "width", "depth", "capacity", "profile", "profile_version",
+                          "profile_flex_um", "pattern_seed", "pickup_allocation"), "tool")
             if kind != "sponge" and "pattern_seed" in spec:
                 raise ValueError("pattern_seed requires a sponge")
             tool = dict(kind=kind,
@@ -728,12 +754,18 @@ class Engine:
         self.default_brush = "flat" if "flat" in self.brushes else next(iter(self.brushes))
         self.tools = {}
         for name, spec in c.get("tools", {}).items():
-            profile, flex = KNIFE_PROFILES.get(spec.get("profile"), (0, 0.))
-            index = self.lib.bp_add_wet_tool(self.handle, WET_TOOL_KINDS[spec["kind"]],
-                                             spec["width"]/self.pixels_per_unit,
-                                             spec["depth"]/self.pixels_per_unit, spec["capacity"],
-                                             profile, flex, spec.get("pattern_seed", 0),
-                                             int(spec.get("pickup_allocation") == "proportional"))
+            if spec["kind"] == "brayer":
+                add = getattr(self.lib, "bp_add_brayer", None)
+                rolling = spec["rolling"]
+                index = -1 if add is None else add(self.handle, spec["width"], rolling["sectors"],
+                                                   rolling["radius_px"], rolling["compliance_um"], spec["capacity"])
+            else:
+                profile, flex = KNIFE_PROFILES.get(spec.get("profile"), (0, 0.))
+                index = self.lib.bp_add_wet_tool(self.handle, WET_TOOL_KINDS[spec["kind"]],
+                                                 spec["width"]/self.pixels_per_unit,
+                                                 spec["depth"]/self.pixels_per_unit, spec["capacity"],
+                                                 profile, flex, spec.get("pattern_seed", 0),
+                                                 int(spec.get("pickup_allocation") == "proportional"))
             if index < 0:
                 self.close()
                 raise ValueError(f"this build does not include the {spec['kind']} contact model")
@@ -867,22 +899,50 @@ class Engine:
                 vertices.pop(-2)
         return (Pose*len(vertices))(*(Pose(*row) for row in vertices))
 
+    def validate_brayer_poses(self, poses):
+        if len(poses) < 2:
+            raise ValueError("a brayer stroke needs at least two timed poses")
+        for pose in poses:
+            y = pose.y * self.pixels_per_unit
+            if pose.angle != 90 or pose.lean != 0 or abs(y-round(y)) > 1e-9:
+                raise ValueError("brayer poses require a 90 degree axle, zero lean and an integer y pixel")
+        for start, end in zip(poses, poses[1:]):
+            if start.pressure <= 0 and end.pressure <= 0:
+                continue
+            if start.y != end.y:
+                raise ValueError("sideways brayer motion under contact is unsupported")
+            if start.x == end.x and min(start.pressure, end.pressure) > 0:
+                raise ValueError("brayer dwell under contact is unsupported")
+
     def apply_wet_tool(self, action, observer, interval_ms):
         name = action["tool"]
         if not isinstance(name, str) or name not in self.tools:
             raise ValueError("unknown wet tool")
         index = self.tools[name]
+        spec = self.config["tools"][name]
+        brayer = spec["kind"] == "brayer"
         op = action.get("op")
         if op == "load":
-            fields(action, ("op", "tool", "color", "amount", "tracer", "mode"), "tool load")
-            if self.config["tools"][name]["kind"] == "pad":
+            allowed = ("op", "tool", "color", "amount", "tracer", "mode")
+            fields(action, (*allowed, "sectors") if brayer else allowed, "tool load")
+            if spec["kind"] == "pad":
                 raise ValueError("a wiping pad acquires its load from the canvas")
             mode = action.get("mode", "replace")
             if mode not in ("replace", "topup"):
                 raise ValueError("load mode must be replace or topup")
             tracer = number(action.get("tracer", 0), "tracer", 0, 1)
             amount = number(action.get("amount", 1), "amount", 0, 1)
-            self.lib.bp_load_wet_tool(self.handle, index, color(action["color"]), amount, tracer, mode == "replace")
+            args = (self.handle, index, color(action["color"]), amount, tracer, mode == "replace")
+            if brayer:
+                count = spec["rolling"]["sectors"]
+                span = action.get("sectors", [0, count])
+                if not isinstance(span, (list, tuple)) or len(span) != 2:
+                    raise ValueError("sectors must be [first, end]")
+                first = number(span[0], "first sector", 0, count-1, True)
+                end = number(span[1], "sector end", first+1, count, True)
+                self.lib.bp_load_brayer(*args, first, end)
+            else:
+                self.lib.bp_load_wet_tool(*args)
             self.tracer_in_use = self.tracer_in_use or tracer > 0
         elif op == "wipe":
             fields(action, ("op", "tool", "fraction"), "tool cleaning")
@@ -890,6 +950,8 @@ class Engine:
         elif op == "stroke":
             fields(action, ("op", "tool", "points"), "tool stroke")
             poses = self.stroke_poses(action["points"], True)
+            if brayer:
+                self.validate_brayer_poses(poses)
             native = self.lib.bp_wet_tool_stroke
             args = (self.handle, index, poses, len(poses))
             if observer is None:
@@ -903,8 +965,13 @@ class Engine:
         if not isinstance(name, str) or name not in self.tools:
             raise ValueError("unknown wet tool")
         v = (ct.c_double * 3)()
-        self.lib.bp_wet_tool_stats(self.handle, self.tools[name], v)
-        return dict(tool=name, kind=self.config["tools"][name]["kind"], load=v[0], donor=v[1], capacity=v[2])
+        index = self.tools[name]
+        self.lib.bp_wet_tool_stats(self.handle, index, v)
+        kind = self.config["tools"][name]["kind"]
+        result = dict(tool=name, kind=kind, load=v[0], donor=v[1], capacity=v[2])
+        if kind == "brayer":
+            result["phase_px"] = self.lib.bp_brayer_phase(self.handle, index)
+        return result
 
     @staticmethod
     def call_observed(function, args, observer, interval_ms):
