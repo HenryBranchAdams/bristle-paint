@@ -4,6 +4,7 @@
 python3 paint.py capabilities
 python3 paint.py capabilities painting.sqlite
 python3 paint.py capabilities painting.sqlite --operation stroke
+python3 paint.py capabilities --configuration setup --field tools.brayer.rolling
 ```
 
 These commands return JSON. In an open `serve` session, send `{"op":"capabilities"}` for the same map with an `ok` field. The read uses saved setup only and skips replay and rendering. `saved_journal` lists the actual brush and tool names, nominal sizes in material pixels, saved profiles and journal engine identity. A null brush profile means the ordinary width-only flat. Use `context` for the verified head and `inventory` for retained paint. `fresh_study` lists current release options and points to their validators.
@@ -47,7 +48,9 @@ Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --
 
 ## Choose a panel and tools before painting
 
-Save the example below as `kit.json` and run `python3 paint.py serve alternate.sqlite --setup kit.json`. The oil starter takes care of the cotton scan. Larger panels reflect the sample at its edges and keep the same physical scale. Choose a different part of the sample with `canvas.origin` in native pixels. On this starter, brushes accept widths from 2 to 1024 px and wet tools accept widths and depths from 4 to 1024 px. Tool capacity uses native volume units. Select a named implement in a request with `"brush":"detail"` or `"tool":"blade"`.
+Before opening a journal, run `python3 paint.py capabilities --configuration setup` for the complete blank-kit schema and an executable example. Each field lookup also works in a live session. For example, send `{"op":"capabilities","configuration":"setup","field":"tools.brayer.rolling"}` for the cylinder settings. Send `{"op":"context"}` to inspect the kit already saved in the journal.
+
+Save the example below as `kit.json` and run `python3 paint.py serve alternate.sqlite --setup kit.json`. The oil starter takes care of the cotton scan. Larger panels reflect the sample at its edges and keep the same physical scale. Choose a different part of the sample with `canvas.origin` in native pixels. On this starter, brushes accept widths from 2 to 1024 px. Knives, pads and sponges accept widths and depths from 4 to 1024 px. A brayer takes an integer axle width from 1 to 160 px and a rolling configuration. Tool capacity uses native volume units. Select a named implement in a request with `"brush":"detail"` or `"tool":"blade"`.
 
 ```json
 {

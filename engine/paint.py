@@ -34,6 +34,8 @@ from texture_replay import write_replay
 import relief_replay
 from brush_path import cubic_centerline, timed_path
 from studio_setup import apply_setup
+from configuration_help import ConfigurationError, configuration_request, setup_description, study_open_seconds
+from setup_recovery import setup_rejection
 from restart import MIB, capture_paint_state, restore_checkpoint, restore_paint_state, save_checkpoint
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
@@ -531,8 +533,21 @@ def physical_panel(canvas):
     return dict(cell_pitch_um=1000 * mm, canvas_mm=[canvas["width"] * mm, canvas["height"] * mm])
 
 
-def capabilities(config=None, history_engine=None, *, operation=None):
+def capabilities(config=None, history_engine=None, *, operation=None, configuration=None, field=None):
     """Describe released choices and, optionally, a journal's fixed setup."""
+    if configuration is not None:
+        if operation is not None:
+            raise ConfigurationError("Choose a configuration separately from a painting operation", "configuration",
+                                     configuration_request("setup"), "incompatible_selectors")
+        if configuration == "study" and field == "open_seconds":
+            return study_open_seconds()
+        if configuration != "setup":
+            raise ConfigurationError("Choose configuration setup for a fresh blank kit", "configuration",
+                                     configuration_request("setup"), "unknown_configuration")
+        return setup_description(oil_starter(), field)
+    if field is not None:
+        raise ConfigurationError("Choose a configuration to describe a field", "field",
+                                 configuration_request("setup"), "missing_configuration")
     cards = painting_requests(config if config is not None else oil_starter())
     if operation is not None:
         if not isinstance(operation, str) or operation not in cards:
@@ -567,9 +582,12 @@ def capabilities(config=None, history_engine=None, *, operation=None):
         fresh_study=dict(
             format=runtime.FORMAT,
             studio_setup=dict(command="serve work/painting.sqlite --setup FILE", units="native canvas pixels",
+                              describe=configuration_request("setup"),
+                              describe_command="python3 paint.py capabilities --configuration setup",
                               native_scale="20 px per millimetre on the starter cotton. A 420 × 300 panel is 21 × 15 mm.",
                               brush_width_px=[4 * runtime.MIN_BRUSH_WIDTH_UNITS, 1024],
                               wet_tool_width_and_depth_px=[4, 1024],
+                              wet_tool_width_and_depth_kinds=["knife", "pad", "sponge"],
                               example={"canvas":{"width":420, "height":300, "paper":"#384542"},
                                        "brushes":{"flat":60, "detail":2.5}}, optional=["brush_profiles","tools"]),
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
@@ -1150,8 +1168,9 @@ class Session:
             fields(message, ("op", "action_revision"), op)
             return self.context(message.get("action_revision"))
         if op == "capabilities":
-            fields(message, ("op", "operation"), op)
-            return capabilities(self.config, self.history_engine, operation=message.get("operation"))
+            fields(message, ("op", "operation", "configuration", "field"), op)
+            return capabilities(self.config, self.history_engine, operation=message.get("operation"),
+                                configuration=message.get("configuration"), field=message.get("field"))
         if op == "checkpoint":
             fields(message, ("op",), op)
             return self.checkpoint()
@@ -1705,6 +1724,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 response = dict(ok=True, **session.handle(msg))
             except (ValueError, KeyError, TypeError, OSError, sqlite3.Error) as exc:
                 response = dict(ok=False, error=str(exc))
+                if isinstance(exc, ConfigurationError):
+                    response.update(exc.guidance())
             send(response)
         # A quit acknowledgement guarantees that the next painter can already
         # use a completed save. EOF also ends a healthy interactive session.
@@ -1883,6 +1904,8 @@ def main():
                           description=f"Read the tool map as JSON. See {TOOL_MAP_GUIDE} for mark choices and recipes.")
     caps.add_argument("session", type=Path, nargs="?", help="also show the setup of this existing journal")
     caps.add_argument("--operation", help="show the request and controls for one painting operation")
+    caps.add_argument("--configuration", help="describe creation settings for a fresh painting (setup)")
+    caps.add_argument("--field", help="focus on a field path in the selected configuration")
     revise = sub.add_parser("revise-stroke", help="fork, edit one stroke, replay later actions and compare native crops")
     revise.add_argument("session", type=Path)
     revise.add_argument("destination", type=Path, help="new directory for the edited journal and comparison")
@@ -1985,21 +2008,31 @@ def main():
     elif a.op=="serve":
         setup = None
         if a.setup is not None:
-            setup = json.loads(a.setup) if a.setup.lstrip().startswith("{") else read(Path(a.setup))
-            if not isinstance(setup, dict):
-                raise ValueError("--setup needs a JSON object")
-        serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
-              live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics,
-              ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief, studio_setup=setup)
+            try:
+                setup = json.loads(a.setup) if a.setup.lstrip().startswith(("{", "[")) else read(Path(a.setup))
+                if not isinstance(setup, dict):
+                    raise ValueError("--setup needs a JSON object")
+            except (ValueError, OSError) as error:
+                raise ConfigurationError(str(error), "setup", configuration_request("setup")) from error
+        try:
+            serve(a.session,a.study,a.oil,a.oil_fast,a.context,a.checkpoint_mib,a.progress,
+                  live_assets=a.live_assets, live_port=a.live_port, live_crop=a.live_crop, live_metrics=a.live_metrics,
+                  ground_peak_control=a.ground_peak_control, scumble_relief=a.scumble_relief, studio_setup=setup)
+        except (KeyError, TypeError, ValueError) as error:
+            if setup is not None:
+                rejection = setup_rejection(setup, oil_starter(leveling=a.oil), error)
+                if rejection is not None:
+                    raise rejection from error
+            raise
     elif a.op=="context":
         with closing(Session(a.session, read_only=True)) as session:
             print(encode(session.context(a.action)))
     elif a.op=="capabilities":
         if a.session is None:
-            result = capabilities(operation=a.operation)
+            result = capabilities(operation=a.operation, configuration=a.configuration, field=a.field)
         else:
             with closing(connect(a.session, read_only=True)) as db:
-                result = capabilities(*load_meta(db), operation=a.operation)
+                result = capabilities(*load_meta(db), operation=a.operation, configuration=a.configuration, field=a.field)
         print(encode(result))
     elif a.op=="revise-stroke":
         edit = read(a.edit_file) if a.edit_file else json.loads(a.edit)

@@ -1,0 +1,241 @@
+"""Discover configuration for a new painting without creating a journal."""
+import json
+import shlex
+
+from engine import BRUSH_PROFILES, KNIFE_PROFILES, MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS
+from studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
+
+DRAFT = "https://json-schema.org/draft/2020-12/schema"
+
+
+class ConfigurationError(ValueError):
+    """A configuration rejection and a runnable description for the correction."""
+
+    def __init__(self, message, field, recover, reason="invalid_configuration"):
+        self.field = field
+        self.recover = recover
+        self.reason = reason
+        args = ["python3", "paint.py", "capabilities"]
+        for key in ("configuration", "field"):
+            if key in recover:
+                args.extend(("--" + key, recover[key]))
+        super().__init__(f"{message} (field {field})\n{shlex.join(args)}")
+
+    def guidance(self):
+        return dict(reason=self.reason, field=self.field, recover=self.recover)
+
+
+def configuration_request(configuration, field=None):
+    request = {"op": "capabilities", "configuration": configuration}
+    if field is not None:
+        request["field"] = field
+    return request
+
+
+def setup_example():
+    return {
+        "canvas": {"width": 96, "height": 64, "paper": "#384542", "origin": [-4, 12]},
+        "brushes": {"wash": 32, "detail": 2.5},
+        "brush_profiles": {"detail": "firm-sparse-v1"},
+        "tools": {
+            "blade": {"kind": "knife", "width": 24, "depth": 12, "capacity": 90,
+                      "profile": "compliant_edge", "profile_version": 1, "profile_flex_um": 45},
+            "lift": {"kind": "pad", "width": 16, "depth": 8, "capacity": 48,
+                     "pickup_allocation": "proportional"},
+            "dab": {"kind": "sponge", "width": 18, "depth": 12, "capacity": 64, "pattern_seed": 29},
+            "roller": {"kind": "brayer", "width": 40, "capacity": 240,
+                       "rolling": {"version": 1, "radius_px": 10, "sectors": 64, "compliance_um": 100}},
+        },
+    }
+
+
+def object_schema(description, properties, required=(), **annotations):
+    schema = dict(type="object", description=description, properties=properties,
+                  additionalProperties=False, **annotations)
+    if required:
+        schema["required"] = list(required)
+    return schema
+
+
+def quantity(description, unit, minimum, maximum, *, integer=False, **annotations):
+    return {"type": "integer" if integer else "number", "minimum": minimum, "maximum": maximum,
+            "description": description, "x-unit": unit, **annotations}
+
+
+def named_map(description, values, **annotations):
+    return dict(type="object", description=description, additionalProperties=values,
+                propertyNames={"type": "string", "minLength": 1, "maxLength": 64,
+                               "not": {"pattern": "[^A-Za-z0-9_-]"}},
+                **annotations)
+
+
+def tool_schemas(scale):
+    capacity = quantity("Total paint the tool can retain. A brayer divides this across its bins.",
+                        "native paint volume units", 1e-6, 1e6)
+    width = quantity("Width across the contact face.", "native pixels", scale, 256 * scale)
+    depth = quantity("Front-to-back depth of the contact face.", "native pixels", scale, 256 * scale)
+    rolling = {
+        "version": dict(type="integer", const=1, description="Version of the rolling contact model."),
+        "radius_px": quantity("Cylinder radius. Its circumference sets the travel per full turn.",
+                              "native pixels", 1, 128),
+        "sectors": quantity("Number of angular sectors. Each sector has one paint bin per pixel of axle width.",
+                            "sectors", 2, 256, integer=True),
+        "compliance_um": quantity("Maximum reach below the surface crest at full pressure.",
+                                  "micrometres", 1, 1000),
+    }
+    descriptions = {
+        "knife": "A blade spreads loaded paint or scrapes a wet layer. Its optional profile shapes the edge.",
+        "pad": "A wiping pad lifts wet paint by touching the canvas.",
+        "sponge": "A porous face picks up and prints a repeatable irregular pattern.",
+        "brayer": "A cylinder rolls a film across the mapped ground. Use the ordinary blank starter without "
+                  "resting leveling. Combining a brayer with the leveling --oil option is unsupported.",
+    }
+    profiles = {name: flex for name, (_, flex) in KNIFE_PROFILES.items()}
+    result = {}
+    for kind in WET_TOOL_KINDS:
+        props = {"kind": dict(type="string", const=kind, description=descriptions[kind]),
+                 "width": width, "capacity": capacity}
+        if kind == "brayer":
+            props["width"] = quantity("Axle width in whole native pixels, also the bin count in each sector.",
+                                      "native pixels", 1, 160, integer=True)
+            props["rolling"] = object_schema("Geometry and contact settings for the cylinder.", rolling, rolling)
+        else:
+            props["depth"] = depth
+        schema = object_schema(descriptions[kind], props, tuple(props),
+                               **{"x-omission": "Leave the named tool out of the tools map to omit it from the kit."})
+        if kind == "knife":
+            props["profile"] = dict(type="string", enum=sorted(profiles),
+                                    description="Choose card for a fuller band over set relief, or compliant_edge "
+                                                "for a thinner film. Omit for the ordinary blade.")
+            props["profile_version"] = dict(type="integer", const=1, default=1,
+                                            description="Version of the selected knife profile. Requires profile.")
+            props["profile_flex_um"] = {"type": "number", "enum": sorted(set(profiles.values())),
+                                        "x-unit": "micrometres", "description":
+                                        "Flex of the selected edge. Omit to use the profile's fixed flex, "
+                                        + ", ".join(f"{name} {flex:g} µm" for name, flex in profiles.items()) + "."}
+            schema["dependentRequired"] = {"profile_version": ["profile"], "profile_flex_um": ["profile"]}
+            schema["allOf"] = [
+                {"if": {"properties": {"profile": {"const": name}}, "required": ["profile"]},
+                 "then": {"properties": {"profile_flex_um": {"const": flex}}}}
+                for name, flex in profiles.items()
+            ]
+        elif kind == "pad":
+            props["pickup_allocation"] = dict(type="string", const="proportional",
+                                              description="Spread remaining pickup capacity across the contact. "
+                                                          "Omit for the ordinary pad pickup model.")
+        elif kind == "sponge":
+            props["pattern_seed"] = quantity("Seed for the sponge's repeatable pore pattern.", "seed",
+                                             0, 0xffffffff, integer=True, default=1)
+        result[kind] = schema
+    return result
+
+
+def setup_schema(starter):
+    canvas = starter["canvas"]
+    scale = canvas["pixels_per_unit"]
+    profiles = dict(type="string", enum=sorted(BRUSH_PROFILES),
+                    description="A firm-sparse-v1 flat groups its tracks. A compliant-dense-v1 flat spreads "
+                                "more at moderate pressure. An unlisted brush uses the ordinary width-only flat.")
+    origin = dict(type="array", minItems=2, maxItems=2, default=[0, 0],
+                  description="Top-left location on the original ground sample. Indices may be negative. "
+                              "The sample mirrors at its edges and retains its physical pitch.",
+                  prefixItems=[{"type": "integer", "x-unit": "native pixels", "description": meaning}
+                               for meaning in ("Horizontal offset, increasing right.", "Vertical offset, increasing down.")])
+    panel = object_schema(
+        f"Oil panel on primed cotton. Width × height must be at most {MAX_PANEL_CELLS:,} native pixels.",
+        {"width": quantity("Horizontal count of canvas cells.", "native pixels", 1, MAX_PANEL_SIDE,
+                           integer=True, default=canvas["width"]),
+         "height": quantity("Vertical count of canvas cells.", "native pixels", 1, MAX_PANEL_SIDE,
+                            integer=True, default=canvas["height"]),
+         "paper": dict(type="string", pattern="^#[0-9A-Fa-f]{6}$", minLength=7, maxLength=7,
+                       description="Ground color under the paint as six hexadecimal RGB digits with a leading #.",
+                       default=canvas["paper"]),
+         "origin": origin}, default={})
+    families = tool_schemas(scale)
+    return object_schema(
+        "Choose the starting canvas and named implements with --setup. All settings are fixed at journal "
+        "creation. Omit the object or use {} for the standard blank kit. Supply whole-number fields as JSON integers.",
+        {"canvas": panel,
+         "brushes": named_map("Replace the brush set with 1 to 64 named flats. Names use 1 to 64 ASCII letters, "
+                              "digits, dashes or underscores. The default brush is flat if present, otherwise "
+                              "the lexicographically first name.",
+                              quantity("Nominal ferrule width of this named flat.", "native pixels",
+                                       MIN_BRUSH_WIDTH_UNITS * scale, 256 * scale, **{"x-omission":
+                                       "Only names supplied in the replacement brush map are installed."}),
+                              minProperties=1, maxProperties=64, default=starter["brushes"]),
+         "brush_profiles": named_map("Assign profiles to names in brushes. An omitted name uses the ordinary flat.",
+                                     profiles, maxProperties=64, default=starter.get("brush_profiles", {})),
+         "tools": named_map("Map up to 16 chosen names to wet tools. Use the brush name character rules and "
+                            "choose names distinct from all brushes. Browse a tool by kind, then use your own "
+                            "tool name as the key in the kit.", {"oneOf": list(families.values())},
+                            maxProperties=16, default=starter.get("tools", {}))})
+
+
+def child_fields(schema, example):
+    """Yield a navigable segment, its value schema, example, and requiredness."""
+    for key, child in schema.get("properties", {}).items():
+        yield key, child, example[key], key in schema.get("required", ())
+    for index, child in enumerate(schema.get("prefixItems", ())):
+        yield str(index), child, example[index], index < schema.get("minItems", 0)
+    values = schema.get("additionalProperties")
+    if isinstance(values, dict):
+        if "oneOf" in values:
+            examples_by_kind = {tool["kind"]: tool for tool in example.values()}
+            for family in values["oneOf"]:
+                kind = family["properties"]["kind"]["const"]
+                yield kind, family, examples_by_kind[kind], False
+        else:
+            yield "<name>", values, next(iter(example.values())), False
+
+
+def configuration_card(configuration, schema, example, field, *, lifecycle, command):
+    path = ""
+    required = False
+    if field is not None:
+        if not isinstance(field, str):
+            raise ConfigurationError("Use a field path from the configuration directory", "field",
+                                     configuration_request(configuration), "invalid_field")
+        for part in field.split("."):
+            children = {key: (child, value, needed) for key, child, value, needed in child_fields(schema, example)}
+            if part not in children:
+                raise ConfigurationError(f"Unknown {configuration} field {field!r}", field,
+                                         configuration_request(configuration, path or None), "unknown_field")
+            schema, example, required = children[part]
+            path = f"{path}.{part}" if path else part
+    fields = {}
+    for key, *_ in child_fields(schema, example):
+        full = f"{path}.{key}" if path else key
+        fields[full] = configuration_request(configuration, full)
+    card = dict(configuration=configuration, lifecycle=lifecycle, command=command,
+                read_saved={"op": "context"}, input_schema={"$schema": DRAFT, **schema}, example=example, fields=fields)
+    if field is not None:
+        card["field"] = path
+        if required:
+            card["omission"] = "Required in its enclosing value."
+        elif "x-omission" in schema:
+            card["omission"] = schema["x-omission"]
+        elif "default" in schema:
+            card["omission"] = f"Omit to use {json.dumps(schema['default'])}."
+        else:
+            card["omission"] = schema["description"]
+    return card
+
+
+def setup_description(starter, field=None):
+    if field == "open_seconds":
+        raise ConfigurationError("Set open_seconds in the full --study document", field,
+                                 configuration_request("study", field), "study_only_field")
+    return configuration_card("setup", setup_schema(starter), setup_example(), field,
+                              lifecycle="Fixed when creating a blank oil journal with --setup.",
+                              command="python3 paint.py serve work/painting.sqlite --setup KIT.json")
+
+
+def study_open_seconds():
+    # This cross-document lookup is available when the compact setup rejects a drying-time setting.
+    return dict(configuration="study", field="open_seconds",
+                lifecycle="Fixed when creating the journal from a full study.",
+                command="python3 paint.py serve work/painting.sqlite --study STUDY.json",
+                read_saved={"op": "context"}, fields={}, example=9,
+                omission="A full study uses 12 seconds when omitted. The blank oil starter specifies 60 seconds.",
+                input_schema={"$schema": DRAFT, **quantity("Time scale for the paint to lose mobility as "
+                              "the drying clock advances.", "seconds", .05, 86400, default=12)})
