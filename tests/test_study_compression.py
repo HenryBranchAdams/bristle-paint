@@ -51,6 +51,10 @@ class StudyCompression(unittest.TestCase):
             self.assertGreater(painted["on_paper"], 0)
 
             plain, compressed = self.export_pair(folder, journal, 2)
+            unnamed = folder / ".gz"
+            cli("export", journal, unnamed)
+            self.assertEqual(gzip.decompress(unnamed.read_bytes()), plain.read_bytes())
+
             legacy = folder / "old-plain.json.gz"
             legacy.write_bytes(plain.read_bytes())
             expected = painted["revision_id"], self.capture(folder / "direct", journal, "--journal")
@@ -81,3 +85,28 @@ class StudyCompression(unittest.TestCase):
             plain, compressed = self.export_pair(folder, journal, 5)
             self.assertEqual(self.replay_study(folder, "gzip", compressed, 5),
                              self.replay_study(folder, "plain", plain, 5))
+
+    def test_corrupt_gzip_reports_a_command_error(self):
+        valid = gzip.compress(b'{"actions":[]}\n', mtime=0)
+        corrupt = {
+            "truncated": valid[:-1],
+            # DEFLATE block type 3 is reserved. Set the first block's type bits to 3.
+            "invalid-deflate": valid[:10] + b"\x06" + valid[11:],
+        }
+        with TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            source = folder / "corrupt.json.gz"
+            journal, output, replay = (folder / name for name in ("journal.sqlite", "edited.json.gz", "capture"))
+            commands = [
+                (journal, ("serve", journal, "--study", source)),
+                (output, ("set-pressure", source, output, "--peak", .25)),
+                (replay, ("relief-replay", "capture", source, replay)),
+            ]
+            for label, data in corrupt.items():
+                source.write_bytes(data)
+                for destination, command in commands:
+                    with self.subTest(label=label, command=command[0]):
+                        result = cli(*command, check=False)
+                        self.assertEqual(result.returncode, 1)
+                        self.assertRegex(result.stderr, r"\Ainvalid gzip document: [^\n]+\n\Z")
+                        self.assertFalse(destination.exists())

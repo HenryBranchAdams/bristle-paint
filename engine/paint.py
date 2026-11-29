@@ -108,14 +108,17 @@ def read(path):
     with Path(path).open("rb") as stream:
         # Older exports can contain plain JSON under a .gz name.
         if stream.peek(2)[:2] == b"\x1f\x8b":
-            with gzip.GzipFile(fileobj=stream, mode="rb") as compressed:
-                return json.load(compressed)
+            try:
+                with gzip.GzipFile(fileobj=stream, mode="rb") as compressed:
+                    return json.load(compressed)
+            except (gzip.BadGzipFile, EOFError, zlib.error) as error:
+                raise ValueError(f"invalid gzip document: {error}") from error
         return json.load(stream)
 
 
 def write_study(path, text):
     data = (text + "\n").encode()
-    if path.suffix == ".gz":
+    if path.name.endswith(".gz"):
         data = gzip.compress(data, mtime=0)
     atomic_write(path, data)
 
