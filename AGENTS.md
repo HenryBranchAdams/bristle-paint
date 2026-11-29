@@ -18,4 +18,4 @@ Use the repository's [triage label mapping](docs/agents/triage-labels.md).
 
 ### Domain docs
 
-Bristle Paint uses a single-context layout. See [Domain docs](docs/agents/domain.md).
+When reviewing architecture or changing painting terminology, start with the [domain guide](docs/agents/domain.md) for the journal vocabulary and relevant decisions.
