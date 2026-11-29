@@ -338,7 +338,9 @@ impl Replay {
         Ok(())
     }
 
-    pub fn ground_sha256(&self) -> Option<&str> {
+    /// The verified plane used to evaluate the material in this render.
+    pub fn finish_ground_sha256(&self) -> Option<&str> {
+        self.oil.as_ref()?;
         self.archive
             .manifest
             .ground_f32le

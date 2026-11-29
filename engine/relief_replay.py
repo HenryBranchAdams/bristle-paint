@@ -346,11 +346,12 @@ def renderer_command(cpu, finish):
     installed = shutil.which("bristle-relief")
     if installed:
         probe = subprocess.run([installed, "--protocol-version"], input="", capture_output=True, text=True)
-        supported = {"bristle-relief-cli/3"}
-        if finish == "profile":
-            supported.add("bristle-relief-cli/2")
-        if probe.returncode == 0 and probe.stdout.strip() in supported:
-            return [installed]
+        if probe.returncode == 0 and probe.stdout.strip() == "bristle-relief-cli/2":
+            if finish == "profile":
+                return [installed]
+            finishes = subprocess.run([installed, "--supported-finishes"], input="", capture_output=True, text=True)
+            if finishes.returncode == 0 and finish in finishes.stdout.splitlines():
+                return [installed]
     cargo = shutil.which("cargo")
     if cargo:
         features = ["--no-default-features"] if cpu else []

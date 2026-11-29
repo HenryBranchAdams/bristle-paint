@@ -109,6 +109,10 @@ class ReliefReplay(unittest.TestCase):
             registered, sides = fresh_sides("fresh.png")
             self.assertEqual(registered["ground_f32le_sha256"], sha256(ground).hexdigest())
             self.assertNotEqual(sides[0], sides[1])
+            neutral = json.loads(cli("relief-replay", "still", folder, folder / "fresh-neutral.png",
+                                     "--finish", "fresh-oil-v1", *common).stdout)
+            self.assertIsNone(neutral["ground_f32le_sha256"])
+            self.assertEqual((folder / "fresh-neutral.png").read_bytes(), still.read_bytes())
 
             def max_rgb_error(matrix, input_range):
                 decoded = subprocess.check_output([

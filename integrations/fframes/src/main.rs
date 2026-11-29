@@ -742,7 +742,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "native_seconds": native_seconds, "duration_seconds": duration_seconds,
                     "minimum_extra_frames": extra_frames,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
-                    "finish": view.finish, "ground_f32le_sha256": replay.ground_sha256(),
+                    "finish": view.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
                     "light_directions": projection.directions,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
@@ -774,7 +774,7 @@ fn run(command: Command, scratch: &Path) -> Result<()> {
                     "sample": index, "revision": replay.samples()[index].revision,
                     "requested_revision": at, "flat": view.flat,
                     "appearance": projection.profile, "appearance_catalog_sha256": catalog_sha256(),
-                    "finish": view.finish, "ground_f32le_sha256": replay.ground_sha256(),
+                    "finish": view.finish, "ground_f32le_sha256": replay.finish_ground_sha256(),
                     "light_directions": projection.directions,
                     "environment_model": projection.profile.environment.as_ref().map(|_| PANEL_MODEL),
                     "registration": replay.registration(view.crop),
@@ -791,7 +791,11 @@ fn main() -> Result<()> {
         .nth(1)
         .ok_or("invoke this renderer through paint.py relief-replay")?;
     if scratch == "--protocol-version" {
-        println!("bristle-relief-cli/3");
+        println!("bristle-relief-cli/2");
+        return Ok(());
+    }
+    if scratch == "--supported-finishes" {
+        println!("profile\nfresh-oil-v1");
         return Ok(());
     }
     let command = serde_json::from_reader(std::io::stdin().lock())?;
