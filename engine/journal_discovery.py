@@ -165,9 +165,21 @@ def session_detail(operation, config):
     if operation == "capabilities":
         properties = dict(operation=dict(enum=[None, *OPERATIONS],
                                          description="Operation to inspect. Omit for the directory or a named implement's operations."),
-                          brush=name_field(config["brushes"], "Focus on a brush by its saved name. Omit for general help."),
-                          tool=name_field(config.get("tools", {}), "Focus on a wet tool by its saved name. Omit for general help."))
-        return dict(example=lookup(), input_schema=request_schema(operation, properties, **{"not": {"required": ["brush", "tool"]}}),
+                          configuration=dict(enum=[None, "setup", "study"], description="Select a fresh blank kit (setup) or full study setting. Omit for painting operations."),
+                          field=dict(type=["string", "null"], description="Configuration field path. Omit to browse the available settings."))
+        for key, names in (("brush", config["brushes"]), ("tool", config.get("tools", {}))):
+            properties[key] = dict(enum=[None, *names], description=f"Focus on a {key} by its saved name. Omit for general help.")
+        is_string = dict(type="string")
+        constraints = [
+            {"not": {"required": ["brush", "tool"], "properties": {"brush": is_string, "tool": is_string}}},
+            {"if": {"required": ["configuration"], "properties": {"configuration": is_string}},
+             "then": {"properties": {key: {"type": "null"} for key in ("operation", "brush", "tool")}}},
+            {"if": {"required": ["field"], "properties": {"field": is_string}},
+             "then": {"required": ["configuration"], "properties": {"configuration": is_string}}},
+            {"if": {"required": ["configuration"], "properties": {"configuration": {"const": "study"}}},
+             "then": {"required": ["field"], "properties": {"field": {"const": "open_seconds"}}}},
+        ]
+        return dict(example=lookup(), input_schema=request_schema(operation, properties, allOf=constraints),
                     effects="Reads setup metadata. Discovery needs no paint simulation, render or replay.",
                     result_fields=dict(directory="Public live operations with purpose, prerequisites and a lookup.",
                                        implements="Names, mark choices and lookups for this setup.", saved_journal="Fixed setup and saved engine identity, or null offline without a journal.",

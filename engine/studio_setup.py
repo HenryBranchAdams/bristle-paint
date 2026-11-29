@@ -3,6 +3,9 @@ from base64 import b64decode, b64encode
 
 from engine import fields, number
 
+MAX_PANEL_SIDE = 4096
+MAX_PANEL_CELLS = 8_388_608
+
 
 def mirrored_heightmap(ground, width, height, *, origin=(0, 0)):
     """Extend or crop the saved grid while preserving its native cell pitch."""
@@ -29,9 +32,9 @@ def apply_setup(document, setup):
     panel = setup.get("canvas", {})
     fields(panel, ("width", "height", "paper", "origin"), "studio canvas")
     canvas = document["canvas"]
-    width = number(panel.get("width", canvas["width"]), "canvas width", 1, 4096, True)
-    height = number(panel.get("height", canvas["height"]), "canvas height", 1, 4096, True)
-    if width * height > 8388608:
+    width = number(panel.get("width", canvas["width"]), "canvas width", 1, MAX_PANEL_SIDE, True)
+    height = number(panel.get("height", canvas["height"]), "canvas height", 1, MAX_PANEL_SIDE, True)
+    if width * height > MAX_PANEL_CELLS:
         raise ValueError("canvas exceeds 8,388,608 pixels")
     origin = panel.get("origin", [0, 0])
     if not isinstance(origin, list) or len(origin) != 2 or any(type(i) is not int for i in origin):

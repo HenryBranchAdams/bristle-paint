@@ -126,7 +126,7 @@ class OperationDirectory(unittest.TestCase):
                 self.assertEqual(card["input_schema"]["properties"]["op"]["const"], name)
                 self.assertTrue(card["effects"])
                 self.assertTrue(card["result_fields"])
-            self.assertTrue({"op", "operation", "tool", "brush"} <= caps["input_schema"]["properties"].keys())
+            self.assertEqual(caps["input_schema"]["properties"].keys(), {"op", "operation", "tool", "brush", "configuration", "field"})
             self.assertEqual(context["input_schema"]["properties"].keys(), {"op", "action_revision"})
             schema = wait["input_schema"]
             self.assertEqual(set(schema["required"]), {"op", "id", "seconds"})
