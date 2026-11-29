@@ -76,6 +76,9 @@ def error_reply(request, exc, config):
     if op in ("load", "wipe"):
         from charge_discovery import charge_rejection
         result.update(charge_rejection(request, exc, config))
+    elif known:
+        from gesture_recovery import gesture_rejection
+        result.update(gesture_rejection(request, exc, config))
     return result
 
 
