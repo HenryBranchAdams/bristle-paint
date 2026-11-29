@@ -19,12 +19,12 @@ The render timer includes native replay and PNG encoding/writing. Journal timers
 
 ```sh
 (cd integrations/web-viewer && npm ci && npm run build -- --mode receipt)
-CHROMIUM=/usr/bin/chromium python evaluation/evaluate.py run work/live live-sustained
+CHROMIUM=/usr/bin/chromium python3 evaluation/evaluate.py run work/live live-sustained
 ```
 
 Linux, WebGL2 Chromium and the locked Node dependencies are required. The opt-in runner uses a 600 × 300 artist-flat native surface, full resolution, 1200 × 760 viewport, DPR 1, overview lighting, native relief geometry, linear/mipmapped filtering and software ANGLE/SwiftShader. The browser and renderer report their actual identities. Six measured edit/view/reload windows follow one retained warm-up window. Each window includes a burst behind a held consumer fetch. The browser's last admitted RGB and little-endian float height payload before reload must equal its full recovery snapshot after reload. The final snapshot also matches an independent native journal reader.
 
-The start stamp is taken on return from the journal commit operation, before publication. The end stamp is taken when the test driver receives the browser's CPU-apply console event, including the ordinary 200 ms poll interval and event delivery overhead. Linux Python CLOCK_MONOTONIC and Node hrtime use the same host clock, checked at runtime with a bracketed probe. Raw stamps are decimal nanosecond strings. Viewer object counts describe allocated WebGL resources, and native RSS describes the journal process. GPU memory, hardware GPU, mobile, physical presentation and video encoding are unmeasured. Each window lists the number of journal revisions that never reached the consumer and the latency of those admitted. No painting edits are omitted from replay.
+The producer stamps entry to the live publication callback after the database commit and before surface capture. Retrying the first warm-up edit must reuse its revision and produce only one start stamp across both requests. The end stamp is taken when the test driver receives the browser's CPU-apply console event, including the ordinary 200 ms poll interval and event delivery overhead. Linux Python CLOCK_MONOTONIC and Node hrtime use the same host clock, checked at runtime with a bracketed probe. Raw stamps are decimal nanosecond strings. Viewer object counts describe allocated WebGL resources, and native RSS describes the journal process. GPU memory, hardware GPU, mobile, physical presentation and video encoding are unmeasured. Each window lists the number of journal revisions that never reached the consumer and the latency of those admitted. No painting edits are omitted from replay.
 
 ## Archived Last Tack history
 
