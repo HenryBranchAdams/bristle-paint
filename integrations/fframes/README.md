@@ -32,7 +32,9 @@ python3 paint.py relief-replay capture studies/artist-flat.json work/flat-detail
 python3 paint.py relief-replay still work/flat-detail work/flat-detail-proof.png --profile neutral-v1 --output-profile native-grid-v1
 ```
 
-A sample number belongs to one capture. The observer can omit a `stroke-start` if the paint fields in its capture are unchanged, so a macro and a full view can assign different numbers to the same stroke ending. For a cue at completion, use the journal revision and `stroke-end`. For contact within a stroke, keep the revision, phase and action-local time (`local_ms`), then resolve them against the target manifest, preserving order at time ties. If a featured contact needs a finer sample than the archive contains, recapture that passage with a shorter `--every-ms`. Keep the resulting frame map with the edit. The stock H.264 MP4 is a viewing copy. Keep the paired native fields for later renders.
+A sample number belongs to one capture. The observer can omit a `stroke-start` if the paint fields in its capture are unchanged, so a macro and a full view can assign different numbers to the same stroke ending. For a cue at completion, use the journal revision and `stroke-end`. For contact within a stroke, keep the revision, phase and action-local time (`local_ms`), then resolve them against the target manifest, preserving order at time ties. If a featured contact needs a finer sample than the archive contains, recapture that passage with a shorter `--every-ms`.
+
+Record each cue’s sample and first output frame in the edit. The render receipt gives the total frame count. To locate one cue in a stock shot, render from the same starting sample through the cue with `--to-sample N --hold 0`, keeping the shot’s fps, speed and timing mode. The last sample then occupies one frame, so the prefix receipt’s `frames - 1` is the cue’s zero-based frame within the shot. This includes shortened waits, rounding and tied samples. A custom compositor can save this mapping as it schedules the frames. Retain the native fields for future renders and use the stock H.264 MP4 as a viewing copy.
 
 ## Compose a close-up
 
