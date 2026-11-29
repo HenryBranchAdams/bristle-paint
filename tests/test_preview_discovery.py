@@ -108,8 +108,11 @@ class PreviewDiscovery(unittest.TestCase):
         kit = self.journal.with_suffix(".json")
         roller = dict(kind="brayer", width=5, capacity=30, rolling=dict(version=1, radius_px=3,
                                                                        sectors=8, compliance_um=100))
+        tools = {name: dict(kind=kind, width=8, depth=7, capacity=30)
+                 for name, kind in (("linen", "pad"), ("blade", "knife"), ("foam", "sponge"))}
+        tools["wheel"] = roller
         kit.write_text(json.dumps(dict(canvas=dict(width=48, height=35), brushes={"sash": 8},
-            tools={"wheel": roller, "linen": dict(kind="pad", width=8, depth=7, capacity=30)})))
+                                       tools=tools)))
         ready, = serve(self.journal, options=("--setup", kit))
         card = self.detail(dict(op="capabilities", operation="preview-stroke"))
         schema = card["input_schema"]
@@ -150,7 +153,7 @@ class PreviewDiscovery(unittest.TestCase):
                 with self.subTest(request=request):
                     self.assertEqual(validator.is_valid(request), accepted)
                     self.assertEqual(result["ok"], accepted, result)
-        for name in ("wheel", "linen"):
+        for name in tools:
             scoped = self.detail(dict(op="capabilities", operation="preview-stroke", tool=name))
             scoped_schema = Draft202012Validator(scoped["input_schema"])
             examples = [scoped["single_example"], scoped["example"]]
@@ -159,3 +162,43 @@ class PreviewDiscovery(unittest.TestCase):
                 validator.validate(example)
                 scoped_schema.validate(example)
                 self.assertTrue(outcome["ok"], outcome)
+
+    def test_nested_rejections_point_to_the_trial_field_and_a_usable_lookup(self):
+        kit = self.journal.with_suffix(".json")
+        kit.write_text(json.dumps(dict(canvas=dict(width=64, height=36), brushes={"sash": 8},
+            tools={"cloth": dict(kind="pad", width=6, depth=5, capacity=30)})))
+        serve(self.journal, options=("--setup", kit))
+        bare = dict(op="stroke", brush="sash", points=[[0, 12, 10, 1, 90]])
+        trial = dict(op="preview-stroke", actions=[bare])
+        variant = dict(label="first", actions=[bare])
+        def compare(*variants):
+            return dict(op="preview-stroke", variants=variants)
+
+        cases = [
+            (dict(trial, actions=[dict(bare, id="direct")]), "actions[0].id"),
+            (compare(variant, dict(label="pad", actions=[dict(op="load", tool="cloth", color="#8a4100"), bare])),
+             "variants[1].actions[0].tool"),
+            (compare(dict(label="bad", actions=[dict(bare, path={})])), "variants[0].actions[0].path"),
+            (dict(trial, actions=[dict(op="wait", seconds=0), bare]), "actions[0].op"),
+            (compare(variant, dict(label="first", actions=[dict(bare, tool="cloth")])), "variants[1].label"),
+            (compare(dict(variant, typo=1)), "variants[0].typo"),
+            (dict(trial, guard_crop=[2, 2, 0, 3]), "guard_crop[2]"),
+            (dict(trial, light=dict(azimuth_deg=12, elevation_deg=35, ambient=3)), "light.ambient"),
+            (dict(trial, overlay=1), "overlay"),
+            (dict(trial, if_revision=-1), "if_revision"),
+            (dict(op="keep-preview", token="abc"), "token"),
+            (dict(op="keep-preview", token="f" * 64), "token"),
+        ]
+        _, before, *errors, after = serve(self.journal, dict(op="inventory", tool="cloth"),
+                                          *(request for request, _ in cases), dict(op="inventory", tool="cloth"))
+        self.assertEqual(before, after)
+        _, *lookups = serve(self.journal, *(error["recover"] for error in errors))
+        for (_, field), error, card in zip(cases, errors, lookups, strict=True):
+            with self.subTest(field=field):
+                self.assertFalse(error["ok"])
+                self.assertEqual(error.get("field"), field)
+                self.assertTrue(error["error"])
+                self.assertTrue(error["reason"])
+                self.assertTrue(card["ok"], card)
+                self.assertIn(card["operation"], ("preview-stroke", "keep-preview"))
+                self.assertNotIn("retry_preview", error)

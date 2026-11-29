@@ -499,6 +499,18 @@ def brayer_example(operation, name, spec, canvas):
                 returns="Total retained paint, tagged paint, capacity and phase in native pixels along the circumference.")
 
 
+def proposed_stroke(config, selector):
+    """A bare gesture in this journal's coordinates, suitable for an editor or trial."""
+    if "tool" in selector:
+        name = selector["tool"]
+        spec = config["tools"][name]
+        if spec["kind"] == "brayer":
+            stroke = brayer_example("stroke", name, spec, config["canvas"])["example"]
+            del stroke["id"]
+            return stroke
+    return dict(example_stroke(config["canvas"]), **selector)
+
+
 def painting_request(operation, config):
     """The original example fields, generated only for the requested operation."""
     canvas = config["canvas"]
@@ -538,15 +550,6 @@ def painting_request(operation, config):
                     controls="Advance the painting's drying clock in seconds.")
     if operation == "inventory":
         return dict(example=dict(op="inventory"), returns="Retained paint. Pass brush or tool to inspect another implement.")
-    if operation == "preview-stroke":
-        load = dict(op="load", color="#ad6343", amount=.8)
-        return dict(example=dict(op="preview-stroke", variants=[dict(label="trial", actions=[load, example_stroke(canvas)])]),
-                    controls=f"Try 1 to {MAX_PREVIEW_VARIANTS} labeled variants. Each takes optional loads or wipes "
-                             "followed by one stroke. Omit edit IDs inside a trial.",
-                    returns="Open comparison_image for the original and alternatives in order. Send a variant's keep object to paint it.")
-    if operation == "keep-preview":
-        return dict(request_from="variants[].keep or the single trial's keep",
-                    returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision.")
     if operation in STROKE_EDIT_EXAMPLES:
         return dict(example=dict(op=operation, stroke=example_stroke(canvas), **STROKE_EDIT_EXAMPLES[operation]),
                     returns="The edited stroke, ready to preview or paint.")
@@ -585,21 +588,8 @@ def operation_detail(operation, config, selector):
             if "tool" in selector:
                 for key in ("optional_brush_fields", "volume_dose", "calibrated_dose"):
                     card.pop(key, None)
-        elif operation == "preview-stroke" or operation in STROKE_EDITS:
-            stroke = dict(example_stroke(config["canvas"]), **selector)
-            if family == "brayer":
-                name = selector["tool"]
-                stroke = brayer_example("stroke", name, config["tools"][name], config["canvas"])["example"]
-                del stroke["id"]
-            if operation == "preview-stroke":
-                actions = card["example"]["variants"][0]["actions"]
-                actions[-1] = stroke
-                if family == "pad":
-                    del actions[0]
-                else:
-                    actions[0].update(selector)
-            else:
-                card["example"]["stroke"] = stroke
+        elif operation in STROKE_EDITS:
+            card["example"]["stroke"] = proposed_stroke(config, selector)
     elif operation in ("load", "stroke", "wipe", "inventory"):
         for name, spec in config.get("tools", {}).items():
             if spec["kind"] == "brayer":
@@ -617,9 +607,9 @@ def operation_detail(operation, config, selector):
     elif operation in ("load", "wipe"):
         card.update(charge_discovery.charge_detail(operation, config, selector))
     elif operation == "preview-stroke":
-        card.update(preview_discovery.preview_detail(config, selector, card["example"]["variants"][0]["actions"],
-                                                   MAX_PREVIEW_VARIANTS, MAX_PREVIEW_COMPARISON_PIXELS,
-                                                   PREVIEW_DIVIDER_WIDTH))
+        card.update(preview_discovery.preview_detail(config, selector, proposed_stroke(config, selector),
+                                                     MAX_PREVIEW_VARIANTS, MAX_PREVIEW_COMPARISON_PIXELS,
+                                                     PREVIEW_DIVIDER_WIDTH))
     elif operation == "keep-preview":
         card.update(preview_discovery.keep_detail())
     else:
@@ -900,6 +890,58 @@ def preview_comparison(width, height, panels):
     return png((width, height, b"".join(rows)))
 
 
+def prepare_preview_variants(message, config):
+    batch = "variants" in message
+    if batch:
+        if "actions" in message:
+            raise preview_discovery.trial_error("preview-stroke accepts either actions or variants",
+                                                "variants", "conflicting_fields")
+        variants = message["variants"]
+        if not isinstance(variants, list) or not 1 <= len(variants) <= MAX_PREVIEW_VARIANTS:
+            raise preview_discovery.trial_error(f"preview variants must be an array of 1 to {MAX_PREVIEW_VARIANTS} entries",
+                                                "variants")
+        labels = set()
+        for index, variant in enumerate(variants):
+            path = f"variants[{index}]"
+            try:
+                fields(variant, ("label", "actions"), "preview variant")
+            except ValueError as exc:
+                extra = str(exc).partition(" fields: ")[2]
+                if extra:
+                    raise preview_discovery.trial_error(exc, path + "." + extra.split(", ", 1)[0], "unknown_field") from exc
+                raise preview_discovery.trial_error(exc, path) from exc
+            label = variant.get("label")
+            if not isinstance(label, str) or not label.strip() or label in labels:
+                raise preview_discovery.trial_error("preview variant labels must be nonempty and unique", path + ".label",
+                                                    "invalid_value" if "label" in variant else "missing_field")
+            labels.add(label)
+    else:
+        variants = [message]
+    prepared = []
+    sequence_rule = "preview actions must end in one stroke, optionally preceded by loads or wipes"
+    for index, variant in enumerate(variants):
+        path = f"variants[{index}].actions" if batch else "actions"
+        actions = variant.get("actions")
+        if not isinstance(actions, list) or not actions:
+            raise preview_discovery.trial_error(sequence_rule, path, "invalid_value" if "actions" in variant else "missing_field")
+        for i, action in enumerate(actions):
+            if not isinstance(action, dict):
+                raise preview_discovery.trial_error(sequence_rule, f"{path}[{i}]")
+            allowed = ("stroke",) if i == len(actions) - 1 else ("load", "wipe")
+            if action.get("op") not in allowed:
+                raise preview_discovery.trial_error(sequence_rule, f"{path}[{i}].op",
+                                                    "invalid_value" if "op" in action else "missing_field")
+        prepared.append(dict(label=variant.get("label"), authored=actions, path=path))
+    for entry in prepared:
+        actions = entry["authored"]
+        try:
+            stroke = expand_stroke_path(actions[-1])
+        except (ValueError, TypeError, KeyError) as exc:
+            raise preview_discovery.nested_error(exc, actions[-1], f"{entry['path']}[{len(actions) - 1}]", config) from exc
+        entry["actions"] = [*actions[:-1], stroke]
+    return prepared
+
+
 class Session:
     def __init__(self, path, *, read_only=False, checkpoint_budget=None, auto_checkpoint=False, progress=False):
         self.path = path.resolve()
@@ -1175,32 +1217,10 @@ class Session:
         fields(message, ("op", "actions", "variants", "overlay", "crop", "light", "guard_crop",
                          "if_revision", "if_revision_id"), "preview-stroke")
         batch = "variants" in message
-        if batch:
-            if "actions" in message:
-                raise ValueError("preview-stroke accepts either actions or variants")
-            variants = message["variants"]
-            if not isinstance(variants, list) or not 1 <= len(variants) <= MAX_PREVIEW_VARIANTS:
-                raise ValueError(f"preview variants must be an array of 1 to {MAX_PREVIEW_VARIANTS} entries")
-            labels = set()
-            for variant in variants:
-                fields(variant, ("label", "actions"), "preview variant")
-                label = variant.get("label")
-                if not isinstance(label, str) or not label.strip() or label in labels:
-                    raise ValueError("preview variant labels must be nonempty and unique")
-                labels.add(label)
-        else:
-            variants = [dict(actions=message.get("actions"))]
-        for variant in variants:
-            actions = variant.get("actions")
-            if (not isinstance(actions, list) or not actions
-                    or any(not isinstance(action, dict) for action in actions)
-                    or any(action.get("op") not in ("load", "wipe") for action in actions[:-1])
-                    or actions[-1].get("op") != "stroke"):
-                raise ValueError("preview actions must end in one stroke, optionally preceded by loads or wipes")
-        variants = [dict(v, actions=[*v["actions"][:-1], expand_stroke_path(v["actions"][-1])]) for v in variants]
+        variants = prepare_preview_variants(message, self.config)
         overlay_requested = message.get("overlay", False)
         if not isinstance(overlay_requested, bool):
-            raise ValueError("preview overlay must be a boolean")
+            raise preview_discovery.trial_error("preview overlay must be a boolean", "overlay")
         revision_guard = message.get("if_revision")
         if revision_guard is not None:
             number(revision_guard, "if_revision", 0, 2**53-1, True)
@@ -1214,7 +1234,7 @@ class Session:
         width, height = crop[2:] if crop is not None else (canvas["width"], canvas["height"])
         comparison_width = width + len(variants) * (width + PREVIEW_DIVIDER_WIDTH)
         if batch and comparison_width * height > MAX_PREVIEW_COMPARISON_PIXELS:
-            raise ValueError("preview comparison is too large; choose a smaller crop")
+            raise preview_discovery.trial_error("preview comparison is too large; choose a smaller crop", "crop", "comparison_size")
         guard_fields = ("amount", "free_surface_um") if "ground_map" in canvas else ("amount",)
         results, after_panels, overlay_panels = [], [], []
         with tempfile.TemporaryFile() as snapshot:
@@ -1240,8 +1260,12 @@ class Session:
                 snapshot.seek(0)
                 with session_engine(self.config) as trial:
                     restore_paint_state(trial, snapshot, tracer_in_use)
-                    for action in variant["actions"]:
-                        trial.apply(action)
+                    for i, action in enumerate(variant["actions"]):
+                        try:
+                            trial.apply(action)
+                        except (ValueError, TypeError, KeyError) as exc:
+                            path = f"{variant['path']}[{i}]"
+                            raise preview_discovery.nested_error(exc, variant["authored"][i], path, self.config) from exc
                     after = trial.pixels(crop, light=light)[2]
                     overlay = bytearray(after) if overlay_requested else None
                     result = dict(rgb_change=preview_rgb_change(before[2], after, rectangle, overlay),
@@ -1303,13 +1327,16 @@ class Session:
             fields(message, ("op", "token"), op)
             token = message.get("token")
             if not isinstance(token, str) or len(token) != 64 or any(c not in "0123456789abcdef" for c in token):
-                raise ValueError("send the keep object returned by preview-stroke")
+                raise discovery.DiscoveryError("send the keep object returned by preview-stroke",
+                    "invalid_value" if "token" in message else "missing_field", "token", discovery.lookup(operation="keep-preview"))
             try:
                 receipt = (self.previews / "choices" / (token + ".json")).read_bytes()
             except FileNotFoundError:
-                raise ValueError("This journal has no stored copy of that preview. Preview the stroke again.") from None
+                raise discovery.DiscoveryError("This journal has no stored copy of that preview. Preview the stroke again.",
+                    "missing_preview", "token", discovery.lookup(operation="preview-stroke")) from None
             if hashlib.sha256(receipt).hexdigest() != token:
-                raise ValueError("preview receipt differs from the original choice")
+                raise discovery.DiscoveryError("preview receipt differs from the original choice", "changed_preview",
+                                               "token", discovery.lookup(operation="preview-stroke"))
             choice = json.loads(receipt)
             try:
                 result, _ = self._commit_actions(choice["actions"], None, choice["revision"], choice["revision_id"])

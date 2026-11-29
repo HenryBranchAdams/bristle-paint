@@ -6,7 +6,7 @@ from setup_recovery import value_fits
 
 
 def rejected_rectangle(request, canvas):
-    for field in ("crop", "source", "receiver"):
+    for field in ("crop", "guard_crop", "source", "receiver"):
         rect = request.get(field)
         if rect is None:
             continue
@@ -59,12 +59,12 @@ def reading_rejection(request, exc, config):
     for label, field in FIELD_ERRORS.items():
         if error.startswith(label):
             return dict(reason="invalid_value", field=field)
-    if op == "observe" and error.startswith("unknown light fields: "):
+    if op in ("observe", "preview-stroke") and error.startswith("unknown light fields: "):
         field = error.partition(" fields: ")[2].split(", ", 1)[0]
         return dict(reason="unknown_field", field=f"light.{field}")
-    if op == "observe" and error.startswith("surface lighting needs"):
+    if op in ("observe", "preview-stroke") and error.startswith("surface lighting needs"):
         return dict(reason="missing_prerequisite", field="light")
-    if op == "observe" and error.partition(" ")[0] in ("azimuth_deg", "elevation_deg", "ambient"):
+    if op in ("observe", "preview-stroke") and error.partition(" ")[0] in ("azimuth_deg", "elevation_deg", "ambient"):
         key = error.partition(" ")[0]
         return dict(reason="invalid_value" if key in request["light"] else "missing_field", field=f"light.{key}")
     if op == "trace" and error == "the study contains no stroke":

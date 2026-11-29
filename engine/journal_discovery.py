@@ -94,6 +94,8 @@ def session_rejection(request, exc):
             field = "tip_profile"
     elif op == "context" and (error.startswith("action revision must ") or error == "this journal has no saved actions"):
         return dict(reason="invalid_value", field="action_revision", recover={"op": "context"})
+    elif op == "preview-stroke" and error.startswith("if_revision must "):
+        field = "if_revision"
     elif op == "quit":
         for key in request:
             if key != "op":
@@ -123,7 +125,7 @@ def error_reply(request, exc, config):
     if op in ("load", "wipe"):
         from charge_discovery import charge_rejection
         result.update(charge_rejection(request, exc, config))
-    elif op in ("observe", "measure", "weigh", "trace", "carry", "backings", "capture-relief"):
+    elif op in ("observe", "measure", "weigh", "trace", "carry", "backings", "capture-relief", "preview-stroke"):
         from passage_recovery import reading_rejection
         result.update(reading_rejection(request, exc, config))
     elif known:

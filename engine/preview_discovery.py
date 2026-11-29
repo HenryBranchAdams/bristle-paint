@@ -1,8 +1,21 @@
 """Help for trying paint actions and keeping an actual returned choice."""
 from charge_discovery import charge_schema
 from gesture_discovery import stroke_schema
-from journal_discovery import HEAD_FIELDS, edit_fields, lookup, request_schema
+from journal_discovery import DiscoveryError, HEAD_FIELDS, edit_fields, error_reply, lookup, request_schema
 from passage_help import example_crop, region_field, surface_light_field
+
+
+def trial_error(message, field, reason="invalid_value", **selector):
+    return DiscoveryError(str(message), reason, field, lookup(operation="preview-stroke", **selector))
+
+
+def nested_error(error, action, location, config):
+    # The same action validator supplies the failing field for authored and trial actions.
+    hint = error_reply(action, error, config)
+    if "field" in hint:
+        location += "." + hint["field"]
+    selector = {key: value for key, value in hint["recover"].items() if key in ("brush", "tool")}
+    return trial_error(error, location, hint["reason"], **selector)
 
 
 def preview_schema(config, selector, max_variants, max_pixels, divider_width):
@@ -12,7 +25,8 @@ def preview_schema(config, selector, max_variants, max_pixels, divider_width):
     if not pad:
         bodies["load"] = charge_schema("load", config, selector)
     description = ("Try zero or more loads or wipes, then exactly one final stroke. Each item is a bare action. "
-                   "Direct edit IDs, revision guards and image controls belong outside the action bodies.")
+                   "Omit id, if_revision, if_revision_id, preview and view_divisor inside each action. "
+                   "Place any head guards on preview-stroke itself.")
     if selector:
         description += " These actions use the selected implement. Ask for preview-stroke without a selector to mix implements."
     if pad:
@@ -31,8 +45,8 @@ def preview_schema(config, selector, max_variants, max_pixels, divider_width):
     props = dict(actions=actions,
                  variants=dict(type="array", minItems=1, maxItems=max_variants, uniqueItems=True, items=variant,
                                description=f"Compare named action sequences from the same head. With N alternatives "
-                                           f"the combined PNG must fit {max_pixels:,} pixels: "
-                                           f"(width + N × (width + {divider_width})) × height of the selected crop. "
+                                           f"the combined PNG must fit {max_pixels:,} pixels. Its size is "
+                                           f"(width + N × (width + {divider_width})) × height using the selected crop. "
                                            "This comparison limit applies only to variants."),
                  crop=region_field(canvas), light=surface_light_field(canvas),
                  guard_crop=region_field(canvas, "Compare this separate rectangle before and after each trial. "
@@ -53,9 +67,9 @@ def trial_examples(canvas, actions, lifting):
     view = dict(op="preview-stroke", crop=crop, guard_crop=[0, 0, max(1, w // 8), max(1, h // 8)])
     stroke = actions[-1]
     lighter = dict(stroke, points=[[t, x, y, pressure / 2, *angle] for t, x, y, pressure, *angle in stroke["points"]])
-    result = dict(single_example=dict(view, actions=actions),
-                  example=dict(view, overlay=True, variants=[dict(label="trial", actions=actions),
-                               dict(label="lighter pressure", actions=[*actions[:-1], lighter])]))
+    result: dict = dict(single_example=dict(view, actions=actions),
+                        example=dict(view, overlay=True, variants=[dict(label="trial", actions=actions),
+                                     dict(label="lighter pressure", actions=[*actions[:-1], lighter])]))
     if lifting:
         result["prerequisites"] = ["Place the pad's stroke over workable paint for a lift. Inspect the intended "
                                    "passage with check_passage. Its paint_summary.native_mobile_volume measures "
@@ -64,16 +78,21 @@ def trial_examples(canvas, actions, lifting):
     return result
 
 
-def preview_detail(config, selector, actions, max_variants, max_pixels, divider_width):
+def preview_detail(config, selector, stroke, max_variants, max_pixels, divider_width):
     canvas = config["canvas"]
     lifting = "tool" in selector and config["tools"][selector["tool"]]["kind"] == "pad"
+    actions = [stroke] if lifting else [dict(op="load", color="#ad6343", amount=.8, **selector), stroke]
     guard = "With guard_crop, rgb_equal and amount_equal report exact equality of the rendered pixels and paint amount."
+    material = ("Material inside the crop, including positive_cells, native_volume of paint and "
+                "native_mobile_volume of workable paint.")
+    if "ground_map" in canvas or "charge_calibration" in config:
+        material += " volume_mm3 reports the physical volume."
     if "ground_map" in canvas:
         guard += " free_surface_um_equal compares the mapped free surface in micrometres."
+        material += " mean_thickness_um and peak_thickness_um report mapped paint thickness in micrometres."
     results = dict(HEAD_FIELDS, crop="Rectangle viewed in native canvas pixels.",
                    before_image="Original native-scale PNG of the crop, shared by all candidates.",
-                   paint_before="Original material summary inside the crop, including positive_cells, native_volume "
-                                "and the workable native_mobile_volume.",
+                   paint_before=material,
                    variants="Named results in request order. For a single actions request the candidate fields "
                             "appear directly on the reply.",
                    label="Name of this variant, copied from the request.",
@@ -90,6 +109,11 @@ def preview_detail(config, selector, actions, max_variants, max_pixels, divider_
                         "from the selected named variant.")
     return dict(**trial_examples(canvas, actions, lifting),
                 input_schema=preview_schema(config, selector, max_variants, max_pixels, divider_width),
+                controls=f"Try one actions sequence or compare 1 to {max_variants} named variants. Direct edits "
+                         "require IDs. Inside the trial, use bare loads or wipes followed by one stroke. "
+                         "Check the guard readings before sending a keep request. A choice is available even "
+                         "when the mark changes the guard crop.",
+                returns="Open comparison_image for the original and alternatives in order. Send a variant's keep object to paint it.",
                 effects="Reads the current head and simulates each candidate on a temporary copy of the same paint "
                         "and retained charges. It may replay history, writes trial PNGs and local choice receipts, "
                         "and leaves the revision intact. Keeping the chosen actions advances it.",
@@ -102,6 +126,10 @@ def keep_detail():
                              "the matching local choice receipt.")
     return dict(input_schema=request_schema("keep-preview", dict(token=token), ("token",)),
                 trial_lookup=lookup(operation="preview-stroke"),
+                request_from="variants[].keep or the single trial's keep",
+                returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision.",
+                stale_choice="An intervening edit can make an unused choice stale. Follow the error's recover request "
+                             "for the current head and retry_preview to try the chosen actions on that paint.",
                 effects="Send the returned keep object verbatim. It records every action in the chosen trial "
                         "together at the previewed head, advancing one revision per action. Retrying an accepted "
                         "choice returns its original receipt, even after later edits.",
