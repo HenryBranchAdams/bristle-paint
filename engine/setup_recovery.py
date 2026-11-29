@@ -11,17 +11,20 @@ def appended(path, key):
 
 
 def value_fits(schema, value):
-    kind = schema["type"]
+    kind = schema.get("type")
     if kind == "object":
         return (isinstance(value, dict) and schema.get("minProperties", 0) <= len(value)
                 <= schema.get("maxProperties", len(value)))
     if kind == "array":
-        return isinstance(value, list) and schema["minItems"] <= len(value) <= schema["maxItems"]
+        return isinstance(value, list) and schema.get("minItems", 0) <= len(value) <= schema.get("maxItems", len(value))
     if kind == "string":
-        if not isinstance(value, str):
+        if (not isinstance(value, str) or not schema.get("minLength", 0) <= len(value)
+                <= schema.get("maxLength", len(value))):
             return False
-        if "pattern" in schema and not re.fullmatch(schema["pattern"], value):
+        if "pattern" in schema and not re.search(schema["pattern"], value):
             return False
+    if kind == "boolean" and type(value) is not bool:
+        return False
     if kind in ("integer", "number"):
         if type(value) not in ((int,) if kind == "integer" else (int, float)):
             return False
@@ -34,6 +37,12 @@ def rejected_field(schema, value, path="", help_path=""):
     """Locate a field after native validation failed. This never decides whether to accept a kit."""
     if not value_fits(schema, value):
         return path, help_path
+    if "oneOf" in schema and "properties" not in schema:
+        matches = [alt for alt in schema["oneOf"] if value_fits(alt, value)]
+        if len(matches) == 1:
+            return rejected_field(matches[0], value, path, help_path)
+        if not matches:
+            return path, help_path
     if "properties" in schema:
         props = schema["properties"]
         for key in value:
@@ -69,6 +78,11 @@ def rejected_field(schema, value, path="", help_path=""):
     elif "prefixItems" in schema:
         for index, (child_schema, child) in enumerate(zip(schema["prefixItems"], value)):
             found = rejected_field(child_schema, child, appended(path, index), appended(help_path, index))
+            if found:
+                return found
+    elif isinstance(schema.get("items"), dict):
+        for index, child in enumerate(value):
+            found = rejected_field(schema["items"], child, appended(path, index), appended(help_path, "<item>"))
             if found:
                 return found
     return None

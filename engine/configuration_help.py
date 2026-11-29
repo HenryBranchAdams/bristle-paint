@@ -1,5 +1,6 @@
 """Discover configuration for a new painting without creating a journal."""
 import json
+import re
 import shlex
 
 from engine import BRUSH_PROFILES, KNIFE_PROFILES, MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS
@@ -69,11 +70,13 @@ def named_map(description, values, **annotations):
                 **annotations)
 
 
-def tool_schemas(scale):
+def tool_schemas(scale=None):
     capacity = quantity("Total paint the tool can retain. A brayer divides this across its bins.",
                         "native paint volume units", 1e-6, 1e6)
-    width = quantity("Width across the contact face.", "native pixels", scale, 256 * scale)
-    depth = quantity("Front-to-back depth of the contact face.", "native pixels", scale, 256 * scale)
+    low, high = (scale, 256 * scale) if scale is not None else (1, 2048)
+    limits = "" if scale is not None else " Range is pixels_per_unit through 256 × pixels_per_unit."
+    width = quantity("Width across the contact face." + limits, "native pixels", low, high)
+    depth = quantity("Front-to-back depth of the contact face." + limits, "native pixels", low, high)
     rolling = {
         "version": dict(type="integer", const=1, description="Version of the rolling contact model."),
         "radius_px": quantity("Cylinder radius. Its circumference sets the travel per full turn.",
@@ -90,6 +93,8 @@ def tool_schemas(scale):
         "brayer": "A cylinder rolls a film across the mapped ground. Use the ordinary blank starter without "
                   "resting leveling. Combining a brayer with the leveling --oil option is unsupported.",
     }
+    if scale is None:
+        descriptions["brayer"] = "A cylinder rolls paint across a mapped ground. Requires canvas.ground_map and a study without leveling."
     profiles = {name: flex for name, (_, flex) in KNIFE_PROFILES.items()}
     result = {}
     for kind in WET_TOOL_KINDS:
@@ -171,43 +176,114 @@ def setup_schema(starter):
                             maxProperties=16, default=starter.get("tools", {}))})
 
 
+MISSING = object()
+
+
+def example_for(schema, supplied=MISSING):
+    """Use a supplied example when available, including an explicitly empty kit or action list."""
+    if supplied is not MISSING:
+        return supplied
+    if "examples" in schema:
+        return schema["examples"][0]
+    for key in ("default", "const"):
+        if key in schema:
+            return schema[key]
+    if "enum" in schema:
+        return schema["enum"][0]
+    if schema.get("type") in ("number", "integer"):
+        return max(schema.get("minimum", 1), min(1, schema.get("maximum", 1)))
+    return MISSING
+
+
 def child_fields(schema, example):
     """Yield a navigable segment, its value schema, example, and requiredness."""
+    obj = example if isinstance(example, dict) else {}
+    seq = example if isinstance(example, list) else []
     for key, child in schema.get("properties", {}).items():
-        yield key, child, example[key], key in schema.get("required", ())
+        yield key, child, example_for(child, obj.get(key, MISSING)), key in schema.get("required", ())
     for index, child in enumerate(schema.get("prefixItems", ())):
-        yield str(index), child, example[index], index < schema.get("minItems", 0)
+        value = seq[index] if index < len(seq) else MISSING
+        yield str(index), child, example_for(child, value), index < schema.get("minItems", 0)
     values = schema.get("additionalProperties")
     if isinstance(values, dict):
         if "oneOf" in values:
-            examples_by_kind = {tool["kind"]: tool for tool in example.values()}
+            examples_by_kind = {tool["kind"]: tool for tool in obj.values()}
             for family in values["oneOf"]:
                 kind = family["properties"]["kind"]["const"]
-                yield kind, family, examples_by_kind[kind], False
+                yield kind, family, example_for(family, examples_by_kind.get(kind, MISSING)), False
         else:
-            yield "<name>", values, next(iter(example.values())), False
+            yield "<name>", values, example_for(values, next(iter(obj.values()), MISSING)), False
+    items = schema.get("items")
+    if isinstance(items, dict):
+        discriminator = items.get("x-discriminator")
+        if discriminator:
+            for alternative in items["oneOf"]:
+                key = alternative["properties"][discriminator]["const"]
+                yield key, alternative, example_for(alternative), False
+        else:
+            yield "<item>", items, example_for(items, seq[-1] if seq else MISSING), False
+    if "properties" not in schema:
+        for alternative in schema.get("oneOf", ()):
+            if "properties" in alternative:
+                yield from child_fields(alternative, example)
 
 
-def configuration_card(configuration, schema, example, field, *, lifecycle, command):
+def path_value(value, part):
+    if isinstance(value, dict):
+        return value.get(part, MISSING)
+    if isinstance(value, list) and part.isascii() and part.isdecimal() and len(part) <= 10:
+        index = int(part)
+        if index < len(value):
+            return value[index]
+    return MISSING
+
+
+def configuration_card(configuration, schema, example, field, *, lifecycle, command, document=None):
     path = ""
+    detail = ""
     required = False
     if field is not None:
         if not isinstance(field, str):
             raise ConfigurationError("Use a field path from the configuration directory", "field",
                                      configuration_request(configuration), "invalid_field")
         for part in field.split("."):
+            if configuration == "study" and path == "tools" and part == "<kind>":
+                # A saved name may itself be a different family's name (e.g. a knife called pad).
+                document = None
+                path = detail = "tools.<kind>"
+                continue
             children = {key: (child, value, needed) for key, child, value, needed in child_fields(schema, example)}
-            if part not in children:
+            document = path_value(document, part)
+            key = part
+            if configuration == "study" and path == "tools" and isinstance(document, dict):
+                key = document.get("kind", part)
+                detail = "tools.<kind>"
+            elif part not in children and configuration == "study":
+                if "<name>" in children and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", part):
+                    key = "<name>"
+                elif "propertyNames" in schema and isinstance(document, dict):
+                    key = document.get("kind", part)
+                elif "<item>" in children and part.isascii() and part.isdecimal():
+                    key = "<item>"
+            if key not in children:
                 raise ConfigurationError(f"Unknown {configuration} field {field!r}", field,
-                                         configuration_request(configuration, path or None), "unknown_field")
-            schema, example, required = children[part]
+                                         configuration_request(configuration, detail or None), "unknown_field")
+            schema, example, required = children[key]
             path = f"{path}.{part}" if path else part
+            detail = f"{detail}.{key}" if detail else key
     fields = {}
     for key, *_ in child_fields(schema, example):
         full = f"{path}.{key}" if path else key
-        fields[full] = configuration_request(configuration, full)
+        target = full
+        if configuration == "study" and path == "tools" and isinstance(document, dict):
+            saved_tool = document.get(key)
+            if isinstance(saved_tool, dict) and saved_tool.get("kind") != key:
+                target = f"tools.<kind>.{key}"
+        fields[full] = configuration_request(configuration, target)
     card = dict(configuration=configuration, lifecycle=lifecycle, command=command,
-                read_saved={"op": "context"}, input_schema={"$schema": DRAFT, **schema}, example=example, fields=fields)
+                read_saved={"op": "context"}, input_schema={"$schema": DRAFT, **schema}, fields=fields)
+    if example is not MISSING:
+        card["example"] = example
     if field is not None:
         card["field"] = path
         if required:
@@ -225,17 +301,8 @@ def setup_description(starter, field=None):
     if field == "open_seconds":
         raise ConfigurationError("Set open_seconds in the full --study document", field,
                                  configuration_request("study", field), "study_only_field")
-    return configuration_card("setup", setup_schema(starter), setup_example(), field,
+    card = configuration_card("setup", setup_schema(starter), setup_example(), field,
                               lifecycle="Fixed when creating a blank oil journal with --setup.",
                               command="python3 paint.py serve work/painting.sqlite --setup KIT.json")
-
-
-def study_open_seconds():
-    # This cross-document lookup is available when the compact setup rejects a drying-time setting.
-    return dict(configuration="study", field="open_seconds",
-                lifecycle="Fixed when creating the journal from a full study.",
-                command="python3 paint.py serve work/painting.sqlite --study STUDY.json",
-                read_saved={"op": "context"}, fields={}, example=9,
-                omission="A full study uses 12 seconds when omitted. The blank oil starter specifies 60 seconds.",
-                input_schema={"$schema": DRAFT, **quantity("Time scale for the paint to lose mobility as "
-                              "the drying clock advances.", "seconds", .05, 86400, default=12)})
+    card["full_study"] = configuration_request("study")
+    return card

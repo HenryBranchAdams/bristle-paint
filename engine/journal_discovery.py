@@ -163,7 +163,7 @@ def session_detail(operation, config):
         properties = dict(operation=dict(enum=[None, *OPERATIONS],
                                          description="Operation to inspect. Omit for the directory or a named implement's operations."),
                           configuration=dict(enum=[None, "setup", "study"], description="Select a fresh blank kit (setup) or full study setting. Omit for painting operations."),
-                          field=dict(type=["string", "null"], description="Configuration field path. Omit to browse the available settings."))
+                          field=dict(type=["string", "null"], description="Dotted field path from the selected setup or study directory, such as wet_rework.swept_pressure_um in a study. Omit to browse its top-level settings."))
         for key, names in (("brush", config["brushes"]), ("tool", config.get("tools", {}))):
             properties[key] = dict(enum=[None, *names], description=f"Focus on a {key} by its saved name. Omit for general help.")
         is_string = dict(type="string")
@@ -173,8 +173,6 @@ def session_detail(operation, config):
              "then": {"properties": {key: {"type": "null"} for key in ("operation", "brush", "tool")}}},
             {"if": {"required": ["field"], "properties": {"field": is_string}},
              "then": {"required": ["configuration"], "properties": {"configuration": is_string}}},
-            {"if": {"required": ["configuration"], "properties": {"configuration": {"const": "study"}}},
-             "then": {"required": ["field"], "properties": {"field": {"const": "open_seconds"}}}},
         ]
         return dict(example=lookup(), input_schema=request_schema(operation, properties, allOf=constraints),
                     effects="Reads setup metadata. Discovery needs no paint simulation, render or replay.",
