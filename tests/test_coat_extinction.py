@@ -1,12 +1,14 @@
 """Check the thin-film hue, material fields and cured single-pigment coating."""
 import json
 from pathlib import Path
+import sqlite3
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "engine"))
-from engine import Engine, config_of
+from engine import ENGINE_ID, Engine, config_of
+from paint import load_meta, setup
 
 
 class CoatExtinction(unittest.TestCase):
@@ -43,6 +45,22 @@ class CoatExtinction(unittest.TestCase):
         self.assertGreater(max_excess(old_wet), 10)
         self.assertLessEqual(max_excess(wet), 1)
         self.assertLessEqual(max_excess(overpainted), 1)
+
+    def test_saved_kernel_must_support_coat_extinction(self):
+        previous_engine = "569ec3b5203ae2dd263751262db931f622b614a3489910b20fa2a4619242115e"
+        study = dict(format="bristle-paint/2", canvas=dict(width=48, height=64))
+        uniform = dict(study, coat_extinction="uniform-rgb-v1")
+        with sqlite3.connect(":memory:") as db:
+            db.row_factory = sqlite3.Row
+            setup(db, uniform)
+            self.assertEqual(load_meta(db), (config_of(uniform), ENGINE_ID))
+
+            db.execute("UPDATE meta SET engine=?", (previous_engine,))
+            with self.assertRaisesRegex(ValueError, "coat_extinction.*saved kernel"):
+                load_meta(db)
+
+            db.execute("UPDATE meta SET config=?", (json.dumps(config_of(study)),))
+            self.assertEqual(load_meta(db), (config_of(study), previous_engine))
 
     def test_unknown_response_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "coat_extinction"):

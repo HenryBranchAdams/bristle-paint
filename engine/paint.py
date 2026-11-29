@@ -290,6 +290,8 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 def load_meta(db):
     row = db.execute("SELECT * FROM meta").fetchone()
     config = json.loads(row["config"])
+    if "coat_extinction" in config and row["engine"] != ENGINE_ID:
+        raise ValueError("session configuration uses coat_extinction unavailable in its saved kernel")
     if row["engine"] == PRE_PAD_ALLOCATION_ENGINE:
         if any("pickup_allocation" in spec for spec in config.get("tools", {}).values()):
             raise ValueError("session configuration uses pad pickup unavailable in its saved kernel")
