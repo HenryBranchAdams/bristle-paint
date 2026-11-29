@@ -31,6 +31,7 @@ import finite_film
 import journal_discovery as discovery
 import charge_discovery
 import gesture_discovery
+import preview_discovery
 from gesture_recovery import GestureValueError
 import backings
 from film_view import FilmView
@@ -635,6 +636,11 @@ def operation_detail(operation, config, selector):
         card.update(discovery.inventory_detail(config, selector))
     elif operation in ("load", "wipe"):
         card.update(charge_discovery.charge_detail(operation, config, selector))
+    elif operation == "preview-stroke":
+        card.update(preview_discovery.trial_examples(config["canvas"], card["example"]["variants"][0]["actions"],
+                                                    card.get("family") == "pad"))
+    elif operation == "keep-preview":
+        card.update(preview_discovery.keep_detail())
     else:
         card.update(discovery.session_detail(operation, config))
     return card
