@@ -14,7 +14,7 @@ A portable painting document containing the canvas and tool setup and a sequence
 
 **Action**
 
-A painting operation that changes the canvas or tools, such as wiping a brush, loading paint, or making a stroke. The **journal** records accepted actions, including previewed actions the painter chooses to keep.
+A painting operation such as wiping a brush, loading paint, making a stroke, or waiting. The **journal** records accepted actions, including previewed actions the painter chooses to keep.
 
 **Revision**
 
