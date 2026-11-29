@@ -1,0 +1,92 @@
+{
+  "independent_field_checks": {
+    "lift-1-stock": {
+      "native_sites": 1550,
+      "visible_sites": 483,
+      "max_height_residual_um": 7.62939453125e-06,
+      "fresh_oil_still_sha256": "03e663de02502a1b0dc419c576ecd61ab01e360e083e7a4fe0b0d3c368a0c452"
+    },
+    "lift-1-measured_spread": {
+      "native_sites": 1550,
+      "visible_sites": 454,
+      "max_height_residual_um": 7.62939453125e-06,
+      "fresh_oil_still_sha256": "5c65037b45363d5ae940a3155acfb8abbd3ce596590f7290f43d95d9c044fa93"
+    },
+    "lift-1-inferred_pressure": {
+      "native_sites": 1550,
+      "visible_sites": 1233,
+      "max_height_residual_um": 7.62939453125e-06,
+      "fresh_oil_still_sha256": "4754eb641186b14bfe325bc36c328e44cf6fdb405bbe85691effba9f6267f713"
+    },
+    "lift-2-stock": {
+      "native_sites": 1250,
+      "visible_sites": 452,
+      "max_height_residual_um": 3.814697265625e-06,
+      "fresh_oil_still_sha256": "f96f0f2abd11b78aadd1eabb37d6f7df5de2fc39ac2ba42a7cb53c7ef2490fc2"
+    },
+    "lift-2-measured_spread": {
+      "native_sites": 1250,
+      "visible_sites": 484,
+      "max_height_residual_um": 3.814697265625e-06,
+      "fresh_oil_still_sha256": "721a3c9db66cc61a7c58f4186c5ec433d479027ae35c0ddfd35504a7bf61e688"
+    },
+    "lift-2-inferred_pressure": {
+      "native_sites": 1250,
+      "visible_sites": 776,
+      "max_height_residual_um": 3.814697265625e-06,
+      "fresh_oil_still_sha256": "0c74eb06e643998664b8e2d84fa735f46ecc36488b58acadde9ca9094786b346"
+    },
+    "lift-3-stock": {
+      "native_sites": 1950,
+      "visible_sites": 917,
+      "max_height_residual_um": 7.62939453125e-06,
+      "fresh_oil_still_sha256": null
+    },
+    "lift-3-measured_spread": {
+      "native_sites": 1950,
+      "visible_sites": 919,
+      "max_height_residual_um": 3.814697265625e-06,
+      "fresh_oil_still_sha256": null
+    },
+    "lift-3-inferred_pressure": {
+      "native_sites": 1950,
+      "visible_sites": 1597,
+      "max_height_residual_um": 7.62939453125e-06,
+      "fresh_oil_still_sha256": null
+    },
+    "lift-4-stock": {
+      "native_sites": 2150,
+      "visible_sites": 1099,
+      "max_height_residual_um": 7.62939453125e-06,
+      "fresh_oil_still_sha256": null
+    },
+    "lift-4-measured_spread": {
+      "native_sites": 2150,
+      "visible_sites": 1155,
+      "max_height_residual_um": 7.62939453125e-06,
+      "fresh_oil_still_sha256": null
+    },
+    "lift-4-inferred_pressure": {
+      "native_sites": 2150,
+      "visible_sites": 1836,
+      "max_height_residual_um": 1.52587890625e-05,
+      "fresh_oil_still_sha256": null
+    }
+  },
+  "all_focal_measurements_repeated_exactly": true,
+  "decoded_video": {
+    "codec_name": "h264",
+    "width": 968,
+    "height": 424,
+    "avg_frame_rate": "24/1",
+    "duration": "12.666667",
+    "nb_frames": "304"
+  },
+  "sha256": {
+    "four-lifts.mp4": "3af90c0a314534a807113a28d7eff040505ac5ff11241cb4e682bfe256ee30a5",
+    "fresh-oil-lifts.png": "137458c2beb880c0f71fd161cdadb24feaef06012489cda08f2a8a54c85f3bad",
+    "lift-contact-comparison.png": "96e1d1e2e3c786f8a383745c507bdd7002bc0b125ed9ea297ebeebc544d57904",
+    "source-widths.jpg": "9867425262b909251a9d110c4af1186d3b862cb912256f63ea717f9f79f3f573",
+    "lift-contact.json": "f831c2d379da069da531751e2db842a18336560a83e4cc10ad5348b60130f944"
+  }
+}

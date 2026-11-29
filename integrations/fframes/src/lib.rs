@@ -3,12 +3,13 @@ mod albedo;
 pub mod appearance;
 
 use albedo::RegisteredMap;
+use base64::{Engine as _, engine::general_purpose::STANDARD};
 use fframes::{
     rayon::prelude::*,
     three_d::{Aabb, Background, Geometry, Material, Node, Rgb, Scene, Texture, vec2, vec3},
 };
 use flate2::read::ZlibDecoder;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
     error::Error,
@@ -21,6 +22,14 @@ use std::{
 pub type Result<T> = std::result::Result<T, Box<dyn Error + Send + Sync>>;
 pub type Rect = [usize; 4];
 const TILE: usize = 160;
+
+#[derive(Clone, Copy, Default, Deserialize, Serialize, PartialEq)]
+#[serde(rename_all = "kebab-case")]
+pub enum Finish {
+    Profile,
+    #[default]
+    FreshOilV1,
+}
 
 #[derive(Deserialize)]
 pub struct Sample {
@@ -48,6 +57,7 @@ struct Manifest {
     format: String,
     revision: Option<usize>,
     canvas_wh: [usize; 2],
+    source_canvas_wh: Option<[usize; 2]>,
     view_xywh: Option<Rect>,
     capture_xywh: Option<Rect>,
     pitch_um: f32,
@@ -59,6 +69,7 @@ struct Manifest {
     regions: Vec<Region>,
     fields: Vec<Field>,
     ground_f32le: Option<Field>,
+    restored_ground_f32le: Option<Field>,
 }
 
 fn registered_regions([w, h]: [usize; 2]) -> Vec<Region> {
@@ -115,11 +126,16 @@ impl Archive {
                     || entry.size > 2_000_000
                     || entry.offset.saturating_add(entry.size as u64) > length
             })
-            || manifest.ground_f32le.as_ref().is_some_and(|field| {
-                field.size == 0
-                    || field.size > w * h * 8 + 1024
-                    || field.offset.saturating_add(field.size as u64) > length
-            })
+            || (manifest.restored_ground_f32le.is_some() && manifest.ground_f32le.is_none())
+            || manifest
+                .ground_f32le
+                .iter()
+                .chain(&manifest.restored_ground_f32le)
+                .any(|field| {
+                    field.size == 0
+                        || field.size > w * h * 8 + 1024
+                        || field.offset.saturating_add(field.size as u64) > length
+                })
         {
             return Err("invalid native tile archive".into());
         }
@@ -177,14 +193,14 @@ impl Archive {
         slot: usize,
         field: usize,
         flat: bool,
-        ground: Option<&[f32]>,
+        oil: Option<&PreparedOil>,
     ) -> Result<PaintTile> {
         let region = &self.manifest.regions[slot];
         let [_, _, sw, sh] = region.samples;
         let pixels = sw * sh;
         let mut data = self.read_tile(slot, field)?;
         // free_surface_um is already relative to the archived datum.
-        let heights: Vec<_> = data[pixels * 3..]
+        let mut heights: Vec<_> = data[pixels * 3..]
             .as_chunks::<4>()
             .0
             .iter()
@@ -196,6 +212,24 @@ impl Archive {
         {
             return Err(format!("height outside the recorded range in tile {field}").into());
         }
+        let roughness = oil.map(|prepared| {
+            let finish = appearance::fresh_oil();
+            let [left, top, _, _] = region.samples;
+            let stride = self.manifest.canvas_wh[0];
+            let mut rgb = Vec::with_capacity(pixels * 3);
+            for (row, surface) in heights.chunks_exact_mut(sw).enumerate() {
+                let start = (top + row) * stride + left;
+                for (column, height) in surface.iter_mut().enumerate() {
+                    let site = start + column;
+                    let depth = *height - prepared.original[site];
+                    rgb.extend_from_slice(&[0, finish.roughness_byte(depth), 0]);
+                    if let Some(restored) = &prepared.restored {
+                        *height = depth + restored[site];
+                    }
+                }
+            }
+            rgb
+        });
         let mesh = geometry(
             region,
             self.manifest.canvas_wh,
@@ -203,18 +237,6 @@ impl Archive {
             &heights,
             flat,
         );
-        let roughness = ground.map(|prepared| {
-            let [left, top, _, _] = region.samples;
-            let stride = self.manifest.canvas_wh[0];
-            let mut rgb = Vec::with_capacity(pixels * 3);
-            for (row, surface) in heights.chunks_exact(sw).enumerate() {
-                let start = (top + row) * stride + left;
-                for (&height, &base) in surface.iter().zip(&prepared[start..start + sw]) {
-                    rgb.extend_from_slice(&[0, fresh_oil_roughness(height - base), 0]);
-                }
-            }
-            rgb
-        });
         data.truncate(pixels * 3);
         Ok(PaintTile {
             geometry: Arc::new(mesh),
@@ -228,15 +250,6 @@ struct PaintTile {
     geometry: Arc<Geometry>,
     color: Vec<u8>,
     roughness: Option<Vec<u8>>,
-}
-
-fn fresh_oil_roughness(thickness_um: f32) -> u8 {
-    // The loaded endpoint uses sqrt(alpha) from the archived smooth-board oil fit.
-    // The transition from rough primer to continuous oil is a visual estimate.
-    let t = (thickness_um / 80.).clamp(0., 1.);
-    let coverage = t * t * (3. - 2. * t);
-    let alpha = 0.85_f32.powi(2) + (0.1033 - 0.85_f32.powi(2)) * coverage;
-    (255. * alpha.sqrt()).round() as u8
 }
 
 fn geometry(
@@ -292,49 +305,124 @@ pub struct Replay {
     archive: Archive,
     meshes: Vec<Option<(usize, Arc<Geometry>)>>,
     albedo: RegisteredMap,
-    oil: Option<(Vec<f32>, RegisteredMap)>,
+    oil: Option<PreparedOil>,
+    finish: Finish,
     flat: bool,
+}
+
+struct PreparedOil {
+    original: Vec<f32>,
+    restored: Option<Vec<f32>>,
+    map: RegisteredMap,
+    delta_range: [f32; 2],
+}
+
+fn archived_studio_ground(manifest: &Manifest, field: &Field) -> Result<Option<Vec<f32>>> {
+    let oil = appearance::fresh_oil();
+    if field.sha256 != oil.legacy_scan
+        || manifest.canvas_wh != [600, 300]
+        || manifest.source_canvas_wh != Some([600, 300])
+        || manifest.capture_xywh != Some([0, 0, 600, 300])
+        || manifest.pitch_um != 50.
+        || manifest.datum_um != 0.
+    {
+        return Ok(None);
+    }
+    // An older full capture may carry the original bare plane without a display replacement.
+    // A cropped plane alone cannot distinguish other canvases that shared that patch.
+    let study: serde_json::Value =
+        serde_json::from_str(include_str!("../../../studies/studio-oil.json"))?;
+    let encoded = study["canvas"]["ground_map"]["height_um_f32le"]
+        .as_str()
+        .ok_or("missing studio ground")?;
+    let bytes = STANDARD.decode(encoded)?;
+    if bytes.len() != 600 * 300 * 4 || format!("{:x}", Sha256::digest(&bytes)) != oil.studio_scan {
+        return Err("studio ground differs from the registered replay restoration".into());
+    }
+    Ok(Some(
+        bytes
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|&b| f32::from_le_bytes(b))
+            .collect(),
+    ))
 }
 
 impl Replay {
     pub fn open(folder: impl AsRef<Path>) -> Result<Self> {
+        Self::open_with_finish(folder, Finish::default())
+    }
+
+    pub fn open_with_finish(folder: impl AsRef<Path>, finish: Finish) -> Result<Self> {
         let archive = Archive::open(folder.as_ref())?;
         let meshes = vec![None; archive.manifest.regions.len()];
         let albedo =
             RegisteredMap::new(archive.manifest.canvas_wh, &archive.manifest.regions, true);
-        Ok(Self {
+        let mut replay = Self {
             archive,
             meshes,
             albedo,
             oil: None,
+            finish: Finish::Profile,
             flat: false,
-        })
+        };
+        replay.set_finish(finish)?;
+        Ok(replay)
     }
 
     pub fn samples(&self) -> &[Sample] {
         &self.archive.manifest.frames
     }
 
-    /// Use the registered ground to derive the paint finish when the capture provides it.
-    pub fn enable_fresh_oil(&mut self) -> Result<()> {
+    /// Custom compositions open with fresh oil. Select Profile to reproduce older materials.
+    pub fn set_finish(&mut self, finish: Finish) -> Result<()> {
+        if finish == self.finish {
+            return Ok(());
+        }
         let manifest = &self.archive.manifest;
-        if self.oil.is_none()
+        let oil = if finish == Finish::FreshOilV1
             && let Some(field) = &manifest.ground_f32le
         {
             let [w, h] = manifest.canvas_wh;
-            let data = self.archive.read_field(field, w * h * 4)?;
-            let ground: Vec<_> = data
-                .as_chunks::<4>()
-                .0
-                .iter()
-                .map(|&b| f32::from_le_bytes(b))
-                .collect();
-            if ground.iter().any(|h| !h.is_finite()) {
-                return Err("nonfinite prepared ground".into());
+            let read_ground = |entry: &Field| -> Result<Vec<f32>> {
+                let data = self.archive.read_field(entry, w * h * 4)?;
+                let plane: Vec<_> = data
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .map(|&b| f32::from_le_bytes(b))
+                    .collect();
+                if plane.iter().any(|h| !h.is_finite()) {
+                    return Err("nonfinite prepared ground".into());
+                }
+                Ok(plane)
+            };
+            let original = read_ground(field)?;
+            let restored = match &manifest.restored_ground_f32le {
+                Some(field) => Some(read_ground(field)?),
+                None => archived_studio_ground(manifest, field)?,
+            };
+            let mut delta_range = [0_f32; 2];
+            if let Some(plane) = &restored {
+                for (new, old) in plane.iter().zip(&original) {
+                    let delta = new - old;
+                    delta_range[0] = delta_range[0].min(delta);
+                    delta_range[1] = delta_range[1].max(delta);
+                }
             }
-            self.oil = Some((ground, RegisteredMap::new([w, h], &manifest.regions, false)));
-            self.meshes.fill(None);
-        }
+            Some(PreparedOil {
+                original,
+                restored,
+                delta_range,
+                map: RegisteredMap::new([w, h], &manifest.regions, false),
+            })
+        } else {
+            None
+        };
+        self.oil = oil;
+        self.finish = finish;
+        self.meshes.fill(None);
         Ok(())
     }
 
@@ -346,6 +434,19 @@ impl Replay {
             .ground_f32le
             .as_ref()
             .map(|f| f.sha256.as_str())
+    }
+
+    pub fn restored_ground_sha256(&self) -> Option<&str> {
+        self.oil.as_ref()?.restored.as_ref()?;
+        Some(
+            self.archive
+                .manifest
+                .restored_ground_f32le
+                .as_ref()
+                .map_or(appearance::fresh_oil().studio_scan.as_str(), |f| {
+                    f.sha256.as_str()
+                }),
+        )
     }
 
     /// The last recorded material state at or before a committed journal revision.
@@ -439,12 +540,13 @@ impl Replay {
         let [w, h] = self.canvas_wh();
         let x = w as f32 * self.pitch_m() * 0.5;
         let z = h as f32 * self.pitch_m() * 0.5;
+        let delta = self.oil.as_ref().map_or([0.; 2], |oil| oil.delta_range);
         let [lo, hi] = if flat {
             [0., 0.]
         } else {
             [
-                self.archive.manifest.min_um * 1e-6,
-                self.archive.manifest.max_um * 1e-6,
+                (self.archive.manifest.min_um + delta[0]) * 1e-6,
+                (self.archive.manifest.max_um + delta[1]) * 1e-6,
             ]
         };
         Aabb {
@@ -477,34 +579,37 @@ impl Replay {
             self.meshes.fill(None);
             self.flat = flat;
         }
-        let ground = self.oil.as_ref().map(|(ground, _)| ground.as_slice());
+        let oil = self.oil.as_ref();
         let changed: Vec<_> = self
             .meshes
             .par_iter()
             .zip(ids.par_iter())
             .enumerate()
             .filter(|(_, (mesh, id))| mesh.as_ref().is_none_or(|(cached, _)| *cached != **id))
-            .map(|(slot, (_, &id))| Ok((slot, id, archive.tile(slot, id, flat, ground)?)))
+            .map(|(slot, (_, &id))| Ok((slot, id, archive.tile(slot, id, flat, oil)?)))
             .collect::<Result<_>>()?;
         for (slot, id, tile) in changed {
             self.meshes[slot] = Some((id, tile.geometry));
             let region = &archive.manifest.regions[slot];
             self.albedo.update(region, &tile.color);
-            if let (Some((_, map)), Some(roughness)) = (&mut self.oil, tile.roughness) {
-                map.update(region, &roughness);
+            if let (Some(oil), Some(roughness)) = (&mut self.oil, tile.roughness) {
+                oil.map.update(region, &roughness);
             }
         }
         let colors = self.albedo.textures(footprint);
-        let finishes = self.oil.as_mut().map(|(_, map)| map.textures(footprint));
+        let finishes = self.oil.as_mut().map(|oil| oil.map.textures(footprint));
         let mut scene = Scene::new().background(Background::Transparent);
         for (slot, (mesh, color)) in self.meshes.iter().zip(colors).enumerate() {
             let geometry = Arc::clone(&mesh.as_ref().expect("loaded replay mesh").1);
             let mut node = paint_mesh(geometry, color);
-            if let Some(maps) = &finishes {
+            if self.finish == Finish::FreshOilV1 {
                 let material = node.material_mut().expect("paint mesh");
-                material.metal_rough_map = Some(Arc::clone(&maps[slot]));
-                material.roughness = 1.;
                 material.clearcoat = 0.;
+                material.roughness = appearance::fresh_oil().unregistered_roughness;
+                if let Some(maps) = &finishes {
+                    material.metal_rough_map = Some(Arc::clone(&maps[slot]));
+                    material.roughness = 1.;
+                }
             }
             scene.add(node);
         }

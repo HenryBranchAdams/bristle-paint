@@ -1,0 +1,54 @@
+{
+  "movie": {
+    "size": [
+      1080,
+      540
+    ],
+    "frames": 671,
+    "fps": 30,
+    "duration_seconds": 22.366666666666667,
+    "samples": 584,
+    "stroke_endings": 74,
+    "finish": "fresh-oil-v1",
+    "ground_f32le_sha256": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8"
+  },
+  "movie_sha256": "6c715292e973a053af67dbf6afcd8b16eb1620947e5e904f9b4fa5da24195589",
+  "cutbank_registered": [
+    {
+      "revision": 26,
+      "revision_id": "a1293117e2f6eb0763d7fe2f33675f1c8b38990f70e1342ebbc1b085cb36a6b9",
+      "native_ms": 7619.0,
+      "rgb_sha256": "df2a12e0cc3e2c1bd40b1246e9854505a16fc5aeead504dbb6ea40a50c635a19",
+      "recorded_surface_sha256": "b2d70e40dc0b11ea698cb29a2f5e8094ffb194f1da7db105a838a8b6e23761f0",
+      "restored_surface_sha256": "48ea7ee3f138b1eb54dbd7d5bb9cc3126d55db1b99ff4158197f34aa8f07d650",
+      "max_absolute_thickness_drift_um": 3.814697265625e-06,
+      "full_tile_payload_verified": false,
+      "prominence_at_87_119_um": {
+        "ground": 576.4585402011871,
+        "studio": 0.777110536582768,
+        "recorded_surface": 580.1425552368164,
+        "restored_surface": 4.461128234863281
+      }
+    },
+    {
+      "revision": 51,
+      "revision_id": "afe938864c01068415f2618e9eccb8c05f560ab49c537f18b8d8d372d0924fb4",
+      "native_ms": 239695.0,
+      "rgb_sha256": "a4d9b0181d92f1367f953ac8878d916004a61e3a555ef0a21d8b3d4202d3fd92",
+      "recorded_surface_sha256": "114c361809c713c7c2cfa767a7154fc273b080fa55c9281181afbefe4e1334fc",
+      "restored_surface_sha256": "b527e759dd721bd921de0ab0f80eb35d6bbf830f60d2180f7d4d8f85840d90c0",
+      "max_absolute_thickness_drift_um": 7.62939453125e-06,
+      "full_tile_payload_verified": true,
+      "prominence_at_87_119_um": {
+        "ground": 576.4585402011871,
+        "studio": 0.777110536582768,
+        "recorded_surface": 580.1418924331665,
+        "restored_surface": 4.460465431213379
+      }
+    }
+  ],
+  "cutbank_matched_png": {
+    "registered_full_and_new_capture": "4d308bd9afd65ff6026f40cb0aa96709ac4e4f32a84831d70a4e64e34e89649f",
+    "explicit_current_and_previous_renderer": "d44d50908f6ca9d15bca5015dce57658ecd3148adaba7abb889f8dba11b47304"
+  }
+}

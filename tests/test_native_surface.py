@@ -135,7 +135,7 @@ class NativeSurface(unittest.TestCase):
         with self.assertRaisesRegex(SurfaceError, "duplicate metadata key"):
             decode(full[:8] + struct.pack("<I", len(duplicate)) + duplicate + full[12 + meta_len:])
         with self.assertRaises(UnsupportedSurface):
-            decode(full[:4] + struct.pack("<I", 2) + full[8:])
+            decode(full[:4] + struct.pack("<I", 3) + full[8:])
         with self.assertRaises(UnsupportedSurface):
             decode(changed(full, phase="transient"))
         with self.assertRaises(SurfaceError):

@@ -21,7 +21,7 @@ python3 paint.py serve work/small-panel.sqlite --setup '{"canvas":{"width":420,"
 
 Send `{"op":"capabilities","operation":"stroke"}` for a cubic stroke you can reshape by moving four control points. Its pressure can change along the curve. The journal records the resulting timed brush poses.
 
-To save this revision's native color and physical height, send `{"op":"capture-relief","output":"work/my-surface"}`. Render it with `python3 paint.py relief-replay still work/my-surface work/detail.png`. To watch brush motion, capture the journal with `relief-replay capture` and render a movie from that capture. [Replay commands](integrations/fframes/README.md) · [Four paintings under moving light](paintings/studio-commissions/replay/README.md)
+To save this revision's native color and physical height, send `{"op":"capture-relief","output":"work/my-surface"}`. Render it with `python3 paint.py relief-replay still work/my-surface work/detail.png`. To watch the brush lay down oil, run `python3 paint.py relief-replay capture work/painting.sqlite work/replay --journal`, then `python3 paint.py relief-replay render work/replay work/painting.mp4`. Movies and relief stills open with fresh, unvarnished oil under soft Studio lighting. [Replay commands](integrations/fframes/README.md) · [Four paintings under moving light](paintings/studio-commissions/replay/README.md)
 
 For examples of visible marks and the loads that made them, see the [swatch sheet](Swatch-sheet.md) and [oil flat operating guide](docs/oil-flat.md).
 

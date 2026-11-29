@@ -2,6 +2,8 @@
 
 The first target is a film of freshly laid, unvarnished oil from contact through brush lift. Under a soft studio light, a loaded ridge should catch a traveling highlight while thin passages stay quiet. The same paint can be inspected under a low, hard light. The exported movie is the first place to judge the result.
 
+The standard export of *Lemon in Blue* shows all 74 strokes in 671 frames. Its file hash matches the approved fresh-oil film. On *Cutbank at Dusk*, the restored revision 51 retains all 180,000 pigment samples and the largest measured thickness difference is 0.00000763 µm. The known ground spike at (87, 119) drops from 580.14 to 4.46 µm of local prominence. [Watch the default movie](evidence/fresh-oil-replay/lemon-in-blue.mp4) · [Default export and historical controls](evidence/fresh-oil-replay/default-checks.json) · [Filmed brush-lift experiment](Filmed-tuft-contact.md)
+
 ![The lemon rind and nearby cloth under the same studio light with the profile and fresh-oil finishes](evidence/fresh-oil-replay/lemon-studio.jpg)
 
 ## What the finish changes
@@ -25,8 +27,8 @@ Use the saved journal for *Lemon in Blue*, or recreate it from the published ges
 ```sh
 python3 paint.py relief-replay capture work/lemon.sqlite work/lemon-capture --journal --every-ms 100
 python3 paint.py relief-replay render work/lemon-capture work/lemon-fresh-oil.mp4 \
-  --finish fresh-oil-v1 --long-edge 1080 --fps 30 --speed 4 --hold 2.5 \
+  --long-edge 1080 --fps 30 --speed 4 --hold 2.5 \
   --light 225 50 --light-to 287 55 --move-last 2.25 --cpu
 ```
 
-The standard material remains available through `--finish profile`. [Journal reconstruction](../../paintings/lemon-in-blue/README.md#replay-and-relight) · [Export options](../../integrations/fframes/README.md)
+The default movie and relief still use the fresh-oil finish and Studio lighting. Reproduce the former default with `--finish profile --profile current-v1`. [Journal reconstruction](../../paintings/lemon-in-blue/README.md#replay-and-relight) · [Export options](../../integrations/fframes/README.md)

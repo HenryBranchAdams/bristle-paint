@@ -7,6 +7,8 @@ description: Render a relief still or a stroke-by-stroke movie from a Bristle pa
 
 The artist's specific brief overrides these production defaults. They are not mandatory renderer flags or quality guarantees.
 
+Export the ordinary movie with `python3 paint.py relief-replay render CAPTURE MOVIE.mp4`. It uses freshly laid, unvarnished oil under soft Studio light. Watch a thin drag, a loaded ridge and the brush lift in the encoded movie. For inspection use the same capture with `--finish fresh-oil-v1 --profile raking-v1 --light 195 24 --light-to 290 26`. Use `--finish profile --profile current-v1` for the former appearance. Preserve the original recorded paint. Only a registered ground can be replaced beneath it.
+
 Use the checkout’s `python3 paint.py relief-replay` adapter. Start with the painting’s saved engine and journal, study, or existing paired color and height capture. Keep the original ZIP or tiled directory, including its manifest. For a still or a camera move over finished paint, send `{"op":"capture-relief","output":"work/my-surface"}` in the live painting session. For a stroke replay, use `relief-replay capture` on the history.
 
 Choose local or cloud execution by actual readiness and a timed pilot. Python and a C++17 compiler can capture native fields; rendering needs a compatible `bristle-relief` executable with its runtime libraries or the locked FFrames build tools. FFmpeg alone does not establish relief-rendering readiness. Use the same complete capture when moving between machines. [Commands, formats and renderer requirements](../../../integrations/fframes/README.md)
@@ -19,7 +21,7 @@ Aim for 60 fps and at least 1440 × 2560 for vertical 9:16 finals (2K-class); 4K
 
 Before a full render, prove one 8–12 second native-relief segment at the intended framing and delivery settings. Watch the encoded file at phone size and normal playback speed. Hold the camera while the featured stroke lands, then deliberately tilt, pan or pull back to reveal new information. Use a custom FFrames composition for moves the CLI cannot express; see the replay guide.
 
-To check crop coordinates, compare a top-down, native-size detail made with `--profile neutral-v1 --output-profile native-grid-v1` against the same rectangle in the full native RGB at that state. To see what the surface contributes, compare the same lit sample and camera with and without `--flat`. If a moving close-up flashes, compare `current-v1` with `motion-v1` on that passage before increasing render resolution. [Matched still and motion controls](../../../outputs/paint-physics/Output-fidelity.md)
+To check crop coordinates, compare a top-down, native-size detail made with `--profile neutral-v1 --output-profile native-grid-v1` against the same rectangle in the full native RGB at that state. To see what the surface contributes, compare the same lit sample and camera with and without `--flat`. If a highlight flashes, inspect the recorded ground and paint thickness at that location under moving light. [Matched fresh-oil film](../../../outputs/paint-physics/Fresh-oil-replay.md)
 
 Show pressure through the actual visible contact and width, deposit, ridge and tapered release when present. Use a suitable crop, raking light and a natural continuous gesture. Do not fake a brush, add pressure overlays by default or imply force the render does not show. Keep lighting honest: weave and glare should not dominate the paint.
 

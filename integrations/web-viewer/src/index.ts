@@ -1,11 +1,11 @@
 import {
   AmbientLight, Color, DataTexture, DirectionalLight, LinearFilter, LinearMipmapLinearFilter,
   LinearToneMapping, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NoToneMapping,
-  PCFShadowMap, PerspectiveCamera, Scene, SRGBColorSpace,
-  Vector3, WebGLRenderer,
+  PCFShadowMap, PerspectiveCamera, PMREMGenerator, Scene, SRGBColorSpace,
+  Vector3, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { appearanceCatalog, lightDirection, studioEnvironment } from './appearance'
+import { appearanceCatalog, freshOil, lightDirection, oilRoughnessByte, studioEnvironment } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { decodeFrame, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
@@ -33,6 +33,7 @@ type CameraPose = Omit<CameraState, 'version'>
 type CameraListener = (camera: CameraState) => void
 
 export type LightSettings = { azimuth?: number; elevation?: number; key?: number; fill?: number }
+export type Finish = 'fresh-oil-v1' | 'profile'
 export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number }
 type Vec3 = readonly [number, number, number]
 export type DisplayedStamp = Stamp & Readonly<{ epoch: string }>
@@ -46,7 +47,7 @@ export interface SurfaceViewer {
   restoreCamera(saved: CameraState): void
   onCameraChange(listener: CameraListener): () => void
   setLight(settings: LightSettings): void
-  setAppearance(id: string): void
+  setAppearance(id: string, finish?: Finish): void
   setDiagnostics(settings: { flat?: boolean; unlit?: boolean }): void
   render(): void
   metrics(): {
@@ -110,13 +111,15 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   scene.add(key, fill)
   const lit = new MeshPhysicalMaterial(appearanceCatalog.material)
   const defaultClearcoatRoughness = lit.clearcoatRoughness
-  const environments = new Map<string, DataTexture>()
+  const environments = new Map<string, WebGLRenderTarget>()
   let appearance = appearanceCatalog.profiles[0]
   const unlitMaterial = new MeshBasicMaterial({ toneMapped: false })
 
   let state: Surface | undefined
   let mesh: Mesh | undefined
   let color: DataTexture | undefined
+  let roughness: DataTexture | undefined
+  let finish: Finish = 'fresh-oil-v1'
   let flat = false
   let unlit = false
   let disposed = false
@@ -268,18 +271,39 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     }
   }
 
-  function setAppearance(id: string) {
+  function applyFinish() {
+    const fresh = finish === 'fresh-oil-v1'
+    lit.roughnessMap = fresh ? roughness ?? null : null
+    lit.roughness = fresh ? (roughness ? 1 : freshOil.unregistered_roughness) : appearanceCatalog.material.roughness
+    lit.clearcoat = fresh ? 0 : appearanceCatalog.material.clearcoat
+    lit.needsUpdate = true
+  }
+
+  function setAppearance(id: string, material: Finish = 'profile') {
     alive()
     const selected = appearanceCatalog.profiles.find(p => p.id === id)
     if (!selected) throw new RangeError(`Unknown appearance profile: ${id}`)
+    if (material !== 'profile' && material !== 'fresh-oil-v1') throw new RangeError('Unknown surface finish')
     const { browser: settings, environment } = selected
     if (environment && !environments.has(environment)) {
       const recipe = appearanceCatalog.environments[environment as keyof typeof appearanceCatalog.environments]
-      environments.set(environment, studioEnvironment(recipe))
+      const panorama = studioEnvironment(recipe)
+      const generator = new PMREMGenerator(renderer)
+      try {
+        environments.set(environment, generator.fromEquirectangular(panorama))
+      } finally {
+        panorama.dispose()
+        generator.dispose()
+      }
     }
     appearance = selected
+    if (finish !== material && state?.restoredGround && mesh) {
+      refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], material === 'fresh-oil-v1')
+    }
+    finish = material
+    applyFinish()
     lit.clearcoatRoughness = selected.clearcoat_roughness ?? defaultClearcoatRoughness
-    scene.environment = environment ? environments.get(environment)! : null
+    scene.environment = environment ? environments.get(environment)!.texture : null
     scene.environmentIntensity = selected.environment_strength
     renderer.toneMapping = settings.tone_mapping === 'linear' ? LinearToneMapping : NoToneMapping
     renderer.toneMappingExposure = settings.exposure
@@ -295,8 +319,9 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     })
   }
 
-  function uploadColor(texture: DataTexture, next: Surface, [x, y, w, h]: readonly number[]) {
+  function uploadFields(texture: DataTexture, oil: DataTexture | undefined, next: Surface, [x, y, w, h]: readonly number[]) {
     const rgba = texture.image.data as Uint8Array
+    const map = oil?.image.data as Uint8Array | undefined
     const stride = next.layout.capture[2]
     for (let j = y; j < y + h; j++) {
       for (let i = x; i < x + w; i++) {
@@ -305,9 +330,19 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
         rgba[p * 4 + 1] = next.rgb[p * 3 + 1]
         rgba[p * 4 + 2] = next.rgb[p * 3 + 2]
         rgba[p * 4 + 3] = 255
+        if (map && next.ground) map[p * 4 + 1] = oilRoughnessByte(next.heights[p] - next.ground[p])
       }
     }
     texture.needsUpdate = true
+    if (oil) oil.needsUpdate = true
+  }
+
+  function nativeTexture(w: number, h: number) {
+    const texture = new DataTexture(new Uint8Array(w * h * 4), w, h)
+    texture.magFilter = LinearFilter
+    texture.minFilter = LinearMipmapLinearFilter
+    texture.generateMipmaps = true
+    return texture
   }
 
   function accept(input: BinaryFrame, snapshotOnly: boolean, replaceEpoch = false): DisplayedStamp {
@@ -327,19 +362,20 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       }
       // Extreme wire pitches cannot be projected reliably as metres in WebGL.
       bounded(pitchUm, 0.000001, 1_000_000_000)
-      const geometry = createGeometry(next, flat)
-      const texture = new DataTexture(new Uint8Array(cw * ch * 4), cw, ch)
+      const geometry = createGeometry(next, flat, finish === 'fresh-oil-v1')
+      const texture = nativeTexture(cw, ch)
       texture.colorSpace = SRGBColorSpace
-      texture.magFilter = LinearFilter
-      texture.minFilter = LinearMipmapLinearFilter
-      texture.generateMipmaps = true
-      uploadColor(texture, next, [0, 0, cw, ch])
+      const oil = next.ground ? nativeTexture(cw, ch) : undefined
+      uploadFields(texture, oil, next, [0, 0, cw, ch])
       const replacement = new Mesh(geometry, unlit ? unlitMaterial : lit)
       replacement.frustumCulled = false
       const previous = mesh
       const previousColor = color
+      const previousRoughness = roughness
       if (previous) scene.remove(previous)
       color = texture
+      roughness = oil
+      applyFinish()
       lit.map = unlitMaterial.map = color
       lit.needsUpdate = unlitMaterial.needsUpdate = true
       mesh = replacement
@@ -347,10 +383,11 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       applyDisplay()
       previous?.geometry.dispose()
       previousColor?.dispose()
+      previousRoughness?.dispose()
     } else {
       for (const { rect } of frame.blocks) {
-        uploadColor(color!, next, rect)
-        if (!flat) refreshRelief(mesh!.geometry, next, false, rect)
+        uploadFields(color!, roughness, next, rect)
+        if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish === 'fresh-oil-v1')
       }
     }
     const resetCamera = !state || state.layout.source[3] !== next.layout.source[3]
@@ -372,7 +409,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   canvas.addEventListener('pointermove', onPointerMove)
   canvas.addEventListener('wheel', cameraMoved, { passive: true })
   resize()
-  setLight(light)
+  setAppearance(freshOil.studio, 'fresh-oil-v1')
   return {
     loadSnapshot: (frame, settings) => accept(frame, true, settings?.replaceEpoch),
     applyUpdate: (frame, settings) => accept(frame, false, settings?.replaceEpoch),
@@ -414,7 +451,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       alive()
       if (settings.flat !== undefined && settings.flat !== flat) {
         flat = settings.flat
-        if (state && mesh) refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]])
+        if (state && mesh) refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], finish === 'fresh-oil-v1')
       }
       if (settings.unlit !== undefined) unlit = settings.unlit
       applyDisplay()
@@ -442,16 +479,17 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       scene.clear()
       mesh?.geometry.dispose()
       color?.dispose()
+      roughness?.dispose()
       lit.dispose()
       unlitMaterial.dispose()
       lit.map = unlitMaterial.map = null
-      for (const texture of environments.values()) texture.dispose()
+      for (const target of environments.values()) target.dispose()
       environments.clear()
       key.shadow.dispose()
       renderer.dispose()
       renderer.forceContextLoss()
       canvas.remove()
-      state = mesh = color = undefined
+      state = mesh = color = roughness = undefined
     },
   }
 }

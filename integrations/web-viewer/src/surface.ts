@@ -9,9 +9,11 @@ type Layout = Readonly<{
   datumUm: number
 }>
 type Block = { rect: Rect; rgb: Uint8Array; heights: Float32Array }
-export type Frame = { layout: Layout; stamp: Stamp; base?: number; blocks: Block[] }
-export type Surface = { layout: Layout; stamp: Stamp; rgb: Uint8Array; heights: Float32Array }
+type Grounds = { ground?: Float32Array; restoredGround?: Float32Array }
+export type Frame = Grounds & { layout: Layout; stamp: Stamp; base?: number; blocks: Block[] }
+export type Surface = Grounds & { layout: Layout; stamp: Stamp; rgb: Uint8Array; heights: Float32Array }
 export type BinaryFrame = ArrayBuffer | ArrayBufferView
+export const maxFrameBytes = 12 + 262_144 + 15 * 4_194_304
 
 export class ResyncRequired extends Error {
   override name = 'ResyncRequired'
@@ -54,15 +56,22 @@ export function decodeFrame(input: BinaryFrame): Frame {
   const bytes = ArrayBuffer.isView(input)
     ? new Uint8Array(input.buffer, input.byteOffset, input.byteLength)
     : new Uint8Array(input)
-  requireWire(bytes.length >= 13 && bytes.length <= 29_622_284, 'Invalid frame size')
+  requireWire(bytes.length >= 13 && bytes.length <= maxFrameBytes, 'Invalid frame size')
   const wire = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
-  requireWire(wire.getUint32(0) === 0x4252534c && wire.getUint32(4, true) === 1, 'Unsupported BRSL frame')
+  const version = wire.getUint32(4, true)
+  requireWire(wire.getUint32(0) === 0x4252534c && (version === 1 || version === 2), 'Unsupported BRSL frame')
   const header = wire.getUint32(8, true)
   requireWire(header > 0 && header <= 262_144 && 12 + header <= bytes.length, 'Invalid metadata size')
   const { value: m, tokens: t } = metadata(bytes.subarray(12, 12 + header))
   const patch = Object.hasOwn(m, 'base') || Object.hasOwn(m, 'tiles')
   const keys = ['source', 'canvas', 'view', 'pitch_um', 'datum_um', 'target', 'phase']
   if (patch) keys.push('base', 'tiles')
+  requireWire(version === 1 || !patch, 'Prepared ground requires a full snapshot')
+  const restored = version === 2 && Object.hasOwn(m, 'restored_ground')
+  if (restored) {
+    requireWire(m.restored_ground === true, 'Invalid restored ground')
+    keys.push('restored_ground')
+  }
   requireWire(Object.keys(m).length === keys.length && keys.every(key => Object.hasOwn(m, key)), 'Invalid metadata keys')
   requireWire(m.phase === 'committed', 'Unsupported phase')
   requireWire(tuple(m.source, 4) && m.source.every((v: unknown) => typeof v === 'string' && /^[A-Za-z0-9._:-]{1,128}$/.test(v)), 'Invalid source')
@@ -103,7 +112,9 @@ export function decodeFrame(input: BinaryFrame): Frame {
   }
 
   const start = 12 + header
-  requireWire(rects.reduce((sum, [, , w, h]) => sum + 7 * w * h, start) === bytes.length, 'Incorrect payload length')
+  const groundStart = rects.reduce((sum, [, , w, h]) => sum + 7 * w * h, start)
+  const groundBytes = version === 2 ? cw * ch * 4 : 0
+  requireWire(groundStart + groundBytes * (restored ? 2 : 1) === bytes.length, 'Incorrect payload length')
   let offset = start
   for (const [, , w, h] of rects) {
     const sites = w * h
@@ -113,16 +124,25 @@ export function decodeFrame(input: BinaryFrame): Frame {
       requireWire((wire.getUint32(offset, true) & 0x7f800000) !== 0x7f800000, 'Nonfinite height')
     }
   }
+  for (; offset < bytes.length; offset += 4) {
+    requireWire((wire.getUint32(offset, true) & 0x7f800000) !== 0x7f800000, 'Nonfinite ground')
+  }
   offset = start
+  function readHeights(sites: number) {
+    const data = new Float32Array(sites)
+    for (let i = 0; i < sites; i++, offset += 4) data[i] = wire.getFloat32(offset, true)
+    return data
+  }
   const blocks = rects.map(rect => {
     const sites = rect[2] * rect[3]
     const rgb = bytes.slice(offset, offset + 3 * sites)
     offset += 3 * sites
-    const heights = new Float32Array(sites)
-    for (let i = 0; i < sites; i++, offset += 4) heights[i] = wire.getFloat32(offset, true)
+    const heights = readHeights(sites)
     return { rect, rgb, heights }
   })
-  return { layout, stamp: { sequence, revision, digest, nativeMs }, base: patch ? m.base : undefined, blocks }
+  const ground = version === 2 ? readHeights(cw * ch) : undefined
+  const restoredGround = restored ? readHeights(cw * ch) : undefined
+  return { layout, stamp: { sequence, revision, digest, nativeMs }, base: patch ? m.base : undefined, blocks, ground, restoredGround }
 }
 
 function same(a: readonly unknown[], b: readonly unknown[]) {
@@ -144,7 +164,8 @@ export function reconstruct(current: Surface | undefined, frame: Frame, replaceE
   } else if (current && (base !== undefined || !replaceEpoch)) {
     throw new ResyncRequired('Unexpected surface epoch')
   }
-  if (base === undefined) return { layout, stamp, rgb: blocks[0].rgb, heights: blocks[0].heights }
+  if (base === undefined) return { layout, stamp, rgb: blocks[0].rgb, heights: blocks[0].heights,
+    ground: frame.ground, restoredGround: frame.restoredGround }
   if (!current || base !== current.stamp.sequence) throw new ResyncRequired('Missing exact base sequence')
   const rgb = blocks.length ? current.rgb.slice() : current.rgb
   const heights = blocks.length ? current.heights.slice() : current.heights
@@ -157,5 +178,5 @@ export function reconstruct(current: Surface | undefined, frame: Frame, replaceE
       heights.set(block.heights.subarray(row * w, (row + 1) * w), dest)
     }
   }
-  return { layout, stamp, rgb, heights }
+  return { layout, stamp, rgb, heights, ground: current.ground, restoredGround: current.restoredGround }
 }

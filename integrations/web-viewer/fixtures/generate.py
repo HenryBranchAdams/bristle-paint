@@ -88,6 +88,10 @@ def generate(directory):
                 data = encode(frame)
                 encoding_ms = 1000 * (perf_counter() - start)
                 (directory / f"{name}.brsl").write_bytes(data)
+                if sequence == 0:
+                    prepared = extract(engine, painting=PAINTING, epoch=EPOCH, sequence=sequence,
+                                       revision=session.revision, digest=session.digest, crop=VIEW, include_ground=True)
+                    (directory / "ground-prepared.brsl").write_bytes(encode(prepared))
                 reconstructed = apply(reconstructed, decode(data))
                 assert reconstructed.stamp == target.stamp and reconstructed.layout == target.layout, name
                 check_plane(directory, name, "snapshot-rgb", target.rgb, reconstructed.rgb)

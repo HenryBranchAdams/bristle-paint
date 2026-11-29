@@ -1,7 +1,16 @@
 import { DataTexture, EquirectangularReflectionMapping, FloatType, LinearFilter, Vector3 } from 'three'
 import profiles from './render-profiles.json'
+import oil from './fresh-oil.json'
 
 export const appearanceCatalog = profiles
+export const freshOil = oil
+
+export function oilRoughnessByte(thicknessUm: number) {
+  const t = Math.min(1, Math.max(0, thicknessUm / oil.loaded_depth_um))
+  const coverage = t * t * (3 - 2 * t)
+  const primer = oil.primer_roughness ** 2
+  return Math.round(255 * Math.sqrt(primer + (oil.loaded_alpha - primer) * coverage))
+}
 type Environment = typeof profiles.environments['panels-v1']
 
 const radians = Math.PI / 180

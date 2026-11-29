@@ -12,3 +12,5 @@ Send the discovery request in the journal’s opening reply for examples that fi
 Paint original work from imagination and use references when the brief calls for them. Pick a relationship you can paint in the first few marks, such as the strip of sky between two branches. Let that shape tell you where the brush stops. [Watch painters build a passage](../../../Backgrounds.md#learn-from-painters-at-work)
 
 Look at the block-in before adding detail. Open the finished image and deliver it with the journal and revision that produced it. [Painting guide](../../../Agent-guide.md)
+
+When the brief includes a film, save the native pigment, combined height and prepared ground. Export the standard fresh-oil Studio movie from that capture. [Replay workflow](../bristle-replay/SKILL.md)

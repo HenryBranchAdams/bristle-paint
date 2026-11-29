@@ -516,9 +516,10 @@ def painting_requests(config):
         cards["observe"]["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
         if min(w, h) >= 2:
             cards["capture-relief"] = dict(example=dict(op="capture-relief", output="work/my-surface"),
-                                           returns="Writes this revision's native color and physical height to a new directory.",
+                                           returns="Writes the recorded color, physical height and prepared ground for a fresh-oil Studio view.",
                                            still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
-                                           journal_replay="For stroke motion, use paint.py relief-replay capture JOURNAL CAPTURE --journal.")
+                                           journal_replay="python3 paint.py relief-replay capture JOURNAL CAPTURE --journal",
+                                           movie_command="python3 paint.py relief-replay render CAPTURE MOVIE.mp4")
     for name, parameters in STROKE_EDIT_EXAMPLES.items():
         cards[name] = dict(example=dict(op=name, stroke=stroke, **parameters),
                            returns="The edited stroke, ready to preview or paint.")

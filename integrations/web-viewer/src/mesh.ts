@@ -1,7 +1,7 @@
 import { BufferAttribute, BufferGeometry, DynamicDrawUsage } from 'three'
 import type { Rect, Surface } from './surface'
 
-export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: boolean, dirty: Rect) {
+export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: boolean, dirty: Rect, restore = false) {
   const { view, capture, pitchUm } = surface.layout
   const [x, y, w, h] = view
   const [cx, cy, cw, ch] = capture
@@ -17,6 +17,10 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
   const positions = geometry.getAttribute('position') as BufferAttribute
   const normals = geometry.getAttribute('normal') as BufferAttribute
   const heights = surface.heights
+  const { ground, restoredGround } = surface
+  const height = restore && ground && restoredGround
+    ? (site: number) => heights[site] - ground[site] + restoredGround[site]
+    : (site: number) => heights[site]
   for (let j = top; j <= bottom; j++) {
     const sy = oy + Math.max(0, Math.min(h - 1, j - 1))
     const aY = Math.max(0, sy - 1)
@@ -26,9 +30,9 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
       const aX = Math.max(0, sx - 1)
       const bX = Math.min(cw - 1, sx + 1)
       const index = j * columns + i
-      positions.setY(index, flat ? 0 : heights[sy * cw + sx] * 1e-6)
-      const gx = flat || aX === bX ? 0 : (heights[sy * cw + bX] - heights[sy * cw + aX]) / (bX - aX) / pitchUm
-      const gz = flat || aY === bY ? 0 : (heights[bY * cw + sx] - heights[aY * cw + sx]) / (bY - aY) / pitchUm
+      positions.setY(index, flat ? 0 : height(sy * cw + sx) * 1e-6)
+      const gx = flat || aX === bX ? 0 : (height(sy * cw + bX) - height(sy * cw + aX)) / (bX - aX) / pitchUm
+      const gz = flat || aY === bY ? 0 : (height(bY * cw + sx) - height(aY * cw + sx)) / (bY - aY) / pitchUm
       const length = Math.hypot(gx, 1, gz)
       normals.setXYZ(index, -gx / length, 1 / length, -gz / length)
     }
@@ -37,7 +41,7 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
   normals.needsUpdate = true
 }
 
-export function createGeometry(surface: Surface, flat: boolean) {
+export function createGeometry(surface: Surface, flat: boolean, restore = false) {
   const { view, capture, pitchUm } = surface.layout
   const [x, y, w, h] = view
   const [cx, cy, cw, ch] = capture
@@ -75,6 +79,6 @@ export function createGeometry(surface: Surface, flat: boolean) {
   geometry.setAttribute('normal', new BufferAttribute(new Float32Array(vertices * 3), 3).setUsage(DynamicDrawUsage))
   geometry.setAttribute('uv', new BufferAttribute(uvs, 2))
   geometry.setIndex(new BufferAttribute(indices, 1))
-  refreshRelief(geometry, surface, flat, [0, 0, cw, ch])
+  refreshRelief(geometry, surface, flat, [0, 0, cw, ch], restore)
   return geometry
 }

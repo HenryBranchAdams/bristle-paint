@@ -4,6 +4,8 @@ Start or resume a painting with `python3 paint.py serve work/painting.sqlite`. T
 
 The simulator lives in `engine/`. The [evaluation runner](evaluation/README.md) compares changes with saved cases. Keep scratch journals and renders in `work/`. Some tracked files under `outputs/` are regression inputs.
 
+For an oil replay, use the fresh-oil Studio movie from `paint.py relief-replay render`. [Capture and export](integrations/fframes/README.md)
+
 For repository changes, follow the [issue, validation and review route](CONTRIBUTING.md).
 
 ## Agent skills

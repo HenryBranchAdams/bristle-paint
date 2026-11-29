@@ -1,4 +1,5 @@
 """Check native tile registration and journal replay with the public command."""
+from base64 import b64decode, b64encode
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -40,6 +41,37 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_legacy_repair_uses_the_whole_scan_before_cropping(self):
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            old = json.loads((ROOT / "studies/prepared-oil-flat.json").read_bytes())
+            old["actions"] = []
+            study = folder / "study.json"
+            study.write_text(json.dumps(old))
+            options = ["--crop", 85, 117, 5, 5]
+            capture = folder / "known"
+            cli("relief-replay", "capture", study, capture, *options)
+            manifest = json.loads((capture / "manifest.json").read_bytes())
+            self.assertEqual(manifest["ground_f32le"]["sha256"], manifest["frames"][0]["surface_sha256"])
+            replacement = manifest["restored_ground_f32le"]["sha256"]
+            self.assertNotEqual(replacement, manifest["ground_f32le"]["sha256"])
+            bundle = folder / "oil.zip"
+            cli("texture-replay", study, bundle, *options)
+            with ZipFile(bundle) as archive:
+                self.assertEqual(json.loads(archive.read("manifest.json"))["restored_ground_sha256"], replacement)
+
+            # A different canvas shares this entire crop, halo and physical scale.
+            scan = old["canvas"]["ground_map"]
+            data = bytearray(b64decode(scan["height_um_f32le"]))
+            struct.pack_into("<f", data, 0, 42.125)
+            scan["height_um_f32le"] = b64encode(data).decode()
+            study.write_text(json.dumps(old))
+            other = folder / "different"
+            cli("relief-replay", "capture", study, other, *options)
+            ambiguous = json.loads((other / "manifest.json").read_bytes())
+            self.assertEqual(ambiguous["ground_f32le"], manifest["ground_f32le"])
+            self.assertNotIn("restored_ground_f32le", ambiguous)
+
     @unittest.skipUnless((shutil.which("bristle-relief") or shutil.which("fframes-cargo"))
                          and shutil.which("ffmpeg") and shutil.which("ffprobe"),
                          "needs an installed relief renderer, FFmpeg and FFprobe")
@@ -90,7 +122,6 @@ class ReliefReplay(unittest.TestCase):
             def fresh_sides(name):
                 path = folder / name
                 receipt = json.loads(cli("relief-replay", "still", folder, path, "--cpu",
-                                         "--finish", "fresh-oil-v1",
                                          "--light", 0, 85).stdout)
                 pixels = subprocess.check_output(["ffmpeg", "-v", "error", "-i", path, "-pix_fmt",
                                                   "rgb24", "-f", "rawvideo", "-"])
@@ -99,6 +130,7 @@ class ReliefReplay(unittest.TestCase):
 
             fallback, sides = fresh_sides("ambiguous.png")
             self.assertEqual(fallback["appearance"]["id"], "studio-v2")
+            self.assertEqual(fallback["finish"], "fresh-oil-v1")
             self.assertIsNone(fallback["ground_f32le_sha256"])
             self.assertEqual(sides[0], sides[1])
             ground = struct.pack("<" + "f" * size, *([0.] * (size // 2) + [-100.] * (size // 2))) * size

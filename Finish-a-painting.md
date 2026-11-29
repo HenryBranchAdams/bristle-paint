@@ -2,6 +2,8 @@
 
 Use the brief to say what the viewer should see or feel first and which relationship carries it. A light crossing a dark field, a turn into space or a rhythm of color can do this. Open the actual block-in before adding detail. Check whether the large value masses already carry that read and name a passage you want to preserve. [Working from imagination](Agent-guide.md#paint-from-imagination)
 
+For a replay critique, watch the exported Studio movie through the brush lift. Inspect a thin drag and a loaded ridge under a moving raking light when judging the surface. [Movie and inspection commands](integrations/fframes/README.md)
+
 ## Look at three scales
 
 Use the live journal. Open the PNG at the `image` path in each response. Use the thumbnail for the first read, fit the full image to your viewer for the composition, and inspect the chosen native crop at 100%. Set the divisor to suit the canvas and replace the example rectangle with coordinates from your painting.

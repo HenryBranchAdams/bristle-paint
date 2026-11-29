@@ -4,6 +4,8 @@ The v1 runner replays eight repository studies and captures 17 committed states.
 
 ## Capture and compare
 
+For an oil replay, judge the encoded default Studio movie first. Freeze color, combined height, prepared ground, scale and timing. Inspect the same thin and loaded passages under moving raking light, then use the native-grid unlit view to check pigment registration. [Matched movie and capture recipe](../outputs/paint-physics/Fresh-oil-replay.md)
+
 From the topic checkout, install Python 3.10+, NumPy, Pillow and jsonschema 4.18+, the C++17 engine prerequisites, Node 20.19+ or 22.12+, and Chromium with WebGL2. Set `BRISTLE_CHROMIUM` to the browser executable, or install the browser expected by the viewer's pinned playwright-core. Use a fresh output directory for each run, comparison and tally.
 
 ```sh

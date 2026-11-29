@@ -24,6 +24,11 @@ try {
   await desktop.getByText('Revision 4 · 970 ms native time').waitFor()
   const canvas = desktop.locator('#surface canvas')
   const overview = await canvas.screenshot({ path: resolve(output, 'pad-overview.png') })
+  assert.equal(await desktop.locator('#appearance').inputValue(), 'fresh-oil-v1')
+  await desktop.locator('#appearance').selectOption('studio-v2')
+  assert.notDeepEqual(await canvas.screenshot(), overview, 'registered paint finish must change under the same Studio light')
+  await desktop.locator('#appearance').selectOption('fresh-oil-v1')
+  assert.deepEqual(await canvas.screenshot(), overview, 'returning to fresh oil must restore the default image')
   const box = await canvas.boundingBox()
   await desktop.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
   await desktop.mouse.down()
@@ -117,6 +122,13 @@ try {
       viewer.render()
     }
     surface()
+    const defaultOil = canvas.toDataURL()
+    viewer.setAppearance('studio-v2', 'fresh-oil-v1')
+    viewer.render()
+    check(canvas.toDataURL() === defaultOil, 'library default differs from fresh oil under Studio light')
+    viewer.setAppearance('current-v1')
+    viewer.render()
+    check(canvas.toDataURL() !== defaultOil, 'groundless capture should respond to the new finish and lighting')
     const baseline = viewer.metrics()
     for (let i = 0; i < 30; i++) {
       const epoch = `browser-replacement-${i}`
@@ -133,7 +145,7 @@ try {
       viewer.setDiagnostics({ unlit: true })
       viewer.render()
       const { geometries, textures, triangles } = viewer.metrics()
-      check(geometries === 1 && textures === baseline.textures && triangles === 8, `Unexpected replacement counts: ${geometries} geometries, ${textures} textures, ${triangles} triangles; baseline ${JSON.stringify(baseline)}`)
+      check(geometries === baseline.geometries && textures === baseline.textures && triangles === 8, `Unexpected replacement counts: ${geometries} geometries, ${textures} textures, ${triangles} triangles; baseline ${JSON.stringify(baseline)}`)
       const color = pixel(canvas.width >> 1, canvas.height >> 1)
       check(color.slice(0, 3).every((component, j) => Math.abs(component - [48, 128, 224][j]) <= 1),
         `Incorrect unlit sRGB readback ${color}`)
@@ -196,7 +208,7 @@ try {
     const disposed = { ...viewer.metrics(), contextLost: gl.isContextLost(), canLoseContext }
     // Three.js includes a shared BRDF LUT in its texture counter. The renderer-owned
     // context is explicitly lost, so that remaining counter is not a live WebGL texture.
-    check(disposed.geometries === 0 && disposed.textures === baseline.textures - 1
+    check(disposed.geometries === 0 && disposed.textures <= 1
       && disposed.programs === 0 && (!canLoseContext || disposed.contextLost) && !host.firstChild,
       `Unexpected dispose counts ${JSON.stringify(disposed)}`)
     host.remove()

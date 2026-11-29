@@ -38,7 +38,7 @@ const displayed = viewer.applyUpdate(nextFrame)
 viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1 })
 viewer.setLight({ azimuth: 240.4, elevation: 46 })
 viewer.setDiagnostics({ flat: false, unlit: false })
-viewer.setAppearance('motion-v1')
+viewer.setAppearance('raking-v1', 'fresh-oil-v1')
 viewer.dispose()
 ```
 
@@ -53,8 +53,7 @@ displayed. On `ResyncRequired`, obtain a fresh full frame. Pass
 comes from an authoritative selection or reconnect. Drop queued messages
 from the previous stream when selecting a new epoch.
 
-Use **Soft highlights** or `setAppearance('motion-v1')` to broaden narrow
-reflections when close detail is in motion. **Current** remains the default.
+The viewer opens with **Fresh oil · Studio**. A BRSL v2 snapshot carries the registered ground for a thickness-dependent finish. A v1 snapshot receives a uniform unvarnished finish at its recorded height. Choose **Raking** to inspect the same paint under a hard light. For an archived appearance use its original profile, such as `setAppearance('current-v1')`. Pass `'fresh-oil-v1'` as the second argument to use fresh oil under any named light.
 [Matched motion test](../../outputs/paint-physics/Output-fidelity.md#soft-highlights-in-moving-close-ups)
 
 Camera tilt is in degrees away from top-down. Azimuth starts to the right and
@@ -187,7 +186,7 @@ another platform. Sample 4 is the pad state.
 ```sh
 python integrations/web-viewer/fixtures/fframes_reference.py /tmp/bristle-fframes-exact
 python paint.py relief-replay still /tmp/bristle-fframes-exact /tmp/pad-fframes.png \
-  --sample 4 --long-edge 1120 --tilt 12 --camera-azimuth 318 --light 240.4 46
+  --profile current-v1 --sample 4 --long-edge 1120 --tilt 12 --camera-azimuth 318 --light 240.4 46
 ```
 
 The CLI fits its own camera to the crop. To reproduce the browser framing
@@ -200,7 +199,7 @@ draws the halo at the perimeter, so compare the common visible area. The 72° gr
 the FFrames still command accepts tilts through 45°. Add `--flat` for the
 CLI's flat-height control.
 
-Both renderers use metalness 0, roughness 0.73, clearcoat 0.10, and a white
+This historical comparison uses metalness 0, roughness 0.73, clearcoat 0.10, and a white
 key at 240.4° azimuth and 46° elevation. The browser uses Three.js light
 intensities of 2.2 directional and 0.75 ambient, with no tone mapping,
 exposure scale of 1 and sRGB output. FFrames uses sun intensity 1.23 and

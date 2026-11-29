@@ -2,12 +2,12 @@
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from engine import ENGINE_ID, NATIVE_ID, Engine, light_config, number, png
-from measurement import entry, write_plane
+from measurement import entry, f32le, write_plane
+from replay_ground import restored_ground
 
 DEFAULT_LIGHT = dict(azimuth_deg=180, elevation_deg=25, ambient=.4)
 MAX_CROP_SITES = 128_000
@@ -31,12 +31,6 @@ def height_halo(rect, width, height):
     x, y, w, h = rect
     left, top = max(0, x - 1), max(0, y - 1)
     return left, top, min(width, x + w + 1) - left, min(height, y + h + 1) - top
-
-
-def f32le(values):
-    if sys.byteorder != "little":
-        values.byteswap()
-    return values.tobytes()
 
 
 def observe_actions(brush, timed, after, interval, capture):
@@ -107,6 +101,9 @@ def write_replay(document, output, crop, interval, light, after, history):
                                        directional_rgb_sha256=sha256(lit).hexdigest()))
 
                 write_plane(archive, "ground_um", "<f4", *halo[2:], f32le(brush.surface("ground_um", halo)))
+                replacement = restored_ground(brush, halo)
+                if replacement is not None:
+                    write_plane(archive, "restored_ground_um", "<f4", *halo[2:], replacement)
                 observe_actions(brush, timed, after, interval, capture)
 
                 metadata = dict(format="bristle-texture-replay/1", engine=ENGINE_ID, kernel=NATIVE_ID,
@@ -115,6 +112,8 @@ def write_replay(document, output, crop, interval, light, after, history):
                                 pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,
                                 light=lamp, start_time_ms=start_ms, interval_ms=interval, frames=frames,
                                 final_stats=brush.stats())
+                if replacement is not None:
+                    metadata["restored_ground_sha256"] = sha256(replacement).hexdigest()
                 archive.writestr(entry("manifest.json"), json.dumps(metadata, indent=2) + "\n")
             output.hardlink_to(packed)
     return dict(bundle=str(output.resolve()), frames=len(frames), crop_xywh=list(rect), **history)

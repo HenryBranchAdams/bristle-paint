@@ -74,7 +74,7 @@ To keep a curved band broad, turn the ferrule with the bend so it stays broadsid
 
 To inspect whether a texture comes from paint relief, send `{"op":"observe","light":{"azimuth_deg":180,"elevation_deg":25,"ambient":0.4}}` on a mapped ground. Set azimuth to 0 to light the same stroke from the other side. Set ambient to 1 to inspect the pigment color alone. Save the lamp in `canvas.light` to use it for replay. [Prepared-canvas examples and photographed comparisons](../outputs/paint-physics/Surface-light.md)
 
-Use `paint.py relief-replay` to capture a painting's native surface and render it in FFrames. The replay pairs every captured color frame with its contemporaneous height, and supports close-up crops, a smooth camera tilt and shifting light.
+Use `paint.py relief-replay` to capture a painting's native surface and render it in FFrames. The default is freshly laid oil in soft Studio light. The replay pairs every captured color frame with its contemporaneous height, and supports close-up crops, a smooth camera tilt and shifting light.
 
 ```sh
 python3 paint.py relief-replay capture my-painting.sqlite work/surface --journal
