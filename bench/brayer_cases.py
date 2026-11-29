@@ -2,7 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
-from math import fsum, isclose, tau
+from math import fsum, isclose, nextafter, tau
 from pathlib import Path
 
 import numpy as np
@@ -255,8 +255,30 @@ def phase_checks(out):
         else:
             raise AssertionError("sideways motion was accepted")
         assert fingerprint(engine, brayer) == unmodified
+
+    # At half-site boundaries, fractional interior vertices used to shift the
+    # marked bands a full column despite equal pressure, speed and phase.
+    fingerprints = []
+    for positions in ([24.5, 154.5], [24.5, 25.1, 31.7, 154.5]):
+        with Engine(doc) as engine, Brayer(engine, ROLLER) as brayer:
+            brayer.apply(actions[0])
+            points = [[(x - positions[0]) * 5, x, 31, .64] for x in positions]
+            brayer.apply(dict(actions[1], points=points))
+            tagged = np.asarray(engine.surface("tracer", [0, 20, 260, 22])).reshape(22, 260)
+            assert np.flatnonzero(np.any(tagged > 0, axis=0)).tolist() == tagged_columns
+            fingerprints.append(fingerprint(engine, brayer))
+    assert fingerprints[0] == fingerprints[1]
+
+    with Engine(doc) as engine, Brayer(engine, ROLLER) as brayer:
+        brayer.apply(roll(1., nextafter(1., 0.), 31))
+        reverse_phase, fields = brayer.snapshot()
+        assert reverse_phase == nextafter(brayer.circumference, 0.)
+        brayer.restore(reverse_phase, fields)
+        assert brayer.phase == reverse_phase
+
     return dict(tagged_columns=tagged_columns, first=first, final=final,
-                later_prints=prints, split_matches=True, restart_matches=True)
+                later_prints=prints, split_matches=True, fractional_split_matches=True,
+                reverse_phase_px=reverse_phase, restart_matches=True)
 
 
 def compare_painting(directory):

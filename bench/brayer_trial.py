@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 import ctypes as ct
 from hashlib import sha256
-from math import ceil, floor, fsum, tau
+from math import ceil, floor, fsum, nextafter, tau
 from pathlib import Path
 
 import numpy as np
@@ -86,6 +86,13 @@ class Brayer:
         else:
             self.engine.apply(action)
 
+    def wrap_phase(self, distance):
+        phase = distance % self.circumference
+        if phase == self.circumference:
+            # A microscopic reverse step can round to the upper endpoint.
+            return nextafter(self.circumference, 0.)
+        return phase
+
     def roll(self, points, observe):
         # Native sites are traversed once, at their centers. Contact depends
         # on traveled distance and pressure, never on the number of vertices.
@@ -102,8 +109,12 @@ class Brayer:
             raise ValueError("brayer dwell in contact is unsupported")
 
         start = self.lib.trial_brayer_begin(self.engine.handle)
+        origin_x, origin_phase = poses[0][1], self.phase
         for (t0, x0, y, p0), (t1, x1, _, p1) in zip(poses, poses[1:]):
-            if not (p0 > 0 or p1 > 0) or x0 == x1:
+            if p0 == p1 == 0:
+                origin_x, origin_phase = x1, self.phase
+                continue
+            if x0 == x1:
                 continue
             step = 1 if x1 > x0 else -1
             if step > 0:
@@ -115,14 +126,15 @@ class Brayer:
                 u = distance / (x1 - x0)
                 pressure = p0 + (p1 - p0) * u
                 ms = t0 + (t1 - t0) * u
-                # floor maps the current circumference to the same ring of bins after lift.
-                arc = (self.phase + distance) % self.circumference
+                # Use one origin for the whole contact run. Rounding an arc at
+                # each vertex makes an equivalent subdivision change sectors.
+                arc = self.wrap_phase(origin_phase + (x + .5 - origin_x))
                 sector = min(self.sectors - 1, floor(arc * self.sectors / self.circumference))
                 self.lib.trial_brayer_column(self.engine.handle, self.handle, sector, x, y - self.width // 2,
                                              pressure, start + ms / 1000)
                 if observe is not None:
                     observe(ms)
-            self.phase = (self.phase + x1 - x0) % self.circumference
+            self.phase = self.wrap_phase(origin_phase + (x1 - origin_x))
         self.lib.trial_brayer_end(self.engine.handle, start + poses[-1][0] / 1000)
 
     def ledger(self):

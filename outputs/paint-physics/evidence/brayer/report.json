@@ -1,7 +1,7 @@
 {
   "engine": "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062",
   "kernel": "0485dcd215e0625f",
-  "trial": "bf803e74efbf6f8d0f8982e31889b55ee4d781401d03748f309240ec5745594d",
+  "trial": "46f3e4ccb649cc120a196ef16598c2e6c4d31d6009dcfbcd5ca4a1a2d8fa7e14",
   "phase_checks": {
     "tagged_columns": [
       32,
@@ -90,6 +90,8 @@
       1.5205016173805508
     ],
     "split_matches": true,
+    "fractional_split_matches": true,
+    "reverse_phase_px": 63.99999999999999,
     "restart_matches": true
   },
   "set_fields": {
