@@ -194,7 +194,7 @@
           }
         ],
         "whole_pixels_changed_by_at_least_5_codes": 0,
-        "maximum_abs_tagged_volume_residual_native": 0.000283,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000283,
         "final_total_volume_residual_native": -0.000283,
         "final_native_rgb": [
           600,
@@ -256,7 +256,7 @@
           }
         ],
         "whole_pixels_changed_by_at_least_5_codes": 878,
-        "maximum_abs_tagged_volume_residual_native": 0.000283,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000283,
         "final_total_volume_residual_native": -0.000283,
         "final_native_rgb": [
           600,
@@ -320,7 +320,7 @@
           }
         ],
         "whole_pixels_changed_by_at_least_5_codes": 0,
-        "maximum_abs_tagged_volume_residual_native": 0.000294,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000294,
         "final_total_volume_residual_native": -0.000277,
         "final_native_rgb": [
           600,
@@ -382,7 +382,7 @@
           }
         ],
         "whole_pixels_changed_by_at_least_5_codes": 855,
-        "maximum_abs_tagged_volume_residual_native": 0.000292,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000292,
         "final_total_volume_residual_native": -0.00028,
         "final_native_rgb": [
           600,
@@ -454,7 +454,7 @@
           }
         ],
         "whole_pixels_changed_by_at_least_5_codes": 0,
-        "maximum_abs_tagged_volume_residual_native": 9.585592721350622e-05,
+        "maximum_abs_total_or_tagged_volume_residual_native": 9.585592721350622e-05,
         "final_total_volume_residual_native": 6.6e-05,
         "final_native_rgb": [
           1200,
@@ -524,7 +524,7 @@
           }
         ],
         "whole_pixels_changed_by_at_least_5_codes": 3482,
-        "maximum_abs_tagged_volume_residual_native": 0.00012721672641191617,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.00012721672641191617,
         "final_total_volume_residual_native": 2.3e-05,
         "final_native_rgb": [
           1200,
