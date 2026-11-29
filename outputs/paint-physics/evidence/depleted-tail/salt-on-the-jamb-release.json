@@ -1,0 +1,569 @@
+{
+  "format": "bristle-paint/depleted-tail-authored-control/1",
+  "base_commit": "8be02a8640fb6b182d07047a8f93b0afd55096a9",
+  "history_engine": "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062",
+  "kernel": "0485dcd215e0625f",
+  "load_revision": 183,
+  "target_revision": 186,
+  "receiving_revisions": [
+    187,
+    188
+  ],
+  "native_crop": [
+    291,
+    135,
+    49,
+    96
+  ],
+  "ordinary_sampling_recesses_xywh": [
+    [
+      306,
+      169,
+      17,
+      4
+    ],
+    [
+      306,
+      201,
+      17,
+      4
+    ]
+  ],
+  "public_replay": {
+    "entry_revision_id": "8a71bd18488d615ac561b50c548b1e2dc6a6ba8f39d7c8f52724bda093de0f12",
+    "source_revision_id": "89d9f9caf742048f1ab03cfb6b8345653b8145d9e7b4460066c01ec17a9a4c4f",
+    "edited_revision_id": "0337aa95df2e1af09132c723fa226c88d035a11bbf2f893ce5966b74cceba476",
+    "guard": {
+      "amount_equal": true,
+      "crop": [
+        345,
+        135,
+        67,
+        85
+      ],
+      "free_surface_um_equal": true,
+      "rgb_equal": true
+    },
+    "frames": {
+      "186": {
+        "change": {
+          "cells": 0,
+          "mean_thickness_um": -0.8483334255664516,
+          "native_mobile_volume": -6.225710552791725,
+          "native_volume": -6.235250677913427,
+          "peak_thickness_um": 21.339263916015625,
+          "positive_cells": 0,
+          "tagged_volume": 0.0,
+          "volume_mm3": -0.009976401084661468
+        },
+        "original": {
+          "cells": 4704,
+          "crop": [
+            291,
+            135,
+            49,
+            96
+          ],
+          "mean_thickness_um": 44.3423025339183,
+          "native_mobile_volume": 25.814205824632154,
+          "native_volume": 325.91592362429947,
+          "peak_thickness_um": 258.73865127563477,
+          "positive_cells": 4704,
+          "tagged_volume": 0.0,
+          "volume_mm3": 0.5214654777988792
+        },
+        "revised": {
+          "cells": 4704,
+          "crop": [
+            291,
+            135,
+            49,
+            96
+          ],
+          "mean_thickness_um": 43.49396910835185,
+          "native_mobile_volume": 19.58849527184043,
+          "native_volume": 319.68067294638604,
+          "peak_thickness_um": 280.0779151916504,
+          "positive_cells": 4704,
+          "tagged_volume": 0.0,
+          "volume_mm3": 0.5114890767142177
+        }
+      },
+      "188": {
+        "change": {
+          "cells": 0,
+          "mean_thickness_um": -0.8161064627624697,
+          "native_mobile_volume": -5.978787542551856,
+          "native_volume": -5.99838250130415,
+          "peak_thickness_um": 21.339263916015625,
+          "positive_cells": 0,
+          "tagged_volume": 0.0,
+          "volume_mm3": -0.009597412002086636
+        },
+        "original": {
+          "cells": 4704,
+          "crop": [
+            291,
+            135,
+            49,
+            96
+          ],
+          "mean_thickness_um": 44.594753704280876,
+          "native_mobile_volume": 27.624321991371005,
+          "native_volume": 327.77143972646445,
+          "peak_thickness_um": 258.73865127563477,
+          "positive_cells": 4704,
+          "tagged_volume": 0.0,
+          "volume_mm3": 0.5244343035623432
+        },
+        "revised": {
+          "cells": 4704,
+          "crop": [
+            291,
+            135,
+            49,
+            96
+          ],
+          "mean_thickness_um": 43.77864724151841,
+          "native_mobile_volume": 21.64553444881915,
+          "native_volume": 321.7730572251603,
+          "peak_thickness_um": 280.0779151916504,
+          "positive_cells": 4704,
+          "tagged_volume": 0.0,
+          "volume_mm3": 0.5148368915602566
+        }
+      }
+    },
+    "native_render_sha256": {
+      "000186-comparison.png": "1d7a48b57988f426ce77b7049122926bfcabeb815eb55c608193d2dd003779a0",
+      "000186-original.png": "35906bc2eac7fd456dc1d69f69b12f49d458ab661c985f1907950036fc9d8f94",
+      "000186-revised.png": "b500b64d7f05d51a67319d9e1313e6ac6ab794bdd1ac3613eecf8876409e4b7c",
+      "000188-comparison.png": "1778da91450ed9ea7fa4f20010d08b2d026da5cdae37b002315b977503ba3d6d",
+      "000188-original.png": "d00b1d23d555b2beec69d829c00b808dab0a8e24a8c4323c64f8fe81186acaa5",
+      "000188-revised.png": "fedaec10a6c9d8982ac3701476014cae753d4ec65c07e902907f01ce3aebe193",
+      "full-original.png": "51d8466d6db725a3eec63a3d263ed3126f57541d992b83926220f64c0fa59a06",
+      "full-revised.png": "5d7e0a397cce3c7d7fe7e679a44d4294b3d38c4d2aae958cc6c6ba88d15e7ff3"
+    }
+  },
+  "assets_sha256": {
+    "salt-on-the-jamb-comparison.png": "508bd5993c4aa0e486dabc05af30133cfe8fa2e98231bdf2adc7c20054d76a12",
+    "salt-on-the-jamb.edits.json": "937f84a60decb2689ddaa433946946e392223c491bc9aaa3b31b33c6a67fab7c",
+    "salt-on-the-jamb.study.json.gz": "77322c1409c839af4d890270b2729729ce0244b4cd19fdc876661abf2efb9a75"
+  },
+  "transport_control_whole_pixels_changed_by_at_least_5_codes": {
+    "50um": {
+      "stock": 0,
+      "set-underpaint": 1133,
+      "source-floor": 322,
+      "pressure-off": 1383
+    },
+    "half-movement": {
+      "stock": 0,
+      "set-underpaint": 1180,
+      "source-floor": 295,
+      "pressure-off": 1367
+    },
+    "25um": {
+      "stock": 0,
+      "set-underpaint": 4868,
+      "source-floor": 1324,
+      "pressure-off": 5620
+    }
+  },
+  "tagged_native_measurements": {
+    "50um": {
+      "stock": {
+        "recesses": [
+          {
+            "mean_added_height_um": 15.784475,
+            "maximum_red_gain_by_row": [
+              92,
+              94,
+              94,
+              91
+            ]
+          },
+          {
+            "mean_added_height_um": 10.398597,
+            "maximum_red_gain_by_row": [
+              66,
+              60,
+              58,
+              58
+            ]
+          }
+        ],
+        "whole_pixels_changed_by_at_least_5_codes": 0,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000283,
+        "final_total_volume_residual_native": -0.000283,
+        "final_native_rgb": [
+          600,
+          300,
+          "fd4f61653fff28edf563f8f5ecdad2b304abb90bbcde159ec90fc852e6c63e7d"
+        ],
+        "final_native_planes_sha256": {
+          "free_surface_um": "dfc36b815ea1a450281c6fab1478cfc8eb96beb441582b94c3612227280c27c1",
+          "amount": "ea1199aa60fe8d16d6e60696f8a285b63a0db9ffb1ad61bbab083545a5a86330",
+          "tracer": "71f19bbdf2b45bf6cf905542c0d60e64c2b7f5929e61b8df6debf3de93a5e6fd"
+        },
+        "final_inventory_json_sha256": "ed4fea1352be5312b7c4ec21eee30e7dca91db21a0f37617b2e682888cbbd802",
+        "pulls": [
+          {
+            "revision": 186,
+            "total_printed_native": 25.39924,
+            "tagged_printed_native": 25.28863115123385,
+            "tagged_held_native": 373.3907017939985,
+            "local_net_volume_mm3": 0.04040159220308066,
+            "local_net_tagged_volume_mm3": 0.04045254305249614
+          },
+          {
+            "revision": 187,
+            "total_printed_native": 4.11167,
+            "tagged_printed_native": 4.0929314690602885,
+            "tagged_held_native": 369.29820410629094,
+            "local_net_volume_mm3": 0.0029594246733188638,
+            "local_net_tagged_volume_mm3": 0.002956448674517338
+          },
+          {
+            "revision": 188,
+            "total_printed_native": 7.93603,
+            "tagged_printed_native": 7.8966363848081285,
+            "tagged_held_native": 361.40158847330576,
+            "local_net_volume_mm3": 9.40109193325043e-06,
+            "local_net_tagged_volume_mm3": 9.032142169744477e-06
+          }
+        ]
+      },
+      "authored-release": {
+        "recesses": [
+          {
+            "mean_added_height_um": 0.618912,
+            "maximum_red_gain_by_row": [
+              10,
+              9,
+              10,
+              12
+            ]
+          },
+          {
+            "mean_added_height_um": 0.595345,
+            "maximum_red_gain_by_row": [
+              7,
+              7,
+              10,
+              14
+            ]
+          }
+        ],
+        "whole_pixels_changed_by_at_least_5_codes": 878,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000283,
+        "final_total_volume_residual_native": -0.000283,
+        "final_native_rgb": [
+          600,
+          300,
+          "dae3b1cc932424c025cd308144644a8d303277ae5db47c68ff32c2dfade9ddc8"
+        ],
+        "final_native_planes_sha256": {
+          "free_surface_um": "7bcd2b7c61e2d9a5af0070962f4c7e1a61d2f83db886f17204cdc257cb9d78e2",
+          "amount": "53d72c6fbc4d69a85b9be6513e3aa583d7f019655e6b5703e2da40646c0b0092",
+          "tracer": "e4c2b7398a8c852a28b6c6e5cb85b54d3d2f1642151282d1a611dd1a6da08fef"
+        },
+        "final_inventory_json_sha256": "f6d063f73e59f7c88adad2fa8e53eaa387351abd0e1b623960c99544d5eabd4d",
+        "pulls": [
+          {
+            "revision": 186,
+            "total_printed_native": 19.12847,
+            "tagged_printed_native": 19.05156076844586,
+            "tagged_held_native": 379.6295488633697,
+            "local_net_volume_mm3": 0.03042519107788802,
+            "local_net_tagged_volume_mm3": 0.030470442296309106
+          },
+          {
+            "revision": 187,
+            "total_printed_native": 4.59458,
+            "tagged_printed_native": 4.575149354007661,
+            "tagged_held_native": 375.0548616608076,
+            "local_net_volume_mm3": 0.0033382463127374657,
+            "local_net_tagged_volume_mm3": 0.003334744077141348
+          },
+          {
+            "revision": 188,
+            "total_printed_native": 8.58121,
+            "tagged_printed_native": 8.541021455620232,
+            "tagged_held_native": 366.5138623494506,
+            "local_net_volume_mm3": 9.568521380424502e-06,
+            "local_net_tagged_volume_mm3": 9.209537779679525e-06
+          }
+        ]
+      }
+    },
+    "half-movement": {
+      "stock": {
+        "recesses": [
+          {
+            "mean_added_height_um": 16.429554,
+            "maximum_red_gain_by_row": [
+              92,
+              94,
+              94,
+              91
+            ]
+          },
+          {
+            "mean_added_height_um": 10.463218,
+            "maximum_red_gain_by_row": [
+              66,
+              60,
+              58,
+              58
+            ]
+          }
+        ],
+        "whole_pixels_changed_by_at_least_5_codes": 0,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000294,
+        "final_total_volume_residual_native": -0.000277,
+        "final_native_rgb": [
+          600,
+          300,
+          "b7dc1c07e17816cbd46626e75844fb8d22c526619b00ee1dfc799c92fb11d0a7"
+        ],
+        "final_native_planes_sha256": {
+          "free_surface_um": "12a8386e7fb95baaff7c1d48f78449eff2d9f6f4f988b4ae317c0909548a7bba",
+          "amount": "4a72164180d154f8e4bb977580769f9d01a4678f12b2b2997e4fdf30af7acae2",
+          "tracer": "dc5672914fa5c1c5fe1d5eec445c952bb427c0a7992be10037b72554145e280d"
+        },
+        "final_inventory_json_sha256": "626e8ae46cd30ba4d2e614bbe2d72bfd966e8adc4af5466c9d860f6e8115fe96",
+        "pulls": [
+          {
+            "revision": 186,
+            "total_printed_native": 26.33719,
+            "tagged_printed_native": 26.2217191187663,
+            "tagged_held_native": 372.4576402815477,
+            "local_net_volume_mm3": 0.0418901836565137,
+            "local_net_tagged_volume_mm3": 0.04194356091554308
+          },
+          {
+            "revision": 187,
+            "total_printed_native": 4.42978,
+            "tagged_printed_native": 4.408708368858251,
+            "tagged_held_native": 368.0494360616196,
+            "local_net_volume_mm3": 0.002891676910519601,
+            "local_net_tagged_volume_mm3": 0.002888457349380297
+          },
+          {
+            "revision": 188,
+            "total_printed_native": 8.11341,
+            "tagged_printed_native": 8.072119054745361,
+            "tagged_held_native": 359.97733660416793,
+            "local_net_volume_mm3": 1.019174158573151e-05,
+            "local_net_tagged_volume_mm3": 9.85580550710438e-06
+          }
+        ]
+      },
+      "authored-release": {
+        "recesses": [
+          {
+            "mean_added_height_um": 0.842056,
+            "maximum_red_gain_by_row": [
+              18,
+              13,
+              15,
+              23
+            ]
+          },
+          {
+            "mean_added_height_um": 0.798671,
+            "maximum_red_gain_by_row": [
+              12,
+              12,
+              14,
+              22
+            ]
+          }
+        ],
+        "whole_pixels_changed_by_at_least_5_codes": 855,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.000292,
+        "final_total_volume_residual_native": -0.00028,
+        "final_native_rgb": [
+          600,
+          300,
+          "e842b80ace19cd68163c36709d58e07dc1509ba3354a3a30e10d77f552f3bdf2"
+        ],
+        "final_native_planes_sha256": {
+          "free_surface_um": "59c2c9ae5dba92c710a5b95103ef9f7c19c9afe02874dc020cf3a2c4cc0e9949",
+          "amount": "f621a8332b84ad4ce1fea5fa05e0a7d51cd678ebfa8b2e58a7dd3b1cbc0cea40",
+          "tracer": "dc16f0249b04bdff48281c8d25d1a53b6d097e7b396c6d8046fee9455701648b"
+        },
+        "final_inventory_json_sha256": "3d542c9c6ff104e23a27ec4636fbcbd7ffff3f8ff73ca9ece2ccbf3cf2b0c423",
+        "pulls": [
+          {
+            "revision": 186,
+            "total_printed_native": 19.95349,
+            "tagged_printed_native": 19.87116565615114,
+            "tagged_held_native": 378.81106501904407,
+            "local_net_volume_mm3": 0.03172305615723134,
+            "local_net_tagged_volume_mm3": 0.03177827424995592
+          },
+          {
+            "revision": 187,
+            "total_printed_native": 4.96982,
+            "tagged_printed_native": 4.9472691242676055,
+            "tagged_held_native": 373.86430837261094,
+            "local_net_volume_mm3": 0.003275369746685029,
+            "local_net_tagged_volume_mm3": 0.0032711946301560973
+          },
+          {
+            "revision": 188,
+            "total_printed_native": 8.7761,
+            "tagged_printed_native": 8.732860165862393,
+            "tagged_held_native": 365.1314713188611,
+            "local_net_volume_mm3": 1.0367998480796817e-05,
+            "local_net_tagged_volume_mm3": 1.004401104146382e-05
+          }
+        ]
+      }
+    },
+    "25um": {
+      "stock": {
+        "recesses": [
+          {
+            "mean_added_height_um": 15.837784,
+            "maximum_red_gain_by_row": [
+              93,
+              94,
+              94,
+              94,
+              94,
+              94,
+              93,
+              88
+            ]
+          },
+          {
+            "mean_added_height_um": 10.488032,
+            "maximum_red_gain_by_row": [
+              86,
+              65,
+              62,
+              59,
+              58,
+              58,
+              57,
+              58
+            ]
+          }
+        ],
+        "whole_pixels_changed_by_at_least_5_codes": 0,
+        "maximum_abs_total_or_tagged_volume_residual_native": 9.585592721350622e-05,
+        "final_total_volume_residual_native": 6.6e-05,
+        "final_native_rgb": [
+          1200,
+          600,
+          "e3f71c29a0121536f054392129d1c27f0dfd6ebe734626acbc1def29e4530e6c"
+        ],
+        "final_native_planes_sha256": {
+          "free_surface_um": "c11e33f378a3290aa4eb16afc95137bb2dd0e19031e696a4af7901808c282cb6",
+          "amount": "41e98896bf73aeb2194fdba292578da83d73ff167cf42f76bc38afa333df6a02",
+          "tracer": "56f0a42bbf17d4b7d0b48d3e8af15159260ac4c8792f3d6d43813727a43fafee"
+        },
+        "final_inventory_json_sha256": "171cd771364a0400ca94ff934ab68396026ff9e058958a1bf55a2d9080605df8",
+        "pulls": [
+          {
+            "revision": 186,
+            "total_printed_native": 25.42218,
+            "tagged_printed_native": 25.31374335358052,
+            "tagged_held_native": 373.62150470938803,
+            "local_net_volume_mm3": 0.040445960123613484,
+            "local_net_tagged_volume_mm3": 0.04049074297348828
+          },
+          {
+            "revision": 187,
+            "total_printed_native": 4.05738,
+            "tagged_printed_native": 4.039138698706041,
+            "tagged_held_native": 369.5827562957203,
+            "local_net_volume_mm3": 0.0030979189048707494,
+            "local_net_tagged_volume_mm3": 0.0030942696229194415
+          },
+          {
+            "revision": 188,
+            "total_printed_native": 7.92956,
+            "tagged_printed_native": 7.891695053794809,
+            "tagged_held_native": 361.6910566022614,
+            "local_net_volume_mm3": 1.004457622766495e-05,
+            "local_net_tagged_volume_mm3": 9.672414521664908e-06
+          }
+        ]
+      },
+      "authored-release": {
+        "recesses": [
+          {
+            "mean_added_height_um": 0.711304,
+            "maximum_red_gain_by_row": [
+              11,
+              9,
+              10,
+              12,
+              14,
+              15,
+              18,
+              20
+            ]
+          },
+          {
+            "mean_added_height_um": 0.672604,
+            "maximum_red_gain_by_row": [
+              8,
+              8,
+              7,
+              9,
+              10,
+              15,
+              16,
+              18
+            ]
+          }
+        ],
+        "whole_pixels_changed_by_at_least_5_codes": 3482,
+        "maximum_abs_total_or_tagged_volume_residual_native": 0.00012721672641191617,
+        "final_total_volume_residual_native": 2.3e-05,
+        "final_native_rgb": [
+          1200,
+          600,
+          "a2543562a177cec5db97e27807469f9b5813159984c0430c4a812b65a56dd90d"
+        ],
+        "final_native_planes_sha256": {
+          "free_surface_um": "bc1e5e36c7bd7f38bde2db48211f635f2b4f897618cde4e120a229d9b4162269",
+          "amount": "1f921144e5322a2f33f9f67a6d8687edfe0c926ca1331b23768973a2f68884f4",
+          "tracer": "ebc472c25ce061ac94952a719a9eb314788a89929005e36f806b20b74dabe22b"
+        },
+        "final_inventory_json_sha256": "b2dd6688d11c7f77354c9798ad59f0bbdad6352f7b1e73089dec445f1786306d",
+        "pulls": [
+          {
+            "revision": 186,
+            "total_printed_native": 18.99523,
+            "tagged_printed_native": 18.921064573508254,
+            "tagged_held_native": 380.01565934944136,
+            "local_net_volume_mm3": 0.030216683469116695,
+            "local_net_tagged_volume_mm3": 0.030260193901580818
+          },
+          {
+            "revision": 187,
+            "total_printed_native": 4.54252,
+            "tagged_printed_native": 4.523377683980326,
+            "tagged_held_native": 375.49271652282374,
+            "local_net_volume_mm3": 0.003499357512742282,
+            "local_net_tagged_volume_mm3": 0.0034950581279814237
+          },
+          {
+            "revision": 188,
+            "total_printed_native": 8.57963,
+            "tagged_printed_native": 8.540314789047901,
+            "tagged_held_native": 366.95241997340923,
+            "local_net_volume_mm3": 1.0248138755559925e-05,
+            "local_net_tagged_volume_mm3": 9.887163219118522e-06
+          }
+        ]
+      }
+    }
+  }
+}
