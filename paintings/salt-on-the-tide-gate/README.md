@@ -35,3 +35,5 @@ python3 paint.py relief-replay render work/tide-gate-capture work/tide-gate-roll
 ```
 
 The study already defines the matching card (`blade`) and sponge. To replay either comparison, change the `tool` at revisions 23–25 to `blade` or `sponge` in a copy of the study. Render the full painting. In the finished journal, request the raking crop with `{"op":"observe","crop":[34,126,410,76],"light":{"azimuth_deg":315,"elevation_deg":24,"ambient":0.35}}`. [Brayer settings and motion](../../Tool-capabilities.md#roll-a-broad-oil-film-with-a-brayer) · [FFrames setup](../../integrations/fframes/README.md)
+
+The original commands, phase coupon, and measurements are recorded in the [standalone brayer experiment](https://github.com/HenryBranchAdams/bristle-paint/blob/f5d4e2af7bbaae7ae5a6882667e4b2c51a0b8269/outputs/paint-physics/Brayer.md).
