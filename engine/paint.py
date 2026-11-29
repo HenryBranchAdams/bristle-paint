@@ -33,6 +33,7 @@ import charge_discovery
 import gesture_discovery
 import preview_discovery
 from gesture_recovery import GestureValueError
+import passage_help
 import backings
 from film_view import FilmView
 from texture_replay import write_replay
@@ -464,8 +465,7 @@ def painting_operations(config):
              "preview-stroke", "keep-preview"]
     if "charge_calibration" in config:
         names.append("weigh")
-    canvas = config["canvas"]
-    if "ground_map" in canvas and min(canvas["width"], canvas["height"]) >= 2:
+    if passage_help.supports_relief(config["canvas"]):
         names.append("capture-relief")
     return names + list(STROKE_EDIT_EXAMPLES)
 
@@ -538,14 +538,6 @@ def painting_request(operation, config):
                     controls="Advance the painting's drying clock in seconds.")
     if operation == "inventory":
         return dict(example=dict(op="inventory"), returns="Retained paint. Pass brush or tool to inspect another implement.")
-    if operation == "observe":
-        card = dict(example=dict(op="observe", paint_summary=True),
-                    returns="A PNG of the current paint. A crop is [left, top, width, height] in native pixels.")
-        if "ground_map" in canvas:
-            card["light"] = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
-        return card
-    if operation == "measure":
-        return dict(example=dict(op="measure"), returns="A ZIP of native paint fields. Set crop to measure a region.")
     if operation == "preview-stroke":
         load = dict(op="load", color="#ad6343", amount=.8)
         return dict(example=dict(op="preview-stroke", variants=[dict(label="trial", actions=[load, example_stroke(canvas)])]),
@@ -555,14 +547,6 @@ def painting_request(operation, config):
     if operation == "keep-preview":
         return dict(request_from="variants[].keep or the single trial's keep",
                     returns="Saves the chosen actions together at the previewed head. A retry returns the saved revision.")
-    if operation == "weigh" and "charge_calibration" in config:
-        return dict(example=dict(op="weigh"), returns="Wet paint mass on the canvas and implements in mg.")
-    if operation == "capture-relief" and "ground_map" in canvas and min(w, h) >= 2:
-        return dict(example=dict(op="capture-relief", output="work/my-surface"),
-                    returns="Writes the recorded color, physical height and prepared ground for a fresh-oil Studio view.",
-                    still_command="python3 paint.py relief-replay still work/my-surface work/detail.png",
-                    journal_replay="python3 paint.py relief-replay capture JOURNAL CAPTURE --journal",
-                    movie_command="python3 paint.py relief-replay render CAPTURE MOVIE.mp4")
     if operation in STROKE_EDIT_EXAMPLES:
         return dict(example=dict(op=operation, stroke=example_stroke(canvas), **STROKE_EDIT_EXAMPLES[operation]),
                     returns="The edited stroke, ready to preview or paint.")
@@ -616,10 +600,6 @@ def operation_detail(operation, config, selector):
                     actions[0].update(selector)
             else:
                 card["example"]["stroke"] = stroke
-        elif operation == "carry":
-            card["example"] = dict(op="carry", brush_store=[selector["brush"], "tip"], after=0)
-        elif operation == "trace":
-            card["prerequisites"] = [f"Use context to find a saved brush stroke by {selector['brush']!r}; pass its revision as at."]
     elif operation in ("load", "stroke", "wipe", "inventory"):
         for name, spec in config.get("tools", {}).items():
             if spec["kind"] == "brayer":
@@ -643,6 +623,7 @@ def operation_detail(operation, config, selector):
         card.update(preview_discovery.keep_detail())
     else:
         card.update(discovery.session_detail(operation, config))
+    card.update(passage_help.reading_detail(operation, config, selector))
     return card
 
 
