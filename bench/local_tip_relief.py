@@ -19,7 +19,7 @@ from material_grid import regrid
 from oil_sheet_reference import color_chroma
 from pressure_cadence import wet_document
 from relief_displacement import kernel
-from restart import native_stream
+from restart import capture_paint_state, restore_paint_state
 from second_pull import image_at, study
 from shoreline_contact import FIXTURES, digest, read_study
 from thin_film_pressure import THIN, measures, settings
@@ -217,7 +217,7 @@ def compare(doc, samples, strengths, *, crop, prefix=1, wipe=None, target=None,
                 start(initial, case["actions"][0], wipe, target)
             initial.tracer_in_use = True
             parent = digest(initial, tool)
-            native_stream(initial, checkpoint, writing=True)
+            tracer = capture_paint_state(initial, checkpoint)
             blank = image_at(initial, rect)
             states = np.asarray(initial.hair_states(tool)).reshape(-1, len(HAIR_FIELDS))
             radii = states[:, HAIR_FIELDS.index("radius_px")]
@@ -227,8 +227,7 @@ def compare(doc, samples, strengths, *, crop, prefix=1, wipe=None, target=None,
                 for arm, gain in enumerate(strengths):
                     with Engine(case) as brush:
                         checkpoint.seek(0)
-                        native_stream(brush, checkpoint, writing=False)
-                        brush.tracer_in_use = True
+                        restore_paint_state(brush, checkpoint, tracer)
                         assert digest(brush, tool) == parent
                         configure(brush, pitch * grid, gain)
                         report = []

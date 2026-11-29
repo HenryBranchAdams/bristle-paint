@@ -21,7 +21,7 @@ from engine import Engine, NATIVE_ID
 from lift_gesture_replay import receiver_actions
 from material_grid import regrid
 from pose_clock import read_path, sample
-from restart import native_stream
+from restart import capture_paint_state, restore_paint_state
 from second_pull import study
 from shoreline_contact import FIXTURES, crop_fields, image, plane, read_study
 from terminal_lift import donor_balance
@@ -175,9 +175,9 @@ def compare(doc, output, name, prefix, indices, crops, *, pressure_diagnostic=Fa
         with TemporaryFile() as checkpoint, Engine(doc) as brush:
             for action in doc["actions"][:prefix]:
                 brush.apply(action)
-            native_stream(brush, checkpoint, True)
+            tracer = capture_paint_state(brush, checkpoint)
             return compare_at_pitches(doc, output, name, prefix, indices, crops,
-                                      pressure_diagnostic, checkpoint, brush.tracer_in_use)
+                                      pressure_diagnostic, checkpoint, tracer)
     return compare_at_pitches(doc, output, name, prefix, indices, crops, pressure_diagnostic)
 
 
@@ -211,8 +211,7 @@ def compare_at_pitches(doc, output, name, prefix, indices, crops, pressure_diagn
                         brush.apply(action)
                 else:
                     checkpoint.seek(0)
-                    native_stream(brush, checkpoint, False)
-                    brush.tracer_in_use = tracer
+                    restore_paint_state(brush, checkpoint, tracer)
                 starting = sha256(brush.pixels()[2]).hexdigest()
                 for (index, boundaries), bounds in zip(edits, crops, strict=True):
                     crop = tuple(v * scale for v in bounds)
