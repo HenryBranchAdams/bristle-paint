@@ -43,7 +43,7 @@ Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --
 {"op":"observe","crop":[45,55,155,90],"paint_summary":true}
 ```
 
-`load` defaults to replacement within the specified range, with any feathering at its edges. Paint outside the charged area stays on the brush. Use `mode: "topup"` to add paint within remaining capacity. Brush ranges follow the ferrule as it turns. A fractional `wipe` sends retained paint to disposal. Lifting from the canvas uses a `stroke`. A named knife or sponge accepts a simple color load. A pad acquires paint from the canvas. Wet tools accept whole-store fractional wipes and a single retained mixture per tool. Ferrule ranges and tip/coat controls are brush-specific, as are per-bristle traces.
+`load` defaults to replacement within the specified range, with any feathering at its edges. Paint outside the charged area stays on the brush. Use `mode: "topup"` to add paint within remaining capacity. Brush ranges follow the ferrule as it turns. A fractional `wipe` sends retained paint to disposal. Lifting from the canvas uses a `stroke`. A named knife or sponge accepts a simple color load. A pad acquires paint from the canvas. Wet tools accept whole-store fractional wipes. A knife, pad or sponge retains one mixture, while the brayer carries paint in separate bins around and across its cylinder. Ferrule ranges and tip/coat controls are brush-specific, as are per-bristle traces.
 
 ## Choose a panel and tools before painting
 
@@ -64,4 +64,26 @@ Save the example below as `kit.json` and run `python3 paint.py serve alternate.s
 
 Resume a saved journal with `python3 paint.py serve alternate.sqlite`. To reopen an exported study including its actions and custom material settings, use `--study`. Send `{"op":"capabilities","operation":"stroke"}` for examples of timed poses and a cubic path. A path accepts four cubic control points or a polyline, and a pressure value or a sequence of [fraction of travel, pressure] pairs. It also works inside `preview-stroke`.
 
-Set paint limits wet pickup. Continuous pressed brush returns remain experimental, so verify actual pickup before relying on carry. A brayer, dry graphite or charcoal, and removal of set paint are deferred. [Wet recipe controls](evaluation/wet-recipes/README.md#diagnose-a-weak-result) · [Tool roadmap](outputs/paint-physics/Roadmap.md)
+Set paint limits wet pickup. Continuous pressed brush returns remain experimental, so verify actual pickup before relying on carry. Dry graphite or charcoal and removal of set paint are deferred. [Wet recipe controls](evaluation/wet-recipes/README.md#diagnose-a-weak-result) · [Tool roadmap](outputs/paint-physics/Roadmap.md)
+
+## Roll a broad oil film with a brayer
+
+Add the following named tool to the `tools` object in a fresh `--setup` kit or a mapped `--study` without resting leveling. The setup is opt-in. Width is an integer from 1 to 160 native pixels and radius from 1 to 128 px. The 2 to 256 angular sectors each have one paint bin per pixel of width. Each bin has the same share of the total native-volume capacity. Compliance in micrometres ranges from 1 to 1000 and sets how far below the highest surface under the axle the brayer can bear at full pressure.
+
+```json
+{"brayer":{"kind":"brayer","width":40,"capacity":240,"rolling":{"version":1,"radius_px":10.185916357881302,"sectors":64,"compliance_um":100}}}
+```
+
+The cylinder starts at phase zero. This load marks sectors 8 through 15, counting from zero. Without `sectors` the load covers the whole cylinder. `amount` is the fraction of each selected bin's capacity. A replace load discards the old charge in those bins. A wipe removes the specified fraction from every bin and keeps the phase.
+
+```jsonl
+{"op":"load","id":"roll-load","tool":"brayer","color":"#c0aa83","amount":0.85,"sectors":[8,16]}
+{"op":"stroke","id":"roll-first","tool":"brayer","points":[[0,70,100,0.65,90],[700,200,100,0.65,90]],"preview":false}
+{"op":"stroke","id":"roll-lift","tool":"brayer","points":[[0,200,100,0,90],[130,70,160,0,90]],"preview":false}
+{"op":"stroke","id":"roll-print","tool":"brayer","points":[[0,70,160,0.65,90],[350,134,160,0.65,90]],"preview":false}
+{"op":"inventory","tool":"brayer"}
+```
+
+Give the axle an integer y position, angle 90° and zero lean. Horizontal travel rotates the cylinder without slip, including reverse travel. Two zero-pressure poses move it without turning. For a stationary touchdown or lift, put one endpoint at zero pressure. Contact at a site leaves some of that bin's existing paint and can pick up workable oil for a later print. Turning, sideways contact, slip, stationary pressure holds and pressure displacement are outside this model.
+
+`inventory` reports retained paint, tagged paint and `phase_px` as a distance along the circumference from zero. To compare marked returns, use `observe` with a native crop, `measure` for the tagged material field, or `relief-replay capture JOURNAL CAPTURE --journal` for the oil and height during rolling. Reopening or forking a journal reconstructs both phase and charge. Enable `--checkpoint-mib` to save them in a local restart checkpoint. [Salt on the Tide Gate study and replay](paintings/salt-on-the-tide-gate/README.md)

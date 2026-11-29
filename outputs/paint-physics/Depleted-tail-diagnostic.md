@@ -135,11 +135,12 @@ d=work/jamb-release
 e=outputs/paint-physics/evidence/depleted-tail
 mkdir -p "$d"
 printf '%s\n' '{"op":"quit"}' |
-  python3 paint.py serve "$d/source.sqlite" --study "$e/salt-on-the-jamb.study.json.gz" --context
+  python3 paint.py serve "$d/source.sqlite" --study "$e/salt-on-the-jamb.study.json.gz" --context > "$d/opening.json"
+source_head=$(python3 -c 'import json, sys; print(json.loads(sys.stdin.readline())["revision_id"])' < "$d/opening.json")
 python3 paint.py revise-strokes "$d/source.sqlite" "$d/edited" \
   --edits-file "$e/salt-on-the-jamb.edits.json" \
   --crop 291 135 49 96 --guard-crop 345 135 67 85 --full \
-  --if-revision-id 89d9f9caf742048f1ab03cfb6b8345653b8145d9e7b4460066c01ec17a9a4c4f
+  --if-revision-id "$source_head"
 ```
 
-The edited head at revision 188 is `0337aa95df2e1af09132c723fa226c88d035a11bbf2f893ce5966b74cceba476`. Use `paint.py measure` on the original and revised study at revisions 185, 186 and 188 to examine the amount and free-surface fields. Export the edited journal with `paint.py export "$d/edited/revised.sqlite" "$d/revised.study.json.gz"`. The alternate samplings use the existing `engine/material_grid.py` regrid and `bench/pressure_cadence.py` instrumentation on the last three measured pulls. The same six authored pressures are used at every sampling.
+Revision IDs include the engine identity of the newly created journal. The native receipt records the original run’s source and edited IDs and the RGB and material results to compare across compatible builds. Use `paint.py measure` on the original and revised study at revisions 185, 186 and 188 to examine the amount and free-surface fields. Export the edited journal with `paint.py export "$d/edited/revised.sqlite" "$d/revised.study.json.gz"`. The alternate samplings use the existing `engine/material_grid.py` regrid and `bench/pressure_cadence.py` instrumentation on the last three measured pulls. The same six authored pressures are used at every sampling.

@@ -321,6 +321,9 @@ struct Pose {
 #if __has_include("sponge_contact.inc")
 #define BRISTLE_SPONGE_CONTACT
 #endif
+#if __has_include("brayer_contact.inc")
+#define BRISTLE_BRAYER_CONTACT
+#endif
 // Compression relaxes over time. Bent wet hairs can keep their broad contact
 // direction for part of a moving lift even as the ferrule rolls away.
 struct ContactHistory {
@@ -3293,35 +3296,93 @@ int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capa
     if (!available || knife_profile < 0 || knife_profile > 2 || (kind != 0 && knife_profile != 0)) return -1;
     if (proportional_pickup && kind != 1) return -1;
     e->wet_tools.push_back({kind,width,depth,capacity,pattern_seed,{},knife_profile,profile_flex_um,
-                            proportional_pickup != 0});
+                            proportional_pickup != 0,{}});
     return int(e->wet_tools.size()-1);
+}
+static void discard_tool_paint(Engine &e, RidgeFlow::Mixture &retained, double fraction) {
+    e.waste += retained.amount*fraction;
+    e.wiped_tracer += retained.tag*fraction;
+    RidgeFlow::Mixture remaining;
+    remaining.add_fraction(retained,1.-fraction);
+    retained = remaining;
 }
 void bp_wipe_wet_tool(Engine *e, int index, double fraction) {
     auto &tool = e->wet_tools[index];
-    e->waste += tool.retained.amount*fraction;
-    e->wiped_tracer += tool.retained.tag*fraction;
-    RidgeFlow::Mixture remaining;
-    remaining.add_fraction(tool.retained,1.-fraction);
-    tool.retained = remaining;
+    if (tool.kind == brayer_kind) {
+        for (auto &bin : tool.brayer.bins)
+            discard_tool_paint(*e,bin,fraction);
+    } else {
+        discard_tool_paint(*e,tool.retained,fraction);
+    }
+}
+static void charge_tool_paint(Engine &e, RidgeFlow::Mixture &retained, double capacity,
+                              const Paint &sample, float tracer, double amount) {
+    const double charge = std::min(capacity*amount,capacity-retained.amount);
+    if (charge <= 0) return;
+    retained.add(sample,0.,charge,charge);
+    e.supplied += charge;
+    e.supplied_tracer += charge*tracer;
 }
 void bp_load_wet_tool(Engine *e, int index, uint32_t tint, double amount, float tracer, int replace) {
     auto &tool = e->wet_tools[index];
+    if (tool.kind == brayer_kind) return;
     if (replace) bp_wipe_wet_tool(e,index,1.);
-    const double charge = std::min(tool.capacity*amount,tool.capacity-tool.retained.amount);
-    if (charge <= 0) return;
     Color color = pigment(rgb(tint));
     color.tracer = tracer;
     Paint sample;
     sample.add(1.,color);
-    tool.retained.add(sample,0.,charge,charge);
-    e->supplied += charge;
-    e->supplied_tracer += charge*tracer;
+    charge_tool_paint(*e,tool.retained,tool.capacity,sample,tracer,amount);
+}
+int bp_add_brayer(Engine *e, int width, int sectors, double radius, double compliance, double capacity) {
+#ifdef BRISTLE_BRAYER_CONTACT
+    if (width < 1 || width > 160 || sectors < 2 || sectors > 256 ||
+        !(radius >= 1. && radius <= 128.) || !(compliance >= 1. && compliance <= 1000.) ||
+        !(capacity > 0. && std::isfinite(capacity)))
+        return -1;
+    WetTool tool{brayer_kind,0.,0.,capacity,0,{},0,0.,false,{}};
+    tool.brayer.width = width;
+    tool.brayer.sectors = sectors;
+    tool.brayer.circumference_px = 2. * std::acos(-1.) * radius;
+    tool.brayer.compliance_um = compliance;
+    try {
+        tool.brayer.bins.resize(size_t(width) * sectors);
+        e->wet_tools.push_back(std::move(tool));
+    } catch (const std::bad_alloc &) {
+        return -1;
+    }
+    return int(e->wet_tools.size()-1);
+#else
+    return -1;
+#endif
+}
+void bp_load_brayer(Engine *e, int index, uint32_t tint, double amount, float tracer,
+                    int replace, int first, int end) {
+    auto &tool = e->wet_tools[index];
+    auto &brayer = tool.brayer;
+    if (tool.kind != brayer_kind || first < 0 || end <= first || end > brayer.sectors) return;
+    Color color = pigment(rgb(tint));
+    color.tracer = tracer;
+    Paint sample;
+    sample.add(1.,color);
+    const double capacity = tool.bin_capacity();
+    for (int i = first * brayer.width; i < end * brayer.width; ++i) {
+        auto &bin = brayer.bins[i];
+        if (replace) discard_tool_paint(*e,bin,1.);
+        charge_tool_paint(*e,bin,capacity,sample,tracer,amount);
+    }
+}
+double bp_brayer_phase(const Engine *e, int index) {
+    return e->wet_tools[index].brayer.phase_px;
 }
 void bp_wet_tool_stats(const Engine *e, int index, double *out) {
     const auto &tool = e->wet_tools[index];
     out[0] = tool.retained.amount;
     out[1] = tool.retained.tag;
     out[2] = tool.capacity;
+    for (const auto &bin : tool.brayer.bins) {
+        out[0] += bin.amount;
+        out[1] += bin.tag;
+    }
 }
 void bp_wet_tool_stroke(Engine *e, int index, const Pose *poses, int count, Observer observe,
                         double interval) {

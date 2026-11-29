@@ -17,7 +17,7 @@ class Capabilities(unittest.TestCase):
         self.assertIn('"op":"capabilities"', cli("serve", "--help").stdout)
         fresh = catalog["fresh_study"]
         self.assertEqual(fresh["format"], "bristle-paint/2")
-        self.assertCountEqual(fresh["tool_kinds"], ["knife", "pad", "sponge"])
+        self.assertCountEqual(fresh["tool_kinds"], ["knife", "pad", "sponge", "brayer"])
         self.assertCountEqual(fresh["knife_profiles"], ["card", "compliant_edge"])
         self.assertCountEqual(fresh["brush_profiles"], ["firm-sparse-v1", "compliant-dense-v1"])
         with TemporaryDirectory() as temp:
