@@ -34,7 +34,7 @@ from texture_replay import write_replay
 import relief_replay
 from brush_path import cubic_centerline, timed_path
 from studio_setup import apply_setup
-from restart import MIB, native_stream, restore_checkpoint, save_checkpoint
+from restart import MIB, capture_paint_state, restore_checkpoint, restore_paint_state, save_checkpoint
 
 # The layer observer adds a readout to the accepted paint simulation. Old journals retain
 # their original chain roots, including when an artist forks or appends an action.
@@ -996,19 +996,18 @@ class Session:
                 self.check_edit_head(revision_guard, message.get("if_revision_id"))
                 self.sync()
                 reference = self.engine
-                revision, digest, tagged = self.revision, self.digest, reference.tracer_in_use
+                revision, digest = self.revision, self.digest
                 rectangle = reference.rectangle(crop)
                 before = reference.pixels(crop, light=light)
                 paint_before = paint_summary(reference, crop)
                 if guard is not None:
                     guard_rgb = reference.pixels(guard, light=light)[2]
                     guard_state = {key: reference.surface(key, guard) for key in guard_fields}
-                native_stream(reference, snapshot, True)
+                tracer_in_use = capture_paint_state(reference, snapshot)
             for variant in variants:
                 snapshot.seek(0)
                 with session_engine(self.config) as trial:
-                    native_stream(trial, snapshot, False)
-                    trial.tracer_in_use = tagged
+                    restore_paint_state(trial, snapshot, tracer_in_use)
                     for action in variant["actions"]:
                         trial.apply(action)
                     after = trial.pixels(crop, light=light)[2]

@@ -1,4 +1,4 @@
-"""Local, exact-build checkpoints of a verified session at an action boundary."""
+"""Stream paint state at action boundaries and verify local disk checkpoints."""
 
 from contextlib import suppress
 import ctypes as ct
@@ -42,6 +42,18 @@ def native_stream(engine, stream, writing):
         raise ValueError("invalid native checkpoint")
 
 
+def capture_paint_state(engine, stream):
+    """Write native state and return the tracer reporting flag to save with it."""
+    native_stream(engine, stream, writing=True)
+    return engine.tracer_in_use
+
+
+def restore_paint_state(engine, stream, tracer_in_use):
+    """Read captured state into a compatible engine and restore tracer reporting."""
+    native_stream(engine, stream, writing=False)
+    engine.tracer_in_use = tracer_in_use
+
+
 class BudgetedPayload:
     def __init__(self, stream, limit):
         self.stream = stream
@@ -72,9 +84,9 @@ def save_checkpoint(path, engine, *, budget, binary, identity, root, revision, r
             stream.seek(HEADER_BYTES)
             payload = BudgetedPayload(stream, capacity - HEADER_BYTES)
             with gzip.GzipFile(filename="", fileobj=payload, mode="wb", compresslevel=1, mtime=0) as compressed:
-                native_stream(engine, compressed, True)
+                tracer_in_use = capture_paint_state(engine, compressed)
             metadata = dict(revision=revision, revision_id=revision_id, root=root, identity=identity,
-                            binary=binary, tracer=engine.tracer_in_use,
+                            binary=binary, tracer=tracer_in_use,
                             size=payload.size, sha256=payload.digest.hexdigest())
             header = MAGIC + json.dumps(metadata, separators=(",", ":"), ensure_ascii=True).encode("ascii")
             if len(header) > HEADER_BYTES:
@@ -143,8 +155,7 @@ def restore_checkpoint(path, *, budget, identity, root, events, create_engine, b
         engine = create_engine()
         try:
             with gzip.GzipFile(fileobj=stream, mode="rb") as compressed:
-                native_stream(engine, compressed, False)
-            engine.tracer_in_use = metadata["tracer"]
+                restore_paint_state(engine, compressed, metadata["tracer"])
         except BaseException:
             engine.close()
             raise
