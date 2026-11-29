@@ -19,7 +19,7 @@ export function refreshRelief(geometry: BufferGeometry, surface: Surface, flat: 
   const heights = surface.heights
   const { ground, restoredGround } = surface
   const height = restore && ground && restoredGround
-    ? (site: number) => heights[site] - ground[site] + restoredGround[site]
+    ? (site: number) => Math.fround(heights[site] - ground[site] + restoredGround[site])
     : (site: number) => heights[site]
   for (let j = top; j <= bottom; j++) {
     const sy = oy + Math.max(0, Math.min(h - 1, j - 1))

@@ -224,7 +224,7 @@ impl Archive {
                     let depth = *height - prepared.original[site];
                     rgb.extend_from_slice(&[0, finish.roughness_byte(depth), 0]);
                     if let Some(restored) = &prepared.restored {
-                        *height = depth + restored[site];
+                        *height = restored_height(*height, prepared.original[site], restored[site]);
                     }
                 }
             }
@@ -250,6 +250,11 @@ struct PaintTile {
     geometry: Arc<Geometry>,
     color: Vec<u8>,
     roughness: Option<Vec<u8>>,
+}
+
+fn restored_height(surface: f32, original: f32, replacement: f32) -> f32 {
+    // Keep the measured thickness until the single rounding to the output grid.
+    (f64::from(surface) - f64::from(original) + f64::from(replacement)) as f32
 }
 
 fn geometry(
@@ -631,6 +636,17 @@ fn paint_mesh(geometry: Arc<Geometry>, texture: Arc<Texture>) -> Node {
 mod tests {
     use super::albedo::{Patch, Raster};
     use super::*;
+
+    #[test]
+    fn round_restored_height_once_on_the_native_grid() {
+        // Cutbank revision 51, pixel (1, 0); rounding the intermediate depth shifts the result one ULP.
+        let height = restored_height(
+            f32::from_bits(0x4240_0d55),
+            f32::from_bits(0xc19b_212c),
+            f32::from_bits(0xc160_543d),
+        );
+        assert_eq!(height.to_bits(), 0x4255_88dc);
+    }
     use fframes::three_d::{Camera, Light, Renderer, ToneMapping};
 
     #[test]

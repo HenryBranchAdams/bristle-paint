@@ -26,7 +26,7 @@ python ../visual-engine-old/evaluation/evaluate.py run work/historical visual-co
 python evaluation/visual_cases.py packet work/historical work/native work/engine-packet
 ```
 
-**Fixed native.** Supply the same native receipt twice and select each viewer checkout. Both receive identical wire bytes, camera, viewport, DPR and light settings. Each viewer uses its own dependencies. The driver uses the public viewer API, the locked Three.js renderer and Chromium's ANGLE SwiftShader backend. Version, source digests and measured WebGL backend are in the reveal. To exercise the built-in flat diagnostic across the corpus, use `--flat` with a single receipt on both sides.
+**Fixed native.** Supply the same native receipt twice and select each viewer checkout. Both receive identical recorded pigment and free-surface height, camera, viewport, DPR and light settings. A viewer with BRSL v2 support also receives the registered ground from the paired measurement. Historical viewers use the original v1 snapshot. Each viewer uses its own dependencies. The driver uses the public viewer API, the locked Three.js renderer and Chromium's ANGLE SwiftShader backend. Version, source digests and measured WebGL backend are in the reveal. To exercise the built-in flat diagnostic across the corpus, use `--flat` with a single receipt on both sides.
 
 ```sh
 git worktree add --detach ../visual-viewer-old bdd714e421a2b7ee10f3a6cc83323779fe2ff8e2

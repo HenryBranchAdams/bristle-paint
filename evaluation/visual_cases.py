@@ -19,7 +19,6 @@ import evaluate as ev
 from engine import Engine, ENGINE_ID, encode, png
 from measurement import write_measurement
 from native_surface import decode, encode as wire_encode, extract
-from replay_ground import restored_full_scan
 from paint import revision_id
 
 RUBRIC = {
@@ -87,7 +86,7 @@ def render(viewer, jobs, temp, label):
     receipt = subprocess.check_output(["node", driver, viewer, jobfile], text=True)
     result = json.loads(receipt)
     paths = [viewer / "package-lock.json", *sorted((viewer / "src").glob("*.ts")),
-             *sorted((viewer / "src").glob("render-profiles.json"))]
+             *sorted((viewer / "src").glob("*.json"))]
     result.update(
         viewer_commit=subprocess.check_output(
             ["git", "-C", viewer, "rev-parse", "HEAD"], text=True
@@ -109,6 +108,7 @@ def snapshots_match(a, b):
 
 
 def prepare_side(wire, record, rev, stem, output):
+    from replay_ground import restored_full_scan
     import numpy as np
     from PIL import Image
 
@@ -169,9 +169,12 @@ def prepare_side(wire, record, rev, stem, output):
     measured = ground.tobytes()
     restored = s.restored_ground if s.restored_ground is not None else restored_full_scan(measured, s.layout)
     prepared = replace(s, ground=measured, restored_ground=restored)
-    stem.with_suffix(".prepared.brsl").write_bytes(wire_encode(prepared))
+    payload = wire_encode(prepared)
+    stem.with_suffix(".prepared.brsl").write_bytes(payload)
     evidence["ground_sha256"] = ev.sha(measured)
-    return s, evidence
+    evidence["prepared_wire_sha256"] = ev.sha(payload)
+    evidence["restored_ground_sha256"] = ev.sha(restored) if restored is not None else None
+    return prepared, evidence
 
 
 def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
@@ -282,6 +285,11 @@ def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
         ]
         if route == "fixed-actions" and profiles[0] != profiles[1]:
             raise ValueError("fixed-actions renderer profiles differ")
+        for info, _ in pairs:
+            info["wire_version"] = [2 if profile["preparedGround"] else 1 for profile in profiles]
+            for side, version in enumerate(info["wire_version"]):
+                if version == 2:
+                    info["wire_sha256"][side] = info["evidence"][side]["prepared_wire_sha256"]
         same = stems[0].with_suffix(".rake.png").read_bytes()
         if (
             same != tie_stem.with_suffix(".rake.png").read_bytes()
@@ -298,6 +306,7 @@ def packet(base, candidate, output, viewer, candidate_viewer=None, flat=False):
                         flat_height=[False, kind == "flat-height"],
                         evidence=[original["evidence"][0]] * 2,
                         wire_sha256=[original["wire_sha256"][0]] * 2,
+                        wire_version=[original["wire_version"][0]] * 2,
                         changed_rgb_sites=0,
                         max_height_delta_um=0,
                     ),

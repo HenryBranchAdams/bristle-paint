@@ -29,9 +29,9 @@ def frozen_replay(directory, state):
 
     def record(writer):
         ground = {}
-        if state.ground is not None:
+        if getattr(state, "ground", None) is not None:
             ground["ground_f32le"] = writer.ground(state.ground)
-        if state.restored_ground is not None:
+        if getattr(state, "restored_ground", None) is not None:
             ground["restored_ground_f32le"] = writer.ground(state.restored_ground)
         writer.frame(state.rgb, state.height, dict(
             revision=stamp.revision, native_ms=stamp.native_ms, local_ms=0, phase="start",
@@ -108,7 +108,8 @@ def study(output, native, *, browser_only=False):
         case_dir = output / case
         case_dir.mkdir()
         state, provenance = prepare_side(wire, record, rev, case_dir / "native", output)
-        altered = replace(state, layout=replace(state.layout, epoch="studio-replacement-v1"))
+        altered = replace(state, layout=replace(state.layout, epoch="studio-replacement-v1"),
+                          ground=None, restored_ground=None)
         replacement = case_dir / "replacement.brsl"
         replacement.write_bytes(encode(altered))
         bundle = case_dir / "native-replay"

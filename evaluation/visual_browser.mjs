@@ -42,6 +42,7 @@ try {
   await page.goto(server.resolvedUrls.local[0] + 'review.html')
   const prepared = await page.evaluate(async () => (await import('/src/index.ts')).maxSurfaceVersion >= 2)
   const profile = {
+    preparedGround: prepared,
     camera: { tilt: 12, azimuth: 318, zoom: 1 },
     aim: 'center of full native canvas', fovDegrees: 26,
     light: { azimuth: 315, elevation: 23, key: 2.2, fill: 0.75 },
