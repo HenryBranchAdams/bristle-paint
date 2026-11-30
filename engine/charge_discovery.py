@@ -6,7 +6,7 @@ import re
 from typing import Any
 
 from configuration_help import quantity
-from journal_discovery import (HEAD_FIELDS, MARKS, default_brush, edit_fields, implement_operations,
+from journal_discovery import (BRUSH_MARKS, HEAD_FIELDS, MARKS, brush_family, default_brush, edit_fields, implement_operations,
                                lookup, name_field, request_schema, required_selector, unknown_field)
 
 
@@ -16,8 +16,10 @@ PROFILE_MARKS = {
     "card": "The card edge leaves a fuller band over set relief.",
     "compliant_edge": "The compliant edge lays a thinner film over set relief.",
 }
+BLEND_MARK = "Move workable paint along the stroke. A stationary brush or a passage with no workable paint leaves the paint in place."
+BLEND_CHARGE = "This stroke uses paint on the canvas. The brush keeps its retained charge during the stroke."
 CHARGE = {
-    "flat": "Load the selected ferrule range. Bristles retain paint in the tip, belly, outer coat and pockets. "
+    "brush": "Load the selected ferrule range. Bristles retain paint in the tip, belly, outer coat and pockets. "
             "A stroke releases paint and can pick up wet color. Wipe discards a fraction from the selected bristles.",
     "knife": "Load the blade with one mixture. A stroke lays that paint or scrapes up wet paint from the canvas. "
              "Wipe discards a fraction of the retained mixture.",
@@ -33,7 +35,12 @@ CHARGE = {
 def fresh_implement_families() -> dict:
     routes = {}
     for family, purpose in MARKS.items():
-        field = "brushes" if family == "flat" else f"tools.{family}"
+        if family == "flat":
+            field = "brushes"
+        elif family in BRUSH_MARKS:
+            field = "brush_heads"
+        else:
+            field = f"tools.{family}"
         routes[family] = dict(purpose=purpose, lookup=lookup(configuration="setup", field=field))
     return routes
 
@@ -48,12 +55,16 @@ def implement_summary(config: dict, selector: dict) -> dict:
             result["profile"] = profile
     else:
         name = selector["brush"]
-        family = "flat"
+        family = brush_family(config, name)
         profile = config.get("brush_profiles", {}).get(name)
         result = dict(family=family, width_px=config["brushes"][name], profile=profile,
                       is_default_brush=name == default_brush(config))
-    purpose = MARKS[family]
-    if profile in PROFILE_MARKS:
+        if family != "flat":
+            result["head"] = config["brush_heads"][name]
+        if name in config.get("brush_blend", {}):
+            result["blend"] = config["brush_blend"][name]
+    purpose = BLEND_MARK if "blend" in result else MARKS[family]
+    if "blend" not in result and profile in PROFILE_MARKS:
         purpose += " " + PROFILE_MARKS[profile]
     return dict(result, purpose=purpose)
 
@@ -72,7 +83,12 @@ def implement_card(config: dict, selector: dict, brush_edits: dict) -> dict:
     family = summary["family"]
     settings = (config["tools"][selector["tool"]] if "tool" in selector
                 else dict(width=summary["width_px"], profile=summary["profile"]))
-    return dict(**selector, **summary, settings=settings, charge=CHARGE[family],
+    if "head" in summary:
+        settings["head"] = summary["head"]
+    if "blend" in summary:
+        settings["blend"] = summary["blend"]
+    charge = BLEND_CHARGE if "blend" in summary else CHARGE["brush" if "brush" in selector else family]
+    return dict(**selector, **summary, settings=settings, charge=charge,
                 operations={op: lookup(operation=op, **selector) for op in implement_operations(family, brush_edits)})
 
 
@@ -173,7 +189,7 @@ def charge_schema(operation: str, config: dict, selector: dict | None = None, *,
     if "tool" not in selector:
         brushes = config["brushes"]
         default = default_brush(config)
-        description = f"Name of a saved flat brush. Omit both selectors to use {default!r}."
+        description = f"Name of a saved brush. Omit both selectors to use {default!r}."
         if "brush" in selector:
             props["brush"] = dict(const=selector["brush"], description=description)
         else:

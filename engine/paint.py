@@ -55,8 +55,10 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 # Record a superseded build in the group that matches the settings it could save.
-# A compatible build that supported brayers belongs in BRAYER_JOURNAL_ENGINES.
-BRAYER_JOURNAL_ENGINES = ()
+# BRAYER_JOURNAL_ENGINES covers builds with brayers that predate named brush heads.
+BRAYER_JOURNAL_ENGINES = (
+    "8933e63873ab6f704a03e5cc532c87c9fce988d81910a19689d6ab0d2cbe1244",  # before named brush heads
+)
 COAT_EXTINCTION_JOURNAL_ENGINES = (
     "28e24c0514c7b84721c2e193e9bc240f9c57836ce03640a61ee80c90f40d5062",  # d752085
 )
@@ -333,15 +335,22 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, *BRAYER_JOURNAL_ENGINES):
+    if saved_engine == ENGINE_ID:
         return
-    if saved_engine in (*COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
-        if any(spec["kind"] == "brayer" for spec in config.get("tools", {}).values()):
-            raise ValueError("session configuration uses a brayer unavailable in its saved kernel")
+    if saved_engine not in (*BRAYER_JOURNAL_ENGINES, *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
+        raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
+    if "brush_heads" in config:
+        raise ValueError("session configuration uses brush_heads unavailable in its saved kernel")
+    if "brush_blend" in config:
+        raise ValueError("session configuration uses brush_blend unavailable in its saved kernel")
+    if config["canvas"].get("light", {}).get("model"):
+        raise ValueError("session configuration uses a surface light model unavailable in its saved kernel")
+    if saved_engine in BRAYER_JOURNAL_ENGINES:
+        return
+    if any(spec["kind"] == "brayer" for spec in config.get("tools", {}).values()):
+        raise ValueError("session configuration uses a brayer unavailable in its saved kernel")
     if saved_engine in COAT_EXTINCTION_JOURNAL_ENGINES:
         return
-    if saved_engine not in PRE_EXTINCTION_JOURNAL_ENGINES:
-        raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
     if "coat_extinction" in config:
         raise ValueError("session configuration uses coat_extinction unavailable in its saved kernel")
     if saved_engine == PRE_PAD_ALLOCATION_ENGINE:
@@ -562,7 +571,8 @@ def operation_detail(operation, config, selector):
                                        "unknown_operation", "operation")
     card = dict(operation=operation, **discovery.operation_summary(operation), **painting_request(operation, config))
     if selector:
-        family = config["tools"][selector["tool"]]["kind"] if "tool" in selector else "flat"
+        family = (config["tools"][selector["tool"]]["kind"] if "tool" in selector
+                  else discovery.brush_family(config, selector["brush"]))
         if operation not in discovery.implement_operations(family, BRUSH_STROKE_EDITORS):
             if family == "pad" and operation == "load":
                 raise discovery.DiscoveryError("a wiping pad acquires its load from the canvas", "unsupported_implement", "tool",
@@ -570,6 +580,10 @@ def operation_detail(operation, config, selector):
             raise discovery.DiscoveryError(f"{operation} does not select a {family}", "unsupported_implement", "operation",
                                            discovery.lookup(**selector))
         card.update(selector, family=family)
+        if "brush" in selector and selector["brush"] in config.get("brush_heads", {}):
+            card["head"] = config["brush_heads"][selector["brush"]]
+            if operation == "stroke":
+                card["controls"] = discovery.MARKS[family]
         if operation in ("load", "stroke", "wipe", "inventory"):
             if family == "brayer":
                 name = selector["tool"]
@@ -596,6 +610,12 @@ def operation_detail(operation, config, selector):
                 card.setdefault("brayers", {})[name] = brayer_example(operation, name, spec, config["canvas"])
     if operation == "stroke":
         card.update(gesture_discovery.stroke_detail(config, selector))
+        if "tool" not in selector:
+            brush = selector.get("brush", discovery.default_brush(config))
+            blend = config.get("brush_blend", {}).get(brush)
+            if blend is not None:
+                card["blend"] = blend
+                card["controls"] = charge_discovery.BLEND_MARK + " " + charge_discovery.BLEND_CHARGE
     elif operation in STROKE_EDITS:
         required, optional = BRUSH_STROKE_EDITORS[operation][1:] if operation != "resample" else ((), ("hz",))
         card.update(gesture_discovery.edit_detail(operation, config, selector, required, optional))
@@ -669,6 +689,10 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             tools=config.get("tools", {}),
             calibrated_charge="charge_calibration" in config,
         )
+        for name, head in config.get("brush_heads", {}).items():
+            saved["brushes"][name]["head"] = head
+        for name, blend in config.get("brush_blend", {}).items():
+            saved["brushes"][name]["blend"] = blend
         if "coat_extinction" in config:
             saved["coat_extinction"] = config["coat_extinction"]
         if "ground_map" in canvas:
@@ -694,8 +718,11 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
                               wet_tool_width_and_depth_px=[4, 1024],
                               wet_tool_width_and_depth_kinds=["knife", "pad", "sponge"],
                               example={"canvas":{"width":420, "height":300, "paper":"#384542"},
-                                       "brushes":{"flat":60, "detail":2.5}}, optional=["brush_profiles","tools"]),
+                                       "brushes":{"flat":60, "detail":2.5}},
+                              optional=["brush_profiles", "brush_heads", "brush_blend", "tools"]),
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
+            brush_heads=list(runtime.BRUSH_HEADS),
+            brush_blend=configuration_request("setup", "brush_blend"),
             tool_kinds=list(runtime.WET_TOOL_KINDS),
             brayer=dict(condition="Configure explicitly on a mapped ground without resting leveling.",
                         example={"kind":"brayer", "width":40, "capacity":240,
@@ -1999,7 +2026,7 @@ def main():
     orient.add_argument("output",type=Path)
     orient.add_argument("--rotation-fraction",type=float,required=True,help="0 holds the initial angle, 1 follows every recorded turn")
     orient.add_argument("--at",type=int,help="stroke revision, defaults to the last stroke")
-    turn = sub.add_parser("turn-lift", help="rotate the flat in the canvas plane during its final contact run")
+    turn = sub.add_parser("turn-lift", help="rotate the brush in the canvas plane during its final contact run")
     turn.add_argument("study", type=Path)
     turn.add_argument("output", type=Path)
     turn.add_argument("--degrees", type=float, required=True)
@@ -2053,7 +2080,7 @@ def main():
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
     start.add_argument("--oil-fast",action="store_true",help="use the standard oil flat, also the default for a new journal")
     s.add_argument("--setup", metavar="JSON_OR_FILE",
-                   help="choose a blank studio canvas (width, height, paper) and named brushes, brush_profiles or tools")
+                   help="choose a blank studio canvas and named brushes, brush_heads, brush_profiles, brush_blend or tools")
     s.add_argument("--ground-peak-control", action="store_true",
                    help=argparse.SUPPRESS)
     s.add_argument("--scumble-relief", action="store_true",

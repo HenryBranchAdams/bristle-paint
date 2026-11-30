@@ -224,7 +224,7 @@ class ChargeDiscovery(unittest.TestCase):
     def test_choose_by_mark_width_and_profile_or_follow_the_family_to_a_fresh_kit(self):
         fresh = json.loads(cli("capabilities").stdout)
         families = fresh["fresh_study"]["implement_families"]
-        self.assertEqual(set(families), {"flat", "knife", "pad", "sponge", "brayer"})
+        self.assertEqual(set(families), {"flat", "round", "filbert", "rake", "fan", "liner", "oil-flat", "knife", "pad", "sponge", "brayer"})
         self.assertIn("lift", families["pad"]["purpose"].lower())
         self.assertEqual(fresh["implements"]["flat"]["profile"], None)
         with TemporaryDirectory() as folder:
@@ -255,7 +255,9 @@ class ChargeDiscovery(unittest.TestCase):
                         self.assertIn("discard", card["charge"].lower())
             _, *setup = exchange(journal, *(family["lookup"] for family in families.values()))
             for name, guide in zip(families, setup, strict=True):
-                field = "brushes" if name == "flat" else "tools." + name
+                field = {"flat": "brushes", "round": "brush_heads", "filbert": "brush_heads",
+                         "rake": "brush_heads", "fan": "brush_heads",
+                         "liner": "brush_heads", "oil-flat": "brush_heads"}.get(name, "tools." + name)
                 self.assertEqual((guide["configuration"], guide["field"]), ("setup", field))
                 self.assertEqual(guide["input_schema"]["type"], "object")
 

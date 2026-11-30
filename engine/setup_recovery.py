@@ -97,9 +97,10 @@ def related_field(setup, starter):
     if panel.get("width", defaults["width"]) * panel.get("height", defaults["height"]) > MAX_PANEL_CELLS:
         return "canvas", "canvas"
     brushes = setup.get("brushes", starter["brushes"])
-    for name in setup.get("brush_profiles", {}):
-        if name not in brushes:
-            return f"brush_profiles.{name}", "brush_profiles"
+    for field in ("brush_profiles", "brush_heads", "brush_blend"):
+        for name in setup.get(field, {}):
+            if name not in brushes:
+                return f"{field}.{name}", field
     for name, tool in setup.get("tools", {}).items():
         if name in brushes:
             return f"tools.{name}", "tools"
@@ -114,8 +115,16 @@ def related_field(setup, starter):
     return None
 
 
+def brush_blend_rate_field(message):
+    field = message.partition(" ")[0]
+    if re.fullmatch(r"brush_blend\.[A-Za-z0-9_-]{1,64}\.transfer_rate", field):
+        return field, "brush_blend.<name>.transfer_rate"
+    return None
+
+
 def setup_rejection(setup, starter, error):
-    found = rejected_field(setup_schema(starter), setup) or related_field(setup, starter)
+    found = (brush_blend_rate_field(str(error)) or rejected_field(setup_schema(starter), setup)
+             or related_field(setup, starter))
     if found is None:
         return None
     path, help_path = found

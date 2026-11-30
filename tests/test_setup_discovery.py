@@ -28,9 +28,15 @@ class SetupDiscovery(unittest.TestCase):
         schema = offline({"configuration": "setup"})["input_schema"]
         validator = Draft202012Validator(schema)
         pad = dict(kind="pad", width=4, depth=4, capacity=4)
+        blend = dict(version=1, span=1, length=.7, travel_gain=.7, falloff=2, leading_bias=.2)
         cases = [
             ({"brush_profiles": {"rake": "firm-sparse-v1"}}, False),
             ({"tools": {"flat": pad}}, False),
+            ({"brush_heads": {"missing": "round-v1"}}, False),
+            ({"brush_heads": {"flat": "round-v1"}}, True),
+            ({"brushes": {"petal": 8}, "brush_heads": {"petal": "filbert-v1"}}, True),
+            ({"brush_blend": {"missing": blend}}, False),
+            ({"brush_blend": {"flat": blend}}, True),
             ({"brush_profiles": {"flat": "firm-sparse-v1"}, "tools": {"lift": pad}}, True),
             ({"brushes": {"rake": 8}, "brush_profiles": {"rake": "firm-sparse-v1"}, "tools": {"flat": pad}}, True),
         ]
@@ -74,13 +80,46 @@ class SetupDiscovery(unittest.TestCase):
             self.assertEqual(live_card, card)
             self.assertEqual(offline(lookup, journal), card)
 
+    def test_named_heads_survive_setup_export_and_focused_brush_lookups(self):
+        kit = {"canvas": {"width": 48, "height": 24},
+               "brushes": {"point": 8, "petal": 12, "teeth": 16, "feather": 20, "needle": 6, "ribbon": 12, "turn": 12, "plain": 8},
+               "brush_heads": {"point": "round-v1", "petal": "filbert-v1", "teeth": "rake-v1", "feather": "fan-v1",
+                               "needle": "liner-v1", "ribbon": "oil-flat-v1", "turn": "oil-flat-v2"},
+               "brush_profiles": {"petal": "compliant-dense-v1"}}
+        with TemporaryDirectory() as folder:
+            journal, study = Path(folder) / "heads.sqlite", Path(folder) / "study.json"
+            ready, = exchange(journal, options=("--setup", json.dumps(kit)))
+            _, directory = exchange(journal, ready["discover"])
+            self.assertEqual(ready["settings"]["brush_heads"], kit["brush_heads"])
+            self.assertNotIn("head", directory["saved_journal"]["brushes"]["plain"])
+            self.assertEqual(directory["implements"]["plain"]["family"], "flat")
+            for name, head in kit["brush_heads"].items():
+                with self.subTest(name=name):
+                    expected_family = {"point": "round", "petal": "filbert", "teeth": "rake", "feather": "fan",
+                                       "needle": "liner", "ribbon": "oil-flat", "turn": "oil-flat"}[name]
+                    saved = directory["saved_journal"]["brushes"][name]
+                    self.assertEqual(saved, {"width": kit["brushes"][name], "head": head,
+                                             "profile": kit["brush_profiles"].get(name)})
+                    overview = directory["implements"][name]
+                    self.assertEqual((overview["family"], overview["head"]), (expected_family, head))
+                    card = offline(overview["lookup"], journal)
+                    self.assertEqual(card["settings"], saved)
+                    for op in ("load", "stroke", "trace", "carry"):
+                        self.assertIn(op, card["operations"])
+                    stroke = offline(card["operations"]["stroke"], journal)
+                    self.assertEqual((stroke["head"], stroke["family"]), (head, expected_family))
+            cli("export", journal, study)
+            self.assertEqual(json.loads(study.read_bytes())["brush_heads"], kit["brush_heads"])
+
     def test_every_compact_setting_is_reachable_with_family_specific_limits(self):
         # Independent inventory of inputs accepted by --setup.
         children = {
-            "": {"canvas", "brushes", "brush_profiles", "tools"},
+            "": {"canvas", "brushes", "brush_heads", "brush_profiles", "brush_blend", "tools"},
             "canvas": {"width", "height", "origin", "paper"},
             "canvas.origin": {"0", "1"},
-            "brushes": {"<name>"}, "brush_profiles": {"<name>"},
+            "brushes": {"<name>"}, "brush_profiles": {"<name>"}, "brush_heads": {"<name>"},
+            "brush_blend": {"<name>"},
+            "brush_blend.<name>": {"version", "span", "length", "travel_gain", "falloff", "leading_bias", "transfer_rate"},
             "tools": {"knife", "pad", "sponge", "brayer"},
             "tools.knife": {"kind", "width", "depth", "capacity", "profile", "profile_version", "profile_flex_um"},
             "tools.pad": {"kind", "width", "depth", "capacity", "pickup_allocation"},
@@ -141,6 +180,9 @@ class SetupDiscovery(unittest.TestCase):
                     ({"tools": {"press": dict(roller, rolling={})}}, "tools.press.rolling.version",
                      ("setup", "tools.brayer.rolling.version")),
                     ({"brush_profiles": {"absent": "firm-sparse-v1"}}, "brush_profiles.absent", ("setup", "brush_profiles")),
+                    ({"brush_heads": {"absent": "round-v1"}}, "brush_heads.absent", ("setup", "brush_heads")),
+                    ({"brush_heads": {"flat": "pointed"}}, "brush_heads.flat", ("setup", "brush_heads.<name>")),
+                    ({"brush_blend": {"flat": {"version": 1}}}, "brush_blend.flat.span", ("setup", "brush_blend.<name>.span")),
                     ({"canvas": {"paper": "purple"}}, "canvas.paper", ("setup", "canvas.paper")),
                     ({"open_seconds": 9}, "open_seconds", ("study", "open_seconds"))]:
                 with self.subTest(field=field):

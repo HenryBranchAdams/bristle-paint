@@ -193,7 +193,7 @@ def set_pressure(stroke, config, peak):
 
 
 def move_stroke(stroke, config, by_widths):
-    """Translate the commanded path in canvas axes, using this flat's width as the unit."""
+    """Translate the commanded path in canvas axes, using this brush's width as the unit."""
     if not isinstance(stroke, dict) or stroke.get("op") != "stroke":
         raise ValueError("provide a stroke to move")
     fields(stroke, BRUSH_STROKE_FIELDS, "stroke")

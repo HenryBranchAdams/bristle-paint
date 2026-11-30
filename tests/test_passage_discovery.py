@@ -1,5 +1,6 @@
 """Inspect paint by following the requests advertised by a live journal."""
 import json
+from importlib.util import find_spec
 from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
@@ -72,6 +73,38 @@ class PassageDiscovery(unittest.TestCase):
         width, height = summary["crop"][2:]
         png = Path(reading["image"]).read_bytes()
         self.assertEqual(struct.unpack(">II", png[16:24]), ((width + 1) // 2, (height + 1) // 2))
+
+    @unittest.skipUnless(find_spec("jsonschema"), "requires the evaluation environment's jsonschema")
+    def test_oil_relief_observe_schema_agrees_with_light_validation(self):
+        from jsonschema import Draft202012Validator
+
+        directory = self.open_study(mapped=True)
+        stroke = self.paint_passage()
+        card = self.card(directory, "observe")
+        schema = card["input_schema"]
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        legacy, relief = schema["properties"]["light"]["examples"]
+        bare_model = dict(legacy, model="oil-relief-v1")
+        samples = [(None, None), (legacy, None), (relief, None),
+                   (dict(relief, slope_gain=0, wet_depth_um=.01), None),
+                   (dict(relief, slope_gain=32, wet_depth_um=1000), None),
+                   (dict(legacy, wet_depth_um=12), "wet_depth_um"),
+                   (dict(bare_model, wet_depth_um=12), "slope_gain"),
+                   (dict(bare_model, slope_gain=2), "wet_depth_um"),
+                   (dict(relief, slope_gain=32.01), "slope_gain"),
+                   (dict(relief, wet_depth_um=.009), "wet_depth_um"),
+                   (dict(relief, model="unknown"), "model")]
+        requests = [dict(op="observe", light=light) for light, _ in samples]
+        _, *replies = serve(self.journal, *requests)
+        for request, reply, (_, key) in zip(requests, replies, samples, strict=True):
+            with self.subTest(light=request["light"]):
+                self.assertEqual(validator.is_valid(request), key is None)
+                self.assertEqual(reply["ok"], key is None, reply)
+                if key is None:
+                    self.assertEqual(reply["revision_id"], stroke["revision_id"])
+                else:
+                    self.assertEqual(reply["field"], f"light.{key}")
 
     def test_trace_finds_the_brush_stroke_and_returns_its_revision(self):
         directory = self.open_study()

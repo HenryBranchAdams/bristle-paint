@@ -2,7 +2,9 @@
 import json
 import re
 
-from engine import BRUSH_PROFILES, KNIFE_PROFILES, MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS
+from engine import (BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
+                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, KNIFE_PROFILES,
+                    MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
 from journal_discovery import lookup_command
 from studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
 
@@ -137,17 +139,62 @@ def tool_schemas(scale=None):
     return result
 
 
+def brush_heads_schema():
+    return named_map("Choose the tuft geometry for a configured brush. Omitted names use a flat head. "
+                     "Set the bristle profile independently. Portable studies require bristle-paint/2.",
+                     dict(type="string", enum=list(BRUSH_HEADS),
+                          description="round-v1 has a circular tuft. filbert-v1 has an oval tuft with rounded ends. "
+                                      "rake-v1 groups the bristles into a row of tufts. fan-v1 spreads the tips into a fan. "
+                                      "liner-v1 tapers to a point for narrow oil lines that thin as pressure falls. "
+                                      "Both oil-flat heads turn with the barrel. oil-flat-v1 seats more of its working edge "
+                                      "under pressure. oil-flat-v2 also opens when pulled sideways across the ferrule."),
+                     maxProperties=64, default={}, examples=[{"flat": "round-v1"}])
+
+
+def brush_blend_schema():
+    props = {
+        "version": dict(type="integer", enum=[BRUSH_BLEND_VERSION, BRUSH_BLEND_FRACTIONAL_VERSION],
+                        description="Version 1 moves the local mobile paint. Version 2 sets a transfer rate for it."),
+        "span": quantity("Contact width across the direction of travel.", "nominal brush diameters",
+                         *BRUSH_BLEND_LIMITS["span"]),
+        "length": quantity("Contact length along the direction of travel.", "nominal brush diameters",
+                           *BRUSH_BLEND_LIMITS["length"]),
+        "travel_gain": quantity("Scale each travel step in version 1 or set forward reach in brush diameters "
+                                "at full pressure in version 2.", "multiplier",
+                                *BRUSH_BLEND_LIMITS["travel_gain"]),
+        "falloff": quantity("Higher values concentrate the contact more strongly toward its center.", "exponent",
+                             *BRUSH_BLEND_LIMITS["falloff"]),
+        "leading_bias": quantity("Shift the contact center along travel. Positive values reach farther forward.",
+                                  "half contact lengths", *BRUSH_BLEND_LIMITS["leading_bias"]),
+        "transfer_rate": quantity("Version 2 only. Set the rate at which the contact moves the mobile paint it crosses.",
+                                  "per brush diameter traveled at full pressure", *BRUSH_BLEND_TRANSFER_RATE),
+    }
+    spec = dict(version=BRUSH_BLEND_VERSION, span=1, length=.7, travel_gain=.7, falloff=2, leading_bias=.2)
+    fractional = dict(version=BRUSH_BLEND_FRACTIONAL_VERSION, span=.25, length=1.5, travel_gain=.37,
+                      falloff=.59, leading_bias=-.7, transfer_rate=12.4)
+    version_rule = {"if": {"properties": {"version": {"const": BRUSH_BLEND_FRACTIONAL_VERSION}}},
+                    "then": {"required": ["transfer_rate"]},
+                    "else": {"properties": {"transfer_rate": False}}}
+    return named_map("Give a configured brush a contact that moves workable paint along the stroke. "
+                     "Uses canvas paint and leaves retained brush paint in place. Requires bristle-paint/2.",
+                     object_schema("Contact shape and movement for a Brush Blend stroke.", props, spec,
+                                   examples=[spec, fractional], **version_rule),
+                     maxProperties=64, default={}, examples=[{"flat": spec}, {"flat": fractional}])
+
+
 def inherited_implement_names(brushes):
     names = {"enum": list(brushes)}
-    return {"brush_profiles": {"propertyNames": names}, "tools": {"propertyNames": {"not": names}}}
+    return {"brush_profiles": {"propertyNames": names}, "brush_heads": {"propertyNames": names},
+            "brush_blend": {"propertyNames": names},
+            "tools": {"propertyNames": {"not": names}}}
 
 
 def setup_schema(starter):
     canvas = starter["canvas"]
     scale = canvas["pixels_per_unit"]
     profiles = dict(type="string", enum=sorted(BRUSH_PROFILES),
-                    description="A firm-sparse-v1 flat groups its tracks. A compliant-dense-v1 flat spreads "
-                                "more at moderate pressure. An unlisted brush uses the ordinary width-only flat.")
+                    description="The profile controls bristle compliance, pressure-driven spread and density. "
+                                "An unlisted brush uses the ordinary bristle profile.")
     origin = dict(type="array", minItems=2, maxItems=2, default=[0, 0],
                   description="Top-left location on the original ground sample. Indices may be negative. "
                               "The sample mirrors at its edges and retains its physical pitch.",
@@ -168,14 +215,16 @@ def setup_schema(starter):
         "Choose the starting canvas and named implements with --setup. All settings are fixed at journal "
         "creation. Omit the object or use {} for the standard blank kit. Supply whole-number fields as JSON integers.",
         {"canvas": panel,
-         "brushes": named_map("Replace the brush set with 1 to 64 named flats. Names use 1 to 64 ASCII letters, "
-                              "digits, dashes or underscores. The default brush is flat if present, otherwise "
+         "brushes": named_map("Set the widths of 1 to 64 named brushes. Names use 1 to 64 ASCII letters, "
+                              "digits, dashes or underscores. The default brush is the one named 'flat' if present, otherwise "
                               "the lexicographically first name.",
-                              quantity("Nominal ferrule width of this named flat.", "native pixels",
+                              quantity("Nominal ferrule width of this brush.", "native pixels",
                                        MIN_BRUSH_WIDTH_UNITS * scale, 256 * scale, **{"x-omission":
                                        "Only names supplied in the replacement brush map are installed."}),
                               minProperties=1, maxProperties=64, default=starter["brushes"]),
-         "brush_profiles": named_map("Assign profiles to names in brushes. An omitted name uses the ordinary flat.",
+         "brush_heads": brush_heads_schema(),
+         "brush_blend": brush_blend_schema(),
+         "brush_profiles": named_map("Assign bristle profiles to names in brushes. An omitted name uses the ordinary profile.",
                                      profiles, maxProperties=64, default=starter.get("brush_profiles", {})),
          "tools": named_map("Map up to 16 chosen names to wet tools. Use the brush name character rules and "
                             "choose names distinct from all brushes. Browse a tool by kind, then use your own "

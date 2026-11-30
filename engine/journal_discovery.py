@@ -24,7 +24,7 @@ OPERATIONS = {
     "capture-relief": ("Export the current color and physical relief.",
                        "Use a mapped ground, at least 2 × 2 native pixels and a new output directory."),
     "orient": ("Adjust the amount of ferrule rotation.", "Provide a proposed brush stroke."),
-    "turn-lift": ("Turn the flat as it lifts off the canvas.", "Provide a brush stroke with travel in its final contact run."),
+    "turn-lift": ("Turn the brush as it lifts off the canvas.", "Provide a brush stroke with travel in its final contact run."),
     "taper": ("Ease pressure into the end of a brush mark.", "Provide a brush stroke with travel in its final contact run."),
     "shape-lift": ("Reshape the pressure and speed of a release.", "Provide a brush stroke ending in a pressure release."),
     "retime": ("Change speed over a timed interval.", "Provide a proposed brush stroke and an interval within it."),
@@ -177,8 +177,17 @@ COMMAND_HELP.update({name: f"python3 paint.py {name} --help" for name in (
 )})
 
 
-MARKS = {
+BRUSH_MARKS = {
+    "oil-flat": "Turn a loaded flat to choose its working edge. Press to engage its shoulders. Version 2 also opens on a sideways pull.",
     "flat": "Lay color with the face or edge of a flat brush and drag workable paint.",
+    "round": "Touch down with a circular tuft or draw along the direction of travel.",
+    "liner": "Draw a fine oil line with a pointed tuft and ease pressure to taper the mark.",
+    "filbert": "Rotate a stationary oval dab or let the rounded face follow the stroke.",
+    "rake": "Lay parallel ridges with a row of bristle tufts that follows the stroke.",
+    "fan": "Use the broad face for a softer, continuous mark, or turn the fan edgewise for a narrower line.",
+}
+MARKS = {
+    **BRUSH_MARKS,
     "knife": "Lay a plane of paint, skim a ridge or scrape wet paint with the blade.",
     "pad": "Lift a wet veil with a blot or drag. The pad acquires paint by touching the canvas.",
     "sponge": "Pick up wet paint through the pores, dab or print the retained color.",
@@ -195,11 +204,16 @@ def required_selector(config, selector):
     return [] if selector.get("brush") == default_brush(config) else list(selector)
 
 
+def brush_family(config, name):
+    head = config.get("brush_heads", {}).get(name)
+    return head.partition("-v")[0] if head else "flat"
+
+
 def implement_operations(family, brush_edits):
     operations = ["stroke", "preview-stroke", "wipe", "inventory", "resample"]
     if family != "pad":
         operations.insert(0, "load")
-    if family == "flat":
+    if family in BRUSH_MARKS:
         operations.extend(brush_edits)
         operations.extend(("trace", "carry"))
     return operations
@@ -278,7 +292,7 @@ def session_detail(operation, config):
                     effects="Verifies the journal's history and reads its setup. No simulation or image generation is needed.",
                     result_fields=dict(HEAD_FIELDS, context_version="Context receipt version.", history_engine="Original journal engine identity.",
                                        kernel="Native kernel source identity.", canvas="Native pixel dimensions, support and any physical scale.",
-                                       brushes_px="Saved flat brush widths in native pixels.", default_brush="Brush used when a painting request omits both selectors.",
+                                       brushes_px="Saved brush widths in native pixels.", default_brush="Brush used when a painting request omits both selectors.",
                                        tip_profiles="Brush names with explicit saved tip recession profiles.", settings="Saved study and tool settings.",
                                        recent_actions="Summaries of the last eight accepted actions.",
                                        selected_action="Requested complete action with its revision and parent, or null when omitted."))

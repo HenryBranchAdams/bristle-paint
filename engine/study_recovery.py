@@ -4,9 +4,9 @@ import math
 import re
 
 from configuration_help import ConfigurationError, configuration_request, path_value
-from engine import KNIFE_PROFILES
+from engine import KNIFE_PROFILES, OIL_RELIEF_LIGHT_LIMITS
 from journal_discovery import error_reply
-from setup_recovery import rejected_field
+from setup_recovery import brush_blend_rate_field, rejected_field
 from study_help import study_description, study_schema
 
 
@@ -128,8 +128,19 @@ def rejected_study_value(document, path):
 
 def native_study_constraint(document, message):
     """Identify the relationship the validator rejected before considering any other malformed input."""
+    rate = brush_blend_rate_field(message)
+    if rate is not None:
+        return rate
+    key = message.partition(" ")[0]
+    if key in ("model", *OIL_RELIEF_LIGHT_LIMITS) and isinstance(path_value(document.get("canvas"), "light"), dict):
+        path = f"canvas.light.{key}"
+        return path, path
+    if key.startswith("brush_blend.") or message.startswith("unknown brush_blend."):
+        return rejected_study_value(document, "brush_blend")
     brush_maps = {
         "brush_profiles must name configured brushes": "brush_profiles",
+        "brush_heads must name configured brushes": "brush_heads",
+        "brush_blend must name configured brushes": "brush_blend",
         "retained_bend_mm requires a mapped ground and named brushes": "retained_bend_mm",
         "tip_recession_um requires a mapped ground and named brushes": "tip_recession_um",
         "capacity_mm3 must name configured brushes": "charge_calibration.capacity_mm3",
