@@ -1,6 +1,6 @@
 """Public inputs for a portable study's material, lighting and contact models."""
 from configuration_help import named_map, object_schema, quantity
-from engine import GAP_ROUTING
+from engine import GAP_ROUTING, OIL_RELIEF_LIGHT_LIMITS, OIL_RELIEF_LIGHT_MODEL
 
 
 def choice(description, values, **annotations):
@@ -61,8 +61,22 @@ def light_schema(description):
                                   "degrees", 0, 90),
         "ambient": quantity("Fraction of ambient illumination. At 1, relief shading disappears.",
                             "fraction", 0, 1),
+        "model": choice("Select the oil relief finish. Omit to use the standard raking light.",
+                        (OIL_RELIEF_LIGHT_MODEL,)),
+        "slope_gain": quantity("Scale the measured surface slope for oil relief shading. Zero suppresses "
+                               "the shading. Requires model oil-relief-v1.", "multiplier",
+                               *OIL_RELIEF_LIGHT_LIMITS["slope_gain"]),
+        "wet_depth_um": quantity("Paint thickness at which oil relief reaches about 63% of its full response. "
+                                 "Requires model oil-relief-v1.", "micrometres",
+                                 *OIL_RELIEF_LIGHT_LIMITS["wet_depth_um"]),
     }
-    return object_schema(description, light, light, examples=[dict(azimuth_deg=218, elevation_deg=32, ambient=.55)])
+    legacy = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
+    oil_relief = dict(legacy, model=OIL_RELIEF_LIGHT_MODEL, slope_gain=2, wet_depth_um=12)
+    return object_schema(description, light, tuple(legacy), examples=[legacy, oil_relief], **{
+        "if": {"required": ["model"]},
+        "then": {"required": list(OIL_RELIEF_LIGHT_LIMITS)},
+        "else": {"properties": dict.fromkeys(OIL_RELIEF_LIGHT_LIMITS, False)},
+    })
 
 
 def canvas_schema():

@@ -1,5 +1,6 @@
 """Point a rejected material reading to the field or prerequisite a painter can change."""
 from configuration_help import configuration_request
+from engine import OIL_RELIEF_LIGHT_LIMITS
 from journal_discovery import default_brush, lookup, unknown_field
 from passage_help import film_palette_field
 from setup_recovery import value_fits
@@ -63,7 +64,9 @@ def reading_rejection(request, exc, config):
         return dict(reason="unknown_field", field=unknown_field(error, request.get("light"), "light"))
     if op in ("observe", "preview-stroke") and error.startswith("surface lighting needs"):
         return dict(reason="missing_prerequisite", field="light")
-    if op in ("observe", "preview-stroke") and error.partition(" ")[0] in ("azimuth_deg", "elevation_deg", "ambient"):
+    if op in ("observe", "preview-stroke") and error.partition(" ")[0] in (
+        "azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS,
+    ):
         key = error.partition(" ")[0]
         return dict(reason="invalid_value" if key in request["light"] else "missing_field", field=f"light.{key}")
     if op == "trace" and error == "the study contains no stroke":

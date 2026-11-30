@@ -24,6 +24,8 @@ RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
 MIN_BRUSH_WIDTH_UNITS = 0.5
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
+OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
+OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
 LEGACY_FORMAT = "bristle-paint/1"
 BRUSH_STROKE_FIELDS = ("op", "brush", "points", "pressure_displacement")
 STROKE_FIELDS = (*BRUSH_STROKE_FIELDS, "tool")
@@ -32,6 +34,15 @@ BRUSH_PROFILES = {
     "firm-sparse-v1": (.55, .65, .48),
     "compliant-dense-v1": (1.35, 1.22, 1.45),
 }
+# Persisted head versions map in order to the native BrushHead enum after flat.
+BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2")
+BRUSH_BLEND_VERSION = 1
+BRUSH_BLEND_FRACTIONAL_VERSION = 2
+BRUSH_BLEND_TRANSFER_RATE = (.01, 32)
+BRUSH_BLEND_LIMITS = {"span": (.15, 4), "length": (.15, 4), "travel_gain": (.001, 16),
+                      "falloff": (.10, 8), "leading_bias": (-1, 1)}
+# Match Brush::follows_stroke in the native kernel when compacting poses.
+PATH_FOLLOWING_BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1")
 SOURCE = ROOT / "src" / "bristle.cpp"
 _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.hpp", SOURCE.parent / "transfer.hpp",
                                                 SOURCE.parent / "footprint.hpp", SOURCE.parent / "ground_contact.hpp",
@@ -93,7 +104,7 @@ TransferSink = ct.CFUNCTYPE(None, ct.c_void_p, ct.c_int)
 TRANSFER_FLOATS = ("ms", "volume", "donor")
 TRANSFER_INTS = ("x", "y", "first_hair", "second_hair", "kind", "contact")
 TRANSFER_BYTES = struct.calcsize("=3d6i")
-TRANSFER_KINDS = ("pickup", "tip", "flank", "peeling_sheet", "between_hairs", "foot")
+TRANSFER_KINDS = ("pickup", "tip", "flank", "peeling_sheet", "between_hairs", "foot", "pressed_belly", "blend")
 HAIR_FIELDS = ("root_across", "root_front", "x_px", "y_px", "contact", "radius_px",
                "tip", "tip_donor", "belly", "belly_donor", "skin", "skin_donor", "pocket", "pocket_donor")
 
@@ -133,6 +144,9 @@ def binding():
         "bp_tip_profile": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_add_brush": (integer, [ptr, number, u32]),
         "bp_add_profile_brush": (integer, [ptr, number, u32, number, number, number]),
+        "bp_add_shaped_brush": (integer, [ptr, number, u32, number, number, number, integer]),
+        "bp_set_brush_blend": (None, [ptr, integer, number, number, number, number, number]),
+        "bp_set_brush_blend_rate": (None, [ptr, integer, number]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_inventory_tip_shape": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
@@ -179,6 +193,9 @@ def binding():
         "bp_albedo": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer]),
         "bp_surface_light": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
                                     ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
+        "bp_oil_relief_light": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
+                                      ct.c_double, ct.c_double, ct.c_double, ct.c_double,
+                                      ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
         "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_canvas_amount": (ct.c_double, [ptr]),
@@ -332,14 +349,25 @@ def feed_config(spec, brushes):
 def light_config(light, canvas):
     if "ground_map" not in canvas:
         raise ValueError("surface lighting needs a ground_map with physical height and pitch")
-    fields(light, ("azimuth_deg", "elevation_deg", "ambient"), "light")
-    return dict(azimuth_deg=number(light.get("azimuth_deg"), "azimuth_deg", -360, 360),
-                elevation_deg=number(light.get("elevation_deg"), "elevation_deg", 0, 90),
-                ambient=number(light.get("ambient"), "ambient", 0, 1))
+    fields(light, ("azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS), "light")
+    setting = dict(azimuth_deg=number(light.get("azimuth_deg"), "azimuth_deg", -360, 360),
+                   elevation_deg=number(light.get("elevation_deg"), "elevation_deg", 0, 90),
+                   ambient=number(light.get("ambient"), "ambient", 0, 1))
+    if "model" in light:
+        if light["model"] != OIL_RELIEF_LIGHT_MODEL:
+            raise ValueError(f"model must be {OIL_RELIEF_LIGHT_MODEL}")
+        setting["model"] = light["model"]
+        for key, (low, high) in OIL_RELIEF_LIGHT_LIMITS.items():
+            setting[key] = number(light.get(key), key, low, high)
+    else:
+        for key in OIL_RELIEF_LIGHT_LIMITS:
+            if key in light:
+                raise ValueError(f"{key} requires model {OIL_RELIEF_LIGHT_MODEL}")
+    return setting
 
 
 def config_of(document):
-    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "tools", "actions", "leveling", "footprint",
+    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "brush_heads", "brush_blend", "tools", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "coat_extinction", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
@@ -359,7 +387,7 @@ def config_of(document):
     scale = number(canvas.get("pixels_per_unit", 1), "canvas.pixels_per_unit", 1, 8, True)
     brushes = document.get("brushes", {"flat": 48 * scale})
     if not isinstance(brushes, dict) or not 1 <= len(brushes) <= 64:
-        raise ValueError("provide one to 64 named flat brushes")
+        raise ValueError("provide one to 64 named brushes")
     for name, width in brushes.items():
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
             raise ValueError("brush names accept letters, digits, dash and underscore")
@@ -382,6 +410,35 @@ def config_of(document):
         if any(not isinstance(profile, str) or profile not in BRUSH_PROFILES for profile in profiles.values()):
             raise ValueError("unknown brush profile version")
         config["brush_profiles"] = dict(sorted(profiles.items()))
+    if "brush_heads" in document:
+        heads = document["brush_heads"]
+        if document["format"] != FORMAT or not isinstance(heads, dict) or set(heads)-set(brushes):
+            raise ValueError("brush_heads must name configured brushes in a current study")
+        if any(not isinstance(head, str) or head not in BRUSH_HEADS for head in heads.values()):
+            raise ValueError("unknown brush head version")
+        if heads:
+            config["brush_heads"] = dict(sorted(heads.items()))
+    if "brush_blend" in document:
+        blends = document["brush_blend"]
+        if document["format"] != FORMAT or not isinstance(blends, dict) or set(blends) - set(brushes):
+            raise ValueError("brush_blend must name configured brushes in a current study")
+        if blends:
+            configured = {}
+            for name, spec in sorted(blends.items()):
+                label = f"brush_blend.{name}"
+                fields(spec, ("version", *BRUSH_BLEND_LIMITS, "transfer_rate"), label)
+                version = number(spec.get("version"), f"{label}.version", BRUSH_BLEND_VERSION,
+                                 BRUSH_BLEND_FRACTIONAL_VERSION, True)
+                configured[name] = dict(version=version, **{
+                    key: number(spec.get(key), f"{label}.{key}", *limits)
+                    for key, limits in BRUSH_BLEND_LIMITS.items()
+                })
+                if version == BRUSH_BLEND_FRACTIONAL_VERSION:
+                    configured[name]["transfer_rate"] = number(
+                        spec.get("transfer_rate"), f"{label}.transfer_rate", *BRUSH_BLEND_TRANSFER_RATE)
+                elif "transfer_rate" in spec:
+                    raise ValueError(f"{label}.transfer_rate requires Brush Blend version 2")
+            config["brush_blend"] = configured
     if "tools" in document:
         tools = document["tools"]
         if document["format"] != FORMAT or not isinstance(tools, dict) or len(tools) > 16:
@@ -720,7 +777,12 @@ class Engine:
         for name, width in c["brushes"].items():
             seed = int.from_bytes(hashlib.sha256(name.encode()).digest()[:4], "little")
             preset = c.get("brush_profiles", {}).get(name)
-            if preset is None:
+            head = c.get("brush_heads", {}).get(name)
+            if head is not None:
+                profile = BRUSH_PROFILES[preset] if preset is not None else (1., 1., 1.)
+                index = self.lib.bp_add_shaped_brush(self.handle, width / self.pixels_per_unit, seed,
+                                                     *profile, BRUSH_HEADS.index(head) + 1)
+            elif preset is None:
                 index = self.lib.bp_add_brush(self.handle, width / self.pixels_per_unit, seed)
             else:
                 index = self.lib.bp_add_profile_brush(self.handle, width / self.pixels_per_unit, seed,
@@ -729,6 +791,12 @@ class Engine:
                 self.close()
                 raise MemoryError("could not allocate brush")
             self.brushes[name] = index
+            blend = c.get("brush_blend", {}).get(name)
+            if blend is not None:
+                self.lib.bp_set_brush_blend(self.handle, index, blend["span"], blend["length"],
+                                            blend["travel_gain"], blend["falloff"], blend["leading_bias"])
+                if "transfer_rate" in blend:
+                    self.lib.bp_set_brush_blend_rate(self.handle, index, blend["transfer_rate"])
             if name in c.get("retained_bend_mm", {}):
                 ground = c["canvas"]["ground_map"]
                 mm = ground["mm_per_unit"]
@@ -854,7 +922,11 @@ class Engine:
             self.lib.bp_wipe_range(self.handle, tool, fraction, lo, hi, feather)
         elif op == "stroke":
             fields(action, BRUSH_STROKE_FIELDS, "stroke")
-            poses = self.stroke_poses(action["points"], self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off")
+            lift_boundary = self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off"
+            head = self.config.get("brush_heads", {}).get(name)
+            follow_path = head in PATH_FOLLOWING_BRUSH_HEADS or name in self.config.get("brush_blend", {})
+            poses = self.stroke_poses(action["points"], lift_boundary, follow_path=follow_path,
+                                      fixed_barrel=head == "liner-v1")
             displace = action.get("pressure_displacement", True)
             if type(displace) is not bool:
                 raise ValueError("pressure_displacement must be true or false")
@@ -875,11 +947,12 @@ class Engine:
         else:
             raise ValueError("use load, wipe, stroke or wait")
 
-    def stroke_poses(self, points, lift_boundary, *, native_pixels=False):
+    def stroke_poses(self, points, lift_boundary, *, native_pixels=False, follow_path=False, fixed_barrel=False):
         if not isinstance(points, list) or not 1 <= len(points) <= 8192:
             raise ValueError("a stroke needs one to 8192 timed poses")
         vertices = []
         previous = -1
+        follows_since = None
         for i, row in enumerate(points):
             if not isinstance(row, (list, tuple)) or len(row) not in (5, 6):
                 raise ValueError("pose is [ms,x,y,pressure,angle_degrees,optional_lean]")
@@ -894,9 +967,21 @@ class Engine:
             lean = number(row[5], "lean", -1, 1) if len(row) == 6 else 0
             if not native_pixels:
                 x, y = x / self.pixels_per_unit, y / self.pixels_per_unit
+            if follow_path and vertices:
+                last = vertices[-1]
+                if lift_boundary and last[3] == 0:
+                    follows_since = None
+                if follows_since is None and (pressure > 0 or last[3] > 0) and (x, y) != last[1:3]:
+                    follows_since = last[0]
             vertices.append((ms, x, y, pressure, angle, lean))
-            while not native_pixels and len(vertices)>=3 and redundant_pose(*vertices[-3:]):
-                if lift_boundary and vertices[-2][3] == 0:
+            while not native_pixels and len(vertices) >= 3:
+                a, b, c = vertices[-3:]
+                if lift_boundary and b[3] == 0:
+                    break
+                # Use the same angle policy as the native contact run and keep
+                # the authored angles available at the next lift boundary.
+                ignore_angle = fixed_barrel or (follows_since is not None and a[0] >= follows_since)
+                if not redundant_pose(a, b, c, ignore_angle=ignore_angle):
                     break
                 vertices.pop(-2)
         return (Pose*len(vertices))(*(Pose(*row) for row in vertices))
@@ -1041,8 +1126,12 @@ class Engine:
             raise ValueError("albedo size must match the RGB crop")
         buf = (ct.c_uint8 * size).from_buffer_copy(albedo)
         pitch_um = 1000 * canvas["ground_map"]["mm_per_unit"] / self.pixels_per_unit
-        self.lib.bp_surface_light(self.handle, buf, *rect, pitch_um,
-                                  light["azimuth_deg"], light["elevation_deg"], light["ambient"])
+        settings = (self.handle, buf, *rect, pitch_um,
+                    light["azimuth_deg"], light["elevation_deg"], light["ambient"])
+        if light.get("model") == OIL_RELIEF_LIGHT_MODEL:
+            self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"])
+        else:
+            self.lib.bp_surface_light(*settings)
         return bytes(buf)
 
     def pixels(self, crop=None, *, albedo=False, light=None):
@@ -1248,13 +1337,14 @@ class Engine:
         return result
 
 
-def redundant_pose(a,b,c):
+def redundant_pose(a,b,c, *, ignore_angle=False):
     fraction=(b[0]-a[0])/(c[0]-a[0])
-    turn=math.remainder(c[4]-a[4],360)
-    first=math.remainder(b[4]-a[4],360)
-    second=math.remainder(c[4]-b[4],360)
-    if abs(first+second-turn)>1e-8 or abs(first-fraction*turn)>1e-8:
-        return False
+    if not ignore_angle:
+        turn=math.remainder(c[4]-a[4],360)
+        first=math.remainder(b[4]-a[4],360)
+        second=math.remainder(c[4]-b[4],360)
+        if abs(first+second-turn)>1e-8 or abs(first-fraction*turn)>1e-8:
+            return False
     return all(abs(b[i]-(a[i]+fraction*(c[i]-a[i])))<=1e-8 for i in (1,2,3,5))
 
 

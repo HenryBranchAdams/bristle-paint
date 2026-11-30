@@ -1,5 +1,5 @@
 // Passive records of a single brush stroke. The volume unit is shared with the paint ledger.
-enum class TransferKind : int32_t { pickup, tip, flank, peeling_sheet, between_hairs, foot };
+enum class TransferKind : int32_t { pickup, tip, flank, peeling_sheet, between_hairs, foot, pressed_belly, blend };
 struct TransferEvent {
     double ms, volume, donor;
     int32_t x, y, first_hair, second_hair, kind, contact;

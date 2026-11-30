@@ -28,7 +28,7 @@ def mirrored_heightmap(ground, width, height, *, origin=(0, 0)):
 
 def apply_setup(document, setup):
     """Customize a fresh studio document, keeping the physical spacing of its cotton scan."""
-    fields(setup, ("canvas", "brushes", "brush_profiles", "tools"), "studio setup")
+    fields(setup, ("canvas", "brushes", "brush_profiles", "brush_heads", "brush_blend", "tools"), "studio setup")
     panel = setup.get("canvas", {})
     fields(panel, ("width", "height", "paper", "origin"), "studio canvas")
     canvas = document["canvas"]
@@ -47,6 +47,18 @@ def apply_setup(document, setup):
         canvas.update(width=width, height=height)
     if "paper" in panel:
         canvas["paper"] = panel["paper"]
-    for key in ("brushes", "brush_profiles", "tools"):
+    for key in ("brushes", "brush_profiles", "brush_heads", "brush_blend", "tools"):
         if key in setup:
             document[key] = setup[key]
+    heads = document.get("brush_heads", {})
+    feed = document.get("brush_feed")
+    if isinstance(heads, dict) and "fan-v1" in heads.values() and feed and "by_brush" not in feed:
+        brushes = document.get("brushes", {})
+        if isinstance(brushes, dict):
+            # Keep the starter's feed on its other brushes. A fan uses the
+            # metering built into its saved head version.
+            legacy_feed = {name: feed for name in brushes if heads.get(name) != "fan-v1"}
+            if legacy_feed:
+                document["brush_feed"] = {"by_brush": legacy_feed}
+            else:
+                del document["brush_feed"]

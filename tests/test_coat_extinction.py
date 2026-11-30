@@ -105,6 +105,7 @@ class CoatExtinction(unittest.TestCase):
         fixtures = ROOT / "tests/fixtures"
         cases = (
             ("recent-journals/103c61a.sqlite.gz", {"coat_extinction": "uniform-rgb-v1"}, "coat_extinction"),
+            ("recent-journals/103c61a.sqlite.gz", {"brush_heads": {"flat": "round-v1"}}, "brush_heads"),
             ("pre-sponge-defaults.sqlite.gz", {"brush_profiles": {"flat": "firm-sparse-v1"}}, "tools"),
         )
         with TemporaryDirectory() as temp:

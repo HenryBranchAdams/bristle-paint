@@ -288,6 +288,82 @@ struct Hair {
         }
     }
 };
+enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7 };
+
+bool is_oil_flat(BrushHead head) {
+    return head == BrushHead::oil_flat || head == BrushHead::oil_flat_turn;
+}
+
+struct FlatTurn {
+    static constexpr float crown_width = 0.94f;
+    static constexpr float shoulder_width = 1.5f;
+    static constexpr float side_splay = 2.4f;
+    static constexpr float face_depth = 0.0375f;
+    static constexpr float face_length = 0.15f;
+    static constexpr float face_breadth = 1.33f;
+    static constexpr float open_on_release = 1.5f;
+    static constexpr float delivery = 0.38f;
+    static constexpr float seat = 0.82f;
+};
+
+
+// Geometry of the shallow working edge of the oil flat.
+struct OilFlatToe {
+    static constexpr float seat_offset = 0.305f;
+    static constexpr float seat_length = 0.204f;
+    static constexpr float delivery = 0.953f;
+    static constexpr float wet_length = 1.29f;
+    static constexpr float core = 0.23f;
+    static constexpr float shoulder = 0.06f;
+    static constexpr float setback = 0.73f;
+    static constexpr float toe = 0.108f;
+    static constexpr float stagger = 0.044f;
+    static constexpr float density = 1.65f;
+    static constexpr float radius = 0.55f;
+    static constexpr float cluster = 0.164f;
+    static constexpr float tuft = 5.f;
+    static constexpr float splay = 1.05f;
+    static constexpr float depth = 1.325f;
+    static constexpr float lifting = 0.6125f;
+};
+
+// Dimensionless geometry, finite longitudinal storage and capillary resistance of the point.
+struct LinerOil {
+    static constexpr float face = 0.77f;
+    static constexpr float recession = 1.05f;
+    static constexpr float opening = 0.037f;
+    static constexpr float density = 3.f;
+    static constexpr float radius = 0.49f;
+    static constexpr float delivery = 1.55f;
+    static constexpr float reservoir = 8.9f;
+    static constexpr float force = 0.13f;
+    static constexpr float curve = 2.55f;
+    static constexpr float impedance = 75.f;
+    static constexpr float meniscus_depth = 0.6f;
+    static constexpr float indent_depth = 31.f;
+    static constexpr float connected_film_share = 0.88f;
+};
+struct BrushBlend {
+    float span = 0, length = 0, travel_gain = 0, falloff = 1, leading_bias = 0;
+    float transfer_rate = 0;
+    bool enabled() const { return span > 0; }
+};
+
+// The marginal density across a circular bundle is proportional to the
+// length of its chord. Invert that area while keeping the fibers in rank order.
+static float disk_across(float fraction) {
+    float lo = -1.f, hi = 1.f;
+    for (int i = 0; i < 16; ++i) {
+        float mid = .5f * (lo + hi);
+        float area = .5f + (std::asin(mid) + mid * std::sqrt(1.f - mid * mid)) / pi;
+        if (area < fraction)
+            lo = mid;
+        else
+            hi = mid;
+    }
+    return .5f * (lo + hi);
+}
+
 struct Brush {
     static constexpr float standard_min_width = 2.f;
     float width;
@@ -307,6 +383,12 @@ struct Brush {
     }
     float bend_limit = 0, bend_indent = 0;
     float splay_response = 1.f;
+    BrushHead head = BrushHead::flat;
+    float face_half_depth = 0.f;
+    BrushBlend blend;
+    bool follows_stroke() const {
+        return blend.enabled() || head == BrushHead::round || head == BrushHead::filbert || head == BrushHead::rake;
+    }
 };
 struct Pose {
     double ms, x, y, pressure, angle, lean;
@@ -328,10 +410,31 @@ struct Pose {
 // direction for part of a moving lift even as the ferrule rolls away.
 struct ContactHistory {
     float compression = 0, axis_x = 0, axis_y = 0;
+    float round_travel = 0, round_withdrawal_travel = 0, last_round_pressure = -1;
     float sweep_x = 0, sweep_y = 0, face = 0, release_slide = 0, release_face = 0;
     float tangent_x = 0, tangent_y = 0, curvature = 0;
+    float path_normal_x = 0, path_normal_y = 0;
     double previous_ms = 0;
     bool down = false;
+    bool path_reversed = false;
+    bool has_path_normal() const { return path_normal_x != 0 || path_normal_y != 0; }
+    void follow(double dx, double dy, double length) {
+        if (length <= 0)
+            return;
+        float nx = float(-dy / length), ny = float(dx / length);
+        const float alignment = nx * path_normal_x + ny * path_normal_y;
+        const float cross = nx * path_normal_y - ny * path_normal_x;
+        // A turn carries the signed bristle edge around the corner. A
+        // reversal along the same line keeps each loaded edge in place.
+        if (std::abs(cross) < 1e-6f && std::abs(alignment) > .999999f)
+            path_reversed = alignment < 0;
+        if (path_reversed) {
+            nx = -nx;
+            ny = -ny;
+        }
+        path_normal_x = nx;
+        path_normal_y = ny;
+    }
     float unload(const Pose &p, float cs, float sn, float ux, float uy, float advance, float slide,
                  float width) {
         float pressure = float(p.pressure);
@@ -449,6 +552,7 @@ struct Engine {
     std::vector<PressureSurface> pressure_surface;
     double squeezed_volume=0, squeezed_donor=0;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
+    BrushHead contact_head = BrushHead::flat;
     std::vector<float> light_contact_skims;
     GroundContact contact_ground;
     double full_indent_um = 0, paint_unit_um = 0;
@@ -468,10 +572,12 @@ struct Engine {
     struct TipReceiver {
         int ix,iy;
         float demand,coat_share,exposed_tooth,pickup_shape,coating,sheet;
+        float pressed_belly = 0.f;
         double height_um=0.;
     };
     bool scumble_relief=false, fill_relief=false;
     std::vector<TipReceiver> tip_receivers;
+    std::vector<TipReceiver> wet_point_receivers;
     static constexpr int receiving_tile_side=16;
     static constexpr size_t missing_receiving_tile=std::numeric_limits<size_t>::max();
     int receiving_tiles_across=0;
@@ -611,14 +717,37 @@ struct Engine {
         average_bed(1.f);
     }
     int add_brush(float width, uint32_t id, float compliance = 1.f,
-                  float splay_response = 1.f, float density = 1.f) {
+                  float splay_response = 1.f, float density = 1.f, BrushHead head = BrushHead::flat) {
         if (!(width >= .5f && width <= 256.f))
             return -1;
         Brush b{width, {}};
         const float fine_scale = b.fine_scale();
         b.splay_response = splay_response;
+        if (head == BrushHead::rake) {
+            // Pack finer hairs into the separated teeth of the rake.
+            density *= 2.f;
+            b.splay_response *= 1.20f;
+        }
+        if (is_oil_flat(head))
+            density *= OilFlatToe::density;
+        b.head = head;
+        if (head == BrushHead::liner) {
+            // A long pointed tuft has a circular section and several fine fibers across its tip.
+            b.face_half_depth = .5f;
+            density *= LinerOil::density;
+        } else if (head == BrushHead::round)
+            b.face_half_depth = .5f;
+        else if (head == BrushHead::filbert)
+            b.face_half_depth = .23f;
+        else if (head == BrushHead::fan) {
+            // Fine fibers share a shallow oblong face. An internal reserve
+            // meters the thin film as the face travels.
+            b.face_half_depth = .185f;
+            b.feed = {4.4, .04};
+        }
         const float legacy_count = std::max(14.f, std::ceil(width * 1.83f));
-        int n = int(std::ceil(legacy_count * density * fine_scale));
+        const float head_density = head == BrushHead::fan ? 1.4f : 1.f;
+        int n = int(std::ceil(legacy_count * density * fine_scale * head_density));
         b.hairs.reserve(n);
         for (int i = 0; i < n; ++i) {
             uint32_t key = hash32(seed + id * 0x9e3779b1u + uint32_t(i) * 1664525u);
@@ -631,9 +760,61 @@ struct Engine {
             a.ordinal = i;
             a.u = u;
             a.v = rnd(3) * 2.f - 1.f;
+            if (b.face_half_depth > 0) {
+                a.u = disk_across(across);
+                a.v *= std::sqrt(1.f - a.u * a.u);
+            }
+            if (head == BrushHead::liner) {
+                // A low-discrepancy depth stratum gives each transverse slice of the
+                // disk a stable sampling of the section, including its longest point.
+                float depth = std::fmod((i + .5f) * .61803399f, 1.f) * 2.f - 1.f;
+                a.v = depth * std::sqrt(1.f - a.u * a.u);
+                if (i == n / 2) a.u = a.v = 0.f;
+            }
+            float rim_distance = b.face_half_depth > 0 ? std::hypot(a.u, a.v) : std::abs(u);
+            if (head == BrushHead::rake) {
+                // Six bound tufts share the ferrule. Each tuft has a denser center
+                // and shorter side hairs. The wet tips still deposit between teeth.
+                constexpr int teeth = 6;
+                float rank = across * teeth;
+                int tooth = int(rank);
+                float local = 2.f * (rank - tooth) - 1.f;
+                float center = .90f * (2.f * tooth / (teeth - 1) - 1.f);
+                a.u = center + .10f * local;
+                rim_distance = std::abs(local);
+            }
             a.radius = (.52f + .68f * rnd(4)) * std::clamp(width / 17.f, .70f, 1.0f);
-            a.reach = .025f + .23f * rnd(5) + .21f * std::pow(std::abs(u), 3.f);
+            if (head == BrushHead::liner)
+                a.radius *= LinerOil::radius;
+            else if (head == BrushHead::fan)
+                a.radius *= .84f;
+            else if (head == BrushHead::rake)
+                a.radius *= .60f;
+            float rim = std::pow(rim_distance, 3.f);
+            if (head == BrushHead::liner) {
+                // Shorter peripheral hairs seat progressively as normal indentation rises.
+                a.reach = std::min(.97f, LinerOil::opening + LinerOil::recession * std::pow(rim_distance,LinerOil::curve));
+            } else if (head == BrushHead::filbert) {
+                // The oval face seats across most of its width under a light touch.
+                a.reach = .021f + .11f * rnd(5) + .085f * rim;
+            } else if (head == BrushHead::fan) {
+                a.reach = .020f + .09f * rnd(5) + .11f * rim;
+            } else {
+                a.reach = .025f + .23f * rnd(5) + .21f * rim;
+            }
             a.recess = a.reach;
+            if (is_oil_flat(head)) {
+                // The long, almost level central toes seat first. Shorter
+                // shoulders enter smoothly as the ferrule presses the tuft.
+                const bool turning = head == BrushHead::oil_flat_turn;
+                const float core = OilFlatToe::core * (turning ? FlatTurn::crown_width : 1.f);
+                const float edge = OilFlatToe::shoulder * (turning ? FlatTurn::shoulder_width : 1.f);
+                const float shoulder = ease((std::abs(a.u) - core) / edge);
+                a.recess = std::max(0.f, OilFlatToe::toe + OilFlatToe::setback * shoulder
+                                          + OilFlatToe::stagger * (a.reach - .15f));
+                a.radius *= OilFlatToe::radius;
+                a.v *= OilFlatToe::depth;
+            }
             // Adjacent hairs share some stiffness and capillarity, forming small tufts.
             float affinity = ease((.75f * tuft + .25f * rnd(6) - .27f) / .50f);
             a.grip = .035f + 2.7f * affinity;
@@ -646,6 +827,8 @@ struct Engine {
                                (30.f + 235.f * std::pow(unit(.43f * power + .57f * rnd(9)), 1.45f)) *
                                (.55f + .65f * a.radius);
             a.skin_capacity = (10.f + 32.f * affinity + 10.f * rnd(11)) * (.70f + .40f * a.radius);
+            if (head == BrushHead::liner)
+                a.belly_capacity *= LinerOil::reservoir;
             if (fine_scale < 1.f) {
                 // Trim the number of modeled fibers across a detail flat, their
                 // contact diameter and their drag lag. Each fiber's reservoir
@@ -660,9 +843,22 @@ struct Engine {
             a.phase = 2.f * pi * rnd(10);
             if (!b.hairs.empty()) {
                 float spacing = (a.u - b.hairs.back().u) * width * .5f;
+                if (b.face_half_depth > 0)
+                    spacing = std::hypot(spacing, (a.v - b.hairs.back().v) * width * b.face_half_depth);
                 a.bridge_threshold = .14f + .48f * spacing * spacing + .60f * std::pow(rnd(12), 3.f);
             }
             b.hairs.push_back(a);
+        }
+        if (is_oil_flat(head) && OilFlatToe::cluster > 0.f) {
+            const int count = std::max(1, int(std::lround(OilFlatToe::tuft)));
+            for (int first = 0; first < n; first += count) {
+                const int last = std::min(n,first + count);
+                float center = 0.f;
+                for (int i = first; i < last; ++i) center += b.hairs[i].u;
+                center /= last - first;
+                for (int i = first; i < last; ++i)
+                    b.hairs[i].u = blend(b.hairs[i].u, center, OilFlatToe::cluster);
+            }
         }
         brushes.push_back(std::move(b));
         return int(brushes.size() - 1);
@@ -1607,6 +1803,19 @@ struct Engine {
             c.exposed_at = t;
         }
     }
+    static float round_belly_delivery(float amount, float pressure, float distance, float travel, float width) {
+        constexpr float opening_pressure = .12625f;
+        constexpr float conductance = 20.565446f;
+        constexpr float seating_widths = 10.585f;
+        constexpr float pressure_power = .889716f;
+        constexpr float seating_power = 2.138276f;
+        const float load = std::max(0.f, pressure - opening_pressure);
+        if (load == 0.f || amount <= 0.f)
+            return 0.f;
+        const float seated = -std::expm1(-distance / (width * seating_widths));
+        const float coupling = conductance * std::pow(load, pressure_power) * std::pow(seated, seating_power);
+        return float(BrushFeed::swept_volume(amount, travel * coupling, width));
+    }
     void touch(Hair &a, float x, float y, float travel, float fed_travel, float contact, float distance,
                float width, float t, float skim, float peel, float pressure, float ux, float uy,
                float ferrule_x, float ferrule_y, float segment_dx = 0, float segment_dy = 0,
@@ -1618,6 +1827,34 @@ struct Engine {
         float belly_fill = unit(a.belly.amount / a.belly_capacity);
         float skin_fill = unit(a.skin.amount / a.skin_capacity);
         float fullness = unit(.68f * tip_fill + .32f * belly_fill + .65f * skin_fill);
+        // A sustained pull compresses the wet interior of a round tuft. The
+        // connection to the receiving surface opens gradually during travel.
+        float pressed_belly = contact_head == BrushHead::round && a.mechanical_contact
+            ? round_belly_delivery(a.belly.amount, pressure, distance, travel * contact, width) * (1.f - peel)
+            : 0.f;
+        if (contact_head == BrushHead::liner && a.mechanical_contact) {
+            // A wetted point draws a film from the long hair's own oil channel.
+            // Contact gates the outlet, and an emptying channel breaks its wet connection.
+            float wetted = std::min(1.f, contact / LinerOil::force) * std::min(1.f, belly_fill / .22f);
+            // Each open channel draws against a common hydraulic resistance. A smaller
+            // contact patch leaves more of the pressure drop at each remaining outlet.
+            const float seated = unit((pressure - LinerOil::opening) / LinerOil::recession);
+            const float open_share = std::pow(seated, 2.f / LinerOil::curve);
+            const float supply = (1.f + LinerOil::impedance) / (1.f + LinerOil::impedance * open_share);
+            pressed_belly = LinerOil::delivery * a.radius * travel * wetted * supply;
+        }
+        if (is_oil_flat(contact_head) && a.mechanical_contact && belly_fill > 0.f) {
+            // A charged bundle puts a film on the canvas through the wet end of each
+            // contacting tuft. The swept oil fraction falls as that hair empties.
+            const float filled = std::min(1.f, belly_fill * 3.f);
+            const float coupling = contact_head == BrushHead::oil_flat_turn ? FlatTurn::delivery : 1.f;
+            const float film = OilFlatToe::delivery * coupling * a.radius * travel * filled * (1.f - peel);
+            const float stock = float(BrushFeed::swept_volume(a.belly.amount, travel, width * OilFlatToe::wet_length));
+            pressed_belly = std::min(film, stock);
+        }
+        float receiver_head = 0.f;
+        if (pressed_belly > 0.f && contact_head == BrushHead::liner)
+            receiver_head = LinerOil::meniscus_depth + LinerOil::indent_depth * pressure;
         // A lightly rubbed, almost empty flat leaves a thinner film over neighboring fibers.
         // This is a deposit footprint. Only pigment debited from this hair can enter it.
         float radius = a.radius * (.64f + .49f * contact) *
@@ -1633,6 +1870,15 @@ struct Engine {
         float stripe = std::max(dry, ribbon_share * .85f * wet_coat);
         float tip_along = radius * (1.f + 1.05f * stripe);
         float tip_across = radius * (1.f - .67f * stripe);
+        float tip_axis_x = ux, tip_axis_y = uy;
+        if (contact_head == BrushHead::oil_flat_turn) {
+            // A bent wet bristle seats part of its coated shaft in the ferrule's
+            // longitudinal direction. The integrated deposit draws from the same stocks.
+            tip_across *= FlatTurn::face_breadth;
+            tip_along += width * FlatTurn::face_length * contact;
+            tip_axis_x = ferrule_y;
+            tip_axis_y = -ferrule_x;
+        }
         float threshold = .94f - .80f * fullness - .23f * contact - .045f * dry;
         float release = ease((tip_fill + skin_fill) / .17f);
         float draw = contact > 0 ? a.radius * (.27f + .84f * contact) * travel : 0.f;
@@ -1695,6 +1941,7 @@ struct Engine {
               (1.f + 3.6f * pickup_skim + .53f * ease(skin_fill * 1.8f) * contact)
             : radius;
         float extent = peel > 0 ? std::max({tip_along, sheet_x, sheet_y}) : tip_along;
+        if (contact_head == BrushHead::oil_flat_turn) extent = std::max(extent, tip_across);
         if (flank_flux > 0)
             extent = std::max({extent, flank_length, flank_width});
         if (separate_pickup) extent = std::max(extent, pickup_radius);
@@ -1717,7 +1964,7 @@ struct Engine {
         float pickup_norm = 1.f / (pi * pickup_radius * pickup_radius * .5f + .15f);
         EllipticFootprint tip_area, pickup_area, sheet_area, flank_area;
         if (integrate || !contact_ground.limits.empty()) {
-            tip_area = EllipticFootprint::oriented(tip_along, tip_across, ux, uy, half_dx, half_dy);
+            tip_area = EllipticFootprint::oriented(tip_along, tip_across, tip_axis_x, tip_axis_y, half_dx, half_dy);
             pickup_area = EllipticFootprint::oriented(pickup_radius, pickup_radius, 1, 0, half_dx, half_dy);
             if (sheet_flux > 0)
                 sheet_area = EllipticFootprint::oriented(sheet_x, sheet_y, ux, uy, half_dx, half_dy);
@@ -1730,8 +1977,11 @@ struct Engine {
             ease((.64f-fullness)/.35f) * (1.f-peel) : fill_focus;
         double highest=-std::numeric_limits<double>::infinity(), requested=0.;
         if (receiver_focus > 0) tip_receivers.clear();
+        float refused_oil = 0.f;
+        bool after_first_contact = false;
+        if (receiver_head > 0.f) wet_point_receivers.clear();
         auto exchange_at = [&](TipReceiver site) {
-                auto [ix,iy,demand,coat_share,exposed_tooth,pickup_shape,coating,sheet,height_um]=site;
+                auto [ix,iy,demand,coat_share,exposed_tooth,pickup_shape,coating,sheet,pressed_belly,height_um]=site;
                 Cell &c = canvas[size_t(iy) * w + ix];
                 float skin_left = std::max(0.f, a.skin.amount - from_skin);
                 float tip_left = std::max(0.f, a.tip.amount - from_tip);
@@ -1786,6 +2036,25 @@ struct Engine {
                     peeling_supply[1] += film_tip;
                     peeling_supply[2] += qb;
                     lift_film += surface + film_tip + qb;
+                }
+                if (pressed_belly > 0) {
+                    if (receiver_head > 0.f) {
+                        // The mobile coating and the other paint delivered on this tip already
+                        // occupy some of the wet footprint. Refused oil stays in its own hair.
+                        const float offer = pressed_belly;
+                        const float available = std::max(0.f, (receiver_head - mobile_depth(c, t)) * cell_area - (qs + qt + qb));
+                        pressed_belly = std::min(pressed_belly, available);
+                        if (!after_first_contact) {
+                            refused_oil += offer - pressed_belly;
+                            wet_point_receivers.push_back({ix, iy, 0, 0, exposed_tooth, 0, 0, 0});
+                        }
+                    }
+                    const float pressed = std::min(std::max(0.f, a.belly.amount - from_shank), pressed_belly);
+                    if (trace)
+                        trace->record(TransferKind::pressed_belly, ix, iy, a.ordinal, a.ordinal, a.contact_kind(),
+                                      pressed, double(pressed) * a.belly.color.tracer);
+                    qb += pressed;
+                    from_shank += pressed;
                 }
                 // A swept hair can accumulate an external coat even with a fully loaded belly.
                 float room = std::max(0.f, pickup_capacity - skin_left + qs - picked);
@@ -1868,8 +2137,8 @@ struct Engine {
         for (int iy = y0; iy <= y1; ++iy)
             for (int ix = x0; ix <= x1; ++ix) {
                 float rx = (ix + .5f) * pitch - x, ry = (iy + .5f) * pitch - y;
-                float dx = (ux * rx + uy * ry) / tip_along;
-                float dy = (ux * ry - uy * rx) / tip_across;
+                float dx = (tip_axis_x * rx + tip_axis_y * ry) / tip_along;
+                float dy = (tip_axis_x * ry - tip_axis_y * rx) / tip_across;
                 float shape = (integrate ? tip_area.mean<false>(rx, ry, pitch)
                                          : std::max(0.f, 1.f - dx * dx - dy * dy)) * norm;
                 Cell &c = canvas[size_t(iy) * w + ix];
@@ -1969,7 +2238,8 @@ struct Engine {
                 if (split_wet_film)
                     coat_share += (1.f-coat_share) * .5f * covered_flank;
                 float release_tooth = relative_release ? tip_tooth : exposed_tooth;
-                TipReceiver site{ix,iy,demand,coat_share,release_tooth,pickup_shape,coating,sheet};
+                TipReceiver site{ix,iy,demand,coat_share,release_tooth,pickup_shape,coating,sheet,
+                                 pressed_belly * shape * contact_grain * cell_area};
                 if (receiver_focus > 0) {
                     if (demand > 0) {
                         if (fill_focus>0) {
@@ -2006,6 +2276,25 @@ struct Engine {
                 if (site.demand>0)
                     site.demand*=float((1.-receiver_focus)+receiver_focus*scale*site.height_um);
                 exchange_at(site);
+            }
+        }
+        if (refused_oil > 0.f) {
+            // Oil turned away by a high patch can spread to lower cells under this
+            // same contacting hair. All remaining supply stays in its finite channel.
+            float room = 0.f;
+            for (auto &site : wet_point_receivers) {
+                const Cell &cell = canvas[size_t(site.iy) * w + site.ix];
+                site.pressed_belly = std::max(0.f, receiver_head - mobile_depth(cell, t)) * cell_area;
+                room += site.pressed_belly;
+            }
+            if (room > 0.f) {
+                after_first_contact = true;
+                const float supply = std::min(std::max(0.f, a.belly.amount - from_shank), refused_oil);
+                const float share = std::min(1.f, LinerOil::connected_film_share * supply / room);
+                for (auto site : wet_point_receivers) {
+                    site.pressed_belly *= share;
+                    if (site.pressed_belly > 0.f) exchange_at(site);
+                }
             }
         }
         moving_film.record(moving_deposit,current_pose_ms,a.center_clearance_um);
@@ -2500,13 +2789,15 @@ struct Engine {
             while (end + 1 < hairs.size() && hairs[end + 1].bridged_left &&
                    (hairs[end + 1].u - hairs[start].u) * root_scale < max_span)
                 ++end;
-            float weight = 0, center = 0, film = 0, pickup = 0, flex = 0;
+            float weight = 0, center = 0, front = 0, film = 0, pickup = 0, flex = 0;
             float core_stock = 0, outer_stock = 0;
             bool group_supported = !resolved_bundles;
             for (size_t j = start; j <= end; ++j) {
                 const Hair &a = hairs[j];
                 float k = (.30f + a.film + 1.1f * a.outer) * a.radius / a.flex;
                 center += k * a.u * root_scale;
+                if (b.face_half_depth > 0)
+                    front += k * a.v;
                 film += k * a.film;
                 pickup += k * a.outer;
                 flex += k * a.flex;
@@ -2520,6 +2811,11 @@ struct Engine {
             pickup /= weight;
             flex /= weight;
             float x = float(p.x) + center * cs, y = float(p.y) + center * sn;
+            if (b.face_half_depth > 0) {
+                float depth = (front / weight) * b.width * b.face_half_depth * splay;
+                x -= sn * depth;
+                y += cs * depth;
+            }
             float grade = bed_at(x + 3.f * cs, y + 3.f * sn) - bed_at(x - 3.f * cs, y - 3.f * sn);
             float force = airborne_seconds >= 0 || !group_supported ? 0.f :
                 unit(float(p.pressure) + float(p.lean) * center / std::max(1.f, root_scale) * .56f);
@@ -2621,6 +2917,74 @@ struct Engine {
         }
     }
 
+    void blend_surface(const Brush &brush, const Pose &pose, float dx, float dy, float distance, float t) {
+        const float swept = std::hypot(dx, dy);
+        if (swept == 0 || pose.pressure <= 0) return;
+        const BrushBlend &blend = brush.blend;
+        const bool fractional = blend.transfer_rate > 0.f;
+        const float ux = dx / swept, uy = dy / swept;
+        const double forward_shift = fractional ? double(blend.travel_gain) * pose.pressure * brush.width / swept : 0.;
+        const float span = .5f * brush.width * blend.span;
+        const float length = .5f * brush.width * blend.length;
+        const float px = float(pose.x) + ux * length * blend.leading_bias;
+        const float py = float(pose.y) + uy * length * blend.leading_bias;
+        const float reach = std::hypot(span, length);
+        const int left = std::max(0, int(std::floor((px - reach) / pitch)));
+        const int right = std::min(w - 1, int(std::ceil((px + reach) / pitch)));
+        const int top = std::max(0, int(std::floor((py - reach) / pitch)));
+        const int bottom = std::min(h - 1, int(std::ceil((py + reach) / pitch)));
+        struct Transfer {
+            double col, row;
+            RidgeFlow::Mixture fresh, older;
+        };
+        std::vector<Transfer> transfers;
+        // Remove from the entire contact before receiving. A new neighbor must
+        // never move twice in one step, and a set layer stays on the canvas.
+        for (int y = top; y <= bottom; ++y) {
+            for (int x = left; x <= right; ++x) {
+                Cell &cell = canvas[size_t(y) * w + x];
+                if (RidgeFlow::height(cell) <= 0) continue;
+                const float rx = (x + .5f) * pitch - px, ry = (y + .5f) * pitch - py;
+                const float across = (ux * ry - uy * rx) / span;
+                const float along = (ux * rx + uy * ry) / length;
+                const float opening = fractional
+                    ? std::max(0.f, 1.f - across * across) * std::max(0.f, 1.f - along * along)
+                    : 1.f - across * across - along * along;
+                if (opening <= 0) continue;
+                settle_workable(cell, t);
+                const double mobile = mobile_depth(cell, t);
+                if (mobile <= 0) continue;
+                const double weight = std::pow(opening, blend.falloff);
+                const double shift = fractional ? forward_shift : double(blend.travel_gain) * pose.pressure * weight;
+                const double dest_x = std::clamp(x + shift * dx / pitch, 0., double(w - 1));
+                const double dest_y = std::clamp(y + shift * dy / pitch, 0., double(h - 1));
+                if (dest_x == x && dest_y == y) continue;
+                transfers.push_back({dest_x, dest_y, {}, {}});
+                auto &parcel = transfers.back();
+                // Move a fraction of the local stock based on swept distance.
+                // The destination is a fixed reach ahead at constant pressure.
+                const double contacted = fractional
+                    ? -std::expm1(-blend.transfer_rate * pose.pressure * weight * swept / brush.width) : 1.;
+                take_displacement(x, y, mobile * contacted, t, parcel.older, parcel.fresh);
+            }
+        }
+        for (const auto &parcel : transfers) {
+            const int x = int(parcel.col), y = int(parcel.row);
+            const double fx = parcel.col - x, fy = parcel.row - y;
+            for (int iy = 0; iy <= 1; ++iy) {
+                for (int ix = 0; ix <= 1; ++ix) {
+                    const double share = (ix ? fx : 1. - fx) * (iy ? fy : 1. - fy);
+                    if (share <= 0) continue;
+                    receive_displacement(x + ix, y + iy, parcel.older, share, false, t, distance, brush.width);
+                    receive_displacement(x + ix, y + iy, parcel.fresh, share, true, t, distance, brush.width);
+                    if (trace)
+                        trace->record(TransferKind::blend, x + ix, y + iy, -1, -1, -1,
+                                      (parcel.older.amount + parcel.fresh.amount) * share * cell_area,
+                                      (parcel.older.tag + parcel.fresh.tag) * share * cell_area);
+                }
+            }
+        }
+    }
     void sample(Brush &b, ContactHistory &history, const Pose &p, float distance, float delta, float dx,
                 float dy, float t, double start_ms, bool airborne) {
         current_pose_ms = start_ms + p.ms;
@@ -2628,11 +2992,19 @@ struct Engine {
         b.firm_approach = 0;
         if (trace)
             trace->ms = current_pose_ms;
+        if (b.blend.enabled()) {
+            blend_surface(b, p, dx, dy, distance, t);
+            return;
+        }
         float pressure = float(p.pressure);
-        float theta = float(p.angle * pi / 180.0);
+        float theta = b.head == BrushHead::liner ? .5f * pi : float(p.angle * pi / 180.0);
         float cs = std::cos(theta), sn = std::sin(theta);
         float swept = std::hypot(dx, dy), ux = swept > 0.0001f ? dx / swept : 0,
               uy = swept > 0.0001f ? dy / swept : 0;
+        if (history.has_path_normal()) {
+            cs = history.path_normal_x;
+            sn = history.path_normal_y;
+        }
         float spring = 1.f - std::exp(-std::max(.32f, delta) / 1.55f);
         // The load shared across the tuft distinguishes a depleted brush from a fresh one
         // touching the sheet with the same light pressure.
@@ -2650,6 +3022,40 @@ struct Engine {
             if (local_print) sample_light_charge(b,pressure_factor);
         }
         float splay = .56f + (.51f * b.splay_response) * std::sqrt(pressure);
+        if (is_oil_flat(b.head))
+            splay *= OilFlatToe::splay;
+        else if (b.head == BrushHead::liner)
+            splay = LinerOil::face * (1.f + (b.splay_response - 1.f) * pressure);
+        else if (b.head == BrushHead::round)
+            splay = .736f + (.67f * b.splay_response) * pressure * pressure * pressure;
+        else if (b.head == BrushHead::filbert)
+            splay = .80f + (.02f * b.splay_response) * pressure;
+        else if (b.head == BrushHead::fan)
+            splay = .52f + (.26f * b.splay_response) * std::sqrt(pressure);
+        if (b.head == BrushHead::oil_flat_turn) {
+            // Sliding along the width of a flat rolls its wet edge open.
+            // Residual compression holds some of the opening as the ferrule lifts.
+            const float side = std::abs(ux * cs + uy * sn);
+            const float unloading = std::max(0.f, history.compression - pressure);
+            const float opening = side * (1.f + FlatTurn::open_on_release * unloading);
+            splay *= 1.f + FlatTurn::side_splay * opening;
+        }
+        const bool directional_round = b.head == BrushHead::round && history.has_path_normal();
+        float round_bend = 0, round_bend_limit = 0;
+        if (directional_round) {
+            history.round_travel += swept;
+            if (pressure < history.last_round_pressure - 1.e-6f)
+                history.round_withdrawal_travel += swept;
+            else if (pressure > history.last_round_pressure + 1.e-6f)
+                history.round_withdrawal_travel = 0.f;
+            history.last_round_pressure = pressure;
+            // A tuft spreads across its pull as its wet hairs seat against the support.
+            splay *= 1.f - .23f * std::exp(-history.round_travel / (2.5f * b.width));
+            if (pressure > 0.f) {
+                round_bend = 4.5f * std::pow(pressure, 1.25f);
+                round_bend_limit = std::tanh(round_bend);
+            }
+        }
         float dt = float(std::max(0., p.ms - history.previous_ms) * .001);
         float unloading = history.unload(p, cs, sn, ux, uy, delta, swept, b.width);
         float travel_rate = dt > 0 ? swept/dt : 0;
@@ -2699,6 +3105,8 @@ struct Engine {
             float force = unit((pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
             if (b.bend_limit > 0) {
                 float across = .5f*b.width*a.u, front = .041f*b.width*a.v;
+                if (b.face_half_depth > 0)
+                    front = b.width * b.face_half_depth * a.v;
                 a.update_bend(float(p.x)+cs*across-sn*front, float(p.y)+sn*across+cs*front,
                               cs,sn,pressure+float(p.lean)*a.u*.56f-a.recess,pressure>0,
                               b.bend_indent,b.bend_limit);
@@ -2706,16 +3114,37 @@ struct Engine {
             a.mechanical_contact = pressure > 0 && force > 0;
             float wet = unit(a.film + .40f * std::sqrt(unit(a.belly.amount / a.belly_capacity)));
             float peel = unloading * sheet_contact * ease((wet + .30f * surface_wet) / .62f) * (1.f - skim);
+            if (b.head == BrushHead::liner)
+                peel = 0.f;
+            else if (is_oil_flat(b.head))
+                peel *= OilFlatToe::lifting;
             float offset = a.u * .5f * b.width * history.release_face;
             float swept_fraction = std::clamp(1.f - history.curvature * offset, .12f, 1.32f);
-            float cross = a.u * b.width * .5f * splay + a.compression + a.deflection;
+            // The two sides of a pressed round tuft flex away from its center.
+            // Map positions monotonically and retain the marginal extent of the face.
+            const float across = round_bend_limit > 0.f
+                ? std::tanh(round_bend * a.u) / round_bend_limit : a.u;
+            float cross = across * b.width * .5f * splay + a.compression + a.deflection;
             float wander =
                 std::sin(distance * .071f + a.phase + 1.25f * std::sin(distance * .037f + a.u * 5.5f));
             cross += wander * (.18f + .46f * force) * std::clamp(b.width / 20.f, .25f, 1.f);
             float drift = std::sin(distance * .055f + a.phase) * (.06f + .20f * force);
-            float depth = a.v * b.width * (.041f + .036f * force) + drift;
+            float half_depth = b.face_half_depth > 0 ? b.face_half_depth * splay : .041f + .036f * force;
+            float depth = a.v * b.width * half_depth + drift;
+            if (directional_round) depth *= .28f;
+            if (b.head == BrushHead::oil_flat_turn)
+                depth += a.v * b.width * FlatTurn::face_depth * std::sqrt(pressure);
             float target_x = float(p.x) + cs * cross - sn * depth,
                   target_y = float(p.y) + sn * cross + cs * depth;
+            if (is_oil_flat(b.head) && OilFlatToe::seat_offset > 0.f) {
+                // A laid-over flat initially presents its wet end behind the ferrule.
+                // After touchdown, its material-length offset relaxes with travel.
+                const float seating = b.head == BrushHead::oil_flat_turn ? FlatTurn::seat : 1.f;
+                const float offset = b.width * OilFlatToe::seat_offset * seating
+                                   * std::exp(-distance / (b.width * OilFlatToe::seat_length));
+                target_x -= offset * (swept > .0001f ? ux : sn);
+                target_y -= offset * (swept > .0001f ? uy : -cs);
+            }
             if (peel > 0) {
                 float fan = a.u * b.width * .5f * (1.03f + .15f * a.flex);
                 // The released tips spread transverse to sliding. A flat that
@@ -2737,6 +3166,21 @@ struct Engine {
                     b.width * (.023f + .25f * a.u * a.u * (1.f - .76f * recovery)) * (.79f + .19f * a.flex);
                 target_x += peel * (fan * fan_x / length - cross * cs - trail * history.sweep_x);
                 target_y += peel * (fan * fan_y / length - cross * sn - trail * history.sweep_y);
+            }
+            if (b.head == BrushHead::round && swept > 0) {
+                // The moving bundle trails into a shorter patch along the pull.
+                const float relax_seconds = .075f;
+                float pull = swept / (swept + (b.width / relax_seconds) * dt);
+                float along = (target_x - float(p.x)) * ux + (target_y - float(p.y)) * uy;
+                target_x -= pull * along * ux;
+                target_y -= pull * along * uy;
+                if (directional_round && pressure < history.compression) {
+                    // Wet tips can remain pinned while their ferrule travels through withdrawal.
+                    const float fraction = std::max(0.f, 1.f - pressure / history.compression);
+                    const float lag = std::min(history.round_withdrawal_travel, .48f * b.width * fraction);
+                    target_x -= lag * ux;
+                    target_y -= lag * uy;
+                }
             }
             if (b.bend_limit > 0) {
                 target_x += cs*a.bend_across-sn*a.bend_front;
@@ -2906,6 +3350,7 @@ struct Engine {
         if (fill_relief) begin_receiving_snapshot();
         Brush &b = brushes[tool];
         contact_feed = b.feed;
+        contact_head = b.head;
         gap_status.fill(0);
         squeezed_volume=squeezed_donor=0;
         transferred_out = 0;
@@ -2952,6 +3397,10 @@ struct Engine {
         float distance = 0;
         ContactHistory history;
         const double start_ms = poses[0].ms;
+        if (b.follows_stroke() && count > 1 && (poses[0].pressure > 0 || poses[1].pressure > 0)) {
+            double dx = poses[1].x - poses[0].x, dy = poses[1].y - poses[0].y;
+            history.follow(dx, dy, std::hypot(dx, dy));
+        }
         Pose first = poses[0];
         first.ms = 0;
         sample(b, history, first, 0, 0, 0, 0, float(time), start_ms, air_only);
@@ -2960,8 +3409,14 @@ struct Engine {
         for (int i = 1; i < count; ++i) {
             const Pose &a = poses[i - 1], &z = poses[i];
             double dx = z.x - a.x, dy = z.y - a.y;
-            double turn = std::remainder(z.angle - a.angle, 360.0);
+            double turn = b.head == BrushHead::liner ? 0. : std::remainder(z.angle - a.angle, 360.0);
             double length = std::hypot(dx, dy);
+            if (b.follows_stroke()) {
+                if (a.pressure > 0 || z.pressure > 0)
+                    history.follow(dx, dy, length);
+                if (history.has_path_normal())
+                    turn = 0.;
+            }
             double sweep = length + std::abs(turn) * pi / 180.0 * b.width * .52 +
                            std::abs(z.pressure - a.pressure) * b.width * .32 +
                            std::abs(z.lean - a.lean) * b.width * .12;
@@ -3237,6 +3692,23 @@ int bp_add_profile_brush(Engine *e, float width, uint32_t seed, float compliance
         return -1;
     }
 }
+int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
+                       float splay_response, float density, int head) {
+    if (head < int(BrushHead::round) || head > int(BrushHead::oil_flat_turn))
+        return -1;
+    try {
+        return e->add_brush(width, seed, compliance, splay_response, density, BrushHead(head));
+    } catch (...) {
+        return -1;
+    }
+}
+void bp_set_brush_blend(Engine *e, int tool, float span, float length, float travel_gain,
+                        float falloff, float leading_bias) {
+    e->brushes[tool].blend = {span, length, travel_gain, falloff, leading_bias};
+}
+void bp_set_brush_blend_rate(Engine *e, int tool, float rate) {
+    e->brushes[tool].blend.transfer_rate = rate;
+}
 void bp_load(Engine *e, int tool, uint32_t color, float amount, float lo, float hi, int replace,
              float feather, float tracer) {
     Color mixture = pigment(rgb(color));
@@ -3505,6 +3977,38 @@ void bp_surface_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
             double gain=ambient+(1-ambient)*std::max(0.,cosine);
             for (int band=0; band<3; ++band, ++rgb)
                 *rgb=srgb.encode(srgb.decoded[*rgb]*gain);
+        }
+    }
+}
+void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int h,
+                         double pitch_um, double azimuth, double elevation, double ambient,
+                         double slope_gain, double wet_depth_um) {
+    if (ambient == 1 || slope_gain == 0) return;
+    const double radians = std::acos(-1.) / 180.;
+    const double elevation_radians = elevation * radians;
+    const double horizontal = std::cos(elevation_radians);
+    const double lx = horizontal * std::cos(azimuth * radians);
+    const double ly = horizontal * std::sin(azimuth * radians);
+    const double lz = std::sin(elevation_radians);
+    const auto height = [&](int col, int row) {
+        return e->free_surface_um(e->canvas[size_t(row) * e->w + col]);
+    };
+    for (int row = y; row < y + h; ++row) {
+        int top = std::max(0, row - 1), bottom = std::min(e->h - 1, row + 1);
+        for (int col = x; col < x + w; ++col, rgb += 3) {
+            const Cell &cell = e->canvas[size_t(row) * e->w + col];
+            const double paint_um = e->free_surface_um(cell) - cell.ground_um;
+            if (paint_um <= 0) continue;
+            int left = std::max(0, col - 1), right = std::min(e->w - 1, col + 1);
+            double dx = slope_gain * (height(right, row) - height(left, row)) / (pitch_um * std::max(1, right - left));
+            double dy = slope_gain * (height(col, bottom) - height(col, top)) / (pitch_um * std::max(1, bottom - top));
+            const double incidence = (lz - lx * dx - ly * dy) / std::sqrt(1 + dx * dx + dy * dy);
+            // Compare to the same paint under a level normal. Thin deposits
+            // approach their unlit color and unpainted cells keep their base.
+            const double oil = -std::expm1(-paint_um / wet_depth_um);
+            const double offset = 255. * (1 - ambient) * oil * (std::max(0., incidence) - lz);
+            for (int band = 0; band < 3; ++band)
+                rgb[band] = uint8_t(std::lround(std::clamp(rgb[band] + offset, 0., 255.)));
         }
     }
 }

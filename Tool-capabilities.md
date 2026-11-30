@@ -8,7 +8,7 @@ python3 paint.py capabilities --configuration setup --field tools.brayer.rolling
 python3 paint.py capabilities --configuration study --field wet_rework.swept_pressure_um
 ```
 
-These commands return JSON. In an open `serve` session, send `{"op":"capabilities"}` for the same map with an `ok` field. The read uses saved setup only and skips replay and rendering. `saved_journal` lists the actual brush and tool names, nominal sizes in material pixels, saved profiles and journal engine identity. A null brush profile means the ordinary width-only flat. Use `context` for the verified head and `inventory` for retained paint. `fresh_study` lists current release options and points to their validators.
+These commands return JSON. In an open `serve` session, send `{"op":"capabilities"}` for the same map with an `ok` field. The read uses saved setup only and skips replay and rendering. `saved_journal` lists the actual brush and tool names, nominal sizes in material pixels, saved profiles and journal engine identity. The saved `head` identifies an explicitly chosen round, filbert, rake or fan. An omitted head selects the flat. A null bristle profile uses the ordinary compliance, splay and density. Use `context` for the verified journal revision and `inventory` for retained paint. `fresh_study` lists current release options and points to their validators.
 
 Ask for an operation by name with `{"op":"capabilities","operation":"stroke"}`. Pose coordinates and examples use the journal's native pixels. A `preview-stroke` reply includes a `keep` request for each candidate. Send the chosen object verbatim to save its loads, wipes and stroke together. Another edit to the painting makes an unused choice stale. A retry of a saved choice returns its original revision. The local choice receipts live beside the previews and survive closing and reopening the journal.
 
@@ -23,10 +23,16 @@ Start with the job and the area you want to affect. A narrow accent needs a diff
 | Intent | First choice and when to switch |
 | --- | --- |
 | Lay in a mass or turn a form | Start with the ordinary flat. For a horizontal pull, angle near 90° to present the broad face. Rotate toward the narrow edge and use signed lean for a localized, tapered accent. Positive lean bears near ferrule-range 1. For stronger grouped tracks try `firm-sparse-v1`. For wider contact at moderate pressure with fewer high ridges try `compliant-dense-v1`. Compare with matched paint supplies because capacity changes. [Profile comparisons](outputs/paint-physics/Brush-profiles.md) |
+| Touch down with a round or oval mark | Choose `round-v1` for a circular tuft or `filbert-v1` for an oval tuft with rounded ends. Set the initial angle to turn a stationary dab. During a pull these heads align across the stroke's direction. |
+| Build parallel ridges in a coat of paint | Choose `rake-v1`. The grouped bristles can lay a connected band of color with distinct ridges in its surface. |
+| Soften a broad passage with a fan | Choose `fan-v1`. Rotate the ferrule to use its broad face or turn it edgewise for a narrower mark. |
+| Pull a ribbon of oil with a narrow working edge | Both oil flats turn with the barrel. Choose `oil-flat-v1` for a narrow working edge that opens under pressure. Choose `oil-flat-v2` to open the wet edge further as you pull sideways across the ferrule. |
+| Draw a fine line with a tapered lift | Choose `liner-v1`. Its pointed tuft narrows as pressure falls, and the finite paint feed eases when the receiving film fills. |
 | Place a plane, scrape a ridge or coat relief | Load an ordinary knife and pull with lean near zero for a plane. Clean it and increase absolute lean to scrape fresh paint. For a broken highlight skim with the edge. Choose a knife with `profile: "card"` for a fuller band over set relief, or `"compliant_edge"` for a thinner, more even film. Check the displaced lip as well as the cleared track. [Knife gestures](outputs/paint-physics/Painting-knife.md) · [Blade comparisons](outputs/paint-physics/Blade-profiles.md) |
 | Lift a veil or break up a silhouette | Touch with a clean pad to blot, or drag to thin a veil. A pad with `pickup_allocation: "proportional"` spreads remaining pickup capacity across its contact. For irregular dabs or stronger receiving prints choose a seeded sponge and vary its angle and pressure. Inspect retained charge before repeating either pass. [Pad gestures](outputs/paint-physics/Canvas-wiping-pad.md) · [Sponge comparison](outputs/paint-physics/Porous-sponge.md) |
 | Scumble or leave broken coverage | On dry relief or set paint, give the flat a small charge, wipe most of it and skim lightly. Check a native crop with `paint_summary` to tell whether the underlying value reads through thin paint or exposed gaps. Try a different angle or charged edge on a scratch pull before covering a large area. [Light scumble recipe](evaluation/wet-recipes/README.md) |
 | Join wet masses or carry color | Make a short oblique drag along a fresh join with a wiped flat. For a deliberate print, pick up with a clean sponge, lift to zero pressure and dab separately at a receiver. Look at the first two prints before loading again. [Wet drag and two-print recipes](evaluation/wet-recipes/README.md) |
+| Blend a wet join on the canvas | Configure a named Brush Blend brush and pull it through workable paint. The contact moves paint with the stroke and keeps any retained brush charge in place. |
 | Inspect and revise a passage | Use `observe` with `view_divisor` for the composition, then inspect a native `crop` and `inventory`. Try a mark with `preview-stroke`, inspect paint with `measure`, or follow a donor with `carry`. Use `context --action REV` to locate an earlier gesture. Compare a fork with `revise-stroke`, or use `revise-strokes` to replay related edits together and check protected crops in the finish. For a knife, pad or sponge use explicit points or `resample`. [Live preview](Agent-guide.md#preview-a-stroke-on-the-current-paint) · [One revision](Agent-guide.md#revise-a-gesture-from-feedback) · [Several revisions](Agent-guide.md#revise-several-strokes-as-one-passage) |
 
 For a fine brush mark beside a wet edge, `pressure_displacement: false` skips the pressure-driven spread for that action. Compare it with the configured contact using `preview-stroke` before committing. [Fine contact in two paintings](evaluation/authoring/Quality-trials.md#keep-the-fine-mark-within-the-edge)
@@ -51,6 +57,14 @@ Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --
 
 For a brush named `flat`, send `{"op":"capabilities","operation":"load","brush":"flat"}` to see the dose units available on this painting. Its `edge_example` charges one side of the ferrule. Send `read_charge` with `"bins":4` to inspect the distribution. A named brayer's load description includes a `sector_example` for a single angular sector. Give each new edit a fresh ID.
 
+## Light a mapped surface
+
+Choose the oil relief finish for one view or save it as `canvas.light` in a study. Supply both `slope_gain` and `wet_depth_um` with `model: "oil-relief-v1"`. Slope gain scales the measured surface slope for shading. Wet depth controls how quickly the finish becomes visible as paint thickens. An ambient fraction of 1 removes the shading.
+
+```jsonl
+{"op":"observe","light":{"model":"oil-relief-v1","azimuth_deg":218,"elevation_deg":32,"ambient":0.55,"slope_gain":2,"wet_depth_um":12}}
+```
+
 ## Choose a panel and tools before painting
 
 Before opening a journal, run `python3 paint.py capabilities --configuration setup` for the complete blank-kit schema and an executable example. Each field lookup also works in a live session. For example, send `{"op":"capabilities","configuration":"setup","field":"tools.brayer.rolling"}` for the cylinder settings. Send `{"op":"context"}` to inspect the kit already saved in the journal.
@@ -60,7 +74,8 @@ Save the example below as `kit.json` and run `python3 paint.py serve alternate.s
 ```json
 {
   "canvas": {"width":420,"height":300,"paper":"#384542"},
-  "brushes": {"flat":60,"detail":2.5},
+  "brushes": {"flat":60,"detail":2.5,"petal":24},
+  "brush_heads": {"detail":"round-v1","petal":"filbert-v1"},
   "brush_profiles": {"flat": "firm-sparse-v1"},
   "tools": {
     "blade": {"kind":"knife","profile":"card","width":48,"depth":28,"capacity":150},
@@ -75,6 +90,16 @@ For a portable painting, follow the blank kit’s `full_study` request or run `p
 Resume a saved journal with `python3 paint.py serve alternate.sqlite`. To reopen an exported study including its actions and custom material settings, use `--study`. Send `{"op":"capabilities","operation":"stroke"}` for examples of timed poses and a cubic path. A path accepts four cubic control points or a polyline, and a pressure value or a sequence of [fraction of travel, pressure] pairs. It also works inside `preview-stroke`.
 
 Set paint limits wet pickup. Continuous pressed brush returns remain experimental, so verify actual pickup before relying on carry. Dry graphite or charcoal and removal of set paint are deferred. [Wet recipe controls](evaluation/wet-recipes/README.md#diagnose-a-weak-result) · [Tool roadmap](outputs/paint-physics/Roadmap.md)
+
+## Blend workable paint with a brush
+
+In a fresh `--setup` kit or `bristle-paint/2` study, give a name in `brushes` a `brush_blend` entry. `span` and `length` are the contact width and length in nominal brush diameters. Higher `falloff` confines movement closer to the contact center. Positive `leading_bias` shifts the contact forward by a fraction of its half-length. Version 1 scales each step's paint movement by `travel_gain`. Version 2 uses `travel_gain` as forward reach in brush diameters at full pressure, and requires `transfer_rate` to meter how much of the mobile paint moves as the brush travels. Use `python3 paint.py capabilities --configuration setup --field brush_blend` for the bounds.
+
+```json
+{"brushes":{"flat":60,"blend":28},"brush_blend":{"blend":{"version":1,"span":1,"length":0.7,"travel_gain":0.7,"falloff":2,"leading_bias":0.2}}}
+```
+
+Lay down oil with `flat`, then send a normal `stroke` naming `blend`. The contact follows the direction of travel. It redistributes workable paint already on the canvas, and any retained paint stays on the brush. A stationary hold or a pass over blank canvas leaves the paint in place.
 
 ## Roll a broad oil film with a brayer
 

@@ -96,6 +96,9 @@ class StudyDiscovery(unittest.TestCase):
         study = self.mapped_study("reed")
         cases = [
             (dict(brush_profiles={"reedd": "firm-sparse-v1"}), "brush_profiles"),
+            (dict(brush_heads={"reedd": "round-v1"}), "brush_heads"),
+            (dict(brush_blend={"reedd": dict(version=1, span=1, length=.7, travel_gain=.7,
+                                             falloff=2, leading_bias=.2)}), "brush_blend"),
             (dict(retained_bend_mm={"reedd": .1}), "retained_bend_mm"),
             (dict(tip_recession_um={"reedd": [[0, 0], [1, 20]]}), "tip_recession_um"),
             (dict(charge_calibration={"base_density_mg_per_mm3": 1.2, "capacity_mm3": {"reedd": 1}}),
@@ -122,6 +125,31 @@ class StudyDiscovery(unittest.TestCase):
                         charge_calibration={"base_density_mg_per_mm3": 1.2, "capacity_mm3": {"typo": 1}})
         error, _ = self.assert_import_correction(document, "tip_recession_um", "tip_recession_um")
         self.assertIn("tip profile positions must increase strictly", error)
+
+    def test_oil_relief_study_light_requires_the_model_and_both_controls(self):
+        document = self.mapped_study("flat")
+        legacy = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
+        model = dict(legacy, model="oil-relief-v1")
+        cases = [(dict(legacy, slope_gain=2), "slope_gain"),
+                 (dict(model, wet_depth_um=12), "slope_gain"),
+                 (dict(model, slope_gain=2), "wet_depth_um"),
+                 (dict(model, slope_gain=2, wet_depth_um=12, model="unknown"), "model")]
+        for light, key in cases:
+            with self.subTest(light=light):
+                rejected = dict(document, canvas=dict(document["canvas"], light=light))
+                path = f"canvas.light.{key}"
+                self.assert_import_correction(rejected, path, path)
+
+        light = dict(model, slope_gain=2, wet_depth_um=12)
+        complete = dict(document, canvas=dict(document["canvas"], light=light))
+        with TemporaryDirectory() as folder:
+            journal, source, exported = (Path(folder) / name for name in ("view.sqlite", "study.json", "export.json"))
+            source.write_text(json.dumps(complete))
+            lookup = dict(op="capabilities", configuration="study", field="canvas.light")
+            _, card = exchange(journal, lookup, options=("--study", source))
+            self.assertEqual(card["saved_journal"]["value"], light)
+            cli("export", journal, exported)
+            self.assertEqual(json.loads(exported.read_bytes())["canvas"]["light"], light)
 
     def test_compound_squeeze_depth_rejection_locates_its_missing_map_or_unknown_sibling(self):
         base = dict(format="bristle-paint/2", canvas={"width": 20, "height": 14})
@@ -180,14 +208,14 @@ class StudyDiscovery(unittest.TestCase):
     def test_public_study_inputs_and_their_material_controls_are_browsable(self):
         # Independently transcribed from the public study inputs (baseline 20fd797).
         inventory = {
-            "": "format canvas seed open_seconds brushes brush_profiles tools actions leveling footprint "
+            "": "format canvas seed open_seconds brushes brush_profiles brush_heads brush_blend tools actions leveling footprint "
                 "charge_calibration wet_exchange brush_feed wet_rework tip_recession_um retained_bend_mm "
                 "optical_depth_scale coat_extinction pose_sampling wet_tip_shape bundle_contact",
             "canvas": "width height paper support pixels_per_unit ground_map light",
             "canvas.ground_map": "sample_id width height pitch_mm mm_per_unit datum_um full_indent_um paint_unit_um "
                                  "height_um_f32le contact_sampling tuft_surface tip_transfer surface_response",
             "canvas.ground_map.pitch_mm": "0 1",
-            "canvas.light": "azimuth_deg elevation_deg ambient",
+            "canvas.light": "azimuth_deg elevation_deg ambient model slope_gain wet_depth_um",
             "charge_calibration": "mm_per_unit paint_unit_um base_density_mg_per_mm3 donor_density_mg_per_mm3 capacity_mm3",
             "charge_calibration.capacity_mm3": "<name>",
             "brush_feed": "wet_length_widths recharge_seconds tip_affinity light_contact by_brush",
@@ -204,7 +232,9 @@ class StudyDiscovery(unittest.TestCase):
             "tip_recession_um": "<name>",
             "tip_recession_um.<name>": "<item>",
             "tip_recession_um.<name>.<item>": "0 1",
-            "brushes": "<name>", "brush_profiles": "<name>", "tools": "knife pad sponge brayer",
+            "brushes": "<name>", "brush_profiles": "<name>", "brush_heads": "<name>", "tools": "knife pad sponge brayer",
+            "brush_blend": "<name>",
+            "brush_blend.<name>": "version span length travel_gain falloff leading_bias transfer_rate",
             "tools.knife": "kind width depth capacity profile profile_version profile_flex_um",
             "tools.pad": "kind width depth capacity pickup_allocation",
             "tools.sponge": "kind width depth capacity pattern_seed",
@@ -255,6 +285,8 @@ class StudyDiscovery(unittest.TestCase):
             ("number", -360, 360, "canvas.light.azimuth_deg"),
             ("number", 0, 90, "canvas.light.elevation_deg"),
             ("number", 0, 1, "canvas.light.ambient tip_recession_um.<name>.<item>.0"),
+            ("number", 0, 32, "canvas.light.slope_gain"),
+            ("number", .01, 1000, "canvas.light.wet_depth_um"),
             ("number", 0, 1e4, "retained_bend_mm.<name>"),
             ("number", 1e-6, 1e4, "charge_calibration.base_density_mg_per_mm3 charge_calibration.donor_density_mg_per_mm3"),
             ("number", 1e-12, 1e12, "charge_calibration.capacity_mm3.<name>"),
@@ -269,6 +301,10 @@ class StudyDiscovery(unittest.TestCase):
             ("number", 1e-12, 1e10, "leveling.depth_to_length"),
             ("number", 1e-6, 1, "leveling.timestep_fraction"),
             ("number", .5, 2048, "brushes.<name>"),
+            ("number", .15, 4, "brush_blend.<name>.span brush_blend.<name>.length"),
+            ("number", .001, 16, "brush_blend.<name>.travel_gain"),
+            ("number", .10, 8, "brush_blend.<name>.falloff"),
+            ("number", -1, 1, "brush_blend.<name>.leading_bias"),
             ("number", 1, 2048, "tools.knife.width tools.knife.depth tools.pad.width tools.pad.depth tools.sponge.width tools.sponge.depth"),
             ("number", 1e-6, 1e6, "tools.knife.capacity tools.pad.capacity tools.sponge.capacity tools.brayer.capacity"),
             ("integer", 1, 160, "tools.brayer.width"),
@@ -292,6 +328,8 @@ class StudyDiscovery(unittest.TestCase):
             "canvas.ground_map.tuft_surface": "bare firm_at_touchdown",
             "canvas.ground_map.tip_transfer": "local_relief scumble_relief fill_relief",
             "canvas.ground_map.surface_response": "local_relief",
+            "canvas.light.model": "oil-relief-v1",
+            "brush_heads.<name>": "round-v1 filbert-v1 rake-v1 fan-v1 liner-v1 oil-flat-v1 oil-flat-v2",
             "brush_profiles.<name>": "firm-sparse-v1 compliant-dense-v1", "tools.knife.profile": "card compliant_edge",
             "tools.pad.pickup_allocation": "proportional", "brush_feed.light_contact": "local",
             "brush_feed.by_brush.<name>.light_contact": "local", "bundle_contact.drive": "previous_contact",
@@ -520,6 +558,7 @@ class StudyDiscovery(unittest.TestCase):
         flat: dict[str, Any] = {"format": "bristle-paint/2", "canvas": {"width": 10, "height": 10}}
         calibrated = dict(flat, charge_calibration={"base_density_mg_per_mm3": 1, "mm_per_unit": 1, "paint_unit_um": 40})
         for doc in (card["example"], mapped, flat, dict(flat, format="bristle-paint/1"), calibrated,
+                    dict(flat, brush_heads={}), dict(flat, brush_heads={"flat": "round-v1"}),
                     dict(calibrated, leveling={"curvature": "graph", "capillary_rate": 1, "yield_threshold": 0}),
                     dict(flat, canvas=dict(flat["canvas"], pixels_per_unit=8), brushes={"wide": 2048}),
                     dict(calibrated, actions=[{"op": "load", "color": "#887766", "mass_mg": .001}])):
@@ -528,6 +567,9 @@ class StudyDiscovery(unittest.TestCase):
             dict(flat, canvas=dict(flat["canvas"], origin=[0, 0])),
             dict(flat, canvas=dict(flat["canvas"], light=dict(azimuth_deg=0, elevation_deg=0, ambient=1))),
             dict(flat, format="bristle-paint/1", tools={}),
+            dict(flat, format="bristle-paint/1", brush_heads={}),
+            dict(flat, brush_heads={"flat": "square"}),
+            dict(flat, brush_heads={"unknown": "round-v1"}),
             dict(flat, charge_calibration={"base_density_mg_per_mm3": 1}),
             dict(flat, canvas=dict(flat["canvas"], pixels_per_unit=8), brushes={"short": 3.99}),
             dict(flat, wet_exchange="shared_receding_contact"),

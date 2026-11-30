@@ -49,7 +49,7 @@ def action_schema(op):
         example["seconds"] = .5
     else:
         name = dict(type="string", minLength=1, maxLength=64, pattern="^[A-Za-z0-9_-]+$")
-        props["brush"] = dict(name, description="A brush name in this study. Omit both selectors for flat if "
+        props["brush"] = dict(name, description="A brush name in this study. Omit both selectors for the brush named 'flat' if "
                                                "present, otherwise the first brush name in sorted order.")
         props["tool"] = dict(name, description="A wet tool name in this study. Supply this selector to use a "
                                               "knife, sponge, pad or brayer.")

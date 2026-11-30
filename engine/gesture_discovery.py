@@ -55,7 +55,7 @@ def points_schema(canvas: dict, family: str = "flat") -> dict:
         number_field("Contact pressure. Zero lifts the implement and one commands full pressure.", 0, 1),
         number_field("In-plane ferrule or tool angle in degrees. Zero spans left to right. Positive angles turn "
                      "clockwise on the canvas. Successive angles interpolate through the shortest turn.", -36_000, 36_000),
-        number_field(TOOL_LEAN.get(family, "Signed lean. Zero is level. On a flat, positive lean bears toward ferrule range 1."),
+        number_field(TOOL_LEAN.get(family, "Signed lean. Zero is level. On a brush, positive lean bears toward ferrule range 1."),
                      -1, 1, default=0),
     ], "[time, x, y, pressure, angle, optional lean]", required=5)
     motion = "Use timed poses for a dwell, a turn in place or variable speed."
@@ -152,7 +152,7 @@ def stroke_detail(config, selector):
                   preview_error="Image generation failed after commit. The successful receipt and its revision still stand. "
                                 "Retry the same ID and stroke after fixing the image destination.",
                   last_stroke="Transfer readings for this mark, including deposited and picked_up in native volume units.",
-                  brushes="Retained charge on the flat brushes after this action.",
+                  brushes="Retained charge on the brushes after this action.",
                   on_paper="Total paint on the canvas in native volume units.",
                   time_seconds="Elapsed painting time in seconds.",
                   publication_error="Optional failure publishing the saved action to a live viewer.")
@@ -265,7 +265,7 @@ def edit_detail(operation, config, selector, required, optional):
         if selector:
             props["by_widths"] = displacement_schema(canvas, brushes[selector["brush"]])
         else:
-            # The broad limit allows the smallest flat. Narrow it when another width is selected.
+            # The broad limit allows the smallest brush. Narrow it when another width is selected.
             smallest = min(brushes.values())
             props["by_widths"] = displacement_schema(canvas, smallest)
             default = default_brush(config)
@@ -285,7 +285,7 @@ def edit_detail(operation, config, selector, required, optional):
     return dict(input_schema=request_schema(operation, props, ("stroke", *required), **constraints),
                 effects="Calculates a proposed stroke. The journal remains at its current revision with the same paint "
                         "and retained charge. " + conditions,
-                implements="Flat brushes and all four wet-tool families." if operation == "resample" else "Flat brushes.",
+                implements="Brushes and all four wet-tool families." if operation == "resample" else "Brushes.",
                 result_fields=dict(stroke="Edited action with timed poses. Put it last in preview-stroke.actions, "
                                           "or add a fresh id and send it directly to commit it.", **EDIT_READINGS[operation]),
                 paint_as=lookup(operation="stroke", **selector), next=lookup(operation="preview-stroke", **selector))

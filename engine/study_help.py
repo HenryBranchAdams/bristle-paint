@@ -2,7 +2,8 @@
 from functools import lru_cache
 
 from configuration_help import (
-    MISSING, configuration_card, configuration_request, inherited_implement_names, named_map, object_schema,
+    MISSING, brush_blend_schema, brush_heads_schema, configuration_card, configuration_request, inherited_implement_names,
+    named_map, object_schema,
     path_value, quantity, setup_example, tool_schemas,
 )
 from engine import BRUSH_PROFILES, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
@@ -20,17 +21,18 @@ def study_implements():
     for spec in examples["tools"].values():
         families[spec["kind"]]["examples"] = [spec]
     return {
-        "brushes": named_map("Map 1 to 64 names to nominal flat widths. Names are 1 to 64 ASCII letters, "
-                            "digits, underscores or dashes. The default brush is flat if present, otherwise "
-                            "the lexicographically first name. Omit to create flat at 48 × pixels_per_unit.",
+        "brushes": named_map("Map 1 to 64 names to nominal ferrule widths. Names are 1 to 64 ASCII letters, "
+                            "digits, underscores or dashes. The default brush is the one named 'flat' if present, otherwise "
+                            "the lexicographically first name. Omit to create 'flat' at 48 × pixels_per_unit.",
                             quantity("Ferrule width in native pixels, from 0.5 × pixels_per_unit through "
                                      "256 × pixels_per_unit inclusive.", "native pixels",
                                      MIN_BRUSH_WIDTH_UNITS, 256 * 8, examples=[8]),
                             minProperties=1, maxProperties=64),
+        "brush_heads": brush_heads_schema(),
+        "brush_blend": brush_blend_schema(),
         "brush_profiles": named_map("Assign profiles to configured brushes. Requires bristle-paint/2. "
-                                   "Omitted names use the width-only flat.",
-                                   choice("The firm sparse flat groups its tracks. The compliant dense flat "
-                                          "spreads more at moderate pressure.", sorted(BRUSH_PROFILES)), default={}),
+                                   "Omitted names use the ordinary bristle profile.",
+                                   choice("Select bristle compliance, pressure-driven spread and density.", sorted(BRUSH_PROFILES)), default={}),
         "tools": named_map("Choose up to 16 names, distinct from the brushes. Requires bristle-paint/2. "
                            "Browse a kind, then supply a tool name of your choice as the key. "
                            "Brayers require a mapped ground and a study without leveling.",
@@ -57,7 +59,8 @@ def study_conditions():
                            "wet_rework": {"properties": {"squeeze_depth": {"properties": {
                                "by_brush": {"propertyNames": {"const": "flat"}}}}}}}}},
         {"if": {"properties": {"format": {"const": LEGACY_FORMAT}}}, "then": {
-            "not": {"anyOf": [{"required": [k]} for k in ("brush_profiles", "tools", "coat_extinction")]},
+            "not": {"anyOf": [{"required": [k]} for k in ("brush_profiles", "brush_heads", "brush_blend", "tools",
+                                                         "coat_extinction")]},
             "properties": {"wet_rework": {"not": {"anyOf": [{"required": ["drying_clock"]},
                                                             {"required": ["buried_optics"]}]}}}}},
         {"if": no_ground, "then": {
@@ -101,7 +104,7 @@ def study_schema():
         "A portable painting with a fixed starting setup and an ordered list of actions. Use JSON integers for "
         "whole-number fields. A full study supplies its own canvas and has its own defaults.",
         {"format": choice("Use bristle-paint/2 for the current material and tool choices. Version 1 preserves "
-                          "legacy aging and excludes named profiles, wet tools, uniform coat extinction, "
+                          "legacy aging and excludes named profiles, Brush Blend, wet tools, uniform coat extinction, "
                           "deposition drying and ordered buried optics.", (FORMAT, LEGACY_FORMAT)),
          "canvas": canvas_schema(),
          "seed": quantity("Seed for reproducible support and paint simulation.", "seed", 0, 0xffffffff,
