@@ -101,6 +101,10 @@ In a fresh `--setup` kit or `bristle-paint/2` study, give a name in `brushes` a 
 
 Lay down oil with `flat`, then send a normal `stroke` naming `blend`. The contact follows the direction of travel. It redistributes workable paint already on the canvas, and any retained paint stays on the brush. A stationary hold or a pass over blank canvas leaves the paint in place.
 
+## Tint a brush on lift
+
+Add `"brush_tint":{"detail":"pressure-release-v1"}` to a fresh `--setup` kit or `bristle-paint/2` study containing a brush named `detail`. Load the brush and ease pressure as it crosses workable color. When the brush lifts, the sampled color tints its remaining charge without transferring canvas paint or its tracer into the brush. Use separate brush names for `brush_tint` and `brush_blend`. Run `python3 paint.py capabilities --configuration setup --field brush_tint` to see the setting.
+
 ## Roll a broad oil film with a brayer
 
 Add the following named tool to the `tools` object in a fresh `--setup` kit or a mapped `--study` without resting leveling. The setup is opt-in. Width is an integer from 1 to 160 native pixels and radius from 1 to 128 px. The 2 to 256 angular sectors each have one paint bin per pixel of width. Each bin has the same share of the total native-volume capacity. Compliance in micrometres ranges from 1 to 1000 and sets how far below the highest surface under the axle the brayer can bear at full pressure.

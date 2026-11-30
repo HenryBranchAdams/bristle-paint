@@ -55,6 +55,9 @@ PRE_TOOL_PROFILE_ENGINE = "f97fa41deef850459615d1ddc81b4a05c9edde37d1d62b2243bc9
 BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b327b88ef2d"
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 # Record a superseded build in the group that matches the settings it could save.
+# Versioned oil tools and lighting shipped before sampled brush tint.
+OIL_HEAD_JOURNAL_ENGINES = ("eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b",)
+
 # BRAYER_JOURNAL_ENGINES covers builds with brayers that predate named brush heads.
 BRAYER_JOURNAL_ENGINES = (
     "8933e63873ab6f704a03e5cc532c87c9fce988d81910a19689d6ab0d2cbe1244",  # before named brush heads
@@ -337,8 +340,13 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 def validate_saved_setup(config, saved_engine):
     if saved_engine == ENGINE_ID:
         return
-    if saved_engine not in (*BRAYER_JOURNAL_ENGINES, *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
+    if saved_engine not in (*OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
+                            *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
+    if "brush_tint" in config:
+        raise ValueError("session configuration uses brush_tint unavailable in its saved kernel")
+    if saved_engine in OIL_HEAD_JOURNAL_ENGINES:
+        return
     if "brush_heads" in config:
         raise ValueError("session configuration uses brush_heads unavailable in its saved kernel")
     if "brush_blend" in config:
@@ -616,6 +624,10 @@ def operation_detail(operation, config, selector):
             if blend is not None:
                 card["blend"] = blend
                 card["controls"] = charge_discovery.BLEND_MARK + " " + charge_discovery.BLEND_CHARGE
+            tint = config.get("brush_tint", {}).get(brush)
+            if tint is not None:
+                card["tint"] = tint
+                card["controls"] = " ".join((card["controls"], charge_discovery.TINT_MARK, charge_discovery.TINT_CHARGE))
     elif operation in STROKE_EDITS:
         required, optional = BRUSH_STROKE_EDITORS[operation][1:] if operation != "resample" else ((), ("hz",))
         card.update(gesture_discovery.edit_detail(operation, config, selector, required, optional))
@@ -693,6 +705,8 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             saved["brushes"][name]["head"] = head
         for name, blend in config.get("brush_blend", {}).items():
             saved["brushes"][name]["blend"] = blend
+        for name, tint in config.get("brush_tint", {}).items():
+            saved["brushes"][name]["tint"] = tint
         if "coat_extinction" in config:
             saved["coat_extinction"] = config["coat_extinction"]
         if "ground_map" in canvas:
@@ -719,10 +733,11 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
                               wet_tool_width_and_depth_kinds=["knife", "pad", "sponge"],
                               example={"canvas":{"width":420, "height":300, "paper":"#384542"},
                                        "brushes":{"flat":60, "detail":2.5}},
-                              optional=["brush_profiles", "brush_heads", "brush_blend", "tools"]),
+                              optional=["brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools"]),
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
             brush_heads=list(runtime.BRUSH_HEADS),
             brush_blend=configuration_request("setup", "brush_blend"),
+            brush_tint=configuration_request("setup", "brush_tint"),
             tool_kinds=list(runtime.WET_TOOL_KINDS),
             brayer=dict(condition="Configure explicitly on a mapped ground without resting leveling.",
                         example={"kind":"brayer", "width":40, "capacity":240,
@@ -2080,7 +2095,7 @@ def main():
     start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
     start.add_argument("--oil-fast",action="store_true",help="use the standard oil flat, also the default for a new journal")
     s.add_argument("--setup", metavar="JSON_OR_FILE",
-                   help="choose a blank studio canvas and named brushes, brush_heads, brush_profiles, brush_blend or tools")
+                   help="choose a blank studio canvas, named brushes, brush_heads, brush_profiles, brush_blend, brush_tint or tools")
     s.add_argument("--ground-peak-control", action="store_true",
                    help=argparse.SUPPRESS)
     s.add_argument("--scumble-relief", action="store_true",

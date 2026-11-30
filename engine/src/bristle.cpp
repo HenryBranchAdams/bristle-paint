@@ -386,6 +386,7 @@ struct Brush {
     BrushHead head = BrushHead::flat;
     float face_half_depth = 0.f;
     BrushBlend blend;
+    bool samples_canvas_tint = false;
     bool follows_stroke() const {
         return blend.enabled() || head == BrushHead::round || head == BrushHead::filbert || head == BrushHead::rake;
     }
@@ -409,6 +410,7 @@ struct Pose {
 // Compression relaxes over time. Bent wet hairs can keep their broad contact
 // direction for part of a moving lift even as the ferrule rolls away.
 struct ContactHistory {
+    float tint_peak_pressure = 0.f;
     float compression = 0, axis_x = 0, axis_y = 0;
     float round_travel = 0, round_withdrawal_travel = 0, last_round_pressure = -1;
     float sweep_x = 0, sweep_y = 0, face = 0, release_slide = 0, release_face = 0;
@@ -551,6 +553,9 @@ struct Engine {
     };
     std::vector<PressureSurface> pressure_surface;
     double squeezed_volume=0, squeezed_donor=0;
+    bool contact_canvas_tint = false;
+    float tint_pickup_gate = 0.f;
+    Paint sampled_canvas_tint;
     BrushFeed contact_feed; // Selected from the brush performing this stroke.
     BrushHead contact_head = BrushHead::flat;
     std::vector<float> light_contact_skims;
@@ -1940,6 +1945,9 @@ struct Engine {
             ? a.radius * (.64f + .49f * contact) *
               (1.f + 3.6f * pickup_skim + .53f * ease(skin_fill * 1.8f) * contact)
             : radius;
+        const bool tint_contact = contact_canvas_tint && tint_pickup_gate > 0.f;
+        if (tint_contact)
+            pickup_radius *= 1.075625f;
         float extent = peel > 0 ? std::max({tip_along, sheet_x, sheet_y}) : tip_along;
         if (contact_head == BrushHead::oil_flat_turn) extent = std::max(extent, tip_across);
         if (flank_flux > 0)
@@ -2068,7 +2076,7 @@ struct Engine {
                 float pickup_grip = blend(a.grip, flooded_grip, bath);
                 float entrained = 0;
                 if (integrate_pickup) {
-                    if (room > 0 && available > 0 && pickup_shape > 0) {
+                    if ((room > 0 || tint_contact) && available > 0 && pickup_shape > 0) {
                         double grip = draw * pickup_shape * pickup_grip * (1. - .985*peel);
                         double film = pickup_radius * travel * contact * pickup_shape * wet_core * (1.-peel);
                         entrained = float(cell_area * integrated_pickup(depth,grip,film));
@@ -2084,7 +2092,14 @@ struct Engine {
                         entrained = std::max(entrained, exchange);
                     }
                 }
-                float take = std::min({room, available, entrained});
+                // A palette sample does not withdraw oil from the canvas.
+                if (tint_contact) {
+                    const float sampled = std::min(available, entrained * tint_pickup_gate);
+                    if (sampled > 0)
+                        sampled_canvas_tint.add(sampled, deep > 0
+                            ? mix(c.exposed.color, c.buried.color, deep / depth) : c.exposed.color);
+                }
+                const float take = contact_canvas_tint ? 0.f : std::min({room, available, entrained});
                 if (take > 0) {
                     Color picked_color=deep>0 ? mix(c.exposed.color,c.buried.color,deep/depth) : c.exposed.color;
                     if (trace)
@@ -2144,7 +2159,7 @@ struct Engine {
                 Cell &c = canvas[size_t(iy) * w + ix];
                 float pickup_shape = 0;
                 if (c.exposed.amount > 0 || c.pass.amount > 0 || (pickup_undercoat && c.buried.amount > 0)) {
-                    pickup_shape = stripe == 0 && !separate_pickup ? shape : pickup_norm *
+                    pickup_shape = stripe == 0 && !separate_pickup && !tint_contact ? shape : pickup_norm *
                         (integrate ? pickup_area.mean<false>(rx, ry, pitch)
                                    : std::max(0.f, 1.f - (rx * rx + ry * ry) / (pickup_radius * pickup_radius)));
                 }
@@ -2997,6 +3012,12 @@ struct Engine {
             return;
         }
         float pressure = float(p.pressure);
+        if (contact_canvas_tint) {
+            // Losing pressure opens the sample contact while the hair is still light.
+            history.tint_peak_pressure = std::max(history.tint_peak_pressure, pressure);
+            const float light_contact = 1.f - ease((pressure - 0.09559870f) / 0.26584000f);
+            tint_pickup_gate = light_contact * ease((history.tint_peak_pressure - pressure) / .18f);
+        }
         float theta = b.head == BrushHead::liner ? .5f * pi : float(p.angle * pi / 180.0);
         float cs = std::cos(theta), sn = std::sin(theta);
         float swept = std::hypot(dx, dy), ux = swept > 0.0001f ? dx / swept : 0,
@@ -3351,6 +3372,7 @@ struct Engine {
         Brush &b = brushes[tool];
         contact_feed = b.feed;
         contact_head = b.head;
+        contact_canvas_tint = b.samples_canvas_tint;
         gap_status.fill(0);
         squeezed_volume=squeezed_donor=0;
         transferred_out = 0;
@@ -3396,6 +3418,7 @@ struct Engine {
         }
         float distance = 0;
         ContactHistory history;
+        sampled_canvas_tint = {};
         const double start_ms = poses[0].ms;
         if (b.follows_stroke() && count > 1 && (poses[0].pressure > 0 || poses[1].pressure > 0)) {
             double dx = poses[1].x - poses[0].x, dy = poses[1].y - poses[0].y;
@@ -3468,6 +3491,17 @@ struct Engine {
             }
         }
         finish_time(time + (poses[count - 1].ms - start_ms) * .001, &b);
+        if (contact_canvas_tint && sampled_canvas_tint.amount > 0.f) {
+            const float share = -std::expm1(-1.33843200f * sampled_canvas_tint.amount / b.width);
+            for (auto &hair : b.hairs) {
+                for (Paint *store : {&hair.tip, &hair.belly, &hair.skin, &hair.pocket}) {
+                    if (store->amount <= 0.f) continue;
+                    const float tag = store->color.tracer;
+                    store->color = mix(store->color, sampled_canvas_tint.color, share);
+                    store->color.tracer = tag;
+                }
+            }
+        }
         b.firm_approach = 0;
         for (Hair &a : b.hairs) {
             a.down = false;
@@ -3705,6 +3739,9 @@ int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
 void bp_set_brush_blend(Engine *e, int tool, float span, float length, float travel_gain,
                         float falloff, float leading_bias) {
     e->brushes[tool].blend = {span, length, travel_gain, falloff, leading_bias};
+}
+void bp_set_brush_tint(Engine *e, int tool) {
+    e->brushes[tool].samples_canvas_tint = true;
 }
 void bp_set_brush_blend_rate(Engine *e, int tool, float rate) {
     e->brushes[tool].blend.transfer_rate = rate;
