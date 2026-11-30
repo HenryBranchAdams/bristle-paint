@@ -36,6 +36,7 @@ BRUSH_PROFILES = {
 }
 # Persisted head versions map in order to the native BrushHead enum after flat.
 BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2")
+BRUSH_TINT_MODEL = "pressure-release-v1"
 BRUSH_BLEND_VERSION = 1
 BRUSH_BLEND_FRACTIONAL_VERSION = 2
 BRUSH_BLEND_TRANSFER_RATE = (.01, 32)
@@ -147,6 +148,7 @@ def binding():
         "bp_add_shaped_brush": (integer, [ptr, number, u32, number, number, number, integer]),
         "bp_set_brush_blend": (None, [ptr, integer, number, number, number, number, number]),
         "bp_set_brush_blend_rate": (None, [ptr, integer, number]),
+        "bp_set_brush_tint": (None, [ptr, integer]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_inventory_tip_shape": (None, [ptr, integer]),
         "bp_coated_contact": (None, [ptr, integer]),
@@ -367,7 +369,7 @@ def light_config(light, canvas):
 
 
 def config_of(document):
-    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "brush_heads", "brush_blend", "tools", "actions", "leveling", "footprint",
+    fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "actions", "leveling", "footprint",
                       "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "coat_extinction", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
@@ -439,6 +441,17 @@ def config_of(document):
                 elif "transfer_rate" in spec:
                     raise ValueError(f"{label}.transfer_rate requires Brush Blend version 2")
             config["brush_blend"] = configured
+    if "brush_tint" in document:
+        tints = document["brush_tint"]
+        if document["format"] != FORMAT or not isinstance(tints, dict) or set(tints) - set(brushes):
+            raise ValueError("brush_tint must name configured brushes in a current study")
+        for name, model in sorted(tints.items()):
+            if model != BRUSH_TINT_MODEL:
+                raise ValueError(f"brush_tint.{name} must be {BRUSH_TINT_MODEL}")
+            if name in config.get("brush_blend", {}):
+                raise ValueError(f"brush_tint.{name} cannot coexist with brush_blend.{name}")
+        if tints:
+            config["brush_tint"] = dict(sorted(tints.items()))
     if "tools" in document:
         tools = document["tools"]
         if document["format"] != FORMAT or not isinstance(tools, dict) or len(tools) > 16:
@@ -797,6 +810,8 @@ class Engine:
                                             blend["travel_gain"], blend["falloff"], blend["leading_bias"])
                 if "transfer_rate" in blend:
                     self.lib.bp_set_brush_blend_rate(self.handle, index, blend["transfer_rate"])
+            if name in c.get("brush_tint", {}):
+                self.lib.bp_set_brush_tint(self.handle, index)
             if name in c.get("retained_bend_mm", {}):
                 ground = c["canvas"]["ground_map"]
                 mm = ground["mm_per_unit"]
@@ -925,8 +940,9 @@ class Engine:
             lift_boundary = self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off"
             head = self.config.get("brush_heads", {}).get(name)
             follow_path = head in PATH_FOLLOWING_BRUSH_HEADS or name in self.config.get("brush_blend", {})
+            preserve_lift = name in self.config.get("brush_tint", {})
             poses = self.stroke_poses(action["points"], lift_boundary, follow_path=follow_path,
-                                      fixed_barrel=head == "liner-v1")
+                                      fixed_barrel=head == "liner-v1", preserve_lift=preserve_lift)
             displace = action.get("pressure_displacement", True)
             if type(displace) is not bool:
                 raise ValueError("pressure_displacement must be true or false")
@@ -947,7 +963,8 @@ class Engine:
         else:
             raise ValueError("use load, wipe, stroke or wait")
 
-    def stroke_poses(self, points, lift_boundary, *, native_pixels=False, follow_path=False, fixed_barrel=False):
+    def stroke_poses(self, points, lift_boundary, *, native_pixels=False, follow_path=False,
+                     fixed_barrel=False, preserve_lift=False):
         if not isinstance(points, list) or not 1 <= len(points) <= 8192:
             raise ValueError("a stroke needs one to 8192 timed poses")
         vertices = []
@@ -976,7 +993,7 @@ class Engine:
             vertices.append((ms, x, y, pressure, angle, lean))
             while not native_pixels and len(vertices) >= 3:
                 a, b, c = vertices[-3:]
-                if lift_boundary and b[3] == 0:
+                if (lift_boundary or preserve_lift) and b[3] == 0:
                     break
                 # Use the same angle policy as the native contact run and keep
                 # the authored angles available at the next lift boundary.

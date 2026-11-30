@@ -114,11 +114,11 @@ class SetupDiscovery(unittest.TestCase):
     def test_every_compact_setting_is_reachable_with_family_specific_limits(self):
         # Independent inventory of inputs accepted by --setup.
         children = {
-            "": {"canvas", "brushes", "brush_heads", "brush_profiles", "brush_blend", "tools"},
+            "": {"canvas", "brushes", "brush_heads", "brush_profiles", "brush_blend", "brush_tint", "tools"},
             "canvas": {"width", "height", "origin", "paper"},
             "canvas.origin": {"0", "1"},
             "brushes": {"<name>"}, "brush_profiles": {"<name>"}, "brush_heads": {"<name>"},
-            "brush_blend": {"<name>"},
+            "brush_blend": {"<name>"}, "brush_tint": {"<name>"},
             "brush_blend.<name>": {"version", "span", "length", "travel_gain", "falloff", "leading_bias", "transfer_rate"},
             "tools": {"knife", "pad", "sponge", "brayer"},
             "tools.knife": {"kind", "width", "depth", "capacity", "profile", "profile_version", "profile_flex_um"},

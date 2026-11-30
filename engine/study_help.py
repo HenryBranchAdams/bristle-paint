@@ -2,8 +2,8 @@
 from functools import lru_cache
 
 from configuration_help import (
-    MISSING, brush_blend_schema, brush_heads_schema, configuration_card, configuration_request, inherited_implement_names,
-    named_map, object_schema,
+    MISSING, brush_blend_schema, brush_heads_schema, brush_tint_schema, configuration_card, configuration_request,
+    inherited_implement_names, named_map, object_schema,
     path_value, quantity, setup_example, tool_schemas,
 )
 from engine import BRUSH_PROFILES, FORMAT, GAP_ROUTING, LEGACY_FORMAT, MIN_BRUSH_WIDTH_UNITS, RECEDING_CONTACT
@@ -30,6 +30,7 @@ def study_implements():
                             minProperties=1, maxProperties=64),
         "brush_heads": brush_heads_schema(),
         "brush_blend": brush_blend_schema(),
+        "brush_tint": brush_tint_schema(),
         "brush_profiles": named_map("Assign profiles to configured brushes. Requires bristle-paint/2. "
                                    "Omitted names use the ordinary bristle profile.",
                                    choice("Select bristle compliance, pressure-driven spread and density.", sorted(BRUSH_PROFILES)), default={}),
@@ -59,8 +60,8 @@ def study_conditions():
                            "wet_rework": {"properties": {"squeeze_depth": {"properties": {
                                "by_brush": {"propertyNames": {"const": "flat"}}}}}}}}},
         {"if": {"properties": {"format": {"const": LEGACY_FORMAT}}}, "then": {
-            "not": {"anyOf": [{"required": [k]} for k in ("brush_profiles", "brush_heads", "brush_blend", "tools",
-                                                         "coat_extinction")]},
+            "not": {"anyOf": [{"required": [k]} for k in ("brush_profiles", "brush_heads", "brush_blend", "brush_tint",
+                                                         "tools", "coat_extinction")]},
             "properties": {"wet_rework": {"not": {"anyOf": [{"required": ["drying_clock"]},
                                                             {"required": ["buried_optics"]}]}}}}},
         {"if": no_ground, "then": {
@@ -104,8 +105,8 @@ def study_schema():
         "A portable painting with a fixed starting setup and an ordered list of actions. Use JSON integers for "
         "whole-number fields. A full study supplies its own canvas and has its own defaults.",
         {"format": choice("Use bristle-paint/2 for the current material and tool choices. Version 1 preserves "
-                          "legacy aging and excludes named profiles, Brush Blend, wet tools, uniform coat extinction, "
-                          "deposition drying and ordered buried optics.", (FORMAT, LEGACY_FORMAT)),
+                          "legacy aging. Named profiles, Brush Blend, brush tint, wet tools, uniform coat extinction, "
+                          "deposition drying and ordered buried optics require version 2.", (FORMAT, LEGACY_FORMAT)),
          "canvas": canvas_schema(),
          "seed": quantity("Seed for reproducible support and paint simulation.", "seed", 0, 0xffffffff,
                           integer=True, default=1),

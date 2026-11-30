@@ -3,7 +3,7 @@ import json
 import re
 
 from engine import (BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
-                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, KNIFE_PROFILES,
+                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL, KNIFE_PROFILES,
                     MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
 from journal_discovery import lookup_command
 from studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
@@ -182,10 +182,19 @@ def brush_blend_schema():
                      maxProperties=64, default={}, examples=[{"flat": spec}, {"flat": fractional}])
 
 
+def brush_tint_schema():
+    return named_map("Let a named brush tint its retained paint at lift after easing pressure across workable color. "
+                     "Requires bristle-paint/2. A brush using tint cannot also use Brush Blend.",
+                     dict(type="string", const=BRUSH_TINT_MODEL,
+                          description="Sample workable canvas color as pressure falls. At lift, tint the retained charge "
+                                      "without picking up canvas paint or its tracer."),
+                     maxProperties=64, default={}, examples=[{"flat": BRUSH_TINT_MODEL}])
+
+
 def inherited_implement_names(brushes):
     names = {"enum": list(brushes)}
     return {"brush_profiles": {"propertyNames": names}, "brush_heads": {"propertyNames": names},
-            "brush_blend": {"propertyNames": names},
+            "brush_blend": {"propertyNames": names}, "brush_tint": {"propertyNames": names},
             "tools": {"propertyNames": {"not": names}}}
 
 
@@ -224,6 +233,7 @@ def setup_schema(starter):
                               minProperties=1, maxProperties=64, default=starter["brushes"]),
          "brush_heads": brush_heads_schema(),
          "brush_blend": brush_blend_schema(),
+         "brush_tint": brush_tint_schema(),
          "brush_profiles": named_map("Assign bristle profiles to names in brushes. An omitted name uses the ordinary profile.",
                                      profiles, maxProperties=64, default=starter.get("brush_profiles", {})),
          "tools": named_map("Map up to 16 chosen names to wet tools. Use the brush name character rules and "

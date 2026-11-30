@@ -18,6 +18,8 @@ PROFILE_MARKS = {
 }
 BLEND_MARK = "Move workable paint along the stroke. A stationary brush or a passage with no workable paint leaves the paint in place."
 BLEND_CHARGE = "This stroke uses paint on the canvas. The brush keeps its retained charge during the stroke."
+TINT_MARK = "Ease pressure across workable paint and lift to tint the brush's retained charge."
+TINT_CHARGE = "Load paint before tinting. The brush samples color without picking up canvas paint or its tracer."
 CHARGE = {
     "brush": "Load the selected ferrule range. Bristles retain paint in the tip, belly, outer coat and pockets. "
             "A stroke releases paint and can pick up wet color. Wipe discards a fraction from the selected bristles.",
@@ -63,9 +65,13 @@ def implement_summary(config: dict, selector: dict) -> dict:
             result["head"] = config["brush_heads"][name]
         if name in config.get("brush_blend", {}):
             result["blend"] = config["brush_blend"][name]
+        if name in config.get("brush_tint", {}):
+            result["tint"] = config["brush_tint"][name]
     purpose = BLEND_MARK if "blend" in result else MARKS[family]
     if "blend" not in result and profile in PROFILE_MARKS:
         purpose += " " + PROFILE_MARKS[profile]
+    if "tint" in result:
+        purpose += " " + TINT_MARK
     return dict(result, purpose=purpose)
 
 
@@ -88,6 +94,9 @@ def implement_card(config: dict, selector: dict, brush_edits: dict) -> dict:
     if "blend" in summary:
         settings["blend"] = summary["blend"]
     charge = BLEND_CHARGE if "blend" in summary else CHARGE["brush" if "brush" in selector else family]
+    if "tint" in summary:
+        settings["tint"] = summary["tint"]
+        charge = TINT_CHARGE
     return dict(**selector, **summary, settings=settings, charge=charge,
                 operations={op: lookup(operation=op, **selector) for op in implement_operations(family, brush_edits)})
 

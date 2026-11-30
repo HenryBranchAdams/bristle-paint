@@ -137,10 +137,13 @@ def native_study_constraint(document, message):
         return path, path
     if key.startswith("brush_blend.") or message.startswith("unknown brush_blend."):
         return rejected_study_value(document, "brush_blend")
+    if key.startswith("brush_tint."):
+        return key, "brush_tint.<name>"
     brush_maps = {
         "brush_profiles must name configured brushes": "brush_profiles",
         "brush_heads must name configured brushes": "brush_heads",
         "brush_blend must name configured brushes": "brush_blend",
+        "brush_tint must name configured brushes": "brush_tint",
         "retained_bend_mm requires a mapped ground and named brushes": "retained_bend_mm",
         "tip_recession_um requires a mapped ground and named brushes": "tip_recession_um",
         "capacity_mm3 must name configured brushes": "charge_calibration.capacity_mm3",

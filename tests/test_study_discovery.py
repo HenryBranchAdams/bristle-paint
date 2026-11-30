@@ -208,7 +208,7 @@ class StudyDiscovery(unittest.TestCase):
     def test_public_study_inputs_and_their_material_controls_are_browsable(self):
         # Independently transcribed from the public study inputs (baseline 20fd797).
         inventory = {
-            "": "format canvas seed open_seconds brushes brush_profiles brush_heads brush_blend tools actions leveling footprint "
+            "": "format canvas seed open_seconds brushes brush_profiles brush_heads brush_blend brush_tint tools actions leveling footprint "
                 "charge_calibration wet_exchange brush_feed wet_rework tip_recession_um retained_bend_mm "
                 "optical_depth_scale coat_extinction pose_sampling wet_tip_shape bundle_contact",
             "canvas": "width height paper support pixels_per_unit ground_map light",
@@ -233,7 +233,7 @@ class StudyDiscovery(unittest.TestCase):
             "tip_recession_um.<name>": "<item>",
             "tip_recession_um.<name>.<item>": "0 1",
             "brushes": "<name>", "brush_profiles": "<name>", "brush_heads": "<name>", "tools": "knife pad sponge brayer",
-            "brush_blend": "<name>",
+            "brush_blend": "<name>", "brush_tint": "<name>",
             "brush_blend.<name>": "version span length travel_gain falloff leading_bias transfer_rate",
             "tools.knife": "kind width depth capacity profile profile_version profile_flex_um",
             "tools.pad": "kind width depth capacity pickup_allocation",
@@ -330,6 +330,7 @@ class StudyDiscovery(unittest.TestCase):
             "canvas.ground_map.surface_response": "local_relief",
             "canvas.light.model": "oil-relief-v1",
             "brush_heads.<name>": "round-v1 filbert-v1 rake-v1 fan-v1 liner-v1 oil-flat-v1 oil-flat-v2",
+            "brush_tint.<name>": "pressure-release-v1",
             "brush_profiles.<name>": "firm-sparse-v1 compliant-dense-v1", "tools.knife.profile": "card compliant_edge",
             "tools.pad.pickup_allocation": "proportional", "brush_feed.light_contact": "local",
             "brush_feed.by_brush.<name>.light_contact": "local", "bundle_contact.drive": "previous_contact",

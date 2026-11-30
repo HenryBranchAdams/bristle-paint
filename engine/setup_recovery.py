@@ -97,10 +97,13 @@ def related_field(setup, starter):
     if panel.get("width", defaults["width"]) * panel.get("height", defaults["height"]) > MAX_PANEL_CELLS:
         return "canvas", "canvas"
     brushes = setup.get("brushes", starter["brushes"])
-    for field in ("brush_profiles", "brush_heads", "brush_blend"):
+    for field in ("brush_profiles", "brush_heads", "brush_blend", "brush_tint"):
         for name in setup.get(field, {}):
             if name not in brushes:
                 return f"{field}.{name}", field
+    for name in setup.get("brush_tint", {}):
+        if name in setup.get("brush_blend", {}):
+            return f"brush_tint.{name}", "brush_tint.<name>"
     for name, tool in setup.get("tools", {}).items():
         if name in brushes:
             return f"tools.{name}", "tools"
