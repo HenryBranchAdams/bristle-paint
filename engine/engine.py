@@ -940,8 +940,9 @@ class Engine:
             lift_boundary = self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off"
             head = self.config.get("brush_heads", {}).get(name)
             follow_path = head in PATH_FOLLOWING_BRUSH_HEADS or name in self.config.get("brush_blend", {})
+            preserve_lift = name in self.config.get("brush_tint", {})
             poses = self.stroke_poses(action["points"], lift_boundary, follow_path=follow_path,
-                                      fixed_barrel=head == "liner-v1")
+                                      fixed_barrel=head == "liner-v1", preserve_lift=preserve_lift)
             displace = action.get("pressure_displacement", True)
             if type(displace) is not bool:
                 raise ValueError("pressure_displacement must be true or false")
@@ -962,7 +963,8 @@ class Engine:
         else:
             raise ValueError("use load, wipe, stroke or wait")
 
-    def stroke_poses(self, points, lift_boundary, *, native_pixels=False, follow_path=False, fixed_barrel=False):
+    def stroke_poses(self, points, lift_boundary, *, native_pixels=False, follow_path=False,
+                     fixed_barrel=False, preserve_lift=False):
         if not isinstance(points, list) or not 1 <= len(points) <= 8192:
             raise ValueError("a stroke needs one to 8192 timed poses")
         vertices = []
@@ -991,7 +993,7 @@ class Engine:
             vertices.append((ms, x, y, pressure, angle, lean))
             while not native_pixels and len(vertices) >= 3:
                 a, b, c = vertices[-3:]
-                if lift_boundary and b[3] == 0:
+                if (lift_boundary or preserve_lift) and b[3] == 0:
                     break
                 # Use the same angle policy as the native contact run and keep
                 # the authored angles available at the next lift boundary.

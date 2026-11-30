@@ -3401,6 +3401,21 @@ struct Engine {
         receiving_tiles.clear();
     }
 
+    void apply_sampled_canvas_tint(Brush &b) {
+        if (!contact_canvas_tint || sampled_canvas_tint.amount <= 0.f)
+            return;
+        const float share = -std::expm1(-1.33843200f * sampled_canvas_tint.amount / b.width);
+        for (auto &hair : b.hairs) {
+            for (Paint *store : {&hair.tip, &hair.belly, &hair.skin, &hair.pocket}) {
+                if (store->amount <= 0.f) continue;
+                const float tag = store->color.tracer;
+                store->color = mix(store->color, sampled_canvas_tint.color, share);
+                store->color.tracer = tag;
+            }
+        }
+        sampled_canvas_tint = {};
+    }
+
     void contact_run(Brush &b, const Pose *poses, int count, Observer observe, double interval,
                      double &next, bool final_run) {
         // Bundle drag and lift adhesion use a tuft-wide average. Local tip
@@ -3482,6 +3497,11 @@ struct Engine {
                 sample(b, history, p, distance, advance, step_x, step_y,
                        float(time + p.ms * .001), start_ms, air_only);
                 bool last = timed ? f == 1. : k == n;
+                if (contact_canvas_tint && last && z.pressure == 0. && i != count - 1) {
+                    // A lift can end the tint sample without restarting mechanical contact.
+                    apply_sampled_canvas_tint(b);
+                    history.tint_peak_pressure = 0.f;
+                }
                 if (observe && (current_pose_ms >= next || (final_run && i == count - 1 && last))) {
                     observe(current_pose_ms);
                     next = (std::floor(current_pose_ms / interval) + 1.0) * interval;
@@ -3491,17 +3511,7 @@ struct Engine {
             }
         }
         finish_time(time + (poses[count - 1].ms - start_ms) * .001, &b);
-        if (contact_canvas_tint && sampled_canvas_tint.amount > 0.f) {
-            const float share = -std::expm1(-1.33843200f * sampled_canvas_tint.amount / b.width);
-            for (auto &hair : b.hairs) {
-                for (Paint *store : {&hair.tip, &hair.belly, &hair.skin, &hair.pocket}) {
-                    if (store->amount <= 0.f) continue;
-                    const float tag = store->color.tracer;
-                    store->color = mix(store->color, sampled_canvas_tint.color, share);
-                    store->color.tracer = tag;
-                }
-            }
-        }
+        apply_sampled_canvas_tint(b);
         b.firm_approach = 0;
         for (Hair &a : b.hairs) {
             a.down = false;

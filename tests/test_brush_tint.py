@@ -67,7 +67,7 @@ class BrushTint(unittest.TestCase):
                         brushes={"donor": 36, "receiver": 36}, brush_heads={"receiver": "oil-flat-v2"},
                         brush_tint={"receiver": TINT}, footprint="cell_integral", pose_sampling="contact_clock")
 
-        def landing(start_pressure, with_donor):
+        def landing(start_pressure, with_donor, single_stroke):
             with Engine(document) as engine:
                 if with_donor:
                     engine.apply({"op": "load", "brush": "donor", "amount": .86,
@@ -77,14 +77,20 @@ class BrushTint(unittest.TestCase):
                     ]})
                 engine.apply({"op": "load", "brush": "receiver", "amount": .56, "color": "#ad6343",
                               "tip_fraction": .3, "coat_fraction": .25})
-                engine.apply({"op": "stroke", "brush": "receiver", "points": [
+                crossing = [
                     [0, 80, 22, start_pressure, 0], [30, 80, 35, (start_pressure + .21) / 2, 0],
                     [52, 80, 45, .21, 0], [110, 80, 66, .21, 0], [140, 80, 71, 0, 0],
-                ]})
-                engine.apply({"op": "wait", "seconds": .2})
-                engine.apply({"op": "stroke", "brush": "receiver", "points": [
+                ]
+                points = [
                     [0, 25, 103, .55, 90], [180, 120, 103, .55, 90], [200, 128, 103, 0, 90],
-                ]})
+                ]
+                if single_stroke:
+                    path = crossing + [[340, 25, 103, 0, 90]] + [[ms + 360, *pose] for ms, *pose in points]
+                    engine.apply({"op": "stroke", "brush": "receiver", "points": path})
+                else:
+                    engine.apply({"op": "stroke", "brush": "receiver", "points": crossing})
+                    engine.apply({"op": "wait", "seconds": .2})
+                    engine.apply({"op": "stroke", "brush": "receiver", "points": points})
                 crop = (44, 91, 62, 24)
                 rgb = engine.pixels(crop, albedo=True)[2]
                 self.assertGreater(sum(engine.surface("amount", crop)), 0.)
@@ -92,8 +98,10 @@ class BrushTint(unittest.TestCase):
                 self.assertAlmostEqual(engine.stats()["balance_error"], 0., delta=.01)
                 return (sum(rgb[0::3]) - sum(rgb[2::3])) / (crop[2] * crop[3])
 
-        self.assertAlmostEqual(landing(.21, True), landing(.21, False), delta=1.)
-        self.assertLess(landing(.65, True), landing(.65, False) - 15.)
+        for single_stroke in (False, True):
+            with self.subTest(single_stroke=single_stroke):
+                self.assertAlmostEqual(landing(.21, True, single_stroke), landing(.21, False, single_stroke), delta=1.)
+                self.assertLess(landing(.65, True, single_stroke), landing(.65, False, single_stroke) - 15.)
 
     def test_unsupported_mode_and_conflict_recover_to_the_named_setting(self):
         kit = {"canvas": STUDY["canvas"], "brushes": {"mix": 8}}
