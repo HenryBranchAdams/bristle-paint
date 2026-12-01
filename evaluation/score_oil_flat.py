@@ -2,6 +2,8 @@
 
 import argparse
 from dataclasses import dataclass
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import sqlite3
@@ -18,8 +20,10 @@ LUMA = np.array([2126, 7152, 722], dtype=np.int32)
 WEIGHTS = {"footprint": 40, "appearance": 40, "texture": 20}
 
 
-def read_rgb(path, *, unlit=False):
-    with path.open("rb") as source:
+def read_rgb(path, digests, *, unlit=False):
+    data = path.read_bytes()
+    digests[path.name] = sha256(data).hexdigest()
+    with BytesIO(data) as source:
         # Pillow exposes even 16-bit RGB PNG as 8-bit RGB after decoding.
         header = source.read(29)
         source.seek(0)
@@ -41,16 +45,18 @@ def read_rgb(path, *, unlit=False):
 class Stroke:
     mask: np.ndarray
     change: np.ndarray
+    sha256: dict
 
 
 def read_stroke(directory, *, reference):
     unlit_name = "layer-color.png" if reference else "unlit.png"
-    unlit = read_rgb(directory / unlit_name, unlit=True)
+    digests = {}
+    unlit = read_rgb(directory / unlit_name, digests, unlit=True)
     projection = (255 - unlit) @ WHITE_TO_PIGMENT
     mask = 100 * projection >= 12 * int(WHITE_TO_PIGMENT @ WHITE_TO_PIGMENT)
-    finished = read_rgb(directory / "finished.png")
-    blank = read_rgb(directory / "blank.png")
-    return Stroke(mask, finished.astype(np.int16) - blank)
+    finished = read_rgb(directory / "finished.png", digests)
+    blank = read_rgb(directory / "blank.png", digests)
+    return Stroke(mask, finished.astype(np.int16) - blank, digests)
 
 
 def similarity(difference, first_magnitude, second_magnitude):
@@ -129,17 +135,20 @@ def run(args):
         with TemporaryDirectory(dir=output.parent) as temp:
             staged = Path(temp) / "fields"
             staged.mkdir()
-            export_fields(args.journal, staged)
-            result = verification_result(discovery, args.reserve, staged)
+            receipt = export_fields(args.journal, staged)
+            candidate = read_stroke(staged, reference=False)
+            reserve = read_stroke(args.reserve, reference=True)
+            result = verification_result(discovery, reserve, candidate)
+            receipt["reference_sha256"] = {"discovery": discovery.sha256, "reserve": reserve.sha256}
+            (staged / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")
             (staged / "scores.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
             staged.rename(output)
         return result
-    return verification_result(discovery, args.reserve, args.candidate)
+    candidate = read_stroke(args.candidate, reference=False)
+    return verification_result(discovery, read_stroke(args.reserve, reference=True), candidate)
 
 
-def verification_result(discovery, reserve_directory, candidate_directory):
-    candidate = read_stroke(candidate_directory, reference=False)
-    reserve = read_stroke(reserve_directory, reference=True)
+def verification_result(discovery, reserve, candidate):
     repeated = score(discovery, reserve)
     heldout = score(reserve, candidate)
     return {"repeat": repeated, "heldout": heldout, "verification": verify(repeated, heldout)}

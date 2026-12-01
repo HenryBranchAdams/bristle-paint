@@ -1,6 +1,5 @@
 """Export the native fields of the registered 555 ms horizontal oil-flat replay."""
 from hashlib import sha256
-import json
 import math
 from pathlib import Path
 import sys
@@ -18,6 +17,11 @@ RAMP = [
     [555, 271, 31, 0, 90],
 ]
 
+LOAD_DEFAULTS = {"range": [0, 1], "mode": "replace", "feather": 0, "tracer": 0,
+                 "donor_color": "#425d62"}
+REGISTERED_LOAD = {**LOAD_DEFAULTS, "color": "#425d62", "amount": .86,
+                   "tip_fraction": 1, "coat_fraction": .15}
+
 
 def export_fields(journal, output):
     document, history = replay_input(journal, True, 0, None)
@@ -27,11 +31,16 @@ def export_fields(journal, output):
     load, stroke = actions
     with Engine(document) as engine:
         brush = stroke.get("brush", engine.default_brush)
+        head = engine.config.get("brush_heads", {}).get(brush)
+        dose = {**LOAD_DEFAULTS, **{k: v for k, v in load.items() if k not in ("brush", "op")}}
+        for key in ("color", "donor_color"):
+            dose[key] = str(dose.get(key)).lower()
         if (load.get("brush", engine.default_brush) != brush or
                 engine.config["brushes"].get(brush) != 40 or "tool" in stroke or
-                stroke.get("points") != RAMP or load.get("color", "").lower() != "#425d62" or
-                (load.get("amount"), load.get("tip_fraction"), load.get("coat_fraction")) != (.86, 1, .15)):
-            raise ValueError("journal differs from the registered 40 px brush, oil load, pigment or pressure ramp")
+                (head is not None and not head.startswith("oil-flat-")) or
+                stroke.get("points") != RAMP or stroke.get("pressure_displacement", True) is not True or
+                dose != REGISTERED_LOAD or engine.config["seed"] != 2026):
+            raise ValueError("journal differs from the registered flat, oil dose, pigment, pressure ramp or seed")
         ground = engine.config["canvas"].get("ground_map")
         if ground is None or (engine.width, engine.height) != (320, 260):
             raise ValueError("expected a physically mapped 320 × 260 canvas")
@@ -50,12 +59,11 @@ def export_fields(journal, output):
         (output / "unlit.png").write_bytes(png(engine.pixels(albedo=True)))
         height = np.asarray(engine.surface("free_surface_um")) - np.asarray(engine.surface("ground_um"))
         np.save(output / "paint-height-um.npy", height.reshape(260, 320).astype("<f4", copy=False))
-        receipt = {
+        return {
             "engine": ENGINE_ID, "kernel": NATIVE_ID, "history": history,
             "pitch_mm": pitch, "canvas_px": [320, 260], "ground": ground["sample_id"],
             "seed": engine.config["seed"],
-            "brush": brush, "head": document.get("brush_heads", {}).get(brush),
+            "brush": brush, "head": head,
             "load": load, "stroke": stroke,
             "sha256": {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(output.iterdir())},
         }
-    (output / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")

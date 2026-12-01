@@ -1,4 +1,6 @@
 import contextlib
+from copy import deepcopy
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -74,19 +76,34 @@ class RegisteredOilFlatTests(unittest.TestCase):
         height = np.load(output / "paint-height-um.npy", allow_pickle=False)
         self.assertEqual(height.shape, (260, 320))
         self.assertGreater(height.max(), 0)
-        self.assertEqual(json.loads((output / "replay.json").read_bytes())["history"]["end_revision"], 2)
+        receipt = json.loads((output / "replay.json").read_bytes())
+        self.assertEqual(receipt["history"]["end_revision"], 2)
+        for label, directory in (("discovery", ref), ("reserve", reserve)):
+            self.assertEqual(receipt["reference_sha256"][label],
+                             {p.name: sha256(p.read_bytes()).hexdigest() for p in directory.iterdir()})
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             oil.main(["verify-journal", str(ref), str(reserve), str(journal), str(output)])
 
-        document["actions"][-1]["points"] = [*RAMP[:-1], [556, *RAMP[-1][1:]]]
-        recipe.write_text(json.dumps(document))
-        other = self.root / "other.sqlite"
-        subprocess.run([sys.executable, paint, "serve", other, "--study", recipe], input="",
-                       text=True, check=True, capture_output=True)
-        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
-            oil.main(["verify-journal", str(ref), str(reserve), str(other), str(self.root / "wrong")])
-        self.assertEqual(exc.exception.code, 2)
-        self.assertFalse((self.root / "wrong").exists())
+        variants = {"new-pressure": {"stroke": {"points": [*RAMP[:-1], [556, *RAMP[-1][1:]]]}},
+                    "other-pigment": {"load": {"donor_color": "#ff0000", "tracer": 1}},
+                    "half-brush": {"load": {"range": [0, .5]}},
+                    "displacement-off": {"stroke": {"pressure_displacement": False}},
+                    "other-seed": {"config": {"seed": 2027}},
+                    "other-brush": {"config": {"brush_heads": {"flat": "round-v1"}}}}
+        for label, override in variants.items():
+            with self.subTest(label=label):
+                trial = deepcopy(document)
+                trial.update(override.get("config", {}))
+                for action in trial["actions"]:
+                    action.update(override.get(action["op"], {}))
+                recipe.write_text(json.dumps(trial))
+                other = self.root / f"{label}.sqlite"
+                subprocess.run([sys.executable, paint, "serve", other, "--study", recipe], input="",
+                               text=True, check=True, capture_output=True)
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                    oil.main(["verify-journal", str(ref), str(reserve), str(other), str(self.root / "wrong")])
+                self.assertEqual(exc.exception.code, 2)
+                self.assertFalse((self.root / "wrong").exists())
 
     def test_composited_projection_and_intersection_over_union(self):
         layer = np.zeros((260, 320, 4), dtype=np.uint8)
