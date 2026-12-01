@@ -72,6 +72,8 @@ def study_conditions():
                                "not": {"anyOf": [{"required": ["min_conducting_film_um"]},
                                                  {"required": ["swept_pressure_um"]}]}},
                 "charge_calibration": {"required": ["mm_per_unit", "paint_unit_um"]}}}},
+        {"if": {"allOf": [no_ground, {"required": ["oil_film_response"]}]},
+         "then": {"required": ["charge_calibration"]}},
         {"if": {"anyOf": [no_ground, {"required": ["leveling"]}]}, "then": no_brayer},
         {"if": {"required": ["leveling"]}, "then": no_buried},
         {"if": {"allOf": [no_ground, {"not": {"required": ["charge_calibration"]}},

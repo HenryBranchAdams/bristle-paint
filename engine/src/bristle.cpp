@@ -586,13 +586,19 @@ struct Engine {
     std::vector<Cell> canvas;
     struct FilmBacking {
         CoatOptics::RGB paper, alternate;
+        double bound_film = 0;
         static Color opposite(Color paper) {
             return {paper.r < .5f ? 1.f : 0.f, paper.g < .5f ? 1.f : 0.f, paper.b < .5f ? 1.f : 0.f};
         }
-        void reset(Color ground) { paper=ground; alternate=opposite(ground); }
+        void reset(Color ground) { paper=ground; alternate=opposite(ground); bound_film=0; }
     };
     // Allocate the second optical backing only when the document selects this finish.
     std::vector<FilmBacking> film_backings;
+    double film_unit_um = 0.;
+    void record_bound_film(const Cell &c, double film) {
+        if (!film_backings.empty())
+            film_backings[size_t(&c-canvas.data())].bound_film += film;
+    }
     template<class Over> void bind_optics(Cell &c, Over over) {
         c.base=over(c.base);
         if (!film_backings.empty()) {
@@ -1149,6 +1155,7 @@ struct Engine {
         }
         coat.last_wet=wet;
         coat.last_at=t;
+        record_bound_film(c,thin);
         cell.bound+=fixed;
         cell.donor+=fixed*paint.color.tracer;
         c.bound=float(cell.bound);
@@ -1166,6 +1173,7 @@ struct Engine {
         float fixed=float(total-wet);
         float fixed_film=film*float(1.-wet/total);
         bind_optics(c,[&](Color under) { return optics.coat(under,p.color,fixed,fixed_film,coating()); });
+        record_bound_film(c,fixed_film);
         c.bound+=fixed;
         c.bound_tracer+=fixed*p.color.tracer;
         layers.bind(size_t(&c-canvas.data()),w,fixed,p.color.tracer);
@@ -1809,6 +1817,7 @@ struct Engine {
                     bury_exposed(c,t);
                 } else {
                     bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color, c.exposed.amount, c.exposed_film,coating()); });
+                    record_bound_film(c,c.exposed_film);
                     c.bound += c.exposed.amount;
                     c.bound_tracer += c.exposed.amount * c.exposed.color.tracer;
                     layers.bind(size_t(&c-canvas.data()), w, c.exposed.amount, c.exposed.color.tracer);
@@ -1832,6 +1841,7 @@ struct Engine {
             float bound_film = c.exposed_film * bound_fraction;
             bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color, c.exposed.amount - mobile, bound_film,coating()); });
             c.exposed_film -= bound_film;
+            record_bound_film(c,bound_film);
             c.bound += c.exposed.amount - mobile;
             c.bound_tracer += (c.exposed.amount - mobile) * c.exposed.color.tracer;
             layers.bind(size_t(&c-canvas.data()), w, c.exposed.amount-mobile, c.exposed.color.tracer);
@@ -3576,6 +3586,9 @@ struct Engine {
             a.foot = {};
         }
     }
+    Color surface_color(const Cell &c,size_t i) const {
+        return surface_color(c,i,c.base);
+    }
     Color surface_color(const Cell &c,size_t i,Color base) const {
         if (!curing.empty()) {
             auto found=curing.find(i);
@@ -3595,7 +3608,9 @@ struct Engine {
         under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,coating());
         return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film,coating());
     }
-    float film_coverage(const Cell &c, double height) const {
+    float film_coverage(const Cell &c, double height, double bound_film) const {
+        // Measured single-pigment response. Interior bins span one quarter octave
+        // in effective paint thickness; the end bins cover the tails.
         static constexpr float coverage[] = {
             0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
             0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
@@ -3607,9 +3622,11 @@ struct Engine {
             0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9971340894699097f, 1.0f, 1.0f,
             1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f
         };
-        const double thin = std::clamp((c.pass_film+c.exposed_film+c.buried_film)/height,0.,1.);
-        const double effective_um = float(paint_unit_um*height) * (1.+std::expm1(-1.)*thin);
-        const int bin = std::clamp(int(std::floor(4.*(std::log2(effective_um)+6.)))+1,0,53);
+        const double thin = std::clamp((bound_film+c.pass_film+c.exposed_film+c.buried_film)/height,0.,1.);
+        const double effective_um = float(film_unit_um*height) * (1.+std::expm1(-1.)*thin);
+        if (!(effective_um >= 1./64.)) return coverage[0];
+        if (effective_um >= 128.) return coverage[53];
+        const int bin = int(std::floor(4.*(std::log2(effective_um)+6.)))+1;
         return coverage[bin];
     }
     void image(uint8_t *out, int x, int y, int width, int height, bool depth_shading = true) const {
@@ -3625,7 +3642,7 @@ struct Engine {
                 if (!film_backings.empty() && RidgeFlow::height(c)>0.) {
                     const FilmBacking &backing=film_backings[index];
                     const Color paper=backing.paper;
-                    const float opacity=film_coverage(c,RidgeFlow::height(c));
+                    const float opacity=film_coverage(c,RidgeFlow::height(c),backing.bound_film);
                     if (opacity<=0.f) {
                         color=paper;
                     } else {
@@ -3735,10 +3752,11 @@ int bp_set_optical_depth(Engine *e,float value) {
     e->optical_depth_scale=value;
     return 1;
 }
-int bp_local_film_response(Engine *e) {
-    if (!e || e->stroke_number) return 0;
+int bp_local_film_response(Engine *e,double unit_um) {
+    if (!e || e->stroke_number || !(unit_um>0.) || !std::isfinite(unit_um)) return 0;
     try {
         e->film_backings.resize(e->canvas.size());
+        e->film_unit_um=unit_um;
         for (size_t i=0;i<e->canvas.size();++i) e->film_backings[i].reset(e->canvas[i].base);
         return 1;
     } catch (const std::bad_alloc &) { return 0; }

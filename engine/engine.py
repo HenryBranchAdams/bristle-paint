@@ -136,7 +136,7 @@ def binding():
         "bp_contact_clock": (None, [ptr, integer]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
-        "bp_local_film_response": (integer, [ptr]),
+        "bp_local_film_response": (integer, [ptr, ct.c_double]),
         "bp_uniform_extinction": (integer, [ptr]),
         "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_deposition_clock": (None, [ptr]),
@@ -515,6 +515,8 @@ def config_of(document):
     if "oil_film_response" in document:
         if document["oil_film_response"] != "layered-coverage-v1" or document["format"] != FORMAT:
             raise ValueError("oil_film_response requires layered-coverage-v1 and bristle-paint/2")
+        if "ground_map" not in surface and "charge_calibration" not in document:
+            raise ValueError("oil_film_response requires paint_unit_um from canvas.ground_map or charge_calibration")
         config["oil_film_response"] = document["oil_film_response"]
     if "coat_extinction" in document:
         if document["coat_extinction"] != "uniform-rgb-v1" or document["format"] != FORMAT:
@@ -688,8 +690,11 @@ class Engine:
                                          self.pixels_per_unit)
         if not self.handle:
             raise MemoryError("could not allocate the canvas")
-        if "oil_film_response" in c and not self.lib.bp_local_film_response(self.handle):
-            raise ValueError("could not set oil film response before painting")
+        if "oil_film_response" in c:
+            units = c["canvas"].get("ground_map") or c["charge_calibration"]
+            if not self.lib.bp_local_film_response(self.handle, units["paint_unit_um"]):
+                self.close()
+                raise MemoryError("could not allocate the oil film backings")
         if "coat_extinction" in c and not self.lib.bp_uniform_extinction(self.handle):
             raise ValueError("could not set coat extinction before painting")
         if "optical_depth_scale" in c:

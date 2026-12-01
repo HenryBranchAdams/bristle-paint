@@ -103,7 +103,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
                                        [](const WetTool &tool) { return tool.kind == brayer_kind; });
     const bool has_settling_flat = std::any_of(e.brushes.begin(), e.brushes.end(),
         [](const Brush &brush) { return brush.head == BrushHead::settling_flat; });
-    const uint32_t version = (has_brayer ? 6u : 5u) + (e.film_backings.empty() ? 0u : 2u)
+    const uint32_t version = (has_brayer ? 6u : 5u) + (e.film_backings.empty() ? 0u : 8u)
                            + (has_settling_flat ? 4u : 0u);
     std::array<uint32_t, 10> expected = {0x42525354, version, uint32_t(e.w), uint32_t(e.h), e.seed,
         uint32_t(e.pixels_per_unit), uint32_t(e.brushes.size()), uint32_t(sizeof(Cell)),
@@ -132,7 +132,11 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         !std::isfinite(e.last_sample_time) || !std::isfinite(e.current_pose_ms))
         return false;
     out.array(e.canvas.data(), e.canvas.size());
-    if (!e.film_backings.empty()) out.array(e.film_backings.data(),e.film_backings.size());
+    if (!e.film_backings.empty()) {
+        out.array(e.film_backings.data(),e.film_backings.size());
+        if (!out.writing && !std::all_of(e.film_backings.begin(),e.film_backings.end(),
+                [](const auto &b) { return std::isfinite(b.bound_film) && b.bound_film>=0.; })) return false;
+    }
     if (!out.ok)
         return false;
     if (sections) sections[1] = out.position;

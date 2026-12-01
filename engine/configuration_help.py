@@ -141,7 +141,8 @@ def tool_schemas(scale=None):
 
 def film_response_schema():
     return dict(type="string", enum=["layered-coverage-v1"],
-                description="Map oil film thickness to coverage of the cell's own layered pigment and paper.")
+                description="Map oil film thickness to coverage of the cell's own layered pigment and paper. "
+                            "Portable studies supply the thickness scale through canvas.ground_map or charge_calibration.")
 
 
 def brush_heads_schema():

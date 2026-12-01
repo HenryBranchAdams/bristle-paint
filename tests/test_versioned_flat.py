@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
 import paint
@@ -45,6 +46,28 @@ def fields(engine, crop=None):
 
 
 class VersionedFlatTests(unittest.TestCase):
+    def test_film_uses_explicit_physical_units_without_a_ground_map(self):
+        doc = panel({"flat": "oil-flat-v3"}, film=True)
+        del doc["canvas"]["ground_map"]
+        with self.assertRaisesRegex(ValueError, "paint_unit_um"):
+            Engine(doc)
+        doc["charge_calibration"] = {"mm_per_unit": .1, "paint_unit_um": 40,
+                                     "base_density_mg_per_mm3": 1}
+        with Engine(doc) as e:
+            blank = e.pixels(albedo=True)
+            e.apply(charge("flat", "#425d62"))
+            e.apply(pull("flat", 22))
+            self.assertNotEqual(blank, e.pixels(albedo=True))
+
+    def test_film_allocation_failure_releases_the_native_canvas(self):
+        with patch("engine.binding") as binding:
+            lib = binding.return_value
+            lib.bp_create.return_value = 123
+            lib.bp_local_film_response.return_value = 0
+            with self.assertRaises(MemoryError):
+                Engine(panel({"flat": "oil-flat-v3"}, film=True))
+            lib.bp_destroy.assert_called_once_with(123)
+
     def test_mixed_heads_keep_released_mechanics_when_another_brush_opts_in(self):
         plain = {"a": "oil-flat-v1", "b": "oil-flat-v2", "c": "oil-flat-v2"}
         selected = dict(plain, c="oil-flat-v3")
@@ -90,6 +113,38 @@ class VersionedFlatTests(unittest.TestCase):
                 session.sync()
                 self.assertEqual([sha256(v).digest() for v in expected],
                                  [sha256(v).digest() for v in fields(session.engine)])
+
+    def test_immobilizing_a_two_color_stack_preserves_film_coverage_through_restart(self):
+        doc = panel({"flat": "oil-flat-v3"}, film=True)
+        doc["wet_rework"] = {"full_contact_depth": .75, "buried_optics": "ordered",
+                             "contact_boundary": "lift_off", "drying_clock": "deposition",
+                             "pickup_layers": "workable"}
+        colors = ("#425d62", "#b33720")
+        dry_views = []
+        for bottom, top in (colors, colors[::-1]):
+            with self.subTest(bottom=bottom), Engine(doc) as engine, Engine(doc) as restored:
+                for action in (charge("flat", bottom), pull("flat", 37),
+                               charge("flat", top), pull("flat", 40)):
+                    engine.apply(action)
+                wet = fields(engine)
+                mobile = sum(engine.surface("mobile"))
+                self.assertGreater(mobile, 0)
+                engine.apply({"op": "wait", "seconds": 2})
+                self.assertLess(sum(engine.surface("mobile")), mobile)
+                state = io.BytesIO()
+                native_stream(engine, state, True)
+                state.seek(0)
+                native_stream(restored, state, False)
+                for current in (engine, restored):
+                    current.apply({"op": "wait", "seconds": 900})
+                    self.assertEqual(sum(current.surface("mobile")), 0.)
+                    self.assertEqual(fields(current)[:2], wet[:2])
+                dry_views.append(engine.pixels(albedo=True)[2])
+                for current in (engine, restored):
+                    current.apply(charge("flat", bottom))
+                    current.apply(pull("flat", 39))
+                self.assertEqual(fields(engine), fields(restored))
+        self.assertNotEqual(*dry_views)
 
     def test_old_history_cannot_claim_new_head_or_finish(self):
         owner = paint.PRE_SETTLING_FLAT_ENGINE
