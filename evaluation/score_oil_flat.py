@@ -1,4 +1,4 @@
-"""Score the registered horizontal, 40 px #425D62 oil-flat stroke on white."""
+"""Score registered horizontal, 40 px #425D62 oil strokes on white."""
 
 import argparse
 from dataclasses import dataclass
@@ -44,6 +44,8 @@ def read_rgb(path, digests, *, unlit=False):
 @dataclass
 class Stroke:
     mask: np.ndarray
+    pigment: np.ndarray
+    white_blank: bool
     change: np.ndarray
     sha256: dict
 
@@ -56,7 +58,8 @@ def read_stroke(directory, *, reference):
     mask = 100 * projection >= 12 * int(WHITE_TO_PIGMENT @ WHITE_TO_PIGMENT)
     finished = read_rgb(directory / "finished.png", digests)
     blank = read_rgb(directory / "blank.png", digests)
-    return Stroke(mask, finished.astype(np.int16) - blank, digests)
+    pigment = projection / int(WHITE_TO_PIGMENT @ WHITE_TO_PIGMENT)
+    return Stroke(mask, pigment, bool(np.all(blank == 255)), finished.astype(np.int16) - blank, digests)
 
 
 def similarity(difference, first_magnitude, second_magnitude):
@@ -125,8 +128,8 @@ def run(args):
         raise ValueError("repeat scoring requires two distinct native capture directories")
     if args.command == "repeat":
         return score(discovery, read_stroke(args.reserve, reference=True))
-    if args.command == "verify-journal":
-        from oil_flat_journal import export_fields
+    if args.command in ("verify-journal", "verify-round-journal"):
+        from oil_flat_journal import export_fields, round_poses
 
         output = args.candidate
         if output.exists():
@@ -135,11 +138,18 @@ def run(args):
         with TemporaryDirectory(dir=output.parent) as temp:
             staged = Path(temp) / "fields"
             staged.mkdir()
-            receipt = export_fields(args.journal, staged)
+            pressure = getattr(args, "pressure", None)
+            receipt = export_fields(args.journal, staged, round_pressure=pressure)
             candidate = read_stroke(staged, reference=False)
             reserve = read_stroke(args.reserve, reference=True)
             result = verification_result(discovery, reserve, candidate)
             receipt["reference_sha256"] = {"discovery": discovery.sha256, "reserve": reserve.sha256}
+            if pressure is not None:
+                from round_pressure import measure_pressure
+
+                result["round_pressure"], receipt["native_captures"] = measure_pressure(
+                    pressure, round_poses(pressure), [(args.reference, discovery), (args.reserve, reserve)],
+                    candidate, staged / "paint-height-um.npy")
             (staged / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")
             (staged / "scores.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
             staged.rename(output)
@@ -168,17 +178,25 @@ def main(argv=None):
     check.add_argument("reserve", type=Path)
     check.add_argument("candidate", type=Path)
     replay = commands.add_parser("verify-journal", help="replay the registered SQLite journal and retain native fields and scores")
-    replay.add_argument("reference", type=Path)
-    replay.add_argument("reserve", type=Path)
-    replay.add_argument("journal", type=Path)
-    replay.add_argument("candidate", type=Path, metavar="output")
+    round_replay = commands.add_parser("verify-round-journal", help="verify a steady-pressure round-relief-02 journal and its two native captures")
+    round_replay.add_argument("--pressure", type=int, required=True, metavar="PERCENT",
+                              help="registered steady pressure as a whole percent from 1 to 100")
+    for command in (replay, round_replay):
+        command.add_argument("reference", type=Path)
+        command.add_argument("reserve", type=Path)
+        command.add_argument("journal", type=Path)
+        command.add_argument("candidate", type=Path, metavar="output")
     args = parser.parse_args(argv)
+    if args.command == "verify-round-journal" and not 1 <= args.pressure <= 100:
+        parser.error("Round pressure must be a whole percent from 1 to 100")
     try:
         result = run(args)
     except (OSError, ValueError, sqlite3.Error) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, allow_nan=False))
-    return int("verification" in result and not result["verification"]["passed"])
+    visual_miss = "verification" in result and not result["verification"]["passed"]
+    relief_miss = "round_pressure" in result and not result["round_pressure"]["bulk_gate"]["passed"]
+    return int(visual_miss or relief_miss)
 
 
 if __name__ == "__main__":
