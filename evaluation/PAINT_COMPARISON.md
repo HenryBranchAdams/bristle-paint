@@ -8,6 +8,20 @@
 4. Export unlit or least-shaded color, a blank backing where possible, and separate native relief. Record channel encoding, orientation, units, datum and conversion assumptions. Save a neutral and raking view from the same geometry and fixed camera. For the sweep retain three registered azimuths. Review using the existing marks, material, edges, defects and painting composition rubric. Record the specific location, view, differences and uncertainty. Distinguish preference, native invariants and timing.
 5. For Painter use a named Thick Paint preset and record media controls, load convention, layer setup and reduction/drying behavior. For Fresco record the Live Oil brush and persistent-wet behavior. Manual tracing with unavailable pressure/timing is a partial match. Use the same framing and capture steps, record unsupported operations, and keep input files, app versions, rights, exports and checksums with the capture. [Painter Thick Paint controls](https://product.corel.com/help/Painter/540111162/Corel-Painter-en/Corel-Painter-Thick-Paint-Media-controls.html) · [Fresco oil workflow](https://www.adobe.com/learn/fresco/web/realistic-oil-painting)
 
+## Score the registered horizontal oil-flat stroke
+
+Use the two independent, full-canvas native reference exports and a Bristle journal. The registered stroke uses a flat white 320 × 260 canvas at 254 dpi, a 40 px flat, one load of #425D62 and a seven-event, 555 ms horizontal pressure ramp. Each reference directory supplies `blank.png`, `finished.png` and the unlit `layer-color.png`. Preserve the corresponding native bump and event logs with each capture. Freeze the Bristle candidate before inspecting the reserved run.
+
+```sh
+python evaluation/score_oil_flat.py verify-journal work/reference-1 work/reference-2 work/stroke.sqlite work/replayed-flat
+```
+
+This command uses the current native engine and a read-only journal snapshot. It checks physical pixel pitch, canvas extent, white native blank, zero native ground and paint height, flat head, nominal brush size, full-width single-color load, pressure displacement, seed 2026 and recorded pressure ramp. The new output directory contains the untouched blank, native finish, unlit RGB, paint-only float height in µm, the journal revision and hashes for the exported fields and six reference images in `replay.json`, and all scores in `scores.json`. Confirm the intended flat preset in the journal and the reference app's preset, ground, size, load convention and event log separately. Use a Python environment with NumPy and Pillow and the usual native build prerequisites.
+
+The footprint earns up to 40 points for intersection over union at 12% of the unlit white-to-pigment projection. Finished appearance earns 40 points from the signed RGB changes against each engine's own blank. Texture earns 20 points from mean absolute changes in that blank-subtracted luma at vertical spacings of 1, 2 and 4 px. Both endpoints must fall inside the reference mask. Appearance and texture use one minus the sum of absolute differences divided by the sum of both magnitudes. Two zero inputs earn full credit. All calculations use native 8-bit sRGB codes.
+
+For discovery with existing Bristle exports, run `python evaluation/score_oil_flat.py score work/reference-1 work/candidate`. The candidate directory supplies `blank.png`, `finished.png` and `unlit.png`. Use `repeat REF1 REF2` to measure repeatability and `verify REF1 REF2 CANDIDATE` to check frozen fields. The second capture supplies the held-out texture mask. Each component must reach its measured repeat points minus 2, 2 or 1 point respectively, before rounding. The verification commands exit 0 when all three pass, 1 for a measured miss and 2 for invalid input. This benchmark applies to the registered horizontal pull.
+
 ## Bristle packet
 
 Use the dependencies in [Matched visual review](VISUAL.md). All paths should be fresh. Retain the run and packet together so their relative links resolve.
