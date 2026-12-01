@@ -126,7 +126,8 @@ class RegisteredRoundPressureTests(unittest.TestCase):
         for case, reason in (("shift-alpha", "unqualified Round repeat positive_alpha"),
                              ("shift-height", "unqualified Round repeat positive_height"),
                              ("negative", "nonnegative native bump"), ("edge", "inside the canvas"),
-                             ("opaque-layer", "native RGBA"), ("paper", "paper-only export")):
+                             ("opaque-layer", "native RGBA"), ("paper", "paper-only export"),
+                             ("empty-finish", "different from its blank"), ("faint-alpha", "visible native paint alpha")):
             with self.subTest(case=case):
                 rgba = np.roll(layer, 8, axis=0) if case == "shift-alpha" else layer.copy()
                 z = np.roll(height, 8, axis=0) if case == "shift-height" else height.copy()
@@ -136,7 +137,10 @@ class RegisteredRoundPressureTests(unittest.TestCase):
                     z[0, 1] = 10.
                 if case == "opaque-layer":
                     rgba = finish
-                other = reference_packet(self.root / case, 65, 2, rgba, finish, z)
+                if case == "faint-alpha":
+                    rgba[:, :, 3] = np.minimum(rgba[:, :, 3], 24)
+                observation = np.full_like(finish, 255) if case == "empty-finish" else finish
+                other = reference_packet(self.root / case, 65, 2, rgba, observation, z)
                 if case == "paper":
                     img = other / "preset-blank.png"
                     Image.new("RGB", (320, 260), "#f0f0f0").save(img)

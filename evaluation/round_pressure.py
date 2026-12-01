@@ -56,7 +56,10 @@ def measured_reference(directory, stroke, pressure, run, poses):
     with Image.open(BytesIO(data["layer-color.png"])) as image:
         if image.mode != "RGBA":
             raise ValueError("expected a native RGBA Round paint layer")
-        alpha = np.asarray(image.getchannel("A")) > 0
+        alpha_codes = np.asarray(image.getchannel("A"))
+        if alpha_codes.max() < 31 or not stroke.change.any():
+            raise ValueError("expected visible native paint alpha and a finished Round image different from its blank")
+        alpha = alpha_codes > 0
     if np.any(decode_bump(data["blank-height.exr"])):
         raise ValueError("expected zero native bump on the Round blank")
     height = decode_bump(data["paint-height.exr"])
