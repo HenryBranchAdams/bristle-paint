@@ -142,14 +142,17 @@ def run(args):
             receipt = export_fields(args.journal, staged, round_pressure=pressure)
             candidate = read_stroke(staged, reference=False)
             reserve = read_stroke(args.reserve, reference=True)
-            result = verification_result(discovery, reserve, candidate)
             receipt["reference_sha256"] = {"discovery": discovery.sha256, "reserve": reserve.sha256}
             if pressure is not None:
                 from round_pressure import measure_pressure
 
-                result["round_pressure"], receipt["native_captures"] = measure_pressure(
+                response, receipt["native_captures"] = measure_pressure(
                     pressure, round_poses(pressure), [(args.reference, discovery), (args.reserve, reserve)],
                     candidate, staged / "paint-height-um.npy")
+            result = verification_result(discovery, reserve, candidate)
+            if pressure is not None:
+                result["round_pressure"] = response
+                result["matched"] = result["verification"]["passed"] and response["bulk_gate"]["passed"]
             (staged / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")
             (staged / "scores.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
             staged.rename(output)
@@ -195,8 +198,7 @@ def main(argv=None):
         parser.error(str(exc))
     print(json.dumps(result, indent=2, allow_nan=False))
     visual_miss = "verification" in result and not result["verification"]["passed"]
-    relief_miss = "round_pressure" in result and not result["round_pressure"]["bulk_gate"]["passed"]
-    return int(visual_miss or relief_miss)
+    return int(visual_miss or result.get("matched") is False)
 
 
 if __name__ == "__main__":

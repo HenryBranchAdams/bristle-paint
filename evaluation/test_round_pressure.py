@@ -114,6 +114,42 @@ class RegisteredRoundPressureTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
+    def test_acquisition_quality_before_scoring(self):
+        journal = journal_at(self.root, study(65), "round")
+        layer = np.zeros((260, 320, 4), dtype=np.uint8)
+        layer[120:140, 90:220] = [66, 93, 98, 255]
+        finish = np.full((260, 320, 3), 255, dtype=np.uint8)
+        finish[120:140, 90:220] = [66, 93, 98]
+        height = np.zeros((260, 320), dtype="<f2")
+        height[120:140, 90:220] = 1000
+        first = reference_packet(self.root / "first", 65, 1, layer, finish, height)
+        for case, reason in (("shift-alpha", "unqualified Round repeat positive_alpha"),
+                             ("shift-height", "unqualified Round repeat positive_height"),
+                             ("negative", "nonnegative native bump"), ("edge", "inside the canvas"),
+                             ("opaque-layer", "native RGBA"), ("paper", "paper-only export")):
+            with self.subTest(case=case):
+                rgba = np.roll(layer, 8, axis=0) if case == "shift-alpha" else layer.copy()
+                z = np.roll(height, 8, axis=0) if case == "shift-height" else height.copy()
+                if case == "negative":
+                    z[130, 130] = -10.
+                if case == "edge":
+                    z[0, 1] = 10.
+                if case == "opaque-layer":
+                    rgba = finish
+                other = reference_packet(self.root / case, 65, 2, rgba, finish, z)
+                if case == "paper":
+                    img = other / "preset-blank.png"
+                    Image.new("RGB", (320, 260), "#f0f0f0").save(img)
+                    receipt = other / "capture.json"
+                    record = json.loads(receipt.read_bytes())
+                    record["sha256"][img.name] = sha256(img.read_bytes()).hexdigest()
+                    receipt.write_text(json.dumps(record))
+                output = self.root / "invalid-output"
+                check = verify(65, first, other, journal, output)
+                self.assertEqual(check.returncode, 2, check.stderr)
+                self.assertIn(reason, check.stderr)
+                self.assertFalse(output.exists())
+
     def test_registered_scales_native_sections_and_independent_gates(self):
         for pressure in (52, 65):
             with self.subTest(pressure=pressure):
