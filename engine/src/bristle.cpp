@@ -288,10 +288,14 @@ struct Hair {
         }
     }
 };
-enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7 };
+enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7, settling_flat = 8 };
+
+bool is_turning_flat(BrushHead head) {
+    return head == BrushHead::oil_flat_turn || head == BrushHead::settling_flat;
+}
 
 bool is_oil_flat(BrushHead head) {
-    return head == BrushHead::oil_flat || head == BrushHead::oil_flat_turn;
+    return head == BrushHead::oil_flat || is_turning_flat(head);
 }
 
 struct FlatTurn {
@@ -325,6 +329,13 @@ struct OilFlatToe {
     static constexpr float splay = 1.05f;
     static constexpr float depth = 1.325f;
     static constexpr float lifting = 0.6125f;
+};
+
+// The settling flat has a shorter working face and follows rising pressure with a finite seating time.
+struct SettlingFlat {
+    static constexpr float toe = .10325f, setback = .7534375f, stagger = .15425f;
+    static constexpr float face_length = .0559375f, seat = .915625f;
+    static constexpr double seating_ms = 32.5;
 };
 
 // Dimensionless geometry, finite longitudinal storage and capillary resistance of the point.
@@ -410,6 +421,7 @@ struct Pose {
 // Compression relaxes over time. Bent wet hairs can keep their broad contact
 // direction for part of a moving lift even as the ferrule rolls away.
 struct ContactHistory {
+    double flat_seated = 0, flat_command = -1;
     float tint_peak_pressure = 0.f;
     float compression = 0, axis_x = 0, axis_y = 0;
     float round_travel = 0, round_withdrawal_travel = 0, last_round_pressure = -1;
@@ -572,6 +584,28 @@ struct Engine {
     std::array<double,3> peeling_supply{}; // Exterior coat, tip and belly, in ledger volume units.
     double lift_film = 0, interhair_print = 0, edge_bead = 0, pickup_film = 0;
     std::vector<Cell> canvas;
+    struct FilmBacking {
+        CoatOptics::RGB paper, alternate;
+        double bound_film = 0;
+        static Color opposite(Color paper) {
+            return {paper.r < .5f ? 1.f : 0.f, paper.g < .5f ? 1.f : 0.f, paper.b < .5f ? 1.f : 0.f};
+        }
+        void reset(Color ground) { paper=ground; alternate=opposite(ground); bound_film=0; }
+    };
+    // Allocate the second optical backing only when the document selects this finish.
+    std::vector<FilmBacking> film_backings;
+    double film_unit_um = 0.;
+    void record_bound_film(const Cell &c, double film) {
+        if (!film_backings.empty())
+            film_backings[size_t(&c-canvas.data())].bound_film += film;
+    }
+    template<class Over> void bind_optics(Cell &c, Over over) {
+        c.base=over(c.base);
+        if (!film_backings.empty()) {
+            auto &backing=film_backings[size_t(&c-canvas.data())];
+            backing.alternate=over(backing.alternate);
+        }
+    }
     std::vector<WetTool> wet_tools;
     std::vector<FilmPixel> film_pixels;
     struct TipReceiver {
@@ -716,6 +750,7 @@ struct Engine {
                     total_height += cell.ground_um;
                 cell.tooth = unit(float(.5 + cell.ground_um / indentation));
                 cell.base = background;
+                if (!film_backings.empty()) film_backings[size_t(y)*w+x].reset(background);
             }
         }
         bed_reference_um = total_height / canvas.size();
@@ -811,12 +846,15 @@ struct Engine {
             if (is_oil_flat(head)) {
                 // The long, almost level central toes seat first. Shorter
                 // shoulders enter smoothly as the ferrule presses the tuft.
-                const bool turning = head == BrushHead::oil_flat_turn;
+                const bool turning = is_turning_flat(head);
                 const float core = OilFlatToe::core * (turning ? FlatTurn::crown_width : 1.f);
                 const float edge = OilFlatToe::shoulder * (turning ? FlatTurn::shoulder_width : 1.f);
                 const float shoulder = ease((std::abs(a.u) - core) / edge);
-                a.recess = std::max(0.f, OilFlatToe::toe + OilFlatToe::setback * shoulder
-                                          + OilFlatToe::stagger * (a.reach - .15f));
+                const bool settling = head == BrushHead::settling_flat;
+                const float toe = settling ? SettlingFlat::toe : OilFlatToe::toe;
+                const float setback = settling ? SettlingFlat::setback : OilFlatToe::setback;
+                const float stagger = settling ? SettlingFlat::stagger : OilFlatToe::stagger;
+                a.recess = std::max(0.f, toe + setback * shoulder + stagger * (a.reach - .15f));
                 a.radius *= OilFlatToe::radius;
                 a.v *= OilFlatToe::depth;
             }
@@ -1079,7 +1117,7 @@ struct Engine {
     bool ordered_buried_optics = false;
     CuringMap curing;
     void seal(Cell &c, size_t i, const CoatOptics &coat) {
-        c.base=coat.render(coating(),c.base);
+        bind_optics(c,[&](Color under) { return coat.render(coating(),under); });
         for (const auto &slice : coat.recorded_slices())
             layers.bind(i,w,slice.amount,slice.donor);
     }
@@ -1117,6 +1155,7 @@ struct Engine {
         }
         coat.last_wet=wet;
         coat.last_at=t;
+        record_bound_film(c,thin);
         cell.bound+=fixed;
         cell.donor+=fixed*paint.color.tracer;
         c.bound=float(cell.bound);
@@ -1133,7 +1172,8 @@ struct Engine {
         double wet=RidgeFlow::mobile(total,at,t,open_seconds);
         float fixed=float(total-wet);
         float fixed_film=film*float(1.-wet/total);
-        c.base=optics.coat(c.base,p.color,fixed,fixed_film,coating());
+        bind_optics(c,[&](Color under) { return optics.coat(under,p.color,fixed,fixed_film,coating()); });
+        record_bound_film(c,fixed_film);
         c.bound+=fixed;
         c.bound_tracer+=fixed*p.color.tracer;
         layers.bind(size_t(&c-canvas.data()),w,fixed,p.color.tracer);
@@ -1776,7 +1816,8 @@ struct Engine {
                 if (layered) {
                     bury_exposed(c,t);
                 } else {
-                    c.base = optics.coat(c.base, c.exposed.color, c.exposed.amount, c.exposed_film,coating());
+                    bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color, c.exposed.amount, c.exposed_film,coating()); });
+                    record_bound_film(c,c.exposed_film);
                     c.bound += c.exposed.amount;
                     c.bound_tracer += c.exposed.amount * c.exposed.color.tracer;
                     layers.bind(size_t(&c-canvas.data()), w, c.exposed.amount, c.exposed.color.tracer);
@@ -1798,8 +1839,9 @@ struct Engine {
             float mobile = age >= 12.f ? 0.f : c.exposed.amount * std::exp(-age);
             float bound_fraction = 1.f - mobile / c.exposed.amount;
             float bound_film = c.exposed_film * bound_fraction;
-            c.base = optics.coat(c.base, c.exposed.color, c.exposed.amount - mobile, bound_film,coating());
+            bind_optics(c,[&](Color under) { return optics.coat(under, c.exposed.color, c.exposed.amount - mobile, bound_film,coating()); });
             c.exposed_film -= bound_film;
+            record_bound_film(c,bound_film);
             c.bound += c.exposed.amount - mobile;
             c.bound_tracer += (c.exposed.amount - mobile) * c.exposed.color.tracer;
             layers.bind(size_t(&c-canvas.data()), w, c.exposed.amount-mobile, c.exposed.color.tracer);
@@ -1852,7 +1894,7 @@ struct Engine {
             // A charged bundle puts a film on the canvas through the wet end of each
             // contacting tuft. The swept oil fraction falls as that hair empties.
             const float filled = std::min(1.f, belly_fill * 3.f);
-            const float coupling = contact_head == BrushHead::oil_flat_turn ? FlatTurn::delivery : 1.f;
+            const float coupling = is_turning_flat(contact_head) ? FlatTurn::delivery : 1.f;
             const float film = OilFlatToe::delivery * coupling * a.radius * travel * filled * (1.f - peel);
             const float stock = float(BrushFeed::swept_volume(a.belly.amount, travel, width * OilFlatToe::wet_length));
             pressed_belly = std::min(film, stock);
@@ -1876,11 +1918,12 @@ struct Engine {
         float tip_along = radius * (1.f + 1.05f * stripe);
         float tip_across = radius * (1.f - .67f * stripe);
         float tip_axis_x = ux, tip_axis_y = uy;
-        if (contact_head == BrushHead::oil_flat_turn) {
+        if (is_turning_flat(contact_head)) {
             // A bent wet bristle seats part of its coated shaft in the ferrule's
             // longitudinal direction. The integrated deposit draws from the same stocks.
             tip_across *= FlatTurn::face_breadth;
-            tip_along += width * FlatTurn::face_length * contact;
+            const float face = contact_head == BrushHead::settling_flat ? SettlingFlat::face_length : FlatTurn::face_length;
+            tip_along += width * face * contact;
             tip_axis_x = ferrule_y;
             tip_axis_y = -ferrule_x;
         }
@@ -1949,7 +1992,7 @@ struct Engine {
         if (tint_contact)
             pickup_radius *= 1.075625f;
         float extent = peel > 0 ? std::max({tip_along, sheet_x, sheet_y}) : tip_along;
-        if (contact_head == BrushHead::oil_flat_turn) extent = std::max(extent, tip_across);
+        if (is_turning_flat(contact_head)) extent = std::max(extent, tip_across);
         if (flank_flux > 0)
             extent = std::max({extent, flank_length, flank_width});
         if (separate_pickup) extent = std::max(extent, pickup_radius);
@@ -3022,6 +3065,23 @@ struct Engine {
         float cs = std::cos(theta), sn = std::sin(theta);
         float swept = std::hypot(dx, dy), ux = swept > 0.0001f ? dx / swept : 0,
               uy = swept > 0.0001f ? dy / swept : 0;
+
+        float edge_lag = 0.f;
+        if (b.head == BrushHead::settling_flat) {
+            if (history.flat_command < 0 || pressure <= 0 || !history.down) {
+                history.flat_seated = pressure;
+            } else {
+                const double k = std::max(0., p.ms - history.previous_ms) / SettlingFlat::seating_ms;
+                if (k > 0) {
+                    const double response = -std::expm1(-k);
+                    history.flat_seated += (history.flat_command - history.flat_seated) * response
+                                       + (pressure - history.flat_command) * (1. - response / k);
+                }
+                history.flat_seated = std::min(history.flat_seated, double(pressure));
+            }
+            edge_lag = pressure - float(history.flat_seated);
+            history.flat_command = pressure;
+        }
         if (history.has_path_normal()) {
             cs = history.path_normal_x;
             sn = history.path_normal_y;
@@ -3053,7 +3113,7 @@ struct Engine {
             splay = .80f + (.02f * b.splay_response) * pressure;
         else if (b.head == BrushHead::fan)
             splay = .52f + (.26f * b.splay_response) * std::sqrt(pressure);
-        if (b.head == BrushHead::oil_flat_turn) {
+        if (is_turning_flat(b.head)) {
             // Sliding along the width of a flat rolls its wet edge open.
             // Residual compression holds some of the opening as the ferrule lifts.
             const float side = std::abs(ux * cs + uy * sn);
@@ -3123,13 +3183,15 @@ struct Engine {
             float prior_overlap = a.tip_overlap, prior_approach = a.nominal_approach;
             a.peel_contact = 0;
             a.foot.demand = 0;
-            float force = unit((pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
+
+            const float seated_pressure = edge_lag == 0.f ? pressure : unit(pressure - edge_lag);
+            float force = unit((seated_pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
             if (b.bend_limit > 0) {
                 float across = .5f*b.width*a.u, front = .041f*b.width*a.v;
                 if (b.face_half_depth > 0)
                     front = b.width * b.face_half_depth * a.v;
                 a.update_bend(float(p.x)+cs*across-sn*front, float(p.y)+sn*across+cs*front,
-                              cs,sn,pressure+float(p.lean)*a.u*.56f-a.recess,pressure>0,
+                              cs,sn,seated_pressure+float(p.lean)*a.u*.56f-a.recess,pressure>0,
                               b.bend_indent,b.bend_limit);
             }
             a.mechanical_contact = pressure > 0 && force > 0;
@@ -3145,7 +3207,12 @@ struct Engine {
             // Map positions monotonically and retain the marginal extent of the face.
             const float across = round_bend_limit > 0.f
                 ? std::tanh(round_bend * a.u) / round_bend_limit : a.u;
-            float cross = across * b.width * .5f * splay + a.compression + a.deflection;
+            float local_splay = splay;
+            if (seated_pressure != pressure) {
+                const float slope = .51f * b.splay_response;
+                local_splay *= (.56f + slope * std::sqrt(seated_pressure)) / (.56f + slope * std::sqrt(pressure));
+            }
+            float cross = across * b.width * .5f * local_splay + a.compression + a.deflection;
             float wander =
                 std::sin(distance * .071f + a.phase + 1.25f * std::sin(distance * .037f + a.u * 5.5f));
             cross += wander * (.18f + .46f * force) * std::clamp(b.width / 20.f, .25f, 1.f);
@@ -3153,14 +3220,15 @@ struct Engine {
             float half_depth = b.face_half_depth > 0 ? b.face_half_depth * splay : .041f + .036f * force;
             float depth = a.v * b.width * half_depth + drift;
             if (directional_round) depth *= .28f;
-            if (b.head == BrushHead::oil_flat_turn)
+            if (is_turning_flat(b.head))
                 depth += a.v * b.width * FlatTurn::face_depth * std::sqrt(pressure);
             float target_x = float(p.x) + cs * cross - sn * depth,
                   target_y = float(p.y) + sn * cross + cs * depth;
             if (is_oil_flat(b.head) && OilFlatToe::seat_offset > 0.f) {
                 // A laid-over flat initially presents its wet end behind the ferrule.
                 // After touchdown, its material-length offset relaxes with travel.
-                const float seating = b.head == BrushHead::oil_flat_turn ? FlatTurn::seat : 1.f;
+                const float seating = b.head == BrushHead::settling_flat ? SettlingFlat::seat
+                                      : is_turning_flat(b.head) ? FlatTurn::seat : 1.f;
                 const float offset = b.width * OilFlatToe::seat_offset * seating
                                    * std::exp(-distance / (b.width * OilFlatToe::seat_length));
                 target_x -= offset * (swept > .0001f ? ux : sn);
@@ -3209,7 +3277,7 @@ struct Engine {
             }
             // A previously touching wet hair can stretch its paint bridge a
             // little past mechanical contact. At zero pressure the bridge is gone.
-            float gap = a.recess - pressure - float(p.lean) * a.u * .56f;
+            float gap = a.recess - seated_pressure - float(p.lean) * a.u * .56f;
             float transfer_force = force;
             double firm_approach = 0;
             a.immersed_only = false;
@@ -3519,11 +3587,14 @@ struct Engine {
         }
     }
     Color surface_color(const Cell &c,size_t i) const {
+        return surface_color(c,i,c.base);
+    }
+    Color surface_color(const Cell &c,size_t i,Color base) const {
         if (!curing.empty()) {
             auto found=curing.find(i);
             if (found!=curing.end()) {
                 const auto &coats=found->second.strata;
-                Color under=c.base;
+                Color under=base;
                 if (found->second.buried) {
                     for (const auto &layer : *found->second.buried) under=layer.render(coating(),under);
                 } else {
@@ -3533,9 +3604,30 @@ struct Engine {
                 return coats[2].render(coating(),under,c.pass,c.pass_film);
             }
         }
-        Color under=optics.coat(c.base,c.buried.color,c.buried.amount,c.buried_film,coating());
+        Color under=optics.coat(base,c.buried.color,c.buried.amount,c.buried_film,coating());
         under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,coating());
         return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film,coating());
+    }
+    float film_coverage(const Cell &c, double height, double bound_film) const {
+        // Measured single-pigment response. Interior bins span one quarter octave
+        // in effective paint thickness; the end bins cover the tails.
+        static constexpr float coverage[] = {
+            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.04318749159574509f,
+            0.04318749159574509f, 0.24228402972221375f, 0.69276362657547f, 0.7321428656578064f, 0.9250159859657288f, 0.9568125605583191f,
+            0.9684744477272034f, 0.9684744477272034f, 0.9684744477272034f, 0.9684744477272034f, 0.9711185097694397f, 0.9711185097694397f,
+            0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f,
+            0.9711185097694397f, 0.9711185097694397f, 0.9711185097694397f, 0.9971340894699097f, 1.0f, 1.0f,
+            1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f
+        };
+        const double thin = std::clamp((bound_film+c.pass_film+c.exposed_film+c.buried_film)/height,0.,1.);
+        const double effective_um = float(film_unit_um*height) * (1.+std::expm1(-1.)*thin);
+        if (!(effective_um >= 1./64.)) return coverage[0];
+        if (effective_um >= 128.) return coverage[53];
+        const int bin = int(std::floor(4.*(std::log2(effective_um)+6.)))+1;
+        return coverage[bin];
     }
     void image(uint8_t *out, int x, int y, int width, int height, bool depth_shading = true) const {
         auto relief = [&](int ix, int iy) {
@@ -3545,7 +3637,32 @@ struct Engine {
         for (int row = y; row < y + height; ++row)
             for (int col = x; col < x + width; ++col) {
                 const Cell &c = canvas[size_t(row) * w + col];
-                Color color=surface_color(c,size_t(row)*w+col);
+                const size_t index=size_t(row)*w+col;
+                Color color=surface_color(c,index,c.base);
+                if (!film_backings.empty() && RidgeFlow::height(c)>0.) {
+                    const FilmBacking &backing=film_backings[index];
+                    const Color paper=backing.paper;
+                    const float opacity=film_coverage(c,RidgeFlow::height(c),backing.bound_film);
+                    if (opacity<=0.f) {
+                        color=paper;
+                    } else {
+                        const Color other=surface_color(c,index,backing.alternate);
+                        const Color alternate=FilmBacking::opposite(paper);
+                        // R(paper) = (1-T)*source + T*paper. Use the native layer order,
+                        // density space mixing and wavelength-specific transmission.
+                        auto reflectance=[](float actual,float shadow,float paper,float backing) {
+                            const double transmission=std::clamp((double(actual)-shadow)/(double(paper)-backing),0.,1.);
+                            const double coverage=1.-transmission;
+                            if (coverage<1.e-6) return paper;
+                            const double pigment=(double(actual)-paper*transmission)/coverage;
+                            return float(std::round(255.*std::clamp(pigment,0.,1.))/255.);
+                        };
+                        const Color pigment{reflectance(color.r,other.r,paper.r,alternate.r),
+                                            reflectance(color.g,other.g,paper.g,alternate.g),
+                                            reflectance(color.b,other.b,paper.b,alternate.b)};
+                        color=mix(paper,pigment,opacity);
+                    }
+                }
                 if (depth_shading && c.bound + c.exposed.amount + c.pass.amount + c.buried.amount > 0) {
                     float light = .031f * (relief(col + pixels_per_unit, row + pixels_per_unit) -
                                             relief(col - pixels_per_unit, row - pixels_per_unit));
@@ -3634,6 +3751,15 @@ int bp_set_optical_depth(Engine *e,float value) {
     if (!e || e->stroke_number || !std::isfinite(value) || value<=0) return 0;
     e->optical_depth_scale=value;
     return 1;
+}
+int bp_local_film_response(Engine *e,double unit_um) {
+    if (!e || e->stroke_number || !(unit_um>0.) || !std::isfinite(unit_um)) return 0;
+    try {
+        e->film_backings.resize(e->canvas.size());
+        e->film_unit_um=unit_um;
+        for (size_t i=0;i<e->canvas.size();++i) e->film_backings[i].reset(e->canvas[i].base);
+        return 1;
+    } catch (const std::bad_alloc &) { return 0; }
 }
 int bp_uniform_extinction(Engine *e) {
     if (!e || e->stroke_number) return 0;
@@ -3738,7 +3864,7 @@ int bp_add_profile_brush(Engine *e, float width, uint32_t seed, float compliance
 }
 int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
                        float splay_response, float density, int head) {
-    if (head < int(BrushHead::round) || head > int(BrushHead::oil_flat_turn))
+    if (head < int(BrushHead::round) || head > int(BrushHead::settling_flat))
         return -1;
     try {
         return e->add_brush(width, seed, compliance, splay_response, density, BrushHead(head));

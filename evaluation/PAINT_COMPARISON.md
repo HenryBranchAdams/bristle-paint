@@ -22,6 +22,22 @@ The footprint earns up to 40 points for intersection over union at 12% of the un
 
 For discovery with existing Bristle exports, run `python evaluation/score_oil_flat.py score work/reference-1 work/candidate`. The candidate directory supplies `blank.png`, `finished.png` and `unlit.png`. Use `repeat REF1 REF2` to measure repeatability and `verify REF1 REF2 CANDIDATE` to check frozen fields. The second capture supplies the held-out texture mask. Each component must reach its measured repeat points minus 2, 2 or 1 point respectively, before rounding. The verification commands exit 0 when all three pass, 1 for a measured miss and 2 for invalid input. This benchmark applies to the registered horizontal pull.
 
+### Experimental flat and film response
+
+The 40 px pressure-ramp candidate uses `"brush_heads": {"flat": "oil-flat-v3"}` and the separate study-level `"oil_film_response": "layered-coverage-v1"`. The head seats over 32.5 ms under increasing pressure. The film setting converts local effective paint thickness to optical coverage and obtains pigment from the deposited wet and cured layers. Its physical thickness scale comes from the mapped ground or charge calibration. Reloading a brush leaves previously deposited colors in place. The registered finish uses `oil-relief-v1` at 225° azimuth, 10.5° elevation, ambient 0.296875, slope gain 1 and wet depth 16.5 µm.
+
+| Archived second capture | Released oil-flat-v2 | Both experimental settings | Components passing on candidate |
+|---|---:|---:|---|
+| Original 555 ms pressure ramp | 90.932 | 95.259 | Footprint, appearance, texture |
+| Light straight | 91.496 | 96.398 | Footprint, appearance, texture |
+| Long release | 87.640 | 90.493 | None |
+| Reverse | 90.647 | 94.470 | Footprint |
+| Curve | 84.657 | 85.024 | None |
+| 44° reverse at 67% pressure | 80.747 | 79.408 | None |
+| 44° reverse at 74% pressure | 82.204 | 80.061 | None |
+
+The optical fit used only the original first capture. All seven second captures had previously been seen in other studies. The original candidate's component scores are 38.2474/40, 38.0165/40 and 18.9952/20 against repeat-adjusted minima of 38.0000, 37.9717 and 18.9773. The released column uses its registered default finish. Four gestures have a measured footprint deficit even at the best possible optical cutoff for their frozen deposit. A matched wet two-color factory Flat crossing also still differs in the strength of the second pigment. These limits keep the candidate experimental. Use the registered journal verifier above for the original ramp.
+
 ## Steady-pressure Round
 
 Replay one registered `round-relief-02` journal and both native Rebelle 8 Pro 8.4.1 capture packets at the same pressure. Use a new output directory.

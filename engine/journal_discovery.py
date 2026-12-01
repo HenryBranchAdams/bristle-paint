@@ -178,7 +178,7 @@ COMMAND_HELP.update({name: f"python3 paint.py {name} --help" for name in (
 
 
 BRUSH_MARKS = {
-    "oil-flat": "Turn a loaded flat to choose its working edge. Press to engage its shoulders. Version 2 also opens on a sideways pull.",
+    "oil-flat": "Turn a loaded flat to choose its working edge. Press to engage its shoulders. Versions 2 and 3 open on a sideways pull. Version 3 seats gradually as pressure rises.",
     "flat": "Lay color with the face or edge of a flat brush and drag workable paint.",
     "round": "Touch down with a circular tuft or draw along the direction of travel.",
     "liner": "Draw a fine oil line with a pointed tuft and ease pressure to taper the mark.",
