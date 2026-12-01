@@ -89,7 +89,10 @@ class RegisteredOilFlatTests(unittest.TestCase):
                     "half-brush": {"load": {"range": [0, .5]}},
                     "displacement-off": {"stroke": {"pressure_displacement": False}},
                     "other-seed": {"config": {"seed": 2027}},
-                    "other-brush": {"config": {"brush_heads": {"flat": "round-v1"}}}}
+                    "other-brush": {"config": {"brush_heads": {"flat": "round-v1"}}},
+                    "renamed-brush": {"config": {"brushes": {"flat-alt": 40},
+                                                 "brush_heads": {"flat-alt": "oil-flat-v1"}},
+                                      "load": {"brush": "flat-alt"}, "stroke": {"brush": "flat-alt"}}}
         for label, override in variants.items():
             with self.subTest(label=label):
                 trial = deepcopy(document)

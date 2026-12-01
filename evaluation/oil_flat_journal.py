@@ -35,8 +35,8 @@ def export_fields(journal, output):
         dose = {**LOAD_DEFAULTS, **{k: v for k, v in load.items() if k not in ("brush", "op")}}
         for key in ("color", "donor_color"):
             dose[key] = str(dose.get(key)).lower()
-        if (load.get("brush", engine.default_brush) != brush or
-                engine.config["brushes"].get(brush) != 40 or "tool" in stroke or
+        if (brush != "flat" or load.get("brush", engine.default_brush) != brush or
+                engine.config["brushes"] != {"flat": 40} or "tool" in stroke or
                 (head is not None and not head.startswith("oil-flat-")) or
                 stroke.get("points") != RAMP or stroke.get("pressure_displacement", True) is not True or
                 dose != REGISTERED_LOAD or engine.config["seed"] != 2026):
