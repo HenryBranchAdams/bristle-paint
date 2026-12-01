@@ -24,7 +24,7 @@ For discovery with existing Bristle exports, run `python evaluation/score_oil_fl
 
 ### Experimental flat and film response
 
-The 40 px pressure-ramp candidate uses `"brush_heads": {"flat": "oil-flat-v3"}` and the separate study-level `"oil_film_response": "layered-coverage-v1"`. The head seats over 32.5 ms under increasing pressure. The film setting converts local effective paint thickness to optical coverage and obtains pigment from the deposited wet and cured layers. Reloading a brush leaves previously deposited colors in place. The registered finish uses `oil-relief-v1` at 225° azimuth, 10.5° elevation, ambient 0.296875, slope gain 1 and wet depth 16.5 µm.
+The 40 px pressure-ramp candidate uses `"brush_heads": {"flat": "oil-flat-v3"}` and the separate study-level `"oil_film_response": "layered-coverage-v1"`. The head seats over 32.5 ms under increasing pressure. The film setting converts local effective paint thickness to optical coverage and obtains pigment from the deposited wet and cured layers. Its physical thickness scale comes from the mapped ground or charge calibration. Reloading a brush leaves previously deposited colors in place. The registered finish uses `oil-relief-v1` at 225° azimuth, 10.5° elevation, ambient 0.296875, slope gain 1 and wet depth 16.5 µm.
 
 | Archived second capture | Released oil-flat-v2 | Both experimental settings | Components passing on candidate |
 |---|---:|---:|---|
@@ -34,7 +34,7 @@ The 40 px pressure-ramp candidate uses `"brush_heads": {"flat": "oil-flat-v3"}` 
 | Reverse | 90.647 | 94.470 | Footprint |
 | Curve | 84.657 | 85.024 | None |
 | 44° reverse at 67% pressure | 80.747 | 79.408 | None |
-| 44° reverse at 74% pressure | 82.204 | 80.060 | None |
+| 44° reverse at 74% pressure | 82.204 | 80.061 | None |
 
 The optical fit used only the original first capture. All seven second captures had previously been seen in other studies. The original candidate's component scores are 38.2474/40, 38.0165/40 and 18.9952/20 against repeat-adjusted minima of 38.0000, 37.9717 and 18.9773. The released column uses its registered default finish. Four gestures have a measured footprint deficit even at the best possible optical cutoff for their frozen deposit. A matched wet two-color factory Flat crossing also still differs in the strength of the second pigment. These limits keep the candidate experimental. Use the registered journal verifier above for the original ramp.
 
