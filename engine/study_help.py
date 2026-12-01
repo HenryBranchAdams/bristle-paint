@@ -2,7 +2,7 @@
 from functools import lru_cache
 
 from configuration_help import (
-    MISSING, brush_blend_schema, brush_heads_schema, brush_tint_schema, configuration_card, configuration_request,
+    MISSING, brush_blend_schema, brush_heads_schema, brush_tint_schema, film_response_schema, configuration_card, configuration_request,
     inherited_implement_names, named_map, object_schema,
     path_value, quantity, setup_example, tool_schemas,
 )
@@ -61,7 +61,7 @@ def study_conditions():
                                "by_brush": {"propertyNames": {"const": "flat"}}}}}}}}},
         {"if": {"properties": {"format": {"const": LEGACY_FORMAT}}}, "then": {
             "not": {"anyOf": [{"required": [k]} for k in ("brush_profiles", "brush_heads", "brush_blend", "brush_tint",
-                                                         "tools", "coat_extinction")]},
+                                                         "tools", "coat_extinction", "oil_film_response")]},
             "properties": {"wet_rework": {"not": {"anyOf": [{"required": ["drying_clock"]},
                                                             {"required": ["buried_optics"]}]}}}}},
         {"if": no_ground, "then": {
@@ -134,6 +134,7 @@ def study_schema():
          "optical_depth_scale": quantity("Multiplier for the optical thickness of paint. Higher values hide "
                                          "more backing at the same deposited thickness.", "ratio", 1e-6, 1e6,
                                          default=1),
+         "oil_film_response": film_response_schema(),
          "coat_extinction": choice("Use equal RGB attenuation as a coat thins. Requires bristle-paint/2. "
                                    "Omit for selective attenuation.", ("uniform-rgb-v1",)),
          "pose_sampling": choice("Drive pose sampling from the contact clock. Omit for the ordinary stroke "

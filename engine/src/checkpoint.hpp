@@ -101,13 +101,24 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         return false;
     const bool has_brayer = std::any_of(e.wet_tools.begin(),e.wet_tools.end(),
                                        [](const WetTool &tool) { return tool.kind == brayer_kind; });
-    std::array<uint32_t, 10> expected = {0x42525354, has_brayer ? 6u : 5u, uint32_t(e.w), uint32_t(e.h), e.seed,
+    const bool has_settling_flat = std::any_of(e.brushes.begin(), e.brushes.end(),
+        [](const Brush &brush) { return brush.head == BrushHead::settling_flat; });
+    const uint32_t version = (has_brayer ? 6u : 5u) + (e.film_backings.empty() ? 0u : 2u)
+                           + (has_settling_flat ? 4u : 0u);
+    std::array<uint32_t, 10> expected = {0x42525354, version, uint32_t(e.w), uint32_t(e.h), e.seed,
         uint32_t(e.pixels_per_unit), uint32_t(e.brushes.size()), uint32_t(sizeof(Cell)),
         uint32_t(sizeof(Hair)), uint32_t(e.wet_tools.size())};
     auto header = expected;
     out.array(header.data(), header.size());
     if (!out.ok || header != expected)
         return false;
+    if (has_settling_flat) {
+        for (const Brush &brush : e.brushes) {
+            uint32_t head = uint32_t(brush.head);
+            out.fields(head);
+            if (!out.ok || head != uint32_t(brush.head)) return false;
+        }
+    }
     auto &r = e.ridge;
     if (sections) sections[0] = out.position;
     out.fields(r.x0, r.y0, r.x1, r.y1, r.time, r.moved, r.steps, r.limited_donors, r.maximum_face_sum);
@@ -121,6 +132,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
         !std::isfinite(e.last_sample_time) || !std::isfinite(e.current_pose_ms))
         return false;
     out.array(e.canvas.data(), e.canvas.size());
+    if (!e.film_backings.empty()) out.array(e.film_backings.data(),e.film_backings.size());
     if (!out.ok)
         return false;
     if (sections) sections[1] = out.position;

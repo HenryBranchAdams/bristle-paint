@@ -139,6 +139,11 @@ def tool_schemas(scale=None):
     return result
 
 
+def film_response_schema():
+    return dict(type="string", enum=["layered-coverage-v1"],
+                description="Map oil film thickness to coverage of the cell's own layered pigment and paper.")
+
+
 def brush_heads_schema():
     return named_map("Choose the tuft geometry for a configured brush. Omitted names use a flat head. "
                      "Set the bristle profile independently. Portable studies require bristle-paint/2.",
@@ -146,8 +151,8 @@ def brush_heads_schema():
                           description="round-v1 has a circular tuft. filbert-v1 has an oval tuft with rounded ends. "
                                       "rake-v1 groups the bristles into a row of tufts. fan-v1 spreads the tips into a fan. "
                                       "liner-v1 tapers to a point for narrow oil lines that thin as pressure falls. "
-                                      "Both oil-flat heads turn with the barrel. oil-flat-v1 seats more of its working edge "
-                                      "under pressure. oil-flat-v2 also opens when pulled sideways across the ferrule."),
+                                      "Oil-flat heads turn with the barrel. oil-flat-v1 seats more of its working edge "
+                                      "under pressure. Versions 2 and 3 open on sideways pulls. Version 3 has a shorter face and seats gradually as pressure rises."),
                      maxProperties=64, default={}, examples=[{"flat": "round-v1"}])
 
 
@@ -232,6 +237,7 @@ def setup_schema(starter):
                                        "Only names supplied in the replacement brush map are installed."}),
                               minProperties=1, maxProperties=64, default=starter["brushes"]),
          "brush_heads": brush_heads_schema(),
+         "oil_film_response": film_response_schema(),
          "brush_blend": brush_blend_schema(),
          "brush_tint": brush_tint_schema(),
          "brush_profiles": named_map("Assign bristle profiles to names in brushes. An omitted name uses the ordinary profile.",

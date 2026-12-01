@@ -56,6 +56,7 @@ BLADE_PROFILE_ENGINE = "e9a6e830bfeb968b991b04809c7631c6c1e77ff7fd029abce8ee8b32
 PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe249c1fe614bafd2"
 # Record a superseded build in the group that matches the settings it could save.
 # Versioned oil tools and lighting shipped before sampled brush tint.
+PRE_SETTLING_FLAT_ENGINE = "5496cc52b92a39d6fa999e3890e80df81bc3f516c220909109d3d85c4a3b7ed6"
 OIL_HEAD_JOURNAL_ENGINES = ("eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b",)
 
 # BRAYER_JOURNAL_ENGINES covers builds with brayers that predate named brush heads.
@@ -340,9 +341,15 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 def validate_saved_setup(config, saved_engine):
     if saved_engine == ENGINE_ID:
         return
-    if saved_engine not in (*OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
+    if saved_engine not in (PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
                             *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
+    if "oil_film_response" in config:
+        raise ValueError("session configuration uses oil_film_response unavailable in its saved kernel")
+    if "oil-flat-v3" in config.get("brush_heads", {}).values():
+        raise ValueError("session configuration uses oil-flat-v3 unavailable in its saved kernel")
+    if saved_engine == PRE_SETTLING_FLAT_ENGINE:
+        return
     if "brush_tint" in config:
         raise ValueError("session configuration uses brush_tint unavailable in its saved kernel")
     if saved_engine in OIL_HEAD_JOURNAL_ENGINES:
@@ -707,6 +714,8 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
             saved["brushes"][name]["blend"] = blend
         for name, tint in config.get("brush_tint", {}).items():
             saved["brushes"][name]["tint"] = tint
+        if "oil_film_response" in config:
+            saved["oil_film_response"] = config["oil_film_response"]
         if "coat_extinction" in config:
             saved["coat_extinction"] = config["coat_extinction"]
         if "ground_map" in canvas:
@@ -733,9 +742,10 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
                               wet_tool_width_and_depth_kinds=["knife", "pad", "sponge"],
                               example={"canvas":{"width":420, "height":300, "paper":"#384542"},
                                        "brushes":{"flat":60, "detail":2.5}},
-                              optional=["brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools"]),
+                              optional=["brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "oil_film_response"]),
             brush_profiles=sorted(runtime.BRUSH_PROFILES),
             brush_heads=list(runtime.BRUSH_HEADS),
+            oil_film_response=configuration_request("setup", "oil_film_response"),
             brush_blend=configuration_request("setup", "brush_blend"),
             brush_tint=configuration_request("setup", "brush_tint"),
             tool_kinds=list(runtime.WET_TOOL_KINDS),

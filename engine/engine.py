@@ -35,7 +35,7 @@ BRUSH_PROFILES = {
     "compliant-dense-v1": (1.35, 1.22, 1.45),
 }
 # Persisted head versions map in order to the native BrushHead enum after flat.
-BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2")
+BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3")
 BRUSH_TINT_MODEL = "pressure-release-v1"
 BRUSH_BLEND_VERSION = 1
 BRUSH_BLEND_FRACTIONAL_VERSION = 2
@@ -136,6 +136,7 @@ def binding():
         "bp_contact_clock": (None, [ptr, integer]),
         "bp_integrate_footprint": (None, [ptr, integer]),
         "bp_ridge_options": (None, [ptr, ct.c_double, integer, ct.c_double]),
+        "bp_local_film_response": (integer, [ptr]),
         "bp_uniform_extinction": (integer, [ptr]),
         "bp_set_optical_depth": (integer, [ptr, number]),
         "bp_deposition_clock": (None, [ptr]),
@@ -370,7 +371,7 @@ def light_config(light, canvas):
 
 def config_of(document):
     fields(document, ("format", "canvas", "seed", "open_seconds", "brushes", "brush_profiles", "brush_heads", "brush_blend", "brush_tint", "tools", "actions", "leveling", "footprint",
-                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "coat_extinction", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
+                      "charge_calibration", "wet_exchange", "brush_feed", "wet_rework", "tip_recession_um", "retained_bend_mm", "optical_depth_scale", "coat_extinction", "oil_film_response", "pose_sampling", "wet_tip_shape", "bundle_contact"), "study")
     if document.get("format") not in (FORMAT, LEGACY_FORMAT):
         raise ValueError(f"expected format {FORMAT}")
     canvas = document["canvas"]
@@ -511,6 +512,10 @@ def config_of(document):
             tools_config[name] = tool
         if tools_config:
             config["tools"] = dict(sorted(tools_config.items()))
+    if "oil_film_response" in document:
+        if document["oil_film_response"] != "layered-coverage-v1" or document["format"] != FORMAT:
+            raise ValueError("oil_film_response requires layered-coverage-v1 and bristle-paint/2")
+        config["oil_film_response"] = document["oil_film_response"]
     if "coat_extinction" in document:
         if document["coat_extinction"] != "uniform-rgb-v1" or document["format"] != FORMAT:
             raise ValueError("coat_extinction requires uniform-rgb-v1 and bristle-paint/2")
@@ -683,6 +688,8 @@ class Engine:
                                          self.pixels_per_unit)
         if not self.handle:
             raise MemoryError("could not allocate the canvas")
+        if "oil_film_response" in c and not self.lib.bp_local_film_response(self.handle):
+            raise ValueError("could not set oil film response before painting")
         if "coat_extinction" in c and not self.lib.bp_uniform_extinction(self.handle):
             raise ValueError("could not set coat extinction before painting")
         if "optical_depth_scale" in c:
