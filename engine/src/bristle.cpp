@@ -3576,6 +3576,7 @@ struct Engine {
                     last_sample_time = float(time + p.ms * .001);
                     if (trace) trace->ms = current_pose_ms;
                     history.previous_ms = p.ms;
+                    history.flat_command = float(p.pressure);
                 } else {
                     feed_until(b, time + p.ms * .001);
                     sample(b, history, p, distance, advance, step_x, step_y,

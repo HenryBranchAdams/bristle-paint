@@ -16,8 +16,10 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
         (inclined_foot ? .1 : 1.));
     const double recession = card ? .65 : .85;
     const double face_fraction = compliant ? .44 - .26 * edge : 1. - recession * edge;
+    const double toe_fraction = tool.knife_profile == knife_oil_smooth_v3
+        ? .225 * (tool.depth / (.35 * tool.width)) : .225;
     const double projected_extent = inclined_foot ? tool.width *
-        (.225 * cos_tilt + 3. * sin_tilt) : tool.depth * face_fraction;
+        (toe_fraction * cos_tilt + 3. * sin_tilt) : tool.depth * face_fraction;
     const double projected_tilt = inclined_foot ? std::min(1., 2. * sin_tilt * sin_tilt) : 0.;
     const double fringe = 5. * projected_tilt;
     const double bead = 12. * projected_tilt;
@@ -37,7 +39,7 @@ void knife_contact(WetTool &tool, const WetToolStep &step) {
         ? std::max(0.,.5*tool.width-half_depth) : 0.;
     const double edge_reach = .875 * direction_bearing * free_half;
     // On a narrow projected foot, crosswise travel compresses and shifts the wet face.
-    const double upright_half = std::max(.5 * double(pitch), .5 * (tool.width * .225));
+    const double upright_half = std::max(.5 * double(pitch), .5 * (tool.width * toe_fraction));
     const double free_at_upright = std::max(double(pitch), .5 * tool.width - upright_half);
     const double free_fraction = std::clamp(free_half / free_at_upright, 0., 1.);
     const double seating = free_fraction * free_fraction * (3. - 2. * free_fraction);

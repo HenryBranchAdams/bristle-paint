@@ -9,11 +9,26 @@ import unittest
 from test_relief_replay import cli, ROOT
 
 sys.path.insert(0, str(ROOT / "bench"))
-from blade_profiles import Engine, SLOPE, heights, panel, run, stroke
+from blade_profiles import Engine, SLOPE, document, heights, load, panel, run, stroke
 from paint import BLADE_PROFILE_ENGINE, PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, session_binding, session_engine, validate_saved_setup
 
 
 class BladeProfiles(unittest.TestCase):
+    def test_directional_knife_v3_uses_the_configured_depth(self):
+        def painted_width(depth):
+            study = document("oil_smooth")
+            study["tools"]["blade"].update(depth=depth, profile_version=3)
+            with Engine(study) as engine:
+                engine.apply(load("blade", "#425d62"))
+                engine.apply(stroke("blade", [[0, 38, 54, .63, 0], [200, 96, 54, .63, 0],
+                                              [250, 108, 54, 0, 0]]))
+                amount = engine.surface("amount")
+                rows = [i // engine.width for i, value in enumerate(amount)
+                        if value > .01 and 48 <= i % engine.width <= 90]
+                return max(rows) - min(rows)
+
+        self.assertGreater(painted_width(22), painted_width(8))
+
     def test_profile_history_keeps_the_previous_flat_release_readable(self):
         flat = {"canvas": {}, "brush_heads": {"flat": "oil-flat-v3"}, "oil_film_response": "finite"}
         validate_saved_setup(flat, PRE_CAST_SHADOW_ENGINE)

@@ -186,6 +186,19 @@ class VersionedFlatTests(unittest.TestCase):
         self.assertNotEqual(stationary, paint_action("oil-flat-v4", departure))
         self.assertNotEqual(paint_action("oil-flat-v3", control), paint_action("oil-flat-v3", pulse))
 
+    def test_travel_flat_starts_moving_at_the_last_stationary_pressure(self):
+        def departure_amount(pressure_while_still):
+            with Engine(panel({"flat": "oil-flat-v4"}, film=True)) as engine:
+                engine.apply(charge("flat", "#425d62"))
+                engine.apply({"op": "stroke", "brush": "flat", "points": [
+                    [0, 13, 45, .25, 90], [50, 33, 45, .25, 90], [100, 33, 45, pressure_while_still, 90],
+                    [110, 37, 45, .85, 90], [140, 45, 45, .85, 90], [160, 56, 45, 0, 90]]})
+                return sum(engine.surface("amount", (33, 27, 10, 38)))
+
+        # A stationary rise is already commanded when the brush starts moving.
+        # The old seating integral lost enough early delivery to miss this gap.
+        self.assertGreater(departure_amount(.85) - departure_amount(.25), 6.5)
+
     def test_checkpoint_rejects_incompatible_optics_and_per_brush_head_ownership(self):
         selection = {"a": "oil-flat-v2", "b": "oil-flat-v3"}
         with Engine(panel(selection, film=True)) as e:

@@ -97,7 +97,7 @@ Select `"brush_heads":{"flat":"oil-flat-v4"}` in a fresh kit or study. This expe
 
 ## Use the directional oil knife
 
-To try the experimental directional oil knife, set a named knife's `profile` to `oil_smooth` when creating a journal with `--setup` or `--study`. The contact toe widens as the blade inclines. Version 2 meters oil across the rounded film on the moving blade. Version 3 also leaves a lighter heel on moderately pressed pulls. Omitting `profile_version` selects version 1. The normal knife stroke controls supply angle and signed lean. Set the width, depth and capacity in the kit.
+To try the experimental directional oil knife, set a named knife's `profile` to `oil_smooth` when creating a journal with `--setup` or `--study`. The contact toe widens as the blade inclines. Version 2 meters oil across the rounded film on the moving blade. Version 3 leaves a lighter heel on moderately pressed pulls and uses the configured depth to scale the contact toe. Versions 1 and 2 derive the toe from the width. Omitting `profile_version` selects version 1. The normal knife stroke controls supply angle and signed lean.
 
 ```json
 {"blade":{"kind":"knife","width":40,"depth":14,"capacity":2400,"profile":"oil_smooth","profile_version":3}}

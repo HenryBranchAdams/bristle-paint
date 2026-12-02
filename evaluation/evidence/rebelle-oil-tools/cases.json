@@ -1471,6 +1471,494 @@
           }
         }
       }
+    },
+    "knife-archive/knife-upright-bridge-88/knife-upright-p65": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.4255952380952381,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T00:58:28.856Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.25116699999944,
+              100.49154199999975,
+              150.33670799999982,
+              200.70295799999985,
+              251.0079169999999,
+              274.83087499999965,
+              301.061917
+            ],
+            "maximum_pointer_offset_error_ms": 1.061916999999994,
+            "maximum_pointer_interval_error_ms": 1.2310420000003433,
+            "release_to_save_ms": 498.4254579999997
+          },
+          "receipt_sha256": "bea1f6779060690260d6177be1b2d754737e3e45989d90f614ec7a6d04378f3b",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "4da48f00e75ab2b80fed6299c1dd1995d5f844aa5fdcc6f64e5435d797beeef9",
+            "finished.png": "47d1a4cd022068b4ce81cee2b09027e651ff80e0d4870d35e7ee8932c00c47e4",
+            "paint-height.exr": "2fabbfb90f03135452a49a399b80e8f3999963cecb8de9511918f5dad38abc8a"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T00:58:50.286Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              49.506083999999646,
+              100.7227499999999,
+              150.94695899999988,
+              199.5296669999998,
+              250.8149999999996,
+              276.0470839999998,
+              299.5159169999997
+            ],
+            "maximum_pointer_offset_error_ms": 1.0470839999998134,
+            "maximum_pointer_interval_error_ms": 1.5311670000000959,
+            "release_to_save_ms": 500.33187499999985
+          },
+          "receipt_sha256": "e0300e2a7605774723e38c2fccc67d270604f6c5515345957134ddb4d44c2ac0",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "4da48f00e75ab2b80fed6299c1dd1995d5f844aa5fdcc6f64e5435d797beeef9",
+            "finished.png": "47d1a4cd022068b4ce81cee2b09027e651ff80e0d4870d35e7ee8932c00c47e4",
+            "paint-height.exr": "983486d2590aedb7937dd302c60ae2d38514dfe122acdaeb4720bc0572e75a63"
+          }
+        }
+      }
+    },
+    "knife-archive/knife-upright-bridge-88/knife-upright-p84-repeat": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.55,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T00:58:36.013Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.247957999999926,
+              99.5180419999997,
+              150.78579199999967,
+              200.16070800000034,
+              250.4078330000002,
+              275.6875829999999,
+              300.9495420000003
+            ],
+            "maximum_pointer_offset_error_ms": 0.9495420000002923,
+            "maximum_pointer_interval_error_ms": 1.2677499999999782,
+            "release_to_save_ms": 500.20495799999935
+          },
+          "receipt_sha256": "986fd547cf5c314c7fb08b9df446d870e8a7380b0abc058b99d8ec1d5b3b7cd7",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "1c6a9236d9439870526564feb055c1c92cc845678c99e3c8810ddeded9e2b52f",
+            "finished.png": "4a6d7c658f0ac5f0ed6c9b732651e383558c1650278d9435ed15f3ce8c700d01",
+            "paint-height.exr": "83fe827d340083773bfb1ab8939e7bb4b5e26af5a80a9a703beb4a77f0faecb9"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T00:58:43.261Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.246000000000095,
+              100.49841599999945,
+              150.7502910000003,
+              201.15879099999984,
+              250.41362500000014,
+              275.6473329999999,
+              300.9778749999996
+            ],
+            "maximum_pointer_offset_error_ms": 1.1587909999998374,
+            "maximum_pointer_interval_error_ms": 0.7451659999996991,
+            "release_to_save_ms": 499.4850000000006
+          },
+          "receipt_sha256": "8c1ed89acc14759e00a0bb4e5cb9a60e8ef5f0298e983831b97f3da0c76f5dc2",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "1c6a9236d9439870526564feb055c1c92cc845678c99e3c8810ddeded9e2b52f",
+            "finished.png": "4a6d7c658f0ac5f0ed6c9b732651e383558c1650278d9435ed15f3ce8c700d01",
+            "paint-height.exr": "78618bb51cb86747f045724bd83222b015522daf7ae8b7f712d3f5c9635165fd"
+          }
+        }
+      }
+    },
+    "knife-archive/knife-upright-69-95/knife-upright-p69": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.4517857142857143,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0.0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T01:19:03.228Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.12837500000023,
+              100.43983300000036,
+              150.80779100000018,
+              200.35470799999985,
+              250.20554100000027,
+              275.17279099999996,
+              300.4953750000004
+            ],
+            "maximum_pointer_offset_error_ms": 0.8077910000001793,
+            "maximum_pointer_interval_error_ms": 0.4530830000003334,
+            "release_to_save_ms": 500.42129099999966
+          },
+          "receipt_sha256": "626e7739ce17376c9427c338d97b8451e6bd67ffbd5230d0ef18df5e10a5cfea",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "591ca55aa749c0594a9e60ba122ae18b1812a7e5c667fe752e25ed09450b0b69",
+            "finished.png": "1ad838f2ac3cb7d32ccfde14dd3e11a5f082a0cf716a1495997dc70fe5fc8e87",
+            "paint-height.exr": "145943666bdb1cada0368c55240cf7c1ea1b03315cb1eb2a445e10c8d2f00163"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T01:19:10.557Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.2711249999993,
+              100.55691699999988,
+              150.8032919999996,
+              199.94487499999923,
+              250.28387500000008,
+              275.3840419999997,
+              300.6897919999992
+            ],
+            "maximum_pointer_offset_error_ms": 0.8032919999996011,
+            "maximum_pointer_interval_error_ms": 0.8584170000003724,
+            "release_to_save_ms": 499.5616660000005
+          },
+          "receipt_sha256": "f567bc82bae2df0aa9f29745327c7136bbc87f4a737f2aef0e160316f175480e",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "591ca55aa749c0594a9e60ba122ae18b1812a7e5c667fe752e25ed09450b0b69",
+            "finished.png": "1ad838f2ac3cb7d32ccfde14dd3e11a5f082a0cf716a1495997dc70fe5fc8e87",
+            "paint-height.exr": "9ed2759d7f7530466c858111c61d7d9578b4a191deea531d4192ba12a155e566"
+          }
+        }
+      }
+    },
+    "knife-archive/knife-upright-74-95/knife-upright-p74": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.4845238095238096,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0.0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T01:10:55.151Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.26237500000025,
+              100.51770899999974,
+              149.91704200000004,
+              200.01629200000025,
+              250.2629590000006,
+              275.4880000000003,
+              300.1548750000002
+            ],
+            "maximum_pointer_offset_error_ms": 0.5177089999997406,
+            "maximum_pointer_interval_error_ms": 0.600666999999703,
+            "release_to_save_ms": 500.29554199999984
+          },
+          "receipt_sha256": "fe694ae6181e55b2ba0aa6ec3d264f8ce8683b267e91df882cb8b158d6d4eaed",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "264eb703aa907190a66c1af08beb078d7cc4e303a56d50b4b32c055626e4559d",
+            "finished.png": "79e4a42dccead69e4ca5c517424f5d2e8273dbdaae0c6ec9ff1b5ec344e4de0a",
+            "paint-height.exr": "1d88908f58e455cea286bc1332e4535730ac190c7ef1471cf84f82f2335984f1"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T01:11:02.554Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.2182499999999,
+              100.63191599999936,
+              150.16733299999942,
+              200.17558299999928,
+              249.83058299999993,
+              274.23379099999966,
+              300.4803749999992
+            ],
+            "maximum_pointer_offset_error_ms": 0.7662090000003445,
+            "maximum_pointer_interval_error_ms": 1.2465839999995296,
+            "release_to_save_ms": 500.250583
+          },
+          "receipt_sha256": "0b11bee698d35e2a47378e6ab37ce83fb73a2d283489d760d4399f2f6476901a",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "264eb703aa907190a66c1af08beb078d7cc4e303a56d50b4b32c055626e4559d",
+            "finished.png": "79e4a42dccead69e4ca5c517424f5d2e8273dbdaae0c6ec9ff1b5ec344e4de0a",
+            "paint-height.exr": "f7d3d4f0227cf8d9fd0d0f02c644a1319e80bc2d7b1f961c461ed3373b0fb857"
+          }
+        }
+      }
     }
   },
   "protocols": {
@@ -1590,6 +2078,56 @@
         ],
         [
           "p57-straight",
+          2
+        ]
+      ]
+    },
+    "knife-archive/knife-upright-bridge-88": {
+      "sha256": "4e26b4c8f3fa2227e243c02ec4e7380f587065e7f8739b50ecf571ff58211624",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "knife-upright-p65",
+          1
+        ],
+        [
+          "knife-upright-p84-repeat",
+          1
+        ],
+        [
+          "knife-upright-p84-repeat",
+          2
+        ],
+        [
+          "knife-upright-p65",
+          2
+        ]
+      ]
+    },
+    "knife-archive/knife-upright-69-95": {
+      "sha256": "7c589d1acc369674518002c24336dc99516e92a4b08f567be5d883eff4c2147d",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "knife-upright-p69",
+          1
+        ],
+        [
+          "knife-upright-p69",
+          2
+        ]
+      ]
+    },
+    "knife-archive/knife-upright-74-95": {
+      "sha256": "de0baf16a5c4da80d48e608f5ade40819ea312175da79462d09b383a3cc67b7b",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "knife-upright-p74",
+          1
+        ],
+        [
+          "knife-upright-p74",
           2
         ]
       ]

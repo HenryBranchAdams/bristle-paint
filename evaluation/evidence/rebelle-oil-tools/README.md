@@ -1,6 +1,6 @@
 # Stationary Flat contact and the directional oil knife
 
-The comparison uses native exports from Rebelle 8 Pro Trial 8.4.1, build 8004001.2. Each of the 12 gestures was submitted to two independently initialized 320 × 260 white canvases at 254 dpi. The archive contains blank, unlit RGBA, finished color and native bump at full canvas size. The case registry binds those files to the recorded pose sequence, brush selection and command timing. Rebelle bump is compared in its encoded units.
+The comparison uses native exports from Rebelle 8 Pro Trial 8.4.1, build 8004001.2. Each of the 12 fresh gestures and four historical knife controls was submitted to two independently initialized 320 × 260 white canvases at 254 dpi. The archive contains blank, unlit RGBA, finished color and native bump at full canvas size. The case registry binds those files to the recorded pose sequence, brush selection and command timing. Rebelle bump is compared in its encoded units. The knife used a privately saved Knife Smooth preset. Factory preset width parity remains unmeasured.
 
 ![Registered detail crops from the 40 px pressure pulse and the 63% knife](comparison.png)
 
@@ -19,7 +19,7 @@ The separately frozen 32 px trials test other pressures, barrel angles, travel d
 
 ## Directional oil knife
 
-The registered prior rounded-film profile scored above the ordinary Bristle blade on all four upright knife cases. To improve the moderate-pressure heel, five physical parameters were varied over 120 sets. The 60% forward stroke was used for discovery. A candidate could lose at most 0.30 total points or 0.15 points on any component on the historical 65%, 69%, 74% and 84% controls. Five parameter sets passed. The selected version seats the heel at 60% pressure and leaves the other parameters at their prior values. Its discovery score rose from 90.80 to 95.22.
+The registered prior rounded-film profile scored above the ordinary Bristle blade on all four upright knife cases. To improve the moderate-pressure heel, five physical parameters were varied over 120 sets. The 60% forward stroke was used for discovery. A candidate could lose at most 0.30 total points or 0.15 points on any component on the historical 65%, 69%, 74% and 84% controls. Five parameter sets passed. Of the qualifying sets within 0.01 points of the best 60% result, the selected set used the highest saturation pressure, 60%. Its discovery score rose from 90.80 to 95.22. [All model trials and guard results](knife-search.csv)
 
 | Independent gesture | Ordinary blade | Rounded film v2 | Lighter heel v3 | v3 components passed |
 | --- | ---: | ---: | ---: | ---: |
@@ -37,4 +37,4 @@ python3 evaluation/rebelle_oil_tools.py work/rebelle-tools-released \
   --engine-root /path/to/original-checkout --released-only
 ```
 
-Use NumPy, Pillow and the native build prerequisites. The runner verifies the archived bytes, opens each study as a journal, and replays each journal without a checkpoint. The output retains native RGB and float32 planes, both reference captures, and the 40/40/20 scores and component gates in `comparison.json`. The 12 measured arms for released v3 Flat and ordinary knife produced the same 72 field and image file hashes on release `4fe45f3` and the candidate.
+Use NumPy, Pillow and the native build prerequisites. The runner verifies the archived bytes, opens each study as a journal, and replays each journal without a checkpoint. The output retains native RGB and float32 planes, both reference captures, and the 40/40/20 scores and component gates in `comparison.json`. The 16 measured arms for released v3 Flat and ordinary knife produced the same 96 field and image file hashes on release `4fe45f3` and the candidate. The historical controls reproduce the selected settings. The full parameter sweep used a separate research build.
