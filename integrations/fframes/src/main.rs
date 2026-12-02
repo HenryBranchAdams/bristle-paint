@@ -4,6 +4,7 @@ use fframes::{
     EncoderOptions, FFramesContext, FFramesLoggerVariant, FFramesMode, FrameScheduler,
     RenderOptions, SegmentWriter, TimeBase, VideoSize, YuvMatrix, concatenator,
     fframes_logger::make_logger,
+    rayon::{self, prelude::*},
     three_d::{
         Aabb, Camera, Environment, Light, Node, Pixels, Renderer, Rgb, Scene, Shading, Shadow,
         ToneMapping, Vec3, vec3, vec4,
@@ -534,6 +535,43 @@ struct Timeline {
     fps: usize,
 }
 
+impl Timeline {
+    fn holds(&self) -> impl Iterator<Item = (usize, usize)> {
+        self.samples.clone().zip(self.exposures.iter().copied())
+    }
+
+    // Preserve every frame on the presentation clock. Only the rasterization
+    // can be shared between consecutive native samples with identical fields.
+    fn still_holds(&self, samples: &[Sample]) -> Vec<(usize, usize)> {
+        let mut runs: Vec<(usize, usize)> = Vec::new();
+        for (index, hold) in self.holds() {
+            if let Some((previous, count)) = runs.last_mut()
+                && samples[*previous].same_surface(&samples[index])
+            {
+                *count += hold;
+            } else {
+                runs.push((index, hold));
+            }
+        }
+        runs
+    }
+}
+
+fn software_batch_size(view: &View, replay: &Replay) -> usize {
+    if view.gpu {
+        return 1;
+    }
+    // Limit simultaneous CPU raster work based on the larger of the native
+    // mesh and the output image. Large frames keep the usual single-frame path.
+    const WORKING_SET_SITES: usize = 384 * 1024;
+    let [native_width, native_height] = replay.canvas_wh();
+    let [width, height] = view.size;
+    let sites = (native_width * native_height).max(width as usize * height as usize);
+    (WORKING_SET_SITES / sites)
+        .clamp(1, 4)
+        .min(rayon::current_num_threads())
+}
+
 fn film(
     replay: &mut Replay,
     view: &View,
@@ -585,34 +623,65 @@ fn film(
         abort_signal: None,
     };
     let timer = Instant::now();
-    for (index, hold) in timeline.samples.clone().zip(&timeline.exposures) {
-        let scene = view.scene(replay, index)?;
-        let mut last_pixels: Option<(f32, Pixels)> = None;
-        for _ in 0..*hold {
-            let claim = scheduler
-                .claim(0)
-                .ok_or("FFrames scheduler ended before the replay")?;
-            let position = if view.moving() {
-                progress(claim.frame)
-            } else {
-                0.
-            };
-            if last_pixels
-                .as_ref()
-                .is_none_or(|(previous, _)| *previous != position)
-            {
-                last_pixels = Some((position, view.pixels(scene.clone(), position)?));
+    let submit = |rgba: &[u8]| -> Result<()> {
+        let claim = scheduler
+            .claim(0)
+            .ok_or("FFrames scheduler ended before the replay")?;
+        writer
+            .submit(claim, rgba)
+            .map_err(|e| format!("encoding frame {}: {e:?}", claim.frame))?;
+        if claim.frame > 0 && claim.frame % (fps * 10) == 0 {
+            eprintln!(
+                "Frame {}/{} in {:.1}s",
+                claim.frame,
+                total,
+                timer.elapsed().as_secs_f32()
+            );
+        }
+        Ok(())
+    };
+    let moving = view.moving();
+    let position = |frame| if moving { progress(frame) } else { 0. };
+    let holds = if moving {
+        timeline.holds().collect()
+    } else {
+        timeline.still_holds(replay.samples())
+    };
+    let mut next_frame = 0;
+    for group in holds.chunks(software_batch_size(view, replay)) {
+        // A held sample can cover many different camera or light positions.
+        // Stream those frames instead of keeping all their pixels in memory.
+        if group.len() == 1 || (moving && group.iter().any(|&(_, hold)| hold > 1)) {
+            for &(index, hold) in group {
+                let scene = view.scene(replay, index)?;
+                let mut last_pixels: Option<(f32, Pixels)> = None;
+                for _ in 0..hold {
+                    let at = position(next_frame);
+                    if last_pixels
+                        .as_ref()
+                        .is_none_or(|(previous, _)| *previous != at)
+                    {
+                        last_pixels = Some((at, view.pixels(scene.clone(), at)?));
+                    }
+                    submit(&last_pixels.as_ref().unwrap().1.rgba)?;
+                    next_frame += 1;
+                }
             }
-            writer
-                .submit(claim, &last_pixels.as_ref().unwrap().1.rgba)
-                .map_err(|e| format!("encoding frame {}: {e:?}", claim.frame))?;
-            if claim.frame > 0 && claim.frame % (fps * 10) == 0 {
-                eprintln!(
-                    "Frame {}/{} in {:.1}s",
-                    claim.frame,
-                    total,
-                    timer.elapsed().as_secs_f32()
-                );
+            continue;
+        }
+        let mut scenes = Vec::with_capacity(group.len());
+        for &(index, hold) in group {
+            scenes.push((view.scene(replay, index)?, position(next_frame), hold));
+            next_frame += hold;
+        }
+        let frames: Vec<Result<_>> = scenes
+            .into_par_iter()
+            .map(|(scene, at, hold)| Ok((view.pixels(scene, at)?, hold)))
+            .collect();
+        for frame in frames {
+            let (pixels, hold) = frame?;
+            for _ in 0..hold {
+                submit(&pixels.rgba)?;
             }
         }
     }
@@ -829,6 +898,26 @@ mod tests {
                 .frames,
             [1, 1, 1, 19, 30]
         );
+    }
+
+    #[test]
+    fn still_holds_merge_only_consecutive_identical_tile_slots() {
+        let samples: Vec<Sample> = [[7, 8], [5, 9], [5, 9], [9, 5], [5, 9]]
+            .into_iter()
+            .enumerate()
+            .map(|(index, tiles)| {
+                serde_json::from_value(json!({
+                    "revision": index, "phase": "stroke", "native_ms": index, "tiles": tiles,
+                }))
+                .unwrap()
+            })
+            .collect();
+        let timeline = Timeline {
+            samples: 1..=4,
+            exposures: vec![2, 3, 1, 4],
+            fps: 24,
+        };
+        assert_eq!(timeline.still_holds(&samples), [(1, 5), (3, 1), (4, 4)]);
     }
 
     #[test]
