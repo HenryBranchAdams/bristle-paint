@@ -145,6 +145,9 @@ def build_variant(folder, recipe_bytes, target):
     (folder / "studies").mkdir()
     shutil.copy2(ev.ROOT / "studies/studio-oil.json", folder / "studies/studio-oil.json")
     (viewer / "src/fresh-oil.json").write_bytes(recipe_bytes)
+    # These copies have the same package identity. Keep cached dependencies and rebuild the adapter.
+    subprocess.run(["cargo", "clean", "--release", "--package", "bristle-relief", "--target-dir", target],
+                   cwd=adapter, check=True)
     command = ["cargo", "build", "--locked", "--release", "--no-default-features", "--target-dir", target]
     subprocess.run(command, cwd=adapter, check=True)
     executable = folder / "bristle-relief"
@@ -186,7 +189,7 @@ def light_sequence(first, last, n):
 def render_web(viewer, jobs, directory, catalog_hash):
     jobfile = directory / "web-jobs.json"
     ev.save(jobfile, [{k: v for k, v in job.items() if k != "identity"} for job in jobs])
-    result = json.loads(subprocess.check_output(["node", DRIVER, viewer, jobfile], text=True))
+    result = json.loads(subprocess.check_output(["node", DRIVER, viewer, jobfile, viewer / ".vite-review"], text=True))
     if result["appearanceCatalogSha256"] != catalog_hash:
         raise ValueError("browser used a different appearance catalog")
     for report, job in zip(result["results"], jobs, strict=True):
@@ -298,11 +301,16 @@ def trial(fixtures, output, candidate_depth, cargo_seed):
         target = Path(temporary) / "target"
         if cargo_seed is not None:
             shutil.copytree(cargo_seed, target)
+        binaries = set()
         for tag, recipe_bytes in (("current", current), ("candidate", (json.dumps(candidate, indent=2) + "\n").encode())):
             directory = output / tag
             (directory / "fframes").mkdir(parents=True)
             (directory / "web").mkdir()
             executable, viewer = build_variant(Path(temporary) / tag, recipe_bytes, target)
+            digest = ev.sha(executable.read_bytes())
+            if digest in binaries:
+                raise ValueError("the two recipes produced the same FFrames executable")
+            binaries.add(digest)
             render_variant(fixtures, directory, native, executable, viewer, tag == "current", catalog_hash)
     ev.save(output / "result.json", dict(
         renderer_source_commit=ev.git("rev-parse", "HEAD").decode().strip(),

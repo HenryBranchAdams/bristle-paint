@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const [root, jobfile] = process.argv.slice(2)
+const [root, jobfile, cacheDir] = process.argv.slice(2)
 const jobs = JSON.parse(await readFile(jobfile))
 const profiles = jobs.some(job => job.appearance !== undefined)
 const usesFinish = job => job.finish !== undefined || job.coatRoughness !== undefined
@@ -16,7 +16,7 @@ const require = createRequire(join(root, 'package.json'))
 const { createServer } = await import(pathToFileURL(require.resolve('vite')))
 const { chromium } = require('playwright-core')
 const server = await createServer({
-  root, mode: profiles ? 'receipt' : 'development', logLevel: 'error', server: { host: '127.0.0.1', port: 0 },
+  root, cacheDir, mode: profiles ? 'receipt' : 'development', logLevel: 'error', server: { host: '127.0.0.1', port: 0 },
   plugins: [{ name: 'visual-review-page',
     resolveId(id) {
       if (finishJobs && id === '/__finish_preview.mjs') return finishPath
