@@ -2,7 +2,7 @@
 
 Bristle Paint captures evolving pigment color and surface height from a saved painting. FFrames renders the paired fields as a lit 3D surface and writes an H.264 MP4 or a PNG. It can reframe and relight a capture without running the brush again.
 
-Movies and relief stills default to freshly laid oil in soft Studio light (`fresh-oil-v2` with `studio-v2`). The rendered surface includes the full deposited paint thickness and 4% of the prepared ground height. A verified replacement scan supplies that ground for registered legacy canvas. Thickness and oil roughness come from the original recorded paint and ground. A capture containing only combined height retains its recorded shape and receives a uniform oil finish. [Matched film and material evidence](../../outputs/paint-physics/Fresh-oil-replay.md)
+Movies and relief stills default to freshly laid oil in soft Studio light (`fresh-oil-v2` with `studio-v2`). The rendered surface includes the full deposited paint thickness and 4% of the prepared ground height. A verified replacement scan supplies that ground for registered legacy canvas. Thickness and oil roughness come from the original recorded paint and ground. A capture containing only combined height retains its recorded shape and receives a uniform oil finish. [Historical fresh-oil film and material comparisons](../../outputs/paint-physics/Fresh-oil-replay.md)
 
 ## Build
 
