@@ -1212,6 +1212,16 @@ class Session:
             if not w or not h or x+w>canvas["width"] or y+h>canvas["height"]:
                 raise ValueError("crop must lie inside the canvas")
 
+    def artifact_directory(self, revision):
+        # A restored journal can reuse a revision number; a new Python finish can reuse a native binary.
+        digest = self.root_digest
+        if revision:
+            row = self.db.execute("SELECT digest FROM events WHERE rev=?", (revision,)).fetchone()
+            if row is None:
+                raise ValueError("journal revision does not exist")
+            digest = row[0]
+        return self.previews / revision_id(ENGINE_ID, digest)
+
     def preview_path(self, revision, crop, view_divisor, light):
         self.validate_crop(crop)
         suffix = "" if crop is None else "-"+"-".join(map(str,crop))
@@ -1221,14 +1231,7 @@ class Session:
         if light is not None:
             light = light_config(light, self.config["canvas"])
             suffix += "-light-" + hashlib.sha256(encode(light).encode()).hexdigest()[:16]
-        digest = self.root_digest
-        if revision:
-            row = self.db.execute("SELECT digest FROM events WHERE rev=?", (revision,)).fetchone()
-            if row is None:
-                raise ValueError("preview revision does not exist")
-            digest = row[0]
-        # A restored journal can reuse a revision number; a new Python finish can reuse a native binary.
-        return self.previews/revision_id(ENGINE_ID, digest)/f"{revision:06d}{suffix}.png", light
+        return self.artifact_directory(revision) / f"{revision:06d}{suffix}.png", light
 
     def image(self, revision, crop=None, view_divisor=1, light=None, *, observation_stats=None):
         target, light = self.preview_path(revision, crop, view_divisor, light)
@@ -1437,6 +1440,10 @@ class Session:
             try:
                 self.sync()
                 doc = export_study(self.db, self.revision)
+                if op != "carry":
+                    stop = (select_stroke(doc["actions"], message.get("at")) if op == "trace" else
+                            number(message.get("at", self.revision), "revision", 0, self.revision, True))
+                    directory = self.artifact_directory(stop)
                 self.db.commit()
             except BaseException:
                 self.db.rollback()
@@ -1448,7 +1455,6 @@ class Session:
             rect = self.engine.rectangle(message.get("crop"))
             suffix = "-".join(map(str, rect))
             if op == "backings":
-                stop = number(message.get("at", len(doc["actions"])), "revision", 0, len(doc["actions"]), True)
                 dark, light = (message.get("dark", 0.053), message.get("light", 0.75))
                 # Include the requested reflectances as well as the rounded display codes in the record.
                 backings.neutral(dark)
@@ -1460,11 +1466,10 @@ class Session:
                         raise ValueError("film_palette must contain the two-paint palette object")
                     palette = encode(message["film_palette"]).encode()
                     palette_suffix = "-" + finite_film.FILM_ID[:16] + "-" + hashlib.sha256(palette).hexdigest()
-                dest = self.previews / f"{stop:06d}-{suffix}-{float(dark):.17g}-{float(light):.17g}{palette_suffix}.backings.zip"
+                dest = directory / f"{stop:06d}-{suffix}-{float(dark):.17g}-{float(light):.17g}{palette_suffix}.backings.zip"
                 return backing_study(doc, dest, stop, rect, dark, light, self.history_engine, palette)
-            stop = select_stroke(doc["actions"], message.get("at"))
             sample_ms = float(number(message.get("sample_ms", 20), "bristle sample interval in ms", .1, 3600000))
-            dest = self.previews / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
+            dest = directory / f"{stop:06d}-{suffix}-{sample_ms}.transfer.zip"
             return trace_study(doc, dest, stop, rect, sample_ms,self.history_engine)
         if op in ("observe", "measure", "weigh", "inventory", "capture-relief"):
             allowed = {"observe":("op","crop","view_divisor","light","paint_summary"), "measure":("op","crop","opaque_pair","layers"),
@@ -1505,7 +1510,7 @@ class Session:
                     pair = named_pair(message.get("opaque_pair"))
                     if pair is not None:
                         suffix += "-" + "-".join(pair) + "-" + calibration()[1]
-                    target = self.previews / f"{self.revision:06d}-{suffix}.material.zip"
+                    target = self.artifact_directory(self.revision) / f"{self.revision:06d}-{suffix}.material.zip"
                     if not target.is_file():
                         if layers:
                             doc = export_study(self.db,self.revision)

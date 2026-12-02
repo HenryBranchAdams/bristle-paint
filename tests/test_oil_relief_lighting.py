@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
@@ -24,6 +25,55 @@ SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_restored_history_preserves_material_backing_and_trace_archives(self):
+        doc = coupon(scale=1)
+        crop = [16, 13, 17, 15]
+        requests = (
+            (dict(op="measure", crop=crop), "measurement", "revision_id", "appearance.png"),
+            (dict(op="measure", crop=crop, layers=True), "measurement", "revision_id", "appearance.png"),
+            (dict(op="backings", at=2, crop=crop), "measurement", "original_revision_id", "dark-coated.png"),
+            (dict(op="trace", crop=crop), "trace", "revision_id", "appearance.png"),
+        )
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "oil.sqlite"
+            new_session(journal, doc)
+            blank = journal.read_bytes()
+            def archives(color, x):
+                journal.write_bytes(blank)
+                load, stroke = dab("stamp", x, 20, 90, color)
+                rest = dict(op="wait", seconds=.2)
+                files = []
+                with closing(Session(journal)) as writer, closing(Session(journal)) as reader, Engine(doc) as engine:
+                    writer.handle(dict(load, id="charge"))
+                    mark = writer.handle(dict(stroke, id="mark", preview=False))
+                    rested = writer.handle(dict(rest, id="rest"))
+                    engine.apply(load)
+                    engine.apply(stroke)
+                    stroke_pixels = png(engine.pixels(crop))
+                    engine.apply(rest)
+                    for request, result_key, meta_key, image_key in requests:
+                        measuring = request["op"] == "measure"
+                        digest = (rested if measuring else mark)["revision_id"]
+                        reading = reader.handle(request)
+                        self.assertEqual(reading["revision_id"], digest)
+                        path = Path(reading[result_key])
+                        with ZipFile(path) as archive:
+                            self.assertEqual(json.loads(archive.read("metadata.json"))[meta_key], digest)
+                            pixels = archive.read(image_key)
+                            if image_key == "appearance.png":
+                                self.assertEqual(pixels, png(engine.pixels(crop)) if measuring else stroke_pixels)
+                            if measuring:
+                                depth = engine.surface("amount", crop)
+                                self.assertTrue(archive.read("amount.npy").endswith(struct.pack(f"<{len(depth)}f", *depth)))
+                        files.append((path, path.read_bytes(), pixels))
+                return files
+
+            for original, restored in zip(archives("#425d62", 24), archives("#b33225", 22)):
+                old_path, old_archive, old_pixels = original
+                self.assertNotEqual(restored[0], old_path)
+                self.assertNotEqual(restored[2], old_pixels)
+                self.assertEqual(old_path.read_bytes(), old_archive)
+
     def test_historical_stroke_preview_uses_current_finish_and_exact_journal_history(self):
         doc = coupon()
         with TemporaryDirectory() as folder:
