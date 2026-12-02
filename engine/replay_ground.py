@@ -32,11 +32,22 @@ def studio_scan():
     return scan["height_um_f32le"]
 
 
+@lru_cache(maxsize=1)
+def studio_plane():
+    return b64decode(studio_scan(), validate=True)
+
+
 def restored_ground(brush, rect):
     canvas = brush.config["canvas"]
     scan = canvas.get("ground_map")
     if scan is None or not registered(scan, registration()["legacy_scan"]):
         return None
+    if (brush.width, brush.height) == (600, 300):
+        # The registered scan is already a datum-zero plane of native cell centers.
+        x, y, width, height = brush.rectangle(rect)
+        plane = memoryview(studio_plane())
+        stride = 600 * 4
+        return b"".join(plane[row*stride+x*4:row*stride+(x+width)*4] for row in range(y, y+height))
     # Only sample the replacement substrate. No brush actions execute on this canvas.
     replacement = dict(scan, height_um_f32le=studio_scan())
     with Engine(dict(format=brush.config["format"], canvas=dict(canvas, ground_map=replacement))) as bare:
@@ -48,5 +59,5 @@ def restored_full_scan(ground, layout):
     if (layout.canvas == (600, 300) and layout.capture == (0, 0, 600, 300)
             and layout.pitch_um == 50 and layout.datum_um == 0
             and sha256(ground).hexdigest() == registration()["legacy_scan"]):
-        return b64decode(studio_scan(), validate=True)
+        return studio_plane()
     return None

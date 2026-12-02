@@ -76,6 +76,10 @@ class ReliefReplay(unittest.TestCase):
                 renderer_command(True, "fresh-oil-v2")
 
     def test_legacy_repair_uses_the_whole_scan_before_cropping(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from engine import Engine
+        from measurement import f32le
+
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             old = json.loads((ROOT / "studies/prepared-oil-flat.json").read_bytes())
@@ -89,6 +93,10 @@ class ReliefReplay(unittest.TestCase):
             self.assertEqual(manifest["ground_f32le"]["sha256"], manifest["frames"][0]["surface_sha256"])
             replacement = manifest["restored_ground_f32le"]["sha256"]
             self.assertNotEqual(replacement, manifest["ground_f32le"]["sha256"])
+            studio = json.loads((ROOT / "studies" / "studio-oil.json").read_bytes())
+            with Engine(studio) as native:
+                expected = f32le(native.surface("ground_um", manifest["capture_xywh"]))
+            self.assertEqual(replacement, sha256(expected).hexdigest())
             bundle = folder / "oil.zip"
             cli("texture-replay", study, bundle, *options)
             with ZipFile(bundle) as archive:
