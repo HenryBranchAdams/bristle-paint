@@ -40,6 +40,8 @@ The optical fit used only the original first capture. All seven second captures 
 
 ### Relight a saved oil deposit
 
+Render the [eight-pass Flat study](../studies/oil-cast-shadow.json) with `python3 paint.py render studies/oil-cast-shadow.json shadow.png`. At 254 dpi the tallest deposit is 688 µm. Its shadow changes 7,493 bare-paper pixels against the same local relief light with casting disabled.
+
 Use the same revision, free-surface height, unlit RGB and physical pixel pitch for both observations. The following `observe` request works on a journal with a mapped ground. For the control, omit `cast_shadow` from the light and keep the rest of the request identical.
 
 ```json
