@@ -37,6 +37,17 @@ def window(image, rect):
     return image[y:y + h, x:x + w]
 
 
+def renderer_inputs():
+    paths = [Path(__file__).resolve(), DRIVER, HERE / "evaluate.py", HERE / "finish_preview.mjs",
+             CRATE / "Cargo.toml", CRATE / "Cargo.lock", CRATE / "rust-toolchain.toml",
+             VIEWER / "package.json", VIEWER / "package-lock.json",
+             ev.ROOT / "studies/studio-oil.json", ev.ROOT / "engine/native_surface.py",
+             ev.ROOT / "engine/texture_replay.py", ev.ROOT / "engine/replay_ground.py",
+             *sorted((CRATE / "src").rglob("*.rs")),
+             *(path for path in sorted((VIEWER / "src").rglob("*")) if path.is_file())]
+    return {path.relative_to(ev.ROOT).as_posix(): ev.sha(path.read_bytes()) for path in paths}
+
+
 def read_capture(path, name):
     """Convert the same checked tile payload to the viewer's v2 snapshot."""
     manifest_bytes = (path / "manifest.json").read_bytes()
@@ -200,10 +211,13 @@ def render_web(viewer, jobs, directory, catalog_hash):
 
 
 def encode_web_movie(folder, output):
+    colors = ("scale=out_color_matrix=bt709:out_range=tv,"
+              "setparams=range=limited:colorspace=bt709:color_primaries=bt709:color_trc=iec61966-2-1")
     subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-framerate", str(FPS),
-                    "-i", folder / "%03d.png", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
+                    "-i", folder / "%03d.png", "-vf", colors,
                     "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", "-colorspace", "bt709",
-                    "-color_trc", "iec61966-2-1", "-color_primaries", "bt709", "-movflags", "+faststart", output], check=True)
+                    "-color_trc", "iec61966-2-1", "-color_primaries", "bt709",
+                    "-movflags", "+faststart+write_colr", output], check=True)
 
 
 def read_movie(path, size, frames):
@@ -268,6 +282,9 @@ def measure_pair(root, backends):
 
 
 def trial(fixtures, output, candidate_depth, cargo_seed):
+    source_commit = ev.git("rev-parse", "HEAD").decode().strip()
+    source_hashes = renderer_inputs()
+    source_dirty = bool(ev.git("status", "--porcelain", "--", *source_hashes))
     current = (VIEWER / "src/fresh-oil.json").read_bytes()
     baseline = json.loads(current)
     if not isfinite(candidate_depth) or candidate_depth <= 0 or candidate_depth == baseline["loaded_depth_um"]:
@@ -297,12 +314,21 @@ def trial(fixtures, output, candidate_depth, cargo_seed):
     if bare.height != bare.ground or bare.ground != window(lemon_ground, bare.layout.capture).tobytes():
         raise ValueError("the bare control must share the painted cloth's registered ground")
 
+    def verify_inputs():
+        if renderer_inputs() != source_hashes:
+            raise ValueError("renderer inputs changed during capture")
+        for name, info in native.items():
+            for file, digest in (("manifest.json", "manifest_sha256"), ("fields.bin", "fields_sha256")):
+                if ev.sha((fixtures / name / file).read_bytes()) != info[digest]:
+                    raise ValueError(f"frozen input changed during capture: {name}/{file}")
+
     with TemporaryDirectory(dir=output, prefix="source-") as temporary:
         target = Path(temporary) / "target"
         if cargo_seed is not None:
             shutil.copytree(cargo_seed, target)
         binaries = set()
         for tag, recipe_bytes in (("current", current), ("candidate", (json.dumps(candidate, indent=2) + "\n").encode())):
+            verify_inputs()
             directory = output / tag
             (directory / "fframes").mkdir(parents=True)
             (directory / "web").mkdir()
@@ -312,12 +338,14 @@ def trial(fixtures, output, candidate_depth, cargo_seed):
                 raise ValueError("the two recipes produced the same FFrames executable")
             binaries.add(digest)
             render_variant(fixtures, directory, native, executable, viewer, tag == "current", catalog_hash)
+    checks = measure_pair(output, ("fframes", "web"))
+    verify_inputs()
     ev.save(output / "result.json", dict(
-        renderer_source_commit=ev.git("rev-parse", "HEAD").decode().strip(),
-        catalog_sha256=catalog_hash, driver_sha256=ev.sha(DRIVER.read_bytes()),
+        renderer_source_commit=source_commit, renderer_inputs_sha256=source_hashes, renderer_inputs_dirty=source_dirty,
+        catalog_sha256=catalog_hash, driver_sha256=source_hashes[DRIVER.relative_to(ev.ROOT).as_posix()],
         recipes=dict(zip(("current", "candidate"), recipes)), native=native, fps=FPS,
         detail_xywh=DETAIL, region_xywh=AREAS, asphalt_flecks_xywh=ASPHALT_FLECKS,
-        checks=measure_pair(output, ("fframes", "web"))))
+        checks=checks))
 
 
 def render_variant(fixtures, directory, native, executable, viewer, current, catalog_hash):

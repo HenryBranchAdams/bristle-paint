@@ -1,0 +1,22 @@
+{
+  "renderer_source_commit": "467dbc6b2bc74a76df10fdc3697e844e8198136e",
+  "runner_sha256": "e7d73866126bcbde71dcd44c583ec75e45941caaef5f2baf975d2db0639b2c35",
+  "browser_driver_sha256": "aecf1508641f5821b0bcc6ca4c101c991211fd2a7132397d0e85c544c9591143",
+  "fframes_executable_sha256": {
+    "current": "b1ab89650884ecfc45fe27c65013c7b3b926782c1588e12a80259599a6e6494d",
+    "candidate": "aef55bc8cd35e1796b9248ee7361d902b4e6c211a16fb1a2cbba5d8f2cbfd58f"
+  },
+  "ordinary_fframes_executable_sha256_before_and_after": "b1ab89650884ecfc45fe27c65013c7b3b926782c1588e12a80259599a6e6494d",
+  "ordinary_vite_sha256_before_and_after": "e93101d462e7513398a495f36e3acae98c37edae4155cc4cfef4a661379c0abf",
+  "ordinary_vite_files_unchanged": 8,
+  "prior_capture_outputs_byte_identical": {
+    "current": {
+      "fframes": 11,
+      "web": 232
+    },
+    "candidate": {
+      "fframes": 9,
+      "web": 149
+    }
+  }
+}
