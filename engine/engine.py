@@ -156,7 +156,6 @@ def binding():
         "bp_add_shaped_brush": (integer, [ptr, number, u32, number, number, number, integer]),
         "bp_set_brush_blend": (None, [ptr, integer, number, number, number, number, number]),
         "bp_set_brush_blend_rate": (None, [ptr, integer, number]),
-        "bp_set_brush_blend_barrel": (None, [ptr, integer]),
         "bp_set_brush_tint": (None, [ptr, integer]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_inventory_tip_shape": (None, [ptr, integer]),
@@ -220,6 +219,8 @@ def binding():
         "bp_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_transport_stats": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
     }
+    if hasattr(lib, "bp_set_brush_blend_barrel"):
+        declarations["bp_set_brush_blend_barrel"] = (None, [ptr, integer])
     for key, (result, args) in declarations.items():
         function = getattr(lib, key)
         function.restype, function.argtypes = result, args
@@ -867,6 +868,9 @@ class Engine:
                 if "transfer_rate" in blend:
                     self.lib.bp_set_brush_blend_rate(self.handle, index, blend["transfer_rate"])
                 if blend["version"] == BRUSH_BLEND_DIRECTIONAL_VERSION:
+                    if not hasattr(self.lib, "bp_set_brush_blend_barrel"):
+                        self.close()
+                        raise ValueError("this build does not support Brush Blend version 3")
                     self.lib.bp_set_brush_blend_barrel(self.handle, index)
             if name in c.get("brush_tint", {}):
                 self.lib.bp_set_brush_tint(self.handle, index)

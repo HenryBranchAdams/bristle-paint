@@ -7,6 +7,7 @@ from pathlib import Path
 import shlex
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from test_brush_heads import Engine, config_of, coupon
 from test_painter_setup import exchange
@@ -21,6 +22,22 @@ DIRECTIONAL = dict(FRACTIONAL, version=3)
 
 
 class BrushBlend(unittest.TestCase):
+    def test_previous_kernel_can_still_bind_and_use_fractional_blend(self):
+        document = {"format": "bristle-paint/2", "canvas": {"width": 24, "height": 24},
+                    "brush_blend": {"flat": FRACTIONAL}}
+        with patch("engine._BINDING", None), patch("engine.ct.CDLL") as load:
+            lib = load.return_value
+            del lib.bp_set_brush_blend_barrel
+            lib.bp_create.return_value = 123
+            lib.bp_add_brush.return_value = 0
+            with Engine(document):
+                lib.bp_set_brush_blend_rate.assert_called_once_with(123, 0, FRACTIONAL["transfer_rate"])
+            lib.bp_destroy.reset_mock()
+            document["brush_blend"]["flat"] = DIRECTIONAL
+            with self.assertRaisesRegex(ValueError, "Brush Blend version 3"):
+                Engine(document)
+            lib.bp_destroy.assert_called_once_with(123)
+
     def test_directional_blend_turns_the_contact_and_lateral_transfer_with_the_barrel(self):
         document = coupon()
         document["brushes"] = {"stamp": 16, "blend": 25}
