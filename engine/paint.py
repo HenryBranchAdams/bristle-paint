@@ -1935,7 +1935,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 # The preceding oil starter differs by this setting alone.
                 requested.pop("bundle_contact",None)
             if requested!=session.config:
-                raise ValueError("requested canvas and brushes differ from the existing session")
+                raise ValueError("requested canvas and brushes differ from the existing session. "
+                                 "Reopen without creation options to resume, or choose a new journal path for this setup.")
         if live_assets is not None:
             sys.path.insert(0, str(ROOT.parent / "integrations/web-viewer/live"))
             from publication import LiveSurface
@@ -2120,7 +2121,7 @@ def main():
     s.add_argument("session",type=Path)
     start=s.add_mutually_exclusive_group()
     start.add_argument("--study",type=Path,help="start with a saved study and its strokes")
-    start.add_argument("--oil",action="store_true",help="start a blank painting with the recommended oil flat and prepared ground")
+    start.add_argument("--oil",action="store_true",help="start a blank oil panel with resting capillary leveling")
     start.add_argument("--oil-fast",action="store_true",help="use the standard oil flat, also the default for a new journal")
     s.add_argument("--setup", metavar="JSON_OR_FILE",
                    help="choose a blank studio canvas, named brushes, brush_heads, brush_profiles, brush_blend, brush_tint or tools")

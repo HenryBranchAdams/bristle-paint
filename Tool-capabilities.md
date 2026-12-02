@@ -43,7 +43,7 @@ On a physically scaled canvas, set `volume_mm3` on a brush load to dispense a kn
 
 ## Charge one edge and make a trial pull
 
-Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --context` and send these lines. Timed poses are `[ms,x,y,pressure,angle_degrees,optional_lean]`. Pressure is 0–1, lean is −1 to 1, and the first pose starts at zero. Use a fresh head for these revision guards.
+Start a fresh journal with `python3 paint.py serve painting.sqlite --oil-fast --context` and send these lines. For the timed pose fields and units, request the named brush’s `stroke` card. Use a fresh head for these revision guards.
 
 ```jsonl
 {"op":"load","id":"edge-load","if_revision":0,"brush":"flat","color":"#cb945f","amount":0.5,"tip_fraction":1,"range":[0,0.5]}
@@ -69,7 +69,7 @@ Choose the oil relief finish for one view or save it as `canvas.light` in a stud
 
 Before opening a journal, run `python3 paint.py capabilities --configuration setup` for the complete blank-kit schema and an executable example. Each field lookup also works in a live session. For example, send `{"op":"capabilities","configuration":"setup","field":"tools.brayer.rolling"}` for the cylinder settings. Send `{"op":"context"}` to inspect the kit already saved in the journal.
 
-Save the example below as `kit.json` and run `python3 paint.py serve alternate.sqlite --setup kit.json`. The oil starter takes care of the cotton scan. Larger panels reflect the sample at its edges and keep the same physical scale. Choose a different part of the sample with `canvas.origin` in native pixels. On this starter, brushes accept widths from 2 to 1024 px. Knives, pads and sponges accept widths and depths from 4 to 1024 px. A brayer takes an integer axle width from 1 to 160 px and a rolling configuration. Tool capacity uses native volume units. Select a named implement in a request with `"brush":"detail"` or `"tool":"blade"`.
+Save the example below as `kit.json` and run `python3 paint.py serve alternate.sqlite --setup kit.json`. The oil starter takes care of the cotton scan. Larger panels reflect the sample at its edges and keep the same physical scale. Choose a different part of the sample with `canvas.origin` in native pixels. Follow the setup card’s field lookups for dimensions, capacities and supported ranges. Select a named implement in a request with `"brush":"detail"` or `"tool":"blade"`.
 
 ```json
 {
@@ -107,7 +107,7 @@ Add `"brush_tint":{"detail":"pressure-release-v1"}` to a fresh `--setup` kit or 
 
 ## Roll a broad oil film with a brayer
 
-Add the following named tool to the `tools` object in a fresh `--setup` kit or a mapped `--study` without resting leveling. The setup is opt-in. Width is an integer from 1 to 160 native pixels and radius from 1 to 128 px. The 2 to 256 angular sectors each have one paint bin per pixel of width. Each bin has the same share of the total native-volume capacity. Compliance in micrometres ranges from 1 to 1000 and sets how far below the highest surface under the axle the brayer can bear at full pressure.
+Add the following named tool to the `tools` object in a fresh `--setup` kit or a mapped `--study` without resting leveling. Look up `tools.brayer.rolling` in the setup card for the allowed dimensions. Each angular sector has one paint bin per pixel across the axle. Compliance in micrometres sets how far below the highest surface the brayer can bear at full pressure.
 
 ```json
 {"brayer":{"kind":"brayer","width":40,"capacity":240,"rolling":{"version":1,"radius_px":10.185916357881302,"sectors":64,"compliance_um":100}}}
