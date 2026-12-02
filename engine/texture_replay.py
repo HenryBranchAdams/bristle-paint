@@ -9,7 +9,6 @@ from engine import ENGINE_ID, NATIVE_ID, Engine, light_config, number, png
 from measurement import entry, f32le, write_plane
 from replay_ground import restored_ground
 
-DEFAULT_LIGHT = dict(azimuth_deg=180, elevation_deg=25, ambient=.4)
 MAX_CROP_SITES = 128_000
 MAX_FRAMES = 240
 
@@ -62,14 +61,17 @@ def write_replay(document, output, crop, interval, light, after, history):
     canvas = document["canvas"]
     if "ground_map" not in canvas:
         raise ValueError("texture replay needs a mapped support with physical height and pitch")
-    lamp = light_config(light if light is not None else canvas.get("light", DEFAULT_LIGHT), canvas)
-    shadow = lamp.get("cast_shadow")
-    casts_shadow = shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90
     timed = [(action, action_duration(action)) for action in actions[after:]]
     if sum(action.get("op") == "stroke" or span > 0 for action, span in timed) >= MAX_FRAMES:
         raise ValueError(f"choose a passage with fewer than {MAX_FRAMES} timed or stroke actions")
 
     with Engine(document) as brush:
+        lamp = brush.current_light() if light is None else light_config(light, canvas)
+        if lamp is None:
+            # Version 1 texture archives have always included a directional inspection.
+            lamp = dict(azimuth_deg=180, elevation_deg=25, ambient=.4)
+        shadow = lamp.get("cast_shadow")
+        casts_shadow = shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90
         rect = brush.rectangle(crop)
         if rect[2] * rect[3] > MAX_CROP_SITES:
             raise ValueError(f"choose a crop with at most {MAX_CROP_SITES} sites")

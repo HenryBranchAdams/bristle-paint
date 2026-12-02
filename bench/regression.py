@@ -696,9 +696,10 @@ def revise_stroke_journal(folder):
 def oil_journal(folder):
     # Compare the leveled studio with its checked-in fast counterpart. Reopen
     # the preceding artist starter separately against its original settings.
-    from engine import config_of, reduce_view
+    from engine import config_of, default_surface_light, reduce_view
     artist=json.loads((ROOT/"studies/artist-flat.json").read_text())
     study=json.loads((ROOT/"studies/studio-oil.json").read_text())
+    study["canvas"]["light"] = default_surface_light()
     study["leveling"] = artist["leveling"]
     study["wet_rework"].pop("pressure_solver")
     study["wet_rework"].pop("buried_optics")
@@ -1602,6 +1603,14 @@ def physical_paint_depth(folder):
                 for j in range(start,end):
                     rgb = material.coat(rgb,min(1,tags[j]/amounts[j]),scale*amounts[j])
                 pixels.extend(material.rgb(rgb))
+            if stock:
+                with Engine(d) as canvas:
+                    for action in d["actions"]:
+                        canvas.apply(action)
+                    # The public film render lights the independently calculated diffuse film.
+                    lit = canvas.illuminate(bytes(pixels), canvas.current_light())
+                    assert lit != pixels
+                    pixels = lit
             assert (w,h,pixels)==decode_engine_png(result.read_bytes())
         # The same physical stack can be recorded at half the micrometres per unit.
         scaled = folder/"um-rescaled.zip"

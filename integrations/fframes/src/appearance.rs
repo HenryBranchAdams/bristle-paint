@@ -12,6 +12,7 @@ pub struct FreshOil {
     pub primer_roughness: f32,
     pub loaded_alpha: f32,
     pub loaded_depth_um: f32,
+    pub ground_relief_fraction: f64,
     pub unregistered_roughness: f32,
     pub legacy_scan: String,
     pub studio_scan: String,

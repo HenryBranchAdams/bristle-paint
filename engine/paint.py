@@ -58,6 +58,7 @@ PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe24
 # Versioned oil tools and lighting shipped before sampled brush tint.
 PRE_SETTLING_FLAT_ENGINE = "5496cc52b92a39d6fa999e3890e80df81bc3f516c220909109d3d85c4a3b7ed6"
 PRE_CAST_SHADOW_ENGINE = "8c0a5eaea96566a9ff67cf5eb124c9750797faa19960d6da82a7efb93659afd9"
+PRE_DEFAULT_FINISH_ENGINE = "05efbcd8cb5d4337fc7b3fbcd672d44138f340f59e1ca94c17d2a3345af86d4d"
 OIL_HEAD_JOURNAL_ENGINES = ("eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b",)
 
 # BRAYER_JOURNAL_ENGINES covers builds with brayers that predate named brush heads.
@@ -341,6 +342,12 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 def validate_saved_setup(config, saved_engine):
     if saved_engine == ENGINE_ID:
+        return
+    if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
+        raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")
+    if "ground_gain" in config["canvas"].get("light", {}):
+        raise ValueError("session configuration uses ground_gain unavailable in its saved kernel")
+    if saved_engine == PRE_DEFAULT_FINISH_ENGINE:
         return
     if saved_engine not in (PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
                             *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
@@ -682,7 +689,10 @@ def capabilities(config=None, history_engine=None, *, operation=None, brush=None
     if field is not None:
         raise ConfigurationError("Choose a configuration to describe a field", "field",
                                  configuration_request("setup"), "missing_configuration")
-    setup = config if config is not None else oil_starter()
+    setup = config
+    if setup is None:
+        setup = oil_starter()
+        setup["canvas"]["light"] = runtime.default_surface_light()
     if brush is not None and tool is not None:
         raise discovery.DiscoveryError("choose either a brush or a tool", "conflicting_selectors", "tool")
     selector = {}
@@ -1871,6 +1881,7 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
         document = oil_starter(leveling=oil, scumble=scumble_relief)
         if studio_setup is not None:
             apply_setup(document, studio_setup)
+        document["canvas"]["light"] = runtime.default_surface_light()
     if create:
         try:
             new_session(path, document)
@@ -1892,6 +1903,8 @@ def serve(path, initial, oil=False, oil_fast=False, context=False, checkpoint_mi
                 if initial is not None:
                     raise study_rejection(document, error) from error
                 raise
+            if not create and initial is None and "light" not in session.config["canvas"]:
+                requested["canvas"].pop("light", None)
             if (oil_fast or studio_setup is not None) and "buried_optics" not in session.config.get("wet_rework", {}):
                 # Saved studio journals retain the layer model under which the paint was applied.
                 requested["wet_rework"].pop("buried_optics", None)
@@ -2018,7 +2031,7 @@ def main():
     texture.add_argument("--at", type=int, help="finish after this revision")
     texture.add_argument("--every-ms", type=float, default=100, help="requested capture interval in the native motion")
     texture.add_argument("--light", nargs=3, type=float, metavar=("AZIMUTH", "ELEVATION", "AMBIENT"),
-                         help="use this lamp instead of the saved or standard replay lamp")
+                         help="override the saved light or the current oil finish with a raking light")
     relief_replay.add_cli(sub)
     m = sub.add_parser("measure", help="export paint amount, mobility, occupancy, support and appearance")
     m.add_argument("study", type=Path)

@@ -46,8 +46,8 @@ class FilmView:
                     raise ValueError("the optical palette and donor tags must match the two loaded colors")
         self.engine = engine
         self.crop = diffuse_crop
-        self.surface_light = diffuse_crop is None and "light" in engine.config["canvas"]
-        self.diffuse = diffuse_crop is not None or self.surface_light or palette["coefficient_unit"] == PHYSICAL_UNIT
+        self.surface_light = engine.current_light() if diffuse_crop is None else None
+        self.diffuse = diffuse_crop is not None or self.surface_light is not None or palette["coefficient_unit"] == PHYSICAL_UNIT
         self.width, self.height, self.bare = engine.pixels(diffuse_crop, albedo=self.diffuse)
         self.srgb_linear = tuple(linear(code) for code in range(256))
         engine.record_layers(diffuse_crop)
@@ -93,6 +93,6 @@ class FilmView:
             for band, v in enumerate(rgb):
                 signal = 12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055
                 output[pos + band] = round(255 * min(1., max(0., signal + shade)))
-        if self.surface_light:
-            output = engine.illuminate(output, engine.config["canvas"]["light"])
+        if self.surface_light is not None:
+            output = engine.illuminate(output, self.surface_light)
         return w, h, output

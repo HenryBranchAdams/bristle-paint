@@ -313,8 +313,8 @@ def add_cli(sub):
         render.add_argument("--long-edge", type=int, help="output long edge in pixels (default: native dimensions)")
         render.add_argument("--light", type=float, nargs=2, metavar=("AZIMUTH", "ELEVATION"),
                             help="override the appearance profile’s key direction in degrees")
-        render.add_argument("--finish", choices=("profile", "fresh-oil-v1"),
-                            help="fresh unvarnished oil by default; profile reproduces a historical material")
+        render.add_argument("--finish", choices=("profile", "fresh-oil-v1", "fresh-oil-v2"),
+                            help="fresh oil on subdued canvas by default, or a historical finish")
         render.add_argument("--profile",
                             help="lighting profile (default: studio-v2); a named profile alone replays its original material")
         render.add_argument("--tilt", type=float, default=0, help="camera angle away from top-down in degrees")
@@ -359,7 +359,8 @@ def renderer_command(cpu, finish):
             if finish == "profile":
                 return [installed]
             features = subprocess.run([installed, "--replay-features"], input="", capture_output=True, text=True)
-            if features.returncode == 0 and "fresh-oil-restoration-v1" in features.stdout.splitlines():
+            feature = "fresh-oil-ground-v2" if finish == "fresh-oil-v2" else "fresh-oil-restoration-v1"
+            if features.returncode == 0 and feature in features.stdout.splitlines():
                 return [installed]
     cargo = shutil.which("cargo")
     if cargo:
@@ -379,7 +380,7 @@ def render(args):
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(f"destination already exists: {args.output}")
 
-    options["finish"] = args.finish or ("profile" if args.profile else "fresh-oil-v1")
+    options["finish"] = args.finish or ("profile" if args.profile else "fresh-oil-v2")
     driver = renderer_command(args.cpu, options["finish"])
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output.parent.resolve(), prefix=".bristle-relief-") as temp:

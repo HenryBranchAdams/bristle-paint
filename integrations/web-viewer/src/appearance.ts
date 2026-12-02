@@ -4,6 +4,7 @@ import oil from './fresh-oil.json'
 
 export const appearanceCatalog = profiles
 export const freshOil = oil
+export type Finish = 'fresh-oil-v2' | 'fresh-oil-v1' | 'profile'
 
 export function oilRoughnessByte(thicknessUm: number) {
   const t = Math.min(1, Math.max(0, thicknessUm / oil.loaded_depth_um))

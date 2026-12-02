@@ -6,6 +6,7 @@ import {
 } from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { appearanceCatalog, freshOil, lightDirection, oilRoughnessByte, studioEnvironment } from './appearance'
+import type { Finish } from './appearance'
 import { createGeometry, refreshRelief } from './mesh'
 import { decodeFrame, reconstruct } from './surface'
 import type { BinaryFrame, Stamp, Surface } from './surface'
@@ -34,7 +35,7 @@ type CameraPose = Omit<CameraState, 'version'>
 type CameraListener = (camera: CameraState) => void
 
 export type LightSettings = { azimuth?: number; elevation?: number; key?: number; fill?: number }
-export type Finish = 'fresh-oil-v1' | 'profile'
+export type { Finish } from './appearance'
 export type ViewerOptions = { maxVertices?: number; maxTexels?: number; maxDisplayPixels?: number }
 type Vec3 = readonly [number, number, number]
 export type DisplayedStamp = Stamp & Readonly<{ epoch: string }>
@@ -121,7 +122,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   let mesh: Mesh | undefined
   let color: DataTexture | undefined
   let roughness: DataTexture | undefined
-  let finish: Finish = 'fresh-oil-v1'
+  let finish: Finish = 'fresh-oil-v2'
   let flat = false
   let unlit = false
   let disposed = false
@@ -274,7 +275,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   }
 
   function applyFinish() {
-    const fresh = finish === 'fresh-oil-v1'
+    const fresh = finish !== 'profile'
     lit.roughnessMap = fresh ? roughness ?? null : null
     lit.roughness = fresh ? (roughness ? 1 : freshOil.unregistered_roughness) : appearanceCatalog.material.roughness
     lit.clearcoat = fresh ? 0 : appearanceCatalog.material.clearcoat
@@ -285,7 +286,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     alive()
     const selected = appearanceCatalog.profiles.find(p => p.id === id)
     if (!selected) throw new RangeError(`Unknown appearance profile: ${id}`)
-    if (material !== 'profile' && material !== 'fresh-oil-v1') throw new RangeError('Unknown surface finish')
+    if (material !== 'profile' && material !== 'fresh-oil-v1' && material !== 'fresh-oil-v2') throw new RangeError('Unknown surface finish')
     const { browser: settings, environment } = selected
     if (environment && !environments.has(environment)) {
       const recipe = appearanceCatalog.environments[environment as keyof typeof appearanceCatalog.environments]
@@ -299,8 +300,8 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       }
     }
     appearance = selected
-    if (finish !== material && state?.restoredGround && mesh) {
-      refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], material === 'fresh-oil-v1')
+    if (finish !== material && state?.ground && mesh) {
+      refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], material)
     }
     finish = material
     applyFinish()
@@ -364,7 +365,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       }
       // Extreme wire pitches cannot be projected reliably as metres in WebGL.
       bounded(pitchUm, 0.000001, 1_000_000_000)
-      const geometry = createGeometry(next, flat, finish === 'fresh-oil-v1')
+      const geometry = createGeometry(next, flat, finish)
       const texture = nativeTexture(cw, ch)
       texture.colorSpace = SRGBColorSpace
       const oil = next.ground ? nativeTexture(cw, ch) : undefined
@@ -390,7 +391,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
     } else {
       for (const { rect } of frame.blocks) {
         uploadFields(color!, roughness, next, rect)
-        if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish === 'fresh-oil-v1')
+        if (!flat) refreshRelief(mesh!.geometry, next, false, rect, finish)
       }
     }
     const resetCamera = !state || state.layout.source[3] !== next.layout.source[3]
@@ -412,7 +413,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
   canvas.addEventListener('pointermove', onPointerMove)
   canvas.addEventListener('wheel', cameraMoved, { passive: true })
   resize()
-  setAppearance(freshOil.studio, 'fresh-oil-v1')
+  setAppearance(freshOil.studio, 'fresh-oil-v2')
   return {
     loadSnapshot: (frame, settings) => accept(frame, true, settings?.replaceEpoch),
     applyUpdate: (frame, settings) => accept(frame, false, settings?.replaceEpoch),
@@ -454,7 +455,7 @@ export function createViewer(host: HTMLElement, options: ViewerOptions = {}): Su
       alive()
       if (settings.flat !== undefined && settings.flat !== flat) {
         flat = settings.flat
-        if (state && mesh) refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], finish === 'fresh-oil-v1')
+        if (state && mesh) refreshRelief(mesh.geometry, state, flat, [0, 0, state.layout.capture[2], state.layout.capture[3]], finish)
       }
       if (settings.unlit !== undefined) unlit = settings.unlit
       applyDisplay()

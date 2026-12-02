@@ -42,13 +42,19 @@ The optical fit used only the original first capture. All seven second captures 
 
 Render the [eight-pass Flat study](../studies/oil-cast-shadow.json) with `python3 paint.py render studies/oil-cast-shadow.json shadow.png`. At 254 dpi the tallest deposit is 688 µm. Its shadow changes 7,493 bare-paper pixels against the same local relief light with casting disabled.
 
-Use the same revision, free-surface height, unlit RGB and physical pixel pitch for both observations. The following `observe` request works on a journal with a mapped ground. For the control, omit `cast_shadow` from the light and keep the rest of the request identical.
+Current studies use oil relief and cast shadows in their default finished view. For a matched comparison, record the lamp used for each capture. Use the same revision, free-surface height, unlit RGB and physical pixel pitch for both observations. The following `observe` request works on a journal with a mapped ground. For the control, omit `cast_shadow` from the light and keep the rest of the request identical.
 
 ```json
 {"op":"observe","light":{"model":"oil-relief-v1","azimuth_deg":225,"elevation_deg":10.5,"ambient":0.296875,"slope_gain":1,"wet_depth_um":16.5,"cast_shadow":{"azimuth_deg":230,"azimuth_halfwidth_deg":0,"elevation_low_deg":2.2,"elevation_high_deg":11,"direct_fraction":0.63}}}
 ```
 
 The cast light reads the full height field, including raised ground and paint outside the requested crop. Azimuth points toward the source. The elevation interval controls the soft edge, and `direct_fraction` controls how much linear light can be blocked. Save the light in `canvas.light` to reproduce it on journal export and rendering. This example was fitted to shadow-on and shadow-off renders of one Flat and one Round oil deposit. Compare the shadow on bare paper separately from reflection changes within the paint.
+
+### Physical reference for the canvas finish
+
+The everyday oil light uses 4% of the ground's relief for shading and the full deposited paint thickness. That fraction is an artistic setting. To calibrate it, start with actual primed cotton and a smooth panel coated with the same primer. Mark registration points and record both supports before painting. Pull one flat across each with the same oil, brush load, speed and force. Rotate a second piece of cloth 90° before painting it, keeping the brush direction fixed. The weave then changes direction independently of the bristle grooves. Repeat on fresh samples. Include bare support, a thin passage and a loaded ridge. Record the age of the wet paint at capture.
+
+Use a fixed camera, RAW exposure, color and scale references, and measured light directions. Capture parallel- and cross-polarized views for gloss and diffuse color. Register a noncontact height scan before and after deposition. Reserve one fresh pull and a light direction before fitting. Compare weave contrast along warp and weft, ridge height in micrometres, and the highlight position and width under the reserved light. Set tolerances from repeated physical pulls and instrument uncertainty before looking at the reserve. Inspect at actual painting size first, then at native resolution. Rebelle's repeat captures answer the separate question of application parity. [Delft color, height and gloss acquisition](https://doi.org/10.1145/3317949)
 
 ## Steady-pressure Round
 

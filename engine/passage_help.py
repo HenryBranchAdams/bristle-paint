@@ -2,6 +2,7 @@
 from itertools import product
 
 from configuration_help import configuration_request, quantity
+from engine import default_surface_light
 from finite_film import PHYSICAL_UNIT
 from journal_discovery import HEAD_FIELDS, crop_schema, default_brush, name_field, request_schema
 from oil_mixture import calibration
@@ -9,12 +10,12 @@ from study_materials import light_schema, pair
 
 
 def surface_light_field(canvas):
-    field = light_schema("Override the saved light for this view. Omit or pass null for the saved light, "
-                         "or the native presentation when none is saved. An override needs a mapped ground.")
-    field.update(type=["object", "null"], default=canvas.get("light"))
+    field = light_schema("Override the light for this view. Omit or pass null for the saved lamp. "
+                         "Current studies without a saved lamp show oil relief and cast shadows.")
+    field.update(type=["object", "null"], default=None)
     if "ground_map" not in canvas:
-        field["const"] = None
-        field["examples"] = [None]
+        field["required"] = [*field["required"], "model"]
+        field["examples"] = [default_surface_light()]
     return field
 
 

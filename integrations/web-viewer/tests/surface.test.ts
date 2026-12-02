@@ -20,7 +20,7 @@ test('registered ground survives the patches, including the crop halo; old full 
   assert.ok(surface.heights.some((h, i) => oilRoughnessByte(h - surface.ground![i]) < 217))
   const old = reconstruct(undefined, messages[0])
   assert.equal(old.ground, undefined)
-  assert.deepEqual(createGeometry(old, false, true).getAttribute('position').array,
+  assert.deepEqual(createGeometry(old, false, 'fresh-oil-v2').getAttribute('position').array,
     createGeometry(old, false).getAttribute('position').array)
   const raw = fixture('ground-prepared')
   assert.throws(() => decodeFrame(raw.subarray(0, -4)), /payload length/)
@@ -44,6 +44,37 @@ test('reconstructs all five paired engine states and matches the contract receip
   state.heights.forEach((height, i) => heightBytes.writeFloatLE(height, i * 4))
   assert.equal(createHash('sha256').update(state.rgb).update(heightBytes).digest('hex'),
     'c311a26e04ede1b12c9a69f95bacc904e7483c8eaddfe3de2cfb67f52accbe13')
+})
+
+test('Fresh Oil scales only registered ground and keeps the entire painted deposit at every update', () => {
+  const frame = decodeFrame(fixture('ground-prepared'))
+  for (const restored of [false, true]) {
+    let state = reconstruct(undefined, frame)
+    const ground = state.ground!
+    const display = restored ? ground.map((h, i) => h * 2 + i % 3) : ground
+    if (restored) state = { ...state, restoredGround: display }
+    const geometry = createGeometry(state, false, 'fresh-oil-v2')
+    // The first interior vertex corresponds to the first view cell after the capture halo.
+    const site = state.layout.capture[2] + 1
+    const vertex = state.layout.view[2] + 3
+    const metres = (um: number) => Math.fround(Math.fround(um) * 1e-6)
+    const height = () => geometry.getAttribute('position').getY(vertex)
+    assert.equal(height(), metres(.04 * display[site]))
+    assert.equal(createGeometry(state, false, 'fresh-oil-v1').getAttribute('position').getY(vertex),
+      metres(display[site]))
+    assert.equal(createGeometry(state, false, 'profile').getAttribute('position').getY(vertex),
+      metres(ground[site]))
+    for (const patch of messages.slice(1)) {
+      state = reconstruct(state, patch)
+      for (const { rect } of patch.blocks) refreshRelief(geometry, state, false, rect, 'fresh-oil-v2')
+      const expected = state.heights.map((h, i) => (h - ground[i]) + .04 * display[i])
+      const direct = createGeometry({ ...state, heights: expected }, false)
+      for (const key of ['position', 'normal']) {
+        assert.deepEqual(geometry.getAttribute(key).array, direct.getAttribute(key).array)
+      }
+    }
+    assert.ok(state.heights.some((h, i) => h - ground[i] > 30))
+  }
 })
 
 test('rejects malformed frames before reconstructing', () => {

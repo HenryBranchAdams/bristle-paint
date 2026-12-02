@@ -136,7 +136,7 @@ def native_study_constraint(document, message):
         return f"canvas.light.{key}", f"canvas.light.{key}"
     if message.startswith("unknown cast_shadow fields: "):
         return rejected_study_value(document, "canvas.light.cast_shadow")
-    if key in ("model", "cast_shadow", *OIL_RELIEF_LIGHT_LIMITS) and isinstance(path_value(document.get("canvas"), "light"), dict):
+    if key in ("model", "cast_shadow", "ground_gain", *OIL_RELIEF_LIGHT_LIMITS) and isinstance(path_value(document.get("canvas"), "light"), dict):
         path = f"canvas.light.{key}"
         return path, path
     if key.startswith("brush_blend.") or message.startswith("unknown brush_blend."):

@@ -2,7 +2,7 @@
 
 Bristle Paint captures evolving pigment color and surface height from a saved painting. FFrames renders the paired fields as a lit 3D surface and writes an H.264 MP4 or a PNG. It can reframe and relight a capture without running the brush again.
 
-Movies and relief stills use freshly laid, unvarnished oil in soft Studio light by default (`fresh-oil-v1` with `studio-v2`). Thin passages expose more of the primer and highlights follow loaded ridges. A capture with only combined height retains its recorded shape and receives a uniform oil finish. When the recorded support matches the registered legacy studio canvas, the adapter can restore the ground beneath the same pigment and paint thickness. [Matched film and material evidence](../../outputs/paint-physics/Fresh-oil-replay.md)
+Movies and relief stills default to freshly laid oil in soft Studio light (`fresh-oil-v2` with `studio-v2`). The rendered surface includes the full deposited paint thickness and 4% of the prepared ground height. A verified replacement scan supplies that ground for registered legacy canvas. Thickness and oil roughness come from the original recorded paint and ground. A capture containing only combined height retains its recorded shape and receives a uniform oil finish. [Matched film and material evidence](../../outputs/paint-physics/Fresh-oil-replay.md)
 
 ## Build
 
@@ -64,7 +64,7 @@ python3 paint.py relief-replay still work/paint-surface work/flat-control.png \
   --crop 240 160 448 260 --tilt 13 --light 240.4 46 --flat
 ```
 
-For a hard moving-light inspection, add `--finish fresh-oil-v1 --profile raking-v1 --light 195 24 --light-to 290 26` to the movie command. For the former default use `--finish profile --profile current-v1`. A named `--profile` alone reproduces its original material and recorded ground. `neutral-v1` shows unlit pigment. `--light` overrides the named direction. Still and video receipts carry the profile, panel model and catalog hash. Relit PNGs carry an sRGB tag by default. `--output-profile legacy-v1` reproduces the earlier PNG encoding. Pair `--output-profile native-grid-v1` with `--profile neutral-v1` for an exact unlit crop at native size. [Color and output contract](../../outputs/paint-physics/Output-fidelity.md) · [Four painting replays](../../paintings/studio-commissions/replay/README.md)
+For a hard moving-light inspection, add `--finish fresh-oil-v2 --profile raking-v1 --light 195 24 --light-to 290 26` to the movie command. For the earlier Studio finish with full ground relief, use `--finish fresh-oil-v1`. For the original material and light, use `--finish profile --profile current-v1`. A named `--profile` alone reproduces its original material and recorded ground. `neutral-v1` shows unlit pigment. `--light` overrides the named direction. Still and video receipts carry the profile, panel model and catalog hash. Relit PNGs carry an sRGB tag by default. `--output-profile legacy-v1` reproduces the earlier PNG encoding. Pair `--output-profile native-grid-v1` with `--profile neutral-v1` for an exact unlit crop at native size. [Color and output contract](../../outputs/paint-physics/Output-fidelity.md) · [Four painting replays](../../paintings/studio-commissions/replay/README.md)
 
 `--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
 

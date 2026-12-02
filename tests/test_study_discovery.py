@@ -215,7 +215,7 @@ class StudyDiscovery(unittest.TestCase):
             "canvas.ground_map": "sample_id width height pitch_mm mm_per_unit datum_um full_indent_um paint_unit_um "
                                  "height_um_f32le contact_sampling tuft_surface tip_transfer surface_response",
             "canvas.ground_map.pitch_mm": "0 1",
-            "canvas.light": "azimuth_deg elevation_deg ambient model slope_gain wet_depth_um cast_shadow",
+            "canvas.light": "azimuth_deg elevation_deg ambient model slope_gain wet_depth_um ground_gain cast_shadow",
             "canvas.light.cast_shadow": "azimuth_deg azimuth_halfwidth_deg elevation_low_deg elevation_high_deg direct_fraction bias_um",
             "charge_calibration": "mm_per_unit paint_unit_um base_density_mg_per_mm3 donor_density_mg_per_mm3 capacity_mm3",
             "charge_calibration.capacity_mm3": "<name>",

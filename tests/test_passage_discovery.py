@@ -88,6 +88,9 @@ class PassageDiscovery(unittest.TestCase):
         bare_model = dict(legacy, model="oil-relief-v1")
         shadow = schema["properties"]["light"]["properties"]["cast_shadow"]["examples"][0]
         samples = [(None, None), (legacy, None), (relief, None),
+                   (dict(relief, ground_gain=.04), None),
+                   (dict(relief, ground_gain=1.1), "ground_gain"),
+                   (dict(legacy, ground_gain=0), "ground_gain"),
                    (dict(relief, slope_gain=0, wet_depth_um=.01), None),
                    (dict(relief, slope_gain=32, wet_depth_um=1000), None),
                    (dict(legacy, wet_depth_um=12), "wet_depth_um"),

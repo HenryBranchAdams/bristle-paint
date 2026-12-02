@@ -201,7 +201,8 @@ def binding():
                                     ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
         "bp_oil_relief_light": (None, [ptr, ct.POINTER(ct.c_uint8), integer, integer, integer, integer,
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double,
-                                      ct.c_double, ct.c_double]),
+                                      ct.c_double, ct.c_double, ct.c_double, ct.c_double]),
+        "bp_render_surface": (None, [ptr, ct.POINTER(number), ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
         "bp_cast_shadow": (integer, [ct.POINTER(number), integer, integer, ct.POINTER(ct.c_uint8),
                                      integer, integer, integer, integer, *([ct.c_double] * 7)]),
@@ -354,10 +355,19 @@ def feed_config(spec, brushes):
     return parameters(spec)
 
 
+def default_surface_light():
+    """Native oil finish. Each caller receives its own editable lamp."""
+    return dict(model=OIL_RELIEF_LIGHT_MODEL, azimuth_deg=225, elevation_deg=28,
+                ambient=.62, slope_gain=1, wet_depth_um=16.5, ground_gain=.04,
+                cast_shadow=dict(azimuth_deg=230, azimuth_halfwidth_deg=20,
+                                 elevation_low_deg=16, elevation_high_deg=40,
+                                 direct_fraction=.35, bias_um=0))
+
+
 def light_config(light, canvas):
-    if "ground_map" not in canvas:
+    if "ground_map" not in canvas and isinstance(light, dict) and light.get("model") != OIL_RELIEF_LIGHT_MODEL:
         raise ValueError("surface lighting needs a ground_map with physical height and pitch")
-    fields(light, ("azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS, "cast_shadow"), "light")
+    fields(light, ("azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS, "ground_gain", "cast_shadow"), "light")
     setting = dict(azimuth_deg=number(light.get("azimuth_deg"), "azimuth_deg", -360, 360),
                    elevation_deg=number(light.get("elevation_deg"), "elevation_deg", 0, 90),
                    ambient=number(light.get("ambient"), "ambient", 0, 1))
@@ -367,6 +377,8 @@ def light_config(light, canvas):
         setting["model"] = light["model"]
         for key, (low, high) in OIL_RELIEF_LIGHT_LIMITS.items():
             setting[key] = number(light.get(key), key, low, high)
+        if "ground_gain" in light:
+            setting["ground_gain"] = number(light["ground_gain"], "ground_gain", 0, 1)
         if "cast_shadow" in light:
             source = light["cast_shadow"]
             fields(source, CAST_SHADOW_LIMITS, "cast_shadow")
@@ -377,7 +389,7 @@ def light_config(light, canvas):
                 raise ValueError("cast_shadow.elevation_high_deg must be at least elevation_low_deg")
             setting["cast_shadow"] = shadow
     else:
-        for key in (*OIL_RELIEF_LIGHT_LIMITS, "cast_shadow"):
+        for key in (*OIL_RELIEF_LIGHT_LIMITS, "ground_gain", "cast_shadow"):
             if key in light:
                 raise ValueError(f"{key} requires model {OIL_RELIEF_LIGHT_MODEL}")
     return setting
@@ -1159,6 +1171,14 @@ class Engine:
                 raise ValueError("crop must lie inside the canvas")
         return x, y, w, h
 
+    def current_light(self):
+        """Use the authored lamp first and preserve the original v1 presentation."""
+        if "light" in self.config["canvas"]:
+            return self.config["canvas"]["light"]
+        if self.config["format"] == FORMAT:
+            return default_surface_light()
+        return None
+
     def illuminate(self, albedo, light, crop=None):
         """Light native-resolution sRGB colors on the current free surface."""
         rect = self.rectangle(crop)
@@ -1168,15 +1188,20 @@ class Engine:
         if len(albedo) != size:
             raise ValueError("albedo size must match the RGB crop")
         buf = (ct.c_uint8 * size).from_buffer_copy(albedo)
-        pitch_um = 1000 * canvas["ground_map"]["mm_per_unit"] / self.pixels_per_unit
+        # Unmapped studies still have deposited native paint. Borrow the studio's
+        # display scale only when the study supplies no physical calibration.
+        units = canvas.get("ground_map") or self.config.get("charge_calibration", {})
+        pitch_um = 1000 * units.get("mm_per_unit", .2) / self.pixels_per_unit
         settings = (self.handle, buf, *rect, pitch_um,
                     light["azimuth_deg"], light["elevation_deg"], light["ambient"])
         if light.get("model") == OIL_RELIEF_LIGHT_MODEL:
-            self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"])
+            paint_unit = units.get("paint_unit_um", 40.)
+            ground_gain = light.get("ground_gain", 1.)
+            self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"], paint_unit, ground_gain)
             shadow = light.get("cast_shadow")
             if shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90:
-                surface = self.surface("free_surface_um")
-                plane = (ct.c_float * len(surface)).from_buffer(surface)
+                plane = (ct.c_float * (self.width * self.height))()
+                self.lib.bp_render_surface(self.handle, plane, paint_unit, ground_gain)
                 if not self.lib.bp_cast_shadow(plane, self.width, self.height, buf, *rect, pitch_um,
                                                shadow["azimuth_deg"], shadow["azimuth_halfwidth_deg"],
                                                shadow["elevation_low_deg"], shadow["elevation_high_deg"],
@@ -1191,7 +1216,7 @@ class Engine:
         x, y, w, h = rect
         buf = (ct.c_uint8 * (w*h*3))()
         if light is None:
-            light = self.config["canvas"].get("light")
+            light = self.current_light()
         if albedo or light is not None:
             self.lib.bp_albedo(self.handle, buf, *rect)
             if not albedo:

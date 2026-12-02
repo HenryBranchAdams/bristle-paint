@@ -55,10 +55,10 @@ async function start() {
   overview.onclick = () => viewer.setCamera({ tilt: 14, azimuth: 90, zoom: 1, aim: undefined })
   closeup.onclick = () => viewer.setCamera({ tilt: 72, azimuth: 90, zoom: 2.6, aim: live ? undefined : [74, 60] })
   function chooseAppearance() {
-    const fresh = appearance.value === 'fresh-oil-v1' || appearance.value === 'raking-v1'
-    const id = appearance.value === 'fresh-oil-v1' ? freshOil.studio : appearance.value
+    const fresh = appearance.value === 'fresh-oil-v2' || appearance.value === 'raking-v1'
+    const id = appearance.value === 'fresh-oil-v2' ? freshOil.studio : appearance.value
     const profile = appearanceCatalog.profiles.find(p => p.id === id)!
-    viewer.setAppearance(profile.id, fresh ? 'fresh-oil-v1' : 'profile')
+    viewer.setAppearance(profile.id, fresh ? 'fresh-oil-v2' : 'profile')
     light.value = String((profile.browser.direction[0] + 360) % 360)
     configure()
   }
