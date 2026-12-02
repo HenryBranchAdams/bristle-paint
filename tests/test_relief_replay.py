@@ -1,5 +1,6 @@
 """Check native tile registration and journal replay with the public command."""
 from base64 import b64decode, b64encode
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -44,6 +45,39 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_tile_compression_keeps_field_order_and_worker_fallback(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from relief_replay import TileWriter
+
+        size = (161, 162)
+        heights = struct.pack("<f", -13.0) * (size[0] * size[1])
+
+        def archive(pool=None):
+            stream = BytesIO()
+            writer = TileWriter(stream, size, pool)
+            ground = writer.ground(heights)
+            for index, color in enumerate((32, 96, 32, 192, 64)):
+                rgb = bytes([color, 72, 21]) * (size[0] * size[1])
+                writer.frame(rgb, heights, dict(revision=index, phase="stroke-end"))
+            writer.flush_fields()
+            return stream.getvalue(), writer.manifest(ground_f32le=ground)
+
+        expected = archive()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(archive(pool), expected)
+            submit = pool.submit
+            calls = []
+
+            def interrupted(function, *args):
+                if calls:
+                    raise RuntimeError("can't start new thread")
+                calls.append(True)
+                return submit(function, *args)
+
+            with patch.object(pool, "submit", side_effect=interrupted) as attempt:
+                self.assertEqual(archive(pool), expected)
+                self.assertEqual(attempt.call_count, 2)
+
     def test_tile_extrema_and_nonfinite_heights(self):
         sys.path.insert(0, str(ROOT / "engine"))
         from relief_replay import TileWriter

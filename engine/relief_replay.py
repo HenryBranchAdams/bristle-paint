@@ -1,5 +1,7 @@
 """Capture registered native paint fields and hand them to the optional FFrames renderer."""
 from array import array
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from hashlib import sha256
 import json
@@ -14,6 +16,7 @@ from time import monotonic
 from zipfile import BadZipFile, ZipFile
 import zlib
 
+from archive_workers import compression_workers
 from engine import ENGINE_ID, NATIVE_ID, Engine, number
 from measurement import npy_header
 from replay_ground import restored_ground
@@ -21,6 +24,8 @@ from texture_replay import MAX_CROP_SITES, MAX_FRAMES, action_duration, f32le, h
 
 
 TILE = 160
+MAX_PENDING_TILES = 6
+PARALLEL_TILE_MIN_SITES = 160_000
 ADAPTER = Path(__file__).resolve().parents[1] / "integrations" / "fframes"
 
 
@@ -38,8 +43,10 @@ def block(source, stride, offset, row_bytes, rows):
 
 
 class TileWriter:
-    def __init__(self, stream, size):
+    def __init__(self, stream, size, pool=None):
         self.stream = stream
+        self.pool = pool
+        self.pending = deque()
         self.width, self.height = size
         self.regions = list(regions(*size))
         self.frames = []
@@ -51,10 +58,40 @@ class TileWriter:
     def ground(self, heights):
         if len(heights) != self.width * self.height * 4:
             raise ValueError("prepared ground must cover the captured surface")
+        self.flush_fields()
         packed = zlib.compress(heights, 1)
         field = dict(offset=self.stream.tell(), size=len(packed), sha256=sha256(heights).hexdigest())
         self.stream.write(packed)
         return field
+
+    def store_field(self, digest, packed):
+        self.fields.append(dict(offset=self.stream.tell(), size=len(packed), sha256=digest))
+        self.stream.write(packed)
+
+    def flush_field(self):
+        digest, result = self.pending.popleft()
+        self.store_field(digest, result.result())
+
+    def flush_fields(self):
+        while self.pending:
+            self.flush_field()
+
+    def add_field(self, digest, raw):
+        # Reserve IDs when a tile first appears. Offsets are assigned in that
+        # same order even if later tiles compress sooner.
+        self.ids[digest] = len(self.fields) + len(self.pending)
+        if self.pool is not None:
+            try:
+                result = self.pool.submit(zlib.compress, raw, 1)
+            except RuntimeError:
+                self.flush_fields()
+                self.pool = None
+            else:
+                self.pending.append((digest, result))
+                if len(self.pending) >= MAX_PENDING_TILES:
+                    self.flush_field()
+                return
+        self.store_field(digest, zlib.compress(raw, 1))
 
     def frame(self, rgb, heights, metadata, *, changed_only=False):
         albedo_hash = sha256(rgb).hexdigest()
@@ -82,10 +119,7 @@ class TileWriter:
                     raise ValueError("Bristle produced nonfinite surface heights")
                 self.low = min(self.low, min(z))
                 self.high = max(self.high, max(z))
-                packed = zlib.compress(raw, 1)
-                self.ids[digest] = len(self.fields)
-                self.fields.append(dict(offset=self.stream.tell(), size=len(packed), sha256=digest))
-                self.stream.write(packed)
+                self.add_field(digest, raw)
             tiles.append(self.ids[digest])
         self.frames.append(dict(metadata, tiles=tiles, albedo_sha256=albedo_hash, surface_sha256=surface_hash))
 
@@ -96,16 +130,20 @@ class TileWriter:
                     **metadata)
 
 
-def write_archive(destination, size, record):
+def write_archive(destination, size, record, *, parallel=True):
     if destination.exists() or destination.is_symlink():
         raise FileExistsError(f"destination already exists: {destination}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent, prefix=".relief-capture-") as temp:
         folder = Path(temp) / "capture"
         folder.mkdir()
-        with (folder / "fields.bin").open("wb") as stream:
-            writer = TileWriter(stream, size)
-            manifest = writer.manifest(**record(writer))
+        workers = compression_workers() if parallel and math.prod(size) >= PARALLEL_TILE_MIN_SITES else 1
+        with (folder / "fields.bin").open("wb") as stream, (
+                ThreadPoolExecutor(max_workers=workers) if workers > 1 else nullcontext()) as pool:
+            writer = TileWriter(stream, size, pool)
+            metadata = record(writer)
+            writer.flush_fields()
+            manifest = writer.manifest(**metadata)
         (folder / "manifest.json").write_text(json.dumps(manifest, separators=(",", ":")) + "\n", encoding="utf-8")
         folder.rename(destination)
     return dict(capture=str(destination.resolve()), samples=len(writer.frames), strokes=manifest["strokes"],
@@ -172,6 +210,7 @@ def capture(document, history, destination, crop, interval, *, current=None):
                 report(revision)
 
             observe_actions(brush, timed, after, interval, sample)
+            writer.flush_fields()
             report(end, done=True)
             return dict(source=dict(engine=ENGINE_ID, kernel=NATIVE_ID, history=history), source_canvas_wh=canvas,
                         capture_xywh=list(halo), view_xywh=view, revision=history["end_revision"],
@@ -179,7 +218,7 @@ def capture(document, history, destination, crop, interval, *, current=None):
                         datum_um=ground["datum_um"], pitch_um=1000 * ground["mm_per_unit"] / brush.pixels_per_unit,
                         start_time_ms=start_ms, interval_ms=interval)
 
-        return write_archive(destination, halo[2:], record)
+        return write_archive(destination, halo[2:], record, parallel=bool(timed))
 
 
 def read_entry(archive, name, limit):

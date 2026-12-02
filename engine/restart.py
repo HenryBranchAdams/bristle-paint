@@ -14,6 +14,8 @@ import stat
 import tempfile
 import zlib
 
+from archive_workers import compression_workers
+
 
 MIB = 1 << 20
 DISK_RESERVE = 256 * MIB
@@ -121,11 +123,7 @@ class GzipMembers:
 
 @contextmanager
 def gzip_checkpoint(payload):
-    cpu_count = getattr(os, "process_cpu_count", os.cpu_count)() or 1
-    if hasattr(os, "sched_getaffinity"):
-        with suppress(OSError):
-            cpu_count = min(cpu_count, len(os.sched_getaffinity(0)))
-    workers = min(3, cpu_count)
+    workers = compression_workers()
     if workers < 2:
         with gzip.GzipFile(filename="", fileobj=payload, mode="wb", compresslevel=1, mtime=0) as stream:
             yield stream
