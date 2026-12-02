@@ -1,0 +1,2136 @@
+{
+  "cases": {
+    "flat40/low-control": {
+      "family": "flat",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          22,
+          31,
+          0.25,
+          90
+        ],
+        [
+          155,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          195,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          275,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          315,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          505,
+          160,
+          31,
+          0.25,
+          90
+        ],
+        [
+          665,
+          224,
+          31,
+          0.25,
+          90
+        ],
+        [
+          735,
+          252,
+          31,
+          0.25,
+          90
+        ],
+        [
+          770,
+          266,
+          31,
+          0,
+          90
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:34:02.039Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              156.21779099999912,
+              196.70941599999787,
+              276.51341599999796,
+              316.9310409999998,
+              504.4704579999998,
+              663.6310000000012,
+              734.5334999999977,
+              770.575291000001
+            ],
+            "maximum_pointer_offset_error_ms": 1.9310409999998228,
+            "maximum_pointer_interval_error_ms": 2.4605830000000424,
+            "release_to_save_ms": 501.66108399999575
+          },
+          "receipt_sha256": "7323cb870eca35385ea5e17d5cf7142a7f020bf9e9fd6a95ccb826e5bd3464f8",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "91731116d2dcc33724585aa2e3b41f3415253a147d93ddfa480a868f39c59b9a",
+            "finished.png": "618cf5a2237014af45c89c0352e3f4f781143b0e2e6fd5f2998b5d8ba4022013",
+            "paint-height.exr": "ed8549532dd33108a9bbdee79bac08112dbcd0184ad8b30fe57a739f32b1eee5"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:37:15.111Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              156.29241600000023,
+              193.7042079999992,
+              275.9409999999989,
+              316.24062499999854,
+              506.109540999998,
+              666.3481659999998,
+              736.5696250000001,
+              771.7592079999995
+            ],
+            "maximum_pointer_offset_error_ms": 1.7592079999994894,
+            "maximum_pointer_interval_error_ms": 2.588208000001032,
+            "release_to_save_ms": 501.1834579999995
+          },
+          "receipt_sha256": "7082e82f2e60762c909e1152ef49268dd670549006e09cfcc9c05de31047c0ed",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "91731116d2dcc33724585aa2e3b41f3415253a147d93ddfa480a868f39c59b9a",
+            "finished.png": "618cf5a2237014af45c89c0352e3f4f781143b0e2e6fd5f2998b5d8ba4022013",
+            "paint-height.exr": "e938b8225f4bbff4ffad4dbfd63f1f540a9ad525f826fdd3ca1c1d0ba381b584"
+          }
+        }
+      }
+    },
+    "flat40/low-pulse": {
+      "family": "flat",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          22,
+          31,
+          0.25,
+          90
+        ],
+        [
+          155,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          195,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          275,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          315,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          505,
+          160,
+          31,
+          0.25,
+          90
+        ],
+        [
+          665,
+          224,
+          31,
+          0.25,
+          90
+        ],
+        [
+          735,
+          252,
+          31,
+          0.25,
+          90
+        ],
+        [
+          770,
+          266,
+          31,
+          0,
+          90
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:34:35.408Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              156.26045899999735,
+              197.0393750000003,
+              275.9650419999998,
+              317.1862919999985,
+              507.05816699999923,
+              665.8009999999995,
+              736.3973339999975,
+              771.947791999999
+            ],
+            "maximum_pointer_offset_error_ms": 2.1862919999985024,
+            "maximum_pointer_interval_error_ms": 1.2604589999973541,
+            "release_to_save_ms": 501.8786250000012
+          },
+          "receipt_sha256": "8cd5b971dcc508994a9f863a93fe885f5de0ac244ac2fde9d02d8fcd72e68c20",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "91731116d2dcc33724585aa2e3b41f3415253a147d93ddfa480a868f39c59b9a",
+            "finished.png": "618cf5a2237014af45c89c0352e3f4f781143b0e2e6fd5f2998b5d8ba4022013",
+            "paint-height.exr": "f96cb9c050cbf78091c9ac8d6cc0f6771eaf8359877b5124ede688ad5ce1f49f"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:36:46.715Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              156.23558400000184,
+              196.57079200000226,
+              277.22833399999945,
+              316.3881250000013,
+              507.0550000000003,
+              666.6547090000022,
+              735.8334590000013,
+              771.4789999999994
+            ],
+            "maximum_pointer_offset_error_ms": 2.2283339999994496,
+            "maximum_pointer_interval_error_ms": 1.235584000001836,
+            "release_to_save_ms": 501.7190840000003
+          },
+          "receipt_sha256": "39d48e9375da172572cdcd3154db31676ccb6b7ea0af4d29888c393c3fa9a1a4",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "91731116d2dcc33724585aa2e3b41f3415253a147d93ddfa480a868f39c59b9a",
+            "finished.png": "618cf5a2237014af45c89c0352e3f4f781143b0e2e6fd5f2998b5d8ba4022013",
+            "paint-height.exr": "76ad9c694e77be370bf4aca39f910ace5c00ea3038cfae4be43f09f33f5f4090"
+          }
+        }
+      }
+    },
+    "flat40/high-control": {
+      "family": "flat",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          22,
+          31,
+          0.79,
+          90
+        ],
+        [
+          155,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          195,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          275,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          315,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          505,
+          160,
+          31,
+          0.79,
+          90
+        ],
+        [
+          665,
+          224,
+          31,
+          0.79,
+          90
+        ],
+        [
+          735,
+          252,
+          31,
+          0.79,
+          90
+        ],
+        [
+          770,
+          266,
+          31,
+          0,
+          90
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:35:00.510Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              156.26291599999968,
+              196.69674999999916,
+              274.98912500000006,
+              315.98558299999786,
+              506.096290999998,
+              667.4835830000011,
+              735.8740409999991,
+              771.4994159999987
+            ],
+            "maximum_pointer_offset_error_ms": 2.48358300000109,
+            "maximum_pointer_interval_error_ms": 1.7076249999990978,
+            "release_to_save_ms": 502.1621249999989
+          },
+          "receipt_sha256": "83487fe382511391c825d69946c458599874c5d0065b12f39ffbd97c9dab39e7",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "b08b6a6f50989288d970bd7d50a704750216bf4beb82ad3e6e26b3ba59786f8c",
+            "finished.png": "9aff03ffcd58e9a4fcda660ea54c161225fbcc20f310eba03e25a52c843b50a2",
+            "paint-height.exr": "3314287211bb49ad4d6944f83f07973b7a74ccce73a8c11952d44f1cbb29b3e1"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:36:17.571Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              155.36504200000127,
+              195.4125419999982,
+              276.7284589999981,
+              316.44474999999875,
+              506.87737500000003,
+              665.5445419999996,
+              734.8867500000015,
+              771.7817920000016
+            ],
+            "maximum_pointer_offset_error_ms": 1.877375000000029,
+            "maximum_pointer_interval_error_ms": 1.8950420000001031,
+            "release_to_save_ms": 501.5741249999992
+          },
+          "receipt_sha256": "242f66f69739136d1cb011f155dee6c50a108092a8ea399e55a20fd720f280aa",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "b08b6a6f50989288d970bd7d50a704750216bf4beb82ad3e6e26b3ba59786f8c",
+            "finished.png": "9aff03ffcd58e9a4fcda660ea54c161225fbcc20f310eba03e25a52c843b50a2",
+            "paint-height.exr": "7c18b8a1fd708de975b784a38ecfc8b3c8b05ed51ea80d4afb4202cfa7bf861c"
+          }
+        }
+      }
+    },
+    "flat40/high-pulse": {
+      "family": "flat",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          22,
+          31,
+          0.79,
+          90
+        ],
+        [
+          155,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          195,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          275,
+          84,
+          31,
+          0.25,
+          90
+        ],
+        [
+          315,
+          84,
+          31,
+          0.79,
+          90
+        ],
+        [
+          505,
+          160,
+          31,
+          0.79,
+          90
+        ],
+        [
+          665,
+          224,
+          31,
+          0.79,
+          90
+        ],
+        [
+          735,
+          252,
+          31,
+          0.79,
+          90
+        ],
+        [
+          770,
+          266,
+          31,
+          0,
+          90
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:35:26.898Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              156.2352920000012,
+              196.55495800000062,
+              276.88037500000064,
+              316.4235000000008,
+              505.92645800000173,
+              666.5873749999992,
+              737.1712499999994,
+              770.687833
+            ],
+            "maximum_pointer_offset_error_ms": 2.171249999999418,
+            "maximum_pointer_interval_error_ms": 1.4834169999994629,
+            "release_to_save_ms": 501.21191700000054
+          },
+          "receipt_sha256": "6a33fc590198a2f6800953c29a70fb6dd8efabed44705f28c6be89f5f35269ce",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "b08b6a6f50989288d970bd7d50a704750216bf4beb82ad3e6e26b3ba59786f8c",
+            "finished.png": "9aff03ffcd58e9a4fcda660ea54c161225fbcc20f310eba03e25a52c843b50a2",
+            "paint-height.exr": "9598b32f9dd5104183e1c988c7acd5b9fba7825dbe33329cac0e24cf31395176"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:35:52.407Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              156.2784999999967,
+              196.71391599999697,
+              276.86762499999895,
+              317.1980829999993,
+              506.0843329999989,
+              666.3256249999977,
+              736.4512499999983,
+              772.4007499999971
+            ],
+            "maximum_pointer_offset_error_ms": 2.4007499999970605,
+            "maximum_pointer_interval_error_ms": 1.2784999999967113,
+            "release_to_save_ms": 501.2752500000024
+          },
+          "receipt_sha256": "311aa3af5a6d4c58a8551b21f07657852edd77f8adef33c8c704fd05e56f5c24",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "b08b6a6f50989288d970bd7d50a704750216bf4beb82ad3e6e26b3ba59786f8c",
+            "finished.png": "9aff03ffcd58e9a4fcda660ea54c161225fbcc20f310eba03e25a52c843b50a2",
+            "paint-height.exr": "32c3df74a2d61d823a94054ae81ae903d14919ea5ecfd68d2ec995f775fed8f7"
+          }
+        }
+      }
+    },
+    "flat32/right-control": {
+      "family": "flat",
+      "diameter_px": 32,
+      "poses": [
+        [
+          0,
+          24,
+          90,
+          0.42,
+          72
+        ],
+        [
+          110,
+          68,
+          90,
+          0.42,
+          72
+        ],
+        [
+          140,
+          68,
+          90,
+          0.42,
+          72
+        ],
+        [
+          370,
+          68,
+          90,
+          0.42,
+          72
+        ],
+        [
+          415,
+          68,
+          90,
+          0.42,
+          72
+        ],
+        [
+          540,
+          118,
+          90,
+          0.42,
+          72
+        ],
+        [
+          690,
+          178,
+          90,
+          0.42,
+          72
+        ],
+        [
+          745,
+          203,
+          90,
+          0.294,
+          72
+        ],
+        [
+          785,
+          218,
+          90,
+          0.0,
+          72
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:43:11.995Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              111.21987499999886,
+              141.32949999999983,
+              371.60349999999744,
+              414.8902089999974,
+              541.8897499999985,
+              692.026167,
+              746.7044999999998,
+              785.1826249999976
+            ],
+            "maximum_pointer_offset_error_ms": 2.0261669999999867,
+            "maximum_pointer_interval_error_ms": 1.9995410000010452,
+            "release_to_save_ms": 501.9723750000012
+          },
+          "receipt_sha256": "0f0883734e492a5555fca3ae5802135a2cbcd1d90e35cdad2c1a7648f9f7aa36",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "ef0354adcb9de0d6cfd74049f6d20e68f60a25d4bd2eaea3c8fb2499841830d7",
+            "finished.png": "552cf6ca71ccc89223ba05557677b3758098027695809c6cdf4703e9d7345a42",
+            "paint-height.exr": "8d2f9b8ca8c46b80e348d55e589a42c2c09a25558eeac30dd2351df052160ad6"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:46:31.419Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              111.23362500000076,
+              141.36654099999942,
+              372.0933750000004,
+              415.78166599999895,
+              540.004915999998,
+              692.3509999999987,
+              746.5510829999985,
+              786.5149160000001
+            ],
+            "maximum_pointer_offset_error_ms": 2.3509999999987485,
+            "maximum_pointer_interval_error_ms": 2.346084000000701,
+            "release_to_save_ms": 500.68004199999996
+          },
+          "receipt_sha256": "e9b9d3169838b8b99989883de770f841091f282a149bfcf596f9411598256be9",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "6e8cc587c176197a0feb8f7e4753338ceac7a9050653dd8d5adaee82e1cf1bb2",
+            "finished.png": "977a3a8c2a7f388f1341d68d2d0c8411c663c4e2dc43249e93e6536f1ddee383",
+            "paint-height.exr": "3d3f4d9de85a6501a989b5bf8823b4beae12debc187a604c8171e0d2af019291"
+          }
+        }
+      }
+    },
+    "flat32/right-pulse": {
+      "family": "flat",
+      "diameter_px": 32,
+      "poses": [
+        [
+          0,
+          24,
+          90,
+          0.42,
+          72
+        ],
+        [
+          110,
+          68,
+          90,
+          0.42,
+          72
+        ],
+        [
+          140,
+          68,
+          90,
+          0.88,
+          72
+        ],
+        [
+          370,
+          68,
+          90,
+          0.88,
+          72
+        ],
+        [
+          415,
+          68,
+          90,
+          0.42,
+          72
+        ],
+        [
+          540,
+          118,
+          90,
+          0.42,
+          72
+        ],
+        [
+          690,
+          178,
+          90,
+          0.42,
+          72
+        ],
+        [
+          745,
+          203,
+          90,
+          0.294,
+          72
+        ],
+        [
+          785,
+          218,
+          90,
+          0.0,
+          72
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:43:38.349Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              110.24062499999854,
+              141.42554200000086,
+              371.88995799999975,
+              416.93704199999775,
+              542.1161670000001,
+              691.7482080000009,
+              746.2337499999994,
+              785.2547919999997
+            ],
+            "maximum_pointer_offset_error_ms": 2.1161670000001322,
+            "maximum_pointer_interval_error_ms": 1.184917000002315,
+            "release_to_save_ms": 502.23833300000115
+          },
+          "receipt_sha256": "b97212395427d32e18a6afec029964a086f082ed7e60930952b92be5731a02e3",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "e09f3a01d5d0069400a3fdf703ffe52d002c552e56d675a5a3ba9240173c4bff",
+            "finished.png": "8d1576745fe3f70a80bd5e6ae8d96d6b724395c9c3459270634777405dae209f",
+            "paint-height.exr": "fde5bf4f4cb869f6fe5126d175ff58a609fdc05e8d7baaa37e49cb35b5296f44"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:46:04.473Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              111.226458000001,
+              141.4204580000005,
+              371.83458299999984,
+              416.38124999999854,
+              540.7135830000007,
+              690.2898329999989,
+              746.0117920000012,
+              786.8543329999993
+            ],
+            "maximum_pointer_offset_error_ms": 1.8543329999993148,
+            "maximum_pointer_interval_error_ms": 1.2264580000010028,
+            "release_to_save_ms": 502.12466700000004
+          },
+          "receipt_sha256": "5452f27a87f1e1ef0022c34e0b81ce649608ffb52ece1065191aea45579171f2",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "ce11df8712eb72006132e2a363e8eaa797cc705aa43cd268590b8f4b4d2b301d",
+            "finished.png": "895c239916636903ab7a8d768060861a1fb09f92d8548629afa63f62cfef41e2",
+            "paint-height.exr": "f5cb42f8ff835f2bf9d3ef3d76fe3a9bbaadbb8eb360cbf2fa78bc6af5338978"
+          }
+        }
+      }
+    },
+    "flat32/left-control": {
+      "family": "flat",
+      "diameter_px": 32,
+      "poses": [
+        [
+          0,
+          256,
+          162,
+          0.73,
+          247
+        ],
+        [
+          110,
+          212,
+          162,
+          0.73,
+          247
+        ],
+        [
+          140,
+          212,
+          162,
+          0.73,
+          247
+        ],
+        [
+          370,
+          212,
+          162,
+          0.73,
+          247
+        ],
+        [
+          415,
+          212,
+          162,
+          0.73,
+          247
+        ],
+        [
+          540,
+          162,
+          162,
+          0.73,
+          247
+        ],
+        [
+          690,
+          102,
+          162,
+          0.73,
+          247
+        ],
+        [
+          745,
+          77,
+          162,
+          0.511,
+          247
+        ],
+        [
+          785,
+          62,
+          162,
+          0.0,
+          247
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:44:05.800Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              111.17037500000151,
+              141.29983300000458,
+              371.6476660000044,
+              417.26575000000594,
+              541.6470410000038,
+              691.0199580000044,
+              744.9966249999998,
+              785.7484160000022
+            ],
+            "maximum_pointer_offset_error_ms": 2.265750000005937,
+            "maximum_pointer_interval_error_ms": 1.1703750000015134,
+            "release_to_save_ms": 501.171875
+          },
+          "receipt_sha256": "209f11bb78c3cd0ab4cee8ba883d2dcc8f37013126111dc243121883e34ee971",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "9b44b45cc8f345c1d59c2c77d5dad66a8ca28fe072caea32305df3f77595cfbb",
+            "finished.png": "46d8ec48fb20c8081212b0418ce8bd996b7f2418705d14c003a16ac0447358b0",
+            "paint-height.exr": "79c46283b92ded34fc02c739e3bcc1c9de72ea28dca33257a9bd12cc035647af"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:45:37.874Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              111.22858300000007,
+              141.34304200000042,
+              371.6398330000011,
+              417.0273329999982,
+              540.9948750000003,
+              691.8587499999994,
+              746.0120419999985,
+              785.2855419999978
+            ],
+            "maximum_pointer_offset_error_ms": 2.0273329999981797,
+            "maximum_pointer_interval_error_ms": 1.2285830000000715,
+            "release_to_save_ms": 501.8289580000019
+          },
+          "receipt_sha256": "481acb516642cadde3396bb7cf0c282dafb76bbf8417f1ea0736501c76d80f83",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "b130f9890b36c38acce7d4dc7c4853d39fa4ff9cecc2aa2319740ec7ebc4bead",
+            "finished.png": "eabb89d0f1c6f75411f4190a7c1c4c83258e92fba8f255628b8addca2abfb17d",
+            "paint-height.exr": "1a711de63bbe75d0322462d8490417a60e76bdf4d883f82de777491101fcacef"
+          }
+        }
+      }
+    },
+    "flat32/left-pulse": {
+      "family": "flat",
+      "diameter_px": 32,
+      "poses": [
+        [
+          0,
+          256,
+          162,
+          0.73,
+          247
+        ],
+        [
+          110,
+          212,
+          162,
+          0.73,
+          247
+        ],
+        [
+          140,
+          212,
+          162,
+          0.21,
+          247
+        ],
+        [
+          370,
+          212,
+          162,
+          0.21,
+          247
+        ],
+        [
+          415,
+          212,
+          162,
+          0.73,
+          247
+        ],
+        [
+          540,
+          162,
+          162,
+          0.73,
+          247
+        ],
+        [
+          690,
+          102,
+          162,
+          0.73,
+          247
+        ],
+        [
+          745,
+          77,
+          162,
+          0.511,
+          247
+        ],
+        [
+          785,
+          62,
+          162,
+          0.0,
+          247
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:44:44.771Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              111.21674999999959,
+              141.38408399999753,
+              371.52166699999725,
+              416.8167919999978,
+              542.057249999998,
+              691.2624999999971,
+              746.4387919999972,
+              786.5787919999966
+            ],
+            "maximum_pointer_offset_error_ms": 2.057249999998021,
+            "maximum_pointer_interval_error_ms": 1.2167499999995925,
+            "release_to_save_ms": 501.1563750000023
+          },
+          "receipt_sha256": "960381945434586d26948c077403b098d89bc2c8aa4b50cd93120679c6ffbe23",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "2ee8d708004b1515a56edafe17a8dbe59407e733350eca0a09c860342faf3c7e",
+            "finished.png": "e7e54bd34d377075934ebe46a2b0722f5c6fc17e00dd4513e7daa3449682dfe9",
+            "paint-height.exr": "e18b03bbe9395ba66f12b2e8c1103784ded8467d161e002181cb41dbad3bcca3"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:45:12.595Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              111.21429099999659,
+              141.38074999999662,
+              370.2530829999996,
+              416.48429099999703,
+              541.6567079999986,
+              691.8470829999969,
+              746.9562499999993,
+              787.1100409999999
+            ],
+            "maximum_pointer_offset_error_ms": 2.11004099999991,
+            "maximum_pointer_interval_error_ms": 1.231207999997423,
+            "release_to_save_ms": 501.1848339999997
+          },
+          "receipt_sha256": "fcd262d4725922f876fd2c55a79068cd8900b036cd7cd4aec3c1086d91bba439",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "2ee8d708004b1515a56edafe17a8dbe59407e733350eca0a09c860342faf3c7e",
+            "finished.png": "e7e54bd34d377075934ebe46a2b0722f5c6fc17e00dd4513e7daa3449682dfe9",
+            "paint-height.exr": "2eaa2b8bcc10cb97c6e6512e8abdbeed5ac24762564b04658eb2bcfda79c60d9"
+          }
+        }
+      }
+    },
+    "knife60/knife-upright-p60": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.6,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.6,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.6,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.6,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.6,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.6,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.3928571428571429,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0.0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:29:36.825Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              51.22862499999974,
+              101.36054199999853,
+              151.48020799999722,
+              201.85308299999815,
+              252.203416999997,
+              276.8799579999977,
+              301.8664579999968
+            ],
+            "maximum_pointer_offset_error_ms": 2.203416999996989,
+            "maximum_pointer_interval_error_ms": 1.228624999999738,
+            "release_to_save_ms": 500.89537500000006
+          },
+          "receipt_sha256": "8a353408b9caa2c401894cb106bb3ba28e9fff6c89deb11941727183957ab4e0",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "3952aecb24e9a32eb0c6f33c5a50c81b726190a1e69e005075711ba16d5be2ee",
+            "finished.png": "920893577fc4beb9ebfbcede061c4af7f89445b76944a39b2460f26acfb68bfa",
+            "paint-height.exr": "53925be10033961bb326b958fef55db30cc48c0a289448fec5c84e1888e9e2a6"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:32:12.298Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.642667000000074,
+              101.91387499999837,
+              151.14658399999826,
+              201.49720899999738,
+              251.7560420000009,
+              277.02466699999786,
+              301.2562919999982
+            ],
+            "maximum_pointer_offset_error_ms": 2.024666999997862,
+            "maximum_pointer_interval_error_ms": 1.2712079999982961,
+            "release_to_save_ms": 501.27391700000226
+          },
+          "receipt_sha256": "4609317fe1561364607690c36e77413b868e66caeda7a2ebb25b792c771c6d58",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "3952aecb24e9a32eb0c6f33c5a50c81b726190a1e69e005075711ba16d5be2ee",
+            "finished.png": "920893577fc4beb9ebfbcede061c4af7f89445b76944a39b2460f26acfb68bfa",
+            "paint-height.exr": "c55f00a5b8376708e575d64302d8db6b1b9d185c7390518c47fb1e11d67a36b8"
+          }
+        }
+      }
+    },
+    "knife-holdout/p57-straight": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.57,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.57,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.57,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.57,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.57,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.57,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.3732142857142858,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0.0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:39:26.915Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              51.181250000001455,
+              101.44516699999804,
+              151.66712499999994,
+              202.0121250000011,
+              251.24741699999868,
+              276.4205000000002,
+              301.5262090000033
+            ],
+            "maximum_pointer_offset_error_ms": 2.012125000001106,
+            "maximum_pointer_interval_error_ms": 1.1812500000014552,
+            "release_to_save_ms": 501.48954099999537
+          },
+          "receipt_sha256": "aaa9bcdedfabc51d83a80be274d03b417bc51c7a2d7d7dbccd611b6db259596d",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "ad17aec631159ee9e17ac849ac90397a5ea2d93497e46208237909c1067dfdd0",
+            "finished.png": "1be5bb313a4ccd6ee7626f3679f51f7fe793713faf28ec08a51aa4baab575936",
+            "paint-height.exr": "c6a50e8902127ecd53c542b7b4e037894854c5a398f85aca95d98974ab240c5c"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:41:47.954Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              51.25554199999897,
+              101.38958400000047,
+              151.51366699999926,
+              201.9782090000008,
+              251.68274999999994,
+              276.04191699999865,
+              301.659083999999
+            ],
+            "maximum_pointer_offset_error_ms": 1.9782090000007884,
+            "maximum_pointer_interval_error_ms": 1.255541999998968,
+            "release_to_save_ms": 501.88058300000193
+          },
+          "receipt_sha256": "121a939e0ed0956ea09d34d706f14b30a176638539dec042399ab78a8b46e0d3",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "ad17aec631159ee9e17ac849ac90397a5ea2d93497e46208237909c1067dfdd0",
+            "finished.png": "1be5bb313a4ccd6ee7626f3679f51f7fe793713faf28ec08a51aa4baab575936",
+            "paint-height.exr": "147ba9473aca5e9cf57cade9789f2b7a0ee99704b8b5bd2563160c1ddff1ad57"
+          }
+        }
+      }
+    },
+    "knife-holdout/p63-straight": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.63,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.63,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.63,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.63,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.63,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.63,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.41250000000000003,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0.0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:39:55.330Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              51.17370799999844,
+              101.25316699999894,
+              151.3682919999992,
+              201.8622499999983,
+              249.6148749999993,
+              277.20237500000076,
+              301.8286670000016
+            ],
+            "maximum_pointer_offset_error_ms": 2.2023750000007567,
+            "maximum_pointer_interval_error_ms": 2.587500000001455,
+            "release_to_save_ms": 501.5352499999972
+          },
+          "receipt_sha256": "0dc3c11e25f726efb10d616de5758313252111d3d9ec5d7de1bc80601e90d5d6",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "1de2b367cce120df8cffb2a70d8d79b9d452ff8aaacf74e186e5eb8ef8057dff",
+            "finished.png": "2d15f2c0429c1be82b9f5c0285f5a566ff51e3706b659410e6836a1f02a5abc5",
+            "paint-height.exr": "6df3b6d99bbc746e80203c0d2ea8b88fadc823ee81cb33ad140c5306732632f7"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:41:16.442Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              51.21862500000134,
+              101.34754199999952,
+              151.43800000000192,
+              201.96291700000074,
+              252.72262500000215,
+              276.1917080000021,
+              301.6140000000014
+            ],
+            "maximum_pointer_offset_error_ms": 2.7226250000021537,
+            "maximum_pointer_interval_error_ms": 1.530917000000045,
+            "release_to_save_ms": 500.7996669999993
+          },
+          "receipt_sha256": "be2c19af921ff1ba95f9da9404ed220eeb915c61494a626e85c39a5c32baf1c4",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "1de2b367cce120df8cffb2a70d8d79b9d452ff8aaacf74e186e5eb8ef8057dff",
+            "finished.png": "2d15f2c0429c1be82b9f5c0285f5a566ff51e3706b659410e6836a1f02a5abc5",
+            "paint-height.exr": "a5cc0fa8e2f74c7de945a7f23cc22ef89a0ddb6670f9884755ae504882ca3711"
+          }
+        }
+      }
+    },
+    "knife-holdout/p72-reverse": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          168.0,
+          130.0,
+          0.72,
+          270,
+          0.0
+        ],
+        [
+          50,
+          148.0,
+          130.0,
+          0.72,
+          270,
+          0.0
+        ],
+        [
+          100,
+          128.0,
+          130.0,
+          0.72,
+          270,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.72,
+          270,
+          0.0
+        ],
+        [
+          200,
+          88.0,
+          130.0,
+          0.72,
+          270,
+          0.0
+        ],
+        [
+          250,
+          68.0,
+          130.0,
+          0.72,
+          270,
+          0.0
+        ],
+        [
+          275,
+          58.0,
+          130.0,
+          0.4714285714285715,
+          270,
+          0.0
+        ],
+        [
+          300,
+          48.0,
+          130.0,
+          0.0,
+          270,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T06:40:21.556Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              51.203125,
+              101.32137499999953,
+              151.43524999999863,
+              202.01645799999824,
+              251.70912500000122,
+              275.53670799999963,
+              302.1869579999984
+            ],
+            "maximum_pointer_offset_error_ms": 2.1869579999984126,
+            "maximum_pointer_interval_error_ms": 1.6502499999987776,
+            "release_to_save_ms": 501.9457500000026
+          },
+          "receipt_sha256": "e93c6a63a81c686a0c5b73ff01c1f1cc9ceff70c60b7141b1628675902884b36",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "c9c6b94a56c50340cb152705857c049d43cc6756f29d7ba775d44b2668fb59dd",
+            "finished.png": "36eb7e513573c54a584cfe8670066d4462c2fa7197b44e86129181327a8f4796",
+            "paint-height.exr": "3ca19101f56aa411329435eda03a2c9658e29c6765c7760ea2c120982ccaa1a2"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T06:40:49.874Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              51.22870900000271,
+              100.78495900000053,
+              151.9915000000001,
+              201.36737500000163,
+              251.47745900000155,
+              276.9395840000034,
+              300.0157500000023
+            ],
+            "maximum_pointer_offset_error_ms": 1.9915000000000873,
+            "maximum_pointer_interval_error_ms": 1.9238340000010794,
+            "release_to_save_ms": 500.6657090000008
+          },
+          "receipt_sha256": "263c22dd167b1e38ee7f45d517beccde85d528ea713ccc2ae45382ae8b890391",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "c9c6b94a56c50340cb152705857c049d43cc6756f29d7ba775d44b2668fb59dd",
+            "finished.png": "36eb7e513573c54a584cfe8670066d4462c2fa7197b44e86129181327a8f4796",
+            "paint-height.exr": "c10b495ca453862e6c898f9d677b7568407b25ec1b9382867751017e4beb8d48"
+          }
+        }
+      }
+    },
+    "knife-archive/knife-upright-bridge-88/knife-upright-p65": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.65,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.4255952380952381,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T00:58:28.856Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.25116699999944,
+              100.49154199999975,
+              150.33670799999982,
+              200.70295799999985,
+              251.0079169999999,
+              274.83087499999965,
+              301.061917
+            ],
+            "maximum_pointer_offset_error_ms": 1.061916999999994,
+            "maximum_pointer_interval_error_ms": 1.2310420000003433,
+            "release_to_save_ms": 498.4254579999997
+          },
+          "receipt_sha256": "bea1f6779060690260d6177be1b2d754737e3e45989d90f614ec7a6d04378f3b",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "4da48f00e75ab2b80fed6299c1dd1995d5f844aa5fdcc6f64e5435d797beeef9",
+            "finished.png": "47d1a4cd022068b4ce81cee2b09027e651ff80e0d4870d35e7ee8932c00c47e4",
+            "paint-height.exr": "2fabbfb90f03135452a49a399b80e8f3999963cecb8de9511918f5dad38abc8a"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T00:58:50.286Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              49.506083999999646,
+              100.7227499999999,
+              150.94695899999988,
+              199.5296669999998,
+              250.8149999999996,
+              276.0470839999998,
+              299.5159169999997
+            ],
+            "maximum_pointer_offset_error_ms": 1.0470839999998134,
+            "maximum_pointer_interval_error_ms": 1.5311670000000959,
+            "release_to_save_ms": 500.33187499999985
+          },
+          "receipt_sha256": "e0300e2a7605774723e38c2fccc67d270604f6c5515345957134ddb4d44c2ac0",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "4da48f00e75ab2b80fed6299c1dd1995d5f844aa5fdcc6f64e5435d797beeef9",
+            "finished.png": "47d1a4cd022068b4ce81cee2b09027e651ff80e0d4870d35e7ee8932c00c47e4",
+            "paint-height.exr": "983486d2590aedb7937dd302c60ae2d38514dfe122acdaeb4720bc0572e75a63"
+          }
+        }
+      }
+    },
+    "knife-archive/knife-upright-bridge-88/knife-upright-p84-repeat": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.84,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.55,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T00:58:36.013Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.247957999999926,
+              99.5180419999997,
+              150.78579199999967,
+              200.16070800000034,
+              250.4078330000002,
+              275.6875829999999,
+              300.9495420000003
+            ],
+            "maximum_pointer_offset_error_ms": 0.9495420000002923,
+            "maximum_pointer_interval_error_ms": 1.2677499999999782,
+            "release_to_save_ms": 500.20495799999935
+          },
+          "receipt_sha256": "986fd547cf5c314c7fb08b9df446d870e8a7380b0abc058b99d8ec1d5b3b7cd7",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "1c6a9236d9439870526564feb055c1c92cc845678c99e3c8810ddeded9e2b52f",
+            "finished.png": "4a6d7c658f0ac5f0ed6c9b732651e383558c1650278d9435ed15f3ce8c700d01",
+            "paint-height.exr": "83fe827d340083773bfb1ab8939e7bb4b5e26af5a80a9a703beb4a77f0faecb9"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T00:58:43.261Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.246000000000095,
+              100.49841599999945,
+              150.7502910000003,
+              201.15879099999984,
+              250.41362500000014,
+              275.6473329999999,
+              300.9778749999996
+            ],
+            "maximum_pointer_offset_error_ms": 1.1587909999998374,
+            "maximum_pointer_interval_error_ms": 0.7451659999996991,
+            "release_to_save_ms": 499.4850000000006
+          },
+          "receipt_sha256": "8c1ed89acc14759e00a0bb4e5cb9a60e8ef5f0298e983831b97f3da0c76f5dc2",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "1c6a9236d9439870526564feb055c1c92cc845678c99e3c8810ddeded9e2b52f",
+            "finished.png": "4a6d7c658f0ac5f0ed6c9b732651e383558c1650278d9435ed15f3ce8c700d01",
+            "paint-height.exr": "78618bb51cb86747f045724bd83222b015522daf7ae8b7f712d3f5c9635165fd"
+          }
+        }
+      }
+    },
+    "knife-archive/knife-upright-69-95/knife-upright-p69": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.69,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.4517857142857143,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0.0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T01:19:03.228Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.12837500000023,
+              100.43983300000036,
+              150.80779100000018,
+              200.35470799999985,
+              250.20554100000027,
+              275.17279099999996,
+              300.4953750000004
+            ],
+            "maximum_pointer_offset_error_ms": 0.8077910000001793,
+            "maximum_pointer_interval_error_ms": 0.4530830000003334,
+            "release_to_save_ms": 500.42129099999966
+          },
+          "receipt_sha256": "626e7739ce17376c9427c338d97b8451e6bd67ffbd5230d0ef18df5e10a5cfea",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "591ca55aa749c0594a9e60ba122ae18b1812a7e5c667fe752e25ed09450b0b69",
+            "finished.png": "1ad838f2ac3cb7d32ccfde14dd3e11a5f082a0cf716a1495997dc70fe5fc8e87",
+            "paint-height.exr": "145943666bdb1cada0368c55240cf7c1ea1b03315cb1eb2a445e10c8d2f00163"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T01:19:10.557Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.2711249999993,
+              100.55691699999988,
+              150.8032919999996,
+              199.94487499999923,
+              250.28387500000008,
+              275.3840419999997,
+              300.6897919999992
+            ],
+            "maximum_pointer_offset_error_ms": 0.8032919999996011,
+            "maximum_pointer_interval_error_ms": 0.8584170000003724,
+            "release_to_save_ms": 499.5616660000005
+          },
+          "receipt_sha256": "f567bc82bae2df0aa9f29745327c7136bbc87f4a737f2aef0e160316f175480e",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "591ca55aa749c0594a9e60ba122ae18b1812a7e5c667fe752e25ed09450b0b69",
+            "finished.png": "1ad838f2ac3cb7d32ccfde14dd3e11a5f082a0cf716a1495997dc70fe5fc8e87",
+            "paint-height.exr": "9ed2759d7f7530466c858111c61d7d9578b4a191deea531d4192ba12a155e566"
+          }
+        }
+      }
+    },
+    "knife-archive/knife-upright-74-95/knife-upright-p74": {
+      "family": "knife",
+      "diameter_px": 40,
+      "poses": [
+        [
+          0,
+          48.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          50,
+          68.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          100,
+          88.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          150,
+          108.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          200,
+          128.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          250,
+          148.0,
+          130.0,
+          0.74,
+          90,
+          0.0
+        ],
+        [
+          275,
+          158.0,
+          130.0,
+          0.4845238095238096,
+          90,
+          0.0
+        ],
+        [
+          300,
+          168.0,
+          130.0,
+          0.0,
+          90,
+          0.0
+        ]
+      ],
+      "repeats": {
+        "1": {
+          "start_utc": "2026-12-02T01:10:55.151Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.26237500000025,
+              100.51770899999974,
+              149.91704200000004,
+              200.01629200000025,
+              250.2629590000006,
+              275.4880000000003,
+              300.1548750000002
+            ],
+            "maximum_pointer_offset_error_ms": 0.5177089999997406,
+            "maximum_pointer_interval_error_ms": 0.600666999999703,
+            "release_to_save_ms": 500.29554199999984
+          },
+          "receipt_sha256": "fe694ae6181e55b2ba0aa6ec3d264f8ce8683b267e91df882cb8b158d6d4eaed",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "264eb703aa907190a66c1af08beb078d7cc4e303a56d50b4b32c055626e4559d",
+            "finished.png": "79e4a42dccead69e4ca5c517424f5d2e8273dbdaae0c6ec9ff1b5ec344e4de0a",
+            "paint-height.exr": "1d88908f58e455cea286bc1332e4535730ac190c7ef1471cf84f82f2335984f1"
+          }
+        },
+        "2": {
+          "start_utc": "2026-12-02T01:11:02.554Z",
+          "timing": {
+            "actual_ms_from_press": [
+              0,
+              50.2182499999999,
+              100.63191599999936,
+              150.16733299999942,
+              200.17558299999928,
+              249.83058299999993,
+              274.23379099999966,
+              300.4803749999992
+            ],
+            "maximum_pointer_offset_error_ms": 0.7662090000003445,
+            "maximum_pointer_interval_error_ms": 1.2465839999995296,
+            "release_to_save_ms": 500.250583
+          },
+          "receipt_sha256": "0b11bee698d35e2a47378e6ab37ce83fb73a2d283489d760d4399f2f6476901a",
+          "fields": {
+            "blank.png": "6457c3ba3887b7092cf2022c7752e358fc616c2fd0a9a3aec7dea9393cd28726",
+            "layer-color.png": "264eb703aa907190a66c1af08beb078d7cc4e303a56d50b4b32c055626e4559d",
+            "finished.png": "79e4a42dccead69e4ca5c517424f5d2e8273dbdaae0c6ec9ff1b5ec344e4de0a",
+            "paint-height.exr": "f7d3d4f0227cf8d9fd0d0f02c644a1319e80bc2d7b1f961c461ed3373b0fb857"
+          }
+        }
+      }
+    }
+  },
+  "protocols": {
+    "flat40": {
+      "sha256": "37708b31118dfc823afa0596c4dee4f9a4ebaedd3c8625e3e0c74c328075e76a",
+      "preset_sha256": "01de413b29537eb3f9d88985ee7b8c8d5ecbf67979c28662fd04d26b66af8832",
+      "order": [
+        [
+          "low-control",
+          1
+        ],
+        [
+          "low-pulse",
+          1
+        ],
+        [
+          "high-control",
+          1
+        ],
+        [
+          "high-pulse",
+          1
+        ],
+        [
+          "high-pulse",
+          2
+        ],
+        [
+          "high-control",
+          2
+        ],
+        [
+          "low-pulse",
+          2
+        ],
+        [
+          "low-control",
+          2
+        ]
+      ]
+    },
+    "flat32": {
+      "sha256": "9008c64b0d6ded8c540d241df90f3d619df21eb1ca378e475f754f4f545b679f",
+      "preset_sha256": "01de413b29537eb3f9d88985ee7b8c8d5ecbf67979c28662fd04d26b66af8832",
+      "order": [
+        [
+          "right-control",
+          1
+        ],
+        [
+          "right-pulse",
+          1
+        ],
+        [
+          "left-control",
+          1
+        ],
+        [
+          "left-pulse",
+          1
+        ],
+        [
+          "left-pulse",
+          2
+        ],
+        [
+          "left-control",
+          2
+        ],
+        [
+          "right-pulse",
+          2
+        ],
+        [
+          "right-control",
+          2
+        ]
+      ]
+    },
+    "knife60": {
+      "sha256": "16817b7185670b84346d9e910bacf1ab1fcb8b9f9e379f8b9235a869419eb8f7",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "knife-upright-p60",
+          1
+        ],
+        [
+          "knife-upright-p60",
+          2
+        ]
+      ]
+    },
+    "knife-holdout": {
+      "sha256": "274f19847c514f827c6dcfd4e979899db7425cc08390a15b36490beb24d37921",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "p57-straight",
+          1
+        ],
+        [
+          "p63-straight",
+          1
+        ],
+        [
+          "p72-reverse",
+          1
+        ],
+        [
+          "p72-reverse",
+          2
+        ],
+        [
+          "p63-straight",
+          2
+        ],
+        [
+          "p57-straight",
+          2
+        ]
+      ]
+    },
+    "knife-archive/knife-upright-bridge-88": {
+      "sha256": "4e26b4c8f3fa2227e243c02ec4e7380f587065e7f8739b50ecf571ff58211624",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "knife-upright-p65",
+          1
+        ],
+        [
+          "knife-upright-p84-repeat",
+          1
+        ],
+        [
+          "knife-upright-p84-repeat",
+          2
+        ],
+        [
+          "knife-upright-p65",
+          2
+        ]
+      ]
+    },
+    "knife-archive/knife-upright-69-95": {
+      "sha256": "7c589d1acc369674518002c24336dc99516e92a4b08f567be5d883eff4c2147d",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "knife-upright-p69",
+          1
+        ],
+        [
+          "knife-upright-p69",
+          2
+        ]
+      ]
+    },
+    "knife-archive/knife-upright-74-95": {
+      "sha256": "de0baf16a5c4da80d48e608f5ade40819ea312175da79462d09b383a3cc67b7b",
+      "preset_sha256": "0dfa30de86596748cf1dffd6e07853b7a9478263e8526b46f929cdbe70389472",
+      "order": [
+        [
+          "knife-upright-p74",
+          1
+        ],
+        [
+          "knife-upright-p74",
+          2
+        ]
+      ]
+    }
+  }
+}

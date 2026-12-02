@@ -9,11 +9,57 @@ import unittest
 from test_relief_replay import cli, ROOT
 
 sys.path.insert(0, str(ROOT / "bench"))
-from blade_profiles import Engine, SLOPE, heights, panel, run, stroke
-from paint import BLADE_PROFILE_ENGINE, session_binding, session_engine
+from blade_profiles import Engine, SLOPE, document, heights, load, panel, run, stroke
+from paint import BLADE_PROFILE_ENGINE, PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, session_binding, session_engine, validate_saved_setup
 
 
 class BladeProfiles(unittest.TestCase):
+    def test_directional_knife_v3_uses_the_configured_depth(self):
+        def painted_width(depth):
+            study = document("oil_smooth")
+            study["tools"]["blade"].update(depth=depth, profile_version=3)
+            with Engine(study) as engine:
+                engine.apply(load("blade", "#425d62"))
+                engine.apply(stroke("blade", [[0, 38, 54, .63, 0], [200, 96, 54, .63, 0],
+                                              [250, 108, 54, 0, 0]]))
+                amount = engine.surface("amount")
+                rows = [i // engine.width for i, value in enumerate(amount)
+                        if value > .01 and 48 <= i % engine.width <= 90]
+                return max(rows) - min(rows)
+
+        self.assertGreater(painted_width(22), painted_width(8))
+
+    def test_profile_history_keeps_the_previous_flat_release_readable(self):
+        flat = {"canvas": {}, "brush_heads": {"flat": "oil-flat-v3"}, "oil_film_response": "finite"}
+        validate_saved_setup(flat, PRE_CAST_SHADOW_ENGINE)
+        with self.assertRaisesRegex(ValueError, "oil_film_response"):
+            validate_saved_setup(flat, PRE_SETTLING_FLAT_ENGINE)
+        with self.assertRaisesRegex(ValueError, "oil_smooth"):
+            validate_saved_setup({"canvas": {}, "tools": {"knife": {"profile": "oil_smooth"}}}, PRE_CAST_SHADOW_ENGINE)
+
+    def test_shadow_and_experimental_knife_have_independent_journal_history(self):
+        from paint import (PRE_DEFAULT_FINISH_ENGINE, STABLE_RELEASE_ENGINE,
+                           REPLAY_PERFORMANCE_ENGINE, EXPERIMENTAL_OIL_TOOLS_ENGINE,
+                           OIL_SMOOTH_V1_STUDY_ENGINE, OIL_SMOOTH_V2_STUDY_ENGINE)
+        from test_oil_relief_lighting import LAMP, SHADOW
+
+        for owner, shadows, highest_version in (
+                (PRE_CAST_SHADOW_ENGINE, False, 0), (PRE_DEFAULT_FINISH_ENGINE, True, 0),
+                (STABLE_RELEASE_ENGINE, True, 0), (REPLAY_PERFORMANCE_ENGINE, True, 0),
+                (EXPERIMENTAL_OIL_TOOLS_ENGINE, True, 3),
+                (OIL_SMOOTH_V1_STUDY_ENGINE, False, 1), (OIL_SMOOTH_V2_STUDY_ENGINE, False, 2)):
+            for cast in (False, True):
+                for version in (0, 1, 2, 3):
+                    lamp = dict(LAMP, cast_shadow=SHADOW) if cast else LAMP
+                    knives = {"knife": {"kind": "knife", "profile": "oil_smooth", "profile_version": version}}
+                    config = {"canvas": {"ground_map": {}, "light": lamp}, "tools": knives if version else {}}
+                    with self.subTest(owner=owner, cast=cast, version=version):
+                        if (not cast or shadows) and version <= highest_version:
+                            validate_saved_setup(config, owner)
+                        else:
+                            with self.assertRaisesRegex(ValueError, "unavailable in its saved kernel"):
+                                validate_saved_setup(config, owner)
+
     def test_reopen_and_continue_the_original_compliant_journal(self):
         fixture = ROOT / "tests/fixtures/pre-sponge-blade-profiles.sqlite.gz"
         with TemporaryDirectory() as temp:

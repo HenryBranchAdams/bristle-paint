@@ -160,6 +160,52 @@ class VersionedFlatTests(unittest.TestCase):
                 with self.subTest(build=build, message=message), self.assertRaisesRegex(ValueError, message):
                     paint.validate_saved_setup(config, build)
 
+        travel_flat = panel({"flat": "oil-flat-v4"}, film=True)
+        for build in (paint.STABLE_RELEASE_ENGINE, paint.REPLAY_PERFORMANCE_ENGINE):
+            with self.subTest(build=build):
+                paint.validate_saved_setup(panel({"flat": "oil-flat-v3"}, film=True), build)
+                with self.assertRaisesRegex(ValueError, "oil-flat-v4"):
+                    paint.validate_saved_setup(travel_flat, build)
+        paint.validate_saved_setup(travel_flat, paint.EXPERIMENTAL_OIL_TOOLS_ENGINE)
+
+    def test_travel_flat_preserves_paint_during_a_stationary_pressure_excursion(self):
+        control = pull("flat", 45)
+        points = control["points"]
+        points[2:2] = [[60, 40, 45, .25, 90], [65, 40, 45, .25, 90], [70, 40, 45, .25, 90]]
+        pulse = dict(control, points=[row.copy() for row in points])
+        pulse["points"][2][3] = .85
+        pulse["points"][3][3] = .85
+        roll = dict(pulse, points=[row.copy() for row in pulse["points"]])
+        roll["points"][2][4] = 120
+        roll["points"][3][4] = 120
+        departure = dict(pulse, points=[row.copy() for row in pulse["points"]])
+        departure["points"][4][3] = .85
+
+        def paint_action(head, action):
+            with Engine(panel({"flat": head}, film=True)) as engine:
+                engine.apply(charge("flat", "#425d62"))
+                engine.apply(action)
+                return fields(engine)
+
+        stationary = paint_action("oil-flat-v4", control)
+        self.assertEqual(stationary, paint_action("oil-flat-v4", pulse))
+        self.assertNotEqual(stationary, paint_action("oil-flat-v4", roll))
+        self.assertNotEqual(stationary, paint_action("oil-flat-v4", departure))
+        self.assertNotEqual(paint_action("oil-flat-v3", control), paint_action("oil-flat-v3", pulse))
+
+    def test_travel_flat_starts_moving_at_the_last_stationary_pressure(self):
+        def departure_amount(pressure_while_still):
+            with Engine(panel({"flat": "oil-flat-v4"}, film=True)) as engine:
+                engine.apply(charge("flat", "#425d62"))
+                engine.apply({"op": "stroke", "brush": "flat", "points": [
+                    [0, 13, 45, .25, 90], [50, 33, 45, .25, 90], [100, 33, 45, pressure_while_still, 90],
+                    [110, 37, 45, .85, 90], [140, 45, 45, .85, 90], [160, 56, 45, 0, 90]]})
+                return sum(engine.surface("amount", (33, 27, 10, 38)))
+
+        # A stationary rise is already commanded when the brush starts moving.
+        # The old seating integral lost enough early delivery to miss this gap.
+        self.assertGreater(departure_amount(.85) - departure_amount(.25), 6.5)
+
     def test_checkpoint_rejects_incompatible_optics_and_per_brush_head_ownership(self):
         selection = {"a": "oil-flat-v2", "b": "oil-flat-v3"}
         with Engine(panel(selection, film=True)) as e:

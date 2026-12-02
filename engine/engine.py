@@ -23,7 +23,9 @@ GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
 MIN_BRUSH_WIDTH_UNITS = 0.5
-KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
+KNIFE_OIL_SMOOTH_PROFILE = "oil_smooth"
+KNIFE_OIL_SMOOTH_VERSIONS = (1, 2, 3)
+KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.), KNIFE_OIL_SMOOTH_PROFILE: (3, 0.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
 OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
 CAST_SHADOW_LIMITS = {"azimuth_deg": (-360, 360), "azimuth_halfwidth_deg": (0, 180),
@@ -38,10 +40,12 @@ BRUSH_PROFILES = {
     "compliant-dense-v1": (1.35, 1.22, 1.45),
 }
 # Persisted head versions map in order to the native BrushHead enum after flat.
-BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3")
+BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1",
+               "oil-flat-v1", "oil-flat-v2", "oil-flat-v3", "oil-flat-v4")
 BRUSH_TINT_MODEL = "pressure-release-v1"
 BRUSH_BLEND_VERSION = 1
 BRUSH_BLEND_FRACTIONAL_VERSION = 2
+BRUSH_BLEND_DIRECTIONAL_VERSION = 3
 BRUSH_BLEND_TRANSFER_RATE = (.01, 32)
 BRUSH_BLEND_LIMITS = {"span": (.15, 4), "length": (.15, 4), "travel_gain": (.001, 16),
                       "falloff": (.10, 8), "leading_bias": (-1, 1)}
@@ -152,6 +156,7 @@ def binding():
         "bp_add_shaped_brush": (integer, [ptr, number, u32, number, number, number, integer]),
         "bp_set_brush_blend": (None, [ptr, integer, number, number, number, number, number]),
         "bp_set_brush_blend_rate": (None, [ptr, integer, number]),
+        "bp_set_brush_blend_barrel": (None, [ptr, integer]),
         "bp_set_brush_tint": (None, [ptr, integer]),
         "bp_split_wet_film": (None, [ptr, integer]),
         "bp_inventory_tip_shape": (None, [ptr, integer]),
@@ -464,16 +469,16 @@ def config_of(document):
                 label = f"brush_blend.{name}"
                 fields(spec, ("version", *BRUSH_BLEND_LIMITS, "transfer_rate"), label)
                 version = number(spec.get("version"), f"{label}.version", BRUSH_BLEND_VERSION,
-                                 BRUSH_BLEND_FRACTIONAL_VERSION, True)
+                                 BRUSH_BLEND_DIRECTIONAL_VERSION, True)
                 configured[name] = dict(version=version, **{
                     key: number(spec.get(key), f"{label}.{key}", *limits)
                     for key, limits in BRUSH_BLEND_LIMITS.items()
                 })
-                if version == BRUSH_BLEND_FRACTIONAL_VERSION:
+                if version >= BRUSH_BLEND_FRACTIONAL_VERSION:
                     configured[name]["transfer_rate"] = number(
                         spec.get("transfer_rate"), f"{label}.transfer_rate", *BRUSH_BLEND_TRANSFER_RATE)
                 elif "transfer_rate" in spec:
-                    raise ValueError(f"{label}.transfer_rate requires Brush Blend version 2")
+                    raise ValueError(f"{label}.transfer_rate requires Brush Blend version 2 or 3")
             config["brush_blend"] = configured
     if "brush_tint" in document:
         tints = document["brush_tint"]
@@ -529,8 +534,9 @@ def config_of(document):
             if "profile" in spec:
                 profile = spec["profile"]
                 if kind != "knife" or profile not in tuple(KNIFE_PROFILES):
-                    raise ValueError("knife profile must be card or compliant_edge")
-                version = number(spec.get("profile_version", 1), "knife profile version", 1, 1, True)
+                    raise ValueError("knife profile must be " + ", ".join(KNIFE_PROFILES))
+                latest = KNIFE_OIL_SMOOTH_VERSIONS[-1] if profile == KNIFE_OIL_SMOOTH_PROFILE else 1
+                version = number(spec.get("profile_version", 1), "knife profile version", 1, latest, True)
                 _, flex = KNIFE_PROFILES[profile]
                 number(spec.get("profile_flex_um", flex), "knife profile flex in µm", flex, flex)
                 tool.update(profile=profile, profile_version=version, profile_flex_um=flex)
@@ -860,6 +866,8 @@ class Engine:
                                             blend["travel_gain"], blend["falloff"], blend["leading_bias"])
                 if "transfer_rate" in blend:
                     self.lib.bp_set_brush_blend_rate(self.handle, index, blend["transfer_rate"])
+                if blend["version"] == BRUSH_BLEND_DIRECTIONAL_VERSION:
+                    self.lib.bp_set_brush_blend_barrel(self.handle, index)
             if name in c.get("brush_tint", {}):
                 self.lib.bp_set_brush_tint(self.handle, index)
             if name in c.get("retained_bend_mm", {}):
@@ -894,6 +902,9 @@ class Engine:
                                                    rolling["radius_px"], rolling["compliance_um"], spec["capacity"])
             else:
                 profile, flex = KNIFE_PROFILES.get(spec.get("profile"), (0, 0.))
+                if spec.get("profile") == KNIFE_OIL_SMOOTH_PROFILE:
+                    # The three oil_smooth IDs are consecutive after the established knife profiles.
+                    profile += spec["profile_version"] - 1
                 index = self.lib.bp_add_wet_tool(self.handle, WET_TOOL_KINDS[spec["kind"]],
                                                  spec["width"]/self.pixels_per_unit,
                                                  spec["depth"]/self.pixels_per_unit, spec["capacity"],
@@ -989,10 +1000,12 @@ class Engine:
             fields(action, BRUSH_STROKE_FIELDS, "stroke")
             lift_boundary = self.config.get("wet_rework", {}).get("contact_boundary") == "lift_off"
             head = self.config.get("brush_heads", {}).get(name)
-            follow_path = head in PATH_FOLLOWING_BRUSH_HEADS or name in self.config.get("brush_blend", {})
+            blend = self.config.get("brush_blend", {}).get(name)
+            barrel_aligned = blend is not None and blend["version"] == BRUSH_BLEND_DIRECTIONAL_VERSION
+            follow_path = not barrel_aligned and (head in PATH_FOLLOWING_BRUSH_HEADS or blend is not None)
             preserve_lift = name in self.config.get("brush_tint", {})
             poses = self.stroke_poses(action["points"], lift_boundary, follow_path=follow_path,
-                                      fixed_barrel=head == "liner-v1", preserve_lift=preserve_lift)
+                                      fixed_barrel=head == "liner-v1" and not barrel_aligned, preserve_lift=preserve_lift)
             displace = action.get("pressure_displacement", True)
             if type(displace) is not bool:
                 raise ValueError("pressure_displacement must be true or false")

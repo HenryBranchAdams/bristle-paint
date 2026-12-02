@@ -289,10 +289,11 @@ struct Hair {
         }
     }
 };
-enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7, settling_flat = 8 };
+enum class BrushHead { flat = 0, round = 1, filbert = 2, rake = 3, fan = 4, liner = 5, oil_flat = 6, oil_flat_turn = 7, settling_flat = 8, motion_flat = 9 };
+bool uses_seating(BrushHead head) { return head == BrushHead::settling_flat || head == BrushHead::motion_flat; }
 
 bool is_turning_flat(BrushHead head) {
-    return head == BrushHead::oil_flat_turn || head == BrushHead::settling_flat;
+    return head == BrushHead::oil_flat_turn || uses_seating(head);
 }
 
 bool is_oil_flat(BrushHead head) {
@@ -337,6 +338,7 @@ struct SettlingFlat {
     static constexpr float toe = .10325f, setback = .7534375f, stagger = .15425f;
     static constexpr float face_length = .0559375f, seat = .915625f;
     static constexpr double seating_ms = 32.5;
+    static constexpr double seating_widths = .4265625;
 };
 
 // Dimensionless geometry, finite longitudinal storage and capillary resistance of the point.
@@ -356,8 +358,11 @@ struct LinerOil {
     static constexpr float connected_film_share = 0.88f;
 };
 struct BrushBlend {
+    static constexpr double traction_depth_um = 9.97;
+    static constexpr double lateral_share = .06;
     float span = 0, length = 0, travel_gain = 0, falloff = 1, leading_bias = 0;
     float transfer_rate = 0;
+    bool barrel_aligned = false;
     bool enabled() const { return span > 0; }
 };
 
@@ -400,6 +405,7 @@ struct Brush {
     BrushBlend blend;
     bool samples_canvas_tint = false;
     bool follows_stroke() const {
+        if (blend.barrel_aligned) return false;
         return blend.enabled() || head == BrushHead::round || head == BrushHead::filbert || head == BrushHead::rake;
     }
 };
@@ -853,7 +859,7 @@ struct Engine {
                 const float core = OilFlatToe::core * (turning ? FlatTurn::crown_width : 1.f);
                 const float edge = OilFlatToe::shoulder * (turning ? FlatTurn::shoulder_width : 1.f);
                 const float shoulder = ease((std::abs(a.u) - core) / edge);
-                const bool settling = head == BrushHead::settling_flat;
+                const bool settling = uses_seating(head);
                 const float toe = settling ? SettlingFlat::toe : OilFlatToe::toe;
                 const float setback = settling ? SettlingFlat::setback : OilFlatToe::setback;
                 const float stagger = settling ? SettlingFlat::stagger : OilFlatToe::stagger;
@@ -1926,7 +1932,7 @@ struct Engine {
             // A bent wet bristle seats part of its coated shaft in the ferrule's
             // longitudinal direction. The integrated deposit draws from the same stocks.
             tip_across *= FlatTurn::face_breadth;
-            const float face = contact_head == BrushHead::settling_flat ? SettlingFlat::face_length : FlatTurn::face_length;
+            const float face = uses_seating(contact_head) ? SettlingFlat::face_length : FlatTurn::face_length;
             tip_along += width * face * contact;
             tip_axis_x = ferrule_y;
             tip_axis_y = -ferrule_x;
@@ -2985,6 +2991,11 @@ struct Engine {
         const BrushBlend &blend = brush.blend;
         const bool fractional = blend.transfer_rate > 0.f;
         const float ux = dx / swept, uy = dy / swept;
+        const double theta = blend.barrel_aligned ? pose.angle * pi / 180. : 0.;
+        const double barrel_x = std::cos(theta), barrel_y = std::sin(theta);
+        const double lateral_axis = -uy * barrel_x + ux * barrel_y;
+        const double traction = blend.barrel_aligned && paint_unit_um > 0.
+            ? BrushBlend::traction_depth_um / paint_unit_um : 0.;
         const double forward_shift = fractional ? double(blend.travel_gain) * pose.pressure * brush.width / swept : 0.;
         const float span = .5f * brush.width * blend.span;
         const float length = .5f * brush.width * blend.length;
@@ -3007,8 +3018,10 @@ struct Engine {
                 Cell &cell = canvas[size_t(y) * w + x];
                 if (RidgeFlow::height(cell) <= 0) continue;
                 const float rx = (x + .5f) * pitch - px, ry = (y + .5f) * pitch - py;
-                const float across = (ux * ry - uy * rx) / span;
-                const float along = (ux * rx + uy * ry) / length;
+                const float across = blend.barrel_aligned
+                    ? float((barrel_x * rx + barrel_y * ry) / span) : (ux * ry - uy * rx) / span;
+                const float along = blend.barrel_aligned
+                    ? float((-barrel_y * rx + barrel_x * ry) / length) : (ux * rx + uy * ry) / length;
                 const float opening = fractional
                     ? std::max(0.f, 1.f - across * across) * std::max(0.f, 1.f - along * along)
                     : 1.f - across * across - along * along;
@@ -3018,8 +3031,10 @@ struct Engine {
                 if (mobile <= 0) continue;
                 const double weight = std::pow(opening, blend.falloff);
                 const double shift = fractional ? forward_shift : double(blend.travel_gain) * pose.pressure * weight;
-                const double dest_x = std::clamp(x + shift * dx / pitch, 0., double(w - 1));
-                const double dest_y = std::clamp(y + shift * dy / pitch, 0., double(h - 1));
+                // A barrel-aligned contact has a signed transverse component in the travel frame.
+                const double sideways = blend.barrel_aligned ? BrushBlend::lateral_share * shift * swept * lateral_axis : 0.;
+                const double dest_x = std::clamp(x + (shift * dx - uy * sideways) / pitch, 0., double(w - 1));
+                const double dest_y = std::clamp(y + (shift * dy + ux * sideways) / pitch, 0., double(h - 1));
                 if (dest_x == x && dest_y == y) continue;
                 transfers.push_back({dest_x, dest_y, {}, {}});
                 auto &parcel = transfers.back();
@@ -3027,15 +3042,22 @@ struct Engine {
                 // The destination is a fixed reach ahead at constant pressure.
                 const double contacted = fractional
                     ? -std::expm1(-blend.transfer_rate * pose.pressure * weight * swept / brush.width) : 1.;
-                take_displacement(x, y, mobile * contacted, t, parcel.older, parcel.fresh);
+                const double accessible = traction > 0. ? -traction * std::expm1(-mobile / traction) : mobile;
+                take_displacement(x, y, accessible * contacted, t, parcel.older, parcel.fresh);
             }
         }
-        for (const auto &parcel : transfers) {
-            const int x = int(parcel.col), y = int(parcel.row);
-            const double fx = parcel.col - x, fy = parcel.row - y;
+        // Split the same withdrawn paint around its mean destination. A spread
+        // in reach avoids stamping each forward hop at a single distance.
+        const double spread = blend.barrel_aligned ? .225 : 0.;
+        const double step = forward_shift * swept * spread / pitch;
+        const auto receive_parcel = [&](const auto &parcel, double offset, double scale) {
+            const double col = std::clamp(parcel.col + ux * offset, 0., double(w - 1));
+            const double row = std::clamp(parcel.row + uy * offset, 0., double(h - 1));
+            const int x = int(col), y = int(row);
+            const double fx = col - x, fy = row - y;
             for (int iy = 0; iy <= 1; ++iy) {
                 for (int ix = 0; ix <= 1; ++ix) {
-                    const double share = (ix ? fx : 1. - fx) * (iy ? fy : 1. - fy);
+                    const double share = (ix ? fx : 1. - fx) * (iy ? fy : 1. - fy) * scale;
                     if (share <= 0) continue;
                     receive_displacement(x + ix, y + iy, parcel.older, share, false, t, distance, brush.width);
                     receive_displacement(x + ix, y + iy, parcel.fresh, share, true, t, distance, brush.width);
@@ -3044,6 +3066,15 @@ struct Engine {
                                       (parcel.older.amount + parcel.fresh.amount) * share * cell_area,
                                       (parcel.older.tag + parcel.fresh.tag) * share * cell_area);
                 }
+            }
+        };
+        for (const auto &parcel : transfers) {
+            if (step == 0.) {
+                receive_parcel(parcel, 0., 1.);
+            } else {
+                receive_parcel(parcel, -step, .25);
+                receive_parcel(parcel, 0., .50);
+                receive_parcel(parcel, step, .25);
             }
         }
     }
@@ -3071,11 +3102,13 @@ struct Engine {
               uy = swept > 0.0001f ? dy / swept : 0;
 
         float edge_lag = 0.f;
-        if (b.head == BrushHead::settling_flat) {
+        if (uses_seating(b.head)) {
             if (history.flat_command < 0 || pressure <= 0 || !history.down) {
                 history.flat_seated = pressure;
             } else {
-                const double k = std::max(0., p.ms - history.previous_ms) / SettlingFlat::seating_ms;
+                const double k = b.head == BrushHead::motion_flat
+                    ? double(swept) / (b.width * SettlingFlat::seating_widths)
+                    : std::max(0., p.ms - history.previous_ms) / SettlingFlat::seating_ms;
                 if (k > 0) {
                     const double response = -std::expm1(-k);
                     history.flat_seated += (history.flat_command - history.flat_seated) * response
@@ -3231,7 +3264,7 @@ struct Engine {
             if (is_oil_flat(b.head) && OilFlatToe::seat_offset > 0.f) {
                 // A laid-over flat initially presents its wet end behind the ferrule.
                 // After touchdown, its material-length offset relaxes with travel.
-                const float seating = b.head == BrushHead::settling_flat ? SettlingFlat::seat
+                const float seating = uses_seating(b.head) ? SettlingFlat::seat
                                       : is_turning_flat(b.head) ? FlatTurn::seat : 1.f;
                 const float offset = b.width * OilFlatToe::seat_offset * seating
                                    * std::exp(-distance / (b.width * OilFlatToe::seat_length));
@@ -3532,7 +3565,8 @@ struct Engine {
         for (int i = 1; i < count; ++i) {
             const Pose &a = poses[i - 1], &z = poses[i];
             double dx = z.x - a.x, dy = z.y - a.y;
-            double turn = b.head == BrushHead::liner ? 0. : std::remainder(z.angle - a.angle, 360.0);
+            double turn = b.head == BrushHead::liner && !b.blend.barrel_aligned
+                ? 0. : std::remainder(z.angle - a.angle, 360.0);
             double length = std::hypot(dx, dy);
             if (b.follows_stroke()) {
                 if (a.pressure > 0 || z.pressure > 0)
@@ -3540,7 +3574,9 @@ struct Engine {
                 if (history.has_path_normal())
                     turn = 0.;
             }
-            double sweep = length + std::abs(turn) * pi / 180.0 * b.width * .52 +
+            const bool stationary_flat = b.head == BrushHead::motion_flat && a.pressure > 0. && z.pressure > 0.
+                && length == 0. && turn == 0. && a.lean == z.lean;
+            double sweep = stationary_flat ? 0. : length + std::abs(turn) * pi / 180.0 * b.width * .52 +
                            std::abs(z.pressure - a.pressure) * b.width * .32 +
                            std::abs(z.lean - a.lean) * b.width * .12;
             int n = std::max(1, int(std::ceil(sweep / .72)));
@@ -3578,9 +3614,20 @@ struct Engine {
                 float step_y = timed ? float(dy*fraction) : float(dy/n);
                 distance += advance;
                 ridge.advance(canvas, time + p.ms * .001, open_seconds);
-                feed_until(b, time + p.ms * .001);
-                sample(b, history, p, distance, advance, step_x, step_y,
-                       float(time + p.ms * .001), start_ms, air_only);
+                if (stationary_flat) {
+                    // A loaded Flat needs motion to pay paint. The next moving
+                    // segment still starts at the pressure in the recorded pose.
+                    b.feed_time = time + p.ms * .001;
+                    current_pose_ms = start_ms + p.ms;
+                    last_sample_time = float(time + p.ms * .001);
+                    if (trace) trace->ms = current_pose_ms;
+                    history.previous_ms = p.ms;
+                    history.flat_command = float(p.pressure);
+                } else {
+                    feed_until(b, time + p.ms * .001);
+                    sample(b, history, p, distance, advance, step_x, step_y,
+                           float(time + p.ms * .001), start_ms, air_only);
+                }
                 bool last = timed ? f == 1. : k == n;
                 if (contact_canvas_tint && last && z.pressure == 0. && i != count - 1) {
                     // A lift can end the tint sample without restarting mechanical contact.
@@ -3899,7 +3946,7 @@ int bp_add_profile_brush(Engine *e, float width, uint32_t seed, float compliance
 }
 int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
                        float splay_response, float density, int head) {
-    if (head < int(BrushHead::round) || head > int(BrushHead::settling_flat))
+    if (head < int(BrushHead::round) || head > int(BrushHead::motion_flat))
         return -1;
     try {
         return e->add_brush(width, seed, compliance, splay_response, density, BrushHead(head));
@@ -3916,6 +3963,9 @@ void bp_set_brush_tint(Engine *e, int tool) {
 }
 void bp_set_brush_blend_rate(Engine *e, int tool, float rate) {
     e->brushes[tool].blend.transfer_rate = rate;
+}
+void bp_set_brush_blend_barrel(Engine *e, int tool) {
+    e->brushes[tool].blend.barrel_aligned = true;
 }
 void bp_load(Engine *e, int tool, uint32_t color, float amount, float lo, float hi, int replace,
              float feather, float tracer) {
@@ -3973,7 +4023,7 @@ int bp_add_wet_tool(Engine *e, int kind, double width, double depth, double capa
 #ifdef BRISTLE_SPONGE_CONTACT
     available |= kind == 2;
 #endif
-    if (!available || knife_profile < 0 || knife_profile > 2 || (kind != 0 && knife_profile != 0)) return -1;
+    if (!available || knife_profile < 0 || knife_profile > knife_oil_smooth_v3 || (kind != 0 && knife_profile != 0)) return -1;
     if (proportional_pickup && kind != 1) return -1;
     e->wet_tools.push_back({kind,width,depth,capacity,pattern_seed,{},knife_profile,profile_flex_um,
                             proportional_pickup != 0,{}});

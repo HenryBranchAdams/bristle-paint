@@ -2,12 +2,13 @@
 from contextlib import closing
 from importlib.util import find_spec
 import json
+from math import sqrt
 from pathlib import Path
 import shlex
 from tempfile import TemporaryDirectory
 import unittest
 
-from test_brush_heads import config_of, coupon
+from test_brush_heads import Engine, config_of, coupon
 from test_painter_setup import exchange
 from test_relief_replay import cli
 from test_setup_discovery import offline
@@ -16,9 +17,52 @@ import paint
 
 BLEND = dict(version=1, span=1, length=.7, travel_gain=.7, falloff=2, leading_bias=.2)
 FRACTIONAL = dict(BLEND, version=2, travel_gain=.37, transfer_rate=12.4)
+DIRECTIONAL = dict(FRACTIONAL, version=3)
 
 
 class BrushBlend(unittest.TestCase):
+    def test_directional_blend_turns_the_contact_and_lateral_transfer_with_the_barrel(self):
+        document = coupon()
+        document["brushes"] = {"stamp": 16, "blend": 25}
+        document["brush_blend"] = {"blend": dict(DIRECTIONAL, span=.284, length=.904,
+                                                travel_gain=.3085, falloff=.38, leading_bias=-.955)}
+        receiver = (25, 12, 40, 18)
+        left, _, width, _ = receiver
+
+        def measure(angle):
+            with Engine(document) as engine:
+                engine.apply({"op": "load", "brush": "stamp", "amount": .95, "color": "#425d62", "tracer": 1})
+                engine.apply({"op": "stroke", "brush": "stamp", "points": [
+                    [0, 11, 45, .65, 90], [170, 76, 45, .65, 90], [200, 88, 45, 0, 90]]})
+                before = engine.surface("amount", receiver)
+                engine.apply({"op": "stroke", "brush": "blend", "points": [
+                    [0, 45, 45, .52, angle], [60, 45, 36, .52, angle],
+                    [155, 45, 19, .52, angle], [170, 45, 19, 0, angle]]})
+                gained = [max(0., b-a) for a, b in zip(before, engine.surface("amount", receiver))]
+                center = sum((i % width + left + .5 - 45) * value for i, value in enumerate(gained)) / sum(gained)
+                return center, gained
+
+        forward, forward_gain = measure(0)
+        reversed_barrel, _ = measure(180)
+        sideways, sideways_gain = measure(90)
+        self.assertGreater(forward, .5)
+        self.assertLess(reversed_barrel, -.5)
+        self.assertAlmostEqual(sideways, 0., delta=.1)
+        self.assertGreater(sum(value > .001 for value in sideways_gain), sum(value > .001 for value in forward_gain))
+        # Exclude the first and last two rows of the receiving strip. Fixed-hop
+        # banding produces a large second difference in the remaining profile.
+        rows = [sum(forward_gain[i:i + width]) for i in range(2 * width, len(forward_gain) - 2 * width, width)]
+        curvature = [a - 2*b + c for a, b, c in zip(rows, rows[1:], rows[2:])]
+        relative_curvature = sqrt(sum(v*v for v in curvature) / len(curvature)) / (sum(rows) / len(rows))
+        self.assertLess(relative_curvature, .05)
+
+    def test_released_history_cannot_claim_directional_blend(self):
+        config = {"canvas": {}, "brush_blend": {"flat": DIRECTIONAL}}
+        for build in (paint.STABLE_RELEASE_ENGINE, paint.REPLAY_PERFORMANCE_ENGINE):
+            with self.subTest(build=build), self.assertRaisesRegex(ValueError, "Brush Blend version 3"):
+                paint.validate_saved_setup(config, build)
+        paint.validate_saved_setup(config, paint.EXPERIMENTAL_OIL_TOOLS_ENGINE)
+
     def test_saved_config_and_public_schema_enforce_the_same_controls(self):
         document = {"format": "bristle-paint/2", "canvas": {"width": 24, "height": 24}}
         validator = None
@@ -27,15 +71,15 @@ class BrushBlend(unittest.TestCase):
             validator = Draft202012Validator(offline({"configuration": "study"})["input_schema"])
         bounds = {"span": (.15, 4), "length": (.15, 4), "travel_gain": (.001, 16),
                   "falloff": (.10, 8), "leading_bias": (-1, 1)}
-        for spec in (BLEND, FRACTIONAL, dict(FRACTIONAL, transfer_rate=.01), dict(FRACTIONAL, transfer_rate=32),
+        for spec in (BLEND, FRACTIONAL, DIRECTIONAL, dict(FRACTIONAL, transfer_rate=.01), dict(FRACTIONAL, transfer_rate=32),
                      *(dict(BLEND, **{field: value}) for field, limits in bounds.items() for value in limits)):
             doc = dict(document, brush_blend={"flat": spec})
             with self.subTest(spec=spec):
                 if validator is not None:
                     validator.validate(doc)
                 self.assertEqual(config_of(doc)["brush_blend"], {"flat": spec})
-        invalid = [dict(BLEND, version=2), dict(BLEND, version=True), dict(BLEND, pressure_gain=1),
-                   dict(BLEND, transfer_rate=2), dict(FRACTIONAL, version=3),
+        invalid = [dict(BLEND, version=2), dict(BLEND, version=3), dict(BLEND, version=True), dict(BLEND, pressure_gain=1),
+                   dict(BLEND, transfer_rate=2), dict(FRACTIONAL, version=4),
                    *(dict(FRACTIONAL, transfer_rate=value) for value in (0, .009, 32.001, True))]
         for field in BLEND:
             invalid.append({key: value for key, value in BLEND.items() if key != field})
@@ -72,7 +116,7 @@ class BrushBlend(unittest.TestCase):
                         self.assertEqual(recovery[2:], ["capabilities", "--configuration", kind, "--field", lookup])
                         card = json.loads(cli(*recovery[2:]).stdout)
                         self.assertEqual(card["field"], lookup)
-                        self.assertIn("Version 2 only", card["input_schema"]["description"])
+                        self.assertIn("Versions 2 and 3", card["input_schema"]["description"])
 
     def test_named_blend_is_discoverable_after_setup_export_and_import(self):
         setting = {"feather": BLEND}

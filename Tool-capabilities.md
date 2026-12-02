@@ -91,15 +91,27 @@ Resume a saved journal with `python3 paint.py serve alternate.sqlite`. To reopen
 
 Set paint limits wet pickup. Continuous pressed brush returns remain experimental, so verify actual pickup before relying on carry. Dry graphite or charcoal and removal of set paint are deferred. [Wet recipe controls](evaluation/wet-recipes/README.md#diagnose-a-weak-result) · [Tool roadmap](outputs/paint-physics/Roadmap.md)
 
+## Seat a Flat through travel
+
+Select `"brush_heads":{"flat":"oil-flat-v4"}` in a fresh kit or study. This experimental head seats as the brush travels. Changing pressure alone while the brush is held down at a fixed position, barrel angle and lean pauses paint transfer. The next moving segment starts at the recorded pressure.
+
+## Use the directional oil knife
+
+To try the experimental directional oil knife, set a named knife's `profile` to `oil_smooth` when creating a journal with `--setup` or `--study`. The contact toe widens as the blade inclines. Version 2 meters oil across the rounded film on the moving blade. Version 3 leaves a lighter heel on moderately pressed pulls and uses the configured depth to scale the contact toe. Versions 1 and 2 derive the toe from the width. Omitting `profile_version` selects version 1. The normal knife stroke controls supply angle and signed lean.
+
+```json
+{"blade":{"kind":"knife","width":40,"depth":14,"capacity":2400,"profile":"oil_smooth","profile_version":3}}
+```
+
 ## Blend workable paint with a brush
 
-In a fresh `--setup` kit or `bristle-paint/2` study, give a name in `brushes` a `brush_blend` entry. `span` and `length` are the contact width and length in nominal brush diameters. Higher `falloff` confines movement closer to the contact center. Positive `leading_bias` shifts the contact forward by a fraction of its half-length. Version 1 scales each step's paint movement by `travel_gain`. Version 2 uses `travel_gain` as forward reach in brush diameters at full pressure, and requires `transfer_rate` to meter how much of the mobile paint moves as the brush travels. Use `python3 paint.py capabilities --configuration setup --field brush_blend` for the bounds.
+In a fresh `--setup` kit or `bristle-paint/2` study, give a name in `brushes` a `brush_blend` entry. `span` and `length` are the contact width and length in nominal brush diameters. Higher `falloff` confines movement closer to the contact center. Positive `leading_bias` shifts the contact forward by a fraction of its half-length. Version 1 scales each step's paint movement by `travel_gain`. Versions 2 and 3 use `travel_gain` as forward reach in brush diameters at full pressure, and require `transfer_rate` to meter how much mobile paint moves. Use `python3 paint.py capabilities --configuration setup --field brush_blend` for the bounds.
 
 ```json
 {"brushes":{"flat":60,"blend":28},"brush_blend":{"blend":{"version":1,"span":1,"length":0.7,"travel_gain":0.7,"falloff":2,"leading_bias":0.2}}}
 ```
 
-Lay down oil with `flat`, then send a normal `stroke` naming `blend`. The contact follows the direction of travel. It redistributes workable paint already on the canvas, and any retained paint stays on the brush. A stationary hold or a pass over blank canvas leaves the paint in place.
+Lay down oil with `flat`, then send a normal `stroke` naming `blend`. Versions 1 and 2 orient the contact with travel. The experimental version 3 measures `span` along the barrel angle and `length` across it. `leading_bias` still shifts contact along travel by a fraction of half the configured `length`. Turning the barrel can broaden contact and push paint to one side. Version 3 spreads each transfer around its forward destination to reduce crosswise bands. A calibrated thickness scale enables a finite wet contact depth. Brush Blend redistributes workable canvas paint, keeps paint already on the brush in its store, and needs movement to act.
 
 ## Tint a brush on lift
 

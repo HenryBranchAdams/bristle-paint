@@ -59,8 +59,13 @@ PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe24
 PRE_SETTLING_FLAT_ENGINE = "5496cc52b92a39d6fa999e3890e80df81bc3f516c220909109d3d85c4a3b7ed6"
 PRE_CAST_SHADOW_ENGINE = "8c0a5eaea96566a9ff67cf5eb124c9750797faa19960d6da82a7efb93659afd9"
 PRE_DEFAULT_FINISH_ENGINE = "05efbcd8cb5d4337fc7b3fbcd672d44138f340f59e1ca94c17d2a3345af86d4d"
-# Stable release before the exact contact and display optimizations.
-PRE_PERFORMANCE_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b1df0f3cb8b"
+STABLE_RELEASE_ENGINE = "7e8ede5e2d099d811aabc3964a46967293ceee1ef35309c6cd891b1df0f3cb8b"
+# The replay optimizations retained the stable tool set. The oil-tools branch
+# could also save Flat v4, directional Blend and all three oil_smooth knives.
+REPLAY_PERFORMANCE_ENGINE = "4c224cc88970995d828c8c85da2f1f526f48aced43de7839a9ac0dbae70e9a6d"
+EXPERIMENTAL_OIL_TOOLS_ENGINE = "3191b39a21d4ac46b2eb2ee34c693d713d8739ba031ea80c4952f4f01ddc998f"
+OIL_SMOOTH_V1_STUDY_ENGINE = "e513fc30a356f3e6839010ccfa0579e96f874279941cae6986a93c03602aadc1"
+OIL_SMOOTH_V2_STUDY_ENGINE = "502e98682b0e8250fa78e22d6c489837656e120b03c78549c0251406ef740639"
 OIL_HEAD_JOURNAL_ENGINES = ("eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b",)
 
 # BRAYER_JOURNAL_ENGINES covers builds with brayers that predate named brush heads.
@@ -343,7 +348,19 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 
 
 def validate_saved_setup(config, saved_engine):
-    if saved_engine in (ENGINE_ID, PRE_PERFORMANCE_ENGINE):
+    if saved_engine in (ENGINE_ID, EXPERIMENTAL_OIL_TOOLS_ENGINE):
+        return
+    if "oil-flat-v4" in config.get("brush_heads", {}).values():
+        raise ValueError("session configuration uses oil-flat-v4 unavailable in its saved kernel")
+    if any(blend.get("version") == runtime.BRUSH_BLEND_DIRECTIONAL_VERSION
+           for blend in config.get("brush_blend", {}).values()):
+        raise ValueError("session configuration uses Brush Blend version 3 unavailable in its saved kernel")
+    knife_history_limit = {OIL_SMOOTH_V1_STUDY_ENGINE: 1, OIL_SMOOTH_V2_STUDY_ENGINE: 2}.get(saved_engine, 0)
+    if any(spec.get("profile") == runtime.KNIFE_OIL_SMOOTH_PROFILE
+           and spec.get("profile_version", 1) > knife_history_limit
+           for spec in config.get("tools", {}).values()):
+        raise ValueError("session configuration uses an oil_smooth knife unavailable in its saved kernel")
+    if saved_engine in (STABLE_RELEASE_ENGINE, REPLAY_PERFORMANCE_ENGINE):
         return
     if "light" in config["canvas"] and "ground_map" not in config["canvas"]:
         raise ValueError("session configuration uses unmapped lighting unavailable in its saved kernel")
@@ -351,12 +368,12 @@ def validate_saved_setup(config, saved_engine):
         raise ValueError("session configuration uses ground_gain unavailable in its saved kernel")
     if saved_engine == PRE_DEFAULT_FINISH_ENGINE:
         return
-    if saved_engine not in (PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
+    if not knife_history_limit and saved_engine not in (PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
                             *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
     if "cast_shadow" in config["canvas"].get("light", {}):
         raise ValueError("session configuration uses cast_shadow unavailable in its saved kernel")
-    if saved_engine == PRE_CAST_SHADOW_ENGINE:
+    if knife_history_limit or saved_engine == PRE_CAST_SHADOW_ENGINE:
         return
     if "oil_film_response" in config:
         raise ValueError("session configuration uses oil_film_response unavailable in its saved kernel")

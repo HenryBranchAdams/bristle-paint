@@ -102,7 +102,7 @@ bool restart_payload(Engine &e, RestartStream &out, uint64_t *sections) {
     const bool has_brayer = std::any_of(e.wet_tools.begin(),e.wet_tools.end(),
                                        [](const WetTool &tool) { return tool.kind == brayer_kind; });
     const bool has_settling_flat = std::any_of(e.brushes.begin(), e.brushes.end(),
-        [](const Brush &brush) { return brush.head == BrushHead::settling_flat; });
+        [](const Brush &brush) { return uses_seating(brush.head); });
     const uint32_t version = (has_brayer ? 6u : 5u) + (e.film_backings.empty() ? 0u : 8u)
                            + (has_settling_flat ? 4u : 0u);
     std::array<uint32_t, 10> expected = {0x42525354, version, uint32_t(e.w), uint32_t(e.h), e.seed,

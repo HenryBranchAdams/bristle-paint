@@ -119,6 +119,8 @@
             return;
         }
 #endif
+        const bool oil_smooth = tool.oil_smooth_knife();
+        double film_age_ms = 0., film_distance = 0., held_pressure = 0.;
         auto advance = [&](const Pose &previous, const Pose &pose) {
             const double now = start + pose.ms*.001;
             ridge.advance(canvas,now,open_seconds);
@@ -127,7 +129,20 @@
             WetToolStep step{previous,pose,now,pose.ms-previous.ms,
                              std::hypot(pose.x-previous.x,pose.y-previous.y),previous.pressure <= 0};
 #ifdef BRISTLE_KNIFE_CONTACT
-            if (tool.kind == 0) knife_contact(tool,step);
+            if (tool.kind == 0) {
+                if (oil_smooth) {
+                    if (step.touchdown) film_age_ms=film_distance=0.;
+                    film_age_ms+=step.elapsed_ms;
+                    film_distance+=step.distance;
+                    step.bearing_time_ms=film_age_ms;
+                    step.bearing_travel=film_distance;
+                    if (step.touchdown) held_pressure = pose.pressure;
+                    held_pressure = pose.pressure + std::max(0., held_pressure - pose.pressure)
+                        * std::exp(-step.elapsed_ms / 1093.75);
+                    step.held_lip_pressure = held_pressure;
+                }
+                knife_contact(tool,step);
+            }
 #endif
 #ifdef BRISTLE_PAD_CONTACT
             if (tool.kind == 1) pad_contact(tool,step);
@@ -150,7 +165,9 @@
             const bool contact = a.pressure > 0 || b.pressure > 0;
             const double sweep = length + extent * (std::abs(turn)*pi/360.
                 + .3*std::abs(b.pressure-a.pressure) + .2*std::abs(b.lean-a.lean));
-            const int n = contact ? std::max(int(std::ceil(sweep/.72)),
+            const bool feathered_knife = oil_smooth && (a.lean != 0. || b.lean != 0.);
+            const double sample_span = feathered_knife ? .36 : .72;
+            const int n = contact ? std::max(int(std::ceil(sweep/sample_span)),
                 int(std::ceil(std::clamp(span/12.5,1.,64.)))) : 1;
             Pose prior = a;
             for (int j=1; j<=n; ++j) {

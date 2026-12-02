@@ -1,0 +1,370 @@
+{
+  "registered": "2026-12-02T07:31:52.494985+00:00",
+  "engine": "4bb234e3e08314fdb5dd9422dee7b55113c56b94c8ca6d828b1edcbf386bf399",
+  "modes": {
+    "barrel": 0.0,
+    "dispersed": 0.225
+  },
+  "predictions": {
+    "north-18-p46": {
+      "controls": {
+        "source_oiliness": 15,
+        "source_loading": 70,
+        "rest_ms": 7000,
+        "probe_poses": [
+          [
+            0,
+            145,
+            118,
+            0.46,
+            18
+          ],
+          [
+            40,
+            145,
+            102,
+            0.46,
+            18
+          ],
+          [
+            85,
+            145,
+            84,
+            0.46,
+            18
+          ],
+          [
+            125,
+            145,
+            68,
+            0.46,
+            18
+          ],
+          [
+            128,
+            145,
+            68,
+            0.0,
+            18
+          ]
+        ],
+        "analysis_roi": {
+          "white_receiving_strip": [
+            115,
+            70,
+            61,
+            28
+          ],
+          "untouched_downstream_guard": [
+            112,
+            0,
+            66,
+            31
+          ],
+          "donor_guard": [
+            67,
+            91,
+            46,
+            55
+          ]
+        }
+      },
+      "models": {
+        "barrel": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "15bd72164494e5bb4388f917b77b15b0a8d2b328c1acf2e1958334cf4f79c544",
+            "cross-layer": "0b2a2dcb4c283f4ea41c648beec185e20c0ac86d523d3a90db2c28b1461979a4",
+            "free_surface_um": "d9299780e6b91c7e1e54f6902ba46089d8a1fa6ceef44d59b89b933dd3216422"
+          },
+          "curvature": 0.11249673525058965,
+          "donor_loss": 56.147170203431315,
+          "balance_error": 0.000175
+        },
+        "dispersed": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "97a0322c5e6b5a9a5e7ca362ef75ae472e678c5b371e4a70d431ab0f85f1f56a",
+            "cross-layer": "f07156b99d1abd12d4f34d2b0c29b1ca5b6dfb0ddcd76400df879b78279418d1",
+            "free_surface_um": "40bff7a7cfcc236e89489561c285d64c2f01f3a7d6a671085fdf3eb8fcf44bad"
+          },
+          "curvature": 0.017675281770177825,
+          "donor_loss": 55.31020389313506,
+          "balance_error": 0.000175
+        }
+      }
+    },
+    "south-152-p68": {
+      "controls": {
+        "source_oiliness": 15,
+        "source_loading": 70,
+        "rest_ms": 7000,
+        "probe_poses": [
+          [
+            0,
+            145,
+            118,
+            0.68,
+            152
+          ],
+          [
+            40,
+            145,
+            134,
+            0.68,
+            152
+          ],
+          [
+            85,
+            145,
+            152,
+            0.68,
+            152
+          ],
+          [
+            125,
+            145,
+            168,
+            0.68,
+            152
+          ],
+          [
+            128,
+            145,
+            168,
+            0.0,
+            152
+          ]
+        ],
+        "analysis_roi": {
+          "white_receiving_strip": [
+            115,
+            139,
+            61,
+            28
+          ],
+          "untouched_downstream_guard": [
+            112,
+            206,
+            66,
+            31
+          ],
+          "donor_guard": [
+            67,
+            91,
+            46,
+            55
+          ]
+        }
+      },
+      "models": {
+        "barrel": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "bb853071e2214d9545c8c59285f8deb2b050cafca75861389145ae8a98ec0077",
+            "cross-layer": "d5e916a4bd5fbaba51e96232c869226627ffc544de4ab2c67f8a51fd78805c2e",
+            "free_surface_um": "b6d4b6a5fa93420cea07852675d646e6c14a0fad574f009bc4748ec15fe4e6ab"
+          },
+          "curvature": 0.10624565942493591,
+          "donor_loss": 110.25487796430139,
+          "balance_error": 0.000175
+        },
+        "dispersed": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "b27e1484e4a7a1520da1c8ff5a1c797e301ceed452dcdc4c27bf0814598e6f80",
+            "cross-layer": "c10d7cb129f33839ab0ff2d68f8c41b4b7e3a63ccd4e672e65b86f16f3b44f96",
+            "free_surface_um": "c8f398b33dae668b1a87c2581d21d5682f4dee8f29300ca99e3e1912fbe1122a"
+          },
+          "curvature": 0.015202592852563071,
+          "donor_loss": 109.16050523010136,
+          "balance_error": 0.000175
+        }
+      }
+    },
+    "north-229-p63": {
+      "controls": {
+        "source_oiliness": 15,
+        "source_loading": 70,
+        "rest_ms": 7000,
+        "probe_poses": [
+          [
+            0,
+            145,
+            118,
+            0.63,
+            229
+          ],
+          [
+            40,
+            145,
+            102,
+            0.63,
+            229
+          ],
+          [
+            85,
+            145,
+            84,
+            0.63,
+            229
+          ],
+          [
+            125,
+            145,
+            68,
+            0.63,
+            229
+          ],
+          [
+            128,
+            145,
+            68,
+            0.0,
+            229
+          ]
+        ],
+        "analysis_roi": {
+          "white_receiving_strip": [
+            115,
+            70,
+            61,
+            28
+          ],
+          "untouched_downstream_guard": [
+            112,
+            0,
+            66,
+            31
+          ],
+          "donor_guard": [
+            67,
+            91,
+            46,
+            55
+          ]
+        }
+      },
+      "models": {
+        "barrel": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "e3533c0f57d5bb4c1e767d5358c365f05b490b3f9cb3b8d6718226a81e81ee55",
+            "cross-layer": "2fd0dbed2b68420d0913945328b52964e735233d82d0a3180d3705156c363b63",
+            "free_surface_um": "00a602e0a659068e61faec8cd4e8fe5016a40fa8bc7e8f5cde2f92ed19e4c90b"
+          },
+          "curvature": 0.15590206318590988,
+          "donor_loss": 94.0105872029926,
+          "balance_error": 0.000175
+        },
+        "dispersed": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "4a8e1e0ff7718decd96b7d46f40ac4c56b6216534cbd366b7be97dd3d0728f53",
+            "cross-layer": "9ab8de25dfb1c5f559ce65176f5ad8b7eaf24ae1e3d44af3be3b8bd823ff7aeb",
+            "free_surface_um": "87de784b85f1773b840b6f78c94712c11f23e7c31f28f9946d2307c11f62ed36"
+          },
+          "curvature": 0.015195027396923673,
+          "donor_loss": 92.75325005195465,
+          "balance_error": 0.000175
+        }
+      }
+    },
+    "south-65-p55": {
+      "controls": {
+        "source_oiliness": 15,
+        "source_loading": 70,
+        "rest_ms": 7000,
+        "probe_poses": [
+          [
+            0,
+            145,
+            118,
+            0.55,
+            65
+          ],
+          [
+            40,
+            145,
+            134,
+            0.55,
+            65
+          ],
+          [
+            85,
+            145,
+            152,
+            0.55,
+            65
+          ],
+          [
+            125,
+            145,
+            168,
+            0.55,
+            65
+          ],
+          [
+            128,
+            145,
+            168,
+            0.0,
+            65
+          ]
+        ],
+        "analysis_roi": {
+          "white_receiving_strip": [
+            115,
+            139,
+            61,
+            28
+          ],
+          "untouched_downstream_guard": [
+            112,
+            206,
+            66,
+            31
+          ],
+          "donor_guard": [
+            67,
+            91,
+            46,
+            55
+          ]
+        }
+      },
+      "models": {
+        "barrel": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "415ab2646b877c383e8c10de22b8aeec5ad96b3caf8c8163ea99cdb4a105f8bc",
+            "cross-layer": "f6562231195e623ac6a8bc59f7ec1b80a237b183b4c8bfcaee27f2b278d88105",
+            "free_surface_um": "3a94bfce042c5dfb5ee4ca5c1bcd909a81d8aea9a47d52552c7e740ed7af3f02"
+          },
+          "curvature": 0.1676688881622777,
+          "donor_loss": 74.29332440483063,
+          "balance_error": 0.000175
+        },
+        "dispersed": {
+          "digests": {
+            "post-finished": "88871df114372616558a378c39957baca8147f451b69fb4d61198aeaa13651aa",
+            "post-layer": "11abd54c8f8706a100df8e3dd713b95cbe2c2d8212aa3f96efb25102c3565ec7",
+            "cross-finished": "15b4c8efc101b2651b5cc9d7fa6621ea0c1d667c38e0524eebe24b3135aba363",
+            "cross-layer": "447cf99c8b3757cc01f9d5f31e6c189ebc2dd3ae94be90729cabe1e21c9f1349",
+            "free_surface_um": "3863b17126064bd9f342d02e980321272ab5e0898186c70dadc1d30124b1e820"
+          },
+          "curvature": 0.02233095879905315,
+          "donor_loss": 73.64717020343132,
+          "balance_error": 0.000175
+        }
+      }
+    }
+  }
+}

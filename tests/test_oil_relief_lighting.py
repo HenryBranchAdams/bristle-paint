@@ -14,7 +14,7 @@ from zipfile import ZipFile
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
 from engine import default_surface_light, png
-from paint import (PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, PRE_PERFORMANCE_ENGINE,
+from paint import (PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, STABLE_RELEASE_ENGINE,
                    Session, new_session, validate_saved_setup)
 from replay_ground import registration
 
@@ -33,13 +33,13 @@ class OilReliefLighting(unittest.TestCase):
         wait = dict(op="wait", seconds=.2)
         with TemporaryDirectory() as folder:
             journal = Path(folder) / "stable.sqlite"
-            with patch("paint.ENGINE_ID", PRE_PERFORMANCE_ENGINE):
+            with patch("paint.ENGINE_ID", STABLE_RELEASE_ENGINE):
                 new_session(journal, doc)
             with closing(Session(journal)) as session, Engine(doc) as reference:
                 observed = session.handle(dict(op="observe"))
                 for action in doc["actions"]:
                     reference.apply(action)
-                self.assertEqual(session.history_engine, PRE_PERFORMANCE_ENGINE)
+                self.assertEqual(session.history_engine, STABLE_RELEASE_ENGINE)
                 self.assertEqual(Path(observed["image"]).read_bytes(), png(reference.pixels()))
                 reply = session.handle(dict(wait, id="rest", if_revision=2,
                                             if_revision_id=observed["revision_id"]))

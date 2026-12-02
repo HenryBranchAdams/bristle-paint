@@ -2,8 +2,9 @@
 import json
 import re
 
-from engine import (BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
-                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL, KNIFE_PROFILES,
+from engine import (BRUSH_BLEND_DIRECTIONAL_VERSION, BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
+                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL,
+                    KNIFE_OIL_SMOOTH_PROFILE, KNIFE_OIL_SMOOTH_VERSIONS, KNIFE_PROFILES,
                     MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
 from journal_discovery import lookup_command
 from studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
@@ -115,9 +116,10 @@ def tool_schemas(scale=None):
         if kind == "knife":
             props["profile"] = dict(type="string", enum=sorted(profiles),
                                     description="Choose card for a fuller band over set relief, or compliant_edge "
-                                                "for a thinner film. Omit for the ordinary blade.")
-            props["profile_version"] = dict(type="integer", const=1, default=1,
-                                            description="Version of the selected knife profile. Requires profile.")
+                                                "for a thinner film. The experimental oil_smooth profile uses directional oil contact "
+                                                "and a wet side rim. Omit for the ordinary blade.")
+            props["profile_version"] = dict(type="integer", enum=list(KNIFE_OIL_SMOOTH_VERSIONS), default=1,
+                                            description="Use version 3 for a rounded film with a lighter heel at moderate pressure. Other profiles use version 1.")
             props["profile_flex_um"] = {"type": "number", "enum": sorted(set(profiles.values())),
                                         "x-unit": "micrometres", "description":
                                         "Flex of the selected edge. Omit to use the profile's fixed flex, "
@@ -125,7 +127,9 @@ def tool_schemas(scale=None):
             schema["dependentRequired"] = {"profile_version": ["profile"], "profile_flex_um": ["profile"]}
             schema["allOf"] = [
                 {"if": {"properties": {"profile": {"const": name}}, "required": ["profile"]},
-                 "then": {"properties": {"profile_flex_um": {"const": flex}}}}
+                 "then": {"properties": {"profile_flex_um": {"const": flex},
+                                         "profile_version": {"enum": list(KNIFE_OIL_SMOOTH_VERSIONS)
+                                                             if name == KNIFE_OIL_SMOOTH_PROFILE else [1]}}}}
                 for name, flex in profiles.items()
             ]
         elif kind == "pad":
@@ -153,39 +157,45 @@ def brush_heads_schema():
                                       "rake-v1 groups the bristles into a row of tufts. fan-v1 spreads the tips into a fan. "
                                       "liner-v1 tapers to a point for narrow oil lines that thin as pressure falls. "
                                       "Oil-flat heads turn with the barrel. oil-flat-v1 seats more of its working edge "
-                                      "under pressure. Versions 2 and 3 open on sideways pulls. Version 3 has a shorter face and seats gradually as pressure rises."),
+                                      "under pressure. Versions 2–4 open on sideways pulls. Version 3 seats with elapsed time. "
+                                      "Version 4 seats with travel and pauses transfer when only pressure changes in place."),
                      maxProperties=64, default={}, examples=[{"flat": "round-v1"}])
 
 
 def brush_blend_schema():
     props = {
-        "version": dict(type="integer", enum=[BRUSH_BLEND_VERSION, BRUSH_BLEND_FRACTIONAL_VERSION],
-                        description="Version 1 moves the local mobile paint. Version 2 sets a transfer rate for it."),
-        "span": quantity("Contact width across the direction of travel.", "nominal brush diameters",
+        "version": dict(type="integer", enum=[BRUSH_BLEND_VERSION, BRUSH_BLEND_FRACTIONAL_VERSION,
+                                             BRUSH_BLEND_DIRECTIONAL_VERSION],
+                        description="Version 1 moves the local mobile paint. Versions 2 and 3 set a transfer rate. "
+                                    "Version 3 orients the contact with barrel angle."),
+        "span": quantity("Contact width across travel in versions 1 and 2. Contact extent along the barrel angle in version 3.", "nominal brush diameters",
                          *BRUSH_BLEND_LIMITS["span"]),
-        "length": quantity("Contact length along the direction of travel.", "nominal brush diameters",
+        "length": quantity("Contact length along travel in versions 1 and 2. Contact extent perpendicular to the barrel angle in version 3.", "nominal brush diameters",
                            *BRUSH_BLEND_LIMITS["length"]),
         "travel_gain": quantity("Scale each travel step in version 1 or set forward reach in brush diameters "
-                                "at full pressure in version 2.", "multiplier",
+                                "at full pressure in versions 2 and 3.", "multiplier",
                                 *BRUSH_BLEND_LIMITS["travel_gain"]),
         "falloff": quantity("Higher values concentrate the contact more strongly toward its center.", "exponent",
                              *BRUSH_BLEND_LIMITS["falloff"]),
         "leading_bias": quantity("Shift the contact center along travel. Positive values reach farther forward.",
                                   "half contact lengths", *BRUSH_BLEND_LIMITS["leading_bias"]),
-        "transfer_rate": quantity("Version 2 only. Set the rate at which the contact moves the mobile paint it crosses.",
+        "transfer_rate": quantity("Versions 2 and 3. Set the rate at which the contact moves the mobile paint it crosses.",
                                   "per brush diameter traveled at full pressure", *BRUSH_BLEND_TRANSFER_RATE),
     }
     spec = dict(version=BRUSH_BLEND_VERSION, span=1, length=.7, travel_gain=.7, falloff=2, leading_bias=.2)
     fractional = dict(version=BRUSH_BLEND_FRACTIONAL_VERSION, span=.25, length=1.5, travel_gain=.37,
                       falloff=.59, leading_bias=-.7, transfer_rate=12.4)
-    version_rule = {"if": {"properties": {"version": {"const": BRUSH_BLEND_FRACTIONAL_VERSION}}},
+    directional = dict(fractional, version=BRUSH_BLEND_DIRECTIONAL_VERSION,
+                       span=.284, length=.904, travel_gain=.3085, falloff=.38, leading_bias=-.955)
+    version_rule = {"if": {"properties": {"version": {"enum": [BRUSH_BLEND_FRACTIONAL_VERSION,
+                                                             BRUSH_BLEND_DIRECTIONAL_VERSION]}}},
                     "then": {"required": ["transfer_rate"]},
                     "else": {"properties": {"transfer_rate": False}}}
     return named_map("Give a configured brush a contact that moves workable paint along the stroke. "
                      "Uses canvas paint and leaves retained brush paint in place. Requires bristle-paint/2.",
                      object_schema("Contact shape and movement for a Brush Blend stroke.", props, spec,
-                                   examples=[spec, fractional], **version_rule),
-                     maxProperties=64, default={}, examples=[{"flat": spec}, {"flat": fractional}])
+                                   examples=[spec, fractional, directional], **version_rule),
+                     maxProperties=64, default={}, examples=[{"flat": spec}, {"flat": fractional}, {"flat": directional}])
 
 
 def brush_tint_schema():
