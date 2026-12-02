@@ -62,18 +62,18 @@ class NativeSurface(unittest.TestCase):
         self.assertEqual(apply(start, decode(data)), end)
 
     def test_single_plane_changes_and_clipped_halo_tile(self):
-        layout = Layout("engine", "kernel", "test", "epoch", (65, 7), (0, 0, 64, 6), 50, 0)
-        self.assertEqual(layout.capture, (0, 0, 65, 7))
+        layout = Layout("engine", "kernel", "test", "epoch", (65, 35), (0, 0, 64, 34), 50, 0)
+        self.assertEqual(layout.capture, (0, 0, 65, 35))
         start = Snapshot(layout, Stamp(0, 0, "0" * 64, 0),
-                         bytes(65 * 7 * 3), bytes(65 * 7 * 4))
+                         bytes(65 * 35 * 3), bytes(65 * 35 * 4))
         stamp = replace(start.stamp, sequence=1)
-        # The final site is outside the view and in a one-column edge tile.
+        # The final site is in the one-column halo tile below an unchanged stripe.
         for end in (replace(start, stamp=stamp, rgb=start.rgb[:-1] + b"\xff"),
                     replace(start, stamp=stamp, height=start.height[:-4] + struct.pack("<f", -0.0))):
             update = decode(encode(make_update(start, end)))
             self.assertEqual(len(update.tiles), 1)
             index, rgb, depth = update.tiles[0]
-            self.assertEqual((index, len(rgb), len(depth)), (2, 21, 28))
+            self.assertEqual((index, len(rgb), len(depth)), (5, 9, 12))
             self.assertEqual(apply(start, update), end)
 
     def test_no_change_recovery_and_replacement(self):
@@ -126,6 +126,7 @@ class NativeSurface(unittest.TestCase):
                       changed(patch, tiles=[0, 3]), changed(patch, tiles=None),
                       changed(patch, base=9), changed(patch, base=True),
                       full[:-4] + struct.pack("<f", float("nan")),
+                      full[:-4] + struct.pack("<f", float("-inf")),
                       patch[:-4] + struct.pack("<f", float("inf"))):
             with self.subTest(prefix=frame[:24], length=len(frame)):
                 with self.assertRaises(SurfaceError):
