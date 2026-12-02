@@ -1,18 +1,70 @@
 """Relight native oil without changing its color or material state."""
+import ctypes as ct
 import json
+import math
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
+from paint import PRE_CAST_SHADOW_ENGINE, validate_saved_setup
 
 
 LAMP = {"model": "oil-relief-v1", "azimuth_deg": 275.6875, "elevation_deg": 59.75,
         "ambient": .39, "slope_gain": 2.08, "wet_depth_um": 11.27}
+SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
+              elevation_high_deg=11, direct_fraction=.63, bias_um=0)
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_existing_journal_can_relight_but_cannot_claim_a_stored_cast_shadow(self):
+        doc = coupon()
+        doc["canvas"]["light"] = LAMP
+        validate_saved_setup(doc, PRE_CAST_SHADOW_ENGINE)
+        doc["canvas"]["light"] = dict(LAMP, cast_shadow=SHADOW)
+        with self.assertRaisesRegex(ValueError, "cast_shadow unavailable"):
+            validate_saved_setup(doc, PRE_CAST_SHADOW_ENGINE)
+
+    def test_raised_edge_blocks_the_expected_fraction_of_the_source_beyond_the_crop(self):
+        # The receiver looks 100 pixels across a level surface to a 20 µm step.
+        # At 1 µm per pixel its horizon slope is exactly 0.2. A negative datum
+        # makes the answer depend on physical height differences.
+        with Engine(coupon()) as engine:
+            height = (ct.c_float * 150)(*([-40] * 120 + [-20] * 30))
+            rgb = (ct.c_uint8 * 3)(255, 255, 255)
+            ok = engine.lib.bp_cast_shadow(height, 150, 1, rgb, 20, 0, 1, 1, 1.,
+                                           0., 0., 5., 15., .8, 0.)
+            self.assertEqual(ok, 1)
+            bottom, top = (math.sin(math.radians(a)) ** 2 for a in (5, 15))
+            blocked = (.2 ** 2 / (1 + .2 ** 2) - bottom) / (top - bottom)
+            expected = round(255 * (1.055 * (1 - .8 * blocked) ** (1 / 2.4) - .055))
+            self.assertEqual(list(rgb), [expected] * 3)
+
+    def test_cast_shadow_changes_bare_receivers_and_preserves_material(self):
+        doc = coupon()
+        doc["canvas"]["paper"] = "#ffffff"
+        lamp = dict(LAMP, cast_shadow=dict(SHADOW, azimuth_halfwidth_deg=12))
+        with Engine(doc) as engine:
+            blank = engine.pixels(albedo=True)[2]
+            self.assertEqual(engine.pixels(light=lamp)[2], blank)
+            for action in dab("stamp", 42, 42, 90) * 3:
+                engine.apply(action)
+            heights = engine.surface("free_surface_um")
+            amount = engine.surface("amount")
+            width, _, color = engine.pixels(albedo=True)
+            reference = engine.pixels(light=LAMP)[2]
+            lit = engine.pixels(light=lamp)[2]
+            bare = [i for i, v in enumerate(amount) if v == 0 and lit[3*i:3*i+3] != reference[3*i:3*i+3]]
+            self.assertTrue(bare)
+            y, x = divmod(bare[len(bare)//2], width)
+            self.assertEqual(engine.pixels((x, y, 1, 1), light=lamp)[2], lit[(y*width+x)*3:(y*width+x+1)*3])
+            for source in (dict(SHADOW, direct_fraction=0), dict(SHADOW, elevation_low_deg=90, elevation_high_deg=90)):
+                self.assertEqual(engine.pixels(light=dict(LAMP, cast_shadow=source))[2], reference)
+            self.assertEqual(color, engine.pixels(albedo=True)[2])
+            self.assertEqual(amount, engine.surface("amount"))
+            self.assertEqual(heights, engine.surface("free_surface_um"))
+
     def test_relight_is_crop_consistent_and_leaves_native_fields_unchanged(self):
         document = coupon()
         document["brush_heads"] = {"stamp": "round-v1"}
@@ -38,20 +90,22 @@ class OilReliefLighting(unittest.TestCase):
             self.assertEqual(engine.pixels((x, y, w, h))[2], expected)
 
     def test_saved_lamp_survives_cold_journal_export_and_render(self):
-        doc = coupon()
-        doc["canvas"]["light"] = LAMP
-        doc["actions"] = dab("stamp", 42, 42, 90)
-        with TemporaryDirectory() as temp:
-            root = Path(temp)
-            source, restored = root / "source.json", root / "restored.json"
-            journal = root / "stroke.sqlite"
-            source.write_text(json.dumps(doc))
-            cli("serve", journal, "--study", source, "--checkpoint-mib", 0, commands='{"op":"quit"}\n')
-            cli("export", journal, restored)
-            self.assertEqual(json.loads(restored.read_text())["canvas"]["light"], LAMP)
-            for label, path in (("source", source), ("restored", restored)):
-                cli("render", path, root / (label + ".png"))
-            self.assertEqual((root / "source.png").read_bytes(), (root / "restored.png").read_bytes())
+        for lamp in (LAMP, dict(LAMP, cast_shadow=SHADOW)):
+            with self.subTest(lamp=lamp):
+                doc = coupon()
+                doc["canvas"]["light"] = lamp
+                doc["actions"] = dab("stamp", 42, 42, 90)
+                with TemporaryDirectory() as temp:
+                    root = Path(temp)
+                    source, restored = root / "source.json", root / "restored.json"
+                    journal = root / "stroke.sqlite"
+                    source.write_text(json.dumps(doc))
+                    cli("serve", journal, "--study", source, "--checkpoint-mib", 0, commands='{"op":"quit"}\n')
+                    cli("export", journal, restored)
+                    self.assertEqual(json.loads(restored.read_text())["canvas"]["light"], doc["canvas"]["light"])
+                    for label, path in (("source", source), ("restored", restored)):
+                        cli("render", path, root / (label + ".png"))
+                    self.assertEqual((root / "source.png").read_bytes(), (root / "restored.png").read_bytes())
 
 
 if __name__ == "__main__":

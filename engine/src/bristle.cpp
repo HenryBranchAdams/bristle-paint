@@ -24,6 +24,7 @@ struct TransferCurve {
     }
 };
 const TransferCurve srgb;
+#include "cast_shadow.hpp"
 
 constexpr float pi = 3.14159265358979323846f;
 float unit(float x) {
@@ -4184,6 +4185,15 @@ void bp_oil_relief_light(const Engine *e, uint8_t *rgb, int x, int y, int w, int
                 rgb[band] = uint8_t(std::lround(std::clamp(rgb[band] + offset, 0., 255.)));
         }
     }
+}
+int bp_cast_shadow(const float *height, int width, int height_px, uint8_t *rgb,
+                   int x, int y, int w, int h, double pitch, double azimuth,
+                   double halfwidth, double low, double high, double direct, double bias) {
+    try {
+        cast_oil_shadow(height, width, height_px, rgb, x, y, w, h, pitch, azimuth,
+                        halfwidth, low, high, direct, bias);
+        return 1;
+    } catch (const std::bad_alloc &) { return 0; }
 }
 // Same cells, layers and material units used by the solver. Observation is read-only.
 void bp_surface(const Engine *e, float *out, int plane, int x, int y, int w, int h) {
