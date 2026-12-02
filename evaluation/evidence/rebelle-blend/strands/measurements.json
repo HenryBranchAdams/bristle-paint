@@ -707,6 +707,8 @@
         "south-65-p55": 5.570177373895163
       },
       "all_scores_pass": true,
+      "mean_score_change": 1.7181540770889043,
+      "mean_score_pass": true,
       "aggregate_donor_error": {
         "v3": 203.17299743690396,
         "v4": 207.8883783222112,
@@ -735,6 +737,8 @@
         "south-65-p55": 5.570177373895163
       },
       "all_scores_pass": true,
+      "mean_score_change": 1.7181540770889043,
+      "mean_score_pass": true,
       "aggregate_donor_error": {
         "v3": 203.17299743690396,
         "v4": 207.8883783222112,

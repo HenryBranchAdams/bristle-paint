@@ -1,19 +1,21 @@
 """Compare an isolated longitudinal Blend prototype with the registered vendor captures."""
 
 import argparse
+from datetime import datetime
 import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-from rebelle_blend import FIXTURES, journal_fields, sample, unpack_reference
+from rebelle_blend import FIELDS, FIXTURES, journal_fields, sample, unpack_reference
 from rebelle_bump import decode_bump
-from score_oil_flat import read_rgb, score
+from score_oil_flat import read_rgb, score, verify
 
 
 STRANDS = FIXTURES / "strands"
@@ -118,7 +120,9 @@ def guard_results(results, single_reach):
         contrast_gap = [1. - abs(candidate - target) / abs(baseline - target) for baseline, candidate, target in
                         zip(old_score["texture"][:2], new_score["texture"][:2], new_score["reference_texture"][:2])]
         donor_change = new_loss / old_loss - 1.
+        mean_change = sum(changes.values()) / len(changes)
         guards.append(dict(score_changes=changes, all_scores_pass=min(changes.values()) >= -.30,
+                           mean_score_change=mean_change, mean_score_pass=mean_change >= 0.,
                            aggregate_donor_error=dict(v3=old_loss, v4=new_loss, relative_change=donor_change,
                                                       passed=donor_change <= .03),
                            band_error_reduction=band_reduction,
@@ -139,6 +143,78 @@ def forecast(output, recipe, fresh):
         measurements["identical_cold_repeat"] = measurements["fields"] == second[label][1]["fields"]
         result[label] = measurements
     return result
+
+
+def fresh_references(fixtures, output, registration):
+    name = registration["case"]
+    case = load(fixtures / "cases.json")["cases"][name]
+    if any(case[field] != registration[field] for field in ("receiver", "poses")):
+        raise ValueError("fresh references differ from the frozen gesture or receiver")
+    repeats = ("1", "2")
+    if set(case["repeats"]) != set(repeats) or set(case["timing"]) != set(repeats):
+        raise ValueError("fresh comparison requires both numbered vendor acquisitions")
+    timings = [case["timing"][repeat] for repeat in repeats]
+    stamps = [datetime.fromisoformat(str(info["acquired_utc"]).replace("Z", "+00:00")) for info in timings]
+    receipts = [str(info["receipt_sha256"]) for info in timings]
+    if (any(stamp.utcoffset() is None for stamp in stamps) or len(set(stamps)) != 2 or
+            any(not re.fullmatch(r"[0-9a-f]{64}", receipt) for receipt in receipts) or len(set(receipts)) != 2):
+        raise ValueError("supply distinct timezone-aware acquisition times and receipt hashes for both vendor runs")
+    references = []
+    with ZipFile(fixtures / "native.zip") as archive:
+        for repeat, timing in zip(repeats, timings):
+            fields = case["repeats"][repeat]
+            bump = {"post-height.exr", "cross-height.exr"}
+            if not isinstance(fields, dict) or set(fields) not in (set(FIELDS), set(FIELDS) | bump):
+                raise ValueError("each vendor repeat needs the four color exports and either both relief exports or neither")
+            folder = output / f"rebelle-{repeat}"
+            unpack_reference(archive, name, repeat, fields, folder)
+            for field in bump & fields.keys():
+                decode_bump((folder / field).read_bytes())
+            stroke, _, _ = sample(folder, registration["receiver"])
+            references.append((stroke, dict(timing=timing, fields=fields)))
+    return references
+
+
+def compare_fresh(fixtures, output, prediction):
+    frozen_path = STRANDS / "forecast.json"
+    frozen = load(frozen_path)
+    pins = ("engine", "native", "registration", "recipe_sha256", "prototype_sha256")
+    if any(prediction[key] != frozen[key] for key in pins):
+        raise ValueError("fresh comparison requires the build and inputs used for the frozen forecast")
+    registration = frozen["registration"]
+    native = output / registration["case"]
+    models = {}
+    for label, expected in frozen["models"].items():
+        arm = prediction["models"][label]
+        if not arm["identical_cold_repeat"] or arm["fields"] != expected["fields"]:
+            raise ValueError(f"fresh comparison requires the frozen native fields for {label}")
+        models[label] = sample(native / "first" / label, registration["receiver"])[0]
+    references = fresh_references(fixtures, native, registration)
+    rows = []
+    for index, (reference, capture) in enumerate(references):
+        vendor_repeat = score(reference, references[1-index][0])
+        measures = {}
+        for label, stroke in models.items():
+            current = score(reference, stroke)
+            measures[label] = dict(score=current, streaks=streaks(stroke, reference.mask),
+                                   absolute_repeat_gates=verify(vendor_repeat, current))
+        old, new = (measures[f"v{v}"]["score"]["components"]["texture"] for v in VERSIONS)
+        contrast = []
+        for i, spacing in enumerate(old["spacing_px"][:2]):
+            count = old["valid_pair_counts"][i]
+            target = old["reference_signature"][i]
+            old_error = abs(old["candidate_signature"][i] - target) if count else None
+            new_error = abs(new["candidate_signature"][i] - target) if count else None
+            contrast.append(dict(spacing_px=spacing, valid_pair_count=count,
+                                 absolute_error=dict(v3=old_error, v4=new_error),
+                                 improved=new_error < old_error if count else None))
+        rows.append(dict(repeat=str(index+1), capture=capture, repeat_score=vendor_repeat,
+                         reference_streaks=streaks(reference, reference.mask), models=measures,
+                         transverse_contrast=contrast))
+    return dict(forecast_sha256=digest(frozen_path),
+                captures_sha256={name: digest(fixtures / name) for name in ("cases.json", "native.zip")},
+                registration=registration, repeats=rows, transverse_contrast_pass=all(
+                    gap["improved"] is True for row in rows for gap in row["transverse_contrast"]))
 
 
 def receiving_sheet(directory, region, output):
@@ -180,7 +256,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--engine-root", type=Path, required=True, help="scratch overlay with the prototype applied")
-    parser.add_argument("--forecast-only", action="store_true", help="replay the registered fresh angle twice")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--forecast-only", action="store_true", help="replay the registered fresh angle twice")
+    mode.add_argument("--fresh-captures", type=Path, help="score the fresh angle against a cases.json and native.zip pair")
     args = parser.parse_args()
     sys.path.insert(0, str(args.engine_root.resolve() / "engine"))
     from engine import ENGINE_ID, NATIVE_ID
@@ -194,6 +272,13 @@ def main():
                       vendor_repeats=0, models=forecast(args.output / fresh["case"], recipe, fresh))
     prediction_path = args.output / "forecast.json"
     prediction_path.write_text(json.dumps(prediction, indent=2, allow_nan=False) + "\n")
+    if args.fresh_captures is not None:
+        try:
+            comparison = compare_fresh(args.fresh_captures, args.output, prediction)
+        except (OSError, ValueError, TypeError, KeyError, BadZipFile) as error:
+            parser.error(str(error))
+        (args.output / "fresh-comparison.json").write_text(json.dumps(comparison, indent=2, allow_nan=False) + "\n")
+        return
     if args.forecast_only:
         return
     dispersion = FIXTURES / "dispersion"
