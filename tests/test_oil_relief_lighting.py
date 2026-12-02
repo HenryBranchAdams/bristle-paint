@@ -14,7 +14,8 @@ from zipfile import ZipFile
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
 from engine import default_surface_light, png
-from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
+from paint import (PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, PRE_PERFORMANCE_ENGINE,
+                   Session, new_session, validate_saved_setup)
 from replay_ground import registration
 
 
@@ -25,6 +26,27 @@ SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_reopen_and_continue_the_previous_release_journal(self):
+        doc = coupon()
+        doc["canvas"]["light"] = dict(LAMP, ground_gain=.4, cast_shadow=SHADOW)
+        doc["actions"] = list(dab("stamp", 42, 42, 90))
+        wait = dict(op="wait", seconds=.2)
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "stable.sqlite"
+            with patch("paint.ENGINE_ID", PRE_PERFORMANCE_ENGINE):
+                new_session(journal, doc)
+            with closing(Session(journal)) as session, Engine(doc) as reference:
+                observed = session.handle(dict(op="observe"))
+                for action in doc["actions"]:
+                    reference.apply(action)
+                self.assertEqual(session.history_engine, PRE_PERFORMANCE_ENGINE)
+                self.assertEqual(Path(observed["image"]).read_bytes(), png(reference.pixels()))
+                reply = session.handle(dict(wait, id="rest", if_revision=2,
+                                            if_revision_id=observed["revision_id"]))
+                self.assertEqual(reply["revision"], 3)
+                reference.apply(wait)
+                self.assertEqual(session.engine.stats(), reference.stats())
+
     def test_restored_history_preserves_material_backing_and_trace_archives(self):
         doc = coupon(scale=1)
         crop = [16, 13, 17, 15]
