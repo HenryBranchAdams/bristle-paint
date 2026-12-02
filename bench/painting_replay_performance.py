@@ -15,7 +15,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def painting(study, output, preview_divisor):
+def painting(study, output, preview_divisor, checkpoint_mib):
     sys.path.insert(0, str(Path.cwd() / "engine"))
     from measurement import f32le
     import paint
@@ -23,10 +23,11 @@ def painting(study, output, preview_divisor):
     document = paint.read(study)
     actions = document["actions"]
     journal = output / "painting.sqlite"
+    budget = None if checkpoint_mib is None else checkpoint_mib * paint.MIB
     previews = []
     start = perf_counter()
     paint.new_session(journal, dict(document, actions=[]))
-    with closing(paint.Session(journal)) as session:
+    with closing(paint.Session(journal, checkpoint_budget=budget)) as session:
         ready = perf_counter()
         for revision, action in enumerate(actions):
             request = dict(action, id=f"bench-{revision}", if_revision=revision)
@@ -42,10 +43,26 @@ def painting(study, output, preview_divisor):
         observed = session.handle(dict(op="observe"))
         finished = perf_counter()
         stats = [row["stats"] for row in session.db.execute("SELECT stats FROM events ORDER BY rev")]
-        surface = f32le(session.engine.surface("free_surface_um"))
+        surface_field = "free_surface_um" if "ground_map" in document["canvas"] else "amount"
+        surface = f32le(session.engine.surface(surface_field))
+        if budget is not None:
+            saving = perf_counter()
+            checkpoint = session.checkpoint()
+            save_s = perf_counter() - saving
     result = dict(seconds=dict(setup=ready-start, actions=painted-ready, observe=finished-painted,
                                total=finished-start), actions=len(actions), stats_sha256=digest(json.dumps(stats).encode()),
-                  png_sha256=digest(Path(observed["image"]).read_bytes()), surface_sha256=digest(surface))
+                  png_sha256=digest(Path(observed["image"]).read_bytes()), surface_field=surface_field,
+                  surface_sha256=digest(surface))
+    if budget is not None:
+        reopening = perf_counter()
+        with closing(paint.Session(journal, checkpoint_budget=budget)) as restored:
+            restored.sync()
+            restore_s = perf_counter() - reopening
+            assert restored.checkpoint_status["status"] == "restored"
+            assert restored.digest == observed["revision_id"]
+            assert f32le(restored.engine.surface(surface_field)) == surface
+        result["seconds"].update(checkpoint_save=save_s, checkpoint_restore=restore_s)
+        result["checkpoint_bytes"] = checkpoint["bytes"]
     if previews:
         result["previews_sha256"] = digest("".join(digest(path.read_bytes()) for path in previews).encode())
     return result
@@ -84,12 +101,13 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--capture-only", action="store_true")
     parser.add_argument("--preview-divisor", type=int, help="write a preview at each stroke at this view scale")
+    parser.add_argument("--checkpoint-mib", type=int, help="time a checkpoint save and restore with this budget")
     parser.add_argument("--renderer-dir", type=Path, help="directory containing the bristle-relief binary to time")
     parser.add_argument("--every-ms", type=float, default=20, help="native relief sampling interval")
     parser.add_argument("--long-edge", type=int, default=320, help="long edge of the rendered relief movie")
     args = parser.parse_args()
     args.output.mkdir(parents=True)
-    result = (painting(args.study, args.output, args.preview_divisor) if args.mode == "painting" else
+    result = (painting(args.study, args.output, args.preview_divisor, args.checkpoint_mib) if args.mode == "painting" else
               relief(args.study, args.output, args.capture_only, args.renderer_dir, args.every_ms, args.long_edge))
     print(json.dumps(result, indent=2))
 
