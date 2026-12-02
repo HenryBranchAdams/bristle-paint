@@ -23,6 +23,7 @@ import engine
 import archived_performance
 import native_cases
 import performance_cases
+from relief_replay import renderer_command
 
 REGISTRY = json.loads((HERE / "registry.json").read_bytes())
 
@@ -65,6 +66,8 @@ def renderer_build(adapter, binary, driver=None, log=""):
         # Cargo's Running line identifies its selected executable even with a custom target directory.
         match = re.search(r"^\s*Running `([^`]+)`", log, re.MULTILINE)
         executable = crate / shlex.split(match[1])[0] if match else None
+        if driver and Path(driver).name == "bristle-relief":
+            executable = Path(driver)
         lock = sha((crate / "Cargo.lock").read_bytes())
     else:
         entry = "measurement.py" if adapter == "appearance" else "paint.py"
@@ -106,9 +109,12 @@ def execute(case, folder):
         expected_hash = case.get("source_sha256", case.get("sha256", REGISTRY["sha256"]))
         if result["input_sha256"] != expected_hash:
             raise ValueError("fixture hash differs from registry")
-        if adapter == "relief" and not driver:
-            result.update(status="capability_skip" if case.get("optional", False) else "error", reason="FFrames requires a Cargo driver")
-            return result
+        if adapter == "relief":
+            if not driver and not shutil.which("bristle-relief"):
+                result.update(status="capability_skip" if case.get("optional") else "error",
+                              reason="FFrames needs a compatible renderer or a Cargo driver")
+                return result
+            driver = renderer_command(True, "fresh-oil-v2")[0]
         if adapter == "archive-performance" and case["operation"] == "video":
             missing = [t for t in ("ffmpeg", "ffprobe") if not shutil.which(t)]
             if not driver:
@@ -168,9 +174,31 @@ def execute(case, folder):
                 sample = json.loads(invoke("bench/performance.py", "--phase", "render", folder).read_bytes())
                 samples.append(sample["seconds"])
         else:
+            from PIL import Image
+
             capture = folder / "capture"
             invoke("paint.py", "relief-replay", "capture", fixture, capture)
-            invoke("paint.py", "relief-replay", "still", capture, image, "--cpu")
+            manifest = json.loads((capture / "manifest.json").read_bytes())
+            for phase in ("setup", "build"):
+                seconds = os.getenv(f"BRISTLE_RENDERER_{phase.upper()}_SECONDS")
+                if seconds is not None:
+                    result["metrics"][f"{phase}_s"] = int(seconds)
+            render_start = time.monotonic()
+            output = invoke("paint.py", "relief-replay", "still", capture, image, "--cpu")
+            result["metrics"]["render_s"] = time.monotonic() - render_start
+            report = json.loads(output.read_bytes())
+            size = manifest["view_xywh"][2:]
+            with Image.open(image) as decoded:
+                decoded.load()
+                if decoded.format != "PNG" or list(decoded.size) != size:
+                    raise ValueError("relief PNG dimensions or format differ from the capture")
+            if (report["renderer"] != "cpu" or report["finish"] != "fresh-oil-v2"
+                    or report["appearance"]["id"] != "studio-v2" or report["flat"]
+                    or report["sample"] != len(manifest["frames"]) - 1 or report["size"] != size
+                    or report["revision"] != manifest["frames"][-1]["revision"]
+                    or report["registration"]["pitch_um"] != manifest["pitch_um"]
+                    or report["ground_f32le_sha256"] != manifest["ground_f32le"]["sha256"]):
+                raise ValueError("relief receipt differs from the requested final Studio surface")
         if adapter not in ("mass", "visual-native", "archive-performance"):
             if not image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("missing PNG evidence")

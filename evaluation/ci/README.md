@@ -22,6 +22,13 @@ A partially written receipt or missing summary means incomplete. Consult
 `checks/checks.md` and the individual logs for commands that timed out or failed.
 CPU is the public default. A missing Cargo driver or Chromium produces explicit
 optional skips for its cases. A present but broken driver yields an error. The
+hosted full lane installs the x264 development library and FFmpeg, then builds
+the locked release executable before evaluating paintings. Its release directory
+goes on PATH for CPU stills and movies. The relief case records system setup,
+Cargo build and public still timings separately, with a 120-second still budget.
+It decodes the PNG and checks the final sample, dimensions, ground identity
+and Studio finish against the native capture. The raw receipt is `relief/2.stdout`.
+The
 manual lanes use software WebGL when Chromium is available. Independent review
 of a visual packet and hardware GPU checks use the separate workflows in the
 [visual guide](../VISUAL.md) and [viewer guide](../../integrations/web-viewer/README.md).

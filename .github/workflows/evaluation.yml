@@ -45,6 +45,21 @@ jobs:
           cache-dependency-path: integrations/web-viewer/package-lock.json
       - name: Install evaluation test dependencies
         run: python -m pip install 'jsonschema>=4.18,<5' numpy Pillow
+      - name: Prepare the Linux relief renderer
+        if: ${{ env.TIER == 'full' }}
+        timeout-minutes: 25
+        working-directory: integrations/fframes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
+          pkg-config --modversion x264
+          setup_seconds=$SECONDS
+          cargo build --locked --release
+          renderer_dir="$PWD/target/release"
+          "$renderer_dir/bristle-relief" --protocol-version
+          echo "$renderer_dir" >> "$GITHUB_PATH"
+          echo "BRISTLE_RENDERER_SETUP_SECONDS=$setup_seconds" >> "$GITHUB_ENV"
+          echo "BRISTLE_RENDERER_BUILD_SECONDS=$((SECONDS - setup_seconds))" >> "$GITHUB_ENV"
       - name: Prepare optional browser lanes
         if: ${{ env.TIER == 'companions' || env.TIER == 'full' }}
         timeout-minutes: 6
