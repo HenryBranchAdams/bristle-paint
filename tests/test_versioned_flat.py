@@ -60,13 +60,16 @@ class VersionedFlatTests(unittest.TestCase):
             self.assertNotEqual(blank, e.pixels(albedo=True))
 
     def test_film_allocation_failure_releases_the_native_canvas(self):
-        with patch("engine.binding") as binding:
-            lib = binding.return_value
-            lib.bp_create.return_value = 123
-            lib.bp_local_film_response.return_value = 0
-            with self.assertRaises(MemoryError):
-                Engine(panel({"flat": "oil-flat-v3"}, film=True))
-            lib.bp_destroy.assert_called_once_with(123)
+        for constructor in ("bp_create_mapped", "bp_create"):
+            with self.subTest(constructor=constructor), patch("engine.binding") as binding:
+                lib = binding.return_value
+                if constructor == "bp_create":
+                    del lib.bp_create_mapped
+                getattr(lib, constructor).return_value = 123
+                lib.bp_local_film_response.return_value = 0
+                with self.assertRaises(MemoryError):
+                    Engine(panel({"flat": "oil-flat-v3"}, film=True))
+                lib.bp_destroy.assert_called_once_with(123)
 
     def test_mixed_heads_keep_released_mechanics_when_another_brush_opts_in(self):
         plain = {"a": "oil-flat-v1", "b": "oil-flat-v2", "c": "oil-flat-v2"}
