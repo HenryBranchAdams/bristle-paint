@@ -3,7 +3,8 @@ import json
 import re
 
 from engine import (BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
-                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL, KNIFE_PROFILES,
+                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL,
+                    KNIFE_OIL_SMOOTH_PROFILE, KNIFE_OIL_SMOOTH_VERSIONS, KNIFE_PROFILES,
                     MIN_BRUSH_WIDTH_UNITS, WET_TOOL_KINDS)
 from journal_discovery import lookup_command
 from studio_setup import MAX_PANEL_CELLS, MAX_PANEL_SIDE
@@ -115,9 +116,10 @@ def tool_schemas(scale=None):
         if kind == "knife":
             props["profile"] = dict(type="string", enum=sorted(profiles),
                                     description="Choose card for a fuller band over set relief, or compliant_edge "
-                                                "for a thinner film. Omit for the ordinary blade.")
-            props["profile_version"] = dict(type="integer", const=1, default=1,
-                                            description="Version of the selected knife profile. Requires profile.")
+                                                "for a thinner film. The experimental oil_smooth profile uses directional oil contact "
+                                                "and a wet side rim. Omit for the ordinary blade.")
+            props["profile_version"] = dict(type="integer", enum=list(KNIFE_OIL_SMOOTH_VERSIONS), default=1,
+                                            description="Use version 3 for a rounded film with a lighter heel at moderate pressure. Other profiles use version 1.")
             props["profile_flex_um"] = {"type": "number", "enum": sorted(set(profiles.values())),
                                         "x-unit": "micrometres", "description":
                                         "Flex of the selected edge. Omit to use the profile's fixed flex, "
@@ -125,7 +127,9 @@ def tool_schemas(scale=None):
             schema["dependentRequired"] = {"profile_version": ["profile"], "profile_flex_um": ["profile"]}
             schema["allOf"] = [
                 {"if": {"properties": {"profile": {"const": name}}, "required": ["profile"]},
-                 "then": {"properties": {"profile_flex_um": {"const": flex}}}}
+                 "then": {"properties": {"profile_flex_um": {"const": flex},
+                                         "profile_version": {"enum": list(KNIFE_OIL_SMOOTH_VERSIONS)
+                                                             if name == KNIFE_OIL_SMOOTH_PROFILE else [1]}}}}
                 for name, flex in profiles.items()
             ]
         elif kind == "pad":

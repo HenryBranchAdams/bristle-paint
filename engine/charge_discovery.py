@@ -14,6 +14,7 @@ PROFILE_MARKS = {
     "firm-sparse-v1": "Firm sparse bristles leave stronger grouped tracks.",
     "compliant-dense-v1": "Compliant dense bristles spread wider at moderate pressure with lower ridges.",
     "card": "The card edge leaves a fuller band over set relief.",
+    "oil_smooth": "Experimental. A narrow contact toe widens as the blade inclines, with a wet edge that thins toward its rim.",
     "compliant_edge": "The compliant edge lays a thinner film over set relief.",
 }
 BLEND_MARK = "Move workable paint along the stroke. A stationary brush or a passage with no workable paint leaves the paint in place."

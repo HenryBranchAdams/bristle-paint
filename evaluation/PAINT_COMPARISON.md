@@ -38,6 +38,8 @@ The 40 px pressure-ramp candidate uses `"brush_heads": {"flat": "oil-flat-v3"}` 
 
 The optical fit used only the original first capture. All seven second captures had previously been seen in other studies. The original candidate's component scores are 38.2474/40, 38.0165/40 and 18.9952/20 against repeat-adjusted minima of 38.0000, 37.9717 and 18.9773. The released column uses its registered default finish. Four gestures have a measured footprint deficit even at the best possible optical cutoff for their frozen deposit. A matched wet two-color factory Flat crossing also still differs in the strength of the second pigment. These limits keep the candidate experimental. Use the registered journal verifier above for the original ramp.
 
+The stationary-pressure and directional knife studies use separate registered gestures. Both experimental tools can be selected when creating a journal. [Native evidence and reproduction](evidence/rebelle-oil-tools/README.md)
+
 ### Relight a saved oil deposit
 
 Render the [eight-pass Flat study](../studies/oil-cast-shadow.json) with `python3 paint.py render studies/oil-cast-shadow.json shadow.png`. At 254 dpi the tallest deposit is 688 µm. Its shadow changes 7,493 bare-paper pixels against the same local relief light with casting disabled.

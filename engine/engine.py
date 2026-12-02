@@ -23,7 +23,9 @@ GAP_ROUTING = {"gap":0,"sliding-gap":1,"layered-slide":2,"layered-flow":3}
 RECEDING_CONTACT = ("receding_contact", "shared_receding_contact")
 FORMAT = "bristle-paint/2"
 MIN_BRUSH_WIDTH_UNITS = 0.5
-KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
+KNIFE_OIL_SMOOTH_PROFILE = "oil_smooth"
+KNIFE_OIL_SMOOTH_VERSIONS = (1, 2, 3)
+KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.), KNIFE_OIL_SMOOTH_PROFILE: (3, 0.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
 OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
 CAST_SHADOW_LIMITS = {"azimuth_deg": (-360, 360), "azimuth_halfwidth_deg": (0, 180),
@@ -38,7 +40,8 @@ BRUSH_PROFILES = {
     "compliant-dense-v1": (1.35, 1.22, 1.45),
 }
 # Persisted head versions map in order to the native BrushHead enum after flat.
-BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1", "oil-flat-v1", "oil-flat-v2", "oil-flat-v3")
+BRUSH_HEADS = ("round-v1", "filbert-v1", "rake-v1", "fan-v1", "liner-v1",
+               "oil-flat-v1", "oil-flat-v2", "oil-flat-v3", "oil-flat-v4")
 BRUSH_TINT_MODEL = "pressure-release-v1"
 BRUSH_BLEND_VERSION = 1
 BRUSH_BLEND_FRACTIONAL_VERSION = 2
@@ -522,8 +525,9 @@ def config_of(document):
             if "profile" in spec:
                 profile = spec["profile"]
                 if kind != "knife" or profile not in tuple(KNIFE_PROFILES):
-                    raise ValueError("knife profile must be card or compliant_edge")
-                version = number(spec.get("profile_version", 1), "knife profile version", 1, 1, True)
+                    raise ValueError("knife profile must be " + ", ".join(KNIFE_PROFILES))
+                latest = KNIFE_OIL_SMOOTH_VERSIONS[-1] if profile == KNIFE_OIL_SMOOTH_PROFILE else 1
+                version = number(spec.get("profile_version", 1), "knife profile version", 1, latest, True)
                 _, flex = KNIFE_PROFILES[profile]
                 number(spec.get("profile_flex_um", flex), "knife profile flex in µm", flex, flex)
                 tool.update(profile=profile, profile_version=version, profile_flex_um=flex)
@@ -882,6 +886,9 @@ class Engine:
                                                    rolling["radius_px"], rolling["compliance_um"], spec["capacity"])
             else:
                 profile, flex = KNIFE_PROFILES.get(spec.get("profile"), (0, 0.))
+                if spec.get("profile") == KNIFE_OIL_SMOOTH_PROFILE:
+                    # The three oil_smooth IDs are consecutive after the established knife profiles.
+                    profile += spec["profile_version"] - 1
                 index = self.lib.bp_add_wet_tool(self.handle, WET_TOOL_KINDS[spec["kind"]],
                                                  spec["width"]/self.pixels_per_unit,
                                                  spec["depth"]/self.pixels_per_unit, spec["capacity"],

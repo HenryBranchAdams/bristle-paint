@@ -157,6 +157,35 @@ class VersionedFlatTests(unittest.TestCase):
                 with self.subTest(build=build, message=message), self.assertRaisesRegex(ValueError, message):
                     paint.validate_saved_setup(config, build)
 
+        paint.validate_saved_setup(panel({"flat": "oil-flat-v3"}, film=True), paint.STABLE_RELEASE_ENGINE)
+        with self.assertRaisesRegex(ValueError, "oil-flat-v4"):
+            paint.validate_saved_setup(panel({"flat": "oil-flat-v4"}, film=True), paint.STABLE_RELEASE_ENGINE)
+
+    def test_travel_flat_preserves_paint_during_a_stationary_pressure_excursion(self):
+        control = pull("flat", 45)
+        points = control["points"]
+        points[2:2] = [[60, 40, 45, .25, 90], [65, 40, 45, .25, 90], [70, 40, 45, .25, 90]]
+        pulse = dict(control, points=[row.copy() for row in points])
+        pulse["points"][2][3] = .85
+        pulse["points"][3][3] = .85
+        roll = dict(pulse, points=[row.copy() for row in pulse["points"]])
+        roll["points"][2][4] = 120
+        roll["points"][3][4] = 120
+        departure = dict(pulse, points=[row.copy() for row in pulse["points"]])
+        departure["points"][4][3] = .85
+
+        def paint_action(head, action):
+            with Engine(panel({"flat": head}, film=True)) as engine:
+                engine.apply(charge("flat", "#425d62"))
+                engine.apply(action)
+                return fields(engine)
+
+        stationary = paint_action("oil-flat-v4", control)
+        self.assertEqual(stationary, paint_action("oil-flat-v4", pulse))
+        self.assertNotEqual(stationary, paint_action("oil-flat-v4", roll))
+        self.assertNotEqual(stationary, paint_action("oil-flat-v4", departure))
+        self.assertNotEqual(paint_action("oil-flat-v3", control), paint_action("oil-flat-v3", pulse))
+
     def test_checkpoint_rejects_incompatible_optics_and_per_brush_head_ownership(self):
         selection = {"a": "oil-flat-v2", "b": "oil-flat-v3"}
         with Engine(panel(selection, film=True)) as e:
