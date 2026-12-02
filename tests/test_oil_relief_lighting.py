@@ -14,6 +14,7 @@ from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
 from engine import default_surface_light, png
 from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
+from replay_ground import registration
 
 
 LAMP = {"model": "oil-relief-v1", "azimuth_deg": 275.6875, "elevation_deg": 59.75,
@@ -61,6 +62,8 @@ class OilReliefLighting(unittest.TestCase):
                 self.assertEqual(previous.read_bytes(), previous_pixels)
 
     def test_studio_weave_and_paint_have_independent_height(self):
+        gain = default_surface_light()["ground_gain"]
+        self.assertEqual(gain, registration()["ground_relief_fraction"])
         doc = coupon()
         ground = doc["canvas"]["ground_map"]
         ground.update(width=2, height=2, pitch_mm=[5, 4.5],
@@ -74,9 +77,9 @@ class OilReliefLighting(unittest.TestCase):
             self.assertGreater(max(base) - min(base), 100)
             self.assertGreater(max(h - g for h, g in zip(full, base)), 0)
             display = (ct.c_float * len(full))()
-            for gain in (0., .04, 1.):
-                engine.lib.bp_render_surface(engine.handle, display, ground["paint_unit_um"], gain)
-                error = max(abs(view - (h - g + gain*g)) for view, h, g in zip(display, full, base))
+            for fraction in (0., gain, 1.):
+                engine.lib.bp_render_surface(engine.handle, display, ground["paint_unit_um"], fraction)
+                error = max(abs(view - (h - g + fraction*g)) for view, h, g in zip(display, full, base))
                 self.assertLess(error, .0001)
             engine.pixels()
             self.assertEqual(engine.surface("free_surface_um"), full)

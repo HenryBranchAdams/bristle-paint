@@ -13,7 +13,7 @@ mkdir -p work
 python3 paint.py serve work/painting.sqlite --setup '{"canvas":{"width":108,"height":192,"paper":"#394752"},"brushes":{"flat":25,"detail":5}}'
 ```
 
-When the standard cotton panel and single oil flat suit the brief, create it with `python3 paint.py serve work/painting.sqlite`. Choose one creation command. For advanced material settings, use the [study configuration](Tool-capabilities.md#choose-a-panel-and-tools-before-painting).
+For advanced material settings, use the [study configuration](Tool-capabilities.md#choose-a-panel-and-tools-before-painting).
 
 **Resume.** Run `python3 paint.py serve work/painting.sqlite --context` on the saved file. Read the revision and digest in the opening context. Send `{"op":"observe"}` for the whole image and use the named implement’s `inventory` before the next mark.
 

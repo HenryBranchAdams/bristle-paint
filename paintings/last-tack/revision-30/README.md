@@ -41,13 +41,15 @@ The exact-head guard succeeded on the first edit. The public comparison receipt 
 
 An Apple Silicon run repeated the guarded edit and reproduced every published revision digest. Journal and exported-study capture matched byte for byte across 18 registered color and height samples for the edited stroke and two later landings. Its original diffuse replay differed from the Cloud painting at three of 180,000 pixels by one color level. [Sail relief replay](sail-relief.mp4)
 
+These commands use the current renderer with the archived sail's original lighting profile and untagged PNG setting. The original film predates the change to sRGB transfer tags in the video encoder. [Archived renderer](https://github.com/HenryBranchAdams/bristle-paint/tree/a4a8e0e/integrations/fframes)
+
 ```sh
 python3 paint.py relief-replay capture reopened.sqlite passage-25ms --journal \
   --after 29 --at 32 --crop 300 100 98 98 --every-ms 25
-python3 paint.py relief-replay render passage-25ms sail-relief.mp4 --cpu \
+python3 paint.py relief-replay render passage-25ms sail-relief.mp4 --cpu --profile current-v1 \
   --long-edge 720 --fps 30 --speed .1 --hold 1.8 --tilt 12 --tilt-to 23 \
   --camera-azimuth 112 --light 232 26 --light-to 218 32 --move-last 1.65
-python3 paint.py relief-replay still passage-25ms flat.png --cpu --flat \
+python3 paint.py relief-replay still passage-25ms flat.png --cpu --flat --profile current-v1 --output-profile legacy-v1 \
   --long-edge 720 --tilt 23 --camera-azimuth 112 --light 218 32
 ```
 
