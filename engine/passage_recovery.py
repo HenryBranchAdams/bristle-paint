@@ -62,10 +62,17 @@ def reading_rejection(request, exc, config):
             return dict(reason="invalid_value", field=field)
     if op in ("observe", "preview-stroke") and error.startswith("unknown light fields: "):
         return dict(reason="unknown_field", field=unknown_field(error, request.get("light"), "light"))
+    if op in ("observe", "preview-stroke") and error.startswith("unknown cast_shadow fields: "):
+        source = request["light"].get("cast_shadow")
+        return dict(reason="unknown_field", field=unknown_field(error, source, "light.cast_shadow"))
+    if op in ("observe", "preview-stroke") and error.startswith("cast_shadow."):
+        key = error.partition(" ")[0].split(".", 1)[1]
+        source = request["light"]["cast_shadow"]
+        return dict(reason="invalid_value" if key in source else "missing_field", field=f"light.cast_shadow.{key}")
     if op in ("observe", "preview-stroke") and error.startswith("surface lighting needs"):
         return dict(reason="missing_prerequisite", field="light")
     if op in ("observe", "preview-stroke") and error.partition(" ")[0] in (
-        "azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS,
+        "azimuth_deg", "elevation_deg", "ambient", "model", "cast_shadow", *OIL_RELIEF_LIGHT_LIMITS,
     ):
         key = error.partition(" ")[0]
         return dict(reason="invalid_value" if key in request["light"] else "missing_field", field=f"light.{key}")

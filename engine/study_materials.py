@@ -1,6 +1,6 @@
 """Public inputs for a portable study's material, lighting and contact models."""
 from configuration_help import named_map, object_schema, quantity
-from engine import GAP_ROUTING, OIL_RELIEF_LIGHT_LIMITS, OIL_RELIEF_LIGHT_MODEL
+from engine import CAST_SHADOW_LIMITS, GAP_ROUTING, OIL_RELIEF_LIGHT_LIMITS, OIL_RELIEF_LIGHT_MODEL
 
 
 def choice(description, values, **annotations):
@@ -54,12 +54,23 @@ def ground_schema():
 
 
 def light_schema(description):
+    shadow_fields = {
+        "azimuth_deg": ("Direction toward the direct source, from positive x toward positive y.", "degrees"),
+        "azimuth_halfwidth_deg": ("Angular half-width around the source azimuth. Zero gives one direction.", "degrees"),
+        "elevation_low_deg": ("Lower edge of the source above the canvas.", "degrees"),
+        "elevation_high_deg": ("Upper edge of the source, at or above its lower edge.", "degrees"),
+        "direct_fraction": ("Fraction of linear RGB removed when the direct source is fully blocked.", "fraction"),
+        "bias_um": ("Lift the receiving point by this physical distance when testing visibility.", "micrometres"),
+    }
+    shadow_schema = {key: quantity(text, unit, *CAST_SHADOW_LIMITS[key])
+                     for key, (text, unit) in shadow_fields.items()}
+    shadow_schema["bias_um"]["default"] = 0
     light = {
         "azimuth_deg": quantity("Light direction in the canvas plane, from positive x toward positive y.",
                                 "degrees", -360, 360),
         "elevation_deg": quantity("Light angle above the surface. Zero grazes it and 90 is overhead.",
                                   "degrees", 0, 90),
-        "ambient": quantity("Fraction of ambient illumination. At 1, relief shading disappears.",
+        "ambient": quantity("Ambient fraction for local slope lighting. At 1, that lighting is uniform.",
                             "fraction", 0, 1),
         "model": choice("Select the oil relief finish. Omit to use the standard raking light.",
                         (OIL_RELIEF_LIGHT_MODEL,)),
@@ -69,13 +80,19 @@ def light_schema(description):
         "wet_depth_um": quantity("Paint thickness at which oil relief reaches about 63% of its full response. "
                                  "Requires model oil-relief-v1.", "micrometres",
                                  *OIL_RELIEF_LIGHT_LIMITS["wet_depth_um"]),
+        "cast_shadow": object_schema(
+            "Optional extended light source for shadows cast by the free surface onto paint or ground. "
+            "Requires model oil-relief-v1. Omit to use local relief lighting alone.",
+            shadow_schema, tuple(key for key in shadow_schema if key != "bias_um"),
+            examples=[dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
+                           elevation_high_deg=11, direct_fraction=.63)]),
     }
     legacy = dict(azimuth_deg=218, elevation_deg=32, ambient=.55)
     oil_relief = dict(legacy, model=OIL_RELIEF_LIGHT_MODEL, slope_gain=2, wet_depth_um=12)
     return object_schema(description, light, tuple(legacy), examples=[legacy, oil_relief], **{
         "if": {"required": ["model"]},
         "then": {"required": list(OIL_RELIEF_LIGHT_LIMITS)},
-        "else": {"properties": dict.fromkeys(OIL_RELIEF_LIGHT_LIMITS, False)},
+        "else": {"properties": dict.fromkeys((*OIL_RELIEF_LIGHT_LIMITS, "cast_shadow"), False)},
     })
 
 

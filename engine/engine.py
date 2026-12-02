@@ -26,6 +26,9 @@ MIN_BRUSH_WIDTH_UNITS = 0.5
 KNIFE_PROFILES = {"card": (1, 0.), "compliant_edge": (2, 45.)}
 OIL_RELIEF_LIGHT_MODEL = "oil-relief-v1"
 OIL_RELIEF_LIGHT_LIMITS = {"slope_gain": (0, 32), "wet_depth_um": (.01, 1000)}
+CAST_SHADOW_LIMITS = {"azimuth_deg": (-360, 360), "azimuth_halfwidth_deg": (0, 180),
+                      "elevation_low_deg": (0, 90), "elevation_high_deg": (0, 90),
+                      "direct_fraction": (0, 1), "bias_um": (0, 10000)}
 LEGACY_FORMAT = "bristle-paint/1"
 BRUSH_STROKE_FIELDS = ("op", "brush", "points", "pressure_displacement")
 STROKE_FIELDS = (*BRUSH_STROKE_FIELDS, "tool")
@@ -52,10 +55,10 @@ _KERNEL = b"\x00".join(p.read_bytes() for p in (SOURCE, SOURCE.parent / "ridge.h
                                                 SOURCE.parent / "sliding_contact.hpp", SOURCE.parent / "pickup_rate.hpp",
                                                 SOURCE.parent / "checkpoint.hpp", SOURCE.parent / "wet_tools.hpp",
                                                 SOURCE.parent / "wet_tool_engine.inc"))
-for contact_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc"):
-    path = SOURCE.parent / contact_source
+for extra_source in ("knife_contact.inc", "pad_contact.inc", "sponge_contact.inc", "brayer_contact.inc", "cast_shadow.hpp"):
+    path = SOURCE.parent / extra_source
     if path.is_file():
-        _KERNEL += b"\x00" + contact_source.encode() + b"\x00" + path.read_bytes()
+        _KERNEL += b"\x00" + extra_source.encode() + b"\x00" + path.read_bytes()
 NATIVE_ID = hashlib.sha256(_KERNEL).hexdigest()[:16]
 ENGINE_ID = hashlib.sha256(_KERNEL+b"\x00"+Path(__file__).read_bytes()).hexdigest()
 _BINDING = None
@@ -200,6 +203,8 @@ def binding():
                                       ct.c_double, ct.c_double, ct.c_double, ct.c_double,
                                       ct.c_double, ct.c_double]),
         "bp_surface": (None, [ptr, ct.POINTER(number), integer, integer, integer, integer, integer]),
+        "bp_cast_shadow": (integer, [ct.POINTER(number), integer, integer, ct.POINTER(ct.c_uint8),
+                                     integer, integer, integer, integer, *([ct.c_double] * 7)]),
         "bp_contact": (None, [ptr, integer, ct.POINTER(ct.c_double)]),
         "bp_canvas_amount": (ct.c_double, [ptr]),
         "bp_release_bead": (ct.c_double, [ptr]),
@@ -352,7 +357,7 @@ def feed_config(spec, brushes):
 def light_config(light, canvas):
     if "ground_map" not in canvas:
         raise ValueError("surface lighting needs a ground_map with physical height and pitch")
-    fields(light, ("azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS), "light")
+    fields(light, ("azimuth_deg", "elevation_deg", "ambient", "model", *OIL_RELIEF_LIGHT_LIMITS, "cast_shadow"), "light")
     setting = dict(azimuth_deg=number(light.get("azimuth_deg"), "azimuth_deg", -360, 360),
                    elevation_deg=number(light.get("elevation_deg"), "elevation_deg", 0, 90),
                    ambient=number(light.get("ambient"), "ambient", 0, 1))
@@ -362,8 +367,17 @@ def light_config(light, canvas):
         setting["model"] = light["model"]
         for key, (low, high) in OIL_RELIEF_LIGHT_LIMITS.items():
             setting[key] = number(light.get(key), key, low, high)
+        if "cast_shadow" in light:
+            source = light["cast_shadow"]
+            fields(source, CAST_SHADOW_LIMITS, "cast_shadow")
+            shadow = {key: number(source.get(key, 0 if key == "bias_um" else None),
+                                  f"cast_shadow.{key}", low, high)
+                      for key, (low, high) in CAST_SHADOW_LIMITS.items()}
+            if shadow["elevation_high_deg"] < shadow["elevation_low_deg"]:
+                raise ValueError("cast_shadow.elevation_high_deg must be at least elevation_low_deg")
+            setting["cast_shadow"] = shadow
     else:
-        for key in OIL_RELIEF_LIGHT_LIMITS:
+        for key in (*OIL_RELIEF_LIGHT_LIMITS, "cast_shadow"):
             if key in light:
                 raise ValueError(f"{key} requires model {OIL_RELIEF_LIGHT_MODEL}")
     return setting
@@ -1159,6 +1173,15 @@ class Engine:
                     light["azimuth_deg"], light["elevation_deg"], light["ambient"])
         if light.get("model") == OIL_RELIEF_LIGHT_MODEL:
             self.lib.bp_oil_relief_light(*settings, light["slope_gain"], light["wet_depth_um"])
+            shadow = light.get("cast_shadow")
+            if shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90:
+                surface = self.surface("free_surface_um")
+                plane = (ct.c_float * len(surface)).from_buffer(surface)
+                if not self.lib.bp_cast_shadow(plane, self.width, self.height, buf, *rect, pitch_um,
+                                               shadow["azimuth_deg"], shadow["azimuth_halfwidth_deg"],
+                                               shadow["elevation_low_deg"], shadow["elevation_high_deg"],
+                                               shadow["direct_fraction"], shadow["bias_um"]):
+                    raise MemoryError("unable to allocate cast-shadow visibility buffers")
         else:
             self.lib.bp_surface_light(*settings)
         return bytes(buf)

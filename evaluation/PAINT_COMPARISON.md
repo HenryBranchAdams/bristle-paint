@@ -38,6 +38,18 @@ The 40 px pressure-ramp candidate uses `"brush_heads": {"flat": "oil-flat-v3"}` 
 
 The optical fit used only the original first capture. All seven second captures had previously been seen in other studies. The original candidate's component scores are 38.2474/40, 38.0165/40 and 18.9952/20 against repeat-adjusted minima of 38.0000, 37.9717 and 18.9773. The released column uses its registered default finish. Four gestures have a measured footprint deficit even at the best possible optical cutoff for their frozen deposit. A matched wet two-color factory Flat crossing also still differs in the strength of the second pigment. These limits keep the candidate experimental. Use the registered journal verifier above for the original ramp.
 
+### Relight a saved oil deposit
+
+Render the [eight-pass Flat study](../studies/oil-cast-shadow.json) with `python3 paint.py render studies/oil-cast-shadow.json shadow.png`. At 254 dpi the tallest deposit is 688 µm. Its shadow changes 7,493 bare-paper pixels against the same local relief light with casting disabled.
+
+Use the same revision, free-surface height, unlit RGB and physical pixel pitch for both observations. The following `observe` request works on a journal with a mapped ground. For the control, omit `cast_shadow` from the light and keep the rest of the request identical.
+
+```json
+{"op":"observe","light":{"model":"oil-relief-v1","azimuth_deg":225,"elevation_deg":10.5,"ambient":0.296875,"slope_gain":1,"wet_depth_um":16.5,"cast_shadow":{"azimuth_deg":230,"azimuth_halfwidth_deg":0,"elevation_low_deg":2.2,"elevation_high_deg":11,"direct_fraction":0.63}}}
+```
+
+The cast light reads the full height field, including raised ground and paint outside the requested crop. Azimuth points toward the source. The elevation interval controls the soft edge, and `direct_fraction` controls how much linear light can be blocked. Save the light in `canvas.light` to reproduce it on journal export and rendering. This example was fitted to shadow-on and shadow-off renders of one Flat and one Round oil deposit. Compare the shadow on bare paper separately from reflection changes within the paint.
+
 ## Steady-pressure Round
 
 Replay one registered `round-relief-02` journal and both native Rebelle 8 Pro 8.4.1 capture packets at the same pressure. Use a new output directory.

@@ -86,6 +86,7 @@ class PassageDiscovery(unittest.TestCase):
         validator = Draft202012Validator(schema)
         legacy, relief = schema["properties"]["light"]["examples"]
         bare_model = dict(legacy, model="oil-relief-v1")
+        shadow = schema["properties"]["light"]["properties"]["cast_shadow"]["examples"][0]
         samples = [(None, None), (legacy, None), (relief, None),
                    (dict(relief, slope_gain=0, wet_depth_um=.01), None),
                    (dict(relief, slope_gain=32, wet_depth_um=1000), None),
@@ -94,7 +95,10 @@ class PassageDiscovery(unittest.TestCase):
                    (dict(bare_model, slope_gain=2), "wet_depth_um"),
                    (dict(relief, slope_gain=32.01), "slope_gain"),
                    (dict(relief, wet_depth_um=.009), "wet_depth_um"),
-                   (dict(relief, model="unknown"), "model")]
+                   (dict(relief, model="unknown"), "model"),
+                   (dict(relief, cast_shadow=shadow), None),
+                   (dict(legacy, cast_shadow=shadow), "cast_shadow"),
+                   (dict(relief, cast_shadow=dict(shadow, direct_fraction=1.2)), "cast_shadow.direct_fraction")]
         requests = [dict(op="observe", light=light) for light, _ in samples]
         _, *replies = serve(self.journal, *requests)
         for request, reply, (_, key) in zip(requests, replies, samples, strict=True):

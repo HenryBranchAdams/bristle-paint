@@ -57,6 +57,7 @@ PRE_PAD_ALLOCATION_ENGINE = "5eab7e9542fcae8c8134b83ac4b8156fcc1b7213a0be96ffe24
 # Record a superseded build in the group that matches the settings it could save.
 # Versioned oil tools and lighting shipped before sampled brush tint.
 PRE_SETTLING_FLAT_ENGINE = "5496cc52b92a39d6fa999e3890e80df81bc3f516c220909109d3d85c4a3b7ed6"
+PRE_CAST_SHADOW_ENGINE = "8c0a5eaea96566a9ff67cf5eb124c9750797faa19960d6da82a7efb93659afd9"
 OIL_HEAD_JOURNAL_ENGINES = ("eccea26129979e3cc881d3b767b6670d299483ad65d2a3c6a31b836782f2a32b",)
 
 # BRAYER_JOURNAL_ENGINES covers builds with brayers that predate named brush heads.
@@ -341,9 +342,13 @@ def measure(document, path, through=None, crop=None, trace_ms=None, opaque_pair=
 def validate_saved_setup(config, saved_engine):
     if saved_engine == ENGINE_ID:
         return
-    if saved_engine not in (PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
+    if saved_engine not in (PRE_CAST_SHADOW_ENGINE, PRE_SETTLING_FLAT_ENGINE, *OIL_HEAD_JOURNAL_ENGINES, *BRAYER_JOURNAL_ENGINES,
                             *COAT_EXTINCTION_JOURNAL_ENGINES, *PRE_EXTINCTION_JOURNAL_ENGINES):
         raise ValueError("session belongs to another kernel build; export the gesture document to rerender")
+    if "cast_shadow" in config["canvas"].get("light", {}):
+        raise ValueError("session configuration uses cast_shadow unavailable in its saved kernel")
+    if saved_engine == PRE_CAST_SHADOW_ENGINE:
+        return
     if "oil_film_response" in config:
         raise ValueError("session configuration uses oil_film_response unavailable in its saved kernel")
     if "oil-flat-v3" in config.get("brush_heads", {}).values():
