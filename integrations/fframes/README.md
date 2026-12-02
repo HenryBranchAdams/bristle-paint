@@ -6,7 +6,7 @@ Movies and relief stills default to freshly laid oil in soft Studio light (`fres
 
 ## Build
 
-Capture uses the usual Python and C++17 engine. A rendering workstation can use an installed `bristle-relief` executable on `PATH` with its runtime libraries. To build it, install Rust 1.98, the system x264 development library and the FFrames FFmpeg prerequisites, including pkg-config, clang and nasm. From `integrations/fframes`, run `cargo install --path . --locked`. Add `--no-default-features` for a software-only build.
+Capture uses the usual Python and C++17 engine. A rendering workstation can use an installed `bristle-relief` executable on `PATH` with its runtime libraries. To build it, install Rust 1.98, the system x264 development library and the FFrames FFmpeg prerequisites, including pkg-config, clang and nasm. The pinned Linux x86-64 FFmpeg archive needs x264 ABI 163, available in Ubuntu 22.04 as `libx264-dev`. From `integrations/fframes`, run `cargo install --path . --locked`. Add `--no-default-features` for a software-only build.
 
 The public command first honors an existing `fframes-cargo` wrapper, then checks an installed renderer for protocol compatibility. With plain Cargo it builds the locked adapter in the checkout. Passing `--cpu` uses the software renderer and skips the GPU build dependencies on the plain Cargo path.
 
@@ -67,6 +67,10 @@ python3 paint.py relief-replay still work/paint-surface work/flat-control.png \
 For a hard moving-light inspection, add `--finish fresh-oil-v2 --profile raking-v1 --light 195 24 --light-to 290 26` to the movie command. For the earlier Studio finish with full ground relief, use `--finish fresh-oil-v1`. For the original material and light, use `--finish profile --profile current-v1`. A named `--profile` alone reproduces its original material and recorded ground. `neutral-v1` shows unlit pigment. `--light` overrides the named direction. Still and video receipts carry the profile, panel model and catalog hash. Relit PNGs carry an sRGB tag by default. `--output-profile legacy-v1` reproduces the earlier PNG encoding. Pair `--output-profile native-grid-v1` with `--profile neutral-v1` for an exact unlit crop at native size. [Color and output contract](../../outputs/paint-physics/Output-fidelity.md) · [Four painting replays](../../paintings/studio-commissions/replay/README.md)
 
 `--flat` keeps the captured color and lighting setup while removing surface relief for comparison. The dielectric material and light intensities are rendering choices. They can help show ridges, pits and broken tracks.
+
+### Vertical delivery
+
+Keep the aspect ratio and frame rate specified in the brief. For a 9:16 film without specified pixel dimensions, a 1440 × 2560 delivery uses a 9:16 view and `--long-edge 2560`. When the brief leaves the frame rate open, use `--fps 60` as a starting point. Capture enough native samples to show the pressure, travel and release at the intended speed. Before committing to a long render, time an 8–12 second segment at delivery settings on the machine you will use. Watch it at phone size and normal speed. Hold the camera through contact, then move when the move reveals another part of the painting.
 
 ## Existing captures and other FFrames projects
 

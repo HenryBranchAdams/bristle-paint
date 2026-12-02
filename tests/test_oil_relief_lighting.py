@@ -4,14 +4,18 @@ import base64
 import json
 import math
 import struct
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
-from engine import default_surface_light
-from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, validate_saved_setup
+from engine import default_surface_light, png
+from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
+from replay_ground import registration
 
 
 LAMP = {"model": "oil-relief-v1", "azimuth_deg": 275.6875, "elevation_deg": 59.75,
@@ -21,7 +25,95 @@ SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_restored_history_preserves_material_backing_and_trace_archives(self):
+        doc = coupon(scale=1)
+        crop = [16, 13, 17, 15]
+        requests = (
+            (dict(op="measure", crop=crop), "measurement", "revision_id", "appearance.png"),
+            (dict(op="measure", crop=crop, layers=True), "measurement", "revision_id", "appearance.png"),
+            (dict(op="backings", at=2, crop=crop), "measurement", "original_revision_id", "dark-coated.png"),
+            (dict(op="trace", crop=crop), "trace", "revision_id", "appearance.png"),
+        )
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "oil.sqlite"
+            new_session(journal, doc)
+            blank = journal.read_bytes()
+            def archives(color, x):
+                journal.write_bytes(blank)
+                load, stroke = dab("stamp", x, 20, 90, color)
+                rest = dict(op="wait", seconds=.2)
+                files = []
+                with closing(Session(journal)) as writer, closing(Session(journal)) as reader, Engine(doc) as engine:
+                    writer.handle(dict(load, id="charge"))
+                    mark = writer.handle(dict(stroke, id="mark", preview=False))
+                    rested = writer.handle(dict(rest, id="rest"))
+                    engine.apply(load)
+                    engine.apply(stroke)
+                    stroke_pixels = png(engine.pixels(crop))
+                    engine.apply(rest)
+                    for request, result_key, meta_key, image_key in requests:
+                        measuring = request["op"] == "measure"
+                        digest = (rested if measuring else mark)["revision_id"]
+                        reading = reader.handle(request)
+                        self.assertEqual(reading["revision_id"], digest)
+                        path = Path(reading[result_key])
+                        with ZipFile(path) as archive:
+                            self.assertEqual(json.loads(archive.read("metadata.json"))[meta_key], digest)
+                            pixels = archive.read(image_key)
+                            if image_key == "appearance.png":
+                                self.assertEqual(pixels, png(engine.pixels(crop)) if measuring else stroke_pixels)
+                            if measuring:
+                                depth = engine.surface("amount", crop)
+                                self.assertTrue(archive.read("amount.npy").endswith(struct.pack(f"<{len(depth)}f", *depth)))
+                        files.append((path, path.read_bytes(), pixels))
+                return files
+
+            for original, restored in zip(archives("#425d62", 24), archives("#b33225", 22)):
+                old_path, old_archive, old_pixels = original
+                self.assertNotEqual(restored[0], old_path)
+                self.assertNotEqual(restored[2], old_pixels)
+                self.assertEqual(old_path.read_bytes(), old_archive)
+
+    def test_historical_stroke_preview_uses_current_finish_and_exact_journal_history(self):
+        doc = coupon()
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "oil.sqlite"
+            new_session(journal, doc)
+            blank = journal.read_bytes()
+            load, stroke = dab("stamp", 42, 42, 90)
+            request = dict(stroke, id="mark")
+            with closing(Session(journal)) as writer:
+                writer.handle(dict(load, id="charge"))
+                previous = Path(writer.handle(request)["image"])
+                previous_pixels = previous.read_bytes()
+
+            # Restore the painter's own backup at the same path and lay down another color.
+            journal.write_bytes(blank)
+            red = dict(load, color="#b33225")
+            with closing(Session(journal)) as writer:
+                writer.handle(dict(red, id="charge"))
+                writer.handle(dict(request, preview=False))
+                writer.handle(dict(op="wait", seconds=.2, id="rest"))
+                # An earlier Python finish could have used the same compiled kernel.
+                with patch("paint.ENGINE_ID", PRE_DEFAULT_FINISH_ENGINE):
+                    obsolete, _ = writer.preview_path(2, None, 1, None)
+                obsolete.parent.mkdir(parents=True, exist_ok=True)
+                obsolete.write_bytes(previous_pixels)
+
+            with closing(Session(journal)) as reader, Engine(doc) as reference:
+                reference.apply(red)
+                reference.apply(stroke)
+                retry = reader.handle(request)
+                self.assertTrue(retry["repeated"])
+                current = Path(retry["image"])
+                self.assertEqual(current.read_bytes(), png(reference.pixels()))
+                self.assertNotEqual(current, obsolete)
+                self.assertNotEqual(current, previous)
+                self.assertEqual(previous.read_bytes(), previous_pixels)
+
     def test_studio_weave_and_paint_have_independent_height(self):
+        gain = default_surface_light()["ground_gain"]
+        self.assertEqual(gain, registration()["ground_relief_fraction"])
         doc = coupon()
         ground = doc["canvas"]["ground_map"]
         ground.update(width=2, height=2, pitch_mm=[5, 4.5],
@@ -35,9 +127,9 @@ class OilReliefLighting(unittest.TestCase):
             self.assertGreater(max(base) - min(base), 100)
             self.assertGreater(max(h - g for h, g in zip(full, base)), 0)
             display = (ct.c_float * len(full))()
-            for gain in (0., .04, 1.):
-                engine.lib.bp_render_surface(engine.handle, display, ground["paint_unit_um"], gain)
-                error = max(abs(view - (h - g + gain*g)) for view, h, g in zip(display, full, base))
+            for fraction in (0., gain, 1.):
+                engine.lib.bp_render_surface(engine.handle, display, ground["paint_unit_um"], fraction)
+                error = max(abs(view - (h - g + fraction*g)) for view, h, g in zip(display, full, base))
                 self.assertLess(error, .0001)
             engine.pixels()
             self.assertEqual(engine.surface("free_surface_um"), full)

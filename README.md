@@ -4,26 +4,35 @@ Bristle Paint is a headless oil-brush engine for painting one stroke at a time. 
 
 ## Start with the oil flat
 
-From the repository root, start a journal with the 3 mm oil flat on prepared cotton. Stroke previews, observations and ordinary PNG renders show raised brush marks and soft shadows on a subdued canvas weave. A study with its own lamp uses that light. You need Python 3 and a C++17 compiler. The native renderer builds on first use.
+A new journal starts with a 3 mm oil flat on prepared cotton. Stroke previews, observations and ordinary PNG renders show raised brush marks and soft shadows on a subdued canvas weave. A saved lamp takes precedence. You need Python 3 and a C++17 compiler for the native renderer, which builds on first use.
+
+**New painting.** Start with `python3 paint.py serve work/painting.sqlite` for the stock panel. To choose the panel dimensions, ground and brush widths before the first mark, inspect `python3 paint.py capabilities --configuration setup`. This example creates a 9:16 panel with a broad flat and a detail flat.
 
 ```sh
 mkdir -p work
-python3 paint.py serve work/my-oil.sqlite
+python3 paint.py serve work/painting.sqlite --setup '{"canvas":{"width":108,"height":192,"paper":"#394752"},"brushes":{"flat":25,"detail":5}}'
 ```
 
-Send one JSON request per line. Start with the opening reply's `discover` request, `{"op":"capabilities"}`. Under `implements`, find the mark you want to make and send the named brush or tool's `lookup`. Under `directory`, you can also choose an operation by purpose. For example, `{"op":"capabilities","operation":"load","brush":"flat"}` gives the flat's supported doses, units and a ready-to-send example. The same description is available offline with `python3 paint.py capabilities work/my-oil.sqlite --operation load --brush flat`.
+For advanced material settings, use the [study configuration](Tool-capabilities.md#choose-a-panel-and-tools-before-painting).
 
-Send `{"op":"capabilities","operation":"preview-stroke"}` for a trial scaled to this canvas. After trying the mark, send its returned `keep` request to save it. A direct `stroke` returns the native image by default. Open the path in its `image` field to judge the mark. Send `{"op":"quit"}` to close the session and run the same command to resume.
+**Resume.** Run `python3 paint.py serve work/painting.sqlite --context` on the saved file. Read the revision and digest in the opening context. Send `{"op":"observe"}` for the whole image and use the named implement’s `inventory` before the next mark.
 
-Before the first mark, run `python3 paint.py capabilities --configuration setup` to browse blank-kit settings. For a full study, use `--configuration study` and follow a field such as `--field open_seconds`. This example opens a 21 × 15 mm toned panel with a 3 mm broad flat and a 0.125 mm detail flat. The starter cotton has 20 native pixels per millimetre.
+Send one JSON object per line. Send the opening reply’s `discover` request. Check `saved_journal.canvas_px`, choose the implement for the mark, and follow its `lookup`. The same card is available offline, for example `python3 paint.py capabilities work/painting.sqlite --operation load --brush flat`.
+
+For a trial stroke, send `{"op":"capabilities","operation":"preview-stroke"}`, then send its `single_example`. Inspect the result and send its `keep` object to accept it. For a direct curved stroke, request the `stroke` card and adapt its `path_example`.
+
+### Deliver the requested finish
+
+- **Native still.** Send `{"op":"observe"}` at the chosen head. Copy the full PNG at `image` to the delivery path.
+- **Studio still or camera move over finished paint.** Send `{"op":"capture-relief","output":"work/my-surface"}`. In the shell, run `python3 paint.py relief-replay still work/my-surface work/painting.png` for the still. Use that same surface for a camera move.
+- **Stroke-by-stroke movie.** Capture the painting history and render it in fresh-oil Studio light. [Camera and export options](integrations/fframes/README.md)
 
 ```sh
-python3 paint.py serve work/small-panel.sqlite --setup '{"canvas":{"width":420,"height":300,"paper":"#384542"},"brushes":{"flat":60,"detail":2.5}}'
+python3 paint.py relief-replay capture work/painting.sqlite work/replay --journal
+python3 paint.py relief-replay render work/replay work/painting.mp4
 ```
 
-Send `{"op":"capabilities","operation":"stroke"}` for a cubic stroke you can reshape by moving four control points. Its pressure can change along the curve. The journal records the resulting timed brush poses.
-
-To save this revision's native color and physical height, send `{"op":"capture-relief","output":"work/my-surface"}`. Render it with `python3 paint.py relief-replay still work/my-surface work/detail.png`. To watch the brush lay down oil, run `python3 paint.py relief-replay capture work/painting.sqlite work/replay --journal`, then `python3 paint.py relief-replay render work/replay work/painting.mp4`. Movies and relief stills open with fresh, unvarnished oil under soft Studio lighting. [Replay commands](integrations/fframes/README.md) · [Four paintings under moving light](paintings/studio-commissions/replay/README.md)
+Check the dimensions and framing of the delivered image or movie against the brief. For an editable handoff, send `{"op":"quit"}` and deliver the closed `work/painting.sqlite` with the revision and digest you inspected.
 
 For examples of visible marks and the loads that made them, see the [swatch sheet](Swatch-sheet.md) and [oil flat operating guide](docs/oil-flat.md).
 
@@ -63,7 +72,7 @@ For an issue-driven repository change, follow the [contribution and review route
 | If you are working on… | Start here |
 | --- | --- |
 | The CLI or brush simulation | [paint.py](paint.py) loads the active [engine](engine/). [studies](studies/) contains replayable inputs. |
-| Brush feel or oil texture | Run `python evaluation/evaluate.py oil work/oil-review` for the two filmed endings, cobalt pull and lemon rind. [Reading the comparison](evaluation/OIL.md) |
+| Brush feel or oil texture | Run `python3 evaluation/evaluate.py oil work/oil-review` for the two filmed endings, cobalt pull and lemon rind. [Reading the comparison](evaluation/OIL.md) |
 | A release regression | Use the [evaluation runner](evaluation/README.md) to list cases and compare runs. |
 | Viewing a painting | Open the [browser viewer](integrations/web-viewer/README.md) or connect a [live journal](integrations/web-viewer/live/README.md). |
 

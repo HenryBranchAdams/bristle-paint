@@ -43,6 +43,15 @@ Run from any directory in this workspace. The runner rebuilds both kernels, exer
 
 ## Run the packaged agent
 
-From the [agent directory](agent), run `python3 paint.py serve session.sqlite --study studies/blank.json`. A stroke can include `"preview": [100, 36, 116, 76]` or `"preview": false`. A later `observe` request can retrieve any current crop. These display options stay out of the gesture history. The packaged service was exercised on a new database, retried at historical revisions and compared with full-preview receipts. [Packaged service checks](../../work/overnight/packaged-preview-checks.json) · [Original v4 session reopened in both clients](../../work/overnight/legacy-session-check.json)
+From the repository root, extract the exact historical service and its blank study from local Git history.
+
+```sh
+mkdir -p work/overnight-v4
+git archive 4230a6fab73ecb77e2160055a5b1e6e308425d2d outputs/overnight-brush-engine/agent | tar -x -C work/overnight-v4
+cd work/overnight-v4/outputs/overnight-brush-engine/agent
+python3 paint.py serve session.sqlite --study studies/blank.json
+```
+
+A stroke can include `"preview": [100, 36, 116, 76]` or `"preview": false`. A later `observe` request can retrieve any current crop. These display options stay out of the gesture history. The packaged service was exercised on a new database, retried at historical revisions and compared with full-preview receipts. [Archived source](https://github.com/HenryBranchAdams/bristle-paint/tree/4230a6fab73ecb77e2160055a5b1e6e308425d2d/outputs/overnight-brush-engine/agent) · [Packaged service checks](../../work/overnight/packaged-preview-checks.json) · [Original v4 session reopened in both clients](../../work/overnight/legacy-session-check.json)
 
 At 57% scripted pressure, the middle 80% of contacting tip positions spanned 62.07 pixels in both kernels. At 26% they spanned 48.32 and 48.31 pixels, respectively. Both reached zero contact in air. The contact traces are solver readings. [V4 fan trace](../../work/overnight/baseline-tips.json) · [Candidate fan trace](../../work/overnight/tuft-tips.json)

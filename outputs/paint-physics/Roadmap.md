@@ -2,6 +2,21 @@
 
 This historical index records the research and proposals collected through November 28, 2026. The status and proposed checks below belong to that research period. Use the [open GitHub issues](https://github.com/HenryBranchAdams/bristle-paint/issues?q=is%3Aissue+is%3Aopen) for current priorities and the [evaluation guide](../../evaluation/README.md) for runnable checks. [Archived index at f789329](https://github.com/HenryBranchAdams/bristle-paint/blob/f7893295140c542776fa5553ba32499a679e8fa9/outputs/paint-physics/Roadmap.md)
 
+## Reproduce a retired research script
+
+The [research runners](https://github.com/HenryBranchAdams/bristle-paint/tree/4230a6fab73ecb77e2160055a5b1e6e308425d2d/bench) and the [original flat-oil experiment packages](https://github.com/HenryBranchAdams/bristle-paint/tree/4230a6fab73ecb77e2160055a5b1e6e308425d2d/outputs) are available in local Git history. This includes the individual studies of edge tracks, film photometry, load placement, release checks, curing and replay memory. Data, protocols and published measurements remain alongside the reports.
+
+From a full clone, make a separate local checkout for a historical run. The example starts at the last release containing all the scripts, then selects the commit that introduced the curing-memory study. Use its research Python environment with NumPy and Pillow installed. Individual experiments document additional dependencies and reference inputs.
+
+```sh
+mkdir -p work
+git clone --shared --no-checkout . work/retired-oil-studies
+git -C work/retired-oil-studies checkout --detach 4230a6fab73ecb77e2160055a5b1e6e308425d2d
+cd work/retired-oil-studies
+git checkout --detach 1bc74b1deb4f79ec77fe82913bfe26de4cd784fa
+python3 bench/curing_memory.py --output work/curing
+```
+
 ## A convincing oil surface comes first
 
 Judge the surface at the intended painting size and viewing distance. A thin drag can show the prepared canvas through its paint. Where a loaded flat presses, turns and lifts, the ridges should follow the gesture and end with it. Both passages should read as the same material under a second light. In the finished *Last Tack*, the prepared ground supplies most of the visible pits across the sky and sea. The entire simulated painting is 30 × 15 mm. [Same-scale comparison with measured oil](Prepared-ground-audit.md#what-catches-the-light-in-last-tack)

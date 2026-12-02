@@ -53,7 +53,7 @@ The first path also drives a loaded red pull, a light red pull and red over fres
 | Blue delivered to next two prints after wet overpaint | .127 / .048 | .130 / .048 |
 | Blue delivered after equal-height set overpaint | 0 / 0 | 0 / 0 |
 
-The filled-in tail on the prepared proxy is nearly transparent. The loaded body hides most backing contrast while retaining much greater relief than the smooth body. Before altering the primer, register the real bare surface and both strokes at the same sites. Weigh the brush and panel, image the first uncovered film and measure wet height over crowns and valleys. Use matched diffuse and raking views. Repeat at fresh weave positions before assigning an effective tooth, uptake or deflection to the artist support. [Working-surface roadmap](Roadmap.md#the-prepared-canvas-is-part-of-the-contact-model)
+The filled-in tail on the prepared proxy is nearly transparent. The loaded body hides most backing contrast while retaining much greater relief than the smooth body. Before altering the primer, register the real bare surface and both strokes at the same sites. Weigh the brush and panel, image the first uncovered film and measure wet height over crowns and valleys. Use matched diffuse and raking views. Repeat at fresh weave positions before assigning an effective tooth, uptake or deflection to the artist support. [Working-surface roadmap](Roadmap.md#the-working-surface-and-the-light-it-returns)
 
 ## Replay
 

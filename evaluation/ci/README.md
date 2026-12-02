@@ -22,7 +22,14 @@ A partially written receipt or missing summary means incomplete. Consult
 `checks/checks.md` and the individual logs for commands that timed out or failed.
 CPU is the public default. A missing Cargo driver or Chromium produces explicit
 optional skips for its cases. A present but broken driver yields an error. The
-manual lanes use software WebGL when Chromium is available. Independent review
+hosted full lane uses Ubuntu 22.04, whose x264 library exports the ABI 163 symbol
+required by the pinned Linux FFmpeg archive. It verifies that symbol and builds
+the locked release executable before evaluating paintings. Its release directory
+goes on PATH for CPU stills and movies. The relief case records system setup,
+Cargo build and public still timings separately, with a 120-second still budget.
+It decodes the PNG and checks the final sample, dimensions, ground identity
+and Studio finish against the native capture. The raw receipt is `relief/2.stdout`.
+The manual lanes use software WebGL when Chromium is available. Independent review
 of a visual packet and hardware GPU checks use the separate workflows in the
 [visual guide](../VISUAL.md) and [viewer guide](../../integrations/web-viewer/README.md).
 No paid authoring, scheduled performance comparisons or timing thresholds are enabled.
@@ -30,14 +37,16 @@ No paid authoring, scheduled performance comparisons or timing thresholds are en
 ## Reproduce
 
 Use Python 3.12, Git, a C++ compiler, Node 22+, npm and GNU timeout.
-From the repository root on Linux, use a fresh output directory each time.
+From the repository root on Linux, activate a Python 3.12 virtual environment
+so the shell checks' `python` uses the same dependencies. Choose a fresh output
+directory each time.
 
 ```sh
-python -m pip install 'jsonschema>=4.18,<5' numpy Pillow
+python3 -m pip install 'jsonschema>=4.18,<5' numpy Pillow
 TIER=smoke
-python evaluation/ci/lane.py "$TIER" work/ci
+python3 evaluation/ci/lane.py "$TIER" work/ci
 bash evaluation/ci/checks.sh "$TIER" work/ci/checks
-python evaluation/ci/history.py report
+python3 evaluation/ci/history.py report
 ```
 
 For `companions` or `full` with Chrome evidence, prepare the locked viewer and set both browser variables before running the commands:
@@ -70,8 +79,8 @@ different workloads, framing or environments are listed as incomparable. They
 cannot support a timing or quality claim. Receipt/schema or evidence errors
 and failed native invariants block. No jobs update a baseline.
 
-For failure evidence run `python evaluation/ci/lane.py failure-drill work/red`
-and verify the expected exit 1 and `python evaluation/ci/verify_drill.py work/red`.
+For failure evidence run `python3 evaluation/ci/lane.py failure-drill work/red`
+and verify the expected exit 1 and `python3 evaluation/ci/verify_drill.py work/red`.
 Only explicit dispatch selects this red workflow job.
 For an optional skip run full on a system without Cargo. On the same host as
 a retained timing baseline, changing OMP_NUM_THREADS for an advisory run
@@ -102,11 +111,11 @@ promotion. Do not commit general CI output.
    pointer, or use the explicit baseline override for a local comparison.
 
 ```sh
-python evaluation/evaluate.py run work/proposal milestone
-python evaluation/ci/history.py propose work/proposal --name crossing-v2 \
+python3 evaluation/evaluate.py run work/proposal milestone
+python3 evaluation/ci/history.py propose work/proposal --name crossing-v2 \
   --profile native-crossing-1x --rationale 'Explain the review decision' \
   --changes 'Engine: ... Fixture/rubric: ... Tolerance: ...'
-python evaluation/ci/lane.py smoke work/inspect-old --baseline crossing-v1
+python3 evaluation/ci/lane.py smoke work/inspect-old --baseline crossing-v1
 ```
 
 The selected baseline covers the initial crossing workload. The manual

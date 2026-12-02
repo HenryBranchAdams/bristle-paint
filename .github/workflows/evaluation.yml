@@ -27,7 +27,8 @@ permissions:
 
 jobs:
   evaluate:
-    runs-on: ubuntu-24.04
+    # The pinned FFrames Linux FFmpeg archive links the x264 ABI shipped in Jammy.
+    runs-on: ${{ inputs.tier == 'full' && 'ubuntu-22.04' || 'ubuntu-24.04' }}
     timeout-minutes: 82
     env:
       TIER: ${{ inputs.tier || 'smoke' }}
@@ -45,6 +46,22 @@ jobs:
           cache-dependency-path: integrations/web-viewer/package-lock.json
       - name: Install evaluation test dependencies
         run: python -m pip install 'jsonschema>=4.18,<5' numpy Pillow
+      - name: Prepare the Linux relief renderer
+        if: ${{ env.TIER == 'full' }}
+        timeout-minutes: 25
+        working-directory: integrations/fframes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
+          pkg-config --modversion x264
+          nm -D --defined-only "$(pkg-config --variable=libdir x264)/libx264.so" | grep -w x264_encoder_open_163
+          setup_seconds=$SECONDS
+          cargo build --locked --release
+          renderer_dir="$PWD/target/release"
+          "$renderer_dir/bristle-relief" --protocol-version
+          echo "$renderer_dir" >> "$GITHUB_PATH"
+          echo "BRISTLE_RENDERER_SETUP_SECONDS=$setup_seconds" >> "$GITHUB_ENV"
+          echo "BRISTLE_RENDERER_BUILD_SECONDS=$((SECONDS - setup_seconds))" >> "$GITHUB_ENV"
       - name: Prepare optional browser lanes
         if: ${{ env.TIER == 'companions' || env.TIER == 'full' }}
         timeout-minutes: 6

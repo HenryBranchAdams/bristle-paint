@@ -35,7 +35,7 @@ def collect(tier, out, baseline=None):
     out = out.resolve()
     out.mkdir(parents=True)
     summary = out / "summary.md"
-    lines = [f"# Evaluation · {tier}", "", f"Reproduce: `python evaluation/ci/lane.py {tier} NEW_DIR`"]
+    lines = [f"# Evaluation · {tier}", "", f"Reproduce: `python3 evaluation/ci/lane.py {tier} NEW_DIR`"]
     lines += package_versions()
     summary.write_text("\n".join(lines + ["", "Started; awaiting completed receipts.\n"]))
     candidate = out / "candidate"

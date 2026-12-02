@@ -3,7 +3,7 @@
 Run one command from the repository root before and after a brush or rendering change. Give each run a fresh output directory. It needs Python 3.11 or newer, NumPy, Pillow 10.1 or newer, and the usual native engine prerequisites.
 
 ```sh
-python evaluation/evaluate.py oil work/oil-review
+python3 evaluation/evaluate.py oil work/oil-review
 ```
 
 Open `oil-review.png` next to the baseline below. The two filmed endings test whether the same flat can leave a few hairs and a continuous lip. The cobalt replay tests where a single load goes across three pulls. The lemon rind shows whether small bright marks survive 74 strokes on wet paint. The adjacent cloth provides a quieter texture in the same picture. The review records coverage, cobalt thickness and carry, native rind thickness, and rind luminance change under opposite lamps at 32° elevation and 50% ambient fill. [Baseline measurements](evidence/studio-oil/oil-review.json)
@@ -55,7 +55,7 @@ An isolated native trial let the moving flank leave a thicker film as contact op
 ## Reproduce the study
 
 ```sh
-python evaluation/evaluate.py oil work/oil-study --study
+python3 evaluation/evaluate.py oil work/oil-study --study
 ```
 
 This also writes `oil-appearance.png`, `lift-timing.jpg`, `oil-study.json`, and `frozen-films.npz`. Each `mark_N_um` array holds the baseline native thickness field at the registered film resolution before the two receiver prints. The four baseline replays supply every frozen-film view. Each delivery replay checks paint and tracer conservation after both prints. The larger release suite remains available through the [evaluation runner](README.md).
