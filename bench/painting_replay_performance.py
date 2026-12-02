@@ -15,6 +15,14 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def file_hash(path):
+    result = sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            result.update(chunk)
+    return result.hexdigest()
+
+
 def painting(study, output, preview_divisor, checkpoint_mib):
     sys.path.insert(0, str(Path.cwd() / "engine"))
     from measurement import f32le
@@ -51,7 +59,7 @@ def painting(study, output, preview_divisor, checkpoint_mib):
             save_s = perf_counter() - saving
     result = dict(seconds=dict(setup=ready-start, actions=painted-ready, observe=finished-painted,
                                total=finished-start), actions=len(actions), stats_sha256=digest(json.dumps(stats).encode()),
-                  png_sha256=digest(Path(observed["image"]).read_bytes()), surface_field=surface_field,
+                  png_sha256=file_hash(Path(observed["image"])), surface_field=surface_field,
                   surface_sha256=digest(surface))
     if budget is not None:
         reopening = perf_counter()
@@ -64,7 +72,7 @@ def painting(study, output, preview_divisor, checkpoint_mib):
         result["seconds"].update(checkpoint_save=save_s, checkpoint_restore=restore_s)
         result["checkpoint_bytes"] = checkpoint["bytes"]
     if previews:
-        result["previews_sha256"] = digest("".join(digest(path.read_bytes()) for path in previews).encode())
+        result["previews_sha256"] = digest("".join(file_hash(path) for path in previews).encode())
     return result
 
 
@@ -87,10 +95,10 @@ def relief(study, output, capture_only, renderer_dir, interval, long_edge):
     manifest.pop("source")
     result = dict(seconds=dict(capture=captured-start), samples=len(manifest["frames"]),
                   manifest_sha256=digest(json.dumps(manifest, sort_keys=True).encode()),
-                  fields_sha256=digest((capture / "fields.bin").read_bytes()))
+                  fields_sha256=file_hash(capture / "fields.bin"))
     if not capture_only:
         result["seconds"].update(render=finished-captured, total=finished-start)
-        result["movie_sha256"] = digest(movie.read_bytes())
+        result["movie_sha256"] = file_hash(movie)
     return result
 
 
