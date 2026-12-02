@@ -2,6 +2,7 @@
 from contextlib import closing
 from importlib.util import find_spec
 import json
+from math import sqrt
 from pathlib import Path
 import shlex
 from tempfile import TemporaryDirectory
@@ -25,27 +26,35 @@ class BrushBlend(unittest.TestCase):
         document["brushes"] = {"stamp": 16, "blend": 25}
         document["brush_blend"] = {"blend": dict(DIRECTIONAL, span=.284, length=.904,
                                                 travel_gain=.3085, falloff=.38, leading_bias=-.955)}
+        receiver = (25, 12, 40, 18)
+        left, _, width, _ = receiver
+
         def measure(angle):
             with Engine(document) as engine:
                 engine.apply({"op": "load", "brush": "stamp", "amount": .95, "color": "#425d62", "tracer": 1})
                 engine.apply({"op": "stroke", "brush": "stamp", "points": [
                     [0, 11, 45, .65, 90], [170, 76, 45, .65, 90], [200, 88, 45, 0, 90]]})
-                receiver = (25, 12, 40, 18)
                 before = engine.surface("amount", receiver)
                 engine.apply({"op": "stroke", "brush": "blend", "points": [
                     [0, 45, 45, .52, angle], [60, 45, 36, .52, angle],
                     [155, 45, 19, .52, angle], [170, 45, 19, 0, angle]]})
                 gained = [max(0., b-a) for a, b in zip(before, engine.surface("amount", receiver))]
-                center = sum((i % 40 + 25.5 - 45) * value for i, value in enumerate(gained)) / sum(gained)
-                return center, sum(value > .001 for value in gained)
+                center = sum((i % width + left + .5 - 45) * value for i, value in enumerate(gained)) / sum(gained)
+                return center, gained
 
-        forward, forward_area = measure(0)
+        forward, forward_gain = measure(0)
         reversed_barrel, _ = measure(180)
-        sideways, sideways_area = measure(90)
+        sideways, sideways_gain = measure(90)
         self.assertGreater(forward, .5)
         self.assertLess(reversed_barrel, -.5)
         self.assertAlmostEqual(sideways, 0., delta=.1)
-        self.assertGreater(sideways_area, forward_area)
+        self.assertGreater(sum(value > .001 for value in sideways_gain), sum(value > .001 for value in forward_gain))
+        # Exclude the first and last two rows of the receiving strip. Fixed-hop
+        # banding produces a large second difference in the remaining profile.
+        rows = [sum(forward_gain[i:i + width]) for i in range(2 * width, len(forward_gain) - 2 * width, width)]
+        curvature = [a - 2*b + c for a, b, c in zip(rows, rows[1:], rows[2:])]
+        relative_curvature = sqrt(sum(v*v for v in curvature) / len(curvature)) / (sum(rows) / len(rows))
+        self.assertLess(relative_curvature, .05)
 
     def test_released_history_cannot_claim_directional_blend(self):
         with self.assertRaisesRegex(ValueError, "Brush Blend version 3"):

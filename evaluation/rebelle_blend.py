@@ -31,7 +31,10 @@ def sample(directory, region):
     change = images["cross-finished.png"][subset].astype(np.int16) - images["post-finished.png"][subset]
     # Every registered probe is vertical. Transpose to sample texture across travel.
     stroke = Stroke(mask.T, (b[subset] - a[subset]).T, True, change.transpose(1, 0, 2), encoded)
-    return stroke, float(np.maximum(a - b, 0.).sum())
+    rows = np.maximum(b[subset] - a[subset], 0.)[2:-2].sum(axis=1)
+    mean = rows.mean()
+    band = float(np.sqrt(np.mean(np.diff(rows, n=2)**2)) / mean) if mean else 0.
+    return stroke, float(np.maximum(a - b, 0.).sum()), band
 
 
 def unpack_reference(archive, name, repeat, receipt, directory):
@@ -65,14 +68,14 @@ def journal_fields(recipe, version, points, folder):
             if item.suffix in (".png", ".npy")}
 
 
-def run(output, released_only):
+def run(output, released_only, fixtures=FIXTURES):
     from engine import ENGINE_ID, NATIVE_ID
 
-    plan = json.loads((FIXTURES / "cases.json").read_bytes())
+    plan = json.loads((fixtures / "cases.json").read_bytes())
     raw_recipe = gzip.decompress((FIXTURES / "recipe.json.gz").read_bytes())
     output.mkdir(parents=True)
     result = {"engine": ENGINE_ID, "native": NATIVE_ID, "cases": {}}
-    with ZipFile(FIXTURES / "native.zip") as archive:
+    with ZipFile(fixtures / "native.zip") as archive:
         for name, case in plan["cases"].items():
             refs = []
             for repeat, receipt in case["repeats"].items():
@@ -80,14 +83,16 @@ def run(output, released_only):
                 unpack_reference(archive, name, repeat, receipt, native)
                 refs.append(sample(native, case["receiver"]))
             repeat = score(refs[0][0], refs[1][0])
-            row = result["cases"][name] = {"repeat": repeat, "models": {}}
+            row = result["cases"][name] = {"repeat": repeat, "native_band": [band for _, _, band in refs],
+                                           "models": {}}
             for version in (2,) if released_only else (2, 3):
                 candidate = output / name / f"v{version}"
                 fields = journal_fields(json.loads(raw_recipe), version, case["poses"], candidate)
-                stroke, simulated_loss = sample(candidate, case["receiver"])
-                comparisons = [score(reference, stroke) for reference, _ in refs]
+                stroke, simulated_loss, simulated_band = sample(candidate, case["receiver"])
+                comparisons = [score(reference, stroke) for reference, _, _ in refs]
                 row["models"][f"v{version}"] = {"scores": comparisons, "gates": [verify(repeat, v) for v in comparisons],
-                                                "donor_abs_error": [abs(loss-simulated_loss) for _, loss in refs],
+                                                "donor_abs_error": [abs(loss-simulated_loss) for _, loss, _ in refs],
+                                                "band_abs_error": [abs(band-simulated_band) for _, _, band in refs],
                                                 "fields": fields}
     (output / "comparison.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
@@ -96,10 +101,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--engine-root", type=Path, default=ROOT)
+    parser.add_argument("--dispersion", action="store_true", help="compare the separate dispersion holdout")
     parser.add_argument("--released-only", action="store_true")
     args = parser.parse_args()
     sys.path.insert(0, str(args.engine_root.resolve() / "engine"))
-    run(args.output, args.released_only)
+    run(args.output, args.released_only, FIXTURES / "dispersion" if args.dispersion else FIXTURES)
 
 
 if __name__ == "__main__":

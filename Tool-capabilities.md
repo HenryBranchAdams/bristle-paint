@@ -111,7 +111,7 @@ In a fresh `--setup` kit or `bristle-paint/2` study, give a name in `brushes` a 
 {"brushes":{"flat":60,"blend":28},"brush_blend":{"blend":{"version":1,"span":1,"length":0.7,"travel_gain":0.7,"falloff":2,"leading_bias":0.2}}}
 ```
 
-Lay down oil with `flat`, then send a normal `stroke` naming `blend`. Versions 1 and 2 orient the contact with travel. The experimental version 3 measures `span` along the barrel angle and `length` across it. Turning the barrel can broaden contact and push paint to one side. A calibrated thickness scale enables a finite wet contact depth. Brush Blend redistributes workable canvas paint, keeps paint already on the brush in its store, and needs movement to act.
+Lay down oil with `flat`, then send a normal `stroke` naming `blend`. Versions 1 and 2 orient the contact with travel. The experimental version 3 measures `span` along the barrel angle and `length` across it. `leading_bias` still shifts contact along travel by a fraction of half the configured `length`. Turning the barrel can broaden contact and push paint to one side. Version 3 spreads each transfer around its forward destination to reduce crosswise bands. A calibrated thickness scale enables a finite wet contact depth. Brush Blend redistributes workable canvas paint, keeps paint already on the brush in its store, and needs movement to act.
 
 ## Tint a brush on lift
 

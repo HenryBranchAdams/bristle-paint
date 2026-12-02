@@ -3043,12 +3043,18 @@ struct Engine {
                 take_displacement(x, y, accessible * contacted, t, parcel.older, parcel.fresh);
             }
         }
-        for (const auto &parcel : transfers) {
-            const int x = int(parcel.col), y = int(parcel.row);
-            const double fx = parcel.col - x, fy = parcel.row - y;
+        // Split the same withdrawn paint around its mean destination. A spread
+        // in reach avoids stamping each forward hop at a single distance.
+        const double spread = blend.barrel_aligned ? .225 : 0.;
+        const double step = forward_shift * swept * spread / pitch;
+        const auto receive_parcel = [&](const auto &parcel, double offset, double scale) {
+            const double col = std::clamp(parcel.col + ux * offset, 0., double(w - 1));
+            const double row = std::clamp(parcel.row + uy * offset, 0., double(h - 1));
+            const int x = int(col), y = int(row);
+            const double fx = col - x, fy = row - y;
             for (int iy = 0; iy <= 1; ++iy) {
                 for (int ix = 0; ix <= 1; ++ix) {
-                    const double share = (ix ? fx : 1. - fx) * (iy ? fy : 1. - fy);
+                    const double share = (ix ? fx : 1. - fx) * (iy ? fy : 1. - fy) * scale;
                     if (share <= 0) continue;
                     receive_displacement(x + ix, y + iy, parcel.older, share, false, t, distance, brush.width);
                     receive_displacement(x + ix, y + iy, parcel.fresh, share, true, t, distance, brush.width);
@@ -3057,6 +3063,15 @@ struct Engine {
                                       (parcel.older.amount + parcel.fresh.amount) * share * cell_area,
                                       (parcel.older.tag + parcel.fresh.tag) * share * cell_area);
                 }
+            }
+        };
+        for (const auto &parcel : transfers) {
+            if (step == 0.) {
+                receive_parcel(parcel, 0., 1.);
+            } else {
+                receive_parcel(parcel, -step, .25);
+                receive_parcel(parcel, 0., .50);
+                receive_parcel(parcel, step, .25);
             }
         }
     }
