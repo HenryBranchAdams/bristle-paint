@@ -1221,7 +1221,14 @@ class Session:
         if light is not None:
             light = light_config(light, self.config["canvas"])
             suffix += "-light-" + hashlib.sha256(encode(light).encode()).hexdigest()[:16]
-        return self.previews/f"{revision:06d}{suffix}.png", light
+        digest = self.root_digest
+        if revision:
+            row = self.db.execute("SELECT digest FROM events WHERE rev=?", (revision,)).fetchone()
+            if row is None:
+                raise ValueError("preview revision does not exist")
+            digest = row[0]
+        # A restored journal can reuse a revision number; a new Python finish can reuse a native binary.
+        return self.previews/revision_id(ENGINE_ID, digest)/f"{revision:06d}{suffix}.png", light
 
     def image(self, revision, crop=None, view_divisor=1, light=None, *, observation_stats=None):
         target, light = self.preview_path(revision, crop, view_divisor, light)

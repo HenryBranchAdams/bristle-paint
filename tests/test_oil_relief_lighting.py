@@ -4,14 +4,16 @@ import base64
 import json
 import math
 import struct
+from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from test_brush_heads import Engine, coupon, dab
 from test_relief_replay import cli
-from engine import default_surface_light
-from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, validate_saved_setup
+from engine import default_surface_light, png
+from paint import PRE_CAST_SHADOW_ENGINE, PRE_DEFAULT_FINISH_ENGINE, Session, new_session, validate_saved_setup
 
 
 LAMP = {"model": "oil-relief-v1", "azimuth_deg": 275.6875, "elevation_deg": 59.75,
@@ -21,6 +23,43 @@ SHADOW = dict(azimuth_deg=230, azimuth_halfwidth_deg=0, elevation_low_deg=2.2,
 
 
 class OilReliefLighting(unittest.TestCase):
+    def test_historical_stroke_preview_uses_current_finish_and_exact_journal_history(self):
+        doc = coupon()
+        with TemporaryDirectory() as folder:
+            journal = Path(folder) / "oil.sqlite"
+            new_session(journal, doc)
+            blank = journal.read_bytes()
+            load, stroke = dab("stamp", 42, 42, 90)
+            request = dict(stroke, id="mark")
+            with closing(Session(journal)) as writer:
+                writer.handle(dict(load, id="charge"))
+                previous = Path(writer.handle(request)["image"])
+                previous_pixels = previous.read_bytes()
+
+            # Restore the painter's own backup at the same path and lay down another color.
+            journal.write_bytes(blank)
+            red = dict(load, color="#b33225")
+            with closing(Session(journal)) as writer:
+                writer.handle(dict(red, id="charge"))
+                writer.handle(dict(request, preview=False))
+                writer.handle(dict(op="wait", seconds=.2, id="rest"))
+                # An earlier Python finish could have used the same compiled kernel.
+                with patch("paint.ENGINE_ID", PRE_DEFAULT_FINISH_ENGINE):
+                    obsolete, _ = writer.preview_path(2, None, 1, None)
+                obsolete.parent.mkdir(parents=True, exist_ok=True)
+                obsolete.write_bytes(previous_pixels)
+
+            with closing(Session(journal)) as reader, Engine(doc) as reference:
+                reference.apply(red)
+                reference.apply(stroke)
+                retry = reader.handle(request)
+                self.assertTrue(retry["repeated"])
+                current = Path(retry["image"])
+                self.assertEqual(current.read_bytes(), png(reference.pixels()))
+                self.assertNotEqual(current, obsolete)
+                self.assertNotEqual(current, previous)
+                self.assertEqual(previous.read_bytes(), previous_pixels)
+
     def test_studio_weave_and_paint_have_independent_height(self):
         doc = coupon()
         ground = doc["canvas"]["ground_map"]
