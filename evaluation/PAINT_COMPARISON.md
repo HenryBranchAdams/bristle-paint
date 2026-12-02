@@ -77,8 +77,8 @@ Use the dependencies in [Matched visual review](VISUAL.md). All paths should be 
 ```sh
 npm ci --prefix integrations/web-viewer
 export BRISTLE_CHROMIUM="$(command -v chromium)"
-python evaluation/evaluate.py run work/paint-comparison/native visual-corpus
-python evaluation/paint_comparison.py work/paint-comparison/native work/paint-comparison/packet
+python3 evaluation/evaluate.py run work/paint-comparison/native visual-corpus
+python3 evaluation/paint_comparison.py work/paint-comparison/native work/paint-comparison/packet
 ```
 
 Open the packet's `report.md` and `comparison.json`. The existing v1 receipt is the source for execution and artifact identity. The packet verifies files and native registration, references BRSL and measurement ZIPs, records input actions and renderer identity, and adds overview, 1:1 detail and raking views. The relight case also includes neutral and two additional raking azimuths on the same native state. Numerical height matching is disabled for commercial evidence. Bristle includes backing in unlit appearance and ground in its height, while Rebelle bump excludes paper texture. Subtraction of Bristle's colocated ground yields paint-only thickness in µm. Cross-render only if those fields, orientation, units and datum can be independently reconciled. Performance and physical validation belong to their existing receipts.
@@ -88,7 +88,7 @@ Open the packet's `report.md` and `comparison.json`. The existing v1 receipt is 
 [Protocol v2](paint_comparison.v2.json) pins the four opt-in study documents and the v1 parent hash. The shared run receipt remains version 1. The default command above still builds v1 packets from existing visual receipts. Motion IO still uses its v1 depletion fixture and verification command.
 
 ```sh
-BRISTLE_CHROMIUM=/usr/bin/chromium python evaluation/paint_comparison.py \
+BRISTLE_CHROMIUM=/usr/bin/chromium python3 evaluation/paint_comparison.py \
   work/paint-comparison/native-v2 work/paint-comparison/packet-v2 --protocol-version 2 --capture
 ```
 
@@ -106,10 +106,10 @@ The exporter covers only the development pressure-ramp specimen. It schedules co
 Offline validation can use an explicitly illustrative preset string. For execution use an authorized Motion IO 8.2+ installation, substitute its actual version and existing oil preset path, and create a fresh empty absolute output directory on that host. Prefer a preset whose visible mark width can be reproduced. The version gate checks the supplied version and supported fixture shape offline.
 
 ```sh
-python evaluation/rebelle_events.py export work/paint-comparison/rebelle \
+python3 evaluation/rebelle_events.py export work/paint-comparison/rebelle \
   --version 8.4 --preset 'Example/Replace with installed oil preset' \
   --size-px 40 --vendor-output /absolute/empty/vendor-output
-python evaluation/rebelle_events.py validate work/paint-comparison/rebelle
+python3 evaluation/rebelle_events.py validate work/paint-comparison/rebelle
 
 # On the authorized Motion IO host, using the native executable and paths.
 "/path/to/Motion IO executable" -batch-json "/absolute/path/to/events.json" \
@@ -126,7 +126,7 @@ Place `capture.json` beside the exports on the authorized host or in a local cop
 - `artifacts` mapping each of `stdout.log`, `paint-color.exr`, `paint-relief.exr` and `rendered.png` to its SHA-256 hex digest.
 
 ```sh
-python evaluation/rebelle_events.py capture-check \
+python3 evaluation/rebelle_events.py capture-check \
   /absolute/vendor-output work/paint-comparison/rebelle work/paint-comparison/packet
 ```
 

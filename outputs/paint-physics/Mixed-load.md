@@ -41,7 +41,7 @@ A second replay tagged only paint originating in the stripe. It reproduced the m
 
 ## Physical comparison to make next
 
-Use one documented primed panel and a sealed smooth coupon, a weighed two-color charge, a side view of the flat and diffuse and opposing raking exposures. Register the bare and wet heights at the same sites. A separate known-thickness black/white drawdown of the actual mixture would distinguish an optically weak film from insufficient deposit. Record the first pull and two clean releases after crossing fresh or set paint. A contrasting stripe pigment or an independently identifiable tracer would let the physical releases distinguish acquired color from the starting mixture. Repeat on fresh locations with the settings fixed. Keep uptake and deflection as follow-ups if a repeatable residual tracks time or mounting. [Working-surface roadmap](Roadmap.md#the-prepared-canvas-is-part-of-the-contact-model)
+Use one documented primed panel and a sealed smooth coupon, a weighed two-color charge, a side view of the flat and diffuse and opposing raking exposures. Register the bare and wet heights at the same sites. A separate known-thickness black/white drawdown of the actual mixture would distinguish an optically weak film from insufficient deposit. Record the first pull and two clean releases after crossing fresh or set paint. A contrasting stripe pigment or an independently identifiable tracer would let the physical releases distinguish acquired color from the starting mixture. Repeat on fresh locations with the settings fixed. Keep uptake and deflection as follow-ups if a repeatable residual tracks time or mounting. [Working-surface roadmap](Roadmap.md#the-working-surface-and-the-light-it-returns)
 
 ## Replay
 

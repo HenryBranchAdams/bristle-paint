@@ -4,18 +4,19 @@ Bristle Paint is a headless flat oil brush. An agent can load individual parts o
 
 ## Copper Water
 
-An original 9:16 painting of a great egret in a copper-lit marsh. Fourteen sizes of flat brush lay down 2,813 strokes on a 2160 × 3840 primed canvas. The terminal film opens on the finished painting for one second. A live counter follows each actual gesture, and a phosphor-green display types a fictional artist’s notes. The original song *A Little Light* accompanies the 2:54 film. [4K terminal film](art/Copper-Water-Terminal.mp4) · [Full-resolution painting](art/Copper-Water.png) · [ElevenLabs song](art/A-Little-Light.mp3) · [Original lyrics and song credits](art/song.json)
+An original 9:16 painting of a great egret in a copper-lit marsh. Fourteen sizes of flat brush lay down 2,813 strokes on a 2160 × 3840 primed canvas. The terminal film opens on the finished painting for one second. A live counter follows each actual gesture, and a phosphor-green display types a fictional artist’s notes. The original song *A Little Light* accompanies the 2:54 film.
 
-The native replay shows the brushwork edge to edge, with chapters for the underpainting, water, bird, rushes and finishing marks. Its input contains every load, pause and timed pose. [Clean 4K replay](art/Copper-Water-replay.mp4) · [Editable painting](studies/copper-water.json) · [Native render receipt](art/painting-receipt.json)
+The repository preserves every load, pause and timed pose in the [editable study](studies/copper-water.json). The v4 package notes also list a terminal film, still, song and credits, chaptered replay and render receipt. Those gallery files and the original chapter list are absent from this checkout.
 
-The following commands run from the extracted folder. The still renderer uses Python 3.9+ and a C++17 kernel. An Apple Silicon macOS build is included. On another macOS or Linux target, run `python3 paint.py build` with a local C++17 compiler. The optional MP4 writer uses NumPy and FFmpeg with libx264.
+From this archive directory, render a fresh still and silent replay with Python 3.9+ and a C++17 compiler. The MP4 writer also uses NumPy and FFmpeg with libx264.
 
 ```sh
-python3 paint.py render studies/copper-water.json egret.png
-python3 analysis/render_replay.py studies/copper-water.json egret.mp4 --chapters art/Copper-Water-chapters.json --compare-still egret.png --title "Copper Water"
+out=../../work/copper-water
+python3 paint.py render studies/copper-water.json "$out/egret.png"
+python3 analysis/render_replay.py studies/copper-water.json "$out/egret.mp4" --compare-still "$out/egret.png" --receipt "$out/egret-receipt.json" --title "Copper Water"
 ```
 
-The video writer samples the running solver, checks its canvas at chapter boundaries and streams frames directly to the encoder. Each stroke receives at least one frame. Longer gestures receive intermediate frames, and the chapter file controls playback speed. The comparison option checks the final uncompressed image against the independently rendered PNG before publishing the movie.
+The video writer samples the running solver, checks its canvas at chapter boundaries and streams frames directly to the encoder. Each stroke receives at least one frame. Longer gestures receive intermediate frames, and an optional chapter file controls playback speed. The comparison option checks the final uncompressed image against the independently rendered PNG before publishing the movie.
 
 ## Replay a brush gesture
 

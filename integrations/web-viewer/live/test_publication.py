@@ -1,4 +1,4 @@
-"""Run from the checkout root with python -m unittest discover -s integrations/web-viewer/live."""
+"""Run from the checkout root with python3 -m unittest discover -s integrations/web-viewer/live."""
 from http.client import HTTPConnection
 import json
 from pathlib import Path

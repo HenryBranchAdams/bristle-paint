@@ -40,7 +40,7 @@ The 1 mm pressed return collected zero on both surfaces. A passive probe followe
 
 The short return can reach wet sites that the current travel-distance rule still protects. The counts depend on the numerical sampling. Inter-hair films and pinned wet feet have separate transfer paths, so the probe alone cannot establish complete physical separation. On the lifted prepared return, halving the handle and hair travel steps changed gross pickup from 33.59 to 32.14, about 4.3%. The two encodings continued to agree, including when the return moved sideways by 0.9 mm. [Footprint probe](evidence/return-contact/local-revisits.json) · [Movement sampling](evidence/return-contact/movement-sampling.json)
 
-Next, test whether allowing pickup after a locally vacated wet footprint improves reworking on the pressed reversal. Include pinned films and overlapping hairs, keep the straight continuation as a control, and check the two prints and movement-step sensitivity. The smooth and prepared observations here are simulations. Physical pickup quantities still require the registered oil, load, ground and receiving prints described in the [working-surface experiment](Roadmap.md#the-prepared-canvas-is-part-of-the-contact-model).
+Next, test whether allowing pickup after a locally vacated wet footprint improves reworking on the pressed reversal. Include pinned films and overlapping hairs, keep the straight continuation as a control, and check the two prints and movement-step sensitivity. The smooth and prepared observations here are simulations. Physical pickup quantities still require the registered oil, load, ground and receiving prints described in the [working-surface experiment](Roadmap.md#the-working-surface-and-the-light-it-returns).
 
 ## Replay
 

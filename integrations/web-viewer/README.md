@@ -184,8 +184,8 @@ replay. This avoids float differences from building the native engine on
 another platform. Sample 4 is the pad state.
 
 ```sh
-python integrations/web-viewer/fixtures/fframes_reference.py /tmp/bristle-fframes-exact
-python paint.py relief-replay still /tmp/bristle-fframes-exact /tmp/pad-fframes.png \
+python3 integrations/web-viewer/fixtures/fframes_reference.py /tmp/bristle-fframes-exact
+python3 paint.py relief-replay still /tmp/bristle-fframes-exact /tmp/pad-fframes.png \
   --profile current-v1 --sample 4 --long-edge 1120 --tilt 12 --camera-azimuth 318 --light 240.4 46
 ```
 
