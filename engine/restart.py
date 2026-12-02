@@ -86,11 +86,22 @@ class GzipMembers:
         self.max_pending = 2 * workers
         self.buffer = bytearray()
 
+    def write_pending(self):
+        try:
+            packed = self.pending.popleft().result()
+        except RuntimeError as error:
+            raise OSError("checkpoint compression worker failed") from error
+        self.destination.write(packed)
+
     def submit(self):
-        self.pending.append(self.pool.submit(gzip.compress, bytes(self.buffer), compresslevel=1, mtime=0))
+        try:
+            member = self.pool.submit(gzip.compress, bytes(self.buffer), compresslevel=1, mtime=0)
+        except RuntimeError as error:
+            raise OSError("could not start a checkpoint compression worker") from error
+        self.pending.append(member)
         self.buffer.clear()
         if len(self.pending) >= self.max_pending:
-            self.destination.write(self.pending.popleft().result())
+            self.write_pending()
 
     def write(self, data):
         self.buffer.extend(data)
@@ -105,7 +116,7 @@ class GzipMembers:
         if self.buffer:
             self.submit()
         while self.pending:
-            self.destination.write(self.pending.popleft().result())
+            self.write_pending()
 
 
 @contextmanager

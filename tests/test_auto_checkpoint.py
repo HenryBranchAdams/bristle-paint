@@ -166,6 +166,21 @@ class AutomaticCheckpoint(unittest.TestCase):
         self.assertTrue(first_member.unused_data)
         self.assertEqual(gzip.decompress(encoded), b"".join(chunks))
 
+    def test_checkpoint_worker_start_failure_keeps_journal_usable(self):
+        doc = json.loads(self.study.read_bytes())
+        doc["canvas"].update(width=192, height=120)
+        paint.new_session(self.journal, dict(doc, actions=[LOAD]))
+        with closing(paint.Session(self.journal, checkpoint_budget=16*paint.MIB)) as session:
+            before = session.handle(INVENTORY)
+            with (patch("restart.os.process_cpu_count", return_value=2, create=True),
+                  patch("restart.os.sched_getaffinity", return_value={0, 1}, create=True),
+                  patch("restart.ThreadPoolExecutor.submit", side_effect=RuntimeError("cannot start thread"))):
+                with self.assertRaisesRegex(OSError, "could not start a checkpoint compression worker"):
+                    session.checkpoint()
+            self.assertEqual(session.handle(INVENTORY), before)
+        self.assertFalse(self.cache.exists())
+        self.assertFalse(list(self.directory.glob(".bristle-checkpoint-*")))
+
     def test_exhausted_payload_budget_cleans_staging(self):
         self.serve([dict(LOAD, id="load"), QUIT], options=("--study", self.study))
         with closing(paint.Session(self.journal, checkpoint_budget=HEADER_BYTES + 1)) as session:
