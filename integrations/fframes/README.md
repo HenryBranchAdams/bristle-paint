@@ -6,7 +6,7 @@ Movies and relief stills default to freshly laid oil in soft Studio light (`fres
 
 ## Build
 
-Capture uses the usual Python and C++17 engine. A rendering workstation can use an installed `bristle-relief` executable on `PATH` with its runtime libraries. To build it, install Rust 1.98, the system x264 development library and the FFrames FFmpeg prerequisites, including pkg-config, clang and nasm. From `integrations/fframes`, run `cargo install --path . --locked`. Add `--no-default-features` for a software-only build.
+Capture uses the usual Python and C++17 engine. A rendering workstation can use an installed `bristle-relief` executable on `PATH` with its runtime libraries. To build it, install Rust 1.98, the system x264 development library and the FFrames FFmpeg prerequisites, including pkg-config, clang and nasm. The pinned Linux x86-64 FFmpeg archive needs x264 ABI 163, available in Ubuntu 22.04 as `libx264-dev`. From `integrations/fframes`, run `cargo install --path . --locked`. Add `--no-default-features` for a software-only build.
 
 The public command first honors an existing `fframes-cargo` wrapper, then checks an installed renderer for protocol compatibility. With plain Cargo it builds the locked adapter in the checkout. Passing `--cpu` uses the software renderer and skips the GPU build dependencies on the plain Cargo path.
 

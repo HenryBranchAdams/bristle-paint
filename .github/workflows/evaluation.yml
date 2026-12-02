@@ -27,7 +27,8 @@ permissions:
 
 jobs:
   evaluate:
-    runs-on: ubuntu-24.04
+    # The pinned FFrames Linux FFmpeg archive links the x264 ABI shipped in Jammy.
+    runs-on: ${{ inputs.tier == 'full' && 'ubuntu-22.04' || 'ubuntu-24.04' }}
     timeout-minutes: 82
     env:
       TIER: ${{ inputs.tier || 'smoke' }}
@@ -53,6 +54,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libx264-dev pkg-config clang nasm ffmpeg
           pkg-config --modversion x264
+          nm -D --defined-only "$(pkg-config --variable=libdir x264)/libx264.so" | grep -w x264_encoder_open_163
           setup_seconds=$SECONDS
           cargo build --locked --release
           renderer_dir="$PWD/target/release"
