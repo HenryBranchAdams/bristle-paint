@@ -1,0 +1,123 @@
+{
+  "engine": "d923909eb8fc6c8bb37190b6a334b99ca989975ad4c56c754cde02c9f2f28676",
+  "native": "d291db130362ce3c",
+  "registration": {
+    "case": "south-82-p59",
+    "receiver": [
+      115,
+      139,
+      61,
+      28
+    ],
+    "poses": [
+      [
+        0,
+        145,
+        118,
+        0.59,
+        82
+      ],
+      [
+        40,
+        145,
+        134,
+        0.59,
+        82
+      ],
+      [
+        85,
+        145,
+        152,
+        0.59,
+        82
+      ],
+      [
+        125,
+        145,
+        168,
+        0.59,
+        82
+      ],
+      [
+        128,
+        145,
+        168,
+        0.0,
+        82
+      ]
+    ]
+  },
+  "recipe_sha256": "72719547408b01ecc2f1bc8ee7f7e4e44f79a610fb1aff03e3c917f49f9f2717",
+  "prototype_sha256": "b3f2a12e071e1bc3f93131d1590a5654c4479e1f91361fd16c55f85ff35ce5c5",
+  "vendor_repeats": 0,
+  "models": {
+    "v3": {
+      "fields": {
+        "cross-amount.npy": "c82a9efe4929cd45d147b9bd342fefed7f4c45df7418d92844b4078936286f28",
+        "cross-finished.png": "fa814f74c9e057bb1d52d9d64eb32cd2d1a41c0349bb713926a7f76007fbd0f7",
+        "cross-free_surface_um.npy": "6f7aa19c0f0756e31fa9482c513e60880a0d2c7404299725731699a6e9d34162",
+        "cross-layer.png": "d318bb2c725bd1170b71d949ea7a28343f04f0a554eae55941d5ebd5b9743ac4",
+        "cross-tracer.npy": "c82a9efe4929cd45d147b9bd342fefed7f4c45df7418d92844b4078936286f28",
+        "post-amount.npy": "0a379e9c4b5720b3b1eebbe3c362011385bee5993f632bda09cef708871d9b98",
+        "post-finished.png": "f69fb9a00eea2198696a796c16dc8481512894739174cc89319b6d9b59dde472",
+        "post-free_surface_um.npy": "03d1f9b62010afbaf8a29ed4b89b7db19593d6e150da83f062dfcced17c62244",
+        "post-layer.png": "5ca4937de2e3b33c6c5cd2f3dfc4d4e22e796abbaf20532e804fc92409edc534",
+        "post-tracer.npy": "0a379e9c4b5720b3b1eebbe3c362011385bee5993f632bda09cef708871d9b98"
+      },
+      "receiving_px": 699,
+      "donor_projected_loss": 82.16575842242594,
+      "band": 0.03301167884939094,
+      "material": {
+        "amount": {
+          "net_native_volume": -7.38011252110482e-09,
+          "from_canvas_sites_native_volume": 13.716475865190546,
+          "receiver_change_native_volume": 6.267526305413622
+        },
+        "tracer": {
+          "net_native_volume": -7.38011252110482e-09,
+          "from_canvas_sites_native_volume": 13.716475865190546,
+          "receiver_change_native_volume": 6.267526305413622
+        }
+      },
+      "streaks": {
+        "pair_count": 1180,
+        "coherent_rms": 0.0036698987516597024
+      },
+      "identical_cold_repeat": true
+    },
+    "v4": {
+      "fields": {
+        "cross-amount.npy": "1b553b57acc7ff136b45ad297335307aeff7a7b7e42a47b7ee2be620e8aaf7d5",
+        "cross-finished.png": "0895c0e280f50d3eeb45166c2304d6f4f077601034979bb42b100e5d0ca12ca0",
+        "cross-free_surface_um.npy": "ede79d2d2500bae8deccc559226ba4c6e6c3df0b550270e0b423793322a24995",
+        "cross-layer.png": "d8fb0e22ee735de4802fc44fc032caeee82f5c25b05bc1d0e8cd782ecd7efca5",
+        "cross-tracer.npy": "1b553b57acc7ff136b45ad297335307aeff7a7b7e42a47b7ee2be620e8aaf7d5",
+        "post-amount.npy": "0a379e9c4b5720b3b1eebbe3c362011385bee5993f632bda09cef708871d9b98",
+        "post-finished.png": "f69fb9a00eea2198696a796c16dc8481512894739174cc89319b6d9b59dde472",
+        "post-free_surface_um.npy": "03d1f9b62010afbaf8a29ed4b89b7db19593d6e150da83f062dfcced17c62244",
+        "post-layer.png": "5ca4937de2e3b33c6c5cd2f3dfc4d4e22e796abbaf20532e804fc92409edc534",
+        "post-tracer.npy": "0a379e9c4b5720b3b1eebbe3c362011385bee5993f632bda09cef708871d9b98"
+      },
+      "receiving_px": 654,
+      "donor_projected_loss": 88.8834022213499,
+      "band": 0.028884004217147465,
+      "material": {
+        "amount": {
+          "net_native_volume": 4.782066298503196e-09,
+          "from_canvas_sites_native_volume": 12.752190678588676,
+          "receiver_change_native_volume": 6.113123336690393
+        },
+        "tracer": {
+          "net_native_volume": 4.782066298503196e-09,
+          "from_canvas_sites_native_volume": 12.752190678588676,
+          "receiver_change_native_volume": 6.113123336690393
+        }
+      },
+      "streaks": {
+        "pair_count": 1180,
+        "coherent_rms": 0.03718559615699124
+      },
+      "identical_cold_repeat": true
+    }
+  }
+}

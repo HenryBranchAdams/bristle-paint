@@ -1,0 +1,131 @@
+--- a/engine/src/bristle.cpp
++++ b/engine/src/bristle.cpp
+@@ -365,0 +366 @@
++    bool strand_pickup = false;
+@@ -2996,0 +2998,4 @@
++        const double parallel = std::abs(ux * barrel_x + uy * barrel_y);
++        // Groups on the long face overlap in narrow pulls. Separate their
++        // grip differences as the projected width of their tracks increases.
++        const double separation = blend.strand_pickup ? std::max(0., (parallel - .48) / .52) : 0.;
+@@ -3001,0 +3007,2 @@
++        const double forward_reach = parallel * span + std::abs(lateral_axis) * length;
++        const double strand_period = .125 * parallel * brush.width;
+@@ -3011,0 +3019,2 @@
++            int source_x = 0, source_y = 0;
++            double baseline = 0., accessible = 0., proposed = 0.;
+@@ -3013,0 +3023 @@
++        double total = 0., proposed_total = 0.;
+@@ -3046 +3056,37 @@
+-                take_displacement(x, y, accessible * contacted, t, parcel.older, parcel.fresh);
++                const double baseline = accessible * contacted;
++                if (separation > 0.) {
++                    const double transverse = -uy * rx + ux * ry;
++                    const double front = (ux * rx + uy * ry) / forward_reach;
++                    double grip = 1. + .48 * separation * std::cos(2. * pi * transverse / strand_period);
++                    // Contact nearer the leading edge can re-entrain the thin
++                    // film it meets ahead of the bulk donor. This lets a
++                    // weak track advance through successive v3 reaches.
++                    grip *= 1. + .35 * separation * front;
++                    if (traction > 0.)
++                        grip *= 1. + 2. * separation * std::exp(-4. * mobile / traction);
++                    parcel.source_x = x;
++                    parcel.source_y = y;
++                    parcel.baseline = baseline;
++                    parcel.accessible = accessible;
++                    parcel.proposed = baseline * grip;
++                    total += baseline;
++                    proposed_total += parcel.proposed;
++                } else {
++                    take_displacement(x, y, baseline, t, parcel.older, parcel.fresh);
++                }
++            }
++        }
++        if (proposed_total > 0.) {
++            // Match v3's budget for this pose on the current state of the
++            // canvas. Interpolate all withdrawals together if any local
++            // increase would exceed its available mobile paint.
++            const double normalization = total / proposed_total;
++            double strength = 1.;
++            for (const auto &parcel : transfers) {
++                const double gain = parcel.proposed * normalization - parcel.baseline;
++                if (gain > 0.)
++                    strength = std::min(strength, (parcel.accessible - parcel.baseline) / gain);
++            }
++            for (auto &parcel : transfers) {
++                const double revised = parcel.baseline + strength * (parcel.proposed * normalization - parcel.baseline);
++                take_displacement(parcel.source_x, parcel.source_y, revised, t, parcel.older, parcel.fresh);
+@@ -3969,0 +4016,3 @@
++void bp_set_brush_blend_strands(Engine *e, int tool) {
++    e->brushes[tool].blend.strand_pickup = true;
++}
+--- a/engine/engine.py
++++ b/engine/engine.py
+@@ -48,0 +49 @@
++BRUSH_BLEND_STRAND_VERSION = 4
+@@ -223,0 +225,2 @@
++    if hasattr(lib, "bp_set_brush_blend_strands"):
++        declarations["bp_set_brush_blend_strands"] = (None, [ptr, integer])
+@@ -473 +476 @@
+-                                 BRUSH_BLEND_DIRECTIONAL_VERSION, True)
++                                 BRUSH_BLEND_STRAND_VERSION, True)
+@@ -482 +485 @@
+-                    raise ValueError(f"{label}.transfer_rate requires Brush Blend version 2 or 3")
++                    raise ValueError(f"{label}.transfer_rate requires Brush Blend version 2 or newer")
+@@ -870 +873 @@
+-                if blend["version"] == BRUSH_BLEND_DIRECTIONAL_VERSION:
++                if blend["version"] >= BRUSH_BLEND_DIRECTIONAL_VERSION:
+@@ -874,0 +878,5 @@
++                if blend["version"] == BRUSH_BLEND_STRAND_VERSION:
++                    if not hasattr(self.lib, "bp_set_brush_blend_strands"):
++                        self.close()
++                        raise ValueError("this build does not support Brush Blend version 4")
++                    self.lib.bp_set_brush_blend_strands(self.handle, index)
+@@ -1008 +1016 @@
+-            barrel_aligned = blend is not None and blend["version"] == BRUSH_BLEND_DIRECTIONAL_VERSION
++            barrel_aligned = blend is not None and blend["version"] >= BRUSH_BLEND_DIRECTIONAL_VERSION
+--- a/engine/paint.py
++++ b/engine/paint.py
+@@ -66,0 +67 @@
++STRAND_STUDY_BASE_ENGINE = "e5fb5b96a0ec29586ec03377d52a3d5e80f17a5705f000f171bfeb54b12d8f8b"
+@@ -351 +352,6 @@
+-    if saved_engine in (ENGINE_ID, EXPERIMENTAL_OIL_TOOLS_ENGINE):
++    if saved_engine == ENGINE_ID:
++        return
++    if any(blend.get("version") == runtime.BRUSH_BLEND_STRAND_VERSION
++           for blend in config.get("brush_blend", {}).values()):
++        raise ValueError("session configuration uses Brush Blend version 4 unavailable in its saved kernel")
++    if saved_engine in (EXPERIMENTAL_OIL_TOOLS_ENGINE, STRAND_STUDY_BASE_ENGINE):
+--- a/engine/configuration_help.py
++++ b/engine/configuration_help.py
+@@ -5,2 +5,3 @@
+-from engine import (BRUSH_BLEND_DIRECTIONAL_VERSION, BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS, BRUSH_BLEND_TRANSFER_RATE,
+-                    BRUSH_BLEND_VERSION, BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL,
++from engine import (BRUSH_BLEND_DIRECTIONAL_VERSION, BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_LIMITS,
++                    BRUSH_BLEND_STRAND_VERSION, BRUSH_BLEND_TRANSFER_RATE, BRUSH_BLEND_VERSION,
++                    BRUSH_HEADS, BRUSH_PROFILES, BRUSH_TINT_MODEL,
+@@ -165,0 +167 @@
++    fractional_versions = [BRUSH_BLEND_FRACTIONAL_VERSION, BRUSH_BLEND_DIRECTIONAL_VERSION, BRUSH_BLEND_STRAND_VERSION]
+@@ -167,5 +169,5 @@
+-        "version": dict(type="integer", enum=[BRUSH_BLEND_VERSION, BRUSH_BLEND_FRACTIONAL_VERSION,
+-                                             BRUSH_BLEND_DIRECTIONAL_VERSION],
+-                        description="Version 1 moves the local mobile paint. Versions 2 and 3 set a transfer rate. "
+-                                    "Version 3 orients the contact with barrel angle."),
+-        "span": quantity("Contact width across travel in versions 1 and 2. Contact extent along the barrel angle in version 3.", "nominal brush diameters",
++        "version": dict(type="integer", enum=[BRUSH_BLEND_VERSION, *fractional_versions],
++                        description="Version 1 moves the local mobile paint. Versions 2–4 set a transfer rate. "
++                                    "Versions 3 and 4 orient the contact with barrel angle. "
++                                    "The experimental version 4 distributes pickup across groups of hairs."),
++        "span": quantity("Contact width across travel in versions 1 and 2. Contact extent along the barrel angle in versions 3 and 4.", "nominal brush diameters",
+@@ -173 +175 @@
+-        "length": quantity("Contact length along travel in versions 1 and 2. Contact extent perpendicular to the barrel angle in version 3.", "nominal brush diameters",
++        "length": quantity("Contact length along travel in versions 1 and 2. Contact extent perpendicular to the barrel angle in versions 3 and 4.", "nominal brush diameters",
+@@ -176 +178 @@
+-                                "at full pressure in versions 2 and 3.", "multiplier",
++                                "at full pressure in versions 2–4.", "multiplier",
+@@ -182 +184 @@
+-        "transfer_rate": quantity("Versions 2 and 3. Set the rate at which the contact moves the mobile paint it crosses.",
++        "transfer_rate": quantity("Versions 2–4. Set the rate at which the contact moves the mobile paint it crosses.",
+@@ -190,2 +192 @@
+-    version_rule = {"if": {"properties": {"version": {"enum": [BRUSH_BLEND_FRACTIONAL_VERSION,
+-                                                             BRUSH_BLEND_DIRECTIONAL_VERSION]}}},
++    version_rule = {"if": {"properties": {"version": {"enum": fractional_versions}}},
