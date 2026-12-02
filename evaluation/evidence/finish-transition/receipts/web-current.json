@@ -1,0 +1,546 @@
+{
+  "preparedGround": true,
+  "camera": {
+    "tilt": 12,
+    "azimuth": 318,
+    "zoom": 1
+  },
+  "aim": "center of full native canvas",
+  "fovDegrees": 26,
+  "light": {
+    "azimuth": 315,
+    "elevation": 23,
+    "key": 2.2,
+    "fill": 0.75
+  },
+  "material": "viewer MeshPhysicalMaterial",
+  "exposure": 1,
+  "filtering": "linear magnification, trilinear mip minification",
+  "size": [
+    640,
+    360
+  ],
+  "dpr": 1,
+  "overview": "native unlit sRGB",
+  "detail": "unfiltered 1:1 unlit native crop",
+  "browser": "156.0.8078.79",
+  "driver": "1.58.2",
+  "three": "0.182.0",
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "appearanceCatalogSha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+  "results": [
+    {
+      "image": "web/delivery.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 0,
+        "azimuth": 55,
+        "zoom": 1.18,
+        "aim": [
+          300,
+          150
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 240.4,
+        "elevation": 46
+      },
+      "flat": false,
+      "native": {
+        "rgb": "d3085d6bfa9226c3254f5f254f838210c706f81ef61ead69ca878091ad82da78",
+        "height": "2c8a97e353ad24dc344a4809f2c5cf69ab0bbcc999c1a71bd645b71c51e21d64",
+        "rev": 154,
+        "history": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "ground": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 154,
+        "digest": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "nativeMs": 312036,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 361802,
+        "programs": 2,
+        "width": 960,
+        "height": 480,
+        "eye": [
+          3.252114510400544e-06,
+          0.032486068562340036,
+          4.644500855725644e-06
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        1.2000000001862645,
+        0.7000000001862645,
+        23.09999999962747
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/angle-a.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 0,
+        "azimuth": 55,
+        "zoom": 1.18,
+        "aim": [
+          300,
+          150
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 38,
+        "elevation": 32
+      },
+      "flat": false,
+      "native": {
+        "rgb": "d3085d6bfa9226c3254f5f254f838210c706f81ef61ead69ca878091ad82da78",
+        "height": "2c8a97e353ad24dc344a4809f2c5cf69ab0bbcc999c1a71bd645b71c51e21d64",
+        "rev": 154,
+        "history": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "ground": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 154,
+        "digest": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "nativeMs": 312036,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 361802,
+        "programs": 2,
+        "width": 600,
+        "height": 300,
+        "eye": [
+          3.252114510400544e-06,
+          0.032486068562340036,
+          4.644500855725644e-06
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        2.6000000005587935,
+        1.099999999627471,
+        0.7999999998137355
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/ground-a.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 0,
+        "azimuth": 55,
+        "zoom": 1.18,
+        "aim": [
+          76,
+          68
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 38,
+        "elevation": 32
+      },
+      "flat": false,
+      "native": {
+        "rgb": "25c2f8fb3e52f120478065c30230bc7900df5cfa69ab027cd5eaf4d9a687b4a1",
+        "height": "d54318ed25e893b743e146f1033f8cc2c2508c4ec2ce595b94e47d7452ebaa98",
+        "rev": 0,
+        "history": "c2031ef6b5b0b2e541e8fee73e340d8270b3f15aad724850afda4258c95482e7",
+        "ground": "d54318ed25e893b743e146f1033f8cc2c2508c4ec2ce595b94e47d7452ebaa98",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 0,
+        "digest": "c2031ef6b5b0b2e541e8fee73e340d8270b3f15aad724850afda4258c95482e7",
+        "nativeMs": 0,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 2646,
+        "programs": 2,
+        "width": 288,
+        "height": 156,
+        "eye": [
+          2.8184992423471377e-07,
+          0.0028154592754028036,
+          4.025234074962225e-07
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        1.3999999994412065,
+        0.10000000055879354,
+        0.09999999962747097
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/angle-b.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 0,
+        "azimuth": 55,
+        "zoom": 1.18,
+        "aim": [
+          300,
+          150
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 218,
+        "elevation": 32
+      },
+      "flat": false,
+      "native": {
+        "rgb": "d3085d6bfa9226c3254f5f254f838210c706f81ef61ead69ca878091ad82da78",
+        "height": "2c8a97e353ad24dc344a4809f2c5cf69ab0bbcc999c1a71bd645b71c51e21d64",
+        "rev": 154,
+        "history": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "ground": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 154,
+        "digest": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "nativeMs": 312036,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 361802,
+        "programs": 2,
+        "width": 600,
+        "height": 300,
+        "eye": [
+          3.252114510400544e-06,
+          0.032486068562340036,
+          4.644500855725644e-06
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        1.400000000372529,
+        0.39999999944120646,
+        0.20000000018626451
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/ground-b.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 0,
+        "azimuth": 55,
+        "zoom": 1.18,
+        "aim": [
+          76,
+          68
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 218,
+        "elevation": 32
+      },
+      "flat": false,
+      "native": {
+        "rgb": "25c2f8fb3e52f120478065c30230bc7900df5cfa69ab027cd5eaf4d9a687b4a1",
+        "height": "d54318ed25e893b743e146f1033f8cc2c2508c4ec2ce595b94e47d7452ebaa98",
+        "rev": 0,
+        "history": "c2031ef6b5b0b2e541e8fee73e340d8270b3f15aad724850afda4258c95482e7",
+        "ground": "d54318ed25e893b743e146f1033f8cc2c2508c4ec2ce595b94e47d7452ebaa98",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 0,
+        "digest": "c2031ef6b5b0b2e541e8fee73e340d8270b3f15aad724850afda4258c95482e7",
+        "nativeMs": 0,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 2646,
+        "programs": 2,
+        "width": 288,
+        "height": 156,
+        "eye": [
+          2.8184992423471377e-07,
+          0.0028154592754028036,
+          4.025234074962225e-07
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        0.6000000005587935,
+        0.10000000055879354,
+        0.09999999962747097
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/angle-a-repeat.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 0,
+        "azimuth": 55,
+        "zoom": 1.18,
+        "aim": [
+          300,
+          150
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 38,
+        "elevation": 32
+      },
+      "flat": false,
+      "native": {
+        "rgb": "d3085d6bfa9226c3254f5f254f838210c706f81ef61ead69ca878091ad82da78",
+        "height": "2c8a97e353ad24dc344a4809f2c5cf69ab0bbcc999c1a71bd645b71c51e21d64",
+        "rev": 154,
+        "history": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "ground": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 154,
+        "digest": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "nativeMs": 312036,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 361802,
+        "programs": 2,
+        "width": 600,
+        "height": 300,
+        "eye": [
+          3.252114510400544e-06,
+          0.032486068562340036,
+          4.644500855725644e-06
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        2.400000000372529,
+        0.2999999998137355,
+        0.09999999962747097
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/lemon/000.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 10,
+        "azimuth": 55,
+        "zoom": 2.5652173913043477,
+        "aim": [
+          191.5,
+          118
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 205,
+        "elevation": 44
+      },
+      "flat": false,
+      "native": {
+        "rgb": "d3085d6bfa9226c3254f5f254f838210c706f81ef61ead69ca878091ad82da78",
+        "height": "2c8a97e353ad24dc344a4809f2c5cf69ab0bbcc999c1a71bd645b71c51e21d64",
+        "rev": 154,
+        "history": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "ground": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 154,
+        "digest": "0a140a3a6bc70921e235e473c0ef841af5dad0ea39f1363a7b29ae179aa7b52b",
+        "nativeMs": 312036,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 361802,
+        "programs": 2,
+        "width": 640,
+        "height": 308,
+        "eye": [
+          -0.003936610744571822,
+          0.01471656502928227,
+          0.0005256401483961317
+        ],
+        "target": [
+          -0.005424999999999999,
+          0,
+          -0.0015999999999999999
+        ]
+      },
+      "samplesMs": [
+        2.2000000001862645,
+        1.7000000001862645,
+        0.5
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/asphalt/000.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 10,
+        "azimuth": 310,
+        "zoom": 1.18,
+        "aim": [
+          312,
+          249.5
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 202,
+        "elevation": 37
+      },
+      "flat": false,
+      "native": {
+        "rgb": "9e7e1c989a99c0a32a071629e78fee4adf3d25ba3644d0d805262c38018915ac",
+        "height": "55643d91bebafebeede5e48ace17d2f91420088569ad3ad26cb19c5b3f5c8d52",
+        "rev": 106,
+        "history": "2b208d27009df59a2fe8700aa2e8bffdce263380f94f683db83e9dca1909de09",
+        "ground": "50ae5a46066a393fbad734e461cb6478ead6a98d6138d5937deaa444da4bf318",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 106,
+        "digest": "2b208d27009df59a2fe8700aa2e8bffdce263380f94f683db83e9dca1909de09",
+        "nativeMs": 95901,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 6,
+        "triangles": 29376,
+        "programs": 2,
+        "width": 704,
+        "height": 440,
+        "eye": [
+          0.0011482520792441113,
+          0.010130968679578375,
+          -0.0013684335406429417
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        0.7999999998137355,
+        0.40000000037252903,
+        0.09999999962747097
+      ],
+      "replacements": []
+    },
+    {
+      "image": "web/asphalt-profile/000.png",
+      "appearance": "studio-v2",
+      "camera": {
+        "tilt": 10,
+        "azimuth": 310,
+        "zoom": 1.18,
+        "aim": [
+          312,
+          249.5
+        ]
+      },
+      "lightOverride": {
+        "azimuth": 202,
+        "elevation": 37
+      },
+      "flat": false,
+      "native": {
+        "rgb": "9e7e1c989a99c0a32a071629e78fee4adf3d25ba3644d0d805262c38018915ac",
+        "height": "55643d91bebafebeede5e48ace17d2f91420088569ad3ad26cb19c5b3f5c8d52",
+        "rev": 106,
+        "history": "2b208d27009df59a2fe8700aa2e8bffdce263380f94f683db83e9dca1909de09",
+        "ground": "50ae5a46066a393fbad734e461cb6478ead6a98d6138d5937deaa444da4bf318",
+        "restoredGround": null
+      },
+      "stamp": {
+        "sequence": 1,
+        "revision": 106,
+        "digest": "2b208d27009df59a2fe8700aa2e8bffdce263380f94f683db83e9dca1909de09",
+        "nativeMs": 95901,
+        "epoch": "finish-transition-v1"
+      },
+      "resources": {
+        "geometries": 1,
+        "textures": 5,
+        "triangles": 29376,
+        "programs": 2,
+        "width": 704,
+        "height": 440,
+        "eye": [
+          0.0011482520792441113,
+          0.010130968679578375,
+          -0.0013684335406429417
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "samplesMs": [
+        1.900000000372529,
+        0.19999999925494194,
+        0.2000000011175871
+      ],
+      "replacements": []
+    }
+  ]
+}

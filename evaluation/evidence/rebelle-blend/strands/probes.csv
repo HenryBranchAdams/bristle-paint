@@ -1,0 +1,11 @@
+probe,strand_period_brush_widths,strand_amplitude,outer_grip_multiplier,transverse_contact_multiplier,thin_film_grip_multiplier,leading_grip_multiplier,focal_receiving_px,focal_contrast_1px,focal_contrast_2px,focal_score_change,worst_dispersion_score_change,dispersion_donor_error_change_percent
+Uniform grip modulation,.10,.85,1,1,1,1,448,16.897891,22.144430,-4.309123,-12.638516,11.013395
+Projected group separation,".125 max(.48,p)",.55 s,1,1,1,1,544,10.022936,16.405648,4.845907,0.000000,1.900978
+Outer group preference,".125 max(.48,p)",.55 s,1 + 2.5 s u^2,1,1,1,534,9.868456,16.145849,3.717157,0.000000,1.011722
+Outer and leading group preference,".125 max(.48,p)",.55 s,1 + 2.5 s u^2,1,1,1 + .90 s v,534,8.814031,14.763395,0.415656,0.000000,-9.979937
+Wider transverse contact,".125 max(.48,p)",.48 s,1,1 + .38 s^2,1,1,536,7.770567,12.311196,1.878636,0.000000,-0.872038
+Wider contact plus leading preference,".125 max(.48,p)",.48 s,1,1 + .38 s^2,1,1 + .50 s v,515,7.597873,11.885904,0.552478,0.000000,-6.429697
+Thin film preference,".125 max(.48,p)",.48 s,1,1,1 + 2 s exp(-4 m/t),1,590,7.861981,13.082683,5.894798,0.000000,6.590554
+Thin film plus slight widening,".125 max(.48,p)",.48 s,1,1 + .12 s^2,1 + 2 s exp(-4 m/t),1,594,7.427655,12.314706,5.696934,0.000000,5.969845
+Thin film plus leading preference (selected),".125 max(.48,p)",.48 s,1,1,1 + 2 s exp(-4 m/t),1 + .35 s v,600,7.758488,12.919310,5.570177,0.000000,2.320870
+Thin film plus leading preference and widening,".125 max(.48,p)",.48 s,1,1 + .12 s^2,1 + 2 s exp(-4 m/t),1 + .35 s v,602,7.350631,12.168088,5.420478,0.000000,1.750901

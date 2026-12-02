@@ -39,6 +39,8 @@ python3 evaluation/visual_cases.py packet work/native work/native work/renderer-
 
 Run `python3 evaluation/studio_lighting.py work/native work/studio` on a visual run containing `visual-cutbank` and `visual-tools`. It uses the exact same native snapshot in the browser and FFrames, retains the named profiles and hashes, checks neutral and flat controls, and shows a short light and camera sweep. `--browser-only` omits FFrames and video verification. [Profile comparison and findings](../outputs/paint-physics/Studio-lighting.md)
 
+Run `python3 evaluation/finish_transition.py work/finish-transition` to compare the current Fresh Oil thickness transition with a diagnostic alternative on the frozen *Lemon in Blue* painting, its bare primer and the revision 106 asphalt control. The run captures both FFrames CPU and WebGL. [Physical comparison limits and replay](../outputs/paint-physics/Fresh-oil-transition.md)
+
 ## Corpus and native evidence
 
 | Case | Source and intent | Split |

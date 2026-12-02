@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-const [root, jobfile] = process.argv.slice(2)
+const [root, jobfile, cacheDir] = process.argv.slice(2)
 const jobs = JSON.parse(await readFile(jobfile))
 const profiles = jobs.some(job => job.appearance !== undefined)
 const usesFinish = job => job.finish !== undefined || job.coatRoughness !== undefined
@@ -16,7 +16,7 @@ const require = createRequire(join(root, 'package.json'))
 const { createServer } = await import(pathToFileURL(require.resolve('vite')))
 const { chromium } = require('playwright-core')
 const server = await createServer({
-  root, mode: profiles ? 'receipt' : 'development', logLevel: 'error', server: { host: '127.0.0.1', port: 0 },
+  root, cacheDir, mode: profiles ? 'receipt' : 'development', logLevel: 'error', server: { host: '127.0.0.1', port: 0 },
   plugins: [{ name: 'visual-review-page',
     resolveId(id) {
       if (finishJobs && id === '/__finish_preview.mjs') return finishPath
@@ -72,16 +72,26 @@ try {
       const { createViewer } = await import('/src/index.ts')
       let native
       globalThis.__bristleReceipt = surface => { native = surface }
-      const viewer = createViewer(document.querySelector('#surface'))
+      const host = document.querySelector('#surface')
+      const [width, height] = job.size ?? profile.size
+      host.style.width = `${width}px`
+      host.style.height = `${height}px`
+      const viewer = createViewer(host)
       const canvas = document.querySelector('canvas')
       const gl = canvas.getContext('webgl2')
       function sync() { viewer.render(); gl.finish() }
+      function pixels() { return canvas.toDataURL().split(',')[1] }
       function decode(value) { return Uint8Array.from(atob(value), c => c.charCodeAt(0)) }
       async function identity() {
         const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
           byte => byte.toString(16).padStart(2, '0')).join('')
         return { rgb: await digest(native.rgb), height: await digest(native.heights),
-          rev: native.stamp.revision, history: native.stamp.digest }
+          rev: native.stamp.revision, history: native.stamp.digest,
+          ...(job.captureGround ? {
+            ground: native.ground ? await digest(native.ground) : null,
+            restoredGround: native.restoredGround ? await digest(native.restoredGround) : null,
+          } : {}),
+        }
       }
       let finishProbe
       try {
@@ -92,12 +102,12 @@ try {
           finishProbe = installFinish(native, finish ? decode(finish) : null, job.coatRoughness)
         }
         const before = native && await identity()
-        if (job.appearance !== undefined) viewer.setAppearance(job.appearance)
+        if (job.appearance !== undefined) viewer.setAppearance(job.appearance, job.surfaceFinish)
         viewer.setCamera(job.camera ?? profile.camera)
         if (job.light || job.appearance === undefined) viewer.setLight(job.light ?? profile.light)
         viewer.setDiagnostics({ flat: job.flat, unlit: false })
         sync()
-        const png = canvas.toDataURL().split(',')[1]
+        const png = pixels()
         const debug = gl.getExtension('WEBGL_debug_renderer_info')
         const backend = gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL || gl.RENDERER)
         if (!before) return { png, backend }
@@ -111,22 +121,27 @@ try {
             viewer.setAppearance('neutral-v1')
             sync()
             viewer.loadSnapshot(initial, { replaceEpoch: true })
-            viewer.setAppearance(job.appearance)
+            viewer.setAppearance(job.appearance, job.surfaceFinish)
             viewer.setCamera(job.camera ?? profile.camera)
             if (job.light) viewer.setLight(job.light)
             sync()
             replacements.push({ ms: performance.now() - started, resources: viewer.metrics() })
           }
-          if (canvas.toDataURL().split(',')[1] !== png) throw new Error('Replacement changed rendered pixels')
+          if (pixels() !== png) throw new Error('Replacement changed rendered pixels')
         }
         for (let i = 0; i < 3; i++) {
           const started = performance.now()
           sync()
           samplesMs.push(performance.now() - started)
         }
+        const sweeps = (job.sweep ?? []).map(({ light }) => {
+          viewer.setLight(light)
+          sync()
+          return pixels()
+        })
         const after = await identity()
         if (JSON.stringify(before) !== JSON.stringify(after)) throw new Error('View changed native state')
-        return { png, backend, native: after, stamp, resources: viewer.metrics(), samplesMs, replacements,
+        return { png, sweeps, backend, native: after, stamp, resources: viewer.metrics(), samplesMs, replacements,
           finishApplications: finishProbe?.count() }
       } finally {
         finishProbe?.dispose()
@@ -134,9 +149,12 @@ try {
         delete globalThis.__bristleReceipt
       }
     }, { data, replacement, finish, job, profile })
-    const { png, backend, ...measurements } = result
+    const { png, sweeps, backend, ...measurements } = result
     profile.backend = backend
     await writeFile(job.png, Buffer.from(png, 'base64'))
+    for (let i = 0; i < (job.sweep?.length ?? 0); i++) {
+      await writeFile(job.sweep[i].png, Buffer.from(sweeps[i], 'base64'))
+    }
     if (job.appearance !== undefined) results.push({
       image: job.png, appearance: job.appearance, camera: job.camera,
       lightOverride: job.light ?? null, flat: Boolean(job.flat), ...measurements,

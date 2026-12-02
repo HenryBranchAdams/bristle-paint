@@ -1,0 +1,1048 @@
+{
+  "binary_sha256": "b1ab89650884ecfc45fe27c65013c7b3b926782c1588e12a80259599a6e6494d",
+  "shots": {
+    "delivery": {
+      "options": {
+        "relief_op": "still",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 0,
+        "camera_azimuth": 55,
+        "output_profile": "srgb-still-v1",
+        "crop": null,
+        "light": [
+          240.4,
+          46
+        ],
+        "long_edge": 960
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "flat": false,
+        "ground_f32le_sha256": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "light_directions": [
+          [
+            240.39999389648438,
+            46.0
+          ],
+          [
+            240.39999389648438,
+            46.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGBA8",
+            "id": "srgb-still-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "requested_revision": null,
+        "restored_ground_f32le_sha256": null,
+        "revision": 154,
+        "sample": 0,
+        "size": [
+          960,
+          480
+        ]
+      },
+      "file_sha256": "3e9fa235f83a998331ee3ee0550e826845356e5c4f114fbc8ac56dfb11e75a65"
+    },
+    "angle-a": {
+      "options": {
+        "relief_op": "still",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 0,
+        "camera_azimuth": 55,
+        "output_profile": "srgb-still-v1",
+        "crop": null,
+        "light": [
+          38,
+          32
+        ],
+        "long_edge": 600
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "flat": false,
+        "ground_f32le_sha256": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "light_directions": [
+          [
+            38.0,
+            32.0
+          ],
+          [
+            38.0,
+            32.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGBA8",
+            "id": "srgb-still-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "requested_revision": null,
+        "restored_ground_f32le_sha256": null,
+        "revision": 154,
+        "sample": 0,
+        "size": [
+          600,
+          300
+        ]
+      },
+      "file_sha256": "a93623f7bdf93d9b787aa08b6000ff2c32c67a0226e687e32c14afdb876cf951"
+    },
+    "ground-a": {
+      "options": {
+        "relief_op": "still",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 0,
+        "camera_azimuth": 55,
+        "output_profile": "srgb-still-v1",
+        "crop": null,
+        "light": [
+          38,
+          32
+        ],
+        "long_edge": 288
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "flat": false,
+        "ground_f32le_sha256": "d54318ed25e893b743e146f1033f8cc2c2508c4ec2ce595b94e47d7452ebaa98",
+        "light_directions": [
+          [
+            38.0,
+            32.0
+          ],
+          [
+            38.0,
+            32.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGBA8",
+            "id": "srgb-still-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            52,
+            55,
+            48,
+            26
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            48,
+            26
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            50,
+            28
+          ],
+          "view_xywh": [
+            1,
+            1,
+            48,
+            26
+          ]
+        },
+        "renderer": "cpu",
+        "requested_revision": null,
+        "restored_ground_f32le_sha256": null,
+        "revision": 0,
+        "sample": 0,
+        "size": [
+          288,
+          156
+        ]
+      },
+      "file_sha256": "540e279d58e08ece3316d584b3676451cac656827f248df2991e8b88306b05af"
+    },
+    "angle-b": {
+      "options": {
+        "relief_op": "still",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 0,
+        "camera_azimuth": 55,
+        "output_profile": "srgb-still-v1",
+        "crop": null,
+        "light": [
+          218,
+          32
+        ],
+        "long_edge": 600
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "flat": false,
+        "ground_f32le_sha256": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "light_directions": [
+          [
+            218.0,
+            32.0
+          ],
+          [
+            218.0,
+            32.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGBA8",
+            "id": "srgb-still-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "requested_revision": null,
+        "restored_ground_f32le_sha256": null,
+        "revision": 154,
+        "sample": 0,
+        "size": [
+          600,
+          300
+        ]
+      },
+      "file_sha256": "c7214814722013a40769b849e78a7aeac53e50c191cc715bbc989fddea599a20"
+    },
+    "ground-b": {
+      "options": {
+        "relief_op": "still",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 0,
+        "camera_azimuth": 55,
+        "output_profile": "srgb-still-v1",
+        "crop": null,
+        "light": [
+          218,
+          32
+        ],
+        "long_edge": 288
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "flat": false,
+        "ground_f32le_sha256": "d54318ed25e893b743e146f1033f8cc2c2508c4ec2ce595b94e47d7452ebaa98",
+        "light_directions": [
+          [
+            218.0,
+            32.0
+          ],
+          [
+            218.0,
+            32.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGBA8",
+            "id": "srgb-still-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            52,
+            55,
+            48,
+            26
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            48,
+            26
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            50,
+            28
+          ],
+          "view_xywh": [
+            1,
+            1,
+            48,
+            26
+          ]
+        },
+        "renderer": "cpu",
+        "requested_revision": null,
+        "restored_ground_f32le_sha256": null,
+        "revision": 0,
+        "sample": 0,
+        "size": [
+          288,
+          156
+        ]
+      },
+      "file_sha256": "376d91900cf5a0dde8a7b459e4b944188feea1841cb64e7a5222f617c118fb9c"
+    },
+    "angle-a-repeat": {
+      "options": {
+        "relief_op": "still",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 0,
+        "camera_azimuth": 55,
+        "output_profile": "srgb-still-v1",
+        "crop": null,
+        "light": [
+          38,
+          32
+        ],
+        "long_edge": 600
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "flat": false,
+        "ground_f32le_sha256": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "light_directions": [
+          [
+            38.0,
+            32.0
+          ],
+          [
+            38.0,
+            32.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": true,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGBA8",
+            "id": "srgb-still-v1",
+            "sampling": "registered albedo filtering, antialiased",
+            "transfer": "sRGB"
+          },
+          "sha256": "3e1e4e255864a8ff483d87cf1abd45231b482787c7fce38ac552dde1c673891c"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "requested_revision": null,
+        "restored_ground_f32le_sha256": null,
+        "revision": 154,
+        "sample": 0,
+        "size": [
+          600,
+          300
+        ]
+      },
+      "file_sha256": "a93623f7bdf93d9b787aa08b6000ff2c32c67a0226e687e32c14afdb876cf951"
+    },
+    "lemon": {
+      "options": {
+        "relief_op": "render",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 10,
+        "camera_azimuth": 55,
+        "fps": 24,
+        "speed": 1,
+        "hold": 2.5,
+        "crop": [
+          48,
+          49,
+          287,
+          138
+        ],
+        "light": [
+          205,
+          44
+        ],
+        "long_edge": 640,
+        "light_to": [
+          285,
+          44
+        ]
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "duration_seconds": 2.5,
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "fps": 24,
+        "frames": 60,
+        "from_sample": 0,
+        "ground_f32le_sha256": "e32887eab6488e010736f92deeef5c43294aea7edc917102b07ea8eefb2968b8",
+        "light_directions": [
+          [
+            205.0,
+            44.0
+          ],
+          [
+            285.0,
+            44.0
+          ]
+        ],
+        "minimum_extra_frames": 0,
+        "native_seconds": 0.0,
+        "output_encoding": {
+          "id": "h264-srgb-bt709-v2",
+          "matrix": "bt709",
+          "pixel_format": "yuv420p",
+          "primaries": "bt709",
+          "range": "limited",
+          "transfer": "iec61966-2-1"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            48,
+            49,
+            287,
+            138
+          ],
+          "crop_in_view_xywh": [
+            48,
+            49,
+            287,
+            138
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "cpu",
+        "restored_ground_f32le_sha256": null,
+        "sample_revision_range": [
+          154,
+          154
+        ],
+        "samples": 1,
+        "shortened_waits": 0,
+        "size": [
+          640,
+          308
+        ],
+        "skipped_wait_seconds": 0.0,
+        "stroke_endings": 0,
+        "timing": "painting",
+        "to_sample": 0
+      },
+      "file_sha256": "37187439d0366740a25ea32cb072caeb568b50e56be23ca74afb16e3179a6821"
+    },
+    "asphalt": {
+      "options": {
+        "relief_op": "render",
+        "profile": "studio-v2",
+        "finish": "fresh-oil-v2",
+        "cpu": true,
+        "flat": false,
+        "tilt": 10,
+        "camera_azimuth": 310,
+        "fps": 24,
+        "speed": 1,
+        "hold": 3.375,
+        "crop": null,
+        "light": [
+          202,
+          37
+        ],
+        "long_edge": 704,
+        "light_to": [
+          269,
+          31
+        ]
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "duration_seconds": 3.375,
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "fresh-oil-v2",
+        "fps": 24,
+        "frames": 81,
+        "from_sample": 0,
+        "ground_f32le_sha256": "50ae5a46066a393fbad734e461cb6478ead6a98d6138d5937deaa444da4bf318",
+        "light_directions": [
+          [
+            202.0,
+            37.0
+          ],
+          [
+            269.0,
+            31.0
+          ]
+        ],
+        "minimum_extra_frames": 0,
+        "native_seconds": 0.0,
+        "output_encoding": {
+          "id": "h264-srgb-bt709-v2",
+          "matrix": "bt709",
+          "pixel_format": "yuv420p",
+          "primaries": "bt709",
+          "range": "limited",
+          "transfer": "iec61966-2-1"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            236,
+            202,
+            152,
+            95
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            152,
+            95
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            154,
+            97
+          ],
+          "view_xywh": [
+            1,
+            1,
+            152,
+            95
+          ]
+        },
+        "renderer": "cpu",
+        "restored_ground_f32le_sha256": null,
+        "sample_revision_range": [
+          106,
+          106
+        ],
+        "samples": 1,
+        "shortened_waits": 0,
+        "size": [
+          704,
+          440
+        ],
+        "skipped_wait_seconds": 0.0,
+        "stroke_endings": 0,
+        "timing": "painting",
+        "to_sample": 0
+      },
+      "file_sha256": "4329f4609c10fb8c0961b45477698b18481a81d2b2382e5ab21a4d338ae22ab4"
+    },
+    "asphalt-profile": {
+      "options": {
+        "relief_op": "render",
+        "profile": "studio-v2",
+        "finish": "profile",
+        "cpu": true,
+        "flat": false,
+        "tilt": 10,
+        "camera_azimuth": 310,
+        "fps": 24,
+        "speed": 1,
+        "hold": 3.375,
+        "crop": null,
+        "light": [
+          202,
+          37
+        ],
+        "long_edge": 704,
+        "light_to": [
+          269,
+          31
+        ]
+      },
+      "result": {
+        "appearance": {
+          "environment": "panels-v1",
+          "environment_strength": 0.75,
+          "fframes": {
+            "direction": [
+              240.39999389648438,
+              46.0
+            ],
+            "environment_strength": 0.18000000715255737,
+            "exposure": 1.0,
+            "fill": 1.5,
+            "key": 0.8500000238418579,
+            "shadow": 0.1599999964237213,
+            "tone_mapping": "linear"
+          },
+          "id": "studio-v2",
+          "unlit": false
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "duration_seconds": 3.375,
+        "environment_model": "analytic-softboxes-v1",
+        "finish": "profile",
+        "fps": 24,
+        "frames": 81,
+        "from_sample": 0,
+        "ground_f32le_sha256": null,
+        "light_directions": [
+          [
+            202.0,
+            37.0
+          ],
+          [
+            269.0,
+            31.0
+          ]
+        ],
+        "minimum_extra_frames": 0,
+        "native_seconds": 0.0,
+        "output_encoding": {
+          "id": "h264-srgb-bt709-v2",
+          "matrix": "bt709",
+          "pixel_format": "yuv420p",
+          "primaries": "bt709",
+          "range": "limited",
+          "transfer": "iec61966-2-1"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            236,
+            202,
+            152,
+            95
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            152,
+            95
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            154,
+            97
+          ],
+          "view_xywh": [
+            1,
+            1,
+            152,
+            95
+          ]
+        },
+        "renderer": "cpu",
+        "restored_ground_f32le_sha256": null,
+        "sample_revision_range": [
+          106,
+          106
+        ],
+        "samples": 1,
+        "shortened_waits": 0,
+        "size": [
+          704,
+          440
+        ],
+        "skipped_wait_seconds": 0.0,
+        "stroke_endings": 0,
+        "timing": "painting",
+        "to_sample": 0
+      },
+      "file_sha256": "f732436d9e3063ddbe1f8e2dac6680d1b81e4ffab3183f972f6cb5ecb932bc5e"
+    },
+    "native-proof": {
+      "options": {
+        "relief_op": "still",
+        "profile": "neutral-v1",
+        "finish": "profile",
+        "cpu": true,
+        "flat": false,
+        "tilt": 0,
+        "camera_azimuth": 310,
+        "output_profile": "native-grid-v1"
+      },
+      "result": {
+        "appearance": {
+          "environment": null,
+          "environment_strength": 0.0,
+          "fframes": {
+            "direction": [
+              217.0,
+              43.0
+            ],
+            "exposure": 1.0,
+            "fill": 0.0,
+            "key": 0.0,
+            "shadow": 0.0,
+            "tone_mapping": "linear"
+          },
+          "id": "neutral-v1",
+          "unlit": true
+        },
+        "appearance_catalog_sha256": "fc133c56b6108e308440f464f176bfa8d4843a825df55f3aef080df2d402b0ee",
+        "environment_model": null,
+        "finish": "profile",
+        "flat": false,
+        "ground_f32le_sha256": null,
+        "light_directions": [
+          [
+            217.0,
+            43.0
+          ],
+          [
+            217.0,
+            43.0
+          ]
+        ],
+        "output_profile": {
+          "settings": {
+            "antialias": false,
+            "color_tag": "sRGB",
+            "encoding": "PNG/RGB8",
+            "id": "native-grid-v1",
+            "sampling": "direct native tiles, unlit sRGB",
+            "transfer": "sRGB"
+          },
+          "sha256": "360918d1dac8a5a4f22bec690f78f6e724bdbe7c8e9a62cdeef8d0c80ba32a05"
+        },
+        "registration": {
+          "crop_in_source_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "crop_in_view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ],
+          "datum_um": 0.0,
+          "pitch_um": 50.0,
+          "stored_raster_wh": [
+            600,
+            300
+          ],
+          "view_xywh": [
+            0,
+            0,
+            600,
+            300
+          ]
+        },
+        "renderer": "native-tiles",
+        "requested_revision": null,
+        "restored_ground_f32le_sha256": null,
+        "revision": 154,
+        "sample": 0,
+        "size": [
+          600,
+          300
+        ]
+      },
+      "file_sha256": "620854fc86ef50e63661f26ade83ccc44b7e76143318a2e9e2575a164da3086f"
+    }
+  }
+}

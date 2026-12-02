@@ -2,6 +2,8 @@
 
 For daily changes to the studio flat, run `python3 evaluation/evaluate.py oil work/oil-review` in a fresh directory. The single contact sheet puts the sparse and full filmed endings beside the third cobalt pull and the lemon rind. Add `--study` to compare release timing, opacity and carry across all four registered flicks and trace where the brush deposited paint. [Oil review, requirements and reference results](OIL.md)
 
+Three oil texture studies measure where a loaded flat leaves its last paint, how much streak detail survives a wet crossing, and how a raised ridge catches a moving light. Each includes matched images and a replay command. [Flat brush lift](evidence/flat-lift/README.md) · [Wet Blend streaks](evidence/rebelle-blend/strands/README.md) · [Fresh Oil highlights](../outputs/paint-physics/Fresh-oil-transition.md)
+
 From the repository root, use Python 3, Git and the usual native engine prerequisites. Choose fresh output directories. The runner preserves stdout, stderr, PNGs and completed repetitions in the case folder, including after errors.
 
 ```sh
