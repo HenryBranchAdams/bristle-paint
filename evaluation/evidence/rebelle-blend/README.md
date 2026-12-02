@@ -32,6 +32,8 @@ Both repeats passed every improvement criterion and gave the same scores. Aggreg
 
 ![Rebelle receiving strips compared with the two version 3 travel profiles](dispersion/comparison.png)
 
+The [longitudinal streak study](strands/README.md) tests a conservative pickup variation in a separate overlay and records its behavior on both archived sets.
+
 ## Reproduce
 
 ```sh

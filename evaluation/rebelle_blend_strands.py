@@ -141,11 +141,11 @@ def forecast(output, recipe, fresh):
     return result
 
 
-def focal_sheet(directory, region, output):
+def receiving_sheet(directory, region, output):
     x, y, w, h = region
     cut = np.s_[y:y+h, x:x+w]
     groups = ("rebelle-1", "rebelle-2", "v3", "v4")
-    labels = ("Rebelle run 1", "Rebelle run 2", "Blend v3", "Strand prototype")
+    labels = ("Rebelle run 1", "Rebelle run 2", "Blend v3", "Study Blend v4")
     fields = ["cross-layer.png", "cross-finished.png"]
     bumps = []
     for group in groups:
@@ -167,8 +167,8 @@ def focal_sheet(directory, region, output):
         maximum = bounds[index//2]
         unlit, finished = (Image.fromarray(read_rgb(directory / group / field, {}, unlit=True)[cut]) for field in fields)
         relief = Image.fromarray(np.rint(bumps[index]*(255./maximum)).astype(np.uint8))
-        units = "encoded bump" if index < 2 else "µm"
-        panels = ((unlit, "Unlit"), (relief, f"Added relief · 0–{maximum:.3g} {units}"), (finished, "Finished"))
+        units = "encoded" if index < 2 else "um"
+        panels = ((unlit, "Unlit"), (relief, f"Added relief (0 to {maximum:.3g} {units})"), (finished, "Finished"))
         for row, (image, caption) in enumerate(panels):
             top = 30 + row*(panel_height+26)
             sheet.paste(image.resize((panel_width, panel_height), Image.Resampling.NEAREST), (offset, top))
@@ -198,17 +198,18 @@ def main():
         return
     dispersion = FIXTURES / "dispersion"
     known = compare(args.output / "dispersion", recipe, dispersion)
+    earlier = compare(args.output / "earlier", recipe, FIXTURES)
     registered = load(dispersion / "forecast.json")["predictions"]
     result = dict(engine=ENGINE_ID, native=NATIVE_ID,
                   registration_sha256={str(path.relative_to(FIXTURES)): digest(path) for path in
                                       (recipe_path, FIXTURES / "cases.json", dispersion / "cases.json",
                                        dispersion / "forecast.json", STRANDS / "fresh-angle.json")},
                   dispersion=known, guards=guard_results(known, registered),
-                  earlier=compare(args.output / "earlier", recipe, FIXTURES),
+                  earlier=earlier,
                   forecast_sha256=digest(prediction_path))
     (args.output / "measurements.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
-    focal_sheet(args.output / "dispersion" / FOCAL, known[FOCAL]["receiving_region"],
-                args.output / "south-65-p55.png")
+    for batch, rows, case in (("dispersion", known, FOCAL), ("earlier", earlier, "north-242-p52")):
+        receiving_sheet(args.output / batch / case, rows[case]["receiving_region"], args.output / f"{case}.png")
 
 
 if __name__ == "__main__":
