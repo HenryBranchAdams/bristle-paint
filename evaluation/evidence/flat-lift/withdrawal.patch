@@ -1,0 +1,177 @@
+diff --git a/engine/src/bristle.cpp b/engine/src/bristle.cpp
+index db88b9b..9a6485d 100644
+--- a/engine/src/bristle.cpp
++++ b/engine/src/bristle.cpp
+@@ -341,6 +341,15 @@ struct SettlingFlat {
+     static constexpr double seating_widths = .4265625;
+ };
+
++// Research controls for moving withdrawal. Zero keeps the released head.
++struct FlatLiftExperiment {
++    float shoulder_extension = 0.f;
++    float relaxation_seconds = .06f;
++    float film_gain = 0.f;
++    float release_gain = 0.f;
++    float shoulder_limit_widths = 0.f;
++};
++
+ // Dimensionless geometry, finite longitudinal storage and capillary resistance of the point.
+ struct LinerOil {
+     static constexpr float face = 0.77f;
+@@ -401,6 +410,7 @@ struct Brush {
+     float bend_limit = 0, bend_indent = 0;
+     float splay_response = 1.f;
+     BrushHead head = BrushHead::flat;
++    FlatLiftExperiment lift_trial;
+     float face_half_depth = 0.f;
+     BrushBlend blend;
+     bool samples_canvas_tint = false;
+@@ -429,6 +439,7 @@ struct Pose {
+ // direction for part of a moving lift even as the ferrule rolls away.
+ struct ContactHistory {
+     double flat_seated = 0, flat_command = -1;
++    double wet_shoulder_seating = 0;
+     float tint_peak_pressure = 0.f;
+     float compression = 0, axis_x = 0, axis_y = 0;
+     float round_travel = 0, round_withdrawal_travel = 0, last_round_pressure = -1;
+@@ -1876,7 +1887,7 @@ struct Engine {
+     void touch(Hair &a, float x, float y, float travel, float fed_travel, float contact, float distance,
+                float width, float t, float skim, float peel, float pressure, float ux, float uy,
+                float ferrule_x, float ferrule_y, float segment_dx = 0, float segment_dy = 0,
+-               float pickup_skim = -1.f) {
++               float pickup_skim = -1.f, float separation_film_gain = 0.f) {
+         if (travel <= .0001f)
+             return;
+         float cap = a.tip_capacity;
+@@ -1973,6 +1984,10 @@ struct Engine {
+         float sheet_y = a.radius + peel * (2.05f + 2.75f * a.radius);
+         float sheet_norm = 3.f / (pi * sheet_x * sheet_y);
+         float sheet_flux = fed_travel * a.radius * peel * (.19f + .23f * contact) * ease(pressure / .28f);
++        // Thicker parted paint occupies the existing footprint and still
++        // draws only from the wet outer coat and tip.
++        if (separation_film_gain > 0.f)
++            sheet_flux *= 1.f + separation_film_gain;
+         // An external coat is already outside the hairs. While sliding under load it
+         // can split onto clean ground along the flattened flank, even at steady pressure.
+         // The interior charge continues to feed the dry tip and peeling footprints.
+@@ -3188,12 +3203,25 @@ struct Engine {
+         float side_drive = ux*cs + uy*sn;
+         if (contact_clock) side_drive *= std::min(1.f,lag_limit);
+         wet_bundles(b, p, cs, sn, splay, delta, side_drive, unloading, airborne ? dt : -1.f, dt);
++        if (b.lift_trial.shoulder_extension > 0.f && dt > 0.f) {
++            // Loaded, broadside travel bends the short shoulders toward the
++            // surface. They relax in time even after the movement stops.
++            constexpr double seating_widths = .22;
++            const double laying = swept / (dt * b.width * seating_widths);
++            const double recovery = 1. / b.lift_trial.relaxation_seconds;
++            const float broadside = std::abs(sn * ux - cs * uy);
++            const float load = ease((pressure - .34f) / .38f) * broadside;
++            const double target = load * laying / (laying + recovery);
++            history.wet_shoulder_seating += (target - history.wet_shoulder_seating) *
++                                           -std::expm1(-(laying + recovery) * dt);
++        }
+         float broad_face = ease((std::abs(history.face) - .28f) / .58f);
+         const float max_tip_step = .78f * b.fine_scale();
+         float surface_wet = ease(b.exterior_fill / .26f);
+         // Rolling a cleanly loaded flat onto its edge presents little wetted
+         // flank. A soaked tuft retains a connected film across its retreat.
+         float sheet_contact = std::max(surface_wet, .58f * broad_face * broad_face);
++        const float separation_film_gain = swept > 0.f ? b.lift_trial.film_gain : 0.f;
+         struct Sweep {
+             Hair *hair;
+             float old_x,old_y,travel,fed,force,peel,dir_x,dir_y;
+@@ -3210,7 +3238,7 @@ struct Engine {
+             float print_skim = local_print ? blend(light_contact_skims[a.ordinal],skim,s.peel) : skim;
+             touch(a,blend(s.old_x,a.x,f),blend(s.old_y,a.y,f),s.travel/s.hops,s.fed/s.hops,
+                   s.force,distance,b.width,t,print_skim,s.peel,pressure,s.dir_x,s.dir_y,cs,sn,
+-                  (a.x-s.old_x)/s.hops,(a.y-s.old_y)/s.hops,skim);
++                  (a.x-s.old_x)/s.hops,(a.y-s.old_y)/s.hops,skim,separation_film_gain);
+         };
+         auto exchange=[&](const Sweep &s) {
+             for (int i=1;i<=s.hops;++i) stamp(s,i);
+@@ -3222,13 +3250,25 @@ struct Engine {
+             a.foot.demand = 0;
+
+             const float seated_pressure = edge_lag == 0.f ? pressure : unit(pressure - edge_lag);
+-            float force = unit((seated_pressure + float(p.lean) * a.u * .56f - a.recess) / (1.f - a.reach));
++            float recess = a.recess;
++            if (b.lift_trial.shoulder_extension > 0.f && swept > 0.f) {
++                const float wet = ease((a.film - .16f) / .42f);
++                const float shoulder = ease((std::abs(a.u) - .19f) / .26f);
++                // A bent shoulder extends toward the support as pressure
++                // falls, provided it is still seated by the moving wet tuft.
++                const float opening = std::max(0.f, history.compression - pressure);
++                const float recoil = 1.f + b.lift_trial.release_gain * opening;
++                const float extension = b.lift_trial.shoulder_extension * recoil * wet *
++                                        shoulder * float(history.wet_shoulder_seating);
++                recess = std::max(.02f, recess - extension);
++            }
++            float force = unit((seated_pressure + float(p.lean) * a.u * .56f - recess) / (1.f - a.reach));
+             if (b.bend_limit > 0) {
+                 float across = .5f*b.width*a.u, front = .041f*b.width*a.v;
+                 if (b.face_half_depth > 0)
+                     front = b.width * b.face_half_depth * a.v;
+                 a.update_bend(float(p.x)+cs*across-sn*front, float(p.y)+sn*across+cs*front,
+-                              cs,sn,seated_pressure+float(p.lean)*a.u*.56f-a.recess,pressure>0,
++                              cs,sn,seated_pressure+float(p.lean)*a.u*.56f-recess,pressure>0,
+                               b.bend_indent,b.bend_limit);
+             }
+             a.mechanical_contact = pressure > 0 && force > 0;
+@@ -3250,6 +3290,19 @@ struct Engine {
+                 local_splay *= (.56f + slope * std::sqrt(seated_pressure)) / (.56f + slope * std::sqrt(pressure));
+             }
+             float cross = across * b.width * .5f * local_splay + a.compression + a.deflection;
++            if (b.lift_trial.shoulder_limit_widths > 0.f && history.wet_shoulder_seating > 0. && swept > 0.f) {
++                // Increased contact brings previously short hairs onto the
++                // support. Limit the inherited sideways roll to a finite
++                // swept envelope, leaving the center's motion unchanged.
++                const float half_width = b.width * b.lift_trial.shoulder_limit_widths;
++                const float inner = .65f * half_width;
++                const float clearance = half_width - inner;
++                const float excess = std::abs(cross) - inner;
++                if (excess > 0.f) {
++                    const float edge = inner - clearance * std::expm1(-excess / clearance);
++                    cross = std::copysign(edge, cross);
++                }
++            }
+             float wander =
+                 std::sin(distance * .071f + a.phase + 1.25f * std::sin(distance * .037f + a.u * 5.5f));
+             cross += wander * (.18f + .46f * force) * std::clamp(b.width / 20.f, .25f, 1.f);
+@@ -3314,7 +3367,7 @@ struct Engine {
+             }
+             // A previously touching wet hair can stretch its paint bridge a
+             // little past mechanical contact. At zero pressure the bridge is gone.
+-            float gap = a.recess - seated_pressure - float(p.lean) * a.u * .56f;
++            float gap = recess - seated_pressure - float(p.lean) * a.u * .56f;
+             float transfer_force = force;
+             double firm_approach = 0;
+             a.immersed_only = false;
+@@ -3621,6 +3674,9 @@ struct Engine {
+                     current_pose_ms = start_ms + p.ms;
+                     last_sample_time = float(time + p.ms * .001);
+                     if (trace) trace->ms = current_pose_ms;
++                    if (b.lift_trial.shoulder_extension > 0.f)
++                        history.wet_shoulder_seating *= std::exp(-(p.ms - history.previous_ms) * .001 /
++                                                                 b.lift_trial.relaxation_seconds);
+                     history.previous_ms = p.ms;
+                     history.flat_command = float(p.pressure);
+                 } else {
+@@ -3954,6 +4010,18 @@ int bp_add_shaped_brush(Engine *e, float width, uint32_t seed, float compliance,
+         return -1;
+     }
+ }
++int bp_flat_lift_experiment(Engine *e, int tool, float shoulder_extension, float relaxation_seconds,
++                            float film_gain, float release_gain, float shoulder_limit_widths) {
++    if (tool < 0 || size_t(tool) >= e->brushes.size() || e->brushes[tool].head != BrushHead::motion_flat ||
++        !std::isfinite(shoulder_extension) || shoulder_extension < 0.f || shoulder_extension > 2.f ||
++        !std::isfinite(relaxation_seconds) || relaxation_seconds <= 0.f || relaxation_seconds > 1.f ||
++        !std::isfinite(film_gain) || film_gain < 0.f || film_gain > 100.f ||
++        !std::isfinite(release_gain) || release_gain < 0.f || release_gain > 4.f ||
++        !std::isfinite(shoulder_limit_widths) || shoulder_limit_widths < 0.f || shoulder_limit_widths > 1.f)
++        return 0;
++    e->brushes[tool].lift_trial = {shoulder_extension, relaxation_seconds, film_gain, release_gain, shoulder_limit_widths};
++    return 1;
++}
+ void bp_set_brush_blend(Engine *e, int tool, float span, float length, float travel_gain,
+                         float falloff, float leading_bias) {
+     e->brushes[tool].blend = {span, length, travel_gain, falloff, leading_bias};

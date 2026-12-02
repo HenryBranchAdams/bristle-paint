@@ -52,6 +52,8 @@ The extended oil study also records direct native transfers at each registered e
 
 An isolated native trial let the moving flank leave a thicker film as contact opened. With the original gestures, it raised coverage on the full second mark from 36.16% to 71.44%. It also filled the sparse first mark from 31.16% to 52.84%. The trial failed the sparse target. The studio flat keeps its existing transfer rule.
 
+A follow-up on Flat v4 tested longer wet shoulder contact, thicker parting film and a bounded shoulder width. The strongest trial below the sparse threshold reached 46.64% on the full second ending and stopped short of a continuous lip. [Native experiment and matched controls](evidence/flat-lift/README.md)
+
 ## Reproduce the study
 
 ```sh
