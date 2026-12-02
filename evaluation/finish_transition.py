@@ -3,7 +3,6 @@
 import argparse
 import json
 from math import isfinite
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -265,7 +264,7 @@ def measure_pair(root, backends):
     return result
 
 
-def trial(fixtures, output, candidate_depth):
+def trial(fixtures, output, candidate_depth, cargo_seed):
     current = (VIEWER / "src/fresh-oil.json").read_bytes()
     baseline = json.loads(current)
     if not isfinite(candidate_depth) or candidate_depth <= 0 or candidate_depth == baseline["loaded_depth_um"]:
@@ -275,6 +274,8 @@ def trial(fixtures, output, candidate_depth):
     catalog_hash = ev.sha((VIEWER / "src/render-profiles.json").read_bytes())
     if not (VIEWER / "node_modules").is_dir():
         raise ValueError("run npm ci --prefix integrations/web-viewer before capturing WebGL")
+    if cargo_seed is not None and (not cargo_seed.is_dir() or output.is_relative_to(cargo_seed)):
+        raise ValueError("the Cargo seed must be an existing directory outside the new run directory's ancestry")
     output.mkdir(parents=True)
     native, surfaces = {}, {}
     for name, revision, view in (("lemon", 154, (0, 0, 600, 300)), ("ground", 0, AREAS["cloth"]),
@@ -294,7 +295,9 @@ def trial(fixtures, output, candidate_depth):
         raise ValueError("the bare control must share the painted cloth's registered ground")
 
     with TemporaryDirectory(dir=output, prefix="source-") as temporary:
-        target = Path(os.environ.get("CARGO_TARGET_DIR", CRATE / "target")).resolve()
+        target = Path(temporary) / "target"
+        if cargo_seed is not None:
+            shutil.copytree(cargo_seed, target)
         for tag, recipe_bytes in (("current", current), ("candidate", (json.dumps(candidate, indent=2) + "\n").encode())):
             directory = output / tag
             (directory / "fframes").mkdir(parents=True)
@@ -375,5 +378,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="new directory for the paired renders and receipt")
     parser.add_argument("--inputs", type=Path, default=FIXTURES, help="directory of lemon, ground and asphalt captures")
     parser.add_argument("--candidate-depth-um", type=float, default=120)
+    parser.add_argument("--cargo-seed", type=Path, help="copy a previously built Cargo target into the private build directory")
     args = parser.parse_args()
-    trial(args.inputs.resolve(), args.output.resolve(), args.candidate_depth_um)
+    trial(args.inputs.resolve(), args.output.resolve(), args.candidate_depth_um,
+          args.cargo_seed.resolve() if args.cargo_seed is not None else None)
