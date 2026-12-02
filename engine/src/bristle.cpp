@@ -630,9 +630,11 @@ struct Engine {
     bool tracking_origin = false;  // Only enabled on an independent measurement replay.
     StrokeTrace *trace = nullptr;
     double supplied_tracer = 0, wiped_tracer = 0, deposited_tracer = 0, picked_tracer = 0;
-    Engine(int width, int height, uint32_t s, uint32_t ground, float drying, bool woven, int scale)
+    Engine(int width, int height, uint32_t s, float drying, int scale)
         : w(width), h(height), pixels_per_unit(scale), pitch(1.f / scale), cell_area(pitch * pitch),
-          seed(s), open_seconds(drying), canvas(size_t(w) * h) {
+          seed(s), open_seconds(drying), canvas(size_t(w) * h) {}
+    Engine(int width, int height, uint32_t s, uint32_t ground, float drying, bool woven, int scale)
+        : Engine(width, height, s, drying, scale) {
         Color paper = rgb(ground);
         for (int row = 0; row < h; ++row)
             for (int col = 0; col < w; ++col) {
@@ -3730,6 +3732,15 @@ void *bp_create(int w, int h, uint32_t seed, uint32_t paper, float open_seconds,
         return nullptr;
     try {
         return new Engine(w, h, seed, paper, open_seconds, woven != 0, scale);
+    } catch (...) {
+        return nullptr;
+    }
+}
+void *bp_create_mapped(int w, int h, uint32_t seed, float open_seconds, int scale) {
+    if (scale < 1 || scale > 8)
+        return nullptr;
+    try {
+        return new Engine(w, h, seed, open_seconds, scale);
     } catch (...) {
         return nullptr;
     }
