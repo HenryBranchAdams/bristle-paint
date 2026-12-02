@@ -13,7 +13,7 @@ The experimental `brush_blend` version 3 uses the corresponding rotated contact,
 | North, 242° barrel, 52% pressure | 46.52 | 57.32 | +10.79 |
 | South, 58° barrel, 67% pressure | 45.61 | 69.81 | +24.20 |
 
-Both native captures gave the same score on each condition. The mean improvement was 17.75 points and the sum of absolute donor-loss errors fell 23.22%. The frozen improvement criterion required a gain of at least four points on average, no loss over 0.30 points on any condition and at least 10% less donor-loss error. None of these crossings cleared every absolute 40/40/20 component gate. The wider single-reach mark retained conspicuous bands across its length. Material amount and donor tracer are simulated fields. The vendor comparison uses projected pigment from 8-bit unlit exports and encoded bump.
+Both native captures gave the same score on each condition. The mean improvement was 17.75 points and the sum of absolute donor-loss errors fell 23.22%. The frozen improvement criterion required a gain of at least four points on average, no loss over 0.30 points on any condition and at least 10% less donor-loss error. None of these crossings cleared every absolute 40/40/20 component gate. The wider single-reach mark retained conspicuous bands across its length. Material amount and donor tracer are simulated fields. The vendor score uses projected pigment and finished RGB. The archives retain encoded bump for inspection.
 
 ## Reducing the bands
 
