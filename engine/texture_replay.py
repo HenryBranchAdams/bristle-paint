@@ -63,6 +63,8 @@ def write_replay(document, output, crop, interval, light, after, history):
     if "ground_map" not in canvas:
         raise ValueError("texture replay needs a mapped support with physical height and pitch")
     lamp = light_config(light if light is not None else canvas.get("light", DEFAULT_LIGHT), canvas)
+    shadow = lamp.get("cast_shadow")
+    casts_shadow = shadow and shadow["direct_fraction"] > 0 and shadow["elevation_low_deg"] < 90
     timed = [(action, action_duration(action)) for action in actions[after:]]
     if sum(action.get("op") == "stroke" or span > 0 for action, span in timed) >= MAX_FRAMES:
         raise ValueError(f"choose a passage with fewer than {MAX_FRAMES} timed or stroke actions")
@@ -85,20 +87,25 @@ def write_replay(document, output, crop, interval, light, after, history):
                     color = brush.pixels(rect, albedo=True)
                     heights = f32le(brush.surface("free_surface_um", halo))
                     albedo_hash, height_hash = sha256(color[2]).hexdigest(), sha256(heights).hexdigest()
-                    if changed_only and (frames[-1]["albedo_rgb_sha256"], frames[-1]["height_f32le_sha256"]) == (
-                            albedo_hash, height_hash):
+                    same_material = (changed_only and frames[-1]["albedo_rgb_sha256"] == albedo_hash
+                                     and frames[-1]["height_f32le_sha256"] == height_hash)
+                    if same_material and not casts_shadow:
+                        return
+                    # Occluders beyond the height halo can change the cropped light at touchdown.
+                    lit = brush.illuminate(color[2], lamp, rect)
+                    lit_hash = sha256(lit).hexdigest()
+                    if same_material and frames[-1]["directional_rgb_sha256"] == lit_hash:
                         return
                     if len(frames) >= MAX_FRAMES:
                         raise ValueError("frame limit reached; use a shorter passage or increase --every-ms")
                     folder = f"frames/{len(frames):04d}"
-                    lit = brush.illuminate(color[2], lamp, rect)
                     archive.writestr(entry(folder + "/albedo.png"), png(color))
                     write_plane(archive, folder + "/free_surface_um", "<f4", *halo[2:], heights)
                     archive.writestr(entry(folder + "/directional.png"), png((*rect[2:], lit)))
                     frames.append(dict(folder=folder, revision=revision, phase=phase,
                                        time_ms=round(time_ms, 9), local_ms=round(local_ms, 9),
                                        albedo_rgb_sha256=albedo_hash, height_f32le_sha256=height_hash,
-                                       directional_rgb_sha256=sha256(lit).hexdigest()))
+                                       directional_rgb_sha256=lit_hash))
 
                 write_plane(archive, "ground_um", "<f4", *halo[2:], f32le(brush.surface("ground_um", halo)))
                 replacement = restored_ground(brush, halo)

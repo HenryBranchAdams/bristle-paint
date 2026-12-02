@@ -5,6 +5,43 @@ struct ShadowOffset {
     double fx, fy, distance_um;
 };
 
+// Integral of the triangular basis used to interpolate between azimuth samples.
+inline double angular_integral(double x) {
+    if (x <= -1.) return 0.;
+    if (x < 0.) return .5 * (1. + x) * (1. + x);
+    if (x < 1.) return 1. - .5 * (1. - x) * (1. - x);
+    return 1.;
+}
+
+struct ShadowRay {
+    double angle, weight;
+    std::vector<ShadowOffset> offsets;
+};
+
+inline std::vector<ShadowRay> shadow_source(double azimuth, double halfwidth) {
+    if (halfwidth < 1e-5) return {{azimuth, 1., {}}};
+    // Integrate the illuminated sector on a periodic angular grid. A full
+    // circle has the same directions and weights at every center azimuth.
+    if (halfwidth == 180.) azimuth = 0.;
+    const int bins = int(std::ceil(360. / std::min(15., halfwidth / 2.)));
+    const double step = 360. / bins;
+    const double start = (azimuth - halfwidth) / step;
+    const double end = (azimuth + halfwidth) / step;
+    std::vector<ShadowRay> rays;
+    for (int i = int(std::floor(start)); i <= int(std::ceil(end)); ++i) {
+        const double weight = (angular_integral(end-i) - angular_integral(start-i)) / (end-start);
+        if (weight <= 0) continue;
+        const int bin = (i % bins + bins) % bins;
+        const double angle = bin * step;
+        const auto existing = std::find_if(rays.begin(), rays.end(), [angle](const ShadowRay &r) {
+            return r.angle == angle;
+        });
+        if (existing == rays.end()) rays.push_back({angle, weight, {}});
+        else existing->weight += weight;
+    }
+    return rays;
+}
+
 struct ShadowField {
     static constexpr int tile = 16;
     const float *height;
@@ -81,33 +118,32 @@ inline void cast_oil_shadow(const float *height, int width, int height_px, uint8
     const double weight_range = std::pow(std::sin(high * radians), 2) - floor_weight;
     double reach = std::hypot(width - 1., height_px - 1.);
     if (low_slope > 0) reach = std::min(reach, rise / (pitch * low_slope));
-    const int count = halfwidth == 0 ? 1 : 5;
-    std::vector<std::vector<ShadowOffset>> rays(count);
-    for (int i = 0; i < count; ++i) {
-        const double angle = (azimuth + (count == 1 ? 0 : halfwidth * (i * .5 - 1))) * radians;
+    auto rays = shadow_source(azimuth, halfwidth);
+    for (auto &ray : rays) {
+        const double angle = ray.angle * radians;
         double dx = std::cos(angle), dy = std::sin(angle);
         if (std::abs(dx) < 1e-14) dx = 0;
         if (std::abs(dy) < 1e-14) dy = 0;
         for (double d = .5; d <= reach; d += d < 8 ? .5 : 1.) {
             const int ix = int(std::floor(dx * d)), iy = int(std::floor(dy * d));
-            rays[i].push_back({ix, iy, dx * d - ix, dy * d - iy, d * pitch});
+            ray.offsets.push_back({ix, iy, dx * d - ix, dy * d - iy, d * pitch});
         }
     }
     for (int row = y; row < y + h; ++row) {
         for (int col = x; col < x + w; ++col, rgb += 3) {
             double blocked = 0;
             for (const auto &ray : rays) {
-                const double s = field.horizon(col, row, ray, bias, low_slope, high_slope);
+                const double s = field.horizon(col, row, ray.offsets, bias, low_slope, high_slope);
                 if (s <= low_slope) continue;
                 // Integrate cosine-weighted solid angle from the lower edge
                 // of the emitter to the horizon. A point source is binary.
                 const double s2 = s * s;
-                blocked += weight_range > 0
+                blocked += ray.weight * (weight_range > 0
                     ? std::clamp((s2 / (1 + s2) - floor_weight) / weight_range, 0., 1.)
-                    : 1.;
+                    : 1.);
             }
             if (blocked == 0) continue;
-            const double gain = 1 - direct * blocked / count;
+            const double gain = 1 - direct * blocked;
             for (int k = 0; k < 3; ++k) rgb[k] = srgb.encode(srgb.decoded[rgb[k]] * gain);
         }
     }

@@ -65,6 +65,18 @@ class OilReliefLighting(unittest.TestCase):
             self.assertEqual(amount, engine.surface("amount"))
             self.assertEqual(heights, engine.surface("free_surface_um"))
 
+    def test_full_circle_is_azimuth_invariant_even_beside_an_asymmetric_step(self):
+        with Engine(coupon()) as engine:
+            heights = (ct.c_float * (33 * 33))(*([0.] * 20 + [1000.] * 13) * 33)
+            values = []
+            for azimuth in (0., 12.75, 135., 180.):
+                rgb = (ct.c_uint8 * 3)(255, 255, 255)
+                engine.lib.bp_cast_shadow(heights, 33, 33, rgb, 18, 16, 1, 1, 100.,
+                                          azimuth, 180., 2., 11., .7, 0.)
+                values.append(bytes(rgb))
+            self.assertEqual(len(set(values)), 1)
+            self.assertLess(values[0][0], 255)
+
     def test_relight_is_crop_consistent_and_leaves_native_fields_unchanged(self):
         document = coupon()
         document["brush_heads"] = {"stamp": "round-v1"}
