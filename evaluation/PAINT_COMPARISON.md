@@ -40,6 +40,8 @@ The optical fit used only the original first capture. All seven second captures 
 
 The stationary-pressure and directional knife studies use separate registered gestures. Both experimental tools can be selected when creating a journal. [Native evidence and reproduction](evidence/rebelle-oil-tools/README.md)
 
+The wet Blend comparison isolates the pigment moved by a receiver stroke. The experimental barrel-oriented contact was scored on four independently repeated angle-and-pressure combinations. [Native Blend fields and reproduction](evidence/rebelle-blend/README.md)
+
 ### Relight a saved oil deposit
 
 Render the [eight-pass Flat study](../studies/oil-cast-shadow.json) with `python3 paint.py render studies/oil-cast-shadow.json shadow.png`. At 254 dpi the tallest deposit is 688 µm. Its shadow changes 7,493 bare-paper pixels against the same local relief light with casting disabled.

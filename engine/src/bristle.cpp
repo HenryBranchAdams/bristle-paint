@@ -358,8 +358,11 @@ struct LinerOil {
     static constexpr float connected_film_share = 0.88f;
 };
 struct BrushBlend {
+    static constexpr double traction_depth_um = 9.97;
+    static constexpr double lateral_share = .06;
     float span = 0, length = 0, travel_gain = 0, falloff = 1, leading_bias = 0;
     float transfer_rate = 0;
+    bool barrel_aligned = false;
     bool enabled() const { return span > 0; }
 };
 
@@ -402,6 +405,7 @@ struct Brush {
     BrushBlend blend;
     bool samples_canvas_tint = false;
     bool follows_stroke() const {
+        if (blend.barrel_aligned) return false;
         return blend.enabled() || head == BrushHead::round || head == BrushHead::filbert || head == BrushHead::rake;
     }
 };
@@ -2984,6 +2988,11 @@ struct Engine {
         const BrushBlend &blend = brush.blend;
         const bool fractional = blend.transfer_rate > 0.f;
         const float ux = dx / swept, uy = dy / swept;
+        const double theta = blend.barrel_aligned ? pose.angle * pi / 180. : 0.;
+        const double barrel_x = std::cos(theta), barrel_y = std::sin(theta);
+        const double lateral_axis = -uy * barrel_x + ux * barrel_y;
+        const double traction = blend.barrel_aligned && paint_unit_um > 0.
+            ? BrushBlend::traction_depth_um / paint_unit_um : 0.;
         const double forward_shift = fractional ? double(blend.travel_gain) * pose.pressure * brush.width / swept : 0.;
         const float span = .5f * brush.width * blend.span;
         const float length = .5f * brush.width * blend.length;
@@ -3006,8 +3015,10 @@ struct Engine {
                 Cell &cell = canvas[size_t(y) * w + x];
                 if (RidgeFlow::height(cell) <= 0) continue;
                 const float rx = (x + .5f) * pitch - px, ry = (y + .5f) * pitch - py;
-                const float across = (ux * ry - uy * rx) / span;
-                const float along = (ux * rx + uy * ry) / length;
+                const float across = blend.barrel_aligned
+                    ? float((barrel_x * rx + barrel_y * ry) / span) : (ux * ry - uy * rx) / span;
+                const float along = blend.barrel_aligned
+                    ? float((-barrel_y * rx + barrel_x * ry) / length) : (ux * rx + uy * ry) / length;
                 const float opening = fractional
                     ? std::max(0.f, 1.f - across * across) * std::max(0.f, 1.f - along * along)
                     : 1.f - across * across - along * along;
@@ -3017,8 +3028,10 @@ struct Engine {
                 if (mobile <= 0) continue;
                 const double weight = std::pow(opening, blend.falloff);
                 const double shift = fractional ? forward_shift : double(blend.travel_gain) * pose.pressure * weight;
-                const double dest_x = std::clamp(x + shift * dx / pitch, 0., double(w - 1));
-                const double dest_y = std::clamp(y + shift * dy / pitch, 0., double(h - 1));
+                // A barrel-aligned contact has a signed transverse component in the travel frame.
+                const double sideways = blend.barrel_aligned ? BrushBlend::lateral_share * shift * swept * lateral_axis : 0.;
+                const double dest_x = std::clamp(x + (shift * dx - uy * sideways) / pitch, 0., double(w - 1));
+                const double dest_y = std::clamp(y + (shift * dy + ux * sideways) / pitch, 0., double(h - 1));
                 if (dest_x == x && dest_y == y) continue;
                 transfers.push_back({dest_x, dest_y, {}, {}});
                 auto &parcel = transfers.back();
@@ -3026,7 +3039,8 @@ struct Engine {
                 // The destination is a fixed reach ahead at constant pressure.
                 const double contacted = fractional
                     ? -std::expm1(-blend.transfer_rate * pose.pressure * weight * swept / brush.width) : 1.;
-                take_displacement(x, y, mobile * contacted, t, parcel.older, parcel.fresh);
+                const double accessible = traction > 0. ? -traction * std::expm1(-mobile / traction) : mobile;
+                take_displacement(x, y, accessible * contacted, t, parcel.older, parcel.fresh);
             }
         }
         for (const auto &parcel : transfers) {
@@ -3520,7 +3534,8 @@ struct Engine {
         for (int i = 1; i < count; ++i) {
             const Pose &a = poses[i - 1], &z = poses[i];
             double dx = z.x - a.x, dy = z.y - a.y;
-            double turn = b.head == BrushHead::liner ? 0. : std::remainder(z.angle - a.angle, 360.0);
+            double turn = b.head == BrushHead::liner && !b.blend.barrel_aligned
+                ? 0. : std::remainder(z.angle - a.angle, 360.0);
             double length = std::hypot(dx, dy);
             if (b.follows_stroke()) {
                 if (a.pressure > 0 || z.pressure > 0)
@@ -3899,6 +3914,9 @@ void bp_set_brush_tint(Engine *e, int tool) {
 }
 void bp_set_brush_blend_rate(Engine *e, int tool, float rate) {
     e->brushes[tool].blend.transfer_rate = rate;
+}
+void bp_set_brush_blend_barrel(Engine *e, int tool) {
+    e->brushes[tool].blend.barrel_aligned = true;
 }
 void bp_load(Engine *e, int tool, uint32_t color, float amount, float lo, float hi, int replace,
              float feather, float tracer) {

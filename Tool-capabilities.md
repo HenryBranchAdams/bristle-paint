@@ -105,13 +105,13 @@ To try the experimental directional oil knife, set a named knife's `profile` to 
 
 ## Blend workable paint with a brush
 
-In a fresh `--setup` kit or `bristle-paint/2` study, give a name in `brushes` a `brush_blend` entry. `span` and `length` are the contact width and length in nominal brush diameters. Higher `falloff` confines movement closer to the contact center. Positive `leading_bias` shifts the contact forward by a fraction of its half-length. Version 1 scales each step's paint movement by `travel_gain`. Version 2 uses `travel_gain` as forward reach in brush diameters at full pressure, and requires `transfer_rate` to meter how much of the mobile paint moves as the brush travels. Use `python3 paint.py capabilities --configuration setup --field brush_blend` for the bounds.
+In a fresh `--setup` kit or `bristle-paint/2` study, give a name in `brushes` a `brush_blend` entry. `span` and `length` are the contact width and length in nominal brush diameters. Higher `falloff` confines movement closer to the contact center. Positive `leading_bias` shifts the contact forward by a fraction of its half-length. Version 1 scales each step's paint movement by `travel_gain`. Versions 2 and 3 use `travel_gain` as forward reach in brush diameters at full pressure, and require `transfer_rate` to meter how much mobile paint moves. Use `python3 paint.py capabilities --configuration setup --field brush_blend` for the bounds.
 
 ```json
 {"brushes":{"flat":60,"blend":28},"brush_blend":{"blend":{"version":1,"span":1,"length":0.7,"travel_gain":0.7,"falloff":2,"leading_bias":0.2}}}
 ```
 
-Lay down oil with `flat`, then send a normal `stroke` naming `blend`. The contact follows the direction of travel. It redistributes workable paint already on the canvas, and any retained paint stays on the brush. A stationary hold or a pass over blank canvas leaves the paint in place.
+Lay down oil with `flat`, then send a normal `stroke` naming `blend`. Versions 1 and 2 orient the contact with travel. The experimental version 3 measures `span` along the barrel angle and `length` across it. Turning the barrel can broaden contact and push paint to one side. A calibrated thickness scale enables a finite wet contact depth. Brush Blend redistributes workable canvas paint, keeps paint already on the brush in its store, and needs movement to act.
 
 ## Tint a brush on lift
 

@@ -348,6 +348,9 @@ def validate_saved_setup(config, saved_engine):
         return
     if "oil-flat-v4" in config.get("brush_heads", {}).values():
         raise ValueError("session configuration uses oil-flat-v4 unavailable in its saved kernel")
+    if any(blend.get("version") == runtime.BRUSH_BLEND_DIRECTIONAL_VERSION
+           for blend in config.get("brush_blend", {}).values()):
+        raise ValueError("session configuration uses Brush Blend version 3 unavailable in its saved kernel")
     knife_history_limit = {OIL_SMOOTH_V1_STUDY_ENGINE: 1, OIL_SMOOTH_V2_STUDY_ENGINE: 2}.get(saved_engine, 0)
     if any(spec.get("profile") == runtime.KNIFE_OIL_SMOOTH_PROFILE
            and spec.get("profile_version", 1) > knife_history_limit
