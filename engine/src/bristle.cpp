@@ -1102,7 +1102,8 @@ struct Engine {
         }
     }
     bool deposition_clock = false;
-    void date_deposit(Cell &c, float added, float t) const {
+    void date_deposit(Cell &c, float added, float t) {
+        mark_capture(c);
         if (deposition_clock && added > 0) c.pass.workable_until = t + 12.f*open_seconds;
         if (ridge.enabled() && c.pass.amount > added && c.pass_at < t) {
             double previous = RidgeFlow::mobile(c.pass.amount - added, c.pass_at, t, open_seconds);
@@ -3416,7 +3417,20 @@ struct Engine {
         receiving_tiles.assign(size_t(receiving_tiles_across)*rows,missing_receiving_tile);
         receiving_tile_heights.clear();
     }
+    bool capturing_fields = false;
+    int capture_left = w, capture_top = h, capture_right = -1, capture_bottom = -1;
+
+    void mark_capture(const Cell &c) {
+        if (!capturing_fields) return;
+        const size_t index = size_t(&c-canvas.data());
+        const int y = int(index / w), x = int(index % w);
+        capture_left = std::min(capture_left, x);
+        capture_top = std::min(capture_top, y);
+        capture_right = std::max(capture_right, x);
+        capture_bottom = std::max(capture_bottom, y);
+    }
     void save_receiving_tile(const Cell &c) {
+        mark_capture(c);
         // Pressure and transfer both arrive here before changing the cell.
         // Keep the original height through every contact run in this gesture.
         if (receiving_tiles.empty()) return;
@@ -3632,7 +3646,9 @@ struct Engine {
         const int bin = int(std::floor(4.*(std::log2(effective_um)+6.)))+1;
         return coverage[bin];
     }
-    void image(uint8_t *out, int x, int y, int width, int height, bool depth_shading = true) const {
+    template<bool with_surface = false>
+    void image(uint8_t *out, int x, int y, int width, int height, bool depth_shading = true,
+               float *surface_out = nullptr) const {
         auto relief = [&](int ix, int iy) {
             const Cell &c = canvas[size_t(std::clamp(iy, 0, h - 1)) * w + std::clamp(ix, 0, w - 1)];
             return 1.f - optics.exp_minus(.62f * (c.bound + c.exposed.amount + c.pass.amount + c.buried.amount));
@@ -3640,6 +3656,8 @@ struct Engine {
         for (int row = y; row < y + height; ++row)
             for (int col = x; col < x + width; ++col) {
                 const Cell &c = canvas[size_t(row) * w + col];
+                if constexpr (with_surface)
+                    *surface_out++ = float(free_surface_um(c));
                 const size_t index=size_t(row)*w+col;
                 Color color=surface_color(c,index,c.base);
                 if (!film_backings.empty() && RidgeFlow::height(c)>0.) {
@@ -4133,6 +4151,27 @@ void bp_image(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
 }
 void bp_albedo(const Engine *e, uint8_t *out, int x, int y, int w, int h) {
     e->image(out, x, y, w, h, false);
+}
+// The caller keeps the two planes between samples. Reset the dirty rectangle
+// after writing so the next sample can refresh only newly touched cells.
+void bp_capture_fields(Engine *e, uint8_t *out, float *surface, int x, int y, int w, int h, int full) {
+    if (full || !e->capturing_fields || e->ridge.enabled()) {
+        e->image<true>(out, x, y, w, h, false, surface);
+    } else {
+        const int left = std::max(x, e->capture_left);
+        const int right = std::min(x + w - 1, e->capture_right);
+        const int top = std::max(y, e->capture_top);
+        const int bottom = std::min(y + h - 1, e->capture_bottom);
+        if (left <= right)
+            for (int row = top; row <= bottom; ++row) {
+                const size_t offset = size_t(row-y)*w + left-x;
+                e->image<true>(out + 3*offset, left, row, right-left+1, 1, false, surface + offset);
+            }
+    }
+    e->capturing_fields = true;
+    e->capture_left = e->w;
+    e->capture_top = e->h;
+    e->capture_right = e->capture_bottom = -1;
 }
 // One diffuse directional source plus uniform fill, evaluated at material
 // resolution. Surface heights and horizontal distances share micrometre units.

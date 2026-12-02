@@ -152,10 +152,20 @@ def capture(document, history, destination, crop, interval, *, current=None):
                 brush.apply(action)
                 report(revision)
             start_ms = 1000 * brush.stats()["time_seconds"]
+            read_fields = brush.relief_fields(halo) if current is None else None
+            previous_stroke = None
 
             def sample(revision, time_ms, local_ms, phase, *, changed_only=False):
-                rgb = brush.pixels(halo, albedo=True)[2]
-                heights = f32le(brush.surface("free_surface_um", halo))
+                nonlocal previous_stroke
+                if read_fields is None:
+                    rgb = brush.pixels(halo, albedo=True)[2]
+                    heights = f32le(brush.surface("free_surface_um", halo))
+                else:
+                    # Waits and other tools can change surface state away from a brush tip.
+                    brush_stroke = (revision > after and phase.startswith("stroke")
+                                    and "tool" not in actions[revision - 1])
+                    rgb, heights = read_fields(not brush_stroke or revision != previous_stroke)
+                    previous_stroke = revision if brush_stroke else None
                 writer.frame(rgb, heights, dict(revision=revision, phase=phase,
                                                native_ms=round(time_ms, 9), local_ms=round(local_ms, 9)),
                              changed_only=changed_only)

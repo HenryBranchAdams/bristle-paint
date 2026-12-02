@@ -218,6 +218,10 @@ def binding():
     for key, (result, args) in declarations.items():
         function = getattr(lib, key)
         function.restype, function.argtypes = result, args
+    if hasattr(lib, "bp_capture_fields"):
+        lib.bp_capture_fields.restype = None
+        lib.bp_capture_fields.argtypes = (ptr, ct.POINTER(ct.c_uint8), ct.POINTER(number),
+                                          integer, integer, integer, integer, integer)
     if hasattr(lib, "bp_add_brayer"):
         lib.bp_add_brayer.restype = integer
         lib.bp_add_brayer.argtypes = [ptr, integer, integer, ct.c_double, ct.c_double, ct.c_double]
@@ -1224,6 +1228,23 @@ class Engine:
         else:
             self.lib.bp_image(self.handle, buf, *rect)
         return w, h, bytes(buf)
+
+    def relief_fields(self, crop):
+        """Prepare a registered color and height reader for an owned replay engine."""
+        rect = self.rectangle(crop)
+        if (not hasattr(self.lib, "bp_capture_fields") or sys.byteorder != "little"
+                or "leveling" in self.config):
+            return None
+
+        sites = rect[2] * rect[3]
+        rgb = (ct.c_uint8 * (3 * sites))()
+        depths = (ct.c_float * sites)()
+
+        def read(full):
+            self.lib.bp_capture_fields(self.handle, rgb, depths, *rect, int(full))
+            return bytes(rgb), bytes(depths)
+
+        return read
 
     def record_layers(self, crop=None):
         rect = self.rectangle(crop)

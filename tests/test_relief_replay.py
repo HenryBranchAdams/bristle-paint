@@ -218,9 +218,17 @@ class ReliefReplay(unittest.TestCase):
                 self.assertFalse((folder / "bad.mp4").exists())
 
     def test_crossing_registered_through_every_native_sample(self):
+        self.check_crossing_registration(leveling=True)
+
+    def test_incremental_brush_capture_matches_full_native_reads(self):
+        self.check_crossing_registration(leveling=False)
+
+    def check_crossing_registration(self, *, leveling):
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             document = json.loads((ROOT / "studies" / "artist-flat.json").read_text())
+            if not leveling:
+                del document["leveling"]
             document["actions"].extend([dict(op="wait", seconds=.25),
                                         dict(op="stroke", points=[[0, 215, 123, .62, 42]])])
             study = folder / "crossing.json"
