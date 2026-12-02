@@ -1,0 +1,19 @@
+# Keep the first adoption independent of rendering and historical experiments.
+baseline = "ty-baseline.json"
+
+[environment]
+# Match the current evaluation CI interpreter; this is not a new runtime minimum.
+python-version = "3.12"
+# The launcher puts engine/ first so `engine` and `paint` mean active modules.
+root = ["engine", "."]
+extra-paths = ["bench", "integrations/web-viewer/live", "tools"]
+
+[src]
+include = [
+    "paint.py",
+    "engine",
+    "tools",
+    "integrations/web-viewer/live",
+    "integrations/web-viewer/fixtures",
+]
+exclude = ["outputs", "work"]
