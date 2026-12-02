@@ -76,7 +76,9 @@ class TileWriter:
                 z.frombytes(depth)
                 if sys.byteorder != "little":
                     z.byteswap()
-                if any(not math.isfinite(value) for value in z):
+                # No finite float32 tile can overflow a float64 sum. A NaN
+                # or infinity anywhere in the tile makes the sum nonfinite.
+                if not math.isfinite(sum(z)):
                     raise ValueError("Bristle produced nonfinite surface heights")
                 self.low = min(self.low, min(z))
                 self.high = max(self.high, max(z))

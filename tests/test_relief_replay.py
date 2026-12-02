@@ -1,6 +1,7 @@
 """Check native tile registration and journal replay with the public command."""
 from base64 import b64decode, b64encode
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import shutil
@@ -43,6 +44,20 @@ def fields(stream, manifest, frame):
 
 
 class ReliefReplay(unittest.TestCase):
+    def test_tile_extrema_and_nonfinite_heights(self):
+        sys.path.insert(0, str(ROOT / "engine"))
+        from relief_replay import TileWriter
+
+        writer = TileWriter(BytesIO(), (2, 2))
+        color = bytes(12)
+        writer.frame(color, struct.pack("<4f", -14.5, 8, 0, 6), {})
+        self.assertEqual((writer.low, writer.high), (-14.5, 8))
+        for invalid in (float("nan"), float("inf"), -float("inf")):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "nonfinite"):
+                writer.frame(color, struct.pack("<4f", 0, invalid, 1, 2), {})
+        self.assertEqual(len(writer.fields), 1)
+        self.assertEqual(len(writer.frames), 1)
+
     def test_older_installed_renderer_cannot_claim_the_new_default(self):
         # The installed v1 binary reports the same wire protocol and its original feature.
         sys.path.insert(0, str(ROOT / "engine"))

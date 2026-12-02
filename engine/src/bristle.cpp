@@ -3605,6 +3605,8 @@ struct Engine {
                 return coats[2].render(coating(),under,c.pass,c.pass_film);
             }
         }
+        if (c.buried.amount <= 0 && c.exposed.amount <= 0 && c.pass.amount <= 0)
+            return base;
         Color under=optics.coat(base,c.buried.color,c.buried.amount,c.buried_film,coating());
         under=optics.coat(under,c.exposed.color,c.exposed.amount,c.exposed_film,coating());
         return optics.coat(under,c.pass.color,c.pass.amount,c.pass_film,coating());
@@ -3669,8 +3671,11 @@ struct Engine {
                                             relief(col - pixels_per_unit, row - pixels_per_unit));
                     color = {unit(color.r + light), unit(color.g + light), unit(color.b + light)};
                 }
-                for (float v : {color.r, color.g, color.b})
-                    *out++ = uint8_t(std::lround(255.f * unit(v)));
+                for (float v : {color.r, color.g, color.b}) {
+                    // Match lround for nonnegative RGB, including values just below a half.
+                    const float code = 255.f * unit(v);
+                    *out++ = uint8_t(double(code) + .5);
+                }
             }
     }
 };
